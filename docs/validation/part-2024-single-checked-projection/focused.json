@@ -1,0 +1,42 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/emits-source-case-with-independent-frame-owners",
+    "compiler/beam/plans-deferred-tuple-list-arguments",
+    "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+    "compiler/beam/saves-source-values-used-after-register-clobbers",
+    "compiler/beam/schedules-live-checked-pair-list-arguments"
+  ],
+  "Passed": 5,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/saves-source-values-used-after-register-clobbers",
+      "Status": "Passed",
+      "Milliseconds": 298
+    },
+    {
+      "Name": "compiler/beam/emits-source-case-with-independent-frame-owners",
+      "Status": "Passed",
+      "Milliseconds": 5457
+    },
+    {
+      "Name": "compiler/beam/schedules-live-checked-pair-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/plans-deferred-tuple-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 113
+    }
+  ]
+}

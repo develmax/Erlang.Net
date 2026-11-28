@@ -1,0 +1,7 @@
+{"Partial":true,"SelectedCount":5,"TotalCount":10716}
+PASS compiler/beam/saves-source-values-used-after-register-clobbers
+PASS compiler/beam/emits-source-case-with-independent-frame-owners
+PASS compiler/beam/schedules-live-checked-pair-list-arguments
+PASS compiler/beam/plans-deferred-tuple-list-arguments
+PASS compiler/beam/projects-checked-entry-list-directly-into-call-frame
+5/5 passed

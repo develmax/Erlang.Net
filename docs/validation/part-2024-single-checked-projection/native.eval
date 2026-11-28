@@ -1,0 +1,8 @@
+Module=beam_single_deferred_field,
+Run=fun(F,Input)->
+    erase(phase),
+    {F,Input,Module:F(Input),get(phase)}
+end,
+Inputs=[{tag,42},{tag,[a,b]},{other,42},other],
+io:format("~p.~n",[[Run(F,Input)||F<-[retained,recursive,erlang_only],Input<-Inputs]]),
+halt().

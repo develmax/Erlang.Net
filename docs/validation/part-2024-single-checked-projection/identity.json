@@ -1,0 +1,38 @@
+{
+  "BaseCommit": "687c449028a297c0c0477619d9b5b0bda57e9322",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 2,
+  "CachedCompilation": false,
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeferredEntryTupleFields.cs",
+      "Sha256": "84EB9B2568BC993B530D59989CB0194D5035CA93A78FE2857EC70C6D3C9772AB"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamTerminalCaseFrameChecks.cs",
+      "Sha256": "68A484C04F48920CB6C52C12DCB3C536838B0F601255875CBFD5CDB9669F5141"
+    },
+    {
+      "Path": "artifacts/parity-single-tuple-2024/candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "7105612051A7E9E22FC09C7DA47C4A87635BBC026C540C36D2FA9B61C108739D"
+    },
+    {
+      "Path": "artifacts/parity-single-tuple-2024/candidate-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-nearest-2023/pair-candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "DE618E91AE369ADE3DEF3CF5AF8B486E01C72EDA31DB02BF7A1AD1F3BF111AF4"
+    },
+    {
+      "Path": "artifacts/parity-single-tuple-2024/reference/beam_single_deferred_field.beam",
+      "Sha256": "998E74ADFCFE9AABA77843D3BF146BA63A3FCE4F25722FB11E5BD00C245AFC52"
+    },
+    {
+      "Path": "artifacts/parity-single-tuple-2024/candidate/beam_single_deferred_field.beam",
+      "Sha256": "27BB78C0044A28492BDC00EC5668B3B4AA7270EDD6157B72EBC1340EBA760CEB"
+    }
+  ]
+}
