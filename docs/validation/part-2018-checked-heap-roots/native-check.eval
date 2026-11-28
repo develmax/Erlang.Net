@@ -1,0 +1,35 @@
+[Root, Differences] = init:get_plain_arguments(),
+Files = filelib:fold_files(Differences, "[.]beam$", true, fun(P, Acc) -> [P|Acc] end, []),
+Results = [begin
+    M = list_to_atom(filename:basename(P, ".beam")),
+    {ok, B} = file:read_file(P),
+    Status = case code:prepare_loading([{M, P, B}]) of {ok, _} -> accepted; E -> E end,
+    {M, Status}
+end || P <- lists:sort(Files)],
+io:format("~p.~n", [Results]),
+true = length(Files) > 0 andalso lists:all(fun({_, Status}) -> Status =:= accepted end, Results),
+Paths = [filename:join([Root, "lib", "common_test-1.31.2", "ebin", atom_to_list(M) ++ ".beam"])
+         || M <- [ct_ftp, ct_netconfc, ct_ssh]],
+[{module, ct_ftp}, {module, ct_netconfc}, {module, ct_ssh}] =
+    [code:load_abs(filename:rootname(Path)) || Path <- Paths],
+Parent = self(),
+{Pid, Monitor} = spawn_monitor(fun Loop() ->
+    receive
+        {'$gen_call', From, Msg} ->
+            Parent ! {probe_effect, Msg},
+            gen_server:reply(From, {probe_result, Msg}),
+            Loop();
+        finish -> ok
+    end
+end),
+put(probe_connection, Pid),
+Observations = [{M, Arg, apply(M, F, [case Arg of direct -> Pid; _ -> Arg end])}
+    || {M, F} <- [{ct_ftp, close}, {ct_netconfc, close}, {ct_ssh, disconnect}],
+    Arg <- [direct, registered, rejected] ++ case M of ct_netconfc -> [missing]; _ -> [] end],
+Pid ! finish,
+receive {'DOWN', Monitor, process, Pid, normal} -> ok after 5000 -> error(probe_join_timeout) end,
+Collect = fun Loop(Acc) -> receive {probe_effect, Msg} -> Loop([Msg|Acc]) after 0 -> lists:reverse(Acc) end end,
+Effects = Collect([]),
+[stop, stop, stop, stop, stop, stop] = Effects,
+io:format("observations ~p.~neffects ~p.~n", [Observations, Effects]),
+halt().

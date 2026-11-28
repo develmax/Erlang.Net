@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2018 measures 12 changing images and five narrower frame size gaps. The 23-file Windows OTP 29.1.1 sample retains 2 Equal, 21 Different, zero Unsupported and zero SourceRejected. Three changed modules match ten pinned native observations and six message effects. [Validation](validation/part-2018-checked-heap-roots/README.md).
+
 Part 2017 validates the focused compiler contracts and native behavior. The uncached 11-image sample retains 2 Equal, 9 Different, 0 Unsupported, and 0 SourceRejected. All nine differing images prepare in ERTS. [Validation](validation/part-2017-pr143-platform-compiler/README.md).
 
 Part 2016 verifies computed map lookup behavior and effects across four original ERTS calls. The synthetic fixture remains Different in whole-image comparison. The four release representatives retain their previous statuses. [Validation](validation/part-2016-pr143-computed-key-trim/README.md).

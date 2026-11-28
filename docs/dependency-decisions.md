@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2018 uses the managed BEAM predecessor graph, disjoint-frame ownership proof and compact writer. The Apache-2.0 pinned OTP compiler source supplies frame liveness and heap scheduling rules. The existing implementation provides the required Erlang failure-edge and BEAM register semantics. [Evidence](validation/part-2018-checked-heap-roots/README.md).
+
 Part 2009 reuses the checked source path, entry type and branch frame planners with pinned OTP. Existing dependencies and licenses continue. [Evidence](validation/part-2009-pr143-platform-retake/README.md).
 
 Part 2006 reuses existing checked entry, closure label and physical frame planners with pinned OTP Core and SSA evidence. Existing dependencies and licenses continue. [Evidence](validation/part-2006-pr143-source-admission/README.md).

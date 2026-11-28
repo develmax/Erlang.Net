@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2018 compacts checked tuple projection frames across joins with a proved GC root prefix. Five absolute frame width differences narrow. The 12 changed normalized bodies and all measured whole-file statuses retain their equality classification. [Validation](validation/part-2018-checked-heap-roots/README.md).
+
 Part 1989 records five restored physical frame vectors. The 48 normalized gains and raw outcomes are measured separately. [Repository evidence](validation/part-1989-repository-gate/README.md).
 
 Part 1989 records compiler, raw frame, normalized instruction, loader and native behavior outcomes independently. [Evidence](validation/part-1989/README.md).

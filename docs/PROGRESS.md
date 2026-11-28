@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2018 proves contiguous X roots on all incoming edges before moving checked tuple reads across a heap reservation. The 23-file Windows comparison has 2 Equal and 21 Different. Twelve images changed and all prepare in pinned ERTS. Fifty selected managed checks pass. The complete project validator is running in an isolated worktree. [Validation](validation/part-2018-checked-heap-roots/README.md).
+
 Part 2017 recovers all 25 compiler failures from the latest PR 143 platform run. The local selection passes all 44 cases, and five final synthetic modules match pinned ERTS on 25 observations. [Validation](validation/part-2017-pr143-platform-compiler/README.md).
 
 Part 2016 repairs a computed maps:get/3 result lost at frame cleanup. Managed and pinned ERTS behavior checks pass. The local selected cohort retains 19 passes and 25 layout failures. [Validation](validation/part-2016-pr143-computed-key-trim/README.md).

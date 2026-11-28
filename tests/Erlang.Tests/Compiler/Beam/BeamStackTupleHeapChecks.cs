@@ -125,7 +125,10 @@ internal static class BeamStackTupleHeapChecks
             GetTupleElement, X(1), U(1), Y(0), .. heap, .. consume,
             Deallocate, U(2), Return, Label, U(3), BadRecord, X(1), EndCode
         ];
-        if (Rewrite(splitRoot) is not { } split || !split.AsSpan().SequenceEqual(splitExpected)
+        byte[] branch = BranchCheckedProjection();
+        if (Rewrite(branch) is not { } aliased || !aliased.AsSpan().SequenceEqual(BranchCheckedProjection(compact: true))
+            || Rewrite(BranchCheckedProjection(missingLowerRoot: true)) is not null
+            || Rewrite(splitRoot) is not { } split || !split.AsSpan().SequenceEqual(splitExpected)
             || Rewrite(clearedLowerRoot) is not null
             || Rewrite(source) is not { } rewritten || !rewritten.AsSpan().SequenceEqual(expected)
             || Rewrite(scratch) is not { } alternative || !alternative.AsSpan().SequenceEqual(scratchExpected)
@@ -177,7 +180,7 @@ internal static class BeamStackTupleHeapChecks
                 "BeamCodeHeader",
                 0,
                 (int)DebugLine,
-                4,
+                8,
                 1,
                 new ReadOnlyMemory<byte>(source)
             );
@@ -195,6 +198,39 @@ internal static class BeamStackTupleHeapChecks
 
             return (body, slots);
         }
+    }
+
+    private static byte[] BranchCheckedProjection(bool compact = false, bool missingLowerRoot = false)
+    {
+        byte slots = U(compact ? 1 : 2);
+        byte projection = compact ? X(0) : Y(1);
+        byte[] initial = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
+        byte[] maybeCleared = missingLowerRoot
+            ? [
+                ExactEqualTest, F(5), X(1), A(3),
+                TestHeap, U(2), U(0), Move, Y(0), X(1), Jump, F(6),
+                Label, U(5), Move, X(2), X(1), Label, U(6)
+            ]
+            : [Move, X(2), X(1)];
+        byte[] reserve = compact ? [TestHeap, U(3), U(2)] : [];
+        byte[] lateHeap = compact ? [] : [TestHeap, U(3), U(0)];
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                2,
+                1
+            ), Allocate, slots, U(1), .. initial, Move, X(0), Y(0),
+            ExternalCall, U(1), U(0), IsTuple, F(3), X(0), TestArity, F(3), X(0), U(2),
+            GetTupleElement, X(0), U(0), X(1), GetTupleElement, X(0), U(1), X(2),
+            SelectValue, X(1), F(3), ExtendedListOperand, U(2), A(3), F(4), Label, U(4),
+            .. maybeCleared, IsTuple, F(3), X(1), TestArity, F(3), X(1), U(2),
+            .. reserve, GetTupleElement, X(1), U(0), projection, .. lateHeap,
+            PutTuple, X(0), ExtendedListOperand, U(2), A(4), projection, Deallocate, slots, Return,
+            Label, U(3), Move, Y(0), X(0), Deallocate, slots, Return, EndCode
+        ];
     }
 
     private static BigInteger Number(object instruction, int index) =>

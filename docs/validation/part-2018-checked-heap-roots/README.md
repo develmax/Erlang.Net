@@ -1,0 +1,20 @@
+# Part 2018 — Checked tuple projection across a heap reservation
+
+The base is Windows release compiler tree af4ef0dfb1499e2f31bc0ba19521fb39cbeb6dfd, the merge of PR 143. The local main ref was at 332be1a94d0b4eac0b60599045a1523d1c8a782a. The active parity worktree had the same tree as the fetched main, so it could be fast-forwarded with its pre-existing untracked file preserved. The installed Windows reference contains 1,366 BEAM files. The reference source tag resolves to ad05823719d77c8faee87348ea39513d4e2f99c5.
+
+Pinned OTP's beam_ssa_pre_codegen determines where frames live and which values survive X-clobbering operations. In beam_ssa_codegen, get_tuple_element is neutral for heap scheduling. The C# compiler already moves a checked projection after the heap reservation when it can prove and retain the collector's X prefix. This package uses the existing BeamProjectionFlow predecessor graph to prove additional roots at a join. Calls establish X0 on ordinary continuation, earlier collection preserves its declared prefix, ordinary definitions establish their destination, and every incoming edge must prove the required roots. Back edges and unsupported effects decline the rewrite. The existing checked tuple, scratch-use and Y-frame owner checks still gate projection and frame compaction.
+
+| Whole-file comparison | Equal | Different | Unsupported | SourceRejected | Comparison seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Current main baseline | 2 | 21 | 0 | 0 | 30.409 |
+| Candidate | 2 | 21 | 0 | 0 | 46.758 |
+
+Both runs compiled the same [23 installed release files](modules.txt) without a compilation-result cache, with two workers and separate output paths. The candidate ran alongside the test build. No throughput comparison is inferred. The two exact controls are asn1ct_rtt and wxStyledTextCtrl. There are zero new and zero lost whole-file matches. Outputs changed in 12 modules. [Baseline](baseline.json) · [candidate](candidate.json) · [per-image SHA-256](byte-delta.json) · [build and input identity](identity.json).
+
+- The [opcode evaluator](../../../tools/Validation/Erlang.BeamCorpus/rank-opcode-differences.eval) read the saved differences with reusable disassembly. Its move/init_yregs group following unequal allocations decreased from 74 functions in 16 modules to 71 functions in 15 modules. [Before](baseline.rank.terms) · [after](candidate.rank.terms).
+- The [normalized instruction comparison](normalized.terms) records 12 changed functions and zero new or lost normalized matches. The absolute frame width difference decreased by one for get_handle/1 in ct_ftp, ct_netconfc and ct_ssh, mk_addr_communities/1 in snmpa_trap, and family/1 in dets_utils. Seven functions have unequal allocation counts and no numeric width delta in this comparison.
+- ERTS prepared all 21 differing generated images. Three changed Common Test images were loaded and executed in separate pinned OTP processes. Ten return and error observations and six connection-stop effects matched the reference. The probe uses an isolated connection lookup fixture and local Erlang processes. [Reference](reference.terms) · [candidate](candidate.terms) · [probe](native-check.eval).
+- The new checked projection fixture fails against the built main compiler and passes against the candidate. The fixture also covers a rejected predecessor that has cleared the lower register. All 50 selected managed checks passed. The first style check reported one wrapping finding. The final SDK layout check passed after a whitespace-only change. [Old failure](focused-baseline.log) · [focused result](focused.json) · [layout](layout-final.log).
+- Four direct source admissions and their dependent hash rows were refreshed through the existing source-plan mechanism. [Refresh receipt](source-refresh.json).
+
+The full local repository validator, readiness regeneration, and uncached 1,366-file acceptance are tracked separately. The 23-file measurement leaves 1,343 current files outside this comparison. [Residual worklist](residual-worklist.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the frame placement and cross-call Y-lifetime work from the [ranked residual worklist](validation/part-2018-checked-heap-roots/residual-worklist.md). Start with mixed framed and frameless terminal case arms, verify helper identity separately, and preserve both exact controls. Record the isolated project regression for Part 2018 and retain the uncached release acceptance at 1,366 files.
+
 Run the mandatory PR 143 matrix and triage current-head review evidence. Continue released-image analysis with the allocation-root, tuple-projection, and helper-formation groups. [Validation](validation/part-2017-pr143-platform-compiler/README.md).
 
 Continue the prepared-map layout and frame ownership groups. Reproduce the catalog async observer transport failure on the exact Windows input package. [Validation](validation/part-2016-pr143-computed-key-trim/README.md).
