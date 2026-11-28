@@ -1,0 +1,27 @@
+{
+  "Parent": "e196bc8eb9135650415c60607c48c832571f5d04",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "3FF3A67A55838D6B91D0C4A2AB9F951037C9C01099F900D17DA030325F4B6457",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "PriorArchivedReportSha256": "1B7E497D35A46A29FA87D871F892EF44982F9A5D36F37AFF4C876643B367D559",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "Sha256": "A6417A4E91CDB6ED6B66165FE364FE093BD924CEAF219793A85100164AC9E97C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.LocalAtomTupleResults.cs",
+      "Sha256": "93419D2AFE2D0195B750EF188D7B752FA6F7A9B714C1E00980B839C3BB00906D"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TaggedPatterns.cs",
+      "Sha256": "53BCB4EC538F35681F66E092270C603C828F359F8BDD45317A7FA5D0372275E8"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Calls/BeamMixedConstructorCaseChecks.cs",
+      "Sha256": "90268E4BF9878FE3D44CC2CCB7A0327C0EC907BFDEFC29106404ECAEE826C54F"
+    }
+  ]
+}

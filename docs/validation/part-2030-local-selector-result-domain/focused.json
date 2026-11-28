@@ -1,0 +1,42 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/case-clause-uses-the-source-case-location",
+    "compiler/beam/disjoint-terminal-atom-and-tagged-tuple",
+    "compiler/beam/emits-source-case-with-independent-frame-owners",
+    "compiler/beam/partitions-terminal-tuple-and-atom-cases",
+    "compiler/beam/shares-terminal-returns-in-mixed-tuple-dispatch"
+  ],
+  "Passed": 5,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/disjoint-terminal-atom-and-tagged-tuple",
+      "Status": "Passed",
+      "Milliseconds": 1891
+    },
+    {
+      "Name": "compiler/beam/case-clause-uses-the-source-case-location",
+      "Status": "Passed",
+      "Milliseconds": 1037
+    },
+    {
+      "Name": "compiler/beam/partitions-terminal-tuple-and-atom-cases",
+      "Status": "Passed",
+      "Milliseconds": 267
+    },
+    {
+      "Name": "compiler/beam/emits-source-case-with-independent-frame-owners",
+      "Status": "Passed",
+      "Milliseconds": 904
+    },
+    {
+      "Name": "compiler/beam/shares-terminal-returns-in-mixed-tuple-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 68
+    }
+  ]
+}

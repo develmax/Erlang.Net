@@ -16,7 +16,7 @@ internal static class BeamMixedConstructorCaseChecks
 
     private const string Source = """
         -module(beam_mixed_constructor_case).
-        -export([read/1, with_default/1, variable_boundary/1, aliased/1, multiple_atoms/1, saved/1, local/1]).
+        -export([read/1, with_default/1, variable_boundary/1, aliased/1, multiple_atoms/1, saved/1, local/1, proof/1, unknown/1]).
 
         read(S) ->
             case beam_mixed_constructor_input:read(S) of
@@ -88,6 +88,25 @@ internal static class BeamMixedConstructorCaseChecks
             end.
 
         local_value(S) -> erlang:put(local_selected, S), S.
+
+        proof(S) ->
+            case decide(S, {item, first, second}) of
+                eof -> finished;
+                {tag, Value} -> {two, Value};
+                {A, B, C} -> {three, A, B, C}
+            end.
+
+        unknown(S) ->
+            case decide(S, unexpected) of
+                eof -> finished;
+                {tag, Value} -> {two, Value};
+                {A, B, C} -> {three, A, B, C}
+            end.
+
+        decide({forward, Value}, Saved) -> decide(Value, Saved);
+        decide(explicit_atom, _) -> decide(undefined, eof);
+        decide(paired, _) -> {tag, value};
+        decide(_, Saved) -> Saved.
         """;
 
     internal static async Task Run()
@@ -99,6 +118,19 @@ internal static class BeamMixedConstructorCaseChecks
         AssertDispatch(
             code,
             "local",
+            endsWithCaseError: true,
+            callOpcode: LocalCall
+        );
+        AssertDispatch(
+            code,
+            "proof",
+            endsWithCaseError: true,
+            callOpcode: LocalCall,
+            closedAtom: true
+        );
+        AssertDispatch(
+            code,
+            "unknown",
             endsWithCaseError: true,
             callOpcode: LocalCall
         );
@@ -141,6 +173,8 @@ internal static class BeamMixedConstructorCaseChecks
             await Check("local", Term.Tuple(Term.A("broken"), broken), errorTuple);
             await Check("local", Term.Tuple(Term.A("resume"), continuation), Term.Tuple(continuation, Nil.Value));
             await Check("local", Term.Tuple(Term.A("end_of_input"), eof), eof);
+            await Check("proof", Term.A("finished"), Term.A("explicit_atom"));
+            await Check("proof", Term.Tuple(Term.A("two"), Term.A("value")), Term.Tuple(Term.A("forward"), Term.A("paired")));
             await Reject(wide);
             await Reject(other);
             await Check("with_default", Term.A("unknown"), wide);
@@ -188,7 +222,8 @@ internal static class BeamMixedConstructorCaseChecks
         object code,
         string function,
         bool endsWithCaseError,
-        byte callOpcode = ExternalCall
+        byte callOpcode = ExternalCall,
+        bool closedAtom = false
     )
     {
         var info = Items(code, "Functions").Single(item => (string)Property(item, "Name") == function);
@@ -209,11 +244,13 @@ internal static class BeamMixedConstructorCaseChecks
         int failEntry = LabelIndex(fallbackLabel);
         int arityTwo = LabelIndex(OperandValue(select, 4));
         int arityThree = LabelIndex(OperandValue(select, 6));
+        bool checksAtom = atomEntry >= 0 && atomEntry + 1 < body.Length
+            && Opcode(body[atomEntry + 1]) == ExactEqualTest
+            && OperandValue(body[atomEntry + 1], 0) == fallbackLabel;
         if (OperandValue(guard, 1) != 0 || OperandValue(select, 0) != 0
             || OperandValue(select, 3) != 2 || OperandValue(select, 5) != 3
             || arityThree < 0 || arityThree >= arityTwo || arityTwo >= atomEntry || atomEntry >= failEntry
-            || Opcode(body[atomEntry + 1]) != ExactEqualTest
-            || OperandValue(body[atomEntry + 1], 0) != fallbackLabel
+            || checksAtom == closedAtom
             || (Opcode(body[failEntry + 1]) == CaseEnd) != endsWithCaseError)
         {
             throw new InvalidOperationException(BeamMixedConstructorCaseDiagnostics.Partition);

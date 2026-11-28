@@ -196,11 +196,20 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<(int Arity, int Label)> cases,
         int register = 0,
         int registerTag = XRegisterTag,
-        int? typeFailure = null
+        int? typeFailure = null,
+        int selectorType = 0
     )
     {
         Op(IsTuple, LabelTag, typeFailure ?? fallback);
-        Operand(registerTag, register);
+        if (selectorType == 0)
+        {
+            Operand(registerTag, register);
+        }
+        else
+        {
+            EmitTypedRegister(register, selectorType, registerTag: registerTag);
+        }
+
         instructions.WriteByte(SelectTupleArity);
         EmitTypedRegister(register, TupleTypeBits, registerTag: registerTag);
         Operand(LabelTag, fallback);

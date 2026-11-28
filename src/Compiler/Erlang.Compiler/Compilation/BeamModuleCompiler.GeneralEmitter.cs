@@ -127,17 +127,17 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                    }
-                }];
+                        }
+                    }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
@@ -152,15 +152,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }];
             bool taggedParser = function.Clauses is [
-            {
-                Body: Expr.Case
                 {
-                    Clauses: [
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+                    Body: Expr.Case
+                    {
+                        Clauses: [
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
             ]
-                }
-            }];
+                    }
+                }];
             bool recordDetails = function.Clauses is [
                 {
                     Body: Expr.Case
@@ -12517,6 +12517,7 @@ internal sealed partial class BeamModuleCompiler
                 && owner.receiveScratchRegisters is null;
             int literalBranch = 0;
             int mixedFailure = 0;
+            bool closedNonTupleArm = false;
             if (mixedTypeSelection && clauses.Count == 2)
             {
                 var atom = clauses.FirstOrDefault(clause => clause is
@@ -12603,6 +12604,9 @@ internal sealed partial class BeamModuleCompiler
                         if (mixedTuplePartition)
                         {
                             literalBranch = Label();
+                            closedNonTupleArm = sourceDecision?.Value is Expr.Call selector
+                                && clauses[groupedClauses].Patterns is [Pattern.Literal { Value: Atom alternative }]
+                                && HasClosedLocalAtomTupleResult(selector, alternative);
                         }
 
                         owner.EmitTupleArityDispatch(
@@ -12610,7 +12614,8 @@ internal sealed partial class BeamModuleCompiler
                             dispatch,
                             input ?? 0,
                             selectorTag,
-                            typeFailure: mixedTuplePartition ? literalBranch : null
+                            typeFailure: mixedTuplePartition ? literalBranch : null,
+                            selectorType: closedNonTupleArm ? LocalAtomOrTupleType : 0
                         );
                     }
 
@@ -12975,15 +12980,18 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
 
-                    Pattern(
-                        guardedAlias is null ? pattern : shape!,
-                        0,
-                        next,
-                        arityKnown || (shape is not null && HasTupleTag(shape, out _)) ? shape : null,
-                        entryPatternScratch: true,
-                        valueTag: XRegisterTag,
-                        tupleScratch: 1
-                    );
+                    if (!closedNonTupleArm || clauseIndex != literalIndex)
+                    {
+                        Pattern(
+                            guardedAlias is null ? pattern : shape!,
+                            0,
+                            next,
+                            arityKnown || (shape is not null && HasTupleTag(shape, out _)) ? shape : null,
+                            entryPatternScratch: true,
+                            valueTag: XRegisterTag,
+                            tupleScratch: 1
+                        );
+                    }
                 }
                 else if (clause.Patterns[0] is Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, var field] })
                 {
@@ -15731,24 +15739,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
                         {
-                            Guard: null,
-                            Patterns: [Pattern.Tuple
-                            {
-                                Items:
+                            Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                            }],
-                            Body: Expr.Call
-                            {
-                                Module: null,
-                                DynamicRemote: false,
-                                Arguments: [Expr.Variable caughtInput]
-                            } caught
-                        }
+                        }],
+                        Body: Expr.Call
+                        {
+                            Module: null,
+                            DynamicRemote: false,
+                            Arguments: [Expr.Variable caughtInput]
+                        } caught
+                    }
                     ]
                 }
                 || input.Name != caughtInput.Name
@@ -16264,19 +16272,19 @@ internal sealed partial class BeamModuleCompiler
                 && owner.receiveScratchRegisters is null
                 && expression.Catches is
                 [
-                {
-                    Guard: null,
-                    Patterns: [Pattern.Tuple
                     {
-                        Items:
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
+                        {
+                            Items:
                             [
                                 Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                 Pattern.Variable { Name: not VariableScopeNames.Wildcard } reasonBinding,
                                 Pattern.Variable { Name: VariableScopeNames.Wildcard }
                             ]
-                    }],
-                    Body: Expr.Tuple reasonTuple
-                }
+                        }],
+                        Body: Expr.Tuple reasonTuple
+                    }
                 ]
                 && !original.ContainsKey(reasonBinding.Name) && !deferredPairMembers.ContainsKey(reasonBinding.Name)
                 && ReadCaseTuple(
