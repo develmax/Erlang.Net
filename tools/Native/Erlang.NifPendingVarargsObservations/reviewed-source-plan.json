@@ -1373,8 +1373,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceStoredFunctionRecipe.cs",
-      "Bytes": 4844,
-      "Sha256": "D7E30979F78665F6CD64EEB9B5DD66AD3EC1CC1CF43343D7F54BD071A0EF686C",
+      "Bytes": 4892,
+      "Sha256": "B2B28B10E5385FB2D85D45A073BFFD26028A47F01E7C8D952D92E318A7550DEE",
       "HashMode": "TextLF"
     },
     {
@@ -26838,7 +26838,7 @@
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
       "Bytes": 39736,
-      "Sha256": "26BCF8AE04D52298607393D46711879956FA360BBE72A5EB2D2EE193EBE652C6",
+      "Sha256": "8180D86B58CBD3CB9A092F546483CBCB28C1ED79C2D84433DC0BB631E92BD7DF",
       "HashMode": "TextLF"
     },
     {
@@ -29219,8 +29219,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
-      "Bytes": 1234837,
-      "Sha256": "F7F026337427678A2134DFF4C571926CABC82D74B93C918079C63A2A3651B725",
+      "Bytes": 1235052,
+      "Sha256": "E1D7AD40C7D419CFD4B8368C503CB95AB15E0EB8018BBE0E3AC8B7A092E8D1D3",
       "HashMode": "TextLF"
     },
     {
@@ -29820,7 +29820,7 @@
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
       "Bytes": 257613,
-      "Sha256": "E7EE1B228790645E94776CE18BC6BC1BE1F26A59701B0B49B0A58A416C31AD6B",
+      "Sha256": "3AE914C11BC7758C9830011E662F38C7DCD33DF9F94B6D8D9D3846B70772C09C",
       "HashMode": "TextLF"
     },
     {
@@ -38591,8 +38591,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
-      "Bytes": 5853,
-      "Sha256": "D527A64B75938BB7FB713E878FF70ADBF706209E82FDA7381D9877708994F1A8",
+      "Bytes": 5890,
+      "Sha256": "B39B083F06EB9956F3900F866E1E33E0D71ECC475FB7AEB0F1422A6C06B9C510",
       "HashMode": "TextLF"
     },
     {
@@ -38605,6 +38605,12 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.SourceFile.cs",
       "Bytes": 1096,
       "Sha256": "6E2B21B269AB1C7EEF906A4E3A226678D2993D8A3047B823FA97C8B505077F87",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ModuleDefinition.HostPassBindings.cs",
+      "Bytes": 287,
+      "Sha256": "47E2257FF317CA06B4E44E6454BB341CC6CD4F29FDF2FB789A3D0EE5D91831ED",
       "HashMode": "TextLF"
     }
   ]

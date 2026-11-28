@@ -853,7 +853,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceStoredFunctionRecipe.cs",
       "HashMode": "Raw",
-      "Sha256": "D7E30979F78665F6CD64EEB9B5DD66AD3EC1CC1CF43343D7F54BD071A0EF686C"
+      "Sha256": "B2B28B10E5385FB2D85D45A073BFFD26028A47F01E7C8D952D92E318A7550DEE"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceTailCall.cs",
@@ -28928,7 +28928,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
       "HashMode": "Raw",
-      "Sha256": "D527A64B75938BB7FB713E878FF70ADBF706209E82FDA7381D9877708994F1A8"
+      "Sha256": "B39B083F06EB9956F3900F866E1E33E0D71ECC475FB7AEB0F1422A6C06B9C510"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs",
@@ -28939,6 +28939,11 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.SourceFile.cs",
       "HashMode": "Raw",
       "Sha256": "6E2B21B269AB1C7EEF906A4E3A226678D2993D8A3047B823FA97C8B505077F87"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ModuleDefinition.HostPassBindings.cs",
+      "HashMode": "Raw",
+      "Sha256": "47E2257FF317CA06B4E44E6454BB341CC6CD4F29FDF2FB789A3D0EE5D91831ED"
     }
   ],
   "BuildScriptSha256": "E73C3EB03046E985BBAAE950988F8643E06279B293A7B6E87812C07749BD040F",

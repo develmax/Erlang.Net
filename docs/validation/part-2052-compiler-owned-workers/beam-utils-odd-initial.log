@@ -1,0 +1,16 @@
+Error! Failed to eval: [Path]=init:get_plain_arguments(),
+{ok,Bytes}=file:read_file(Path),
+Prepared=case erlang:prepare_loading(beam_utils,Bytes) of {error,Reason}->exit(Reason);_->prepared end,
+{module,beam_utils}=code:load_binary(beam_utils,Path,Bytes),
+Replace=fun(Value)->Value+100 end,
+Output=[
+    beam_utils:split_even([]),
+    beam_utils:split_even([a,b,c,d,e]),
+    beam_utils:replace_labels([{jump,{f,1}},{test,is_tuple,{f,2},[{x,0}]},return],[],#{1=>11},Replace),
+    beam_utils:replace_labels([{bif,abs,{f,0},[{x,0}],{x,0}}],[return],#{},Replace),
+    catch beam_utils:replace_labels([{jump,{f,9}}],[],#{},fun(X)->throw({fallback,X}) end)
+],
+io:format("~w.~n",[{Prepared,lists:sort(beam_utils:module_info(exports)),Output}]),
+halt(0).
+
+Runtime terminating during boot ({function_clause,[{beam_utils,split_even,[[e],[c,a],[d,b]],[]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,441}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,442}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]}]})

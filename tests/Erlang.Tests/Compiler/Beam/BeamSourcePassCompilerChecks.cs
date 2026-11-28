@@ -40,10 +40,15 @@ internal static class BeamSourcePassCompilerChecks
                 -module(compile).
                 -export([noenv_forms/2]).
                 noenv_forms([{attribute, _, file, _}, {attribute, _, module, {{Module}}} | _], Options) ->
-                    Flags = ets:new(inline_flags, [set, private]),
-                    true = ets:insert(Flags, {pending, 2}),
-                    1 = ets:update_counter(Flags, pending, {2, -1}),
-                    true = ets:delete(Flags),
+                    Parent = self(),
+                    Worker = spawn_link(fun () ->
+                        Flags = ets:new(inline_flags, [set, private]),
+                        true = ets:insert(Flags, {pending, 2}),
+                        Count = ets:update_counter(Flags, pending, {2, -1}),
+                        true = ets:delete(Flags),
+                        Parent ! {self(), Count}
+                    end),
+                    receive {Worker, 1} -> ok end,
                     case lists:member({source, "{{LogicalSource}}"}, Options) of
                         true -> {ok, {{Module}}, <<{{string.Join(",", initial)}}>>};
                         false -> {error, wrong_profile, []}

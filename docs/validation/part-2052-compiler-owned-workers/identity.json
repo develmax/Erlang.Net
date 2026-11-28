@@ -1,0 +1,39 @@
+{
+  "Parent": "5741fcd6b24ae07ad5aa7f5947e0ea988824fb8f",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "CompilerSha256": "3019A77699E58D2ADE9AF513113FACD93775BB143E182972137338059EF299F9",
+  "OrdinaryRuntimeSha256": "89C2B241629CA464483342BE9B32D04A1BD03FE20D7702221C2E9ED49979745B",
+  "ProviderSha256": "56ACC1434009CBE09201B3A88CE55855FC850E4CEDB2EE8509E9B7830998B19E",
+  "DiagnosticRuntimeSha256": "6E21A6FEE466FEF588E8A8DAF6E43BADE4ABFEFA9324878E11C5E4FAD3CB97B0",
+  "CompilationCache": false,
+  "ComparedImages": [
+    {
+      "Beam": "lib/compiler-10.0.6/ebin/beam_utils.beam",
+      "Sha256": "F2EC9543D1224A49CB323C7E91675BF81619992B98FB1ACBCC4238B88BB6B80A",
+      "Bytes": 8928,
+      "DirectStatus": "Different",
+      "Lane": "host"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/httpd_esi.beam",
+      "Sha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+      "Bytes": 3536,
+      "DirectStatus": "Equal",
+      "Lane": "host"
+    },
+    {
+      "Beam": "lib/asn1-5.5.2/ebin/asn1ct_value.beam",
+      "Sha256": "0EBC552ECE01FE74DF5EE53B88861E9EB6B2DCE51B71498894164E2F19519CB1",
+      "Bytes": 23456,
+      "DirectStatus": "Different",
+      "Lane": "asn1"
+    }
+  ],
+  "WholeFileGains": [
+    "lib/compiler-10.0.6/ebin/beam_utils.beam",
+    "lib/asn1-5.5.2/ebin/asn1ct_value.beam"
+  ],
+  "WholeFileLosses": []
+}

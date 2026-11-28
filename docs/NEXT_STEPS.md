@@ -1,6 +1,6 @@
 # Next steps
 
-Compare the broader differing source-pass scope and rank the [825 differing direct images](validation/part-2047-full-direct-windows-diagnostic/README.md) from the [ranked worklist](validation/part-2049-rank-full-direct-residuals/README.md). Extend the [four-file binary and annotation scope](validation/part-2051-source-pass-binary-scope/README.md) with bounded worker lanes. Keep the exact release controls and isolate the beam_utils and asn1ct_value term adoption paths. [Source controls](validation/part-2046-source-pass-release-controls/README.md).
+Compare the broader differing source-pass scope and rank the [825 differing direct images](validation/part-2047-full-direct-windows-diagnostic/README.md) from the [ranked worklist](validation/part-2049-rank-full-direct-residuals/README.md). Extend the [four-file binary and annotation scope](validation/part-2051-source-pass-binary-scope/README.md) with bounded worker lanes. Keep the exact release controls and use the [private compiler worker binding](validation/part-2052-compiler-owned-workers/README.md) on the ranked frame witnesses. [Source controls](validation/part-2046-source-pass-release-controls/README.md).
 
 Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
 

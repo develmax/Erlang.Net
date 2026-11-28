@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2052 emits three exact release files with the ordinary source-pass host. beam_utils and asn1ct_value gain equality after fixing their private worker binding, and httpd_esi remains exact. Eleven focused managed checks, fourteen release outcomes and the original 115-value apply comparison pass. [Validation](validation/part-2052-compiler-owned-workers/README.md).
+
 Part 2051 verifies four full source-pass images and eighteen Windows ERTS observations. binary, erl_anno and erl_bits gain equality relative to the direct baseline, while crypto_ec_curves retains it. [Validation](validation/part-2051-source-pass-binary-scope/README.md).
 
 Part 2050 builds the managed pass provider from 100 pinned sources. The prior binary-lint failure becomes an exact ram_file image. Both scoped files load in Windows ERTS, eight RAM file observations and three managed cases pass. [Validation](validation/part-2050-reproducible-source-pass-provider/README.md).

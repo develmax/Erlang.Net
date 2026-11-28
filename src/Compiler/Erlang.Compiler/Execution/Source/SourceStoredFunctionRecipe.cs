@@ -96,7 +96,8 @@ internal sealed class SourceStoredFunctionRecipe : IRuntimeStoredFunctionRecipe,
         ).Create(environment);
     }
 
-    bool ICanonicalGuestRecipe507.AdmittedTo507(ProcessRuntime runtime) => ReferenceEquals(owner, runtime.Functions);
+    bool ICanonicalGuestRecipe507.AdmittedTo507(ProcessRuntime runtime)
+        => module?.UsesHostPassBindings != true && ReferenceEquals(owner, runtime.Functions);
 
     public FunctionTerm Rebind(IReadOnlyList<Term> environment) => Create(environment);
 

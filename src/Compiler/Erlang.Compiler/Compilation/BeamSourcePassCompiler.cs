@@ -30,7 +30,7 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
             foreach (ModuleDefinition module in passModules)
             {
                 cancellation.ThrowIfCancellationRequested();
-                compiler.RegisterModule(module);
+                compiler.RegisterModule(module with { UsesHostPassBindings = true });
             }
 
             return compiler;

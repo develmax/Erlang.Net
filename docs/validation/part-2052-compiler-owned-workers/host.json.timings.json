@@ -1,0 +1,15 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 9176.387,
+  "ComparisonMilliseconds": 199368.402,
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_utils.beam",
+      "Milliseconds": 199365.189
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+      "Milliseconds": 95495.3792
+    }
+  ]
+}

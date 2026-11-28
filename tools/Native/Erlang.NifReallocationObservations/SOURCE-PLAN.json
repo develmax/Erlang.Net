@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "871670057F7E6510CF9457FFDC80C1EE563DD3D4A187440CDFF8ADCE951AEBCD",
+      "Sha256": "B5A4FA8C95D3163C17326A323D72835DE883D57CBA6F92697F4C234ECE54A61B",
       "HashMode": "TextLF"
     },
     {
@@ -920,8 +920,8 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceStoredFunctionRecipe.cs",
       "HashMode": "TextLF",
-      "Bytes": 4844,
-      "Sha256": "D7E30979F78665F6CD64EEB9B5DD66AD3EC1CC1CF43343D7F54BD071A0EF686C"
+      "Bytes": 4892,
+      "Sha256": "B2B28B10E5385FB2D85D45A073BFFD26028A47F01E7C8D952D92E318A7550DEE"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceTailCall.cs",
@@ -19441,8 +19441,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1520255,
-      "Sha256": "80DE35301A6E34A0B97E9C10CF3DBBC8296987B7E356C2937B828EFCDEC903A0",
+      "Bytes": 1520493,
+      "Sha256": "70F1F82A12B4BEE34F09D40995045F329CBAE4C9B8D300DE6B70C28007D91B08",
       "HashMode": "TextLF"
     },
     {
@@ -27643,8 +27643,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
-      "Bytes": 5853,
-      "Sha256": "D527A64B75938BB7FB713E878FF70ADBF706209E82FDA7381D9877708994F1A8",
+      "Bytes": 5890,
+      "Sha256": "B39B083F06EB9956F3900F866E1E33E0D71ECC475FB7AEB0F1422A6C06B9C510",
       "HashMode": "TextLF"
     },
     {
@@ -27657,6 +27657,12 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.SourceFile.cs",
       "Bytes": 1096,
       "Sha256": "6E2B21B269AB1C7EEF906A4E3A226678D2993D8A3047B823FA97C8B505077F87",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ModuleDefinition.HostPassBindings.cs",
+      "Bytes": 287,
+      "Sha256": "47E2257FF317CA06B4E44E6454BB341CC6CD4F29FDF2FB789A3D0EE5D91831ED",
       "HashMode": "TextLF"
     }
   ],

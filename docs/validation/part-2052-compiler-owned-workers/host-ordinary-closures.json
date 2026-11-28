@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/spawn-fun-child-self",
+    "runtime/owned-source511/statement-roots-closures-and-transactional-builders",
+    "runtime/qualified-callback-tail-releases-source-frame",
+    "runtime/source511/composed-binary-retirement-closure-and-hidden-map-lexical-roots"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/qualified-callback-tail-releases-source-frame",
+      "Status": "Passed",
+      "Milliseconds": 542
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "runtime/owned-source511/statement-roots-closures-and-transactional-builders",
+      "Status": "Passed",
+      "Milliseconds": 2390
+    },
+    {
+      "Name": "runtime/source511/composed-binary-retirement-closure-and-hidden-map-lexical-roots",
+      "Status": "Passed",
+      "Milliseconds": 171
+    }
+  ]
+}

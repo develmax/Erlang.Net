@@ -1,0 +1,8 @@
+[Golden,Output]=init:get_plain_arguments(),
+{ok,Expected}=file:read_file(Golden),
+spawn(otp_apply477_observer,worker,[self()]), Actual=receive {finished,Observed}->Observed end,
+115=length(Actual),
+Bytes=term_to_binary(Actual,[deterministic]),
+ok=file:write_file(Output,Bytes),
+erlang:display({length(Actual),Bytes=:=Expected}),
+halt(case Bytes=:=Expected of true->0;false->1 end).
