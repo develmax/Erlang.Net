@@ -1834,6 +1834,7 @@ internal sealed partial class BeamModuleCompiler(
         code = ForwardRetiredOutgoingProjections(code, labelCount) ?? code;
         code = ForwardGcBifCallArguments(code, labelCount) ?? code;
         code = ScheduleProjectedClosureCall(code, labelCount) ?? code;
+        code = ReusePreCallConstructorInputs(code, labelCount) ?? code;
         code = TrimIndependentCallFrames(code, labelCount) ?? code;
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);

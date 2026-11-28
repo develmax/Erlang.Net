@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10716}
+PASS compiler/beam/trims-owned-branch-with-one-retained-result
+PASS compiler/beam/schedules-live-checked-pair-list-arguments
+PASS compiler/beam/keeps-a-projected-call-argument-in-its-original-register
+PASS compiler/beam/folds-heap-through-checked-entry-projection
+4/4 passed

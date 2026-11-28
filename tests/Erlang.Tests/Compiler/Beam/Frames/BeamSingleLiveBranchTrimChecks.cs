@@ -9,6 +9,7 @@ internal static class BeamSingleLiveBranchTrimChecks
     internal const string TestName = "compiler/beam/trims-owned-branch-with-one-retained-result";
     private const string MissingTrim = "Expected the final branch call to retain only its saved result on the stack.";
     private const string InvalidTrim = "A branch trim changed a live higher slot or a join with distinct frame owners.";
+    private const string ConstructorInput = "Reuse a framed constructor input only while its original X register is live.";
     private const byte X0 = 0x03;
     private const byte X1 = 0x13;
     private const byte X2 = 0x23;
@@ -78,6 +79,7 @@ internal static class BeamSingleLiveBranchTrimChecks
         );
         CheckIndependentCalls();
         CheckProjectedClosureArguments();
+        CheckConstructorInputs();
 
         return Task.CompletedTask;
     }
@@ -137,6 +139,25 @@ internal static class BeamSingleLiveBranchTrimChecks
             || !compacted.AsSpan().SequenceEqual(expected) || Rewrite(retained, "ScheduleProjectedClosureCall") is not null)
         {
             throw new InvalidOperationException(InvalidTrim);
+        }
+    }
+
+    private static void CheckConstructorInputs()
+    {
+        byte[] save = [Label, LabelOne, AllocateHeap, One, Two, Two, Move, X1, Y0];
+        byte[] lookup = [BifOne, 0x05, 0, AtomOne, X0];
+        byte[] suffix = [
+            0x02, X2, LocalCall, Three, TargetOne, Move, Y0, X0, Deallocate, One, Return, EndCode
+        ];
+        byte[] input = [.. save, .. lookup, PutList, Y0, .. suffix];
+        byte[] expected = [.. save, .. lookup, PutList, X1, .. suffix];
+        byte[] collected = [.. save, .. lookup, TestHeap, Two, One, PutList, Y0, .. suffix];
+        byte[] overwritten = [.. save, .. lookup.AsSpan(0, lookup.Length - 1), X1, PutList, Y0, .. suffix];
+        if (Rewrite(input, "ReusePreCallConstructorInputs") is not { } output
+            || !output.AsSpan().SequenceEqual(expected) || Rewrite(collected, "ReusePreCallConstructorInputs") is not null
+            || Rewrite(overwritten, "ReusePreCallConstructorInputs") is not null)
+        {
+            throw new InvalidOperationException(ConstructorInput);
         }
     }
 
