@@ -1,0 +1,11 @@
+M=beam_mixed_constructor_case,
+Inputs=[skip,eof,{error,detail},{cont,[]},{cont,items},{cont,items,42},{bad,shape,too,wide},unexpected],
+Run=fun(Value) ->
+  erase(local_selected),
+  Result=try M:local(Value) catch error:{case_clause,Rejected}:Trace ->
+      [{M,local,1,Position}|_]=Trace,
+      {case_clause,Rejected,proplists:get_value(line,Position)}
+  end,
+  {Value,Result,get(local_selected)}
+end,
+io:format("~p.~n",[[Run(Value)||Value<-Inputs]]),halt().

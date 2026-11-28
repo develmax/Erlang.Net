@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2028 extends constructor partitioning to terminal local-call results. The generated user_sup module changes only in init/1 and matches its two native observations. The 68-file comparison retains 54 Equal and 14 Different. [Validation](validation/part-2028-local-mixed-case/README.md).
+
 Part 2027 reuses initialized entry X values in pre-call constructors while preserving the Y copy. Five SNMP images change and all load in pinned ERTS. The uncached 68-file scope retains 54 Equal and 14 Different. [Validation](validation/part-2027-pre-call-constructor-roots/README.md).
 
 Part 2026 restores exact dbg_wx_settings bytes by carrying case locations through physical label relocation. The same uncached 18-file scope advances to 8 Equal and 10 Different. Five headless native scenarios agree. [Validation](validation/part-2026-cold-case-locations/README.md).

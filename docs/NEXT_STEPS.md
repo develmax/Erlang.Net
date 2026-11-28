@@ -1,5 +1,7 @@
 # Next steps
 
+Reuse transient outgoing tuple fields in registers when ownership, last reads and the projection source permit removing their Y slots. The local-call constructor partition in user_sup now exposes this next residual. [Validation](validation/part-2028-local-mixed-case/README.md).
+
 The three missing cold case positions are restored. Recheck the known historical exact cohort and continue the remaining shared frame and dispatch groups. Finish the connected project gate and the uncached release acceptance. [Current comparison](validation/part-2026-cold-case-locations/README.md).
 
 The Part 2018 checked-pair regression is restored by Part 2023. Continue the connected whole-project gate and retain the checked projection and exact-image controls. Current SSH, xref and compiler samples remain different in their large entry functions and need the shared frame and dispatch paths. [Validation](validation/part-2023-checked-pair-schedule/README.md).

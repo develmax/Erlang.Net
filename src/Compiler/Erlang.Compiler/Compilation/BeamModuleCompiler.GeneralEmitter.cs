@@ -11067,10 +11067,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable result],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                        }],
+                            {
+                                Guard: null, Patterns: [Pattern.Variable result],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                            }],
                         Catches: [var handler]
                     }
                 }
@@ -12076,9 +12076,11 @@ internal sealed partial class BeamModuleCompiler
             bool registerSelector = !testInX0 && savedInput is null && guardFailure is null
                 && destinations is null && exports is null && owner.receiveScratchRegisters is null;
             bool terminalResult = returningResult || returnResult || terminalCase;
-            bool mixedTypeSelection = terminalResult && branchContinuation is null && !tailFallback
+            bool mixedTypeSelection = (terminalResult || sourceTerminalSelector) && branchContinuation is null && !tailFallback
                 && registerSelector && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
-                && decision.Value is Expr.Call { Module: not (null or ErlangModuleNames.Module), DynamicRemote: false };
+                && decision.Value is Expr.Call { Module: not ErlangModuleNames.Module, DynamicRemote: false } selectorCall
+                && TryResolveOrdinaryCallTarget(selectorCall, out string? selectorModule)
+                && selectorModule != ErlangModuleNames.Module;
             // Only the function's terminal selector has a measured cold layout.
             var mixedClauses = mixedTypeSelection && sourceTerminalSelector
                 ? OrderMixedTupleAtomClauses(decision.Clauses)

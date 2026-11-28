@@ -1,0 +1,10 @@
+[{skip,skipped,undefined},
+ {eof,{end_of_input,eof},eof},
+ {{error,detail},{broken,detail},{error,detail}},
+ {{cont,[]},{resume,cont},{cont,[]}},
+ {{cont,items},{chunk,cont,items},{cont,items}},
+ {{cont,items,42},{chunk,cont,items,42},{cont,items,42}},
+ {{bad,shape,too,wide},
+  {case_clause,{bad,shape,too,wide},65},
+  {bad,shape,too,wide}},
+ {unexpected,{case_clause,unexpected,65},unexpected}].
