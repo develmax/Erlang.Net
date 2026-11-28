@@ -1,5 +1,7 @@
 # Next steps
 
+Continue shared frame lifetime work using the 95 current excess-width witnesses. Verify the source-generated OTP-pass experiment against real release modules with reproducible inputs and compare whole files. [Frame and type evidence](validation/part-2038-builtin-comparison-types/README.md).
+
 Continue with the highest-coverage frame lifetime witnesses and the two regressions reproduced against archived byte-equal builds. Use current output, pinned SSA reservations and scoped ERTS checks to verify the next shared change. [Ranked remaining work](validation/part-2018-checked-heap-roots/residual-worklist.md).
 
 Trace the pre-call placement of live values in the two effect branches still differing in check_flags/3. Confirm the captured order on a source fixture with separate owners and on already matching files before modifying the shared allocation path. [Validation](validation/part-2036-checked-wait-frame/README.md).

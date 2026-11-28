@@ -1,0 +1,57 @@
+{
+  "Parent": "91f85844f5226faf95b6b79a09bc1ca64b67badd",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "251DBEB14BD89B17ACB22F5DD63083DD9D7DBC4A21B3935DD39A3D7BAB846B2B",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Sha256": "3D2C67457CB952B64D07DCCC184BAB8BD9DC68DC74371A923F847985D94D2CEF",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BuiltinComparisonResults.cs"
+    },
+    {
+      "Sha256": "60FE99962F7300C610A10FC0590539C1A13C59133AF070F3299A22FD53E86984",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFlows.cs"
+    },
+    {
+      "Sha256": "7FF323B433A5A2A29B7F20A82B2C287DBA42BA984DBFF9BA4661385C97E85838",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MonitoredReceive.cs"
+    },
+    {
+      "Sha256": "4F2B2309BB6692B5215C4267880B4558A6A53DD20FEB5D0CF56307C74AD78ED7",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs"
+    },
+    {
+      "Sha256": "A6F38E61DACB3F9E881BB5B95D6F33B05536FE34A7CC6A7A40D41AAEAC92F857",
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamDominatedAtomComparisonChecks.cs"
+    },
+    {
+      "Sha256": "134A78660937BD5B6C359A01A021478D4DD4C8C450AB93D8C71FD6548F396345",
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamRetiredRecordTailSlotChecks.cs"
+    }
+  ],
+  "WholeFileGains": [],
+  "WholeFileLosses": [],
+  "ChangedImages": 58,
+  "NormalizedModified": 110,
+  "NormalizedGains": [
+    "global:dolink_ext/2",
+    "global:dounlink_ext/2",
+    "ttb:-remove_noexist/1-fun-0-/1"
+  ],
+  "NormalizedLosses": [],
+  "Native": {
+    "LoadedAndExecuted": 56,
+    "PreloadedPrepared": 2,
+    "SyntheticObservations": 12,
+    "Prepared": 58
+  },
+  "PriorFull": {
+    "Total": 10716,
+    "Commit": "1b7e0def067722a7a43d4fb982981a91e62a6ecf",
+    "OriginalStdoutSha256": "2F5DE08DF9103E444EB77B489F6F2556B33250C25F6D371186EDF522933D9C5D",
+    "OriginalTestReportSha256": "BD28303B964533D9B945283EBC37867FCB56DCECB6AB6B0064D1CF659AA38AE5",
+    "Passed": 10714
+  }
+}

@@ -1816,6 +1816,7 @@ internal sealed partial class BeamModuleCompiler(
 
         code = SinkCheckedRecordConstructionFields(code, labelCount) ?? code;
         code = AnnotateLocalAtomCallEquality(code, labelCount) ?? code;
+        code = AnnotateBuiltinComparisonResults(code, labelCount) ?? code;
         code = AnnotateLocalTuplePairResults(code, labelCount) ?? code;
         code = SinkSingleOwnedRecordConstructionField(code, labelCount) ?? code;
         code = ScheduleSiblingListProjectionGroup(code, labelCount) ?? code;

@@ -1,0 +1,476 @@
+{
+  "Parent": {
+    "Different": 100,
+    "Equal": 57
+  },
+  "Candidate": {
+    "Different": 100,
+    "Equal": 57
+  },
+  "Changed": [
+    {
+      "Path": "lib/common_test-1.31.2/ebin/test_server_ctrl.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "5D44B958AED1D5E410A8C61786494A64958682A5FE6ABA9DE73FA265CA27F269",
+      "CandidateSha": "9DB2B52DDD0D5E67B883823B1FD7236415EB32233B876B082E67251076835852",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/debugger-7.0/ebin/dbg_ieval.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "F23135F308A0B0A25EB32E250CB5F8AA5EE538F97AEAB91EF9FE56FC11287C16",
+      "CandidateSha": "104F2D6FDDD92AC37E2684BC1E37442279335FD78C3F5FA231A9E75D6DEC2EBF",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/debugger-7.0/ebin/dbg_wx_mon.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "C4D10CD13AD4FB7F3B689E4FABFF6DFFF4A74D0896553E315C18D828D56CC117",
+      "CandidateSha": "84680C4A65F7DC2F8941A41E9AB8A0C2CF4B81EA3CA836283BCC390AE0EFB344",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/diameter-2.7.2/ebin/diameter_dist.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "648B6A768E89FD891A95D9649D97022DEC0F2D1EEA95DA6778F6CA99B0F897FA",
+      "CandidateSha": "FBF96E7D1C143D10A7A321DB4FF93059D09275D510155E99F1378E2C2DFFCC85",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/erts-17.1/ebin/erlang.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "2B663E973ACB8FA221B81C715830F754938CDE317A0C9DB5D1ABC03D41B9FA08",
+      "CandidateSha": "8BE7273B1B052590432BCC0E450D74F7779B011B7A44DB2AE7D21C4F2842EE8C",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/erts-17.1/ebin/prim_inet.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "D7A6C79B0B671FF24531F8FF6D9E8612644639491B0A7004809107EDB0418C85",
+      "CandidateSha": "F5C60A9D615B16F782FB32195614960FDA0219526C8913C88D10A34A681CFA2F",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/et-1.8/ebin/et_collector.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "5735D0521E44786A8180971015792E01599B4337AAC3EED1487D11AB384EF3FD",
+      "CandidateSha": "CC82AE70B407A50C1A1177713B03E68752B0E3E3A74A307250A85CFA7A797F35",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/et-1.8/ebin/et_wx_contents_viewer.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "25F6C72E32D14ED6DD41DED20AD22A71E1B2C6F43D71F00D984999CA059A6AA4",
+      "CandidateSha": "6561F25A80197804EF8514AA64C74EDE8D85CA9588AFC69BB266DD0A74933132",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/et-1.8/ebin/et_wx_viewer.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "83EA694D172CBE195987CEA950A0202B4833B6B8741917B5B53EBFD3D2D9A444",
+      "CandidateSha": "70D988C60AF1E21757FB9FD9AADC52F292BCCB5192C3859BF421E5A5050E4784",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/inets-9.8/ebin/httpc.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "BAFD0DBCAA7121B6A6697B51367B7175F3270407580D6EE056D26C772C236368",
+      "CandidateSha": "FAADCEE723B87A892D53E594FDF3084AB67F027ACF53561A766EF6B592334464",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/application_controller.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "AC77A3550B3BCC196BA5F9B57603B247F0A4F5F21E06EF90D14CAFC350E945C3",
+      "CandidateSha": "BAC39E481C8D1B20A980B6B75E9C84A97DCE6843EF81892A2626E68FFAC3D4EF",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/data_publisher.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "4092F13D2E8DC3E7B79999C8E02C55E739B8FA06BEA46D65EB2FD7E25E3A5CBD",
+      "CandidateSha": "45330CEAF4637D63DD401A043F2944EE3C5C41E52696497DC9DDC6C6FE762D6D",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/disk_log.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "E8BEFC688737D3E781A1D82FF64C5648AC6EF3FAFAECFB2E1A830011524F5C50",
+      "CandidateSha": "269D3C6289D2E55AB7CB77A766677CB30B24FA9B2E1D63D5C7C199111FBFE424",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/dist_ac.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "7F059176EDE20C8E875C3ED41DFE8B4661FF09853961D605A76A6824BECD5665",
+      "CandidateSha": "5FAEBB47B0550B2D9DB8351AE2E486359EA8E83BB79F7DA3B3803B860C897995",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/erl_erts_errors.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "335DDA711E16933AE8CA3185FB01FCD4438D6C04A30747A768548FB8B01C4D1F",
+      "CandidateSha": "AA4C5EE032A72302D5BD16842FF1152B9BC464AF98AB13CC2D6C125FAED7DE17",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/erl_kernel_errors.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "6A2F36B85948BC3C117F9E0F5EA163E7E4B528F344CE304581BF2BCA56C44EFE",
+      "CandidateSha": "51EB28466A5A9106021D4A2E716D04CB7EDD7D247994A034FF237235AEE03BA5",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/erpc.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "A23A237E35797DB2F5D5A834A51E41BB42BAAAB81D3DFFEE72AED190D8041A5E",
+      "CandidateSha": "2935EDF19A190032D314FBE0C1FFF6C7B640CC2EB22A3B92341A323E925BF008",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/global.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "2637A0C5900A6DA026595EDD1EC987D0B21EBB37D7D0D3CE4B6DE9FBE6438086",
+      "CandidateSha": "BF5DBECEE3299FB626E205C265DA25D0250FDD3D5C275EACB18F13290FCABD3A",
+      "ParentReport": "baseline.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/global_group.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "4F45D45D819245C462A62464A8C21994CEEFC57B7FD2A95F06020464BDB80716",
+      "CandidateSha": "C0FC608879068D882CC3FEC5BC95A45BAF06AB478D9054763895156C8CA8E000",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/group.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "87868108407FD1A2DE5829008EA42237C7ED7B33B7DE6489616E73D992EB133A",
+      "CandidateSha": "0325F4374C88BE29B7200268603638EBE75C3F9D82B6A24874B53EEB78EEBFEC",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/inet.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "E2FC47492E9AD41836679EADC330423CDD17C3B412FB16C74B4966065BADEB97",
+      "CandidateSha": "5514031625C0E62CCE40FC0E530B6D2AFE12524FEF95770014F80D9C06E67B1C",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/logger.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "63DB76680807A487E17721F264D974B57CBD1D9B6A76866299EB148A88927259",
+      "CandidateSha": "E46B78E6BEC9EB298AEEF4CACC89BD137B75EF6BC72B426B96972E0150E4D139",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/logger_filters.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "DF3FF0D780696932664144DA70DDAF5A2E2DD9D88088B31D94C217C8C286F30B",
+      "CandidateSha": "3AF5BCF11DC9C0403391AF239C079336658FCE5E6075C29884B7A09DFF43C541",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/logger_proxy.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "91D4382F627F82DDA2C870A5BFB0C1887818EA0E4F5FB975FD8E444B1C0629D4",
+      "CandidateSha": "9894A2AE3C0065571DC425BF4DA78E84E392B00152B1D603D7BE522CDD875C0D",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/net_kernel.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "E2D83509EC587AC309F7EAE542A259C01E2C37B0A439105FAA55BA5F79FEDDFD",
+      "CandidateSha": "FEC743BB87FB7B586C65B10FC16C837888318BB1691BB519277D77DA61B1FB08",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/pg.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "DD8B000D54EE1B100DC9B8699888C6FE7A404812945E68BC1811362A1C47C6FC",
+      "CandidateSha": "128D66135E7B299C006670FA4C06EDEEE7BDCBB7C81A2BA720DED15079004D2D",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/rpc.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "D223A4B2084E41A3B4D60F15E36E43A0C9ED95F35C94F22ABE7CDAF68FAB03AA",
+      "CandidateSha": "A6604A60B2968656DE20533B71E1962A609C0A94D7FF4F3B0EA45C667DCFD592",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/megaco-4.9.2/ebin/megaco_config.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "C619C49A336179994A806CB770FB361AB3857C2BC01F6662FC482B5B5DFBEA35",
+      "CandidateSha": "BCC1090762BDAEBF41D2EDC9D151F1B6292C896481E56EF88E9A1C40FF016978",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/megaco-4.9.2/ebin/megaco_messenger.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "AB9633BABDA904A9BEB58BFD00E903312B83D8FF82C6B710B90238C07B6E8474",
+      "CandidateSha": "79622F325DD18E87A5F7D397C3C826A939F3DD3ADB2A77D157832FB29BF9106A",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "BDEAC3199B5D3B64F994D3ADF6F7A38D6EC8AA4BD0C78119D21FF2A4C7CE4EF6",
+      "CandidateSha": "38FEF9DE7D70689CA5D4F68AEBB0B91D4E8CD8303088AC15A85059EA39108774",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_checkpoint.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "FD5C20B9CA498F19798038AE996981CF548EE44EB27E7A8284EBC46E832B7091",
+      "CandidateSha": "C66D79119E16A6E31A818797427A859689DF3C882B5D22880EC1A17DCB280571",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_controller.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "55B181D9F500D89FE11640415B7C9B5516E9724D65830339EE13F55899A03BA4",
+      "CandidateSha": "35CF72F68A683071475E157D99793557E8595A6014781FA6B7C5CF62EA0A131D",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_event.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "66DF5D37B0DF315D0E5DE2C4110129C36C4D366ED4C0754DD6525B62E3118BD5",
+      "CandidateSha": "027AC060B0094FD6E185896DA81CA484EA0796061665D75DFC2E92CC6E7C064A",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_loader.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "84EF54C7FEE2A653D84010E7AAB4008F27509678641A86706EC98DC3F6F756B9",
+      "CandidateSha": "C6D3E74F0940543317177D133030743C4FC4117C899773E403A5DF3CB3E48DB5",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_locker.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "F3F29940AACC2D935A1E957618590D69768FB9F8747BD6764D5D5F7D9D5447F5",
+      "CandidateSha": "555ECE876C9ACD1DC8EDF22214060B03893260F4CF83ECDED8E034A853C6A41E",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_schema.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "C5A8A0859E39DCD15C981B214BCF77BCDB882789A1A30F12A63E01B4B4B9BD75",
+      "CandidateSha": "80F2CC39FC232EC04BAFDF12F667933C12922C184DE1CCBC11F23EE5218DA7CD",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/mnesia-4.27/ebin/mnesia_tm.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "408D4F0FC61A83E2CA71D50DFAC7E2B62BAA0C99B104C91422074D60EB420C80",
+      "CandidateSha": "7F46C56D7175322DFEF75C4EB26A5F6D30C05EE545CA9888B9CA55DE6989E47C",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/observer-2.19/ebin/etop.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "B7F633896DC0A1DF1E46E5965F0FC1178A0FFE863A20EF5208CDDD14FCCDCDE3",
+      "CandidateSha": "852401B2E2AF1FE1283EA1EB69493E2127DF01B3FA819B5DD6CAA8D80A5BE0C7",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/observer-2.19/ebin/observer_wx.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "67C62952047B839269C1D4B3F2D25B1B0A7BC76D0A8B880E94949D0FCECCFB6C",
+      "CandidateSha": "EF984D76BFEB53C77A80C782A0C8C9D663245B76E1248DFC808E3CF1E998154E",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/observer-2.19/ebin/ttb.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "55C6BD87FF57A900CD87AA9166C62FA21FBC9C5884E41823B3323D2A5FDF0C28",
+      "CandidateSha": "399C0AAA6194EC4D530D6A6126312F9CFD67A5E3033927213008FF65FDC2185E",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/runtime_tools-2.5/ebin/observer_backend.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "18665C39BF82C3C5C51E66F086814522E3F2FBE40EE04EEFCD151A9B428883AA",
+      "CandidateSha": "82C423A5557DBD7C9F13D9EFB0A27B623386602208B2954B3E52AA07B13E1F6C",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/sasl-4.4/ebin/sasl.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "98C2E53E199593C5F42C58BB92C8FDAD0004EA48549D8626E946B13F66F07A93",
+      "CandidateSha": "DDE6BD137E3120DB508DB6C0EE8757ACFFEF136153DC882F38D28E46137FC7A3",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/snmp-5.20.5/ebin/snmpa_agent.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "B2746C95173A55626F26E6004B99E337DDF962647D4A65A120C072CE6438CF4A",
+      "CandidateSha": "CB04B4241555F39A26D3CA2FA8EA06F4705F04C885DF832D0556321524EF9D26",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/snmp-5.20.5/ebin/snmpm_config.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "97E7289C36DE9221DCE3404BD8A159EE180A1E799DE76E26100A0E0743852ADF",
+      "CandidateSha": "BA2F31044FA1428FBCDE9BA121D8C883FD1B5319EB2057B27F73847343AD1C44",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/dets.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "8A2C6079BA88321A56216B9632220D1BB3F057BFAE7FE70E11F036C495611567",
+      "CandidateSha": "1A10E7574997AC994B7D128B4B1682B8CD3267D41966F15B5DA1E81BE361C777",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/error_logger_file_h.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "8FC6CF213432A09BCDF3B8A94F261AC811955D3DCE4D3D1502DC9CE3083E8B4C",
+      "CandidateSha": "C2EFB16C2F595061BDAA975A84ADE605CD7C34B1465021FD1BD7BD8C23E35771",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/error_logger_tty_h.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "17F2B74EEEBC9A293DCE8B438C2BF2C408BB98C5083B6D208ACD48EE467DA4FA",
+      "CandidateSha": "3CA5795D46E027FB80A96B8665F7722B22CC446E1A13B05ABF49B210E6BBDD3A",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/gen.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "90A344F801414323C9169858620F685CA2D7A5885FF6FD2E2EA35EBCCAF41588",
+      "CandidateSha": "BD93EE58E4181F9E1816A7C7BFCF29B6405E7693B2DF7DB76EF6513860940C21",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/gen_fsm.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "5C85061E6BB9F6A637115C15C3E6839A4F7C7FBD1A70A545C37C47B826C771E7",
+      "CandidateSha": "A33BEF142903A632D34CC6EE12D21B885B872150CC71898E578DB2EBF3D80CD5",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/gen_server.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "7F1E7B0ECDB720B4AC60DF5CB1B19E58CE31E65474462823424F4A8A941146CD",
+      "CandidateSha": "CE5B927739E5786F30270967CEAA9A7E9BF576FBF640BF16AA2377B377261911",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/gen_statem.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "6BC8A24D6ECAA0C875DE1D1B8631D81872AA508C5C3A7048D5317E071319FF6B",
+      "CandidateSha": "E32DF16BBDA2E3BD450E4572EC2026EB885E63B0E551685259B9B81DE2A616E4",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/io.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "4114EF7A170D48CE2B8A8E8D941DB06EF63FBE3BEB37936E7E8D7CF820DABA87",
+      "CandidateSha": "4B12284C0E6873808A51AA990E0BB21265AD89D6E23311280000E130346FC7CD",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/io_ansi.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "E6A39711E051A866E7A61CA774EA7EF8AA77282A7A448C25100B0EB1EE8B2D34",
+      "CandidateSha": "EEC5025322CF596543731E9D6C189CFE765F5679A9D2295EF6BBEBE5AA63E203",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/proc_lib.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "36B450ED9477ED02205D985215BF3419954FC2C1B11F5FF4457B9EB67F18AFFE",
+      "CandidateSha": "1DC75D0ED56FB1F9D3BEAF3173DB8DFF812BADE12E7527999BBF72B7A00C8E6D",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/qlc.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "25796E77460A0C7E9FDB99C18CC9D9FCC9FD8CBDD5F9E5467E5296B4A109BB39",
+      "CandidateSha": "FB6479B9C5B08E70D57127E40149F2C288593FA28C70502A6E099B0025E741B4",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/shell.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "1F22E0966ED754D4817359F95D1D0085F095902BF170A2A684444BE04CF07035",
+      "CandidateSha": "A9BF710D17BC2572CB64EDAF7C45E413DFC802778529CB606309396A216B47BD",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/timer.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "2106192F1406E55372821C050F17C47787BC720604D25A38F6D396A7242D8F3E",
+      "CandidateSha": "5678CB244BC318E2BEE762334F6CC128E3EF09DB7044419919304045D1159A9F",
+      "ParentReport": "bif-parent-supplemental.json"
+    },
+    {
+      "Path": "lib/tools-4.2.3/ebin/cover.beam",
+      "Parent": "Different",
+      "Candidate": "Different",
+      "ParentSha": "030669BB3C596EBDBDCEEF0EE857F09E92298EA5781B61DF8871C8D0BA22A479",
+      "CandidateSha": "A95B43F399375738825D5E3CC0966AD949EC8F05BA52C841550B5C0AD8CAFA84",
+      "ParentReport": "bif-parent-supplemental.json"
+    }
+  ]
+}

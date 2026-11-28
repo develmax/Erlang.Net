@@ -12,11 +12,14 @@ internal static class BeamRetiredRecordTailSlotChecks
 
     internal static Task Run()
     {
+        var compiler = new BeamModuleCompiler("beam_retired_record_tail");
+        _ = Call(compiler, "Intern", "fixture");
+        _ = Call(compiler, "Intern", "record_tag");
         byte[] original = Image(compact: false);
-        if (Rewrite(original) is not { } compact || !compact.SequenceEqual(Image(compact: true))
-            || Rewrite(Image(compact: false, alternateEntry: true)) is not null
-            || Rewrite(Image(compact: false, carrierStillLive: true)) is not null
-            || Rewrite(compact) is not null)
+        if (Rewrite(compiler, original) is not { } compact || !compact.SequenceEqual(Image(compact: true))
+            || Rewrite(compiler, Image(compact: false, alternateEntry: true)) is not null
+            || Rewrite(compiler, Image(compact: false, carrierStillLive: true)) is not null
+            || Rewrite(compiler, compact) is not null)
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -58,48 +61,10 @@ internal static class BeamRetiredRecordTailSlotChecks
         ];
     }
 
-    private static byte[]? Rewrite(byte[] code)
-    {
-        var image = new ReadOnlyMemory<byte>(code);
-        object header = New(
-            "BeamCodeHeader",
-            0,
-            MinimumHighestOpcode,
-            5,
-            1,
-            image
-        );
-        var stackOperands = new List<(int Start, int End, int Slot)>();
-        Action<int, int, int> record = (start, end, slot) => stackOperands.Add((start, end, slot));
-        object body = Call(
-            Type("BeamInstructionReader"),
-            "Read",
-            header,
-            3,
-            0,
-            null,
-            record
-        );
-
-        return (byte[]?)Call(
-            typeof(BeamModuleCompiler),
-            "RewriteDisjointFrameLayouts",
-            image,
-            body,
-            stackOperands,
-            false,
-            false,
-            null,
-            false,
-            null,
-            false,
-            false,
-            true,
-            false,
-            false,
-            false,
-            null,
-            false
-        );
-    }
+    private static byte[]? Rewrite(BeamModuleCompiler compiler, byte[] code) => (byte[]?)Call(
+        compiler,
+        "CoalesceRetiredRecordTailSlots",
+        (ReadOnlyMemory<byte>)code,
+        5
+    );
 }

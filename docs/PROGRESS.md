@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2038 tracks proven native result types across exact comparisons. The 157-file scope retains 57 Equal and 100 Different, with three normalized instruction gains. The frozen Part 2033 regression stops at 10,714/10,716. Isolated retakes verify the Kernel timeout and the corrected compiler fixture. [Validation](validation/part-2038-builtin-comparison-types/README.md).
+
 Part 2037 restores byte equality for all 5,624 bytes of user_sup.beam. The 70-file release sample contains 55 Equal and 15 Different. The actual generated image loads in pinned ERTS and agrees on delayed registration and message relay. [Validation](validation/part-2037-effect-branch-capture-order/README.md).
 
 Part 2036 separates a checked call result from the value preserved on a retry arm. In the uncached 70-file scope, 54 files remain Equal and 16 Different. The complete wait_for_user_p/1 disassembly matches and delayed registration succeeds in Windows ERTS. [Validation](validation/part-2036-checked-wait-frame/README.md).

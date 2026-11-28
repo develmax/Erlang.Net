@@ -1,0 +1,73 @@
+{
+  "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+    "Old": "530FDDCCD7B1D6F8A2E43621730CD551A025F4A1C5C955AB0A3F5E05102DCF7D",
+    "New": "BE770194CF833204395236BD256E48EF9ABBC3E1EE44E9B70C2F81172F4C59D6",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFlows.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MonitoredReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BuiltinComparisonResults.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+    "Old": "7A0824D42CC41DC5EC6D2BEE1CED3C575E5749E6457AA3B6CA3BAE39047A7297",
+    "New": "EE332E07933C8FC98AB8F8C57AB560699C06B8B79211A5828A3255DEA6E453DE",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFlows.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MonitoredReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BuiltinComparisonResults.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+    "Old": "B53D8F579A7D6310A817F53DFF60B033D91EE0E8F58BE6D152D2F8E735CEDAD8",
+    "New": "9A497AA67D750276BEAD34F544A8E3983D25D33326CDFA2FD691ECB9E8986197",
+    "Rows": [
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+    ]
+  },
+  ".github/workflows/nif-upgrade-integrated.yml": {
+    "Old": "478581C71F671C57689D2E84410E78C4222558489A7E31B4F3C54E068CF91ECD",
+    "New": "E856809DD27979D26519796672DEEEB313E36CCF63A4ECBB16320450794ED9F4"
+  },
+  "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+    "Old": "6F8358F485C29DF956EA0FBA216398D07338A417834AACD243E0B63CA93CDDD5",
+    "New": "79842097B9571AA9E05EE57437F78A74EBE14C47EF249800C44F6C330515100F",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+    ]
+  },
+  "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+    "Old": "F685CB1A7D6B67621CB63A644BA8A3B23184714C41A1CA2EBA4AB36B8DB63D76",
+    "New": "1D69D12BF2558CD6B7FC0C2415A7A7D2A7AD9BD8823B39EA2A910C58E4A88BF2",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+      "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFlows.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MonitoredReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BuiltinComparisonResults.cs"
+    ]
+  },
+  ".github/workflows/nif-pending-native.yml": {
+    "Old": "9E2AD49BE4DAAA30E0F60049F10B19C4E33F7B2DE5573F02509D1FEE1BB92AAE",
+    "New": "1E0C9B76AC5E1DD4A12B1A2298B79436A3B45BFCA60D3F36F0B437EE277DB78F"
+  },
+  "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+    "Old": "0AF51F47A620A386CA3380D58C238DEFD92C19BC3C2B7DEC0C74572654D806BF",
+    "New": "1C18F8543E2A26BE2C71496DFAD5A68BD215F1C99FE48DAB44B1F568A65BA01D",
+    "Rows": [
+      ".github/workflows/nif-pending-native.yml",
+      "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFlows.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MonitoredReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BuiltinComparisonResults.cs"
+    ]
+  },
+  ".github/workflows/nif-reallocation-native.yml": {
+    "Old": "7ED2EAEFDE437ADDCE7D5DA46E70F5592F94DA7BD7D2CC8BA3040FAE5AF58E64",
+    "New": "952EEF492C204BA8274E28CA150718C29860DDBC7DE27767FAE714A3A02D0741"
+  }
+}
