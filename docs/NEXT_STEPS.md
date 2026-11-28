@@ -1,6 +1,6 @@
 # Next steps
 
-Use the expanded source-pass run and complete direct corpus report to rank the next shared causes. Keep the slow beam_utils worker isolated while diagnosing owned term growth. [Heap proof](validation/part-2045-defer-heap-projection-proof/README.md).
+Compare the broader differing source-pass scope and rank the remaining groups using the full direct corpus report. Keep the six exact release controls and isolate the beam_utils inliner worker while measuring term retention. [Source controls](validation/part-2046-source-pass-release-controls/README.md).
 
 Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
 

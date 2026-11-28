@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2046 confirms six exact source-pass controls, including one whole-file gain for ssh_fsm_userauth_client relative to the direct emitter. All six load in Windows ERTS and the 42-call wx event agrees. [Validation](validation/part-2046-source-pass-release-controls/README.md).
+
 Part 2045 checks the heap boundary before constructing the projected-root proof graph. The three-file direct scope preserves all prior output hashes and passes the native load and 42-call wx observations. [Validation](validation/part-2045-defer-heap-projection-proof/README.md).
 
 Part 2044 enables the Core inliner's managed ETS backend. Its permanent counter fixture passes and httpd_esi remains exact. The recovered Part 2039 project gate passes all 10,716 managed cases and the completed catalog, native and package checks. [Validation](validation/part-2044-inline-ets-provider/README.md).
