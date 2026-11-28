@@ -40,7 +40,37 @@ internal static class BeamTransientOutgoingSlotChecks
             throw new InvalidOperationException(InvalidLayout);
         }
 
+        if (Rewrite(compiler, ListRootWithWait()) is not { } constructed
+            || !constructed.SequenceEqual(ListRootWithWait(compact: true))
+            || Rewrite(compiler, ListRootWithWait(fallbackUsesSlot: true)) is not null
+            || Rewrite(compiler, ListRootWithWait(skipFirstRoot: true)) is not null)
+        {
+            throw new InvalidOperationException(InvalidLayout);
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[] ListRootWithWait(bool compact = false, bool fallbackUsesSlot = false, bool skipFirstRoot = false)
+    {
+        byte width = U(compact ? 0 : 1);
+        byte[] initial = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
+        byte[] save = compact ? [] : skipFirstRoot ? [Move, X(0), X(1), Move, X(1), Y(0)] : [Move, X(0), Y(0)];
+        byte[] fallback = fallbackUsesSlot ? [Move, Y(0), X(0)] : [];
+
+        return [
+            .. Start(
+                1,
+                2,
+                1,
+                1
+            ), Allocate, width, U(1), .. initial,
+            LocalCall, U(1), F(2), IsPid, F(3), X(0), .. save,
+            TestHeap, U(2), U(compact ? 1 : 0), PutList, compact ? X(0) : Y(0), A(0), X(1),
+            TailLocalCallWithFrame, U(2), F(2), width,
+            Label, U(3), WaitTimeout, F(3), I(1), ReceiveTimeout, .. fallback,
+            TailLocalCallWithFrame, U(fallbackUsesSlot ? 1 : 0), F(2), width, EndCode
+        ];
     }
 
     private static byte[] RotatingProjections(bool compact = false, bool overwritesCarrier = false)

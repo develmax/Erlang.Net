@@ -5,77 +5,69 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private enum OutgoingSlotRewrite
+    {
+        None,
+        Forward,
+        Rotate,
+        Construct
+    }
+
     private sealed record OutgoingFrameSlots(
         (int Size, int[] Slots)?[] Layouts,
         IReadOnlyDictionary<int, BeamOperand> Definitions,
         IReadOnlyDictionary<int, int> ProjectionRotations,
+        IReadOnlyDictionary<int, (BeamOperand Root, int Live)> Constructors,
         IReadOnlySet<int> RemovedInstructions
     );
 
     private byte[]? CompactTransientOutgoingSlots(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !code.Span.Contains(Move)
-            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
+        if (ModuleOptimizationDisabled || !code.Span.Contains(Move))
         {
             return null;
         }
 
-        byte[]? forwarded = Rewrite(
-            code,
-            decoded.Body,
-            decoded.StackOperands,
-            rotationsOnly: false
-        );
-        if (!code.Span.Contains(GetTupleElement))
+        byte[]? updated = Rewrite(code, OutgoingSlotRewrite.Forward);
+        if (code.Span.Contains(GetTupleElement))
         {
-            return forwarded;
+            updated = Rewrite(updated is null ? code : updated, OutgoingSlotRewrite.Rotate) ?? updated;
         }
 
-        return forwarded is null
-            ? Rewrite(
-                code,
-                decoded.Body,
-                decoded.StackOperands,
-                rotationsOnly: true
-            )
-            : DecodeLateAtomicProjectionSlots(forwarded, labelCount) is { } updated
-                ? Rewrite(
-                    forwarded,
-                    updated.Body,
-                    updated.StackOperands,
-                    rotationsOnly: true
-                ) ?? forwarded
-                : forwarded;
+        if (code.Span.Contains(PutList) && code.Span.Contains(TestHeap))
+        {
+            updated = Rewrite(updated is null ? code : updated, OutgoingSlotRewrite.Construct) ?? updated;
+        }
 
-        static byte[]? Rewrite(
-            ReadOnlyMemory<byte> input,
-            IReadOnlyList<BeamInstruction> body,
-            IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
-            bool rotationsOnly
-        ) => RewriteDisjointFrameLayouts(
-            input,
-            body,
-            stackOperands,
-            atomicOnly: false,
-            completeTrimsOnly: false,
-            entriesToCompact: null,
-            reuseOccupiedEntrySlots: false,
-            onlyAllocation: null,
-            transientOutgoingOnly: true,
-            rotateTransientOutgoing: rotationsOnly
-        );
+        return updated;
+
+        byte[]? Rewrite(ReadOnlyMemory<byte> input, OutgoingSlotRewrite rewrite) =>
+            DecodeLateAtomicProjectionSlots(input, labelCount) is { } decoded
+                ? RewriteDisjointFrameLayouts(
+                    input,
+                    decoded.Body,
+                    decoded.StackOperands,
+                    atomicOnly: false,
+                    completeTrimsOnly: false,
+                    entriesToCompact: null,
+                    reuseOccupiedEntrySlots: false,
+                    onlyAllocation: null,
+                    outgoingSlotRewrite: rewrite
+                )
+                : null;
     }
 
     private static OutgoingFrameSlots? PlanTransientOutgoingSlots(
         IReadOnlyList<BeamInstruction> body,
         int start,
         int end,
-        bool rotationsOnly
+        OutgoingSlotRewrite rewrite
     )
     {
-        if (Enumerable.Range(start, end - start).Any(index => body[index].Definition.Opcode is
-            TrimFrame or CatchEnter or TryEnter or DebugLine or ExecutableLine or LoopReceive
-            or LoopReceiveEnd or Wait or WaitTimeout or RemoveMessage or ReceiveTimeout)
+        if (Enumerable.Range(start, end - start).Any(index =>
+            body[index].Definition.Opcode is (TrimFrame or CatchEnter or TryEnter or DebugLine or ExecutableLine
+                or LoopReceive or LoopReceiveEnd or RemoveMessage)
+            || rewrite != OutgoingSlotRewrite.Construct && body[index].Definition.Opcode is (Wait or WaitTimeout or ReceiveTimeout))
             || ReadDisjointFrameOwnership(body, start, end) is not { } ownership)
         {
             return null;
@@ -84,6 +76,7 @@ internal sealed partial class BeamModuleCompiler
         var layouts = new (int Size, int[] Slots)?[end - start];
         var definitions = new Dictionary<int, BeamOperand>();
         var rotations = new Dictionary<int, int>();
+        var constructors = new Dictionary<int, (BeamOperand Root, int Live)>();
         var removed = new HashSet<int>();
         BeamProjectionFlow? flow = null;
         foreach (var (allocation, uses) in ownership.Uses)
@@ -100,6 +93,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 var planned = new Dictionary<int, BeamOperand>();
                 var plannedRotations = new Dictionary<int, int>();
+                var plannedConstructors = new Dictionary<int, (BeamOperand Root, int Live)>();
                 var obsolete = new HashSet<int>();
                 bool complete = true;
                 foreach (int index in owned)
@@ -117,12 +111,19 @@ internal sealed partial class BeamModuleCompiler
                         break;
                     }
 
-                    if (FindOutgoingSlotReload(
+                    if (rewrite == OutgoingSlotRewrite.Construct
+                        && ReadOutgoingListRoot(body, index, end) is { } constructor)
+                    {
+                        plannedConstructors.Add(index + 1, constructor);
+                        obsolete.Add(index);
+                        obsolete.Add(index + 2);
+                    }
+                    else if (rewrite != OutgoingSlotRewrite.Construct && FindOutgoingSlotReload(
                         body,
                         index,
                         end,
                         slot,
-                        allowRotation: rotationsOnly
+                        allowRotation: rewrite == OutgoingSlotRewrite.Rotate
                     ) is { } reload && ownership.Owners[reload.Index - start] == allocation)
                     {
                         obsolete.Add(reload.Index);
@@ -153,7 +154,9 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                if (!complete || obsolete.Count == 0 || (rotationsOnly && plannedRotations.Count == 0))
+                if (!complete || obsolete.Count == 0
+                    || rewrite == OutgoingSlotRewrite.Rotate && plannedRotations.Count == 0
+                    || rewrite == OutgoingSlotRewrite.Construct && plannedConstructors.Count == 0)
                 {
                     continue;
                 }
@@ -178,6 +181,11 @@ internal sealed partial class BeamModuleCompiler
                     rotations.Add(index, arity);
                 }
 
+                foreach (var (index, constructor) in plannedConstructors)
+                {
+                    constructors.Add(index, constructor);
+                }
+
                 removed.UnionWith(obsolete);
                 break;
             }
@@ -187,8 +195,36 @@ internal sealed partial class BeamModuleCompiler
             layouts,
             definitions,
             rotations,
+            constructors,
             removed
         );
+    }
+
+    private static (BeamOperand Root, int Live)? ReadOutgoingListRoot(
+        IReadOnlyList<BeamInstruction> body,
+        int save,
+        int end
+    )
+    {
+        if (save + 2 >= end || body[save] is not
+            {
+                Definition.Opcode: Move,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } source, var slot]
+            }
+            || body[save + 1] is not { Definition.Opcode: TestHeap, Operands: [_, var live] }
+            || source.Value > live.Value
+            || body[save + 2] is not
+            {
+                Definition.Opcode: PutList,
+                Operands: [var head, { Kind: BeamOperandParameters.Nil }, { Kind: BeamOperandParameters.X, TypeIndex: null }]
+            } || head != slot)
+        {
+            return null;
+        }
+
+        // The preceding move proves the X value initialized, and no label
+        // enters between it and the list. Extend the GC prefix by one at most.
+        return (source, (int)BigInteger.Max(live.Value, source.Value + 1));
     }
 
     private static (int Index, int Call, BeamOperand Destination, int? RotationArity)? FindOutgoingSlotReload(

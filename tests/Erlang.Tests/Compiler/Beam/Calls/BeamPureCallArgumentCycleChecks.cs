@@ -36,7 +36,32 @@ internal static class BeamPureCallArgumentCycleChecks
             throw new InvalidOperationException(WrongCycle);
         }
 
+        if (Rewrite(ConstructedTailRestores()) is not { } ordered
+            || !ordered.SequenceEqual(ConstructedTailRestores(ordered: true))
+            || Rewrite(ConstructedTailRestores(clobbersTuple: true)) is not null)
+        {
+            throw new InvalidOperationException("Independent restores must follow OTP argument ordering and preserve the constructed argument.");
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[] ConstructedTailRestores(bool ordered = false, bool clobbersTuple = false)
+    {
+        byte[] first = [Move, Y(0), X(0)];
+        byte[] second = [Move, Y(1), clobbersTuple ? X(2) : X(1)];
+
+        return [
+            .. Start(
+                1,
+                Entry,
+                2,
+                Arity
+            ), Allocate, U(2), U(1),
+            TestHeap, U(3), U(1), PutTuple, X(2), ExtendedListOperand, U(2), A(2), X(0),
+            .. (ordered ? second : first), .. (ordered ? first : second),
+            TailLocalCallWithFrame, U(3), F(Entry), U(2), EndCode
+        ];
     }
 
     private static byte[] Image(byte[] moves, int arity) =>

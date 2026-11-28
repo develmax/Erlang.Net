@@ -41,6 +41,17 @@ internal sealed partial class BeamModuleCompiler
                 index = plan.End - 1;
                 copied = body[plan.End].Offset;
             }
+            else if (ReadConstructedTailRestores(body, index) is { } restores)
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                foreach (int restore in restores.Order)
+                {
+                    output.Write(code.Span[body[restore].Offset..body[restore + 1].Offset]);
+                }
+
+                index = restores.End - 1;
+                copied = body[restores.End].Offset;
+            }
         }
 
         if (copied == 0)
@@ -60,6 +71,52 @@ internal sealed partial class BeamModuleCompiler
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, operands[1].Value);
             WriteRegister(output, destination);
         }
+    }
+
+    private static (int End, int[] Order)? ReadConstructedTailRestores(IReadOnlyList<BeamInstruction> body, int start)
+    {
+        if (start == 0 || body[start - 1] is not
+            { Definition.Opcode: PutTuple, Operands: [{ Kind: BeamOperandParameters.X } tuple, ..] }
+            || body[start].Definition.Opcode != Move)
+        {
+            return null;
+        }
+
+        var restores = new Dictionary<int, int>();
+        int end = start;
+        while (end < body.Count && body[end] is
+            {
+                Definition.Opcode: Move,
+                Operands:
+                [{ Kind: BeamOperandParameters.Y, TypeIndex: null }, { Kind: BeamOperandParameters.X, TypeIndex: null } to]
+            })
+        {
+            if (to.Value == tuple.Value || !restores.TryAdd((int)to.Value, end))
+            {
+                return null;
+            }
+
+            end++;
+        }
+
+        int call = end;
+        while (call < body.Count && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        if (restores.Count < 2 || call == body.Count
+            || body[call].Definition.Opcode is not (TailLocalCallWithFrame or TailExternalCallWithFrame)
+            || restores.Keys.Max() >= body[call].Operands[0].Value)
+        {
+            return null;
+        }
+
+        // Independent argument writes become singleton chains. OTP
+        // prepends those chains in destination order.
+        int[] ordered = restores.OrderByDescending(pair => pair.Key).Select(pair => pair.Value).ToArray();
+
+        return ordered.Where((index, offset) => index != start + offset).Any() ? (end, ordered) : null;
     }
 
     private static void WriteCallArgumentCycle(Stream output, List<int> registers)

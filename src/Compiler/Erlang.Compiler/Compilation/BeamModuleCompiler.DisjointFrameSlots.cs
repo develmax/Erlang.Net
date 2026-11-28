@@ -99,8 +99,7 @@ internal sealed partial class BeamModuleCompiler
         bool loadEntriesOnly = false,
         bool compactDeadTrimSlots = false,
         IReadOnlySet<int>? siblingTrimAllocationOffsets = null,
-        bool transientOutgoingOnly = false,
-        bool rotateTransientOutgoing = false
+        OutgoingSlotRewrite outgoingSlotRewrite = OutgoingSlotRewrite.None
     )
     {
         using var output = new MemoryStream();
@@ -132,13 +131,14 @@ internal sealed partial class BeamModuleCompiler
                     loadEntriesOnly
                 ) : null;
             var deadTrim = compactDeadTrimSlots ? PlanDeadTrimSlotLayouts(body, start, end) : null;
-            var outgoing = transientOutgoingOnly ? PlanTransientOutgoingSlots(
+            bool outgoingOnly = outgoingSlotRewrite != OutgoingSlotRewrite.None;
+            var outgoing = outgoingOnly ? PlanTransientOutgoingSlots(
                 body,
                 start,
                 end,
-                rotateTransientOutgoing
+                outgoingSlotRewrite
             ) : null;
-            var plans = transientOutgoingOnly ? outgoing?.Layouts : compactDeadTrimSlots ? deadTrim?.Layouts
+            var plans = outgoingOnly ? outgoing?.Layouts : compactDeadTrimSlots ? deadTrim?.Layouts
                 : compactRetainedTrimSiblings ? siblingTrim?.Layouts : coalesceRetiredRecordTail
                 ? PlanRetiredRecordTailSlots(
                     body,
@@ -186,6 +186,20 @@ internal sealed partial class BeamModuleCompiler
                 BeamInstruction instruction = body[index];
                 int next = body[index + 1].Offset;
                 byte opcode = instruction.Definition.Opcode;
+                if (outgoing?.Constructors.TryGetValue(index, out var constructor) == true)
+                {
+                    output.Write(code.Span[copied..instruction.Offset]);
+                    output.WriteByte(TestHeap);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, instruction.Operands[0].Value);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, constructor.Live);
+                    output.WriteByte(PutList);
+                    WriteRegister(output, constructor.Root);
+                    BeamCompactWriter.Write(output, AtomTag, 0);
+                    WriteRegister(output, body[index + 1].Operands[2]);
+                    copied = next;
+                    continue;
+                }
+
                 if (outgoing?.ProjectionRotations.TryGetValue(index, out int arity) == true)
                 {
                     output.Write(code.Span[copied..instruction.Offset]);
