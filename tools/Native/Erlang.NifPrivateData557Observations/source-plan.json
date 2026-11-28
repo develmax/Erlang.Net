@@ -459,7 +459,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
       "HashMode": "Raw",
-      "Sha256": "51F237AE647597E7905C6AFAEEC113AF5F6417E8BFFCC0CF9049EFEA97590B36"
+      "Sha256": "CCD78C864702F2EB6214E8BB35C0B38523B979F30F769D604E2AA73B6136CCF2"
     },
     {
       "Scope": "Repository",
@@ -18033,7 +18033,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
       "HashMode": "Raw",
-      "Sha256": "8FF513DFF18378CF8475D66B92754C741D042586CCE436B949185A558C7A9AD1"
+      "Sha256": "060B3D02B9891E23C4CBD0B92A7BB5D96AB05DFA77C13B3FA1D3BAE835E8BF5C"
     },
     {
       "Scope": "Repository",
@@ -24441,13 +24441,13 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
       "HashMode": "Raw",
-      "Sha256": "61F223F0D5B3C58D712A2B53BFEA6DD80541C5191E26CF2EC4DCC8229731A8A5"
+      "Sha256": "F0AC30751811F207853F5AD878388577DC565002F2CE4499217A29B7ADC75EC9"
     },
     {
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleMetadata.cs",
       "HashMode": "Raw",
-      "Sha256": "C4A30C3C18A16629B275EF05AABEF5EB005279B592E13F126D104106472B09BF"
+      "Sha256": "A126C3C6B9BF48F8C747C11B9651CA86E7A634D22B329AAD6F6CE0B3591A5545"
     },
     {
       "Scope": "Repository",
@@ -24483,7 +24483,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamReleaseMetadataWriter.cs",
       "HashMode": "Raw",
-      "Sha256": "842657E5AAEAF9F368D418D7E1648DF8B0C237DC5767DD3D041309B099C73D03"
+      "Sha256": "082A45CFC956D1BA72120C837FCBE22054B3A5961CD0CC6DF4EF42865B9B29BA"
     },
     {
       "Scope": "Repository",
@@ -24730,6 +24730,18 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BuiltinComparisonResults.cs",
       "HashMode": "Raw",
       "Sha256": "3D2C67457CB952B64D07DCCC184BAB8BD9DC68DC74371A923F847985D94D2CEF"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "HashMode": "Raw",
+      "Sha256": "63726BD07615AFE0E707E740499777EC496030387B676BD86A0BA22507A7A3D3"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs",
+      "HashMode": "Raw",
+      "Sha256": "07D043991286AA959B555B75DEFE803FA6932FEDAD537C4081C04C9A240CBC56"
     }
   ],
   "ExecutionApproved": false,

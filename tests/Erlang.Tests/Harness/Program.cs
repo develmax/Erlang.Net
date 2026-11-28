@@ -12937,6 +12937,11 @@ Test(
     Erlang.Tests.BeamSharedArityDispatchRegisterOrderChecks.TestName,
     Erlang.Tests.BeamSharedArityDispatchRegisterOrderChecks.Run
 );
+
+Test(
+    Erlang.Tests.BeamSourcePassCompilerChecks.TestName,
+    Erlang.Tests.BeamSourcePassCompilerChecks.Run
+);
 Test(Erlang.Tests.BeamTerminalMapDefaultChecks.TestName, Erlang.Tests.BeamTerminalMapDefaultChecks.Run);
 Test(Erlang.Tests.BeamSiblingListProjectionsChecks.TestName, Erlang.Tests.BeamSiblingListProjectionsChecks.Run);
 Test(Erlang.Tests.BeamClearedStackArgumentSwapChecks.TestName, Erlang.Tests.BeamClearedStackArgumentSwapChecks.Run);

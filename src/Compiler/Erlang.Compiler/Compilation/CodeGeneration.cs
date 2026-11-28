@@ -274,38 +274,15 @@ public static partial class CodeGeneration
                 || module.DeclaredNifs?.Contains(signature) == true;
         }
 
-        var specs = buildProfile is null && module.Documentation.Count == 0 && !module.HasGeneratedEunitTest
-            ? new Dictionary<int, Parser.ReleaseSpec>()
-            : BeamSourceForms.Starts(tokens)
-                .Where(index => tokens[index].Text == ErlangSyntaxTokens.AttributeIntroducer && tokens[index + 1].Text == "spec")
-                .ToDictionary(index => index, index => Parser.ReadReleaseSpec(source, tokens, index + 2));
-        string? documentationSource = buildProfile?.SourcePath;
-        if (buildProfile is { RecordedSourceFile: { } recordedFile })
-        {
-            int directoryEnd = Math.Max(buildProfile.SourcePath.LastIndexOf('/'), buildProfile.SourcePath.LastIndexOf('\\')) + 1;
-            documentationSource = buildProfile.SourcePath[..directoryEnd] + recordedFile;
-        }
-        byte[]? docs = buildProfile is { EmitDocumentation: false } ? null : BeamDocumentationWriter.Build(
+        BeamModuleMetadata metadata = BuildBeamMetadata(
             module,
             tokens,
             source,
             exports,
-            specs.Values,
-            documentationSource,
-            buildProfile?.RecordedIncludeFiles
+            preprocessor,
+            parser,
+            buildProfile
         );
-        var metadata = buildProfile is null
-            ? new BeamModuleMetadata(module.Attributes, docs)
-            : BeamReleaseMetadataWriter.Build(
-                module,
-                tokens,
-                source,
-                buildProfile,
-                docs,
-                specs,
-                preprocessor.FileTransitions,
-                parser
-            );
 
         string? lineFile = buildProfile?.RecordedSourceFile
             ?? (buildProfile is { RecordSourceFileInLineTable: true } ? buildProfile.SourcePath : null);
@@ -331,6 +308,95 @@ public static partial class CodeGeneration
             exports,
             metadata
         );
+    }
+
+    internal static (BeamModuleMetadata Metadata, bool MaybeEnabled) PrepareReleasePassSource(
+        string sourcePath,
+        string? otpLibraryDirectory,
+        IReadOnlyList<string>? includeDirectories,
+        BeamReleaseBuildProfile profile
+    )
+    {
+        string path = Path.GetFullPath(sourcePath);
+        var preprocessor = OpenBeamSource(
+            path,
+            otpLibraryDirectory,
+            includeDirectories,
+            profile
+        );
+        var tokens = preprocessor.Run();
+        string source = preprocessor.CombinedSource;
+        var parser = new Parser(source, tokens, allowBeamOnLoad: true);
+        var module = parser.ParseModule();
+        if (!string.Equals(Path.GetFileNameWithoutExtension(path), module.Name, StringComparison.Ordinal))
+        {
+            throw new NotSupportedException(BeamEmissionFormat.ModuleFileMismatch);
+        }
+
+        if (module.DeclaredFunctions.Any(function => function.Name == "module_info"))
+        {
+            throw new NotSupportedException(BeamEmissionFormat.Unsupported);
+        }
+
+        var metadata = BuildBeamMetadata(
+            module,
+            tokens,
+            source,
+            module.DeclaredExports.ToHashSet(),
+            preprocessor,
+            parser,
+            profile,
+            prepareForms: true
+        );
+
+        return (metadata, preprocessor.MaybeEnabled);
+    }
+
+    private static BeamModuleMetadata BuildBeamMetadata(
+        ModuleDefinition module,
+        IReadOnlyList<Token> tokens,
+        string source,
+        IReadOnlySet<(string Name, int Arity)> exports,
+        BeamMacroPreprocessor preprocessor,
+        Parser parser,
+        BeamReleaseBuildProfile? buildProfile,
+        bool prepareForms = false
+    )
+    {
+        var specs = buildProfile is null && module.Documentation.Count == 0 && !module.HasGeneratedEunitTest
+            ? new Dictionary<int, Parser.ReleaseSpec>()
+            : BeamSourceForms.Starts(tokens)
+                .Where(index => tokens[index].Text == ErlangSyntaxTokens.AttributeIntroducer && tokens[index + 1].Text == "spec")
+                .ToDictionary(index => index, index => Parser.ReadReleaseSpec(source, tokens, index + 2));
+        string? documentationSource = buildProfile?.SourcePath;
+        if (buildProfile is { RecordedSourceFile: { } recordedFile })
+        {
+            int directoryEnd = Math.Max(buildProfile.SourcePath.LastIndexOf('/'), buildProfile.SourcePath.LastIndexOf('\\')) + 1;
+            documentationSource = buildProfile.SourcePath[..directoryEnd] + recordedFile;
+        }
+        byte[]? docs = buildProfile is { EmitDocumentation: false } ? null : BeamDocumentationWriter.Build(
+            module,
+            tokens,
+            source,
+            exports,
+            specs.Values,
+            documentationSource,
+            buildProfile?.RecordedIncludeFiles
+        );
+
+        return buildProfile is null
+            ? new BeamModuleMetadata(module.Attributes, docs)
+            : BeamReleaseMetadataWriter.Build(
+                module,
+                tokens,
+                source,
+                buildProfile,
+                docs,
+                specs,
+                preprocessor.FileTransitions,
+                parser,
+                prepareForms
+            );
     }
 
     private static bool DisableEntryTupleAliases(BeamReleaseBuildProfile? profile)

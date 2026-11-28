@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+    "compiler/beam/registers-lambdas-in-first-use-order",
+    "compiler/beam/source-passes-use-release-forms-and-metadata",
+    "compiler/beam/trims-the-final-retained-effect-call-slot"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/trims-the-final-retained-effect-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 1503
+    },
+    {
+      "Name": "compiler/beam/registers-lambdas-in-first-use-order",
+      "Status": "Passed",
+      "Milliseconds": 1222
+    },
+    {
+      "Name": "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 554
+    }
+  ]
+}

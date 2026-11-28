@@ -1,0 +1,98 @@
+using Erlang.Compiler;
+
+namespace Erlang.Tests;
+
+internal static class BeamSourcePassCompilerChecks
+{
+    internal const string TestName = "compiler/beam/source-passes-use-release-forms-and-metadata";
+    private const string Module = "beam_pass_source_fixture";
+    private const string LogicalSource = "/build/lib/fixture/src/beam_pass_source_fixture.erl";
+    private const string Mismatch = "The pass compiler must emit the release metadata from the source profile.";
+    private const string Unrejected = "The pass compiler accepted a mismatched source file.";
+    private const string Source = """
+        -module(beam_pass_source_fixture).
+        -export([run/0]).
+        run() -> source_value.
+        """;
+
+    internal static async Task Run()
+    {
+        DirectoryInfo directory = Directory.CreateTempSubdirectory("erlang-source-pass-");
+        string path = Path.Combine(directory.FullName, Module + ".erl");
+        try
+        {
+            await File.WriteAllTextAsync(path, Source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                LogicalSource,
+                "/build",
+                [],
+                [],
+                RecordedCompileOptions: [Term.A("debug_info")]
+            );
+            byte[] initial = CodeGeneration.CompileBeamFile(
+                path,
+                null,
+                null,
+                profile
+            );
+            string passSource = $$"""
+                -module(compile).
+                -export([noenv_forms/2]).
+                noenv_forms([{attribute, _, file, _}, {attribute, _, module, {{Module}}} | _], Options) ->
+                    case lists:member({source, "{{LogicalSource}}"}, Options) of
+                        true -> {ok, {{Module}}, <<{{string.Join(",", initial)}}>>};
+                        false -> {error, wrong_profile, []}
+                    end;
+                noenv_forms(_, _) -> {error, missing_forms, []}.
+                """;
+
+            await using var compiler = await BeamSourcePassCompiler.CreateAsync([new Parser(passSource).ParseModule()]);
+            foreach (BeamReleaseBuildProfile options in new[]
+                {
+                    profile,
+                    profile with { EmitAbstractCode = false, RecordedCompileOptions = [] }
+                })
+            {
+                byte[] expected = CodeGeneration.CompileBeamFile(
+                    path,
+                    null,
+                    null,
+                    options
+                );
+                byte[] actual = await compiler.CompileFileAsync(
+                    path,
+                    null,
+                    null,
+                    options
+                );
+                if (!actual.AsSpan().SequenceEqual(expected))
+                {
+                    throw new InvalidOperationException(Mismatch);
+                }
+            }
+
+            await File.WriteAllTextAsync(path, Source.Replace(Module, "other", StringComparison.Ordinal));
+            try
+            {
+                _ = await compiler.CompileFileAsync(
+                    path,
+                    null,
+                    null,
+                    profile
+                );
+            }
+            catch (NotSupportedException error) when (error.Message == BeamEmissionFormat.ModuleFileMismatch)
+            {
+                return;
+            }
+
+            throw new InvalidOperationException(Unrejected);
+        }
+        finally
+        {
+            File.Delete(path);
+            directory.Delete();
+        }
+    }
+}

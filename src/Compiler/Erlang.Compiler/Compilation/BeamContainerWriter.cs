@@ -12,6 +12,30 @@ internal static class BeamContainerWriter
     private const int ClosureRecordBytes = 6 * sizeof(int);
     private const int ClosureUniqueFieldOffset = 5 * sizeof(int);
 
+    internal static byte[] WritePassModule(byte[] image, bool maybeEnabled, BeamModuleMetadata metadata)
+    {
+        var payloads = BeamStructureReader.Read(image).Chunks.ToDictionary(chunk => chunk.Id, chunk => chunk.Payload.ToArray(), StringComparer.Ordinal);
+        string[] essentialNames = [BeamWire.AtomsChunk, BeamWire.CodeChunk, "StrT", BeamWire.ImportsChunk, BeamWire.ExportsChunk, ClosureChunk, LiteralsChunk];
+        var essentials = essentialNames.Where(payloads.ContainsKey).Select(name => (name, payloads[name])).ToList();
+        if (maybeEnabled)
+        {
+            essentials.Add(MaybeFeatureMetadata());
+        }
+
+        return WriteModule(
+            essentials.ToArray(),
+            payloads["LocT"],
+            payloads["Line"],
+            payloads["Type"],
+            metadata
+        );
+    }
+
+    internal static (string Id, byte[] Payload) MaybeFeatureMetadata() =>
+        ("Meta", ExternalTermFormat.Encode(Cons.From([
+            Term.Tuple(Term.A("enabled_features"), Cons.From([Term.A(BeamMacroPreprocessor.MaybeFeature)]))
+        ])));
+
     internal static byte[] WriteModule(
         (string Id, byte[] Payload)[] essentialChunks,
         byte[] locals,

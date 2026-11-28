@@ -1,0 +1,117 @@
+{
+  "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+    "Old": "0CCDDC165E476F61A68BEB0162455193EA8D000DF8DE7E4725735D6423AFDE07",
+    "New": "1E44F08D6230B373CA6B4A2BD7EA6C6BAF16739F909244300F82D6358B62AF34",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+      "tests/Erlang.Tests/Harness/Program.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleMetadata.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamReleaseMetadataWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+    "Old": "F35CAED30ACBBBD1F09B038480AFFF1F77EEB2912FC1E864D94F7BD9A1ABD341",
+    "New": "F03C400BAC7507BE52C8866EE92AE9E5D22F82110A2C1C993E0638A920C662D9",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleMetadata.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamReleaseMetadataWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+    "Old": "1438F23EB55599826E63A7CD3320672560D302A6A19701A600530B576A6D81FD",
+    "New": "ACC8F8F068182566BE6BC2804D166C5E8C7B7FC1287CA3FE139D28946E71617A",
+    "Rows": [
+      "tests/Erlang.Tests/Harness/Program.cs",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+    ]
+  },
+  ".github/workflows/nif-upgrade-integrated.yml": {
+    "Old": "308E437B9F15544B6B90392C741672D3BE7484DEE834468EFBC279A7C9784C9F",
+    "New": "B30A533277A8E17162AE2987C24501E2A7D23BA019B04879F370B75041976F40"
+  },
+  "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json": {
+    "Old": "E3D5DCB1141C3E83CA89AE1A22300A5D45230853E6C89AEE2946B48AB9B7A343",
+    "New": "E00B1E4CFF4E18FA1DBEDCFE7FBDE465ACA57B76F0141E120D18723246391456",
+    "Rows": [
+      "tests/Erlang.Tests/Harness/Program.cs"
+    ]
+  },
+  "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json": {
+    "Old": "741E31F2370F9DDE8E41503CDA02A81F889A72A2BB8719177EB53AD36493707D",
+    "New": "A28DF969E4568949E6B015165A2DEAFF8B42A0A4DAA9910BA863DCEAD36ECA5B",
+    "Rows": [
+      "tests/Erlang.Tests/Harness/Program.cs"
+    ]
+  },
+  "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json": {
+    "Old": "0A8F764E2AE0DBD84D575B90DFBCC02BC61470BA00C7B6B1B1C7382A98715693",
+    "New": "4E1775E06BEF6800A3A794EEE5B7B386EE35BB8A0407EFC1A018C7219E133F97",
+    "Rows": [
+      "tests/Erlang.Tests/Harness/Program.cs"
+    ]
+  },
+  "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+    "Old": "20023CB3843C44C7279564D4A4ED32F360463C73709B6B7316FF7356B0A98B0F",
+    "New": "90A790E51F02E254DBCDBD281CCDB9D77EF7BA6FC2836DC65C70AA3F1C0BDE6E",
+    "Rows": [
+      "tests/Erlang.Tests/Harness/Program.cs",
+      "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json",
+      "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json",
+      "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json",
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+    ]
+  },
+  "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+    "Old": "0C423D2F13B97C16AE6BAAC9F01DBE4527C679620E020AC5469A56B7DB38484E",
+    "New": "B918BE38ECB84C6235F6A662E6B0085904CF3FADF6C9E8D8B79FCD7039D18A71",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+      "tests/Erlang.Tests/Harness/Program.cs",
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+      "tools/Runtime/Erlang.BeamFunction542Observations/inputs.json",
+      "tools/Runtime/Erlang.EtsDispatch540Observations/inputs.json",
+      "tools/Runtime/Erlang.MatchSaved634Observations/inputs.json",
+      "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleMetadata.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamReleaseMetadataWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs"
+    ]
+  },
+  ".github/workflows/nif-pending-native.yml": {
+    "Old": "7C5EFCA686BBB5C1494188746A4B02EF5D3E44DB884019065C85A3C03E82D1A1",
+    "New": "4C6AE2120E69043A41B44F3EF1DCAF3B9737FEEC0662FE1851B2F89FAF5A7DC0"
+  },
+  "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+    "Old": "E38887AA213CEA7051689956197334980588335ACAEC1669F5E8617DDF588228",
+    "New": "58E736D9B38F246FEABF8015820EEE9578184292C3F628427A34AC9D6413FEEC",
+    "Rows": [
+      ".github/workflows/nif-pending-native.yml",
+      "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+      "tests/Erlang.Tests/Harness/Program.cs",
+      "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleMetadata.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamReleaseMetadataWriter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs"
+    ]
+  },
+  ".github/workflows/nif-reallocation-native.yml": {
+    "Old": "930EE1520A40D14154469C013818BECFBF3C6577C8BCFF2B05D60DFACD6CF2BE",
+    "New": "6EB0FB72AC7F25802D253761F080F22FDB6DEBA0C21B2F7FEEAAD72CBCD8261E"
+  }
+}

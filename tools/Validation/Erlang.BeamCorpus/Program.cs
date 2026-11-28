@@ -61,7 +61,8 @@ if (sourceHeaders is not null && !Directory.Exists(sourceHeaders))
     return 2;
 }
 
-string? generatedDirectory = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_SAVE_DIFFERENCES") == "1"
+bool saveAllOutputs = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_SAVE_ALL") == "1";
+string? generatedDirectory = saveAllOutputs || Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_SAVE_DIFFERENCES") == "1"
     ? report + ".generated"
     : null;
 string[] beams = Directory.EnumerateFiles(root, "*.beam", SearchOption.AllDirectories)
@@ -100,19 +101,32 @@ using var publicKeyIncludePaths = publicKeyHeaders is not null
     ? OtpWindowsPublicKeyIncludePaths.Create(Path.Combine(root, "lib"), publicKeyHeaders)
     : null;
 
+IReadOnlyList<ModuleDefinition>? passModules = null;
+if (options.PassProvider is { } provider)
+{
+    string path = Path.GetFullPath(provider);
+    if (!File.Exists(path) || (passModules = BeamCorpusPassProvider.Load(path)).Count == 0)
+    {
+        Console.Error.WriteLine(BeamCorpusDiagnostics.InvalidPassProvider);
+
+        return 2;
+    }
+}
+
+await using var passCompiler = passModules is null ? null : await BeamSourcePassCompiler.CreateAsync(passModules);
 var sources = Directory.EnumerateFiles(root, "*.erl", SearchOption.AllDirectories)
     .ToLookup(path => (Application(path), Path.GetFileNameWithoutExtension(path)));
 var results = new BeamCorpusResult[beams.Length];
 double[]? elapsedByModule = measure ? new double[beams.Length] : null;
 long comparisonStart = measure ? Stopwatch.GetTimestamp() : 0;
-Parallel.For(
+await Parallel.ForAsync(
     0,
     beams.Length,
     new ParallelOptions { MaxDegreeOfParallelism = options.Jobs },
-    index =>
+    async (index, cancellation) =>
     {
         long started = measure ? Stopwatch.GetTimestamp() : 0;
-        results[index] = Compare(beam: beams[index]);
+        results[index] = await Compare(beams[index], cancellation);
         if (elapsedByModule is not null)
         {
             elapsedByModule[index] = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
@@ -181,7 +195,7 @@ static HashSet<string>? ReadModuleSelection(string path)
     return null;
 }
 
-BeamCorpusResult Compare(string beam)
+async ValueTask<BeamCorpusResult> Compare(string beam, CancellationToken cancellation)
 {
     string relative = Path.GetRelativePath(root, beam);
     string sameDirectory = Path.ChangeExtension(beam, ".erl");
@@ -288,6 +302,16 @@ BeamCorpusResult Compare(string beam)
                 includeDirectories
             );
         }
+        else if (passCompiler is not null && profile is not null)
+        {
+            generated = await passCompiler.CompileFileAsync(
+                source,
+                library,
+                includeDirectories,
+                profile,
+                cancellation
+            );
+        }
         else
         {
             generated = CodeGeneration.CompileBeamFile(
@@ -331,7 +355,15 @@ BeamCorpusResult Compare(string beam)
     }
 
     byte[] original = File.ReadAllBytes(beam);
-    if (original.AsSpan().SequenceEqual(generated))
+    bool equal = original.AsSpan().SequenceEqual(generated);
+    if (generatedDirectory is not null && (!equal || saveAllOutputs))
+    {
+        string imagePath = Path.Combine(generatedDirectory, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(imagePath)!);
+        File.WriteAllBytes(imagePath, generated);
+    }
+
+    if (equal)
     {
         return new(
             relative,
@@ -339,13 +371,6 @@ BeamCorpusResult Compare(string beam)
             relativeSource,
             AssemblyInput: assemblyInput
         );
-    }
-
-    if (generatedDirectory is not null)
-    {
-        string imagePath = Path.Combine(generatedDirectory, relative);
-        Directory.CreateDirectory(Path.GetDirectoryName(imagePath)!);
-        File.WriteAllBytes(imagePath, generated);
     }
 
     int offset = 0;

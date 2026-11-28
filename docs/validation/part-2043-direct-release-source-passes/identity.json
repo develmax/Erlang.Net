@@ -1,0 +1,78 @@
+{
+  "Parent": "6cdd13e9187cde6ecdc202464443396419a7c02c",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "AdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "A0C3D990B5D2BDE64F8C2F3E15E054F70EF6294B8561D04F98636258CD05376B",
+  "CorpusToolSha256": "9285C8F5DEEEBE261FC609691A270441C6197A18A8E01F8D31FBFE36F2BE8FDB",
+  "PassProviderSha256": "5C21865428BC107926C6574520E73AA4258768D16F2A295D6454AAE49AE784CF",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
+      "Sha256": "060B3D02B9891E23C4CBD0B92A7BB5D96AB05DFA77C13B3FA1D3BAE835E8BF5C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "F0AC30751811F207853F5AD878388577DC565002F2CE4499217A29B7ADC75EC9"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleMetadata.cs",
+      "Sha256": "A126C3C6B9BF48F8C747C11B9651CA86E7A634D22B329AAD6F6CE0B3591A5545"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamReleaseMetadataWriter.cs",
+      "Sha256": "082A45CFC956D1BA72120C837FCBE22054B3A5961CD0CC6DF4EF42865B9B29BA"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
+      "Sha256": "CCD78C864702F2EB6214E8BB35C0B38523B979F30F769D604E2AA73B6136CCF2"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Harness/Program.cs",
+      "Sha256": "93026604CF1CFDF4BEAAA1DEDE4471D9C6D6D7077A782FE57E4854925A65C225"
+    },
+    {
+      "Path": "tools/Validation/Erlang.BeamCorpus/BeamCorpusDiagnostics.cs",
+      "Sha256": "B1132EDB1D3038CCEB9DCEF8AE9558160DED2A78FAF66429C9888100CC0BF4B6"
+    },
+    {
+      "Path": "tools/Validation/Erlang.BeamCorpus/BeamCorpusOptions.cs",
+      "Sha256": "B21327D7C46C971E100BAAF4AA27A176C4FA2E7CF9C84FEE91414F035F5BBCFE"
+    },
+    {
+      "Path": "tools/Validation/Erlang.BeamCorpus/Program.cs",
+      "Sha256": "8EAAB41D44A118397289A667419EFB378AB4DDA066BA63A052B5E1C50E0A8036"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "Sha256": "63726BD07615AFE0E707E740499777EC496030387B676BD86A0BA22507A7A3D3"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassDiagnostics.cs",
+      "Sha256": "07D043991286AA959B555B75DEFE803FA6932FEDAD537C4081C04C9A240CBC56"
+    },
+    {
+      "Path": "tools/Validation/Erlang.BeamCorpus/BeamCorpusPassProvider.cs",
+      "Sha256": "01A0682749D24EA19E4525681D719DE5CB6B8360B9F30A2F2277304EF45A61A8"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamSourcePassCompilerChecks.cs",
+      "Sha256": "4B18E9E88CA4B38DC31C92E288A0DD553E57FA9D30468DADB61B2575DD47FE95"
+    }
+  ],
+  "NewlyEqualAgainstDirect": [
+    "lib/tools-4.2.3/ebin/xref_scanner.beam"
+  ],
+  "LostEqual": [],
+  "Candidate": [
+    {
+      "Path": "lib/inets-9.8/ebin/httpd_esi.beam",
+      "Sha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A"
+    },
+    {
+      "Path": "lib/tools-4.2.3/ebin/xref_scanner.beam",
+      "Sha256": "F4255E3DFD2F2E575A955DB60A761B440F0A35A434707CB3CD0C5B22FB66FF9A"
+    }
+  ]
+}

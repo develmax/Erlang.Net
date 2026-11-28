@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2043 compiles xref_scanner and httpd_esi directly from profiled Erlang source with the managed pass provider. Both whole images and eighteen Windows ERTS observations agree. The direct control retains 57 Equal out of 78. [Validation](validation/part-2043-direct-release-source-passes/README.md).
+
 Part 2042 shares BEAM image assembly. The direct emitter preserves all 78 compared outputs, with 57 Equal. The C# source-pass experiment reproduces the complete xref_scanner and httpd_esi images and their selected Windows ERTS observations. [Validation](validation/part-2042-source-pass-image-assembly/README.md).
 
 Part 2041 matches checked tuple projection registers and the allocation live prefix in xref_scanner. The 78-file scope stays at 57 Equal and 21 Different. Windows ERTS agrees on twelve scanner inputs. [Validation](validation/part-2041-shared-arity-registers/README.md).

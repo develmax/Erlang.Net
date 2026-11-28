@@ -982,9 +982,7 @@ internal sealed partial class BeamModuleCompiler(
             (BeamWire.ExportsChunk, Payload(output => EmitFunctionTable(output, exports))),
             .. (closures.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (ClosureChunk, Payload(EmitClosureTable)) }),
             .. (literalBytes.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (LiteralsChunk, Payload(EmitLiterals)) }),
-            .. (maybeEnabled ? new[] { ("Meta", ExternalTermFormat.Encode(Cons.From([
-                Term.Tuple(Term.A("enabled_features"), Cons.From([Term.A(BeamMacroPreprocessor.MaybeFeature)]))
-            ]))) } : Array.Empty<(string, byte[])>())
+            .. (maybeEnabled ? new[] { BeamContainerWriter.MaybeFeatureMetadata() } : Array.Empty<(string, byte[])>())
         ];
 
         return BeamContainerWriter.WriteModule(

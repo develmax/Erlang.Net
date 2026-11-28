@@ -1,6 +1,6 @@
 # Next steps
 
-Feed source-derived forms and release profiles directly to the C# source-pass host. Keep the existing 78-image controls and expand the verified xref_scanner and httpd_esi witness scope using the current corpus rank. [Validation](validation/part-2042-source-pass-image-assembly/README.md).
+Admit the inliner's existing ETS counter primitive in the source-pass host and retake the beam_utils witness. Expand the source-pass comparison using explicit high-impact groups and current rank evidence. [Validation](validation/part-2043-direct-release-source-passes/README.md).
 
 Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
 
