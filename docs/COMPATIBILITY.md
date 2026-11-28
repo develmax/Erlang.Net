@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2025 restores all 4,276 bytes of Windows dbg_wx_break.beam. Pinned ERTS loads the captured generated image and the changed ETS adapter. Six synthetic native observations also match. [Validation](validation/part-2025-owned-call-frames/README.md).
+
 Part 2022 preserves three exact controls and matches the selected native ETS, DETS and Mnesia storage operations. The eight-file comparison has 3 Equal, 5 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2022-dictionary-construction-roots/README.md).
 
 Part 2021 restores the exact Windows OTP 29.1.1 yeccscan image and matches native scanner results. The selected release comparison has 3 Equal, 1 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2021-typed-catch-results/README.md).

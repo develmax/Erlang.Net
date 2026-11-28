@@ -1,0 +1,6 @@
+[{dispatch,{deliver,[1,2],tag},{exit,normal},[{tag,2},{tag,1}]},
+ {dispatch,{deliver,[],tag},{exit,normal},undefined},
+ {dispatch,{deliver,invalid,tag},{error,function_clause},undefined},
+ {dispatch,other,other,undefined},
+ {route,{collect,left,right,keep},keep,[keep,{left,right},start]},
+ {route,other,other,undefined}].

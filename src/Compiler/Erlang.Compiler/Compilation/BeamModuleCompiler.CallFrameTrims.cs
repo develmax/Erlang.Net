@@ -4,7 +4,14 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
-    private byte[]? TrimStackBetweenCalls(ReadOnlyMemory<byte> code, int labelCount)
+    private byte[]? TrimStackBetweenCalls(ReadOnlyMemory<byte> code, int labelCount) =>
+        RewriteCallFrameTrims(code, labelCount, independentArms: false);
+
+    private byte[]? TrimIndependentCallFrames(ReadOnlyMemory<byte> code, int labelCount) =>
+        ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            ? null : RewriteCallFrameTrims(code, labelCount, independentArms: true);
+
+    private byte[]? RewriteCallFrameTrims(ReadOnlyMemory<byte> code, int labelCount, bool independentArms)
     {
         var stackOperands = new List<(int Start, int End, int Slot)>();
         IReadOnlyList<BeamInstruction> body;
@@ -29,7 +36,7 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        if (ReuseOutgoingStackValueSlots(code, body, stackOperands) is { } assigned)
+        if (!independentArms && ReuseOutgoingStackValueSlots(code, body, stackOperands) is { } assigned)
         {
             code = assigned;
             stackOperands.Clear();
@@ -48,7 +55,7 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
-        var imported = imports.OrderBy(entry => entry.Value).Select(entry => entry.Key).ToArray();
+        var imported = imports.OrderBy(entry => emittedImports?[entry.Value] ?? entry.Value).Select(entry => entry.Key).ToArray();
         string[] atomNames = atoms.OrderBy(entry => entry.Value).Select(entry => entry.Key).ToArray();
         using var output = new MemoryStream();
         int copied = 0;
@@ -63,6 +70,12 @@ internal sealed partial class BeamModuleCompiler
 
             int start = entry;
             entry = end + 1;
+            if (independentArms)
+            {
+                TrimIndependentArms(start, end);
+                continue;
+            }
+
             if (start + 1 >= end || body[start].Definition.Opcode != Label
                 || body[start + 1].Definition.Opcode is not (Allocate or AllocateHeap))
             {
@@ -86,6 +99,66 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            TrimAllocatedCallFrame(
+                start + 1,
+                release,
+                frame,
+                lastUse
+            );
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        void TrimIndependentArms(int start, int end)
+        {
+            if (start + 2 >= end || body[start].Definition.Opcode != Label
+                || body[start + 1].Definition.Opcode is Allocate or AllocateHeap
+                || ReadDisjointFrameOwnership(body, start, end) is not { } ownership)
+            {
+                return;
+            }
+
+            foreach (int allocation in ownership.Uses.Keys.Order())
+            {
+                int width = (int)body[allocation].Operands[0].Value;
+                if (width is < 2 or > BeamOperandParameters.MaximumRegister || !ReadCallFrame(
+                    body,
+                    allocation + 1,
+                    end,
+                    width,
+                    out var lastUse,
+                    out int release
+                ) || !Enumerable.Range(allocation + 1, release - allocation)
+                    .All(index => ownership.Owners[index - start] == allocation))
+                {
+                    continue;
+                }
+
+                // The owner's complete interval has no alternate entry or exit.
+                // Use the same trim recipe and operand remapping as an entry frame.
+                TrimAllocatedCallFrame(
+                    allocation,
+                    release,
+                    width,
+                    lastUse
+                );
+            }
+        }
+
+        void TrimAllocatedCallFrame(
+            int allocation,
+            int release,
+            int frame,
+            int[] lastUse
+        )
+        {
             bool endsWithCompleteTrim = body[release].Definition.Opcode == TrimFrame;
             int consumedClear = -1;
             var slots = Enumerable.Range(0, frame).ToList();
@@ -93,7 +166,7 @@ internal sealed partial class BeamModuleCompiler
             var initialized = new bool[frame];
             int previousCall = -1;
             var trims = new Dictionary<int, (int Removed, int[] Kills, (int Source, int Destination)[] Moves)>();
-            for (int call = start + 2; call < release; call++)
+            for (int call = allocation + 1; call < release; call++)
             {
                 BeamInstruction instruction = body[call];
                 if (!IsFrameTrimCall(instruction.Definition.Opcode))
@@ -191,7 +264,7 @@ internal sealed partial class BeamModuleCompiler
                                 Definition.Opcode: InitYRegisters,
                                 Operands: [{ Value.IsOne: true }, { Kind: BeamOperandParameters.Y, Value.IsOne: true }]
                             }
-                            || !ReadsFinalClosureArgument(body, start, site - 2)
+                            || !ReadsFinalClosureArgument(body, allocation - 1, site - 2)
                             || lastUse[1] != site - 1 || trim.Removed != 1
                             || trim.Kills.Length != 0 || trim.Moves is not [(0, 1)])
                         {
@@ -219,11 +292,11 @@ internal sealed partial class BeamModuleCompiler
 
             if (trims.Count == 0)
             {
-                continue;
+                return;
             }
 
             slots = Enumerable.Range(0, frame).ToList();
-            for (int index = start + 2; index < release; index++)
+            for (int index = allocation + 1; index < release; index++)
             {
                 int offset = body[index].Offset;
                 if (trims.TryGetValue(index, out var trim))
@@ -282,7 +355,7 @@ internal sealed partial class BeamModuleCompiler
                 BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
                 copied = body[release + 1].Offset;
 
-                continue;
+                return;
             }
 
             int size = LinearFrameSizeOperand(body[release].Definition.Opcode);
@@ -298,15 +371,6 @@ internal sealed partial class BeamModuleCompiler
             _ = BeamCompactReader.Read(cursor);
             copied = operandStart + cursor.Position;
         }
-
-        if (copied == 0)
-        {
-            return null;
-        }
-
-        output.Write(code.Span[copied..]);
-
-        return output.ToArray();
 
         void TrimDeadBranchFrames(int start, int end)
         {

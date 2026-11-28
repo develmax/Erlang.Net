@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2025 restores the exact Windows dbg_wx_break image through shared closure argument scheduling and owned branch trimming. The uncached 18-file comparison has 7 Equal and 11 Different with no lost match. [Validation](validation/part-2025-owned-call-frames/README.md).
+
 Part 2024 delays one checked field when the source tuple already needs a stack home or the intervening calls meet the pinned recursion heuristic. The synthetic instruction and runtime checks pass. All 40 selected release output hashes are unchanged. [Validation](validation/part-2024-single-checked-projection/README.md).
 
 Part 2023 restores coordinated checked-pair scheduling. Both focused regressions pass, eight native synthetic observations agree, and all 24 scoped release output hashes are unchanged. [Validation](validation/part-2023-checked-pair-schedule/README.md).
