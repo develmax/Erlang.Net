@@ -1,0 +1,60 @@
+{
+  "Partial": true,
+  "SelectedCount": 8,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/adjacent-call-keeps-result-live",
+    "compiler/beam/clears-a-retained-argument-at-its-final-call",
+    "compiler/beam/keeps-call-only-grouped-tuple-fields-in-x",
+    "compiler/beam/keeps-call-results-in-terminal-argument-registers",
+    "compiler/beam/rebuild-installed-otp-release-images",
+    "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+    "compiler/beam/reuses-retired-entry-slot-before-following-call",
+    "compiler/beam/sinks-an-independent-argument-clobber-past-a-reload"
+  ],
+  "Passed": 8,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/sinks-an-independent-argument-clobber-past-a-reload",
+      "Status": "Passed",
+      "Milliseconds": 2019
+    },
+    {
+      "Name": "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+      "Status": "Passed",
+      "Milliseconds": 232
+    },
+    {
+      "Name": "compiler/beam/keeps-call-only-grouped-tuple-fields-in-x",
+      "Status": "Passed",
+      "Milliseconds": 1091
+    },
+    {
+      "Name": "compiler/beam/clears-a-retained-argument-at-its-final-call",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "compiler/beam/keeps-call-results-in-terminal-argument-registers",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/beam/adjacent-call-keeps-result-live",
+      "Status": "Passed",
+      "Milliseconds": 194
+    },
+    {
+      "Name": "compiler/beam/reuses-retired-entry-slot-before-following-call",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "compiler/beam/rebuild-installed-otp-release-images",
+      "Status": "Passed",
+      "Milliseconds": 24204
+    }
+  ]
+}

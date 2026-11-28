@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the source-level projection and frame ownership group. Confirm candidate case arms against the current compiler and apply shared frame placement before assigning Y homes. The current entry reload result and the remaining frame evidence are in the [Part 2019 report](validation/part-2019-entry-argument-roots/README.md).
+
 Continue the frame placement and cross-call Y-lifetime work from the [ranked residual worklist](validation/part-2018-checked-heap-roots/residual-worklist.md). Start with mixed framed and frameless terminal case arms, verify helper identity separately, and preserve both exact controls. Record the isolated project regression for Part 2018 and retain the uncached release acceptance at 1,366 files.
 
 Run the mandatory PR 143 matrix and triage current-head review evidence. Continue released-image analysis with the allocation-root, tuple-projection, and helper-formation groups. [Validation](validation/part-2017-pr143-platform-compiler/README.md).

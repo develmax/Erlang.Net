@@ -397,6 +397,13 @@ internal sealed partial class BeamModuleCompiler
                     stackOperands,
                     removeSpills: false
                 ))
+                ?? (shareReturns ? null : EliminateEntryArgumentCopies(
+                    code,
+                    body,
+                    stackOperands,
+                    removeSpills: false,
+                    allowFramelessBranches: true
+                ))
                 ?? (shareReturns ? null : MoveTerminalErrorBlocks(code, body, labelCount))
                 ?? (shareReturns ? null : ForwardDuplicatedOwnedFrameReads(code, body, stackOperands))
                 ?? (shareReturns ? null : CompactDisjointFrames(code, body, stackOperands))

@@ -33,7 +33,12 @@ internal sealed partial class BeamModuleCompiler
             int allocation = entry + 1;
             while (allocation < end && (body[allocation].Definition.Opcode is Label or Line
                 || IsEntryFramePredicate(body[allocation].Definition.Opcode)
-                || IsUnframedEntryProjection(body[allocation])))
+                || IsUnframedEntryProjection(body[allocation])
+                || body[allocation] is
+                {
+                    Definition.Opcode: BifZero,
+                    Operands: [_, { Kind: BeamOperandParameters.X }]
+                }))
             {
                 allocation++;
             }
@@ -113,6 +118,13 @@ internal sealed partial class BeamModuleCompiler
                     slot
                 ) is { } plan && plan.RemoveSpill == removeSpills)
                 {
+                    // Retain branch-owned copies beyond the initial call setup.
+                    // Their locations also constrain slot reuse on checked exits.
+                    if (allowFramelessBranches && !removeSpills && plan.Uses.Keys.Any(use => use >= setupEnd))
+                    {
+                        continue;
+                    }
+
                     foreach (var (use, (before, register, extended)) in plan.EarlyLoads)
                     {
                         if (extended)
