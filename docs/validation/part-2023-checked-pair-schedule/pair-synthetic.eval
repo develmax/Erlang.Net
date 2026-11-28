@@ -1,0 +1,10 @@
+M=beam_nested_pair_list_probe,
+Read=fun(F,Status) ->
+    erase(status),
+    put(answer,Status),
+    Result=try M:F(answer) catch error:Reason -> {error,Reason} end,
+    {F,Status,Result,get(before),get(status)}
+end,
+Results=[Read(F,V) || F<-[run,retained],V<-[ok,{error,{bad,detail}},{error,bad},unexpected]],
+io:format("~p.~n",[Results]),
+halt().

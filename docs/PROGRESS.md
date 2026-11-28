@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2023 restores coordinated checked-pair scheduling. Both focused regressions pass, eight native synthetic observations agree, and all 24 scoped release output hashes are unchanged. [Validation](validation/part-2023-checked-pair-schedule/README.md).
+
 Part 2022 preserves owned result handoff while moving dictionary-backed construction reservations. Five output hashes change and the eight-file comparison retains 3 Equal and 5 Different. Pinned ERTS accepts all five changed images. [Validation](validation/part-2022-dictionary-construction-roots/README.md).
 
 Part 2021 restores whole-file equality for yeccscan.beam. The four-file uncached sample moves from 2 Equal to 3 Equal with one remaining difference. The actual C#-generated scanner executes the selected normal and error paths in pinned ERTS. [Validation](validation/part-2021-typed-catch-results/README.md).

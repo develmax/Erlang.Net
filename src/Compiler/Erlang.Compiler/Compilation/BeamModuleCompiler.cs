@@ -1450,6 +1450,8 @@ internal sealed partial class BeamModuleCompiler(
             code = ReuseLateAtomicProjectionSlots(code, labelCount, nestedCheckedEntriesOnly: true);
         }
 
+        // Plan each checked pair together before a single-field promotion can consume it.
+        code = ScheduleCheckedPairListArguments(code, labelCount) ?? code;
         code = PromoteCheckedHeapProjectionSlots(code, labelCount) ?? code;
         code = FoldPureCallArgumentCycles(code, labelCount) ?? code;
         code = RemoveDeadTupleProjections(code, labelCount) ?? code;
