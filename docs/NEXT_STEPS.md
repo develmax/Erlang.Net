@@ -1,5 +1,7 @@
 # Next steps
 
+Trace the pre-call placement of live values in the two effect branches still differing in check_flags/3. Confirm the captured order on a source fixture with separate owners and on already matching files before modifying the shared allocation path. [Validation](validation/part-2036-checked-wait-frame/README.md).
+
 Continue the shared frame ownership group that separates a checked call result from values retained on another arm. Confirm the operand allocation and release order against reference source before changing the earlier allocation pass. [Validation](validation/part-2035-owned-constructor-roots/README.md).
 
 Address the shared frame-lifetime residuals with proven outgoing constructor roots, ordering of saved arguments and branch-local trimming after a checked result. Reuse the 99-file evidence to select narrow confirmation scopes. [Validation](validation/part-2034-boolean-and-wait-labels/README.md).

@@ -1836,6 +1836,7 @@ internal sealed partial class BeamModuleCompiler(
         code = ScheduleProjectedClosureCall(code, labelCount) ?? code;
         code = ReusePreCallConstructorInputs(code, labelCount) ?? code;
         code = TrimIndependentCallFrames(code, labelCount) ?? code;
+        code = SeparateCheckedWaitFrame(code, labelCount) ?? code;
         if (PlaceOwnedTupleIdentityReturns(code, labelCount) is { } identityReturns)
         {
             (code, labelCount) = identityReturns;

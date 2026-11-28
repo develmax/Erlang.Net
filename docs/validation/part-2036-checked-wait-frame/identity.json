@@ -1,0 +1,38 @@
+{
+  "Parent": "452a4ae071c0f81872ce0ff8e569f759e8cab871",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "85F843468C6474C3E0A35B0B3C0FFBC68170981E74CA4A622C32CC1F54F96015",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CheckedWaitFrame.cs",
+      "Sha256": "3478CC56189DFC5E7280B4949777A02F22448B0A4FD9DF0BA3D17C58656D9315"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "8951B9F7EB9CADAA062F0024B366559423B1A395E53DC92380AB05BB211BEEAF"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamTransientOutgoingSlotChecks.cs",
+      "Sha256": "11A7C8DBD2B645EA1E2DA00E7648EC8761A57BFC416DF8B38C42AEE83E81C1F4"
+    }
+  ],
+  "ChangedImage": {
+    "Path": "lib/kernel-11.0.4/ebin/user_sup.beam",
+    "Parent": "14392FE2F198629C54461DAAF7BC1195FACE802AA33305A6B2E7FEC4B90A5A7C",
+    "Reference": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59",
+    "Candidate": "0A33E932BF53A463B1CFA83227073DDC76A5C54084B92F515A0BCF0D29C13F9C"
+  },
+  "WholeFileGains": [],
+  "WholeFileLosses": [],
+  "ExactInstructionGains": [
+    "user_sup:wait_for_user_p/1"
+  ],
+  "NativeExits": {
+    "Parent": 0,
+    "Reference": 0,
+    "Candidate": 0
+  }
+}

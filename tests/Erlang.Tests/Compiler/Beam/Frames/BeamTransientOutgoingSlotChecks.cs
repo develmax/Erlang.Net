@@ -48,7 +48,45 @@ internal static class BeamTransientOutgoingSlotChecks
             throw new InvalidOperationException(InvalidLayout);
         }
 
+        if (SeparateWait(compiler, CheckedWait()) is not { } separated
+            || !separated.SequenceEqual(CheckedWait(separate: true))
+            || SeparateWait(compiler, CheckedWait(clobbersOldValue: true)) is not null)
+        {
+            throw new InvalidOperationException("The checked call result and the value carried through the wait need separate homes.");
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[]? SeparateWait(BeamModuleCompiler compiler, byte[] instructions) =>
+        (byte[]?)Call(
+            compiler,
+            "SeparateCheckedWaitFrame",
+            (ReadOnlyMemory<byte>)instructions,
+            5
+        );
+
+    private static byte[] CheckedWait(bool separate = false, bool clobbersOldValue = false)
+    {
+        byte original = Y(separate ? 1 : 0);
+        byte width = U(separate ? 2 : 1);
+        byte[] initial = separate ? [InitYRegisters, ExtendedListOperand, U(1), Y(0)] : [];
+        byte[] speculate = separate ? [Move, X(0), Y(0)] : [];
+        byte[] moveResult = separate ? [Move, Y(0), Y(1), TrimFrame, U(1), U(1)] : [Move, X(0), Y(0)];
+        byte[] fallback = clobbersOldValue ? [Move, A(1), original] : [];
+
+        return [
+            .. Start(
+                1,
+                2,
+                1,
+                1
+            ), Allocate, width, U(1), .. initial, Move, X(0), original,
+            LocalCall, U(1), F(2), .. speculate, IsPid, F(3), X(0), .. moveResult,
+            LocalCall, U(1), F(2), Move, Y(0), X(0), Deallocate, U(1), Return,
+            Label, U(3), WaitTimeout, F(3), I(1), ReceiveTimeout, .. fallback,
+            Move, original, X(0), TailLocalCallWithFrame, U(1), F(2), width, EndCode
+        ];
     }
 
     private static byte[] ListRootWithWait(bool compact = false, bool fallbackUsesSlot = false, bool skipFirstRoot = false)

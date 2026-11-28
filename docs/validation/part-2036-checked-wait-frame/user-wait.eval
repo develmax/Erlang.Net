@@ -1,0 +1,13 @@
+[P]=init:get_plain_arguments(),
+true=code:unstick_mod(user_sup),
+{ok,B}=file:read_file(P),
+{module,user_sup}=code:load_binary(user_sup,P,B),
+Previous=whereis(user),true=is_pid(Previous),true=unregister(user),
+Me=self(),
+Worker=spawn(fun()->receive go->timer:sleep(165),true=register(user,self()),Me!registered,receive stop->ok end end end),
+Worker!go,
+{ok,Worker,Worker}=user_sup:init([{user,["beam_user_probe"]}]),
+receive registered->ok after 1000->error(registration_missing) end,
+true=get(user_started),
+true=unregister(user),true=register(user,Previous),true=unlink(Worker),Worker!stop,
+io:format("~p.~n",[{waited_for_delayed_registration,callback_ran,restored_user}]),halt().

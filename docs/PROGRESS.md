@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2036 separates a checked call result from the value preserved on a retry arm. In the uncached 70-file scope, 54 files remain Equal and 16 Different. The complete wait_for_user_p/1 disassembly matches and delayed registration succeeds in Windows ERTS. [Validation](validation/part-2036-checked-wait-frame/README.md).
+
 Part 2035 keeps a proved list-construction root in X and orders independent tail restores. Its 70-file scope retains 54 Equal and 16 Different. The normalized relay body matches and both changed release images match selected ERTS observations. [Validation](validation/part-2035-owned-constructor-roots/README.md).
 
 Part 2034 applies the known Boolean domain to grouped cons tests and coalesces labels entering the same wait. Its 99-file scope retains 56 Equal and 43 Different. Two normalized bodies gain equality and the selected delayed registration succeeds in native ERTS. [Validation](validation/part-2034-boolean-and-wait-labels/README.md).
