@@ -70,28 +70,34 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
             Term.A("return_errors"),
             Term.A("return_warnings")
         ]);
-        var result = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
+        Term? compiled = null;
+        System.Runtime.ExceptionServices.ExceptionDispatchInfo? failure = null;
         var process = runtime.Spawn(async context =>
         {
             try
             {
-                result.SetResult(await runtime.Modules.Call(
+                compiled = await runtime.Modules.Call(
                     context,
                     "compile",
                     "noenv_forms",
                     forms,
                     options
-                ));
+                );
             }
             catch (Exception error)
             {
-                result.SetException(error);
+                failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error);
             }
 
             return Term.A("ok");
         });
-        Term compiled = await result.Task.WaitAsync(cancellation);
-        await process.Completion.WaitAsync(cancellation);
+        Term reason = await process.Completion.WaitAsync(cancellation);
+        if (!reason.Equals(Term.A("normal")))
+        {
+            throw new InvalidOperationException(BeamSourcePassDiagnostics.WorkerExit(reason));
+        }
+
+        failure?.Throw();
         if (compiled is not TupleTerm { Items: [Atom { Name: "ok" }, Atom, BitString { IsBinary: true } output, ..] })
         {
             throw new NotSupportedException(BeamSourcePassDiagnostics.Failed(compiled));

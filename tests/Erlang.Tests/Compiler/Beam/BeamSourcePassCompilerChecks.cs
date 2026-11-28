@@ -76,6 +76,8 @@ internal static class BeamSourcePassCompilerChecks
                 }
             }
 
+            await CheckLinkedWorkerFailure(path, profile);
+
             await File.WriteAllTextAsync(path, Source.Replace(Module, "other", StringComparison.Ordinal));
             try
             {
@@ -98,5 +100,34 @@ internal static class BeamSourcePassCompilerChecks
             File.Delete(path);
             directory.Delete();
         }
+    }
+
+    private static async Task CheckLinkedWorkerFailure(string path, BeamReleaseBuildProfile profile)
+    {
+        const string passSource = """
+            -module(compile).
+            -export([noenv_forms/2]).
+            noenv_forms(_, _) ->
+                spawn_link(fun () -> exit(source_pass_worker_failed) end),
+                receive finished -> {error, unexpected_reply, []} end.
+            """;
+        await using var compiler = await BeamSourcePassCompiler.CreateAsync([new Parser(passSource).ParseModule()]);
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        try
+        {
+            _ = await compiler.CompileFileAsync(
+                path,
+                null,
+                null,
+                profile,
+                limit.Token
+            );
+        }
+        catch (InvalidOperationException error) when (error.Message.Contains("source_pass_worker_failed", StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        throw new InvalidOperationException("The pass compiler lost the linked worker exit reason.");
     }
 }

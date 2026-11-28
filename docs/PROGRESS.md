@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2048 preserves linked source-pass worker exit reasons. Three focused checks pass and httpd_esi remains byte-equal with six matching Windows ERTS header outcomes. The isolated ASN.1 and inliner diagnostics record the remaining term graph and runtime issues. [Validation](validation/part-2048-source-worker-exit-reason/README.md).
+
 Part 2047 measures 541 Equal and 825 Different across the full uncached Windows OTP 29.1.1 direct corpus at 0cdb6baec. All 825 differing images prepare in Windows ERTS. Against the archived Part 1902 full run, 129 images gain equality and none loses it. [Validation](validation/part-2047-full-direct-windows-diagnostic/README.md).
 
 Part 2046 confirms six exact source-pass controls, including one whole-file gain for ssh_fsm_userauth_client relative to the direct emitter. All six load in Windows ERTS and the 42-call wx event agrees. [Validation](validation/part-2046-source-pass-release-controls/README.md).
