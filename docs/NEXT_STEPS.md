@@ -1,5 +1,7 @@
 # Next steps
 
+Verify the pinned trim recipe and slot usage schedule for the remaining ex_frame_utils regression. Select related live-frame call chains and previously equal controls from the ranked corpus. [Frame rank](validation/part-2038-builtin-comparison-types/baseline.rank.terms).
+
 Continue shared frame lifetime work using the 95 current excess-width witnesses. Verify the source-generated OTP-pass experiment against real release modules with reproducible inputs and compare whole files. [Frame and type evidence](validation/part-2038-builtin-comparison-types/README.md).
 
 Continue with the highest-coverage frame lifetime witnesses and the two regressions reproduced against archived byte-equal builds. Use current output, pinned SSA reservations and scoped ERTS checks to verify the next shared change. [Ranked remaining work](validation/part-2018-checked-heap-roots/residual-worklist.md).

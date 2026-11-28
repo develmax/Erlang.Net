@@ -1,0 +1,43 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/partitions-closed-string-case-by-first-cons",
+    "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+    "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+    "compiler/beam/sinks-checked-pair-field-into-closed-string-arms",
+    "compiler/beam/types-atom-comparisons-on-checked-fallthrough"
+  ],
+  "Passed": 4,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/partitions-closed-string-case-by-first-cons",
+      "Status": "Passed",
+      "Milliseconds": 3066
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-pair-field-into-closed-string-arms",
+      "Status": "Failed",
+      "Error": "System.NotSupportedException: The BEAM external import is outside the supported host subset\r\n   at Erlang.BeamExternalImports.Resolve(BeamLinkedCode code, String module, String function, Int32 arity) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamExternalImports.cs:line 40\r\n   at Erlang.BeamExternalImports.Resolve(BeamLinkedCode code, Int32 index) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamExternalImports.cs:line 11\r\n   at Erlang.BeamRegisterValidation.ValidateCore(BeamLinkedCode code, BeamLinkedFunction entry, HashSet\u00601 visited) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamRegisterValidation.cs:line 368\r\n   at Erlang.BeamRegisterValidation.Validate(BeamLinkedCode code, BeamLinkedFunction entry) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamRegisterValidation.cs:line 9\r\n   at Erlang.BeamModule.InvokePublicOwned(ProcessContext context, String function, IReadOnlyList\u00601 arguments, BeamLinkedFunction entry) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamModule.DirectEntry.cs:line 14\r\n   at Erlang.Tests.BeamCheckedPairStringCaseChecks.\u003C\u003Ec__DisplayClass6_0.\u003C\u003CRun\u003Eb__4\u003Ed.MoveNext() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Calls\\BeamCheckedPairStringCaseChecks.cs:line 173\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.\u003C\u003Ec__DisplayClass9_0\u00601.\u003C\u003CInvokeAsync\u003Eb__0\u003Ed.MoveNext() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 43\r\n--- End of stack trace from previous location ---\r\n   at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func\u00602 command) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Runtime\\Execution\\RuntimeNodeFoundationHostActor.cs:line 51\r\n   at Erlang.Tests.BeamCheckedPairStringCaseChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Calls\\BeamCheckedPairStringCaseChecks.cs:line 100\r\n   at Erlang.Tests.BeamCheckedPairStringCaseChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Calls\\BeamCheckedPairStringCaseChecks.cs:line 100\r\n   at Erlang.Tests.BeamCheckedPairStringCaseChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Calls\\BeamCheckedPairStringCaseChecks.cs:line 100\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18414",
+      "Milliseconds": 340
+    },
+    {
+      "Name": "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+      "Status": "Passed",
+      "Milliseconds": 348
+    },
+    {
+      "Name": "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/types-atom-comparisons-on-checked-fallthrough",
+      "Status": "Passed",
+      "Milliseconds": 148
+    }
+  ]
+}

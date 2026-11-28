@@ -1,0 +1,5 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10716}
+FAIL compiler/beam/sinks-checked-pair-field-into-closed-string-arms: System.InvalidOperationException: Unexpected lifetime or failure edge for a checked string-dispatch pair.
+   at Erlang.Tests.BeamCheckedPairStringCaseChecks.Run()
+   at Program.<Main>$(String[] args)
+0/1 passed
