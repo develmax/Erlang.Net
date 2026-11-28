@@ -1,6 +1,6 @@
 # Next steps
 
-Finish the clean beam_utils retake with deterministic rand functions generated from the pinned source. Use the fresh release comparison and shared source-pass controls to expand the next module group. [Validation](validation/part-2044-inline-ets-provider/README.md).
+Use the expanded source-pass run and complete direct corpus report to rank the next shared causes. Keep the slow beam_utils worker isolated while diagnosing owned term growth. [Heap proof](validation/part-2045-defer-heap-projection-proof/README.md).
 
 Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
 

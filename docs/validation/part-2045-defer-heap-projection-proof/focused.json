@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/hoists-heap-before-checked-tuple-reads-with-proven-roots",
+    "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+    "compiler/beam/reserves-the-projected-list-return-heap-once",
+    "compiler/beam/source-passes-use-release-forms-and-metadata"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/hoists-heap-before-checked-tuple-reads-with-proven-roots",
+      "Status": "Passed",
+      "Milliseconds": 289
+    },
+    {
+      "Name": "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+      "Status": "Passed",
+      "Milliseconds": 2298
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 729
+    },
+    {
+      "Name": "compiler/beam/reserves-the-projected-list-return-heap-once",
+      "Status": "Passed",
+      "Milliseconds": 293
+    }
+  ]
+}

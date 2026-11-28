@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10717}
+PASS compiler/beam/hoists-heap-before-checked-tuple-reads-with-proven-roots
+PASS compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple
+PASS compiler/beam/source-passes-use-release-forms-and-metadata
+PASS compiler/beam/reserves-the-projected-list-return-heap-once
+4/4 passed

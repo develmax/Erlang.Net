@@ -219,7 +219,24 @@ internal sealed partial class BeamModuleCompiler
             BeamOperand live
         )
         {
-            if (!HasSavedAllocationInputs(
+            int next = first + 1;
+            while (next < body.Count && body[next].Definition.Opcode == GetTupleElement)
+            {
+                next++;
+            }
+
+            int? heap = allocation > 0 && body[allocation - 1].Definition.Opcode == IsTaggedTuple
+                ? ReadDictionaryConstructionHeap(body, next, dictionaryLookupImport) : null;
+            if (heap is null && !dictionaryOnly && next + 1 < body.Count
+                && body[next] is { Definition.Opcode: TestHeap, Operands: [_, { Value.IsZero: true }] }
+                && body[next + 1].Definition.Opcode is PutTuple or PutList)
+            {
+                heap = next;
+            }
+
+            // A graph and projection proof are needed only for an admitted
+            // heap boundary. Most projected branches end at another operation.
+            if (heap is null || !HasSavedAllocationInputs(
                 allocation,
                 first,
                 frame,
@@ -247,10 +264,9 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var destinations = new HashSet<int>();
-            int next = first;
-            while (next < body.Count && body[next].Definition.Opcode == GetTupleElement)
+            for (int projection = first; projection < next; projection++)
             {
-                if (body[next] is not
+                if (body[projection] is not
                     {
                         Operands:
                         [
@@ -273,18 +289,9 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 saved.Remove((int)destination.Value);
-                next++;
             }
 
-            if (allocation > 0 && body[allocation - 1].Definition.Opcode == IsTaggedTuple
-                && ReadDictionaryConstructionHeap(body, next, dictionaryLookupImport) is int dictionaryHeap)
-            {
-                return dictionaryHeap;
-            }
-
-            return !dictionaryOnly && next + 1 < body.Count
-                && body[next] is { Definition.Opcode: TestHeap, Operands: [_, { Value.IsZero: true }] }
-                && body[next + 1].Definition.Opcode is PutTuple or PutList ? next : null;
+            return heap;
         }
 
         bool HasSavedAllocationInputs(
