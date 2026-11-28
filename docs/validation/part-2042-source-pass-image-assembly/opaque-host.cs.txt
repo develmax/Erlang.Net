@@ -1,0 +1,224 @@
+using System.Buffers.Binary;
+using System.Text;
+using System.Reflection;
+using Erlang;
+using Erlang.Compiler;
+
+const BindingFlags internalStatic = BindingFlags.NonPublic | BindingFlags.Static;
+const BindingFlags internalInstance = BindingFlags.NonPublic | BindingFlags.Instance;
+if (args is ["generate", var input, var output])
+{
+    foreach (string source in Directory.Exists(input) ? Directory.GetFiles(input, "*.erl") : new[] { input })
+    {
+        try
+        {
+            Type generation = typeof(CodeGeneration);
+            object preprocessor = generation.GetMethod("OpenBeamSource", internalStatic)!.Invoke(null, [source, Path.GetFullPath(Path.Combine(output, "../source/lib")), new string[] { Path.GetFullPath(Path.Combine(output, "../source/lib/stdlib/include")), Path.GetFullPath(Path.Combine(output, "../generated-inputs")) }, new BeamReleaseBuildProfile("10.0.6", source, Path.GetDirectoryName(source)!, [], [], PreprocessorDefinitions: new Dictionary<string, Term> { ["COMPILER_VSN"] = Term.String("10.0.6") })])!;
+            Type preprocessorType = preprocessor.GetType();
+            object tokens = preprocessorType.GetMethod("Run", internalInstance)!.Invoke(preprocessor, null)!;
+            string combined = (string)preprocessorType.GetProperty("CombinedSource", internalInstance)!.GetValue(preprocessor)!;
+            var parser = (Parser)Activator.CreateInstance(typeof(Parser), internalInstance, null, [combined, tokens, false], null)!;
+            ModuleDefinition module = parser.ParseModule() with { SourceFilePath = source };
+            string generated = (string)generation.GetMethod("ModuleCode", internalStatic)!.Invoke(null, [module, source, true])!;
+            File.WriteAllText(Path.Combine(output, Path.GetFileNameWithoutExtension(source) + ".cs"), generated);
+            Console.WriteLine($"{Path.GetFileName(source)} OK");
+        }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine($"{source}: {(error.InnerException ?? error)}");
+        }
+    }
+
+    return;
+}
+
+if (args is ["recompress", var sourceBeam, var normalized])
+{
+    File.WriteAllBytes(normalized, NormalizeCompression(File.ReadAllBytes(sourceBeam)));
+    return;
+}
+
+var selection = new RuntimeLibrarySelection([
+    RuntimeModuleSelection.Managed("lists"),
+    RuntimeModuleSelection.Managed("unicode_util"),
+    RuntimeModuleSelection.Managed("unicode", ["lists", "unicode_util"])
+]);
+await using var runtime = await ProcessRuntime.CreateAsync(selection,
+    RuntimeNativePrimitives.PersistentTermCore | RuntimeNativePrimitives.EtsStorageCore | RuntimeNativePrimitives.InternalScalars413,
+    CancellationToken.None);
+var invokeSource = typeof(Execution).GetMethods(internalStatic)
+    .Single(method => method.Name == "InvokeAsync" && method.GetParameters().Length == 6);
+void RegisterOpaque(ModuleDefinition definition)
+{
+    foreach (var (function, arity) in definition.Exports)
+    {
+        if (runtime.Modules.HasExport(definition.Name, function, arity)) continue;
+        runtime.Modules.RegisterSource(definition.Name, function, arity,
+            (context, arguments) => (ValueTask<Term>)invokeSource.Invoke(null,
+                [definition, function, context, arguments, null, null])!, definition);
+    }
+    runtime.Modules.PublishModule(definition.Name);
+}
+Exception? initializationFailure = null;
+var initialization = new Thread(() =>
+{
+    try
+    {
+        foreach (Type module in Assembly.GetExecutingAssembly().GetTypes()
+            .Where(type => type.Namespace == "Erlang.Generated" && type.Name.StartsWith("ErlangModule_", StringComparison.Ordinal)))
+        {
+            Console.Error.WriteLine("Registering " + module.Name);
+            if (module.Name == "ErlangModule_unicode") continue;
+            if (module.Name == "ErlangModule_os")
+            {
+                var definition = (ModuleDefinition)module.GetProperty("Definition")!.GetValue(null)!;
+                RegisterOpaque(definition with { Exports = definition.Exports.Where(key => key != ("getenv", 1)).ToArray() });
+                runtime.Modules.Register("os", "getenv", 1, (_, arguments) =>
+                {
+                    string? value = Environment.GetEnvironmentVariable(Term.Text(arguments[0]));
+                    return ValueTask.FromResult(value is null ? Term.A("false") : Term.String(value));
+                });
+                continue;
+            }
+            if (module.GetProperty("Definition")!.GetValue(null) is ModuleDefinition definitionForCompiler) RegisterOpaque(definitionForCompiler);
+        }
+    }
+    catch (Exception error)
+    {
+        initializationFailure = error;
+    }
+}, 32 * 1024 * 1024);
+initialization.Start();
+initialization.Join();
+if (initializationFailure is not null) throw initializationFailure;
+int remainingPassMessages = 1024;
+string? livePassPath = Environment.GetEnvironmentVariable("ERLANG_PASS_PROBE_LOG");
+runtime.Modules.Register("codex_pass_probe", "record", 2, (_, arguments) =>
+{
+    if (Interlocked.Decrement(ref remainingPassMessages) >= 0)
+    {
+        string message = $"{DateTimeOffset.UtcNow:O} {arguments[0]} {arguments[1]}";
+        Console.Error.WriteLine(message);
+        if (livePassPath is not null) File.AppendAllText(livePassPath, message + Environment.NewLine);
+    }
+    return ValueTask.FromResult<Term>(Term.A("ok"));
+});
+runtime.Modules.Register("code", "ensure_loaded", 1, (_, arguments) =>
+{
+    var module = (Atom)arguments[0];
+    return ValueTask.FromResult<Term>(runtime.Modules.IsModuleLoaded(module.Name)
+        ? Term.Tuple(Term.A("module"), module)
+        : Term.Tuple(Term.A("error"), Term.A("nofile")));
+});
+
+runtime.Modules.Register("file", "get_cwd", 0, (_, _) =>
+    ValueTask.FromResult<Term>(Term.Tuple(Term.A("error"), Term.A("enotsup"))));
+
+runtime.Modules.Register("io", "fwrite", 2, (_, arguments) =>
+{
+    Console.Error.WriteLine($"{arguments[0]} {arguments[1]}");
+    return ValueTask.FromResult<Term>(Term.A("ok"));
+});
+
+Term forms = Term.List(
+    Term.Tuple(Term.A("attribute"), Term.I(1), Term.A("module"), Term.A("probe")),
+    Term.Tuple(Term.A("attribute"), Term.I(2), Term.A("export"), Term.List(Term.Tuple(Term.A("f"), Term.I(0)))),
+    Term.Tuple(Term.A("function"), Term.I(3), Term.A("f"), Term.I(0),
+        Term.List(Term.Tuple(Term.A("clause"), Term.I(3), Nil.Value, Nil.Value,
+            Term.List(Term.Tuple(Term.A("atom"), Term.I(3), Term.A("hello")))))),
+    Term.Tuple(Term.A("eof"), Term.I(4))
+);
+Term options = Term.List(Term.A("binary"), Term.A("deterministic"), Term.A("no_spawn_compiler_process"),
+    Term.A("return_errors"), Term.A("return_warnings"));
+if (args is ["real", .. var real])
+{
+    if (real.Length % 2 != 0) throw new ArgumentException("Expected source-derived BEAM and output path pairs.");
+    for (int index = 0; index < real.Length; index += 2)
+    {
+        string generatedSourceBeam = real[index], compiledOutput = real[index + 1];
+        byte[] generated = File.ReadAllBytes(generatedSourceBeam);
+        var chunks = ReadChunks(generated).ToDictionary(chunk => chunk.Name, chunk => chunk.Data);
+        var debug = (TupleTerm)ExternalTermFormat.Decode(chunks["Dbgi"]);
+        var debugData = (TupleTerm)debug.Items[2];
+        var compileInfo = Cons.Items(ExternalTermFormat.Decode(chunks["CInf"]))
+            .OfType<TupleTerm>().ToDictionary(value => ((Atom)value.Items[0]).Name, value => value.Items[1]);
+        var configuration = Cons.Items(compileInfo.GetValueOrDefault("options", Nil.Value)).ToList();
+        if (compileInfo.TryGetValue("source", out Term? source))
+            configuration.Add(Term.Tuple(Term.A("source"), source));
+        configuration.AddRange([Term.A("binary"), Term.A("no_spawn_compiler_process"), Term.A("return_errors"), Term.A("return_warnings")]);
+        await Compile(debugData.Items[0], Cons.From(configuration), compiledOutput, normalize: false);
+    }
+}
+else
+{
+    await Compile(forms, options, args[0], normalize: false);
+}
+
+async Task Compile(Term moduleForms, Term compilerOptions, string outputName, bool normalize)
+{
+    var completion = new TaskCompletionSource<Term>(TaskCreationOptions.RunContinuationsAsynchronously);
+    var process = runtime.Spawn(async context =>
+    {
+        try
+        {
+            completion.SetResult(await runtime.Modules.Call(context, "compile", "noenv_forms", moduleForms, compilerOptions));
+        }
+        catch (Exception error)
+        {
+            if (error is ErlangException erlangError)
+                Console.Error.WriteLine(erlangError.StackTraceTerm);
+
+            completion.SetException(error);
+        }
+        return Term.A("ok");
+    });
+    Term result = await completion.Task.WaitAsync(TimeSpan.FromMinutes(12));
+    if (result is TupleTerm { Items: [Atom { Name: "ok" }, var module, BitString beam, ..] })
+    {
+        byte[] image = beam.ToArray();
+        File.WriteAllBytes(outputName, normalize ? NormalizeCompression(image) : image);
+        Console.WriteLine($"{module} BEAM {image.Length} bytes");
+    }
+    else
+    {
+        Console.WriteLine($"{outputName} {result}");
+        Environment.ExitCode = 1;
+    }
+    await process.Completion;
+}
+
+static IEnumerable<(string Name, byte[] Data)> ReadChunks(byte[] image)
+{
+    int offset = 12;
+    while (offset < image.Length)
+    {
+        string name = Encoding.ASCII.GetString(image, offset, 4);
+        int length = BinaryPrimitives.ReadInt32BigEndian(image.AsSpan(offset + 4, 4));
+        yield return (name, image.AsSpan(offset + 8, length).ToArray());
+        offset += 8 + ((length + 3) & -4);
+    }
+}
+
+static byte[] NormalizeCompression(byte[] image)
+{
+    MethodInfo encode = typeof(CodeGeneration).Assembly.GetType("Erlang.Compiler.BeamOtpEtfCompression")!
+        .GetMethod("Encode", BindingFlags.Static | BindingFlags.NonPublic)!;
+    using var output = new MemoryStream();
+    output.Write(image.AsSpan(0, 12));
+    var size = new byte[4];
+    foreach (var (name, payload) in ReadChunks(image))
+    {
+        byte[] data = name is "Dbgi" or "Docs" && payload.Length > 1 && payload[0] == 131 && payload[1] == 80
+            ? (byte[])encode.Invoke(null, [ExternalTermFormat.Decode(payload), name == "Dbgi"])!
+            : payload;
+        output.Write(Encoding.ASCII.GetBytes(name));
+        BinaryPrimitives.WriteInt32BigEndian(size, data.Length);
+        output.Write(size);
+        output.Write(data);
+        int padding = (-data.Length) & 3;
+        output.Write(new byte[padding]);
+    }
+    byte[] result = output.ToArray();
+    BinaryPrimitives.WriteInt32BigEndian(result.AsSpan(4, 4), result.Length - 8);
+    return result;
+}

@@ -4,7 +4,6 @@
 
 using System.Numerics;
 using System.Buffers.Binary;
-using System.Security.Cryptography;
 using System.Text;
 using static Erlang.Compiler.BeamEmissionFormat;
 using static Erlang.Compiler.BeamContainerWriter;
@@ -981,47 +980,20 @@ internal sealed partial class BeamModuleCompiler(
                 }
             })),
             (BeamWire.ExportsChunk, Payload(output => EmitFunctionTable(output, exports))),
-            .. (closures.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (ClosureChunk, Payload(output => EmitClosureTable(output, 0))) }),
+            .. (closures.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (ClosureChunk, Payload(EmitClosureTable)) }),
             .. (literalBytes.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (LiteralsChunk, Payload(EmitLiterals)) }),
             .. (maybeEnabled ? new[] { ("Meta", ExternalTermFormat.Encode(Cons.From([
                 Term.Tuple(Term.A("enabled_features"), Cons.From([Term.A(BeamMacroPreprocessor.MaybeFeature)]))
             ]))) } : Array.Empty<(string, byte[])>())
         ];
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.MD5);
-        foreach (var (_, payload) in essentials)
-        {
-            hash.AppendData(payload);
-        }
 
-        byte[] digest = hash.GetHashAndReset();
-        if (closures.Count != 0)
-        {
-            int oldUnique = (int)(BinaryPrimitives.ReadUInt32BigEndian(digest)
-                >> (FunctionCodeLayout.UniquePrefixBits - FunctionCodeLayout.OldUniqueBits));
-            int index = Array.FindIndex(essentials, chunk => chunk.Id == ClosureChunk);
-            essentials[index] = (ClosureChunk, Payload(output => EmitClosureTable(output, oldUnique)));
-        }
-
-        Term declared = Cons.From(metadata.Attributes.Select(attribute =>
-            Term.Tuple(Term.A(attribute.Name), ModuleCodeAttributes.Values(attribute.Value))));
-        byte[] attributes = ExternalTermFormat.Encode(ModuleCodeAttributes.WithDefaultVersion(declared, new BitString(digest)));
-        byte[] info = metadata.CompileInfo ?? ExternalTermFormat.Encode(Cons.From([Term.Tuple(Term.A("version"), Term.String(CompilerVersion))]));
-        byte[] debug = metadata.DebugInfo ?? ExternalTermFormat.Encode(Term.Tuple(
-            Term.A("debug_info_v1"),
-            Term.A("erl_abstract_code"),
-            Term.Tuple(Term.A("none"), Cons.From([Term.A("deterministic")]))
-        ));
-
-        return Write([
-            .. essentials,
-            ("LocT", Payload(output => EmitFunctionTable(output, locals))),
-            ("Attr", attributes),
-            ("CInf", info),
-            ("Dbgi", debug),
-            .. (metadata.Documentation is null ? Array.Empty<(string, byte[])>() : new[] { ("Docs", metadata.Documentation) }),
-            ("Line", Payload(EmitLines)),
-            ("Type", Payload(EmitTypes))
-        ]);
+        return BeamContainerWriter.WriteModule(
+            essentials,
+            Payload(output => EmitFunctionTable(output, locals)),
+            Payload(EmitLines),
+            Payload(EmitTypes),
+            metadata
+        );
     }
 
     private void StartFunction(

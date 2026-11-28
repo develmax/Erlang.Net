@@ -1,5 +1,7 @@
 # Next steps
 
+Feed source-derived forms and release profiles directly to the C# source-pass host. Keep the existing 78-image controls and expand the verified xref_scanner and httpd_esi witness scope using the current corpus rank. [Validation](validation/part-2042-source-pass-image-assembly/README.md).
+
 Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
 
 Trace frame allocation across branches where only a matched message or timeout branch requires saved arguments. Start with the remaining inet_res and socket cases and use gen_tcp_socket as a control. [Frame rank](validation/part-2038-builtin-comparison-types/baseline.rank.terms).

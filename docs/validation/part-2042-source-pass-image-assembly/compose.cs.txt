@@ -1,0 +1,69 @@
+using System.Buffers.Binary;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using Erlang.Compiler;
+using Erlang;
+
+if (args.Length != 3)
+    throw new ArgumentException("Expected a source-profile image, a source-pass image and an output path.");
+
+string[] essentialNames = ["AtU8", "Code", "StrT", "ImpT", "ExpT", "FunT", "LitT", "Meta"];
+var primary = Read(args[0]);
+var merged = Read(args[1]);
+foreach (string name in new[] { "Meta" })
+{
+    if (primary.TryGetValue(name, out var payload))
+        merged[name] = payload;
+    else
+        merged.Remove(name);
+}
+
+byte[] primaryDigest = Digest(primary);
+var withDefaultVersion = typeof(ModuleCodeAttributes).GetMethod("WithDefaultVersion", BindingFlags.Static | BindingFlags.NonPublic)!;
+Term primaryVersion = Cons.Items((Term)withDefaultVersion.Invoke(null, [Nil.Value, new BitString(primaryDigest)])!).Single();
+Term attributes = ExternalTermFormat.Decode(primary["Attr"]);
+var declared = Cons.Items(attributes).Where(attribute => !attribute.Equals(primaryVersion))
+    .Cast<TupleTerm>().Select(attribute => new ModuleAttribute(((Atom)attribute.Items[0]).Name, attribute.Items[1])).ToArray();
+Assembly compiler = typeof(ModuleAttribute).Assembly;
+Type metadataType = compiler.GetType("Erlang.Compiler.BeamModuleMetadata")!;
+object metadata = Activator.CreateInstance(metadataType,
+    [declared, primary.GetValueOrDefault("Docs"), primary["CInf"], primary["Dbgi"]])!;
+var essentials = essentialNames.Where(merged.ContainsKey).Select(name => (name, merged[name])).ToArray();
+var writeModule = compiler.GetType("Erlang.Compiler.BeamContainerWriter")!
+    .GetMethod("WriteModule", BindingFlags.Static | BindingFlags.NonPublic)!;
+byte[] result = (byte[])writeModule.Invoke(null, [essentials, merged["LocT"], merged["Line"], merged["Type"], metadata])!;
+File.WriteAllBytes(args[2], result);
+Console.WriteLine($"Production writer assembled {result.Length} bytes.");
+
+byte[] Digest(Dictionary<string, byte[]> chunks)
+{
+    using var hash = IncrementalHash.CreateHash(HashAlgorithmName.MD5);
+    foreach (string name in essentialNames)
+    {
+        if (!chunks.TryGetValue(name, out byte[]? bytes))
+            continue;
+        if (name == "FunT")
+        {
+            bytes = bytes.ToArray();
+            for (int entry = 24; entry + 4 <= bytes.Length; entry += 24)
+                bytes.AsSpan(entry, 4).Clear();
+        }
+        hash.AppendData(bytes);
+    }
+    return hash.GetHashAndReset();
+}
+
+static Dictionary<string, byte[]> Read(string path)
+{
+    byte[] image = File.ReadAllBytes(path);
+    var chunks = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+    for (int offset = 12; offset < image.Length;)
+    {
+        string name = Encoding.ASCII.GetString(image, offset, 4);
+        int length = BinaryPrimitives.ReadInt32BigEndian(image.AsSpan(offset + 4, 4));
+        chunks.Add(name, image.AsSpan(offset + 8, length).ToArray());
+        offset += 8 + ((length + 3) & -4);
+    }
+    return chunks;
+}

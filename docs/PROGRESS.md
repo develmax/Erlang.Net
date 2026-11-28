@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2042 shares BEAM image assembly. The direct emitter preserves all 78 compared outputs, with 57 Equal. The C# source-pass experiment reproduces the complete xref_scanner and httpd_esi images and their selected Windows ERTS observations. [Validation](validation/part-2042-source-pass-image-assembly/README.md).
+
 Part 2041 matches checked tuple projection registers and the allocation live prefix in xref_scanner. The 78-file scope stays at 57 Equal and 21 Different. Windows ERTS agrees on twelve scanner inputs. [Validation](validation/part-2041-shared-arity-registers/README.md).
 
 Part 2040 restores all 18,596 bytes of ex_frame_utils.beam and preserves the 56 prior equal images in its 78-file sample. Windows ERTS loads the six changed images and the command-event trace agrees on 42 wx calls. [Validation](validation/part-2040-call-frame-trim-cuts/README.md).

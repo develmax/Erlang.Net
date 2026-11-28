@@ -829,7 +829,7 @@ internal sealed partial class BeamModuleCompiler
     private int MapClosureEntryLabel(int entry) =>
         MapEmittedLabel(entry < 0 ? deferredEntries[entry] : entry);
 
-    private void EmitClosureTable(Stream output, int oldUnique)
+    private void EmitClosureTable(Stream output)
     {
         Word(output, closures.Count);
         for (int index = 0; index < closures.Count; index++)
@@ -840,7 +840,7 @@ internal sealed partial class BeamModuleCompiler
             Word(output, MapClosureEntryLabel(closure.Entry));
             Word(output, index);
             Word(output, closure.CaptureCount);
-            Word(output, oldUnique);
+            Word(output, 0);
         }
     }
 }

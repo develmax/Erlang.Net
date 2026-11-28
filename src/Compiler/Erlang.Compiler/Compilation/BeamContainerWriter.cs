@@ -1,11 +1,77 @@
 using System.Buffers.Binary;
+using System.Security.Cryptography;
 using System.Text;
+using static Erlang.Compiler.BeamEmissionFormat;
 
 namespace Erlang.Compiler;
 
 internal static class BeamContainerWriter
 {
     private const int ChunkAlignment = 4;
+
+    private const int ClosureRecordBytes = 6 * sizeof(int);
+    private const int ClosureUniqueFieldOffset = 5 * sizeof(int);
+
+    internal static byte[] WriteModule(
+        (string Id, byte[] Payload)[] essentialChunks,
+        byte[] locals,
+        byte[] lines,
+        byte[] types,
+        BeamModuleMetadata metadata
+    )
+    {
+        var essentials = essentialChunks.ToArray();
+        int closures = Array.FindIndex(essentials, chunk => chunk.Id == ClosureChunk);
+        byte[]? closurePayload = closures < 0 ? null : essentials[closures].Payload.ToArray();
+        if (closurePayload is not null)
+        {
+            SetClosureUnique(closurePayload, 0);
+            essentials[closures] = (ClosureChunk, closurePayload);
+        }
+
+        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.MD5);
+        foreach (var (_, payload) in essentials)
+        {
+            hash.AppendData(payload);
+        }
+
+        byte[] digest = hash.GetHashAndReset();
+        if (closurePayload is not null)
+        {
+            uint oldUnique = BinaryPrimitives.ReadUInt32BigEndian(digest)
+                >> (FunctionCodeLayout.UniquePrefixBits - FunctionCodeLayout.OldUniqueBits);
+            SetClosureUnique(closurePayload, oldUnique);
+        }
+
+        Term declared = Cons.From(metadata.Attributes.Select(attribute =>
+            Term.Tuple(Term.A(attribute.Name), ModuleCodeAttributes.Values(attribute.Value))));
+        byte[] attributes = ExternalTermFormat.Encode(ModuleCodeAttributes.WithDefaultVersion(declared, new BitString(digest)));
+        byte[] info = metadata.CompileInfo ?? ExternalTermFormat.Encode(Cons.From([Term.Tuple(Term.A("version"), Term.String(CompilerVersion))]));
+        byte[] debug = metadata.DebugInfo ?? ExternalTermFormat.Encode(Term.Tuple(
+            Term.A("debug_info_v1"),
+            Term.A("erl_abstract_code"),
+            Term.Tuple(Term.A("none"), Cons.From([Term.A("deterministic")]))
+        ));
+
+        return Write([
+            .. essentials,
+            ("LocT", locals),
+            ("Attr", attributes),
+            ("CInf", info),
+            ("Dbgi", debug),
+            .. (metadata.Documentation is null ? Array.Empty<(string, byte[])>() : new[] { ("Docs", metadata.Documentation) }),
+            ("Line", lines),
+            ("Type", types)
+        ]);
+    }
+
+    private static void SetClosureUnique(Span<byte> payload, uint unique)
+    {
+        for (int offset = sizeof(int) + ClosureUniqueFieldOffset; offset + sizeof(int) <= payload.Length; offset += ClosureRecordBytes)
+        {
+            BinaryPrimitives.WriteUInt32BigEndian(payload.Slice(offset, sizeof(int)), unique);
+        }
+    }
 
     internal static byte[] Write(IEnumerable<(string Id, byte[] Payload)> chunks)
     {

@@ -1,0 +1,44 @@
+Registering ErlangModule_array
+Registering ErlangModule_base64
+Registering ErlangModule_beam_a
+Registering ErlangModule_beam_asm
+Registering ErlangModule_beam_block
+Registering ErlangModule_beam_bounds
+Registering ErlangModule_beam_call_types
+Registering ErlangModule_beam_clean
+Registering ErlangModule_beam_core_to_ssa
+Registering ErlangModule_beam_dict
+Registering ErlangModule_beam_disasm
+Registering ErlangModule_beam_doc
+Registering ErlangModule_beam_flatten
+Registering ErlangModule_beam_jump
+Registering ErlangModule_beam_listing
+Registering ErlangModule_beam_opcodes
+Registering ErlangModule_beam_ssa
+Registering ErlangModule_beam_ssa_alias
+Registering ErlangModule_beam_ssa_bc_size
+Registering ErlangModule_beam_ssa_bool
+Registering ErlangModule_beam_ssa_bsm
+Registering ErlangModule_beam_ssa_check
+Registering ErlangModule_beam_ssa_codegen
+Registering ErlangModule_beam_ssa_dead
+Registering ErlangModule_beam_ssa_destructive_update
+Registering ErlangModule_beam_ssa_lint
+Registering ErlangModule_beam_ssa_opt
+Registering ErlangModule_beam_ssa_pp
+Registering ErlangModule_beam_ssa_pre_codegen
+Registering ErlangModule_beam_ssa_recv
+Registering ErlangModule_beam_ssa_share
+Registering ErlangModule_beam_ssa_ss
+Registering ErlangModule_beam_ssa_throw
+Registering ErlangModule_beam_ssa_type
+Registering ErlangModule_beam_trim
+Registering ErlangModule_beam_types
+Registering ErlangModule_beam_utils
+Registering ErlangModule_beam_validator
+Registering ErlangModule_beam_z
+Registering ErlangModule_binary
+Unhandled exception. System.ArgumentException: An item with the same key has already been added. Key: (binary, replace, 3)
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-source-pass-bootstrap\opaque-runner\Program.cs:line 92
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-source-pass-bootstrap\opaque-runner\Program.cs:line 147
+   at Program.<Main>(String[] args)

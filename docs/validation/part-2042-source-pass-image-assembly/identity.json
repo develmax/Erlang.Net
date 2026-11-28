@@ -1,0 +1,47 @@
+{
+  "Parent": "0cdb6baecc7ef89bf5b27c21109ca8a70ccdfa10",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "2309FEFC7B16900CAE1F6DA061D9E034D7F1EB9C2D7415F5BE80EC096FF5AEC3",
+  "ProfilesProducedBy": "Part 2038 baseline C# compilation",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamContainerWriter.cs",
+      "Sha256": "8FF513DFF18378CF8475D66B92754C741D042586CCE436B949185A558C7A9AD1"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.Closures.cs",
+      "Sha256": "D92BFFD9790DCF44480662A2CDDBEF6AACFBDD4FB3CEE54D0D7CA82F3BC4F7E0"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "61F223F0D5B3C58D712A2B53BFEA6DD80541C5191E26CF2EC4DCC8229731A8A5"
+    }
+  ],
+  "DirectWholeFileGains": [],
+  "DirectWholeFileLosses": [],
+  "ExperimentalReleaseComparison": {
+    "Equal": 2,
+    "Different": 0,
+    "Unsupported": 0,
+    "SourceRejected": 0,
+    "Witnesses": [
+      {
+        "Module": "xref_scanner",
+        "SourceProfileSha256": "A226EA89D566AC01366AFC384905AB883C35A99CC6B5BC9DE05EF5626F870A60",
+        "SourcePassSha256": "64CEB86A61601BEE035241596A60A183662BBCFAC93A9C134ABC7F561952DC99",
+        "WholeFileSha256": "F4255E3DFD2F2E575A955DB60A761B440F0A35A434707CB3CD0C5B22FB66FF9A",
+        "BehaviorSha256": "54C626F2E2A4EDF45D01063ADF1840D43C621334467F6A8B198A12A00D559A39"
+      },
+      {
+        "Module": "httpd_esi",
+        "SourceProfileSha256": "0351D94CA6AE26776809E99F45E07F19DF052D3A88ACBFCC61C8AD1AF13E43E8",
+        "SourcePassSha256": "9FA7FE03067BE131BC3B473C84F43640A4ECF478F4E8C5857AE0EDD936D44E54",
+        "WholeFileSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+        "BehaviorSha256": "7462145824D26D9AA5A4D5EABC7AB6459A9C55A031133877E3E49199E59AB128"
+      }
+    ]
+  }
+}
