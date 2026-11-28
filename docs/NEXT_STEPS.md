@@ -1,5 +1,7 @@
 # Next steps
 
+Apply OTP Boolean argument facts to the grouped cons decisions and coalesce the consecutive labels entering the same wait instruction. Continue the owned-frame liveness group for call results and retained arguments. [Validation](validation/part-2033-cons-head-and-receive-results/README.md).
+
 Share constructor decisions for distinct tagged list heads and eliminate discarded timeout results while retaining receive timing, effects and case labels. Preserve the two replayed historical byte matches as independent witnesses for selector liveness and trim placement. [Validation](validation/part-2032-owned-tuple-case-types/README.md).
 
 Check the remaining closed local-case differences in tag-test typing and cold exit placement. For the two replayed historical matches, compare selector-carrier liveness across list dispatch and the original kill-set cost used by OTP trimming. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).

@@ -1,0 +1,162 @@
+[
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_check.beam",
+    "Exit": 0,
+    "Observation": "{asn1ct_check,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_run.beam",
+    "Exit": 0,
+    "Observation": "{ct_run,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server.beam",
+    "Exit": 0,
+    "Observation": "{test_server,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_ctrl.beam",
+    "Exit": 0,
+    "Observation": "{test_server_ctrl,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_bc_size.beam",
+    "Exit": 0,
+    "Observation": "{beam_ssa_bc_size,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_trim.beam",
+    "Exit": 0,
+    "Observation": "{beam_trim,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_peer.beam",
+    "Exit": 0,
+    "Observation": "{diameter_peer,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_service.beam",
+    "Exit": 0,
+    "Observation": "{diameter_service,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\edoc-1.5\\ebin\\edoc_run.beam",
+    "Exit": 0,
+    "Observation": "{edoc_run,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\eldap-1.3.1\\ebin\\eldap.beam",
+    "Exit": 0,
+    "Observation": "{eldap,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\erlang.beam",
+    "Exit": 0,
+    "Observation": "{erlang,prepared,preloaded}."
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\erts_internal.beam",
+    "Exit": 0,
+    "Observation": "{erts_internal,prepared,preloaded}."
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\prim_inet.beam",
+    "Exit": 0,
+    "Observation": "{prim_inet,prepared,preloaded}."
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_proc.beam",
+    "Exit": 0,
+    "Observation": "{eunit_proc,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_server.beam",
+    "Exit": 0,
+    "Observation": "{eunit_server,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\httpd_request_handler.beam",
+    "Exit": 0,
+    "Observation": "{httpd_request_handler,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\dist_ac.beam",
+    "Exit": 0,
+    "Observation": "{dist_ac,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\net_kernel.beam",
+    "Exit": 0,
+    "Observation": "{net_kernel,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\user_drv.beam",
+    "Exit": 0,
+    "Observation": "{user_drv,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\user_sup.beam",
+    "Exit": 0,
+    "Observation": "{user_sup,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\doc\\examples\\meas\\megaco_codec_mstone1.beam",
+    "Exit": 0,
+    "Observation": "{megaco_codec_mstone1,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_controller.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_controller,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\etop.beam",
+    "Exit": 0,
+    "Observation": "{etop,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\ttb.beam",
+    "Exit": 0,
+    "Observation": "{ttb,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\parsetools-2.8\\ebin\\yecc.beam",
+    "Exit": 0,
+    "Observation": "{yecc,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\reltool-1.1\\ebin\\reltool_fgraph_win.beam",
+    "Exit": 0,
+    "Observation": "{reltool_fgraph_win,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\runtime_tools-2.5\\ebin\\dbg.beam",
+    "Exit": 0,
+    "Observation": "{dbg,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\runtime_tools-2.5\\ebin\\scheduler.beam",
+    "Exit": 0,
+    "Observation": "{scheduler,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\sasl-4.4\\ebin\\systools_make.beam",
+    "Exit": 0,
+    "Observation": "{systools_make,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\inet_tls_dist.beam",
+    "Exit": 0,
+    "Observation": "{inet_tls_dist,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\erl_tar.beam",
+    "Exit": 0,
+    "Observation": "{erl_tar,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\shell.beam",
+    "Exit": 0,
+    "Observation": "{shell,prepared,{loaded,true}}."
+  }
+]

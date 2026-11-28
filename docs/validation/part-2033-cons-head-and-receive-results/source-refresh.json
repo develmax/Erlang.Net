@@ -1,0 +1,73 @@
+{
+  "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+    "Old": "5A7A230A36B89DB5104AB2DA2BD6B06A109BE743639168B3E0B12EB4E0C0D512",
+    "New": "828F0A75D7C650426D9EA51111648478683A8963EC385843EE0EF2346F1D0F4D",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ConsHeadTupleGroups.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SelectiveReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+    "Old": "720B501BAD36EFDC0C6D625CDF2793B479E8EFBDC34CC053720E6EB9E40CAE2D",
+    "New": "CFBC811E9B1B8C2900D12EE0436BB35656E0F25CCB7DCADC438609E8E218C552",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ConsHeadTupleGroups.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SelectiveReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+    "Old": "2B12CAC55E19CE0C4C5D7087388BDC5BC48B30ABD7A82CC2E10FFFD461486422",
+    "New": "4F443C0DA1F6BFC7405908005B5F2458EB23078BF361BC5641E3218E739E4FD4",
+    "Rows": [
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+    ]
+  },
+  ".github/workflows/nif-upgrade-integrated.yml": {
+    "Old": "457D5F01F06BA2815882F8D8B2426B6392A726D6A451AA3AEDE671397A3B997F",
+    "New": "2F2F8B3E0534A92B004BFAC50A442C20F8B37EBBF75DBD1DDD8A6D18A18D9F80"
+  },
+  "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+    "Old": "D8C5CB4DEB2B9F394808C24A555A586FA3479338CBB6D64C7FBDEC127F4CA2EE",
+    "New": "FCDC3CC4157C995C8E1507F2C20A899577B57D62376DF5FE4AA083AD8BBE81EA",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+    ]
+  },
+  "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+    "Old": "EAC9D00B8B8E27C0580461876AC870C39B84ED23B2D404175D195325662B818B",
+    "New": "E6C9B20B82656FAE297F6F5D5A2AC5E28F72AEB639D7D0641D2B25EFFD68BEFF",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+      "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ConsHeadTupleGroups.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SelectiveReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs"
+    ]
+  },
+  ".github/workflows/nif-pending-native.yml": {
+    "Old": "41392E8D7471A57B271816452B85FB3358031F75B8FFA01F30F86908B9D438C7",
+    "New": "7369C898A2F46FE3E000A5A3AF301A770E2CFDF160FD74D2A8CE60CB8EE929D5"
+  },
+  "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+    "Old": "298A1F3A948C40D697677554733B80B24C12174F0B69786133E1420EB05F6E0E",
+    "New": "E7ABD7FDA3314610888E96B09D1FF1CF69DE7E9AE651286170A31126FB14E9EB",
+    "Rows": [
+      ".github/workflows/nif-pending-native.yml",
+      "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ConsHeadTupleGroups.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SelectiveReceive.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs"
+    ]
+  },
+  ".github/workflows/nif-reallocation-native.yml": {
+    "Old": "95BAE47B06540526851D21A07D544504D4D5FEAC5531ED5C20B03FF225855B75",
+    "New": "4FC38EAAB598E91155C235C7759DF0804AB3D890B69E513C9DDDE1508E54A981"
+  }
+}

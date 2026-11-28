@@ -1,0 +1,35 @@
+{
+  "Parent": "144f8511df825e721024813e7d1dd73f72130345",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "08572F678C4E0ACA9A0947D3C3BDBC2C4CE7BA4BC392C5067310C997D19DDA80",
+  "ParentCompilerSha256": "BD124E3B4AC85E00C4A5B88A2CA1E33AD43097EFAD58A97536D9046BB8BAADE2",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ConsHeadTupleGroups.cs",
+      "Sha256": "767FC6AD55D2C91725ADC7C6CFC1F7FF686DC9CCDE5C33663FEA8894AA150DD9"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "Sha256": "3C30796B9425C39E13264FF575A699EB7EC377B4F4F28F2DB3B1DA884352A8E0"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SelectiveReceive.cs",
+      "Sha256": "478E478661F019DCD2C5B40D58522987807D0C6E57E8EEE852BCE2B4DDDB81CE"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs",
+      "Sha256": "A196383D26E65CB26AEA52F4C55C475E423DF7DA0A22F2E2ED91F636FBA3FD92"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamConsHeadTupleGroupChecks.cs",
+      "Sha256": "EBC9FEC4CC907FAB94043294BBDAD9B5D1CBED6D1BB6EA7120538DDBA6E40ECF"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Receive/BeamZeroSelectiveTimeoutChecks.cs",
+      "Sha256": "B163BB807005C9594E81DD45B1AFFEB7A058CF50B99B631191BA6154364BBC2A"
+    }
+  ]
+}

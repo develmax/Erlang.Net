@@ -11716,7 +11716,7 @@ internal sealed partial class BeamModuleCompiler
                         break;
                     }
 
-                    EmitReceive(receive, exports);
+                    EmitReceive(receive, exports, discardResult: !returnValue && match is null && !owner.ModuleOptimizationDisabled);
                     BindResult();
 
                     return;
@@ -11859,6 +11859,10 @@ internal sealed partial class BeamModuleCompiler
             switch (expression)
             {
                 case Expr.If conditional when guardFailure is null && TryEmitDiscardedLiteralConditional(conditional):
+                    return;
+                case Expr.Receive receive when guardFailure is null && !owner.ModuleOptimizationDisabled:
+                    EmitReceive(receive, discardResult: true);
+
                     return;
                 case Expr.Literal:
                     return;

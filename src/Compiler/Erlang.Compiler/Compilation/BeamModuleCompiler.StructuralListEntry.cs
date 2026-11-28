@@ -181,7 +181,9 @@ internal sealed partial class BeamModuleCompiler
                 listInput,
                 consCount,
                 reuseTail,
-                unusedFieldsByBranch
+                unusedFieldsByBranch,
+                fallbackDiscardsHead: lastPattern.Items is [var fallbackHead]
+                    && DiscardStructuralTupleField(fallbackHead, unusedFieldsByBranch[consCount - 1])
             ) : null;
             if (requireGroupedHead && consHeadGroups is null)
             {
@@ -297,7 +299,14 @@ internal sealed partial class BeamModuleCompiler
                 int nextRegister = branch < consCount ? firstConsScratch : arity;
                 if (groupedHead.group is { } sharedHead)
                 {
-                    nextRegister += sharedHead.Fields.Length;
+                    int reserved = sharedHead.Fields.Length - (sharedHead.ReuseHead ? 1 : 0);
+                    if (sharedHead.ReuseHead && sharedHead.Fields is [0, 1] && groupedHead.row.TagBinding is null)
+                    {
+                        // The select consumes X[tag]. Reuse it in this branch.
+                        reserved--;
+                    }
+
+                    nextRegister += reserved;
                 }
 
                 bool shapeChecked = checkedHeads.TryGetValue(branch, out bool sharesDiscriminator);
@@ -534,7 +543,12 @@ internal sealed partial class BeamModuleCompiler
 
                             return true;
                         case Pattern.List list:
-                            return ReadList(list, 0, register);
+                            return ReadList(
+                                list,
+                                0,
+                                register,
+                                preserveSource
+                            );
                         default:
                             return false;
                     }
@@ -550,7 +564,7 @@ internal sealed partial class BeamModuleCompiler
                     for (int column = 1; column < group.Fields.Length; column++)
                     {
                         Pattern member = row.Tuple.Items[group.Fields[column]];
-                        if (!DiscardTupleField(member) && !ReadPattern(member, firstConsScratch + column))
+                        if (!DiscardTupleField(member) && !ReadPattern(member, group.Register(column, head, firstConsScratch)))
                         {
                             return false;
                         }
@@ -561,7 +575,12 @@ internal sealed partial class BeamModuleCompiler
 
                 bool DiscardTupleField(Pattern member) => DiscardStructuralTupleField(member, unusedFields);
 
-                bool ReadList(Pattern.List list, int index, int register)
+                bool ReadList(
+                    Pattern.List list,
+                    int index,
+                    int register,
+                    bool preserveSource = false
+                )
                 {
                     if (index == list.Items.Count)
                     {
@@ -572,8 +591,9 @@ internal sealed partial class BeamModuleCompiler
                     bool readHead = !IsDiscarded(list.Items[index]);
                     bool readTail = index + 1 < list.Items.Count || !IsDiscarded(list.Tail);
                     // A flat, closed head binds only its fields. The current cons is dead after each read.
-                    bool reuseInnerHead = flatListGenerator && branch == 0 && register == head
-                        && ReferenceEquals(list, ((Pattern.List)clause.Patterns[listInput]).Items[0]);
+                    bool reuseInnerHead = register == head
+                        && (flatListGenerator && branch == 0 && ReferenceEquals(list, ((Pattern.List)clause.Patterns[listInput]).Items[0])
+                            || groupedHead.group is { ReuseHead: true } && !preserveSource && !bindings.ContainsValue(register));
                     if (nextRegister + (readHead ? 1 : 0) + (readTail && !reuseInnerHead ? 1 : 0) > FirstReservedXRegister)
                     {
                         return false;

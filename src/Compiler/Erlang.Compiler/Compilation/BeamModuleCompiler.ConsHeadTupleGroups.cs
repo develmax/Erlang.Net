@@ -13,14 +13,24 @@ internal sealed partial class BeamModuleCompiler
             global::Erlang.Pattern.Variable? TagBinding
         );
 
-        private sealed record ConsHeadTupleGroup(int Arity, ConsHeadTupleRow[] Rows, int[] Fields);
+        private sealed record ConsHeadTupleGroup(
+            int Arity,
+            ConsHeadTupleRow[] Rows,
+            int[] Fields,
+            bool ReuseHead
+        )
+        {
+            internal int Register(int column, int head, int scratch) =>
+                ReuseHead && column == Fields.Length - 1 ? head : scratch + column;
+        }
 
         private ConsHeadTupleGroup[]? ReadConsHeadTupleGroups(
             Clause[] clauses,
             int input,
             int consCount,
             bool retainsTail,
-            HashSet<string>[] unusedFields
+            HashSet<string>[] unusedFields,
+            bool fallbackDiscardsHead
         )
         {
             if (!retainsTail || consCount < 3 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled)
@@ -34,7 +44,7 @@ internal sealed partial class BeamModuleCompiler
                 var list = (global::Erlang.Pattern.List)clauses[branch].Patterns[input];
                 if (list is not { Items: [global::Erlang.Pattern.Tuple { Items.Count: > 0 } tuple], Tail: global::Erlang.Pattern.Variable }
                     || clauses[branch].Patterns.Where((_, index) => index != input).Any(pattern =>
-                        pattern is not (global::Erlang.Pattern.Variable or global::Erlang.Pattern.Any)))
+                        pattern is not (global::Erlang.Pattern.Variable or global::Erlang.Pattern.Any or global::Erlang.Pattern.Literal)))
                 {
                     return null;
                 }
@@ -82,7 +92,12 @@ internal sealed partial class BeamModuleCompiler
                 int[] fields = [0, .. Enumerable.Range(1, bucket.Key - 1).Where(field =>
                     bucket.Any(row => !DiscardStructuralTupleField(row.Tuple.Items[field], unusedFields[row.Branch])))];
 
-                return new ConsHeadTupleGroup(bucket.Key, bucket.ToArray(), fields);
+                return new ConsHeadTupleGroup(
+                    bucket.Key,
+                    bucket.ToArray(),
+                    fields,
+                    fallbackDiscardsHead && fields.Length > 1
+                );
             }).ToArray();
         }
 
@@ -124,7 +139,7 @@ internal sealed partial class BeamModuleCompiler
 
                 for (int field = 0; field < group.Fields.Length; field++)
                 {
-                    owner.EmitTuplePart(head, group.Fields[field], firstScratch + field);
+                    owner.EmitTuplePart(head, group.Fields[field], group.Register(field, head, firstScratch));
                 }
 
                 if (group.Rows is [var single])

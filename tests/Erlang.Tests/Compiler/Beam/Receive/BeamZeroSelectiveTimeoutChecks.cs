@@ -12,7 +12,7 @@ internal static class BeamZeroSelectiveTimeoutChecks
     private const string IncorrectQueue = "The immediate timeout changed the mailbox scan or retained message order.";
     private const string Source = """
         -module(beam_zero_selective_timeout).
-        -export([poll/1, positive/1, dynamic/2]).
+        -export([poll/1, positive/1, dynamic/2, pause/1]).
 
         poll(Key) ->
             receive
@@ -34,6 +34,10 @@ internal static class BeamZeroSelectiveTimeoutChecks
             after Milliseconds ->
                 expired
             end.
+
+        pause(Milliseconds) ->
+            receive after Milliseconds -> discarded end,
+            done.
         """;
 
     internal static async Task Run()
@@ -43,6 +47,13 @@ internal static class BeamZeroSelectiveTimeoutChecks
         RequireWait(code, "poll", false);
         RequireWait(code, "positive", true);
         RequireWait(code, "dynamic", true);
+        byte[] pause = ReadOpcodes(code, "pause");
+        int timeout = Array.IndexOf(pause, ReceiveTimeout);
+        if (!pause.Contains(WaitTimeout) || timeout < 0 || pause.Skip(timeout + 1).Count(opcode => opcode == Move) != 1)
+        {
+            throw new InvalidOperationException(IncorrectWait);
+        }
+
         BeamModule beam = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -52,10 +63,12 @@ internal static class BeamZeroSelectiveTimeoutChecks
             Term other = Term.Tuple(Term.A("packet"), Term.A("wrong"), Term.I(1));
             context.Mailbox.Send(other);
             Term expired = await beam.Invoke(context, "poll", key);
+            Term paused = await beam.Invoke(context, "pause", Term.I(1));
             context.Mailbox.Send(Term.Tuple(Term.A("packet"), key, Term.I(2)));
             Term accepted = await beam.Invoke(context, "poll", key);
             Term? retained = await context.ReceiveAsync(value => value, TimeSpan.Zero);
-            if (!expired.Equals(Term.A("expired")) || !accepted.Equals(Term.I(2)) || !other.Equals(retained)
+            if (!expired.Equals(Term.A("expired")) || !paused.Equals(Term.A("done"))
+                || !accepted.Equals(Term.I(2)) || !other.Equals(retained)
                 || await context.ReceiveAsync(value => value, TimeSpan.Zero) is not null)
             {
                 throw new InvalidOperationException(IncorrectQueue);
@@ -67,17 +80,23 @@ internal static class BeamZeroSelectiveTimeoutChecks
 
     private static void RequireWait(object code, string name, bool timedWait)
     {
+        byte[] opcodes = ReadOpcodes(code, name);
+        if (!opcodes.Contains(LoopReceive) || !opcodes.Contains(ReceiveTimeout) || opcodes.Contains(WaitTimeout) != timedWait)
+        {
+            throw new InvalidOperationException(IncorrectWait);
+        }
+    }
+
+    private static byte[] ReadOpcodes(object code, string name)
+    {
         var functions = (IEnumerable)Property(code, "Functions");
         object function = functions.Cast<object>().Single(item => (string)Property(item, "Name") == name);
         int first = (int)Property(function, "FirstInstructionIndex");
         int end = (int)Property(function, "EndInstructionIndex");
         var instructions = (IEnumerable)Property(code, "Instructions");
-        byte[] opcodes = instructions.Cast<object>().Skip(first).Take(end - first)
+
+        return instructions.Cast<object>().Skip(first).Take(end - first)
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode"))
             .ToArray();
-        if (!opcodes.Contains(LoopReceive) || !opcodes.Contains(ReceiveTimeout) || opcodes.Contains(WaitTimeout) != timedWait)
-        {
-            throw new InvalidOperationException(IncorrectWait);
-        }
     }
 }
