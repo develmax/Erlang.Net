@@ -1,0 +1,12 @@
+{"Fun",{ok,[{cast,1,'Fun'},{'$end',8388608}]}}.
+{"Var",{ok,[{var,1,'Var'},{'$end',8388608}]}}.
+{"site:callee/1",{ok,[{vertex,1,{constant,'Fun',vertex,{site,callee,1}}},{'$end',8388608}]}}.
+{"site:main/0 -> target:callee/1",{ok,[{edge,1,{constant,'Fun',edge,{{site,main,0},{target,callee,1}}}},{'$end',8388608}]}}.
+{"a -> b",{ok,[{edge,1,{constant,unknown,edge,{a,b}}},{'$end',8388608}]}}.
+{"{a,b}",{ok,[{edge,1,{constant,unknown,edge,{a,b}}},{'$end',8388608}]}}.
+{"{site,callee,1}",{ok,[{vertex,1,{constant,'Fun',vertex,{site,callee,1}}},{'$end',8388608}]}}.
+{"E : Fun",{ok,[{var,1,'E'},{decl,1,'Fun'},{'$end',8388608}]}}.
+{"V := Mod",{ok,[{var,1,'V'},{':=',1},{cast,1,'Mod'},{'$end',8388608}]}}.
+{"|||",{ok,[{'|||',1},{'$end',8388608}]}}.
+{"X -1",{ok,[{var,1,'X'},{integer,1,-1},{'$end',8388608}]}}.
+{"name 'unclosed",{error,"unterminated atom starting with 'unclosed'",1}}.

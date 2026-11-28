@@ -42,6 +42,7 @@ if (BeamCorpusOptions.Parse(args) is not { } options)
 }
 
 bool measure = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_TIMINGS") == "1";
+bool recordProgress = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_PROGRESS") == "1";
 long setupStart = measure ? Stopwatch.GetTimestamp() : 0;
 args = options.Paths;
 
@@ -68,6 +69,14 @@ if (!Path.IsPathRooted(reportRelativeToOtp) && !reportRelativeToOtp.StartsWith("
 
     return 2;
 }
+string? progressPath = recordProgress ? report + ".progress.jsonl" : null;
+if (progressPath is not null && File.Exists(progressPath))
+{
+    Console.Error.WriteLine(BeamCorpusDiagnostics.ProgressPathAlreadyExists);
+
+    return 2;
+}
+
 string? publicKeyHeaders = args.Length >= 3 ? Path.GetFullPath(args[2]) : null;
 if (publicKeyHeaders is not null && !Directory.Exists(publicKeyHeaders))
 {
@@ -139,6 +148,18 @@ if (options.PassProvider is { } provider)
 await using var passCompiler = passModules is null ? null : await BeamSourcePassCompiler.CreateAsync(passModules);
 var sources = Directory.EnumerateFiles(root, "*.erl", SearchOption.AllDirectories)
     .ToLookup(path => (Application(path), Path.GetFileNameWithoutExtension(path)));
+if (progressPath is not null)
+{
+    Directory.CreateDirectory(Path.GetDirectoryName(progressPath)!);
+}
+using StreamWriter? progress = progressPath is null
+    ? null : new StreamWriter(new FileStream(
+        progressPath,
+        FileMode.CreateNew,
+        FileAccess.Write,
+        FileShare.Read
+    ))
+    { AutoFlush = true };
 var results = new BeamCorpusResult[beams.Length];
 double[]? elapsedByModule = measure ? new double[beams.Length] : null;
 long comparisonStart = measure ? Stopwatch.GetTimestamp() : 0;
@@ -148,11 +169,22 @@ await Parallel.ForAsync(
     new ParallelOptions { MaxDegreeOfParallelism = options.Jobs },
     async (index, cancellation) =>
     {
-        long started = measure ? Stopwatch.GetTimestamp() : 0;
-        results[index] = await Compare(beams[index], cancellation);
+        long started = measure || progress is not null ? Stopwatch.GetTimestamp() : 0;
+        BeamCorpusResult result = await Compare(beams[index], cancellation);
+        results[index] = result;
+        double milliseconds = started == 0 ? 0 : Stopwatch.GetElapsedTime(started).TotalMilliseconds;
         if (elapsedByModule is not null)
         {
-            elapsedByModule[index] = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            elapsedByModule[index] = milliseconds;
+        }
+
+        if (progress is not null)
+        {
+            string line = JsonSerializer.Serialize(new { Result = result, Milliseconds = milliseconds });
+            lock (progress)
+            {
+                progress.WriteLine(line);
+            }
         }
     }
 );

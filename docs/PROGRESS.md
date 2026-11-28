@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2053 saves completed corpus observations as individually flushed JSON Lines records. A two-file direct comparison preserves both output hashes and reproduces twelve scanner outcomes in Windows ERTS. [Validation](validation/part-2053-corpus-progress-stream/README.md).
+
 Part 2052 emits three exact release files with the ordinary source-pass host. beam_utils and asn1ct_value gain equality after fixing their private worker binding, and httpd_esi remains exact. Eleven focused managed checks, fourteen release outcomes and the original 115-value apply comparison pass. [Validation](validation/part-2052-compiler-owned-workers/README.md).
 
 Part 2051 verifies four full source-pass images and eighteen Windows ERTS observations. binary, erl_anno and erl_bits gain equality relative to the direct baseline, while crypto_ec_curves retains it. [Validation](validation/part-2051-source-pass-binary-scope/README.md).

@@ -1,0 +1,15 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 45.5516,
+  "ComparisonMilliseconds": 2312.3718,
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+      "Milliseconds": 1938.6502
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\xref_scanner.beam",
+      "Milliseconds": 2300.3589
+    }
+  ]
+}
