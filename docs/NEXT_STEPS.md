@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the highest-coverage frame lifetime witnesses and the two regressions reproduced against archived byte-equal builds. Use current output, pinned SSA reservations and scoped ERTS checks to verify the next shared change. [Ranked remaining work](validation/part-2018-checked-heap-roots/residual-worklist.md).
+
 Trace the pre-call placement of live values in the two effect branches still differing in check_flags/3. Confirm the captured order on a source fixture with separate owners and on already matching files before modifying the shared allocation path. [Validation](validation/part-2036-checked-wait-frame/README.md).
 
 Continue the shared frame ownership group that separates a checked call result from values retained on another arm. Confirm the operand allocation and release order against reference source before changing the earlier allocation pass. [Validation](validation/part-2035-owned-constructor-roots/README.md).

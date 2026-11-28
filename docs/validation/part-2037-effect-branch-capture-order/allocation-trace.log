@@ -1,0 +1,126 @@
+TRACE before LowerPreparedMapDefaults
+label unsigned:4
+is_nonempty_list label:5 x:0
+get_list x:0 x:3 x:0
+is_tuple label:6 x:3
+test_arity label:6 x:3 unsigned:2
+get_tuple_element x:3 unsigned:0 x:4
+get_tuple_element x:3 unsigned:1 x:3
+select_val x:4 label:6 argument-count:6 atom:8 label:9 atom:9 label:8 atom:10 label:7
+label unsigned:7
+is_nonempty_list label:6 x:3
+get_list x:3 x:4 x:3
+is_nil label:6 x:3
+allocate unsigned:3 unsigned:5
+move x:4 y:0
+move x:0 y:1
+move x:1 y:2
+move y:0 x:0
+line unsigned:3
+call_ext unsigned:1 unsigned:1
+test_heap unsigned:3 unsigned:1
+put_tuple2 x:0 argument-count:2 atom:13 x:0
+move x:0 x:2
+move y:1 x:0
+move y:2 x:1
+call_last unsigned:3 label:4 unsigned:3
+label unsigned:8
+is_nil label:6 x:3
+is_ne_exact label:6 x:1 atom:14
+move atom:15 x:2
+move atom:16 x:1
+call_only unsigned:3 label:4
+label unsigned:9
+is_nonempty_list label:6 x:3
+get_list x:3 x:4 x:3
+is_nil label:6 x:3
+allocate unsigned:3 unsigned:5
+move x:4 y:0
+move x:0 y:1
+move x:1 y:2
+move y:0 x:0
+call_ext unsigned:1 unsigned:1
+test_heap unsigned:4 unsigned:1
+put_tuple2 x:0 argument-count:3 x:0 atom:17 nil:0
+move x:0 x:2
+move y:1 x:0
+move y:2 x:1
+call_last unsigned:3 label:4 unsigned:3
+label unsigned:6
+call_only unsigned:3 label:4
+label unsigned:5
+is_nil label:3 x:0
+move x:2 x:0
+return 
+label unsigned:10
+line unsigned:4
+TRACE before FoldInitialFrameTrims
+label unsigned:4
+is_nonempty_list label:5 x:0
+get_list x:0 x:3 x:0
+is_tuple label:6 x:3
+test_arity label:6 x:3 unsigned:2
+get_tuple_element x:3 unsigned:0 x:4
+get_tuple_element x:3 unsigned:1 x:3
+select_val x:4 label:6 argument-count:6 atom:8 label:9 atom:9 label:8 atom:10 label:7
+label unsigned:7
+is_nonempty_list label:6 x:3
+get_list x:3 x:4 x:3
+is_nil label:6 x:3
+allocate unsigned:2 unsigned:5
+move x:1 y:0
+move x:0 y:1
+move x:4 x:0
+line unsigned:3
+call_ext unsigned:1 unsigned:1
+test_heap unsigned:3 unsigned:1
+put_tuple2 x:0 argument-count:2 atom:13 x:0
+move x:0 x:2
+move y:1 x:0
+move y:0 x:1
+call_last unsigned:3 label:4 unsigned:2
+label unsigned:8
+is_nil label:6 x:3
+is_ne_exact label:6 x:1 atom:14
+move atom:15 x:2
+move atom:16 x:1
+call_only unsigned:3 label:4
+label unsigned:9
+is_nonempty_list label:6 x:3
+get_list x:3 x:4 x:3
+is_nil label:6 x:3
+allocate unsigned:2 unsigned:5
+move x:1 y:0
+move x:0 y:1
+move x:4 x:0
+call_ext unsigned:1 unsigned:1
+test_heap unsigned:4 unsigned:1
+put_tuple2 x:0 argument-count:3 x:0 atom:17 nil:0
+move x:0 x:2
+move y:1 x:0
+move y:0 x:1
+call_last unsigned:3 label:4 unsigned:2
+label unsigned:6
+call_only unsigned:3 label:4
+label unsigned:5
+is_nil label:3 x:0
+move x:2 x:0
+return 
+label unsigned:10
+line unsigned:4
+TRACE before RemoveRepeatedBinaryContextLoads
+label unsigned:4
+is_nonempty_list label:9 x:0
+get_list x:0 x:3 x:0
+is_tuple label:8 x:3
+test_arity label:8 x:3 unsigned:2
+get_tuple_element x:3 unsigned:0 x:4
+get_tuple_element x:3 unsigned:1 x:3
+select_val x:4 label:8 argument-count:6 atom:8 label:7 atom:9 label:6 atom:10 label:5
+label unsigned:5
+is_nonempty_list label:8 x:3
+get_list x:3 x:4 x:3
+is_nil label:8 x:3
+allocate unsigned:2 unsigned:5
+move x:1 y:0
+move x:0 y:1

@@ -849,6 +849,15 @@ internal sealed partial class BeamModuleCompiler
                 {
                     var previousOrder = entryCaptureOrder;
                     entryCaptureOrder = captureOrder;
+                    if (reuseTail && consHeadBranches?.ContainsKey(branch) == true && clause.Body is Expr.Call invocation
+                        && ReadSingleEffectTailCaptures(invocation) is { } carried)
+                    {
+                        // Discard outgoing-only captures before the older incoming values and the
+                        // new list tail are reserved and reversed by the physical Y allocator.
+                        used = used.OrderBy(binding => carried.Contains(binding.Item1.Name))
+                            .ThenBy(binding => captureOrder[binding.Item1.Name]).ToArray();
+                    }
+
                     EmitEntryClauseBody(
                         clause,
                         used,
@@ -869,6 +878,32 @@ internal sealed partial class BeamModuleCompiler
             }
 
             return true;
+
+            static HashSet<string>? ReadSingleEffectTailCaptures(Expr.Call invocation)
+            {
+                var carried = new HashSet<string>(StringComparer.Ordinal);
+                bool hasEffect = false;
+                foreach (Expr argument in invocation.Arguments)
+                {
+                    if (argument is Expr.Variable variable)
+                    {
+                        carried.Add(variable.Name);
+                    }
+                    else if (!AttributeLiteral.TryNormalizeConstant(argument, out _))
+                    {
+                        if (hasEffect || argument is not Expr.Tuple tuple
+                            || tuple.Items.Count(item => item is Expr.Call) != 1
+                            || tuple.Items.Any(item => item is not Expr.Call && !AttributeLiteral.TryNormalizeConstant(item, out _)))
+                        {
+                            return null;
+                        }
+
+                        hasEffect = true;
+                    }
+                }
+
+                return hasEffect && carried.Count > 1 ? carried : null;
+            }
 
             static bool IsDiscarded(Pattern? pattern) =>
                 pattern is Pattern.Any { } or Pattern.Variable { Name: VariableScopeNames.Wildcard };

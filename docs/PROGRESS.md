@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2037 restores byte equality for all 5,624 bytes of user_sup.beam. The 70-file release sample contains 55 Equal and 15 Different. The actual generated image loads in pinned ERTS and agrees on delayed registration and message relay. [Validation](validation/part-2037-effect-branch-capture-order/README.md).
+
 Part 2036 separates a checked call result from the value preserved on a retry arm. In the uncached 70-file scope, 54 files remain Equal and 16 Different. The complete wait_for_user_p/1 disassembly matches and delayed registration succeeds in Windows ERTS. [Validation](validation/part-2036-checked-wait-frame/README.md).
 
 Part 2035 keeps a proved list-construction root in X and orders independent tail restores. Its 70-file scope retains 54 Equal and 16 Different. The normalized relay body matches and both changed release images match selected ERTS observations. [Validation](validation/part-2035-owned-constructor-roots/README.md).

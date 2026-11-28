@@ -11,7 +11,7 @@ internal static class BeamConsHeadTupleGroupChecks
     private const string WrongBehavior = "The tuple-head decision changed a nested match, guard, source priority, or rejected value.";
     private const string Source = """
         -module(cons_head_tuple_group).
-        -export([step/2, one_arity/2, repeated/2, guarded_head/2, aliased_payload/2, known_boolean/1, open_boolean/2]).
+        -export([step/2, one_arity/2, repeated/2, guarded_head/2, aliased_payload/2, known_boolean/1, open_boolean/2, two_effects/1]).
 
         step([{alpha, {value,N}} | Tail], Key) when is_integer(N) -> {erlang:put(Key,N), Tail};
         step([{beta=Tag,N} | Tail], _) -> {Tag,N,Tail};
@@ -50,6 +50,12 @@ internal static class BeamConsHeadTupleGroupChecks
         open_boolean([{beta,[]} | Tail], _) -> {beta,Tail};
         open_boolean([_ | Tail], _) -> {fallback,Tail};
         open_boolean([], _) -> empty.
+        two_effects(Flags) -> walk(Flags, lists:keymember(detached,1,Flags), undefined).
+        walk([{alpha,[Name]} | Tail], Flag, _) -> walk(Tail,Flag,{list_to_atom(Name),start,[]});
+        walk([{beta,[]} | Tail], false, _) -> walk(Tail,false,eof);
+        walk([{gamma,[Name]} | Tail], Flag, _) -> walk(Tail,Flag,{node,list_to_atom(Name)});
+        walk([_ | Tail],Flag,Value) -> walk(Tail,Flag,Value);
+        walk([],_,Value) -> Value.
         """;
 
     internal static async Task Run()
@@ -75,6 +81,15 @@ internal static class BeamConsHeadTupleGroupChecks
             || code.Body("open_boolean").Any(instruction => Opcode(instruction) == ExactNotEqualTest))
         {
             throw new InvalidOperationException("Only a Boolean argument can match false by rejecting true.");
+        }
+
+        object[] effects = WithoutLines(code.Body("walk")).ToArray();
+        int[] effectFrames = Enumerable.Range(0, effects.Length)
+            .Where(index => Opcode(effects[index]) == Allocate).ToArray();
+        if (effectFrames.Length != 2 || effectFrames.Any(frame =>
+            !IsMove(effects[frame + 1], 0, 0) || !IsMove(effects[frame + 2], 1, 1)))
+        {
+            throw new InvalidOperationException("Both owned call arms must use the reserved pattern identity order.");
         }
 
         var image = BeamModule.Prepare(binary);
@@ -134,6 +149,19 @@ internal static class BeamConsHeadTupleGroupChecks
                 throw new InvalidOperationException(WrongBehavior);
             }
 
+            Term alpha = Term.Tuple(Term.A("alpha"), Term.List(Term.String("first")));
+            Term gamma = Term.Tuple(Term.A("gamma"), Term.List(Term.String("second")));
+            Term beta = Term.Tuple(Term.A("beta"), Nil.Value);
+            Term detached = Term.Tuple(Term.A("detached"), Nil.Value);
+            if (!Term.Tuple(Term.A("first"), Term.A("start"), Nil.Value)
+                    .Equals(await image.Invoke(context, "two_effects", Term.List(alpha, detached, beta)))
+                || !Term.Tuple(Term.A("node"), Term.A("second"))
+                    .Equals(await image.Invoke(context, "two_effects", Term.List(alpha, gamma)))
+                || !Term.A("eof").Equals(await image.Invoke(context, "two_effects", Term.List(alpha, beta))))
+            {
+                throw new InvalidOperationException(WrongBehavior);
+            }
+
             try
             {
                 await image.Invoke(
@@ -164,6 +192,9 @@ internal static class BeamConsHeadTupleGroupChecks
             }
         });
     }
+
+    private static bool IsMove(object instruction, int source, int target) =>
+        Opcode(instruction) == Move && IsX(Operand(instruction, 0), source) && Kind(Operand(instruction, 1)) == "y" && Value(Operand(instruction, 1)) == target;
 
     private static void CheckDispatch(IEnumerable<object> instructions, bool mixedArity)
     {
