@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2049 ranks the complete current direct residual scope. Frame placement patterns cover 791 modules and 14,837 function keys. Excess frame homes cover 759 modules and 7,461 function keys. The inventory names every affected module and function. [Worklist](validation/part-2049-rank-full-direct-residuals/README.md).
+
 Part 2048 preserves linked source-pass worker exit reasons. Three focused checks pass and httpd_esi remains byte-equal with six matching Windows ERTS header outcomes. The isolated ASN.1 and inliner diagnostics record the remaining term graph and runtime issues. [Validation](validation/part-2048-source-worker-exit-reason/README.md).
 
 Part 2047 measures 541 Equal and 825 Different across the full uncached Windows OTP 29.1.1 direct corpus at 0cdb6baec. All 825 differing images prepare in Windows ERTS. Against the archived Part 1902 full run, 129 images gain equality and none loses it. [Validation](validation/part-2047-full-direct-windows-diagnostic/README.md).

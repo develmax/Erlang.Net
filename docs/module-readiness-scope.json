@@ -438,7 +438,8 @@
         "Part 2045: a heap boundary prefilter preserves all three direct BEAM hashes, one Equal and two Different. Four managed cases pass. Pinned ERTS loads all three images and agrees on the 42-call ex_frame_utils event trace. Whole release acceptance remains open.",
         "Part 2046: the C# source-pass scope gives six Equal images, including one gain relative to the direct emitter and five retained controls. Windows ERTS loads all six images and reproduces the 42-call wx event. Whole release acceptance remains open.",
         "Part 2047: the uncached direct comparison at 0cdb6baec measured 541 Equal and 825 Different across all 1366 files. All 825 differing images prepare in Windows ERTS. Against the Part 1902 full comparison, 129 files gain whole-file equality and no match is lost. Whole release acceptance remains open.",
-        "Part 2048: managed source-pass workers report their abnormal exit reason. Three selected tests pass and the exact httpd_esi control reproduces six Windows ERTS outcomes. The isolated beam_utils diagnostic exposes a CLR exception without a generated image. Whole release acceptance remains open."
+        "Part 2048: managed source-pass workers report their abnormal exit reason. Three selected tests pass and the exact httpd_esi control reproduces six Windows ERTS outcomes. The isolated beam_utils diagnostic exposes a CLR exception without a generated image. Whole release acceptance remains open.",
+        "Part 2049: every differing direct output is readable in the Windows disassembler. Frame placement patterns cover 791 images and 14837 function keys. Excess Y homes cover 759 images and 7461 function keys. The byte comparison remains 541 Equal and 825 Different."
       ],
       "Id": "Compiler",
       "TestPrefixes": [
