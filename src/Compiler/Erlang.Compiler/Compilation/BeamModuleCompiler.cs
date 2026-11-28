@@ -1657,7 +1657,7 @@ internal sealed partial class BeamModuleCompiler(
         code = FinishCheckedEqualityProjection(code, labelCount) ?? code;
         code = ReuseTerminalCheckedTupleField(code, labelCount) ?? code;
         code = ReuseCheckedRetryArityCarrier(code, labelCount) ?? code;
-        code = CombineProjectedDictionaryHeapAllocation(code, labelCount) ?? code;
+        code = ScheduleDictionaryHeapAllocation(code, labelCount) ?? code;
         code = ScheduleProjectedListAfterCall(code, labelCount) ?? code;
         code = OrderDictionaryListArguments(code, labelCount) ?? code;
         code = ClearCallSlotRoots(code, labelCount, replacedUnaryOnly: true) ?? code;

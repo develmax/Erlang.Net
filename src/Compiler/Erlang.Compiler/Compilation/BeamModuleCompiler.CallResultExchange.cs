@@ -293,7 +293,7 @@ internal sealed partial class BeamModuleCompiler
                     { Owners: var owners, Uses: var frames }
                     || frames.Count != 1 || owners[spill - start] < 0
                     || owners[call - start] != owners[spill - start]
-                    || body[owners[spill - start]].Definition.Opcode != Allocate
+                    || body[owners[spill - start]].Definition.Opcode is not (Allocate or AllocateHeap)
                     || !(flow ??= new BeamProjectionFlow(body)).HasOwnedCallResultHandoff(
                         start,
                         end,

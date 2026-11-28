@@ -1,0 +1,9 @@
+{"Partial":true,"SelectedCount":7,"TotalCount":10716}
+PASS compiler/beam/keeps-protected-list-construction-result-in-x0
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple
+PASS compiler/beam/emits-source-case-with-independent-frame-owners
+PASS compiler/beam/shares-physical-fallthrough-return
+PASS compiler/beam/folds-heap-through-checked-entry-projection
+PASS compiler/beam/rebuild-installed-otp-release-images
+7/7 passed

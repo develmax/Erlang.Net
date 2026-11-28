@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2022 preserves three exact controls and matches the selected native ETS, DETS and Mnesia storage operations. The eight-file comparison has 3 Equal, 5 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2022-dictionary-construction-roots/README.md).
+
 Part 2021 restores the exact Windows OTP 29.1.1 yeccscan image and matches native scanner results. The selected release comparison has 3 Equal, 1 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2021-typed-catch-results/README.md).
 
 Part 2020 verifies the reused terminal case contract and its selected, rejected and repeated-binding paths. All 55 scoped Windows release outputs retain their hashes and status. [Validation](validation/part-2020-terminal-case-projections/README.md).

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2022 preserves owned result handoff while moving dictionary-backed construction reservations. Five output hashes change and the eight-file comparison retains 3 Equal and 5 Different. Pinned ERTS accepts all five changed images. [Validation](validation/part-2022-dictionary-construction-roots/README.md).
+
 Part 2021 restores whole-file equality for yeccscan.beam. The four-file uncached sample moves from 2 Equal to 3 Equal with one remaining difference. The actual C#-generated scanner executes the selected normal and error paths in pinned ERTS. [Validation](validation/part-2021-typed-catch-results/README.md).
 
 Part 2020 reuses the projected frame planner for exhaustive source case arms. One synthetic function matches pinned instructions and five ERTS observations agree. The 55 selected release images retain 17 Equal and 38 Different with identical output hashes. [Validation](validation/part-2020-terminal-case-projections/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Restore the checked-pair list schedule exposed by the isolated Part 2018 project regression. The merged PR 143 compiler passes the fixture. Retain the checked projection and exact-image controls. [Failure evidence](validation/part-2022-dictionary-construction-roots/checked-pair-regression.log).
+
 Continue with the nearest release differences in SNMP ETS storage. Check the shared dictionary result, heap root and outgoing frame scheduling against the related DETS and Mnesia paths. Keep the restored yeccscan image as an exact control and retain the uncached 1,366-file final acceptance.
 
 Recover known former whole-file matches identified by the archived ledger and the current comparison. The yeccscan difference is isolated to scan/3 protected result liveness. Continue the shared source frame planner for the wider mixed-arity and guarded decision groups. [Case validation](validation/part-2020-terminal-case-projections/README.md).
