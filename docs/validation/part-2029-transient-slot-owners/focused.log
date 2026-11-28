@@ -1,0 +1,8 @@
+{"Partial":true,"SelectedCount":6,"TotalCount":10716}
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/trims-owned-branch-with-one-retained-result
+PASS compiler/beam/partitions-terminal-tuple-and-atom-cases
+PASS compiler/beam/emits-source-case-with-independent-frame-owners
+PASS compiler/beam/compacts-fully-transient-outgoing-slots
+PASS compiler/beam/schedules-live-checked-pair-list-arguments
+6/6 passed

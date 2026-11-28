@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/compacts-fully-transient-outgoing-slots",
+    "compiler/beam/emits-source-case-with-independent-frame-owners",
+    "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+    "compiler/beam/partitions-terminal-tuple-and-atom-cases",
+    "compiler/beam/schedules-live-checked-pair-list-arguments",
+    "compiler/beam/trims-owned-branch-with-one-retained-result"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+      "Status": "Passed",
+      "Milliseconds": 1389
+    },
+    {
+      "Name": "compiler/beam/trims-owned-branch-with-one-retained-result",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/partitions-terminal-tuple-and-atom-cases",
+      "Status": "Passed",
+      "Milliseconds": 2174
+    },
+    {
+      "Name": "compiler/beam/emits-source-case-with-independent-frame-owners",
+      "Status": "Passed",
+      "Milliseconds": 985
+    },
+    {
+      "Name": "compiler/beam/compacts-fully-transient-outgoing-slots",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/schedules-live-checked-pair-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 25
+    }
+  ]
+}

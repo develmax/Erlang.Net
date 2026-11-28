@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/compacts-fully-transient-outgoing-slots"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/compacts-fully-transient-outgoing-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Compaction must preserve outgoing values and shrink the entire frame owner.\r\n   at Erlang.Tests.BeamTransientOutgoingSlotChecks.Run()\r\n   at Program.\u003CMain\u003E$(String[] args)",
+      "Milliseconds": 222
+    }
+  ]
+}

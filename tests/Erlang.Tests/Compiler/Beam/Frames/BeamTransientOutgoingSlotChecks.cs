@@ -26,7 +26,44 @@ internal static class BeamTransientOutgoingSlotChecks
             throw new InvalidOperationException(InvalidLayout);
         }
 
+        if (Rewrite(compiler, IndependentFrame()) is not { } owned
+            || !owned.SequenceEqual(IndependentFrame(compact: true))
+            || Rewrite(compiler, IndependentFrame(fallbackReadsSlot: true)) is not null)
+        {
+            throw new InvalidOperationException(InvalidLayout);
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[] IndependentFrame(bool compact = false, bool fallbackReadsSlot = false)
+    {
+        byte width = U(compact ? 1 : 2);
+        byte retained = Y(compact ? 0 : 1);
+        byte field = compact ? X(1) : Y(0);
+        byte[] deadSave = compact ? [] : [Move, X(1), Y(0)];
+        byte[] reload = compact ? [] : [Move, Y(0), X(1)];
+        byte[] clears = compact ? [U(1), retained] : [U(2), Y(0), retained];
+        byte[] fallback = fallbackReadsSlot ? [Move, Y(0), X(0)] : [];
+
+        return [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ),
+            IsNil, F(3), X(0), Allocate, U(0), U(2), Deallocate, U(0), Return,
+            Label, U(3), Allocate, width, U(2), .. deadSave,
+            InitYRegisters, ExtendedListOperand, U(1), retained,
+            LocalCall, U(1), F(2), IsTuple, F(4), X(0), TestArity, F(4), X(0), U(3),
+            GetTupleElement, X(0), U(0), retained,
+            GetTupleElement, X(0), U(1), field,
+            GetTupleElement, X(0), U(2), X(2), .. reload, Move, retained, X(0),
+            InitYRegisters, ExtendedListOperand, .. clears,
+            LocalCall, U(3), F(2), Deallocate, width, Return,
+            Label, U(4), .. fallback, Deallocate, width, Return, EndCode
+        ];
     }
 
     private static byte[]? Rewrite(BeamModuleCompiler compiler, byte[] bytes) =>

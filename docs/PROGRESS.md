@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2029 removes an interior transient outgoing slot from its proved frame owner. The scoped frame gap narrows in three functions across two generated files. The 68-file comparison retains 54 Equal and 14 Different. [Validation](validation/part-2029-transient-slot-owners/README.md).
+
 Part 2028 extends constructor partitioning to terminal local-call results. The generated user_sup module changes only in init/1 and matches its two native observations. The 68-file comparison retains 54 Equal and 14 Different. [Validation](validation/part-2028-local-mixed-case/README.md).
 
 Part 2027 reuses initialized entry X values in pre-call constructors while preserving the Y copy. Five SNMP images change and all load in pinned ERTS. The uncached 68-file scope retains 54 Equal and 14 Different. [Validation](validation/part-2027-pre-call-constructor-roots/README.md).

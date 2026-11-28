@@ -1,6 +1,6 @@
 # Next steps
 
-Reuse transient outgoing tuple fields in registers when ownership, last reads and the projection source permit removing their Y slots. The local-call constructor partition in user_sup now exposes this next residual. [Validation](validation/part-2028-local-mixed-case/README.md).
+Part 2029 narrows the transient-frame gap after the local-call constructor partition. Continue proving the possible non-tuple results of local selectors and scheduling tuple arguments without overwriting their carrier. [Validation](validation/part-2029-transient-slot-owners/README.md).
 
 The three missing cold case positions are restored. Recheck the known historical exact cohort and continue the remaining shared frame and dispatch groups. Finish the connected project gate and the uncached release acceptance. [Current comparison](validation/part-2026-cold-case-locations/README.md).
 

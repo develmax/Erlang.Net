@@ -195,7 +195,7 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                if (outgoing?.Reloads.Contains(index) == true)
+                if (outgoing?.RemovedInstructions.Contains(index) == true)
                 {
                     output.Write(code.Span[copied..instruction.Offset]);
                     copied = next;

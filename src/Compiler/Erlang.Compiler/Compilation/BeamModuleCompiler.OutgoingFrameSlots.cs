@@ -8,7 +8,7 @@ internal sealed partial class BeamModuleCompiler
     private sealed record OutgoingFrameSlots(
         (int Size, int[] Slots)?[] Layouts,
         IReadOnlyDictionary<int, BeamOperand> Definitions,
-        IReadOnlySet<int> Reloads
+        IReadOnlySet<int> RemovedInstructions
     );
 
     private byte[]? CompactTransientOutgoingSlots(ReadOnlyMemory<byte> code, int labelCount)
@@ -38,90 +38,104 @@ internal sealed partial class BeamModuleCompiler
         int end
     )
     {
-        int allocation = -1;
-        for (int index = start; index < end; index++)
-        {
-            BeamInstruction instruction = body[index];
-            byte opcode = instruction.Definition.Opcode;
-            if (instruction.Definition.Name is "debug_line" or "executable_line" or "recv_mark" or "recv_set"
-                || opcode is TrimFrame or CatchEnter or TryEnter or LoopReceive or LoopReceiveEnd
-                    or Wait or WaitTimeout or RemoveMessage or ReceiveTimeout)
-            {
-                return null;
-            }
-
-            if (opcode is Allocate or AllocateHeap)
-            {
-                if (allocation >= 0)
-                {
-                    return null;
-                }
-
-                allocation = index;
-            }
-        }
-
-        if (allocation < 0 || body[allocation].Operands[0].Value < 2
-            || body[allocation].Operands[0].Value > BeamOperandParameters.MaximumRegister)
+        if (Enumerable.Range(start, end - start).Any(index => body[index].Definition.Opcode is
+            TrimFrame or CatchEnter or TryEnter or DebugLine or ExecutableLine or LoopReceive
+            or LoopReceiveEnd or Wait or WaitTimeout or RemoveMessage or ReceiveTimeout)
+            || ReadDisjointFrameOwnership(body, start, end) is not { } ownership)
         {
             return null;
         }
 
-        int width = (int)body[allocation].Operands[0].Value;
-        int slot = width - 1;
+        var layouts = new (int Size, int[] Slots)?[end - start];
         var definitions = new Dictionary<int, BeamOperand>();
-        var reloads = new HashSet<int>();
-        for (int index = start; index < end; index++)
+        var removed = new HashSet<int>();
+        BeamProjectionFlow? flow = null;
+        foreach (var (allocation, uses) in ownership.Uses)
         {
-            BeamInstruction instruction = body[index];
-            if (instruction.Definition.Opcode == InitYRegisters || !MentionsStackSlot(instruction, slot))
+            int width = uses.Length;
+            if (width == 0 || body[allocation].Definition.Opcode is not (Allocate or AllocateHeap))
             {
                 continue;
             }
 
-            if (!reloads.Contains(index))
+            int[] owned = Enumerable.Range(start, end - start)
+                .Where(index => ownership.Owners[index - start] == allocation).ToArray();
+            for (int slot = width - 1; slot >= 0; slot--)
             {
-                if (!IsOutgoingSlotDefinition(instruction, slot)
-                    || FindOutgoingSlotReload(
+                var planned = new Dictionary<int, BeamOperand>();
+                var obsolete = new HashSet<int>();
+                bool complete = true;
+                foreach (int index in owned)
+                {
+                    BeamInstruction instruction = body[index];
+                    if (instruction.Definition.Opcode == InitYRegisters || obsolete.Contains(index)
+                        || !MentionsStackSlot(instruction, slot))
+                    {
+                        continue;
+                    }
+
+                    if (!IsOutgoingSlotDefinition(instruction, slot))
+                    {
+                        complete = false;
+                        break;
+                    }
+
+                    if (FindOutgoingSlotReload(
                         body,
                         index,
                         end,
                         slot
-                    ) is not { } reload)
-                {
-                    return null;
+                    ) is { } reload && ownership.Owners[reload.Index - start] == allocation)
+                    {
+                        planned.Add(index, reload.Destination);
+                        obsolete.Add(reload.Index);
+                    }
+                    else if (instruction.Definition.Opcode == Move
+                        && (flow ??= new BeamProjectionFlow(body)).IsDeferredSlotDeadAfterUse(
+                            index,
+                            start,
+                            end,
+                            instruction.Operands[1]
+                        ))
+                    {
+                        obsolete.Add(index);
+                    }
+                    else
+                    {
+                        complete = false;
+                        break;
+                    }
                 }
 
-                definitions.Add(index, reload.Destination);
-                reloads.Add(reload.Index);
+                if (!complete || obsolete.Count == 0)
+                {
+                    continue;
+                }
+
+                // The slot disappears from its complete owner. A dead save
+                // can be removed without leaving an uninitialized GC root.
+                int[] slots = Enumerable.Range(0, width)
+                    .Select(index => index == slot ? -1 : index - (index > slot ? 1 : 0)).ToArray();
+                layouts[allocation - start] = (width - 1, slots);
+                foreach (int index in owned)
+                {
+                    layouts[index - start] = (width - 1, slots);
+                }
+
+                foreach (var (index, target) in planned)
+                {
+                    definitions.Add(index, target);
+                }
+
+                removed.UnionWith(obsolete);
+                break;
             }
         }
 
-        if (definitions.Count == 0 || ReadDisjointFrameOwnership(body, start, end) is not { } ownership)
-        {
-            return null;
-        }
-
-        // Every use of the highest slot has been classified before shrinking the owner.
-        int[] slots = Enumerable.Range(0, width).ToArray();
-        slots[slot] = -1;
-        var layouts = new (int Size, int[] Slots)?[end - start];
-        for (int index = start; index < end; index++)
-        {
-            if (index == allocation || ownership.Owners[index - start] == allocation)
-            {
-                layouts[index - start] = (slot, slots);
-            }
-            else if (MentionsStackSlot(body[index], slot) || LinearFrameSizeOperand(body[index].Definition.Opcode) >= 0)
-            {
-                return null;
-            }
-        }
-
-        return new(
+        return removed.Count == 0 ? null : new(
             layouts,
             definitions,
-            reloads
+            removed
         );
     }
 
@@ -161,7 +175,7 @@ internal sealed partial class BeamModuleCompiler
                 ) is int call ? (index, call, destination) : null;
             }
 
-            if (instruction.Definition.Opcode is not (Move or Line) || MentionsStackSlot(instruction, slot))
+            if (instruction.Definition.Opcode is not (Move or Line or InitYRegisters or GetTupleElement) || MentionsStackSlot(instruction, slot))
             {
                 return null;
             }
@@ -186,7 +200,7 @@ internal sealed partial class BeamModuleCompiler
                 return destination.Value < arity ? index : null;
             }
 
-            if (opcode is not (Move or Line) || MentionsOutgoingX(instruction, destination))
+            if (opcode is not (Move or Line or InitYRegisters) || MentionsOutgoingX(instruction, destination))
             {
                 return null;
             }
