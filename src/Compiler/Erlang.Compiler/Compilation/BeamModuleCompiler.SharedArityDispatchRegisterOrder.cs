@@ -13,7 +13,8 @@ internal sealed partial class BeamModuleCompiler
         }
 
         BeamProjectionFlow? flow = null;
-        var positions = new SortedDictionary<int, (int Lower, int Higher)>();
+        var positions = new SortedDictionary<int, (int First, int Last)>();
+        var adjustedRoots = new Dictionary<int, int>();
         for (int entry = 0; entry + 4 < body.Count; entry++)
         {
             if (body[entry].Definition.Opcode != Label || body[entry + 1] is not
@@ -21,37 +22,70 @@ internal sealed partial class BeamModuleCompiler
                     Definition.Opcode: GetTupleElement,
                     Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } carrier, { Value.IsZero: true },
                     { Kind: BeamOperandParameters.X, TypeIndex: null } tag]
-                } || body[entry + 2] is not
-                {
-                    Definition.Opcode: GetTupleElement,
-                    Operands: [var source, { Value.IsOne: true }, { Kind: BeamOperandParameters.X, TypeIndex: null } payload]
-                } || source != carrier || payload.Value <= carrier.Value || tag.Value != payload.Value + 1
-                || body[entry + 3] is not
-                {
-                    Definition.Opcode: SelectValue,
-                    Operands: [var tested, { Kind: BeamOperandParameters.Label }, { Value: var entries }, ..]
-                } || tested != tag || entries < 6
-                || !HasUnprotectedCheckedFailureRegion(body, entry, entry + 3)
-                || !(flow ??= new BeamProjectionFlow(body)).OwnsCheckedPairArity(entry, carrier)
-                || flow.ReadClosedArityDispatchRegisters(entry + 3, payload, tag) is not { } region
-                || region.Any(positions.ContainsKey) || positions.ContainsKey(entry + 1)
-                || positions.ContainsKey(entry + 2) || positions.ContainsKey(entry + 3))
+                })
             {
                 continue;
             }
 
-            var pair = ((int)payload.Value, (int)tag.Value);
-            positions.Add(entry + 1, pair);
-            positions.Add(entry + 2, pair);
-            positions.Add(entry + 3, pair);
-            foreach (int index in region)
+            int dispatch = entry + 2;
+            int firstRegister = -1;
+            while (dispatch < body.Count && body[dispatch] is
+                {
+                    Definition.Opcode: GetTupleElement,
+                    Operands: [var source, var field, { Kind: BeamOperandParameters.X, TypeIndex: null } destination]
+                } && source == carrier && field.Value == dispatch - entry - 1 && destination.Value > carrier.Value)
             {
-                positions.Add(index, pair);
+                int register = (int)destination.Value;
+                if (firstRegister < 0)
+                {
+                    firstRegister = register;
+                }
+
+                if (register != firstRegister + dispatch - entry - 2)
+                {
+                    break;
+                }
+
+                dispatch++;
+            }
+
+            int fieldCount = dispatch - entry - 2;
+            if (fieldCount == 0 || tag.Value != firstRegister + fieldCount || dispatch >= body.Count
+                || body[dispatch] is not
+                {
+                    Definition.Opcode: SelectValue,
+                    Operands: [var tested, { Kind: BeamOperandParameters.Label }, { Value: var entries }, ..]
+                } || tested != tag || entries < (fieldCount == 1 ? 6 : 4)
+                || !HasUnprotectedCheckedFailureRegion(body, entry, dispatch)
+                || !(flow ??= new BeamProjectionFlow(body)).OwnsCheckedTupleArity(entry, carrier, fieldCount + 1)
+                || flow.ReadClosedArityDispatchRegisters(dispatch, firstRegister, (int)tag.Value) is not { } region
+                || region.Instructions.Any(positions.ContainsKey)
+                || Enumerable.Range(entry + 1, dispatch - entry).Any(positions.ContainsKey))
+            {
+                continue;
+            }
+
+            // Allocate the live projection definitions in instruction order. Move only
+            // the exclusive region that consumes these physical register names.
+            var registerRun = (firstRegister, (int)tag.Value);
+            for (int index = entry + 1; index <= dispatch; index++)
+            {
+                positions.Add(index, registerRun);
+            }
+
+            foreach (int index in region.Instructions)
+            {
+                positions.Add(index, registerRun);
+            }
+
+            foreach (int index in region.ExtendedRoots)
+            {
+                adjustedRoots.Add(index, (int)body[index].Operands[^1].Value + 1);
             }
         }
 
         var edits = new List<CodeEdit>();
-        foreach (var (index, (lower, higher)) in positions)
+        foreach (var (index, (first, last)) in positions)
         {
             int start = body[index].Offset + 1;
             var cursor = new BeamCursor(code[start..body[index + 1].Offset]);
@@ -59,13 +93,23 @@ internal sealed partial class BeamModuleCompiler
             {
                 int from = start + cursor.Position;
                 BeamCompactValue operand = BeamCompactReader.Read(cursor);
-                if (operand.WireTag == XRegisterTag && (operand.Value == lower || operand.Value == higher))
+                if (operand.WireTag == XRegisterTag && operand.Value >= first && operand.Value <= last)
                 {
                     edits.Add(new(
                         from,
                         start + cursor.Position,
                         XRegisterTag,
-                        operand.Value == lower ? higher : lower
+                        operand.Value == last ? first : (int)operand.Value + 1
+                    ));
+                }
+
+                if (cursor.Remaining == 0 && adjustedRoots.TryGetValue(index, out int roots))
+                {
+                    edits.Add(new(
+                        from,
+                        start + cursor.Position,
+                        BeamWire.UnsignedTag,
+                        roots
                     ));
                 }
             }
@@ -76,7 +120,7 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class BeamProjectionFlow
     {
-        internal bool OwnsCheckedPairArity(int entry, BeamOperand carrier)
+        internal bool OwnsCheckedTupleArity(int entry, BeamOperand carrier, int arity)
         {
             if (predecessors[entry] is not [var select] || select >= entry || body[select] is not
                 {
@@ -89,7 +133,7 @@ internal sealed partial class BeamModuleCompiler
             var label = body[entry].Operands[0];
             for (int index = 3; index + 1 < owner.Operands.Count; index += 2)
             {
-                if (owner.Operands[index].Value == 2 && owner.Operands[index + 1].Value == label.Value)
+                if (owner.Operands[index].Value == arity && owner.Operands[index + 1].Value == label.Value)
                 {
                     return true;
                 }
@@ -98,11 +142,12 @@ internal sealed partial class BeamModuleCompiler
             return false;
         }
 
-        internal HashSet<int>? ReadClosedArityDispatchRegisters(int dispatch, BeamOperand lower, BeamOperand higher)
+        internal (HashSet<int> Instructions, List<int> ExtendedRoots)? ReadClosedArityDispatchRegisters(int dispatch, int first, int last)
         {
             var operands = body[dispatch].Operands;
             if (!TryGetForwardLabel(dispatch, (int)operands[1].Value, out int fallback)
-                || !IsEntryTemporaryDead(fallback, lower) || !IsEntryTemporaryDead(fallback, higher))
+                || Enumerable.Range(first, last - first + 1).Any(register =>
+                    !IsEntryTemporaryDead(fallback, new BeamOperand(BeamOperandParameters.X, register))))
             {
                 return null;
             }
@@ -121,6 +166,8 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var region = new HashSet<int>();
+            var extendedRoots = new List<int>();
+            bool clearsRun = false;
             while (pending.TryPop(out int index))
             {
                 if (index == fallback || region.Contains(index))
@@ -133,7 +180,7 @@ internal sealed partial class BeamModuleCompiler
                 if (opcode is LocalCall or ExternalCall or TailLocalCall or TailLocalCallWithFrame
                     or TailExternalCall or TailExternalCallWithFrame)
                 {
-                    if (instruction.Operands[0].Value > lower.Value)
+                    if (instruction.Operands[0].Value > first)
                     {
                         return null;
                     }
@@ -146,8 +193,27 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                if (opcode is Allocate or AllocateHeap or TestHeap && instruction.Operands[^1].Value == higher.Value
-                    || !IsEntryFramePredicate(opcode) && opcode is not
+                if (opcode is Allocate or AllocateHeap or TestHeap)
+                {
+                    int live = (int)instruction.Operands[^1].Value;
+                    if (live <= first)
+                    {
+                        clearsRun = true;
+                    }
+                    else if (live <= last)
+                    {
+                        if (last == first + 1)
+                        {
+                            return null;
+                        }
+
+                        // The initialized tag moves to the beginning of this prefix.
+                        // A former root moves one position above its old boundary.
+                        extendedRoots.Add(index);
+                    }
+                }
+
+                if (!IsEntryFramePredicate(opcode) && opcode is not
                         (Label or Line or Jump or SelectValue or SelectTupleArity or Move or Swap or GetTupleElement
                         or GetList or GetHead or GetTail or PutList or PutTuple or InitYRegisters
                         or Allocate or AllocateHeap or TestHeap or TrimFrame or Deallocate)
@@ -165,8 +231,10 @@ internal sealed partial class BeamModuleCompiler
 
             // Match the lowest free register for the earlier tag definition.
             // Keep the permutation within the selector's exclusive live range.
-            return region.All(index => predecessors[index].All(source => source == dispatch || region.Contains(source)))
-                ? region
+            // A collection that clears the entire run can leave the old tag
+            // uninitialized when a later collection extends a partial prefix.
+            return (!clearsRun || extendedRoots.Count == 0) && region.All(index => predecessors[index].All(source => source == dispatch || region.Contains(source)))
+                ? (region, extendedRoots)
                 : null;
         }
     }

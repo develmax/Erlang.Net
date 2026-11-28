@@ -1,5 +1,7 @@
 # Next steps
 
+Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
+
 Trace frame allocation across branches where only a matched message or timeout branch requires saved arguments. Start with the remaining inet_res and socket cases and use gen_tcp_socket as a control. [Frame rank](validation/part-2038-builtin-comparison-types/baseline.rank.terms).
 
 Continue shared frame lifetime work using the 95 current excess-width witnesses. Verify the source-generated OTP-pass experiment against real release modules with reproducible inputs and compare whole files. [Frame and type evidence](validation/part-2038-builtin-comparison-types/README.md).

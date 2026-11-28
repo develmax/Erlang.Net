@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2041 matches checked tuple projection registers and the allocation live prefix in xref_scanner. The 78-file scope stays at 57 Equal and 21 Different. Windows ERTS agrees on twelve scanner inputs. [Validation](validation/part-2041-shared-arity-registers/README.md).
+
 Part 2040 restores all 18,596 bytes of ex_frame_utils.beam and preserves the 56 prior equal images in its 78-file sample. Windows ERTS loads the six changed images and the command-event trace agrees on 42 wx calls. [Validation](validation/part-2040-call-frame-trim-cuts/README.md).
 
 Part 2039 restores all 3,536 bytes of httpd_esi.beam by preserving the existing checked-pair loop after alias analysis. The 78-file sample reaches 56 Equal and 22 Different. The generated release image agrees on six Windows ERTS header observations. [Validation](validation/part-2039-checked-pair-string-loop/README.md).

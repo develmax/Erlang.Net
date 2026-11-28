@@ -1,0 +1,11 @@
+[P]=init:get_plain_arguments(),
+{ok,B}=file:read_file(P),
+{module,xref_scanner}=code:load_binary(xref_scanner,P,B),
+Cases=["Fun","Var","site:callee/1","site:main/0 -> target:callee/1",
+       "a -> b","{a,b}","{site,callee,1}","E : Fun","V := Mod",
+       "|||","X -1","name 'unclosed"],
+lists:foreach(fun(Input) ->
+   Result=try xref_scanner:scan(Input) catch C:R -> {C,R} end,
+   io:format("~0p.~n",[{Input,Result}])
+end,Cases),
+halt().

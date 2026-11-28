@@ -1,0 +1,57 @@
+  %% Argument types:
+  %%    
+  [15] switch z0/_588, ^313, [
+    { `2`, ^586 },
+    { `3`, ^585 }
+  ]
+
+585:
+  %% Argument types:
+  %%    x1/_102 => {any(), any(), any()}
+  %% Aliased:
+  %%    _102
+  %% _105: 17..23
+  [17] x2/_105 = get_tuple_element x1/_102, `0`
+
+  %% Argument types:
+  %%    x1/_102 => {any(), any(), any()}
+  %% Aliased:
+  %%    _102
+  %% _104: 19..31 56..191 218..219 236..249
+  [19] x3/_104 = get_tuple_element x1/_102, `1`
+
+  %% Argument types:
+  %%    x1/_102 => {any(), any(), any()}
+  %% Aliased:
+  %%    _102
+  %% _103: 21..29 56..199 218..221 236..253
+  [21] x4/_103 = get_tuple_element x1/_102, `2`
+  [23] switch x2/_105, ^313, [
+    { `atom`, ^402 },
+    { `var`, ^403 }
+  ]
+
+%% #{frame_size => 4,
+     yregs =>
+         #{{b_var,19} => [],
+           {b_var,101} => [],
+           {b_var,102} => [],
+           {b_var,103} => [],
+           {b_var,104} => []}}
+403:
+  %% _625: 25..47
+  [25] y3/_625 = copy x0/_101
+
+  %% _626: 27..40 44..46
+  [27] y2/_626 = copy x1/_102
+
+  %% _627: 29..41
+  [29] y1/_627 = copy x4/_103
+
+  %% _628: 31..41
+  [31] y0/_628 = copy x3/_104
+
+  %% xref_scanner.erl:78
+  %% Result type:
+  %%    'false' | 'true'
+  %% Aliased:
