@@ -1,0 +1,5 @@
+[{choose,{effect,42,{ready,42},keep},42},
+ {choose,{kept,{wrong,42},keep},undefined},
+ {choose,{kept,{ready},keep},undefined},
+ {checked,{effect,1},1},
+ {checked,{kept,{ready,1}},undefined}].

@@ -1,0 +1,35 @@
+{
+  "BaseCommit": "fbe83ce61e2eee0cb11e4e9110100f9f2d6dd4a7",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "SDK": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 1,
+  "CachedCompilation": false,
+  "NativeCompilerSourceDiff": "Only SDK file layout formatting separates the prototype build from the final compiler source",
+  "Sha256": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs",
+      "Sha256": "59AEC07CA1F302FFD8F67F90D332E838E683B89FAE557BE25A90A7CAAADB42A9"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamTerminalCaseFrameChecks.cs",
+      "Sha256": "533F0030C55A34B039726DD1A60EA026B612E9A89CAF35B78FA5CCCDF1B19A8A"
+    },
+    {
+      "Path": "artifacts/parity-terminal-case-2020/final-bin/Erlang.Compiler.dll",
+      "Sha256": "1FD58B0D2370ACDA3E20B1D3D636B68CA23FE370A348B32097F5EA32B5A1175B"
+    },
+    {
+      "Path": "artifacts/parity-terminal-case-2020/reference/projected_terminal_case.beam",
+      "Sha256": "C4961C9DD1BE7838A3D2E4CC664666CF881A7592B69D558808474D16870A991C"
+    },
+    {
+      "Path": "artifacts/parity-terminal-case-2020/main/projected_terminal_case.beam",
+      "Sha256": "F761D2DC1E5D05804373BD8747F307D641E8655277A9A2F5A78A8D9948F47F13"
+    },
+    {
+      "Path": "artifacts/parity-terminal-case-2020/prototype/projected_terminal_case.beam",
+      "Sha256": "C4961C9DD1BE7838A3D2E4CC664666CF881A7592B69D558808474D16870A991C"
+    }
+  ]
+}

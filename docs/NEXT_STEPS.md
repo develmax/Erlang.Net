@@ -1,5 +1,7 @@
 # Next steps
 
+Recover known former whole-file matches identified by the archived ledger and the current comparison. The yeccscan difference is isolated to scan/3 protected result liveness. Continue the shared source frame planner for the wider mixed-arity and guarded decision groups. [Case validation](validation/part-2020-terminal-case-projections/README.md).
+
 Continue the source-level projection and frame ownership group. Confirm candidate case arms against the current compiler and apply shared frame placement before assigning Y homes. The current entry reload result and the remaining frame evidence are in the [Part 2019 report](validation/part-2019-entry-argument-roots/README.md).
 
 Continue the frame placement and cross-call Y-lifetime work from the [ranked residual worklist](validation/part-2018-checked-heap-roots/residual-worklist.md). Start with mixed framed and frameless terminal case arms, verify helper identity separately, and preserve both exact controls. Record the isolated project regression for Part 2018 and retain the uncached release acceptance at 1,366 files.

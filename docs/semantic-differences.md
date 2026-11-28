@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2020 matches the pinned complete choose/2 instruction sequence in the projected terminal case fixture. Whole-file and native execution evidence is measured separately. [Validation](validation/part-2020-terminal-case-projections/README.md).
+
 Part 2019 retains the guarded tail call return-address frame while removing the argument Y spill. Three frame gaps narrow and one normalized function matches. The final scoped whole-file statuses are preserved. [Validation](validation/part-2019-entry-argument-roots/README.md).
 
 Part 2018 compacts checked tuple projection frames across joins with a proved GC root prefix. Five absolute frame width differences narrow. The 12 changed normalized bodies and all measured whole-file statuses retain their equality classification. [Validation](validation/part-2018-checked-heap-roots/README.md).

@@ -1,4 +1,5 @@
 using static Erlang.Compiler.BeamEmissionFormat;
+using AstPattern = Erlang.Pattern;
 
 namespace Erlang.Compiler;
 
@@ -100,6 +101,29 @@ internal sealed partial class BeamModuleCompiler
                     decision,
                     parameters,
                     selection
+                );
+            }
+
+            if (decision.Clauses is
+                [
+                { Guard: null, Patterns: [AstPattern.Tuple or AstPattern.List] } matched,
+                { Guard: null, Patterns: [AstPattern.Any or AstPattern.Variable { Name: VariableScopeNames.Wildcard }] } fallback
+                ])
+            {
+                // A variable selector is already evaluated. Preserve its identity in
+                // the projected arm and route every mismatch to the explicit fallback.
+                var matchedParameters = clause.Patterns.ToArray();
+                matchedParameters[selection] = new AliasPattern(matchedParameters[selection], matched.Patterns[0]);
+
+                return TryEmitPlannedProjectedEntry(
+                    function with
+                    {
+                        Clauses = [
+                            clause with { Patterns = matchedParameters, Body = matched.Body },
+                            clause with { Body = fallback.Body }
+                        ]
+                    },
+                    owner.nextLabel - 2
                 );
             }
 

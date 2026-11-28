@@ -11,6 +11,7 @@ internal static class BeamTerminalCaseFrameChecks
 {
     internal const string TestName = "compiler/beam/emits-source-case-with-independent-frame-owners";
     private const string IncorrectLayout = "Only the returning call arm must allocate a frame.";
+    private const string IncorrectProjection = "The checked case arm must project from the live entry register before the call.";
     private const string IncorrectResult = "The planned source case changed a value, effect, or failure.";
     private const string Source = """
         -module(beam_terminal_case_frame).
@@ -283,6 +284,7 @@ internal static class BeamTerminalCaseFrameChecks
 
     internal static async Task Run()
     {
+        VerifyProjectedTerminalCase();
         byte[] beam = CodeGeneration.CompileBeamModule(Source, "beam_terminal_case_frame.erl");
         object code = Code(beam);
         object[] body = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
@@ -1228,6 +1230,44 @@ internal static class BeamTerminalCaseFrameChecks
 
             return start < 0 ? [] : body.Skip(start + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo)
                 .Where(instruction => Opcode(instruction) is not (Line or Label)).ToArray();
+        }
+    }
+
+    private static void VerifyProjectedTerminalCase()
+    {
+        const string source = """
+            -module(projected_terminal_case).
+            -export([choose/2,checked/2]).
+            choose(Input, Carry) ->
+                case Input of
+                    {ready, Value} -> {effect, produce(Value), Input, Carry};
+                    _ -> {kept, Input, Carry}
+                end.
+            checked(Input, Expected) ->
+                case Input of
+                    {ready, Expected} -> {effect, produce(Expected)};
+                    _ -> {kept, Input}
+                end.
+            produce(Value) -> erlang:put(projected_terminal_effect, Value), Value.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projected_terminal_case.erl"));
+        var body = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
+            .SkipWhile(instruction => Opcode(instruction) != FunctionInfo).Skip(1)
+            .TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
+        int check = Array.FindIndex(body, instruction => Opcode(instruction) == IsTaggedTuple);
+        int frame = Array.FindIndex(body, instruction => Opcode(instruction) == Allocate);
+        int projection = Array.FindIndex(body, instruction => Opcode(instruction) == GetTupleElement);
+        int call = Array.FindIndex(body, instruction => Opcode(instruction) == LocalCall);
+        if (check < 0 || frame <= check || projection <= frame || call <= projection
+            || body.Count(instruction => Opcode(instruction) == Allocate) != 1)
+        {
+            throw new InvalidOperationException(IncorrectProjection);
+        }
+
+        object operand = ((IEnumerable)Property(body[projection], "Operands")).Cast<object>().First();
+        if ((string)Property(operand, "Kind") != "x" || (BigInteger)Property(operand, "Value") != 0)
+        {
+            throw new InvalidOperationException(IncorrectProjection);
         }
     }
 

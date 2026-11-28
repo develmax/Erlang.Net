@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2020 reuses the projected frame planner for exhaustive source case arms. One synthetic function matches pinned instructions and five ERTS observations agree. The 55 selected release images retain 17 Equal and 38 Different with identical output hashes. [Validation](validation/part-2020-terminal-case-projections/README.md).
+
 Part 2019 reuses incoming X arguments through guarded frame setup. The final 39-file sample retains 2 Equal and 37 Different. Thirty-one generated images change, all differing files prepare in ERTS, and the final eight managed checks pass. [Validation](validation/part-2019-entry-argument-roots/README.md).
 
 Part 2018 proves contiguous X roots on all incoming edges before moving checked tuple reads across a heap reservation. The 23-file Windows comparison has 2 Equal and 21 Different. Twelve images changed and all prepare in pinned ERTS. Fifty selected managed checks pass. The complete project validator is running in an isolated worktree. [Validation](validation/part-2018-checked-heap-roots/README.md).
