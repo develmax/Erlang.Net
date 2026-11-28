@@ -1,0 +1,23 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 8700.6422,
+  "ComparisonMilliseconds": 342472.168,
+  "Modules": [
+    {
+      "Beam": "lib\\crypto-5.10\\ebin\\crypto_ec_curves.beam",
+      "Milliseconds": 43429.3288
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\binary.beam",
+      "Milliseconds": 342469.0019
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_anno.beam",
+      "Milliseconds": 151875.9956
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_bits.beam",
+      "Milliseconds": 72136.2878
+    }
+  ]
+}

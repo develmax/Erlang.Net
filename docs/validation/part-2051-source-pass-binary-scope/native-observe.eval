@@ -1,0 +1,27 @@
+[Path]=init:get_plain_arguments(),
+M=list_to_atom(filename:basename(Path,".beam")),
+{ok,Bin}=file:read_file(Path),
+Prepared=case erlang:prepare_loading(M,Bin) of {error,Reason}->exit(Reason);_->prepared end,
+{module,M}=code:load_binary(M,Path,Bin),
+Observations=case M of
+    binary ->
+        BadPart=try binary:part(<<1,2>>,4,1) of _->unexpected catch error:badarg->badarg end,
+        [binary:replace(<<"x-x-x">>,<<"x">>,<<"q">>,[global]),
+            binary:split(<<"a::b::">>,<<"::">>,[global,trim_all]),
+            binary:decode_unsigned(<<255,1>>,little),
+            binary:encode_unsigned(511,big),BadPart];
+    erl_anno ->
+        A=erl_anno:new({3,7}),
+        B=erl_anno:set_generated(true,erl_anno:set_text("abc",A)),
+        [erl_anno:line(B),erl_anno:column(B),erl_anno:location(B),erl_anno:end_location(B),
+            erl_anno:text(B),erl_anno:generated(B),erl_anno:is_anno(unknown)];
+    erl_bits ->
+        [erl_bits:set_bit_type(default,default),
+            erl_bits:set_bit_type(12,[integer,signed,little]),
+            erl_bits:set_bit_type(default,[binary]),
+            erl_bits:set_bit_type(8,[integer,float])];
+    crypto_ec_curves ->
+        [lists:member(secp256r1,crypto_ec_curves:curves()),crypto_ec_curves:curve(secp256r1)]
+end,
+io:format("~w.~n",[{M,Prepared,length(M:module_info(exports)),Observations}]),
+halt(0).

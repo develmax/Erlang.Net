@@ -10,7 +10,6 @@ if (args is ["--generate-asn1", var schemaPath, var outputDirectory])
     return 0;
 }
 
-
 if (args is ["--generate-pass-sources", var manifest, var passOutput, var otpLibrary, var compilerVersion, .. var passIncludes])
 {
     try

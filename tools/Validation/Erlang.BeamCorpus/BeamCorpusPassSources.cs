@@ -19,12 +19,12 @@ internal static class BeamCorpusPassSources
         if (paths.Length == 0 || paths.Any(path => !string.Equals(Path.GetExtension(path), ".erl", StringComparison.Ordinal))
             || paths.Select(Path.GetFileNameWithoutExtension).Distinct(StringComparer.OrdinalIgnoreCase).Count() != paths.Length)
         {
-            throw new ArgumentException("List distinct Erlang source filenames in the pass source manifest.", nameof(manifest));
+            throw new ArgumentException(BeamCorpusDiagnostics.InvalidPassSourceManifest, nameof(manifest));
         }
 
         if (Directory.Exists(outputDirectory) && Directory.EnumerateFileSystemEntries(outputDirectory).Any())
         {
-            throw new IOException("Use an empty output directory for generated compiler pass sources.");
+            throw new IOException(BeamCorpusDiagnostics.NonEmptyPassDestination);
         }
 
         var definitions = new Dictionary<string, Erlang.Term>

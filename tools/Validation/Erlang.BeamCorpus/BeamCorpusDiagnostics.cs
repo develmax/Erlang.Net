@@ -6,6 +6,8 @@ internal static class BeamCorpusDiagnostics
         "       Erlang.BeamCorpus --generate-asn1 <schema.asn1> <output-directory>";
     internal const string GeneratePassSourcesUsage =
         "       Erlang.BeamCorpus --generate-pass-sources <sources.txt> <output-directory> <otp-lib> <compiler-version> [include-directories...]";
+    internal const string InvalidPassSourceManifest = "List distinct Erlang source filenames in the pass source manifest.";
+    internal const string NonEmptyPassDestination = "Use an empty output directory for generated compiler pass sources.";
     internal const string InvalidPassProvider = "The managed compiler pass provider does not exist or contains no generated modules.";
     internal const string InvalidModuleSelection =
         "The module selection must contain at least one path and no duplicates.";
