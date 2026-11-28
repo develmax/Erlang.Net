@@ -23,7 +23,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/Semantics.cs",
-      "Sha256": "776B58007CF1FA9C05E453173F53A16BE7F5D9CA50A25A257CF8E661A4F8FD0B"
+      "Sha256": "5B9859BACAAAB7137F3F6A7EBD249E751BE5C237961040F09D1BE1693E01A3E7"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/StaticApplyParameters.cs",
@@ -35,7 +35,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Sha256": "e4a0d803b16d57e03d16b54ff9817ce83114e5e0b7878314cfa559d0068ebb67"
+      "Sha256": "51F237AE647597E7905C6AFAEEC113AF5F6417E8BFFCC0CF9049EFEA97590B36"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CompileException.cs",
@@ -111,7 +111,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Comprehensions/ComprehensionSourceBindings.cs",
-      "Sha256": "cd2545cd73ff5271cec67758dc93b5e28d0271756c6e23bbd02beae553669296"
+      "Sha256": "5ED809377E96E5E093236BB87DEF664B80FB2E4E6CF427474D3FD9E4C2FA9B06"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Comprehensions/ComprehensionSourceCode.cs",
@@ -287,7 +287,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/Expr.cs",
-      "Sha256": "98ce356f77d3335411aec7e569057737109db595d1e22b40e45d5f18672f9aaf"
+      "Sha256": "5B32F29DBAE74FCFF0C04F8C86F78DAEF09066ED4B90522FBDBE6158249A0F49"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs",
@@ -359,7 +359,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
-      "Sha256": "b199974f6eaafd83a43f58f79c88458b8622065138abf09ccd8a8ce97cad79f0"
+      "Sha256": "10785891E803FDB18E9FCE0E699FDA5988DA475F7F4BD2D61ED3A7EE5B6C1B60"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Records/NativeRecordPattern.cs",
@@ -34606,7 +34606,7 @@
     }
   ],
   "ComparisonTestReport": "validation/part-1988-repository-gate/tests.json",
-  "LocalPassedTests": 10410,
+  "LocalPassedTests": 10716,
   "RegisteredMfas": 733,
   "PreviousRegisteredMfas": 733,
   "RegisteredMfaDelta": 0,
@@ -34999,7 +34999,9 @@
         "Part 1836: sibling leaf constructors reuse dead operands. Fifteen scoped checks pass. The 24-module sample retains 7 Equal and 17 Different. ERTS admits both changed images and one more function matches.",
         "Part 1837: the SSL wrapper regains normalized instruction equality. The 28-module sample retains 7 Equal and 21 Different. All seventeen changed images prepare in ERTS. Fifteen scoped tests pass. Full linked comparison and regression remain in progress.",
         "Part 1839: the linked uncached Windows corpus covers 1,366 images with 404 Equal, 962 Different, zero Unsupported and zero SourceRejected. The final runtime regression passes 9,767 of 9,767 cases. Twelve normalized functions and two Type sections gain equality after restoring the prior call placement losses. ERTS prepares every changed image.",
-        "Part 1875: the uncached Windows OTP 29.1.1 corpus covers all 1,366 files with 410 Equal, 956 Different and no Unsupported or SourceRejected. The normalized Diameter closure is restored, 23 Dbgi chunks become exact, and no older exact normalized body is lost. Full Windows byte parity remains open."
+        "Part 1875: the uncached Windows OTP 29.1.1 corpus covers all 1,366 files with 410 Equal, 956 Different and no Unsupported or SourceRejected. The normalized Diameter closure is restored, 23 Dbgi chunks become exact, and no older exact normalized body is lost. Full Windows byte parity remains open.",
+        "Part 2023: the linked Windows project regression passed all 10716 managed tests, configured catalog 1321/1321, native groups 9/9, async observations, package consumers and CLI readiness. This snapshot verifies runtime and project regression through 08de53075. The final 1366-file byte comparison is still open.",
+        "Part 2031: the scoped compiler corpus compares 70 images with 54 Equal and 16 Different, zero Unsupported and zero SourceRejected. Six focused cases pass. The checked outgoing projection cycle and zero-slot frame match in user_sup:init/1, and its two native observations agree. Full parity remains open."
       ],
       "Remaining": [
         "Typed/native/imported records, macros/includes and remaining grammar; full iterator/resource contracts, full zip input/iterator/Core contracts and ordinary match/filter qualifiers; full maybe pattern/lint/resource contracts; full try lint/stack/resource contracts",
@@ -35007,7 +35009,7 @@
         "full binary generator literal-string grouping/size/resource contracts; empty patterns unsupported and zero-progress local system_limit policy",
         "Physical BEAM heap/scheduler/resources,complete lint/spec/warnings/source stacks/code staging,connected distribution and full native/upstream/performance parity;native numeric record hashes independently matched in230, while general resource/lifecycle scope remains partial."
       ],
-      "RelatedPassedTests": 1646
+      "RelatedPassedTests": 1952
     },
     {
       "Id": "Core library modules",

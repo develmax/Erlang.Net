@@ -13,3 +13,5 @@ The union includes the 12 changed Part 2018 images, the eight Part 2022 images a
 - Fresh synthetic BEAMs from the same Erlang fixture load and execute in pinned ERTS. The eight observations of the two normal and two mismatch paths match, including the reported fields and the failure values. The generated and pinned synthetic file identities are recorded separately. [Source](beam_nested_pair_list_probe.erl) · [probe](pair-synthetic.eval) · [generated observations](pair-synthetic-candidate.terms) · [reference observations](pair-synthetic-reference.terms).
 
 The separate whole-project validator and final uncached release comparison remain open.
+
+The completed Windows project regression on this exact compiler snapshot is recorded separately. [Repository gate](repository-gate/README.md).
