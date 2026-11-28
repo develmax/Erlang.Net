@@ -36,7 +36,8 @@ internal sealed partial class BeamModuleCompiler
             int? DeferredArgumentSlot,
             TerminalConstructionPlan? Constructions,
             TerminalProjection[] Projections,
-            int? HeapLiveBeforeProjections
+            int? HeapLiveBeforeProjections,
+            int[]? ClearedArguments = null
         );
 
         private sealed record VirtualTerminalCaseArm(
@@ -833,6 +834,7 @@ internal sealed partial class BeamModuleCompiler
             int? pendingResult = null;
             int removed = 0;
             int[] callPositions = TerminalCallPositions(arm);
+            var resultStores = TerminalResultStorePositions(arm, callPositions);
             foreach (VirtualTerminalCall requested in arm.Calls)
             {
                 TerminalConstructionPlan? prefix = null;
@@ -968,7 +970,10 @@ internal sealed partial class BeamModuleCompiler
                 }
                 else if (!tail && pendingResult is null && boundary > removed
                     && (call.SavedInputs!.Any(input => input.Source >= removed && input.Source < boundary)
-                        || delayed.Any(projection => projection.Input + removed < boundary)))
+                        || delayed.Any(projection => projection.Input + removed < boundary)
+                        || prefix is not null && prefix.Schedule.Any(step => ReadValues(step.Operation.Inputs).Any(value =>
+                            prefix.InitialValues.TryGetValue(value, out var home) && home.Tag == YRegisterTag
+                            && home.Register < boundary - removed))))
                 {
                     // The outgoing copies are the last reads of this prefix.
                     trim = boundary - removed;
@@ -980,14 +985,19 @@ internal sealed partial class BeamModuleCompiler
                         && BeamTrimBifs.IsPure(module, direct.Function, direct.Arguments.Count);
                     int[] active = Enumerable.Range(removed, slotEnd.Length - removed).ToArray();
                     bool[] initialized = Enumerable.Repeat(true, slotEnd.Length).ToArray();
+                    int position = callPositions[calls.Count];
+                    // The frame names future result homes as well as currently live values.
+                    var liveAcrossCall = slots.Where(pair => lastUse[pair.Key] > position
+                        && resultStores.GetValueOrDefault(pair.Key) <= position).Select(pair => pair.Value).ToHashSet();
                     if (PlanCallFrameTrim(
                         active,
                         slotEnd,
                         initialized,
                         callPositions[calls.Count - 1],
-                        callPositions[calls.Count] + 1,
+                        position + 1,
                         pure,
-                        []
+                        [],
+                        liveAcrossCall.Contains
                     ) is { Moves.Length: > 0, Kills.Length: 0 } relocation)
                     {
                         trim = relocation.Removed;
@@ -1009,6 +1019,17 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
+                int[]? clearedArguments = null;
+                if (!tail && trim == 0 && pendingResult is null && call.SavedInputs!.Count != 0)
+                {
+                    int position = callPositions[calls.Count];
+                    // An outgoing read can retire the current value even when a later call
+                    // will store a new value in the same frame slot.
+                    clearedArguments = call.SavedInputs.Where(input => slotEnd[input.Source] > position
+                            && requested.Arguments[input.Destination].Value is int value && lastUse[value] == position)
+                        .Select(input => input.Source - removed).Distinct().Order().ToArray();
+                }
+
                 call = call with
                 {
                     SavedInputs = call.SavedInputs!.Select(input => (input.Destination, input.Source - removed)).ToList()
@@ -1023,7 +1044,8 @@ internal sealed partial class BeamModuleCompiler
                     deferred,
                     prefix,
                     delayed,
-                    heapLiveBeforeProjections
+                    heapLiveBeforeProjections,
+                    clearedArguments
                 ));
                 removed += trim;
                 pendingResult = slots.TryGetValue(requested.Result, out int savedSlot) ? savedSlot : null;
@@ -1076,6 +1098,10 @@ internal sealed partial class BeamModuleCompiler
                 .Where(pair => pair.operation.ClobbersXRegisters)
                 .Select(pair => pair.index)
                 .ToArray();
+
+        private static Dictionary<int, int> TerminalResultStorePositions(VirtualTerminalCaseArm arm, int[] callPositions) =>
+            arm.Calls.Select((call, index) => (call.Result, Store: callPositions[index] + 1))
+                .ToDictionary(pair => pair.Result, pair => pair.Store);
 
         private static Dictionary<int, (int Tag, int Register)> TrimTerminalLocations(
             IReadOnlyDictionary<int, (int Tag, int Register)> values,
@@ -1193,8 +1219,7 @@ internal sealed partial class BeamModuleCompiler
         )
         {
             int[] callPositions = TerminalCallPositions(arm);
-            var resultStores = arm.Calls.Select((call, index) => (call.Result, Store: callPositions[index] + 1))
-                .ToDictionary(pair => pair.Result, pair => pair.Store);
+            var resultStores = TerminalResultStorePositions(arm, callPositions);
             var intervals = saved.Select(value => (Value: value, Begin: resultStores.GetValueOrDefault(value), End: lastUse[value]))
                 .OrderBy(interval => interval.Begin).ThenBy(interval => interval.Value);
             var unturned = new Dictionary<int, int>();
@@ -1691,6 +1716,11 @@ internal sealed partial class BeamModuleCompiler
                     entry.SavedInputs,
                     deferX0Constant: finalConstant is not null
                 );
+                if (call.ClearedArguments is { Length: > 0 } cleared)
+                {
+                    owner.EmitSlotKills(cleared);
+                }
+
                 foreach (var (source, destination) in call.TrimMoves)
                 {
                     owner.MoveRegister(

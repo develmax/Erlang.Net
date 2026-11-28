@@ -225,7 +225,13 @@ internal sealed partial class BeamModuleCompiler
                     previousCall,
                     site,
                     pure,
-                    outgoingKills
+                    outgoingKills,
+                    slot => !IsStackValueDeadAt(
+                        body,
+                        site,
+                        release,
+                        slot
+                    )
                 ) is { } trim)
                 {
                     // Keep the existing placement unless reading the final list
@@ -248,7 +254,13 @@ internal sealed partial class BeamModuleCompiler
                             previousCall,
                             argumentEnd,
                             pure,
-                            finalArgument
+                            finalArgument,
+                            slot => !IsStackValueDeadAt(
+                                body,
+                                argumentEnd,
+                                release,
+                                slot
+                            )
                         ) is { } afterLoad && afterLoad.Removed == slots.Count - 1)
                         {
                             site = argumentEnd;
@@ -968,42 +980,55 @@ internal sealed partial class BeamModuleCompiler
 
         // A later definition keeps the storage slot but ends this value's lifetime.
         // End at the first read or write so a use after an intervening call stays live.
+        bool IsDead(int slot) => IsStackValueDeadAt(
+            body,
+            site,
+            release,
+            slot
+        );
+
         return IsDead(loaded[0]) ? loaded.Where(IsDead).ToArray() : [];
+    }
 
-        bool IsDead(int slot)
+    private static bool IsStackValueDeadAt(
+        IReadOnlyList<BeamInstruction> body,
+        int site,
+        int release,
+        int slot
+    )
+    {
+        for (int index = site; index < release; index++)
         {
-            for (int index = site; index < release; index++)
+            BeamInstruction instruction = body[index];
+            int write = StackAllocationDestination(instruction);
+            var operands = instruction.Operands;
+            bool reads = false;
+            bool writes = false;
+            for (int operand = 0; operand < operands.Count; operand++)
             {
-                BeamInstruction instruction = body[index];
-                int write = StackAllocationDestination(instruction);
-                var operands = instruction.Operands;
-                bool reads = false;
-                bool writes = false;
-                for (int operand = 0; operand < operands.Count; operand++)
+                if (operands[operand].Kind != BeamOperandParameters.Y || operands[operand].Value != slot)
                 {
-                    if (operands[operand].Kind != BeamOperandParameters.Y || operands[operand].Value != slot)
-                    {
-                        continue;
-                    }
-
-                    if (operand == write || instruction.Definition.Opcode == InitYRegisters)
-                    {
-                        writes = true;
-                    }
-                    else
-                    {
-                        reads = true;
-                    }
+                    continue;
                 }
 
-                if (reads || writes)
+                if (operand == write || instruction.Definition.Opcode == InitYRegisters
+                    || instruction.Definition.Opcode == GetList && operand == 2)
                 {
-                    return !reads;
+                    writes = true;
+                }
+                else
+                {
+                    reads = true;
                 }
             }
 
-            return true;
+            if (reads || writes)
+            {
+                return !reads;
+            }
         }
+
+        return true;
     }
 
     private static (int Removed, int[] Kills, (int Source, int Destination)[] Moves)? PlanCallFrameTrim(
@@ -1013,7 +1038,8 @@ internal sealed partial class BeamModuleCompiler
         int previousCall,
         int site,
         bool pure,
-        IReadOnlyList<int> outgoingKills
+        IReadOnlyList<int> outgoingKills,
+        Func<int, bool>? isLive = null
     )
     {
         int[] killed = Enumerable.Range(0, slots.Count)
@@ -1027,22 +1053,29 @@ internal sealed partial class BeamModuleCompiler
 
         (int Removed, int[] Kills, (int Source, int Destination)[] Moves)? recipe = null;
         var moves = new List<(int Source, int Destination)>();
+        bool?[]? live = isLive is null ? null : new bool?[lastUse.Length];
         int last = slots.Count - 1;
         for (int first = 0; first <= last; first++)
         {
-            if (lastUse[slots[first]] >= site)
+            if (IsLive(slots[first]))
             {
-                while (last > first && lastUse[slots[last]] >= site)
+                while (last > first && IsLive(slots[last]))
                 {
                     last--;
                 }
 
-                if (last <= first || !initialized[slots[first]])
+                if (last <= first || !initialized[slots[first]] || lastUse[slots[last]] >= site)
                 {
                     break;
                 }
 
                 moves.Add((first, last--));
+            }
+            else if (lastUse[slots[first]] >= site)
+            {
+                // A later write still names this slot. The dead value may stay in the frame,
+                // but the recipe cannot remove or use that register for relocation.
+                break;
             }
 
             int[] remaining = killed.Where(slot => slot > first && moves.All(move => move.Destination != slot)).ToArray();
@@ -1054,6 +1087,9 @@ internal sealed partial class BeamModuleCompiler
         }
 
         return recipe;
+
+        bool IsLive(int slot) => lastUse[slot] >= site
+            && (isLive is null || (live![slot] ??= isLive(slot)));
     }
 
     private static bool IsFrameTrimCall(byte opcode) => opcode is LocalCall or ExternalCall or DynamicApply or CallFun or CallFunTyped;

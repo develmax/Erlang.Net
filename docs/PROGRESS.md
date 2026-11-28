@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2040 restores all 18,596 bytes of ex_frame_utils.beam and preserves the 56 prior equal images in its 78-file sample. Windows ERTS loads the six changed images and the command-event trace agrees on 42 wx calls. [Validation](validation/part-2040-call-frame-trim-cuts/README.md).
+
 Part 2039 restores all 3,536 bytes of httpd_esi.beam by preserving the existing checked-pair loop after alias analysis. The 78-file sample reaches 56 Equal and 22 Different. The generated release image agrees on six Windows ERTS header observations. [Validation](validation/part-2039-checked-pair-string-loop/README.md).
 
 Part 2038 tracks proven native result types across exact comparisons. The 157-file scope retains 57 Equal and 100 Different, with three normalized instruction gains. The frozen Part 2033 regression stops at 10,714/10,716. Isolated retakes verify the Kernel timeout and the corrected compiler fixture. [Validation](validation/part-2038-builtin-comparison-types/README.md).

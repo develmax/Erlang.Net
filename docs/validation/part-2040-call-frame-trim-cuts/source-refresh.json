@@ -1,0 +1,73 @@
+{
+  "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+    "Old": "10333FC32E520CE3ED1DCF7A0337B5E162400692A9A402FF6C77E0673E6AB743",
+    "New": "2E5792B53B47398F6C36BE9538F566A7A69E9A4259E82C57D8B766999957DB9A",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFrameTrims.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackFrameTrimming.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalConstructorArgumentTrim.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+    "Old": "B47AE0D3869EE5B19FAA981E588CDD169EAEC84AEB009B1CBF880323625BF4CC",
+    "New": "41D68DF7DF65E9DFBAD0F5CD0C2F4B1001CFA15F41D00FF9F1BBBDDE549E6558",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFrameTrims.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackFrameTrimming.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalConstructorArgumentTrim.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+    "Old": "4C358F8E60FD0565ECFAC1E5382CBEE53B88960CF6AA5215CE9B0128DF4E4BF3",
+    "New": "4F57791902A67E37064D0FB9E4A94DE19A07D4329145FB28FBB7E0491325A095",
+    "Rows": [
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+    ]
+  },
+  ".github/workflows/nif-upgrade-integrated.yml": {
+    "Old": "741F91D1487AC9D4CB6734EBEB4FDECD5AA8B2C6463B8F154FADEF01AF470ED3",
+    "New": "56EA954DF8B2092F2DEA424D5A881C29EA1370D2CA44CA77A80AA1ABB6FFDC3B"
+  },
+  "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+    "Old": "EB327F57A0DC07BA22C2D13DD582D0988D57B3154677BE30CE4A9DD6A92F3808",
+    "New": "4EF0B583E1AAEDDE170B106EAC84C513F6B312507DC3B756A9288233493D949D",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+    ]
+  },
+  "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+    "Old": "1B62338F7580AD9D4FB41A33B5DCB57B094899D197C6AC5B30B105F49019945D",
+    "New": "0C836B4C6F1BBCA42A3BF36BF9E185ABD7D0CA79B78230511086B5FCECA444F4",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+      "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFrameTrims.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackFrameTrimming.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalConstructorArgumentTrim.cs"
+    ]
+  },
+  ".github/workflows/nif-pending-native.yml": {
+    "Old": "A12A270B3D8915A015F124AC8BA5DF73F3B476DCDF9994479E0FF4A2DA3712CA",
+    "New": "0C9AB7DE4095BECC135F2DB38C279B7E2338B4C4E36BE348DDCBB8C6398B29E2"
+  },
+  "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+    "Old": "34927ADF2944242E833ED64D810C3C4EC7E85E338CD43506C788A68CB4E9A219",
+    "New": "5E18F5957D5FDBBB064DD764BBC1DA3A2840246F8A5F0317C925104154E9B7F8",
+    "Rows": [
+      ".github/workflows/nif-pending-native.yml",
+      "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFrameTrims.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackFrameTrimming.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalConstructorArgumentTrim.cs"
+    ]
+  },
+  ".github/workflows/nif-reallocation-native.yml": {
+    "Old": "B02B9F17CD698495793B9296F1A5821B11AAEB09D2BD85175FFFCF708FBAD947",
+    "New": "4629BF5DCD80BF2F4DFB53C6DA62786BF7F215CA535EB78D156B702E78501208"
+  }
+}

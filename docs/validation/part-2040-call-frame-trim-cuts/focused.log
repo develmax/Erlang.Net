@@ -1,0 +1,7 @@
+{"Partial":true,"SelectedCount":5,"TotalCount":10716}
+PASS compiler/beam/sinks-checked-pair-field-into-closed-string-arms
+PASS compiler/beam/trims-the-final-retained-effect-call-slot
+PASS compiler/beam/trims-a-consumed-terminal-constructor-argument-slot
+PASS compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap
+PASS compiler/beam/reuses-a-retired-record-slot-before-partial-trim
+5/5 passed
