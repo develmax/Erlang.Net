@@ -43,6 +43,110 @@ internal sealed partial class BeamModuleCompiler
         return (RebuildLineTable(ordered.Code.ToArray(), ordered.LabelCount), ordered.LabelCount);
     }
 
+    private (ReadOnlyMemory<byte> Code, int LabelCount)? PlaceOwnedTupleIdentityReturns(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(SelectTupleArity)
+            || !code.Span.Contains(IsTaggedTuple) || !code.Span.Contains(CaseEnd)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream(code.Length);
+        BeamProjectionFlow? flow = null;
+        int copied = 0;
+        int entry = 0;
+        for (int boundary = 0; boundary < body.Count; boundary++)
+        {
+            if (body[boundary].Definition.Opcode is not (FunctionInfo or EndCode))
+            {
+                continue;
+            }
+
+            int start = entry;
+            entry = boundary + 1;
+            int end = boundary;
+            if (body[boundary].Definition.Opcode == FunctionInfo)
+            {
+                while (end > start && body[end - 1].Definition.Opcode == Line)
+                {
+                    end--;
+                }
+
+                if (end == start || body[--end].Definition.Opcode != Label)
+                {
+                    continue;
+                }
+            }
+
+            int identity = end - 3;
+            if (identity < start + 6 || body[identity - 1].Definition.Opcode != CaseEnd
+                || body[identity] is not { Definition.Opcode: Label, Operands: [var label] }
+                || body[identity + 1] is not { Definition.Opcode: Deallocate, Operands: [var frame] }
+                || body[identity + 2].Definition.Opcode != Return
+                || !Enumerable.Range(start, identity - start).Any(index => body[index].Definition.Opcode == SelectTupleArity))
+            {
+                continue;
+            }
+
+            for (int check = start + 1; check < identity - 4; check++)
+            {
+                if (body[check - 1].Definition.Opcode is not (LocalCall or ExternalCall)
+                    || body[check] is not
+                    {
+                        Definition.Opcode: IsTaggedTuple,
+                        Operands: [var missed, { Kind: BeamOperandParameters.X, Value.IsZero: true }, _, _]
+                    } || missed.Value != label.Value)
+                {
+                    continue;
+                }
+
+                int next = check + 1;
+                while (next < identity && body[next].Definition.Opcode is (TestHeap or GetTupleElement or PutTuple or Move or Line))
+                {
+                    next++;
+                }
+
+                if (next + 2 >= identity || body[next] is not { Definition.Opcode: Deallocate, Operands: [var released] }
+                    || released.Value != frame.Value || body[next + 1].Definition.Opcode != Return
+                    || body[next + 2].Definition.Opcode != Label)
+                {
+                    continue;
+                }
+
+                flow ??= new BeamProjectionFlow(body);
+                if (!flow.TryGetSingleForwardTarget(check, (int)label.Value, out int target) || target != identity
+                    || !flow.HasUnprotectedIncomingPath(check, start))
+                {
+                    continue;
+                }
+
+                // The ordinary identity return belongs to this tuple arm.
+                // Keep its explicit entry with the arm and the case exit cold.
+                int insertion = body[next + 2].Offset;
+                output.Write(code.Span[copied..insertion]);
+                output.Write(code.Span[body[identity].Offset..body[end].Offset]);
+                output.Write(code.Span[insertion..body[identity].Offset]);
+                copied = body[end].Offset;
+                break;
+            }
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return OrderFinalPhysicalLabelsCore(
+            output.ToArray(),
+            labelCount,
+            formMultiKeySelections: false,
+            relocateOnly: true
+        );
+    }
+
     private static byte[]? RewriteNestedIdentityCaseExits(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
     {
         var x0 = new BeamOperand(BeamOperandParameters.X, 0);

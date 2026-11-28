@@ -1,5 +1,7 @@
 # Next steps
 
+Share constructor decisions for distinct tagged list heads and eliminate discarded timeout results while retaining receive timing, effects and case labels. Preserve the two replayed historical byte matches as independent witnesses for selector liveness and trim placement. [Validation](validation/part-2032-owned-tuple-case-types/README.md).
+
 Check the remaining closed local-case differences in tag-test typing and cold exit placement. For the two replayed historical matches, compare selector-carrier liveness across list dispatch and the original kill-set cost used by OTP trimming. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).
 
 Schedule outgoing tuple projections without destroying their live carrier and recover the two historical matches lost before Part 2017. Use the retained 539-module control receipt to measure restored matches independently of the final 1,366-file comparison. [Validation](validation/part-2030-local-selector-result-domain/README.md).

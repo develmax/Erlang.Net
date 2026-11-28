@@ -33,6 +33,53 @@ internal static class BeamColdBooleanCaseLineChecks
         }
 
         CheckRestoration();
+        CheckTupleIdentityReturn();
+    }
+
+    private static void CheckTupleIdentityReturn()
+    {
+        var compiler = new BeamModuleCompiler("beam_tuple_identity_return");
+        _ = Call(compiler, "Intern", "ok");
+        byte[] input = Fixture(relocated: false);
+        if (Place(input) is not ValueTuple<ReadOnlyMemory<byte>, int> result
+            || result.Item2 != 7 || !result.Item1.Span.SequenceEqual(Fixture(relocated: true))
+            || Place(Fixture(relocated: false, shared: true)) is not null)
+        {
+            throw new InvalidOperationException("Move only the uniquely owned identity return to its tuple arm.");
+        }
+
+        object Place(byte[] code) => Call(
+            compiler,
+            "PlaceOwnedTupleIdentityReturns",
+            (ReadOnlyMemory<byte>)code,
+            7
+        );
+
+        static byte[] Fixture(bool relocated, bool shared = false)
+        {
+            int other = relocated ? 5 : 4;
+            int failure = relocated ? 6 : 5;
+            int identity = relocated ? 4 : 6;
+            byte[] identityReturn = [Label, U(identity), Deallocate, U(0), Return];
+            byte[] otherUse = shared ? [IsNil, F(identity), X(0)] : [];
+
+            return [
+                .. Start(
+                    1,
+                    2,
+                    1,
+                    1
+                ), Allocate, U(0), U(1),
+                SelectTupleArity, X(0), F(failure), ExtendedListOperand, U(4), U(2), F(other), U(3), F(3),
+                Label, U(3), LocalCall, U(1), F(2), IsTaggedTuple, F(identity), X(0), U(2), A(2),
+                Move, A(2), X(0), Deallocate, U(0), Return,
+                .. (relocated ? identityReturn : []),
+                Label, U(other), .. otherUse, Deallocate, U(0), Return,
+                Label, U(failure), CaseEnd, X(0),
+                .. (relocated ? [] : identityReturn),
+                EndCode
+            ];
+        }
     }
 
     private static void CheckRestoration()

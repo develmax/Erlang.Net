@@ -1836,6 +1836,11 @@ internal sealed partial class BeamModuleCompiler(
         code = ScheduleProjectedClosureCall(code, labelCount) ?? code;
         code = ReusePreCallConstructorInputs(code, labelCount) ?? code;
         code = TrimIndependentCallFrames(code, labelCount) ?? code;
+        if (PlaceOwnedTupleIdentityReturns(code, labelCount) is { } identityReturns)
+        {
+            (code, labelCount) = identityReturns;
+        }
+
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);

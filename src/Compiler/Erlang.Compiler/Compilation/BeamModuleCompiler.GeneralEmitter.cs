@@ -1815,18 +1815,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -12625,6 +12625,7 @@ internal sealed partial class BeamModuleCompiler
 
             int literalIndex = mixedTuplePartition ? groupedClauses : 1;
             int arityFallbackIndex = groupedClauses + (mixedTuplePartition ? 1 : 0);
+            Dictionary<int, int>? localTupleTagTypes = null;
             bool tagKnown = false;
             int sharedPayloadArm = -1;
             int sharedPayloadSlot = -1;
@@ -12651,7 +12652,8 @@ internal sealed partial class BeamModuleCompiler
                             arityEntry.Tags,
                             arityFallback,
                             savedSelector: input,
-                            savedPayload: taggedPayload
+                            savedPayload: taggedPayload,
+                            tagType: LocalTagType(((Pattern.Tuple)EntryShape(clauses[clauseIndex].Patterns[0])).Items.Count)
                         );
                     }
                 }
@@ -12805,7 +12807,9 @@ internal sealed partial class BeamModuleCompiler
                         tagKnown,
                         out bool emittedProvenThrow,
                         savedSelector: input,
-                        returningCaughtResult: returningResult && sourceDecision?.Value is Expr.Catch
+                        returningCaughtResult: returningResult && sourceDecision?.Value is Expr.Catch,
+                        tagType: arityKnown && !tagKnown && EntryShape(clause.Patterns[0]) is Pattern.Tuple typed
+                            && HasTupleTag(typed, out _) ? LocalTagType(typed.Items.Count) : 0
                     ))
                 {
                     if (savedRegisterArm)
@@ -12891,10 +12895,14 @@ internal sealed partial class BeamModuleCompiler
                     bool checkedTag = tagKnown;
                     if (!checkedTag && checkedShape is Pattern.Tuple tupleShape && HasTupleTag(tupleShape, out Atom tupleTag))
                     {
-                        int selector = EmitCaseTupleTag(matchedInput);
-                        owner.Op(ExactEqualTest, LabelTag, next);
-                        owner.Operand(XRegisterTag, selector);
-                        owner.LiteralOperand(tupleTag);
+                        EmitCaseTupleTest(
+                            tupleShape.Items.Count,
+                            tupleTag,
+                            next,
+                            arityKnown: true,
+                            savedSelector: matchedInput,
+                            tagType: LocalTagType(tupleShape.Items.Count)
+                        );
                         checkedTag = true;
                     }
 
@@ -12975,7 +12983,8 @@ internal sealed partial class BeamModuleCompiler
                                 shape.Items.Count,
                                 shapeTag,
                                 next,
-                                arityKnown
+                                arityKnown,
+                                tagType: arityKnown ? LocalTagType(shape.Items.Count) : 0
                             );
                         }
                     }
@@ -13143,6 +13152,24 @@ internal sealed partial class BeamModuleCompiler
             if (returnResult && end != 0)
             {
                 owner.EmitFrameReturn(frameSize);
+            }
+
+            int LocalTagType(int arity)
+            {
+                if (arityEntries.Count == 0 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                    || sourceDecision?.Value is not Expr.Call { Module: null, DynamicRemote: false } selector)
+                {
+                    return 0;
+                }
+
+                localTupleTagTypes ??= new();
+                if (!localTupleTagTypes.TryGetValue(arity, out int type))
+                {
+                    type = HasLocalCaseAtomTag(selector, arity) ? AtomTypeBits : 0;
+                    localTupleTagTypes.Add(arity, type);
+                }
+
+                return type;
             }
 
             bool EmitBranchResult(Expr body)
@@ -13450,7 +13477,8 @@ internal sealed partial class BeamModuleCompiler
             int? payloadRegister = null,
             bool validateOnly = false,
             int? savedSelector = null,
-            bool returningCaughtResult = false
+            bool returningCaughtResult = false,
+            int tagType = 0
         )
         {
             emittedProvenThrow = false;
@@ -13500,7 +13528,8 @@ internal sealed partial class BeamModuleCompiler
                         tuple.Items.Count,
                         tag,
                         failure,
-                        arityKnown
+                        arityKnown,
+                        tagType: tagType
                     );
                 }
 
@@ -13536,7 +13565,8 @@ internal sealed partial class BeamModuleCompiler
                     arityKnown,
                     tagKnown,
                     payloadRegister,
-                    validateOnly
+                    validateOnly,
+                    tagType
                 ))
             {
                 return true;
@@ -13703,7 +13733,8 @@ internal sealed partial class BeamModuleCompiler
                     tag,
                     failure,
                     arityKnown,
-                    savedSelector
+                    savedSelector,
+                    tagType
                 );
             }
 
@@ -13847,7 +13878,8 @@ internal sealed partial class BeamModuleCompiler
             int failure,
             int? payloadRegister = null,
             int? savedSelector = null,
-            int? savedPayload = null
+            int? savedPayload = null,
+            int tagType = 0
         )
         {
             int selector = EmitCaseTupleTag(savedSelector);
@@ -13862,7 +13894,8 @@ internal sealed partial class BeamModuleCompiler
                 owner.EmitTuplePart(0, 1, register);
             }
 
-            owner.Op(SelectValue, XRegisterTag, selector);
+            owner.instructions.WriteByte(SelectValue);
+            EmitCaseTagRegister(selector, tagType);
             owner.Operand(LabelTag, failure);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, tags.Length * 2);
@@ -13891,7 +13924,8 @@ internal sealed partial class BeamModuleCompiler
             Atom tag,
             int failure,
             bool arityKnown,
-            int? savedSelector = null
+            int? savedSelector = null,
+            int tagType = 0
         )
         {
             if (!arityKnown)
@@ -13909,8 +13943,20 @@ internal sealed partial class BeamModuleCompiler
 
             int register = EmitCaseTupleTag(savedSelector);
             owner.Op(ExactEqualTest, LabelTag, failure);
-            owner.Operand(XRegisterTag, register);
+            EmitCaseTagRegister(register, tagType);
             owner.LiteralOperand(tag);
+        }
+
+        private void EmitCaseTagRegister(int register, int tagType)
+        {
+            if (tagType == 0)
+            {
+                owner.Operand(XRegisterTag, register);
+            }
+            else
+            {
+                owner.EmitTypedRegister(register, tagType);
+            }
         }
 
         private Expr ReuseSelectorSlot(Expr body, int?[] selectorSlots)

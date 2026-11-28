@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2032 proves the atom tag for the selected arity and keeps the owned identity return with its tuple arm. user_sup:init/1 matches the full disassembly, and the Type section is byte-identical. The 70-file scope retains 54 Equal and 16 Different. [Validation](validation/part-2032-owned-tuple-case-types/README.md).
+
 The Windows project regression on the isolated Part 2023 compiler snapshot passes all 10,716 managed tests, the configured 1,321-image catalog, native and async checks, package consumers and readiness. That snapshot and its recovered validation stages are archived. [Repository gate](validation/part-2023-checked-pair-schedule/repository-gate/README.md).
 
 Part 2031 retains the checked tuple through its final read and uses parallel-copy cycles for outgoing arguments. user_sup:init/1 matches the OTP call setup and zero-slot frame. The 70-file scope retains 54 Equal and 16 Different. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).

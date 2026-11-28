@@ -14,7 +14,8 @@ internal sealed partial class BeamModuleCompiler
             bool arityKnown,
             bool tagKnown,
             int? payloadRegister,
-            bool validateOnly
+            bool validateOnly,
+            int tagType
         )
         {
             if (tuple.Items is not [_, Pattern.Variable selector]
@@ -53,7 +54,8 @@ internal sealed partial class BeamModuleCompiler
                     tuple.Items.Count,
                     tag,
                     failure,
-                    arityKnown
+                    arityKnown,
+                    tagType: tagType
                 );
             }
 

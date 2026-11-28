@@ -16,7 +16,7 @@ internal static class BeamMixedConstructorCaseChecks
 
     private const string Source = """
         -module(beam_mixed_constructor_case).
-        -export([read/1, with_default/1, variable_boundary/1, aliased/1, multiple_atoms/1, saved/1, local/1, proof/1, unknown/1]).
+        -export([read/1, with_default/1, variable_boundary/1, aliased/1, multiple_atoms/1, saved/1, local/1, proof/1, unknown/1, unknown_tag/1]).
 
         read(S) ->
             case beam_mixed_constructor_input:read(S) of
@@ -103,6 +103,13 @@ internal static class BeamMixedConstructorCaseChecks
                 {A, B, C} -> {three, A, B, C}
             end.
 
+        unknown_tag(S) ->
+            case decide(S, {0, value}) of
+                eof -> finished;
+                {tag, Value} -> {two, Value};
+                {A, B, C} -> {three, A, B, C}
+            end.
+
         decide({forward, Value}, Saved) -> decide(Value, Saved);
         decide(explicit_atom, _) -> decide(undefined, eof);
         decide(paired, _) -> {tag, value};
@@ -126,13 +133,22 @@ internal static class BeamMixedConstructorCaseChecks
             "proof",
             endsWithCaseError: true,
             callOpcode: LocalCall,
-            closedAtom: true
+            closedAtom: true,
+            typedTag: true
         );
         AssertDispatch(
             code,
             "unknown",
             endsWithCaseError: true,
-            callOpcode: LocalCall
+            callOpcode: LocalCall,
+            typedTag: true
+        );
+        AssertDispatch(
+            code,
+            "unknown_tag",
+            endsWithCaseError: true,
+            callOpcode: LocalCall,
+            closedAtom: true
         );
 
         var image = BeamModule.Prepare(beam, new BeamDependencySelection([Provider]));
@@ -175,6 +191,7 @@ internal static class BeamMixedConstructorCaseChecks
             await Check("local", Term.Tuple(Term.A("end_of_input"), eof), eof);
             await Check("proof", Term.A("finished"), Term.A("explicit_atom"));
             await Check("proof", Term.Tuple(Term.A("two"), Term.A("value")), Term.Tuple(Term.A("forward"), Term.A("paired")));
+            await Check("unknown_tag", Term.A("finished"), Term.A("explicit_atom"));
             await Reject(wide);
             await Reject(other);
             await Check("with_default", Term.A("unknown"), wide);
@@ -223,7 +240,8 @@ internal static class BeamMixedConstructorCaseChecks
         string function,
         bool endsWithCaseError,
         byte callOpcode = ExternalCall,
-        bool closedAtom = false
+        bool closedAtom = false,
+        bool typedTag = false
     )
     {
         var info = Items(code, "Functions").Single(item => (string)Property(item, "Name") == function);
@@ -254,6 +272,14 @@ internal static class BeamMixedConstructorCaseChecks
             || (Opcode(body[failEntry + 1]) == CaseEnd) != endsWithCaseError)
         {
             throw new InvalidOperationException(BeamMixedConstructorCaseDiagnostics.Partition);
+        }
+
+        var tag = body.Skip(arityTwo + 1).Take(atomEntry - arityTwo - 1)
+            .FirstOrDefault(instruction => Opcode(instruction) == ExactEqualTest);
+        if (typedTag && tag is null
+            || tag is not null && (Property(Items(tag, "Operands")[1], "TypeIndex") is not null) != typedTag)
+        {
+            throw new InvalidOperationException("Only an atom tag proved for the selected tuple arity may be typed.");
         }
 
         int LabelIndex(BigInteger label) => Array.FindIndex(body, item => Opcode(item) == Label && OperandValue(item, 0) == label);
