@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+    "compiler/beam/registers-lambdas-in-first-use-order",
+    "compiler/beam/source-passes-use-release-forms-and-metadata"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/registers-lambdas-in-first-use-order",
+      "Status": "Passed",
+      "Milliseconds": 3917
+    },
+    {
+      "Name": "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 1119
+    }
+  ]
+}

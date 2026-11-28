@@ -13,13 +13,14 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
     )
     {
         var selection = new RuntimeLibrarySelection([
+            RuntimeModuleSelection.Managed("ets"),
             RuntimeModuleSelection.Managed("lists"),
             RuntimeModuleSelection.Managed("unicode_util"),
             RuntimeModuleSelection.Managed("unicode", ["lists", "unicode_util"])
         ]);
         ProcessRuntime runtime = await ProcessRuntime.CreateAsync(
             selection,
-            RuntimeNativePrimitives.PersistentTermCore | RuntimeNativePrimitives.EtsStorageCore | RuntimeNativePrimitives.InternalScalars413,
+            RuntimeNativePrimitives.PersistentTermCore | RuntimeNativePrimitives.InternalScalars413,
             cancellation
         );
         var compiler = new BeamSourcePassCompiler(runtime);

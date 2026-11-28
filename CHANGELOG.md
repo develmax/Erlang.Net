@@ -258,4 +258,5 @@ Parts already covered by the main volumes retain their integrated records. The f
 - [0171.md](docs/changelog/0171.md) — parts 1975 onward
 
 - [0172.md](docs/changelog/0172.md) — parts 1988 onward
-- [0173.md](docs/changelog/0173.md) — parts 2008 onward
+- [0173.md](docs/changelog/0173.md) — parts 2008–2043
+- [0174.md](docs/changelog/0174.md) — parts 2044 onward

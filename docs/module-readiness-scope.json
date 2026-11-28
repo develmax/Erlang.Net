@@ -1,5 +1,5 @@
 {
-  "ComparisonTestReport": "validation/part-1988-repository-gate/tests.json",
+  "ComparisonTestReport": "validation/part-2023-checked-pair-schedule/repository-gate/tests.json",
   "Components": [
     {
       "Status": "Partially compatible",
@@ -433,7 +433,8 @@
         "Part 2040: the selected compiler compares 78 release files with 57 Equal and 21 Different, zero Unsupported or SourceRejected. It restores the 18596-byte ex_frame_utils release image and retains all prior matches. Six changed images load in Windows ERTS, the witness agrees on a 42-call event trace, and five scoped managed cases pass. Whole release acceptance remains open.",
         "Part 2041: checked tuple projection order and the allocation root prefix agree for the xref_scanner witness. The 78-file scope preserves 57 Equal and 21 Different with zero Unsupported and SourceRejected. Six managed cases and twelve Windows ERTS scanner observations pass. Whole release acceptance remains open.",
         "Part 2042: the shared image writer preserves all 78 direct output hashes, with 57 Equal and 21 Different. The separate source-pass experiment produces two complete equal images and eighteen matching Windows ERTS observations. Six direct managed cases pass. Whole release acceptance remains open.",
-        "Part 2043: the managed source-pass front end produces exact xref_scanner and httpd_esi images entirely from source and release options. Eighteen Windows ERTS observations agree. The separate 78-file direct compilation preserves 57 Equal and all prior output hashes. Four selected managed cases pass. Whole release acceptance remains open."
+        "Part 2043: the managed source-pass front end produces exact xref_scanner and httpd_esi images entirely from source and release options. Eighteen Windows ERTS observations agree. The separate 78-file direct compilation preserves 57 Equal and all prior output hashes. Four selected managed cases pass. Whole release acceptance remains open.",
+        "Part 2044: the source-pass inliner uses the existing managed ETS library. Three selected managed cases pass, including the private counter fixture. The explicit two-file source-pass scope has one Equal, one CompilerError and zero Different, Unsupported or SourceRejected. The recovered Part 2039 project gate is complete. Whole release acceptance remains open."
       ],
       "Id": "Compiler",
       "TestPrefixes": [

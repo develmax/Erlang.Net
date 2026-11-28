@@ -1,6 +1,6 @@
 # Next steps
 
-Admit the inliner's existing ETS counter primitive in the source-pass host and retake the beam_utils witness. Expand the source-pass comparison using explicit high-impact groups and current rank evidence. [Validation](validation/part-2043-direct-release-source-passes/README.md).
+Finish the clean beam_utils retake with deterministic rand functions generated from the pinned source. Use the fresh release comparison and shared source-pass controls to expand the next module group. [Validation](validation/part-2044-inline-ets-provider/README.md).
 
 Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
 

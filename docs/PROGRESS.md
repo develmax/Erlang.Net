@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2044 enables the Core inliner's managed ETS backend. Its permanent counter fixture passes and httpd_esi remains exact. The recovered Part 2039 project gate passes all 10,716 managed cases and the completed catalog, native and package checks. [Validation](validation/part-2044-inline-ets-provider/README.md).
+
 Part 2043 compiles xref_scanner and httpd_esi directly from profiled Erlang source with the managed pass provider. Both whole images and eighteen Windows ERTS observations agree. The direct control retains 57 Equal out of 78. [Validation](validation/part-2043-direct-release-source-passes/README.md).
 
 Part 2042 shares BEAM image assembly. The direct emitter preserves all 78 compared outputs, with 57 Equal. The C# source-pass experiment reproduces the complete xref_scanner and httpd_esi images and their selected Windows ERTS observations. [Validation](validation/part-2042-source-pass-image-assembly/README.md).
