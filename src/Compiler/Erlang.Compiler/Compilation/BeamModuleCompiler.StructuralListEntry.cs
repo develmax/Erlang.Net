@@ -284,6 +284,19 @@ internal sealed partial class BeamModuleCompiler
 
             var branches = new List<(Clause Clause, Action<int>[] Tests, (Pattern.Variable Variable, int Register)[] Used,
                 EntryCall? Tail, int ResultRegister, Term? Constant, Dictionary<string, int> CaptureOrder)>();
+            Dictionary<int, bool>? booleanArguments = null;
+
+            bool IsClosedBooleanArgument(int register)
+            {
+                booleanArguments ??= new();
+                if (!booleanArguments.TryGetValue(register, out bool closed))
+                {
+                    closed = ReadClosedBooleanParameter(function, register);
+                    booleanArguments.Add(register, closed);
+                }
+
+                return closed;
+            }
 
             for (int branch = 0; branch < clauses.Length; branch++)
             {
@@ -437,6 +450,17 @@ internal sealed partial class BeamModuleCompiler
                             return true;
                         case Pattern.Literal { Value: Nil }:
                             tests.Add(failure => owner.EmitNilTest(XRegisterTag, register, failure));
+
+                            return true;
+                        case Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }
+                            when groupedHead.group is not null && register < arity && register != listInput
+                                && IsClosedBooleanArgument(register):
+                            tests.Add(failure =>
+                            {
+                                owner.Op(ExactNotEqualTest, LabelTag, failure);
+                                owner.Operand(XRegisterTag, register);
+                                owner.LiteralOperand(Term.A(ErlangBooleanAtoms.True));
+                            });
 
                             return true;
                         case Pattern.Literal literal:

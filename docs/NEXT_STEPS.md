@@ -1,5 +1,7 @@
 # Next steps
 
+Address the shared frame-lifetime residuals with proven outgoing constructor roots, ordering of saved arguments and branch-local trimming after a checked result. Reuse the 99-file evidence to select narrow confirmation scopes. [Validation](validation/part-2034-boolean-and-wait-labels/README.md).
+
 Apply OTP Boolean argument facts to the grouped cons decisions and coalesce the consecutive labels entering the same wait instruction. Continue the owned-frame liveness group for call results and retained arguments. [Validation](validation/part-2033-cons-head-and-receive-results/README.md).
 
 Share constructor decisions for distinct tagged list heads and eliminate discarded timeout results while retaining receive timing, effects and case labels. Preserve the two replayed historical byte matches as independent witnesses for selector liveness and trim placement. [Validation](validation/part-2032-owned-tuple-case-types/README.md).

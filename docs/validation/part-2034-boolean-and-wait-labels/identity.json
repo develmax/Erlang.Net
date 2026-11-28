@@ -1,0 +1,30 @@
+{
+  "Parent": "1b7e0def067722a7a43d4fb982981a91e62a6ecf",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "30FCF2CAE6FD43197C987BE609EC6262F037FBB9D754655A36405BAD5FF711B3",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedBooleanListResult.cs",
+      "Sha256": "2E385238E26153146F20013C8C9EBAEB0D8C48C6D5DCDD8577D4D09861912B5E"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FinalPhysicalLabelOrder.cs",
+      "Sha256": "86A1F1B0DF045CC7B19EE996D1043F61A7C82209A748D680BD996EE74929DC72"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs",
+      "Sha256": "E6E20A3EBB4AA6589A6B62F4FCF418B15390BF2C4BD673B62EC8E1752A106918"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamColdBooleanCaseLineChecks.cs",
+      "Sha256": "5ED052351EA3E70BB0A124BC1EA6DD002D8116F9F378D58183CFD2F3D6F659DB"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamConsHeadTupleGroupChecks.cs",
+      "Sha256": "2015057279987E4330A67D0351ADFA1D5FD31BB3B1C9FF6D8E45F2D120DCEB26"
+    }
+  ]
+}

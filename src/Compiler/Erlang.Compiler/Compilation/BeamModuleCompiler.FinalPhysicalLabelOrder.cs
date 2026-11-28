@@ -124,6 +124,7 @@ internal sealed partial class BeamModuleCompiler
         {
             CollectClosedSelectReturnRelays(body, references, relays);
             CollectClosedCatchArityReturnRelays(body, references, relays);
+            CollectAdjacentWaitLabels(body, relays);
         }
 
         if (shareAdjacentCopyReturns && !ModuleOptimizationDisabled && SsaTypeInferenceEnabled)
@@ -246,6 +247,36 @@ internal sealed partial class BeamModuleCompiler
             for (int label = 1; label < emittedLabels.Length; label++)
             {
                 emittedLabels[label] = labels[emittedLabels[label]];
+            }
+        }
+    }
+
+    private static void CollectAdjacentWaitLabels(
+        IReadOnlyList<BeamInstruction> body,
+        Dictionary<int, (int Target, int End)> relays
+    )
+    {
+        for (int wait = 2; wait < body.Count; wait++)
+        {
+            if (body[wait] is not { Definition.Opcode: Wait or WaitTimeout, Operands: [var restart, ..] }
+                || body[wait - 1] is not { Definition.Opcode: Label, Operands: [var last] }
+                || last.Value != restart.Value)
+            {
+                continue;
+            }
+
+            int first = wait - 1;
+            while (first > 0 && body[first - 1].Definition.Opcode == Label)
+            {
+                first--;
+            }
+
+            // beam_jump keeps the first of consecutive labels, including
+            // a failure edge that enters the same instruction as the waiter.
+            int kept = (int)body[first].Operands[0].Value;
+            for (int alias = first + 1; alias < wait; alias++)
+            {
+                relays.TryAdd(alias, (kept, alias + 1));
             }
         }
     }

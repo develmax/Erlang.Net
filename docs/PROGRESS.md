@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2034 applies the known Boolean domain to grouped cons tests and coalesces labels entering the same wait. Its 99-file scope retains 56 Equal and 43 Different. Two normalized bodies gain equality and the selected delayed registration succeeds in native ERTS. [Validation](validation/part-2034-boolean-and-wait-labels/README.md).
+
 Part 2033 groups disjoint tagged cons heads and removes discarded receive literals. The 231-file release scope retains 60 Equal and 171 Different. All 32 changed images prepare and three normalized bodies gain equality. [Validation](validation/part-2033-cons-head-and-receive-results/README.md).
 
 Part 2032 proves the atom tag for the selected arity and keeps the owned identity return with its tuple arm. user_sup:init/1 matches the full disassembly, and the Type section is byte-identical. The 70-file scope retains 54 Equal and 16 Different. [Validation](validation/part-2032-owned-tuple-case-types/README.md).

@@ -133,7 +133,12 @@ internal sealed partial class BeamModuleCompiler
                         }
 
                         Expr argument = call.Arguments[index];
-                        if (argument is Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } })
+                        if (argument is Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } }
+                            || HasBooleanOperatorResult(argument)
+                            || argument is Expr.Call producer && owner.HasBooleanCallResult(
+                                producer,
+                                localFunctions.ContainsKey((producer.Function, producer.Arguments.Count))
+                            ))
                         {
                             initialized |= !recursive;
                             continue;

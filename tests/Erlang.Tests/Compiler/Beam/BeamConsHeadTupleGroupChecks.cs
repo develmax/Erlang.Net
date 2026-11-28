@@ -11,7 +11,7 @@ internal static class BeamConsHeadTupleGroupChecks
     private const string WrongBehavior = "The tuple-head decision changed a nested match, guard, source priority, or rejected value.";
     private const string Source = """
         -module(cons_head_tuple_group).
-        -export([step/2, one_arity/2, repeated/2, guarded_head/2, aliased_payload/2]).
+        -export([step/2, one_arity/2, repeated/2, guarded_head/2, aliased_payload/2, known_boolean/1, open_boolean/2]).
 
         step([{alpha, {value,N}} | Tail], Key) when is_integer(N) -> {erlang:put(Key,N), Tail};
         step([{beta=Tag,N} | Tail], _) -> {Tag,N,Tail};
@@ -39,6 +39,17 @@ internal static class BeamConsHeadTupleGroupChecks
         aliased_payload([{beta,[]} | Tail], _) -> {beta,Tail};
         aliased_payload([_ | Tail], _) -> {fallback,Tail};
         aliased_payload([], _) -> empty.
+
+        known_boolean(Keys) -> closed_boolean([{alpha,[5]}], lists:keymember(key, 1, Keys)).
+        closed_boolean([{alpha,[N]} | Tail], false) -> {alpha,N,Tail};
+        closed_boolean([{beta,[]} | Tail], _) -> {beta,Tail};
+        closed_boolean([_ | Tail], _) -> {fallback,Tail};
+        closed_boolean([], _) -> empty.
+
+        open_boolean([{alpha,[N]} | Tail], false) -> {alpha,N,Tail};
+        open_boolean([{beta,[]} | Tail], _) -> {beta,Tail};
+        open_boolean([_ | Tail], _) -> {fallback,Tail};
+        open_boolean([], _) -> empty.
         """;
 
     internal static async Task Run()
@@ -58,6 +69,12 @@ internal static class BeamConsHeadTupleGroupChecks
         if (code.Body("repeated").Any(instruction => Opcode(instruction) == SelectValue))
         {
             throw new InvalidOperationException(WrongDispatch);
+        }
+
+        if (!code.Body("closed_boolean").Any(instruction => Opcode(instruction) == ExactNotEqualTest)
+            || code.Body("open_boolean").Any(instruction => Opcode(instruction) == ExactNotEqualTest))
+        {
+            throw new InvalidOperationException("Only a Boolean argument can match false by rejecting true.");
         }
 
         var image = BeamModule.Prepare(binary);
@@ -85,6 +102,7 @@ internal static class BeamConsHeadTupleGroupChecks
             await Expect("repeated", new Cons(badGuardHead, tail), Term.Tuple(Term.A("second"), guardFailure, tail));
             Term guardedHead = new Cons(Term.Tuple(Term.A("alpha"), Term.List(Term.I(5))), tail);
             await Expect("guarded_head", guardedHead, Term.Tuple(Term.A("fallback"), tail));
+            await Expect("open_boolean", guardedHead, Term.Tuple(Term.A("fallback"), tail));
             if (!Term.Tuple(Term.A("alpha"), Term.I(5), tail)
                 .Equals(await image.Invoke(
                     context,
@@ -104,6 +122,14 @@ internal static class BeamConsHeadTupleGroupChecks
                         guardedHead,
                         Term.A("true")
                     )))
+            {
+                throw new InvalidOperationException(WrongBehavior);
+            }
+
+            if (!Term.Tuple(Term.A("alpha"), Term.I(5), Nil.Value)
+                    .Equals(await image.Invoke(context, "known_boolean", Nil.Value))
+                || !Term.Tuple(Term.A("fallback"), Nil.Value)
+                    .Equals(await image.Invoke(context, "known_boolean", Term.List(Term.Tuple(Term.A("key"), Term.I(1))))))
             {
                 throw new InvalidOperationException(WrongBehavior);
             }

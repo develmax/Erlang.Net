@@ -34,6 +34,32 @@ internal static class BeamColdBooleanCaseLineChecks
 
         CheckRestoration();
         CheckTupleIdentityReturn();
+        CheckAdjacentWait();
+    }
+
+    private static void CheckAdjacentWait()
+    {
+        var compiler = new BeamModuleCompiler("beam_adjacent_wait");
+        _ = Call(compiler, "Intern", "waiting");
+        byte[] prefix = [.. Start(
+            1,
+            2,
+            1,
+            1
+        ), IsTuple, F(3), X(0), Return, Label, U(3)];
+        byte[] suffix = [ReceiveTimeout, Move, A(2), X(0), Return, EndCode];
+        byte[] input = [.. prefix, Label, U(4), WaitTimeout, F(4), I(1), .. suffix];
+        byte[] expected = [.. prefix, WaitTimeout, F(3), I(1), .. suffix];
+        if (Call(
+            compiler,
+            "OrderFinalPhysicalLabels",
+            (ReadOnlyMemory<byte>)input,
+            5
+        ) is not ValueTuple<ReadOnlyMemory<byte>, int> result
+            || result.Item2 != 4 || !result.Item1.Span.SequenceEqual(expected))
+        {
+            throw new InvalidOperationException("A wait restart must use the first label at its instruction.");
+        }
     }
 
     private static void CheckTupleIdentityReturn()
