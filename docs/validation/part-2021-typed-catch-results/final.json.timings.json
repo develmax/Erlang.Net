@@ -1,0 +1,23 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 40.0663,
+  "ComparisonMilliseconds": 49783.8106,
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_rtt.beam",
+      "Milliseconds": 3848.5336
+    },
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\yeccscan.beam",
+      "Milliseconds": 849.1371
+    },
+    {
+      "Beam": "lib\\wx-2.7\\ebin\\wxStyledTextCtrl.beam",
+      "Milliseconds": 6090.7875
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xsd.beam",
+      "Milliseconds": 38989.4625
+    }
+  ]
+}

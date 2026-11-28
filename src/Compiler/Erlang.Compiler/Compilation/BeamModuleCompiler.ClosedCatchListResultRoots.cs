@@ -68,7 +68,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Definition.Opcode: IsNil,
                         Operands: [{ Kind: BeamOperandParameters.Label } nonempty, var tested]
-                    } || tested != slot)
+                    } || !SameProjectionRegister(tested, slot))
                 {
                     continue;
                 }
@@ -119,7 +119,10 @@ internal sealed partial class BeamModuleCompiler
                 // The reused Y register may have held a different value before
                 // this call or on other paths. Rewrite only these dominated reads.
                 var proposed = body.Take(end).ToList();
-                proposed[spill + 1] = body[spill + 1] with { Operands = [nonempty, result] };
+                proposed[spill + 1] = body[spill + 1] with
+                {
+                    Operands = [nonempty, result with { TypeIndex = tested.TypeIndex }]
+                };
                 proposed[heap] = body[heap] with { Operands = [body[heap].Operands[0], live with { Value = 1 }] };
                 proposed[construct] = tuple with
                 {

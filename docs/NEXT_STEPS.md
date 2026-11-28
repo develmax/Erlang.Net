@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the nearest release differences in SNMP ETS storage. Check the shared dictionary result, heap root and outgoing frame scheduling against the related DETS and Mnesia paths. Keep the restored yeccscan image as an exact control and retain the uncached 1,366-file final acceptance.
+
 Recover known former whole-file matches identified by the archived ledger and the current comparison. The yeccscan difference is isolated to scan/3 protected result liveness. Continue the shared source frame planner for the wider mixed-arity and guarded decision groups. [Case validation](validation/part-2020-terminal-case-projections/README.md).
 
 Continue the source-level projection and frame ownership group. Confirm candidate case arms against the current compiler and apply shared frame placement before assigning Y homes. The current entry reload result and the remaining frame evidence are in the [Part 2019 report](validation/part-2019-entry-argument-roots/README.md).

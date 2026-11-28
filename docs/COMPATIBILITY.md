@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2021 restores the exact Windows OTP 29.1.1 yeccscan image and matches native scanner results. The selected release comparison has 3 Equal, 1 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2021-typed-catch-results/README.md).
+
 Part 2020 verifies the reused terminal case contract and its selected, rejected and repeated-binding paths. All 55 scoped Windows release outputs retain their hashes and status. [Validation](validation/part-2020-terminal-case-projections/README.md).
 
 Part 2019 records 31 changed images, three smaller frame-width gaps and one new normalized function match. The final 39-file Windows OTP comparison has 2 Equal, 37 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2019-entry-argument-roots/README.md).

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2021 restores whole-file equality for yeccscan.beam. The four-file uncached sample moves from 2 Equal to 3 Equal with one remaining difference. The actual C#-generated scanner executes the selected normal and error paths in pinned ERTS. [Validation](validation/part-2021-typed-catch-results/README.md).
+
 Part 2020 reuses the projected frame planner for exhaustive source case arms. One synthetic function matches pinned instructions and five ERTS observations agree. The 55 selected release images retain 17 Equal and 38 Different with identical output hashes. [Validation](validation/part-2020-terminal-case-projections/README.md).
 
 Part 2019 reuses incoming X arguments through guarded frame setup. The final 39-file sample retains 2 Equal and 37 Different. Thirty-one generated images change, all differing files prepare in ERTS, and the final eight managed checks pass. [Validation](validation/part-2019-entry-argument-roots/README.md).

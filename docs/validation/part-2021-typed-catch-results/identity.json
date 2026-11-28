@@ -1,0 +1,38 @@
+{
+  "BaseCommit": "c3c2df2fcbdf4acebb02dfb82390aac17542de8b",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "SDK": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 1,
+  "CachedCompilation": false,
+  "Sha256": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedCatchListResultRoots.cs",
+      "Sha256": "8E1A4B1C330A5FB482B4BFF407D36064CB1703B1A82794BE6F651D45883DC583"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamProtectedListResultRootChecks.cs",
+      "Sha256": "AE3F2DBF36FFABC5FF70E51DE57E3540109D5F9B6AAE2B4ECF588626D5DA4549"
+    },
+    {
+      "Path": "artifacts/parity-closed-catch-2021/pilot-bin/Erlang.Compiler.dll",
+      "Sha256": "C70CF0B547F5363E5C27A87732EC68A69B6A3C090BD0DB78FD99300419C50B61"
+    },
+    {
+      "Path": "artifacts/parity-closed-catch-2021/pilot-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-closed-catch-2021/capture-tool/bin/Debug/net10.0/Erlang.BeamCorpus.dll",
+      "Sha256": "BED41C417C29A54E7BFBD9D3CAF759D7694989F694C741D33D09D64038DB78DC"
+    },
+    {
+      "Path": "artifacts/parity-closed-catch-2021/capture-tool/Program.cs",
+      "Sha256": "84D35196EDD152BEB785BAD263DDB13669C4333DAD986A2659F71BB319D5A790"
+    },
+    {
+      "Path": "artifacts/parity-terminal-case-2020/final-bin/Erlang.Compiler.dll",
+      "Sha256": "1FD58B0D2370ACDA3E20B1D3D636B68CA23FE370A348B32097F5EA32B5A1175B"
+    }
+  ]
+}
