@@ -1,3 +1,4 @@
+using System.Reflection;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
 using static Erlang.Tests.BeamBinaryHostAccess;
@@ -10,6 +11,7 @@ internal static class BeamColdBooleanCaseLineChecks
     internal const string TestName = "compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line";
     private const string ReadBlock = "ReadColdBooleanCaseBlock";
     private const string BoundaryError = "A cold Boolean failure crossed a line used by the failure.";
+    private const string MissingFailureLine = "A cold Boolean selection failure lost its source location.";
 
     internal static void Run()
     {
@@ -29,6 +31,56 @@ internal static class BeamColdBooleanCaseLineChecks
         {
             throw new InvalidOperationException(BoundaryError);
         }
+
+        CheckRestoration();
+    }
+
+    private static void CheckRestoration()
+    {
+        var compiler = new BeamModuleCompiler("beam_cold_boolean_failure");
+        _ = Call(compiler, "Intern", "true");
+        _ = Call(compiler, "Intern", "false");
+        _ = Call(compiler, "IndexLineLocation", new BeamSourceLocation(null, 10));
+        _ = Call(compiler, "IndexLineLocation", new BeamSourceLocation(null, 20));
+        var locations = (Dictionary<int, BeamSourceLocation>)typeof(BeamModuleCompiler)
+            .GetField("caseFailureLocations", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(compiler)!;
+        locations.Add(3, new(null, 20));
+
+        byte[] selection = [
+            .. Start(
+                1,
+                2,
+                1,
+                1
+            ), Line, U(1),
+            SelectValue, X(0), F(3), ExtendedListOperand, U(4), A(2), F(4), A(3), F(4),
+            Label, U(4), Return, Label, U(3)
+        ];
+        byte[] expected = [.. selection, Line, U(2), CaseEnd, X(0), EndCode];
+        byte[] bare = [.. selection, CaseEnd, X(0), EndCode];
+        byte[] uncheckedFallthrough = [
+            .. selection, CaseEnd, X(0), Label, U(5), BadMatch, X(0), EndCode
+        ];
+        if (Restore(bare) is not { } restored || !restored.AsSpan().SequenceEqual(expected)
+            || Restore(expected) is not null || Restore(uncheckedFallthrough) is not null)
+        {
+            throw new InvalidOperationException(MissingFailureLine);
+        }
+
+        locations.Remove(3);
+        locations.Add(4, new(null, 20));
+        _ = Call(compiler, "ComposeEmittedPhysicalLabels", new[] { 0, 1, 2, 4, 3, 5 });
+        if (Restore(bare) is not { } relocated || !relocated.AsSpan().SequenceEqual(expected))
+        {
+            throw new InvalidOperationException(MissingFailureLine);
+        }
+
+        byte[]? Restore(byte[] code) => Call(
+            compiler,
+            "RestoreColdCaseFailureLines",
+            (ReadOnlyMemory<byte>)code,
+            6
+        ) as byte[];
     }
 
     private static int? Find(byte[] bytes)

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2026 restores the 13,088-byte Windows dbg_wx_settings image. Pinned ERTS confirms generated directory workflow results with controlled GUI substitutes. [Validation](validation/part-2026-cold-case-locations/README.md).
+
 Part 2025 restores all 4,276 bytes of Windows dbg_wx_break.beam. Pinned ERTS loads the captured generated image and the changed ETS adapter. Six synthetic native observations also match. [Validation](validation/part-2025-owned-call-frames/README.md).
 
 Part 2022 preserves three exact controls and matches the selected native ETS, DETS and Mnesia storage operations. The eight-file comparison has 3 Equal, 5 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2022-dictionary-construction-roots/README.md).

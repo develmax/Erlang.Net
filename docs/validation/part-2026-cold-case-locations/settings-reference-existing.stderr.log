@@ -1,0 +1,30 @@
+Error! Failed to eval: [Image,Root,Mode]=init:get_plain_arguments(),
+{ok,Bytes}=file:read_file(Image),
+{module,dbg_wx_settings}=code:load_binary(dbg_wx_settings,Image,Bytes),
+{ok,[[Home]]}=init:get_argument(home),
+RootParts=filename:split(Root),
+true=lists:prefix(RootParts,filename:split(filename:absname(Home))),
+ok=file:set_cwd(Root),
+Legacy=filename:join([Home,".erlang_tools","debugger"]),
+Parent=filename:basedir(user_config,"erlang"),
+true=lists:prefix(RootParts,filename:split(filename:absname(Parent))),
+Target=filename:join(Parent,"debugger"),
+case Mode of
+  "existing" -> ok=filelib:ensure_dir(filename:join(Legacy,"probe")), put(confirmation,cancel);
+  "create_child" -> ok=filelib:ensure_dir(filename:join(Parent,"probe")), put(confirmation,ok);
+  "create_parent" -> put(confirmation,ok);
+  "declined" -> put(confirmation,cancel);
+  "invalid" -> put(confirmation,unexpected)
+end,
+Outcome=try dbg_wx_settings:load(test_window,{0,0},default)
+        catch error:{case_clause,V}:[{dbg_wx_settings,default_settings_dir,1,Position}|_] ->
+            {case_clause,V,proplists:get_value(line,Position)}
+        end,
+Directory=case get(dialog) of undefined -> undefined; Options -> proplists:get_value(defaultDir,Options) end,
+Choice=case Directory of Legacy -> legacy; Target -> target; Root -> cwd; undefined -> none; _ -> other end,
+io:format("~p.~n",[{Mode,Outcome,Choice,get(confirmation_called),filelib:is_dir(Target)}]),
+halt().
+
+Runtime terminating during boot ({{badmatch,{error,{20,erl_parse,["syntax error before: ","'['"]}}},[{init,start_it,1,[{file,"init.erl"},{line,1560}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-cold-case-2026/native-gate.dump...done

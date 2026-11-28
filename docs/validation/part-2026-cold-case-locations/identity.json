@@ -1,0 +1,43 @@
+{
+  "BaseCommit": "f82bd31139a0c3cbd83c98176bdd16b8eea40761",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 2,
+  "CachedCompilation": false,
+  "TestBuildDiff": "SDK layout only after the final focused build",
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ColdBooleanCaseFailures.cs",
+      "Sha256": "EEE698D2C7EF77513A2F5EC9563B1E0A3AAC8C2E83B9EBB51DC9442B125063D9"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SharedFrameExits.cs",
+      "Sha256": "6DCE1A272D5E3B021533313F42AC9016A43CDB8A7F687BBC5A10F4DDD7A95D9D"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "8F50D070028901B5E990FF97A5A811CCD68A02E68FE48B6288CAE1CC0DC6CD35"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamColdBooleanCaseLineChecks.cs",
+      "Sha256": "B828D121413D1FB0F35CFE2A472BB5826553A8D0736256B60EBBEEBBD7D03240"
+    },
+    {
+      "Path": "artifacts/parity-cold-case-2026/relocation-bin/Erlang.Compiler.dll",
+      "Sha256": "A1811D936859FE93FFE8E1FAA457921655F6AA43B4ACCABADD7E4BBC2FAFAA6E"
+    },
+    {
+      "Path": "artifacts/parity-cold-case-2026/relocation-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-near-byte-2025/combined-bin/Erlang.Compiler.dll",
+      "Sha256": "1963E4CADB2639CECCB6019775E10402D7E366B9A2B618089486B6FE2CE9FC88"
+    },
+    {
+      "Path": "artifacts/parity-cold-case-2026/capture-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "BED41C417C29A54E7BFBD9D3CAF759D7694989F694C741D33D09D64038DB78DC"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2026 restores exact dbg_wx_settings bytes by carrying case locations through physical label relocation. The same uncached 18-file scope advances to 8 Equal and 10 Different. Five headless native scenarios agree. [Validation](validation/part-2026-cold-case-locations/README.md).
+
 Part 2025 restores the exact Windows dbg_wx_break image through shared closure argument scheduling and owned branch trimming. The uncached 18-file comparison has 7 Equal and 11 Different with no lost match. [Validation](validation/part-2025-owned-call-frames/README.md).
 
 Part 2024 delays one checked field when the source tuple already needs a stack home or the intervening calls meet the pinned recursion heuristic. The synthetic instruction and runtime checks pass. All 40 selected release output hashes are unchanged. [Validation](validation/part-2024-single-checked-projection/README.md).
