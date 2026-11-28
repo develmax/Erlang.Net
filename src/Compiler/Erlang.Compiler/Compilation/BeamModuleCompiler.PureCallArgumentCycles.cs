@@ -30,14 +30,14 @@ internal sealed partial class BeamModuleCompiler
                     output.Write(code.Span[body[index].Offset..body[index + 1].Offset]);
                 }
 
-                WriteCycle(projected.Registers);
+                WriteCallArgumentCycle(output, projected.Registers);
                 index = projected.End - 1;
                 copied = body[projected.End].Offset;
             }
             else if (ReadPureCallArgumentCycle(body, index) is { } plan)
             {
                 output.Write(code.Span[copied..body[index].Offset]);
-                WriteCycle(plan.Registers);
+                WriteCallArgumentCycle(output, plan.Registers);
                 index = plan.End - 1;
                 copied = body[plan.End].Offset;
             }
@@ -52,20 +52,6 @@ internal sealed partial class BeamModuleCompiler
 
         return output.ToArray();
 
-        void WriteCycle(List<int> registers)
-        {
-            int first = registers.IndexOf(registers.Min());
-            // beam_ssa_codegen orders the parallel argument copies by destination,
-            // then walks the cycle from its lowest destination.
-            for (int position = 1; position + 1 < registers.Count; position++)
-            {
-                WriteSwap(registers[(first + position + 1) % registers.Count],
-                    registers[(first + position) % registers.Count]);
-            }
-
-            WriteSwap(registers[first], registers[(first + registers.Count - 1) % registers.Count]);
-        }
-
         void WriteProjection(int index, BeamOperand destination)
         {
             IReadOnlyList<BeamOperand> operands = body[index].Operands;
@@ -74,6 +60,19 @@ internal sealed partial class BeamModuleCompiler
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, operands[1].Value);
             WriteRegister(output, destination);
         }
+    }
+
+    private static void WriteCallArgumentCycle(Stream output, List<int> registers)
+    {
+        int first = registers.IndexOf(registers.Min());
+        // beam_ssa_codegen walks the cycle from its lowest destination.
+        for (int position = 1; position + 1 < registers.Count; position++)
+        {
+            WriteSwap(registers[(first + position + 1) % registers.Count],
+                registers[(first + position) % registers.Count]);
+        }
+
+        WriteSwap(registers[first], registers[(first + registers.Count - 1) % registers.Count]);
 
         void WriteSwap(int source, int destination)
         {

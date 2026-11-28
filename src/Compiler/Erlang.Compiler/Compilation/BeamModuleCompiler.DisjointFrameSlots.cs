@@ -99,7 +99,8 @@ internal sealed partial class BeamModuleCompiler
         bool loadEntriesOnly = false,
         bool compactDeadTrimSlots = false,
         IReadOnlySet<int>? siblingTrimAllocationOffsets = null,
-        bool transientOutgoingOnly = false
+        bool transientOutgoingOnly = false,
+        bool rotateTransientOutgoing = false
     )
     {
         using var output = new MemoryStream();
@@ -131,7 +132,12 @@ internal sealed partial class BeamModuleCompiler
                     loadEntriesOnly
                 ) : null;
             var deadTrim = compactDeadTrimSlots ? PlanDeadTrimSlotLayouts(body, start, end) : null;
-            var outgoing = transientOutgoingOnly ? PlanTransientOutgoingSlots(body, start, end) : null;
+            var outgoing = transientOutgoingOnly ? PlanTransientOutgoingSlots(
+                body,
+                start,
+                end,
+                rotateTransientOutgoing
+            ) : null;
             var plans = transientOutgoingOnly ? outgoing?.Layouts : compactDeadTrimSlots ? deadTrim?.Layouts
                 : compactRetainedTrimSiblings ? siblingTrim?.Layouts : coalesceRetiredRecordTail
                 ? PlanRetiredRecordTailSlots(
@@ -180,6 +186,22 @@ internal sealed partial class BeamModuleCompiler
                 BeamInstruction instruction = body[index];
                 int next = body[index + 1].Offset;
                 byte opcode = instruction.Definition.Opcode;
+                if (outgoing?.ProjectionRotations.TryGetValue(index, out int arity) == true)
+                {
+                    output.Write(code.Span[copied..instruction.Offset]);
+                    for (int field = 0; field < arity; field++)
+                    {
+                        output.WriteByte(GetTupleElement);
+                        BeamCompactWriter.Write(output, XRegisterTag, 0);
+                        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, field);
+                        BeamCompactWriter.Write(output, XRegisterTag, (field + 1) % arity);
+                    }
+
+                    WriteCallArgumentCycle(output, Enumerable.Range(0, arity).ToList());
+                    copied = next;
+                    continue;
+                }
+
                 if (outgoing?.Definitions.TryGetValue(index, out var destinationRegister) == true)
                 {
                     output.Write(code.Span[copied..instruction.Offset]);

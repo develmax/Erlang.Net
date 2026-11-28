@@ -1,0 +1,12 @@
+#{allocation_operand_groups =>
+      #{{allocate,{frame,excess},{live,equal}} =>
+            {1,
+             #{"lib/inets-9.8/ebin/httpd_esi.beam" => [{handle_headers,4}]}}},
+  different_images => 2,
+  opcode_groups =>
+      #{{init_yregs,move} =>
+            #{"lib/wx-2.7/doc/examples/demo/ex_frame_utils.beam" =>
+                  [{new_win,1}]},
+        {move,init_yregs,different_allocation} =>
+            #{"lib/inets-9.8/ebin/httpd_esi.beam" => [{handle_headers,4}]}},
+  same_opcode_sequences => 0,unreadable => []}.

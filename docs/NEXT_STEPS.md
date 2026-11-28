@@ -1,5 +1,7 @@
 # Next steps
 
+Check the remaining closed local-case differences in tag-test typing and cold exit placement. For the two replayed historical matches, compare selector-carrier liveness across list dispatch and the original kill-set cost used by OTP trimming. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).
+
 Schedule outgoing tuple projections without destroying their live carrier and recover the two historical matches lost before Part 2017. Use the retained 539-module control receipt to measure restored matches independently of the final 1,366-file comparison. [Validation](validation/part-2030-local-selector-result-domain/README.md).
 
 Part 2029 narrows the transient-frame gap after the local-call constructor partition. Continue proving the possible non-tuple results of local selectors and scheduling tuple arguments without overwriting their carrier. [Validation](validation/part-2029-transient-slot-owners/README.md).

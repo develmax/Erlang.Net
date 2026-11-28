@@ -8,6 +8,7 @@ internal sealed partial class BeamModuleCompiler
     private sealed record OutgoingFrameSlots(
         (int Size, int[] Slots)?[] Layouts,
         IReadOnlyDictionary<int, BeamOperand> Definitions,
+        IReadOnlyDictionary<int, int> ProjectionRotations,
         IReadOnlySet<int> RemovedInstructions
     );
 
@@ -19,23 +20,57 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        return RewriteDisjointFrameLayouts(
+        byte[]? forwarded = Rewrite(
             code,
             decoded.Body,
             decoded.StackOperands,
+            rotationsOnly: false
+        );
+        if (!code.Span.Contains(GetTupleElement))
+        {
+            return forwarded;
+        }
+
+        return forwarded is null
+            ? Rewrite(
+                code,
+                decoded.Body,
+                decoded.StackOperands,
+                rotationsOnly: true
+            )
+            : DecodeLateAtomicProjectionSlots(forwarded, labelCount) is { } updated
+                ? Rewrite(
+                    forwarded,
+                    updated.Body,
+                    updated.StackOperands,
+                    rotationsOnly: true
+                ) ?? forwarded
+                : forwarded;
+
+        static byte[]? Rewrite(
+            ReadOnlyMemory<byte> input,
+            IReadOnlyList<BeamInstruction> body,
+            IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
+            bool rotationsOnly
+        ) => RewriteDisjointFrameLayouts(
+            input,
+            body,
+            stackOperands,
             atomicOnly: false,
             completeTrimsOnly: false,
             entriesToCompact: null,
             reuseOccupiedEntrySlots: false,
             onlyAllocation: null,
-            transientOutgoingOnly: true
+            transientOutgoingOnly: true,
+            rotateTransientOutgoing: rotationsOnly
         );
     }
 
     private static OutgoingFrameSlots? PlanTransientOutgoingSlots(
         IReadOnlyList<BeamInstruction> body,
         int start,
-        int end
+        int end,
+        bool rotationsOnly
     )
     {
         if (Enumerable.Range(start, end - start).Any(index => body[index].Definition.Opcode is
@@ -48,6 +83,7 @@ internal sealed partial class BeamModuleCompiler
 
         var layouts = new (int Size, int[] Slots)?[end - start];
         var definitions = new Dictionary<int, BeamOperand>();
+        var rotations = new Dictionary<int, int>();
         var removed = new HashSet<int>();
         BeamProjectionFlow? flow = null;
         foreach (var (allocation, uses) in ownership.Uses)
@@ -63,6 +99,7 @@ internal sealed partial class BeamModuleCompiler
             for (int slot = width - 1; slot >= 0; slot--)
             {
                 var planned = new Dictionary<int, BeamOperand>();
+                var plannedRotations = new Dictionary<int, int>();
                 var obsolete = new HashSet<int>();
                 bool complete = true;
                 foreach (int index in owned)
@@ -84,11 +121,20 @@ internal sealed partial class BeamModuleCompiler
                         body,
                         index,
                         end,
-                        slot
+                        slot,
+                        allowRotation: rotationsOnly
                     ) is { } reload && ownership.Owners[reload.Index - start] == allocation)
                     {
-                        planned.Add(index, reload.Destination);
                         obsolete.Add(reload.Index);
+                        if (reload.RotationArity is int arity)
+                        {
+                            plannedRotations.Add(index, arity);
+                            obsolete.UnionWith(Enumerable.Range(index + 1, arity - 1));
+                        }
+                        else
+                        {
+                            planned.Add(index, reload.Destination);
+                        }
                     }
                     else if (instruction.Definition.Opcode == Move
                         && (flow ??= new BeamProjectionFlow(body)).IsDeferredSlotDeadAfterUse(
@@ -107,7 +153,7 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                if (!complete || obsolete.Count == 0)
+                if (!complete || obsolete.Count == 0 || (rotationsOnly && plannedRotations.Count == 0))
                 {
                     continue;
                 }
@@ -127,6 +173,11 @@ internal sealed partial class BeamModuleCompiler
                     definitions.Add(index, target);
                 }
 
+                foreach (var (index, arity) in plannedRotations)
+                {
+                    rotations.Add(index, arity);
+                }
+
                 removed.UnionWith(obsolete);
                 break;
             }
@@ -135,15 +186,17 @@ internal sealed partial class BeamModuleCompiler
         return removed.Count == 0 ? null : new(
             layouts,
             definitions,
+            rotations,
             removed
         );
     }
 
-    private static (int Index, int Call, BeamOperand Destination)? FindOutgoingSlotReload(
+    private static (int Index, int Call, BeamOperand Destination, int? RotationArity)? FindOutgoingSlotReload(
         IReadOnlyList<BeamInstruction> body,
         int definition,
         int end,
-        int slot
+        int slot,
+        bool allowRotation = false
     )
     {
         for (int index = definition + 1; index < end; index++)
@@ -159,20 +212,33 @@ internal sealed partial class BeamModuleCompiler
                     ]
                 } && source.Value == slot)
             {
-                for (int before = definition + 1; before < index; before++)
-                {
-                    if (MentionsOutgoingX(body[before], destination))
-                    {
-                        return null;
-                    }
-                }
-
-                return FindOutgoingSlotCall(
+                if (FindOutgoingSlotCall(
                     body,
                     index + 1,
                     end,
                     destination
-                ) is int call ? (index, call, destination) : null;
+                ) is not int call)
+                {
+                    return null;
+                }
+
+                for (int before = definition + 1; before < index; before++)
+                {
+                    if (MentionsOutgoingX(body[before], destination))
+                    {
+                        return allowRotation && ReadOutgoingProjectionRotation(
+                            body,
+                            definition,
+                            index,
+                            call,
+                            destination
+                        ) is int arity
+                            ? (index, call, destination, arity)
+                            : null;
+                    }
+                }
+
+                return (index, call, destination, null);
             }
 
             if (instruction.Definition.Opcode is not (Move or Line or InitYRegisters or GetTupleElement) || MentionsStackSlot(instruction, slot))
@@ -182,6 +248,39 @@ internal sealed partial class BeamModuleCompiler
         }
 
         return null;
+    }
+
+    private static int? ReadOutgoingProjectionRotation(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int reload,
+        int call,
+        BeamOperand destination
+    )
+    {
+        int arity = reload - start;
+        if (arity < 3 || arity >= FirstReservedXRegister || destination.Value != 0
+            || ReadFixedOutgoingCallArity(body[call]) != arity)
+        {
+            return null;
+        }
+
+        // Keep the tuple alive until its final read. The projected fields
+        // are then in X and form one cycle for the outgoing arguments.
+        for (int field = 0; field < arity; field++)
+        {
+            if (body[start + field] is not
+                {
+                    Definition.Opcode: GetTupleElement,
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } carrier, var element, var target]
+                } || carrier != destination || element.Value != field
+                || (field != 0 && (target.Kind != BeamOperandParameters.X || target.TypeIndex is not null || target.Value != field)))
+            {
+                return null;
+            }
+        }
+
+        return arity;
     }
 
     private static int? FindOutgoingSlotCall(

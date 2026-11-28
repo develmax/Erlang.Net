@@ -33,7 +33,45 @@ internal static class BeamTransientOutgoingSlotChecks
             throw new InvalidOperationException(InvalidLayout);
         }
 
+        if (Rewrite(compiler, RotatingProjections()) is not { } rotated
+            || !rotated.SequenceEqual(RotatingProjections(compact: true))
+            || Rewrite(compiler, RotatingProjections(overwritesCarrier: true)) is not null)
+        {
+            throw new InvalidOperationException(InvalidLayout);
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[] RotatingProjections(bool compact = false, bool overwritesCarrier = false)
+    {
+        byte width = U(compact ? 0 : 1);
+        byte[] clear = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(0)];
+        byte[] projections = compact
+            ? [
+                GetTupleElement, X(0), U(0), X(1),
+                GetTupleElement, X(0), U(1), X(2),
+                GetTupleElement, X(0), U(2), X(0), Swap, X(2), X(1), Swap, X(0), X(2)
+            ]
+            : [
+                GetTupleElement, X(0), U(0), Y(0),
+                GetTupleElement, X(0), U(1), X(1),
+                GetTupleElement, X(0), U(2), overwritesCarrier ? X(0) : X(2),
+                Move, Y(0), X(0)
+            ];
+
+        return [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ),
+            Allocate, width, U(2), .. clear,
+            IsTuple, F(3), X(0), TestArity, F(3), X(0), U(3), .. projections,
+            LocalCall, U(3), F(2), Deallocate, width, Return,
+            Label, U(3), Deallocate, width, Return, EndCode
+        ];
     }
 
     private static byte[] IndependentFrame(bool compact = false, bool fallbackReadsSlot = false)
@@ -44,7 +82,9 @@ internal static class BeamTransientOutgoingSlotChecks
         byte[] deadSave = compact ? [] : [Move, X(1), Y(0)];
         byte[] reload = compact ? [] : [Move, Y(0), X(1)];
         byte[] clears = compact ? [U(1), retained] : [U(2), Y(0), retained];
-        byte[] fallback = fallbackReadsSlot ? [Move, Y(0), X(0)] : [];
+        byte[] fallback = fallbackReadsSlot
+            ? [Move, retained, X(1), Move, Y(0), X(0)]
+            : [Move, retained, X(0)];
 
         return [
             .. Start(

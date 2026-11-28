@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2031 retains the checked tuple through its final read and uses parallel-copy cycles for outgoing arguments. user_sup:init/1 matches the OTP call setup and zero-slot frame. The 70-file scope retains 54 Equal and 16 Different. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).
+
 Part 2030 proves the closed atom arm of a terminal local-call constructor decision. The 68-file comparison retains 54 Equal and 14 Different. An independent parent run reconstructs 537 of 539 historical matches, with both differences already reproducible on the original Part 2017 compiler. [Validation](validation/part-2030-local-selector-result-domain/README.md).
 
 Part 2029 removes an interior transient outgoing slot from its proved frame owner. The scoped frame gap narrows in three functions across two generated files. The 68-file comparison retains 54 Equal and 14 Different. [Validation](validation/part-2029-transient-slot-owners/README.md).
