@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2050 uses the existing C# preprocessor and managed definition writer with the pinned Apache-2.0 OTP compiler input. The generated provider includes the pinned erl_bits and eval_bits dependencies. No new third-party .NET package is needed. [Evidence](validation/part-2050-reproducible-source-pass-provider/README.md).
+
 Part 2018 uses the managed BEAM predecessor graph, disjoint-frame ownership proof and compact writer. The Apache-2.0 pinned OTP compiler source supplies frame liveness and heap scheduling rules. The existing implementation provides the required Erlang failure-edge and BEAM register semantics. [Evidence](validation/part-2018-checked-heap-roots/README.md).
 
 Part 2009 reuses the checked source path, entry type and branch frame planners with pinned OTP. Existing dependencies and licenses continue. [Evidence](validation/part-2009-pr143-platform-retake/README.md).

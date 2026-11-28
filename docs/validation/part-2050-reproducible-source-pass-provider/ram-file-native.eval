@@ -1,0 +1,18 @@
+[File]=init:get_plain_arguments(),
+{ok,Bin}=file:read_file(File),
+{module,ram_file}=code:load_binary(ram_file,File,Bin),
+{ok,Handle}=ram_file:open(<<1,2,3,4>>,[read,write,binary]),
+try
+    {ok,<<1,2>>}=ram_file:read(Handle,2),
+    {ok,2}=ram_file:position(Handle,cur),
+    ok=ram_file:write(Handle,<<44,45>>),
+    {ok,0}=ram_file:position(Handle,bof),
+    {ok,<<1,2,44,45>>}=ram_file:read(Handle,4),
+    eof=ram_file:read(Handle,1),
+    {error,einval}=ram_file:read(Handle,2147483648),
+    {ok,4}=ram_file:get_size(Handle),
+    erlang:display({ram_file,8,all_expected})
+after
+    ok=ram_file:close(Handle)
+end,
+halt(0).

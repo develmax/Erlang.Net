@@ -10,10 +10,34 @@ if (args is ["--generate-asn1", var schemaPath, var outputDirectory])
     return 0;
 }
 
+
+if (args is ["--generate-pass-sources", var manifest, var passOutput, var otpLibrary, var compilerVersion, .. var passIncludes])
+{
+    try
+    {
+        BeamCorpusPassSources.Write(
+            manifest,
+            passOutput,
+            otpLibrary,
+            compilerVersion,
+            passIncludes
+        );
+
+        return 0;
+    }
+    catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or CompileException or NotSupportedException)
+    {
+        Console.Error.WriteLine(error.Message);
+
+        return 2;
+    }
+}
+
 if (BeamCorpusOptions.Parse(args) is not { } options)
 {
     Console.Error.WriteLine(BeamCorpusDiagnostics.Usage);
     Console.Error.WriteLine(BeamCorpusDiagnostics.GenerateAsn1Usage);
+    Console.Error.WriteLine(BeamCorpusDiagnostics.GeneratePassSourcesUsage);
 
     return 2;
 }

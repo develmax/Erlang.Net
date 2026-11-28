@@ -1,0 +1,28 @@
+{
+  "Parent": "447544b6ab70e0979c18b59ef033724066459f26",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "CompilerSha256": "AAF9C17D0A8BA7022B0D91DFE8BCAE960085AFC7D26AC75CA021AFF67492425D",
+  "CorpusToolSha256": "08CE4469C4060A6CC783BAD9188A3390E932D36020A71B7E2C0E54A2564CFA93",
+  "ProviderSha256": "56ACC1434009CBE09201B3A88CE55855FC850E4CEDB2EE8509E9B7830998B19E",
+  "SourceManifestSha256": "557FBF892FDE9D84FED1E4B93B0A2CCF9FDFB195100BDBCE89C260E86625BDF1",
+  "Jobs": 1,
+  "CompilationCache": false,
+  "ComparedImages": [
+    {
+      "Beam": "lib/inets-9.8/ebin/http_uri.beam",
+      "Sha256": "7D7A512D72E116DE1A9CD8E72338D2D4B03D56923783BCE834B35C69DA0A575E",
+      "Bytes": 3480
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/ram_file.beam",
+      "Sha256": "3EDFD3FBBFFC0C41BCE1115BA584234525158266DCC70F8C9CA97B75613BC351",
+      "Bytes": 15716
+    }
+  ],
+  "WholeFileGains": [
+    "lib/kernel-11.0.4/ebin/ram_file.beam"
+  ],
+  "WholeFileLosses": []
+}

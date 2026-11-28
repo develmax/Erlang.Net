@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Equal": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\http_uri.beam",
+      "Status": "Equal",
+      "Source": "lib\\inets-9.8\\src\\http_lib\\http_uri.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\ram_file.beam",
+      "Status": "Equal",
+      "Source": "lib\\kernel-11.0.4\\src\\ram_file.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

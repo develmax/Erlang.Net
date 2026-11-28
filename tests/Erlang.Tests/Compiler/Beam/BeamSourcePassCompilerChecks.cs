@@ -77,6 +77,7 @@ internal static class BeamSourcePassCompilerChecks
             }
 
             await CheckLinkedWorkerFailure(path, profile);
+            await CheckPassSourceGeneration(directory.FullName);
 
             await File.WriteAllTextAsync(path, Source.Replace(Module, "other", StringComparison.Ordinal));
             try
@@ -99,6 +100,33 @@ internal static class BeamSourcePassCompilerChecks
         {
             File.Delete(path);
             directory.Delete();
+        }
+    }
+
+    private static async Task CheckPassSourceGeneration(string directory)
+    {
+        const string source = """
+            -module(generated_pass_fixture).
+            -export([value/0]).
+            -include("pass_fixture.hrl").
+            value() -> ?PASS_VALUE.
+            """;
+        string input = Path.Combine(directory, "generated_pass_fixture.erl");
+        string header = Path.Combine(directory, "pass_fixture.hrl");
+        try
+        {
+            await File.WriteAllTextAsync(input, source);
+            await File.WriteAllTextAsync(header, "-define(PASS_VALUE, expanded_pass_dependency).");
+            string generated = CodeGeneration.CompileModuleFile(input, includeDirectories: [directory]);
+            if (!generated.Contains("Term.A(\"expanded_pass_dependency\")", StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException("The generated pass ignored a source include.");
+            }
+        }
+        finally
+        {
+            File.Delete(input);
+            File.Delete(header);
         }
     }
 

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2050 builds the managed pass provider from 100 pinned sources. The prior binary-lint failure becomes an exact ram_file image. Both scoped files load in Windows ERTS, eight RAM file observations and three managed cases pass. [Validation](validation/part-2050-reproducible-source-pass-provider/README.md).
+
 Part 2049 ranks the complete current direct residual scope. Frame placement patterns cover 791 modules and 14,837 function keys. Excess frame homes cover 759 modules and 7,461 function keys. The inventory names every affected module and function. [Worklist](validation/part-2049-rank-full-direct-residuals/README.md).
 
 Part 2048 preserves linked source-pass worker exit reasons. Three focused checks pass and httpd_esi remains byte-equal with six matching Windows ERTS header outcomes. The isolated ASN.1 and inliner diagnostics record the remaining term graph and runtime issues. [Validation](validation/part-2048-source-worker-exit-reason/README.md).
