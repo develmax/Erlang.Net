@@ -8,6 +8,7 @@ internal static class BeamSourcePassCompilerChecks
     private const string Module = "beam_pass_source_fixture";
     private const string LogicalSource = "/build/lib/fixture/src/beam_pass_source_fixture.erl";
     private const string Mismatch = "The pass compiler must emit the release metadata from the source profile.";
+    private const string ExternalLiteralMismatch = "The pass compiler must preserve an external function literal without resolving it.";
     private const string Unrejected = "The pass compiler accepted a mismatched source file.";
     private const string Source = """
         -module(beam_pass_source_fixture).
@@ -36,6 +37,7 @@ internal static class BeamSourcePassCompilerChecks
                 null,
                 profile
             );
+            CheckExternalFunctionLiteral(initial);
             string passSource = $$"""
                 -module(compile).
                 -export([noenv_forms/2]).
@@ -106,6 +108,51 @@ internal static class BeamSourcePassCompilerChecks
             File.Delete(path);
             directory.Delete();
         }
+    }
+
+    private static void CheckExternalFunctionLiteral(byte[] image)
+    {
+        var function = new FunctionTerm(
+            new ExternalFunctionIdentity(Term.A("erlang"), Term.A("abs"), 1),
+            (_, arguments) => ValueTask.FromResult(arguments[0])
+        );
+        byte[] external = ExternalTermFormat.Encode(function);
+        using var table = new MemoryStream();
+        BeamContainerWriter.Word(table, 0);
+        BeamContainerWriter.Word(table, 1);
+        BeamContainerWriter.Word(table, external.Length);
+        table.Write(external);
+        byte[] literals = table.ToArray();
+        var chunks = Chunks(Read(image, null)).Where(chunk => chunk.Id != BeamEmissionFormat.LiteralsChunk);
+        byte[] assembled = BeamContainerWriter.Write([.. chunks, (BeamEmissionFormat.LiteralsChunk, literals)]);
+        byte[] result = BeamContainerWriter.WritePassModule(assembled, false, new BeamModuleMetadata([], null));
+        object structure = Read(
+            result,
+            new EtfDecodeOptions
+            {
+                ExternalFunctionFactory = (identity, _) => new FunctionTerm(identity, (_, arguments) => ValueTask.FromResult(arguments[0]))
+            }
+        );
+        var restored = ((IReadOnlyList<Term>)BeamBinaryHostAccess.Property(structure, "Literals")).Single();
+        if (!Chunks(structure).Single(chunk => chunk.Id == BeamEmissionFormat.LiteralsChunk).Payload.AsSpan().SequenceEqual(literals)
+            || restored is not FunctionTerm callable || callable.ExternalIdentity != function.ExternalIdentity)
+        {
+            throw new InvalidOperationException(ExternalLiteralMismatch);
+        }
+
+        static object Read(byte[] bytes, EtfDecodeOptions? options) => BeamBinaryHostAccess.Call(
+            BeamBinaryHostAccess.Type("BeamStructureReader"),
+            "Read",
+            new ReadOnlyMemory<byte>(bytes),
+            options
+        );
+
+        static IEnumerable<(string Id, byte[] Payload)> Chunks(object structure) =>
+            ((System.Collections.IEnumerable)BeamBinaryHostAccess.Property(structure, "Chunks")).Cast<object>()
+                .Select(chunk => (
+                    (string)BeamBinaryHostAccess.Property(chunk, "Id"),
+                    ((ReadOnlyMemory<byte>)BeamBinaryHostAccess.Property(chunk, "Payload")).ToArray()
+                ));
     }
 
     private static async Task CheckPassSourceGeneration(string directory)

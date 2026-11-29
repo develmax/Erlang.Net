@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2054 follows the pinned Apache-2.0 beam_asm and beam_dict literal serialization. The compiler uses the existing C# BEAM framing rules and passes serialized literals through the writer. Runtime ETF decoding retains its native factory requirements. [Evidence](validation/part-2054-source-pass-literal-framing/README.md).
+
 Part 2052 uses the existing opaque host callback binding for private compiler pass closures. The original and candidate release observations retain the pinned OTP and managed runtime dependencies, with no new package. [Evidence](validation/part-2052-compiler-owned-workers/README.md).
 
 Part 2050 uses the existing C# preprocessor and managed definition writer with the pinned Apache-2.0 OTP compiler input. The generated provider includes the pinned erl_bits and eval_bits dependencies. No new third-party .NET package is needed. [Evidence](validation/part-2050-reproducible-source-pass-provider/README.md).

@@ -9,37 +9,13 @@ internal static class BeamStructureReader
     {
         byte[] owned = ObservedPayloadStorage.Code(input.ToArray());
         var outer = new BeamCursor(owned);
-        if (!outer.Read(BeamIffWire.IdentifierBytes).Span.SequenceEqual(BeamIffWire.FormId))
-        {
-            throw new InvalidDataException(BeamDiagnostics.FormId);
-        }
-        var form = new BeamCursor(outer.Read(outer.ReadInt32()));
-        if (!form.Read(BeamIffWire.IdentifierBytes).Span.SequenceEqual(BeamIffWire.FormType))
-        {
-            throw new InvalidDataException(BeamDiagnostics.FormType);
-        }
-        var chunks = new List<BeamChunk>();
+        List<BeamChunk> chunks = ReadChunks(outer);
         var selected = new Dictionary<string, BeamChunk>(StringComparer.Ordinal);
-        while (form.Remaining != 0)
+        foreach (BeamChunk chunk in chunks)
         {
-            int offset = form.Position + BeamIffWire.FormHeaderBytes;
-            string id = Encoding.ASCII.GetString(form.Read(BeamIffWire.IdentifierBytes).Span);
-            int length = form.ReadInt32();
-            if (length < 0 || length > BeamClrLimits.MaximumInputBytes - BeamIffWire.ChunkAlignmentMask)
-            {
-                throw new InvalidDataException(BeamDiagnostics.ChunkSize);
-            }
-            int padding = ((length + BeamIffWire.ChunkAlignmentMask) & ~BeamIffWire.ChunkAlignmentMask) - length;
-            var chunk = new BeamChunk(
-                id,
-                offset,
-                form.Read(length),
-                padding
-            );
-            form.Read(padding);
-            chunks.Add(chunk);
-            selected[id] = chunk;
+            selected[chunk.Id] = chunk;
         }
+
         BeamCodeHeader code = ReadCode(Required(selected, BeamWire.CodeChunk));
         if (!selected.TryGetValue(BeamWire.AtomsChunk, out BeamChunk? atomsChunk) || atomsChunk.Payload.Length == 0)
         {
@@ -63,6 +39,41 @@ internal static class BeamStructureReader
             literals,
             outer.Remaining
         );
+    }
+
+    internal static List<BeamChunk> ReadChunks(BeamCursor outer)
+    {
+        if (!outer.Read(BeamIffWire.IdentifierBytes).Span.SequenceEqual(BeamIffWire.FormId))
+        {
+            throw new InvalidDataException(BeamDiagnostics.FormId);
+        }
+        var form = new BeamCursor(outer.Read(outer.ReadInt32()));
+        if (!form.Read(BeamIffWire.IdentifierBytes).Span.SequenceEqual(BeamIffWire.FormType))
+        {
+            throw new InvalidDataException(BeamDiagnostics.FormType);
+        }
+        var chunks = new List<BeamChunk>();
+        while (form.Remaining != 0)
+        {
+            int offset = form.Position + BeamIffWire.FormHeaderBytes;
+            string id = Encoding.ASCII.GetString(form.Read(BeamIffWire.IdentifierBytes).Span);
+            int length = form.ReadInt32();
+            if (length < 0 || length > BeamClrLimits.MaximumInputBytes - BeamIffWire.ChunkAlignmentMask)
+            {
+                throw new InvalidDataException(BeamDiagnostics.ChunkSize);
+            }
+            int padding = ((length + BeamIffWire.ChunkAlignmentMask) & ~BeamIffWire.ChunkAlignmentMask) - length;
+            var chunk = new BeamChunk(
+                id,
+                offset,
+                form.Read(length),
+                padding
+            );
+            form.Read(padding);
+            chunks.Add(chunk);
+        }
+
+        return chunks;
     }
 
     private static ReadOnlyMemory<byte> Required(Dictionary<string, BeamChunk> chunks, string id)

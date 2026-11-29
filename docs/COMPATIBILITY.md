@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2054 confirms the complete maps and httpd_esi images from source passes. Windows OTP agrees on thirteen outcomes and the ordinary loader retains its external-function factory and malformed-input checks. [Validation](validation/part-2054-source-pass-literal-framing/README.md).
+
 Part 2026 restores the 13,088-byte Windows dbg_wx_settings image. Pinned ERTS confirms generated directory workflow results with controlled GUI substitutes. [Validation](validation/part-2026-cold-case-locations/README.md).
 
 Part 2025 restores all 4,276 bytes of Windows dbg_wx_break.beam. Pinned ERTS loads the captured generated image and the changed ETS adapter. Six synthetic native observations also match. [Validation](validation/part-2025-owned-call-frames/README.md).

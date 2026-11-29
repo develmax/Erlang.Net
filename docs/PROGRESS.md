@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2054 preserves source-pass literal payload bytes during container assembly. maps becomes exact, httpd_esi remains exact and thirteen native outcomes agree. Both frozen gate failures pass after updating the fixtures to the current interfaces. [Validation](validation/part-2054-source-pass-literal-framing/README.md).
+
 Part 2053 saves completed corpus observations as individually flushed JSON Lines records. A two-file direct comparison preserves both output hashes and reproduces twelve scanner outcomes in Windows ERTS. [Validation](validation/part-2053-corpus-progress-stream/README.md).
 
 Part 2052 emits three exact release files with the ordinary source-pass host. beam_utils and asn1ct_value gain equality after fixing their private worker binding, and httpd_esi remains exact. Eleven focused managed checks, fourteen release outcomes and the original 115-value apply comparison pass. [Validation](validation/part-2052-compiler-owned-workers/README.md).

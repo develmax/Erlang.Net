@@ -1,0 +1,15 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 10338.1204,
+  "ComparisonMilliseconds": 203123.9925,
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+      "Milliseconds": 33708.4905
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+      "Milliseconds": 203120.5722
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/beam/artifact-inspector383/new-fun-literal-still-refuses",
+    "runtime/beam/literal-export382/general-etf-factory-policy-unchanged",
+    "runtime/beam/literal-export382/interning-and-runtime-separation",
+    "runtime/beam/literal-export382/lazy-current-registry-pointer",
+    "runtime/beam/literal-export382/local-function-factory-still-required",
+    "runtime/beam/literal-export382/malformed-export-literals-refuse"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/beam/literal-export382/lazy-current-registry-pointer",
+      "Status": "Passed",
+      "Milliseconds": 863
+    },
+    {
+      "Name": "runtime/beam/literal-export382/interning-and-runtime-separation",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "runtime/beam/literal-export382/general-etf-factory-policy-unchanged",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "runtime/beam/literal-export382/malformed-export-literals-refuse",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "runtime/beam/literal-export382/local-function-factory-still-required",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "runtime/beam/artifact-inspector383/new-fun-literal-still-refuses",
+      "Status": "Passed",
+      "Milliseconds": 40
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[Image]=init:get_plain_arguments(),
+{ok,Binary}=file:read_file(Image),
+Prepared=case erlang:prepare_loading(maps,Binary) of {error,Reason}->exit(Reason);_->prepared end,
+{module,maps}=code:load_binary(maps,Image,Binary),
+M=#{first=>1,second=>2,third=>3},
+N=#{second=>20,fourth=>40},
+Results=[
+    maps:merge(M,N),
+    maps:intersect(M,N),
+    maps:without([first,third],M),
+    maps:with([first,missing],M),
+    lists:sort(maps:to_list(maps:from_keys([second,first,second],present))),
+    maps:groups_from_list(fun(X)->X rem 2 end,[1,2,3,4]),
+    (try maps:merge(M,invalid) of _->unexpected catch error:{badmap,invalid}->badmap end)
+],
+io:format("~w.~n",[{Prepared,Results}]),
+halt(0).

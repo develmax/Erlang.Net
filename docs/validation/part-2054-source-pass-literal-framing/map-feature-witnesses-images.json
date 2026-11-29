@@ -1,0 +1,34 @@
+[
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\erl_features.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 26312,
+    "ReferenceSha256": "B1EE6497358FD19FA37A796673E2AF148F27E2848396F16FD139FDCA1364454E",
+    "CandidateSha256": "B1EE6497358FD19FA37A796673E2AF148F27E2848396F16FD139FDCA1364454E"
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\eval_bits.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 22088,
+    "ReferenceSha256": "B8C6F4039287827BBAAC4A9D0D80DE1016D21FEAA24E880AEE77A9AE48060641",
+    "CandidateSha256": "B8C6F4039287827BBAAC4A9D0D80DE1016D21FEAA24E880AEE77A9AE48060641"
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+    "Direct": "Different",
+    "Status": "CompilerError",
+    "Bytes": 0,
+    "ReferenceSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+    "CandidateSha256": null
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\uri_string.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 79036,
+    "ReferenceSha256": "ABA9D32EE190D2E7C1073647B71705DAACA6BD0694FF39D3896444517E1C203E",
+    "CandidateSha256": "ABA9D32EE190D2E7C1073647B71705DAACA6BD0694FF39D3896444517E1C203E"
+  }
+]

@@ -14,7 +14,7 @@ internal static class BeamContainerWriter
 
     internal static byte[] WritePassModule(byte[] image, bool maybeEnabled, BeamModuleMetadata metadata)
     {
-        var payloads = BeamStructureReader.Read(image).Chunks.ToDictionary(chunk => chunk.Id, chunk => chunk.Payload.ToArray(), StringComparer.Ordinal);
+        var payloads = BeamStructureReader.ReadChunks(new BeamCursor(image)).ToDictionary(chunk => chunk.Id, chunk => chunk.Payload.ToArray(), StringComparer.Ordinal);
         string[] essentialNames = [BeamWire.AtomsChunk, BeamWire.CodeChunk, "StrT", BeamWire.ImportsChunk, BeamWire.ExportsChunk, ClosureChunk, LiteralsChunk];
         var essentials = essentialNames.Where(payloads.ContainsKey).Select(name => (name, payloads[name])).ToList();
         if (maybeEnabled)

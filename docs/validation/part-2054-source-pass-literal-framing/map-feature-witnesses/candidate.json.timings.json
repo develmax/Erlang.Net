@@ -1,0 +1,23 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 13576.0451,
+  "ComparisonMilliseconds": 1435242.9052,
+  "Modules": [
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_features.beam",
+      "Milliseconds": 275998.7863
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\eval_bits.beam",
+      "Milliseconds": 506752.2317
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+      "Milliseconds": 366960.6335
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\uri_string.beam",
+      "Milliseconds": 928478.7472
+    }
+  ]
+}
