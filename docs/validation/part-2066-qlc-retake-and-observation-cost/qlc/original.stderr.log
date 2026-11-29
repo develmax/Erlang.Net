@@ -1,0 +1,4 @@
+Unhandled exception. System.IO.IOException: Недостаточно места на диске. : 'C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-string-table-and-transform-witnesses-2064\candidate.json.generated\lib\stdlib-8.1\ebin\qlc_pt.beam'.
+   at System.IO.RandomAccess.WriteAtOffset(SafeFileHandle handle, ReadOnlySpan`1 buffer, Int64 fileOffset)
+   at System.IO.File.WriteAllBytes(String path, ReadOnlySpan`1 bytes)
+   at System.IO.File.WriteAllBytes(String path, Byte[] bytes)

@@ -1,0 +1,335 @@
+[
+  {
+    "At": "2026-11-29T06:00:12.4552985+03:00",
+    "Sample": 1,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:12.4552985+03:00",
+    "Sample": 1,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:12.4552985+03:00",
+    "Sample": 1,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:12.4552985+03:00",
+    "Sample": 1,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:12.4552985+03:00",
+    "Sample": 1,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:12.4552985+03:00",
+    "Sample": 1,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:13.9603657+03:00",
+    "Sample": 1,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:13.9603657+03:00",
+    "Sample": 1,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Monitor.Enter_Slowpath(class System.Object)",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:27.2298462+03:00",
+    "Sample": 2,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:27.2298462+03:00",
+    "Sample": 2,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:27.2298462+03:00",
+    "Sample": 2,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:27.2298462+03:00",
+    "Sample": 2,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(void*,class System.Object)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:27.2298462+03:00",
+    "Sample": 2,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:27.2298462+03:00",
+    "Sample": 2,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:28.6105430+03:00",
+    "Sample": 2,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:28.6105430+03:00",
+    "Sample": 2,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Monitor.Enter_Slowpath(class System.Object)",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:41.7835711+03:00",
+    "Sample": 3,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Compiler!Erlang.Compiler.ClosureCaptures+Collector.Parallel(class System.Collections.Generic.IEnumerable`1<class Erlang.Compiler.Expr>,class System.Collections.Generic.HashSet`1<class System.String>)",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:41.7835711+03:00",
+    "Sample": 3,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:41.7835711+03:00",
+    "Sample": 3,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Runtime.CompilerServices.CastHelpers.IsInstanceOfClass(void*,class System.Object)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:41.7835711+03:00",
+    "Sample": 3,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:41.7835711+03:00",
+    "Sample": 3,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Terms!Erlang.AtomNameTable.Observe(class System.String)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:41.7835711+03:00",
+    "Sample": 3,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:43.1304918+03:00",
+    "Sample": 3,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:43.1304918+03:00",
+    "Sample": 3,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:56.3469551+03:00",
+    "Sample": 4,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:56.3469551+03:00",
+    "Sample": 4,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:56.3469551+03:00",
+    "Sample": 4,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:56.3469551+03:00",
+    "Sample": 4,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Monitor.Enter_Slowpath(class System.Object)",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:57.8866097+03:00",
+    "Sample": 4,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:00:57.8866097+03:00",
+    "Sample": 4,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": true
+  },
+  {
+    "At": "2026-11-29T06:01:11.0293328+03:00",
+    "Sample": 5,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Linq.il!System.Linq.Enumerable+OrderedIterator`1[System.Collections.Generic.KeyValuePair`2[System.__Canon,System.__Canon]].ToArray()",
+    "Observer": false,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:01:11.0293328+03:00",
+    "Sample": 5,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:01:11.0293328+03:00",
+    "Sample": 5,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  System.Collections.il!System.Collections.Generic.Stack`1[System.__Canon].PushWithResize(!0)",
+    "Observer": false,
+    "Hashing": true
+  },
+  {
+    "At": "2026-11-29T06:01:11.0293328+03:00",
+    "Sample": 5,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:01:11.0293328+03:00",
+    "Sample": 5,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:01:11.0293328+03:00",
+    "Sample": 5,
+    "Lane": "primary",
+    "Captured": true,
+    "TopFrame": "  Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+    "Observer": true,
+    "Hashing": false
+  },
+  {
+    "At": "2026-11-29T06:01:12.3394255+03:00",
+    "Sample": 5,
+    "Lane": "server-a",
+    "Captured": true,
+    "TopFrame": "  System.Private.CoreLib.il!System.Threading.Thread.<PollGC>g__PollGCWorker|70_0()",
+    "Observer": false,
+    "Hashing": false
+  }
+]

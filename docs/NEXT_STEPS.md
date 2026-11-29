@@ -1,5 +1,7 @@
 # Next steps
 
+Monitor the four-lane release partition. Pin the first differing or rejected input from its raw output before regrouping. Run the corrected QLC native fixture once the primary lane saves that image. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
+
 Use the exact path partitions to monitor all three release lanes and preserve any raw differing file. Verify the aggregate on the 1,366 physical output files when every path has an accepted row. Keep the focused qlc_pt retake separate. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
 
 Read the qlc_pt exact comparison when its D-volume retake completes. Run native QLC admission and execution on the file persisted by the independent artifact-preserving comparison. Continue the uncached release gate and diagnose only observed residuals. [Validation](validation/part-2064-string-transform-witnesses/README.md).

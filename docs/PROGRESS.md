@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2066 recovers whole-file equality for qlc_pt and completes all eight string and transform comparisons. Scalar observation keeps the three exact controls and remains an experiment. The same compiler now covers the release manifest in four independent accepted lanes. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
+
 Part 2065 measures 177.012 seconds with server GC against 227.203 seconds with workstation GC on four uncached images. Both sides preserve byte equality and pinned native loading. Two isolated 555-file lanes now cover the unstarted tail of the 1,366-file acceptance while the original process continues its prefix. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
 
 Part 2064 saves seven new exact string and transform witnesses. All seven load in pinned Windows ERTS, and the selected string dictionary and match specification outcomes agree. The qlc_pt write failure is archived with its isolated retake in progress. Portable subtree observation was slower and remains an experiment. [Validation](validation/part-2064-string-transform-witnesses/README.md).

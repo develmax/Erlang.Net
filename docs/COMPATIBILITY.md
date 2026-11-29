@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2066 adds an exact qlc_pt comparison, bringing the archived distinct formerly differing files to 148. Seven selected images have native load results from Part 2064. QLC candidate execution waits for the separate saved image. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
+
 Part 2065 confirms four exact outputs under two GC settings, with matching installed image hashes and native loading for all eight generated files. This comparison changes no compiler algorithms, registered APIs or compatibility classifications. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
 
 Part 2064 verifies seven additional complete source-built images and their native admission, with separate beam_dict and ms_transform behavior checks. There are 147 archived distinct source gains relative to the frozen direct comparison. The original qlc_pt file write failed before comparison. [Validation](validation/part-2064-string-transform-witnesses/README.md).
