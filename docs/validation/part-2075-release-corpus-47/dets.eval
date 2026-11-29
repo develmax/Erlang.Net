@@ -1,0 +1,8 @@
+[Path,Output]=init:get_plain_arguments(),
+{ok,Bytes}=file:read_file(Path),
+_ = code:unstick_mod(dets_sup),
+{module,dets_sup}=code:load_binary(dets_sup,Path,Bytes),
+Result={lists:sort(dets_sup:module_info(exports)),dets_sup:init([]),
+    try dets_sup:init(not_empty) of Value -> {unexpected,Value} catch error:Reason -> {error,Reason} end},
+ok=file:write_file(Output,io_lib:format("~tp.~n",[Result])),
+halt(0).

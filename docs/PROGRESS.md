@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2075 verifies 47 exact Windows release images from the indexed ETS compiler. All 47 prepare in pinned ERTS. Seventeen historical direct differences gain an exact source comparison. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Part 2074 fixes the PR 144 dispatcher rollback test. A held guest keeps admission failure within the dispatcher while the test checks storage rollback and subsequent physical drain. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2073 preserves the exact Monitor645 source-freeze bytes on Windows checkouts. The source-admission validator keeps the reviewed raw SHA-256. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the five-way uncached acceptance on the indexed ETS assemblies. The verified physical snapshot covers 47 of 1,366 paths. Use the updated 637-path historical worklist to select independent diagnostic comparisons. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Verify the final PR 144 head after the dispatch rollback test correction. Continue the independent release comparison from its persisted results. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Verify the exact PR 144 head on GitHub after the Monitor645 checkout correction. Track the independent uncached release comparison from its persisted results. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
