@@ -1,0 +1,7 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+Prep=case erlang:prepare_loading(beam_opcodes,B) of {error,X}->error(X); _->prepared end,
+{module,beam_opcodes}=code:load_binary(beam_opcodes,P,B),
+Opcode=beam_opcodes:opcode(move,2),
+erlang:display({Prep,beam_opcodes:format_number(),Opcode,beam_opcodes:opname(Opcode),
+    try beam_opcodes:opname(-1) catch error:Reason -> Reason end}),halt().
+

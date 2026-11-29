@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2056 confirms both HTTP control images during an isolated indexing experiment. The separate beam_opcodes generated-source control matches whole-file bytes and selected opcode conversions and rejection. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).
+
 Part 2055 verifies whole-file equality of 52 formerly different direct images using the pinned source passes. Native loading and export observations pass, including two sticky-module retakes. Selected atomics and maps calls produce the same outcomes as the reference. [Validation](validation/part-2055-independent-source-pass-workers/README.md).
 
 Part 2054 confirms the complete maps and httpd_esi images from source passes. Windows OTP agrees on thirteen outcomes and the ordinary loader retains its external-function factory and malformed-input checks. [Validation](validation/part-2054-source-pass-literal-framing/README.md).

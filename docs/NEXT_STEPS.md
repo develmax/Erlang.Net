@@ -1,5 +1,7 @@
 # Next steps
 
+Exercise the source-only parse-transform bootstrap and preserve post-transform forms in release metadata. The pinned Syntax Tools Makefile requires two stages and the second-stage directive currently reaches a parser rejection. Check existing negative cases and exact controls with the affected source lane.
+
 Inspect the generated-source scope and the next ranked residual sample using the independent worker queue. Group any remaining exception or exact-byte differences by the earliest common pass. Reserve the full repository gate for the validated connected batch. [Worker and corpus receipts](validation/part-2055-independent-source-pass-workers/README.md).
 
 Compare the broader differing source-pass scope and rank the [825 differing direct images](validation/part-2047-full-direct-windows-diagnostic/README.md) from the [ranked worklist](validation/part-2049-rank-full-direct-residuals/README.md). Extend the [four-file binary and annotation scope](validation/part-2051-source-pass-binary-scope/README.md) with bounded worker lanes and [live corpus receipts](validation/part-2053-corpus-progress-stream/README.md). Keep the exact release controls and use the [private compiler worker binding](validation/part-2052-compiler-owned-workers/README.md) on the ranked frame witnesses. [Source controls](validation/part-2046-source-pass-release-controls/README.md).
