@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2068 preserves two exact controls and their native admission in the isolated large-root observation trial. The measured scope does not justify replacing the assembly set in the active acceptance. [Validation](validation/part-2068-large-root-observation/README.md).
+
 Part 2067 updates the canonical ranked worklist to 155 archived source matches among the 825 historical direct differences. The current acceptance snapshot contains 17 exact physical outputs, all prepared by Windows ERTS. Diameter dictionary and Merl observations agree. [Validation](validation/part-2067-updated-ranked-worklist/README.md).
 
 Part 2066 recovers whole-file equality for qlc_pt and completes all eight string and transform comparisons. Scalar observation keeps the three exact controls and remains an experiment. The same compiler now covers the release manifest in four independent accepted lanes. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
