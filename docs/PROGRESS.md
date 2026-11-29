@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2080 preserves a dense X prefix in nested checked call leaves with skipped fields. The 12 direct and three control images reproduce Part 2079 bytes. Eight focused tests pass on the final emitter. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
 Part 2079 places the shared frame and allocates multi-range Y homes for nested checked call decisions. The complete normalized collect_host_nodes/2 now agrees with OTP. The same 12 direct images remain Different and the three exact controls remain Equal. [Validation](validation/part-2079-direct-branch-frames/README.md).
 
 Part 2078 applies shared branch-owned frame placement and Y-slot allocation in the direct compiler. The checked XML name conversion now matches the complete normalized OTP function. The 12 direct files retain their whole-file differences and three controls remain exact. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).

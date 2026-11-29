@@ -145,11 +145,13 @@ internal sealed partial class BeamModuleCompiler
                 var slots = reservations[index].ToDictionary(pair => pair.Key, pair => homes[pair.Value]);
                 var initial = slots.Where(pair => pair.Key <= carrier)
                     .ToDictionary(pair => pair.Key, pair => (YRegisterTag, pair.Value));
+                // X0 still holds the tuple. Keep the GC-visible X prefix initialized even when fields are skipped.
+                int nextX = 1;
                 foreach (TerminalField field in leaf.Deferred?.Entry ?? leaf.Fields)
                 {
                     initial.Add(field.Value, slots.TryGetValue(field.Value, out int slot)
                         ? (YRegisterTag, slot)
-                        : (XRegisterTag, field.Index));
+                        : (XRegisterTag, nextX++));
                 }
 
                 leaf.Inputs = initial;

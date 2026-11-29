@@ -1,0 +1,10 @@
+{"Partial":true,"SelectedCount":8,"TotalCount":10718}
+PASS compiler/beam/places-frames-on-owned-virtual-control-flow
+PASS compiler/beam/reuses-dead-stack-inputs-in-atomic-projections
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/checks-an-arity-arm-tag-before-its-frame
+PASS compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks
+PASS compiler/beam/saves-source-values-used-after-register-clobbers
+PASS compiler/beam/allocates-catch-frame-only-on-protected-branch
+PASS compiler/beam/checks-nested-entry-before-single-effect-allocation
+8/8 passed

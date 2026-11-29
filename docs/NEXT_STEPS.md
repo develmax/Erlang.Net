@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with guarded and shared continuations after the validated dense-projection correction. Use the ranked Part 2079 data and preserve the final Part 2080 direct cohort. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
 Extend the shared frame and Y allocation from checked call decision trees to guarded and joined continuations. Use os_mon:get_env/2 and log_mf_h:read_index_file/1 to separate nested dynamic calls and exceptional paths after selection. [Validation](validation/part-2079-direct-branch-frames/README.md).
 
 Extend the checked projection model to structured multi-block arms using the pinned sink and flow analysis. The active source-pass comparison has 66 Equal, 1 Unsupported and 1299 pending. Preserve the xmerl_xsd documentation host failure for its own correction. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).

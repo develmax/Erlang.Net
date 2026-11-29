@@ -72,7 +72,7 @@ internal static class BeamFramePlacementChecks
         -export([flow/2]).
         flow(Key, Mode) ->
             case probe(Key) of
-                {ok, Value} ->
+                {ok, _, Value} ->
                     case Mode of
                         slow -> finish(Value, atom_to_list(Key));
                         _ -> {quick, Value}
@@ -80,7 +80,7 @@ internal static class BeamFramePlacementChecks
                 _ -> missed
             end.
         probe(missing) -> error;
-        probe(Key) -> {ok, Key}.
+        probe(Key) -> {ok, ignored, Key}.
         finish(Value, Converted) -> {Value, Converted}.
         """;
 
@@ -97,7 +97,12 @@ internal static class BeamFramePlacementChecks
         int frame = Array.IndexOf(ops, Allocate);
         int call = Array.IndexOf(ops, ExternalCall);
         int field = Array.IndexOf(ops, GetTupleElement);
-        if (frame < 0 || call < 0 || field <= call
+        int quick = Array.LastIndexOf(ops, GetTupleElement);
+        BigInteger quickRegister = quick < 0 ? -1 : (BigInteger)Property(
+            ((IEnumerable)Property(body[quick], "Operands")).Cast<object>().Last(),
+            "Value"
+        );
+        if (frame < 0 || call < 0 || field <= call || quick <= field || quickRegister != 1
             || Array.IndexOf(ops, IsTaggedTuple) <= frame || Array.IndexOf(ops, ExactEqualTest) <= frame
             || ((IEnumerable)Property(body[frame], "Operands")).Cast<object>().First() is not { } width
             || (BigInteger)Property(width, "Value") != 3)
