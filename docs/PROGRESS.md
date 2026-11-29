@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2060 confirms all 48 ranked direct differences in the uncached source-pass scope. Forty-six are newly observed exact outputs. All images prepare and load in pinned ERTS after four isolated sticky retakes. Selected binary TFTP callbacks agree. [Validation](validation/part-2060-ranked-source-residuals/README.md).
+
 Part 2059 checks prioritization by an explicit corpus manifest. Both two-file controls retain exact image hashes, including the only assembly input. The separate 1,366-entry schedule is ready. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).
 
 Part 2058 confirms profiles for all 1,366 release inputs and reconstructs both sides of all 25 string pool differences from saved instructions. The two-file observation reuse trial keeps exact bytes and is shelved after measurement. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).

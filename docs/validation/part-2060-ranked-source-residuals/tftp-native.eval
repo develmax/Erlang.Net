@@ -1,0 +1,12 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+{module,tftp_binary}=code:load_binary(tftp_binary,P,B),
+Prefix=binary:copy(<<7>>,512),Text = <<Prefix/binary,8>>,
+{ok,ReadOptions,Reader}=tftp_binary:prepare(peer,read,Text,"octet",[],[]),
+{ok,ReadOptions,Read0}=tftp_binary:open(peer,read,Text,"octet",ReadOptions,Reader),
+{more,First,Read1}=tftp_binary:read(Read0),
+{ok,WriteOptions,Write0}=tftp_binary:prepare(peer,write,binary,"octet",[],[]),
+{more,Write1}=tftp_binary:write(Prefix,Write0),
+{last,Full}=tftp_binary:write(<<8>>,Write1),
+Bad=tftp_binary:prepare(peer,read,bad_input,"octet",[],[]),
+erlang:display({ReadOptions,First=:=Prefix,tftp_binary:read(Read1),WriteOptions,Full=:=Text,Bad}),halt().
+

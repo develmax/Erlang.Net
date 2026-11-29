@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2060 confirms 48 source-built whole-file outputs across the explicit ranked scope. Windows ERTS loads the images and matches exports. Binary TFTP continuation, final data and rejection match the pinned release. [Validation](validation/part-2060-ranked-source-residuals/README.md).
+
 Part 2059 preserves exact direct and source-mode HTTP and assembly controls while taking comparison inputs in manifest order. Windows ERTS prepares both images and checks their scoped exports. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).
 
 Part 2058 confirms admission profiles for every release image, including the installed assembly input for prim_eval. This inventory measures routes. The whole-file comparison remains a separate gate. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Use the two remaining targeted scopes and the static provider inventory to diagnose concrete failures. The 48-file residual scope is complete. Preserve the distinct frozen repository and queued whole-corpus gates. [Evidence](validation/part-2060-ranked-source-residuals/README.md).
+
 Use the ready 1,366-path schedule after the current targeted passes identify or rule out remaining blockers. The whole comparison must compile every selected input without a result cache. [Prepared manifest](validation/part-2059-prioritized-corpus-manifests/planned-full-modules.txt).
 
 Collect the active 48-image residual report, the 24-application frame comparison and the string-opcode and transform witnesses. Group actual residuals by their earliest changed operation. The 25-image string audit confirms existing interning follows each final instruction schedule. [Scope](validation/part-2058-corpus-profiles-and-string-schedule/README.md).

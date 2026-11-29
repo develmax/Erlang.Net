@@ -1,0 +1,66 @@
+using System.Reflection;
+using System.Text.Json;
+using Erlang;
+using Erlang.Compiler;
+
+ModuleDefinition[] modules = [];
+Exception? loadError = null;
+var loader = new Thread(() =>
+{
+    try
+    {
+        modules = Assembly.LoadFrom(Path.GetFullPath(args[0])).GetTypes()
+            .Where(type => type.Namespace == "Erlang.Generated")
+            .Select(type => type.GetProperty("Definition", BindingFlags.Static | BindingFlags.Public)?.GetValue(null))
+            .OfType<ModuleDefinition>().ToArray();
+    }
+    catch (Exception error)
+    {
+        loadError = error;
+    }
+}, 32 * 1024 * 1024);
+loader.Start();
+loader.Join();
+if (loadError is not null) throw loadError;
+
+await using var compiler = await BeamSourcePassCompiler.CreateAsync(modules);
+var runtime = (ProcessRuntime)typeof(BeamSourcePassCompiler).GetField("runtime", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(compiler)!;
+var astWalk = typeof(ModuleDefinition).Assembly.GetType("Erlang.Compiler.LocalFunctionEntries", throwOnError: true)!;
+var entry = astWalk.GetMethod("ClauseExpressions", BindingFlags.Static | BindingFlags.NonPublic)!;
+var walk = astWalk.GetMethod("Walk", BindingFlags.Static | BindingFlags.NonPublic)!;
+var missing = new Dictionary<(string Module, string Name, int Arity), HashSet<string>>();
+int observed = 0;
+foreach (ModuleDefinition module in modules)
+{
+    foreach (FunctionDefinition function in module.Functions)
+    {
+        var roots = (IEnumerable<Expr>)entry.Invoke(null, [function.Clauses])!;
+        foreach (Expr root in roots)
+        {
+            var nodes = (IEnumerable<Expr>)walk.Invoke(null, [root])!;
+            foreach (Expr.Call call in nodes.OfType<Expr.Call>())
+            {
+                if (call.Module is not { } target) continue;
+                observed++;
+                if (runtime.Modules.HasExport(target, call.Function, call.Arguments.Count)) continue;
+                var key = (target, call.Function, call.Arguments.Count);
+                if (!missing.TryGetValue(key, out var callers))
+                {
+                    callers = new(StringComparer.Ordinal);
+                    missing.Add(key, callers);
+                }
+                callers.Add($"{module.Name}:{function.Name}/{function.Arity}");
+            }
+        }
+    }
+}
+var report = new
+{
+    ProviderDefinitions = modules.Length,
+    ExplicitRemoteCallSites = observed,
+    MissingExplicitSignatures = missing.Count,
+    Targets = missing.OrderByDescending(item => item.Value.Count).ThenBy(item => item.Key.Module, StringComparer.Ordinal)
+        .ThenBy(item => item.Key.Name, StringComparer.Ordinal).ThenBy(item => item.Key.Arity)
+        .Select(item => new { Mfa = $"{item.Key.Module}:{item.Key.Name}/{item.Key.Arity}", Callers = item.Value.Order(StringComparer.Ordinal) })
+};
+Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
