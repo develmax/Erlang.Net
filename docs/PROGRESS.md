@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2074 fixes the PR 144 dispatcher rollback test. A held guest keeps admission failure within the dispatcher while the test checks storage rollback and subsequent physical drain. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
 Part 2073 preserves the exact Monitor645 source-freeze bytes on Windows checkouts. The source-admission validator keeps the reviewed raw SHA-256. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
 
 Part 2072 repairs the source admission failures in PR 144. The unchanged local admission checks now pass. Hosted validation runs on the updated branch. [Validation](validation/part-2072-pr144-source-admission/README.md).

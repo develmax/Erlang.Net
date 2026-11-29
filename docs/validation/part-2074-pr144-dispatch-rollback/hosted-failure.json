@@ -1,0 +1,24 @@
+{
+  "Partial": true,
+  "SelectedCount": 1178,
+  "TotalCount": 10718,
+  "Blocks": [
+    "tooling"
+  ],
+  "ExactCases": [],
+  "Passed": 1177,
+  "Failed": 1,
+  "Head": "29095f5e881264221c220b5b05c8be62c43c6c33",
+  "Run": 46260741125,
+  "Job": 141339623787,
+  "Artifact": 15310681310,
+  "WholeReportSha256": "173674f4cdb00e5f9dabb8571cf1312c8f8ccf7930e0c7415cc19f1f2c5fcf1c",
+  "FailedTests": [
+    {
+      "Name": "runtime/vm-storage/actual-dispatch-admission-rollback",
+      "Status": "Failed",
+      "Error": "System.TimeoutException: Real VM storage ownership, collector or physical lifecycle differs\r\n   at Erlang.Tests.VmStorageBirthAccess.Until(Func`1 condition) in D:\\a\\Erlang.Net\\Erlang.Net\\tests\\Erlang.Tests\\Runtime\\Statistics\\VmStorageBirthAccess.cs:line 115\r\n   at Erlang.Tests.VmStorageBirthChecks.Rollback() in D:\\a\\Erlang.Net\\Erlang.Net\\tests\\Erlang.Tests\\Runtime\\Statistics\\VmStorageBirthChecks.cs:line 178\r\n   at Erlang.Tests.VmStorageBirthChecks.Rollback() in D:\\a\\Erlang.Net\\Erlang.Net\\tests\\Erlang.Tests\\Runtime\\Statistics\\VmStorageBirthChecks.cs:line 178\r\n   at Program.<Main>$(String[] args) in D:\\a\\Erlang.Net\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 10012
+    }
+  ]
+}

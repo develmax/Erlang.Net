@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2074 makes the existing storage rollback test exercise dispatcher rejection and actual owner cleanup. Runtime behavior and registered compatibility retain the Part 2071 evidence scope. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
 Part 2073 preserves the Monitor645 source identity on Windows checkouts. The managed compatibility classifications and runtime coverage use the Part 2071 evidence. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
 
 Part 2072 refreshes validation source identities after the ETS regression. Readiness retains 733 registered MFAs and the existing compatibility classifications. [Validation](validation/part-2072-pr144-source-admission/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Verify the final PR 144 head after the dispatch rollback test correction. Continue the independent release comparison from its persisted results. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
 Verify the exact PR 144 head on GitHub after the Monitor645 checkout correction. Track the independent uncached release comparison from its persisted results. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
 
 Inspect the required GitHub checks for the repaired PR 144 head and retain results from the exact build. The independent uncached release comparison continues. [Validation](validation/part-2072-pr144-source-admission/README.md).
