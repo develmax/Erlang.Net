@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+    "compiler/binding/generated-metadata-roundtrip",
+    "compiler/binding/guard/duplicate_import",
+    "compiler/binding/guard/import_local_conflict",
+    "compiler/binding/guard/local_guard_shadow",
+    "compiler/binding/guard/suppressed_ordinary"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/binding/guard/local_guard_shadow",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_ordinary",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/binding/guard/import_local_conflict",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/binding/guard/duplicate_import",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/binding/generated-metadata-roundtrip",
+      "Status": "Passed",
+      "Milliseconds": 2162
+    },
+    {
+      "Name": "compiler/beam/runs-generated-parse-transform-with-selected-dependencies",
+      "Status": "Passed",
+      "Milliseconds": 2779
+    }
+  ]
+}

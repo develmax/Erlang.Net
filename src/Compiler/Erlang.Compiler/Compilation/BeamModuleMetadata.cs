@@ -5,5 +5,6 @@ internal sealed record BeamModuleMetadata(
     byte[]? Documentation,
     byte[]? CompileInfo = null,
     byte[]? DebugInfo = null,
-    Term? AbstractForms = null
+    Term? AbstractForms = null,
+    Term? TransformedDebugOptions = null
 );

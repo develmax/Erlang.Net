@@ -744,21 +744,13 @@ internal static class OtpWindowsReleaseProfiles
         };
     }
 
-    private static BeamReleaseBuildProfile SyntaxTools(string module)
-    {
-        var profile = Create(
-            "syntax_tools",
-            module,
-            ["../include"],
-            [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "warn_unused_import"]
-        )
-            with
-        { AllowIncompleteAbstractCode = true };
-
-        return module == "merl_transform"
-            ? profile with { PreprocessorDefinitions = new Dictionary<string, Term> { ["MERL_NO_TRANSFORM"] = Term.A("true") } }
-            : profile;
-    }
+    private static BeamReleaseBuildProfile SyntaxTools(string module) => Create(
+        "syntax_tools",
+        module,
+        ["../include"],
+        [.. DocumentationWarnings, "warn_deprecated_catch", "warn_obsolete_bool_op", "warn_unused_import"]
+    ) with
+    { AllowIncompleteAbstractCode = true };
 
     private static BeamReleaseBuildProfile InetsLibrary(string module, string subdirectory)
     {

@@ -1,0 +1,9 @@
+Definitions 104
+Unhandled exception. Erlang.Compiler.CompileException: Unsupported -compile option: {parse_transform,merl_transform}
+   at Erlang.Compiler.SourceCallBindingBuilder.Compile(Term options, Int32 offset) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Execution\Source\SourceCallBindingBuilder.cs:line 140
+   at Erlang.Compiler.Parser.ParseModule() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Syntax\Parser.cs:line 215
+   at Erlang.Compiler.CodeGeneration.PrepareReleasePassSource(String sourcePath, String otpLibraryDirectory, IReadOnlyList`1 includeDirectories, BeamReleaseBuildProfile profile) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\CodeGeneration.cs:line 329
+   at Erlang.Compiler.BeamSourcePassCompiler.CompileFileAsync(String sourcePath, String otpLibraryDirectory, IReadOnlyList`1 includeDirectories, BeamReleaseBuildProfile profile, CancellationToken cancellation) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamSourcePassCompiler.cs:line 54
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-merl-bootstrap-2062\probe\Program.cs:line 61
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-merl-bootstrap-2062\probe\Program.cs:line 64
+   at Program.<Main>(String[] args)

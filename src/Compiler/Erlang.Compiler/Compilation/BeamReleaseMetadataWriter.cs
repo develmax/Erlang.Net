@@ -280,14 +280,8 @@ internal static class BeamReleaseMetadataWriter
 
         byte[] compileInfo = WriteCompileInfo(profile);
         Term abstractForms = Cons.From(annotations);
-        Term debug = Term.Tuple(
-            Term.A("debug_info_v1"),
-            Term.A("erl_abstract_code"),
-            Term.Tuple(
-                abstractForms,
-                Cons.From(assemblyCompanion ? ReadCompileOptions(profile) : profile.RecordedDebugOptions ?? debugOptions)
-            )
-        );
+        Term selectedDebugOptions = Cons.From(assemblyCompanion ? ReadCompileOptions(profile) : profile.RecordedDebugOptions ?? debugOptions);
+        Term debug = DebugTerm(abstractForms, selectedDebugOptions);
         byte[]? debugInfo = assemblyCompanion
             ? ExternalTermFormat.Encode(debug, new EtfEncodingOptions
             {
@@ -300,8 +294,36 @@ internal static class BeamReleaseMetadataWriter
             documentation,
             compileInfo,
             debugInfo,
-            abstractForms
+            abstractForms,
+            profile.EmitAbstractCode && parser.HasDeferredParseTransform ? selectedDebugOptions : null
         );
+    }
+
+    private static Term DebugTerm(Term forms, Term options) => Term.Tuple(
+        Term.A("debug_info_v1"),
+        Term.A("erl_abstract_code"),
+        Term.Tuple(forms, options)
+    );
+
+    internal static BeamModuleMetadata WithTransformedDebugInfo(
+        BeamModuleMetadata metadata,
+        ReadOnlySpan<byte> payload,
+        Term options
+    )
+    {
+        if (ExternalTermFormat.Decode(payload) is not TupleTerm
+            {
+                Items: [Atom { Name: "debug_info_v1" }, Atom { Name: "erl_abstract_code" }, TupleTerm { Items: [Cons forms, _] }]
+            })
+        {
+            throw new NotSupportedException(BeamSourcePassDiagnostics.MissingTransformedDebugInfo);
+        }
+
+        return metadata with
+        {
+            DebugInfo = BeamOtpEtfCompression.Encode(DebugTerm(forms, options), debugInfo: true),
+            AbstractForms = forms
+        };
     }
 
     internal static BeamModuleMetadata BuildAssembly(

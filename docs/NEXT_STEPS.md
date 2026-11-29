@@ -1,6 +1,6 @@
 # Next steps
 
-Exercise the source-only parse-transform bootstrap and preserve post-transform forms in release metadata. The pinned Syntax Tools Makefile requires two stages and the second-stage directive currently reaches a parser rejection. Check existing negative cases and exact controls with the affected source lane.
+Finish the ranked source-pass residual comparison and retain any first failing common cause. Run the required connected repository gate on the Part 2057 package. The source-built Syntax Tools second stage and selected generator controls are byte-verified. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).
 
 Inspect the generated-source scope and the next ranked residual sample using the independent worker queue. Group any remaining exception or exact-byte differences by the earliest common pass. Reserve the full repository gate for the validated connected batch. [Worker and corpus receipts](validation/part-2055-independent-source-pass-workers/README.md).
 

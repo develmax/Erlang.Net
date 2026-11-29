@@ -15,6 +15,16 @@ internal static class BeamContainerWriter
     internal static byte[] WritePassModule(byte[] image, bool maybeEnabled, BeamModuleMetadata metadata)
     {
         var payloads = BeamStructureReader.ReadChunks(new BeamCursor(image)).ToDictionary(chunk => chunk.Id, chunk => chunk.Payload.ToArray(), StringComparer.Ordinal);
+        if (metadata.TransformedDebugOptions is { } options)
+        {
+            if (!payloads.TryGetValue("Dbgi", out byte[]? debugInfo))
+            {
+                throw new NotSupportedException(BeamSourcePassDiagnostics.MissingTransformedDebugInfo);
+            }
+
+            metadata = BeamReleaseMetadataWriter.WithTransformedDebugInfo(metadata, debugInfo, options);
+        }
+
         string[] essentialNames = [BeamWire.AtomsChunk, BeamWire.CodeChunk, "StrT", BeamWire.ImportsChunk, BeamWire.ExportsChunk, ClosureChunk, LiteralsChunk];
         var essentials = essentialNames.Where(payloads.ContainsKey).Select(name => (name, payloads[name])).ToList();
         if (maybeEnabled)

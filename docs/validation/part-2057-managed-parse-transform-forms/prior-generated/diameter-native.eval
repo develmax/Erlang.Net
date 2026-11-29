@@ -1,0 +1,5 @@
+[P]=init:get_plain_arguments(),M=diameter_gen_base_rfc6733,{ok,B}=file:read_file(P),
+Prep=case erlang:prepare_loading(M,B) of {error,C}->error(C);_->prepared end,
+{module,M}=code:load_binary(M,P,B),
+erlang:display({Prep,M:id(),M:name(),M:vendor_id(),M:avp_header('Origin-Host'),
+    M:msg_header('CER'), lists:sort(M:module_info(exports))}),halt().

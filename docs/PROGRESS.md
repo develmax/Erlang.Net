@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2057 compiles the second-stage merl_transform through its source-built bootstrap and matches all 17,592 release bytes. Nine selected managed cases pass. The earlier generator sample adds an exact Diameter dictionary and keeps the opcode and LDAP controls. Native observations agree. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).
+
 Part 2056 tries an index for hosted pass function signatures. The two HTTP controls and three managed cases pass. The experiment is shelved after the native source binding check rejects the changed executor. A separate generated opcode image matches the release and reproduces the selected native calls. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).
 
 Part 2055 confirms 52 more exact whole-file outputs in disjoint source-pass scopes. The bounded worker queue keeps three exact source outputs and two unchanged direct controls. Windows ERTS prepares and loads all scoped source outputs. The last complete direct comparison remains 541 of 1,366. [Validation](validation/part-2055-independent-source-pass-workers/README.md).

@@ -314,7 +314,8 @@ public static partial class CodeGeneration
         string sourcePath,
         string? otpLibraryDirectory,
         IReadOnlyList<string>? includeDirectories,
-        BeamReleaseBuildProfile profile
+        BeamReleaseBuildProfile profile,
+        Func<string, bool> admitParseTransform
     )
     {
         string path = Path.GetFullPath(sourcePath);
@@ -326,7 +327,10 @@ public static partial class CodeGeneration
         );
         var tokens = preprocessor.Run();
         string source = preprocessor.CombinedSource;
-        var parser = new Parser(source, tokens, allowBeamOnLoad: true);
+        var parser = new Parser(source, tokens, allowBeamOnLoad: true)
+        {
+            AdmitParseTransform = admitParseTransform
+        };
         var module = parser.ParseModule();
         if (!string.Equals(Path.GetFileNameWithoutExtension(path), module.Name, StringComparison.Ordinal))
         {

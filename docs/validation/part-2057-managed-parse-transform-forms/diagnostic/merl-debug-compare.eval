@@ -1,0 +1,8 @@
+[R,C]=init:get_plain_arguments(),
+Dbgi=fun(P)->{ok,{merl_transform,[{debug_info,{debug_info_v1,erl_abstract_code,{Forms,Opts}}}]}}=beam_lib:chunks(P,[debug_info]),{Forms,Opts} end,
+{RF,RO}=Dbgi(R),{CF,CO}=Dbgi(C),
+Key=fun({function,_,N,A,_})->{N,A};(F)->element(1,F) end,
+Diff=[{I,Key(A),Key(B)} || {I,{A,B}}<-lists:enumerate(lists:zip(RF,CF,trim)), A=/=B],
+erlang:display({length(RF),length(CF),RO=:=CO,Diff}), lists:foreach(fun({I,_,_})->erlang:display({I,lists:nth(I,RF),lists:nth(I,CF)}) end, Diff),
+case RO=:=CO of true->ok;false->erlang:display({options,RO,CO}) end,halt().
+

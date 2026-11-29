@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2057 follows pinned OTP compile.erl and the Syntax Tools bootstrap rule and reuses the existing assembly framing, ETF compression and managed source host. The new provider inputs retain their existing Apache-2.0 notices. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).
+
 Part 2056 evaluates .NET 10 FrozenDictionary for stable pass definitions. The measured difference and native-inventory impact led to shelving the experiment. [Evidence](validation/part-2056-indexed-managed-pass-functions/README.md).
 
 Part 2055 uses the existing C# source-pass compiler ownership with .NET 10 Parallel.ForAsync, Interlocked and asynchronous disposal. The existing framework, pinned provider and licenses are retained. [Evidence](validation/part-2055-independent-source-pass-workers/README.md).

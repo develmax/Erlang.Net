@@ -35,7 +35,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Sha256": "CCD78C864702F2EB6214E8BB35C0B38523B979F30F769D604E2AA73B6136CCF2"
+      "Sha256": "AF44DCC7DB4B837B78DCE7544CC145C0A928CFAA920CC38F02D4B640A7597EB5"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CompileException.cs",
@@ -195,7 +195,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceCallBindingBuilder.cs",
-      "Sha256": "9E9E4B0AC0CEA532CC858AEA2B588FD5E20A41176EE1B05DE8469D5C9BD129A1"
+      "Sha256": "0F4C645261E0EAB8E1659F1F0A22D564F6E0F66E82F4E909392DE523E4CA9C02"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceCallBindingCode.cs",
@@ -359,7 +359,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
-      "Sha256": "10785891E803FDB18E9FCE0E699FDA5988DA475F7F4BD2D61ED3A7EE5B6C1B60"
+      "Sha256": "8E01AAAE8E6FA7F2DFD231349E858C92890934240E22CC9BD8E222FBFAF36577"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Records/NativeRecordPattern.cs",
@@ -35023,7 +35023,8 @@
         "Part 2053: the corpus progress stream records the same two per-file statuses as the final comparison. Both direct output hashes remain identical and pinned ERTS reproduces twelve scanner outcomes. Whole release acceptance remains open.",
         "Part 2054: the source-pass writer preserves external function literal bytes. maps and httpd_esi both match the complete release and reproduce thirteen native observations. Nine candidate checks pass. The frozen Part 2052 test run retains 10715 passes and two reflection failures, both reproduced and corrected in focused retakes.",
         "Part 2055: source-pass scopes contain 52 distinct whole-file gains compared with the frozen direct baseline. A three-image independent-worker retake and two direct image identities pass. Windows ERTS loads the exact source images after two isolated sticky-module retakes. Whole release acceptance remains open.",
-        "Part 2056: the indexed-lookup experiment retains two exact HTTP controls and passes three focused managed cases. The shared executor change is shelved after the native source binding check. A separate generated beam_opcodes image remains exact and reproduces opcode conversion and rejection in Windows ERTS. Whole release acceptance remains open."
+        "Part 2056: the indexed-lookup experiment retains two exact HTTP controls and passes three focused managed cases. The shared executor change is shelved after the native source binding check. A separate generated beam_opcodes image remains exact and reproduces opcode conversion and rejection in Windows ERTS. Whole release acceptance remains open.",
+        "Part 2057: the source provider and transformed debug path emit the full 17592-byte merl_transform release and preserve the HTTP control. Nine focused cases and selected Merl, Diameter and LDAP outcomes pass. Whole release acceptance remains open."
       ],
       "Remaining": [
         "Typed/native/imported records, macros/includes and remaining grammar; full iterator/resource contracts, full zip input/iterator/Core contracts and ordinary match/filter qualifiers; full maybe pattern/lint/resource contracts; full try lint/stack/resource contracts",

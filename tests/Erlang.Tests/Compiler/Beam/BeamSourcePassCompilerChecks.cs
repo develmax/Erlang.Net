@@ -85,6 +85,7 @@ internal static class BeamSourcePassCompilerChecks
 
             await CheckLinkedWorkerFailure(path, profile);
             await CheckPassSourceGeneration(directory.FullName);
+            await CheckDeferredTransform(path, profile);
 
             await File.WriteAllTextAsync(path, Source.Replace(Module, "other", StringComparison.Ordinal));
             try
@@ -179,6 +180,79 @@ internal static class BeamSourcePassCompilerChecks
         {
             File.Delete(input);
             File.Delete(header);
+        }
+    }
+
+    private static async Task CheckDeferredTransform(string path, BeamReleaseBuildProfile profile)
+    {
+        const string transformSource = """
+            -module(beam_pass_transform_fixture).
+            -export([parse_transform/2]).
+            parse_transform([{attribute, _, file, _}, {attribute, _, module, _},
+                             {attribute, _, compile, {parse_transform, beam_pass_transform_fixture}} | Tail], _) ->
+                [] = init:get_arguments(),
+                Tail.
+            """;
+        const string declaration = "-compile({parse_transform, beam_pass_transform_fixture}).";
+        const string replacement = "transformed_value";
+        var rawProfile = profile with { RecordedDebugOptions = [Term.A("deterministic")] };
+        await File.WriteAllTextAsync(path, Source.Replace("source_value", replacement, StringComparison.Ordinal));
+        byte[] raw = CodeGeneration.CompileBeamFile(
+            path,
+            null,
+            null,
+            rawProfile
+        );
+        byte[] expected = CodeGeneration.CompileBeamFile(
+            path,
+            null,
+            null,
+            profile
+        );
+        string compilerSource = $$"""
+            -module(compile).
+            -export([noenv_forms/2]).
+            noenv_forms(Forms, Options) ->
+                [_ | _] = beam_pass_transform_fixture:parse_transform(Forms, Options),
+                {ok, {{Module}}, <<{{string.Join(",", raw)}}>>}.
+            """;
+        var pass = new Parser(compilerSource).ParseModule();
+        var transform = new Parser(transformSource).ParseModule();
+        await File.WriteAllTextAsync(path, Source.Replace("-export", declaration + "\n-export", StringComparison.Ordinal));
+        try
+        {
+            await using var compiler = await BeamSourcePassCompiler.CreateAsync([pass, transform]);
+            byte[] candidate = await compiler.CompileFileAsync(
+                path,
+                null,
+                null,
+                profile
+            );
+            if (!expected.AsSpan().SequenceEqual(candidate))
+            {
+                throw new InvalidOperationException("The compiler must retain transformed debug forms and release debug options.");
+            }
+
+            await using var missingTransform = await BeamSourcePassCompiler.CreateAsync([pass]);
+            try
+            {
+                await missingTransform.CompileFileAsync(
+                    path,
+                    null,
+                    null,
+                    profile
+                );
+            }
+            catch (CompileException error) when (error.Code == CompilerDiagnosticCodes.UnsupportedSyntax)
+            {
+                return;
+            }
+
+            throw new InvalidOperationException("The compiler admitted an unavailable parse transform.");
+        }
+        finally
+        {
+            await File.WriteAllTextAsync(path, Source);
         }
     }
 

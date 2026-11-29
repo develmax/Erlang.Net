@@ -55,7 +55,8 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
             sourcePath,
             otpLibraryDirectory,
             includeDirectories,
-            profile
+            profile,
+            module => runtime.Modules.HasExport(module, CompilerOptionNames.ParseTransform, 2)
         );
         if (metadata.AbstractForms is not { } forms)
         {
@@ -138,6 +139,13 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
     private void RegisterHostServices()
     {
         ModuleRegistry modules = runtime.Modules;
+        // The managed build host has no emulator startup arguments.
+        modules.Register(
+            "init",
+            "get_arguments",
+            0,
+            (_, _) => ValueTask.FromResult<Term>(Nil.Value)
+        );
         modules.Register(
             "os",
             "getenv",

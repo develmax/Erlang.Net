@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2057 preserves transformed debug forms and reproduces the complete Windows merl_transform and HTTP control images. Selected Merl rewrites and controls, Diameter header queries and LDAP BER outcomes agree with pinned ERTS. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).
+
 Part 2056 confirms both HTTP control images during an isolated indexing experiment. The separate beam_opcodes generated-source control matches whole-file bytes and selected opcode conversions and rejection. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).
 
 Part 2055 verifies whole-file equality of 52 formerly different direct images using the pinned source passes. Native loading and export observations pass, including two sticky-module retakes. Selected atomics and maps calls produce the same outcomes as the reference. [Validation](validation/part-2055-independent-source-pass-workers/README.md).

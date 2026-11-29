@@ -1,6 +1,6 @@
 namespace Erlang.Compiler;
 
-internal sealed class SourceCallBindingBuilder
+internal sealed class SourceCallBindingBuilder(Func<string, bool>? admitParseTransform = null)
 {
     private bool suppressAll;
     private readonly HashSet<(string Name, int Arity)> suppressed = [];
@@ -8,6 +8,7 @@ internal sealed class SourceCallBindingBuilder
 
     internal int EunitAutoExportCount { get; private set; }
     internal bool HasMatchSpecTransform { get; private set; }
+    internal bool HasDeferredParseTransform { get; private set; }
     internal bool HasDiameterRecordTransform { get; private set; }
     internal bool HasOtherCompileOptions { get; private set; }
     internal bool DisableModuleOptimization { get; private set; }
@@ -59,6 +60,13 @@ internal sealed class SourceCallBindingBuilder
         if (EunitAutoExport.IsTransform(options))
         {
             EunitAutoExportCount++;
+
+            return;
+        }
+        if (options is TupleTerm { Items: [Atom { Name: CompilerOptionNames.ParseTransform }, Atom transform] }
+            && admitParseTransform?.Invoke(transform.Name) == true)
+        {
+            HasDeferredParseTransform = true;
 
             return;
         }

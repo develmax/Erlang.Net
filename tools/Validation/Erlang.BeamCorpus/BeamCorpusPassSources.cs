@@ -1,7 +1,10 @@
+using Erlang;
 using Erlang.Compiler;
 
 internal static class BeamCorpusPassSources
 {
+    private const string CompilerVersionMacro = "COMPILER_VSN";
+
     internal static void Write(
         string manifest,
         string outputDirectory,
@@ -11,13 +14,12 @@ internal static class BeamCorpusPassSources
     )
     {
         string directory = Path.GetDirectoryName(Path.GetFullPath(manifest))!;
-        string[] paths = File.ReadLines(manifest)
-            .Select(line => line.Trim())
-            .Where(line => line.Length > 0)
-            .Select(line => Path.GetFullPath(line, directory))
+        var inputs = File.ReadLines(manifest)
+            .Where(line => !string.IsNullOrWhiteSpace(line))
+            .Select(line => ReadSource(line, directory, compilerVersion))
             .ToArray();
-        if (paths.Length == 0 || paths.Any(path => !string.Equals(Path.GetExtension(path), ".erl", StringComparison.Ordinal))
-            || paths.Select(Path.GetFileNameWithoutExtension).Distinct(StringComparer.OrdinalIgnoreCase).Count() != paths.Length)
+        if (inputs.Length == 0
+            || inputs.Select(input => Path.GetFileNameWithoutExtension(input.Path)).Distinct(StringComparer.OrdinalIgnoreCase).Count() != inputs.Length)
         {
             throw new ArgumentException(BeamCorpusDiagnostics.InvalidPassSourceManifest, nameof(manifest));
         }
@@ -27,12 +29,8 @@ internal static class BeamCorpusPassSources
             throw new IOException(BeamCorpusDiagnostics.NonEmptyPassDestination);
         }
 
-        var definitions = new Dictionary<string, Erlang.Term>
-        {
-            ["COMPILER_VSN"] = Erlang.Term.String(compilerVersion)
-        };
-        var generated = new List<(string Name, string Code)>(paths.Length);
-        foreach (string path in paths)
+        var generated = new List<(string Name, string Code)>(inputs.Length);
+        foreach (var (path, definitions) in inputs)
         {
             var profile = new BeamReleaseBuildProfile(
                 compilerVersion,
@@ -56,5 +54,34 @@ internal static class BeamCorpusPassSources
         {
             File.WriteAllText(Path.Combine(outputDirectory, name), code);
         }
+    }
+
+    private static (string Path, Dictionary<string, Term> Definitions) ReadSource(
+        string line,
+        string directory,
+        string compilerVersion
+    )
+    {
+        string[] columns = line.Split('\t', StringSplitOptions.TrimEntries);
+        if (!string.Equals(Path.GetExtension(columns[0]), ".erl", StringComparison.Ordinal))
+        {
+            throw new ArgumentException(BeamCorpusDiagnostics.InvalidPassSourceManifest);
+        }
+
+        var definitions = new Dictionary<string, Term>(StringComparer.Ordinal)
+        {
+            [CompilerVersionMacro] = Term.String(compilerVersion)
+        };
+        foreach (string macro in columns.Skip(1))
+        {
+            if (macro.Length == 0 || !(char.IsLetter(macro[0]) || macro[0] == '_')
+                || macro.Any(value => !(char.IsLetterOrDigit(value) || value is '_' or '@'))
+                || !definitions.TryAdd(macro, Term.A("true")))
+            {
+                throw new ArgumentException(BeamCorpusDiagnostics.InvalidPassSourceManifest);
+            }
+        }
+
+        return (Path.GetFullPath(columns[0], directory), definitions);
     }
 }
