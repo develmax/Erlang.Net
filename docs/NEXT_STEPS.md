@@ -1,5 +1,7 @@
 # Next steps
 
+Use the updated 670-path historical worklist and the four-lane progress stream. Derive any implementation changes from actual source-pass comparison failures and keep the pinned native checks scoped. [Validation](validation/part-2067-updated-ranked-worklist/README.md).
+
 Monitor the four-lane release partition. Pin the first differing or rejected input from its raw output before regrouping. Run the corrected QLC native fixture once the primary lane saves that image. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
 
 Use the exact path partitions to monitor all three release lanes and preserve any raw differing file. Verify the aggregate on the 1,366 physical output files when every path has an accepted row. Keep the focused qlc_pt retake separate. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2067 confirms 17 persisted files and their ERTS preparation, with separate Diameter and Merl execution results. The worklist records 670 historical direct paths awaiting a source witness. [Validation](validation/part-2067-updated-ranked-worklist/README.md).
+
 Part 2066 adds an exact qlc_pt comparison, bringing the archived distinct formerly differing files to 148. Seven selected images have native load results from Part 2064. QLC candidate execution waits for the separate saved image. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
 
 Part 2065 confirms four exact outputs under two GC settings, with matching installed image hashes and native loading for all eight generated files. This comparison changes no compiler algorithms, registered APIs or compatibility classifications. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).

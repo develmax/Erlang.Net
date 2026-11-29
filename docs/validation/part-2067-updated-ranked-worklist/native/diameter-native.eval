@@ -1,0 +1,11 @@
+[Image] = init:get_plain_arguments(),
+M = diameter_dict_util,
+{ok, Bytes} = file:read_file(Image),
+true = code:unstick_mod(M),
+{module, M} = code:load_binary(M, Image, Bytes),
+Good = <<"@id 285\n@name parity_dict\n@prefix parity\n@avp_types\n    Peer-ID 1 UTF8String M\n">>,
+Bad = <<"@unknown parity_dict\n">>,
+{ok, Dictionary} = M:parse(Good, []),
+{error, Failure} = M:parse(Bad, []),
+io:format("~p.~n", [{Dictionary, Failure, M:format_error(Failure)}]),
+halt().
