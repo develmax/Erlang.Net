@@ -1,5 +1,7 @@
 # Next steps
 
+Track the full uncached 1,366-image comparison and the separate Part 2057 repository gate. For actual byte differences, use the filtered function worklist and recover the earliest shared source cause. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
+
 Use the two remaining targeted scopes and the static provider inventory to diagnose concrete failures. The 48-file residual scope is complete. Preserve the distinct frozen repository and queued whole-corpus gates. [Evidence](validation/part-2060-ranked-source-residuals/README.md).
 
 Use the ready 1,366-path schedule after the current targeted passes identify or rule out remaining blockers. The whole comparison must compile every selected input without a result cache. [Prepared manifest](validation/part-2059-prioritized-corpus-manifests/planned-full-modules.txt).

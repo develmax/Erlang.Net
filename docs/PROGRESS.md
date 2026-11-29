@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2061 prepares abstract forms for all 1,365 release source inputs and checks the remaining assembly profile. The full uncached comparison is running with six workers. The archived direct residual map now excludes 116 verified source gains. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
+
 Part 2060 confirms all 48 ranked direct differences in the uncached source-pass scope. Forty-six are newly observed exact outputs. All images prepare and load in pinned ERTS after four isolated sticky retakes. Selected binary TFTP callbacks agree. [Validation](validation/part-2060-ranked-source-residuals/README.md).
 
 Part 2059 checks prioritization by an explicit corpus manifest. Both two-file controls retain exact image hashes, including the only assembly input. The separate 1,366-entry schedule is ready. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).

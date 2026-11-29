@@ -1,0 +1,28 @@
+[Terms,KnownPath,SummaryPath,FunctionsPath]=init:get_plain_arguments(),
+{ok,[#{opcode_groups:=Opcodes,allocation_operand_groups:=Allocations}]}=file:consult(Terms),
+{ok,KnownText}=file:read_file(KnownPath),
+Known=sets:from_list([string:trim(binary_to_list(P))||P<-binary:split(KnownText,<<10>>,[global]),P=/=<<>>]),
+Family=fun(Maps)->
+  Rows=lists:usort([{P,F}||M<-Maps,{P,Fs}<-maps:to_list(M),F<-Fs]),
+  lists:foldl(fun({P,F},{Confirmed,Pending})->case sets:is_element(P,Known) of
+    true->{maps:update_with(P,fun(Fs)->[F|Fs] end,[F],Confirmed),Pending};
+    false->{Confirmed,maps:update_with(P,fun(Fs)->[F|Fs] end,[F],Pending)}
+  end end,{#{},#{}},Rows)
+end,
+Count=fun(Map)->{map_size(Map),lists:sum([length(Fs)||Fs<-maps:values(Map)])} end,
+Frame=fun(Op)->lists:member(Op,[allocate,allocate_heap]) end,
+Groups=[
+ {frame_placement,Family([Ms||{{A,B},Ms}<-maps:to_list(Opcodes),Frame(A)=/=Frame(B)])},
+ {frame_homes,Family([Ms||{K,{_,Ms}}<-maps:to_list(Allocations),tuple_size(K)>=3,element(2,K)=:={frame,excess}])},
+ {argument_initialization,Family([Ms||{{move,init_yregs,_},Ms}<-maps:to_list(Opcodes)]++
+                  [maps:get({init_yregs,move},Opcodes,#{}),maps:get({swap,move},Opcodes,#{})])},
+ {branch_domains,Family([maps:get(K,Opcodes,#{})||K<-[
+              {select_val,{test,is_eq_exact}},{{test,is_tuple},{test,is_tagged_tuple}},
+              {{test,is_tuple},{test,is_eq_exact}},{{test,is_nonempty_list},{test,is_nil}}]])},
+ {lifted_and_private_functions,Family([maps:get(K,Opcodes,#{})||K<-[missing_function,extra_function]])}
+],
+Summary=[{Name,#{archived_source_matches=>Count(Matched),needs_source_witness=>Count(Unconfirmed)}}||
+         {Name,{Matched,Unconfirmed}}<-Groups],
+ok=file:write_file(SummaryPath,io_lib:format("~p.~n",[Summary])),
+ok=file:write_file(FunctionsPath,io_lib:format("~p.~n",[maps:from_list([{Name,Unconfirmed}||{Name,{_,Unconfirmed}}<-Groups])])),
+halt().

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2061 admits every release input to its source or assembly path. It records fifteen reference section types and the actual source profile options. Byte and execution acceptance remain separate. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
+
 Part 2060 confirms 48 source-built whole-file outputs across the explicit ranked scope. Windows ERTS loads the images and matches exports. Binary TFTP continuation, final data and rejection match the pinned release. [Validation](validation/part-2060-ranked-source-residuals/README.md).
 
 Part 2059 preserves exact direct and source-mode HTTP and assembly controls while taking comparison inputs in manifest order. Windows ERTS prepares both images and checks their scoped exports. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).
