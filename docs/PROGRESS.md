@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2078 applies shared branch-owned frame placement and Y-slot allocation in the direct compiler. The checked XML name conversion now matches the complete normalized OTP function. The 12 direct files retain their whole-file differences and three controls remain exact. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
 Part 2077 confirms 51 exact files on the active 1,366-path acceptance and 12 exact files in a separate historical diagnostic. The historical tally reaches 202 confirmed source witnesses. [Validation](validation/part-2077-historical-source-witnesses/README.md).
 
 Part 2076 measures a read-only binding experiment and re-ranks 12 current direct-emitter differences. Three managed source-pass controls retain exact bytes, with a 41.737-second observed wall-time reduction. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).

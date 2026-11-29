@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2078 verifies the corrected XML name-conversion instructions, three exact direct BEAM controls and selected native XML and scheduler behavior. Whole-file differences remain across the 12-module direct cohort. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
 Part 2077 adds 16 exact file, instruction chunk and native preparation observations across the two scopes. The selected scheduler and XML behavior agrees. [Validation](validation/part-2077-historical-source-witnesses/README.md).
 
 Part 2076 distinguishes twelve direct-emitter byte differences from the passing source-pass controls. The selected direct scheduler and XML callback behavior agrees with Windows OTP. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).

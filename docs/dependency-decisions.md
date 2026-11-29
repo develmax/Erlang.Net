@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2078 uses the existing BEAM block ownership planner, value liveness and terminal lowering with .NET PriorityQueue and SortedSet for disjoint Y intervals. The pinned Apache-2.0 OTP pre-codegen and Core folder supply the allocation and literal-prefix rules. Existing SDK and upstream notices apply. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
 Part 2076 reuses the public .NET collection, delegate and async primitives with the existing OTP-29.1.1 binding and SSA evidence. The read-only binding optimization stays archived as an experiment. No external dependency is required. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
 
 Part 2074 uses the existing dispatcher, VM owner registry, test observation helpers and TaskCompletionSource in the installed .NET SDK to hold and close a real guest. No external package is required. The observed invariant is specific to this managed runtime path and retains the existing OTP pin. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).

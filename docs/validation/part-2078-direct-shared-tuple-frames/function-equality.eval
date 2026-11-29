@@ -1,0 +1,20 @@
+[Reference,Parent,Candidate,Output]=init:get_plain_arguments(),
+Read=fun(Path) ->
+  {beam_file,xmerl_sax_old_dom,_,_,_,Code}=beam_disasm:file(Path),
+  [{function,convert_qname_to_atom,1,_,Body}]=[F||F={function,convert_qname_to_atom,1,_,_}<-Code],
+  Labels=[L||{label,L}<-Body],
+  Number=maps:from_list(lists:zip(Labels,lists:seq(1,length(Labels)))),
+  Normalize=fun Self({label,L})->{label,map_get(L,Number)};
+    Self({f,0})->{f,0};
+    Self({f,L})->{f,map_get(L,Number)};
+    Self(T) when is_tuple(T)->list_to_tuple([Self(E)||E<-tuple_to_list(T)]);
+    Self([H|T])->[Self(H)|Self(T)];
+    Self(T)->T
+  end,
+  [Normalize(Instruction)||Instruction<-Body]
+end,
+R=Read(Reference),P=Read(Parent),C=Read(Candidate),
+true=R=/=P,
+true=R=:=C,
+ok=file:write_file(Output,io_lib:format("~tp.~n",[#{parent_instructions=>length(P),reference_instructions=>length(R),candidate_instructions=>length(C),normalized_candidate=>C,parent_equal=>false,candidate_equal=>true}])),
+halt(0).

@@ -1,0 +1,12 @@
+{[{event,3},{get_dom,1},{initial_state,0},{module_info,0},{module_info,1}],
+ {{ok,[{xmlElement,test,test,[],
+                   {xmlNamespace,[],[]},
+                   [],1,[],
+                   [{xmlText,[{test,1}],1,[],"value",text}],
+                   [],".",undeclared}]},
+  {ok,[{xmlElement,'p:test',test,
+                   {"p","test"},
+                   {xmlNamespace,[],[]},
+                   [],1,[],
+                   [{xmlText,[{'p:test',1}],1,[],"value",text}],
+                   [],".",undeclared}]}}}.

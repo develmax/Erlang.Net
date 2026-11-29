@@ -6,6 +6,7 @@ internal static class BeamFrameValueLivenessChecks
 {
     internal const string TestName = "compiler/beam/saves-source-values-used-after-register-clobbers";
     private const string WrongSavedValues = "The frame must save exactly the defining values used after an X-register clobber.";
+    private const string WrongYSlots = "Frame slots must reuse expired intervals and reverse the numbering of the pool.";
 
     internal static Task Run()
     {
@@ -27,6 +28,12 @@ internal static class BeamFrameValueLivenessChecks
         if (!saved.SetEquals([1, 2, 4]) || noSaved.Count != 0)
         {
             throw new InvalidOperationException(WrongSavedValues);
+        }
+
+        var (width, homes) = BeamFrameValueLiveness.AllocateYSlots([new(8, 5, 7), new(3, 0, 6), new(2, 0, 5)]);
+        if (width != 2 || homes[2] != 1 || homes[3] != 0 || homes[8] != 1)
+        {
+            throw new InvalidOperationException(WrongYSlots);
         }
 
         return Task.CompletedTask;

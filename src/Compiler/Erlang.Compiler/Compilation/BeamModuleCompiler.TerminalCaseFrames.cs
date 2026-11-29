@@ -7,6 +7,9 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // sys_core_fold:eval_append/3 limits expansion of a literal prefix.
+        private const int TerminalAppendLiteralPrefixLimit = 4;
+
         private readonly record struct VirtualOperand(int? Value, Term? Literal);
 
         private sealed record TerminalConstruction(int Result, bool Cons, VirtualOperand[] Inputs);
@@ -582,6 +585,9 @@ internal sealed partial class BeamModuleCompiler
                         return Lower(block.Body);
                     case Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.List { Tail: null } list, Right: var appendTail } when lowerAppend:
                         return Lower(list with { Tail = appendTail });
+                    case Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Literal literal, Right: var literalTail }
+                        when lowerAppend && ReadTerminalAppendPrefix(literal.Value) is { } prefix:
+                        return Lower(new Expr.List(prefix, literalTail));
                     case Expr.Binary { Operator: ErlangOperators.Append } append when lowerAppend:
                         return Lower(new Expr.Call(ErlangModuleNames.Module, ErlangOperators.Append, [append.Left, append.Right])
                         {
@@ -701,6 +707,18 @@ internal sealed partial class BeamModuleCompiler
                     constructions.Add(pending);
                 }
             }
+        }
+
+        private static Expr[]? ReadTerminalAppendPrefix(Term literal)
+        {
+            var items = new List<Expr>();
+            while (literal is Cons list && items.Count < TerminalAppendLiteralPrefixLimit)
+            {
+                items.Add(new Expr.Literal(list.Head));
+                literal = list.Tail;
+            }
+
+            return literal is Nil ? items.ToArray() : null;
         }
 
         private static TerminalConstruction[]? AssignConstructionRegions(
@@ -1220,31 +1238,12 @@ internal sealed partial class BeamModuleCompiler
         {
             int[] callPositions = TerminalCallPositions(arm);
             var resultStores = TerminalResultStorePositions(arm, callPositions);
-            var intervals = saved.Select(value => (Value: value, Begin: resultStores.GetValueOrDefault(value), End: lastUse[value]))
-                .OrderBy(interval => interval.Begin).ThenBy(interval => interval.Value);
-            var unturned = new Dictionary<int, int>();
-            var active = new Dictionary<int, int>();
-            int width = 0;
-            foreach (var interval in intervals)
-            {
-                foreach (var expired in active.Where(pair => pair.Value <= interval.Begin).ToArray())
-                {
-                    active.Remove(expired.Key);
-                }
-
-                int selected = 0;
-                while (active.ContainsKey(selected))
-                {
-                    selected++;
-                }
-
-                active.Add(selected, interval.End);
-                unturned.Add(interval.Value, selected);
-                width = Math.Max(width, selected + 1);
-            }
-
-            // Y pools are numbered by allocation, then reversed for BEAM.
-            var locations = unturned.ToDictionary(pair => pair.Key, pair => width - 1 - pair.Value);
+            var intervals = saved.Select(value => new BeamFrameValueLiveness.Interval(
+                value,
+                resultStores.GetValueOrDefault(value),
+                lastUse[value]
+            ));
+            var (width, locations) = BeamFrameValueLiveness.AllocateYSlots(intervals);
             int[] entrySpills = Enumerable.Repeat(-1, width).ToArray();
             foreach (var (value, slot) in locations)
             {

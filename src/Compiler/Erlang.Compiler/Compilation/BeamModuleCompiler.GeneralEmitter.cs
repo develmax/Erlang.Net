@@ -1608,6 +1608,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitArithmeticListEntry(function, functionInfo)
                     || TryEmitLiteralTupleClosures(function, functionInfo)
                     || TryEmitNilTailAndFramedCons(clauses, functionInfo)
+                    || TryEmitSharedCheckedTupleFrames(function, functionInfo)
                     || TryEmitSeparateEntryFrames(function, functionInfo)))
             {
                 return;

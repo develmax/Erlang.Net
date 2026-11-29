@@ -1,4 +1,8 @@
+using System.Collections;
+using System.Numerics;
 using Erlang.Compiler;
+using static Erlang.Compiler.BeamEmissionFormat;
+using static Erlang.Tests.BeamBinaryHostAccess;
 
 namespace Erlang.Tests;
 
@@ -13,8 +17,53 @@ internal static class BeamFramePlacementChecks
         CheckPhiPredecessors();
         CheckExceptionEdges();
         CheckReceiveLoopHeader();
+        CheckSharedTupleFrames();
 
         return Task.CompletedTask;
+    }
+
+    private const string SharedTupleFixture = "beam_shared_checked_tuple_frames.erl";
+    private const string WrongSharedTupleFrame = "Checked tuple dispatch must use a branch-local frame and the actual saved value count.";
+    private const string SharedTupleSource = """
+        -module(beam_shared_checked_tuple_frames).
+        -export([join/1,saved/1,long_prefix/1]).
+        join({[],Name}) -> list_to_atom(Name);
+        join({Prefix,Name}) -> list_to_atom(Prefix ++ ":" ++ Name).
+        saved({stop,Value}) -> Value;
+        saved({Key,Value}) -> {atom_to_list(Key),Value}.
+        long_prefix({[],Name}) -> list_to_atom(Name);
+        long_prefix({Prefix,Name}) -> list_to_atom(Prefix ++ ":::::" ++ Name).
+        """;
+
+    private static void CheckSharedTupleFrames()
+    {
+        object code = Code(CodeGeneration.CompileBeamModule(SharedTupleSource, SharedTupleFixture));
+        object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
+        object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
+        Check("join", IsNil, 0);
+        Check("saved", ExactEqualTest, 1);
+        Check("long_prefix", IsNil, 1);
+
+        void Check(string functionName, byte selector, int expectedWidth)
+        {
+            int function = Array.FindIndex(functions, value => (string)Property(value, "Name") == functionName);
+            int first = (int)Property(functions[function], "FirstInstructionIndex");
+            int next = function + 1 < functions.Length
+                ? (int)Property(functions[function + 1], "FirstInstructionIndex")
+                : instructions.Length;
+            object[] body = instructions[first..next];
+            int branch = Array.FindIndex(body, instruction => Opcode(instruction) == selector);
+            int frame = Array.FindIndex(body, instruction => Opcode(instruction) is Allocate or AllocateHeap);
+            if (branch < 2 || frame <= branch
+                || Opcode(body[branch - 2]) != GetTupleElement || Opcode(body[branch - 1]) != GetTupleElement
+                || ((IEnumerable)Property(body[frame], "Operands")).Cast<object>().First() is not { } width
+                || (BigInteger)Property(width, "Value") != expectedWidth)
+            {
+                throw new InvalidOperationException(WrongSharedTupleFrame);
+            }
+        }
+
+        static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
     }
 
     private static void CheckDisjointDemands()
