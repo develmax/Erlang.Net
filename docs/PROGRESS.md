@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2059 checks prioritization by an explicit corpus manifest. Both two-file controls retain exact image hashes, including the only assembly input. The separate 1,366-entry schedule is ready. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).
+
 Part 2058 confirms profiles for all 1,366 release inputs and reconstructs both sides of all 25 string pool differences from saved instructions. The two-file observation reuse trial keeps exact bytes and is shelved after measurement. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
 
 Part 2057 compiles the second-stage merl_transform through its source-built bootstrap and matches all 17,592 release bytes. Nine selected managed cases pass. The earlier generator sample adds an exact Diameter dictionary and keeps the opcode and LDAP controls. Native observations agree. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).

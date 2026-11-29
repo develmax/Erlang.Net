@@ -1,0 +1,15 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 13485.8454,
+  "ComparisonMilliseconds": 6870.2902,
+  "Modules": [
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\prim_eval.beam",
+      "Milliseconds": 407.6313
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\http_uri.beam",
+      "Milliseconds": 5606.8934
+    }
+  ]
+}

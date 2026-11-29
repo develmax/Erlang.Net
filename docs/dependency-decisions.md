@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2059 uses .NET's existing ordinal collections and the current compiler assemblies to map manifest order independently of report order. Existing dependencies and licenses continue. [Evidence](validation/part-2059-prioritized-corpus-manifests/README.md).
+
 Part 2058 uses the existing pinned disassembler and release profiles. The ConditionalWeakTable trial preserves exact outputs and is shelved after the paired timing result. [Evidence](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
 
 Part 2057 follows pinned OTP compile.erl and the Syntax Tools bootstrap rule and reuses the existing assembly framing, ETF compression and managed source host. The new provider inputs retain their existing Apache-2.0 notices. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).

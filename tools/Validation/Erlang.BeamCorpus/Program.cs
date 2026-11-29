@@ -99,21 +99,28 @@ string? generatedDirectory = saveAllOutputs || Environment.GetEnvironmentVariabl
     : null;
 string[] beams = Directory.EnumerateFiles(root, "*.beam", SearchOption.AllDirectories)
     .Order(StringComparer.Ordinal).ToArray();
+int[]? comparisonOrder = null;
 if (options.ModulesFile is { } moduleFile)
 {
-    HashSet<string>? selection = ReadModuleSelection(moduleFile);
+    string[]? selection = ReadModuleSelection(moduleFile);
     if (selection is null)
     {
         return 2;
     }
 
-    beams = beams.Where(beam => selection.Remove(Path.GetRelativePath(root, beam))).ToArray();
-    if (selection.Count != 0)
+    var unassigned = selection.ToHashSet(StringComparer.Ordinal);
+    beams = beams.Where(beam => unassigned.Remove(Path.GetRelativePath(root, beam))).ToArray();
+    if (unassigned.Count != 0)
     {
-        Console.Error.WriteLine(BeamCorpusDiagnostics.UnknownModules(selection));
+        Console.Error.WriteLine(BeamCorpusDiagnostics.UnknownModules(unassigned));
 
         return 2;
     }
+
+    var reportIndices = beams
+        .Select((beam, index) => (Path: Path.GetRelativePath(root, beam), Index: index))
+        .ToDictionary(entry => entry.Path, entry => entry.Index, StringComparer.Ordinal);
+    comparisonOrder = selection.Select(path => reportIndices[path]).ToArray();
 }
 
 if (generatedDirectory is not null)
@@ -229,7 +236,7 @@ Console.WriteLine(JsonSerializer.Serialize(counts));
 
 return results.Length != 0 && results.All(result => result.Status == "Equal") ? 0 : 1;
 
-static HashSet<string>? ReadModuleSelection(string path)
+static string[]? ReadModuleSelection(string path)
 {
     try
     {
@@ -237,10 +244,9 @@ static HashSet<string>? ReadModuleSelection(string path)
             .Select(line => line.Trim().Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar))
             .Where(line => line.Length != 0)
             .ToArray();
-        var selection = modules.ToHashSet(StringComparer.Ordinal);
-        if (selection.Count != 0 && selection.Count == modules.Length)
+        if (modules.Length != 0 && modules.Distinct(StringComparer.Ordinal).Count() == modules.Length)
         {
-            return selection;
+            return modules;
         }
 
         Console.Error.WriteLine(BeamCorpusDiagnostics.InvalidModuleSelection);
@@ -253,8 +259,9 @@ static HashSet<string>? ReadModuleSelection(string path)
     return null;
 }
 
-async ValueTask CompareAt(int index, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
+async ValueTask CompareAt(int queueIndex, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
 {
+    int index = comparisonOrder?[queueIndex] ?? queueIndex;
     long started = measure || progress is not null ? Stopwatch.GetTimestamp() : 0;
     BeamCorpusResult result = await Compare(beams[index], passCompiler, cancellation);
     results[index] = result;

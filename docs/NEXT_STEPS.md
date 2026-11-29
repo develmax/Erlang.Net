@@ -1,5 +1,7 @@
 # Next steps
 
+Use the ready 1,366-path schedule after the current targeted passes identify or rule out remaining blockers. The whole comparison must compile every selected input without a result cache. [Prepared manifest](validation/part-2059-prioritized-corpus-manifests/planned-full-modules.txt).
+
 Collect the active 48-image residual report, the 24-application frame comparison and the string-opcode and transform witnesses. Group actual residuals by their earliest changed operation. The 25-image string audit confirms existing interning follows each final instruction schedule. [Scope](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
 
 Finish the ranked source-pass residual comparison and retain any first failing common cause. Run the required connected repository gate on the Part 2057 package. The source-built Syntax Tools second stage and selected generator controls are byte-verified. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).
