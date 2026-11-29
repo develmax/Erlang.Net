@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2058 confirms admission profiles for every release image, including the installed assembly input for prim_eval. This inventory measures routes. The whole-file comparison remains a separate gate. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
 Part 2057 preserves transformed debug forms and reproduces the complete Windows merl_transform and HTTP control images. Selected Merl rewrites and controls, Diameter header queries and LDAP BER outcomes agree with pinned ERTS. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).
 
 Part 2056 confirms both HTTP control images during an isolated indexing experiment. The separate beam_opcodes generated-source control matches whole-file bytes and selected opcode conversions and rejection. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).

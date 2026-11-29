@@ -1,0 +1,26 @@
+using System.Reflection;
+using System.Text.Json;
+using Erlang.Compiler;
+
+var tool = Assembly.LoadFrom(Path.GetFullPath(args[0]));
+var profiles = tool.GetType("OtpWindowsReleaseProfiles", throwOnError: true)!;
+var find = profiles.GetMethod("FindForSource", BindingFlags.NonPublic | BindingFlags.Static)!;
+using var report = JsonDocument.Parse(File.ReadAllText(args[1]));
+var outputs = new List<object>();
+foreach (JsonElement module in report.RootElement.GetProperty("Modules").EnumerateArray())
+{
+    string file = module.GetProperty("Beam").GetString()!;
+    string status = module.GetProperty("Status").GetString()!;
+    string? src = module.GetProperty("Source").GetString();
+    string[] parts = file.Split(Path.DirectorySeparatorChar);
+    string application = parts.Length > 2 && parts[0] == "lib" ? parts[1] : parts[0];
+    BeamReleaseBuildProfile? profile = src is null
+        ? null
+        : (BeamReleaseBuildProfile?)find.Invoke(null, [application, src]);
+    string kind = profile is null ? "NoProfile"
+        : Path.GetExtension(profile.SourcePath).Equals(".S", StringComparison.OrdinalIgnoreCase) ? "Assembly"
+        : "ManagedSource";
+    bool assemblyExists = kind != "Assembly" || File.Exists(Path.Combine(args[2], Path.ChangeExtension(src!, ".S")));
+    outputs.Add(new { Beam = file, DirectStatus = status, Source = src, Kind = kind, AssemblyExists = assemblyExists, ProfileSource = profile?.SourcePath });
+}
+Console.WriteLine(JsonSerializer.Serialize(outputs, new JsonSerializerOptions { WriteIndented = true }));

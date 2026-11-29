@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2058 confirms profiles for all 1,366 release inputs and reconstructs both sides of all 25 string pool differences from saved instructions. The two-file observation reuse trial keeps exact bytes and is shelved after measurement. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
 Part 2057 compiles the second-stage merl_transform through its source-built bootstrap and matches all 17,592 release bytes. Nine selected managed cases pass. The earlier generator sample adds an exact Diameter dictionary and keeps the opcode and LDAP controls. Native observations agree. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).
 
 Part 2056 tries an index for hosted pass function signatures. The two HTTP controls and three managed cases pass. The experiment is shelved after the native source binding check rejects the changed executor. A separate generated opcode image matches the release and reproduces the selected native calls. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).

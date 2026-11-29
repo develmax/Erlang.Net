@@ -1,5 +1,7 @@
 # Next steps
 
+Collect the active 48-image residual report, the 24-application frame comparison and the string-opcode and transform witnesses. Group actual residuals by their earliest changed operation. The 25-image string audit confirms existing interning follows each final instruction schedule. [Scope](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
 Finish the ranked source-pass residual comparison and retain any first failing common cause. Run the required connected repository gate on the Part 2057 package. The source-built Syntax Tools second stage and selected generator controls are byte-verified. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).
 
 Inspect the generated-source scope and the next ranked residual sample using the independent worker queue. Group any remaining exception or exact-byte differences by the earliest common pass. Reserve the full repository gate for the validated connected batch. [Worker and corpus receipts](validation/part-2055-independent-source-pass-workers/README.md).

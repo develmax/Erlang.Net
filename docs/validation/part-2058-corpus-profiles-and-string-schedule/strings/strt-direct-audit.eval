@@ -1,0 +1,23 @@
+[R,C,Manifest]=init:get_plain_arguments(),
+{ok,B}=file:read_file(Manifest),
+Paths=[string:trim(binary_to_list(P))||P<-binary:split(B,<<10>>,[global]),P=/=<<>>],
+Strings=fun({test,bs_match_string,_,[_,_,{string,S}]}) -> [S];
+           ({bs_create_bin,_,_,_,_,_,{list,Segments}}) -> [S||{string,S}<-Segments];
+           (_) -> []
+        end,
+Measure=fun(P)->
+  {ok,{_,[{"StrT",Pool}]}}=beam_lib:chunks(P,["StrT"]),
+  {beam_file,_,_,_,_,Fs}=beam_disasm:file(P),
+  Uses=lists:append([Strings(I)||{function,_,_,_,Code}<-Fs,I<-Code]),
+  Rebuilt=lists:foldl(fun(<<>>,Acc)->Acc;
+                          (S,Acc)->case binary:match(Acc,S) of nomatch-><<Acc/binary,S/binary>>;_->Acc end
+                      end,<<>>,Uses),
+  {Pool,Rebuilt,Uses}
+end,
+Rows=[begin
+  {RP,RB,RU}=Measure(filename:join(R,P)),
+  {CP,CB,CU}=Measure(filename:join(C,P)),
+  {P,byte_size(RP),byte_size(CP),byte_size(CB),length(RU),length(CU),RP=:=RB,CP=:=CB,RP=:=CB,
+     lists:usort(RU)=:=lists:usort(CU)}
+end||P<-Paths],
+[erlang:display(Row)||Row<-Rows],halt().
