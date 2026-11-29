@@ -1,0 +1,12 @@
+[Ref,Own,Output]=init:get_plain_arguments(),
+Witnesses=[
+ {"lib/stdlib-8.1/ebin/log_mf_h.beam",[{handle_event,2},{init,1},{read_index_file,1}]},
+ {"lib/diameter-2.7.2/ebin/diameter_etcp.beam",[{init,1},{l,2}]},
+ {"lib/inets-9.8/ebin/httpd_script_env.beam",[{which_connect_addr,1}]},
+ {"lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam",[{convert_qname_to_atom,1}]}],
+Result=[begin
+ {beam_file,_,_,_,_,R}=beam_disasm:file(filename:join(Ref,Path)),
+ {beam_file,_,_,_,_,O}=beam_disasm:file(filename:join(Own,Path)),
+ {Path,[{Id,[F||F={function,N,A,_,_}<-R,{N,A}=:=Id],[F||F={function,N,A,_,_}<-O,{N,A}=:=Id]}||Id<-Ids]}
+end||{Path,Ids}<-Witnesses],
+ok=file:write_file(Output,io_lib:format("~tp.~n",[Result])),halt(0).

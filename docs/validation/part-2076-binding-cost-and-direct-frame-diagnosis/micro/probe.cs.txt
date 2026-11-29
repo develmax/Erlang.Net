@@ -1,0 +1,35 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Text.Json;
+using Erlang;
+using Erlang.Compiler;
+var (expressions, scope, callback) = CreateInputs();
+foreach (string name in new[] { "ExpressionBindings", "CompiledExpressionBindings" })
+{
+    var evaluator = typeof(Expr).Assembly.GetType("Erlang.Compiler." + name)!
+        .GetMethod("EvaluateList", BindingFlags.Static | BindingFlags.Public)!
+        .CreateDelegate<EvaluateList>();
+    for (int i = 0; i < 5000; i++)
+        _ = evaluator(expressions, scope, callback).GetAwaiter().GetResult();
+    long allocationStart = GC.GetAllocatedBytesForCurrentThread();
+    long timestamp = Stopwatch.GetTimestamp();
+    const int iterations = 60_000;
+    for (int i = 0; i < iterations; i++)
+    {
+        var result = evaluator(expressions, scope, callback).GetAwaiter().GetResult();
+        if (result.Length != 8 || !result[7].Equals(Term.I(11))) throw new InvalidOperationException();
+    }
+    var elapsed = Stopwatch.GetElapsedTime(timestamp);
+    long allocated = GC.GetAllocatedBytesForCurrentThread() - allocationStart;
+    Console.WriteLine(JsonSerializer.Serialize(new { Method = name, Iterations = iterations, Ms = elapsed.TotalMilliseconds, BytesPerCall = allocated / iterations, ScopeSize = scope.Count }));
+}
+
+static (Expr[], Dictionary<string, Term>, Func<Expr, Dictionary<string, Term>, ValueTask<Term>>) CreateInputs()
+{
+    var scope = new Dictionary<string, Term>(StringComparer.Ordinal);
+    for (int i = 0; i < 16; i++) scope.Add("X" + i, Term.I(i));
+    var inputs = new Expr[] { new Expr.Variable("X0"), new Expr.Variable("X1"), new Expr.Literal(Term.I(5)),
+        new Expr.Variable("X3"), new Expr.Variable("X4"), new Expr.Variable("X5"), new Expr.Literal(Term.A("ok")), new Expr.Variable("X11") };
+    return (inputs, scope, (node, b) => ValueTask.FromResult(node switch { Expr.Variable v => b[v.Name], Expr.Literal l => l.Value, _ => throw new InvalidOperationException() }));
+}
+delegate ValueTask<Term[]> EvaluateList(IReadOnlyList<Expr> expressions, Dictionary<string, Term> bindings, Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluate);

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2076 distinguishes twelve direct-emitter byte differences from the passing source-pass controls. The selected direct scheduler and XML callback behavior agrees with Windows OTP. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
 Part 2075 records whole-file equality and native preparation for 47 Windows release images, with an exact DETS supervisor callback observation. Compatibility classifications retain their existing scope. [Validation](validation/part-2075-release-corpus-47/README.md).
 
 Part 2074 makes the existing storage rollback test exercise dispatcher rejection and actual owner cleanup. Runtime behavior and registered compatibility retain the Part 2071 evidence scope. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2076 reuses the public .NET collection, delegate and async primitives with the existing OTP-29.1.1 binding and SSA evidence. The read-only binding optimization stays archived as an experiment. No external dependency is required. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
 Part 2074 uses the existing dispatcher, VM owner registry, test observation helpers and TaskCompletionSource in the installed .NET SDK to hold and close a real guest. No external package is required. The observed invariant is specific to this managed runtime path and retains the existing OTP pin. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2070 reuses the existing .NET SDK collections and System.Numerics.BigInteger for exact integer group lookup. The installed .NET SDK license and notices remain applicable. The pinned OTP Core inliner establishes the real private integer set workload. The existing ETS storage and ownership path remains authoritative. No third-party dependency was added. [Validation](validation/part-2070-ets-integer-index/README.md).
