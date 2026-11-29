@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2062 confirms whole-file equality and pinned ERTS loading on 24 frame families from separate applications. Selected compiler cleanup and XPath tokenization and rejection agree. [Validation](validation/part-2062-frame-family-source-witnesses/README.md).
+
 Part 2061 admits every release input to its source or assembly path. It records fifteen reference section types and the actual source profile options. Byte and execution acceptance remain separate. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
 
 Part 2060 confirms 48 source-built whole-file outputs across the explicit ranked scope. Windows ERTS loads the images and matches exports. Binary TFTP continuation, final data and rejection match the pinned release. [Validation](validation/part-2060-ranked-source-residuals/README.md).

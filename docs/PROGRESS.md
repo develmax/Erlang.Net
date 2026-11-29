@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2062 confirms 24 exact frame-placement witnesses in 24 applications. Every image loads in pinned ERTS. Compiler graph cleanup and XPath scanning outcomes agree. The archived source gains now include 140 distinct formerly differing images. [Validation](validation/part-2062-frame-family-source-witnesses/README.md).
+
 Part 2061 prepares abstract forms for all 1,365 release source inputs and checks the remaining assembly profile. The full uncached comparison is running with six workers. The archived direct residual map now excludes 116 verified source gains. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
 
 Part 2060 confirms all 48 ranked direct differences in the uncached source-pass scope. Forty-six are newly observed exact outputs. All images prepare and load in pinned ERTS after four isolated sticky retakes. Selected binary TFTP callbacks agree. [Validation](validation/part-2060-ranked-source-residuals/README.md).

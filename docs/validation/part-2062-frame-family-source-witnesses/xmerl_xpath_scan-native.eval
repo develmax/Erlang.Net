@@ -1,0 +1,5 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+{module,xmerl_xpath_scan}=code:load_binary(xmerl_xpath_scan,P,B),
+Values=["/node/item[@id='x']","child::name[position() = 1]","'unterminated"],
+Observe=fun(S)->try xmerl_xpath_scan:tokens(S) of T->{ok,T} catch C:R->{C,R} end end,
+erlang:display([Observe(S)||S<-Values]),halt().

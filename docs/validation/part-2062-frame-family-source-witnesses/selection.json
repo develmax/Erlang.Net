@@ -1,0 +1,170 @@
+[
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam",
+    "Source": "lib\\snmp-5.20.5\\src\\manager\\snmpm_net_if_mt.erl",
+    "App": "snmp-5.20.5",
+    "SourceBytes": 817,
+    "FrameFunctionCount": 19
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\cdv_table_wx.beam",
+    "Source": "lib\\observer-2.19\\src\\cdv_table_wx.erl",
+    "App": "observer-2.19",
+    "SourceBytes": 3366,
+    "FrameFunctionCount": 3
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_crl_hash_dir.beam",
+    "Source": "lib\\ssl-11.7.7\\src\\ssl_crl_hash_dir.erl",
+    "App": "ssl-11.7.7",
+    "SourceBytes": 3626,
+    "FrameFunctionCount": 4
+  },
+  {
+    "Beam": "lib\\reltool-1.1\\ebin\\reltool_fgraph.beam",
+    "Source": "lib\\reltool-1.1\\src\\reltool_fgraph.erl",
+    "App": "reltool-1.1",
+    "SourceBytes": 3952,
+    "FrameFunctionCount": 4
+  },
+  {
+    "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_tcpip_forward_acceptor.beam",
+    "Source": "lib\\ssh-6.0.6\\src\\ssh_tcpip_forward_acceptor.erl",
+    "App": "ssh-6.0.6",
+    "SourceBytes": 4645,
+    "FrameFunctionCount": 1
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_doic_rfc7683.beam",
+    "Source": "lib\\diameter-2.7.2\\src\\gen\\diameter_gen_doic_rfc7683.erl",
+    "App": "diameter-2.7.2",
+    "SourceBytes": 5792,
+    "FrameFunctionCount": 3
+  },
+  {
+    "Beam": "lib\\sasl-4.4\\ebin\\sasl_report.beam",
+    "Source": "lib\\sasl-4.4\\src\\sasl_report.erl",
+    "App": "sasl-4.4",
+    "SourceBytes": 5797,
+    "FrameFunctionCount": 5
+  },
+  {
+    "Beam": "lib\\edoc-1.5\\ebin\\edoc_refs.beam",
+    "Source": "lib\\edoc-1.5\\src\\edoc_refs.erl",
+    "App": "edoc-1.5",
+    "SourceBytes": 5863,
+    "FrameFunctionCount": 1
+  },
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1_db.beam",
+    "Source": "lib\\asn1-5.5.2\\src\\asn1_db.erl",
+    "App": "asn1-5.5.2",
+    "SourceBytes": 5914,
+    "FrameFunctionCount": 2
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_dialogs.beam",
+    "Source": "lib\\wx-2.7\\doc\\examples\\demo\\ex_dialogs.erl",
+    "App": "wx-2.7",
+    "SourceBytes": 6109,
+    "FrameFunctionCount": 1
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_clean.beam",
+    "Source": "lib\\compiler-10.0.6\\src\\beam_clean.erl",
+    "App": "compiler-10.0.6",
+    "SourceBytes": 6247,
+    "FrameFunctionCount": 8
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\error_logger_file_h.beam",
+    "Source": "lib\\stdlib-8.1\\src\\error_logger_file_h.erl",
+    "App": "stdlib-8.1",
+    "SourceBytes": 6267,
+    "FrameFunctionCount": 5
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_listener.beam",
+    "Source": "lib\\eunit-2.11\\src\\eunit_listener.erl",
+    "App": "eunit-2.11",
+    "SourceBytes": 6452,
+    "FrameFunctionCount": 2
+  },
+  {
+    "Beam": "lib\\os_mon-2.12\\ebin\\nteventlog.beam",
+    "Source": "lib\\os_mon-2.12\\src\\nteventlog.erl",
+    "App": "os_mon-2.12",
+    "SourceBytes": 6629,
+    "FrameFunctionCount": 2
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_istk.beam",
+    "Source": "lib\\debugger-7.0\\src\\dbg_istk.erl",
+    "App": "debugger-7.0",
+    "SourceBytes": 7574,
+    "FrameFunctionCount": 8
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\http_util.beam",
+    "Source": "lib\\inets-9.8\\src\\http_lib\\http_util.erl",
+    "App": "inets-9.8",
+    "SourceBytes": 7742,
+    "FrameFunctionCount": 2
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\disk_log_server.beam",
+    "Source": "lib\\kernel-11.0.4\\src\\disk_log_server.erl",
+    "App": "kernel-11.0.4",
+    "SourceBytes": 7765,
+    "FrameFunctionCount": 6
+  },
+  {
+    "Beam": "lib\\tools-4.2.3\\ebin\\crashdump.beam",
+    "Source": "lib\\tools-4.2.3\\src\\crashdump.erl",
+    "App": "tools-4.2.3",
+    "SourceBytes": 7941,
+    "FrameFunctionCount": 4
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_repeat.beam",
+    "Source": "lib\\common_test-1.31.2\\src\\ct_repeat.erl",
+    "App": "common_test-1.31.2",
+    "SourceBytes": 8273,
+    "FrameFunctionCount": 3
+  },
+  {
+    "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_event.beam",
+    "Source": "lib\\mnesia-4.27\\src\\mnesia_event.erl",
+    "App": "mnesia-4.27",
+    "SourceBytes": 8491,
+    "FrameFunctionCount": 2
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\typer.beam",
+    "Source": "lib\\dialyzer-6.0.3\\src\\typer.erl",
+    "App": "dialyzer-6.0.3",
+    "SourceBytes": 9492,
+    "FrameFunctionCount": 5
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_flex_scanner.beam",
+    "Source": "lib\\megaco-4.9.2\\src\\flex\\megaco_flex_scanner.erl",
+    "App": "megaco-4.9.2",
+    "SourceBytes": 9536,
+    "FrameFunctionCount": 2
+  },
+  {
+    "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xpath_scan.beam",
+    "Source": "lib\\xmerl-2.2\\src\\xmerl_xpath_scan.erl",
+    "App": "xmerl-2.2",
+    "SourceBytes": 9659,
+    "FrameFunctionCount": 7
+  },
+  {
+    "Beam": "lib\\public_key-1.21.7\\ebin\\pubkey_os_cacerts.beam",
+    "Source": "lib\\public_key-1.21.7\\src\\pubkey_os_cacerts.erl",
+    "App": "public_key-1.21.7",
+    "SourceBytes": 10578,
+    "FrameFunctionCount": 5
+  }
+]
