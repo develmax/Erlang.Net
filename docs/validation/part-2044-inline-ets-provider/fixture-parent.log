@@ -1,0 +1,12 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10717}
+FAIL compiler/beam/source-passes-use-release-forms-and-metadata: Erlang.ErlangException: undef
+   at Erlang.Compiler.Execution.InvokeFrameCore506(ModuleDefinition module, String function, ProcessContext context, IReadOnlyList`1 arguments, ModuleCodeImage image)
+   at Erlang.Compiler.Execution.InvokeTargetAsync(SourceInvocationTarget target, ProcessContext context, IReadOnlyList`1 arguments)
+   at Erlang.ModuleRegistry.AwaitHaltBoundary(ValueTask`1 pending, ProcessContext context) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Modules\ModuleRegistry.cs:line 620
+   at Erlang.Compiler.BeamSourcePassCompiler.<>c__DisplayClass3_0.<<CompileFileAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Erlang.Compiler.BeamSourcePassCompiler.CompileFileAsync(String sourcePath, String otpLibraryDirectory, IReadOnlyList`1 includeDirectories, BeamReleaseBuildProfile profile, CancellationToken cancellation)
+   at Erlang.Tests.BeamSourcePassCompilerChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamSourcePassCompilerChecks.cs:line 67
+   at Erlang.Tests.BeamSourcePassCompilerChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamSourcePassCompilerChecks.cs:line 94
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18419
+0/1 passed

@@ -1,0 +1,102 @@
+{
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Assemblies": [
+    {
+      "Name": "Erlang.Beam.Zlib.dll",
+      "Sha256": "A5C671DF194C4E15D9BC3E05D475890DF5FAED1A5293B9587579730317D7F811"
+    },
+    {
+      "Name": "Erlang.BeamCorpus.dll",
+      "Sha256": "95196380A89273B64E96600D91139011003D78D0F08F1A30A9E846BFBDCDEB49"
+    },
+    {
+      "Name": "Erlang.Compiler.dll",
+      "Sha256": "3A089D4DD8A2F08F2F747C49C075D53C831C57984F16A4018DC852306AF26498"
+    },
+    {
+      "Name": "Erlang.Nif.WindowsVariadic.dll",
+      "Sha256": "E98321094338BA6A833CC287FADB0F2649A0893E8FF98268009E83A316CA4443"
+    },
+    {
+      "Name": "Erlang.Otp.Behaviours.dll",
+      "Sha256": "3F9125F72DD8801CF94B5D57F139CFB98CC8F359DBF122D15356BF9B00903EA9"
+    },
+    {
+      "Name": "Erlang.Otp.Kernel.dll",
+      "Sha256": "ED761AC027AFA4C774D4FE4A9A8BE787A6CC8312546114AC2D14F1CE17EFD322"
+    },
+    {
+      "Name": "Erlang.Otp.Stdlib.dll",
+      "Sha256": "EB70BA8478374DF2914623D21B772F0A3440A1132964A85C4B72EB9DB4D488FA"
+    },
+    {
+      "Name": "Erlang.Runtime.Bundle.dll",
+      "Sha256": "C1CA00786569933286D454017ED41C3AF59BDF931AB44EA2247A63D1078ECD6C"
+    },
+    {
+      "Name": "Erlang.Runtime.dll",
+      "Sha256": "1236A03C27CE3606380ED446ECD7B835C89DDC3198420CB75A41A5C3FCEDB769"
+    },
+    {
+      "Name": "Erlang.Serialization.dll",
+      "Sha256": "011822BC327690B766A21253575C1D4DF754C1C23E1EDAA1243B0BB9AD26E7ED"
+    },
+    {
+      "Name": "Erlang.Terms.dll",
+      "Sha256": "9AF5A64414A93E2D134D30EAE02A5987BE9816450FD45887E8E03366D771AAA7"
+    },
+    {
+      "Name": "Microsoft.CodeAnalysis.CSharp.dll",
+      "Sha256": "F5C3F59F88B65C04E16644CA7F53740B51859FAF214F812DD601137BEBE021EB"
+    },
+    {
+      "Name": "Microsoft.CodeAnalysis.dll",
+      "Sha256": "55E266AC4FFDF5D73FC861A35ED8C2E7C2292EBEBC2107D1722B6429D7E6AB78"
+    }
+  ],
+  "Lanes": [
+    {
+      "Label": "lane-1",
+      "Pid": 27376,
+      "Count": 273,
+      "ManifestSha256": "4318C9C2EB0308C0F0CF1CFC7E3CF13BD7ABE6EB7FFBD1DFE44D81CA410B5447",
+      "Directory": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1"
+    },
+    {
+      "Label": "lane-2",
+      "Pid": 23692,
+      "Count": 274,
+      "ManifestSha256": "9507428294C69AFB850F2B210B70C57FA24160E4E4714DA1A553C37435E67280",
+      "Directory": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2"
+    },
+    {
+      "Label": "lane-3",
+      "Pid": 45108,
+      "Count": 273,
+      "ManifestSha256": "3A74D45911EA0A3CB5CBD58ACD3337014C2AE49130EAB559C91C5D52D26E61B9",
+      "Directory": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3"
+    },
+    {
+      "Label": "lane-4",
+      "Pid": 44288,
+      "Count": 273,
+      "ManifestSha256": "EF2C0C311D0ACED355B61CE6961586FCB831939B52160D0B61E55CEADE914665",
+      "Directory": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4"
+    },
+    {
+      "Label": "lane-5",
+      "Pid": 41564,
+      "Count": 273,
+      "ManifestSha256": "D828F3685546D48286A7382AC775567621180A2078D1D939D75C60EB51B9C23E",
+      "Directory": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5"
+    }
+  ],
+  "Started": "2026-11-29T09:25:17.9156615+03:00",
+  "Revision": "40acbf4b1f2847a0b2aefa93a4c9b462b15d744c",
+  "CompileCache": false,
+  "ProviderSha256": "9BFEF7282FEE89699E23CE8140A1EF01F9EF9703AC6721648A33C28D8919D1E1",
+  "Reference": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ManifestSha256": "C802F89E4F6E545E9939C661B06362783BDF3D24F60789B52B310ED17276C8BD",
+  "MaximumWorkers": 10
+}

@@ -1,0 +1,3 @@
+Initial checkpoint shell guard on the clean worktree
+InvalidOperation: You cannot call a method on a null-valued expression.
+The initial guard called Trim on an empty git status stream. The resumed checkpoint uses git diff --quiet HEAD --.

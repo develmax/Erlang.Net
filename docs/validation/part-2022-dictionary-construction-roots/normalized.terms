@@ -1,0 +1,5 @@
+{"snmpa_mib_lib.beam",[{{get_table,4},false,false,0},{{table_cre_row,3},false,false,0},{{table_del_row,2},false,false,0}]}.
+{"snmpa_mib_storage_dets.beam",[{{backup,2},false,false,1},{{delete,1},false,false,0},{{dets_backup,5},false,false,0}]}.
+{"snmpa_mib_storage_ets.beam",[{{backup,2},false,false,0},{{close,1},false,false,0},{{delete,1},false,false,0},{{open,5},false,false,0},{{sync,1},false,false,0}]}.
+{"snmpa_mib_storage_mnesia.beam",[{{open,5},false,false,0}]}.
+{"snmpa_trap.beam",[{{'-do_send_v1_trap/7-fun-0-',4},false,false,0},{{'-do_send_v2_inform/5-fun-0-',5},false,false,0},{{'-do_send_v2_trap/4-fun-0-',4},false,false,0},{{'-do_send_v3_inform/7-fun-0-',7},false,false,0},{{'-do_send_v3_trap/5-fun-0-',6},false,false,0},{{construct_trap,2},false,false,0},{{find_dest,1},false,false,0},{{find_dests,1},false,false,0},{{get_values,1},false,false,0},{{init_v2_inform,10},false,false,0},{{init_v3_inform,11},false,false,0},{{mk_v2_trap,3},false,false,0},{{send_discovery_pdu,6},false,false,0},{{send_trap_pdus,10},false,false,0},{{send_v1_trap,6},false,false,0}]}.

@@ -1,0 +1,42 @@
+[Interface,Image]=init:get_plain_arguments(),
+{beam_file,ex_frame_utils,_,_,_,Functions}=beam_disasm:file(Interface),
+[{function,new_win,1,_,Body}]=[F || F={function,new_win,1,_,_}<-Functions],
+Imports=lists:usort(lists:filtermap(fun(I)->case I of
+    {call_ext,_,{extfunc,M,F,A}}->{true,{M,F,A}};
+    {call_ext_last,_,{extfunc,M,F,A},_}->{true,{M,F,A}};
+    {call_ext_only,_,{extfunc,M,F,A}}->{true,{M,F,A}};
+    _->false
+end end,Body)),
+Modules=lists:usort([M || {M,_,_}<-Imports]),
+Call=fun(M,F,Args) ->
+    Previous=get(wx_fixture_trace),
+    Put={M,F,Args},
+    put(wx_fixture_trace,[Put|Previous]),
+    {wx_fixture_value,M,F,length(Previous)}
+end,
+put(wx_fixture_callback,Call),
+Stub=fun(M) ->
+    Exports=[{F,A} || {Target,F,A}<-Imports,Target=:=M],
+    Make=fun({F,A}) ->
+        Vars=[{var,1,list_to_atom("Arg"++integer_to_list(N))} || N<-lists:seq(1,A)],
+        Get={call,1,{atom,1,get},[{atom,1,wx_fixture_callback}]},
+        List=lists:foldr(fun(V,T)->{cons,1,V,T} end,{nil,1},Vars),
+        Invoke={call,1,Get,[{atom,1,M},{atom,1,F},List]},
+        {function,1,F,A,[{clause,1,Vars,[],[Invoke]}]}
+    end,
+    Forms=[{attribute,1,module,M},{attribute,1,export,Exports}|[Make(X)||X<-Exports]],
+    {ok,M,Bin}=compile:noenv_forms(Forms,[binary,deterministic]),
+    {module,M}=code:load_binary(M,"wx_fixture",Bin)
+end,
+lists:foreach(Stub,Modules),
+{ok,Data}=file:read_file(Image),
+{module,ex_frame_utils}=code:load_binary(ex_frame_utils,Image,Data),
+put(wx_fixture_trace,[]),
+State={state,fixture_parent,[]},
+Event={wx,1,fixture_object,undefined,{wxCommand,command_button_clicked,[],0,0}},
+{noreply,State}=ex_frame_utils:handle_event(Event,State),
+Trace=lists:reverse(get(wx_fixture_trace)),
+true=(length(Trace)>30),
+[{wxFrame,show,_}|_]=lists:reverse(Trace),
+Digest=case crypto:hash(sha256,term_to_binary(Trace,[deterministic])) of V->binary:encode_hex(V) end,
+io:format("~0p.~n",[{length(Trace),length(Modules),Digest}]),halt().

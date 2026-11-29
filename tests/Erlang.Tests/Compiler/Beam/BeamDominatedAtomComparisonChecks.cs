@@ -15,7 +15,7 @@ internal static class BeamDominatedAtomComparisonChecks
     private const string WrongResult = "Atom comparison typing changed guard rejection or the successful value.";
     private const string Source = """
         -module(beam_dominated_atom_comparison_probe).
-        -export([table/2, other/2, bare/2]).
+        -export([table/2, other/2, bare/2, guarded_node/2, both_nodes/2, eq_pid/1, eq_ref/1, kept/2, unknown/1]).
 
         table(Tab, Key) when is_atom(Tab), Tab /= reserved ->
             {accepted, Tab, Key};
@@ -31,6 +31,16 @@ internal static class BeamDominatedAtomComparisonChecks
             {accepted, Tab, Key};
         bare(Tab, Key) ->
             {rejected, Tab, Key}.
+        guarded_node(Pid, Node) when Node =:= node(Pid) -> yes;
+        guarded_node(_, _) -> no.
+
+        both_nodes(Pid, Other) when node(Pid) =:= node(Other) -> yes;
+        both_nodes(_, _) -> no.
+
+        eq_pid(Pid) -> Pid =:= self().
+        eq_ref(Ref) -> Ref =:= make_ref().
+        kept(Node, Value) -> Saved = node(), erlang:put(compiler_probe, Value), Node =:= Saved.
+        unknown(Value) -> Value =:= erlang:get(compiler_probe).
         """;
 
     internal static async Task Run()
@@ -41,7 +51,10 @@ internal static class BeamDominatedAtomComparisonChecks
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         if (TypedComparisons("table") != 1
             || TypedComparisons("other") != 0
-            || TypedComparisons("bare") != 0)
+            || TypedComparisons("bare") != 0
+            || TypedComparisons("guarded_node") != 1 || TypedComparisons("both_nodes") != 2
+            || TypedComparisons("eq_pid") != 1 || TypedComparisons("eq_ref") != 1
+            || TypedComparisons("kept") != 1 || TypedComparisons("unknown") != 0)
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -97,6 +110,45 @@ internal static class BeamDominatedAtomComparisonChecks
                 throw new InvalidOperationException(WrongResult);
             }
 
+            Pid self = context.Self;
+            Term node = Term.A("nonode@nohost");
+            if (!Term.A("yes").Equals(await module.Invoke(
+                context,
+                "guarded_node",
+                self,
+                node
+            ))
+                || !Term.A("no").Equals(await module.Invoke(
+                    context,
+                    "guarded_node",
+                    key,
+                    node
+                ))
+                || !Term.A("yes").Equals(await module.Invoke(
+                    context,
+                    "both_nodes",
+                    self,
+                    self
+                ))
+                || !Term.A("no").Equals(await module.Invoke(
+                    context,
+                    "both_nodes",
+                    self,
+                    key
+                ))
+                || !Term.A("true").Equals(await module.Invoke(context, "eq_pid", self))
+                || !Term.A("false").Equals(await module.Invoke(context, "eq_ref", key))
+                || !Term.A("true").Equals(await module.Invoke(
+                    context,
+                    "kept",
+                    node,
+                    key
+                ))
+                || !Term.A("true").Equals(await module.Invoke(context, "unknown", key)))
+            {
+                throw new InvalidOperationException(WrongResult);
+            }
+
             return Nil.Value;
         });
 
@@ -113,8 +165,8 @@ internal static class BeamDominatedAtomComparisonChecks
             }
 
             return instructions.Skip(start + 1).TakeWhile(operation => Opcode(operation) != FunctionInfo)
-                .Where(operation => Opcode(operation) is ExactNotEqualTest or ExactEqualTest)
-                .Select(operation => Items(operation, "Operands").ElementAt(1))
+                .Where(operation => Opcode(operation) is ExactNotEqualTest or ExactEqualTest or BifTwo)
+                .SelectMany(operation => Items(operation, "Operands").Skip(Opcode(operation) == BifTwo ? 2 : 1).Take(2))
                 .Count(source => source.GetType().GetProperty("TypeIndex")!.GetValue(source) is int);
         }
     }

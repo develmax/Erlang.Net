@@ -1,0 +1,23 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 30.8202,
+  "ComparisonMilliseconds": 6514.7698,
+  "Modules": [
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_lib.beam",
+      "Milliseconds": 2867.5305
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage_dets.beam",
+      "Milliseconds": 283.9544
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage_mnesia.beam",
+      "Milliseconds": 2867.509
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_trap.beam",
+      "Milliseconds": 3640.7422
+    }
+  ]
+}

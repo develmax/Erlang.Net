@@ -10,15 +10,39 @@ if (args is ["--generate-asn1", var schemaPath, var outputDirectory])
     return 0;
 }
 
+if (args is ["--generate-pass-sources", var manifest, var passOutput, var otpLibrary, var compilerVersion, .. var passIncludes])
+{
+    try
+    {
+        BeamCorpusPassSources.Write(
+            manifest,
+            passOutput,
+            otpLibrary,
+            compilerVersion,
+            passIncludes
+        );
+
+        return 0;
+    }
+    catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or CompileException or NotSupportedException)
+    {
+        Console.Error.WriteLine(error.Message);
+
+        return 2;
+    }
+}
+
 if (BeamCorpusOptions.Parse(args) is not { } options)
 {
     Console.Error.WriteLine(BeamCorpusDiagnostics.Usage);
     Console.Error.WriteLine(BeamCorpusDiagnostics.GenerateAsn1Usage);
+    Console.Error.WriteLine(BeamCorpusDiagnostics.GeneratePassSourcesUsage);
 
     return 2;
 }
 
 bool measure = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_TIMINGS") == "1";
+bool recordProgress = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_PROGRESS") == "1";
 long setupStart = measure ? Stopwatch.GetTimestamp() : 0;
 args = options.Paths;
 
@@ -45,6 +69,14 @@ if (!Path.IsPathRooted(reportRelativeToOtp) && !reportRelativeToOtp.StartsWith("
 
     return 2;
 }
+string? progressPath = recordProgress ? report + ".progress.jsonl" : null;
+if (progressPath is not null && File.Exists(progressPath))
+{
+    Console.Error.WriteLine(BeamCorpusDiagnostics.ProgressPathAlreadyExists);
+
+    return 2;
+}
+
 string? publicKeyHeaders = args.Length >= 3 ? Path.GetFullPath(args[2]) : null;
 if (publicKeyHeaders is not null && !Directory.Exists(publicKeyHeaders))
 {
@@ -61,26 +93,34 @@ if (sourceHeaders is not null && !Directory.Exists(sourceHeaders))
     return 2;
 }
 
-string? generatedDirectory = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_SAVE_DIFFERENCES") == "1"
+bool saveAllOutputs = Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_SAVE_ALL") == "1";
+string? generatedDirectory = saveAllOutputs || Environment.GetEnvironmentVariable("ERLANG_BEAM_CORPUS_SAVE_DIFFERENCES") == "1"
     ? report + ".generated"
     : null;
 string[] beams = Directory.EnumerateFiles(root, "*.beam", SearchOption.AllDirectories)
     .Order(StringComparer.Ordinal).ToArray();
+int[]? comparisonOrder = null;
 if (options.ModulesFile is { } moduleFile)
 {
-    HashSet<string>? selection = ReadModuleSelection(moduleFile);
+    string[]? selection = ReadModuleSelection(moduleFile);
     if (selection is null)
     {
         return 2;
     }
 
-    beams = beams.Where(beam => selection.Remove(Path.GetRelativePath(root, beam))).ToArray();
-    if (selection.Count != 0)
+    var unassigned = selection.ToHashSet(StringComparer.Ordinal);
+    beams = beams.Where(beam => unassigned.Remove(Path.GetRelativePath(root, beam))).ToArray();
+    if (unassigned.Count != 0)
     {
-        Console.Error.WriteLine(BeamCorpusDiagnostics.UnknownModules(selection));
+        Console.Error.WriteLine(BeamCorpusDiagnostics.UnknownModules(unassigned));
 
         return 2;
     }
+
+    var reportIndices = beams
+        .Select((beam, index) => (Path: Path.GetRelativePath(root, beam), Index: index))
+        .ToDictionary(entry => entry.Path, entry => entry.Index, StringComparer.Ordinal);
+    comparisonOrder = selection.Select(path => reportIndices[path]).ToArray();
 }
 
 if (generatedDirectory is not null)
@@ -100,25 +140,64 @@ using var publicKeyIncludePaths = publicKeyHeaders is not null
     ? OtpWindowsPublicKeyIncludePaths.Create(Path.Combine(root, "lib"), publicKeyHeaders)
     : null;
 
+IReadOnlyList<ModuleDefinition>? passModules = null;
+if (options.PassProvider is { } provider)
+{
+    string path = Path.GetFullPath(provider);
+    if (!File.Exists(path) || (passModules = BeamCorpusPassProvider.Load(path)).Count == 0)
+    {
+        Console.Error.WriteLine(BeamCorpusDiagnostics.InvalidPassProvider);
+
+        return 2;
+    }
+}
+
 var sources = Directory.EnumerateFiles(root, "*.erl", SearchOption.AllDirectories)
     .ToLookup(path => (Application(path), Path.GetFileNameWithoutExtension(path)));
+if (progressPath is not null)
+{
+    Directory.CreateDirectory(Path.GetDirectoryName(progressPath)!);
+}
+using StreamWriter? progress = progressPath is null
+    ? null : new StreamWriter(new FileStream(
+        progressPath,
+        FileMode.CreateNew,
+        FileAccess.Write,
+        FileShare.Read
+    ))
+    { AutoFlush = true };
 var results = new BeamCorpusResult[beams.Length];
 double[]? elapsedByModule = measure ? new double[beams.Length] : null;
 long comparisonStart = measure ? Stopwatch.GetTimestamp() : 0;
-Parallel.For(
-    0,
-    beams.Length,
-    new ParallelOptions { MaxDegreeOfParallelism = options.Jobs },
-    index =>
-    {
-        long started = measure ? Stopwatch.GetTimestamp() : 0;
-        results[index] = Compare(beam: beams[index]);
-        if (elapsedByModule is not null)
+var parallel = new ParallelOptions { MaxDegreeOfParallelism = options.Jobs };
+if (passModules is null)
+{
+    await Parallel.ForAsync(
+        0,
+        beams.Length,
+        parallel,
+        (index, cancellation) => CompareAt(index, null, cancellation)
+    );
+}
+else
+{
+    int nextIndex = -1;
+    await Parallel.ForAsync(
+        0,
+        Math.Min(options.Jobs, beams.Length),
+        parallel,
+        async (_, cancellation) =>
         {
-            elapsedByModule[index] = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            await using var compiler = await BeamSourcePassCompiler.CreateAsync(passModules, cancellation);
+            int index;
+            while ((index = Interlocked.Increment(ref nextIndex)) < beams.Length)
+            {
+                cancellation.ThrowIfCancellationRequested();
+                await CompareAt(index, compiler, cancellation);
+            }
         }
-    }
-);
+    );
+}
 long comparisonEnd = measure ? Stopwatch.GetTimestamp() : 0;
 
 var counts = results.GroupBy(result => result.Status).OrderBy(group => group.Key, StringComparer.Ordinal)
@@ -157,7 +236,7 @@ Console.WriteLine(JsonSerializer.Serialize(counts));
 
 return results.Length != 0 && results.All(result => result.Status == "Equal") ? 0 : 1;
 
-static HashSet<string>? ReadModuleSelection(string path)
+static string[]? ReadModuleSelection(string path)
 {
     try
     {
@@ -165,10 +244,9 @@ static HashSet<string>? ReadModuleSelection(string path)
             .Select(line => line.Trim().Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar))
             .Where(line => line.Length != 0)
             .ToArray();
-        var selection = modules.ToHashSet(StringComparer.Ordinal);
-        if (selection.Count != 0 && selection.Count == modules.Length)
+        if (modules.Length != 0 && modules.Distinct(StringComparer.Ordinal).Count() == modules.Length)
         {
-            return selection;
+            return modules;
         }
 
         Console.Error.WriteLine(BeamCorpusDiagnostics.InvalidModuleSelection);
@@ -181,7 +259,29 @@ static HashSet<string>? ReadModuleSelection(string path)
     return null;
 }
 
-BeamCorpusResult Compare(string beam)
+async ValueTask CompareAt(int queueIndex, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
+{
+    int index = comparisonOrder?[queueIndex] ?? queueIndex;
+    long started = measure || progress is not null ? Stopwatch.GetTimestamp() : 0;
+    BeamCorpusResult result = await Compare(beams[index], passCompiler, cancellation);
+    results[index] = result;
+    double milliseconds = started == 0 ? 0 : Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+    if (elapsedByModule is not null)
+    {
+        elapsedByModule[index] = milliseconds;
+    }
+
+    if (progress is not null)
+    {
+        string line = JsonSerializer.Serialize(new { Result = result, Milliseconds = milliseconds });
+        lock (progress)
+        {
+            progress.WriteLine(line);
+        }
+    }
+}
+
+async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
 {
     string relative = Path.GetRelativePath(root, beam);
     string sameDirectory = Path.ChangeExtension(beam, ".erl");
@@ -288,6 +388,16 @@ BeamCorpusResult Compare(string beam)
                 includeDirectories
             );
         }
+        else if (passCompiler is not null && profile is not null)
+        {
+            generated = await passCompiler.CompileFileAsync(
+                source,
+                library,
+                includeDirectories,
+                profile,
+                cancellation
+            );
+        }
         else
         {
             generated = CodeGeneration.CompileBeamFile(
@@ -331,7 +441,15 @@ BeamCorpusResult Compare(string beam)
     }
 
     byte[] original = File.ReadAllBytes(beam);
-    if (original.AsSpan().SequenceEqual(generated))
+    bool equal = original.AsSpan().SequenceEqual(generated);
+    if (generatedDirectory is not null && (!equal || saveAllOutputs))
+    {
+        string imagePath = Path.Combine(generatedDirectory, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(imagePath)!);
+        File.WriteAllBytes(imagePath, generated);
+    }
+
+    if (equal)
     {
         return new(
             relative,
@@ -339,13 +457,6 @@ BeamCorpusResult Compare(string beam)
             relativeSource,
             AssemblyInput: assemblyInput
         );
-    }
-
-    if (generatedDirectory is not null)
-    {
-        string imagePath = Path.Combine(generatedDirectory, relative);
-        Directory.CreateDirectory(Path.GetDirectoryName(imagePath)!);
-        File.WriteAllBytes(imagePath, generated);
     }
 
     int offset = 0;

@@ -1,0 +1,30 @@
+[
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_opcodes.beam",
+    "Status": "Equal",
+    "Baseline": "Equal",
+    "CandidateSha256": "2C68C15406A2CB6C2E1060A9F43A3DDDD174183A060CC164826A75809910BBBD",
+    "ReferenceSha256": "2C68C15406A2CB6C2E1060A9F43A3DDDD174183A060CC164826A75809910BBBD"
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_gen_base_rfc6733.beam",
+    "Status": "Equal",
+    "Baseline": "Different",
+    "CandidateSha256": "49CB7F1DD0EB79BD690DC95EFC711EB659A5EFB5E0023D7D27F847E9EBFC8D9D",
+    "ReferenceSha256": "49CB7F1DD0EB79BD690DC95EFC711EB659A5EFB5E0023D7D27F847E9EBFC8D9D"
+  },
+  {
+    "Beam": "lib\\eldap-1.3.1\\ebin\\ELDAPv3.beam",
+    "Status": "Equal",
+    "Baseline": "Equal",
+    "CandidateSha256": "F137904A4B15CE2FC382264B168B606AB9728B7A5A7C8D641C6937D87CB2ED9D",
+    "ReferenceSha256": "F137904A4B15CE2FC382264B168B606AB9728B7A5A7C8D641C6937D87CB2ED9D"
+  },
+  {
+    "Beam": "lib\\syntax_tools-4.1.1\\ebin\\merl_transform.beam",
+    "Status": "Different",
+    "Baseline": "Different",
+    "CandidateSha256": "E7BCC2D1ADA4F438D797980DCF2D5132349B8A0027F799F1E7EAABE0FEAE7E22",
+    "ReferenceSha256": "FB0F7A99FF86675CE3ED0E55BECE960308B53FE61A1020E52D4F1DE4C36A9994"
+  }
+]

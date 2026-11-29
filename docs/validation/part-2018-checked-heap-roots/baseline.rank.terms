@@ -1,0 +1,1884 @@
+#{allocation_operand_groups =>
+      #{{allocate,{frame,equal},{live,excess}} =>
+            {1,
+             #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                   [{digraph_to_ssa_blk,4}]}},
+        {allocate,{frame,excess},{live,equal}} =>
+            {174,
+             #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" =>
+                   [{get_handle,1},{init,3},{open,1},{open,3}],
+               "lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                   [{client_hello,1},
+                    {decode_send,3},
+                    {get_handle,1},
+                    {get_qualified_name,1},
+                    {handle_data,2},
+                    {handle_xml,2},
+                    {make_options,3},
+                    {open,4},
+                    {session,4}],
+               "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                   [{'-print_frequency/0-fun-1-',1},
+                    {do_print_frequency_ranges,2},
+                    {get_frequencies_no_range,1},
+                    {init_tool,1},
+                    {max_in_list,1},
+                    {num_digits,1},
+                    {present_result,5},
+                    {prt_val,3}],
+               "lib/common_test-1.31.2/ebin/ct_ssh.beam" =>
+                   [{connect,3},{do_recv_response,5},{get_handle,1},{init,3}],
+               "lib/common_test-1.31.2/ebin/cth_log_redirect.beam" =>
+                   [{start_log_handler,1}],
+               "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                   [{assemble_function,3},
+                    {build_atom_table,2},
+                    {build_beam_debug_info_1,1},
+                    {build_line_table,2},
+                    {build_literal_chunk,2},
+                    {encode1,2},
+                    {encode_alloc_list,2},
+                    {encode_literal,2},
+                    {encode_op_1,3},
+                    {on_load,2},
+                    {set_vsn_attribute,2},
+                    {to_bytes,1}],
+               "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                   [{'-digraph_to_ssa/4-lc$^0/1-0-',2},
+                    {add_succ_fail_edges,4},
+                    {bool_opt_rewrite,5},
+                    {can_fail,3},
+                    {collect_digraph_blocks,5},
+                    {covered,3},
+                    {do_opt_digraph,3},
+                    {ensure_init,3},
+                    {eval_bs,3},
+                    {eval_instr,3},
+                    {eval_safe_bool_expr,4},
+                    {follow_branch,2},
+                    {function,1},
+                    {get_phi_info,3},
+                    {get_targets,2},
+                    {opt_digraph_instr,3},
+                    {opt_digraph_top,3},
+                    {pre_eval_op,2},
+                    {redirect_test_1,3}],
+               "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" => [{block,2}],
+               "lib/erts-17.1/ebin/socket_registry.beam" =>
+                   [{'-loop/1-fun-0-',3},
+                    {do_which_sockets,2},
+                    {log_msg,1},
+                    {loop,1},
+                    {mk_log_msg,4}],
+               "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                   [{accept,2},
+                    {call,2},
+                    {connect_lookup,4},
+                    {controlling_process,3},
+                    {fdopen,2},
+                    {getopts,2},
+                    {handle_close,5},
+                    {handle_recv_error_exit_on_close,3},
+                    {handle_send_error,5},
+                    {listen,2},
+                    {send,2},
+                    {sendfile,4},
+                    {server_vars,0},
+                    {setopts_opts,2},
+                    {socket_setopts,2},
+                    {stop_server,1},
+                    {terminate,2},
+                    {which_default_bind_address2,1},
+                    {which_packet_type,1},
+                    {wrap_counters,4}],
+               "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                   [{call,2},
+                    {connect,3},
+                    {controlling_process,3},
+                    {deliver_recv_msg,8},
+                    {getstat,3},
+                    {open_lookup,2},
+                    {socket_info_counters,1},
+                    {which_default_bind_address2,1}],
+               "lib/parsetools-2.8/ebin/yeccscan.beam" => [{scan,3}],
+               "lib/runtime_tools-2.5/ebin/instrument.beam" => [{carriers,1}],
+               "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                   [{do_send_v1_trap,7},
+                    {find_dest,1},
+                    {get_values,1},
+                    {init_v2_inform,10},
+                    {make_v1_trap_pdu,5},
+                    {mk_addr_communities,1},
+                    {process_oid,2},
+                    {send_discovery_pdu,13},
+                    {send_trap,8},
+                    {sys_object_id,0}],
+               "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                   [{'-default/1-fun-60-',1},
+                    {check_dir,1},
+                    {check_pref_public_key_algs,1},
+                    {make_passwd_fun,1},
+                    {nml,2},
+                    {read_moduli_file,3},
+                    {rm_unsup,4}],
+               "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                   [{crypto_support_filters,0},
+                    {decrypt_data,4},
+                    {decrypt_ticket,3},
+                    {decrypt_ticket_data,3},
+                    {encrypt_data,4},
+                    {encrypt_ticket,3},
+                    {encrypt_ticket_data,3},
+                    {filter,3},
+                    {filter_suites,1},
+                    {security_parameters_1_3,2}],
+               "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                   [{all_free,1},
+                    {alloc_many1,5},
+                    {bplus_delete,2},
+                    {bplus_insert,2},
+                    {family,1},
+                    {find_next_allocated,3},
+                    {mkeysearch,3},
+                    {next,3},
+                    {pread_close,4},
+                    {prev,2},
+                    {reset_cache,1},
+                    {tree_to_bin,5},
+                    {tree_to_bin2,7},
+                    {truncate,2},
+                    {truncate,3}],
+               "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" => [{header,4}],
+               "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                   [{check_response,2},
+                    {check_response,3},
+                    {fetch_msg,6},
+                    {format_log,2},
+                    {get_modules,1},
+                    {handle_exit,4},
+                    {init_it,6},
+                    {receive_response,2},
+                    {receive_response,3},
+                    {reqids_add,3},
+                    {reqids_size,1},
+                    {reqids_to_list,1},
+                    {rpc,2},
+                    {server_delete_handler,4},
+                    {server_swap_handler,6},
+                    {server_swap_handler,7},
+                    {split_and_terminate,6},
+                    {wait_response,2},
+                    {wait_response,3}],
+               "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                   [{adjacents,1},
+                    {dict_find_info,3},
+                    {format_own_report,6},
+                    {get_process_info,2},
+                    {get_process_messages,1},
+                    {init_p_do_apply,3},
+                    {make_dummy_args,2},
+                    {make_neighbour_report,1},
+                    {my_info_1,3},
+                    {neighbours,1},
+                    {p,2},
+                    {raw_initial_call,1},
+                    {start,5},
+                    {start_link,5},
+                    {start_monitor,5},
+                    {stop,3},
+                    {sub,3},
+                    {sync_start_monitor,2},
+                    {wake_up,3}]}},
+        {allocate,{frame,excess},{live,excess}} =>
+            {2,
+             #{"lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{call,3}],
+               "lib/stdlib-8.1/ebin/proc_lib.beam" => [{get_dictionary,2}]}},
+        {allocate,{frame,insufficient},{live,equal}} =>
+            {3,
+             #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                   [{redirect_test,4}],
+               "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{send_discovery,6}],
+               "lib/stdlib-8.1/ebin/proc_lib.beam" => [{get_initial_call,2}]}},
+        {allocate_heap,{frame,excess},{heap,equal},{live,equal}} =>
+            {12,
+             #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                   [{forward_xmlns_attr,2},{ssh_connect,1}],
+               "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                   [{insert_on_load_instruction,2}],
+               "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                   [{share_switch,2}],
+               "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                   [{split_start_opts,1},{try_listen,3}],
+               "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                   [{signature_schemes_1_2,1}],
+               "lib/stdlib-8.1/ebin/gen_event.beam" => [{call1,3},{call1,4}],
+               "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                   [{init_ack,2},{init_fail,3},{init_p,3}]}}},
+  different_images => 21,
+  opcode_groups =>
+      #{extra_function =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-forward_xmlns_attr/2-inlined-0-',1}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-do_present_result/7-inlined-0-',2}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{'-build_file/9-lc$^0/1-0-',1},
+                   {'-build_file/9-lc$^1/1-1-',1},
+                   {'-encode_arg/2-fun-1-',2},
+                   {'-flatten_exports/1-fun-0-',1},
+                   {'-flatten_imports/1-fun-0-',1},
+                   {'-on_load/2-fun-0-',2},
+                   {build_attributes,3},
+                   {flatten_imports,1},
+                   {line_bits,2},
+                   {module_md5,1},
+                   {pad,1},
+                   {reject_unsupported_versions,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{'-all_same/1-fun-0-',2},
+                   {'-ensure_no_failing_instructions/4-fun-0-',2},
+                   {'-ensure_single_use_1/5-fun-0-',2},
+                   {'-phi_bs/1-fun-1-',1},
+                   {convert_to_br_node,4},
+                   {del_out_edges,2},
+                   {digraph_bool_def,1},
+                   {digraph_roots,1},
+                   {ensure_init_used,1},
+                   {eval_bif,2},
+                   {interesting_defs,1},
+                   {join_inits,2},
+                   {not_possible,0},
+                   {oneway_br,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{'-inlined-socket_send_error/1-',1},{ignore_optname,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{reverse,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_dh_gex_groups/1-inlined-0-',2},
+                   {'-no_sensitive/2-fun-0-',4}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{'-cipher/5-fun-0-',3},
+                   {'-cipher/5-fun-1-',3},
+                   {'-cipher/5-fun-2-',3},
+                   {'-crypto_support_filters/0-fun-0-',2},
+                   {'-crypto_support_filters/0-fun-1-',2},
+                   {'-crypto_support_filters/0-fun-2-',2},
+                   {'-crypto_support_filters/0-fun-3-',2},
+                   {'-decipher/6-fun-1-',3},
+                   {'-decipher/6-fun-2-',3},
+                   {'-decipher/6-fun-3-',3},
+                   {'-ecdsa_signed/1-fun-0-',1},
+                   {'-ecdsa_signed/1-fun-1-',1},
+                   {'-filter_suites/1-fun-0-',1},
+                   {'-filter_suites/1-fun-1-',3},
+                   {'-filter_suites/2-fun-0-',1},
+                   {'-filter_suites/2-fun-1-',3},
+                   {'-filter_suites_pubkey/4-fun-0-',1},
+                   {'-filter_suites_pubkey/4-fun-1-',3},
+                   {'-filter_suites_signature/3-fun-0-',1},
+                   {'-filter_suites_signature/3-fun-1-',3},
+                   {'-rsa_signed/1-fun-0-',1},
+                   {'-rsa_signed/1-fun-1-',1},
+                   {'-signature_schemes_1_2/1-fun-0-',2},
+                   {'-tls_legacy_suites/1-anonymous-0-',2},
+                   {ecdsa_signed,1},
+                   {format_sign,1},
+                   {is_acceptable_prf,2},
+                   {mac_algorithm,1},
+                   {tls_legacy_suites,1},
+                   {versions_included,1}]},
+        missing_function =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-client_hello/1-lc$^0/1-0-',1},
+                   {'-forward_xmlns_attr/2-inlined-1-',1},
+                   {'-forward_xmlns_attr/2-lc$^1/1-0-',2},
+                   {'-handle_capx/1-lc$^0/1-0-',1},
+                   {'-versions/1-lc$^1/1-0-',1},
+                   {'-versions/1-lc$^2/1-1-',2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-do_present_result/7-inlined-1-',2},
+                   {'-do_present_result/7-lc$^0/1-0-',2},
+                   {'-do_print_frequency_ranges/2-lc$^0/1-0-',2},
+                   {'-do_print_frequency_ranges/2-lc$^1/1-1-',2},
+                   {'-do_print_frequency_ranges/2-lc$^2/1-2-',1},
+                   {'-do_print_frequency_ranges/2-lc$^3/1-3-',1},
+                   {'-do_print_frequency_ranges/2-lc$^4/1-4-',4},
+                   {'-print_frequency/0-lc$^0/1-0-',1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{'-build_atom_table/2-lc$^0/1-0-',1},
+                   {'-build_bdi_instrs/1-lc$^1/1-0-',1},
+                   {'-build_beam_debug_info_1/1-lc$^0/1-0-',1},
+                   {'-build_beam_debug_info_1/1-lc$^1/1-1-',1},
+                   {'-build_beam_debug_info_1/1-lc$^2/1-2-',2},
+                   {'-build_beam_debug_info_1/1-lc$^3/1-3-',1},
+                   {'-build_file/9-anonymous-4-',1},
+                   {'-build_file/9-anonymous-5-',1},
+                   {'-build_file/9-lc$^0/1-2-',1},
+                   {'-build_file/9-lc$^1/1-3-',1},
+                   {'-build_line_table/2-lbc$^1/2-1-',2},
+                   {'-build_line_table/2-lc$^0/1-0-',1},
+                   {'-encode_arg/2-anonymous-1-',2},
+                   {'-encode_arg/2-lc$^0/1-0-',1},
+                   {'-flatten_exports/1-anonymous-1-',1},
+                   {'-on_load/2-anonymous-0-',2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{'-all_same/1-anonymous-1-',2},
+                   {'-bool_opt_rewrite/5-lc$^0/1-1-',1},
+                   {'-build_digraph_is/6-lc$^0/1-0-',2},
+                   {'-collect_phi_args/2-lc$^0/1-0-',1},
+                   {'-do_ensure_init_instr/3-lc$^0/1-1-',2},
+                   {'-ensure_init/3-lc$^0/1-0-',1},
+                   {'-ensure_no_failing_instructions/4-anonymous-0-',2},
+                   {'-ensure_single_use_1/5-anonymous-0-',2},
+                   {'-phi_bs/1-anonymous-2-',1},
+                   {'-phi_bs/1-lc$^0/1-0-',1},
+                   {'-pre_opt_is/4-lc$^0/1-0-',2}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{'-do_which_sockets/2-lc$^0/1-0-',2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{'-setopts_opts/2-lc$^0/1-0-',4},
+                   {'-socket_getopt_value/2-lc$^0/1-0-',1},
+                   {'-terminate/2-lc$^0/1-0-',1},
+                   {'-which_default_bind_address2/1-lc$^0/1-0-',1},
+                   {'-wrap_counters/4-lc$^0/1-0-',4},
+                   {nopush_or_cork,0},
+                   {reverse,1},
+                   {server_read_write_opts,0},
+                   {server_write_opts,0}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{'-terminate/2-lc$^0/1-0-',1},
+                   {'-which_default_bind_address2/1-lc$^0/1-0-',1},
+                   {server_read_write_opts,0}],
+              "lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{'-dispatch_gather/4-lc$^0/1-0-',7},
+                   {'-dispatch_gather/4-lc$^1/1-1-',9}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_dh_gex_groups/1-inlined-1-',2},
+                   {'-check_modify_algorithms/1-lc$^0/1-0-',1},
+                   {'-default/1-lc$^59/1-0-',2},
+                   {'-handle_options/3-lc$^1/1-1-',2},
+                   {'-nml/2-lc$^0/1-0-',2},
+                   {'-no_sensitive/2-fun-0-',3},
+                   {'-no_sensitive/2-lc$^1/1-0-',2}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{'-all_suites/1-anonymous-0-',2},
+                   {'-all_suites/1-anonymous-1-',2},
+                   {'-all_suites/1-anonymous-2-',2},
+                   {'-all_suites/1-anonymous-3-',1},
+                   {'-cipher/5-anonymous-1-',3},
+                   {'-cipher/5-anonymous-2-',3},
+                   {'-cipher/5-anonymous-3-',3},
+                   {'-crypto_support_filters/0-anonymous-0-',2},
+                   {'-crypto_support_filters/0-anonymous-1-',2},
+                   {'-crypto_support_filters/0-anonymous-2-',2},
+                   {'-crypto_support_filters/0-anonymous-3-',2},
+                   {'-decipher/6-anonymous-1-',3},
+                   {'-decipher/6-anonymous-2-',3},
+                   {'-decipher/6-anonymous-3-',3},
+                   {'-dss_dhe_suites/1-anonymous-0-',1},
+                   {'-dss_dhe_suites/1-anonymous-1-',2},
+                   {'-dss_keyed_suites/1-anonymous-0-',1},
+                   {'-dss_keyed_suites/1-anonymous-1-',2},
+                   {'-ec_ecdh_suites/1-anonymous-0-',1},
+                   {'-ec_ecdh_suites/1-anonymous-1-',2},
+                   {'-ec_ecdhe_suites/1-anonymous-0-',1},
+                   {'-ec_ecdhe_suites/1-anonymous-1-',2},
+                   {'-ec_keyed_suites/1-anonymous-0-',1},
+                   {'-ec_keyed_suites/1-anonymous-1-',2},
+                   {'-ecdsa_signed_suites/2-anonymous-0-',1},
+                   {'-ecdsa_signed_suites/2-anonymous-1-',1},
+                   {'-filter_suites/2-anonymous-0-',2},
+                   {'-filter_suites_signature/3-anonymous-0-',1},
+                   {'-filter_suites_signature/3-anonymous-1-',1},
+                   {'-inlined-versions_included/1-',1},
+                   {'-rsa_ecdhe_dhe_suites/1-anonymous-0-',1},
+                   {'-rsa_ecdhe_dhe_suites/1-anonymous-1-',2},
+                   {'-rsa_keyed_suites/1-anonymous-0-',2},
+                   {'-rsa_signed/1-anonymous-0-',1},
+                   {'-rsa_signed/1-anonymous-1-',1},
+                   {'-rsa_suites_encipher/1-anonymous-0-',1},
+                   {'-rsa_suites_encipher/1-anonymous-1-',2},
+                   {'-signature_schemes_1_2/1-anonymous-0-',2},
+                   {build_cipher_block,3},
+                   {dss_dhe_suites,1},
+                   {dss_keyed_suites,1},
+                   {ec_ecdh_suites,1},
+                   {ec_ecdhe_suites,1},
+                   {ec_keyed_suites,1},
+                   {ecdsa_signed_suites,2},
+                   {filter_kex,2},
+                   {generic_stream_cipher_from_bin,2},
+                   {key_uses,1},
+                   {next_iv,2},
+                   {rsa_ecdhe_dhe_suites,1},
+                   {rsa_keyed_suites,1},
+                   {rsa_signed_suites,2},
+                   {rsa_suites_encipher,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{'-disk_map_segment/2-lc$^0/1-0-',1}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{'-get_modules/1-lc$^0/1-0-',1},
+                   {'-system_replace_state/2-lc$^0/1-0-',2}]},
+        {allocate,get_list} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-create_subscription/3-lc$^0/1-0-',2},
+                   {'-handle_msg/3-lc$^0/1-0-',1}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-add_default_options/2-lc$^0/1-0-',2},
+                   {'-cond_prt_vals/2-lc$^0/1-0-',2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{build_mapping,4},
+                   {collect_bool_vars,3},
+                   {digraph_roots_1,2},
+                   {do_shortcut_branches,3},
+                   {pre_opt,5}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{'-share_switch/2-lc$^0/1-0-',1},{share_switch_1,3}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{handle_monitored_by2,3},
+                   {handle_send_down,2},
+                   {handle_user_down_cleanup,3},
+                   {user_sock_delete_update,3}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{getaddrs,4}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{'-internalize_getopts/1-lc$^0/1-0-',1},
+                   {'-split_start_opts/1-lc$^1/1-0-',1},
+                   {getstat_what,2},
+                   {which_sockets,2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{getstat_what,3},{which_sockets,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{'-send_trap_pdus/10-lc$^0/1-0-',1},
+                   {'-transform_taddrs/1-lc$^1/1-1-',1},
+                   {check_all_varbinds,2},
+                   {contract_order,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{cache_lookup,4}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{format_body,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{server_notify,4}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{make_neighbour_reports1,1},{no_trap,1}]},
+        {allocate,get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{split_attrs_and_elements,2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-cmnd_name/1-lc$^0/1-0-',1},{'-median/1-lc$^0/1-0-',1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_record_def,2},{build_record_def_fs,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" => [{phi_bs,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{canonical_terminator_phis,2},{share_prepare_sw,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{init,1}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{initiate_vars,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_modify_algorithms/1-lc$^1/1-1-',1},
+                   {'-rm_non_supported/2-lc$^0/1-0-',2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{'-disk_map/1-lc$^0/1-0-',1}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{do_write_event,2},{format_term_list,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{'-system_get_state/1-lc$^0/1-0-',1},
+                   {server_add_sup_handler,4}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{'-format_link_reports/4-lc$^0/1-0-',1}]},
+        {allocate,jump} =>
+            #{"lib/stdlib-8.1/ebin/gen_event.beam" => [{server_update,4}]},
+        {allocate,move} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{is_acceptable_keyexchange,2}]},
+        {allocate,{bif,get}} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{corrupt,2}]},
+        {allocate,{test,is_list}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{do_connect,5}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{do_sendmsg,4}]},
+        {allocate,{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{user_size,2},{user_which_monitors,2}]},
+        {allocate,{test,is_tagged_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{ssh_channel,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{collect_digraph_blocks,4},
+                   {ensure_single_use_1,5},
+                   {opt_function,1}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{do_cancel_monitor_socket,3},
+                   {do_monitor_socket,4},
+                   {handle_add_socket,2},
+                   {handle_delete_socket,2},
+                   {handle_user_down,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{server_call_update,3}]},
+        {allocate,{test,is_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{reply,2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{next_state,4}]},
+        {allocate_heap,allocate} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{start_server,2},{start_server,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{socket_setopt,2},{start_server,4}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{'-do_send_v1_trap/7-fun-0-',4},
+                   {'-do_send_v2_inform/5-fun-0-',5},
+                   {'-do_send_v2_trap/4-fun-0-',4},
+                   {'-do_send_v3_inform/7-fun-0-',7},
+                   {'-do_send_v3_trap/5-fun-0-',6},
+                   {construct_trap,2},
+                   {find_dests,1},
+                   {mk_v2_trap,3},
+                   {send_inform,6}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{send_request,3},{send_request,5}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{separate_error_info,1}]},
+        {allocate_heap,get_list} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{mk_node,1}]},
+        {allocate_heap,get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" => [{assemble,4}]},
+        {allocate_heap,{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{build_digraph,3}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{do_swap,7}]},
+        {allocate_heap,{test,is_tuple}} =>
+            #{"lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{send_discovery_pdu,6}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{nml1,2}]},
+        {bs_create_bin,allocate} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{leaf_to_bin,2}]},
+        {bs_create_bin,move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" => [{build_file,9}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{decrypt_data,4},{encrypt_ticket_data,3}]},
+        {bs_start_match4,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{chunk_size,1},{drop,1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{filter_essentials,1},
+                   {finalize_fun_table_1,2},
+                   {finalize_fun_table_2,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{segment_fragment_to_pointers,2}]},
+        {build_stacktrace,move} =>
+            #{"lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{send_trap,8}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{init_p_do_apply,3}]},
+        {call,get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_share.beam" => [{block,2}]},
+        {call,init_yregs} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{which_default_bind_address2,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{which_default_bind_address2,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_delete,2},{bplus_insert,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{get_modules,1}]},
+        {call,move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-decode_send/3-lc$^0/1-0-',1},{client_hello,1}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{do_present_result,7},
+                   {do_print_frequency_ranges,2},
+                   {init_tool,1}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{call,3}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" => [{encode_literal,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{can_fail,3},{opt_digraph_instr,3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{handle_accept_success,5},{setopts_opts,2},{try_listen,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{deliver_recv_msg,8}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{aead_decrypt,6},{aead_encrypt,6}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{find_allocated,4},{tree_to_bin,5}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{raw_initial_call,1}]},
+        {call,{test,is_tagged_tuple}} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{filter_suites_pubkey,4}]},
+        {call_ext,init_yregs} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{get_qualified_name,1}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{get_frequencies_no_range,1},
+                   {max_in_list,1},
+                   {num_digits,1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" => [{to_bytes,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{server_vars,0}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{socket_info_counters,1}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{sys_object_id,0}]},
+        {call_ext,move} =>
+            #{"lib/common_test-1.31.2/ebin/cth_log_redirect.beam" =>
+                  [{start_log_handler,1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_beam_debug_info_1,1},{encode_op,3}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" =>
+                  [{do_connect,6},{do_connectx,5},{peeloff,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{fdopen,2},{listen,2}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{decrypt_ticket_data,3},{signature_schemes_1_2,1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{init_p,3},{start,5},{start_link,5},{start_monitor,5}]},
+        {call_ext_only,return} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{is_acceptable_cipher,2}]},
+        {call_fun,trim} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-title/3-fun-0-',4}]},
+        {call_only,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{versions,1}]},
+        {call_only,move} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{split_list,3}]},
+        {call_only,{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{sock_lookup,2},{user_lookup,2}]},
+        {'catch',move} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{truncate,2}]},
+        {deallocate,case_end} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{monitor,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{peername,1},{sockname,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{peername,1},{sockname,1}]},
+        {deallocate,instruction_end} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{close,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{info,1}]},
+        {deallocate,move} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{stop_server,1}]},
+        {deallocate,test_heap} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{open,1}]},
+        {deallocate,{test,test_arity}} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{translate_initial_call,1}]},
+        {get_hd,allocate} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{init_ack,1},{init_fail,2}]},
+        {get_hd,get_list} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{median,1}]},
+        {get_hd,{test,is_nonempty_list}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{socket_getopt_opts,3}]},
+        {get_list,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{get_tag,1},{indent1,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{share_switch_2,3}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{system_code_change,4},{system_replace_state,2}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{do_format,2}]},
+        {get_list,get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{get_frequencies,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{eval_op,4}]},
+        {get_list,init_yregs} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-compile_tests/2-lc$^0/1-0-',1},
+                   {'-compile_tests/2-lc$^1/1-1-',1}]},
+        {get_list,move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" => [{bool_opt,3}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{system_continue,3},{system_terminate,4}]},
+        {get_list,{test,is_nonempty_list}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{mod,1}]},
+        {get_map_elements,allocate} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{covered_list,5},
+                   {ensure_init_successors,4},
+                   {ensure_init_used,2},
+                   {pre_is_safe_bool,2}],
+              "lib/erts-17.1/ebin/socket_registry.beam" => [{lookup,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{decode_packet,2},{handle_recv,6},{recv_data_deliver,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{handle_reading,3}],
+              "lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{allocations_flags,1},
+                   {carriers_flags,1},
+                   {dispatch_gather,4}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{format_exception,5},
+                   {format_link_report,4},
+                   {format_link_reports,4},
+                   {format_mfa,4},
+                   {format_report,4},
+                   {format_tag,5},
+                   {pp_fun,2}]},
+        {get_map_elements,move} =>
+            #{"lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{alloc_hist_registered_1,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{check_fun,2}]},
+        {get_tl,allocate} =>
+            #{"lib/stdlib-8.1/ebin/gen_event.beam" => [{system_get_state,1}]},
+        {get_tl,get_list} =>
+            #{"lib/stdlib-8.1/ebin/gen_event.beam" => [{format_status,2}]},
+        {get_tl,{test,is_nonempty_list}} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_leaf_to_list,1},{bplus_node_to_list,1}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" => [{t1,1}]},
+        {get_tuple_element,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{handle_capx,1},
+                   {handle_msg,2},
+                   {is_xmlns,1},
+                   {log,3},
+                   {qn_to_tag,1},
+                   {ssh_close,1}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{terminate,2}],
+              "lib/common_test-1.31.2/ebin/cth_log_redirect.beam" =>
+                  [{format_header,1},{handle_call,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{get_vertex,2},
+                   {is_bool_expr,1},
+                   {is_rewritable_bool_op,1},
+                   {is_safe_bool_expr,1},
+                   {pre_is_arg_bool,2},
+                   {pre_opt_sw,5},
+                   {pre_opt_terminator,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{canonical_terminator,3},{function,1}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{handle_request,3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{call_setopts_socket,6},
+                   {is_localhost,2},
+                   {recv,3},
+                   {socket_getopt_value,2}],
+              "lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{alloc_hist_fold_result,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{alias_to_oid,1},{localise_oid,1},{split_variables,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-2-',1},
+                   {'-default/1-fun-48-',1},
+                   {'-default/1-fun-62-',1}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{block_cipher,6},
+                   {block_decipher,6},
+                   {is_correct_padding,3},
+                   {signature_algorithm_to_scheme,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_joinright_tree,3},{dm,2},{set_freelists,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{print_event,3},{send,2}]},
+        {get_tuple_element,init_yregs} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{terminate,2},{which_packet_type,1}]},
+        {get_tuple_element,move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{bdi_encode_var_or_atom,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" => [{function,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{val,2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{do_sendto,3},{val,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{transform_taddr,1}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" => [{header,4}]},
+        {get_tuple_element,put_list} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{'-bool_opt_rewrite/5-lc$^0/1-0-',1}]},
+        {get_tuple_element,select_val} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{do_connectx,3}]},
+        {get_tuple_element,{bif,element}} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_delete_in_leaf,2},
+                   {bplus_extend_tree,3},
+                   {bplus_insert_in_leaf,2},
+                   {bplus_joinleft_tree,3},
+                   {bplus_lookup_leaf,2},
+                   {bplus_reorganize_tree_jl,4},
+                   {bplus_reorganize_tree_jr,4},
+                   {bplus_reorganize_tree_l,4},
+                   {bplus_reorganize_tree_r,4},
+                   {bplus_reorganize_tree_s,1},
+                   {bplus_select_sub_tree,2},
+                   {bplus_split_leaf,1},
+                   {bplus_split_node,1},
+                   {lookup_next_leaf,2}]},
+        {get_tuple_element,{test,is_eq_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{bdi_encode_calls,1},{encode_line_items,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{pre_opt_is,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{receive_counter_wrap,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{per_key,4}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{sync_start,2}]},
+        {get_tuple_element,{test,is_list}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{open_opts,2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{extra_opts,2}]},
+        {get_tuple_element,{test,is_nil}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{parse_attrs,1}]},
+        {get_tuple_element,{test,is_nonempty_list}} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-collect_per_size/1-fun-0-',2}]},
+        {get_tuple_element,{test,is_pid}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{controlling_process,2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{controlling_process,2}]},
+        {get_tuple_element,{test,is_tagged_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{handle_error,2},{start,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{bool_opt_dom,2},
+                   {do_ensure_init_instr,3},
+                   {ensure_single_use,3},
+                   {get_def,2},
+                   {get_def,3},
+                   {get_targets,3},
+                   {new_label,1}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{handle_monitored_by,3},{sock_which_monitors,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{initial_default_algorithms,2}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" => [{format,3}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{report_terminate,5},{server_call,4}]},
+        {get_tuple_element,{test,is_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{handle_more,2}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_bdi_fill_holes,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{build_digraph_1,4},
+                   {interesting_defs,2},
+                   {join_inits_1,2},
+                   {redirect_edge,4}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{'-share_switch_2/3-lc$^0/1-0-',3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{socket_setopts,3},{socknames,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{getstat,3},{socknames,1},{terminate,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{'-get_inform_recvs/1-lc$^0/1-0-',1},
+                   {'-get_trap_recvs/1-lc$^0/1-0-',1},
+                   {'-unorder/1-lc$^0/1-0-',1},
+                   {extract_order,2},
+                   {make_varbind,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-rmns/3-lc$^0/1-0-',3},
+                   {check_subsystem,1},
+                   {error_if_empty,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{all_allocated,4},
+                   {all_allocated_as_list,4},
+                   {all_free,4},
+                   {allocated1,4}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{visit,2}]},
+        {get_tuple_element,{test,test_arity}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{handle_data,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{canonical_block,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{allocated,5}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{split_and_terminate,6}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{format_own_report,6}]},
+        {init_yregs,call} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{session,4}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{ensure_no_failing_instructions,4}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{connect,3},{connect,4}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{send_v2_trap,7},{send_v3_trap,9}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{free,3}]},
+        {init_yregs,call_ext} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-60-',1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{read_4,2}]},
+        {init_yregs,move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" => [{open_and_do,2}],
+              "lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{call,4},{open,4}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" => [{covered,3}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{'-loop/1-fun-0-',3}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{find_dest,1},{send_discovery,6}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{pread,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{do_terminate,7},{format_log,2}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{get_initial_call,2},
+                   {make_neighbour_report,1},
+                   {my_info_1,3},
+                   {wake_up,3}]},
+        {instruction_end,test_heap} =>
+            #{"lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{'-try_find_type/2-lc$^0/1-0-',2}]},
+        {make_fun3,move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{flatten_exports,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{split_start_opts,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{check_and_save,3}]},
+        {make_fun3,put_tuple2} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{parse,1}]},
+        {move,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{set_request_timer,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{get_value,6}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{collect_all_interval,4},{find_next_free,3}]},
+        {move,apply_last} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{recv,2}]},
+        {move,call} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{digraph_to_ssa,4},{redirect_test,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{do_open,6}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{normalize_mod_alg_list,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{init_alloc,1}]},
+        {move,call_last} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{session,3}]},
+        {move,get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{decode_hello,1},{ssh_connect,1}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{init,3}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" => [{module,4}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{eval_safe_bool_expr,4}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{accept,2},
+                   {connect_lookup,6},
+                   {handle_recv_more,6},
+                   {info,1},
+                   {init,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{connect,3}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{encrypt_ticket,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{file_error_close,3}]},
+        {move,put_list} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{init_disk_map,1}]},
+        {move,remove_message} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" => [{receive_messages,1}]},
+        {move,select_val} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{iv_size,1}]},
+        {move,swap} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{ensure_init,3},{redirect_phi,5},{shortcut_branches,3}]},
+        {move,test_heap} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{position,3},{position_close,3}]},
+        {move,trim} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" => [{make_passwd_fun,1}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{terminate_server,4}]},
+        {move,{test,is_eq_exact}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{get_msg_id,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{final_preferred_algorithms,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{corrupt_reason,2},{prev,2}]},
+        {move,{test,is_nil}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{eval_literal_args,2}]},
+        {move,{test,is_pid}} =>
+            #{"lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{set_group_leader,0}]},
+        {move,{test,is_tagged_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" => [{init,3}],
+              "lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{ssh_open,1}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{compile_tests,2}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{disconnect,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{write_file,2}]},
+        {move,{test,is_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" => [{ftp_connect,4}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{init_per_suite,1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_atom_table,2},{build_line_table,2}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{initial_call,1}]},
+        {put_list,get_tuple_element} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{eof_or_abort,3}]},
+        {put_list,move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{delete_config,3},{maybe_element,2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{num_call,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{collect_bool_vars,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{share_switch,2}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" =>
+                  [{controlling_process,2},{open,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{connect_open,7},{listen_open,6}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{start,2},{start_link,2},{start_monitor,2}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{hibernate,3}]},
+        {put_list,put_tuple2} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_dh_gex_groups/1-fun-0-',3}]},
+        {put_map_assoc,init_yregs} =>
+            #{"lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{allocations,1},{carriers,1}]},
+        {put_map_assoc,move} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{mk_log_msg,4}]},
+        {put_map_assoc,{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{mon_update,3},{sock_update,3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{recv_start,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{recv_start,1}]},
+        {put_map_exact,{test,is_map}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" =>
+                  [{'-set_port/2-fun-2-',2}]},
+        {put_tuple2,get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" =>
+                  [{cd,2},{delete,2},{ls,2},{recv,3},{send,3},{type,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{getstat,2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{getopts,2},{getstat,2},{recv,3},{setopts,2}]},
+        {put_tuple2,move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{session,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{init_discovery_inform,13},{mk_v2_notif,3}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{write_event,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{server_add_handler,3}]},
+        {put_tuple2,return} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" => [{exit_reason,3}]},
+        {recv_marker_clear,move} =>
+            #{"lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{alloc_hist_receive,4},{carrier_info_receive,3}]},
+        {recv_marker_reserve,move} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" => [{stop,3}]},
+        {return,call_only} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{deliver_data,4}]},
+        {return,move} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{sock_size,1}]},
+        {return,test_heap} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" => [{full_addr,1}]},
+        {return,{test,is_nil}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{'-finalize_fun_table/2-lc$^0/1-0-',2}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{start_opts,1}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{'-make_varbind_list/1-lc$^0/1-0-',1},
+                   {'-transform_taddrs/1-lc$^0/1-0-',1}]},
+        {select_tuple_arity,allocate} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_dh_gex_groups/1-fun-1-',2}]},
+        {select_tuple_arity,{test,is_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{connect,3},{decode,2}]},
+        {select_tuple_arity,{test,test_arity}} =>
+            #{"lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{order,2}]},
+        {select_val,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{decode,3},{do_decode_rpc_reply,3}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{init_tool_extensions,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{call_setopts_server,6},
+                   {exit_on_close,2},
+                   {handle_accept,6}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{state_setopts_active,5}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_pref_public_key_algs/1-fun-1-',3},
+                   {default,1},
+                   {get_value,5},
+                   {no_sensitive,2}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{filter_suites_signature,3},{padding,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_delete_in,2},
+                   {bplus_insert_in,2},
+                   {collect_interval2,5},
+                   {collect_tree2,3}]},
+        {select_val,move} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{next_packet,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{get_first_key,1}]},
+        {select_val,{test,is_eq_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" => [{bif_type,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{call_setopts_active,5},{deliver_data,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{'-member/2-fun-0-',4},
+                   {deliver_data_mode,2},
+                   {opt_categories,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{put_value,5}]},
+        {select_val,{test,is_ne_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{ensure_disjoint_paths,3}]},
+        {swap,init_yregs} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{get_targets,2}]},
+        {swap,move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{digraph_to_ssa_blk,4}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{nml,2}]},
+        {swap,{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{sock_take,2},{user_delete,2},{user_take,2}]},
+        {test,move} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{default_any,3}]},
+        {test,{test,is_map}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{default_any,3}]},
+        {test,{test,is_tagged_tuple}} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" => [{read_moduli_file,3}]},
+        {test_heap,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{rebuf,2}],
+              "lib/erts-17.1/ebin/socket_registry.beam" => [{reply,3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{module_socket,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{module_socket,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-37-',1}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{all_filters,1}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{swap_sup_handler,3}]},
+        {test_heap,allocate_heap} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{do_send_rpc,5}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{sequential_parallel,1}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{do_send_v2_inform,5},{do_send_v3_inform,7}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{eval_ops,2}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{filter_suites,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{list_to_tree,1}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{add_sup_handler,3},{terminate_supervised,4}]},
+        {test_heap,get_list} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{cont,1}]},
+        {test_heap,get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{handle_xml,2},{notify,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{do_send_v1_trap,7},{get_values,1}]},
+        {test_heap,move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" => [{open,1}],
+              "lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{connect,1},{only_open,1},{open,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" => [{pre_opt,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{check_all_varbinds,3},{do_send_v3_trap,5}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{crypto_support_filters,0}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{swap_handler,3}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{neighbours,1}]},
+        {test_heap,{test,is_eq_exact}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{mk_recv_msg,7}]},
+        {test_heap,{test,is_nonempty_list}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{cap,1}]},
+        {test_heap,{test,is_tagged_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{make_options,2}]},
+        {test_heap,{test,is_tuple}} =>
+            #{"lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{mic,4}]},
+        {trim,call} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{try_setopts,4}]},
+        {trim,init_yregs} =>
+            #{"lib/common_test-1.31.2/ebin/cth_log_redirect.beam" =>
+                  [{init,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{digraph_to_ssa,3}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{'-pp_fun/2-fun-0-',7}]},
+        {trim,move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{quickcheck,2}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{connect,3}],
+              "lib/erts-17.1/ebin/socket_registry.beam" => [{send_down,4}]},
+        {'try',get_tuple_element} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{getopts,2}]},
+        {'try',init_yregs} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{log_msg,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{call,2}]},
+        {'try',move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{make_options,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{do_opt_digraph,3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{socket_setopts,2},{stop_server,1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{adjacents,1},{get_dictionary,2}]},
+        {{bif,'=:='},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{is_odd,1}]},
+        {{bif,'=:='},{bif,'not'}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-forward_xmlns_attr/2-fun-0-',2}]},
+        {{bif,'>='},{bif,'=<'}} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{'-msort/1-fun-0-',2}]},
+        {{bif,element},allocate} =>
+            #{"lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{alloc_hist_merge_hist,3}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{anonymous_suites,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{'-mkeysort/2-fun-0-',3},
+                   {all,3},
+                   {bplus_lookup,2},
+                   {bplus_lookup_first,1},
+                   {bplus_lookup_next,2},
+                   {bplus_reorganize_tree_del,3},
+                   {bplus_reorganize_tree_ins,3},
+                   {bplus_split_leaf_2,4}]},
+        {{bif,element},move} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{suites,1}]},
+        {{bif,get},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{pattern,0}]},
+        {{bif,is_atom},call_ext_only} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-49-',1}]},
+        {{bif,is_boolean},call_ext_only} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-11-',1},
+                   {'-default/1-fun-12-',1},
+                   {'-default/1-fun-21-',1},
+                   {'-default/1-fun-35-',1},
+                   {'-default/1-fun-36-',1},
+                   {'-default/1-fun-41-',1},
+                   {'-default/1-fun-5-',1}]},
+        {{bif,is_function},move} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{check_function1,1},
+                   {check_function2,1},
+                   {check_function3,1},
+                   {check_function4,1}]},
+        {{bif,is_list},call_ext_last} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{module_exists,1}]},
+        {{bif,is_list},call_ext_only} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-64-',1},{check_string,1}]},
+        {{bif,is_map_key},allocate} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{member,2}]},
+        {{bif,map_get},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{'-bool_opt_dom/2-anonymous-0-',3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" => [{blocks,3}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-keep_set_options/2-fun-0-',3},
+                   {'-keep_user_options/2-fun-0-',3}]},
+        {{bif,map_get},{test,is_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{send_timeout,3}]},
+        {{bif,node},allocate} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" => [{proc_info,2}]},
+        {{bif,self},allocate} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" => [{get_label,1}]},
+        {{bif,self},init_yregs} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" => [{init_ack,2}]},
+        {{bif,self},move} =>
+            #{"lib/stdlib-8.1/ebin/gen_event.beam" => [{rpc,2}]},
+        {{gc_bif,'*'},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-mean/1-lc$^1/1-1-',1},
+                   {'-with_percentage/2-lc$^0/1-0-',2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_split_node_2,4},
+                   {collect_node,4},
+                   {collect_node_interval,7},
+                   {node_to_bin,9}]},
+        {{gc_bif,'+'},allocate} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_delete_in_leaf_2,4},
+                   {bplus_insert_in_leaf_2,4},
+                   {bplus_lookup_leaf_2,3},
+                   {collect_leaf,4},
+                   {pread,4}]},
+        {{gc_bif,'+'},move} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{bplus_put_rkey,3}]},
+        {{gc_bif,'-'},allocate} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{padding_with_len,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{alloc_many2,5},
+                   {bplus_delete_in_leaf_3,3},
+                   {bplus_extend_tree_3,3},
+                   {bplus_insert_in_leaf_3,3},
+                   {bplus_join_tree_3,3},
+                   {collect_all_interval,7},
+                   {move_down,4}]},
+        {{gc_bif,'-'},move} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_put_lkey,3},{collect_interval,5},{collect_tree,3}]},
+        {{gc_bif,'band'},move} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{my_buddy,3}]},
+        {{gc_bif,'bsl'},allocate} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{find_next_free,7}]},
+        {{gc_bif,byte_size},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_form,2},{chunk,2},{chunk,3}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{add_zero_padding,2}]},
+        {{gc_bif,byte_size},{test,is_binary}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{frame,2}]},
+        {{gc_bif,length},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{'-build_record_chunk/2-lc$^0/1-0-',1}]},
+        {{gc_bif,map_size},{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{mon_size,1}]},
+        {{gc_bif,'rem'},allocate} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{make_zeros,1}]},
+        {{gc_bif,round},{test,is_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{in_interval,2}]},
+        {{test,is_atom},allocate} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" => [{valid_hash,2}]},
+        {{test,is_atom},select_val} =>
+            #{"lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{hash_algorithm,1},{sign_algorithm,1}]},
+        {{test,is_binary},allocate} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-make_passwd_fun/1-Chk/1-0-',3}]},
+        {{test,is_boolean},allocate} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{which_sockets,1}]},
+        {{test,is_boolean},move} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{check_silently_accept_hosts,1}]},
+        {{test,is_eq_exact},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{chunk,1},
+                   {decode_rpc_reply,3},
+                   {frame,1},
+                   {maybe_io_lib_format,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{collect_phi_args,2},{covered_1,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{bind_addr,4},{state_setopts_server,5}],
+              "lib/runtime_tools-2.5/ebin/instrument.beam" =>
+                  [{alloc_hist_receive_1,4},{carrier_info_receive_1,3}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{send_discovery_inform,5}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{config_val,3}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{cipher,5},
+                   {cipher_init,3},
+                   {decipher,6},
+                   {generic_block_cipher_from_bin,4},
+                   {security_parameters,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_extend_tree_2,5},
+                   {bplus_join_tree_2,5},
+                   {bplus_select_sub_tree_2,3},
+                   {bplus_split_leaf_3,5},
+                   {bplus_split_node_3,5},
+                   {disk_map,1},
+                   {disk_map_pread,1},
+                   {disk_map_segment,2},
+                   {disk_map_segment_p,2},
+                   {lookup_next_leaf_2,4},
+                   {tcmp,4},
+                   {vformat,2}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{trans_init,3}]},
+        {{test,is_eq_exact},get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{opt_digraph_top,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{canonical_arg,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{sockaddrs,3}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{server_add_handler,4}]},
+        {{test,is_eq_exact},move} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{close,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{call,2},{handle_recv_error_exit_on_close,3}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{prf_algorithm,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{reset_cache,1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{p,2}]},
+        {{test,is_eq_exact},select_val} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{which_module_exists,1}],
+              "lib/erts-17.1/ebin/socket_registry.beam" => [{mk_log_msg,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{bad_object,2}]},
+        {{test,is_eq_exact},{bif,'=:='}} =>
+            #{"lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{'-format_exception/5-fun-0-',3}]},
+        {{test,is_eq_exact},{test,is_map}} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" => [{delete_key,5}]},
+        {{test,is_eq_exact},{test,is_ne_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{pre_are_args_bool,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-13-',1},
+                   {'-default/1-fun-15-',1},
+                   {'-default/1-fun-16-',1},
+                   {'-default/1-fun-24-',1},
+                   {'-default/1-fun-30-',1},
+                   {'-default/1-fun-43-',1},
+                   {'-default/1-fun-6-',1},
+                   {'-default/1-fun-63-',1},
+                   {'-default/1-fun-7-',1}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{decrypt_ticket,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{sync,1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{dict_find_info,3}]},
+        {{test,is_eq_exact},{test,is_nonempty_list}} =>
+            #{"lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{transform_taddr,2}]},
+        {{test,is_eq_exact},{test,is_tagged_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{socket_setopt_value,3}]},
+        {{test,is_eq_exact},{test,is_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{socket_getopt_value,2}]},
+        {{test,is_ge},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{negative_to_bytes,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{open_opts,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{extra_opts,1}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{mac_hash,7}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{log2,1}]},
+        {{test,is_ge},get_tuple_element} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{alloc_many1,5}]},
+        {{test,is_ge},{test,is_lt}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{ensure_sockaddrs,4}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{find_first_free,4},{free_in_pos,4}]},
+        {{test,is_integer},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{bdi_name_to_term,1},{encode,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{getstat_div,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{check_non_neg_integer,1},{check_pos_integer,1}]},
+        {{test,is_integer},move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{call,3}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{chars_limit_opt,1}]},
+        {{test,is_list},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{create_subscription,4},{create_subscription,5}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{traverse_commands,2},{traverse_commands,3}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-1-',1},
+                   {'-default/1-fun-10-',1},
+                   {put_internal_value,2},
+                   {put_user_value,2}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{format_term,2}]},
+        {{test,is_list},move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{edit_config,5}]},
+        {{test,is_list},{test,is_map}} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" => [{handle_options,3}]},
+        {{test,is_map},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{create_subscription,2},{create_subscription,3}],
+              "lib/common_test-1.31.2/ebin/cth_log_redirect.beam" =>
+                  [{add_log_category,2},{log,2}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_bdi_instrs,1},{build_record_chunk,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{do_sub_arg,2},{get_phi_info_single_use,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{bind_addr,4},
+                   {connect_lookup,3},
+                   {count_wrap,2},
+                   {counter_value,5},
+                   {handle_connected,3},
+                   {handle_recv,4},
+                   {handle_recv_error,5},
+                   {socket_open,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{cleanup_recv_reply,4},
+                   {counter_value,3},
+                   {handle_info,4},
+                   {handle_recv_start,5},
+                   {recv_data_deliver,4},
+                   {socket_open,4},
+                   {wrap_counter,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-61-',1},{'-handle_options/3-fun-2-',5}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{calc_mac_hash,4},{filter_suite,2}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{limit_format,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{format_log_multi,2},
+                   {format_log_single,2},
+                   {limit_report,2},
+                   {p,1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{report_cb,2}]},
+        {{test,is_map},allocate_heap} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{'-get_phi_info_instr/3-anonymous-0-',3}]},
+        {{test,is_map},move} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{address,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{address,1},{handle_recv_error,4}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{security_parameters,3},{security_parameters_1_3,2}]},
+        {{test,is_ne},{bif,'=='}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{read_size,2}]},
+        {{test,is_ne_exact},allocate} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-9-',2}]},
+        {{test,is_ne_exact},move} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{truncate,3}]},
+        {{test,is_ne_exact},{test,is_eq_exact}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{add_code_pathz,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{are_equivalent,5}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{collect_leaf_interval,6}]},
+        {{test,is_nil},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{acc,2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-print_frequency_ranges/1-fun-0-',2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{leafs_to_nodes,4},{pwrite,2}]},
+        {{test,is_nil},get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{decode_caps,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{open_lookup,2}]},
+        {{test,is_nil},{test,is_nonempty_list}} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{normalize_mod_alg_list,4}]},
+        {{test,is_nil},{test,is_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{decode_data,1},{decode_ok,1}]},
+        {{test,is_nonempty_list},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{chunk,3},
+                   {decode_streams,1},
+                   {encode_rpc_operation,2},
+                   {indent_line,3},
+                   {indent_line1,3},
+                   {recv,2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{get_frequencies_no_range,4}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" => [{encode_list,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{order_args,3},{redirect_phi_1,5},{split_dom_block_is,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{'-externalize_getopts/1-lc$^0/1-0-',1},
+                   {'-internalize_setopts/1-lc$^0/1-0-',1},
+                   {'-socket_setopts/2-lc$^0/1-0-',1},
+                   {call_getopts,5}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{ctrl2ancdata,2},
+                   {deliver_data_mode_bin,1},
+                   {setopts_split,4},
+                   {state_getopts,5},
+                   {state_setopts,4}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{'-send_v1_trap/6-lc$^0/1-0-',1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-check_input_ok/1-lc$^0/1-0-',1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{cmp,2}]},
+        {{test,is_nonempty_list},get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-decode_streams/1-lc$^0/1-0-',1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{'-build_bdi_instrs/1-lc$^0/1-1-',1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{build_digraph_is,6}]},
+        {{test,is_nonempty_list},move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{decode_send,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{bool_opt_rewrite,5}]},
+        {{test,is_nonempty_list},{test,is_nil}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{build_digraph_is_1,7}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{call_setopts,4},
+                   {counter_keys_1,1},
+                   {is_map_keys,2},
+                   {socket_copy_opts,2},
+                   {socket_copy_opts,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{deliver_data_mode_bin,2}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{bplus_put_subtree,2},{mkeysearch2,3}]},
+        {{test,is_pid},{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{user_update,3}]},
+        {{test,is_port},allocate} =>
+            #{"lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{listen,2}]},
+        {{test,is_reference},{test,is_map}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{mon_delete,2},{mon_lookup,2},{mon_take,2}]},
+        {{test,is_tagged_tuple},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" => [{handle_msg,2}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{handle_msg,2}],
+              "lib/common_test-1.31.2/ebin/cth_log_redirect.beam" =>
+                  [{pre_end_per_group,4}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{get_phi_info_instr,3},{split_dom_block,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{is_forbidden,2},{shortcut_nonempty_block,2}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{send,3},{send,4}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{monitor,1},{socket_setopt_value,2},{socket_to_list,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{cleanup_recv,4},
+                   {handle_closed,4},
+                   {handle_recv,4},
+                   {handle_shutdown,3},
+                   {monitor,1},
+                   {send,2},
+                   {socket_to_list,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" => [{save,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{alloc,2},{alloc_many,4},{corrupt_file,2},{write,2}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" => [{terminate,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{'-do_unlink/2-fun-0-',2},
+                   {'-format_status/2-fun-0-',4},
+                   {'-system_code_change/4-fun-0-',4},
+                   {'-terminate_supervised/4-fun-0-',4},
+                   {fix_reason,1},
+                   {stop_handlers,2}]},
+        {{test,is_tagged_tuple},get_tuple_element} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{handle_unexpected,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{handle_unexpected,4}]},
+        {{test,is_tagged_tuple},jump} =>
+            #{"lib/stdlib-8.1/ebin/dets_utils.beam" => [{ipread,3}]},
+        {{test,is_tagged_tuple},move} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ssh.beam" =>
+                  [{do_recv_response,5}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{abort,2},{eof,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{completion_status_reason,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{terminate,3}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" => [{filter,3}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{get_freelists,1}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{handler,1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{await_DOWN,2}]},
+        {{test,is_tagged_tuple},{test,is_nonempty_list}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" => [{setopts,2}]},
+        {{test,is_tagged_tuple},{test,is_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{handle_closed,4}]},
+        {{test,is_tuple},allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{handle_msg,3},{opt,2},{sax_event,2},{session_opt,2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-do_present_result/7-fun-1-',6}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{encode_arg,2},{make_op,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" => [{all_same,1}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{share_terminator,2}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" =>
+                  [{ensure_sockaddrs,3},{set_port,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{curated_error_reason,2},
+                   {handle_active,4},
+                   {handle_connect,6},
+                   {handle_event,4},
+                   {handle_recv_packet,6},
+                   {next_packet,4},
+                   {socket_send_reason,1},
+                   {split_open_opts,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{deliver_data,2},
+                   {handle_event,4},
+                   {handle_reading,4},
+                   {make_cmsghdr,1},
+                   {send,4},
+                   {send,5},
+                   {socket_getopt,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{localise_type,2}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-4-',1},
+                   {'-default/1-fun-8-',1},
+                   {check_dh_gex_groups,1},
+                   {put_socket_value,2}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{all_suites,1},{is_supported_sign,2}],
+              "lib/stdlib-8.1/ebin/error_logger_tty_h.beam" =>
+                  [{handle_event,2},{init,1},{parse_event,2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{decode_msg,7},{handle_msg,6},{replace,3}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{exit_p,3}]},
+        {{test,is_tuple},allocate_heap} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{send,3}]},
+        {{test,is_tuple},get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{init,3}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{send_trap_pdus,10}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-0-',1}]},
+        {{test,is_tuple},move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{build_literal_chunk,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{collect_digraph_blocks,5}],
+              "lib/erts-17.1/ebin/socket_registry.beam" => [{loop,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{send,2},{send_result,4},{sendfile,4},{terminate,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{getopt_categories,1},{setopt_categories,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-handle_options/3-fun-0-',2}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{new_handler,2}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{sync_start_monitor,2}]},
+        {{test,is_tuple},{test,is_eq_exact}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{filter,1},{ssh_send,2}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" => [{flag_to_bit,1}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{ok,2},{socket_getopt,3},{socket_setopt,3}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" => [{ok,2}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{deliver_recv,3}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-47-',1}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{scheme_to_components,1},{signature_scheme,1}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{report_error,5}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{crash_report,4}]},
+        {{test,is_tuple},{test,is_ne_exact}} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{cancel_monitor,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" => [{pwrite,3}]},
+        {{test,is_tuple},{test,is_nonempty_list}} =>
+            #{"lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{delete,2},{search,2},{split,3}]},
+        {{test,is_tuple},{test,is_tagged_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" => [{acc,3}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" =>
+                  [{'-init/3-fun-0-',2}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{encode_alloc_list_1,3}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{eaten_by_phi,2},
+                   {ensure_init_used_1,3},
+                   {eval_instr,3},
+                   {interesting_defs_is,3},
+                   {pre_is_phi_bool,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_share.beam" =>
+                  [{canonical_is,3}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{call_setopts_result,3},
+                   {close_server,1},
+                   {default_active_true,1}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{default_active_true,1}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{send_v1_trap,6},{transform_taddrs,1}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{'-default/1-fun-3-',1},{'-default/1-fun-58-',1}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{format_rep,4}]},
+        {{test,test_arity},{test,is_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{socket_setopt_opts,4}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{delete_oid_from_varbinds,2}]},
+        {move,init_yregs,different_allocation} =>
+            #{"lib/common_test-1.31.2/ebin/ct_ftp.beam" =>
+                  [{get_handle,1},{open,3}],
+              "lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{'-protocol_vsn/2-lc$^0/1-0-',2},{get_handle,1}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-print_frequency/0-fun-1-',1},
+                   {mean,1},
+                   {present_result,5},
+                   {prt_val,3}],
+              "lib/common_test-1.31.2/ebin/ct_ssh.beam" => [{get_handle,1}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{assemble_function,3},
+                   {encode1,2},
+                   {encode_alloc_list,2},
+                   {encode_op_1,3},
+                   {on_load,2},
+                   {set_vsn_attribute,2}],
+              "lib/compiler-10.0.6/ebin/beam_ssa_bool.beam" =>
+                  [{'-digraph_to_ssa/4-lc$^0/1-0-',2},
+                   {'-digraph_to_ssa_blk/4-lc$^0/1-0-',2},
+                   {add_external_vertices,3},
+                   {add_succ_fail_edges,4},
+                   {ensure_init_instr,4},
+                   {eval_bs,3},
+                   {follow_branch,2},
+                   {get_phi_info,3},
+                   {pre_eval_op,2},
+                   {redirect_test_1,3},
+                   {sub_arg,2}],
+              "lib/erts-17.1/ebin/socket_registry.beam" =>
+                  [{do_which_sockets,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{connect_lookup,4},
+                   {connect_loop,4},
+                   {controlling_process,3},
+                   {handle_close,5},
+                   {wrap_counters,4}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{controlling_process,3}],
+              "lib/parsetools-2.8/ebin/yeccscan.beam" => [{scan,3}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" =>
+                  [{do_send_v2_trap,4},
+                   {init_v2_inform,10},
+                   {make_v1_trap_pdu,5},
+                   {mk_addr_communities,1},
+                   {process_oid,2},
+                   {send_discovery_pdu,13}],
+              "lib/ssh-6.0.6/ebin/ssh_options.beam" =>
+                  [{check_dir,1},
+                   {check_modify_algorithms,1},
+                   {check_pref_public_key_algs,1},
+                   {normalize_mod_algs,4},
+                   {rm_unsup,4}],
+              "lib/ssl-11.7.7/ebin/ssl_cipher.beam" =>
+                  [{encrypt_data,4},{filter_suites,1}],
+              "lib/stdlib-8.1/ebin/dets_utils.beam" =>
+                  [{all_free,1},
+                   {family,1},
+                   {find_next_allocated,3},
+                   {mkeysearch,3},
+                   {next,3},
+                   {pread_close,4},
+                   {tree_to_bin2,7},
+                   {undo_free,4}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" =>
+                  [{check_response,2},
+                   {check_response,3},
+                   {fetch_msg,6},
+                   {handle_exit,4},
+                   {init_it,6},
+                   {receive_response,2},
+                   {receive_response,3},
+                   {reqids_add,3},
+                   {reqids_size,1},
+                   {reqids_to_list,1},
+                   {server_delete_handler,4},
+                   {server_swap_handler,6},
+                   {server_swap_handler,7},
+                   {wait_response,2},
+                   {wait_response,3}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" =>
+                  [{get_process_info,2},
+                   {get_process_messages,1},
+                   {make_dummy_args,2},
+                   {sub,3}]},
+        {move,init_yregs,equal_allocation} =>
+            #{"lib/erts-17.1/ebin/socket_registry.beam" => [{request,1}],
+              "lib/kernel-11.0.4/ebin/gen_sctp.beam" => [{set_port,5}],
+              "lib/snmp-5.20.5/ebin/snmpa_trap.beam" => [{init_v3_inform,11}]},
+        {move,init_yregs,other_context} =>
+            #{"lib/common_test-1.31.2/ebin/ct_netconfc.beam" =>
+                  [{forward_xmlns_attr,2}],
+              "lib/common_test-1.31.2/ebin/ct_property_test.beam" =>
+                  [{'-sequential_parallel/1-lc$^0/1-0-',2}],
+              "lib/compiler-10.0.6/ebin/beam_asm.beam" =>
+                  [{insert_on_load_instruction,2}],
+              "lib/kernel-11.0.4/ebin/gen_tcp_socket.beam" =>
+                  [{handle_send_error,5}],
+              "lib/kernel-11.0.4/ebin/gen_udp_socket.beam" =>
+                  [{getstat_avg,4}],
+              "lib/stdlib-8.1/ebin/gen_event.beam" => [{call1,3},{call1,4}],
+              "lib/stdlib-8.1/ebin/proc_lib.beam" => [{init_fail,3}]}},
+  same_opcode_sequences => 0,unreadable => []}.

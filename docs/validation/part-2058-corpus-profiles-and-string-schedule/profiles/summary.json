@@ -1,0 +1,33 @@
+{
+  "SourceCommit": "e9732eabd832a39bb2439f24fef54bdae0c8526c",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "DiagnosticSha256": "61B605A736ABF8D257CFE901B45ABAAD93F40D523A9ECCEB32B9083D0BEA6CFE",
+  "CorpusReportSha256": "D078014E42BE20C49B63904FBA6A495B23291578F6524913F1683BD2302DDF5E",
+  "FullInventorySha256": "27CEA39F51E645E68B915F5FDCD46A1AC93867281802D4AE12E5839CFCB446A1",
+  "Total": 1366,
+  "Counts": [
+    {
+      "Name": "Assembly, Equal",
+      "Count": 1
+    },
+    {
+      "Name": "ManagedSource, Different",
+      "Count": 825
+    },
+    {
+      "Name": "ManagedSource, Equal",
+      "Count": 540
+    }
+  ],
+  "NonManagedSource": [
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\prim_eval.beam",
+      "DirectStatus": "Equal",
+      "Source": "lib\\erts-17.1\\src\\prim_eval.erl",
+      "Kind": "Assembly",
+      "AssemblyExists": true,
+      "ProfileSource": "c:/ldisk/jenkins/workspace/WindowsWSL_maint-29-opu/otp_src/erts/preloaded/src/prim_eval.S"
+    }
+  ],
+  "GenerationOrCompilationPerformed": false
+}

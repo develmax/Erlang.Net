@@ -1,0 +1,5 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10716}
+FAIL compiler/beam/types-atom-comparisons-on-checked-fallthrough: System.InvalidOperationException: Atom refinement must be limited to the checked operand on the successful guard edge.
+   at Erlang.Tests.BeamDominatedAtomComparisonChecks.Run()
+   at Program.<Main>$(String[] args)
+0/1 passed

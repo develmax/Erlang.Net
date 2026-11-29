@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/allocates-only-for-guarded-module-tail-apply",
+    "compiler/beam/emits-source-case-with-independent-frame-owners",
+    "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+    "compiler/beam/rebuild-installed-otp-release-images",
+    "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+    "compiler/beam/sinks-an-independent-argument-clobber-past-a-reload"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/sinks-an-independent-argument-clobber-past-a-reload",
+      "Status": "Passed",
+      "Milliseconds": 1901
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-record-frame-to-its-call",
+      "Status": "Passed",
+      "Milliseconds": 1374
+    },
+    {
+      "Name": "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/emits-source-case-with-independent-frame-owners",
+      "Status": "Passed",
+      "Milliseconds": 1066
+    },
+    {
+      "Name": "compiler/beam/allocates-only-for-guarded-module-tail-apply",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/rebuild-installed-otp-release-images",
+      "Status": "Passed",
+      "Milliseconds": 22299
+    }
+  ]
+}

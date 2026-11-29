@@ -29,6 +29,9 @@ public sealed partial class Parser
         tokens = sourceTokens;
     }
 
+    internal Func<string, bool>? AdmitParseTransform { get; init; }
+    internal bool HasDeferredParseTransform { get; private set; }
+
     internal RecordDefinition? FindDebugRecord(string name) => records.GetValueOrDefault(name);
 
     internal Token? FindDebugOperator(Expr expression) => debugOperators.GetValueOrDefault(expression);
@@ -118,7 +121,7 @@ public sealed partial class Parser
         List<(string Name, int Arity)>? declaredNifs = null;
         string? onLoad = null;
         int onLoadOffset = 0;
-        var callBindings = new SourceCallBindingBuilder();
+        var callBindings = new SourceCallBindingBuilder(AdmitParseTransform);
         while (Current.Kind != LexerTokenKinds.EndOfInput)
         {
             if (Take(ErlangSyntaxTokens.AttributeIntroducer))
@@ -361,6 +364,7 @@ public sealed partial class Parser
             if (!nativeRecords.ContainsKey(name))
                 throw RecordError(records.ContainsKey(name) ? NativeRecordDiagnostics.TupleExport : NativeRecordDiagnostics.Undefined(name));
         }
+        HasDeferredParseTransform = callBindings.HasDeferredParseTransform;
         ComprehensionSourceBindings.Bind(result);
         SourceContinuationBindings.Bind(result);
         Semantics.Validate(result);

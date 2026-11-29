@@ -1,0 +1,50 @@
+[
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\gen_tcp_socket.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 102280,
+    "ReferenceSha256": "26AA6598B47F9331CF7A7F2F561BA3B23D6FD3C97D21CB5E2B77185ECAE96541",
+    "CandidateSha256": "26AA6598B47F9331CF7A7F2F561BA3B23D6FD3C97D21CB5E2B77185ECAE96541"
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\inet_res.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 55860,
+    "ReferenceSha256": "DE8FECCB5B337F37275FEBCBD0D19BD700EB324AC7E66F12A586547A5ECCC794",
+    "CandidateSha256": "DE8FECCB5B337F37275FEBCBD0D19BD700EB324AC7E66F12A586547A5ECCC794"
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\socket.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 157648,
+    "ReferenceSha256": "78175BEF92D092EB6EA4A734C85B84EB94140436DAA722E63F0D0270F953F904",
+    "CandidateSha256": "78175BEF92D092EB6EA4A734C85B84EB94140436DAA722E63F0D0270F953F904"
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\user_sup.beam",
+    "Direct": "Equal",
+    "Status": "Equal",
+    "Bytes": 5624,
+    "ReferenceSha256": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59",
+    "CandidateSha256": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59"
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\tls_gen_connection.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 54020,
+    "ReferenceSha256": "4C6B69072D77A2556C2DD14F35C7F23BCB93DBA46DD78FE2874571FF4C65B4B9",
+    "CandidateSha256": "4C6B69072D77A2556C2DD14F35C7F23BCB93DBA46DD78FE2874571FF4C65B4B9"
+  },
+  {
+    "Beam": "lib\\tools-4.2.3\\ebin\\xref_scanner.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 6324,
+    "ReferenceSha256": "F4255E3DFD2F2E575A955DB60A761B440F0A35A434707CB3CD0C5B22FB66FF9A",
+    "CandidateSha256": "F4255E3DFD2F2E575A955DB60A761B440F0A35A434707CB3CD0C5B22FB66FF9A"
+  }
+]

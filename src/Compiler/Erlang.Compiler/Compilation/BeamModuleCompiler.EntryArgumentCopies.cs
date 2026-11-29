@@ -4,6 +4,95 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private byte[]? ReusePreCallConstructorInputs(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            || !(code.Span.Contains(PutList) || code.Span.Contains(PutTuple))
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
+        {
+            return null;
+        }
+
+        var (body, stackOperands) = decoded;
+        var edits = new Dictionary<int, (int End, BeamOperand Source)>();
+        BeamProjectionFlow? flow = null;
+        for (int allocation = 0; allocation + 3 < body.Count; allocation++)
+        {
+            if (body[allocation] is not
+                { Definition.Opcode: Allocate or AllocateHeap, Operands: [{ Value.Sign: > 0 }, ..] })
+            {
+                continue;
+            }
+
+            int call = allocation + 1;
+            bool constructs = false;
+            while (call < body.Count && body[call].Definition.Opcode is
+                (Line or InitYRegisters or Move or GetTupleElement or GetList or GetHead or GetTail or TestHeap
+                or BifZero or BifOne or BifTwo or BifThree or GcBifOne or GcBifTwo or GcBifThree or PutList or PutTuple))
+            {
+                constructs |= body[call].Definition.Opcode is PutList or PutTuple;
+                call++;
+            }
+
+            if (!constructs || call >= body.Count || !IsFrameTrimCall(body[call].Definition.Opcode))
+            {
+                continue;
+            }
+
+            // There is no interior label that can bypass an initial save.
+            // Use the full register transfer proof for BIFs and heap checks.
+            for (int save = allocation + 1; save + 1 < call; save++)
+            {
+                if (body[save] is not
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } source,
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } slot]
+                    } || (flow ??= new BeamProjectionFlow(body)).PlanEntryRegisterUses(
+                        allocation,
+                        save,
+                        call,
+                        source,
+                        slot
+                    ) is not { Uses: var uses })
+                {
+                    continue;
+                }
+
+                var constructors = uses.Where(pair => body[pair.Key].Definition.Opcode is PutList or PutTuple
+                    && !body[pair.Key].Operands.Any(operand => operand.TypeIndex.HasValue
+                        && SameProjectionRegister(operand, slot))).ToDictionary();
+                RecordEntryArgumentUses(
+                    body,
+                    stackOperands,
+                    constructors,
+                    slot,
+                    edits
+                );
+            }
+
+            allocation = call;
+        }
+
+        if (edits.Count == 0)
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream(code.Length);
+        int copied = 0;
+        foreach (var (start, (end, source)) in edits.OrderBy(pair => pair.Key))
+        {
+            output.Write(code.Span[copied..start]);
+            WriteRegister(output, source);
+            copied = end;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     private static byte[]? EliminateEntryArgumentCopies(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,
@@ -33,7 +122,12 @@ internal sealed partial class BeamModuleCompiler
             int allocation = entry + 1;
             while (allocation < end && (body[allocation].Definition.Opcode is Label or Line
                 || IsEntryFramePredicate(body[allocation].Definition.Opcode)
-                || IsUnframedEntryProjection(body[allocation])))
+                || IsUnframedEntryProjection(body[allocation])
+                || body[allocation] is
+                {
+                    Definition.Opcode: BifZero,
+                    Operands: [_, { Kind: BeamOperandParameters.X }]
+                }))
             {
                 allocation++;
             }
@@ -113,6 +207,13 @@ internal sealed partial class BeamModuleCompiler
                     slot
                 ) is { } plan && plan.RemoveSpill == removeSpills)
                 {
+                    // Retain branch-owned copies beyond the initial call setup.
+                    // Their locations also constrain slot reuse on checked exits.
+                    if (allowFramelessBranches && !removeSpills && plan.Uses.Keys.Any(use => use >= setupEnd))
+                    {
+                        continue;
+                    }
+
                     foreach (var (use, (before, register, extended)) in plan.EarlyLoads)
                     {
                         if (extended)

@@ -1,5 +1,61 @@
 # Compatibility overview
 
+Part 2074 makes the existing storage rollback test exercise dispatcher rejection and actual owner cleanup. Runtime behavior and registered compatibility retain the Part 2071 evidence scope. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
+Part 2073 preserves the Monitor645 source identity on Windows checkouts. The managed compatibility classifications and runtime coverage use the Part 2071 evidence. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
+
+Part 2072 refreshes validation source identities after the ETS regression. Readiness retains 733 registered MFAs and the existing compatibility classifications. [Validation](validation/part-2072-pr144-source-admission/README.md).
+
+Part 2071 verifies the indexed ETS package against the complete managed catalog and the original native and packaging scopes. The registry remains at 733 MFAs, with 180 verified, 514 needing verification and 39 known differences. The native release sample has seven exact images and one preloaded preparation-only case. [Validation](validation/part-2071-ets-connected-regression/README.md).
+
+Part 2070 preserves exact integer ETS key grouping, mixed numeric key semantics and fixation in the selected runtime contracts. Two complete source-built release images match and load. Public exports and classifications stay unchanged. [Validation](validation/part-2070-ets-integer-index/README.md).
+
+Part 2069 adds 16 exact physical BEAM outputs and Windows ERTS preparation results, with selected record expansion and graph execution and rejection cases. Whole-release acceptance continues. [Validation](validation/part-2069-native-release-delta/README.md).
+
+Part 2068 records two exact trial images and matching pinned ERTS exports. The implementation was restored after building the isolated candidate. The unchanged compiler continues the full comparison. [Validation](validation/part-2068-large-root-observation/README.md).
+
+Part 2067 confirms 17 persisted files and their ERTS preparation, with separate Diameter and Merl execution results. The worklist records 670 historical direct paths awaiting a source witness. [Validation](validation/part-2067-updated-ranked-worklist/README.md).
+
+Part 2066 adds an exact qlc_pt comparison, bringing the archived distinct formerly differing files to 148. Seven selected images have native load results from Part 2064. QLC candidate execution waits for the separate saved image. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
+
+Part 2065 confirms four exact outputs under two GC settings, with matching installed image hashes and native loading for all eight generated files. This comparison changes no compiler algorithms, registered APIs or compatibility classifications. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
+
+Part 2064 verifies seven additional complete source-built images and their native admission, with separate beam_dict and ms_transform behavior checks. There are 147 archived distinct source gains relative to the frozen direct comparison. The original qlc_pt file write failed before comparison. [Validation](validation/part-2064-string-transform-witnesses/README.md).
+
+Part 2063 records the full managed test report and the recovered Windows project gate on the frozen compiler package. Registration remains 733 MFAs across 21 modules. Corpus byte equality, native loading and execution results retain their separate scopes. [Validation](validation/part-2063-connected-regression-continuation/README.md).
+
+Part 2062 confirms whole-file equality and pinned ERTS loading on 24 frame families from separate applications. Selected compiler cleanup and XPath tokenization and rejection agree. [Validation](validation/part-2062-frame-family-source-witnesses/README.md).
+
+Part 2061 admits every release input to its source or assembly path. It records fifteen reference section types and the actual source profile options. Byte and execution acceptance remain separate. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
+
+Part 2060 confirms 48 source-built whole-file outputs across the explicit ranked scope. Windows ERTS loads the images and matches exports. Binary TFTP continuation, final data and rejection match the pinned release. [Validation](validation/part-2060-ranked-source-residuals/README.md).
+
+Part 2059 preserves exact direct and source-mode HTTP and assembly controls while taking comparison inputs in manifest order. Windows ERTS prepares both images and checks their scoped exports. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).
+
+Part 2058 confirms admission profiles for every release image, including the installed assembly input for prim_eval. This inventory measures routes. The whole-file comparison remains a separate gate. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
+Part 2057 preserves transformed debug forms and reproduces the complete Windows merl_transform and HTTP control images. Selected Merl rewrites and controls, Diameter header queries and LDAP BER outcomes agree with pinned ERTS. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).
+
+Part 2056 confirms both HTTP control images during an isolated indexing experiment. The separate beam_opcodes generated-source control matches whole-file bytes and selected opcode conversions and rejection. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).
+
+Part 2055 verifies whole-file equality of 52 formerly different direct images using the pinned source passes. Native loading and export observations pass, including two sticky-module retakes. Selected atomics and maps calls produce the same outcomes as the reference. [Validation](validation/part-2055-independent-source-pass-workers/README.md).
+
+Part 2054 confirms the complete maps and httpd_esi images from source passes. Windows OTP agrees on thirteen outcomes and the ordinary loader retains its external-function factory and malformed-input checks. [Validation](validation/part-2054-source-pass-literal-framing/README.md).
+
+Part 2026 restores the 13,088-byte Windows dbg_wx_settings image. Pinned ERTS confirms generated directory workflow results with controlled GUI substitutes. [Validation](validation/part-2026-cold-case-locations/README.md).
+
+Part 2025 restores all 4,276 bytes of Windows dbg_wx_break.beam. Pinned ERTS loads the captured generated image and the changed ETS adapter. Six synthetic native observations also match. [Validation](validation/part-2025-owned-call-frames/README.md).
+
+Part 2022 preserves three exact controls and matches the selected native ETS, DETS and Mnesia storage operations. The eight-file comparison has 3 Equal, 5 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2022-dictionary-construction-roots/README.md).
+
+Part 2021 restores the exact Windows OTP 29.1.1 yeccscan image and matches native scanner results. The selected release comparison has 3 Equal, 1 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2021-typed-catch-results/README.md).
+
+Part 2020 verifies the reused terminal case contract and its selected, rejected and repeated-binding paths. All 55 scoped Windows release outputs retain their hashes and status. [Validation](validation/part-2020-terminal-case-projections/README.md).
+
+Part 2019 records 31 changed images, three smaller frame-width gaps and one new normalized function match. The final 39-file Windows OTP comparison has 2 Equal, 37 Different, zero Unsupported and zero SourceRejected. [Validation](validation/part-2019-entry-argument-roots/README.md).
+
+Part 2018 measures 12 changing images and five narrower frame size gaps. The 23-file Windows OTP 29.1.1 sample retains 2 Equal, 21 Different, zero Unsupported and zero SourceRejected. Three changed modules match ten pinned native observations and six message effects. [Validation](validation/part-2018-checked-heap-roots/README.md).
+
 Part 2017 validates the focused compiler contracts and native behavior. The uncached 11-image sample retains 2 Equal, 9 Different, 0 Unsupported, and 0 SourceRejected. All nine differing images prepare in ERTS. [Validation](validation/part-2017-pr143-platform-compiler/README.md).
 
 Part 2016 verifies computed map lookup behavior and effects across four original ERTS calls. The synthetic fixture remains Different in whole-image comparison. The four release representatives retain their previous statuses. [Validation](validation/part-2016-pr143-computed-key-trim/README.md).

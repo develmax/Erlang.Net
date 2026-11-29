@@ -1,0 +1,17 @@
+{"Partial":true,"SelectedCount":2,"TotalCount":10718}
+2026-11-29 10:16:40.018096 
+    args: [crypto,{badarg,[{erlang,load_nif,["d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/crypto-5.10/priv/lib/crypto",{302,<<"d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/crypto-5.10/priv/lib/crypto">>,false}],[{error_info,#{module=>erl_erts_errors}}]},{crypto,on_load,0,[{file,"crypto.erl"},{line,4479}]},{code_server,'-schedule_on_load/4-fun-0-',1,[{file,"code_server.erl"},{line,1392}]}]},10]
+    label: {error_logger,warning_msg}
+    format: "The on_load function for module ~s returned:~n~P\n"
+=WARNING REPORT==== 29-Nov-2026::10:16:40.018096 ===
+The on_load function for module crypto returned:
+{badarg,[{erlang,load_nif,
+                 ["d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/crypto-5.10/priv/lib/crypto",
+                  {302,...}],
+                 [{error_info,...}]},
+         {crypto,on_load,0,[{...}|...]},
+         {code_server,'-schedule_on_load/4-fun-0-',1,[...]}]}
+
+PASS runtime/library453/original-named-kernel-no-listener-full-outcomes
+PASS runtime/prim-tty412/real-redirected-resource-foreign-and-closed-owner
+2/2 passed

@@ -1,0 +1,65 @@
+diff --git a/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs b/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
+index 23aa65738..bab8f6c61 100644
+--- a/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
++++ b/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
+@@ -122,13 +122,20 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
+                 module.Name,
+                 function,
+                 arity,
+-                (context, arguments) => Execution.InvokeAsync(
+-                    module,
+-                    function,
+-                    context,
+-                    arguments,
+-                    null
+-                ),
++                (context, arguments) => function is "module" or "forms" or "noenv_forms" or "parse_transform" or "core_transform" or "from_records" or "to_records"
++                    ? InvokeWithPassTiming(
++                        module,
++                        function,
++                        context,
++                        arguments
++                    )
++                    : Execution.InvokeAsync(
++                        module,
++                        function,
++                        context,
++                        arguments,
++                        null
++                    ),
+                 module
+             );
+         }
+@@ -136,6 +143,32 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
+         runtime.Modules.PublishModule(module.Name);
+     }
+ 
++    private static async ValueTask<Term> InvokeWithPassTiming(
++        ModuleDefinition module,
++        string function,
++        ProcessContext context,
++        IReadOnlyList<Term> arguments
++    )
++    {
++        long started = System.Diagnostics.Stopwatch.GetTimestamp();
++        Console.Error.WriteLine($"begin {DateTimeOffset.UtcNow:O} {module.Name}:{function}/{arguments.Count}");
++        try
++        {
++            return await Execution.InvokeAsync(
++                module,
++                function,
++                context,
++                arguments,
++                null
++            );
++        }
++        finally
++        {
++            double seconds = System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalSeconds;
++            Console.Error.WriteLine($"end {DateTimeOffset.UtcNow:O} {module.Name}:{function}/{arguments.Count} {seconds:R}");
++        }
++    }
++
+     private void RegisterHostServices()
+     {
+         ModuleRegistry modules = runtime.Modules;

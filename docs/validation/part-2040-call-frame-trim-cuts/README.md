@@ -1,0 +1,16 @@
+# Part 2040 — Trim direct call frames at their last reads
+
+The pinned beam_trim pass derives its relocation recipe from actual liveness and then checks whether the candidate slot is mentioned later. A future write blocks that recipe even when the current slot value is dead. The direct C# call planner now distinguishes those future homes from live values and recognizes the last read in an outgoing constructor. When the slot remains in the frame for a later store, the planner clears a retired outgoing value after copying it.
+
+| Whole-file comparison | Images | Equal | Different | Unsupported | SourceRejected |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Parent | 78 | 56 | 22 | 0 | 0 |
+| Candidate | 78 | 57 | 21 | 0 | 0 |
+
+The uncached witness run takes 3.276 seconds and the disjoint 77-file comparison takes 55.903 seconds, each with one worker. All 18,596 bytes of ex_frame_utils.beam match. The unchanged controls include the restored httpd_esi image. Five other changed files still differ from the release. Across the six images, seven different normalized function bodies change and two further bodies gain equality, new_win/1 in ex_frame_utils and try_setopts/4 in gen_tcp_socket. No normalized or whole-file equality is lost in this scope. [Identity](identity.json) · [scope](modules.txt) · [parent](../part-2039-checked-pair-string-loop/combined.json) · [candidate](combined.json) · [delta](delta.json) · [normalized comparison](normalized.terms) · [hashes](byte-hashes.txt).
+
+Pinned Windows ERTS prepares and loads all six candidate images and executes module_info/1 to confirm their export sets. The actual generated ex_frame_utils image also handles the command event and matches the reference trace of 42 calls to seven isolated wx support stubs. The test uses the supplied call values and a deterministic stub response, so this verifies the full call sequence without exercising a GUI. [Load and export smoke](release-load.terms) · [behavior probe](native-observe.eval) · [candidate trace](final.observations.terms) · [reference trace](reference.observations.terms).
+
+The first build reported missed call sites in the shared planner. A raw-only trim change and a separate early scheduling attempt preserved the original witness difference. Native clean and trim dumps and the next C# schedule identified the remaining outgoing clear. The final source fixture reproduces the two trims and the retained-frame clear and fails on the preceding compiler. The raw fixture checks both allowed relocation and rejection when its highest dead slot is written later. Five selected managed checks pass. Post-build layout changes are whitespace. [First build](compiler-build-initial.log) · [raw-only attempt](initial.json) · [early scheduling attempt](source-planner.json) · [intermediate schedule](terminal-plan.json) · [OTP clean](new_win.clean.terms) · [OTP trim](new_win.trim.terms) · [prior fixture failure](fixture-parent.log) · [focused cases](focused.json) · [layout](layout-final.log).
+
+The completed Part 2023 regression remains the canonical readiness input. A newer full project regression runs on the frozen Part 2039 snapshot. This comparison covers 78 release files. The full 1,366-file acceptance remains open.

@@ -11,12 +11,13 @@ internal static class BeamCheckedPairStringCaseChecks
 {
     internal const string TestName = "compiler/beam/sinks-checked-pair-field-into-closed-string-arms";
     private const string Fixture = "beam_checked_pair_string.erl";
+    private const string Support = "checked_pair_string_support";
     private const string BadLayout = "Unexpected lifetime or failure edge for a checked string-dispatch pair.";
     private const string BadValue = "Checked string dispatch changed a branch value or its original badmatch.";
 
     private const string Source = """
         -module(beam_checked_pair_string).
-        -export([route/2, payload_default/2, constructed_empty/2]).
+        -export([route/2, payload_default/2, constructed_empty/2, scan/4]).
 
         route([], _) -> empty;
         route([Item | _], Carry) ->
@@ -44,6 +45,22 @@ internal static class BeamCheckedPairStringCaseChecks
                 "status" -> {status, Payload, Carry};
                 _ -> {fallback, Pair, Payload, Carry}
             end.
+
+        scan([], Acc, Code, _) -> {ok, Acc, Code};
+        scan([Item | Rest], Acc, Code, Flag) ->
+            {Key, Payload} = checked_pair_string_support:pair(Item, parser),
+            case Key of
+                "place" when Flag == true ->
+                    scan(Rest, [{Key, Payload} | Acc], 303, Flag);
+                "status" ->
+                    NextCode =
+                        case checked_pair_string_support:tokens(Payload, " ", 2) of
+                            {ok, [Number, _]} -> checked_pair_string_support:convert(Number);
+                            _ -> 200
+                        end,
+                    scan(Rest, Acc, NextCode, false);
+                _ -> scan(Rest, [{Key, Payload} | Acc], Code, Flag)
+            end.
         """;
 
     internal static async Task Run()
@@ -60,8 +77,40 @@ internal static class BeamCheckedPairStringCaseChecks
             throw new InvalidOperationException(BadLayout);
         }
 
-        var module = BeamModule.Prepare(image);
+        object[] scan = ReadBody("scan", 4);
+        object[] allocations = scan.Where(instruction => Opcode(instruction) == Allocate).ToArray();
+        int initialDispatch = Array.FindIndex(scan, instruction => Opcode(instruction) == SelectValue);
+        if (allocations is not [var allocation] || Value(Items(allocation, "Operands")[0]) != 4
+            || initialDispatch < 3 || Opcode(scan[initialDispatch - 1]) != GetList
+            || Opcode(scan[initialDispatch - 2]) != IsNonemptyList
+            || !IsRegister(Items(scan[initialDispatch - 1], "Operands")[0], "x", 1))
+        {
+            throw new InvalidOperationException(BadLayout);
+        }
+
+        var module = BeamModule.Prepare(image, new BeamDependencySelection([Support]));
         await using var runtime = new ProcessRuntime();
+        runtime.Modules.Register(
+            Support,
+            "pair",
+            2,
+            (_, arguments) => ValueTask.FromResult(arguments[0])
+        );
+        runtime.Modules.Register(
+            Support,
+            "tokens",
+            3,
+            (_, arguments) => ValueTask.FromResult<Term>(arguments[0].Equals(Term.A("unreadable"))
+                ? Term.A("error")
+                : Term.Tuple(Term.A("ok"), Term.List(arguments[0], Nil.Value)))
+        );
+        runtime.Modules.Register(
+            Support,
+            "convert",
+            1,
+            (_, arguments) => ValueTask.FromResult<Term>(Term.I(int.Parse(
+                Term.Text(arguments[0]), System.Globalization.CultureInfo.InvariantCulture)))
+        );
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         await actor.InvokeAsync(async context =>
         {
@@ -133,6 +182,29 @@ internal static class BeamCheckedPairStringCaseChecks
                 throw new InvalidOperationException(BadValue);
             }
 
+            Term place = Term.Tuple(Term.String("place"), payload);
+            Term validCode = Term.Tuple(Term.String("status"), Term.String("204"));
+            Term badCode = Term.Tuple(Term.String("status"), Term.A("unreadable"));
+            if (!Term.Tuple(Term.A("ok"), Term.List(place), Term.I(204)).Equals(await module.Invoke(
+                context,
+                "scan",
+                Term.List(place, validCode),
+                Nil.Value,
+                Term.I(299),
+                Term.A("true")
+            ))
+                || !Term.Tuple(Term.A("ok"), Term.List(nonlist), Term.I(200)).Equals(await module.Invoke(
+                    context,
+                    "scan",
+                    Term.List(badCode, nonlist),
+                    Nil.Value,
+                    Term.I(299),
+                    Term.A("false")
+                )))
+            {
+                throw new InvalidOperationException(BadValue);
+            }
+
             Term malformed = Term.Tuple(Term.A("wrong_arity"));
             try
             {
@@ -151,13 +223,13 @@ internal static class BeamCheckedPairStringCaseChecks
             throw new InvalidOperationException(BadValue);
         });
 
-        object[] ReadBody(string function)
+        object[] ReadBody(string function, int expectedArity = 2)
         {
             int start = Array.FindIndex(
                 instructions,
                 instruction => Opcode(instruction) == FunctionInfo
                     && Items(instruction, "Operands") is [_, var name, var arity]
-                    && atoms[Value(name)] == function && Value(arity) == 2
+                    && atoms[Value(name)] == function && Value(arity) == expectedArity
             );
             if (start < 0)
             {
@@ -188,6 +260,9 @@ internal static class BeamCheckedPairStringCaseChecks
             && Value(Items(body[select - 4], "Operands")[1]) == 0
             && body.Skip(select + 1).Any(instruction => Opcode(instruction) == BadMatch);
     }
+
+    private static bool IsRegister(object operand, string kind, int register) =>
+        (string)Property(operand, "Kind") == kind && Value(operand) == register;
 
     private static Term Rows(Term value) => Term.List(Term.List(value));
 

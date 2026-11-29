@@ -1,0 +1,24 @@
+{
+  "Partial": true,
+  "SelectedCount": 2,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/string/managed-jaro-indexed-resource-contract",
+    "runtime/string/original-jaro-indexed-resource-contract"
+  ],
+  "Passed": 2,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/string/managed-jaro-indexed-resource-contract",
+      "Status": "Passed",
+      "Milliseconds": 11039
+    },
+    {
+      "Name": "runtime/string/original-jaro-indexed-resource-contract",
+      "Status": "Passed",
+      "Milliseconds": 10699
+    }
+  ]
+}

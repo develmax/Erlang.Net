@@ -559,14 +559,25 @@ internal static class BeamProtectedListResultRootChecks
             labelCount,
             resultTypes: new Dictionary<int, int> { [listLabel] = listBits }
         );
-        if (plain is null || wrongLabel is null || typed is null || !plain.SequenceEqual(wrongLabel))
+        byte[]? alreadyTyped = Rewrite(
+            ClosedCatchFixture(provenListProducer: true, typedNilTest: true),
+            rewrite,
+            labelCount
+        );
+        if (plain is null || wrongLabel is null || typed is null || alreadyTyped is null
+            || !plain.SequenceEqual(wrongLabel)
+            || Rewrite(ClosedCatchFixture(useResultOnNilArm: true, typedNilTest: true), rewrite, labelCount) is not null)
         {
             throw new InvalidOperationException(Failure);
         }
 
         int nil = Enumerable.Range(0, plain.Length - 2).Single(index =>
             plain[index] == IsNil && plain[index + 1] == F(8) && plain[index + 2] == X(0));
-        if (!typed.SequenceEqual(
+        byte[] expectedExistingType =
+        [
+            .. plain[..(nil + 2)], ExtendedTypedRegisterOperand, X(0), U(0), .. plain[(nil + 3)..]
+        ];
+        if (!alreadyTyped.SequenceEqual(expectedExistingType) || !typed.SequenceEqual(
             plain[..(nil + 2)].Concat(new byte[] { ExtendedTypedRegisterOperand, X(0), U(1) })
                 .Concat(plain[(nil + 3)..])))
         {
@@ -577,7 +588,8 @@ internal static class BeamProtectedListResultRootChecks
     private static byte[] ClosedCatchFixture(
         int oldHeapLive = 0,
         bool useResultOnNilArm = false,
-        bool provenListProducer = false
+        bool provenListProducer = false,
+        bool typedNilTest = false
     )
     {
         const int width = 5;
@@ -614,7 +626,8 @@ internal static class BeamProtectedListResultRootChecks
             IsTuple, F(reject), X(0), TestArity, F(reject), X(0), U(2),
             GetTupleElement, X(0), U(1), Y(4), GetTupleElement, X(0), U(0), X(0),
             LocalCall, U(1), F(provenListProducer ? listEntry : readEntry),
-            Move, X(0), Y(2), IsNil, F(keep), Y(2),
+            Move, X(0), Y(2), IsNil, F(keep),
+            .. (typedNilTest ? new byte[] { ExtendedTypedRegisterOperand, Y(2), U(0) } : [Y(2)]),
             Move, Y(useResultOnNilArm ? 2 : 1), X(1), Move, Y(4), X(2), Move, Y(0), X(0),
             TailLocalCallWithFrame, U(3), F(fallbackEntry), U(width),
             Label, U(keep), TestHeap, U(5), U(oldHeapLive),

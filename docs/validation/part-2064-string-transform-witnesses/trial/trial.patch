@@ -1,0 +1,92 @@
+diff --git a/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs b/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
+index 23aa65738..9856a200f 100644
+--- a/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
++++ b/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
+@@ -26,6 +26,7 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
+         var compiler = new BeamSourcePassCompiler(runtime);
+         try
+         {
++            runtime.EnablePortableGraphObservationReuse();
+             compiler.RegisterHostServices();
+             foreach (ModuleDefinition module in passModules)
+             {
+diff --git a/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs b/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
+index c3abe3b3f..83517d291 100644
+--- a/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
++++ b/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
+@@ -8,13 +8,25 @@ internal sealed partial class RuntimeKnownNodes(
+     Action<string> observeAtom
+ )
+ {
++    private static readonly object ObservedGraph = new();
+     private readonly object gate = new();
++    private ConditionalWeakTable<Term, object>? portableGraphs;
+     private readonly Dictionary<string, List<WeakReference<Term>>> nodes = new(StringComparer.Ordinal);
+     private readonly ConditionalWeakTable<Term, object> observed = new();
+     private bool observedIdentitiesClosed;
+ 
++    internal void EnablePortableGraphObservationReuse() => portableGraphs = new();
++
++    private static bool IsPortableCompound(Term term) => term is
++        Cons { OwnedStorage506: null } or TupleTerm { OwnedStorage506: null } or MapTerm;
++
+     public void Observe(Term term)
+     {
++        var graphs = portableGraphs;
++        if (graphs?.TryGetValue(term, out _) == true)
++            return;
++
++        bool cacheable = graphs is not null && IsPortableCompound(term);
+         var pending = new Stack<Term>();
+         var visited = new HashSet<Term>(ReferenceEqualityComparer.Instance);
+ 
+@@ -32,6 +44,18 @@ internal sealed partial class RuntimeKnownNodes(
+                 return;
+             while (pending.TryPop(out var value))
+             {
++                if (graphs is not null && !ReferenceEquals(value, term) && IsPortableCompound(value)
++                    && graphs.TryGetValue(value, out _))
++                {
++                    continue;
++                }
++
++                if (cacheable && value is not (Atom or Integer or FloatTerm or Nil or BitString)
++                    && !IsPortableCompound(value))
++                {
++                    cacheable = false;
++                }
++
+                 string? name = value switch
+                 {
+                     Pid pid => pid.Node,
+@@ -106,6 +130,17 @@ internal sealed partial class RuntimeKnownNodes(
+             }
+         }
+         foreach (string atomName in atomNames) observeAtom(atomName);
++        if (cacheable)
++        {
++            // All descendants are immutable and their atom names have already been observed.
++            // Reused descendants preserve that invariant within this compiler runtime.
++            foreach (Term value in visited)
++            {
++                if (IsPortableCompound(value))
++                    _ = graphs!.GetValue(value, static _ => ObservedGraph);
++            }
++        }
++
+         foreach (var discovery in discoveries)
+         {
+             // Never acquire the runtime gate/call a resolver while holding this gate.
+diff --git a/src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ExternalTerms.cs b/src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ExternalTerms.cs
+index 45142a6f4..a80fc9b9e 100644
+--- a/src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ExternalTerms.cs
++++ b/src/Runtime/Erlang.Runtime.Core/Processes/Context/ProcessRuntime.ExternalTerms.cs
+@@ -21,6 +21,8 @@ public sealed partial class ProcessRuntime
+         }
+     }
+ 
++    internal void EnablePortableGraphObservationReuse() => KnownNodes.EnablePortableGraphObservationReuse();
++
+     internal void ObserveIncomingTerm(Term term)
+     {
+         if (term is Atom or Pid or ReferenceTerm or PortTerm or Cons or TupleTerm or MapTerm or NativeRecordTerm or HamtBitmapTerm429 ||

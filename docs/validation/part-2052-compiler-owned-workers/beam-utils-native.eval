@@ -1,0 +1,15 @@
+[Path]=init:get_plain_arguments(),
+{ok,Bytes}=file:read_file(Path),
+Prepared=case erlang:prepare_loading(beam_utils,Bytes) of {error,Reason}->exit(Reason);_->prepared end,
+{module,beam_utils}=code:load_binary(beam_utils,Path,Bytes),
+Replace=fun(Value)->Value+100 end,
+Output=[
+    beam_utils:split_even([]),
+    beam_utils:split_even([a,b,c,d]),
+    (try beam_utils:split_even([a,b,c]) of _->unexpected catch error:function_clause->function_clause end),
+    beam_utils:replace_labels([{jump,{f,1}},{test,is_tuple,{f,2},[{x,0}]},return],[],#{1=>11},Replace),
+    beam_utils:replace_labels([{bif,abs,{f,0},[{x,0}],{x,0}}],[return],#{},Replace),
+    catch beam_utils:replace_labels([{jump,{f,9}}],[],#{},fun(X)->throw({fallback,X}) end)
+],
+io:format("~w.~n",[{Prepared,lists:sort(beam_utils:module_info(exports)),Output}]),
+halt(0).

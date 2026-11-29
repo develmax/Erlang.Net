@@ -1,0 +1,29 @@
+{
+  "Parent": "9a3f7e068411c1aeaa9b42a061bdc666c76b36eb",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "ACA0440E107E7207573E58DD3EF43E2B8162475CDA030F70759B4C3C67F88CF6",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Sha256": "EFC28750D69F2EEEDD863A542E8782B5427A7C668856C78E49D8BA15B7C9F551",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StringKeyTupleResultLoop.cs"
+    },
+    {
+      "Sha256": "ED819DAF838DD21EE25533A523713462DFF88BD3ACDB366069E935FD4CE7103A",
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Calls/BeamCheckedPairStringCaseChecks.cs"
+    }
+  ],
+  "WholeFileGains": [
+    "lib/inets-9.8/ebin/httpd_esi.beam"
+  ],
+  "WholeFileLosses": [],
+  "Native": {
+    "ReferenceExit": 0,
+    "CandidateExit": 0,
+    "Sha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+    "Observations": 6,
+    "Size": 3536
+  }
+}

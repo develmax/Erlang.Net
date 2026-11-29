@@ -1,0 +1,34 @@
+{
+  "BaseCommit": "6600cf31364214bfb1ab9d08b6f84be7a88d4adc",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 2,
+  "CachedCompilation": false,
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "CC49D9DE3770B5B4CE63D2952DFEC3CC570670AD829BDF56A98FB91EF2189337"
+    },
+    {
+      "Path": "artifacts/parity-nearest-2023/pair-candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "DE618E91AE369ADE3DEF3CF5AF8B486E01C72EDA31DB02BF7A1AD1F3BF111AF4"
+    },
+    {
+      "Path": "artifacts/parity-nearest-2023/pair-candidate-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-dictionary-roots-2022/retake-bin/Erlang.Compiler.dll",
+      "Sha256": "3BB02FE4A442425F60F83E0A7F5F24527189C0B79DA6D6B084664B3B7A567CDA"
+    },
+    {
+      "Path": "artifacts/parity-nearest-2023/pair-synthetic-reference/beam_nested_pair_list_probe.beam",
+      "Sha256": "534B35F31750C2A014884D939970BBB1EC5168D1756F23E75A223A0EE9A4436C"
+    },
+    {
+      "Path": "artifacts/parity-nearest-2023/pair-synthetic-candidate/beam_nested_pair_list_probe.beam",
+      "Sha256": "4AE755B2135EAA4FEA9AE032451D37CE1E766FC4B67AC51B08EE3046470E2936"
+    }
+  ]
+}

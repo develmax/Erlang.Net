@@ -1,0 +1,42 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap",
+    "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+    "compiler/beam/sinks-checked-pair-field-into-closed-string-arms",
+    "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+    "compiler/beam/trims-the-final-retained-effect-call-slot"
+  ],
+  "Passed": 5,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/sinks-checked-pair-field-into-closed-string-arms",
+      "Status": "Passed",
+      "Milliseconds": 3036
+    },
+    {
+      "Name": "compiler/beam/trims-the-final-retained-effect-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+      "Status": "Passed",
+      "Milliseconds": 5
+    }
+  ]
+}

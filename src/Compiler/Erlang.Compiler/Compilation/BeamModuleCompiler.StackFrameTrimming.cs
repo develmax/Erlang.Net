@@ -137,7 +137,8 @@ internal sealed partial class BeamModuleCompiler
                         int slot = trim - 1;
                         if (used.Contains(slot))
                         {
-                            while (last >= trim && (frameOperand == 0 ? used : live).Contains(last))
+                            // OTP selects the highest dead slot before checking later register mentions.
+                            while (last >= trim && live.Contains(last))
                             {
                                 last--;
                             }

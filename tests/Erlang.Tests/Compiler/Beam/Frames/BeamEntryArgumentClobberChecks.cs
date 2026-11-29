@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Numerics;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
 using static Erlang.Tests.BeamBinaryHostAccess;
@@ -12,6 +13,8 @@ internal static class BeamEntryArgumentClobberChecks
     private const string MissingMotion = "The independent source clobber must follow the direct argument copy.";
     private const string UnsafeMotion = "An intervening read, changed source or live stack value must prevent copy motion.";
     private const string ArgumentPair = "The first call must read the old X1 before replacing its second argument.";
+    private const string GuardedTail = "A guarded tail call must keep its live incoming argument and the required return-address frame.";
+    private const string RecursiveFrame = "Preserve slot reuse when the saved argument remains live across checked entry exits.";
     private const byte One = 0x10;
     private const byte Two = 0x20;
     private const byte Four = 0x40;
@@ -68,6 +71,7 @@ internal static class BeamEntryArgumentClobberChecks
         }
 
         VerifyDependentEntryCall();
+        VerifyGuardedTailRetainsEntryArgument();
 
         return Task.CompletedTask;
     }
@@ -158,6 +162,53 @@ internal static class BeamEntryArgumentClobberChecks
         }
 
         static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
+    }
+
+    private static void VerifyGuardedTailRetainsEntryArgument()
+    {
+        const string source = """
+            -module(guarded_tail_entry_argument).
+            -export([apply_link/2]).
+            apply_link(Pid, Node) when Node =:= node() -> link(Pid);
+            apply_link(_, _) -> ok.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_tail_entry_argument.erl"));
+        var decoded = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
+        var body = decoded.SkipWhile(instruction => Opcode(instruction) != FunctionInfo)
+            .Skip(1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray();
+        int allocate = Array.FindIndex(body, instruction => Opcode(instruction) == Allocate);
+        int terminal = Array.FindIndex(body, instruction => Opcode(instruction) == TailExternalCallWithFrame);
+        if (allocate < 0 || terminal <= allocate || Number(body[allocate], 0) != 0
+            || Number(body[allocate], 1) != 1 || Number(body[terminal], 2) != 0
+            || body[(allocate + 1)..terminal].Any(instruction => Opcode(instruction) == Move))
+        {
+            throw new InvalidOperationException(GuardedTail);
+        }
+
+        const string recursiveSource = """
+            -module(retained_entry_reload_branch).
+            -export([extend/3]).
+            extend(Entries, _, none) -> Entries;
+            extend([{SameArgs, SameType} | _] = Entries, SameArgs, SameType) -> Entries;
+            extend([Entry | Entries], Args, Type) -> [Entry | extend(Entries, Args, Type)];
+            extend([], Args, Type) -> [{Args, Type}].
+            """;
+        object recursiveCode = Code(CodeGeneration.CompileBeamModule(recursiveSource, "retained_entry_reload_branch.erl"));
+        var frames = ((IEnumerable)Property(recursiveCode, "Instructions")).Cast<object>()
+            .Where(instruction => Opcode(instruction) == Allocate).ToArray();
+        if (frames.Length != 1 || Number(frames[0], 0) > 4)
+        {
+            throw new InvalidOperationException(RecursiveFrame);
+        }
+
+        static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
+
+        static BigInteger Number(object instruction, int index)
+        {
+            var operands = (IEnumerable)Property(instruction, "Operands");
+
+            return (BigInteger)Property(operands.Cast<object>().ElementAt(index), "Value");
+        }
     }
 
     private static byte[]? Rewrite(byte[] bytes)

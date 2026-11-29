@@ -1,0 +1,145 @@
+diff --git a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-multiple-effect-frames-2037/otp.terms b/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-multiple-effect-frames-2037/managed.terms
+index c857e74..46ac281 100644
+--- a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-multiple-effect-frames-2037/otp.terms
++++ b/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-multiple-effect-frames-2037/managed.terms
+@@ -32,15 +32,15 @@ walk/3
+ {get_list,{x,3},{x,4},{x,3}}.
+ {test,is_nil,{f,8},[{x,3}]}.
+ {allocate,2,5}.
+-{move,{x,0},{y,0}}.
+-{move,{x,1},{y,1}}.
++{move,{x,1},{y,0}}.
++{move,{x,0},{y,1}}.
+ {move,{x,4},{x,0}}.
+ {line,[{location,[],6}]}.
+ {call_ext,1,{extfunc,erlang,list_to_atom,1}}.
+ {test_heap,3,1}.
+ {put_tuple2,{x,2},{list,[{atom,node},{x,0}]}}.
+-{move,{y,1},{x,1}}.
+-{move,{y,0},{x,0}}.
++{move,{y,0},{x,1}}.
++{move,{y,1},{x,0}}.
+ {call_last,3,{beam_two_effect_frames,walk,3},2}.
+ {label,6}.
+ {test,is_nil,{f,8},[{x,3}]}.
+@@ -53,15 +53,14 @@ walk/3
+ {get_list,{x,3},{x,4},{x,3}}.
+ {test,is_nil,{f,8},[{x,3}]}.
+ {allocate,2,5}.
+-{move,{x,0},{y,0}}.
+-{move,{x,1},{y,1}}.
++{move,{x,1},{y,0}}.
++{move,{x,0},{y,1}}.
+ {move,{x,4},{x,0}}.
+-{line,[{location,[],4}]}.
+ {call_ext,1,{extfunc,erlang,list_to_atom,1}}.
+ {test_heap,4,1}.
+ {put_tuple2,{x,2},{list,[{x,0},{atom,start},nil]}}.
+-{move,{y,1},{x,1}}.
+-{move,{y,0},{x,0}}.
++{move,{y,0},{x,1}}.
++{move,{y,1},{x,0}}.
+ {call_last,3,{beam_two_effect_frames,walk,3},2}.
+ {label,8}.
+ {call_only,3,{beam_two_effect_frames,walk,3}}.
+@@ -88,64 +87,73 @@ other/3
+ {line,[{location,[],10}]}.
+ {func_info,{atom,beam_two_effect_frames},{atom,other},3}.
+ {label,13}.
+-{test,is_nonempty_list,{f,17},[{x,1}]}.
++{test,is_nonempty_list,{f,18},[{x,1}]}.
+ {get_list,{x,1},{x,3},{x,1}}.
+-{test,is_tagged_tuple,{f,14},[{x,3},2,{atom,alpha}]}.
+-{get_tuple_element,{x,3},1,{x,4}}.
+-{test,is_nonempty_list,{f,14},[{x,4}]}.
+-{get_list,{x,4},{x,5},{x,4}}.
+-{test,is_nil,{f,14},[{x,4}]}.
+-{allocate,2,6}.
++{test,is_tuple,{f,17},[{x,3}]}.
++{test,test_arity,{f,17},[{x,3},2]}.
++{get_tuple_element,{x,3},0,{x,4}}.
++{get_tuple_element,{x,3},1,{x,3}}.
++{select_val,{x,4},
++            {f,17},
++            {list,[{atom,alpha},
++                   {f,16},
++                   {atom,beta},
++                   {f,15},
++                   {atom,gamma},
++                   {f,14}]}}.
++{label,14}.
++{test,is_nonempty_list,{f,17},[{x,3}]}.
++{get_list,{x,3},{x,4},{x,3}}.
++{test,is_nil,{f,17},[{x,3}]}.
++{allocate,2,5}.
+ {move,{x,1},{y,0}}.
+ {move,{x,0},{y,1}}.
+-{move,{x,5},{x,0}}.
++{move,{x,4},{x,0}}.
++{line,[{location,[],12}]}.
+ {call_ext,1,{extfunc,erlang,list_to_atom,1}}.
+-{test_heap,4,1}.
+-{put_tuple2,{x,2},{list,[{x,0},{atom,start},nil]}}.
++{test_heap,3,1}.
++{put_tuple2,{x,2},{list,[{atom,node},{x,0}]}}.
+ {move,{y,0},{x,1}}.
+ {move,{y,1},{x,0}}.
+ {call_last,3,{beam_two_effect_frames,other,3},2}.
+-{label,14}.
+-{test,is_ne_exact,{f,15},[{x,0},{atom,true}]}.
+-{test,is_eq_exact,{f,15},[{x,3},{literal,{beta,[]}}]}.
++{label,15}.
++{test,is_ne_exact,{f,17},[{x,0},{atom,true}]}.
++{test,is_nil,{f,17},[{x,3}]}.
+ {move,{atom,eof},{x,2}}.
+ {move,{atom,false},{x,0}}.
+ {call_only,3,{beam_two_effect_frames,other,3}}.
+-{label,15}.
+-{test,is_tagged_tuple,{f,16},[{x,3},2,{atom,gamma}]}.
+-{get_tuple_element,{x,3},1,{x,3}}.
+-{test,is_nonempty_list,{f,16},[{x,3}]}.
++{label,16}.
++{test,is_nonempty_list,{f,17},[{x,3}]}.
+ {get_list,{x,3},{x,4},{x,3}}.
+-{test,is_nil,{f,16},[{x,3}]}.
++{test,is_nil,{f,17},[{x,3}]}.
+ {allocate,2,5}.
+ {move,{x,1},{y,0}}.
+ {move,{x,0},{y,1}}.
+ {move,{x,4},{x,0}}.
+-{line,[{location,[],12}]}.
+ {call_ext,1,{extfunc,erlang,list_to_atom,1}}.
+-{test_heap,3,1}.
+-{put_tuple2,{x,2},{list,[{atom,node},{x,0}]}}.
++{test_heap,4,1}.
++{put_tuple2,{x,2},{list,[{x,0},{atom,start},nil]}}.
+ {move,{y,0},{x,1}}.
+ {move,{y,1},{x,0}}.
+ {call_last,3,{beam_two_effect_frames,other,3},2}.
+-{label,16}.
+-{call_only,3,{beam_two_effect_frames,other,3}}.
+ {label,17}.
++{call_only,3,{beam_two_effect_frames,other,3}}.
++{label,18}.
+ {test,is_nil,{f,12},[{x,1}]}.
+ {move,{x,2},{x,0}}.
+ return.
+ module_info/0
+-{label,18}.
++{label,19}.
+ {line,[]}.
+ {func_info,{atom,beam_two_effect_frames},{atom,module_info},0}.
+-{label,19}.
++{label,20}.
+ {move,{atom,beam_two_effect_frames},{x,0}}.
+ {call_ext_only,1,{extfunc,erlang,get_module_info,1}}.
+ module_info/1
+-{label,20}.
++{label,21}.
+ {line,[]}.
+ {func_info,{atom,beam_two_effect_frames},{atom,module_info},1}.
+-{label,21}.
++{label,22}.
+ {move,{x,0},{x,1}}.
+ {move,{atom,beam_two_effect_frames},{x,0}}.
+ {call_ext_only,2,{extfunc,erlang,get_module_info,2}}.

@@ -47,13 +47,11 @@ internal static class BeamLateOutgoingRootTrimChecks
             Kills,
             System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic
         )!;
-        bool supportsBinaryList = method.GetParameters().Length == 6;
 
         var (instructions, body, previous, call, release) = DecodeBinaryCall(retainArgument: false);
         var outgoing = (int[])method.Invoke(
             null,
-            supportsBinaryList ? [instructions, previous, call, release, body[call], true]
-                : [instructions, previous, call, release, body[call]]
+            [instructions, previous, call, release, body[call], true]
         )!;
         if (!outgoing.SequenceEqual([ArgumentSlot]))
         {
@@ -72,7 +70,8 @@ internal static class BeamLateOutgoingRootTrimChecks
             previous,
             call - 1,
             true,
-            Array.Empty<int>()
+            Array.Empty<int>(),
+            null
         ) is not ValueTuple<int, int[], (int, int)[]> oldPlan
             || oldPlan.Item1 != StackWidth - 2
             || Call(
@@ -84,7 +83,8 @@ internal static class BeamLateOutgoingRootTrimChecks
                 previous,
                 call,
                 true,
-                outgoing
+                outgoing,
+                null
             ) is not ValueTuple<int, int[], (int, int)[]> newPlan
             || newPlan.Item1 != StackWidth - 1
             || !newPlan.Item3.SequenceEqual([(RetainedSlot, ArgumentSlot)]))

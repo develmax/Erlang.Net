@@ -1,0 +1,68 @@
+diff --git a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs b/D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/observer-workspace-trial/RuntimeKnownNodes.cs
+index c3abe3b3f..9fc3aaa57 100644
+--- a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
++++ b/D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/observer-workspace-trial/RuntimeKnownNodes.cs
+@@ -13,10 +13,50 @@ internal sealed partial class RuntimeKnownNodes(
+     private readonly ConditionalWeakTable<Term, object> observed = new();
+     private bool observedIdentitiesClosed;
+ 
++    [ThreadStatic]
++    private static ObservationWorkspace? idleObservationWorkspace;
++
++    private sealed class ObservationWorkspace
++    {
++        internal const int MaxRetainedTerms = 32_768;
++
++        internal Stack<Term> Pending { get; } = new();
++        internal HashSet<Term> Visited { get; } = new(ReferenceEqualityComparer.Instance);
++        internal List<(Term Value, string Name, bool External)> Discoveries { get; } = new();
++        internal HashSet<string> AtomNames { get; } = new(StringComparer.Ordinal);
++
++        internal void Clear()
++        {
++            Pending.Clear();
++            Visited.Clear();
++            Discoveries.Clear();
++            AtomNames.Clear();
++        }
++    }
++
+     public void Observe(Term term)
+     {
+-        var pending = new Stack<Term>();
+-        var visited = new HashSet<Term>(ReferenceEqualityComparer.Instance);
++        ObservationWorkspace workspace = idleObservationWorkspace ?? new ObservationWorkspace();
++        idleObservationWorkspace = null;
++        try
++        {
++            Observe(term, workspace);
++        }
++        finally
++        {
++            bool retainWorkspace = workspace.Visited.Count <= ObservationWorkspace.MaxRetainedTerms;
++            if (retainWorkspace)
++            {
++                workspace.Clear();
++                idleObservationWorkspace = workspace;
++            }
++        }
++    }
++
++    private void Observe(Term term, ObservationWorkspace workspace)
++    {
++        Stack<Term> pending = workspace.Pending;
++        HashSet<Term> visited = workspace.Visited;
+ 
+         void Enqueue(Term value)
+         {
+@@ -24,8 +64,8 @@ internal sealed partial class RuntimeKnownNodes(
+                 pending.Push(value);
+         }
+         Enqueue(term);
+-        var discoveries = new List<(Term Value, string Name, bool External)>();
+-        var atomNames = new HashSet<string>(StringComparer.Ordinal);
++        var discoveries = workspace.Discoveries;
++        var atomNames = workspace.AtomNames;
+         lock (gate)
+         {
+             if (observedIdentitiesClosed)

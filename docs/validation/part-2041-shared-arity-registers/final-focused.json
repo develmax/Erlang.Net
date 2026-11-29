@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-an-arity-arm-tag-before-its-frame",
+    "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+    "compiler/beam/reuses-a-shared-arity-payload-on-list-retry",
+    "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+    "compiler/beam/shares-a-tuple-field-across-tag-arms",
+    "compiler/beam/trims-the-final-retained-effect-call-slot"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 3176
+    },
+    {
+      "Name": "compiler/beam/checks-an-arity-arm-tag-before-its-frame",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/trims-the-final-retained-effect-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "compiler/beam/reuses-a-shared-arity-payload-on-list-retry",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/shares-a-tuple-field-across-tag-arms",
+      "Status": "Passed",
+      "Milliseconds": 4
+    }
+  ]
+}

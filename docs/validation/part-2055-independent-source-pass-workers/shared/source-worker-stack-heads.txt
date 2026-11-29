@@ -1,0 +1,144 @@
+2026-11-29T00:05:16.5760592+00:00 OS 39128 managed 6
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:16.5814541+00:00 OS 4184 managed 10
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+2026-11-29T00:05:16.5913446+00:00 OS 9724 managed 15
+System.Runtime.CompilerServices.CastHelpers.StelemRef(System.Object[], IntPtr, System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef)
+Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext()
+2026-11-29T00:05:17.9041560+00:00 OS 39592 managed 7
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.ProcessTracing.Called(Erlang.ProcessContext, System.String, System.String, System.Collections.Generic.IReadOnlyList`1<Erlang.Term>)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:17.9105798+00:00 OS 4184 managed 10
+[DynamicHelperFrame]
+Erlang.TermOrder.ComparePurposeSnapshot(Erlang.Term, Erlang.Term, Boolean, Erlang.NodeComparisonContext ByRef, Erlang.TermComparisonPurpose)
+Erlang.EtsPrimaryIndex420.Build(Erlang.EtsPrimaryIndex420, System.Collections.Generic.IEnumerable`1<Erlang.RuntimeEtsObjectSlot>, Erlang.RuntimeEtsCoreOptions407, Boolean, System.Func`2<Erlang.RuntimeEtsStoredObject,Erlang.Term>, System.Func`2<Erlang.Term,UInt64>, System.Threading.CancellationToken)
+Erlang.RuntimeEtsFoundation.CoreStageIndex420(Erlang.RuntimeEtsFoundationTable, System.Collections.Generic.IEnumerable`1<Erlang.RuntimeEtsObjectSlot>, System.Collections.Generic.IEnumerable`1<Erlang.RuntimeEtsStoredObject>, System.Threading.CancellationToken, System.Nullable`1<Boolean>)
+Erlang.RuntimeEtsFoundation+<CoreInsertPolicy414>d__74.MoveNext()
+2026-11-29T00:05:17.9164183+00:00 OS 40012 managed 14
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.ProcessTracing.Called(Erlang.ProcessContext, System.String, System.String, System.Collections.Generic.IReadOnlyList`1<Erlang.Term>)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:19.1835405+00:00 OS 13980 managed 8
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[[System.__Canon, System.Private.CoreLib]].get_Task()
+Erlang.Compiler.Execution+<>c__DisplayClass2_0.<GuardValueAsync>g__Value|0(Erlang.Compiler.Expr)
+Erlang.Compiler.Execution+<GuardValueAsync>d__2.MoveNext()
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[[System.__Canon, System.Private.CoreLib]].Start[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+Erlang.Compiler.Execution.GuardValueAsync(Erlang.Compiler.Expr, System.Collections.Generic.Dictionary`2<System.String,Erlang.Term>, Erlang.ProcessContext)
+2026-11-29T00:05:19.1897242+00:00 OS 18580 managed 13
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef)
+Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext()
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[[System.__Canon, System.Private.CoreLib]].Start[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+2026-11-29T00:05:19.1947999+00:00 OS 9724 managed 15
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+2026-11-29T00:05:20.4753581+00:00 OS 26340 managed 9
+[DynamicHelperFrame]
+System.Collections.Generic.Dictionary`2[[System.__Canon, System.Private.CoreLib],[System.__Canon, System.Private.CoreLib]].Initialize(Int32)
+System.Collections.Generic.Dictionary`2[[System.__Canon, System.Private.CoreLib],[System.__Canon, System.Private.CoreLib]]..ctor(System.Collections.Generic.IDictionary`2<System.__Canon,System.__Canon>, System.Collections.Generic.IEqualityComparer`1<System.__Canon>)
+Erlang.Compiler.CompiledExpressionBindings+<EvaluateList>d__0.MoveNext()
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[[System.__Canon, System.Private.CoreLib]].Start[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+2026-11-29T00:05:20.4811377+00:00 OS 40012 managed 14
+[DynamicHelperFrame]
+System.Collections.Generic.Dictionary`2[[System.__Canon, System.Private.CoreLib],[System.__Canon, System.Private.CoreLib]].System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey,TValue>>.GetEnumerator()
+System.Collections.Generic.Dictionary`2[[System.__Canon, System.Private.CoreLib],[System.__Canon, System.Private.CoreLib]].AddRange(System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<System.__Canon,System.__Canon>>)
+Erlang.Compiler.ExpressionBindings.Merge(System.Collections.Generic.IReadOnlyDictionary`2<System.String,Erlang.Term>, System.Collections.Generic.IReadOnlyDictionary`2<System.String,Erlang.Term>)
+Erlang.Compiler.CompiledExpressionBindings+<EvaluateList>d__0.MoveNext()
+2026-11-29T00:05:20.4852883+00:00 OS 9724 managed 15
+[DynamicHelperFrame]
+System.Collections.Generic.ArraySortHelper`1[[System.Int32, System.Private.CoreLib]].IntroSort(System.Span`1<Int32>, Int32, System.Comparison`1<Int32>)
+System.Collections.Generic.ArraySortHelper`1[[System.Int32, System.Private.CoreLib]].Sort(System.Span`1<Int32>, System.Comparison`1<Int32>)
+System.Linq.Enumerable+OrderedIterator`2[[System.Collections.Generic.KeyValuePair`2[[System.__Canon, System.Private.CoreLib],[System.__Canon, System.Private.CoreLib]], System.Private.CoreLib],[System.__Canon, System.Private.CoreLib]].MoveNext()
+Erlang.Compiler.ExpressionBindings.Merge(System.Collections.Generic.IReadOnlyDictionary`2<System.String,Erlang.Term>, System.Collections.Generic.IReadOnlyDictionary`2<System.String,Erlang.Term>)
+2026-11-29T00:05:21.7740308+00:00 OS 9724 managed 15
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef)
+Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext()
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[[System.__Canon, System.Private.CoreLib]].Start[[System.__Canon, System.Private.CoreLib]](System.__Canon ByRef)
+2026-11-29T00:05:21.7787248+00:00 OS 33268 managed 16
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:21.7822247+00:00 OS 21544 managed 18
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:23.0542596+00:00 OS 39128 managed 6
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+2026-11-29T00:05:23.0605121+00:00 OS 26340 managed 9
+[DynamicHelperFrame]
+System.Collections.Generic.HashSet`1[[System.__Canon, System.Private.CoreLib]].Resize(Int32, Boolean)
+Erlang.RuntimeKnownNodes.Observe(Erlang.Term)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef, System.Func`2<Erlang.ProcessContext,System.IDisposable>)
+Erlang.ModuleRegistry.CallWithDispatch(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ModuleCallDispatchKind ByRef, Boolean ByRef)
+2026-11-29T00:05:23.0652902+00:00 OS 40012 managed 14
+[DynamicHelperFrame]
+System.Collections.Generic.Stack`1[[System.__Canon, System.Private.CoreLib]].PushWithResize(System.__Canon)
+Erlang.TermOrder.ComparePurposeSnapshot(Erlang.Term, Erlang.Term, Boolean, Erlang.NodeComparisonContext ByRef, Erlang.TermComparisonPurpose)
+Erlang.Term.Equals(Erlang.Term)
+Erlang.Compiler.ExpressionBindings.Merge(System.Collections.Generic.IReadOnlyDictionary`2<System.String,Erlang.Term>, System.Collections.Generic.IReadOnlyDictionary`2<System.String,Erlang.Term>)
+2026-11-29T00:05:24.3475048+00:00 OS 39128 managed 6
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.ProcessTracing.Called(Erlang.ProcessContext, System.String, System.String, System.Collections.Generic.IReadOnlyList`1<Erlang.Term>)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:24.3530956+00:00 OS 31580 managed 12
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.ProcessTracing.Called(Erlang.ProcessContext, System.String, System.String, System.Collections.Generic.IReadOnlyList`1<Erlang.Term>)
+Erlang.ModuleRegistry.InvokeSelectedCore506(Erlang.ProcessContext, System.String, System.String, Erlang.Term[], Erlang.ErlangFunction, Erlang.ModuleCodeImage, System.IDisposable)
+2026-11-29T00:05:24.3589597+00:00 OS 42620 managed 20
+Erlang.Integer.get_Value()
+Erlang.TermOrder.CompareCurrent(Erlang.Term, Erlang.Term, Boolean, Erlang.NodeComparisonContext ByRef, System.Collections.Generic.Stack`1<System.Collections.Generic.IEnumerator`1<Erlang.TermComparisonStep>>, Erlang.TermComparisonPurpose, System.Func`1<Erlang.ITermMapComparisonLayout>, Erlang.ITermMapComparisonLayout ByRef)
+Erlang.TermOrder.ComparePurposeSnapshot(Erlang.Term, Erlang.Term, Boolean, Erlang.NodeComparisonContext ByRef, Erlang.TermComparisonPurpose)
+Erlang.EtsPrimaryIndex420.Build(Erlang.EtsPrimaryIndex420, System.Collections.Generic.IEnumerable`1<Erlang.RuntimeEtsObjectSlot>, Erlang.RuntimeEtsCoreOptions407, Boolean, System.Func`2<Erlang.RuntimeEtsStoredObject,Erlang.Term>, System.Func`2<Erlang.Term,UInt64>, System.Threading.CancellationToken)
+Erlang.RuntimeEtsFoundation.CoreStageIndex420(Erlang.RuntimeEtsFoundationTable, System.Collections.Generic.IEnumerable`1<Erlang.RuntimeEtsObjectSlot>, System.Collections.Generic.IEnumerable`1<Erlang.RuntimeEtsStoredObject>, System.Threading.CancellationToken, System.Nullable`1<Boolean>)
+2026-11-29T00:05:25.7283802+00:00 OS 9724 managed 15
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.ModuleRegistry+<AcquireSourceEntry>d__314.MoveNext()
+Erlang.ModuleRegistry.AcquireSourceCode(Erlang.ProcessContext, Erlang.ModuleCodeImage)
+2026-11-29T00:05:25.7340602+00:00 OS 33268 managed 16
+[DynamicHelperFrame]
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[[System.__Canon, System.Private.CoreLib]].SetException(System.Exception)
+Erlang.Compiler.Execution+<InvokeFrameCore506>d__14.MoveNext()
+[SoftwareExceptionFrame]
+System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+2026-11-29T00:05:25.7406202+00:00 OS 43436 managed 17
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Runtime.CompilerServices.ObjectHandleOnStack)
+System.Threading.Monitor.Enter_Slowpath(System.Object)
+Erlang.ProcessContext.ChargeAsync(Int32, Boolean)
+Erlang.ProcessContext.ExecutionCheckpoint()

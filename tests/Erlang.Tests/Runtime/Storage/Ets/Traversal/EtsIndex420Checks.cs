@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Numerics;
 using System.Reflection;
 using Erlang;
 namespace Erlang.Tests;
@@ -168,6 +169,79 @@ internal static class EtsIndex420Checks
                 raw = true;
             }
             Require(raw);
+
+            return true;
+        });
+    }
+
+    internal static async Task ExactIntegerKeys()
+    {
+        await using var runtime = new ProcessRuntime(2);
+        Install(runtime);
+        await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        await actor.InvokeAsync(async context =>
+        {
+            ValueTask<Term> Invoke(string name, params Term[] arguments) => Call(
+                runtime,
+                context,
+                name,
+                arguments
+            );
+
+            Term table = await Invoke(
+                EtsIndex420Names.New,
+                Term.A(EtsIndex420Names.Name),
+                Term.List(
+                    Term.A(EtsIndex420Names.Set),
+                    Term.A(EtsIndex420Names.Public),
+                    Term.Tuple(Term.A(EtsIndex420Names.KeyPosition), Term.I(2))
+                )
+            );
+            Term integer = Term.I(1);
+            Term floating = new FloatTerm(1.0);
+            Term large = new Integer(BigInteger.One << 100);
+            Term first = Term.A(EtsIndex420Names.First);
+            Term second = Term.A(EtsIndex420Names.Second);
+            Term integerRow = Term.Tuple(first, integer, Term.I(4));
+            Term floatingRow = Term.Tuple(first, floating, Term.I(8));
+            Term initialLargeRow = Term.Tuple(first, large, Term.I(12));
+            Term finalLargeRow = Term.Tuple(second, large, Term.I(16));
+
+            Require((await Invoke(
+                EtsIndex420Names.Insert,
+                table,
+                Term.List(
+                    integerRow,
+                    floatingRow,
+                    initialLargeRow,
+                    finalLargeRow
+                )
+            )).Equals(Term.A(EtsIndex420Names.True)));
+            Require((await Invoke(EtsIndex420Names.Lookup, table, large)).Equals(Term.List(finalLargeRow)));
+            Require((await Invoke(EtsIndex420Names.Lookup, table, integer)).Equals(Term.List(integerRow)));
+            Require((await Invoke(EtsIndex420Names.Lookup, table, floating)).Equals(Term.List(floatingRow)));
+
+            _ = await Invoke(EtsIndex420Names.Fix, table, Term.A(EtsIndex420Names.True));
+            Term replacement = Term.Tuple(second, integer, Term.I(20));
+            Require((await Invoke(EtsIndex420Names.InsertNew, table, replacement)).Equals(Term.A(EtsIndex420Names.False)));
+            _ = await Invoke(EtsIndex420Names.Delete, table, integer);
+            Require(await Invoke(EtsIndex420Names.Lookup, table, integer) is Nil);
+            Require((await Invoke(EtsIndex420Names.InsertNew, table, replacement)).Equals(Term.A(EtsIndex420Names.True)));
+            Require((await Invoke(
+                EtsIndex420Names.Counter,
+                table,
+                integer,
+                Term.I(2)
+            )).Equals(Term.I(22)));
+            _ = await Invoke(EtsIndex420Names.Fix, table, Term.A(EtsIndex420Names.False));
+
+            Require((await Invoke(
+                EtsIndex420Names.Lookup,
+                table,
+                integer
+            )).Equals(Term.List(Term.Tuple(second, integer, Term.I(22)))));
+            Require((await Invoke(EtsIndex420Names.Lookup, table, floating)).Equals(Term.List(floatingRow)));
+            Require((await Invoke(EtsIndex420Names.Lookup, table, large)).Equals(Term.List(finalLargeRow)));
 
             return true;
         });

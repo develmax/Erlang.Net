@@ -1,0 +1,15 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 33.6953,
+  "ComparisonMilliseconds": 7766.0892,
+  "Modules": [
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_lib.beam",
+      "Milliseconds": 3380.8266
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_trap.beam",
+      "Milliseconds": 4379.8359
+    }
+  ]
+}

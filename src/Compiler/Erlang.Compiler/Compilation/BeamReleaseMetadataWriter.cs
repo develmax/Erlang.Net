@@ -29,7 +29,8 @@ internal static class BeamReleaseMetadataWriter
         byte[]? documentation,
         IReadOnlyDictionary<int, Parser.ReleaseSpec> specs,
         IReadOnlyList<BeamFileTransition> fileTransitions,
-        Parser parser
+        Parser parser,
+        bool prepareForms = false
     )
     {
         try
@@ -42,7 +43,8 @@ internal static class BeamReleaseMetadataWriter
                 documentation,
                 specs,
                 fileTransitions,
-                parser
+                parser,
+                prepareForms: prepareForms
             );
         }
         catch (NotSupportedException) when (profile.AllowIncompleteAbstractCode)
@@ -64,7 +66,8 @@ internal static class BeamReleaseMetadataWriter
         IReadOnlyDictionary<int, Parser.ReleaseSpec> specs,
         IReadOnlyList<BeamFileTransition> fileTransitions,
         Parser parser,
-        bool assemblyCompanion = false
+        bool assemblyCompanion = false,
+        bool prepareForms = false
     )
     {
         if (!profile.EmitAbstractCode && !assemblyCompanion)
@@ -74,7 +77,10 @@ internal static class BeamReleaseMetadataWriter
                 throw new InvalidOperationException("A compile-info-only profile requires explicit options and no attribute insertion.");
             }
 
-            return new(module.Attributes, documentation, CompileInfo(profile, profile.RecordedCompileOptions));
+            if (!prepareForms)
+            {
+                return new(module.Attributes, documentation, CompileInfo(profile, profile.RecordedCompileOptions));
+            }
         }
 
         string mainFile = profile.RecordedSourceFile
@@ -273,27 +279,51 @@ internal static class BeamReleaseMetadataWriter
         debugOptions.AddRange(warnings.Skip(beforeInsertion));
 
         byte[] compileInfo = WriteCompileInfo(profile);
-        Term debug = Term.Tuple(
-            Term.A("debug_info_v1"),
-            Term.A("erl_abstract_code"),
-            Term.Tuple(
-                Cons.From(annotations),
-                Cons.From(assemblyCompanion ? ReadCompileOptions(profile) : profile.RecordedDebugOptions ?? debugOptions)
-            )
-        );
-        byte[] debugInfo = assemblyCompanion
+        Term abstractForms = Cons.From(annotations);
+        Term selectedDebugOptions = Cons.From(assemblyCompanion ? ReadCompileOptions(profile) : profile.RecordedDebugOptions ?? debugOptions);
+        Term debug = DebugTerm(abstractForms, selectedDebugOptions);
+        byte[]? debugInfo = assemblyCompanion
             ? ExternalTermFormat.Encode(debug, new EtfEncodingOptions
             {
                 MaximumNestingDepth = EtfResourceLimits.CompilerDebugNestingDepth
             })
-            : BeamOtpEtfCompression.Encode(debug, debugInfo: true);
+            : profile.EmitAbstractCode ? BeamOtpEtfCompression.Encode(debug, debugInfo: true) : null;
 
         return new(
             attributes,
             documentation,
             compileInfo,
-            debugInfo
+            debugInfo,
+            abstractForms,
+            profile.EmitAbstractCode && parser.HasDeferredParseTransform ? selectedDebugOptions : null
         );
+    }
+
+    private static Term DebugTerm(Term forms, Term options) => Term.Tuple(
+        Term.A("debug_info_v1"),
+        Term.A("erl_abstract_code"),
+        Term.Tuple(forms, options)
+    );
+
+    internal static BeamModuleMetadata WithTransformedDebugInfo(
+        BeamModuleMetadata metadata,
+        ReadOnlySpan<byte> payload,
+        Term options
+    )
+    {
+        if (ExternalTermFormat.Decode(payload) is not TupleTerm
+            {
+                Items: [Atom { Name: "debug_info_v1" }, Atom { Name: "erl_abstract_code" }, TupleTerm { Items: [Cons forms, _] }]
+            })
+        {
+            throw new NotSupportedException(BeamSourcePassDiagnostics.MissingTransformedDebugInfo);
+        }
+
+        return metadata with
+        {
+            DebugInfo = BeamOtpEtfCompression.Encode(DebugTerm(forms, options), debugInfo: true),
+            AbstractForms = forms
+        };
     }
 
     internal static BeamModuleMetadata BuildAssembly(
@@ -368,7 +398,7 @@ internal static class BeamReleaseMetadataWriter
 
     private static byte[] WriteCompileInfo(BeamReleaseBuildProfile profile) => CompileInfo(profile, ReadCompileOptions(profile));
 
-    private static IReadOnlyList<Term> ReadCompileOptions(BeamReleaseBuildProfile profile)
+    internal static IReadOnlyList<Term> ReadCompileOptions(BeamReleaseBuildProfile profile)
     {
         if (profile.RecordedCompileOptions is { } recorded)
         {

@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/emits-source-case-with-independent-frame-owners"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/emits-source-case-with-independent-frame-owners",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Delay a single checked tuple field only when its existing lifetime allows it.\r\n   at Erlang.Tests.BeamTerminalCaseFrameChecks.VerifySingleDeferredField()\r\n   at Erlang.Tests.BeamTerminalCaseFrameChecks.Run()\r\n   at Program.\u003CMain\u003E$(String[] args)",
+      "Milliseconds": 3693
+    }
+  ]
+}

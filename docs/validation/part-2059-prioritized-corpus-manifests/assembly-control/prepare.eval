@@ -1,0 +1,5 @@
+[P,R]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+{ok,{prim_eval,[{exports,E}]}}=beam_lib:chunks(R,[exports]),
+case erlang:prepare_loading(prim_eval,B) of {error,C}->error(C);_->ok end,
+{file,preloaded}=code:is_loaded(prim_eval),
+erlang:display({prim_eval,prepared,preloaded,lists:sort(prim_eval:module_info(exports))=:=lists:sort(E)}),halt().

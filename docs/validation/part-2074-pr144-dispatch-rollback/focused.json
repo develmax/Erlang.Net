@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 7,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/vm-storage/actual-dictionary-borrow-delays-physical-drain",
+    "runtime/vm-storage/actual-dispatch-admission-rollback",
+    "runtime/vm-storage/born-before-pure-host-body",
+    "runtime/vm-storage/pure-host-dictionary-real-collection",
+    "runtime/vm-storage/two-vms-and-host-clr-gc-isolation",
+    "runtime/worker-lifecycle/close-versus-actual-ready",
+    "runtime/worker-lifecycle/prefix-and-initializer-rollback"
+  ],
+  "Passed": 7,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/vm-storage/born-before-pure-host-body",
+      "Status": "Passed",
+      "Milliseconds": 693
+    },
+    {
+      "Name": "runtime/vm-storage/pure-host-dictionary-real-collection",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "runtime/vm-storage/two-vms-and-host-clr-gc-isolation",
+      "Status": "Passed",
+      "Milliseconds": 268
+    },
+    {
+      "Name": "runtime/vm-storage/actual-dictionary-borrow-delays-physical-drain",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "runtime/vm-storage/actual-dispatch-admission-rollback",
+      "Status": "Passed",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "runtime/worker-lifecycle/prefix-and-initializer-rollback",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "runtime/worker-lifecycle/close-versus-actual-ready",
+      "Status": "Passed",
+      "Milliseconds": 11
+    }
+  ]
+}

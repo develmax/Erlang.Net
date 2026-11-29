@@ -1,0 +1,50 @@
+{
+  "BaseCommit": "a8b0e7a9a58250a345fd5b6fe584f078d405537d",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 2,
+  "CachedCompilation": false,
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallResultExchange.cs",
+      "Sha256": "C6AD1412A933BA8B55C408CD2F452931A144DD988F16D17F453750AF40F34E5B"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.HeapAllocation.cs",
+      "Sha256": "4C71107260A02B21E2E4926DEC92F2D3AB83ABD3434C65EC6AE13E2E98B97CEC"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "285931EBD3CB27D485E26E80A538EF8D6AC662B945AA1E86254B6E60D6FA026B"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamCallResultExchangeChecks.cs",
+      "Sha256": "4AC73FCF79A1EF6BDA95D6AE9DF72173B5D59E20083BF566D2D2181185EBDB0F"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamCheckedFramePeepholeChecks.cs",
+      "Sha256": "52B7A3379D2B4332AEBD536EEED452B7756E88541C78F8274E53640318CA5B3F"
+    },
+    {
+      "Path": "artifacts/parity-dictionary-roots-2022/retake-bin/Erlang.Compiler.dll",
+      "Sha256": "3BB02FE4A442425F60F83E0A7F5F24527189C0B79DA6D6B084664B3B7A567CDA"
+    },
+    {
+      "Path": "artifacts/parity-dictionary-roots-2022/retake-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-closed-catch-2021/pilot-bin/Erlang.Compiler.dll",
+      "Sha256": "C70CF0B547F5363E5C27A87732EC68A69B6A3C090BD0DB78FD99300419C50B61"
+    },
+    {
+      "Path": "artifacts/parity-main-20261128/baseline-bin/Erlang.Compiler.dll",
+      "Sha256": "1399193C67EF9C1C0E1F2CDE8A3482F3CD81C1DD59CBC62952A1C83FE84C8768"
+    },
+    {
+      "Path": "artifacts/local-beam-parity/part2166-local/cached-normalized-delta.eval",
+      "Sha256": "319DDE77F924AA2DB61000F96D97076725A51F06E94154C583D8D2B998B1004A"
+    }
+  ]
+}

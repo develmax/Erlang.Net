@@ -1,0 +1,8 @@
+#{modules => 31,changed => 49,
+  gained => [{"global.beam",{intersection,2}}],
+  lost => [],
+  narrowed =>
+      [{"global.beam",{dolink_ext,2},-1},
+       {"dbg.beam",{relay,3},-1},
+       {"dets_utils.beam",{tree_to_bin,5},-1}],
+  widened => []}.

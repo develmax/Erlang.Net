@@ -13,6 +13,7 @@ internal static class BeamCallResultExchangeChecks
     private const string OwnedExchange = "The outgoing exchange must preserve both later value definitions in the original frame.";
     private const string UnusedExchangeSlot = "Expected an owned exchange to release its unused destination slot.";
     private const string UnsafeExchange = "Expected the frame to retain slots across an intervening collector, branch or later read.";
+    private const string CombinedAllocationHandoff = "The initial heap reservation must preserve the owned result handoff.";
     private const byte One = 0x10;
     private const byte Two = 0x20;
     private const byte Three = 0x30;
@@ -285,6 +286,13 @@ internal static class BeamCallResultExchangeChecks
             }
         }
 
+        if (Apply(Shape(true, reserveHeap: true)) is not { } combined
+            || !combined.SequenceEqual(Shape(true, compacted: true, reserveHeap: true))
+            || Apply(Shape(true, liveInput: true, reserveHeap: true)) is not null)
+        {
+            throw new InvalidOperationException(CombinedAllocationHandoff);
+        }
+
         byte[]? Apply(ReadOnlyMemory<byte> code) => (byte[]?)Call(
             compiler,
             "ReuseRetiredInputForCallResult",
@@ -298,7 +306,8 @@ internal static class BeamCallResultExchangeChecks
         bool compacted = false,
         bool liveInput = false,
         bool bypass = false,
-        bool dependentCopy = false
+        bool dependentCopy = false,
+        bool reserveHeap = false
     )
     {
         byte old = compacted ? Y(0) : Y(1);
@@ -312,6 +321,9 @@ internal static class BeamCallResultExchangeChecks
         byte[] initial = compacted ? [] : [InitYRegisters, ExtendedListOperand, U(1), saved];
         byte[] bypassed = bypass ? [IsAtom, F(3), X(0)] : [];
         byte[] keep = liveInput ? [Move, old, X(1)] : [];
+        byte width = U(compacted ? 1 : 2);
+        byte[] allocation = reserveHeap ? [AllocateHeap, width, U(2), U(1)] : [Allocate, width, U(1)];
+        byte[] construction = reserveHeap ? [PutList, X(0), A(0), X(0)] : [];
 
         return
         [
@@ -321,7 +333,7 @@ internal static class BeamCallResultExchangeChecks
                 1,
                 1
             ),
-            Allocate, U(compacted ? 1 : 2), U(1), .. initial, Move, X(0), old, .. bypassed,
+            .. allocation, .. initial, Move, X(0), old, .. construction, .. bypassed,
             ExternalCall, U(1), U(0), .. exchange, Move, A(1), dependentCopy ? argument : second,
             .. outgoing, Line, U(1), ExternalCall, U(2), U(1), Label, U(3), .. keep,
             Move, saved, X(0), Deallocate, U(compacted ? 1 : 2), Return, EndCode

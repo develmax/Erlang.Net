@@ -1,0 +1,25 @@
+{
+  "Prepared": 1365,
+  "Assembly": 1,
+  "ProfilesWithInline": 58,
+  "SourcesWithInline": 5,
+  "SourcesWithNoInline": 0,
+  "CoreInliner": 63,
+  "TransformOccurrences": [
+    {
+      "Name": "parse_transform/sys_pre_attributes",
+      "Count": 322
+    },
+    {
+      "Name": "parse_transform/merl_transform",
+      "Count": 1
+    }
+  ],
+  "EtsChangePotentiallyAffectsAllSourceInputs": true,
+  "ScopeReasons": [
+    "compile -> cerl_inline -> ets",
+    "beam_doc -> digraph -> ets",
+    "erl_lint -> digraph_utils/digraph -> ets",
+    "273 dynamic callers require conservative closure"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "Passed": false,
+  "Expected": 1321,
+  "Prepared": 0,
+  "Applications": 34,
+  "ExplicitTypedComposition": true,
+  "NativeImagesPublishedWithSourceOwners": false,
+  "SupplementaryImagesOutsidePrimaryCatalog": [
+    "ct_proper_ext",
+    "ct_quickcheck_ext"
+  ],
+  "Preparations": [],
+  "PortableNativeOutcomes": 0,
+  "Comparisons": [],
+  "RawKeyTupleEqual": false,
+  "OwnStateMapProtocolEqual": false,
+  "CaptureCount": 176,
+  "CapturesWholeRawEqual": false,
+  "Cleanup": null,
+  "CleanupPassed": false,
+  "OwnedChildren": [],
+  "Errors": [
+    "System.OperationCanceledException: The operation was canceled.\r\n   at System.IO.Pipes.PipeStream.PipeValueTaskSource.GetResult(Int16 token)\r\n   at System.IO.Pipes.PipeStream.PipeValueTaskSource.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)\r\n   at System.Threading.Tasks.ValueTask.ValueTaskSourceAsTask.\u003C\u003Ec.\u003C.cctor\u003Eb__4_0(Object state)\r\n--- End of stack trace from previous location ---\r\n   at Erlang.ErlDriverHostChild420.StartAsync(ErlDriverHostPackage420 package, ErlDriverHostLaunchOptions420 options, Func\u00603 onRequest, Func\u00603 onEvent, CancellationToken cancellation, ErlDriverHostResponseGate1427 responseAdmission) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Native\\Drivers\\ErlDriverHostChild420.cs:line 145\r\n   at Erlang.ErlDriverHostChild420.StartAsync(ErlDriverHostPackage420 package, ErlDriverHostLaunchOptions420 options, Func\u00603 onRequest, Func\u00603 onEvent, CancellationToken cancellation, ErlDriverHostResponseGate1427 responseAdmission) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Native\\Drivers\\ErlDriverHostChild420.cs:line 212\r\n   at Erlang.RuntimeDriverFrontend422.Create(ProcessRuntime runtime, Object gate, DriverFrontendConfiguration422 configuration, CancellationToken cancellation, ErlDriverHostResponseGate1427 responseAdmission) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Native\\Drivers\\RuntimeDriverFrontend422.cs:line 155\r\n   at Erlang.RuntimeDriverFrontend422.Create(ProcessRuntime runtime, Object gate, DriverFrontendConfiguration422 configuration, CancellationToken cancellation, ErlDriverHostResponseGate1427 responseAdmission) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Native\\Drivers\\RuntimeDriverFrontend422.cs:line 265\r\n   at Erlang.ProcessRuntime.InstallDriverFrontend422(DriverFrontendConfiguration422 configuration, CancellationToken cancellation, ErlDriverHostResponseGate1427 responseAdmission) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Processes\\Context\\ProcessRuntime.DriverFrontend422.cs:line 32\r\n   at Erlang.ProcessRuntime.InstallDriverFrontend422(DriverFrontendConfiguration422 configuration, CancellationToken cancellation, ErlDriverHostResponseGate1427 responseAdmission) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Processes\\Context\\ProcessRuntime.DriverFrontend422.cs:line 62\r\n   at Erlang.ProcessRuntime.CreateWithStartupOptionsAsync(RuntimeLibrarySelection libraries, RuntimeLibraryStartupOptions options, CancellationToken cancellation, Boolean explicitOnLoad) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Processes\\Context\\ProcessRuntime.LibrarySelection.cs:line 55\r\n   at Erlang.ProcessRuntime.CreateWithStartupOptionsAsync(RuntimeLibrarySelection libraries, RuntimeLibraryStartupOptions options, CancellationToken cancellation, Boolean explicitOnLoad) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Processes\\Context\\ProcessRuntime.LibrarySelection.cs:line 220\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\tools\\Validation\\Erlang.OtpCatalogValidation\\Program.cs:line 33"
+  ],
+  "WholeModuleCompatibilityClaimed": false
+}

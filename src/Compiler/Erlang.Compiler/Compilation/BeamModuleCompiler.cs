@@ -4,7 +4,6 @@
 
 using System.Numerics;
 using System.Buffers.Binary;
-using System.Security.Cryptography;
 using System.Text;
 using static Erlang.Compiler.BeamEmissionFormat;
 using static Erlang.Compiler.BeamContainerWriter;
@@ -981,47 +980,18 @@ internal sealed partial class BeamModuleCompiler(
                 }
             })),
             (BeamWire.ExportsChunk, Payload(output => EmitFunctionTable(output, exports))),
-            .. (closures.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (ClosureChunk, Payload(output => EmitClosureTable(output, 0))) }),
+            .. (closures.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (ClosureChunk, Payload(EmitClosureTable)) }),
             .. (literalBytes.Count == 0 ? Array.Empty<(string, byte[])>() : new[] { (LiteralsChunk, Payload(EmitLiterals)) }),
-            .. (maybeEnabled ? new[] { ("Meta", ExternalTermFormat.Encode(Cons.From([
-                Term.Tuple(Term.A("enabled_features"), Cons.From([Term.A(BeamMacroPreprocessor.MaybeFeature)]))
-            ]))) } : Array.Empty<(string, byte[])>())
+            .. (maybeEnabled ? new[] { BeamContainerWriter.MaybeFeatureMetadata() } : Array.Empty<(string, byte[])>())
         ];
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.MD5);
-        foreach (var (_, payload) in essentials)
-        {
-            hash.AppendData(payload);
-        }
 
-        byte[] digest = hash.GetHashAndReset();
-        if (closures.Count != 0)
-        {
-            int oldUnique = (int)(BinaryPrimitives.ReadUInt32BigEndian(digest)
-                >> (FunctionCodeLayout.UniquePrefixBits - FunctionCodeLayout.OldUniqueBits));
-            int index = Array.FindIndex(essentials, chunk => chunk.Id == ClosureChunk);
-            essentials[index] = (ClosureChunk, Payload(output => EmitClosureTable(output, oldUnique)));
-        }
-
-        Term declared = Cons.From(metadata.Attributes.Select(attribute =>
-            Term.Tuple(Term.A(attribute.Name), ModuleCodeAttributes.Values(attribute.Value))));
-        byte[] attributes = ExternalTermFormat.Encode(ModuleCodeAttributes.WithDefaultVersion(declared, new BitString(digest)));
-        byte[] info = metadata.CompileInfo ?? ExternalTermFormat.Encode(Cons.From([Term.Tuple(Term.A("version"), Term.String(CompilerVersion))]));
-        byte[] debug = metadata.DebugInfo ?? ExternalTermFormat.Encode(Term.Tuple(
-            Term.A("debug_info_v1"),
-            Term.A("erl_abstract_code"),
-            Term.Tuple(Term.A("none"), Cons.From([Term.A("deterministic")]))
-        ));
-
-        return Write([
-            .. essentials,
-            ("LocT", Payload(output => EmitFunctionTable(output, locals))),
-            ("Attr", attributes),
-            ("CInf", info),
-            ("Dbgi", debug),
-            .. (metadata.Documentation is null ? Array.Empty<(string, byte[])>() : new[] { ("Docs", metadata.Documentation) }),
-            ("Line", Payload(EmitLines)),
-            ("Type", Payload(EmitTypes))
-        ]);
+        return BeamContainerWriter.WriteModule(
+            essentials,
+            Payload(output => EmitFunctionTable(output, locals)),
+            Payload(EmitLines),
+            Payload(EmitTypes),
+            metadata
+        );
     }
 
     private void StartFunction(
@@ -1450,6 +1420,8 @@ internal sealed partial class BeamModuleCompiler(
             code = ReuseLateAtomicProjectionSlots(code, labelCount, nestedCheckedEntriesOnly: true);
         }
 
+        // Plan each checked pair together before a single-field promotion can consume it.
+        code = ScheduleCheckedPairListArguments(code, labelCount) ?? code;
         code = PromoteCheckedHeapProjectionSlots(code, labelCount) ?? code;
         code = FoldPureCallArgumentCycles(code, labelCount) ?? code;
         code = RemoveDeadTupleProjections(code, labelCount) ?? code;
@@ -1657,7 +1629,7 @@ internal sealed partial class BeamModuleCompiler(
         code = FinishCheckedEqualityProjection(code, labelCount) ?? code;
         code = ReuseTerminalCheckedTupleField(code, labelCount) ?? code;
         code = ReuseCheckedRetryArityCarrier(code, labelCount) ?? code;
-        code = CombineProjectedDictionaryHeapAllocation(code, labelCount) ?? code;
+        code = ScheduleDictionaryHeapAllocation(code, labelCount) ?? code;
         code = ScheduleProjectedListAfterCall(code, labelCount) ?? code;
         code = OrderDictionaryListArguments(code, labelCount) ?? code;
         code = ClearCallSlotRoots(code, labelCount, replacedUnaryOnly: true) ?? code;
@@ -1814,6 +1786,7 @@ internal sealed partial class BeamModuleCompiler(
 
         code = SinkCheckedRecordConstructionFields(code, labelCount) ?? code;
         code = AnnotateLocalAtomCallEquality(code, labelCount) ?? code;
+        code = AnnotateBuiltinComparisonResults(code, labelCount) ?? code;
         code = AnnotateLocalTuplePairResults(code, labelCount) ?? code;
         code = SinkSingleOwnedRecordConstructionField(code, labelCount) ?? code;
         code = ScheduleSiblingListProjectionGroup(code, labelCount) ?? code;
@@ -1831,6 +1804,16 @@ internal sealed partial class BeamModuleCompiler(
         code = CompactTransientOutgoingSlots(code, labelCount) ?? code;
         code = ForwardRetiredOutgoingProjections(code, labelCount) ?? code;
         code = ForwardGcBifCallArguments(code, labelCount) ?? code;
+        code = ScheduleProjectedClosureCall(code, labelCount) ?? code;
+        code = ReusePreCallConstructorInputs(code, labelCount) ?? code;
+        code = TrimIndependentCallFrames(code, labelCount) ?? code;
+        code = SeparateCheckedWaitFrame(code, labelCount) ?? code;
+        if (PlaceOwnedTupleIdentityReturns(code, labelCount) is { } identityReturns)
+        {
+            (code, labelCount) = identityReturns;
+        }
+
+        code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

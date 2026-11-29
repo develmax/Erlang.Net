@@ -1,0 +1,417 @@
+{
+  "ProviderDefinitions": 104,
+  "ExplicitRemoteCallSites": 6358,
+  "MissingExplicitSignatures": 63,
+  "Targets": [
+    {
+      "Mfa": "epp:default_encoding/0",
+      "Callers": [
+        "compile:output_encoding/2",
+        "erl_comment_scan:file/1",
+        "erl_parse:abstract/1",
+        "erl_parse:abstract/2",
+        "erl_pp:encoding/1",
+        "erl_prettypr:layout/2",
+        "io_lib:bwrite/2",
+        "io_lib:write/2",
+        "io_lib_pretty:print/2",
+        "io_lib_pretty:print_bin/2",
+        "sys_messages:quote_source_1/3"
+      ]
+    },
+    {
+      "Mfa": "io:put_chars/1",
+      "Callers": [
+        "cerl_inline:report/2",
+        "compile:internal_error/3",
+        "compile:report_warnings/1",
+        "merl:print/1",
+        "merl:show/1"
+      ]
+    },
+    {
+      "Mfa": "file:read_file/1",
+      "Callers": [
+        "compile:parse_core/2",
+        "erl_comment_scan:file/1",
+        "sys_messages:quote_source_1/3"
+      ]
+    },
+    {
+      "Mfa": "application:get_env/2",
+      "Callers": [
+        "filelib:get_search_rules/0",
+        "os:internal_init_cmd_shell/0"
+      ]
+    },
+    {
+      "Mfa": "beam_lib:chunks/2",
+      "Callers": [
+        "beam_disasm:optional_chunk/2",
+        "beam_disasm:process_chunks/1"
+      ]
+    },
+    {
+      "Mfa": "c:appcall/4",
+      "Callers": [
+        "compile:run_eprof/4",
+        "compile:run_tprof/5"
+      ]
+    },
+    {
+      "Mfa": "code:ensure_modules_loaded/1",
+      "Callers": [
+        "compile:pre_load/0",
+        "io_lib:test_modules_loaded/3"
+      ]
+    },
+    {
+      "Mfa": "code:load_binary/3",
+      "Callers": [
+        "compile:to_dis/2",
+        "merl:compile_and_load/2"
+      ]
+    },
+    {
+      "Mfa": "epp:read_encoding/1",
+      "Callers": [
+        "compile:beam_consult_asm/2",
+        "compile:consult_abstr/2"
+      ]
+    },
+    {
+      "Mfa": "epp:read_encoding_from_binary/1",
+      "Callers": [
+        "erl_comment_scan:file/1",
+        "sys_messages:quote_source_1/3"
+      ]
+    },
+    {
+      "Mfa": "file:consult/1",
+      "Callers": [
+        "compile:beam_consult_asm/2",
+        "compile:consult_abstr/2"
+      ]
+    },
+    {
+      "Mfa": "file:delete/1",
+      "Callers": [
+        "compile:remove_file/2",
+        "compile:save_binary_1/2"
+      ]
+    },
+    {
+      "Mfa": "file:native_name_encoding/0",
+      "Callers": [
+        "filename:filename_string_to_binary/1",
+        "filename:validate/1"
+      ]
+    },
+    {
+      "Mfa": "file:read_file_info/1",
+      "Callers": [
+        "filelib:eval_read_file_info/2",
+        "os:verify_executable/3"
+      ]
+    },
+    {
+      "Mfa": "io:fwrite/3",
+      "Callers": [
+        "compile:makedep_output/2",
+        "compile:output_encoding/2"
+      ]
+    },
+    {
+      "Mfa": "io:nl/0",
+      "Callers": [
+        "merl:print/1",
+        "merl:show/1"
+      ]
+    },
+    {
+      "Mfa": "io:printable_range/0",
+      "Callers": [
+        "io_lib:printable_list/1",
+        "io_lib_pretty:printable_bin/5"
+      ]
+    },
+    {
+      "Mfa": "io:put_chars/2",
+      "Callers": [
+        "beam_listing:module/2",
+        "compile:do_src_listing/2"
+      ]
+    },
+    {
+      "Mfa": "re:run/3",
+      "Callers": [
+        "filelib:do_fold_files2/8",
+        "rand:format_jumpconst58/1"
+      ]
+    },
+    {
+      "Mfa": "application:start/1",
+      "Callers": [
+        "compile:start_crypto/0"
+      ]
+    },
+    {
+      "Mfa": "beam_lib:all_chunks/1",
+      "Callers": [
+        "compile:beam_strip_types/2"
+      ]
+    },
+    {
+      "Mfa": "beam_lib:build_module/1",
+      "Callers": [
+        "compile:beam_strip_types/2"
+      ]
+    },
+    {
+      "Mfa": "beam_lib:chunks/3",
+      "Callers": [
+        "erl_features:features_in/1"
+      ]
+    },
+    {
+      "Mfa": "beam_lib:get_crypto_key/1",
+      "Callers": [
+        "compile:debug_info/1"
+      ]
+    },
+    {
+      "Mfa": "beam_lib:make_crypto_key/2",
+      "Callers": [
+        "compile:generate_key/1"
+      ]
+    },
+    {
+      "Mfa": "code:get_object_code/1",
+      "Callers": [
+        "erl_features:used/1"
+      ]
+    },
+    {
+      "Mfa": "code:is_loaded/1",
+      "Callers": [
+        "compile:to_dis/2"
+      ]
+    },
+    {
+      "Mfa": "code:is_sticky/1",
+      "Callers": [
+        "compile:to_dis/2"
+      ]
+    },
+    {
+      "Mfa": "code:load_file/1",
+      "Callers": [
+        "compile:to_dis/2"
+      ]
+    },
+    {
+      "Mfa": "code:stick_mod/1",
+      "Callers": [
+        "compile:to_dis/2"
+      ]
+    },
+    {
+      "Mfa": "code:unstick_mod/1",
+      "Callers": [
+        "compile:to_dis/2"
+      ]
+    },
+    {
+      "Mfa": "core_parse:parse/1",
+      "Callers": [
+        "compile:parse_core/2"
+      ]
+    },
+    {
+      "Mfa": "crypto:crypto_one_time/5",
+      "Callers": [
+        "compile:encrypt/2"
+      ]
+    },
+    {
+      "Mfa": "crypto:strong_rand_bytes/1",
+      "Callers": [
+        "compile:encrypt/2"
+      ]
+    },
+    {
+      "Mfa": "epp:encoding_to_string/1",
+      "Callers": [
+        "compile:output_encoding/2"
+      ]
+    },
+    {
+      "Mfa": "epp:format_error/1",
+      "Callers": [
+        "compile:format_error/1"
+      ]
+    },
+    {
+      "Mfa": "epp:parse_file/2",
+      "Callers": [
+        "compile:do_parse_module/2"
+      ]
+    },
+    {
+      "Mfa": "erl_prim_loader:list_dir/1",
+      "Callers": [
+        "filelib:eval_list_dir/2"
+      ]
+    },
+    {
+      "Mfa": "erl_prim_loader:read_file_info/1",
+      "Callers": [
+        "filelib:eval_read_file_info/2"
+      ]
+    },
+    {
+      "Mfa": "erl_prim_loader:read_link_info/1",
+      "Callers": [
+        "filelib:eval_read_link_info/2"
+      ]
+    },
+    {
+      "Mfa": "error_logger:error_msg/2",
+      "Callers": [
+        "erl_comment_scan:report_error/2"
+      ]
+    },
+    {
+      "Mfa": "erts_debug:dis_to_file/2",
+      "Callers": [
+        "compile:to_dis/2"
+      ]
+    },
+    {
+      "Mfa": "erts_debug:flat_size/1",
+      "Callers": [
+        "compile:run_tc/3"
+      ]
+    },
+    {
+      "Mfa": "file:close/1",
+      "Callers": [
+        "compile:listing/4"
+      ]
+    },
+    {
+      "Mfa": "file:format_error/1",
+      "Callers": [
+        "compile:format_error/1"
+      ]
+    },
+    {
+      "Mfa": "file:get_cwd/1",
+      "Callers": [
+        "filename:absname_vr/3"
+      ]
+    },
+    {
+      "Mfa": "file:list_dir/1",
+      "Callers": [
+        "filelib:eval_list_dir/2"
+      ]
+    },
+    {
+      "Mfa": "file:make_dir/1",
+      "Callers": [
+        "filelib:ensure_path/1"
+      ]
+    },
+    {
+      "Mfa": "file:open/2",
+      "Callers": [
+        "compile:listing/4"
+      ]
+    },
+    {
+      "Mfa": "file:read_file_info/2",
+      "Callers": [
+        "os:internal_init_cmd_shell/1"
+      ]
+    },
+    {
+      "Mfa": "file:read_link/1",
+      "Callers": [
+        "filelib:srp_segment/4"
+      ]
+    },
+    {
+      "Mfa": "file:read_link_info/1",
+      "Callers": [
+        "filelib:eval_read_link_info/2"
+      ]
+    },
+    {
+      "Mfa": "file:rename/2",
+      "Callers": [
+        "compile:save_binary_1/2"
+      ]
+    },
+    {
+      "Mfa": "file:write_file/2",
+      "Callers": [
+        "compile:makedep_output/2"
+      ]
+    },
+    {
+      "Mfa": "file:write_file/3",
+      "Callers": [
+        "compile:write_binary/3"
+      ]
+    },
+    {
+      "Mfa": "init:get_argument/1",
+      "Callers": [
+        "filename:basedir_join_home/1"
+      ]
+    },
+    {
+      "Mfa": "io:format/3",
+      "Callers": [
+        "beam_listing:module/2"
+      ]
+    },
+    {
+      "Mfa": "io:getopts/1",
+      "Callers": [
+        "compile:do_src_listing/2"
+      ]
+    },
+    {
+      "Mfa": "io:setopts/2",
+      "Callers": [
+        "compile:output_encoding/2"
+      ]
+    },
+    {
+      "Mfa": "prim_eval:receive/2",
+      "Callers": [
+        "erl_eval:receive_clauses/8"
+      ]
+    },
+    {
+      "Mfa": "qlc:transform_from_evaluator/2",
+      "Callers": [
+        "erl_eval:expr/6"
+      ]
+    },
+    {
+      "Mfa": "re:compile/2",
+      "Callers": [
+        "filelib:do_fold_files/6"
+      ]
+    },
+    {
+      "Mfa": "zlib:compress/1",
+      "Callers": [
+        "beam_asm:build_literal_chunk/2"
+      ]
+    }
+  ]
+}

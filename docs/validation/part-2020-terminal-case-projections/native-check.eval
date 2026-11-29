@@ -1,0 +1,17 @@
+M = projected_terminal_case,
+{module,M} = code:ensure_loaded(M),
+Run = fun(Name, Args, Expected, Effect) ->
+    erase(projected_terminal_effect),
+    Expected = apply(M,Name,Args),
+    Effect = erase(projected_terminal_effect),
+    {Name,Expected,Effect}
+end,
+Results = [
+    Run(choose,[{ready,42},keep],{effect,42,{ready,42},keep},42),
+    Run(choose,[{wrong,42},keep],{kept,{wrong,42},keep},undefined),
+    Run(choose,[{ready},keep],{kept,{ready},keep},undefined),
+    Run(checked,[{ready,1},1],{effect,1},1),
+    Run(checked,[{ready,1},2],{kept,{ready,1}},undefined)
+],
+io:format("~p.~n",[Results]),
+halt().

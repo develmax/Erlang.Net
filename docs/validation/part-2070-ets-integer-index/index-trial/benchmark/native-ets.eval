@@ -1,0 +1,18 @@
+Test = fun(Count) ->
+    T = ets:new(benchmark, [set,private,{keypos,2}]),
+    lists:foreach(fun(Key) -> true = ets:insert(T,{row,Key,Key}) end, lists:seq(0, Count-1)),
+    lists:foreach(fun(Key) -> true = ets:insert(T,{row,Key,-Key}),
+                              _ = ets:update_counter(T,Key,1)
+                  end, lists:seq(0,Count-1,3)),
+    true = ets:insert(T,{float,1.0,7}),
+    [{row,0,1}] = First = ets:lookup(T, 0),
+    [{row,1,1}] = Integer = ets:lookup(T, 1),
+    [{float,1.0,7}] = Floating = ets:lookup(T, 1.0),
+    [] = Missing = ets:lookup(T, -1),
+    Expected = Count + 1,
+    Expected = ets:info(T, size),
+    true = ets:delete(T),
+    {Count,Expected,First,Integer,Floating,Missing}
+end,
+io:format("~p.~n", [[Test(C) || C <- [96,192,384]]]),
+halt().

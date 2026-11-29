@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10717}
+PASS compiler/beam/trims-the-final-retained-effect-call-slot
+PASS compiler/beam/registers-lambdas-in-first-use-order
+PASS compiler/beam/orders-registers-in-exclusive-arity-selection-arms
+PASS compiler/beam/source-passes-use-release-forms-and-metadata
+4/4 passed

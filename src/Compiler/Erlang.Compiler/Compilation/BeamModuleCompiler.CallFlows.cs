@@ -8,6 +8,7 @@ internal sealed partial class BeamModuleCompiler
     private const int TupleTypeBits = 0x0800;
     private const int AtomTypeBits = 0x0001;
     private const int PidTypeBits = 0x0100;
+    private const int ReferenceTypeBits = 1 << 10;
     private const int FunTypeBits = 0x0010;
     private const int TypeUnitFlag = 1 << 15;
     private const int AnyTypeBits = 0x1fff;

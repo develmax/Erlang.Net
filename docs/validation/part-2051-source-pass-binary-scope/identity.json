@@ -1,0 +1,44 @@
+{
+  "Parent": "19f3551eabec61d2a319887bf8930e50f615352e",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "CompilerSha256": "AAF9C17D0A8BA7022B0D91DFE8BCAE960085AFC7D26AC75CA021AFF67492425D",
+  "CorpusSha256": "08CE4469C4060A6CC783BAD9188A3390E932D36020A71B7E2C0E54A2564CFA93",
+  "DiagnosticToolSha256": "B70ABAE91370E13EA6DB065178D944F599322813EF98C5965CA32908C2D6B45E",
+  "ProviderSha256": "56ACC1434009CBE09201B3A88CE55855FC850E4CEDB2EE8509E9B7830998B19E",
+  "Jobs": 2,
+  "CompilationCache": false,
+  "ComparedImages": [
+    {
+      "Beam": "lib/stdlib-8.1/ebin/erl_anno.beam",
+      "CandidateSha256": "10A4ABA835D064318C70287ABDED31EC09309F7B30B3B19232E328A7012F2F82",
+      "Bytes": 14740,
+      "DirectStatus": "Different"
+    },
+    {
+      "Beam": "lib/stdlib-8.1/ebin/erl_bits.beam",
+      "CandidateSha256": "36E15F5DECB381816452C8452BECD642C0473E9E5EC7E700D5366F7FCDB2BBF1",
+      "Bytes": 8556,
+      "DirectStatus": "Different"
+    },
+    {
+      "Beam": "lib/stdlib-8.1/ebin/binary.beam",
+      "CandidateSha256": "E398EE7CFEEFFBE73A47AF70BFCB7D7BE1B221F101F7BC52ABF28EE70DB19553",
+      "Bytes": 29832,
+      "DirectStatus": "Different"
+    },
+    {
+      "Beam": "lib/crypto-5.10/ebin/crypto_ec_curves.beam",
+      "CandidateSha256": "48D80123640F2E2EED5EFA9A63D95BFCBC8E82056DCCF4E85DD371AC891F9D15",
+      "Bytes": 45384,
+      "DirectStatus": "Equal"
+    }
+  ],
+  "WholeFileGains": [
+    "lib/stdlib-8.1/ebin/erl_anno.beam",
+    "lib/stdlib-8.1/ebin/erl_bits.beam",
+    "lib/stdlib-8.1/ebin/binary.beam"
+  ],
+  "WholeFileLosses": []
+}

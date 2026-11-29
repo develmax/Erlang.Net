@@ -1,0 +1,8 @@
+compiler/beam/sinks-an-independent-argument-clobber-past-a-reload
+compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple
+compiler/beam/keeps-call-only-grouped-tuple-fields-in-x
+compiler/beam/clears-a-retained-argument-at-its-final-call
+compiler/beam/keeps-call-results-in-terminal-argument-registers
+compiler/beam/adjacent-call-keeps-result-live
+compiler/beam/reuses-retired-entry-slot-before-following-call
+compiler/beam/rebuild-installed-otp-release-images

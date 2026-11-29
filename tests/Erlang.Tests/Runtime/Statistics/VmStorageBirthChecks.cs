@@ -154,27 +154,52 @@ internal static class VmStorageBirthChecks
     {
         await using var runtime = new ProcessRuntime(1);
         await runtime.InitializeModulesAsync(_ => { });
-        // Real dispatcher retirement refuses the subsequent Dispatch after
-        // context creation/registry enrollment. No private field is edited.
+        var guestEntered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var releaseGuest = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        ProcessHandle guest = runtime.Spawn(async _ =>
+        {
+            guestEntered.TrySetResult();
+            await releaseGuest.Task;
+
+            return Nil.Value;
+        });
         object dispatcher = Field(runtime, VmStorageBirthNames.Dispatcher);
-        await ((Task)Call(dispatcher, VmStorageBirthNames.Retire)).WaitAsync(VmStorageBirthNames.Timeout);
-        int before = OwnerCount(runtime);
-        bool entered = false;
-        bool refused = false;
+        Task? retirement = null;
         try
         {
-            runtime.Spawn(_ =>
+            await guestEntered.Task.WaitAsync(VmStorageBirthNames.Timeout);
+            // Dispatcher retirement closes admission immediately. A live guest
+            // keeps the initializer and both existing owners active.
+            retirement = (Task)Call(dispatcher, VmStorageBirthNames.Retire);
+            Require(!retirement.IsCompleted);
+            int before = OwnerCount(runtime);
+            Require(before == 2);
+            bool entered = false;
+            bool refused = false;
+            try
             {
-                entered = true;
+                runtime.Spawn(_ =>
+                {
+                    entered = true;
 
-                return ValueTask.FromResult<Term>(Nil.Value);
-            });
+                    return ValueTask.FromResult<Term>(Nil.Value);
+                });
+            }
+            catch (ObjectDisposedException error) when (error.ObjectName == dispatcher.GetType().FullName)
+            {
+                refused = true;
+            }
+            Require(refused && !entered);
+            await Until(() => OwnerCount(runtime) == before);
+            Require(!entered);
         }
-        catch (ObjectDisposedException)
+        finally
         {
-            refused = true;
+            releaseGuest.TrySetResult();
+            await guest.Completion.WaitAsync(VmStorageBirthNames.Timeout);
+            if (retirement is not null)
+                await retirement.WaitAsync(VmStorageBirthNames.Timeout);
         }
-        Require(refused && !entered);
-        await Until(() => OwnerCount(runtime) == before);
+        await Until(() => OwnerCount(runtime) == 0);
     }
 }

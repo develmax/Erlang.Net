@@ -1728,6 +1728,8 @@ Test(Erlang.Tests.EtsIndex420Names.Binding, Erlang.Tests.EtsIndex420Checks.Bindi
 
 Test(Erlang.Tests.EtsIndex420Names.Buckets, Erlang.Tests.EtsIndex420Checks.Buckets);
 
+Test(Erlang.Tests.EtsIndex420Names.ExactIntegerKeys, Erlang.Tests.EtsIndex420Checks.ExactIntegerKeys);
+
 Test(Erlang.Tests.EtsIndex420Names.Fixed, Erlang.Tests.EtsIndex420Checks.Fixed);
 
 Test(Erlang.Tests.EtsIndex420Names.Death, Erlang.Tests.EtsIndex420Checks.Death);
@@ -12936,6 +12938,11 @@ Test(Erlang.Tests.BeamSharedArityPayloadRetryChecks.TestName, Erlang.Tests.BeamS
 Test(
     Erlang.Tests.BeamSharedArityDispatchRegisterOrderChecks.TestName,
     Erlang.Tests.BeamSharedArityDispatchRegisterOrderChecks.Run
+);
+
+Test(
+    Erlang.Tests.BeamSourcePassCompilerChecks.TestName,
+    Erlang.Tests.BeamSourcePassCompilerChecks.Run
 );
 Test(Erlang.Tests.BeamTerminalMapDefaultChecks.TestName, Erlang.Tests.BeamTerminalMapDefaultChecks.Run);
 Test(Erlang.Tests.BeamSiblingListProjectionsChecks.TestName, Erlang.Tests.BeamSiblingListProjectionsChecks.Run);

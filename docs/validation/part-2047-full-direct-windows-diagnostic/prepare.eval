@@ -1,0 +1,19 @@
+[Generated, Output] = init:get_plain_arguments(),
+Files = lists:sort(filelib:fold_files(Generated, "[.]beam$", true, fun(Path, Acc) -> [Path | Acc] end, [])),
+{ok, Out} = file:open(Output, [write, {encoding, utf8}]),
+Rows = lists:map(fun(Path) ->
+    Module = list_to_atom(filename:basename(Path, ".beam")),
+    {ok, Bytes} = file:read_file(Path),
+    Outcome = case catch erlang:prepare_loading(Module, Bytes) of
+       {error, Reason} -> {error, Reason};
+       {'EXIT', Reason} -> {exit, Reason};
+       _ -> prepared
+    end,
+    Relative = filename:join(lists:nthtail(length(filename:split(Generated)), filename:split(Path))),
+    {Relative, Outcome}
+end, Files),
+lists:foreach(fun(Row) -> io:format(Out, "~p.~n", [Row]) end, Rows),
+ok = file:close(Out),
+Prepared = length([Path || {Path, prepared} <- Rows]),
+io:format("~B prepared out of ~B~n", [Prepared, length(Files)]),
+halt(case length(Files) =:= 825 andalso Prepared =:= 825 of true -> 0; false -> 1 end).

@@ -1,0 +1,1 @@
+M=beam_mixed_constructor_case, {module,M}=code:ensure_loaded(M), R={M:proof(explicit_atom),M:proof({forward,paired}),M:proof(fallback),catch M:unknown(fallback),M:unknown(explicit_atom)}, {Finished,Two,Three,{'EXIT',{{case_clause,unexpected},_}},Done}=R,io:format("~p.~n",[{Finished,Two,Three,{case_clause,unexpected},Done}]),halt().

@@ -1,0 +1,7 @@
+{"test_server.beam",[{{'-start_job_proxy_fun/2-fun-0-',2},false,false,0}]}.
+{"test_server_node.beam",[{{'-wait_for_node_started_fun/5-fun-0-',5},false,false,0}]}.
+{"diameter_service.beam",[{{do_await_service_cleanup,2},false,false,0}]}.
+{"erlang.beam",[{{delay_trap,2},false,false,unknown}]}.
+{"dist_ac.beam",[{{wait_for_sync_dacs,0},false,true,0}]}.
+{"net_kernel.beam",[{{retry_request_maybe,1},false,true,0}]}.
+{"user_sup.beam",[{{check_flags,3},false,false,0},{{wait_for_user_p,1},false,false,0}]}.

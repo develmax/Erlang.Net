@@ -1,0 +1,1 @@
+M=cons_head_tuple_group,{module,M}=code:ensure_loaded(M),L=[{alpha,[5]}],A={alpha,5,[]}=M:known_boolean([]),B={fallback,[]}=M:known_boolean([{key,1}]),C={fallback,[]}=M:open_boolean(L,unknown),D={alpha,5,[]}=M:open_boolean(L,false),io:format("~0p.~n",[{A,B,C,D}]),halt().

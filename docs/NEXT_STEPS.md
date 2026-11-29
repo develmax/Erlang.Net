@@ -1,5 +1,79 @@
 # Next steps
 
+Verify the final PR 144 head after the dispatch rollback test correction. Continue the independent release comparison from its persisted results. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
+Verify the exact PR 144 head on GitHub after the Monitor645 checkout correction. Track the independent uncached release comparison from its persisted results. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
+
+Inspect the required GitHub checks for the repaired PR 144 head and retain results from the exact build. The independent uncached release comparison continues. [Validation](validation/part-2072-pr144-source-admission/README.md).
+
+Continue the 1,366-path uncached Windows release comparison on the indexed ETS assembly set. Preserve the first actual non-equal row and its physical image, then rank affected functions by the earliest common compiler pass. The release snapshot has seven exact completed paths and 1,359 pending paths. The connected project regression and readiness are archived. [Validation](validation/part-2071-ets-connected-regression/README.md).
+
+Consult the 654-path historical worklist when a fresh result differs. The current uncached run and the archived worklist each retain their own input and comparison identities. [Ranked worklist](validation/part-2071-ets-connected-regression/worklist/cumulative-summary.terms).
+
+Keep the current pinned assembly set and four running lanes. Preserve the first actual source-pass residual and recover its shared cause before changing inputs. [Validation](validation/part-2068-large-root-observation/README.md).
+
+Use the updated 670-path historical worklist and the four-lane progress stream. Derive any implementation changes from actual source-pass comparison failures and keep the pinned native checks scoped. [Validation](validation/part-2067-updated-ranked-worklist/README.md).
+
+Monitor the four-lane release partition. Pin the first differing or rejected input from its raw output before regrouping. Run the corrected QLC native fixture once the primary lane saves that image. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
+
+Use the exact path partitions to monitor all three release lanes and preserve any raw differing file. Verify the aggregate on the 1,366 physical output files when every path has an accepted row. Keep the focused qlc_pt retake separate. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
+
+Read the qlc_pt exact comparison when its D-volume retake completes. Run native QLC admission and execution on the file persisted by the independent artifact-preserving comparison. Continue the uncached release gate and diagnose only observed residuals. [Validation](validation/part-2064-string-transform-witnesses/README.md).
+
+The frozen project regression and its continuations are archived. Monitor the uncached 1,366-file comparison and the isolated qlc_pt retake, with the original disk error preserved. If a file differs, regroup the observed differences by their earliest affected source pass before making changes. [Validation](validation/part-2063-connected-regression-continuation/README.md).
+
+The 24-application frame scope is complete. Continue the remaining transform witness, full managed-source byte comparison and frozen repository gate. [Frame evidence](validation/part-2062-frame-family-source-witnesses/README.md).
+
+Track the full uncached 1,366-image comparison and the separate Part 2057 repository gate. For actual byte differences, use the filtered function worklist and recover the earliest shared source cause. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
+
+Use the two remaining targeted scopes and the static provider inventory to diagnose concrete failures. The 48-file residual scope is complete. Preserve the distinct frozen repository and queued whole-corpus gates. [Evidence](validation/part-2060-ranked-source-residuals/README.md).
+
+Use the ready 1,366-path schedule after the current targeted passes identify or rule out remaining blockers. The whole comparison must compile every selected input without a result cache. [Prepared manifest](validation/part-2059-prioritized-corpus-manifests/planned-full-modules.txt).
+
+Collect the active 48-image residual report, the 24-application frame comparison and the string-opcode and transform witnesses. Group actual residuals by their earliest changed operation. The 25-image string audit confirms existing interning follows each final instruction schedule. [Scope](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
+Finish the ranked source-pass residual comparison and retain any first failing common cause. Run the required connected repository gate on the Part 2057 package. The source-built Syntax Tools second stage and selected generator controls are byte-verified. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).
+
+Inspect the generated-source scope and the next ranked residual sample using the independent worker queue. Group any remaining exception or exact-byte differences by the earliest common pass. Reserve the full repository gate for the validated connected batch. [Worker and corpus receipts](validation/part-2055-independent-source-pass-workers/README.md).
+
+Compare the broader differing source-pass scope and rank the [825 differing direct images](validation/part-2047-full-direct-windows-diagnostic/README.md) from the [ranked worklist](validation/part-2049-rank-full-direct-residuals/README.md). Extend the [four-file binary and annotation scope](validation/part-2051-source-pass-binary-scope/README.md) with bounded worker lanes and [live corpus receipts](validation/part-2053-corpus-progress-stream/README.md). Keep the exact release controls and use the [private compiler worker binding](validation/part-2052-compiler-owned-workers/README.md) on the ranked frame witnesses. [Source controls](validation/part-2046-source-pass-release-controls/README.md).
+
+Verify the remaining Y reservation order and root lifetimes after the corrected shared tuple projection schedule. Use xref_scanner:lex/1 and independent framed tuple and receive paths. [Validation](validation/part-2041-shared-arity-registers/README.md).
+
+Trace frame allocation across branches where only a matched message or timeout branch requires saved arguments. Start with the remaining inet_res and socket cases and use gen_tcp_socket as a control. [Frame rank](validation/part-2038-builtin-comparison-types/baseline.rank.terms).
+
+Continue shared frame lifetime work using the 95 current excess-width witnesses. Verify the source-generated OTP-pass experiment against real release modules with reproducible inputs and compare whole files. [Frame and type evidence](validation/part-2038-builtin-comparison-types/README.md).
+
+Continue with the highest-coverage frame lifetime witnesses and the two regressions reproduced against archived byte-equal builds. Use current output, pinned SSA reservations and scoped ERTS checks to verify the next shared change. [Ranked remaining work](validation/part-2018-checked-heap-roots/residual-worklist.md).
+
+Trace the pre-call placement of live values in the two effect branches still differing in check_flags/3. Confirm the captured order on a source fixture with separate owners and on already matching files before modifying the shared allocation path. [Validation](validation/part-2036-checked-wait-frame/README.md).
+
+Continue the shared frame ownership group that separates a checked call result from values retained on another arm. Confirm the operand allocation and release order against reference source before changing the earlier allocation pass. [Validation](validation/part-2035-owned-constructor-roots/README.md).
+
+Address the shared frame-lifetime residuals with proven outgoing constructor roots, ordering of saved arguments and branch-local trimming after a checked result. Reuse the 99-file evidence to select narrow confirmation scopes. [Validation](validation/part-2034-boolean-and-wait-labels/README.md).
+
+Apply OTP Boolean argument facts to the grouped cons decisions and coalesce the consecutive labels entering the same wait instruction. Continue the owned-frame liveness group for call results and retained arguments. [Validation](validation/part-2033-cons-head-and-receive-results/README.md).
+
+Share constructor decisions for distinct tagged list heads and eliminate discarded timeout results while retaining receive timing, effects and case labels. Preserve the two replayed historical byte matches as independent witnesses for selector liveness and trim placement. [Validation](validation/part-2032-owned-tuple-case-types/README.md).
+
+Check the remaining closed local-case differences in tag-test typing and cold exit placement. For the two replayed historical matches, compare selector-carrier liveness across list dispatch and the original kill-set cost used by OTP trimming. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).
+
+Schedule outgoing tuple projections without destroying their live carrier and recover the two historical matches lost before Part 2017. Use the retained 539-module control receipt to measure restored matches independently of the final 1,366-file comparison. [Validation](validation/part-2030-local-selector-result-domain/README.md).
+
+Part 2029 narrows the transient-frame gap after the local-call constructor partition. Continue proving the possible non-tuple results of local selectors and scheduling tuple arguments without overwriting their carrier. [Validation](validation/part-2029-transient-slot-owners/README.md).
+
+The three missing cold case positions are restored. Recheck the known historical exact cohort and continue the remaining shared frame and dispatch groups. Finish the connected project gate and the uncached release acceptance. [Current comparison](validation/part-2026-cold-case-locations/README.md).
+
+The Part 2018 checked-pair regression is restored by Part 2023. Continue the connected whole-project gate and retain the checked projection and exact-image controls. Current SSH, xref and compiler samples remain different in their large entry functions and need the shared frame and dispatch paths. [Validation](validation/part-2023-checked-pair-schedule/README.md).
+
+Continue with the nearest release differences in SNMP ETS storage. Check the shared dictionary result, heap root and outgoing frame scheduling against the related DETS and Mnesia paths. Keep the restored yeccscan image as an exact control and retain the uncached 1,366-file final acceptance.
+
+Recover known former whole-file matches identified by the archived ledger and the current comparison. The yeccscan difference is isolated to scan/3 protected result liveness. Continue the shared source frame planner for the wider mixed-arity and guarded decision groups. [Case validation](validation/part-2020-terminal-case-projections/README.md).
+
+Continue the source-level projection and frame ownership group. Confirm candidate case arms against the current compiler and apply shared frame placement before assigning Y homes. The current entry reload result and the remaining frame evidence are in the [Part 2019 report](validation/part-2019-entry-argument-roots/README.md).
+
+Continue the frame placement and cross-call Y-lifetime work from the [ranked residual worklist](validation/part-2018-checked-heap-roots/residual-worklist.md). Start with mixed framed and frameless terminal case arms, verify helper identity separately, and preserve both exact controls. Record the isolated project regression for Part 2018 and retain the uncached release acceptance at 1,366 files.
+
 Run the mandatory PR 143 matrix and triage current-head review evidence. Continue released-image analysis with the allocation-root, tuple-projection, and helper-formation groups. [Validation](validation/part-2017-pr143-platform-compiler/README.md).
 
 Continue the prepared-map layout and frame ownership groups. Reproduce the catalog async observer transport failure on the exact Windows input package. [Validation](validation/part-2016-pr143-computed-key-trim/README.md).

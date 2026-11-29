@@ -1,0 +1,42 @@
+{
+  "BaseCommit": "10e22baf9203ad223e4b9264ba1dd201bfaae779",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "SDK": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 2,
+  "CachedCompilation": false,
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EntryArgumentCopies.cs",
+      "Sha256": "26DB586EA4066B240D0A3E5CC37CFE9603FCA3D31889ECEF8A7D0A279E7A3FF7"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SharedReturns.cs",
+      "Sha256": "3FAC8CE03B58C34DD7309D248C98BCD1EC02814185FECF24F181C44D737DD96E"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamEntryArgumentClobberChecks.cs",
+      "Sha256": "D9E1EB7ED67DF595B1D13C594C935211F5FDE6938CBB78556B40A426340E32B5"
+    },
+    {
+      "Path": "artifacts/parity-main-20261128/candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "3E07D216C76BB79FD2137AD55A3A2D9E0EE39E746A309F43DEB4F2C5C03F3E92"
+    },
+    {
+      "Path": "artifacts/parity-frame-liveness-2019/candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "4DC3BB1AA347B5FEFFBE9DEA3354CC35C734BA1552B9F8AF79041239A29AAAB8"
+    },
+    {
+      "Path": "artifacts/parity-frame-liveness-2019/final-bin/Erlang.Compiler.dll",
+      "Sha256": "4BEE619DC837B1E18C2B80C864DE64087F78883D598696CAA6B39B3EBEAE127B"
+    },
+    {
+      "Path": "artifacts/parity-frame-liveness-2019/final-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/local-beam-parity/diagnostic-next-spill-cut/entry-argument-reload.tsv",
+      "Sha256": "76EA1EF34732932C82029A65B921A8247242216F55C0B531069763A51E485959"
+    }
+  ]
+}

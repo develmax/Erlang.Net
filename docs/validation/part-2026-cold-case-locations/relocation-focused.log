@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10716}
+PASS compiler/beam/case-clause-uses-the-source-case-location
+PASS compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line
+PASS compiler/beam/orders-relocated-line-entries-by-first-use
+PASS compiler/beam/shared-frame-returns-after-branch-allocations
+4/4 passed

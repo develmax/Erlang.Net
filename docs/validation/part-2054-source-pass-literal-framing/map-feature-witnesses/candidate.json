@@ -1,0 +1,38 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 4,
+  "Counts": {
+    "CompilerError": 1,
+    "Equal": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_features.beam",
+      "Status": "Equal",
+      "Source": "lib\\stdlib-8.1\\src\\erl_features.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\eval_bits.beam",
+      "Status": "Equal",
+      "Source": "lib\\stdlib-8.1\\src\\eval_bits.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+      "Status": "CompilerError",
+      "Source": "lib\\stdlib-8.1\\src\\maps.erl",
+      "Detail": "InvalidDataException: Invalid external term in literal table",
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\uri_string.beam",
+      "Status": "Equal",
+      "Source": "lib\\stdlib-8.1\\src\\uri_string.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

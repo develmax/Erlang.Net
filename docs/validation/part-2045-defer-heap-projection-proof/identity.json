@@ -1,0 +1,35 @@
+{
+  "Parent": "1bc66afbe1c2ed906643ef6454fa009975dc0c61",
+  "ByteBaseline": "0cdb6baecc7ef89bf5b27c21109ca8a70ccdfa10",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "AdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "F883F11E8C458F11F94C2BB0F06D474CD53BF8A3463B3ED4BAE72708FBB701D1",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.HeapAllocation.cs",
+      "Sha256": "36941F6A83A210425CFC73AFF14AE2DB49A9993FFB4F0556EFE1E4D23DF17481"
+    }
+  ],
+  "Outputs": [
+    {
+      "Module": "lib\\kernel-11.0.4\\ebin\\inet_res.beam",
+      "Status": "Different",
+      "ParentSha256": "7B06B2DC5E4CABEFE39EE3136A43EEF14485CB3F3EAE29FC0E9D433A02E43E1D",
+      "CandidateSha256": "7B06B2DC5E4CABEFE39EE3136A43EEF14485CB3F3EAE29FC0E9D433A02E43E1D"
+    },
+    {
+      "Module": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v2.beam",
+      "Status": "Different",
+      "ParentSha256": "FAEAADCB92A9001D9F2E44825C681E9F18B81D8FBBAB507BD243CC7FC7FEC82D",
+      "CandidateSha256": "FAEAADCB92A9001D9F2E44825C681E9F18B81D8FBBAB507BD243CC7FC7FEC82D"
+    },
+    {
+      "Module": "lib\\wx-2.7\\doc\\examples\\demo\\ex_frame_utils.beam",
+      "Status": "Equal",
+      "ParentSha256": "62245E21B70506460BE0BEB7BFF820F40B6FE66783C564E3247CEA565E76F6A7",
+      "CandidateSha256": "62245E21B70506460BE0BEB7BFF820F40B6FE66783C564E3247CEA565E76F6A7"
+    }
+  ],
+  "WholeFileGains": [],
+  "WholeFileLosses": []
+}

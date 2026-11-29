@@ -1,0 +1,54 @@
+begin 2026-11-29T06:08:53.4590658+00:00 compile:noenv_forms/2
+begin 2026-11-29T06:08:53.9954822+00:00 erl_lint:module/3
+end 2026-11-29T06:08:57.7906554+00:00 erl_lint:module/3 3,795169
+begin 2026-11-29T06:08:58.6033090+00:00 erl_expand_records:module/2
+end 2026-11-29T06:08:59.0489147+00:00 erl_expand_records:module/2 0,4456041
+begin 2026-11-29T06:08:59.0787975+00:00 v3_core:module/2
+end 2026-11-29T06:09:01.9226133+00:00 v3_core:module/2 2,8438146
+begin 2026-11-29T06:09:01.9345752+00:00 sys_core_fold:module/2
+end 2026-11-29T06:09:04.5333133+00:00 sys_core_fold:module/2 2,5987331
+begin 2026-11-29T06:09:04.5405464+00:00 cerl_inline:core_transform/2
+begin 2026-11-29T06:09:04.5429657+00:00 cerl:from_records/1
+end 2026-11-29T06:09:04.5433582+00:00 cerl:from_records/1 0,000393
+end 2026-11-29T06:15:39.3425851+00:00 cerl_inline:core_transform/2 394,8020328
+begin 2026-11-29T06:15:39.3496423+00:00 sys_core_fold:module/2
+end 2026-11-29T06:15:40.4251166+00:00 sys_core_fold:module/2 1,0754728
+begin 2026-11-29T06:15:40.4452754+00:00 sys_core_alias:module/2
+end 2026-11-29T06:15:41.2238821+00:00 sys_core_alias:module/2 0,7786056
+begin 2026-11-29T06:15:41.2375634+00:00 sys_core_bsm:module/2
+end 2026-11-29T06:15:41.7657018+00:00 sys_core_bsm:module/2 0,5281388
+begin 2026-11-29T06:15:41.7764839+00:00 beam_core_to_ssa:module/2
+end 2026-11-29T06:15:44.5337930+00:00 beam_core_to_ssa:module/2 2,7573094
+begin 2026-11-29T06:15:44.5437083+00:00 beam_ssa_bool:module/2
+end 2026-11-29T06:15:48.3302570+00:00 beam_ssa_bool:module/2 3,7865469
+begin 2026-11-29T06:15:48.3378796+00:00 beam_ssa_share:module/2
+end 2026-11-29T06:15:48.9156867+00:00 beam_ssa_share:module/2 0,5778051
+begin 2026-11-29T06:15:48.9218358+00:00 beam_ssa_recv:module/2
+end 2026-11-29T06:15:48.9348548+00:00 beam_ssa_recv:module/2 0,0130174
+begin 2026-11-29T06:15:48.9598914+00:00 beam_ssa_bsm:module/2
+end 2026-11-29T06:15:50.3462571+00:00 beam_ssa_bsm:module/2 1,3863657
+begin 2026-11-29T06:15:50.3525176+00:00 beam_ssa_opt:module/2
+end 2026-11-29T06:16:32.4671275+00:00 beam_ssa_opt:module/2 42,1146068
+begin 2026-11-29T06:16:32.4730416+00:00 beam_ssa_throw:module/2
+end 2026-11-29T06:16:32.6486595+00:00 beam_ssa_throw:module/2 0,1756301
+begin 2026-11-29T06:16:32.6604472+00:00 beam_ssa_pre_codegen:module/2
+end 2026-11-29T06:16:36.9230519+00:00 beam_ssa_pre_codegen:module/2 4,2626046
+begin 2026-11-29T06:16:36.9279308+00:00 beam_ssa_codegen:module/2
+end 2026-11-29T06:16:38.2482676+00:00 beam_ssa_codegen:module/2 1,3203345
+begin 2026-11-29T06:16:40.0475215+00:00 beam_a:module/2
+end 2026-11-29T06:16:40.1970596+00:00 beam_a:module/2 0,1495359
+begin 2026-11-29T06:16:40.2011268+00:00 beam_block:module/2
+end 2026-11-29T06:16:40.3833383+00:00 beam_block:module/2 0,1822098
+begin 2026-11-29T06:16:40.3874760+00:00 beam_jump:module/2
+end 2026-11-29T06:16:41.0092646+00:00 beam_jump:module/2 0,6217874
+begin 2026-11-29T06:16:41.0136042+00:00 beam_clean:module/2
+end 2026-11-29T06:16:41.1472610+00:00 beam_clean:module/2 0,133656
+begin 2026-11-29T06:16:41.1509388+00:00 beam_trim:module/2
+end 2026-11-29T06:16:41.2450360+00:00 beam_trim:module/2 0,0940955
+begin 2026-11-29T06:16:41.2482184+00:00 beam_flatten:module/2
+end 2026-11-29T06:16:41.2882545+00:00 beam_flatten:module/2 0,0400342
+begin 2026-11-29T06:16:41.2910763+00:00 beam_z:module/2
+end 2026-11-29T06:16:41.3310840+00:00 beam_z:module/2 0,0400068
+begin 2026-11-29T06:16:42.6482188+00:00 beam_asm:module/4
+end 2026-11-29T06:16:43.1921285+00:00 beam_asm:module/4 0,5439072
+end 2026-11-29T06:16:43.1986319+00:00 compile:noenv_forms/2 469,7398099

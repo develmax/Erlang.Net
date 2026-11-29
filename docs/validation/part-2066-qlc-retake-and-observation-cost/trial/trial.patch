@@ -1,0 +1,71 @@
+diff --git a/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs b/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
+index c3abe3b3f..6820985fb 100644
+--- a/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
++++ b/src/Runtime/Erlang.Runtime.Core/Distribution/RuntimeKnownNodes.cs
+@@ -15,16 +15,37 @@ internal sealed partial class RuntimeKnownNodes(
+ 
+     public void Observe(Term term)
+     {
++        if (term is Atom atom)
++        {
++            lock (gate)
++            {
++                if (observedIdentitiesClosed)
++                {
++                    return;
++                }
++            }
++
++            observeAtom(atom.Name);
++
++            return;
++        }
++
+         var pending = new Stack<Term>();
+         var visited = new HashSet<Term>(ReferenceEqualityComparer.Instance);
+ 
+         void Enqueue(Term value)
+         {
++            // These leaves have no atom names, identities, or children to observe.
++            if (value is Integer or FloatTerm or Nil or BitString)
++            {
++                return;
++            }
++
+             if (visited.Add(value))
+                 pending.Push(value);
+         }
+         Enqueue(term);
+-        var discoveries = new List<(Term Value, string Name, bool External)>();
++        List<(Term Value, string Name, bool External)>? discoveries = null;
+         var atomNames = new HashSet<string>(StringComparer.Ordinal);
+         lock (gate)
+         {
+@@ -56,12 +77,12 @@ internal sealed partial class RuntimeKnownNodes(
+                         ReferenceTerm reference => reference.LocalIdentity is null,
+                         _ => false
+                     };
+-                    discoveries.Add((value, name, external));
++                    (discoveries ??= []).Add((value, name, external));
+                 }
+                 switch (value)
+                 {
+-                    case Atom atom:
+-                        atomNames.Add(atom.Name);
++                    case Atom childAtom:
++                        atomNames.Add(childAtom.Name);
+                         break;
+                     case Cons list:
+                         Enqueue(list.Head);
+@@ -106,6 +127,11 @@ internal sealed partial class RuntimeKnownNodes(
+             }
+         }
+         foreach (string atomName in atomNames) observeAtom(atomName);
++        if (discoveries is null)
++        {
++            return;
++        }
++
+         foreach (var discovery in discoveries)
+         {
+             // Never acquire the runtime gate/call a resolver while holding this gate.

@@ -110,8 +110,7 @@ internal static class BeamFinalAssemblyTablesChecks
             Call(
                 compiler,
                 "EmitClosureTable",
-                table,
-                0
+                table
             );
             byte[] row = table.ToArray();
             var first = reverseClosureReferences ? (Atom: 2, Label: 2) : (Atom: 5, Label: 4);
@@ -200,7 +199,8 @@ internal static class BeamFinalAssemblyTablesChecks
         int index
     ) => BinaryPrimitives.ReadInt32BigEndian(row) == name
         && BinaryPrimitives.ReadInt32BigEndian(row[8..]) == label
-        && BinaryPrimitives.ReadInt32BigEndian(row[12..]) == index;
+        && BinaryPrimitives.ReadInt32BigEndian(row[12..]) == index
+        && BinaryPrimitives.ReadInt32BigEndian(row[20..]) == 0;
 
     private static void AddClosure(IList closures, string name, int label)
     {

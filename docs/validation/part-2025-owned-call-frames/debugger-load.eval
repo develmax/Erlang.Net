@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),
+{ok,BEAM}=file:read_file(Path),
+{module,dbg_wx_break}=code:load_binary(dbg_wx_break,Path,BEAM),
+io:format("~p.~n",[{dbg_wx_break:module_info(md5),lists:sort(dbg_wx_break:module_info(exports))}]),
+halt().

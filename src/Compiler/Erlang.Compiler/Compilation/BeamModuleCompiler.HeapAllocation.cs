@@ -89,7 +89,7 @@ internal sealed partial class BeamModuleCompiler
             ? (start, operandStart + cursor.Position, (int)operand.Value) : null;
     }
 
-    private byte[]? CombineProjectedDictionaryHeapAllocation(ReadOnlyMemory<byte> code, int labelCount)
+    private byte[]? ScheduleDictionaryHeapAllocation(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(BifOne)
             || !atoms.TryGetValue(ErlangModuleNames.Module, out int erlang)
@@ -100,12 +100,20 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        return CombineStackAndHeapAllocationCore(
+        int lookupImport = emittedImports?[import] ?? import;
+        byte[]? combined = CombineStackAndHeapAllocationCore(
             code,
             decoded.Body,
-            emittedImports?[import] ?? import,
-            projectedDictionaryOnly: true
+            lookupImport,
+            dictionaryOnly: true
         );
+        if (combined is not null)
+        {
+            return DecodeLateAtomicProjectionSlots(combined, labelCount) is { Body: var updated }
+                ? MoveDictionaryConstructionHeapChecks(combined, updated, lookupImport) ?? combined : combined;
+        }
+
+        return MoveDictionaryConstructionHeapChecks(code, decoded.Body, lookupImport);
     }
 
     private static byte[]? CombineStackAndHeapAllocation(
@@ -116,14 +124,14 @@ internal sealed partial class BeamModuleCompiler
         code,
         body,
         dictionaryLookupImport,
-        projectedDictionaryOnly: false
+        dictionaryOnly: false
     );
 
     private static byte[]? CombineStackAndHeapAllocationCore(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,
         int dictionaryLookupImport,
-        bool projectedDictionaryOnly
+        bool dictionaryOnly
     )
     {
         MemoryStream? output = null;
@@ -154,29 +162,8 @@ internal sealed partial class BeamModuleCompiler
                 // roots. The projections still initialize their Y homes in order.
                 end = projectedHeap;
             }
-            else if (projectedDictionaryOnly)
-            {
-                continue;
-            }
-            else if (dictionaryLookupImport >= 0 && frame.Value.Sign > 0 && end + 2 < body.Count
-                && body[end] is
-                {
-                    Definition.Opcode: BifOne,
-                    Operands:
-                    [
-                    { Kind: BeamOperandParameters.Failure, Value.IsZero: true },
-                    { Kind: BeamOperandParameters.Unsigned } import,
-                    { Kind: BeamOperandParameters.Atom },
-                    { Kind: BeamOperandParameters.X, Value.IsZero: true, TypeIndex: null }
-                    ]
-                }
-                && import.Value == dictionaryLookupImport
-                && body[end + 1] is
-                {
-                    Definition.Opcode: TestHeap,
-                    Operands: [_, { Kind: BeamOperandParameters.Unsigned, Value.IsOne: true }]
-                }
-                && body[end + 2].Definition.Opcode is PutTuple or PutList
+            else if (frame.Value.Sign > 0
+                && ReadDictionaryConstructionHeap(body, end, dictionaryLookupImport) is int lookupHeap
                 && HasSavedAllocationInputs(
                     start,
                     end,
@@ -186,7 +173,11 @@ internal sealed partial class BeamModuleCompiler
             {
                 // The lookup cannot collect. Its result stays reachable through
                 // the process dictionary until the post-allocation X0 definition.
-                end++;
+                end = lookupHeap;
+            }
+            else if (dictionaryOnly)
+            {
+                continue;
             }
 
             if (end + 1 >= body.Count
@@ -228,7 +219,24 @@ internal sealed partial class BeamModuleCompiler
             BeamOperand live
         )
         {
-            if (!HasSavedAllocationInputs(
+            int next = first + 1;
+            while (next < body.Count && body[next].Definition.Opcode == GetTupleElement)
+            {
+                next++;
+            }
+
+            int? heap = allocation > 0 && body[allocation - 1].Definition.Opcode == IsTaggedTuple
+                ? ReadDictionaryConstructionHeap(body, next, dictionaryLookupImport) : null;
+            if (heap is null && !dictionaryOnly && next + 1 < body.Count
+                && body[next] is { Definition.Opcode: TestHeap, Operands: [_, { Value.IsZero: true }] }
+                && body[next + 1].Definition.Opcode is PutTuple or PutList)
+            {
+                heap = next;
+            }
+
+            // A graph and projection proof are needed only for an admitted
+            // heap boundary. Most projected branches end at another operation.
+            if (heap is null || !HasSavedAllocationInputs(
                 allocation,
                 first,
                 frame,
@@ -256,10 +264,9 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var destinations = new HashSet<int>();
-            int next = first;
-            while (next < body.Count && body[next].Definition.Opcode == GetTupleElement)
+            for (int projection = first; projection < next; projection++)
             {
-                if (body[next] is not
+                if (body[projection] is not
                     {
                         Operands:
                         [
@@ -282,28 +289,9 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 saved.Remove((int)destination.Value);
-                next++;
             }
 
-            bool lookup = dictionaryLookupImport >= 0 && allocation > 0 && next < body.Count
-                && body[allocation - 1].Definition.Opcode == IsTaggedTuple
-                && IsInfallibleDictionaryLookup(body[next], dictionaryLookupImport);
-            if (projectedDictionaryOnly && !lookup)
-            {
-                return null;
-            }
-
-            // The checked fields and their source tuples are reachable from
-            // the incoming roots. Infallible get/1 retrieves its result from
-            // the process dictionary after allocation, so only its X0 is live
-            // at the original heap check.
-            int heap = lookup ? next + 1 : next;
-            int liveAfterSetup = lookup ? 1 : 0;
-
-            return heap + 1 < body.Count
-                && body[heap] is { Definition.Opcode: TestHeap, Operands: [_, var roots] }
-                && roots.Value == liveAfterSetup
-                && body[heap + 1].Definition.Opcode is PutTuple or PutList ? heap : null;
+            return heap;
         }
 
         bool HasSavedAllocationInputs(
@@ -318,5 +306,73 @@ internal sealed partial class BeamModuleCompiler
                     Definition.Opcode: Move,
                     Operands: [{ Kind: BeamOperandParameters.X } input, { Kind: BeamOperandParameters.Y } slot]
                 } && input.Value < live.Value && slot.Value < frame.Value);
+    }
+
+    private static int? ReadDictionaryConstructionHeap(
+        IReadOnlyList<BeamInstruction> body,
+        int lookup,
+        int import
+    )
+    {
+        if (import < 0 || lookup >= body.Count || !IsInfallibleDictionaryLookup(body[lookup], import))
+        {
+            return null;
+        }
+
+        int heap = lookup + 1;
+        while (heap < body.Count && body[heap].Definition.Opcode == InitYRegisters)
+        {
+            heap++;
+        }
+
+        return heap + 1 < body.Count
+            && body[heap] is { Definition.Opcode: TestHeap, Operands: [_, { Value.IsOne: true }] }
+            && body[heap + 1].Definition.Opcode is PutTuple or PutList ? heap : null;
+    }
+
+    private static byte[]? MoveDictionaryConstructionHeapChecks(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int import
+    )
+    {
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int lookup = 0; lookup + 2 < body.Count; lookup++)
+        {
+            if (ReadDictionaryConstructionHeap(body, lookup, import) is not int heap)
+            {
+                continue;
+            }
+
+            int read = body[lookup].Offset;
+            int afterRead = body[lookup + 1].Offset;
+            int reservation = body[heap].Offset;
+            int end = body[heap + 1].Offset;
+            output.Write(code.Span[copied..read]);
+            // Apply the stack clears before collecting. The atom key does not
+            // read those slots, and the process dictionary still owns the result.
+            output.Write(code.Span[afterRead..reservation]);
+            WriteHeapRoots(
+                output,
+                code,
+                reservation,
+                end,
+                1,
+                0
+            );
+            output.Write(code.Span[read..afterRead]);
+            copied = end;
+            lookup = heap;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
     }
 }

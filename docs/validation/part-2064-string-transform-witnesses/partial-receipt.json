@@ -1,0 +1,59 @@
+{
+  "Snapshot": "2026-11-29T05:45:33.3244243+03:00",
+  "Selected": 8,
+  "Completed": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\inet_gethost_native.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 755.0475434
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_dict.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 1240.740462
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_handshake.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 242.3277114
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_auth.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 859.8554925000001
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\man_docs.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 331.006572
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\ms_transform.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 1028.4151967
+    },
+    {
+      "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_gl.beam",
+      "Current": "Equal",
+      "Direct": "Different",
+      "PreviouslyArchived": false,
+      "Seconds": 297.3229383
+    }
+  ],
+  "Unfinished": "lib\\stdlib-8.1\\ebin\\qlc_pt.beam",
+  "CumulativeArchivedDistinctPriorDifferences": 147,
+  "FullComparisonStreamingRows": 7,
+  "FullComparisonContinues": true
+}

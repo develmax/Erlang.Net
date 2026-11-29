@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),
+{ok,B}=file:read_file(Path),
+{module,snmpa_trap}=code:load_binary(snmpa_trap,Path,B),
+[]=snmpa_trap:try_initialise_vars(undefined,[]),
+io:format("~p.~n",[{length(snmpa_trap:module_info(exports)),empty_varbinds}]),
+halt().

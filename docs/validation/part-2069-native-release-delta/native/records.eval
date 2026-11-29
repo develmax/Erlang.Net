@@ -1,0 +1,28 @@
+[Image] = init:get_plain_arguments(),
+M = erl_expand_records,
+{ok, Bytes} = file:read_file(Image),
+true = code:unstick_mod(M),
+{module, M} = code:load_binary(M, Image, Bytes),
+Parse = fun(S) ->
+    {ok, Tokens, _End} = erl_scan:string(S, {1,1}),
+    {ok, Form} = erl_parse:parse_form(Tokens),
+    Form
+end,
+Forms = [Parse(S) || S <- ["-module(expand_records_probe).",
+                           "-export([make/0, read/1]).",
+                           "-record(point,{x=1,y=9}).",
+                           "make() -> #point{x=4}.",
+                           "read(P) -> {P#point.x,P#point.y}."]],
+Expanded = M:module(Forms, []),
+{ok, expand_records_probe, Beam, []} =
+    compile:forms(Forms, [binary,return_errors,return_warnings,no_spawn_compiler_process]),
+{module, expand_records_probe} =
+    code:load_binary(expand_records_probe, "expand_records_probe.erl", Beam),
+{4,9} = Values = expand_records_probe:read(expand_records_probe:make()),
+Bad = try expand_records_probe:read(bad_input) of
+    Unexpected -> {unexpected, Unexpected}
+catch error:Reason:Stack -> {Reason, hd(Stack)}
+end,
+{{badrecord,bad_input},_} = Bad,
+io:format("~p.~n", [{erlang:md5(term_to_binary(Expanded)),Values,Bad}]),
+halt().

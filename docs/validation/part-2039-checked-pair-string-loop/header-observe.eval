@@ -1,0 +1,9 @@
+[P]=init:get_plain_arguments(),
+{ok,B}=file:read_file(P),
+{module,httpd_esi}=code:load_binary(httpd_esi,P,B),
+Fields=["","Location: /fixture\r\n","X-Custom: retained\r\nStatus: 204 No Content\r\n",
+        "Status: 201 Created\r\nLocation: /literal\r\n","Status: invalid\r\n",
+        "No-Colon\r\n"],
+Observe=fun(S)->try httpd_esi:handle_headers(S) of Result->{ok,Result}
+                  catch Class:Reason->{exception,Class,Reason} end end,
+io:format("~0p.~n",[[Observe(S)||S<-Fields]]),halt().

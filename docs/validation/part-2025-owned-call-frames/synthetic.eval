@@ -1,0 +1,9 @@
+M=beam_independent_call_frame,
+Run=fun(F,Input) ->
+    erase(observed),
+    Result=try M:F(Input) catch Class:Reason -> {Class,Reason} end,
+    {F,Input,Result,get(observed)}
+end,
+Results=[Run(dispatch,Input)||Input<-[{deliver,[1,2],tag},{deliver,[],tag},{deliver,invalid,tag},other]]
+       ++[Run(route,Input)||Input<-[{collect,left,right,keep},other]],
+io:format("~p.~n",[Results]), halt().

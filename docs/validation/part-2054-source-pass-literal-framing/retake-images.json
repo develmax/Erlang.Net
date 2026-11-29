@@ -1,0 +1,18 @@
+[
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+    "Direct": "Equal",
+    "Status": "Equal",
+    "Bytes": 3536,
+    "ReferenceSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+    "CandidateSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A"
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+    "Direct": "Different",
+    "Status": "Equal",
+    "Bytes": 29016,
+    "ReferenceSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+    "CandidateSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454"
+  }
+]

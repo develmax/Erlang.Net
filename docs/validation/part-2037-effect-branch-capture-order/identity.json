@@ -1,0 +1,28 @@
+{
+  "Parent": "47d00172d4356e9ef9d6a5073db50fd723e5168a",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "D5CCA9B589D94125BF07A454A1EE480D6A8FED188399237983186047BA5315DE",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuralListEntry.cs",
+      "Sha256": "6748A6C90BFEB6E4EF053093DF15C0A69541F4ADD86D57F6AE8FB54025A1D7AC"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamConsHeadTupleGroupChecks.cs",
+      "Sha256": "3EA075341EA855D94AC5DB330AE718BFA099403C93E4C1784C23A0C3186034CE"
+    }
+  ],
+  "WholeFileGains": [
+    "lib/kernel-11.0.4/ebin/user_sup.beam"
+  ],
+  "WholeFileLosses": [],
+  "Native": {
+    "CandidateRelay": 0,
+    "Bytes": 5624,
+    "Sha256": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59",
+    "CandidateWait": 0
+  }
+}

@@ -1,0 +1,12 @@
+[Image, Input, Bad] = init:get_plain_arguments(),
+{module,yeccscan} = code:load_abs(filename:rootname(Image)),
+{ok,Reader} = file:open(Input, [read]),
+{ok,Tokens,Lexed,Location1} = yeccscan:scan(Reader, "", 1),
+{ok,Tokens2,Lexed2,Location2} = yeccscan:scan(Reader, "", Location1),
+{eof,End} = yeccscan:scan(Reader, "", Location2),
+ok = file:close(Reader),
+{ok,Malformed} = file:open(Bad, [read]),
+Error = yeccscan:scan(Malformed, "", 1),
+ok = file:close(Malformed),
+io:format("~p.~n", [{Tokens,Lexed,Location1,Tokens2,Lexed2,Location2,End,Error}]),
+halt().

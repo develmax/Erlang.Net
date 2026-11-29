@@ -1,0 +1,663 @@
+{
+  "Baseline": "docs/validation/part-1902/full-release/full-uncached/otp-corpus.json",
+  "BaselineTotal": 1366,
+  "BaselineCounts": {
+    "Equal": 412,
+    "Different": 954,
+    "Unsupported": 0,
+    "SourceRejected": 0
+  },
+  "CandidateTotal": 1366,
+  "CandidateCounts": {
+    "Different": 825,
+    "Equal": 541
+  },
+  "Gains": [
+    {
+      "Beam": "lib/asn1-5.5.2/ebin/asn1ct_eval_ext.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/asn1-5.5.2/ebin/asn1rt_nif.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/ct_config_plain.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/ct_config_xml.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/ct_default_gl.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/ct_event.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/ct_master_event.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/ct_rpc.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/common_test-1.31.2/ebin/unix_telnet.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_break.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_code.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_settings.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_src_view.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/debugger.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/diameter-2.7.2/ebin/diameter.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/diameter-2.7.2/ebin/diameter_gen_relay.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/diameter-2.7.2/ebin/diameter_session.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/edoc-1.5/ebin/edoc_report.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/erts-17.1/ebin/counters.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/erts-17.1/ebin/erl_init.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/erts-17.1/ebin/erts_dirty_process_signal_handler.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/erts-17.1/ebin/erts_trace_cleaner.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/et-1.8/ebin/et_viewer.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_autoexport.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/eunit-2.11/ebin/eunit_striptests.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ftp-1.2.6/ebin/ftp_progress.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/httpc_profile_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/httpd_cgi.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/httpd_esi.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/httpd_instance_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/inets_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/mod_actions.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/mod_head.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/inets-9.8/ebin/mod_trace.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/application_starter.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/inet6_tcp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/inet6_udp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/inet_sctp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/inet_tcp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/inet_udp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/local_tcp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/local_udp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/user_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_binary_term_id.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_monitor.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_tcp_accept.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_text_mini_decoder.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_trans_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/megaco-4.9.2/ebin/megaco_user_default.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/mnesia-4.27/ebin/mnesia_backup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/mnesia-4.27/ebin/mnesia_frag_hash.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/mnesia-4.27/ebin/mnesia_rpc.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/mnesia-4.27/ebin/mnesia_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/parsetools-2.8/ebin/yeccscan.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/AttributeCertificateVersion1-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/CMSAesRsaesOaep-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/CryptographicMessageSyntax-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/CryptographicMessageSyntaxAlgorithms-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/DSS.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/ECPrivateKey.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/EnrollmentMessageSyntax-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/OCSP-2024-08.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKCS-1.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKCS-10.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKCS-3.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKCS-FRAME.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIX-X400Address-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIX1-PSS-OAEP-Algorithms-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIX1Implicit-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIXAlgs-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIXAttributeCertificate-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIXCMP-2023.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/PKIXCRMF-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/SLH-DSA-Module-2024.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/Safecurves-pkix-18.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/SecureMimeMessageV3dot1-2009.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/X509-ML-DSA-2025.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/X509-ML-KEM-2025.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/pubkey_ssh.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/public_key-1.21.7/ebin/pubkey_translation.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/misc_supp.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/sasl-4.4/ebin/sasl_report_file_h.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/snmp-5.20.5/ebin/snmp_verbosity.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/snmp-5.20.5/ebin/snmpa_agent_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/snmp-5.20.5/ebin/snmpa_misc_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/snmp-5.20.5/ebin/snmpm_misc_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/snmp-5.20.5/ebin/snmpm_server_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/snmp-5.20.5/ebin/snmpm_supervisor.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_bits.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_connection_sup.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_io.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_lib.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_tcpip_forward_client.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_tcpip_forward_srv.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/stdlib-8.1/ebin/orddict.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/stdlib-8.1/ebin/ordsets.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/stdlib-8.1/ebin/otp_internal.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_choices.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_cursor.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_frame_utils.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_gauge.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_graphicsContext.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_grid.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_pickers.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_popupMenu.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_radioBox.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_sashWindow.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_sizers.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_static.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/sudoku/sudoku.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxAcceleratorTable.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxBitmap.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxFont.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxGridBagSizer.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxImageList.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxLocale.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxMask.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxMenu.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxPrintout.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxSizerItem.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxTaskBarIcon.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxToolBar.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/wx-2.7/ebin/wxXmlResource.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/xmerl-2.2/ebin/xmerl_html.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/xmerl-2.2/ebin/xmerl_sax_simple_dom.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/xmerl-2.2/ebin/xmerl_xml_indent.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/xmerl-2.2/ebin/xmerl_xs.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    },
+    {
+      "Beam": "lib/xmerl-2.2/ebin/xmerl_xsd_re.beam",
+      "Baseline": "Different",
+      "Current": "Equal"
+    }
+  ],
+  "Losses": []
+}

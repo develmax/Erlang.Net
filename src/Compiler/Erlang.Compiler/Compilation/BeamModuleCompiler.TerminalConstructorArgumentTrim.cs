@@ -164,7 +164,13 @@ internal sealed partial class BeamModuleCompiler
                     previousCall,
                     site,
                     body[call].Definition.Opcode == ExternalCall && isPureImport((int)body[call].Operands[1].Value),
-                    [oldArgument]
+                    [oldArgument],
+                    slot => !IsStackValueDeadAt(
+                        body,
+                        site,
+                        release,
+                        slot
+                    )
                 ) is not { } recipe || recipe.Removed != 1 || recipe.Kills.Length != 0
                     || recipe.Moves is not [(0, var destination)] || destination != oldArgument)
                 {

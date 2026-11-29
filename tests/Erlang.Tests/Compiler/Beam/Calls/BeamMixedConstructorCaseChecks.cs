@@ -16,7 +16,7 @@ internal static class BeamMixedConstructorCaseChecks
 
     private const string Source = """
         -module(beam_mixed_constructor_case).
-        -export([read/1, with_default/1, variable_boundary/1, aliased/1, multiple_atoms/1, saved/1]).
+        -export([read/1, with_default/1, variable_boundary/1, aliased/1, multiple_atoms/1, saved/1, local/1, proof/1, unknown/1, unknown_tag/1]).
 
         read(S) ->
             case beam_mixed_constructor_input:read(S) of
@@ -76,6 +76,44 @@ internal static class BeamMixedConstructorCaseChecks
                 {Cont, Items} -> {full, Cont, Items};
                 _ -> unknown
             end.
+
+        local(skip) -> skipped;
+        local(S) ->
+            case local_value(S) of
+                {error, Why} -> {broken, Why};
+                eof -> {end_of_input, eof};
+                {Cont, []} -> {resume, Cont};
+                {Cont, Items, Bytes} -> {chunk, Cont, Items, Bytes};
+                {Cont, Items} -> {chunk, Cont, Items}
+            end.
+
+        local_value(S) -> erlang:put(local_selected, S), S.
+
+        proof(S) ->
+            case decide(S, {item, first, second}) of
+                eof -> finished;
+                {tag, Value} -> {two, Value};
+                {A, B, C} -> {three, A, B, C}
+            end.
+
+        unknown(S) ->
+            case decide(S, unexpected) of
+                eof -> finished;
+                {tag, Value} -> {two, Value};
+                {A, B, C} -> {three, A, B, C}
+            end.
+
+        unknown_tag(S) ->
+            case decide(S, {0, value}) of
+                eof -> finished;
+                {tag, Value} -> {two, Value};
+                {A, B, C} -> {three, A, B, C}
+            end.
+
+        decide({forward, Value}, Saved) -> decide(Value, Saved);
+        decide(explicit_atom, _) -> decide(undefined, eof);
+        decide(paired, _) -> {tag, value};
+        decide(_, Saved) -> Saved.
         """;
 
     internal static async Task Run()
@@ -84,6 +122,34 @@ internal static class BeamMixedConstructorCaseChecks
         object code = Code(beam);
         AssertDispatch(code, Read, endsWithCaseError: true);
         AssertDispatch(code, "with_default", endsWithCaseError: false);
+        AssertDispatch(
+            code,
+            "local",
+            endsWithCaseError: true,
+            callOpcode: LocalCall
+        );
+        AssertDispatch(
+            code,
+            "proof",
+            endsWithCaseError: true,
+            callOpcode: LocalCall,
+            closedAtom: true,
+            typedTag: true
+        );
+        AssertDispatch(
+            code,
+            "unknown",
+            endsWithCaseError: true,
+            callOpcode: LocalCall,
+            typedTag: true
+        );
+        AssertDispatch(
+            code,
+            "unknown_tag",
+            endsWithCaseError: true,
+            callOpcode: LocalCall,
+            closedAtom: true
+        );
 
         var image = BeamModule.Prepare(beam, new BeamDependencySelection([Provider]));
         await using var runtime = new ProcessRuntime();
@@ -120,6 +186,12 @@ internal static class BeamMixedConstructorCaseChecks
                 bytes
             ), triple);
             await Check(Read, Term.Tuple(Term.A("chunk"), continuation, data), Term.Tuple(continuation, data));
+            await Check("local", Term.Tuple(Term.A("broken"), broken), errorTuple);
+            await Check("local", Term.Tuple(Term.A("resume"), continuation), Term.Tuple(continuation, Nil.Value));
+            await Check("local", Term.Tuple(Term.A("end_of_input"), eof), eof);
+            await Check("proof", Term.A("finished"), Term.A("explicit_atom"));
+            await Check("proof", Term.Tuple(Term.A("two"), Term.A("value")), Term.Tuple(Term.A("forward"), Term.A("paired")));
+            await Check("unknown_tag", Term.A("finished"), Term.A("explicit_atom"));
             await Reject(wide);
             await Reject(other);
             await Check("with_default", Term.A("unknown"), wide);
@@ -166,14 +238,17 @@ internal static class BeamMixedConstructorCaseChecks
     private static void AssertDispatch(
         object code,
         string function,
-        bool endsWithCaseError
+        bool endsWithCaseError,
+        byte callOpcode = ExternalCall,
+        bool closedAtom = false,
+        bool typedTag = false
     )
     {
         var info = Items(code, "Functions").Single(item => (string)Property(item, "Name") == function);
         int start = (int)Property(info, "FirstInstructionIndex");
         int end = (int)Property(info, "EndInstructionIndex");
         object[] body = Items(code, "Instructions")[start..end];
-        int call = Array.FindIndex(body, item => Opcode(item) == ExternalCall);
+        int call = Array.FindIndex(body, item => Opcode(item) == callOpcode);
         if (call < 0 || call + 2 >= body.Length || Opcode(body[call + 1]) != IsTuple
             || Opcode(body[call + 2]) != SelectTupleArity)
         {
@@ -187,14 +262,24 @@ internal static class BeamMixedConstructorCaseChecks
         int failEntry = LabelIndex(fallbackLabel);
         int arityTwo = LabelIndex(OperandValue(select, 4));
         int arityThree = LabelIndex(OperandValue(select, 6));
+        bool checksAtom = atomEntry >= 0 && atomEntry + 1 < body.Length
+            && Opcode(body[atomEntry + 1]) == ExactEqualTest
+            && OperandValue(body[atomEntry + 1], 0) == fallbackLabel;
         if (OperandValue(guard, 1) != 0 || OperandValue(select, 0) != 0
             || OperandValue(select, 3) != 2 || OperandValue(select, 5) != 3
             || arityThree < 0 || arityThree >= arityTwo || arityTwo >= atomEntry || atomEntry >= failEntry
-            || Opcode(body[atomEntry + 1]) != ExactEqualTest
-            || OperandValue(body[atomEntry + 1], 0) != fallbackLabel
+            || checksAtom == closedAtom
             || (Opcode(body[failEntry + 1]) == CaseEnd) != endsWithCaseError)
         {
             throw new InvalidOperationException(BeamMixedConstructorCaseDiagnostics.Partition);
+        }
+
+        var tag = body.Skip(arityTwo + 1).Take(atomEntry - arityTwo - 1)
+            .FirstOrDefault(instruction => Opcode(instruction) == ExactEqualTest);
+        if (typedTag && tag is null
+            || tag is not null && (Property(Items(tag, "Operands")[1], "TypeIndex") is not null) != typedTag)
+        {
+            throw new InvalidOperationException("Only an atom tag proved for the selected tuple arity may be typed.");
         }
 
         int LabelIndex(BigInteger label) => Array.FindIndex(body, item => Opcode(item) == Label && OperandValue(item, 0) == label);

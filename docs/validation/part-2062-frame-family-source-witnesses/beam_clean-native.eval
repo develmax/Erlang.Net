@@ -1,0 +1,8 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+{module,beam_clean}=code:load_binary(beam_clean,P,B),
+Header=fun(N,L,E)->[{label,L},{func_info,{atom,fixture},{atom,N},0},{label,E}] end,
+F={function,f,0,2,Header(f,1,2)++[{call,0,{f,4}},return]},
+G={function,g,0,4,Header(g,3,4)++[{move,{integer,17},{x,0}},return]},
+H={function,h,0,6,Header(h,5,6)++[{move,{integer,99},{x,0}},return]},
+Input={fixture,[{f,0}],[],[],[F,G,H],7},
+erlang:display(beam_clean:module(Input,[])),halt().

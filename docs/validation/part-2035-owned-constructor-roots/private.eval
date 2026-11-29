@@ -1,0 +1,1 @@
+M=beam_private_grouped_frame,{module,M}=code:ensure_loaded(M),{sample,start,[]}=A=M:run([{alpha,["sample"]}]),eof=B=M:run([{beta,[]}]),undefined=C=M:run([{detached,[]},{beta,[]}]),io:format("~0p.~n",[{A,B,C}]),halt().

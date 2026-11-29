@@ -1,0 +1,12 @@
+{"Partial":true,"SelectedCount":10,"TotalCount":10718}
+PASS HOST/library417/ets-counter-big-threshold-repetition-and-default
+PASS HOST/library417/ets-counter-concurrent-isolated-updates-and-rollback
+PASS runtime/ets-lookup-element411/sets-bags-keypos-numeric-default
+PASS HOST/library420/ets-index-native-fixation-slot-binding-rollback
+PASS HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup
+PASS HOST/library420/ets-index-exact-integer-keys-with-fixed-mixed-rows
+PASS HOST/library420/ets-index-real-one-payload-tombstone-nested-fixation
+PASS HOST/library420/ets-index-fixer-death-and-fixed-table-retirement
+PASS HOST/library420/ets-index-key-mutation-published-owner-consistency
+PASS HOST/ets-key407/four-families-atomic-batch
+10/10 passed

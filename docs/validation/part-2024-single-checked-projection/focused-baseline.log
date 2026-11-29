@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10716}
+FAIL compiler/beam/emits-source-case-with-independent-frame-owners: System.InvalidOperationException: Delay a single checked tuple field only when its existing lifetime allows it.
+   at Erlang.Tests.BeamTerminalCaseFrameChecks.VerifySingleDeferredField()
+   at Erlang.Tests.BeamTerminalCaseFrameChecks.Run()
+   at Program.<Main>$(String[] args)
+0/1 passed

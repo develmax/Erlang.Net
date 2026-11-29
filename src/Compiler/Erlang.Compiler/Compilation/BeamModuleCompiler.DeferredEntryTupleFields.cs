@@ -19,7 +19,7 @@ internal sealed partial class BeamModuleCompiler
             TerminalField[] fields
         )
         {
-            if (!arm.RequiresFrame || fields.Length < 2)
+            if (!arm.RequiresFrame || fields.Length == 0)
             {
                 return null;
             }
@@ -37,13 +37,27 @@ internal sealed partial class BeamModuleCompiler
 
             // An ordinary call separates the possible collection points.
             // Sink a checked, single-region projection into its using block.
-            // Keep the entry strategy for one late field across recursion.
             TerminalField[] late = fields.Where(field => field.Opcode == GetTupleElement
                 && firstAndLast.TryGetValue(field.Value, out var use) && Region(use.First) == Region(use.Last)
                 && use.First > calls[0]).ToArray();
-            if (late.Length < 2)
+            if (late.Length == 0)
             {
                 return null;
+            }
+
+            if (late.Length == 1)
+            {
+                int target = Region(firstAndLast[late[0].Value].First);
+                bool carrierLivesAcrossCall = target < calls.Length
+                    && firstAndLast.TryGetValue(carrier, out var retained) && retained.Last > calls[target];
+                // A single delayed field can retain a large tuple across a
+                // recursive call. Admit it when the tuple still needs a home
+                // after the destination block, or the intervening calls meet
+                // OTP's erlang-module recursion heuristic.
+                if (!carrierLivesAcrossCall && arm.Calls.Take(target).Any(call => call.Module != ErlangModuleNames.Module))
+                {
+                    return null;
+                }
             }
 
             var uses = late.ToLookup(field => Region(firstAndLast[field.Value].First));

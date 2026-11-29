@@ -23,7 +23,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/Semantics.cs",
-      "Sha256": "776B58007CF1FA9C05E453173F53A16BE7F5D9CA50A25A257CF8E661A4F8FD0B"
+      "Sha256": "5B9859BACAAAB7137F3F6A7EBD249E751BE5C237961040F09D1BE1693E01A3E7"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/Binding/StaticApplyParameters.cs",
@@ -35,7 +35,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Sha256": "e4a0d803b16d57e03d16b54ff9817ce83114e5e0b7878314cfa559d0068ebb67"
+      "Sha256": "AF44DCC7DB4B837B78DCE7544CC145C0A928CFAA920CC38F02D4B640A7597EB5"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CompileException.cs",
@@ -111,7 +111,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Comprehensions/ComprehensionSourceBindings.cs",
-      "Sha256": "cd2545cd73ff5271cec67758dc93b5e28d0271756c6e23bbd02beae553669296"
+      "Sha256": "5ED809377E96E5E093236BB87DEF664B80FB2E4E6CF427474D3FD9E4C2FA9B06"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Comprehensions/ComprehensionSourceCode.cs",
@@ -195,7 +195,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceCallBindingBuilder.cs",
-      "Sha256": "9E9E4B0AC0CEA532CC858AEA2B588FD5E20A41176EE1B05DE8469D5C9BD129A1"
+      "Sha256": "0F4C645261E0EAB8E1659F1F0A22D564F6E0F66E82F4E909392DE523E4CA9C02"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceCallBindingCode.cs",
@@ -283,11 +283,11 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Execution/Source/SourceStoredFunctionRecipe.cs",
-      "Sha256": "D7E30979F78665F6CD64EEB9B5DD66AD3EC1CC1CF43343D7F54BD071A0EF686C"
+      "Sha256": "B2B28B10E5385FB2D85D45A073BFFD26028A47F01E7C8D952D92E318A7550DEE"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/Expr.cs",
-      "Sha256": "98ce356f77d3335411aec7e569057737109db595d1e22b40e45d5f18672f9aaf"
+      "Sha256": "5B32F29DBAE74FCFF0C04F8C86F78DAEF09066ED4B90522FBDBE6158249A0F49"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs",
@@ -359,7 +359,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
-      "Sha256": "b199974f6eaafd83a43f58f79c88458b8622065138abf09ccd8a8ce97cad79f0"
+      "Sha256": "8E01AAAE8E6FA7F2DFD231349E858C92890934240E22CC9BD8E222FBFAF36577"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Records/NativeRecordPattern.cs",
@@ -7875,7 +7875,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsPrimaryIndex420.cs",
-      "Sha256": "5BA76454987A2CFE7253A96EB20E912550AA48D64B6A55F573481EA5361261E7"
+      "Sha256": "8CE60CCF8D2E312ED259CE956161128BEAEE98FDF202AF3DA76C43C52C52DA3C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsQueryBinding414.cs",
@@ -34605,8 +34605,8 @@
       "Key": "rpc:call/5"
     }
   ],
-  "ComparisonTestReport": "validation/part-1988-repository-gate/tests.json",
-  "LocalPassedTests": 10410,
+  "ComparisonTestReport": "validation/part-2071-ets-connected-regression/regression/full-managed-recovered.json",
+  "LocalPassedTests": 10718,
   "RegisteredMfas": 733,
   "PreviousRegisteredMfas": 733,
   "RegisteredMfaDelta": 0,
@@ -34682,6 +34682,8 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2074 exercises actual dispatcher rejection and storage cleanup through the existing named test. Full managed and compatibility evidence retains the Part 2071 scope.",
+        "Part 2071 applies exact integer ETS group indexing and preserves previous physical ordering. The complete managed catalog has 10,718 passing cases across the original execution and three focused recoveries. The registry retains its previous classification.",
         "Selectable erts_internal with multi-scheduling and node/dist inventory. OTP 29.1.1 focused evidence is recorded in validation/erts-internal-part-593/.",
         "Part557: real persistent native async accounting and authenticated physical ownership; independent logical port close, reservation rollback/reason retirement, terminal source-tail cause and successful-return cancellation boundary including no-op. Final23native and101affected EACH Debug/Release with470raw/93inputs/Pending4820 and16admissions; whole statistics/platform/default-poll scope and final-head CI remain open.",
         "Part533 scoped guest-message custody: explicit queue/recipient/origin ownership; trusted Source/BEAM receives, protected snapshots and ordered process_info replies; opaque Host input transactions; current native ETS/persistent identity detachment; reentrant closure and asynchronous queue retirement respecting the specific ETS-observation fence and default-scheduler physical continuations independent of actor affinity. Complete9294-test Windows report preserves every9263 authenticated previous CI name. Actual original atomics/counters, unchanged original BEAM send lifetime and both native-loader whole queue/family streams pass. These finite foundations do not promote whole P1/P2/P4 or public API contracts.",
@@ -34861,6 +34863,7 @@
       "Project": "src/Compiler/Erlang.Compiler",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",
         "Part 1989 passed all 10,410 managed cases and the complete linked gate. The release has 513 byte-exact files and 48 new normalized bodies with zero losses.",
         "Part 1988 passed all 10,397 linked managed cases. The uncached Windows release records 513 exact images and 17 normalized gains with zero losses.",
         "Part 1987 records 603 focused passes and 63 normalized instruction gains with zero losses. The 1,366-file Windows release remains at 512 exact files. The linked repository source is still Part 1983.",
@@ -34999,7 +35002,44 @@
         "Part 1836: sibling leaf constructors reuse dead operands. Fifteen scoped checks pass. The 24-module sample retains 7 Equal and 17 Different. ERTS admits both changed images and one more function matches.",
         "Part 1837: the SSL wrapper regains normalized instruction equality. The 28-module sample retains 7 Equal and 21 Different. All seventeen changed images prepare in ERTS. Fifteen scoped tests pass. Full linked comparison and regression remain in progress.",
         "Part 1839: the linked uncached Windows corpus covers 1,366 images with 404 Equal, 962 Different, zero Unsupported and zero SourceRejected. The final runtime regression passes 9,767 of 9,767 cases. Twelve normalized functions and two Type sections gain equality after restoring the prior call placement losses. ERTS prepares every changed image.",
-        "Part 1875: the uncached Windows OTP 29.1.1 corpus covers all 1,366 files with 410 Equal, 956 Different and no Unsupported or SourceRejected. The normalized Diameter closure is restored, 23 Dbgi chunks become exact, and no older exact normalized body is lost. Full Windows byte parity remains open."
+        "Part 1875: the uncached Windows OTP 29.1.1 corpus covers all 1,366 files with 410 Equal, 956 Different and no Unsupported or SourceRejected. The normalized Diameter closure is restored, 23 Dbgi chunks become exact, and no older exact normalized body is lost. Full Windows byte parity remains open.",
+        "Part 2023: the linked Windows project regression passed all 10716 managed tests, configured catalog 1321/1321, native groups 9/9, async observations, package consumers and CLI readiness. This snapshot verifies runtime and project regression through 08de53075. The final 1366-file byte comparison is still open.",
+        "Part 2031: the scoped compiler corpus compares 70 images with 54 Equal and 16 Different, zero Unsupported and zero SourceRejected. Six focused cases pass. The checked outgoing projection cycle and zero-slot frame match in user_sup:init/1, and its two native observations agree. Full parity remains open.",
+        "Part 2033: the scoped compiler compares 231 release files with 60 Equal and 171 Different, no Unsupported or SourceRejected. All 32 changed files prepare in pinned ERTS and three normalized functions gain equality. Eight focused tests pass. Whole release parity remains open.",
+        "Part 2036: the scoped compiler compares 70 release files with 54 Equal and 16 Different, no Unsupported or SourceRejected. Six managed cases pass. user_sup:wait_for_user_p/1 matches the complete pinned disassembly and the changed module executes delayed registration in Windows ERTS. Whole release parity remains open.",
+        "Part 2037: the scoped compiler compares 70 release files with 55 Equal and 15 Different, zero Unsupported or SourceRejected. The 5624-byte user_sup image gains whole-file equality. Six managed checks and both Windows ERTS observations pass. The full release gate remains open.",
+        "Part 2038: the scoped compiler compares 157 release files with 57 Equal and 100 Different, zero Unsupported or SourceRejected. ERTS prepares all 58 changed files, 56 ordinary modules load, and three normalized functions gain equality. The original Part 2033 full managed phase passed 10714/10716. Both failing scenarios have targeted retakes. Whole release acceptance remains open.",
+        "Part 2039: the scoped compiler compares 78 release files with 56 Equal and 22 Different, zero Unsupported or SourceRejected. It restores whole-file equality for the 3536-byte httpd_esi release image, which agrees on six Windows ERTS observations. Five scoped managed cases pass. Whole release acceptance remains open.",
+        "Part 2040: the selected compiler compares 78 release files with 57 Equal and 21 Different, zero Unsupported or SourceRejected. It restores the 18596-byte ex_frame_utils release image and retains all prior matches. Six changed images load in Windows ERTS, the witness agrees on a 42-call event trace, and five scoped managed cases pass. Whole release acceptance remains open.",
+        "Part 2041: checked tuple projection order and the allocation root prefix agree for the xref_scanner witness. The 78-file scope preserves 57 Equal and 21 Different with zero Unsupported and SourceRejected. Six managed cases and twelve Windows ERTS scanner observations pass. Whole release acceptance remains open.",
+        "Part 2042: the shared image writer preserves all 78 direct output hashes, with 57 Equal and 21 Different. The separate source-pass experiment produces two complete equal images and eighteen matching Windows ERTS observations. Six direct managed cases pass. Whole release acceptance remains open.",
+        "Part 2043: the managed source-pass front end produces exact xref_scanner and httpd_esi images entirely from source and release options. Eighteen Windows ERTS observations agree. The separate 78-file direct compilation preserves 57 Equal and all prior output hashes. Four selected managed cases pass. Whole release acceptance remains open.",
+        "Part 2044: the source-pass inliner uses the existing managed ETS library. Three selected managed cases pass, including the private counter fixture. The explicit two-file source-pass scope has one Equal, one CompilerError and zero Different, Unsupported or SourceRejected. The recovered Part 2039 project gate is complete. Whole release acceptance remains open.",
+        "Part 2045: a heap boundary prefilter preserves all three direct BEAM hashes, one Equal and two Different. Four managed cases pass. Pinned ERTS loads all three images and agrees on the 42-call ex_frame_utils event trace. Whole release acceptance remains open.",
+        "Part 2046: the C# source-pass scope gives six Equal images, including one gain relative to the direct emitter and five retained controls. Windows ERTS loads all six images and reproduces the 42-call wx event. Whole release acceptance remains open.",
+        "Part 2047: the uncached direct comparison at 0cdb6baec measured 541 Equal and 825 Different across all 1366 files. All 825 differing images prepare in Windows ERTS. Against the Part 1902 full comparison, 129 files gain whole-file equality and no match is lost. Whole release acceptance remains open.",
+        "Part 2048: managed source-pass workers report their abnormal exit reason. Three selected tests pass and the exact httpd_esi control reproduces six Windows ERTS outcomes. The isolated beam_utils diagnostic exposes a CLR exception without a generated image. Whole release acceptance remains open.",
+        "Part 2049: every differing direct output is readable in the Windows disassembler. Frame placement patterns cover 791 images and 14837 function keys. Excess Y homes cover 759 images and 7461 function keys. The byte comparison remains 541 Equal and 825 Different.",
+        "Part 2050: the pinned binary dependencies let the reproducibly generated managed pass provider compile ram_file exactly. The two-file source scope is 2 Equal with zero other statuses, and eight RAM file runtime outcomes and three managed cases pass. Whole release acceptance remains open.",
+        "Part 2051: four managed source-pass files match the release, including three gains relative to the frozen direct baseline. Windows ERTS loads them and agrees on eighteen observations. Duplicate and occupied generator input checks pass. Whole release acceptance remains open.",
+        "Part 2052: the ordinary source-pass host emits three exact images. beam_utils and asn1ct_value gain whole-file equality and httpd_esi retains it. Eleven managed tests, fourteen release observations and 115 original apply values and stacks pass. Whole release acceptance remains open.",
+        "Part 2053: the corpus progress stream records the same two per-file statuses as the final comparison. Both direct output hashes remain identical and pinned ERTS reproduces twelve scanner outcomes. Whole release acceptance remains open.",
+        "Part 2054: the source-pass writer preserves external function literal bytes. maps and httpd_esi both match the complete release and reproduce thirteen native observations. Nine candidate checks pass. The frozen Part 2052 test run retains 10715 passes and two reflection failures, both reproduced and corrected in focused retakes.",
+        "Part 2055: source-pass scopes contain 52 distinct whole-file gains compared with the frozen direct baseline. A three-image independent-worker retake and two direct image identities pass. Windows ERTS loads the exact source images after two isolated sticky-module retakes. Whole release acceptance remains open.",
+        "Part 2056: the indexed-lookup experiment retains two exact HTTP controls and passes three focused managed cases. The shared executor change is shelved after the native source binding check. A separate generated beam_opcodes image remains exact and reproduces opcode conversion and rejection in Windows ERTS. Whole release acceptance remains open.",
+        "Part 2057: the source provider and transformed debug path emit the full 17592-byte merl_transform release and preserve the HTTP control. Nine focused cases and selected Merl, Diameter and LDAP outcomes pass. Whole release acceptance remains open.",
+        "Part 2058: all 1366 inputs have build profiles, including one installed assembly input. Every string pool difference reproduces from final instructions. Both measured trial images stay exact and the trial is shelved after timing. Whole release acceptance remains open.",
+        "Part 2059: two direct and two managed source or assembly control outputs keep whole-file equality. Explicit priority order preserves sorted final reports. The 1366-path schedule passes preflight. Whole release acceptance remains open.",
+        "Part 2060: all 48 ranked direct differences produce exact source-built images. Forty-six of these gains are new observations. Windows ERTS prepares and loads all 48 and verifies selected TFTP binary outcomes. Whole release acceptance remains open.",
+        "Part 2061: preparation succeeds for all 1365 source profiles and the remaining assembly input is admitted. The six-worker uncached whole-release comparison has started. No new whole-file result is inferred from the form audit.",
+        "Part 2062: 24 new exact frame-placement module witnesses span 24 applications. All generated images load with matching exports and selected compiler and XPath observations pass. Whole release acceptance remains open.",
+        "Part 2063: the frozen compiler package produces a complete 10717-case managed report with zero failures. The Windows qualified catalog records 1321 passing module probes and nine portable native packages. Whole release acceptance remains open.",
+        "Part 2064: seven formerly unequal string and transform images are whole-file exact and load in pinned Windows ERTS. The qlc_pt write failure remains in focused retake. Portable subtree observation reuse is shelved after timing.",
+        "Part 2065: both GC configurations preserve complete image bytes and native loading on four source inputs. The unchanged compiler continues uncached acceptance through an exact three-lane path partition.",
+        "Part 2066: qlc_pt retake makes all eight string and transform witness files exact. The scalar trial preserves three controls and remains isolated. Whole release acceptance continues through four exact path partitions.",
+        "Part 2067: the ranked historical worklist has 155 verified source witnesses and 670 pending paths. The active acceptance snapshot has 17 actual equal files and native preparation, plus selected Diameter and Merl outcomes.",
+        "Part 2068: large-root observation reuse preserves two exact trial outputs and native loading. The trial changes remain isolated and the original compiler continues the full acceptance.",
+        "Part 2069: sixteen additional persisted files are exact and prepare in pinned Windows ERTS. Record expansion and graph outcomes agree. The historical worklist now records 170 exact source witnesses."
       ],
       "Remaining": [
         "Typed/native/imported records, macros/includes and remaining grammar; full iterator/resource contracts, full zip input/iterator/Core contracts and ordinary match/filter qualifiers; full maybe pattern/lint/resource contracts; full try lint/stack/resource contracts",
@@ -35007,7 +35047,7 @@
         "full binary generator literal-string grouping/size/resource contracts; empty patterns unsupported and zero-progress local system_limit policy",
         "Physical BEAM heap/scheduler/resources,complete lint/spec/warnings/source stacks/code staging,connected distribution and full native/upstream/performance parity;native numeric record hashes independently matched in230, while general resource/lifecycle scope remains partial."
       ],
-      "RelatedPassedTests": 1646
+      "RelatedPassedTests": 1953
     },
     {
       "Id": "Core library modules",

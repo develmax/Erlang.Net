@@ -242,6 +242,17 @@ internal sealed partial class BeamModuleCompiler
         }
         output.Write(bytes.AsSpan(emitted, offsets[^1] - emitted));
 
+        if (labels.Count != 0)
+        {
+            int[] physical = Enumerable.Range(0, labelCount).ToArray();
+            foreach (var (original, relocated) in labels)
+            {
+                physical[original] = relocated;
+            }
+
+            ComposeEmittedPhysicalLabels(physical);
+        }
+
         return RebuildLineTable(output.ToArray(), labelCount);
     }
 

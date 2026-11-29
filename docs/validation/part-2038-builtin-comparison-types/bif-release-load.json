@@ -1,0 +1,292 @@
+[
+  {
+    "Image": "lib/common_test-1.31.2/ebin/test_server_ctrl.beam",
+    "Exit": 0,
+    "Observation": "{test_server_ctrl,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/debugger-7.0/ebin/dbg_ieval.beam",
+    "Exit": 0,
+    "Observation": "{dbg_ieval,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/debugger-7.0/ebin/dbg_wx_mon.beam",
+    "Exit": 0,
+    "Observation": "{dbg_wx_mon,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/diameter-2.7.2/ebin/diameter_dist.beam",
+    "Exit": 0,
+    "Observation": "{diameter_dist,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/erts-17.1/ebin/erlang.beam",
+    "Exit": 0,
+    "Observation": "{erlang,prepared,preloaded}."
+  },
+  {
+    "Image": "lib/erts-17.1/ebin/prim_inet.beam",
+    "Exit": 0,
+    "Observation": "{prim_inet,prepared,preloaded}."
+  },
+  {
+    "Image": "lib/et-1.8/ebin/et_collector.beam",
+    "Exit": 0,
+    "Observation": "{et_collector,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/et-1.8/ebin/et_wx_contents_viewer.beam",
+    "Exit": 0,
+    "Observation": "{et_wx_contents_viewer,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/et-1.8/ebin/et_wx_viewer.beam",
+    "Exit": 0,
+    "Observation": "{et_wx_viewer,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/inets-9.8/ebin/httpc.beam",
+    "Exit": 0,
+    "Observation": "{httpc,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/application_controller.beam",
+    "Exit": 0,
+    "Observation": "{application_controller,prepared,{error,sticky_directory}}.\n=ERROR REPORT==== 28-Nov-2026::22:25:39.640000 ===\nCan't load module 'application_controller' that resides in sticky dir\n"
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/data_publisher.beam",
+    "Exit": 0,
+    "Observation": "{data_publisher,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/disk_log.beam",
+    "Exit": 0,
+    "Observation": "{disk_log,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/dist_ac.beam",
+    "Exit": 0,
+    "Observation": "{dist_ac,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/erl_erts_errors.beam",
+    "Exit": 0,
+    "Observation": "{erl_erts_errors,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/erl_kernel_errors.beam",
+    "Exit": 0,
+    "Observation": "{erl_kernel_errors,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/erpc.beam",
+    "Exit": 0,
+    "Observation": "{erpc,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/global_group.beam",
+    "Exit": 0,
+    "Observation": "{global_group,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/global.beam",
+    "Exit": 0,
+    "Observation": "{global,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/group.beam",
+    "Exit": 0,
+    "Observation": "{group,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/inet.beam",
+    "Exit": 0,
+    "Observation": "{inet,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/logger_filters.beam",
+    "Exit": 0,
+    "Observation": "{logger_filters,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/logger_proxy.beam",
+    "Exit": 0,
+    "Observation": "{logger_proxy,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/logger.beam",
+    "Exit": 0,
+    "Observation": "{logger,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/net_kernel.beam",
+    "Exit": 0,
+    "Observation": "{net_kernel,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/pg.beam",
+    "Exit": 0,
+    "Observation": "{pg,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/kernel-11.0.4/ebin/rpc.beam",
+    "Exit": 0,
+    "Observation": "{rpc,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/megaco-4.9.2/ebin/megaco_config.beam",
+    "Exit": 0,
+    "Observation": "{megaco_config,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/megaco-4.9.2/ebin/megaco_messenger.beam",
+    "Exit": 0,
+    "Observation": "{megaco_messenger,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_checkpoint.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_checkpoint,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_controller.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_controller,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_event.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_event,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_loader.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_loader,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_locker.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_locker,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_schema.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_schema,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia_tm.beam",
+    "Exit": 0,
+    "Observation": "{mnesia_tm,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/mnesia-4.27/ebin/mnesia.beam",
+    "Exit": 0,
+    "Observation": "{mnesia,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/observer-2.19/ebin/etop.beam",
+    "Exit": 0,
+    "Observation": "{etop,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/observer-2.19/ebin/observer_wx.beam",
+    "Exit": 0,
+    "Observation": "{observer_wx,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/observer-2.19/ebin/ttb.beam",
+    "Exit": 0,
+    "Observation": "{ttb,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/runtime_tools-2.5/ebin/observer_backend.beam",
+    "Exit": 0,
+    "Observation": "{observer_backend,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/sasl-4.4/ebin/sasl.beam",
+    "Exit": 0,
+    "Observation": "{sasl,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/snmp-5.20.5/ebin/snmpa_agent.beam",
+    "Exit": 0,
+    "Observation": "{snmpa_agent,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/snmp-5.20.5/ebin/snmpm_config.beam",
+    "Exit": 0,
+    "Observation": "{snmpm_config,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/dets.beam",
+    "Exit": 0,
+    "Observation": "{dets,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/error_logger_file_h.beam",
+    "Exit": 0,
+    "Observation": "{error_logger_file_h,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/error_logger_tty_h.beam",
+    "Exit": 0,
+    "Observation": "{error_logger_tty_h,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/gen_fsm.beam",
+    "Exit": 0,
+    "Observation": "{gen_fsm,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/gen_server.beam",
+    "Exit": 0,
+    "Observation": "{gen_server,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/gen_statem.beam",
+    "Exit": 0,
+    "Observation": "{gen_statem,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/gen.beam",
+    "Exit": 0,
+    "Observation": "{gen,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/io_ansi.beam",
+    "Exit": 0,
+    "Observation": "{io_ansi,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/io.beam",
+    "Exit": 0,
+    "Observation": "{io,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/proc_lib.beam",
+    "Exit": 0,
+    "Observation": "{proc_lib,prepared,{error,sticky_directory}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/qlc.beam",
+    "Exit": 0,
+    "Observation": "{qlc,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/shell.beam",
+    "Exit": 0,
+    "Observation": "{shell,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/stdlib-8.1/ebin/timer.beam",
+    "Exit": 0,
+    "Observation": "{timer,prepared,{loaded,true}}."
+  },
+  {
+    "Image": "lib/tools-4.2.3/ebin/cover.beam",
+    "Exit": 0,
+    "Observation": "{cover,prepared,{loaded,true}}."
+  }
+]

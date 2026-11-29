@@ -1,0 +1,8 @@
+[P]=init:get_plain_arguments(),M='ELDAPv3',{ok,B}=file:read_file(P),
+Prep=case erlang:prepare_loading(M,B) of {error,C}->error(C);_->prepared end,
+{module,M}=code:load_binary(M,P,B),
+Msg={'LDAPMessage',1,{unbindRequest,'NULL'},asn1_NOVALUE},
+{ok,Bytes}=M:encode('LDAPMessage',Msg),
+{ok,Msg}=M:decode('LDAPMessage',Bytes),
+Bad=M:decode('LDAPMessage',<<>>),
+erlang:display({Prep,Bytes,Msg,Bad}),halt().

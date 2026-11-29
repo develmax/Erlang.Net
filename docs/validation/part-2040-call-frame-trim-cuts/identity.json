@@ -1,0 +1,42 @@
+{
+  "Parent": "29f3af1fdb817fc66ad9a4c5c40e349ef41c9db1",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "811A6C97169F6B6ABB1E153265B202068B5F4883A6930C86E9C0AF16D08A0B0A",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallFrameTrims.cs",
+      "Sha256": "22C324B4C59A6A24CF2E65A118128564F52A8381487E00D533BC4983BCE6D330"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackFrameTrimming.cs",
+      "Sha256": "86F52ABC6D3224D587539A4649168E848AC937A26002F1B62A5B05B97751C300"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalCaseFrames.cs",
+      "Sha256": "B382B4D51178347C70CA141CBE447D513AEF10A7B78C0DB11116B0B12CF079FF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TerminalConstructorArgumentTrim.cs",
+      "Sha256": "271697F70FE7F8CA99A8B9EE85873170EEB11901A3E2C11CA7F5392A45AE01ED"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamTerminalEffectCallTrimChecks.cs",
+      "Sha256": "32E6F9A5081A383444F2A278E86BF430DB67538E50BF431A19E817DCA3F1EF1F"
+    }
+  ],
+  "WholeFileGains": [
+    "lib/wx-2.7/doc/examples/demo/ex_frame_utils.beam"
+  ],
+  "WholeFileLosses": [],
+  "Witness": {
+    "Size": 18596,
+    "Sha256": "62245E21B70506460BE0BEB7BFF820F40B6FE66783C564E3247CEA565E76F6A7",
+    "ReferenceExit": 0,
+    "CandidateExit": 0,
+    "SupportModules": 7,
+    "ObservedCalls": 42
+  }
+}

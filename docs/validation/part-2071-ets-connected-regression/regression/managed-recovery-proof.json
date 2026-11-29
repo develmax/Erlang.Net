@@ -1,0 +1,39 @@
+{
+  "FinalSource": "40acbf4b1f2847a0b2aefa93a4c9b462b15d744c",
+  "TestSha256": "76B6FF5BC5B56D7C7061BA32DBDD0147FABB3B020417037ED50B61E4602542E2",
+  "OriginalRawReportSha256": "F21CC2167A36226E313C66372A1BDE55A4F6346B559035EAC83C10177B14ED0A",
+  "OriginalProcessExit": 1,
+  "OriginalFailed": 8,
+  "Coverage": 10718,
+  "RecoveredScopes": [
+    {
+      "Scope": "dets-stdin-retake",
+      "ReceiptSha256": "9368336A86D88283EB78D5F87AA8A290F9A94FB73BF0C1FEA5991392CAF10EAE",
+      "ReportSha256": "B8689C40A916E0ECDA30450ABB1DD5F7B7CB4628BB515DF5C35E7720AA27CBB0",
+      "Cases": [
+        "runtime/dets/managed-public-otp-contracts",
+        "runtime/dets/original-public-otp-contracts",
+        "runtime/dets/managed-upstream-cases",
+        "runtime/dets/original-upstream-cases"
+      ]
+    },
+    {
+      "Scope": "jaro-load-retake",
+      "ReceiptSha256": "200DFF60A3C69351837AFE027AF01F498E57A3235FB0C4CDCD1EF735DF9E1A34",
+      "ReportSha256": "4FAD1CC401E18CAF09ED3DA2E4AF6ACDE90B6803BD5E28AB0A8300AD5A7FD374",
+      "Cases": [
+        "runtime/string/managed-jaro-indexed-resource-contract",
+        "runtime/string/original-jaro-indexed-resource-contract"
+      ]
+    },
+    {
+      "Scope": "tty-kernel-stdin-retake",
+      "ReceiptSha256": "7728FDD3FC527F86DB8C5CB38883C0296B2E26FDA093D3A5405F9971C4FAC5A8",
+      "ReportSha256": "F4D87CC21E0149273ACC71F3C33A6BD64A3561C15E61357D8CF097AB9D27F55F",
+      "Cases": [
+        "runtime/library453/original-named-kernel-no-listener-full-outcomes",
+        "runtime/prim-tty412/real-redirected-resource-foreign-and-closed-owner"
+      ]
+    }
+  ]
+}

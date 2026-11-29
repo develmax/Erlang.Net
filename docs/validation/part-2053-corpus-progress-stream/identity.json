@@ -1,0 +1,24 @@
+{
+  "Parent": "42ee6d65833f2f64fe83304bf82fb404b4bf3f69",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "ToolSha256": "0FC113B5C6770ECEAB0898AB9550B170D01C35CDA729A13C6974D0ECFCD022DB",
+  "ProgressSha256": "34E4BF62E120C36832D3CA537FC2EAC29F92239696DAFD56AFCB24EB2830F726",
+  "ComparedImages": [
+    {
+      "Beam": "lib/inets-9.8/ebin/httpd_esi.beam",
+      "Status": "Equal",
+      "CandidateSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+      "BaselineSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A"
+    },
+    {
+      "Beam": "lib/tools-4.2.3/ebin/xref_scanner.beam",
+      "Status": "Different",
+      "CandidateSha256": "5052EF51342EF99DA79CF937C1A40BE42A8AD1F31ABD59BD78340708A1791994",
+      "BaselineSha256": "5052EF51342EF99DA79CF937C1A40BE42A8AD1F31ABD59BD78340708A1791994"
+    }
+  ],
+  "WholeFileGains": [],
+  "WholeFileLosses": []
+}

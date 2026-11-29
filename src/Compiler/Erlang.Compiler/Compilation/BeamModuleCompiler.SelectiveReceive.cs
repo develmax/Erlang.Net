@@ -166,7 +166,8 @@ internal sealed partial class BeamModuleCompiler
             Expr.Receive receive,
             IReadOnlyList<string>? exports = null,
             bool terminal = false,
-            int? freshReferenceSlot = null
+            int? freshReferenceSlot = null,
+            bool discardResult = false
         )
         {
             Expr? timeout = receive.Timeout;
@@ -409,7 +410,12 @@ internal sealed partial class BeamModuleCompiler
                                     }
                                 }
                             }
-                            EmitReceiveBranch(clause.Body, joined, terminal);
+                            EmitReceiveBranch(
+                                clause.Body,
+                                joined,
+                                terminal,
+                                discardResult
+                            );
                         }
                         if (terminal && clause.Body is Expr.Variable or Expr.Literal
                             && IsFlatUnguardedReceiveTuple(clause))
@@ -465,7 +471,12 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 owner.instructions.WriteByte(ReceiveTimeout);
-                EmitReceiveBranch(receive.After!, joined, terminal);
+                EmitReceiveBranch(
+                    receive.After!,
+                    joined,
+                    terminal,
+                    discardResult
+                );
             }
 
             if (!terminal)
@@ -748,11 +759,20 @@ internal sealed partial class BeamModuleCompiler
             ? call
             : null;
 
-        private void EmitReceiveBranch(Expr body, (string Name, int Slot)[] joined, bool terminal)
+        private void EmitReceiveBranch(
+            Expr body,
+            (string Name, int Slot)[] joined,
+            bool terminal,
+            bool discardResult = false
+        )
         {
             if (!terminal)
             {
-                EmitExportingBranch(body, joined);
+                if (!discardResult || joined.Length != 0 || body is not Expr.Literal)
+                {
+                    EmitExportingBranch(body, joined);
+                }
+
                 StoreBranchExports(joined);
 
                 return;

@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10716}
+FAIL compiler/beam/partitions-terminal-tuple-and-atom-cases: System.InvalidOperationException: The tuple test must lead to the atom branch on a type miss and to the case fallback on an arity miss.
+   at Erlang.Tests.BeamMixedConstructorCaseChecks.AssertDispatch(Object code, String function, Boolean endsWithCaseError, Byte callOpcode)
+   at Erlang.Tests.BeamMixedConstructorCaseChecks.Run()
+   at Program.<Main>$(String[] args)
+0/1 passed

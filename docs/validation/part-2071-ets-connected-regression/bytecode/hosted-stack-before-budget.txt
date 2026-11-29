@@ -1,0 +1,243 @@
+Thread (0x93EC):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib.il!System.Threading.ManualResetEventSlim.Wait(int32,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.SpinThenBlockingWait(int32,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.InternalWaitCore(int32,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.InternalWait(int32,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(class System.Threading.Tasks.Task,value class System.Threading.Tasks.ConfigureAwaitOptions)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.TaskAwaiter`1[System.Int32].GetResult()
+  Erlang.BeamCorpus!Program.<Main>(class System.String[])
+
+Thread (0xACB8):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.WaitHandle.WaitOneNoCheck(int32,bool,class System.Object,value class WaitHandleWaitSourceMap)
+  System.Private.CoreLib.il!System.Threading.PortableThreadPool+GateThread.GateThreadStart()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0xB2E4):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x4A50):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x2494):
+  CPU_TIME
+  System.Private.CoreLib.il!System.Threading.Monitor.Enter_Slowpath(class System.Object)
+  Erlang.Runtime!Erlang.OwnedTermTransfer506.Copy(class Erlang.Term,class Erlang.ProcessTermHeap506,class Erlang.PreparedMapGraph517,class Erlang.ProcessTermConstruction514,class Erlang.PreparedMapGraphUse517)
+  Erlang.Runtime!Erlang.ProcessTermHeap506.PrepareHeapImportWithLiteral801(class Erlang.ProcessTermFrame506,class Erlang.Term,class Erlang.ModuleLiteralRoots801)
+  Erlang.Runtime!Erlang.ProcessTermFrame506.Set(int32,class Erlang.Term)
+  Erlang.Runtime!Erlang.ProcessTermFrame506.Retain(class Erlang.Term)
+  Erlang.Runtime!Erlang.ProcessContext+<InvokePublicGuestFunction>d__282.MoveNext()
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start(!!0&)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[System.__Canon].Start(!!0&)
+  Erlang.Runtime!Erlang.ProcessContext.InvokePublicGuestFunction(class Erlang.FunctionTerm,class Erlang.OwnedTermInvocation506)
+  Erlang.Runtime!Erlang.ProcessContext+<Erlang-ITermInvocationBoundary506-InvokeOwnedFunction506>d__212.MoveNext()
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start(!!0&)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1[System.__Canon].Start(!!0&)
+  Erlang.Runtime!Erlang.ProcessContext.Erlang.ITermInvocationBoundary506.InvokeOwnedFunction506(class Erlang.FunctionTerm,class System.Collections.Generic.IReadOnlyList`1<class Erlang.Term>)
+  Erlang.Terms!Erlang.FunctionTerm.Invoke(class Erlang.ITermExecutionContext,class System.Collections.Generic.IReadOnlyList`1<class Erlang.Term>)
+  Erlang.Otp.Stdlib!Erlang.ListFunctions+<Run>d__0.MoveNext()
+  Erlang.Runtime!Erlang.RuntimeExceptionCapture+<InvokeWrapper>d__4.MoveNext()
+  Erlang.Runtime!Erlang.ModuleRegistry+<>c__DisplayClass76_1.<CallWithDispatch>b__0(class Erlang.ProcessContext,class System.Collections.Generic.IReadOnlyList`1<class Erlang.Term>)
+  Erlang.Runtime!Erlang.ModuleRegistry.InvokeSelectedCore506(class Erlang.ProcessContext,class System.String,class System.String,class Erlang.Term[],class Erlang.ErlangFunction,class Erlang.ModuleCodeImage,class System.IDisposable)
+  Erlang.Runtime!Erlang.ModuleRegistry+<InvokeSelectedOwned506>d__78.MoveNext()
+  Erlang.Runtime!Erlang.ModuleRegistry.InvokeSelectedOwned506(class Erlang.ProcessContext,class System.String,class System.String,class Erlang.Term[],class Erlang.ErlangFunction,class Erlang.ModuleCodeImage,class System.IDisposable,value class Erlang.OwnedBindingKind507)
+  Erlang.Runtime!Erlang.ModuleRegistry+<>c__DisplayClass301_0.<InvokeAdmittedSelection>g__InvokeOwned|0()
+  Erlang.Runtime!Erlang.ModuleRegistry.CallWithDispatch(class Erlang.ProcessContext,class System.String,class System.String,class Erlang.Term[],value class Erlang.ModuleCallDispatchKind&,bool&,class System.Func`2<class Erlang.ProcessContext,class System.IDisposable>)
+  Erlang.Runtime!Erlang.ModuleRegistry+<AwaitOwnedCall506>d__265.MoveNext()
+  Erlang.Runtime!Erlang.ModuleRegistry.AwaitOwnedCall506(class Erlang.ProcessContext,class System.String,class System.String,class Erlang.Term[],bool,class System.Func`2<class Erlang.ProcessContext,class System.IDisposable>)
+  Erlang.Runtime!Erlang.BeamExternalImports.Invoke(class Erlang.ProcessContext,class Erlang.BeamExternalImport,class Erlang.Term[],bool)
+  Erlang.Runtime!Erlang.BeamRegisterInterpreter+<ExecuteCore>d__5.MoveNext()
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.BeamRegisterInterpreter+<ExecuteCore>d__5].ExecutionContextCallback(class System.Object)
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.BeamRegisterInterpreter+<ExecuteCore>d__5].MoveNext(class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.BeamRegisterInterpreter+<ExecuteCore>d__5].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Runtime!Erlang.ModuleRegistry+<AwaitOwnedCall506>d__265.MoveNext()
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<AwaitOwnedCall506>d__265].ExecutionContextCallback(class System.Object)
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<AwaitOwnedCall506>d__265].MoveNext(class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<AwaitOwnedCall506>d__265].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Runtime!Erlang.ModuleRegistry+<InvokeSelectedOwned506>d__78.MoveNext()
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<InvokeSelectedOwned506>d__78].ExecutionContextCallback(class System.Object)
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<InvokeSelectedOwned506>d__78].MoveNext(class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<InvokeSelectedOwned506>d__78].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Runtime!Erlang.ModuleRegistry+<AwaitHaltBoundary>d__81.MoveNext()
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.ModuleRegistry+<AwaitHaltBoundary>d__81].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Compiler!Erlang.Compiler.Execution+<InvokeTargetAsync>d__33.MoveNext()
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.Compiler.Execution+<InvokeTargetAsync>d__33].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Compiler!Erlang.Compiler.Execution+<InvokeOwnedFrame506>d__13.MoveNext()
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.Compiler.Execution+<InvokeOwnedFrame506>d__13].ExecutionContextCallback(class System.Object)
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.Compiler.Execution+<InvokeOwnedFrame506>d__13].MoveNext(class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.Compiler.Execution+<InvokeOwnedFrame506>d__13].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Compiler!Erlang.Compiler.Execution+<InvokeFrameCore506>d__14.MoveNext()
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.Compiler.Execution+<InvokeFrameCore506>d__14].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Compiler!Erlang.Compiler.Execution+<Evaluate>d__23.MoveNext()
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1[System.__Canon,Erlang.Compiler.Execution+<Evaluate>d__23].MoveNext()
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.ExecuteWithThreadLocal(class System.Threading.Tasks.Task&,class System.Threading.Thread)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskContinuation.InlineIfPossibleOrElseQueue(class System.Threading.Tasks.Task,bool)
+  System.Private.CoreLib.il!System.Threading.Tasks.Task.RunContinuations(class System.Object)
+  System.Private.CoreLib.il!System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1[System.__Canon].SetExistingTaskResult(class System.Threading.Tasks.Task`1<!0>,!0)
+  Erlang.Compiler!Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext()
+  System.Private.CoreLib.il!System.Threading.ExecutionContext.RunInternal(class System.Threading.ExecutionContext,class System.Threading.ContextCallback,class System.Object)
+  System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)
+
+Thread (0x9728):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x9D28):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x1360):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x67A8):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0xA004):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x39F0):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0xB070):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0xB258):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0xBF4):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x8414):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x7CEC):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x4754):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0xA68):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.RuntimeNormalWorker.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x9BC):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.DirtyNativeWorker419.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+
+Thread (0x27F8):
+  [Native Frames]
+  System.Private.CoreLib.il!System.Threading.Monitor.Wait(class System.Object,int32)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitUntilCountOrTimeout(int64,int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.WaitCore(int64,value class System.Threading.CancellationToken)
+  System.Private.CoreLib.il!System.Threading.SemaphoreSlim.Wait()
+  Erlang.Runtime!Erlang.DirtyNativeWorker419.Run()
+  System.Private.CoreLib.il!System.Threading.Thread.StartCallback()
+

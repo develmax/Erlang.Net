@@ -1,0 +1,14 @@
+[Path,Directory]=init:get_plain_arguments(),
+M=asn1ct_value,
+{ok,Bytes}=file:read_file(Path),
+Prepared=case erlang:prepare_loading(M,Bytes) of {error,Reason}->exit(Reason);_->prepared end,
+{module,M}=code:load_binary(M,Path,Bytes),
+asn1_db:dbstart([Directory]),
+try
+    Value=M:from_type('ParityProbe','Fixed'),
+    Missing=M:from_type(missing_parity_schema,unknown),
+    io:format("~w.~n",[{Prepared,M:module_info(exports),Value,Missing}])
+after
+    asn1_db:dbstop()
+end,
+halt(0).

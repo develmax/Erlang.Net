@@ -1,0 +1,18 @@
+[Image] = init:get_plain_arguments(),
+M = graph,
+{ok, Bytes} = file:read_file(Image),
+true = code:unstick_mod(M),
+{module, M} = code:load_binary(M, Image, Bytes),
+G0 = M:new([acyclic]),
+G1 = M:add_vertex(G0, north),
+G2 = M:add_vertex(G1, east),
+G3 = M:add_vertex(G2, south),
+G4 = M:add_edge(G3, north, east, first),
+G5 = M:add_edge(G4, east, south, second),
+[north,east,south] = Order = M:topsort(G5),
+Failure = try M:add_edge(G5, south, north, invalid) of
+   Returned -> {returned, Returned}
+catch error:Reason:Stack -> {error, Reason, hd(Stack)}
+end,
+io:format("~p.~n", [{Order,M:edges(G5),Failure}]),
+halt().

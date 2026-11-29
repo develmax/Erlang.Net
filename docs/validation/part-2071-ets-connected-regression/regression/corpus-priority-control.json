@@ -1,0 +1,36 @@
+{
+  "Reason": "Reserve scheduling service for the regression after actor command timeouts",
+  "Changes": [
+    {
+      "Lane": "lane-1",
+      "Pid": 34112,
+      "Previous": "Normal",
+      "Current": "BelowNormal"
+    },
+    {
+      "Lane": "lane-2",
+      "Pid": 11520,
+      "Previous": "Normal",
+      "Current": "BelowNormal"
+    },
+    {
+      "Lane": "lane-3",
+      "Pid": 44460,
+      "Previous": "Normal",
+      "Current": "BelowNormal"
+    },
+    {
+      "Lane": "lane-4",
+      "Pid": 25448,
+      "Previous": "Normal",
+      "Current": "BelowNormal"
+    },
+    {
+      "Lane": "lane-5",
+      "Pid": 41796,
+      "Previous": "Normal",
+      "Current": "BelowNormal"
+    }
+  ],
+  "Recorded": "2026-11-29T09:47:29.5622214+03:00"
+}

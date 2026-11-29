@@ -1,0 +1,7 @@
+{"Partial":true,"SelectedCount":5,"TotalCount":10716}
+PASS compiler/beam/trims-owned-branch-with-one-retained-result
+PASS compiler/beam/emits-source-case-with-independent-frame-owners
+PASS compiler/beam/schedules-live-checked-pair-list-arguments
+PASS compiler/beam/trim-nested-tuple-return-after-call-arguments
+PASS compiler/beam/trim-consumed-outgoing-root-before-terminal-call
+5/5 passed

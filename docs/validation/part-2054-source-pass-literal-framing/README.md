@@ -1,0 +1,15 @@
+# Part 2054 — Preserve source-pass literal bytes through container assembly
+
+The pinned beam_asm and beam_dict passes serialize LitT before the C# container writer applies source metadata and derives image identity. The writer now shares the BEAM framing reader and copies chunk payloads without constructing executable term objects. The ordinary loader still validates the same framing and decodes literals with its selected factories. The reference maps literal table includes ETF EXPORT_EXT, which cannot be decoded by the default reader without a function factory. A permanent fixture reproduces that failure on the parent and verifies that the new writer preserves the literal bytes and external function identity. [Reference literal tags](reference-literal-tags.log) · [parent fixture](parent-fixture.log) · [candidate checks](focused.json) · [loader controls](loader-focused.json).
+
+| Uncached scope | Equal | Different | Unsupported | SourceRejected | CompilerError |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Earlier frame witnesses, six files | 6 | 0 | 0 | 0 | 0 |
+| Earlier map and feature witnesses, four files | 3 | 0 | 0 | 0 | 1 |
+| Literal writer retake, two files | 2 | 0 | 0 | 0 | 0 |
+
+The six frame witnesses include five direct-baseline differences and the exact user_sup control. The map and feature scope adds three whole matches and records the maps literal decoder error. The retake recovers maps and preserves the exact httpd_esi control. Both full files include exact Code sections. The retake takes 203.124 seconds after 10.338 seconds of setup with two jobs. All nine prior matching images prepare and load and their exports agree. The retake repeats seven maps outcomes and six HTTP header outcomes. [Frame results](frame-witnesses/candidate.json) · [map and feature results](map-feature-witnesses/candidate.json) · [retake](candidate.json) · [timings](candidate.json.timings.json) · [image identities](identity.json) · [prior native loads](prior-source-native.terms) · [maps probe](maps-generated.terms) · [HTTP probe](httpd-generated.terms).
+
+The frozen Part 2052 repository run passed 10,715 of 10,717 managed tests and stopped at two reflection tests with outdated signatures. The fixtures now call the current frame planner with its optional liveness argument and verify zeroed closure identity fields in the pre-finalization table. Both corrected fixtures pass with the original compiler and ordinary runtime. Nine selected candidate tests pass. The first fixture build attempted direct access to runtime internals. The retake uses the established test reflection boundary. The original full result remains failed and the later catalog and package checks did not execute in that run. Readiness retains the latest successful full Part 2039 evidence and records the targeted retakes. [Frozen receipt](repository-gate/receipt.json) · [failures](repository-gate/managed-failures.log) · [fixture retake](gate-fixtures.json) · [initial build](tests-build-initial.log).
+
+The next uncached source scope covers 28 differing direct-baseline images. Whole release acceptance is still open.

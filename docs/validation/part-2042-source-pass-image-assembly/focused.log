@@ -1,0 +1,8 @@
+{"Partial":true,"SelectedCount":6,"TotalCount":10716}
+PASS compiler/beam/keeps-source-order-for-guarded-closure-definitions
+PASS compiler/beam/trims-the-final-retained-effect-call-slot
+PASS compiler/beam/registers-lambdas-in-first-use-order
+PASS compiler/beam/orders-registers-in-exclusive-arity-selection-arms
+PASS compiler/beam/uses-ssa-closure-identities-after-automatic-inlining
+PASS compiler/beam/preserves-the-subject-for-a-captured-closure-fallback
+6/6 passed

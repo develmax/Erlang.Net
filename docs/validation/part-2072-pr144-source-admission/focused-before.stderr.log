@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\pr144-source-bindings-2072\focused-preflight.py", line 174, in <module>
+    main()
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\pr144-source-bindings-2072\focused-preflight.py", line 170, in main
+    require(passed, "Source-plan consistency failed; all independent results retained")
+  File "C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\pr144-source-bindings-2072\focused-preflight.py", line 25, in require
+    raise ValueError(message)
+ValueError: Source-plan consistency failed; all independent results retained

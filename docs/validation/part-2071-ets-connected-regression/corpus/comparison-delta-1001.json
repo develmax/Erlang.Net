@@ -1,0 +1,51 @@
+{
+  "Rows": [
+    {
+      "Path": "lib\\mnesia-4.27\\ebin\\mnesia_registry.beam",
+      "Current": "Equal",
+      "EarlierManaged": null,
+      "HistoricalDirect": "Equal",
+      "Seconds": 4.8903536
+    },
+    {
+      "Path": "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam",
+      "Current": "Equal",
+      "EarlierManaged": null,
+      "HistoricalDirect": "Different",
+      "Seconds": 838.9672181000001
+    },
+    {
+      "Path": "lib\\runtime_tools-2.5\\ebin\\erts_alloc_config.beam",
+      "Current": "Equal",
+      "EarlierManaged": null,
+      "HistoricalDirect": "Equal",
+      "Seconds": 5.066425199999999
+    },
+    {
+      "Path": "lib\\kernel-11.0.4\\ebin\\pg2.beam",
+      "Current": "Equal",
+      "EarlierManaged": null,
+      "HistoricalDirect": "Equal",
+      "Seconds": 5.151464
+    },
+    {
+      "Path": "lib\\inets-9.8\\ebin\\inets_app.beam",
+      "Current": "Equal",
+      "EarlierManaged": null,
+      "HistoricalDirect": "Equal",
+      "Seconds": 7.0626201
+    }
+  ],
+  "Sample": 5,
+  "Scope": 1366,
+  "Observed": "2026-11-29T10:01:13.2036646+03:00",
+  "DirectGain": [
+    {
+      "Path": "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam",
+      "Current": "Equal",
+      "EarlierManaged": null,
+      "HistoricalDirect": "Different",
+      "Seconds": 838.9672181000001
+    }
+  ]
+}

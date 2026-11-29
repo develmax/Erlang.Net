@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/orders-tables-from-final-physical-instructions",
+    "compiler/beam/source-passes-use-release-forms-and-metadata",
+    "compiler/beam/trim-consumed-outgoing-root-before-terminal-call"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 1322
+    },
+    {
+      "Name": "compiler/beam/trim-consumed-outgoing-root-before-terminal-call",
+      "Status": "Passed",
+      "Milliseconds": 795
+    },
+    {
+      "Name": "compiler/beam/orders-tables-from-final-physical-instructions",
+      "Status": "Passed",
+      "Milliseconds": 17
+    }
+  ]
+}

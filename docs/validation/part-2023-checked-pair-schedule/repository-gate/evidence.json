@@ -1,0 +1,38 @@
+{
+  "Commit": "08de530756ce77f93873ea73e1b93ddc5c67ac25",
+  "ComparisonTestCount": 10397,
+  "ManagedPassed": 10716,
+  "ManagedFailed": 0,
+  "ConfiguredCatalog": 1321,
+  "NativeOutcomes": 9,
+  "Evidence": [
+    {
+      "Name": "validation.stdout.log",
+      "Sha256": "73E72F7BE0F479ECFCFCEB72C180552D224FFC51FC97D082E9EE894DC999DD24"
+    },
+    {
+      "Name": "tests.json",
+      "Sha256": "C536407DA764DCCFA20F41FBA718490931E9364B7E6099E01B77738DEE6C2B33"
+    },
+    {
+      "Name": "catalog-recovered.json",
+      "Sha256": "B7A8DF493BEBDA22660A70413AB5FE960E5A7DAB977D4390D00636BC196C9E82"
+    },
+    {
+      "Name": "async-completion.json",
+      "Sha256": "511EB9335EF8D4361A96A081874959841CCE1A2C143156FCCDB7CC7F91727D05"
+    },
+    {
+      "Name": "integration-results.json",
+      "Sha256": "199CECD3E4DDB032E798B9A7C11039AA5447679C79C023062E7AF4F4C0384F01"
+    },
+    {
+      "Name": "tail.stdout.log",
+      "Sha256": "75F8593636622BB3F468909D71BBC3DE9CDC8ADE1DFAC7525BF96B2D7163422B"
+    },
+    {
+      "Name": "tests.json",
+      "Sha256": "85527894ED35E2E3A2DE9BD1E12C087B26FD38172B9D3753B7B4D7C50DF1C721"
+    }
+  ]
+}

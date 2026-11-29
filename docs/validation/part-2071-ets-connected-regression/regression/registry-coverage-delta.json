@@ -1,0 +1,101 @@
+{
+  "Lost": [],
+  "Modules": [
+    {
+      "Name": "application",
+      "Count": 4
+    },
+    {
+      "Name": "binary",
+      "Count": 31
+    },
+    {
+      "Name": "erlang",
+      "Count": 351
+    },
+    {
+      "Name": "erpc",
+      "Count": 3
+    },
+    {
+      "Name": "error_logger",
+      "Count": 2
+    },
+    {
+      "Name": "erts_internal",
+      "Count": 7
+    },
+    {
+      "Name": "gen_server",
+      "Count": 10
+    },
+    {
+      "Name": "io",
+      "Count": 1
+    },
+    {
+      "Name": "lists",
+      "Count": 91
+    },
+    {
+      "Name": "logger",
+      "Count": 26
+    },
+    {
+      "Name": "maps",
+      "Count": 34
+    },
+    {
+      "Name": "math",
+      "Count": 26
+    },
+    {
+      "Name": "ordsets",
+      "Count": 21
+    },
+    {
+      "Name": "proc_lib",
+      "Count": 39
+    },
+    {
+      "Name": "proplists",
+      "Count": 22
+    },
+    {
+      "Name": "queue",
+      "Count": 38
+    },
+    {
+      "Name": "records",
+      "Count": 8
+    },
+    {
+      "Name": "rpc",
+      "Count": 2
+    },
+    {
+      "Name": "string",
+      "Count": 1
+    },
+    {
+      "Name": "supervisor",
+      "Count": 14
+    },
+    {
+      "Name": "sys",
+      "Count": 2
+    }
+  ],
+  "Counts": {
+    "Registered": 733,
+    "Previous": 10717,
+    "Modules": 21,
+    "Coverage": 10718
+  },
+  "New": [
+    "HOST/library420/ets-index-exact-integer-keys-with-fixed-mixed-rows"
+  ],
+  "Prior": "20C52DAA6C37B47C41D4145533F714C18C372D2B50B22E62836C037EC1865717",
+  "Current": "2F2D1BD03C161571743459A5C2704E6DE7FD1FFFDF210928E947E870DB170171",
+  "MissingRegisteredEvidence": []
+}

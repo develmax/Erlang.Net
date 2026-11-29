@@ -1,0 +1,7 @@
+[Input,Output]=init:get_plain_arguments(),
+{ok,[#{opcode_groups:=Groups}]}=file:consult(Input),
+Frame=fun(Op)-> lists:member(Op,[allocate,allocate_heap]) end,
+Rows=lists:usort([{P,F} || {{A,B},Modules}<-maps:to_list(Groups),Frame(A)=/=Frame(B),
+                            {P,Fs}<-maps:to_list(Modules),F<-Fs]),
+Paths=lists:foldl(fun({P,_},Acc)->maps:update_with(P,fun(N)->N+1 end,1,Acc) end,#{},Rows),
+ok=file:write_file(Output,[io_lib:format("~s\t~B~n",[P,N])||{P,N}<-lists:sort(maps:to_list(Paths))]),halt().

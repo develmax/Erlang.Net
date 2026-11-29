@@ -4,5 +4,7 @@ internal sealed record BeamModuleMetadata(
     IReadOnlyList<ModuleAttribute> Attributes,
     byte[]? Documentation,
     byte[]? CompileInfo = null,
-    byte[]? DebugInfo = null
+    byte[]? DebugInfo = null,
+    Term? AbstractForms = null,
+    Term? TransformedDebugOptions = null
 );

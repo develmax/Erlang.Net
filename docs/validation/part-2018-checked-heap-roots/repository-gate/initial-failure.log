@@ -1,0 +1,5 @@
+Get-Content: C:\Users\Maksim\.codex\worktrees\otp29-parity-validation\Erlang.Net\tools\validate-otp-kernel-original.ps1:7
+Line |
+   7 |  $profile = Get-Content -LiteralPath $Admission -Raw | ConvertFrom-Jso …
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Cannot find path 'artifacts/library376-official-compiler/official-admission.json' because it does not exist.

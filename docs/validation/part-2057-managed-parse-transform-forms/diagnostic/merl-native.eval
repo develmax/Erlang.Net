@@ -1,0 +1,9 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+Prep=case erlang:prepare_loading(merl_transform,B) of {error,C}->error(C);_->prepared end,
+{module,merl_transform}=code:load_binary(merl_transform,P,B),
+Parse=fun(S)->{ok,Tokens,_}=erl_scan:string(S,{1,1}),{ok,F}=erl_parse:parse_form(Tokens),F end,
+Groups=[["-module(merl_check).","-export([f/0]).","f() -> merl:quote(7, \"{ok, 1}\")."],
+        ["-module(merl_check).","-export([f/1]).","f(Text) -> merl:quote(7, Text)."],
+        ["-module(merl_check).","-export([f/0]).","f() -> ordinary_value."]],
+Cases=[begin Forms=[Parse(S)|| S<-G], Result=merl_transform:parse_transform(Forms,[]),{Forms=:=Result,Result} end|| G<-Groups],
+erlang:display({Prep,Cases}),halt().

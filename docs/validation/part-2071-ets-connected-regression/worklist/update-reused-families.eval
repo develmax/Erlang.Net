@@ -1,0 +1,21 @@
+[Prior, ClosedPath, Updated, Summary, Witness] = init:get_plain_arguments(),
+{ok,[Families]} = file:consult(Prior),
+{ok,ClosedBytes} = file:read_file(ClosedPath),
+Closed = sets:from_list([binary_to_list(Path) || Path <- binary:split(ClosedBytes,[<<"\n">>,<<"\r">>],[global,trim_all])]),
+Classify = fun(Modules) ->
+    maps:fold(fun(Path, Functions, Counts) ->
+        Tag = case sets:is_element(Path,Closed) of true -> archived_source_matches; false -> needs_source_witness end,
+        maps:update_with(Tag,fun({N,M}) -> {N+1,M+length(Functions)} end,{1,length(Functions)},Counts)
+    end,#{},Modules)
+end,
+Groups = maps:fold(fun(Family, Modules, Acc) -> [{Family,Classify(Modules)}|Acc] end,[],Families),
+Sorted = lists:sort(fun({F1,C1},{F2,C2}) ->
+    {_,N1} = maps:get(needs_source_witness,C1,{0,0}),
+    {_,N2} = maps:get(needs_source_witness,C2,{0,0}),
+    {N1,F1} >= {N2,F2}
+end,Groups),
+Changed = [{F,maps:get(Witness,M,[])} || {F,M} <- maps:to_list(Families), maps:is_key(Witness,M)],
+true = Changed =/= [],
+ok = file:write_file(Updated,io_lib:format("~tp.~n",[Changed])),
+ok = file:write_file(Summary,io_lib:format("~tp.~n",[Sorted])),
+halt().

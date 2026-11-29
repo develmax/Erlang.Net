@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/reuses-a-retired-record-slot-before-partial-trim"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Sequence contains no matching element\r\n   at System.Linq.ThrowHelper.ThrowNoMatchException()\r\n   at System.Linq.Enumerable.Single[TSource](IEnumerable\u00601 source, Func\u00602 predicate)\r\n   at Erlang.Tests.BeamBinaryHostAccess.Call(Object owner, String method, Object[] values) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Binary\\BeamBinaryHostAccess.cs:line 41\r\n   at Erlang.Tests.BeamRetiredRecordTailSlotChecks.Rewrite(Byte[] code) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRetiredRecordTailSlotChecks.cs:line 84\r\n   at Erlang.Tests.BeamRetiredRecordTailSlotChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRetiredRecordTailSlotChecks.cs:line 16\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\otp29-parity-connected-gate\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18414",
+      "Milliseconds": 69
+    }
+  ]
+}

@@ -1,5 +1,121 @@
 # Project progress
 
+Part 2074 fixes the PR 144 dispatcher rollback test. A held guest keeps admission failure within the dispatcher while the test checks storage rollback and subsequent physical drain. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
+Part 2073 preserves the exact Monitor645 source-freeze bytes on Windows checkouts. The source-admission validator keeps the reviewed raw SHA-256. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
+
+Part 2072 repairs the source admission failures in PR 144. The unchanged local admission checks now pass. Hosted validation runs on the updated branch. [Validation](validation/part-2072-pr144-source-admission/README.md).
+
+Part 2071 closes the connected project regression for the indexed ETS package through exact retakes. The managed catalog covers 10,718 passing cases. The native catalog passes 1,321 checks. The active uncached release snapshot has seven exact images, including erlang.beam. The historical worklist has 171 exact source witnesses and 654 pending paths. [Validation](validation/part-2071-ets-connected-regression/README.md).
+
+Part 2070 reduces integer ETS group matching costs while preserving physical order. The pinned attribute module remains exact and its managed build takes 246.808 s against 487.766 s in the separate parent scope. Ten focused tests pass. The connected regression and new uncached whole-release comparison are next. [Validation](validation/part-2070-ets-integer-index/README.md).
+
+Part 2069 verifies 16 newly persisted paths and native preparation, bringing the physically checked active subset to 33. Record expansion and graph observations agree. The historical worklist now has 170 verified source witnesses and 655 pending paths. [Validation](validation/part-2069-native-release-delta/README.md).
+
+Part 2068 preserves two exact controls and their native admission in the isolated large-root observation trial. The measured scope does not justify replacing the assembly set in the active acceptance. [Validation](validation/part-2068-large-root-observation/README.md).
+
+Part 2067 updates the canonical ranked worklist to 155 archived source matches among the 825 historical direct differences. The current acceptance snapshot contains 17 exact physical outputs, all prepared by Windows ERTS. Diameter dictionary and Merl observations agree. [Validation](validation/part-2067-updated-ranked-worklist/README.md).
+
+Part 2066 recovers whole-file equality for qlc_pt and completes all eight string and transform comparisons. Scalar observation keeps the three exact controls and remains an experiment. The same compiler now covers the release manifest in four independent accepted lanes. [Validation](validation/part-2066-qlc-retake-and-observation-cost/README.md).
+
+Part 2065 measures 177.012 seconds with server GC against 227.203 seconds with workstation GC on four uncached images. Both sides preserve byte equality and pinned native loading. Two isolated 555-file lanes now cover the unstarted tail of the 1,366-file acceptance while the original process continues its prefix. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
+
+Part 2064 saves seven new exact string and transform witnesses. All seven load in pinned Windows ERTS, and the selected string dictionary and match specification outcomes agree. The qlc_pt write failure is archived with its isolated retake in progress. Portable subtree observation was slower and remains an experiment. [Validation](validation/part-2064-string-transform-witnesses/README.md).
+
+Part 2063 archives all 10,717 passing managed tests from the frozen compiler package, the 1,321-module Windows qualified catalog and the native package checks. The original regression stopped at the inherited async-worker flag. Exact continuation checks passed after clearing that flag and moving the remaining packaging outputs to D. Whole-file release acceptance remains in progress. [Validation](validation/part-2063-connected-regression-continuation/README.md).
+
+Part 2062 confirms 24 exact frame-placement witnesses in 24 applications. Every image loads in pinned ERTS. Compiler graph cleanup and XPath scanning outcomes agree. The archived source gains now include 140 distinct formerly differing images. [Validation](validation/part-2062-frame-family-source-witnesses/README.md).
+
+Part 2061 prepares abstract forms for all 1,365 release source inputs and checks the remaining assembly profile. The full uncached comparison is running with six workers. The archived direct residual map now excludes 116 verified source gains. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).
+
+Part 2060 confirms all 48 ranked direct differences in the uncached source-pass scope. Forty-six are newly observed exact outputs. All images prepare and load in pinned ERTS after four isolated sticky retakes. Selected binary TFTP callbacks agree. [Validation](validation/part-2060-ranked-source-residuals/README.md).
+
+Part 2059 checks prioritization by an explicit corpus manifest. Both two-file controls retain exact image hashes, including the only assembly input. The separate 1,366-entry schedule is ready. [Validation](validation/part-2059-prioritized-corpus-manifests/README.md).
+
+Part 2058 confirms profiles for all 1,366 release inputs and reconstructs both sides of all 25 string pool differences from saved instructions. The two-file observation reuse trial keeps exact bytes and is shelved after measurement. [Validation](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
+Part 2057 compiles the second-stage merl_transform through its source-built bootstrap and matches all 17,592 release bytes. Nine selected managed cases pass. The earlier generator sample adds an exact Diameter dictionary and keeps the opcode and LDAP controls. Native observations agree. [Validation](validation/part-2057-managed-parse-transform-forms/README.md).
+
+Part 2056 tries an index for hosted pass function signatures. The two HTTP controls and three managed cases pass. The experiment is shelved after the native source binding check rejects the changed executor. A separate generated opcode image matches the release and reproduces the selected native calls. [Validation](validation/part-2056-indexed-managed-pass-functions/README.md).
+
+Part 2055 confirms 52 more exact whole-file outputs in disjoint source-pass scopes. The bounded worker queue keeps three exact source outputs and two unchanged direct controls. Windows ERTS prepares and loads all scoped source outputs. The last complete direct comparison remains 541 of 1,366. [Validation](validation/part-2055-independent-source-pass-workers/README.md).
+
+Part 2054 preserves source-pass literal payload bytes during container assembly. maps becomes exact, httpd_esi remains exact and thirteen native outcomes agree. Both frozen gate failures pass after updating the fixtures to the current interfaces. [Validation](validation/part-2054-source-pass-literal-framing/README.md).
+
+Part 2053 saves completed corpus observations as individually flushed JSON Lines records. A two-file direct comparison preserves both output hashes and reproduces twelve scanner outcomes in Windows ERTS. [Validation](validation/part-2053-corpus-progress-stream/README.md).
+
+Part 2052 emits three exact release files with the ordinary source-pass host. beam_utils and asn1ct_value gain equality after fixing their private worker binding, and httpd_esi remains exact. Eleven focused managed checks, fourteen release outcomes and the original 115-value apply comparison pass. [Validation](validation/part-2052-compiler-owned-workers/README.md).
+
+Part 2051 verifies four full source-pass images and eighteen Windows ERTS observations. binary, erl_anno and erl_bits gain equality relative to the direct baseline, while crypto_ec_curves retains it. [Validation](validation/part-2051-source-pass-binary-scope/README.md).
+
+Part 2050 builds the managed pass provider from 100 pinned sources. The prior binary-lint failure becomes an exact ram_file image. Both scoped files load in Windows ERTS, eight RAM file observations and three managed cases pass. [Validation](validation/part-2050-reproducible-source-pass-provider/README.md).
+
+Part 2049 ranks the complete current direct residual scope. Frame placement patterns cover 791 modules and 14,837 function keys. Excess frame homes cover 759 modules and 7,461 function keys. The inventory names every affected module and function. [Worklist](validation/part-2049-rank-full-direct-residuals/README.md).
+
+Part 2048 preserves linked source-pass worker exit reasons. Three focused checks pass and httpd_esi remains byte-equal with six matching Windows ERTS header outcomes. The isolated ASN.1 and inliner diagnostics record the remaining term graph and runtime issues. [Validation](validation/part-2048-source-worker-exit-reason/README.md).
+
+Part 2047 measures 541 Equal and 825 Different across the full uncached Windows OTP 29.1.1 direct corpus at 0cdb6baec. All 825 differing images prepare in Windows ERTS. Against the archived Part 1902 full run, 129 images gain equality and none loses it. [Validation](validation/part-2047-full-direct-windows-diagnostic/README.md).
+
+Part 2046 confirms six exact source-pass controls, including one whole-file gain for ssh_fsm_userauth_client relative to the direct emitter. All six load in Windows ERTS and the 42-call wx event agrees. [Validation](validation/part-2046-source-pass-release-controls/README.md).
+
+Part 2045 checks the heap boundary before constructing the projected-root proof graph. The three-file direct scope preserves all prior output hashes and passes the native load and 42-call wx observations. [Validation](validation/part-2045-defer-heap-projection-proof/README.md).
+
+Part 2044 enables the Core inliner's managed ETS backend. Its permanent counter fixture passes and httpd_esi remains exact. The recovered Part 2039 project gate passes all 10,716 managed cases and the completed catalog, native and package checks. [Validation](validation/part-2044-inline-ets-provider/README.md).
+
+Part 2043 compiles xref_scanner and httpd_esi directly from profiled Erlang source with the managed pass provider. Both whole images and eighteen Windows ERTS observations agree. The direct control retains 57 Equal out of 78. [Validation](validation/part-2043-direct-release-source-passes/README.md).
+
+Part 2042 shares BEAM image assembly. The direct emitter preserves all 78 compared outputs, with 57 Equal. The C# source-pass experiment reproduces the complete xref_scanner and httpd_esi images and their selected Windows ERTS observations. [Validation](validation/part-2042-source-pass-image-assembly/README.md).
+
+Part 2041 matches checked tuple projection registers and the allocation live prefix in xref_scanner. The 78-file scope stays at 57 Equal and 21 Different. Windows ERTS agrees on twelve scanner inputs. [Validation](validation/part-2041-shared-arity-registers/README.md).
+
+Part 2040 restores all 18,596 bytes of ex_frame_utils.beam and preserves the 56 prior equal images in its 78-file sample. Windows ERTS loads the six changed images and the command-event trace agrees on 42 wx calls. [Validation](validation/part-2040-call-frame-trim-cuts/README.md).
+
+Part 2039 restores all 3,536 bytes of httpd_esi.beam by preserving the existing checked-pair loop after alias analysis. The 78-file sample reaches 56 Equal and 22 Different. The generated release image agrees on six Windows ERTS header observations. [Validation](validation/part-2039-checked-pair-string-loop/README.md).
+
+Part 2038 tracks proven native result types across exact comparisons. The 157-file scope retains 57 Equal and 100 Different, with three normalized instruction gains. The frozen Part 2033 regression stops at 10,714/10,716. Isolated retakes verify the Kernel timeout and the corrected compiler fixture. [Validation](validation/part-2038-builtin-comparison-types/README.md).
+
+Part 2037 restores byte equality for all 5,624 bytes of user_sup.beam. The 70-file release sample contains 55 Equal and 15 Different. The actual generated image loads in pinned ERTS and agrees on delayed registration and message relay. [Validation](validation/part-2037-effect-branch-capture-order/README.md).
+
+Part 2036 separates a checked call result from the value preserved on a retry arm. In the uncached 70-file scope, 54 files remain Equal and 16 Different. The complete wait_for_user_p/1 disassembly matches and delayed registration succeeds in Windows ERTS. [Validation](validation/part-2036-checked-wait-frame/README.md).
+
+Part 2035 keeps a proved list-construction root in X and orders independent tail restores. Its 70-file scope retains 54 Equal and 16 Different. The normalized relay body matches and both changed release images match selected ERTS observations. [Validation](validation/part-2035-owned-constructor-roots/README.md).
+
+Part 2034 applies the known Boolean domain to grouped cons tests and coalesces labels entering the same wait. Its 99-file scope retains 56 Equal and 43 Different. Two normalized bodies gain equality and the selected delayed registration succeeds in native ERTS. [Validation](validation/part-2034-boolean-and-wait-labels/README.md).
+
+Part 2033 groups disjoint tagged cons heads and removes discarded receive literals. The 231-file release scope retains 60 Equal and 171 Different. All 32 changed images prepare and three normalized bodies gain equality. [Validation](validation/part-2033-cons-head-and-receive-results/README.md).
+
+Part 2032 proves the atom tag for the selected arity and keeps the owned identity return with its tuple arm. user_sup:init/1 matches the full disassembly, and the Type section is byte-identical. The 70-file scope retains 54 Equal and 16 Different. [Validation](validation/part-2032-owned-tuple-case-types/README.md).
+
+The Windows project regression on the isolated Part 2023 compiler snapshot passes all 10,716 managed tests, the configured 1,321-image catalog, native and async checks, package consumers and readiness. That snapshot and its recovered validation stages are archived. [Repository gate](validation/part-2023-checked-pair-schedule/repository-gate/README.md).
+
+Part 2031 retains the checked tuple through its final read and uses parallel-copy cycles for outgoing arguments. user_sup:init/1 matches the OTP call setup and zero-slot frame. The 70-file scope retains 54 Equal and 16 Different. [Validation](validation/part-2031-outgoing-projection-rotation/README.md).
+
+Part 2030 proves the closed atom arm of a terminal local-call constructor decision. The 68-file comparison retains 54 Equal and 14 Different. An independent parent run reconstructs 537 of 539 historical matches, with both differences already reproducible on the original Part 2017 compiler. [Validation](validation/part-2030-local-selector-result-domain/README.md).
+
+Part 2029 removes an interior transient outgoing slot from its proved frame owner. The scoped frame gap narrows in three functions across two generated files. The 68-file comparison retains 54 Equal and 14 Different. [Validation](validation/part-2029-transient-slot-owners/README.md).
+
+Part 2028 extends constructor partitioning to terminal local-call results. The generated user_sup module changes only in init/1 and matches its two native observations. The 68-file comparison retains 54 Equal and 14 Different. [Validation](validation/part-2028-local-mixed-case/README.md).
+
+Part 2027 reuses initialized entry X values in pre-call constructors while preserving the Y copy. Five SNMP images change and all load in pinned ERTS. The uncached 68-file scope retains 54 Equal and 14 Different. [Validation](validation/part-2027-pre-call-constructor-roots/README.md).
+
+Part 2026 restores exact dbg_wx_settings bytes by carrying case locations through physical label relocation. The same uncached 18-file scope advances to 8 Equal and 10 Different. Five headless native scenarios agree. [Validation](validation/part-2026-cold-case-locations/README.md).
+
+Part 2025 restores the exact Windows dbg_wx_break image through shared closure argument scheduling and owned branch trimming. The uncached 18-file comparison has 7 Equal and 11 Different with no lost match. [Validation](validation/part-2025-owned-call-frames/README.md).
+
+Part 2024 delays one checked field when the source tuple already needs a stack home or the intervening calls meet the pinned recursion heuristic. The synthetic instruction and runtime checks pass. All 40 selected release output hashes are unchanged. [Validation](validation/part-2024-single-checked-projection/README.md).
+
+Part 2023 restores coordinated checked-pair scheduling. Both focused regressions pass, eight native synthetic observations agree, and all 24 scoped release output hashes are unchanged. [Validation](validation/part-2023-checked-pair-schedule/README.md).
+
+Part 2022 preserves owned result handoff while moving dictionary-backed construction reservations. Five output hashes change and the eight-file comparison retains 3 Equal and 5 Different. Pinned ERTS accepts all five changed images. [Validation](validation/part-2022-dictionary-construction-roots/README.md).
+
+Part 2021 restores whole-file equality for yeccscan.beam. The four-file uncached sample moves from 2 Equal to 3 Equal with one remaining difference. The actual C#-generated scanner executes the selected normal and error paths in pinned ERTS. [Validation](validation/part-2021-typed-catch-results/README.md).
+
+Part 2020 reuses the projected frame planner for exhaustive source case arms. One synthetic function matches pinned instructions and five ERTS observations agree. The 55 selected release images retain 17 Equal and 38 Different with identical output hashes. [Validation](validation/part-2020-terminal-case-projections/README.md).
+
+Part 2019 reuses incoming X arguments through guarded frame setup. The final 39-file sample retains 2 Equal and 37 Different. Thirty-one generated images change, all differing files prepare in ERTS, and the final eight managed checks pass. [Validation](validation/part-2019-entry-argument-roots/README.md).
+
+Part 2018 proves contiguous X roots on all incoming edges before moving checked tuple reads across a heap reservation. The 23-file Windows comparison has 2 Equal and 21 Different. Twelve images changed and all prepare in pinned ERTS. Fifty selected managed checks pass. The complete project validator is running in an isolated worktree. [Validation](validation/part-2018-checked-heap-roots/README.md).
+
 Part 2017 recovers all 25 compiler failures from the latest PR 143 platform run. The local selection passes all 44 cases, and five final synthetic modules match pinned ERTS on 25 observations. [Validation](validation/part-2017-pr143-platform-compiler/README.md).
 
 Part 2016 repairs a computed maps:get/3 result lost at frame cleanup. Managed and pinned ERTS behavior checks pass. The local selected cohort retains 19 passes and 25 layout failures. [Validation](validation/part-2016-pr143-computed-key-trim/README.md).

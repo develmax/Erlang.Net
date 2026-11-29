@@ -1,0 +1,37 @@
+[
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server.beam",
+    "Exit": 0,
+    "Observation": "{test_server,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_node.beam",
+    "Exit": 0,
+    "Observation": "{test_server_node,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_service.beam",
+    "Exit": 0,
+    "Observation": "{diameter_service,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\erlang.beam",
+    "Exit": 0,
+    "Observation": "{erlang,prepared,preloaded}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\dist_ac.beam",
+    "Exit": 0,
+    "Observation": "{dist_ac,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\net_kernel.beam",
+    "Exit": 0,
+    "Observation": "{net_kernel,prepared,{loaded,true}}."
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\user_sup.beam",
+    "Exit": 0,
+    "Observation": "{user_sup,prepared,{loaded,true}}."
+  }
+]

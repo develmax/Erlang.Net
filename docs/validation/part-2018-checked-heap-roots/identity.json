@@ -1,0 +1,53 @@
+{
+  "Date": "2026-11-28",
+  "BaseCommit": "af4ef0dfb1499e2f31bc0ba19521fb39cbeb6dfd",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReferenceReleaseFiles": 1366,
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 2,
+  "CachedCompilation": false,
+  "CandidateBuildDiff": "One whitespace-only SDK layout edit followed the build",
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CheckedHeapProjectionSlots.cs",
+      "Sha256": "4F6BCA976328D49B549242DB30BACE3C5288E1AA46A39BE7F66F6B81D861DEC6"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.InitializedXPrefix.cs",
+      "Sha256": "E56F34B2FCD40CF7FB430F2F9FB14E717436FCD23967AE63441AA4A8D1BAB670"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamStackTupleHeapChecks.cs",
+      "Sha256": "B7C188DBB794AE66EA4DADD7085DC4D6EF476210CFA58B12527C1B1041B3014C"
+    },
+    {
+      "Path": "tools/Validation/Erlang.BeamCorpus/rank-opcode-differences.eval",
+      "Sha256": "45D2567BADF01109BB469FCD9985485AF71D741FBF91B0A98454DA7B1AED82EB"
+    },
+    {
+      "Path": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/different-release-only-20261121/after-p164-observed-ranking/function-rank.terms",
+      "Sha256": "95D45538DD6E033CD11D08E26E7403CA4044C39AC6D7D6111D5A1E6367C73C47"
+    },
+    {
+      "Path": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/different-release-only-20261121/after-p164-observed-ranking/sections.json",
+      "Sha256": "1C00A742678EE47202329B0DF193C548B01A16DE75CD44DE563425AF34839002"
+    },
+    {
+      "Path": "artifacts/parity-main-20261128/baseline-bin/Erlang.Compiler.dll",
+      "Sha256": "1399193C67EF9C1C0E1F2CDE8A3482F3CD81C1DD59CBC62952A1C83FE84C8768"
+    },
+    {
+      "Path": "artifacts/parity-main-20261128/candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "3E07D216C76BB79FD2137AD55A3A2D9E0EE39E746A309F43DEB4F2C5C03F3E92"
+    },
+    {
+      "Path": "artifacts/parity-main-20261128/candidate-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "tests/Erlang.Tests/bin/Debug/net10.0/Erlang.Tests.dll",
+      "Sha256": "A3C860B90988C19AACC1CEA5730D91C841F17D875F267D4F85AA55019C38E105"
+    }
+  ]
+}

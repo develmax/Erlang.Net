@@ -30,7 +30,7 @@ internal sealed partial class BeamModuleCompiler
                             [
                                 Expr.Match
                             {
-                                Pattern: Pattern.Tuple { Items: [Pattern.Variable field, Pattern.Variable payload] },
+                                Pattern: var returnPattern,
                                 Value: Expr.Call { Arguments: [Expr.Variable consumed, var secondArg] } produce
                             },
                                 Expr.Case { Value: Expr.Variable selected, Clauses: [var guarded, var decoded, var generic] }
@@ -38,6 +38,8 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
                 ]
+                || (returnPattern is AliasPattern { Left: global::Erlang.Pattern.Variable, Right: var pair } ? pair : returnPattern)
+                    is not Pattern.Tuple { Items: [Pattern.Variable field, Pattern.Variable payload] }
                 || !IsEmptyListPattern(empty) || emptyFlag.Name != VariableScopeNames.Wildcard
                 || !DistinctBindings(emptyAcc, emptyValue) || emptyFirst.Name != emptyAcc.Name || emptySecond.Name != emptyValue.Name
                 || !DistinctBindings(
@@ -57,7 +59,18 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (guarded is not
+            Pattern.Variable? carrier = returnPattern is AliasPattern { Left: Pattern.Variable alias } ? alias : null;
+            if (carrier is not null && !DistinctBindings(
+                carrier,
+                head,
+                tail,
+                savedAcc,
+                savedValue,
+                savedFlag,
+                field,
+                payload
+            )
+                || guarded is not
                 {
                     Patterns: [Pattern.Literal { Value: Cons guardedKey }],
                     Guard: Expr.Binary
@@ -141,6 +154,7 @@ internal sealed partial class BeamModuleCompiler
                 || decodedRecur.Function != function.Name || decodedTail.Name != tail.Name
                 || decodedAcc.Name != savedAcc.Name || decodedValue.Name != result.Name
                 || tokenizeValue.Name != payload.Name || convertValue.Name != token.Name
+                || carrier?.Name == result.Name || carrier?.Name == token.Name
                 || !DistinctBindings(
                     head,
                     tail,
@@ -335,11 +349,13 @@ internal sealed partial class BeamModuleCompiler
 
             return true;
 
-            bool IsPairPrepend(Expr.List list) => list is
-            {
-                Items: [Expr.Tuple { Items: [Expr.Variable key, Expr.Variable value] }],
-                Tail: Expr.Variable prior
-            } && key.Name == field.Name && value.Name == payload.Name && prior.Name == savedAcc.Name;
+            // Alias analysis may already have replaced the reconstructed
+            // pair with the checked call result.
+            bool IsPairPrepend(Expr.List list) => list is { Items: [var item], Tail: Expr.Variable prior }
+                && prior.Name == savedAcc.Name
+                && (item is Expr.Variable reused && reused.Name == carrier?.Name
+                    || item is Expr.Tuple { Items: [Expr.Variable key, Expr.Variable value] }
+                        && key.Name == field.Name && value.Name == payload.Name);
 
             void Recur()
             {

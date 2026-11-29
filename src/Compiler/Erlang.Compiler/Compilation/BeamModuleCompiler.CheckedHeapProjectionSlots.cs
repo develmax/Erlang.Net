@@ -129,7 +129,13 @@ internal sealed partial class BeamModuleCompiler
                 || body[projection + 1] is not { Definition.Opcode: TestHeap, Operands: [_, var live] }
                 || live.Value >= FirstReservedXRegister
                 || tuple.Value > live.Value && (tuple.Value != 1 || !live.Value.IsZero
-                    || !HasCheckedHeapLowerRoot(body, entry, projection))
+                    || !HasCheckedHeapLowerRoot(body, entry, projection)
+                    && !(flow ??= new BeamProjectionFlow(body)).ProvesInitializedXPrefix(
+                        entry,
+                        projection,
+                        (int)live.Value,
+                        (int)tuple.Value + 1
+                    ))
                 || !HasCheckedHeapTuple(
                     body,
                     entry,

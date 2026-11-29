@@ -1,0 +1,391 @@
+#{allocation_operand_groups =>
+      #{{allocate,{frame,excess},{live,equal}} =>
+            {34,
+             #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                   [{'-i_case_3/4-lc$^0/1-0-',2},
+                    {bind_recursive,5},
+                    {copy_inline_1,5},
+                    {copy_inline_2,5},
+                    {i,3},
+                    {i_bitstr,4},
+                    {i_bitstr_pattern,6},
+                    {i_call,5},
+                    {i_call_2,5},
+                    {i_case_1,6},
+                    {i_case_2,4},
+                    {i_case_3,4},
+                    {i_catch,5},
+                    {i_let_1,6},
+                    {i_map,5},
+                    {i_module_exports,1},
+                    {i_pattern,6},
+                    {i_receive,5},
+                    {i_receive_1,5},
+                    {i_record,5},
+                    {i_seq,5},
+                    {i_try,5},
+                    {i_values,5},
+                    {main,3},
+                    {make_let_binding,3},
+                    {make_opnd,5},
+                    {residualize_var,2},
+                    {st__mark_inner_pending,2},
+                    {st__new_app_loc,1},
+                    {st__new_opnd_loc,1},
+                    {st__new_ref_loc,1},
+                    {start,4},
+                    {visit,2},
+                    {visit_and_count_size,2}]}},
+        {allocate,{frame,insufficient},{live,equal}} =>
+            {1,
+             #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                   [{'-all_static/1-anonymous-0-',1}]}},
+        {allocate_heap,{frame,excess},{heap,different},{live,equal}} =>
+            {1,
+             #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                   [{i_clauses,6}]}},
+        {allocate_heap,{frame,excess},{heap,equal},{live,equal}} =>
+            {3,
+             #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                   [{i_apply,5},{i_letrec,8},{i_primop,4}]}}},
+  different_images => 2,
+  opcode_groups =>
+      #{extra_function =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-bind_recursive/5-fun-0-',3},
+                   {'-env__new_fname/3-anonymous-0-',3},
+                   {'-env__new_tname/1-anonymous-0-',1},
+                   {'-i_apply/5-fun-0-',4},
+                   {'-i_apply/5-fun-1-',2},
+                   {'-i_binary/4-fun-0-',4},
+                   {'-i_call_1/10-fun-0-',4},
+                   {'-i_clause_head/5-fun-0-',6},
+                   {'-i_clauses/6-fun-0-',2},
+                   {'-i_clauses/6-fun-1-',3},
+                   {'-i_clauses/6-fun-2-',5},
+                   {'-i_clauses/6-fun-4-',3},
+                   {'-i_clauses/6-inlined-0-',2},
+                   {'-i_data/5-fun-0-',4},
+                   {'-i_data/5-fun-1-',2},
+                   {'-i_data/5-fun-2-',4},
+                   {'-i_let_2/7-fun-0-',3},
+                   {'-i_letrec/8-fun-0-',3},
+                   {'-i_letrec/8-fun-2-',4},
+                   {'-i_letrec/8-fun-3-',2},
+                   {'-i_map/5-fun-0-',5},
+                   {'-i_pattern/6-fun-0-',6},
+                   {'-i_pattern/6-fun-1-',6},
+                   {'-i_pattern/6-fun-2-',6},
+                   {'-i_pattern/6-fun-3-',6},
+                   {'-i_primop/4-fun-0-',4},
+                   {'-i_record/5-fun-0-',5},
+                   {'-i_values/5-fun-0-',4},
+                   {'-i_values/5-fun-1-',2},
+                   {'-i_values/5-fun-2-',4},
+                   {'-main/3-fun-0-',4},
+                   {'-make_template/3-fun-0-',2},
+                   {'-residualize_operands/3-fun-0-',2},
+                   {apply_size,1},
+                   {counter__is_active,1},
+                   {counter__limit,1},
+                   {counter__new_active,1},
+                   {counter__new_passive,1},
+                   {counter__value,1},
+                   {env__bind,3},
+                   {env__bind_recursive,4},
+                   {env__empty,0},
+                   {env__get,2},
+                   {env__is_defined,2},
+                   {env__lookup,2},
+                   {env__new_fname,3},
+                   {env__new_tname,1},
+                   {env__new_vname,1},
+                   {get_effort_limit,1},
+                   {get_size_limit,1},
+                   {get_size_value,1},
+                   {init_debug,0},
+                   {is_safe_call,3},
+                   {is_simple,1},
+                   {make_locals,3},
+                   {new_active_effort,2},
+                   {new_active_size,2},
+                   {new_passive_size,2},
+                   {new_ref,3},
+                   {new_var,1},
+                   {reduce_bif_call,4},
+                   {ref_to_var,1},
+                   {ren__add,3},
+                   {ren__add_identity,2},
+                   {ren__identity,0},
+                   {ren__map,2},
+                   {report,2},
+                   {report_debug,0},
+                   {report_error,2},
+                   {result,1},
+                   {revert_effort,2},
+                   {revert_size,2},
+                   {safe_context,1},
+                   {set_clause_extras,4},
+                   {st__get_effort,1},
+                   {st__get_size,1},
+                   {st__lookup_opnd_cache,2},
+                   {void,0},
+                   {weight,1}],
+              "lib/compiler-10.0.6/ebin/core_lib.beam" =>
+                  [{'-vu_clauses/2-fun-0-',2},
+                   {'-vu_expr/2-fun-0-',2},
+                   {'-vu_expr_list/2-fun-0-',2},
+                   {'-vu_pat_seg_list/2-fun-0-',2},
+                   {'-vu_pattern_list/2-fun-0-',2},
+                   {'-vu_seg_list/2-fun-0-',2},
+                   {'-vu_var_list/2-fun-0-',2},
+                   {vu_clauses,2},
+                   {vu_expr_list,2}]},
+        missing_function =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-bind_recursive/5-anonymous-0-',3},
+                   {'-i_apply/5-anonymous-0-',4},
+                   {'-i_apply/5-anonymous-1-',2},
+                   {'-i_binary/4-anonymous-0-',4},
+                   {'-i_call_1/10-anonymous-0-',4},
+                   {'-i_clause_head/5-anonymous-0-',6},
+                   {'-i_clauses/6-anonymous-3-',2},
+                   {'-i_clauses/6-anonymous-4-',3},
+                   {'-i_clauses/6-anonymous-5-',5},
+                   {'-i_clauses/6-anonymous-6-',3},
+                   {'-i_clauses/6-inlined-1-',2},
+                   {'-i_clauses/6-lc$^3/1-2-',1},
+                   {'-i_data/5-anonymous-0-',4},
+                   {'-i_data/5-anonymous-1-',2},
+                   {'-i_data/5-anonymous-2-',4},
+                   {'-i_let_2/7-anonymous-0-',3},
+                   {'-i_letrec/8-anonymous-2-',3},
+                   {'-i_letrec/8-anonymous-3-',4},
+                   {'-i_letrec/8-anonymous-4-',2},
+                   {'-i_letrec/8-lc$^1/1-1-',1},
+                   {'-i_map/5-anonymous-0-',5},
+                   {'-i_pattern/6-anonymous-0-',6},
+                   {'-i_pattern/6-anonymous-1-',6},
+                   {'-i_pattern/6-anonymous-2-',6},
+                   {'-i_pattern/6-anonymous-3-',6},
+                   {'-i_primop/4-anonymous-0-',4},
+                   {'-i_record/5-anonymous-0-',5},
+                   {'-i_values/5-anonymous-0-',4},
+                   {'-i_values/5-anonymous-1-',2},
+                   {'-i_values/5-anonymous-2-',4},
+                   {'-inlined-counter__is_active/1-',1},
+                   {'-inlined-counter__limit/1-',1},
+                   {'-inlined-counter__new_active/1-',1},
+                   {'-inlined-counter__new_passive/1-',1},
+                   {'-inlined-counter__value/1-',1},
+                   {'-inlined-ref_to_var/1-',1},
+                   {'-main/3-anonymous-0-',4},
+                   {'-make_locals/4-anonymous-0-',3},
+                   {'-make_template/3-anonymous-2-',2},
+                   {'-new_template_var/1-anonymous-0-',1},
+                   {'-residualize_operands/3-anonymous-1-',2}],
+              "lib/compiler-10.0.6/ebin/core_lib.beam" =>
+                  [{'-vu_clause/2-anonymous-0-',2},
+                   {'-vu_expr/2-anonymous-1-',2},
+                   {'-vu_expr/2-anonymous-10-',2},
+                   {'-vu_expr/2-anonymous-11-',2},
+                   {'-vu_expr/2-anonymous-2-',2},
+                   {'-vu_expr/2-anonymous-3-',2},
+                   {'-vu_expr/2-anonymous-4-',2},
+                   {'-vu_expr/2-anonymous-5-',2},
+                   {'-vu_expr/2-anonymous-6-',2},
+                   {'-vu_expr/2-anonymous-7-',2},
+                   {'-vu_expr/2-anonymous-8-',2},
+                   {'-vu_expr/2-anonymous-9-',2},
+                   {'-vu_pat_seg_list/2-anonymous-1-',2},
+                   {'-vu_pattern_list/2-anonymous-0-',2},
+                   {'-vu_seg_list/2-anonymous-1-',2},
+                   {'-vu_var_list/2-anonymous-1-',2}]},
+        {allocate,get_list} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-keep_referenced/2-lc$^0/1-0-',2},
+                   {bind_locals_1,5},
+                   {is_safe_list,1},
+                   {new_refs,4}]},
+        {allocate,get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/core_lib.beam" =>
+                  [{vu_map_pairs,2},{vu_record_pairs,2}]},
+        {allocate,jump} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{copy_inline,6},{i_var_1,5}]},
+        {allocate,{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{inline,5},
+                   {st__clear_app_inlined,2},
+                   {st__clear_inner_pending,2},
+                   {st__clear_outer_pending,2},
+                   {st__mark_outer_pending,2},
+                   {st__set_opnd_cache,3},
+                   {st__set_var_referenced,2},
+                   {st__test_inner_pending,2},
+                   {st__test_outer_pending,2}]},
+        {allocate_heap,allocate} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{new_template_var,1},{st__new,3}],
+              "lib/compiler-10.0.6/ebin/core_lib.beam" => [{vu_clause,2}]},
+        {allocate_heap,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{report_warning,1}]},
+        {allocate_heap,test_heap} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{report_warning,2}]},
+        {call,init_yregs} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{visit,2}]},
+        {call,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{bind_locals,5},{bind_recursive,5},{equivalent_lists,3}],
+              "lib/compiler-10.0.6/ebin/core_lib.beam" => [{vu_pattern,2}]},
+        {call_ext,init_yregs} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{i_clause_head,5}]},
+        {call_ext,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{equivalent,3},{make_locals,4}]},
+        {get_hd,get_list} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{i_let,5}]},
+        {get_tuple_element,allocate} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{copy_var,4},
+                   {effort_is_active,1},
+                   {i_letrec_export,2},
+                   {size_is_active,1}]},
+        {get_tuple_element,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{i_clause_body,3},
+                   {st__get_app_inlined,2},
+                   {st__get_opnd_effect,2},
+                   {st__get_var_referenced,2},
+                   {st__mark_inner_pending,2},
+                   {st__new_loc,1}]},
+        {get_tuple_element,{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{copy_1,6}]},
+        {get_tuple_element,{test,is_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{i_bitstr,4},
+                   {i_call,5},
+                   {i_call_1,10},
+                   {i_case,5},
+                   {i_letrec,5},
+                   {i_map_pair,5},
+                   {i_map_pair_pattern,6},
+                   {i_receive,5},
+                   {i_record_pair,5},
+                   {i_record_pair_pattern,6},
+                   {i_try,5}]},
+        {init_yregs,call} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{i_data,5}]},
+        {init_yregs,call_ext} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{i_apply,5},{i_binary,4},{i_call_3,7},{i_primop,4}]},
+        {init_yregs,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{i_let_2,7}]},
+        {make_fun3,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{i_clauses,6}]},
+        {move,call} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-all_static/1-anonymous-0-',1},
+                   {'-i_call_3/7-lc$^0/1-0-',1},
+                   {i_module,5},
+                   {start,4}]},
+        {move,get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/core_lib.beam" => [{vu_expr,2}]},
+        {move,jump} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{make_seq,2}]},
+        {move,test_heap} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{make_template,3}]},
+        {move,trim} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{set_clause_bodies,2}]},
+        {move,{test,is_nil}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{equivalent_clauses,1}]},
+        {move,{test,is_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{st__new_opnd_loc,1},{st__new_ref_loc,1}]},
+        {select_val,{test,is_ne_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{copy,6}]},
+        {test_heap,allocate_heap} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{all_static,1},{residualize_operands,3}]},
+        {test_heap,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{report_internal_error,2}]},
+        {test_heap,{test,is_nil}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{make_let_bindings,3}]},
+        {test_heap,{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{st__set_effort,2},{st__set_size,2}]},
+        {trim,call} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-make_template/3-lc$^1/1-1-',1},{residualize_operand,3}]},
+        {trim,deallocate} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{is_safe,1}]},
+        {trim,move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{get_clause_extras,1}]},
+        {{gc_bif,'-'},get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{counter__add,4}]},
+        {{gc_bif,length},move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{get_components,2},
+                   {i_call_2,5},
+                   {i_call_4,7},
+                   {i_receive_1,5}]},
+        {{test,is_eq_exact},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{i_var,5},{reduce_bif_call_1,5}]},
+        {{test,is_eq_exact},select_val} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{copy_inline_1,5},{copy_inline_2,5}]},
+        {{test,is_eq_exact},{test,is_ne_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-add_match_bindings/2-lc$^0/1-0-',1},
+                   {'-add_match_bindings/2-lc$^1/1-1-',1}]},
+        {{test,is_map},move} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{i_params,3},{i_pattern,6}]},
+        {{test,is_nonempty_list},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/core_lib.beam" => [{make_values,1}]},
+        {{test,is_tagged_tuple},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{count_effort,2},{count_size,2},{visit_1,2}]},
+        {{test,is_tagged_tuple},get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{visit_and_count_size,2}]},
+        {{test,is_tuple},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{format,2},{i_fun,5}]},
+        {move,init_yregs,different_allocation} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" =>
+                  [{'-i_case_3/4-lc$^0/1-0-',2},
+                   {equivalent_clauses_1,3},
+                   {i,3},
+                   {i_bitstr_pattern,6},
+                   {i_case_1,6},
+                   {i_case_2,4},
+                   {i_case_3,4},
+                   {i_catch,5},
+                   {i_let_1,6},
+                   {i_map,5},
+                   {i_module_exports,1},
+                   {i_record,5},
+                   {i_seq,5},
+                   {i_values,5},
+                   {main,3},
+                   {make_let_binding,3},
+                   {make_opnd,5},
+                   {residualize_var,2},
+                   {st__new_app_loc,1},
+                   {st__set_app_inlined,2},
+                   {st__set_opnd_effect,2}]},
+        {move,init_yregs,other_context} =>
+            #{"lib/compiler-10.0.6/ebin/cerl_inline.beam" => [{i_letrec,8}]}},
+  same_opcode_sequences => 0,unreadable => []}.

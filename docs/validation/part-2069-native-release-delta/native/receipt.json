@@ -1,0 +1,20 @@
+{
+  "Started": "2026-11-29T07:33:45.5265586+03:00",
+  "Seconds": 2.0821524,
+  "ObservedAt": "2026-11-29T07:33:47.6158314+03:00",
+  "PreviousScope": 17,
+  "NewScope": 16,
+  "Prepared": 16,
+  "Checks": [
+    {
+      "Module": "erl_expand_records",
+      "Matched": true,
+      "SHA256": "31F8F5FEC79AD54BEFEFD7E04B7D69E98E22051A144F80170D385AAA8AC8CD36"
+    },
+    {
+      "Module": "graph",
+      "Matched": true,
+      "SHA256": "064FEF9CCC8EA70DDB014D3A4E6E5B014382DA031C64B8839E5AD95FDC4B4003"
+    }
+  ]
+}

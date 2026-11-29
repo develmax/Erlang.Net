@@ -1,0 +1,3 @@
+Paths=init:get_plain_arguments(),
+Results=[begin M=list_to_atom(filename:basename(P,".beam")), {ok,B}=file:read_file(P), {module,M}=code:load_binary(M,P,B), {M,length(M:module_info(exports))} end || P<-Paths],
+io:format("~p.~n",[Results]), halt().

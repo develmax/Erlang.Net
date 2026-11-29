@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/reserves-heap-before-projecting-a-stack-rooted-tuple",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The heap check must retain X sources and may reserve before reading a tuple rooted in Y.\r\n   at Erlang.Tests.BeamStackTupleHeapChecks.VerifyCheckedXProjectionSlots() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamStackTupleHeapChecks.cs:line 145\r\n   at Erlang.Tests.BeamStackTupleHeapChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamStackTupleHeapChecks.cs:line 34\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18414",
+      "Milliseconds": 3028
+    }
+  ]
+}

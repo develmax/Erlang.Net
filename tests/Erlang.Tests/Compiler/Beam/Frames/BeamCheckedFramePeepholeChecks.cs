@@ -42,6 +42,38 @@ internal static class BeamCheckedFramePeepholeChecks
             BeamCheckedFramePeepholeDiagnostics.DifferentLine
         );
 
+        Expect(
+            HeapPass,
+            DictionaryHeapCode(false, clearAfterLookup: true),
+            DictionaryHeapCode(true, clearAfterLookup: true),
+            BeamCheckedFramePeepholeDiagnostics.DictionaryLookup,
+            DictionaryImport
+        );
+        const string moveDictionaryHeap = "MoveDictionaryConstructionHeapChecks";
+        Expect(
+            moveDictionaryHeap,
+            DictionaryHeapCode(false, clearAfterLookup: true),
+            DictionaryHeapCode(false, clearAfterLookup: true, heapBeforeLookup: true),
+            BeamCheckedFramePeepholeDiagnostics.DictionaryLookup,
+            DictionaryImport
+        );
+        foreach (var barrier in new[]
+        {
+            DictionaryHeapCode(false, failure: 3, clearAfterLookup: true),
+            DictionaryHeapCode(false, live: 2, clearAfterLookup: true),
+            DictionaryHeapCode(false, lineBarrier: true, clearAfterLookup: true),
+            DictionaryHeapCode(false, registerKey: true, clearAfterLookup: true)
+        })
+        {
+            Expect(
+                moveDictionaryHeap,
+                barrier,
+                null,
+                BeamCheckedFramePeepholeDiagnostics.DictionaryLookupBarrier,
+                DictionaryImport
+            );
+        }
+
         return Task.CompletedTask;
     }
 
@@ -290,7 +322,9 @@ internal static class BeamCheckedFramePeepholeChecks
         int live = 1,
         bool lineBarrier = false,
         bool registerKey = false,
-        bool updatesX = false
+        bool updatesX = false,
+        bool clearAfterLookup = false,
+        bool heapBeforeLookup = false
     )
     {
         var code = ModulePrefix();
@@ -301,13 +335,25 @@ internal static class BeamCheckedFramePeepholeChecks
             code.AddRange([Move, X(0), X(1)]);
         }
 
+        byte[] clear = clearAfterLookup ? [InitYRegisters, ExtendedListOperand, U(1), Y(0)] : [];
+        if (heapBeforeLookup)
+        {
+            code.AddRange(clear);
+            code.AddRange([TestHeap, U(2), U(0)]);
+        }
+
         code.AddRange([BifOne, F(failure), U(import), registerKey ? X(0) : A(3), X(0)]);
+        if (!heapBeforeLookup)
+        {
+            code.AddRange(clear);
+        }
+
         if (lineBarrier)
         {
             code.AddRange([Line, U(1)]);
         }
 
-        if (!combined)
+        if (!combined && !heapBeforeLookup)
         {
             code.AddRange([TestHeap, U(2), U(live)]);
         }

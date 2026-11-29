@@ -1,0 +1,77 @@
+{
+  "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+    "Old": "0B3EE56F1B8673BF1910BEC66FD6A0633133BC6911519D907CD5D8B4B091EE7C",
+    "New": "5A7A230A36B89DB5104AB2DA2BD6B06A109BE743639168B3E0B12EB4E0C0D512",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ColdCheckedCaseExit.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.LocalAtomTupleResults.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedTaggedChoice.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+    "Old": "0A4B126B816C26FAE5FF20D239247B64AC70FF3D473DC3F23F3250CC95199092",
+    "New": "720B501BAD36EFDC0C6D625CDF2793B479E8EFBDC34CC053720E6EB9E40CAE2D",
+    "Rows": [
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ColdCheckedCaseExit.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.LocalAtomTupleResults.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedTaggedChoice.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs"
+    ]
+  },
+  "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+    "Old": "5851D11293133E4D85195E51FE3A04FD567DFAFD9196EC2640F83831F11C7738",
+    "New": "2B12CAC55E19CE0C4C5D7087388BDC5BC48B30ABD7A82CC2E10FFFD461486422",
+    "Rows": [
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+    ]
+  },
+  ".github/workflows/nif-upgrade-integrated.yml": {
+    "Old": "30A83812AD38F8438F90D8A3FBF16D8EA6209EE13BBFE557376BA4D12F7893F7",
+    "New": "457D5F01F06BA2815882F8D8B2426B6392A726D6A451AA3AEDE671397A3B997F"
+  },
+  "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+    "Old": "71DC19F999D98C4EC0FD8975AA850EE6D3FFEE1B4A243D01D3D5A477601E9D37",
+    "New": "D8C5CB4DEB2B9F394808C24A555A586FA3479338CBB6D64C7FBDEC127F4CA2EE",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+    ]
+  },
+  "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+    "Old": "5A547E392682261D5DF65EFAC3050B52271CC4AD62B294AA655F5FDCCF961AB0",
+    "New": "EAC9D00B8B8E27C0580461876AC870C39B84ED23B2D404175D195325662B818B",
+    "Rows": [
+      "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+      "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+      "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ColdCheckedCaseExit.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.LocalAtomTupleResults.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedTaggedChoice.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs"
+    ]
+  },
+  ".github/workflows/nif-pending-native.yml": {
+    "Old": "D524BCB3B688A53FFE3C61B65F2311BF11B6027596DE8E08BBAAADB2B026148C",
+    "New": "41392E8D7471A57B271816452B85FB3358031F75B8FFA01F30F86908B9D438C7"
+  },
+  "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+    "Old": "A583286A3DA2AEDE636527AE361C34327D88259CF01257B54D4FE1EBE2F81570",
+    "New": "298A1F3A948C40D697677554733B80B24C12174F0B69786133E1420EB05F6E0E",
+    "Rows": [
+      ".github/workflows/nif-pending-native.yml",
+      "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ColdCheckedCaseExit.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.LocalAtomTupleResults.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedTaggedChoice.cs",
+      "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs"
+    ]
+  },
+  ".github/workflows/nif-reallocation-native.yml": {
+    "Old": "F789775D471DA4725B2B03C73E9BF5299A6CF68C441163382A9A1915B0C2D231",
+    "New": "95BAE47B06540526851D21A07D544504D4D5FEAC5531ED5C20B03FF225855B75"
+  }
+}

@@ -1,0 +1,18 @@
+# Part 2021 — Restore protected scanner byte parity with typed list tests
+
+The earlier proper-list inference attaches a type index to the nil-test operand before the closed-catch liveness pass. Comparing the complete typed operand with a bare Y spill made the same physical register appear unrelated. The shared planner now compares register kind and index and preserves the existing type in the proposed X operand. The existing dominance and heap-root proof still verifies the forward read, rejection branch and collector. This enables the protected-frame compaction and the subsequent existing field scheduling, tail trim and entry-save passes.
+
+The latest archived ledger classifies yeccscan as exact. The Part 2020 compiler produces a different Code chunk and derived Attr value. The regenerated Windows release now matches the entire installed 3,748-byte image. Its SHA-256 is 63444C382AE6BFEBD10E837AF28B9D36527E9724F6E514A479CA7F9D733FC697. The previous scan/3 instruction and frame differences are visible in the disassembly. [Previous result](baseline.json) · [uncached one-file pilot](pilot.json) · [captured candidate and reference hashes](yeccscan-hashes.json) · [previous instructions](yeccscan.before.terms).
+
+| Whole-file comparison | Selected images | Equal | Different | Unsupported | SourceRejected |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 4 | 2 | 2 | 0 | 0 |
+| Candidate | 4 | 3 | 1 | 0 | 0 |
+
+The baseline combines the single-module Part 2020 compiler retake at 1.897 seconds with three existing observations in the [Part 2020 report](../part-2020-terminal-case-projections/final.json). The candidate comparison compiled all four in 49.784 seconds without a compiler-result cache. One whole-file match was restored and none was lost. The xmerl_xsd output retains SHA-256 A0B678763DF24017A8BE09F6EA25D1AF57A74A7EAB59C958B435C6F1C2A2A2B2. The two exact controls remain equal. The standard BeamCorpus pilot independently compares the whole file. A temporary copy of the tool saved all four generated outputs before classification so that the actual generated scanner could execute in ERTS. The candidate and standard tools used an identical compiler assembly. [Scope](modules.txt) · [full-file report](final.json) · [identity](identity.json).
+
+- Pinned ERTS loads the independently captured C#-generated scanner. The two scanned forms, raw and filtered token lists, next source locations, EOF and malformed-string error match the pinned image. [Probe](native.eval) · [pinned](native-reference.terms) · [generated](native-candidate.terms).
+- The new permanent case fails against the prior compiler. The final fixture checks an existing typed nil operand, collector-root adjustment and rejection when a nil-tail still consumes the saved Y result. The first candidate fixture compared a different local-producer target. The updated fixture keeps the same producer and checks the typed operand bytes. The two other focused tests passed in the initial candidate, and the corrected case passes in the exact retake. [Prior compiler failure](focused-baseline.log) · [initial fixture result](focused.log) · [final retake](retake-focused.json) · [style](layout-retake.log).
+- An isolated diagnostic initially used the SDK file-based application's implicit AOT package. Its vulnerability audit blocked the diagnostic build. The retake used an ordinary managed executable with no AOT package and preserved the actual transformed instruction bytes. [Initial error](dump-fixture.log) · [diagnostic retake](dump-fixture-retake.log) · [source-binding refresh](source-refresh.json).
+
+This comparison covers four of the 1,366 installed files. Full-project regression, canonical readiness and final complete corpus acceptance remain separate.

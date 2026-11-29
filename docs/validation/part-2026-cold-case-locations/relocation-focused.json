@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10716,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/case-clause-uses-the-source-case-location",
+    "compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line",
+    "compiler/beam/orders-relocated-line-entries-by-first-use",
+    "compiler/beam/shared-frame-returns-after-branch-allocations"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/case-clause-uses-the-source-case-location",
+      "Status": "Passed",
+      "Milliseconds": 2747
+    },
+    {
+      "Name": "compiler/beam/moves-a-cold-boolean-exit-only-with-an-equivalent-line",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/orders-relocated-line-entries-by-first-use",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/shared-frame-returns-after-branch-allocations",
+      "Status": "Passed",
+      "Milliseconds": 73
+    }
+  ]
+}

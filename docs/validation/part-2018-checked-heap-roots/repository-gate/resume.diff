@@ -1,0 +1,13 @@
+diff --git a/C:/Users/Maksim/.codex/worktrees/otp29-parity-validation/Erlang.Net/tools/validate.ps1 b/C:/Users/Maksim/.codex/worktrees/otp29-parity-validation/Erlang.Net/tools/validate-resume-2018.ps1
+index 90963f8e8..3084d93eb 100644
+--- a/C:/Users/Maksim/.codex/worktrees/otp29-parity-validation/Erlang.Net/tools/validate.ps1
++++ b/C:/Users/Maksim/.codex/worktrees/otp29-parity-validation/Erlang.Net/tools/validate-resume-2018.ps1
+@@ -45,5 +45,5 @@ try {
+     if ($Part -in @('All', 'Libraries')) {
+-        Invoke-DotNet @('build', '-m:1', '--nologo')
+-        Invoke-DotNet @('run', '--project', 'tests/Erlang.Otp.Library.Tests', '--no-build')
+-        Invoke-DotNet @('run', '--project', 'tests/Erlang.Otp.Kernel.Library.Tests', '--no-build', '--', 'artifacts/otp-kernel-values.txt')
++        # Completed before the missing oracle admission aborted the first attempt.
++        # Completed before the missing oracle admission aborted the first attempt.
++        # Completed before the missing oracle admission aborted the first attempt.
+         & (Join-Path $PSScriptRoot 'validate-otp-kernel-original.ps1') -ManagedValues 'artifacts/otp-kernel-values.txt'

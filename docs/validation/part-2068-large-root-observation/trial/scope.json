@@ -1,0 +1,33 @@
+{
+  "Observed": "2026-11-29T06:59:42.9679581+03:00",
+  "Workers": 1,
+  "MaxWorkersIncludingAcceptance": 13,
+  "FreePhysicalKiB": 10375516,
+  "FreeVirtualKiB": 22129040,
+  "CompilationResultCache": false,
+  "ProcessGcServer": true,
+  "RequestedGcHeaps": 2,
+  "Inputs": [
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\large-root-observation-trial-2068\\tool-bin\\Erlang.BeamCorpus.dll",
+      "Hash": "1F954E9758B2B49F6121C164984DD1A988B9F40FD774865B6B020769188A5CA0"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\large-root-observation-trial-2068\\tool-bin\\Erlang.Compiler.dll",
+      "Hash": "27EAEEDDD37ABB758F8CBB6BEAB12EEDA701AC41B3E19928E77489E6D47C7590"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\large-root-observation-trial-2068\\tool-bin\\Erlang.Runtime.dll",
+      "Hash": "43E3D90C21346D86251BEDF07C1F5E1DFE702DDA05F1C48FFF5B0B686F75FC0B"
+    },
+    {
+      "Path": "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\parity-managed-parse-transform-2063\\expanded-provider\\bin\\Release\\net10.0\\Erlang.ExpandedCompilerPasses.dll",
+      "Hash": "9BFEF7282FEE89699E23CE8140A1EF01F9EF9703AC6721648A33C28D8919D1E1"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\large-root-observation-trial-2068\\modules.txt",
+      "Hash": "18084991C612F184380C07D0491602C6F70A3E5DA9368D1A4937E3DC9DC115EA"
+    }
+  ],
+  "PriorComparison": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/scalar-observation-trial-2067/Parent.json.timings.json"
+}

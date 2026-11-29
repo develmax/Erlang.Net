@@ -1,0 +1,12 @@
+{
+  "Exit": 1,
+  "Seconds": 3055.0416976,
+  "Tree": "398c1c0e45e5b931c84cbad4eb4a18d2c6cd336c",
+  "ExternalInputs": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "ResumeScript": "7492CEE7B9FEE8B3AD8277B0592529F5E2D9FBC9C02FD2B2216AE41CFB920653",
+  "CompletedBeforeResume": [
+    "        Invoke-DotNet @('build', '-m:1', '--nologo')",
+    "        Invoke-DotNet @('run', '--project', 'tests/Erlang.Otp.Library.Tests', '--no-build')",
+    "        Invoke-DotNet @('run', '--project', 'tests/Erlang.Otp.Kernel.Library.Tests', '--no-build', '--', 'artifacts/otp-kernel-values.txt')"
+  ]
+}

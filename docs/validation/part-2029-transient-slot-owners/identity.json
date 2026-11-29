@@ -1,0 +1,35 @@
+{
+  "BaseCommit": "70066629a9628795ab439ca645b6f61f57b0f49e",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 1,
+  "CachedCompilation": false,
+  "CandidateBuildDiff": "SDK layout only after compilation",
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DisjointFrameSlots.cs",
+      "Sha256": "3591C0706A97BA0791489DAA9BA1B23353EFC6DF1818D09507C6D5F16A3CE91F"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.OutgoingFrameSlots.cs",
+      "Sha256": "B4E69E842494EBFEC2C3E7A8132650DBBC39FA9E9899A9F9EE224830181ED941"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamTransientOutgoingSlotChecks.cs",
+      "Sha256": "9ADA682EA9B3C053EDA7275CF1CA58FC5DD1E7F6E25C4BE4359B6D5486813FAB"
+    },
+    {
+      "Path": "artifacts/parity-outgoing-slots-2029/candidate-bin/Erlang.Compiler.dll",
+      "Sha256": "D22E2FF111DC30941DAE930C9E20AC5B7A3FD2113E5968DA1673B9E7E322862B"
+    },
+    {
+      "Path": "artifacts/parity-outgoing-slots-2029/candidate-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-local-mixed-selection-2028/terminal-bin/Erlang.Compiler.dll",
+      "Sha256": "6528E2A4B11A1152EA9998B7228EC5A5B89422F52DBFDE78A810C3C5D85E9AFD"
+    }
+  ]
+}

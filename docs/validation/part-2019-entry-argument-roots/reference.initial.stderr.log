@@ -1,0 +1,20 @@
+Error! Failed to eval: Name = guarded_tail_entry_argument,
+{module, Name} = code:ensure_loaded(Name),
+Worker = spawn(fun() -> receive finish -> ok end end),
+true = Name:apply_link(Worker, node()),
+{links, [Worker]} = process_info(self(), links),
+true = unlink(Worker),
+{links, []} = process_info(self(), links),
+ok = Name:apply_link(not_pid, other_node),
+Bad = try Name:apply_link(not_pid, node()) catch error:badarg -> badarg end,
+badarg = Bad,
+Ref = monitor(process, Worker),
+Worker ! finish,
+receive {'DOWN', Ref, process, Worker, normal} -> ok after 5000 -> error(worker_timeout) end,
+io:format("~p.~n", [[linked, unlinked, fallback_ok, Bad, worker_finished]]),
+halt().
+
+
+Runtime terminating during boot ({{badmatch,{links,[<0.0.0>,<0.82.0>]}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\parity-frame-liveness-2019\native/crash.dump...done

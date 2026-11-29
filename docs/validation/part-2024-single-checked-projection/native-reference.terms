@@ -1,0 +1,12 @@
+[{retained,{tag,42},{tag,42},42},
+ {retained,{tag,[a,b]},{tag,[a,b]},[a,b]},
+ {retained,{other,42},{other,42},undefined},
+ {retained,other,other,undefined},
+ {recursive,{tag,42},done,42},
+ {recursive,{tag,[a,b]},done,[a,b]},
+ {recursive,{other,42},{other,42},undefined},
+ {recursive,other,other,undefined},
+ {erlang_only,{tag,42},{after_call,42},before_call},
+ {erlang_only,{tag,[a,b]},{after_call,[a,b]},before_call},
+ {erlang_only,{other,42},{other,42},undefined},
+ {erlang_only,other,other,undefined}].

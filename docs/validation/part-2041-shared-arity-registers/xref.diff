@@ -1,0 +1,113 @@
+diff --git a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-shared-arity-registers-2041/xref-parent.terms b/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-shared-arity-registers-2041/xref-candidate.terms
+index 50499df..7eb1084 100644
+--- a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-shared-arity-registers-2041/xref-parent.terms
++++ b/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-shared-arity-registers-2041/xref-candidate.terms
+@@ -9,14 +9,14 @@
+                     {f,28},
+                     {list,[2,{f,19},3,{f,12}]}}.
+ {label,12}.
+-{get_tuple_element,{x,1},0,{x,4}}.
+-{get_tuple_element,{x,1},1,{x,2}}.
+-{get_tuple_element,{x,1},2,{x,3}}.
+-{select_val,{x,4},{f,28},{list,[{atom,atom},{f,15},{atom,var},{f,13}]}}.
++{get_tuple_element,{x,1},0,{x,2}}.
++{get_tuple_element,{x,1},1,{x,3}}.
++{get_tuple_element,{x,1},2,{x,4}}.
++{select_val,{x,2},{f,28},{list,[{atom,atom},{f,15},{atom,var},{f,13}]}}.
+ {label,13}.
+-{allocate,4,4}.
+-{move,{x,3},{y,0}}.
+-{move,{x,2},{y,1}}.
++{allocate,4,5}.
++{move,{x,4},{y,0}}.
++{move,{x,3},{y,1}}.
+ {move,{x,1},{y,2}}.
+ {move,{x,0},{y,3}}.
+ {move,{y,0},{x,0}}.
+@@ -38,19 +38,19 @@
+ return.
+ {label,15}.
+ {test,is_nonempty_list,{f,28},[{x,0}]}.
+-{get_list,{x,0},{x,4},{x,5}}.
+-{test,is_tuple,{f,28},[{x,4}]}.
+-{test,test_arity,{f,28},[{x,4},2]}.
+-{get_tuple_element,{x,4},0,{x,4}}.
+-{select_val,{x,4},{f,28},{list,[{atom,'->'},{f,16},{atom,':'},{f,17}]}}.
++{get_list,{x,0},{x,2},{x,5}}.
++{test,is_tuple,{f,28},[{x,2}]}.
++{test,test_arity,{f,28},[{x,2},2]}.
++{get_tuple_element,{x,2},0,{x,2}}.
++{select_val,{x,2},{f,28},{list,[{atom,'->'},{f,16},{atom,':'},{f,17}]}}.
+ {label,16}.
+ {test,is_nonempty_list,{f,28},[{x,5}]}.
+-{get_list,{x,5},{x,4},{x,5}}.
+-{test,is_tagged_tuple,{f,28},[{x,4},3,{atom,atom}]}.
++{get_list,{x,5},{x,2},{x,5}}.
++{test,is_tagged_tuple,{f,28},[{x,2},3,{atom,atom}]}.
+ {allocate_heap,2,8,6}.
+-{move,{x,2},{y,1}}.
+-{get_tuple_element,{x,4},2,{x,0}}.
+-{put_tuple2,{x,0},{list,[{x,3},{x,0}]}}.
++{move,{x,3},{y,1}}.
++{get_tuple_element,{x,2},2,{x,0}}.
++{put_tuple2,{x,0},{list,[{x,4},{x,0}]}}.
+ {put_tuple2,{y,0},{list,[{atom,constant},{atom,unknown},{atom,edge},{x,0}]}}.
+ {move,{x,5},{x,0}}.
+ {line,[{location,"xref_scanner.erl",52}]}.
+@@ -62,16 +62,16 @@ return.
+ return.
+ {label,17}.
+ {test,is_nonempty_list,{f,28},[{x,5}]}.
+-{get_list,{x,5},{x,4},{x,5}}.
+-{test,is_tagged_tuple,{f,28},[{x,4},3,{atom,atom}]}.
+-{get_tuple_element,{x,4},2,{x,6}}.
++{get_list,{x,5},{x,2},{x,5}}.
++{test,is_tagged_tuple,{f,28},[{x,2},3,{atom,atom}]}.
++{get_tuple_element,{x,2},2,{x,6}}.
+ {test,is_nonempty_list,{f,28},[{x,5}]}.
+-{get_list,{x,5},{x,4},{x,5}}.
+-{test,is_tagged_tuple,{f,28},[{x,4},2,{atom,'/'}]}.
++{get_list,{x,5},{x,2},{x,5}}.
++{test,is_tagged_tuple,{f,28},[{x,2},2,{atom,'/'}]}.
+ {test,is_nonempty_list,{f,28},[{x,5}]}.
+-{get_list,{x,5},{x,4},{x,5}}.
+-{test,is_tagged_tuple,{f,28},[{x,4},3,{atom,integer}]}.
+-{get_tuple_element,{x,4},2,{x,7}}.
++{get_list,{x,5},{x,2},{x,5}}.
++{test,is_tagged_tuple,{f,28},[{x,2},3,{atom,integer}]}.
++{get_tuple_element,{x,2},2,{x,7}}.
+ {test,is_nonempty_list,{f,18},[{x,5}]}.
+ {get_list,{x,5},{x,11},{x,12}}.
+ {test,is_tagged_tuple,{f,18},[{x,11},2,{atom,'->'}]}.
+@@ -93,17 +93,17 @@ return.
+ {get_list,{x,12},{x,11},{x,12}}.
+ {test,is_tagged_tuple,{f,18},[{x,11},3,{atom,integer}]}.
+ {get_tuple_element,{x,11},2,{x,10}}.
+-{move,{x,11},{x,4}}.
++{move,{x,11},{x,2}}.
+ {move,{x,12},{x,5}}.
+ {allocate_heap,2,16,11}.
+ {init_yregs,{list,[{y,0}]}}.
+-{put_tuple2,{x,0},{list,[{x,3},{x,6},{x,7}]}}.
++{put_tuple2,{x,0},{list,[{x,4},{x,6},{x,7}]}}.
+ {move,{x,0},{y,1}}.
+ {put_tuple2,{x,0},{list,[{x,8},{x,9},{x,10}]}}.
+ {move,{x,0},{y,0}}.
+ {put_tuple2,{x,0},{list,[{y,1},{x,0}]}}.
+ {put_tuple2,{y,0},{list,[{atom,constant},{atom,'Fun'},{atom,edge},{x,0}]}}.
+-{move,{x,2},{y,1}}.
++{move,{x,3},{y,1}}.
+ {move,{x,5},{x,0}}.
+ {line,[{location,"xref_scanner.erl",58}]}.
+ {call,1,{xref_scanner,lex,1}}.
+@@ -114,8 +114,8 @@ return.
+ return.
+ {label,18}.
+ {allocate_heap,2,9,8}.
+-{move,{x,2},{y,1}}.
+-{put_tuple2,{x,0},{list,[{x,3},{x,6},{x,7}]}}.
++{move,{x,3},{y,1}}.
++{put_tuple2,{x,0},{list,[{x,4},{x,6},{x,7}]}}.
+ {put_tuple2,{y,0},{list,[{atom,constant},{atom,'Fun'},{atom,vertex},{x,0}]}}.
+ {move,{x,5},{x,0}}.
+ {line,[{location,"xref_scanner.erl",61}]}.

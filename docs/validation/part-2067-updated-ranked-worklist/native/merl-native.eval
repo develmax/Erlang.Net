@@ -1,0 +1,10 @@
+[Image] = init:get_plain_arguments(),
+M = merl,
+{ok, Bytes} = file:read_file(Image),
+true = code:unstick_mod(M),
+{module, M} = code:load_binary(M, Image, Bytes),
+Quoted = erl_syntax:revert(M:quote(7, "X = {ok,7}")),
+Failure = try M:quote(7, "X = {") of Value -> {unexpected, Value} catch Class:Reason -> {Class, Reason} end,
+false = element(1, Failure) =:= unexpected,
+io:format("~p.~n", [{Quoted, Failure}]),
+halt().

@@ -1,0 +1,10 @@
+{"Partial":true,"SelectedCount":8,"TotalCount":10716}
+PASS compiler/beam/fresh-reference-receive-marker
+PASS compiler/beam/emits-immediate-selective-timeout
+PASS compiler/beam/shares-accepted-receive-tails-across-tuple-arities
+PASS compiler/beam/checks-a-receive-literal-before-the-bound-field
+PASS compiler/beam/retains-register-operands-for-sends-and-selective-receive
+PASS compiler/beam/groups-checked-cons-head-dispatch-by-arity-and-tag
+PASS compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames
+PASS compiler/beam/keeps-received-record-and-passive-reply-frames-independent
+8/8 passed

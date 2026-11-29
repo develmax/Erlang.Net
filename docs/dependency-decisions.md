@@ -1,5 +1,27 @@
 # Dependency and compatibility decisions
 
+Part 2074 uses the existing dispatcher, VM owner registry, test observation helpers and TaskCompletionSource in the installed .NET SDK to hold and close a real guest. No external package is required. The observed invariant is specific to this managed runtime path and retains the existing OTP pin. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
+
+Part 2070 reuses the existing .NET SDK collections and System.Numerics.BigInteger for exact integer group lookup. The installed .NET SDK license and notices remain applicable. The pinned OTP Core inliner establishes the real private integer set workload. The existing ETS storage and ownership path remains authoritative. No third-party dependency was added. [Validation](validation/part-2070-ets-integer-index/README.md).
+
+Part 2059 uses .NET's existing ordinal collections and the current compiler assemblies to map manifest order independently of report order. Existing dependencies and licenses continue. [Evidence](validation/part-2059-prioritized-corpus-manifests/README.md).
+
+Part 2058 uses the existing pinned disassembler and release profiles. The ConditionalWeakTable trial preserves exact outputs and is shelved after the paired timing result. [Evidence](validation/part-2058-corpus-profiles-and-string-schedule/README.md).
+
+Part 2057 follows pinned OTP compile.erl and the Syntax Tools bootstrap rule and reuses the existing assembly framing, ETF compression and managed source host. The new provider inputs retain their existing Apache-2.0 notices. [Evidence](validation/part-2057-managed-parse-transform-forms/README.md).
+
+Part 2056 evaluates .NET 10 FrozenDictionary for stable pass definitions. The measured difference and native-inventory impact led to shelving the experiment. [Evidence](validation/part-2056-indexed-managed-pass-functions/README.md).
+
+Part 2055 uses the existing C# source-pass compiler ownership with .NET 10 Parallel.ForAsync, Interlocked and asynchronous disposal. The existing framework, pinned provider and licenses are retained. [Evidence](validation/part-2055-independent-source-pass-workers/README.md).
+
+Part 2054 follows the pinned Apache-2.0 beam_asm and beam_dict literal serialization. The compiler uses the existing C# BEAM framing rules and passes serialized literals through the writer. Runtime ETF decoding retains its native factory requirements. [Evidence](validation/part-2054-source-pass-literal-framing/README.md).
+
+Part 2052 uses the existing opaque host callback binding for private compiler pass closures. The original and candidate release observations retain the pinned OTP and managed runtime dependencies, with no new package. [Evidence](validation/part-2052-compiler-owned-workers/README.md).
+
+Part 2050 uses the existing C# preprocessor and managed definition writer with the pinned Apache-2.0 OTP compiler input. The generated provider includes the pinned erl_bits and eval_bits dependencies. No new third-party .NET package is needed. [Evidence](validation/part-2050-reproducible-source-pass-provider/README.md).
+
+Part 2018 uses the managed BEAM predecessor graph, disjoint-frame ownership proof and compact writer. The Apache-2.0 pinned OTP compiler source supplies frame liveness and heap scheduling rules. The existing implementation provides the required Erlang failure-edge and BEAM register semantics. [Evidence](validation/part-2018-checked-heap-roots/README.md).
+
 Part 2009 reuses the checked source path, entry type and branch frame planners with pinned OTP. Existing dependencies and licenses continue. [Evidence](validation/part-2009-pr143-platform-retake/README.md).
 
 Part 2006 reuses existing checked entry, closure label and physical frame planners with pinned OTP Core and SSA evidence. Existing dependencies and licenses continue. [Evidence](validation/part-2006-pr143-source-admission/README.md).

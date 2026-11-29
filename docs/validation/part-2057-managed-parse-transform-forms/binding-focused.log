@@ -1,0 +1,8 @@
+{"Partial":true,"SelectedCount":6,"TotalCount":10717}
+PASS compiler/binding/guard/local_guard_shadow
+PASS compiler/binding/guard/suppressed_ordinary
+PASS compiler/binding/guard/import_local_conflict
+PASS compiler/binding/guard/duplicate_import
+PASS compiler/binding/generated-metadata-roundtrip
+PASS compiler/beam/runs-generated-parse-transform-with-selected-dependencies
+6/6 passed

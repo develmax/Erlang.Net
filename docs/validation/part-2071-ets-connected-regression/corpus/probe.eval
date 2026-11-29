@@ -1,0 +1,16 @@
+[ModuleName, Path, Output] = init:get_plain_arguments(),
+Module = list_to_atom(ModuleName),
+{ok, Bytes} = file:read_file(Path),
+Prepared = case erlang:prepare_loading(Module, Bytes) of
+    {error, Cause} -> erlang:error({prepare, Cause});
+    _ -> prepared
+end,
+Observation = case Module of
+    erlang -> preloaded;
+    disk_log_sup ->
+        true = code:unstick_mod(Module),
+        {module, Module} = code:load_binary(Module, Path, Bytes),
+        {loaded, lists:sort(Module:module_info(exports)), Module:init([])}
+end,
+ok = file:write_file(Output, io_lib:format("~tp.~n", [{Module, Prepared, Observation}])),
+halt(0).

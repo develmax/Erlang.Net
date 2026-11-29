@@ -1,0 +1,6 @@
+compiler/beam/compacts-fully-transient-outgoing-slots
+compiler/beam/trims-owned-branch-with-one-retained-result
+compiler/beam/partitions-terminal-tuple-and-atom-cases
+compiler/beam/emits-source-case-with-independent-frame-owners
+compiler/beam/schedules-live-checked-pair-list-arguments
+compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell

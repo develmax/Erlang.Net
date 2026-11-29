@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 7,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+    "compiler/beam/registers-lambdas-in-first-use-order",
+    "compiler/beam/source-passes-use-release-forms-and-metadata",
+    "compiler/dynamic-apply-tail-frames-and-deep-transfer",
+    "compiler/dynamic-apply477-selected-host-bindings",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "oracle/compiled-module/dynamic-apply477-whole-values-and-stacks"
+  ],
+  "Passed": 7,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "oracle/compiled-module/dynamic-apply477-whole-values-and-stacks",
+      "Status": "Passed",
+      "Milliseconds": 2398
+    },
+    {
+      "Name": "compiler/dynamic-apply477-selected-host-bindings",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "compiler/beam/registers-lambdas-in-first-use-order",
+      "Status": "Passed",
+      "Milliseconds": 2023
+    },
+    {
+      "Name": "compiler/beam/orders-registers-in-exclusive-arity-selection-arms",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 368
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 1886
+    },
+    {
+      "Name": "compiler/dynamic-apply-tail-frames-and-deep-transfer",
+      "Status": "Passed",
+      "Milliseconds": 2760
+    }
+  ]
+}

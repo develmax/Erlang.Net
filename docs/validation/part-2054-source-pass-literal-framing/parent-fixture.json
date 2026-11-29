@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10717,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/source-passes-use-release-forms-and-metadata"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Failed",
+      "Error": "System.IO.InvalidDataException: Invalid external term in literal table\r\n ---\u003E Erlang.ErlangException: badarg\r\n   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Serialization\\ExternalTermFormat\\ExternalTermFormat.cs:line 789\r\n   at Erlang.ExternalTermFormat.ReadMeasured(ReadOnlySpan\u00601 data, EtfDecodeOptions options, Int32 maxBytes, Boolean strict) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Serialization\\ExternalTermFormat\\ExternalTermFormat.cs:line 194\r\n   at Erlang.ExternalTermFormat.DecodePacket(ReadOnlySpan\u00601 data, EtfDecodeOptions options, Int32 maxBytes, Boolean strict) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Serialization\\ExternalTermFormat\\ExternalTermFormat.cs:line 159\r\n   at Erlang.ExternalTermFormat.DecodeOne(ReadOnlySpan\u00601 data, EtfDecodeOptions options, Int32 maxBytes) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Serialization\\ExternalTermFormat\\ExternalTermFormat.cs:line 106\r\n   at Erlang.BeamLiteralReader.Read(ReadOnlyMemory\u00601 payload, EtfDecodeOptions decoding) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamLiteralReader.cs:line 31\r\n   --- End of inner exception stack trace ---\r\n   at Erlang.BeamLiteralReader.Read(ReadOnlyMemory\u00601 payload, EtfDecodeOptions decoding) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamLiteralReader.cs:line 35\r\n   at Erlang.BeamStructureReader.Read(ReadOnlyMemory\u00601 input, EtfDecodeOptions decoding) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\src\\Runtime\\Erlang.Runtime.Core\\Execution\\Beam\\BeamStructureReader.cs:line 29\r\n   at Erlang.Compiler.BeamContainerWriter.WritePassModule(Byte[] image, Boolean maybeEnabled, BeamModuleMetadata metadata)\r\n   at Erlang.Tests.BeamSourcePassCompilerChecks.CheckExternalFunctionLiteral(Byte[] image) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSourcePassCompilerChecks.cs:line 128\r\n   at Erlang.Tests.BeamSourcePassCompilerChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSourcePassCompilerChecks.cs:line 40\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18419",
+      "Milliseconds": 885
+    }
+  ]
+}

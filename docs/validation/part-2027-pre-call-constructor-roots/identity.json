@@ -1,0 +1,35 @@
+{
+  "BaseCommit": "517c305e149a00fcd8d244e6b30d7be29d668a75",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Workers": 1,
+  "CachedCompilation": false,
+  "CandidateBuildDiff": "SDK layout only after compilation",
+  "Files": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EntryArgumentCopies.cs",
+      "Sha256": "5C52C448E44F551AF4161CB369C53BCBCF1305A86E91A08A2A78A8633AEBDAE0"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.cs",
+      "Sha256": "AE0F7F9FB03F26C9FE60030929BB0E2433D8316D8CBA191C0608887E877F463A"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamSingleLiveBranchTrimChecks.cs",
+      "Sha256": "4F1155EDFCAA0F2104A495A1947869386D10A62F5B01E435E5C83A9A03B383F2"
+    },
+    {
+      "Path": "artifacts/parity-prior-matches-2027/constructor-bin/Erlang.Compiler.dll",
+      "Sha256": "1FB0C535A0ADAA05BE24711A52F977A3573E503DED586385F417EC920D514946"
+    },
+    {
+      "Path": "artifacts/parity-prior-matches-2027/constructor-bin/Erlang.BeamCorpus.dll",
+      "Sha256": "C4C7F8D3CC49A608330D0B8635714C48304B9A37D914683D8BD847B92F42922A"
+    },
+    {
+      "Path": "artifacts/parity-cold-case-2026/relocation-bin/Erlang.Compiler.dll",
+      "Sha256": "A1811D936859FE93FFE8E1FAA457921655F6AA43B4ACCABADD7E4BBC2FAFAA6E"
+    }
+  ]
+}

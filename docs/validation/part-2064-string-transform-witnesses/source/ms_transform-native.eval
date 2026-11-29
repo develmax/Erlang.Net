@@ -1,0 +1,7 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+{module,ms_transform}=code:load_binary(ms_transform,P,B),
+Parse=fun(S)->{ok,T,_}=erl_scan:string(S,{1,1}),{ok,F}=erl_parse:parse_form(T),F end,
+Header=[Parse("-module(ms_fixture)."),Parse("-export([f/0]).")],
+Good=Header++[Parse("f() -> ets:fun2ms(fun({K,V}) when K > 1 -> V end).")],
+Bad=Header++[Parse("f() -> ets:fun2ms(fun({K,V}) -> unknown(K,V) end).")],
+erlang:display({ms_transform:parse_transform(Good,[]),ms_transform:parse_transform(Bad,[])}),halt().

@@ -6,7 +6,6 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private const int ReferenceTypeBits = 1 << 10;
 
         private bool TryEmitMonitoredReceive(Clause clause, int? guardFailure = null)
         {

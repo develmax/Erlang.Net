@@ -1,0 +1,26 @@
+[Terms, Output] = init:get_plain_arguments(),
+{ok,[#{opcode_groups := Opcodes, allocation_operand_groups := Allocations,
+       different_images := 825, same_opcode_sequences := Same, unreadable := Unreadable}]} = file:consult(Terms),
+Pick = fun(Maps) ->
+    Rows = lists:usort([{Path, F} || Map <- Maps, {Path, Fs} <- maps:to_list(Map), F <- Fs]),
+    Paths = lists:usort([Path || {Path, _} <- Rows]),
+    {length(Paths), length(Rows)}
+end,
+Front = [allocate, allocate_heap],
+HasFrame = fun(Op) -> lists:member(Op, Front) end,
+FramePlacement = [Rows || {{A, B}, Rows} <- maps:to_list(Opcodes), HasFrame(A) =/= HasFrame(B)],
+FrameHomes = [Rows || {K, {_, Rows}} <- maps:to_list(Allocations),
+                    tuple_size(K) >= 3, element(2, K) =:= {frame, excess}],
+Initialization = [Rows || {{move, init_yregs, _}, Rows} <- maps:to_list(Opcodes)] ++
+                 [maps:get({init_yregs,move}, Opcodes, #{}), maps:get({swap,move}, Opcodes, #{})],
+Helpers = [maps:get(K, Opcodes, #{}) || K <- [missing_function, extra_function]],
+Dispatch = [maps:get(K, Opcodes, #{}) || K <- [
+    {select_val, {test, is_eq_exact}}, {{test, is_tuple}, {test, is_tagged_tuple}},
+    {{test, is_tuple}, {test, is_eq_exact}}, {{test, is_nonempty_list}, {test, is_nil}}]],
+Priority = [{frame_homes,Pick(FrameHomes)},{frame_placement,Pick(FramePlacement)},
+           {argument_copy_and_initialization,Pick(Initialization)},{lifted_and_private_functions,Pick(Helpers)},
+           {constructor_and_branch_domains,Pick(Dispatch)}],
+Report = #{same_opcode_sequences => Same, unreadable => Unreadable, groups => Priority},
+ok = file:write_file(Output, io_lib:format("~p.~n", [Report])),
+io:format("~p~n", [Report]),
+halt(0).

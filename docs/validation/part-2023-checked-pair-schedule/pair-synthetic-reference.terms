@@ -1,0 +1,8 @@
+[{run,ok,ok,[],undefined},
+ {run,{error,{bad,detail}},{error,{bad,detail}},[],[bad,detail]},
+ {run,{error,bad},{error,{case_clause,{error,bad}}},[],undefined},
+ {run,unexpected,{error,{case_clause,unexpected}},[],undefined},
+ {retained,ok,ok,[],undefined},
+ {retained,{error,{bad,detail}},{{error,{bad,detail}},bad},[],[bad,detail]},
+ {retained,{error,bad},{error,{case_clause,{error,bad}}},[],undefined},
+ {retained,unexpected,{error,{case_clause,unexpected}},[],undefined}].

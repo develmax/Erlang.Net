@@ -1,0 +1,12 @@
+begin 2026-11-29T05:31:22.1249047+00:00 compile:noenv_forms/2
+begin 2026-11-29T05:31:22.5361282+00:00 erl_lint:module/3
+end 2026-11-29T05:31:43.8149889+00:00 erl_lint:module/3 21,2788608
+begin 2026-11-29T05:31:45.9097679+00:00 erl_expand_records:module/2
+end 2026-11-29T05:31:47.1741174+00:00 erl_expand_records:module/2 1,2643534
+begin 2026-11-29T05:31:47.1845921+00:00 v3_core:module/2
+end 2026-11-29T05:31:56.3832967+00:00 v3_core:module/2 9,1987047
+begin 2026-11-29T05:31:56.4087389+00:00 sys_core_fold:module/2
+end 2026-11-29T05:32:05.7477319+00:00 sys_core_fold:module/2 9,3389922
+begin 2026-11-29T05:32:05.7665142+00:00 cerl_inline:core_transform/2
+begin 2026-11-29T05:32:05.7739733+00:00 cerl:from_records/1
+end 2026-11-29T05:32:05.7744871+00:00 cerl:from_records/1 0,0005149

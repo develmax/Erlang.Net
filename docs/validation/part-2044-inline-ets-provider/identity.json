@@ -1,0 +1,21 @@
+{
+  "Parent": "fead77842300f99d87cd0d4e75539163f7f5f86f",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "CompilerSha256": "C1E165FA0029245C9AC4E20E3A5A9CBBBA001832954B6AB551E947EAD38A55F9",
+  "ComparedProviderSha256": "5C21865428BC107926C6574520E73AA4258768D16F2A295D6454AAE49AE784CF",
+  "PendingProviderSha256": "0EA7B9739A9068BB2EA1D0DF3F630BB782780F4238A46BDC764E49944535B78B",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "WholeFileGains": [],
+  "WholeFileLosses": [],
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs",
+      "Sha256": "9127448FDC1D8555D34637B77EEB3A81D5FBD99113E8D24F66F3627479111F1E"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamSourcePassCompilerChecks.cs",
+      "Sha256": "DF670AE778C47CCC05EDEA262BD021F21E21075E9F39D44185B3CEA1808B4DE5"
+    }
+  ]
+}

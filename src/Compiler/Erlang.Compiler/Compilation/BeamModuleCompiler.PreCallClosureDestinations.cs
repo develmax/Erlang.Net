@@ -4,6 +4,188 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private byte[]? ScheduleProjectedClosureCall(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(MakeFun)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        var x1 = new BeamOperand(BeamOperandParameters.X, 1);
+        using var output = new MemoryStream(code.Length);
+        int copied = 0;
+        int entry = 0;
+        for (int end = 0; end < body.Count; end++)
+        {
+            if (body[end].Definition.Opcode is not (FunctionInfo or EndCode))
+            {
+                continue;
+            }
+
+            int start = entry;
+            entry = end + 1;
+            (int[] Owners, Dictionary<int, bool[]> Uses)? frames = null;
+            for (int allocation = start + 1; allocation + 8 < end; allocation++)
+            {
+                if (body[allocation] is not
+                    {
+                        Definition.Opcode: Allocate, Operands: [var width, { Value.Sign: > 0 }]
+                    } || width.Value < 3 || width.Value > BeamOperandParameters.MaximumRegister)
+                {
+                    continue;
+                }
+
+                int projection = allocation + 1;
+                if (body[projection].Definition.Opcode == InitYRegisters)
+                {
+                    projection++;
+                }
+
+                int heap = projection + 2;
+                int make = heap + 1;
+                int setup = make + 1;
+                int call = setup + 2;
+                if (call >= end || !IsSavedProjection(
+                    body[projection],
+                    x0,
+                    out var indexA,
+                    out var slotA
+                )
+                    || !IsSavedProjection(
+                        body[projection + 1],
+                        x0,
+                        out var indexB,
+                        out var slotB
+                    )
+                    || slotA == slotB || body[heap] is not
+                    {
+                        Definition.Opcode: TestHeap, Operands: [_, { Value.IsZero: true }]
+                    } || body[make] is not
+                    {
+                        Definition.Opcode: MakeFun,
+                        Operands: [_, { Kind: BeamOperandParameters.Y, TypeIndex: null } closure, { Value.IsOne: true }, var capture]
+                    } || closure == slotA || closure == slotB || (capture != slotA && capture != slotB))
+                {
+                    continue;
+                }
+
+                BeamOperand value = capture == slotA ? slotB : slotA;
+                bool closureInX0 = LoadsArguments(x0, x1);
+                if (!closureInX0 && !LoadsArguments(x1, x0))
+                {
+                    continue;
+                }
+
+                while (call < end && body[call].Definition.Opcode == Line)
+                {
+                    call++;
+                }
+
+                if (call >= end || body[call] is not
+                    { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value: var arity }, _] } || arity != 2
+                    || !ReadCallFrame(
+                        body,
+                        allocation + 1,
+                        end,
+                        (int)width.Value,
+                        out var lastUse,
+                        out int release
+                    ) || lastUse.Any(use => use >= call)
+                    || (frames ??= ReadDisjointFrameOwnership(
+                        body,
+                        start,
+                        end,
+                        trackSiblingTrimEpochs: true
+                    )) is not { } owned
+                    || !Enumerable.Range(allocation + 1, release - allocation)
+                        .All(index => owned.Owners[index - start] == allocation))
+                {
+                    continue;
+                }
+
+                // Collection roots the checked tuple. Its field reads and the
+                // closure construction need only the outgoing registers.
+                output.Write(code.Span[copied..body[allocation].Offset]);
+                output.WriteByte(AllocateHeap);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+                output.Write(code.Span[(body[heap].Offset + 1)..(body[make].Offset - 1)]);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                WriteField(capture == slotA ? indexA : indexB, x1);
+                var cursor = new BeamCursor(code[(body[make].Offset + 1)..body[setup].Offset]);
+                _ = BeamCompactReader.Read(cursor);
+                output.Write(code.Span[body[make].Offset..(body[make].Offset + 1 + cursor.Position)]);
+                WriteRegister(output, x1);
+                output.WriteByte(ExtendedListOperand);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                WriteRegister(output, x1);
+                WriteField(capture == slotA ? indexB : indexA, x0);
+                if (closureInX0)
+                {
+                    output.WriteByte(Swap);
+                    WriteRegister(output, x0);
+                    WriteRegister(output, x1);
+                }
+
+                copied = WritePostCallProjectionOperand(
+                    output,
+                    code,
+                    body[release].Offset,
+                    body[setup + 2].Offset,
+                    LinearFrameSizeOperand(body[release].Definition.Opcode),
+                    0
+                );
+                allocation = release;
+
+                bool LoadsArguments(BeamOperand closureArgument, BeamOperand valueArgument) =>
+                    IsMove(body[setup], closure, closureArgument) && IsMove(body[setup + 1], value, valueArgument)
+                    || IsMove(body[setup], value, valueArgument) && IsMove(body[setup + 1], closure, closureArgument);
+            }
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        void WriteField(BeamOperand index, BeamOperand destination)
+        {
+            output.WriteByte(GetTupleElement);
+            WriteRegister(output, x0);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, index.Value);
+            WriteRegister(output, destination);
+        }
+    }
+
+    private static bool IsSavedProjection(
+        BeamInstruction instruction,
+        BeamOperand source,
+        out BeamOperand index,
+        out BeamOperand slot
+    )
+    {
+        if (instruction is
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [var tuple, var field, { Kind: BeamOperandParameters.Y, TypeIndex: null } destination]
+            } && tuple == source)
+        {
+            index = field;
+            slot = destination;
+
+            return true;
+        }
+
+        index = slot = default!;
+
+        return false;
+    }
+
     private byte[]? RedirectPreCallClosureDestinations(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(MakeFun)

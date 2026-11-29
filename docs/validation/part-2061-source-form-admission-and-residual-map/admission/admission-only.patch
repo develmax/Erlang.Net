@@ -1,0 +1,105 @@
+diff --git a/tools/Validation/Erlang.BeamCorpus/Program.cs b/artifacts/parity-source-form-admission-2074/sandbox/Program.cs
+index 54354938e..cea256fe0 100644
+--- a/tools/Validation/Erlang.BeamCorpus/Program.cs
++++ b/artifacts/parity-source-form-admission-2074/sandbox/Program.cs
+@@ -2,0 +3 @@ using System.Diagnostics;
++using Erlang;
+@@ -3,0 +5,2 @@ using Erlang.Compiler;
++using System.Reflection;
++using System.Runtime.ExceptionServices;
+@@ -237 +240 @@ Console.WriteLine(JsonSerializer.Serialize(counts));
+-return results.Length != 0 && results.All(result => result.Status == "Equal") ? 0 : 1;
++return results.Length != 0 && results.All(result => result.Status is "Prepared" or "AssemblyProfile") ? 0 : 1;
+@@ -319 +321,0 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-    byte[] generated;
+@@ -383,7 +385 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-            generated = CodeGeneration.CompileBeamAssemblyFile(
+-                assembly,
+-                profile,
+-                source,
+-                library,
+-                includeDirectories
+-            );
++            return new(relative, "AssemblyProfile", relativeSource, AssemblyInput: assemblyInput);
+@@ -393,7 +389,3 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-            generated = await passCompiler.CompileFileAsync(
+-                source,
+-                library,
+-                includeDirectories,
+-                profile,
+-                cancellation
+-            );
++            await Task.CompletedTask;
++            bool admitted = PrepareForms(passCompiler, source, library, includeDirectories, profile);
++            return new(relative, admitted ? "Prepared" : "MissingForms", relativeSource);
+@@ -403,6 +395 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-            generated = CodeGeneration.CompileBeamFile(
+-                source,
+-                library,
+-                includeDirectories,
+-                profile
+-            );
++            return new(relative, "NoProfile", relativeSource);
+@@ -443,8 +430,3 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-    byte[] original = File.ReadAllBytes(beam);
+-    bool equal = original.AsSpan().SequenceEqual(generated);
+-    if (generatedDirectory is not null && (!equal || saveAllOutputs))
+-    {
+-        string imagePath = Path.Combine(generatedDirectory, relative);
+-        Directory.CreateDirectory(Path.GetDirectoryName(imagePath)!);
+-        File.WriteAllBytes(imagePath, generated);
+-    }
++}
++
++static string DigestSource(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(path)));
+@@ -452 +434,12 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-    if (equal)
++static bool PrepareForms(
++    BeamSourcePassCompiler compiler,
++    string source,
++    string library,
++    IReadOnlyList<string> includes,
++    BeamReleaseBuildProfile profile
++)
++{
++    var runtime = (ProcessRuntime)typeof(BeamSourcePassCompiler)
++        .GetField("runtime", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(compiler)!;
++    Func<string, bool> admit = module => runtime.Modules.HasExport(module, "parse_transform", 2);
++    try
+@@ -454,7 +447,3 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-        return new(
+-            relative,
+-            "Equal",
+-            relativeSource,
+-            AssemblyInput: assemblyInput
+-        );
+-    }
++        var method = typeof(CodeGeneration).GetMethod("PrepareReleasePassSource", BindingFlags.Static | BindingFlags.NonPublic)!;
++        object result = method.Invoke(null, [source, library, includes, profile, admit])!;
++        object metadata = result.GetType().GetField("Item1")!.GetValue(result)!;
+@@ -462,3 +451,3 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-    int offset = 0;
+-    int sharedLength = Math.Min(original.Length, generated.Length);
+-    while (offset < sharedLength && original[offset] == generated[offset])
++        return metadata.GetType().GetProperty("AbstractForms")!.GetValue(metadata) is not null;
++    }
++    catch (TargetInvocationException error) when (error.InnerException is not null)
+@@ -466 +455,2 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-        offset++;
++        ExceptionDispatchInfo.Capture(error.InnerException).Throw();
++        throw;
+@@ -468,10 +457,0 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-
+-    return new(
+-        relative,
+-        "Different",
+-        relativeSource,
+-        $"Original length {original.Length}, generated length {generated.Length}. "
+-            + BeamCorpusChunkComparison.Describe(original, generated),
+-        offset,
+-        AssemblyInput: assemblyInput
+-    );
+@@ -480,3 +459,0 @@ async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? p
+-static string DigestSource(string path) =>
+-    Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(path)));
+-

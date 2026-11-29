@@ -1,0 +1,8 @@
+{"Partial":true,"SelectedCount":6,"TotalCount":10716}
+PASS compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities
+PASS compiler/beam/checks-an-arity-arm-tag-before-its-frame
+PASS compiler/beam/trims-the-final-retained-effect-call-slot
+PASS compiler/beam/reuses-a-shared-arity-payload-on-list-retry
+PASS compiler/beam/orders-registers-in-exclusive-arity-selection-arms
+PASS compiler/beam/shares-a-tuple-field-across-tag-arms
+6/6 passed

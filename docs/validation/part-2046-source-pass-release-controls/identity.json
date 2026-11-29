@@ -1,0 +1,59 @@
+{
+  "CompilerCommit": "1bc66afbe1c2ed906643ef6454fa009975dc0c61",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "CompilerSha256": "C1E165FA0029245C9AC4E20E3A5A9CBBBA001832954B6AB551E947EAD38A55F9",
+  "PassProviderSha256": "0EA7B9739A9068BB2EA1D0DF3F630BB782780F4238A46BDC764E49944535B78B",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "Jobs": 1,
+  "CompilationCache": false,
+  "Comparison": [
+    {
+      "Beam": "lib/ssh-6.0.6/ebin/ssh_fsm_userauth_client.beam",
+      "Bytes": 18656,
+      "CandidateSha256": "2CE7BE6537C565134393F9D9A67B69BAA30C7ADCA9F1A6A51E75AFD601B0B5C1",
+      "ReferenceSha256": "2CE7BE6537C565134393F9D9A67B69BAA30C7ADCA9F1A6A51E75AFD601B0B5C1",
+      "ScopedDirectStatus": "Different"
+    },
+    {
+      "Beam": "lib/wx-2.7/doc/examples/demo/ex_frame_utils.beam",
+      "Bytes": 18596,
+      "CandidateSha256": "62245E21B70506460BE0BEB7BFF820F40B6FE66783C564E3247CEA565E76F6A7",
+      "ReferenceSha256": "62245E21B70506460BE0BEB7BFF820F40B6FE66783C564E3247CEA565E76F6A7",
+      "ScopedDirectStatus": "Equal"
+    },
+    {
+      "Beam": "lib/kernel-11.0.4/ebin/user_sup.beam",
+      "Bytes": 5624,
+      "CandidateSha256": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59",
+      "ReferenceSha256": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59",
+      "ScopedDirectStatus": "Equal"
+    },
+    {
+      "Beam": "lib/parsetools-2.8/ebin/yeccscan.beam",
+      "Bytes": 3748,
+      "CandidateSha256": "63444C382AE6BFEBD10E837AF28B9D36527E9724F6E514A479CA7F9D733FC697",
+      "ReferenceSha256": "63444C382AE6BFEBD10E837AF28B9D36527E9724F6E514A479CA7F9D733FC697",
+      "ScopedDirectStatus": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_break.beam",
+      "Bytes": 4276,
+      "CandidateSha256": "4A8C1C7168C69F2336E91A41657A1D34F13B5EF6FE7C27BA865DE9C9D63B44E5",
+      "ReferenceSha256": "4A8C1C7168C69F2336E91A41657A1D34F13B5EF6FE7C27BA865DE9C9D63B44E5",
+      "ScopedDirectStatus": "Equal"
+    },
+    {
+      "Beam": "lib/debugger-7.0/ebin/dbg_wx_settings.beam",
+      "Bytes": 13088,
+      "CandidateSha256": "278B35EDBDC5F683EAEAB2EB565C9C5EA2FA7BCE2040D038B9772B5E90AF718B",
+      "ReferenceSha256": "278B35EDBDC5F683EAEAB2EB565C9C5EA2FA7BCE2040D038B9772B5E90AF718B",
+      "ScopedDirectStatus": "Equal"
+    }
+  ],
+  "WholeFileGains": [
+    "lib/ssh-6.0.6/ebin/ssh_fsm_userauth_client.beam"
+  ],
+  "WholeFileLosses": [],
+  "DirectScopeReport": "docs/validation/part-2041-shared-arity-registers/combined.json"
+}

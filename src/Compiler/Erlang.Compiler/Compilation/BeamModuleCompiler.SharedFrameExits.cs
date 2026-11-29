@@ -6,6 +6,95 @@ internal sealed partial class BeamModuleCompiler
 {
     private readonly Dictionary<int, BeamSourceLocation> caseFailureLocations = [];
 
+    private Dictionary<int, BeamSourceLocation> ReadEmittedCaseFailureLocations() =>
+        caseFailureLocations.GroupBy(item => MapEmittedLabel(item.Key))
+            .Where(group => group.Select(item => item.Value).Distinct().Count() == 1)
+            .ToDictionary(group => group.Key, group => group.First().Value);
+
+    private byte[]? RestoreColdCaseFailureLines(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || caseFailureLocations.Count == 0
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        var sources = ReadEmittedCaseFailureLocations();
+        var rejected = body.Where(instruction => instruction.Definition.Opcode == SelectValue)
+            .Select(instruction => (int)instruction.Operands[1].Value).ToHashSet();
+        var planned = new Dictionary<int, BeamSourceLocation>();
+        var covered = new HashSet<int>();
+        int end = body.Count - 1;
+        for (int exit = end - 1; exit >= 2; exit--)
+        {
+            if (body[exit].Definition.Opcode == FunctionInfo)
+            {
+                end = exit;
+            }
+
+            if (body[exit] is not { Definition.Opcode: CaseEnd, Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true }] }
+                || body[exit - 1] is not { Definition.Opcode: Label, Operands: [var target] }
+                || !EndsBeamBlock(body[exit - 2].Definition.Opcode) || !rejected.Contains((int)target.Value)
+                || !sources.TryGetValue((int)target.Value, out var source)
+                || !CanMoveColdFrameLine(
+                    body,
+                    exit + 1,
+                    end,
+                    covered
+                ))
+            {
+                continue;
+            }
+
+            planned.Add(exit, source);
+            covered.Add(exit);
+        }
+
+        if (planned.Count == 0)
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream(code.Length);
+        int copied = 0;
+        int? previousLine = null;
+        for (int index = 0; index < body.Count; index++)
+        {
+            BeamInstruction instruction = body[index];
+            if (instruction.Definition.Opcode == Line)
+            {
+                previousLine = (int)instruction.Operands[0].Value;
+            }
+
+            if (!planned.TryGetValue(index, out var source))
+            {
+                continue;
+            }
+
+            var normalized = source.File is null ? source with { File = defaultLineFile } : source;
+            int line = IndexLineLocation(normalized);
+            if (line == previousLine)
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..instruction.Offset]);
+            output.WriteByte(Line);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, line);
+            previousLine = line;
+            copied = instruction.Offset;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return RebuildLineTable(output.ToArray(), labelCount);
+    }
+
     private ReadOnlyMemory<byte> FinalizeSharedFrameExits(
         ReadOnlyMemory<byte> code,
         int labelCount,
@@ -19,9 +108,7 @@ internal sealed partial class BeamModuleCompiler
 
         var (body, operands) = decoded;
         var flow = new BeamProjectionFlow(body);
-        var source = caseFailureLocations.GroupBy(item => MapEmittedLabel(item.Key))
-            .Where(group => group.Select(item => item.Value).Distinct().Count() == 1)
-            .ToDictionary(group => group.Key, group => group.First().Value);
+        var source = ReadEmittedCaseFailureLocations();
         using var output = new MemoryStream(code.Length);
         int copied = 0;
         for (int entry = 0; entry + 2 < body.Count; entry++)

@@ -1,0 +1,15 @@
+[P,R]=init:get_plain_arguments(),
+M=list_to_atom(filename:basename(P,".beam")),
+{ok,B}=file:read_file(P),
+{ok,{M,[{exports,Reference}]}}=beam_lib:chunks(R,[exports]),
+Prepared=case erlang:prepare_loading(M,B) of {error,Cause}->{error,Cause}; _->prepared end,
+Load=case lists:member(M,[erlang,erts_internal,prim_inet]) of
+ true->preloaded;
+ false->
+  case code:load_binary(M,P,B) of
+   {module,M}->{loaded,lists:sort(M:module_info(exports))=:=lists:sort(Reference)};
+   {error,LoadReason}->{error,LoadReason}
+  end
+end,
+erlang:display({M,Prepared,Load}),halt().
+

@@ -1,0 +1,7 @@
+Exception: C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\tools\validate-otp-catalog.ps1:51
+Line |
+  51 |  …  ($status -ne 0) { throw "Configured original catalog failed: $run" }
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Configured original catalog failed:
+     | C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\artifacts\library485\catalog\d352465ab3a242cf80f44233b5f79508
+

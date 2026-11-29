@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "runtime/dets/managed-public-otp-contracts",
+    "runtime/dets/managed-upstream-cases",
+    "runtime/dets/original-public-otp-contracts",
+    "runtime/dets/original-upstream-cases"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "runtime/dets/managed-public-otp-contracts",
+      "Status": "Passed",
+      "Milliseconds": 52745
+    },
+    {
+      "Name": "runtime/dets/original-public-otp-contracts",
+      "Status": "Passed",
+      "Milliseconds": 236747
+    },
+    {
+      "Name": "runtime/dets/managed-upstream-cases",
+      "Status": "Passed",
+      "Milliseconds": 53823
+    },
+    {
+      "Name": "runtime/dets/original-upstream-cases",
+      "Status": "Passed",
+      "Milliseconds": 74061
+    }
+  ]
+}

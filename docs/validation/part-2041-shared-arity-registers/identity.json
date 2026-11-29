@@ -1,0 +1,22 @@
+{
+  "Parent": "3ce9bf120715dff5f711f84256be4804e4639c94",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "ED1D90FFE75BD89AF0AC2B71B6E815428078FE62486950086E582EE264B34EC2",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SharedArityDispatchRegisterOrder.cs",
+      "Sha256": "63094CE9D7FD369C5A9A1353C2641EC51B31588274D61E8029BA340128583AA0"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/BeamSharedArityDispatchRegisterOrderChecks.cs",
+      "Sha256": "79A5B21331A4F68528981DEA204D16EB04BF43BFE6E8ADD8B45A87A89C2C218B"
+    }
+  ],
+  "WholeFileGains": [],
+  "WholeFileLosses": [],
+  "NativeObservationLines": 12,
+  "NativeObservationsSha256": "54C626F2E2A4EDF45D01063ADF1840D43C621334467F6A8B198A12A00D559A39"
+}

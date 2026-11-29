@@ -1,0 +1,31 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 18526.3277,
+  "ComparisonMilliseconds": 489425.7159,
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_name.beam",
+      "Milliseconds": 64624.851
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\cth_conn_log.beam",
+      "Milliseconds": 60729.5259
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_acceptor.beam",
+      "Milliseconds": 58522.1179
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\kernel_config.beam",
+      "Milliseconds": 62668.8558
+    },
+    {
+      "Beam": "lib\\os_mon-2.12\\ebin\\os_mon_sysinfo.beam",
+      "Milliseconds": 61938.9573
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_set.beam",
+      "Milliseconds": 180909.8173
+    }
+  ]
+}

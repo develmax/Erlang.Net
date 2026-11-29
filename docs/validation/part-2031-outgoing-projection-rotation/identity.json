@@ -1,0 +1,26 @@
+{
+  "Parent": "3dacfabb4ef237a5c812fe75aa911c007cc2f114",
+  "ReferenceCommit": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "ReleaseAdmissionSha256": "41CCC2FDE5493D85BEAA21996E12D0885D2919B0D4BF44137D0673DCDC9D5EA6",
+  "CompilerSha256": "73FB1B4805BE1B8F32782265A86C15C832BFF73D1B9624D057B2A6F280097683",
+  "Sdk": "10.0.400",
+  "Runtime": "10.0.11",
+  "SourceInputs": [
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DisjointFrameSlots.cs",
+      "Sha256": "E304AE71C9661B6459296AC7A3C9C99D0EAB89C695688FB0B299C29439D8334C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.OutgoingFrameSlots.cs",
+      "Sha256": "6086251E906AAE8A6B6AD612F8B28E1B803C95228D83401CAD3BB1D7012242FB"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PureCallArgumentCycles.cs",
+      "Sha256": "D3B0A6CDE9C68ADDA7C9B4E5393F17668D0FAED222CD4F28B53B2F5F62CE82B3"
+    },
+    {
+      "Path": "tests/Erlang.Tests/Compiler/Beam/Frames/BeamTransientOutgoingSlotChecks.cs",
+      "Sha256": "6065AB94D61808A1C82B5ADC83E9FB88608EC11D41CC99232B273BCE4F3D2B13"
+    }
+  ]
+}

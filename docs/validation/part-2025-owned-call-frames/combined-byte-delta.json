@@ -1,0 +1,182 @@
+[
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_debugged.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "29C0FF2B8AD504AAF80EC1E4473222A12576C9A8BC485F57CD368F5E57A41BEB",
+    "BeforeSha256": "6C525EE86A23309CEB43763450526AD10AAFD6492E0352238DEEC4BC8632A381",
+    "AfterSha256": "6C525EE86A23309CEB43763450526AD10AAFD6492E0352238DEEC4BC8632A381",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\debugger-7.0\\ebin\\dbg_debugged.beam"
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_idb.beam",
+    "Before": "Equal",
+    "After": "Equal",
+    "ReferenceSha256": "324E32CD6528F7C5BA0F1F63F2BC969FB3E57C95FF940016632227388E1D944E",
+    "BeforeSha256": "324E32CD6528F7C5BA0F1F63F2BC969FB3E57C95FF940016632227388E1D944E",
+    "AfterSha256": "324E32CD6528F7C5BA0F1F63F2BC969FB3E57C95FF940016632227388E1D944E",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\debugger-7.0\\ebin\\dbg_idb.beam"
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_break.beam",
+    "Before": "Different",
+    "After": "Equal",
+    "ReferenceSha256": "4A8C1C7168C69F2336E91A41657A1D34F13B5EF6FE7C27BA865DE9C9D63B44E5",
+    "BeforeSha256": "90BCF169637891A8046A36388275A0753E4ADA908D6CB9072496B874142AC2C9",
+    "AfterSha256": "4A8C1C7168C69F2336E91A41657A1D34F13B5EF6FE7C27BA865DE9C9D63B44E5",
+    "Changed": true,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\debugger-7.0\\ebin\\dbg_wx_break.beam"
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_code.beam",
+    "Before": "Equal",
+    "After": "Equal",
+    "ReferenceSha256": "77DC43598A738E6426579F24D0FC2D0294DF5B5CF7FF17EF65DF2B007B90E1FE",
+    "BeforeSha256": "77DC43598A738E6426579F24D0FC2D0294DF5B5CF7FF17EF65DF2B007B90E1FE",
+    "AfterSha256": "77DC43598A738E6426579F24D0FC2D0294DF5B5CF7FF17EF65DF2B007B90E1FE",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\debugger-7.0\\ebin\\dbg_wx_code.beam"
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_settings.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "278B35EDBDC5F683EAEAB2EB565C9C5EA2FA7BCE2040D038B9772B5E90AF718B",
+    "BeforeSha256": "3B06ACAFEC46F842C7D2CDE0638B4FA0FD8CCF5F767B48DC5C90F3227E4583C7",
+    "AfterSha256": "3B06ACAFEC46F842C7D2CDE0638B4FA0FD8CCF5F767B48DC5C90F3227E4583C7",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\debugger-7.0\\ebin\\dbg_wx_settings.beam"
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\atomics.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "A683CBAC5176D979720C771C47908AEFE07252E9492EAF4940B81AA956FE2619",
+    "BeforeSha256": "237B756EBCBFEDFA8012172CB73DB4EA09EB36B3FF730CB1F96F26FD06344982",
+    "AfterSha256": "237B756EBCBFEDFA8012172CB73DB4EA09EB36B3FF730CB1F96F26FD06344982",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\erts-17.1\\ebin\\atomics.beam"
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\httpd_logger.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "4A491621441A00311DF40D2DD89C78E525F91354B449EBF12984F74821541578",
+    "BeforeSha256": "23218CAB1CC14A04282D49E496E17FF64924110460DBDB601B905A924FF98BA5",
+    "AfterSha256": "23218CAB1CC14A04282D49E496E17FF64924110460DBDB601B905A924FF98BA5",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\inets-9.8\\ebin\\httpd_logger.beam"
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\mod_get.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "13DC26D2325CFD7066F7CF0A16A2302D990793EFA83534354384CFA72FA140C8",
+    "BeforeSha256": "FF46F72BF6A1D664DA5AA0D2FC964E18D71A64C53B326E50398BA39C60A90DF8",
+    "AfterSha256": "FF46F72BF6A1D664DA5AA0D2FC964E18D71A64C53B326E50398BA39C60A90DF8",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\inets-9.8\\ebin\\mod_get.beam"
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\user_sup.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "69C66D77AB392C2E4CF0A3E20E1D36CC19D1093372C126A26D58DCA8BCDAAD59",
+    "BeforeSha256": "CDF28480E5E094BB93267E1EA1F6BE2D3BEE67C0972D48C39FDC3CAB27AC1282",
+    "AfterSha256": "CDF28480E5E094BB93267E1EA1F6BE2D3BEE67C0972D48C39FDC3CAB27AC1282",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\kernel-11.0.4\\ebin\\user_sup.beam"
+  },
+  {
+    "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_erl_dist_encoder_mc.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "15F658FABA697BC902B20B9F82BC73A49BFE66E10D891E0EE3C2592735A6578B",
+    "BeforeSha256": "3EF3D05E11BC3796D8A2716865A70F107ED54D83464C43EF856003D69B1A1978",
+    "AfterSha256": "3EF3D05E11BC3796D8A2716865A70F107ED54D83464C43EF856003D69B1A1978",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\megaco-4.9.2\\ebin\\megaco_erl_dist_encoder_mc.beam"
+  },
+  {
+    "Beam": "lib\\parsetools-2.8\\ebin\\yeccscan.beam",
+    "Before": "Equal",
+    "After": "Equal",
+    "ReferenceSha256": "63444C382AE6BFEBD10E837AF28B9D36527E9724F6E514A479CA7F9D733FC697",
+    "BeforeSha256": "63444C382AE6BFEBD10E837AF28B9D36527E9724F6E514A479CA7F9D733FC697",
+    "AfterSha256": "63444C382AE6BFEBD10E837AF28B9D36527E9724F6E514A479CA7F9D733FC697",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\parsetools-2.8\\ebin\\yeccscan.beam"
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_verbosity.beam",
+    "Before": "Equal",
+    "After": "Equal",
+    "ReferenceSha256": "71CA903BDCE729DD5AA4AB8FCA36B38D0FB809C13831FBEA9EF5933AB5C8F745",
+    "BeforeSha256": "71CA903BDCE729DD5AA4AB8FCA36B38D0FB809C13831FBEA9EF5933AB5C8F745",
+    "AfterSha256": "71CA903BDCE729DD5AA4AB8FCA36B38D0FB809C13831FBEA9EF5933AB5C8F745",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\snmp-5.20.5\\ebin\\snmp_verbosity.beam"
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage.beam",
+    "Before": "Equal",
+    "After": "Equal",
+    "ReferenceSha256": "DA6A69BDB78B44AF93C664CA891ABD4B11B0BB4413EB5ED2DBEB0AE8BB000789",
+    "BeforeSha256": "DA6A69BDB78B44AF93C664CA891ABD4B11B0BB4413EB5ED2DBEB0AE8BB000789",
+    "AfterSha256": "DA6A69BDB78B44AF93C664CA891ABD4B11B0BB4413EB5ED2DBEB0AE8BB000789",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage.beam"
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage_ets.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "7079335E545778A02F3FCF41FAB11F78E7826DCD464D8629FFF7606A24D7B67E",
+    "BeforeSha256": "F446CC3AD2ACF2D00A5F4317E3F7D7F77EEFC236B6F15063958E623FC4CD9F59",
+    "AfterSha256": "75375318B85A4097A108E9DBD2F6E507467D23657F4072D912083C49B120CFC1",
+    "Changed": true,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage_ets.beam"
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\edlin_key.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "7B8C2A1000A8F702DEC97EE7C94993E6EE07B36511BED724332728239FA2AF6F",
+    "BeforeSha256": "2E868D55DC6439C3FA3A4F0845E2CB7E12939D0F4C38979DEF1C6D3CEDD02437",
+    "AfterSha256": "2E868D55DC6439C3FA3A4F0845E2CB7E12939D0F4C38979DEF1C6D3CEDD02437",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\stdlib-8.1\\ebin\\edlin_key.beam"
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_aui.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "694BFE4406914A98787BB66FBD97548FB1B519103E9561C73856BA13BC13A054",
+    "BeforeSha256": "EB85CF857660D3D30404D50D27F71AB8FECA8165A3E17D50D62A3093A05E3145",
+    "AfterSha256": "EB85CF857660D3D30404D50D27F71AB8FECA8165A3E17D50D62A3093A05E3145",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\wx-2.7\\doc\\examples\\demo\\ex_aui.beam"
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_notebook.beam",
+    "Before": "Equal",
+    "After": "Equal",
+    "ReferenceSha256": "D2CAD8300A5B21BFE31E96BF705153E7745D9E510EE2BEE1F136FB0593E4757D",
+    "BeforeSha256": "D2CAD8300A5B21BFE31E96BF705153E7745D9E510EE2BEE1F136FB0593E4757D",
+    "AfterSha256": "D2CAD8300A5B21BFE31E96BF705153E7745D9E510EE2BEE1F136FB0593E4757D",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/controls-baseline.json.generated/lib\\wx-2.7\\doc\\examples\\demo\\ex_notebook.beam"
+  },
+  {
+    "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_old_dom.beam",
+    "Before": "Different",
+    "After": "Different",
+    "ReferenceSha256": "C8BFEF24C28CECD94DE969B6903342904A5685F5EF9CC282E50C5818930BF401",
+    "BeforeSha256": "C1D1132877977E74FFDE8FD1236B1F74404933195F4A100E2F7CED257FD2CD99",
+    "AfterSha256": "C1D1132877977E74FFDE8FD1236B1F74404933195F4A100E2F7CED257FD2CD99",
+    "Changed": false,
+    "BaselineImage": "artifacts/parity-near-byte-2025/baseline.json.generated/lib\\xmerl-2.2\\ebin\\xmerl_sax_old_dom.beam"
+  }
+]
