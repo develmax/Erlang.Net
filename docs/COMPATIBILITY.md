@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2072 refreshes validation source identities after the ETS regression. Readiness retains 733 registered MFAs and the existing compatibility classifications. [Validation](validation/part-2072-pr144-source-admission/README.md).
+
 Part 2071 verifies the indexed ETS package against the complete managed catalog and the original native and packaging scopes. The registry remains at 733 MFAs, with 180 verified, 514 needing verification and 39 known differences. The native release sample has seven exact images and one preloaded preparation-only case. [Validation](validation/part-2071-ets-connected-regression/README.md).
 
 Part 2070 preserves exact integer ETS key grouping, mixed numeric key semantics and fixation in the selected runtime contracts. Two complete source-built release images match and load. Public exports and classifications stay unchanged. [Validation](validation/part-2070-ets-integer-index/README.md).

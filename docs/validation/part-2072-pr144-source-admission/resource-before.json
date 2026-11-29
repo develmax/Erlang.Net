@@ -1,0 +1,19 @@
+{
+  "Passed": false,
+  "PlanSha256": "2CD27DDD6F8D993B3D1332F05B39DBC7D8F717FEA272FF04C9EB87C70355DE01",
+  "Dependencies": 5768,
+  "Failures": [
+    {
+      "Check": "Dependency",
+      "Path": "tests/Erlang.Tests/Harness/Program.cs",
+      "HashMode": "Raw",
+      "Expected": "93026604CF1CFDF4BEAAA1DEDE4471D9C6D6D7077A782FE57E4854925A65C225",
+      "Actual": "0465FAB8709088AF3A04C0FA7A08905FC8517EFD3CBB713F49C9C5285A3C3A3B"
+    }
+  ],
+  "BuildOrVmExecuted": false,
+  "NativeExecuted": false,
+  "SourcePlanWritten": false,
+  "FullSourceMembershipClaimed": false,
+  "WholeContractsClosed": 0
+}
