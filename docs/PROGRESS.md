@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2077 confirms 51 exact files on the active 1,366-path acceptance and 12 exact files in a separate historical diagnostic. The historical tally reaches 202 confirmed source witnesses. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
 Part 2076 measures a read-only binding experiment and re-ranks 12 current direct-emitter differences. Three managed source-pass controls retain exact bytes, with a 41.737-second observed wall-time reduction. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
 
 Part 2075 verifies 47 exact Windows release images from the indexed ETS compiler. All 47 prepare in pinned ERTS. Seventeen historical direct differences gain an exact source comparison. [Validation](validation/part-2075-release-corpus-47/README.md).

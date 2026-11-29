@@ -1,0 +1,9 @@
+# Part 2077 — Confirm historical source-pass witnesses
+
+The active uncached Windows release comparison at `40acbf4b1f2847a0b2aefa93a4c9b462b15d744c` now covers 51 Equal, zero Different, zero Unsupported and zero SourceRejected. 1315 of 1,366 paths still await their rows. Four new active-lane files were re-read and matched against the complete Windows OTP 29.1.1 files at `ad05823719d77c8faee87348ea39513d4e2f99c5`. All five lanes remain active. [Physical snapshot](physical-delta.json).
+
+The isolated one-worker source-pass comparison compiled twelve selected historical paths using the same frozen compiler and provider. It took 1,194.950 seconds and produced 12 Equal, zero Different, zero Unsupported and zero SourceRejected, with no overlap with the active snapshot. In Part 2076 the current direct emitter reported 12 Different on these same paths. [Explicit selection](modules.txt) · [Comparison](report.json) · [Timing](report.json.timings.json) · [Direct comparison](../part-2076-binding-cost-and-direct-frame-diagnosis/direct-scout/report.json).
+
+All 16 newly checked physical files match both whole-file hashes and raw Code chunks. Windows OTP prepares 16 of 16. The generated scheduler and XML modules load with the reference exports and produce matching selected success and failure observations. [Preparation](native-prepare.terms) · [Code chunks](code-chunks.terms) · [Scheduler](scheduler-source.terms) · [XML](xmerl_sax_old_dom-source.terms).
+
+The historical direct-scope worklist adds 14 exact source witnesses with no losses. The cumulative scope now has 202 confirmed source witnesses and 623 pending paths. The existing pinned opcode inventory and rank evaluator remain diagnostic inputs. Registry coverage and readiness are based on the immutable Part 2071 managed report. The source-pass comparison continues on its original frozen inputs. [Ranked groups](updated-rank.terms) · [Pending paths](updated-pending.txt).

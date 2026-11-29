@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2077 adds 16 exact file, instruction chunk and native preparation observations across the two scopes. The selected scheduler and XML behavior agrees. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
 Part 2076 distinguishes twelve direct-emitter byte differences from the passing source-pass controls. The selected direct scheduler and XML callback behavior agrees with Windows OTP. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
 
 Part 2075 records whole-file equality and native preparation for 47 Windows release images, with an exact DETS supervisor callback observation. Compatibility classifications retain their existing scope. [Validation](validation/part-2075-release-corpus-47/README.md).

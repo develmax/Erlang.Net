@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the uncached five-lane comparison and isolate any new differing source image before changing inputs. Use the 623-path historical worklist and the direct frame diagnosis for focused coverage. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
 Use the direct emitter witnesses to connect checked projections to frame placement and Y-register lifetimes. Continue the independent uncached source-pass release run on its frozen assemblies. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
 
 Continue the five-way uncached acceptance on the indexed ETS assemblies. The verified physical snapshot covers 47 of 1,366 paths. Use the updated 637-path historical worklist to select independent diagnostic comparisons. [Validation](validation/part-2075-release-corpus-47/README.md).
