@@ -1,0 +1,8 @@
+[P]=init:get_plain_arguments(),{ok,B}=file:read_file(P),
+{module,beam_dict}=code:load_binary(beam_dict,P,B),
+D0=beam_dict:new(),
+{First,D1}=beam_dict:string(<<"abc">>,D0),
+{Substring,D2}=beam_dict:string(<<"bc">>,D1),
+{New,D3}=beam_dict:string(<<"xy">>,D2),
+{Cross,D4}=beam_dict:string(<<"cxy">>,D3),
+erlang:display({First,Substring,New,Cross,beam_dict:string_table(D4)}),halt().

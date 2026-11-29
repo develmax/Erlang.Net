@@ -1,0 +1,58 @@
+[
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_dict.beam",
+    "Status": "Different",
+    "Source": "lib\\compiler-10.0.6\\src\\beam_dict.erl",
+    "Detail": "Original length 19224, generated length 19912. AtU8 937->867, Code 3872->4652, StrT 4->0, ImpT 316->328, ExpT 316->316, FunT 28->28, LocT 148->124, Attr 91->91, Line 196->202, Type 47->34",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\inet_gethost_native.beam",
+    "Status": "Different",
+    "Source": "lib\\kernel-11.0.4\\src\\inet_gethost_native.erl",
+    "Detail": "Original length 27636, generated length 28564. AtU8 1755->1721, Code 6994->7958, StrT 16->16, ImpT 724->736, ExpT 172->172, FunT 76->76, LitT 864->938, LocT 400->400, Attr 134->134, Line 400->420, Type 183->70",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_auth.beam",
+    "Status": "Different",
+    "Source": "lib\\ssh-6.0.6\\src\\ssh_auth.erl",
+    "Detail": "Original length 51804, generated length 52716. AtU8 2171->2105, Code 10134->11303, StrT 1->10, ImpT 460->496, ExpT 220->220, FunT 52->52, LitT 1988->1833, LocT 316->292, Attr 67->67, Line 392->392, Type 96->34",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\tls_handshake.beam",
+    "Status": "Different",
+    "Source": "lib\\ssl-11.7.7\\src\\tls_handshake.erl",
+    "Detail": "Original length 33436, generated length 34256. AtU8 1583->1590, Code 4039->4899, StrT 2->0, ImpT 508->556, ExpT 124->124, LitT 1901->1900, LocT 76->76, Attr 39->39, Line 198->210, Type 113->14",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\man_docs.beam",
+    "Status": "Different",
+    "Source": "lib\\stdlib-8.1\\src\\man_docs.erl",
+    "Detail": "Original length 27620, generated length 28248. AtU8 1843->1753, Code 6894->7717, StrT 11->2, ImpT 616->628, ExpT 64->64, FunT 172->172, LitT 1717->1675, LocT 652->616, Attr 39->39, Line 328->322, Type 63->34",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\ms_transform.beam",
+    "Status": "Different",
+    "Source": "lib\\stdlib-8.1\\src\\ms_transform.erl",
+    "Detail": "Original length 59028, generated length 61220. AtU8 2607->2586, Code 14374->16632, ImpT 496->508, ExpT 76->76, FunT 316->316, LitT 2699->2699, LocT 916->892, Attr 39->39, Line 696->702, Type 90->52",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\qlc_pt.beam",
+    "Status": "Different",
+    "Source": "lib\\stdlib-8.1\\src\\qlc_pt.erl",
+    "Detail": "Original length 156748, generated length 161216. AtU8 10700->8155, Code 52903->61067, ImpT 1432->1444, ExpT 64->64, FunT 1972->2020, LitT 573->561, LocT 5296->4204, Attr 39->39, Line 2617->2576, Type 110->48",
+    "FirstDifferentByte": 6
+  },
+  {
+    "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_gl.beam",
+    "Status": "Different",
+    "Source": "lib\\wx-2.7\\doc\\examples\\demo\\ex_gl.erl",
+    "Detail": "Original length 31472, generated length 31972. AtU8 1795->1811, Code 5629->6055, StrT 3->0, ImpT 1216->1228, ExpT 136->136, FunT 100->244, LocT 268->304, Attr 69->69, Line 438->442, Type 147->14",
+    "FirstDifferentByte": 6
+  }
+]

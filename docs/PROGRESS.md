@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2064 saves seven new exact string and transform witnesses. All seven load in pinned Windows ERTS, and the selected string dictionary and match specification outcomes agree. The qlc_pt write failure is archived with its isolated retake in progress. Portable subtree observation was slower and remains an experiment. [Validation](validation/part-2064-string-transform-witnesses/README.md).
+
 Part 2063 archives all 10,717 passing managed tests from the frozen compiler package, the 1,321-module Windows qualified catalog and the native package checks. The original regression stopped at the inherited async-worker flag. Exact continuation checks passed after clearing that flag and moving the remaining packaging outputs to D. Whole-file release acceptance remains in progress. [Validation](validation/part-2063-connected-regression-continuation/README.md).
 
 Part 2062 confirms 24 exact frame-placement witnesses in 24 applications. Every image loads in pinned ERTS. Compiler graph cleanup and XPath scanning outcomes agree. The archived source gains now include 140 distinct formerly differing images. [Validation](validation/part-2062-frame-family-source-witnesses/README.md).

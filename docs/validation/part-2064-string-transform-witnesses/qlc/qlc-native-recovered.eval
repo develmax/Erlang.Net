@@ -1,0 +1,26 @@
+[Image] = init:get_plain_arguments(),
+{ok, Bytes} = file:read_file(Image),
+true = code:unstick_mod(qlc_pt),
+{module, qlc_pt} = code:load_binary(qlc_pt, Image, Bytes),
+Parse = fun(Source) ->
+    {ok, Tokens, _End} = erl_scan:string(Source, {1, 1}),
+    {ok, Form} = erl_parse:parse_form(Tokens),
+    Form
+end,
+Header = [Parse("-file(\"qlc_parity_fixture.erl\", 1)."),
+          Parse("-module(qlc_parity_fixture)."),
+          Parse("-export([run/0]).")],
+Good = Header ++ [Parse("run() -> qlc:e(qlc:q([X*2 || X <- [1,2,3], X > 1])).")],
+Bad = Header ++ [Parse("run() -> qlc:q([1,2]).")],
+Options = [binary, return_errors, return_warnings, no_spawn_compiler_process],
+GoodForms = qlc_pt:parse_transform(Good, []),
+BadForms = qlc_pt:parse_transform(Bad, []),
+{ok, qlc_parity_fixture, Code, []} = compile:forms(GoodForms, Options),
+{module, qlc_parity_fixture} = code:load_binary(qlc_parity_fixture, "qlc_parity_fixture.erl", Code),
+[4,6] = Value = qlc_parity_fixture:run(),
+{error, Errors, Warnings} = compile:forms(BadForms, Options),
+[{_, [_ | _]} | _] = Errors,
+GoodDigest = erlang:md5(term_to_binary(GoodForms)),
+io:format("~p.~n", [{Value, GoodDigest, Errors, Warnings}]),
+halt().
+

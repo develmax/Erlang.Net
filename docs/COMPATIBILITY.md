@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2064 verifies seven additional complete source-built images and their native admission, with separate beam_dict and ms_transform behavior checks. There are 147 archived distinct source gains relative to the frozen direct comparison. The original qlc_pt file write failed before comparison. [Validation](validation/part-2064-string-transform-witnesses/README.md).
+
 Part 2063 records the full managed test report and the recovered Windows project gate on the frozen compiler package. Registration remains 733 MFAs across 21 modules. Corpus byte equality, native loading and execution results retain their separate scopes. [Validation](validation/part-2063-connected-regression-continuation/README.md).
 
 Part 2062 confirms whole-file equality and pinned ERTS loading on 24 frame families from separate applications. Selected compiler cleanup and XPath tokenization and rejection agree. [Validation](validation/part-2062-frame-family-source-witnesses/README.md).
