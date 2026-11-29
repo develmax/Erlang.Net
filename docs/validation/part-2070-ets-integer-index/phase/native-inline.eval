@@ -1,0 +1,12 @@
+[Source] = init:get_plain_arguments(),
+Start = erlang:monotonic_time(microsecond),
+Result = compile:file(Source, [time,inline,binary,return_errors,return_warnings,no_spawn_compiler_process]),
+case Result of
+    {ok,beam_ssa,Image,Warnings} ->
+        io:format("~p.~n", [{beam_ssa, byte_size(Image), length(Warnings), erlang:monotonic_time(microsecond)-Start}]),
+        halt(0);
+    Error ->
+        io:format("~p.~n", [Error]),
+        halt(1)
+end.
+

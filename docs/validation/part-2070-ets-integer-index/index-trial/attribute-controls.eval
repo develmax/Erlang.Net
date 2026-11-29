@@ -1,0 +1,11 @@
+[Image] = init:get_plain_arguments(),
+{ok, B} = file:read_file(Image),
+true = code:unstick_mod(sys_pre_attributes),
+{module, sys_pre_attributes} = code:load_binary(sys_pre_attributes, Image, B),
+Forms = [{attribute,1,module,pass_probe},{attribute,2,tag,old},
+         {attribute,3,deleted,one},{attribute,4,deleted,two},{eof,5}],
+Opts = [{attribute,delete,deleted},{attribute,replace,tag,new},
+        {attribute,replace,missing,inserted},{attribute,insert,mark,ok}],
+Changed = sys_pre_attributes:parse_transform(Forms, Opts),
+Forms = sys_pre_attributes:parse_transform(Forms, [{attribute,unknown,tag,ignored}]),
+io:format("~p.~n", [{Changed, Forms}]), halt().

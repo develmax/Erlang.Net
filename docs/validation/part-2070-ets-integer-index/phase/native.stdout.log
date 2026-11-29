@@ -1,0 +1,96 @@
+Compiling D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/compiler-10.0.6/src/beam_ssa.erl
+ parse_module                  :      0.026 s     392.5 kB
+ transform_module              :      0.000 s     392.5 kB
+ lint_module                   :      0.021 s     392.5 kB
+ beam_docs                     :      0.016 s     392.6 kB
+ remove_doc_attributes         :      0.000 s     392.5 kB
+ compile_directives            :      0.000 s     392.5 kB
+ expand_records                :      0.007 s     486.5 kB
+ core                          :      0.035 s   14133.5 kB
+ sys_core_fold                 :      0.023 s   13249.2 kB
+ sys_core_alias                :      0.011 s   13253.3 kB
+ core_transforms               :      0.000 s   13253.3 kB
+ sys_core_bsm                  :      0.003 s   13253.3 kB
+ core_to_ssa                   :      0.032 s    2287.8 kB
+ beam_ssa_bool                 :      0.024 s    2281.4 kB
+ beam_ssa_share                :      0.005 s    2279.1 kB
+ beam_ssa_recv                 :      0.003 s    2279.1 kB
+ beam_ssa_bsm                  :      0.013 s    2283.4 kB
+    %% Sub passes of beam_ssa_bsm from slowest to fastest:
+    allow_context_passthrough  :      0.006 s  98 %
+    annotate_context_parameters:      0.000 s   2 %
+    skip_outgoing_tail_extracti:      0.000 s   0 %
+    combine_matches            :      0.000 s   0 %
+    accept_context_args        :      0.000 s   0 %
+ beam_ssa_opt                  :      0.368 s    2157.9 kB
+    %% Sub passes of beam_ssa_opt from slowest to fastest:
+    ssa_opt_type_start         :      0.102 s  45 %
+    ssa_opt_alias              :      0.060 s  27 %
+    ssa_opt_sink               :      0.010 s   4 %
+    ssa_opt_type_continue      :      0.009 s   4 %
+    ssa_opt_dead               :      0.009 s   4 %
+    ssa_opt_bc_size            :      0.009 s   4 %
+    ssa_opt_destructive_update :      0.006 s   3 %
+    ssa_opt_tail_phis          :      0.005 s   2 %
+    ssa_opt_try                :      0.003 s   1 %
+    ssa_opt_cse                :      0.002 s   1 %
+    ssa_opt_live               :      0.002 s   1 %
+    ssa_opt_float              :      0.001 s   0 %
+    ssa_opt_deoptimize_update_t:      0.001 s   0 %
+    ssa_opt_record             :      0.001 s   0 %
+    ssa_opt_bs_create_bin      :      0.001 s   0 %
+    ssa_opt_tail_literals      :      0.000 s   0 %
+    ssa_opt_merge_blocks       :      0.000 s   0 %
+    ssa_opt_split_blocks       :      0.000 s   0 %
+    ssa_opt_linearize          :      0.000 s   0 %
+    ssa_opt_element            :      0.000 s   0 %
+    ssa_opt_coalesce_phis      :      0.000 s   0 %
+    ssa_opt_is_between         :      0.000 s   0 %
+    ssa_opt_update_tuple       :      0.000 s   0 %
+    ssa_opt_type_finish        :      0.000 s   0 %
+    ssa_opt_tuple_size         :      0.000 s   0 %
+    ssa_opt_trim_unreachable   :      0.000 s   0 %
+    ssa_opt_redundant_br       :      0.000 s   0 %
+    ssa_opt_ranges             :      0.000 s   0 %
+    ssa_opt_no_reuse           :      0.000 s   0 %
+    ssa_opt_ne                 :      0.000 s   0 %
+    ssa_opt_merge_updates      :      0.000 s   0 %
+    ssa_opt_get_tuple_element  :      0.000 s   0 %
+    ssa_opt_bs_ensure          :      0.000 s   0 %
+    ssa_opt_blockify           :      0.000 s   0 %
+    ssa_opt_unfold_literals    :      0.000 s   0 %
+    ssa_opt_sw                 :      0.000 s   0 %
+    ssa_opt_bsm_shortcut       :      0.000 s   0 %
+    ssa_opt_bsm                :      0.000 s   0 %
+ beam_ssa_throw                :      0.006 s    2157.9 kB
+ beam_ssa_pre_codegen          :      0.071 s    2341.6 kB
+    %% Sub passes of beam_ssa_pre_codegen from slowest to fastest:
+    reserve_regs               :      0.016 s  59 %
+    linear_scan                :      0.005 s  17 %
+    sanitize                   :      0.003 s   9 %
+    reserve_yregs              :      0.001 s   4 %
+    live_intervals             :      0.001 s   4 %
+    place_frames               :      0.000 s   1 %
+    number_instructions        :      0.000 s   1 %
+    frame_size                 :      0.000 s   1 %
+    find_yregs                 :      0.000 s   1 %
+    turn_yregs                 :      0.000 s   0 %
+    opt_get_list               :      0.000 s   0 %
+    fix_receives               :      0.000 s   0 %
+    fix_bs                     :      0.000 s   0 %
+    expand_update_tuple        :      0.000 s   0 %
+    expand_match_fail          :      0.000 s   0 %
+    copy_retval                :      0.000 s   0 %
+    assert_no_critical_edges   :      0.000 s   0 %
+ beam_ssa_codegen              :      0.016 s    1193.6 kB
+ beam_validator_strong         :      0.022 s    1193.6 kB
+ beam_a                        :      0.019 s    1189.8 kB
+ beam_block                    :      0.006 s    1282.8 kB
+ beam_jump                     :      0.004 s    1253.6 kB
+ beam_clean                    :      0.005 s    1253.5 kB
+ beam_trim                     :      0.005 s    1253.0 kB
+ beam_flatten                  :      0.002 s    1160.5 kB
+ beam_z                        :      0.003 s    1014.9 kB
+ beam_validator_weak           :      0.010 s    1014.9 kB
+ beam_asm                      :      0.015 s       6.8 kB
+{beam_ssa,20908,0,838041}.

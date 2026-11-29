@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Erlang;
 // This is the actual lookup/traversal/slot owner, not a report over ObjectOrder offsets.
 internal sealed class EtsPrimaryIndex420
@@ -73,25 +75,47 @@ internal sealed class EtsPrimaryIndex420
     )
     {
         var builders = new List<EtsKeyGroupBuilder420>();
+        bool orderedSet = options.Kind == EtsCoreTableKind407.OrderedSet;
+        var integerGroups = new Dictionary<(BigInteger Key, ulong Hash), EtsKeyGroupBuilder420>();
+        var firstIntegerGroups = new Dictionary<BigInteger, EtsKeyGroupBuilder420>();
         foreach (var slot in source)
         {
             cancellation.ThrowIfCancellationRequested();
             Term key = readKey(slot.Payload);
-            ulong code = options.Kind == EtsCoreTableKind407.OrderedSet ? 0 : hash(key);
+            ulong code = orderedSet ? 0 : hash(key);
+            Integer? integerKey = orderedSet ? null : key as Integer;
             EtsKeyGroupBuilder420? selected = null;
-            foreach (var candidate in builders) if ((options.Kind == EtsCoreTableKind407.OrderedSet || candidate.Hash == code) && EtsCorePlanner407.SameKey(candidate.Key, key, options.Kind))
+            if (integerKey is not null)
             {
-                selected = candidate;
-                break;
+                integerGroups.TryGetValue((integerKey.Value, code), out selected);
             }
+            else
+            {
+                foreach (var candidate in builders)
+                {
+                    if ((orderedSet || candidate.Hash == code) &&
+                        EtsCorePlanner407.SameKey(candidate.Key, key, options.Kind))
+                    {
+                        selected = candidate;
+                        break;
+                    }
+                }
+            }
+
             if (selected is null)
             {
                 selected = new(key, code);
                 builders.Add(selected);
+                if (integerKey is not null)
+                {
+                    integerGroups.Add((integerKey.Value, code), selected);
+                    firstIntegerGroups.TryAdd(integerKey.Value, selected);
+                }
             }
+
             selected.Rows.Add(slot);
         }
-        var selectedGroups = new List<EtsKeyGroup420>();
+        var previousGroups = new List<EtsKeyGroup420>();
         var consumed = new HashSet<EtsKeyGroupBuilder420>(ReferenceEqualityComparer.Instance);
         if (previous is not null)
             foreach (var old in previous.Groups)
@@ -99,23 +123,44 @@ internal sealed class EtsPrimaryIndex420
                 cancellation.ThrowIfCancellationRequested();
                 Term oldKey = readKey(old.KeyPayload);
                 EtsKeyGroupBuilder420? next = null;
-                foreach (var candidate in builders) if (EtsCorePlanner407.SameKey(oldKey, candidate.Key, options.Kind))
+                if (!orderedSet && oldKey is Integer integerKey)
                 {
-                    next = candidate;
-                    break;
+                    firstIntegerGroups.TryGetValue(integerKey.Value, out next);
                 }
+                else
+                {
+                    foreach (var candidate in builders)
+                    {
+                        if (EtsCorePlanner407.SameKey(oldKey, candidate.Key, options.Kind))
+                        {
+                            next = candidate;
+                            break;
+                        }
+                    }
+                }
+
                 if (next is not null)
                 {
-                    selectedGroups.Add(new(next.Hash, next.Rows.ToArray(), null));
+                    previousGroups.Add(new(next.Hash, next.Rows.ToArray(), null));
                     consumed.Add(next);
                 }
                 else if (fixedTable && options.Kind != EtsCoreTableKind407.OrderedSet)
                 {
                     var actual = old.Tombstone ?? old.Rows.FirstOrDefault();
-                    if (actual is not null) selectedGroups.Add(new(old.Hash, Array.Empty<RuntimeEtsObjectSlot>(), actual));
+                    if (actual is not null) previousGroups.Add(new(old.Hash, Array.Empty<RuntimeEtsObjectSlot>(), actual));
                 }
             }
-        foreach (var created in builders) if (!consumed.Contains(created)) selectedGroups.Insert(0, new(created.Hash, created.Rows.ToArray(), null));
+        var selectedGroups = new List<EtsKeyGroup420>(builders.Count + previousGroups.Count);
+        for (int index = builders.Count - 1; index >= 0; index--)
+        {
+            var created = builders[index];
+            if (!consumed.Contains(created))
+            {
+                selectedGroups.Add(new(created.Hash, created.Rows.ToArray(), null));
+            }
+        }
+
+        selectedGroups.AddRange(previousGroups);
         int rows = builders.Sum(group => group.Rows.Count);
         int count = previous?.BucketCount ?? EtsIndexNames420.InitialBuckets;
         if (!fixedTable)

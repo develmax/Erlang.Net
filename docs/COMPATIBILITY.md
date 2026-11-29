@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2070 preserves exact integer ETS key grouping, mixed numeric key semantics and fixation in the selected runtime contracts. Two complete source-built release images match and load. Public exports and classifications stay unchanged. [Validation](validation/part-2070-ets-integer-index/README.md).
+
 Part 2069 adds 16 exact physical BEAM outputs and Windows ERTS preparation results, with selected record expansion and graph execution and rejection cases. Whole-release acceptance continues. [Validation](validation/part-2069-native-release-delta/README.md).
 
 Part 2068 records two exact trial images and matching pinned ERTS exports. The implementation was restored after building the isolated candidate. The unchanged compiler continues the full comparison. [Validation](validation/part-2068-large-root-observation/README.md).

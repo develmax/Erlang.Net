@@ -1728,6 +1728,8 @@ Test(Erlang.Tests.EtsIndex420Names.Binding, Erlang.Tests.EtsIndex420Checks.Bindi
 
 Test(Erlang.Tests.EtsIndex420Names.Buckets, Erlang.Tests.EtsIndex420Checks.Buckets);
 
+Test(Erlang.Tests.EtsIndex420Names.ExactIntegerKeys, Erlang.Tests.EtsIndex420Checks.ExactIntegerKeys);
+
 Test(Erlang.Tests.EtsIndex420Names.Fixed, Erlang.Tests.EtsIndex420Checks.Fixed);
 
 Test(Erlang.Tests.EtsIndex420Names.Death, Erlang.Tests.EtsIndex420Checks.Death);

@@ -1,0 +1,807 @@
+{
+  "Definitions": 104,
+  "AllSyntacticCallSites": 43328,
+  "SelectedEdgeCount": 131,
+  "Edges": [
+    {
+      "Caller": "beam_doc:extract_type_dependencies/2",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "beam_doc:extract_type_dependencies/2",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "beam_doc:extract_type_dependencies/2",
+      "Target": "digraph:add_edge/3"
+    },
+    {
+      "Caller": "beam_doc:new_state/3",
+      "Target": "digraph:new/0"
+    },
+    {
+      "Caller": "beam_doc:extract_documentation/2",
+      "Target": "digraph:delete/1"
+    },
+    {
+      "Caller": "beam_doc:purge_unreachable_types/1",
+      "Target": "digraph_utils:reachable/2"
+    },
+    {
+      "Caller": "beam_doc:warn_hidden_types_used_in_public_fns/1",
+      "Target": "digraph_utils:reachable/2"
+    },
+    {
+      "Caller": "cerl_inline:st__new/3",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "cerl_inline:st__new/3",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "cerl_inline:st__new/3",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "cerl_inline:st__set_var_referenced/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "cerl_inline:st__set_var_referenced/2",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "cerl_inline:st__get_var_referenced/2",
+      "Target": "ets:lookup_element/3"
+    },
+    {
+      "Caller": "cerl_inline:st__set_opnd_effect/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "cerl_inline:st__set_opnd_effect/2",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "cerl_inline:st__get_opnd_effect/2",
+      "Target": "ets:lookup_element/3"
+    },
+    {
+      "Caller": "cerl_inline:st__set_app_inlined/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "cerl_inline:st__set_app_inlined/2",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "cerl_inline:st__clear_app_inlined/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "cerl_inline:st__clear_app_inlined/2",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "cerl_inline:st__get_app_inlined/2",
+      "Target": "ets:lookup_element/3"
+    },
+    {
+      "Caller": "cerl_inline:st__test_inner_pending/2",
+      "Target": "ets:lookup_element/3"
+    },
+    {
+      "Caller": "cerl_inline:st__mark_inner_pending/2",
+      "Target": "ets:update_counter/3"
+    },
+    {
+      "Caller": "cerl_inline:st__clear_inner_pending/2",
+      "Target": "ets:update_counter/3"
+    },
+    {
+      "Caller": "cerl_inline:st__test_outer_pending/2",
+      "Target": "ets:lookup_element/3"
+    },
+    {
+      "Caller": "cerl_inline:st__mark_outer_pending/2",
+      "Target": "ets:update_counter/3"
+    },
+    {
+      "Caller": "cerl_inline:st__clear_outer_pending/2",
+      "Target": "ets:update_counter/3"
+    },
+    {
+      "Caller": "cerl_inline:st__new_app_loc/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "cerl_inline:st__new_ref_loc/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "cerl_inline:st__new_opnd_loc/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "compile:core_inline_module/2",
+      "Target": "cerl_inline:core_transform/2"
+    },
+    {
+      "Caller": "digraph:new/1",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "digraph:new/1",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "digraph:new/1",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "digraph:new/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph:delete/1",
+      "Target": "ets:delete/1"
+    },
+    {
+      "Caller": "digraph:delete/1",
+      "Target": "ets:delete/1"
+    },
+    {
+      "Caller": "digraph:delete/1",
+      "Target": "ets:delete/1"
+    },
+    {
+      "Caller": "digraph:info/1",
+      "Target": "ets:info/2"
+    },
+    {
+      "Caller": "digraph:info/1",
+      "Target": "ets:info/2"
+    },
+    {
+      "Caller": "digraph:info/1",
+      "Target": "ets:info/2"
+    },
+    {
+      "Caller": "digraph:info/1",
+      "Target": "ets:info/2"
+    },
+    {
+      "Caller": "digraph:vertex/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:no_vertices/1",
+      "Target": "ets:info/2"
+    },
+    {
+      "Caller": "digraph:vertices/1",
+      "Target": "ets:select/2"
+    },
+    {
+      "Caller": "digraph:in_degree/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:in_neighbours/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:in_edges/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:out_degree/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:out_neighbours/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:out_edges/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:no_edges/1",
+      "Target": "ets:info/2"
+    },
+    {
+      "Caller": "digraph:edges/1",
+      "Target": "ets:select/2"
+    },
+    {
+      "Caller": "digraph:edges/2",
+      "Target": "ets:select/2"
+    },
+    {
+      "Caller": "digraph:edge/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:new_edge_id/1",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:new_edge_id/1",
+      "Target": "ets:delete/2"
+    },
+    {
+      "Caller": "digraph:new_edge_id/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph:new_vertex_id/1",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:new_vertex_id/1",
+      "Target": "ets:delete/2"
+    },
+    {
+      "Caller": "digraph:new_vertex_id/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph:collect_elems/4",
+      "Target": "ets:lookup_element/3"
+    },
+    {
+      "Caller": "digraph:do_add_vertex/2",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph:collect_vertices/2",
+      "Target": "ets:member/2"
+    },
+    {
+      "Caller": "digraph:do_del_vertex/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:do_del_vertex/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:do_del_vertex/2",
+      "Target": "ets:delete/2"
+    },
+    {
+      "Caller": "digraph:do_del_nedges/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:do_del_edges/2",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:do_del_edge/4",
+      "Target": "ets:select_delete/2"
+    },
+    {
+      "Caller": "digraph:do_del_edge/4",
+      "Target": "ets:delete/2"
+    },
+    {
+      "Caller": "digraph:rm_edge_0/4",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:do_add_edge/2",
+      "Target": "ets:member/2"
+    },
+    {
+      "Caller": "digraph:do_add_edge/2",
+      "Target": "ets:member/2"
+    },
+    {
+      "Caller": "digraph:other_edge_exists/4",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph:do_insert_edge/5",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph:do_insert_edge/5",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph_utils:topsort/1",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:arborescence_root/1",
+      "Target": "digraph:no_edges/1"
+    },
+    {
+      "Caller": "digraph_utils:arborescence_root/1",
+      "Target": "digraph:no_vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:arborescence_root/1",
+      "Target": "digraph:in_degree/2"
+    },
+    {
+      "Caller": "digraph_utils:arborescence_root/1",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:is_tree/1",
+      "Target": "digraph:no_edges/1"
+    },
+    {
+      "Caller": "digraph_utils:is_tree/1",
+      "Target": "digraph:no_vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:loop_vertices/1",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:condensation/1",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "digraph_utils:condensation/1",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "digraph_utils:condensation/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph_utils:condensation/1",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph_utils:condensation/1",
+      "Target": "ets:delete/1"
+    },
+    {
+      "Caller": "digraph_utils:condensation/1",
+      "Target": "ets:delete/1"
+    },
+    {
+      "Caller": "digraph_utils:roots/1",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:roots/1",
+      "Target": "digraph:in_degree/2"
+    },
+    {
+      "Caller": "digraph_utils:forest/2",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:revpostorder/1",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:in/3",
+      "Target": "digraph:in_neighbours/2"
+    },
+    {
+      "Caller": "digraph_utils:out/3",
+      "Target": "digraph:out_neighbours/2"
+    },
+    {
+      "Caller": "digraph_utils:is_reflexive_vertex/2",
+      "Target": "digraph:out_neighbours/2"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_opts/5",
+      "Target": "digraph:info/1"
+    },
+    {
+      "Caller": "digraph_utils:subgraph/4",
+      "Target": "digraph:new/1"
+    },
+    {
+      "Caller": "digraph_utils:subgraph/4",
+      "Target": "digraph:out_edges/2"
+    },
+    {
+      "Caller": "digraph_utils:subgraph/4",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_vertex/4",
+      "Target": "digraph:vertex/2"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_vertex/4",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_vertex/4",
+      "Target": "digraph:add_vertex/3"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_edge/4",
+      "Target": "digraph:edge/2"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_edge/4",
+      "Target": "digraph:vertex/2"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_edge/4",
+      "Target": "digraph:add_edge/5"
+    },
+    {
+      "Caller": "digraph_utils:subgraph_edge/4",
+      "Target": "digraph:add_edge/5"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "ets:new/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "ets:insert/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "digraph:out_neighbours/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "ets:first/1"
+    },
+    {
+      "Caller": "digraph_utils:condense/5",
+      "Target": "ets:delete/1"
+    },
+    {
+      "Caller": "digraph_utils:condense/6",
+      "Target": "ets:lookup/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/6",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "digraph_utils:condense/6",
+      "Target": "digraph:add_edge/3"
+    },
+    {
+      "Caller": "digraph_utils:condense/6",
+      "Target": "ets:next/2"
+    },
+    {
+      "Caller": "erl_lint:reached_types/1",
+      "Target": "digraph_utils:reachable/2"
+    },
+    {
+      "Caller": "erl_lint:reached_types/1",
+      "Target": "digraph:delete/1"
+    },
+    {
+      "Caller": "sofs:family_to_digraph/1",
+      "Target": "digraph:new/0"
+    },
+    {
+      "Caller": "sofs:family_to_digraph/1",
+      "Target": "digraph:new/0"
+    },
+    {
+      "Caller": "sofs:family_to_digraph/2",
+      "Target": "digraph:new/1"
+    },
+    {
+      "Caller": "sofs:family_to_digraph/2",
+      "Target": "digraph:delete/1"
+    },
+    {
+      "Caller": "sofs:fam2digraph/2",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "sofs:fam2digraph/2",
+      "Target": "digraph:add_vertex/2"
+    },
+    {
+      "Caller": "sofs:fam2digraph/2",
+      "Target": "digraph:add_edge/3"
+    },
+    {
+      "Caller": "sofs:digraph_family/1",
+      "Target": "digraph:vertices/1"
+    },
+    {
+      "Caller": "sofs:digraph_fam/4",
+      "Target": "digraph:out_neighbours/2"
+    }
+  ],
+  "DynamicCallerCount": 273,
+  "DynamicCallers": [
+    "array:foldl_3/6",
+    "array:foldl_6/6",
+    "array:foldr_3/6",
+    "array:foldr_6/6",
+    "array:from/3",
+    "array:from_fun_1/7",
+    "array:map/2",
+    "array:mapfoldl_3_1/7",
+    "array:mapfoldr_3_1/7",
+    "array:old_sparse_foldl_3/7",
+    "array:sparse_foldl/5",
+    "array:sparse_foldr/5",
+    "array:sparse_map/2",
+    "array:sparse_mapfoldl_3_1/8",
+    "array:sparse_mapfoldr_3_1/8",
+    "beam_call_types:lists_zip_types_1/4",
+    "beam_clean:fold_functions/2",
+    "beam_core_to_ssa:match_fmf/4",
+    "beam_disasm:format_error/1",
+    "beam_doc:extract_signature/5",
+    "beam_doc:preprocessing/2",
+    "beam_doc:warnings/2",
+    "beam_jump:find_fixpoint/2",
+    "beam_ssa:eval_instr/1",
+    "beam_ssa:flatmapfold_instrs_1/4",
+    "beam_ssa:flatmapfoldl/3",
+    "beam_ssa:fold_blocks_1/4",
+    "beam_ssa:fold_instrs_1/4",
+    "beam_ssa:fold_uses_block/3",
+    "beam_ssa:map_instrs_1/3",
+    "beam_ssa:mapfold_blocks_1/3",
+    "beam_ssa:mapfold_instrs_1/4",
+    "beam_ssa:split_blocks_1/5",
+    "beam_ssa:split_blocks_after_is/3",
+    "beam_ssa:split_blocks_before_is/3",
+    "beam_ssa_alias:aa_order/2",
+    "beam_ssa_bc_size:opt_expr/1",
+    "beam_ssa_bool:eval_bif/2",
+    "beam_ssa_codegen:flatmapfoldl/3",
+    "beam_ssa_dead:eval_bif/2",
+    "beam_ssa_dead:eval_type_test_1/2",
+    "beam_ssa_destructive_update:patch_instructions/5",
+    "beam_ssa_opt:map_module_instrs_b/2",
+    "beam_ssa_pre_codegen:sanitize_instr/3",
+    "beam_ssa_type:concrete_type/2",
+    "beam_ssa_type:eval_bif/3",
+    "beam_ssa_type:join_types_1/3",
+    "beam_ssa_type:reassociate/3",
+    "beam_ssa_type:simplify_pure_call/4",
+    "beam_trim:is_too_expensive/3",
+    "beam_types:do_convert_ext/3",
+    "beam_types:rearrange_fun/1",
+    "beam_types:total_compare/3",
+    "beam_utils:label/3",
+    "beam_validator:branch/4",
+    "beam_validator:concrete_type/2",
+    "beam_validator:update_type/4",
+    "beam_validator:validate_body_call/3",
+    "beam_validator:verify_put_map/7",
+    "binary:do_replace/4",
+    "cerl_inline:i_call_3/7",
+    "cerl_trees:fold/3",
+    "cerl_trees:map/2",
+    "cerl_trees:mapfold/4",
+    "compile:do_compile/2",
+    "compile:fold_comp/4",
+    "compile:fold_comp_times/4",
+    "compile:foldl_core_transforms/3",
+    "compile:foldl_transform/3",
+    "compile:internal_comp/5",
+    "compile:listing/4",
+    "compile:maybe_strip_columns/3",
+    "compile:run_eprof/4",
+    "compile:run_sub_passes/2",
+    "compile:run_sub_passes_1/3",
+    "compile:run_tc/3",
+    "compile:run_tprof/5",
+    "compile:runner/1",
+    "compile:select_passes/2",
+    "core_pp:format_hseq/4",
+    "core_pp:format_vseq/5",
+    "core_pp:maybe_anno/4",
+    "dict:filter_bucket/4",
+    "dict:fold_bucket/3",
+    "dict:map_bucket/2",
+    "dict:merge/3",
+    "dict:on_bucket/3",
+    "dict:update_bkt/3",
+    "dict:update_bkt/4",
+    "digraph_utils:pretraverse/6",
+    "digraph_utils:ptraverse/6",
+    "erl_error:explain_reason/7",
+    "erl_error:format_op/7",
+    "erl_error:format_stacktrace1/8",
+    "erl_error:format_value/6",
+    "erl_error:get_extended_error/2",
+    "erl_error:pp_arguments/5",
+    "erl_error:wrap_format_fun_2/1",
+    "erl_eval:do_apply/4",
+    "erl_eval:do_apply/6",
+    "erl_eval:do_apply/7",
+    "erl_eval:ev_expr/1",
+    "erl_eval:eval_b_generate/9",
+    "erl_eval:eval_filter/7",
+    "erl_eval:eval_generate/9",
+    "erl_eval:eval_m_generate/9",
+    "erl_eval:eval_str/1",
+    "erl_eval:eval_zip/8",
+    "erl_eval:local_func/8",
+    "erl_eval:normalise/1",
+    "erl_eval:reset_token_anno/1",
+    "erl_expand_records:in_guard/1",
+    "erl_expand_records:not_in_guard/1",
+    "erl_features:add_feature_fun/2",
+    "erl_features:format_error/1",
+    "erl_features:history/2",
+    "erl_features:init_features/0",
+    "erl_features:remove_feature_fun/2",
+    "erl_lint:behaviour_callbacks/3",
+    "erl_lint:behaviour_check/2",
+    "erl_lint:bin_element/4",
+    "erl_lint:bit_size/4",
+    "erl_lint:check_existing_field/11",
+    "erl_lint:check_field/9",
+    "erl_lint:check_nn_field/6",
+    "erl_lint:check_record/4",
+    "erl_lint:is_gexpr/2",
+    "erl_lint:is_guard_test2/2",
+    "erl_lint:map_fields/4",
+    "erl_lint:type_def/6",
+    "erl_parse:abstract_list/4",
+    "erl_parse:fold_anno/3",
+    "erl_parse:map_anno/2",
+    "erl_parse:modify_anno1/3",
+    "erl_parse:yeccpars1/5",
+    "erl_pp:f/5",
+    "erl_pp:fl1/5",
+    "erl_pp:fold_vars/3",
+    "erl_pp:lexprs/3",
+    "erl_pp:ltypes/3",
+    "erl_pp:map_vars/2",
+    "erl_pp:write_atom/2",
+    "erl_pp:write_char/2",
+    "erl_pp:write_singleton_atom_type/2",
+    "erl_pp:write_string/2",
+    "erl_pp:write_value/2",
+    "erl_prettypr:lay/2",
+    "erl_prettypr:lay_error_info/2",
+    "erl_prettypr:seq/4",
+    "erl_prettypr:unfold_function_names/1",
+    "erl_scan:newline_end/7",
+    "erl_scan:scan_atom/6",
+    "erl_scan:scan_char/5",
+    "erl_scan:scan_dot/6",
+    "erl_scan:scan_nl_white_space/6",
+    "erl_scan:scan_qatom/6",
+    "erl_scan:scan_qstring/6",
+    "erl_scan:scan_sigil_prefix/6",
+    "erl_scan:scan_sigil_suffix/6",
+    "erl_scan:scan_tqstring_finish/6",
+    "erl_scan:scan_vstring/6",
+    "erl_scan:string1/5",
+    "erl_scan:tok2/7",
+    "erl_scan:tok2/8",
+    "erl_scan:tok3/8",
+    "erl_scan:tok3/9",
+    "erl_scan:tokens1/7",
+    "erl_syntax:unfold_function_names/2",
+    "erl_syntax_lib:fold/3",
+    "erl_syntax_lib:foldl/3",
+    "erl_syntax_lib:map/2",
+    "erl_syntax_lib:map_subtrees/2",
+    "erl_syntax_lib:mapfold/3",
+    "erl_syntax_lib:mapfoldl/3",
+    "erl_syntax_lib:new_variable_name/5",
+    "erl_syntax_lib:to_comment/3",
+    "eval_bits:add_bin_binding/4",
+    "eval_bits:bin_gen_field/7",
+    "eval_bits:bin_gen_field1/10",
+    "eval_bits:bin_gen_field_string/5",
+    "eval_bits:create_binary/2",
+    "eval_bits:eval_exp_field1/9",
+    "eval_bits:eval_field/5",
+    "eval_bits:make_bit_type/4",
+    "eval_bits:match_field/10",
+    "eval_bits:match_field_1/7",
+    "eval_bits:match_field_string/5",
+    "filelib:do_fold_files2/8",
+    "filelib:eval_list_dir/2",
+    "filelib:eval_read_file_info/2",
+    "filelib:eval_read_link_info/2",
+    "gb_sets:filter/2",
+    "gb_sets:filtermap_1/3",
+    "gb_sets:fold_1/3",
+    "gb_sets:map_1/3",
+    "gb_trees:map_1/2",
+    "graph:pretraverse/6",
+    "graph:pretraverse_1/6",
+    "io_lib:get_until/4",
+    "io_lib:write_possibly_quoted_atom/2",
+    "io_lib_pretty:expand/3",
+    "io_lib_pretty:expand_list/3",
+    "io_lib_pretty:print_length/7",
+    "io_lib_pretty:while_fail/3",
+    "merl:parse_error/1",
+    "merl:switch/2",
+    "merl:switch_2/4",
+    "merl_transform:eval_call/4",
+    "orddict:filter/2",
+    "orddict:fold/3",
+    "orddict:map/2",
+    "orddict:merge/3",
+    "orddict:update/3",
+    "orddict:update/4",
+    "prettypr:foldr1/2",
+    "queue:delete_with_front/2",
+    "queue:delete_with_rear/2",
+    "queue:filter_f/2",
+    "queue:filter_r/2",
+    "queue:filtermap_r/2",
+    "rand:bytes_r/8",
+    "rand:bytes_s/2",
+    "rand:get_52/1",
+    "rand:jump/1",
+    "rand:polyjump/5",
+    "rand:seed_s/2",
+    "rand:shuffle_new_bits/1",
+    "rand:uniform_range/4",
+    "rand:uniform_range/7",
+    "rand:uniform_real_s/1",
+    "rand:uniform_real_s/5",
+    "rand:uniform_s/1",
+    "rand:uniform_s/2",
+    "rec_env:bind_recursive/4",
+    "rec_env:bind_recursive_1/4",
+    "rec_env:lookup/2",
+    "rec_env:new_key/5",
+    "sets:filter/2",
+    "sets:filter_bucket/4",
+    "sets:filtermap/2",
+    "sets:fold_1/3",
+    "sets:fold_bucket/3",
+    "sets:map/2",
+    "sofs:check_fun/3",
+    "sofs:drestriction/3",
+    "sofs:fam_binop/3",
+    "sofs:fam_spec/4",
+    "sofs:fam_specification/3",
+    "sofs:fun_rearr/3",
+    "sofs:func_type/4",
+    "sofs:join/4",
+    "sofs:partition/3",
+    "sofs:partition_family/2",
+    "sofs:replace/3",
+    "sofs:restriction/3",
+    "sofs:setfun/4",
+    "sofs:spec/4",
+    "sofs:specification/3",
+    "sofs:substitute/3",
+    "sofs:substitution/2",
+    "string:equal_norm/3",
+    "string:equal_norm_nocase/3",
+    "sys_core_fold:find_fixpoint/3",
+    "sys_core_fold:fold_lit_args/4",
+    "sys_core_fold_lists:call/4",
+    "sys_coverage:bump_call/2",
+    "sys_messages:format_messages/4",
+    "sys_messages:list_errors/3",
+    "unicode:characters_to_binary_int/3",
+    "unicode:do_o_binary2/2",
+    "unicode:ml_map/3",
+    "v3_core:filter_tq/7",
+    "v3_core:split_reconstruct/6"
+  ]
+}

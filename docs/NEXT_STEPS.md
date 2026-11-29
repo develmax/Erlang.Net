@@ -1,5 +1,7 @@
 # Next steps
 
+Run the connected project gate and all 1,366 uncached comparisons on the indexed ETS package. Its source-only audit includes 63 inliner inputs and broader ETS dependencies. Complete readiness from the resulting full test report. [Validation](validation/part-2070-ets-integer-index/README.md).
+
 Use the 655-path historical worklist with the active acceptance report. Native verification already covers the first 33 persisted outputs. Retain the first actual failure for common-pass analysis. [Validation](validation/part-2069-native-release-delta/README.md).
 
 Keep the current pinned assembly set and four running lanes. Preserve the first actual source-pass residual and recover its shared cause before changing inputs. [Validation](validation/part-2068-large-root-observation/README.md).

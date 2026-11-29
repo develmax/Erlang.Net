@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2070 reduces integer ETS group matching costs while preserving physical order. The pinned attribute module remains exact and its managed build takes 246.808 s against 487.766 s in the separate parent scope. Ten focused tests pass. The connected regression and new uncached whole-release comparison are next. [Validation](validation/part-2070-ets-integer-index/README.md).
+
 Part 2069 verifies 16 newly persisted paths and native preparation, bringing the physically checked active subset to 33. Record expansion and graph observations agree. The historical worklist now has 170 verified source witnesses and 655 pending paths. [Validation](validation/part-2069-native-release-delta/README.md).
 
 Part 2068 preserves two exact controls and their native admission in the isolated large-root observation trial. The measured scope does not justify replacing the assembly set in the active acceptance. [Validation](validation/part-2068-large-root-observation/README.md).

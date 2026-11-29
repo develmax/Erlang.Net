@@ -1,0 +1,72 @@
+{
+  "Partial": true,
+  "SelectedCount": 10,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "HOST/ets-key407/four-families-atomic-batch",
+    "HOST/library417/ets-counter-big-threshold-repetition-and-default",
+    "HOST/library417/ets-counter-concurrent-isolated-updates-and-rollback",
+    "HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup",
+    "HOST/library420/ets-index-exact-integer-keys-with-fixed-mixed-rows",
+    "HOST/library420/ets-index-fixer-death-and-fixed-table-retirement",
+    "HOST/library420/ets-index-key-mutation-published-owner-consistency",
+    "HOST/library420/ets-index-native-fixation-slot-binding-rollback",
+    "HOST/library420/ets-index-real-one-payload-tombstone-nested-fixation",
+    "runtime/ets-lookup-element411/sets-bags-keypos-numeric-default"
+  ],
+  "Passed": 10,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "HOST/library417/ets-counter-big-threshold-repetition-and-default",
+      "Status": "Passed",
+      "Milliseconds": 730
+    },
+    {
+      "Name": "HOST/library417/ets-counter-concurrent-isolated-updates-and-rollback",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "runtime/ets-lookup-element411/sets-bags-keypos-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "HOST/library420/ets-index-native-fixation-slot-binding-rollback",
+      "Status": "Passed",
+      "Milliseconds": 256
+    },
+    {
+      "Name": "HOST/library420/ets-index-authoritative-buckets-growth-freeze-and-key-lookup",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "HOST/library420/ets-index-exact-integer-keys-with-fixed-mixed-rows",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "HOST/library420/ets-index-real-one-payload-tombstone-nested-fixation",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "HOST/library420/ets-index-fixer-death-and-fixed-table-retirement",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "HOST/library420/ets-index-key-mutation-published-owner-consistency",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "HOST/ets-key407/four-families-atomic-batch",
+      "Status": "Passed",
+      "Milliseconds": 75
+    }
+  ]
+}

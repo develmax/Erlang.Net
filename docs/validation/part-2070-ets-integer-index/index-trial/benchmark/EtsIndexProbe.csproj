@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Erlang.Runtime" HintPath="C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-priority-queue-2069/tool-bin/Erlang.Runtime.dll" Private="true" />
+    <Reference Include="Erlang.Runtime.Bundle" HintPath="C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-priority-queue-2069/tool-bin/Erlang.Runtime.Bundle.dll" Private="true" />
+    <Reference Include="Erlang.Terms" HintPath="C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-priority-queue-2069/tool-bin/Erlang.Terms.dll" Private="true" />
+    <Reference Include="Erlang.Serialization" HintPath="C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-priority-queue-2069/tool-bin/Erlang.Serialization.dll" Private="true" />
+    <Reference Include="Erlang.Otp.Stdlib" HintPath="C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-priority-queue-2069/tool-bin/Erlang.Otp.Stdlib.dll" Private="true" />
+    <Reference Include="Erlang.Otp.Kernel" HintPath="C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/artifacts/parity-priority-queue-2069/tool-bin/Erlang.Otp.Kernel.dll" Private="true" />
+  </ItemGroup>
+</Project>

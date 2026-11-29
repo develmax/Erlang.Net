@@ -1,0 +1,83 @@
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2676: 	   var_flags = ets:new(var, EtsOpts),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2677:	   opnd_flags = ets:new(opnd, EtsOpts),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2678:	   app_flags = ets:new(app, EtsOpts)}.
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2698:    [F] = ets:lookup(T, L),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2699:    ets:insert(T, F#var_flags{referenced = true}),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2703:    ets:lookup_element(S#state.var_flags, L, #var_flags.referenced).
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2715:    [F] = ets:lookup(T, L),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2716:    ets:insert(T, F#opnd_flags{effect = true}),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2720:    ets:lookup_element(S#state.opnd_flags, L, #opnd_flags.effect).
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2724:    [F] = ets:lookup(T, L),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2725:    ets:insert(T, F#app_flags{inlined = true}),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2730:    [F] = ets:lookup(T, L),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2731:    ets:insert(T, F#app_flags{inlined = false}),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2735:    ets:lookup_element(S#state.app_flags, L, #app_flags.inlined).
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2741:    P = ets:lookup_element(T, L, #opnd_flags.inner_pending),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2745:    _ = ets:update_counter(S#state.opnd_flags, L,
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2750:    _ = ets:update_counter(S#state.opnd_flags, L,
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2756:    P = ets:lookup_element(T, L, #opnd_flags.outer_pending),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2760:    _ = ets:update_counter(S#state.opnd_flags, L,
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2765:    _ = ets:update_counter(S#state.opnd_flags, L,
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2771:    ets:insert(S#state.app_flags, #app_flags{lab = L}),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2776:    ets:insert(S#state.var_flags, #var_flags{lab = L}),
+OTP-29.1.1:lib/compiler/src/cerl_inline.erl:2782:    ets:insert(S#state.opnd_flags,
+OTP-29.1.1:lib/stdlib/src/digraph.erl:98:-record(digraph, {vtab = notable :: ets:table(),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:99:		  etab = notable :: ets:table(),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:100:		  ntab = notable :: ets:table(),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:167:	    V = ets:new(vertices, [set, Access]),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:168:	    E = ets:new(edges, [set, Access]),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:169:	    N = ets:new(neighbours, [bag, Access]),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:170:	    ets:insert(N, [{'$vid', 0}, {'$eid', 0}]),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:214:    ets:delete(G#digraph.vtab),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:215:    ets:delete(G#digraph.etab),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:216:    ets:delete(G#digraph.ntab).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:243:    Protection = ets:info(VT, protection),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:244:    Memory = ets:info(VT, memory) + ets:info(ET, memory) + ets:info(NT, memory),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:307:    case ets:lookup(G#digraph.vtab, V) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:317:    ets:info(G#digraph.vtab, size).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:325:    ets:select(G#digraph.vtab, [{{'$1', '_'}, [], ['$1']}]).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:353:    length(ets:lookup(G#digraph.ntab, {in, V})).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:367:    collect_elems(ets:lookup(NT, {in, V}), ET, 2).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:379:    [E || {{in, _}, E} <- ets:lookup(G#digraph.ntab, {in, V})].
+OTP-29.1.1:lib/stdlib/src/digraph.erl:387:    length(ets:lookup(G#digraph.ntab, {out, V})).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:401:    collect_elems(ets:lookup(NT, {out, V}), ET, 3).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:413:    [E || {{out, _}, E} <- ets:lookup(G#digraph.ntab, {out, V})].
+OTP-29.1.1:lib/stdlib/src/digraph.erl:480:    ets:info(G#digraph.etab, size).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:488:    ets:select(G#digraph.etab, [{{'$1', '_', '_', '_'}, [], ['$1']}]).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:501:    ets:select(G#digraph.ntab, [{{{out, V},'$1'}, [], ['$1']},
+OTP-29.1.1:lib/stdlib/src/digraph.erl:518:    case ets:lookup(G#digraph.etab,E) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:532:    [{'$eid', K}] = ets:lookup(NT, '$eid'),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:533:    true = ets:delete(NT, '$eid'),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:534:    true = ets:insert(NT, {'$eid', K+1}),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:546:    [{'$vid', K}] = ets:lookup(NT, '$vid'),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:547:    true = ets:delete(NT, '$vid'),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:548:    true = ets:insert(NT, {'$vid', K+1}),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:559:		  [ets:lookup_element(Table, Key, Index)|Acc]);
+OTP-29.1.1:lib/stdlib/src/digraph.erl:565:    ets:insert(G#digraph.vtab, VL),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:574:			case ets:member(G#digraph.ntab, {Type, V}) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:589:    do_del_nedges(ets:lookup(G#digraph.ntab, {in, V}), G),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:590:    do_del_nedges(ets:lookup(G#digraph.ntab, {out, V}), G),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:591:    ets:delete(G#digraph.vtab, V).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:594:    case ets:lookup(G#digraph.etab, E) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:607:    case ets:lookup(G#digraph.etab, E) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:617:    ets:select_delete(G#digraph.ntab, [{{{in, V2}, E}, [], [true]},
+OTP-29.1.1:lib/stdlib/src/digraph.erl:619:    ets:delete(G#digraph.etab, E).
+OTP-29.1.1:lib/stdlib/src/digraph.erl:635:    case ets:lookup(G#digraph.etab, E) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:651:    case ets:member(G#digraph.vtab, V1) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:654:	    case ets:member(G#digraph.vtab, V2) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:668:    case ets:lookup(ET, E) of
+OTP-29.1.1:lib/stdlib/src/digraph.erl:678:    ets:insert(NT, [{{out, V1}, E}, {{in, V2}, E}]),
+OTP-29.1.1:lib/stdlib/src/digraph.erl:679:    ets:insert(ET, {E, V1, V2, Label}),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:369:    V2I = ets:new(condensation, []),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:370:    I2C = ets:new(condensation, []),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:372:					  true = ets:insert(V2I, {V,N}) 
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:375:			 true = ets:insert(I2C, {N, SC}), 
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:381:    ets:delete(V2I),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:382:    ets:delete(I2C),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:548:    T = ets:new(condense, []),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:550:		   [{_V,I}] = ets:lookup(V2I, Neighbour),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:551:		   ets:insert(T, {I})
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:556:    condense(ets:first(T), T, SC, G, SCG, I2C),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:557:    ets:delete(T).
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:562:    [{_,C}] = ets:lookup(I2C, I),
+OTP-29.1.1:lib/stdlib/src/digraph_utils.erl:565:    condense(ets:next(T, I), T, SC, G, SCG, I2C).

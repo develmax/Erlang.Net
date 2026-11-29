@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2070 reuses the existing .NET SDK collections and System.Numerics.BigInteger for exact integer group lookup. The installed .NET SDK license and notices remain applicable. The pinned OTP Core inliner establishes the real private integer set workload. The existing ETS storage and ownership path remains authoritative. No third-party dependency was added. [Validation](validation/part-2070-ets-integer-index/README.md).
+
 Part 2059 uses .NET's existing ordinal collections and the current compiler assemblies to map manifest order independently of report order. Existing dependencies and licenses continue. [Evidence](validation/part-2059-prioritized-corpus-manifests/README.md).
 
 Part 2058 uses the existing pinned disassembler and release profiles. The ConditionalWeakTable trial preserves exact outputs and is shelved after the paired timing result. [Evidence](validation/part-2058-corpus-profiles-and-string-schedule/README.md).

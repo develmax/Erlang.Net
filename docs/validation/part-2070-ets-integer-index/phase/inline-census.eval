@@ -1,0 +1,14 @@
+[Root, Manifest, Output] = init:get_plain_arguments(),
+{ok, Text} = file:read_file(Manifest),
+Paths = [string:trim(string:replace(binary_to_list(L), "\\", "/", all)) ||
+           L <- binary:split(Text, <<10>>, [global]), byte_size(L) > 0],
+Rows = [begin
+    {ok, {M, [{compile_info, Info}]}} = beam_lib:chunks(filename:join(Root, Path), [compile_info]),
+    Options = proplists:get_value(options, Info, []),
+    #{path=>Path, module=>M, inline=>lists:member(inline, Options),
+      inline_tuples=>[O || O <- Options, is_tuple(O), element(1,O) =:= inline]}
+end || Path <- Paths],
+1366 = length(Rows),
+Inline = [R || R <- Rows, maps:get(inline,R) orelse maps:get(inline_tuples,R) =/= []],
+ok = file:write_file(Output, io_lib:format("~p.~n", [Inline])),
+io:format("~p.~n", [{length(Rows), length(Inline), lists:sublist(Rows,14)}]), halt().
