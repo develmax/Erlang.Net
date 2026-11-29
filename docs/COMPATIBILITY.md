@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2055 verifies whole-file equality of 52 formerly different direct images using the pinned source passes. Native loading and export observations pass, including two sticky-module retakes. Selected atomics and maps calls produce the same outcomes as the reference. [Validation](validation/part-2055-independent-source-pass-workers/README.md).
+
 Part 2054 confirms the complete maps and httpd_esi images from source passes. Windows OTP agrees on thirteen outcomes and the ordinary loader retains its external-function factory and malformed-input checks. [Validation](validation/part-2054-source-pass-literal-framing/README.md).
 
 Part 2026 restores the 13,088-byte Windows dbg_wx_settings image. Pinned ERTS confirms generated directory workflow results with controlled GUI substitutes. [Validation](validation/part-2026-cold-case-locations/README.md).

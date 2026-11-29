@@ -1,0 +1,31 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 18422.5072,
+  "ComparisonMilliseconds": 338837.6928,
+  "Modules": [
+    {
+      "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_winman.beam",
+      "Milliseconds": 56262.3012
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\kernel_refc.beam",
+      "Milliseconds": 34713.0681
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\seq_trace.beam",
+      "Milliseconds": 22218.2377
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\etop_tr.beam",
+      "Milliseconds": 55337.7258
+    },
+    {
+      "Beam": "lib\\sasl-4.4\\ebin\\format_lib_supp.beam",
+      "Milliseconds": 40802.1062
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage_mnesia.beam",
+      "Milliseconds": 129457.0931
+    }
+  ]
+}

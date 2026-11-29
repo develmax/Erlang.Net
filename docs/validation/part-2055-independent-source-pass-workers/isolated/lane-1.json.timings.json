@@ -1,0 +1,31 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 18703.8835,
+  "ComparisonMilliseconds": 934307.6148,
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_pretty_format.beam",
+      "Milliseconds": 59963.5332
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_pre_attributes.beam",
+      "Milliseconds": 524277.9318
+    },
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\erts_literal_area_collector.beam",
+      "Milliseconds": 92452.246
+    },
+    {
+      "Beam": "lib\\ftp-1.2.6\\ebin\\ftp_response.beam",
+      "Milliseconds": 92793.3183
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_stats.beam",
+      "Milliseconds": 117594.6294
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_app.beam",
+      "Milliseconds": 47183.6465
+    }
+  ]
+}

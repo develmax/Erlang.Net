@@ -145,7 +145,6 @@ if (options.PassProvider is { } provider)
     }
 }
 
-await using var passCompiler = passModules is null ? null : await BeamSourcePassCompiler.CreateAsync(passModules);
 var sources = Directory.EnumerateFiles(root, "*.erl", SearchOption.AllDirectories)
     .ToLookup(path => (Application(path), Path.GetFileNameWithoutExtension(path)));
 if (progressPath is not null)
@@ -163,31 +162,35 @@ using StreamWriter? progress = progressPath is null
 var results = new BeamCorpusResult[beams.Length];
 double[]? elapsedByModule = measure ? new double[beams.Length] : null;
 long comparisonStart = measure ? Stopwatch.GetTimestamp() : 0;
-await Parallel.ForAsync(
-    0,
-    beams.Length,
-    new ParallelOptions { MaxDegreeOfParallelism = options.Jobs },
-    async (index, cancellation) =>
-    {
-        long started = measure || progress is not null ? Stopwatch.GetTimestamp() : 0;
-        BeamCorpusResult result = await Compare(beams[index], cancellation);
-        results[index] = result;
-        double milliseconds = started == 0 ? 0 : Stopwatch.GetElapsedTime(started).TotalMilliseconds;
-        if (elapsedByModule is not null)
+var parallel = new ParallelOptions { MaxDegreeOfParallelism = options.Jobs };
+if (passModules is null)
+{
+    await Parallel.ForAsync(
+        0,
+        beams.Length,
+        parallel,
+        (index, cancellation) => CompareAt(index, null, cancellation)
+    );
+}
+else
+{
+    int nextIndex = -1;
+    await Parallel.ForAsync(
+        0,
+        Math.Min(options.Jobs, beams.Length),
+        parallel,
+        async (_, cancellation) =>
         {
-            elapsedByModule[index] = milliseconds;
-        }
-
-        if (progress is not null)
-        {
-            string line = JsonSerializer.Serialize(new { Result = result, Milliseconds = milliseconds });
-            lock (progress)
+            await using var compiler = await BeamSourcePassCompiler.CreateAsync(passModules, cancellation);
+            int index;
+            while ((index = Interlocked.Increment(ref nextIndex)) < beams.Length)
             {
-                progress.WriteLine(line);
+                cancellation.ThrowIfCancellationRequested();
+                await CompareAt(index, compiler, cancellation);
             }
         }
-    }
-);
+    );
+}
 long comparisonEnd = measure ? Stopwatch.GetTimestamp() : 0;
 
 var counts = results.GroupBy(result => result.Status).OrderBy(group => group.Key, StringComparer.Ordinal)
@@ -250,7 +253,28 @@ static HashSet<string>? ReadModuleSelection(string path)
     return null;
 }
 
-async ValueTask<BeamCorpusResult> Compare(string beam, CancellationToken cancellation)
+async ValueTask CompareAt(int index, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
+{
+    long started = measure || progress is not null ? Stopwatch.GetTimestamp() : 0;
+    BeamCorpusResult result = await Compare(beams[index], passCompiler, cancellation);
+    results[index] = result;
+    double milliseconds = started == 0 ? 0 : Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+    if (elapsedByModule is not null)
+    {
+        elapsedByModule[index] = milliseconds;
+    }
+
+    if (progress is not null)
+    {
+        string line = JsonSerializer.Serialize(new { Result = result, Milliseconds = milliseconds });
+        lock (progress)
+        {
+            progress.WriteLine(line);
+        }
+    }
+}
+
+async ValueTask<BeamCorpusResult> Compare(string beam, BeamSourcePassCompiler? passCompiler, CancellationToken cancellation)
 {
     string relative = Path.GetRelativePath(root, beam);
     string sameDirectory = Path.ChangeExtension(beam, ".erl");

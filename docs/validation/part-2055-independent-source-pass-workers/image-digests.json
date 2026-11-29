@@ -1,0 +1,358 @@
+{
+  "shared": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_hooks_lock.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "85FA778B9EBF3D0FF55F0CE809484143DB47359E781817975D724E6F9BD883AF",
+      "ReferenceSha256": "85FA778B9EBF3D0FF55F0CE809484143DB47359E781817975D724E6F9BD883AF"
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\proper_ext\\ct_proper_ext.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "29E2F3FC49F293CE91E739F267C8B025A25E8DFF4D4EDD08C05AE5B32200633A",
+      "ReferenceSha256": "29E2F3FC49F293CE91E739F267C8B025A25E8DFF4D4EDD08C05AE5B32200633A"
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\proper_ext\\ct_quickcheck_ext.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "8A84B907A1EBC02229CF006DEEEA2327F3A1D517791D6BE9EA1630003D578260",
+      "ReferenceSha256": "8A84B907A1EBC02229CF006DEEEA2327F3A1D517791D6BE9EA1630003D578260"
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_flatten.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "4C9BA7B55D71BE71CB990DF7ADA1318B4A97C9C0C22DAA264B0715B6AA9BFC46",
+      "ReferenceSha256": "4C9BA7B55D71BE71CB990DF7ADA1318B4A97C9C0C22DAA264B0715B6AA9BFC46"
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_core_bsm.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "4F9C206973FCE6B275F56FEB91FC49BE012298FF665930D71C7498D4C76F2280",
+      "ReferenceSha256": "4F9C206973FCE6B275F56FEB91FC49BE012298FF665930D71C7498D4C76F2280"
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_core_prepare.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "0F7A0D39AFB54E8530395D2D0B9ED2D5F7D74E16AB55468E210133FC827C7D80",
+      "ReferenceSha256": "0F7A0D39AFB54E8530395D2D0B9ED2D5F7D74E16AB55468E210133FC827C7D80"
+    },
+    {
+      "Beam": "lib\\debugger-7.0\\ebin\\dbg_debugged.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "29C0FF2B8AD504AAF80EC1E4473222A12576C9A8BC485F57CD368F5E57A41BEB",
+      "ReferenceSha256": "29C0FF2B8AD504AAF80EC1E4473222A12576C9A8BC485F57CD368F5E57A41BEB"
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_timing.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "7318DC8D9870ED6BE7539ABE4DB3EED319C91822EA96426ECAFDACB6D27CA01A",
+      "ReferenceSha256": "7318DC8D9870ED6BE7539ABE4DB3EED319C91822EA96426ECAFDACB6D27CA01A"
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_worker.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "46FF884BE8A72FF325AC42F3F8330CEF1C02A7D2B4BA07DFC1BB0D7D03FA4746",
+      "ReferenceSha256": "46FF884BE8A72FF325AC42F3F8330CEF1C02A7D2B4BA07DFC1BB0D7D03FA4746"
+    },
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\atomics.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "A683CBAC5176D979720C771C47908AEFE07252E9492EAF4940B81AA956FE2619",
+      "ReferenceSha256": "A683CBAC5176D979720C771C47908AEFE07252E9492EAF4940B81AA956FE2619"
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_custom.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "90EEAF68BAE9339E2461CFCEDB35D4207E8ED8BA2F415C63981B6AC487741E80",
+      "ReferenceSha256": "90EEAF68BAE9339E2461CFCEDB35D4207E8ED8BA2F415C63981B6AC487741E80"
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_log.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "0DAA8B8EA9137098E734B8509E5AE16E4FC1BAF3C39A5DEFDDE5B1B8EE4C14BB",
+      "ReferenceSha256": "0DAA8B8EA9137098E734B8509E5AE16E4FC1BAF3C39A5DEFDDE5B1B8EE4C14BB"
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_logger.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "4A491621441A00311DF40D2DD89C78E525F91354B449EBF12984F74821541578",
+      "ReferenceSha256": "4A491621441A00311DF40D2DD89C78E525F91354B449EBF12984F74821541578"
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_get.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "13DC26D2325CFD7066F7CF0A16A2302D990793EFA83534354384CFA72FA140C8",
+      "ReferenceSha256": "13DC26D2325CFD7066F7CF0A16A2302D990793EFA83534354384CFA72FA140C8"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\erl_distribution.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "D7AC7056ABCF59F40640F22E2994E31BBC117AC0C6ECDC579E60D21A7DA9997E",
+      "ReferenceSha256": "D7AC7056ABCF59F40640F22E2994E31BBC117AC0C6ECDC579E60D21A7DA9997E"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\global_search.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "8B5C3420A40B94A4B54FBCA017AEABFBAAF2EE607C2F9E6EE4A1E758DDECF3B6",
+      "ReferenceSha256": "8B5C3420A40B94A4B54FBCA017AEABFBAAF2EE607C2F9E6EE4A1E758DDECF3B6"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\inet_hosts.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "B7D360CCE413CE5B61368C48A6867EF5647094B94434A0BEB4595E5EF3C5AA67",
+      "ReferenceSha256": "B7D360CCE413CE5B61368C48A6867EF5647094B94434A0BEB4595E5EF3C5AA67"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\logger_backend.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "5640AF0AFA2F27D470F272FF8EF63DED5C70B128834891CC85DE458950BE59DF",
+      "ReferenceSha256": "5640AF0AFA2F27D470F272FF8EF63DED5C70B128834891CC85DE458950BE59DF"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\logger_filters.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "04F0DD356A31546C22BD037515BF7CCA8814B140D1E6583215F3FC4A6E3DB971",
+      "ReferenceSha256": "04F0DD356A31546C22BD037515BF7CCA8814B140D1E6583215F3FC4A6E3DB971"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\logger_proxy.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "68407E748C8BFAAA28B3288D2479BE87D42D1C5248F4DDE0E1F25582386CA4C2",
+      "ReferenceSha256": "68407E748C8BFAAA28B3288D2479BE87D42D1C5248F4DDE0E1F25582386CA4C2"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\raw_file_io.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "4AD9E66184E4DC747E08CCE880DE2B0E8A503023CD34B63BAD90F30FDA4700B8",
+      "ReferenceSha256": "4AD9E66184E4DC747E08CCE880DE2B0E8A503023CD34B63BAD90F30FDA4700B8"
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_tcp_connection.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "7C239C6B42B15B2D3D0FA818A30636072F1940484DAB64D608C54E3D98550ADD",
+      "ReferenceSha256": "7C239C6B42B15B2D3D0FA818A30636072F1940484DAB64D608C54E3D98550ADD"
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_timer.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "9D29C6948C516C5F9DCD505ABC953EE0697598EBDB6F61AF325ED0D6334E4B94",
+      "ReferenceSha256": "9D29C6948C516C5F9DCD505ABC953EE0697598EBDB6F61AF325ED0D6334E4B94"
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_late_loader.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "0A44D6243F68D81A1E0F0417F57F4631C5407B59335689715C2EC2549F3976BE",
+      "ReferenceSha256": "0A44D6243F68D81A1E0F0417F57F4631C5407B59335689715C2EC2549F3976BE"
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_bloom_filter.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "BCF16D80AADBA70787009224EF4ACF55D372F91D58A130E4F036E65B8B3531F2",
+      "ReferenceSha256": "BCF16D80AADBA70787009224EF4ACF55D372F91D58A130E4F036E65B8B3531F2"
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\random.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "033BA27792DF4C94ACDD4A079DA3D358FCCA45E529E36CFA1EB0D4B041141BC9",
+      "ReferenceSha256": "033BA27792DF4C94ACDD4A079DA3D358FCCA45E529E36CFA1EB0D4B041141BC9"
+    },
+    {
+      "Beam": "lib\\tftp-1.3\\ebin\\tftp_sup.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "423C1C7BE05BAC62BFD29BD1F8919E696B23CB127A3381C71F8577CC662A3FB4",
+      "ReferenceSha256": "423C1C7BE05BAC62BFD29BD1F8919E696B23CB127A3381C71F8577CC662A3FB4"
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_otpsgml.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "3F400D9BB6E15122D90222017C0417688362D76AFA310EDE285D38C7D9C2CD2E",
+      "ReferenceSha256": "3F400D9BB6E15122D90222017C0417688362D76AFA310EDE285D38C7D9C2CD2E"
+    }
+  ],
+  "lane0": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_name.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "E362FFE2245C77F5E26F652CC68E335396935043509FDC4F871F98F3F0C3071D",
+      "ReferenceSha256": "E362FFE2245C77F5E26F652CC68E335396935043509FDC4F871F98F3F0C3071D"
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\cth_conn_log.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "909CD6A1725A250FC83630DDF4B8009E140533135152EAF01FF14C2FADA30DC2",
+      "ReferenceSha256": "909CD6A1725A250FC83630DDF4B8009E140533135152EAF01FF14C2FADA30DC2"
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_acceptor.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "E674D2EFEF4678CF836F5686D7F0E48A35FF95239590B2D882A7F27112515AC5",
+      "ReferenceSha256": "E674D2EFEF4678CF836F5686D7F0E48A35FF95239590B2D882A7F27112515AC5"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\kernel_config.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "1FE9FB261E553BC69592464F21169FD3EBA9265BF95B18F41F091EA52B497F64",
+      "ReferenceSha256": "1FE9FB261E553BC69592464F21169FD3EBA9265BF95B18F41F091EA52B497F64"
+    },
+    {
+      "Beam": "lib\\os_mon-2.12\\ebin\\os_mon_sysinfo.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "8BC71633E6E59B87B623B31DC8E4D0A1BB9B8DE6C413C490DF6AAF5520055E5E",
+      "ReferenceSha256": "8BC71633E6E59B87B623B31DC8E4D0A1BB9B8DE6C413C490DF6AAF5520055E5E"
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_set.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "38427735C176F159FC2F7022930E11B8086AE152EA8456A9FAA7DA3BA04A7F98",
+      "ReferenceSha256": "38427735C176F159FC2F7022930E11B8086AE152EA8456A9FAA7DA3BA04A7F98"
+    }
+  ],
+  "lane1": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_pretty_format.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "116992165809A225EC42A9E4284733970505ACA24CF1F31FBC20DAD5424AE071",
+      "ReferenceSha256": "116992165809A225EC42A9E4284733970505ACA24CF1F31FBC20DAD5424AE071"
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_pre_attributes.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "38AD012A44977E9F654A9E0B40345100494808711C398A4268B17A0CC1B30CBD",
+      "ReferenceSha256": "38AD012A44977E9F654A9E0B40345100494808711C398A4268B17A0CC1B30CBD"
+    },
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\erts_literal_area_collector.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "E5912D848CEF6599DBE539804AA814B9C1AD141A76600F74EF219B03C4A1D3B6",
+      "ReferenceSha256": "E5912D848CEF6599DBE539804AA814B9C1AD141A76600F74EF219B03C4A1D3B6"
+    },
+    {
+      "Beam": "lib\\ftp-1.2.6\\ebin\\ftp_response.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "A04FEE09D659D906B1188F9E0D48C553826E797E9E3E4EBB410BC2FC728DAB29",
+      "ReferenceSha256": "A04FEE09D659D906B1188F9E0D48C553826E797E9E3E4EBB410BC2FC728DAB29"
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_stats.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "F943BE57FEC7DA654D3CA3D068B16972849BF24590A4F1F5DED0472ACEE89F6A",
+      "ReferenceSha256": "F943BE57FEC7DA654D3CA3D068B16972849BF24590A4F1F5DED0472ACEE89F6A"
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_app.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "4F6D49C2FE56ECD54915E09F6B9314D44047DA9E17F1E98D4D6836D5BE91181F",
+      "ReferenceSha256": "4F6D49C2FE56ECD54915E09F6B9314D44047DA9E17F1E98D4D6836D5BE91181F"
+    }
+  ],
+  "lane2": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_a.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "580F58BD4BB081D30EFE4D28CA97906A5A44BCC43DF4A939986B92CFC694C91F",
+      "ReferenceSha256": "580F58BD4BB081D30EFE4D28CA97906A5A44BCC43DF4A939986B92CFC694C91F"
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_listing.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "62EBF347CDB3AC44A15579E7869D34C16E834A89498A245FCCE8659A01EF7C7C",
+      "ReferenceSha256": "62EBF347CDB3AC44A15579E7869D34C16E834A89498A245FCCE8659A01EF7C7C"
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_clean_core.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "FB345B406F258AE46ECFE4E5EE2633F3FEA50D2A99C8C3404144131BD49D9A4F",
+      "ReferenceSha256": "FB345B406F258AE46ECFE4E5EE2633F3FEA50D2A99C8C3404144131BD49D9A4F"
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_cli.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "F118DDA062A54E8486C978599E5B0B5A25FAFA3DA4024A9682975F803E9CCCC2",
+      "ReferenceSha256": "F118DDA062A54E8486C978599E5B0B5A25FAFA3DA4024A9682975F803E9CCCC2"
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_run.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "AD7A583E302CA8EEDAC36F954C4CCD1973E6E0507121911CD12917A66EC703A3",
+      "ReferenceSha256": "AD7A583E302CA8EEDAC36F954C4CCD1973E6E0507121911CD12917A66EC703A3"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\raw_file_io_compressed.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "F5271C2C3BE69A791DA2CDD9F6595CBD67EE38B39C50BE1F993FCAB14009CA88",
+      "ReferenceSha256": "F5271C2C3BE69A791DA2CDD9F6595CBD67EE38B39C50BE1F993FCAB14009CA88"
+    }
+  ],
+  "lane3": [
+    {
+      "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_winman.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "FD2989F7F4D8B711D287A3C26F78CF54695F5B7A73D3D75882B7F59912A34567",
+      "ReferenceSha256": "FD2989F7F4D8B711D287A3C26F78CF54695F5B7A73D3D75882B7F59912A34567"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\kernel_refc.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "9233A3A5B9D6DE3DADC175BEB0B60D732ADDB3A31FD717472E4CBE8E22DAEA3B",
+      "ReferenceSha256": "9233A3A5B9D6DE3DADC175BEB0B60D732ADDB3A31FD717472E4CBE8E22DAEA3B"
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\seq_trace.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "CBD3FD886BBCC37602F2E83857EA8668BA2E5B05EDE1AAEED39B8AFAA6DF17E2",
+      "ReferenceSha256": "CBD3FD886BBCC37602F2E83857EA8668BA2E5B05EDE1AAEED39B8AFAA6DF17E2"
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\etop_tr.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "454DC6DE72AA990245A19BF0DCFD1C961820DEEED9121C5E02777BFD1D12B02B",
+      "ReferenceSha256": "454DC6DE72AA990245A19BF0DCFD1C961820DEEED9121C5E02777BFD1D12B02B"
+    },
+    {
+      "Beam": "lib\\sasl-4.4\\ebin\\format_lib_supp.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "F31548003BCCC438127818E6A92D050B98F577514C6412334481C9DDFB1B9E57",
+      "ReferenceSha256": "F31548003BCCC438127818E6A92D050B98F577514C6412334481C9DDFB1B9E57"
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_mib_storage_mnesia.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "8902064DD4974AC73D47F3177087179EC1C244AC198FCC17582E944FDCE129AC",
+      "ReferenceSha256": "8902064DD4974AC73D47F3177087179EC1C244AC198FCC17582E944FDCE129AC"
+    }
+  ],
+  "release": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+      "Baseline": "Equal",
+      "CandidateSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+      "ReferenceSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A"
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+      "ReferenceSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454"
+    }
+  ],
+  "scheduler": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\http_uri.beam",
+      "Baseline": "Equal",
+      "CandidateSha256": "7D7A512D72E116DE1A9CD8E72338D2D4B03D56923783BCE834B35C69DA0A575E",
+      "ReferenceSha256": "7D7A512D72E116DE1A9CD8E72338D2D4B03D56923783BCE834B35C69DA0A575E"
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+      "Baseline": "Equal",
+      "CandidateSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A",
+      "ReferenceSha256": "DAA501E2FE940B94DAB8B7EC304B52CA26608DCC20AD22FAB53ED8C002DB846A"
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\maps.beam",
+      "Baseline": "Different",
+      "CandidateSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454",
+      "ReferenceSha256": "DCDBAF8551AE63258BDA7BC1415C7DCD2D3310AAA9036A34BD09F24E90966454"
+    }
+  ]
+}

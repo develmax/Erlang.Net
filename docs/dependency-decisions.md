@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2055 uses the existing C# source-pass compiler ownership with .NET 10 Parallel.ForAsync, Interlocked and asynchronous disposal. The existing framework, pinned provider and licenses are retained. [Evidence](validation/part-2055-independent-source-pass-workers/README.md).
+
 Part 2054 follows the pinned Apache-2.0 beam_asm and beam_dict literal serialization. The compiler uses the existing C# BEAM framing rules and passes serialized literals through the writer. Runtime ETF decoding retains its native factory requirements. [Evidence](validation/part-2054-source-pass-literal-framing/README.md).
 
 Part 2052 uses the existing opaque host callback binding for private compiler pass closures. The original and candidate release observations retain the pinned OTP and managed runtime dependencies, with no new package. [Evidence](validation/part-2052-compiler-owned-workers/README.md).

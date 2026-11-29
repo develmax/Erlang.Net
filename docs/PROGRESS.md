@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2055 confirms 52 more exact whole-file outputs in disjoint source-pass scopes. The bounded worker queue keeps three exact source outputs and two unchanged direct controls. Windows ERTS prepares and loads all scoped source outputs. The last complete direct comparison remains 541 of 1,366. [Validation](validation/part-2055-independent-source-pass-workers/README.md).
+
 Part 2054 preserves source-pass literal payload bytes during container assembly. maps becomes exact, httpd_esi remains exact and thirteen native outcomes agree. Both frozen gate failures pass after updating the fixtures to the current interfaces. [Validation](validation/part-2054-source-pass-literal-framing/README.md).
 
 Part 2053 saves completed corpus observations as individually flushed JSON Lines records. A two-file direct comparison preserves both output hashes and reproduces twelve scanner outcomes in Windows ERTS. [Validation](validation/part-2053-corpus-progress-stream/README.md).

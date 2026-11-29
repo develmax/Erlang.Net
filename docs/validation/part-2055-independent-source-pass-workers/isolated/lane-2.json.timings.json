@@ -1,0 +1,31 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 18427.0732,
+  "ComparisonMilliseconds": 506181.1193,
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_a.beam",
+      "Milliseconds": 110271.5191
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_listing.beam",
+      "Milliseconds": 69248.7927
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_clean_core.beam",
+      "Milliseconds": 90509.5512
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_cli.beam",
+      "Milliseconds": 85301.6459
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_run.beam",
+      "Milliseconds": 77333.1391
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\raw_file_io_compressed.beam",
+      "Milliseconds": 73478.3118
+    }
+  ]
+}
