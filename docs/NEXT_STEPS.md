@@ -1,5 +1,7 @@
 # Next steps
 
+Use the exact path partitions to monitor all three release lanes and preserve any raw differing file. Verify the aggregate on the 1,366 physical output files when every path has an accepted row. Keep the focused qlc_pt retake separate. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
+
 Read the qlc_pt exact comparison when its D-volume retake completes. Run native QLC admission and execution on the file persisted by the independent artifact-preserving comparison. Continue the uncached release gate and diagnose only observed residuals. [Validation](validation/part-2064-string-transform-witnesses/README.md).
 
 The frozen project regression and its continuations are archived. Monitor the uncached 1,366-file comparison and the isolated qlc_pt retake, with the original disk error preserved. If a file differs, regroup the observed differences by their earliest affected source pass before making changes. [Validation](validation/part-2063-connected-regression-continuation/README.md).

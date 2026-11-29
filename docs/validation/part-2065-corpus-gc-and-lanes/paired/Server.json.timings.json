@@ -1,0 +1,23 @@
+{
+  "Jobs": 2,
+  "SetupMilliseconds": 11694.069,
+  "ComparisonMilliseconds": 165176.0642,
+  "Modules": [
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_serial.beam",
+      "Milliseconds": 52694.6243
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\http_uri.beam",
+      "Milliseconds": 1419.5912
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_esi.beam",
+      "Milliseconds": 18243.7894
+    },
+    {
+      "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_gl.beam",
+      "Milliseconds": 164570.1633
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2065 confirms four exact outputs under two GC settings, with matching installed image hashes and native loading for all eight generated files. This comparison changes no compiler algorithms, registered APIs or compatibility classifications. [Validation](validation/part-2065-corpus-gc-and-lanes/README.md).
+
 Part 2064 verifies seven additional complete source-built images and their native admission, with separate beam_dict and ms_transform behavior checks. There are 147 archived distinct source gains relative to the frozen direct comparison. The original qlc_pt file write failed before comparison. [Validation](validation/part-2064-string-transform-witnesses/README.md).
 
 Part 2063 records the full managed test report and the recovered Windows project gate on the frozen compiler package. Registration remains 733 MFAs across 21 modules. Corpus byte equality, native loading and execution results retain their separate scopes. [Validation](validation/part-2063-connected-regression-continuation/README.md).

@@ -1,0 +1,1 @@
+ParserError at the initial wrapper before launching a process. The expression `$_ .ToString()` produced `Unexpected token '.ToString' in expression or statement.` The corrected wrapper uses `$_.ToString()`.
