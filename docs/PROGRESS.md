@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2073 preserves the exact Monitor645 source-freeze bytes on Windows checkouts. The source-admission validator keeps the reviewed raw SHA-256. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
+
 Part 2072 repairs the source admission failures in PR 144. The unchanged local admission checks now pass. Hosted validation runs on the updated branch. [Validation](validation/part-2072-pr144-source-admission/README.md).
 
 Part 2071 closes the connected project regression for the indexed ETS package through exact retakes. The managed catalog covers 10,718 passing cases. The native catalog passes 1,321 checks. The active uncached release snapshot has seven exact images, including erlang.beam. The historical worklist has 171 exact source witnesses and 654 pending paths. [Validation](validation/part-2071-ets-connected-regression/README.md).

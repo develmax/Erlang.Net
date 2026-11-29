@@ -1,0 +1,16 @@
+{
+  "FailingHead": "b9c3458a5f7451df1a18fee674f7eef6d6d7e2a1",
+  "GitHubRun": 46259936671,
+  "GitHubArtifact": 15309816316,
+  "Path": "docs/validation/part-2072-pr144-source-admission/monitor-current-source.json",
+  "CheckoutConfig": "core.autocrlf=true",
+  "ExpectedSha256": "DE389B5E37577F59F6BCBFA0090E36CBF30277F72C9C99FD7B9F7C0BB5555573",
+  "BeforeSha256": "CFC8DC107102CC1FF0E2075E0EA94764565507FB93FCE4182DAB7FBA46DA5B99",
+  "AfterSha256": "DE389B5E37577F59F6BCBFA0090E36CBF30277F72C9C99FD7B9F7C0BB5555573",
+  "BeforeBytes": 93941,
+  "AfterBytes": 91981,
+  "FreezeRows": 488,
+  "Check": "git checkout-index --prefix=<isolated output> with original or corrected attributes",
+  "BeforeAccepted": false,
+  "AfterAccepted": true
+}

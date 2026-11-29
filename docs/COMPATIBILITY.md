@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2073 preserves the Monitor645 source identity on Windows checkouts. The managed compatibility classifications and runtime coverage use the Part 2071 evidence. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
+
 Part 2072 refreshes validation source identities after the ETS regression. Readiness retains 733 registered MFAs and the existing compatibility classifications. [Validation](validation/part-2072-pr144-source-admission/README.md).
 
 Part 2071 verifies the indexed ETS package against the complete managed catalog and the original native and packaging scopes. The registry remains at 733 MFAs, with 180 verified, 514 needing verification and 39 known differences. The native release sample has seven exact images and one preloaded preparation-only case. [Validation](validation/part-2071-ets-connected-regression/README.md).

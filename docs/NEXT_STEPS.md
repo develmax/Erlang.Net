@@ -1,5 +1,7 @@
 # Next steps
 
+Verify the exact PR 144 head on GitHub after the Monitor645 checkout correction. Track the independent uncached release comparison from its persisted results. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).
+
 Inspect the required GitHub checks for the repaired PR 144 head and retain results from the exact build. The independent uncached release comparison continues. [Validation](validation/part-2072-pr144-source-admission/README.md).
 
 Continue the 1,366-path uncached Windows release comparison on the indexed ETS assembly set. Preserve the first actual non-equal row and its physical image, then rank affected functions by the earliest common compiler pass. The release snapshot has seven exact completed paths and 1,359 pending paths. The connected project regression and readiness are archived. [Validation](validation/part-2071-ets-connected-regression/README.md).
