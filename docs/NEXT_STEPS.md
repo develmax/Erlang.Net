@@ -1,5 +1,7 @@
 # Next steps
 
+The frozen project regression and its continuations are archived. Monitor the uncached 1,366-file comparison and the isolated qlc_pt retake, with the original disk error preserved. If a file differs, regroup the observed differences by their earliest affected source pass before making changes. [Validation](validation/part-2063-connected-regression-continuation/README.md).
+
 The 24-application frame scope is complete. Continue the remaining transform witness, full managed-source byte comparison and frozen repository gate. [Frame evidence](validation/part-2062-frame-family-source-witnesses/README.md).
 
 Track the full uncached 1,366-image comparison and the separate Part 2057 repository gate. For actual byte differences, use the filtered function worklist and recover the earliest shared source cause. [Validation](validation/part-2061-source-form-admission-and-residual-map/README.md).

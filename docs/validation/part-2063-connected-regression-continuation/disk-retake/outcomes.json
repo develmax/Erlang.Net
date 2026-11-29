@@ -1,0 +1,96 @@
+{
+  "LibraryConsumers": [
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-96c88c3658c04d2c845551eb750da978",
+      "Library": "Gui",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-c6c477f07e1c4eec8c80f3ac1f93fb2c",
+      "Library": "Management",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-ec5bfbcc1df3483288e11d61d36976b3",
+      "Library": "Megaco",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-6ab734800b7f410da75a7eca0da44e03",
+      "Library": "Network",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-286fb0c2e6104579bd1f22202266d79e",
+      "Library": "Platform",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-19b9868cadd14307a65c2569d7186363",
+      "Library": "Security",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-0cfcf2619623471793be9a57338b83c2",
+      "Library": "TestAnalysis",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    },
+    {
+      "Directory": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\consumers\\otp-library-consumer-59b5d1ddb11b4734bb1bf3ddc8b84c61",
+      "Library": "Transport",
+      "Passed": true,
+      "EmptyPath": true,
+      "ConsumerRuns": 1
+    }
+  ],
+  "VerifiedPackageAssetInventories": [
+    "Original Security source/support package assets: 84 byte-verified",
+    "Original Transport source/support package assets: 144 byte-verified",
+    "Original Network source/support package assets: 90 byte-verified",
+    "Original Management source/support package assets: 252 byte-verified",
+    "Original Megaco source/support package assets: 95 byte-verified",
+    "Original TestAnalysis source/support package assets: 91 byte-verified",
+    "Original Platform source/support package assets: 20 byte-verified",
+    "Original Gui source/support package assets: 349 byte-verified"
+  ],
+  "GeneratedArtifacts": [
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\tool-arithmetic.g.cs",
+      "Hash": "09D2ACE5A9AD8CDB75891CAE3D43097BA7A5D41F1B3D7DAF81B69C474CF45CF9"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\tool-map_source.g.cs",
+      "Hash": "2D4A42844F188C8EB8CA356E0EFC51D0A39FFA525698A0CB9F2C4273C3564B6E"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\tool-readiness\\module-readiness.json",
+      "Hash": "6304D800342332A9ECFFFA74B104777D3CC89C6C32036A65459DDCFAB3BF260E"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\tool-readiness\\MODULE_READINESS.md",
+      "Hash": "0C3D45A0166FADCD61C4778985045FDBAFE2D452227C72D1C592DE809E18C1D0"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\packages\\Erlang.Net.CSharp.0.1.0.nupkg",
+      "Hash": "E157E794DCB6020B2B9784689DAF5F4C2926767C65955954B676D054271BEE3C"
+    },
+    {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\source-pass-connected-gate-2057\\recovered\\disk-retake\\packages\\Erlang.Net.Tool.0.1.0.nupkg",
+      "Hash": "C5A137C0287E056713F0DF0C9D1967735B6D6A28859E374501EC5D1A0D4C8DD2"
+    }
+  ]
+}

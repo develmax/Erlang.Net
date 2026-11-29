@@ -1,0 +1,6 @@
+Exception: C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\tools\validate-otp-library-package.ps1:17
+Line |
+  17 |  … DE -ne 0) { throw "Original library consumer command failed: $($Argum …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Original library consumer command failed: pack
+     | C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\src\Otp\Original\Security\Erlang.Otp.Crypto.Beam -c Debug -m:1 --nologo -p:UseInstalledPackage=true -p:RestoreSources=C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\artifacts\packages -p:RestorePackagesPath=C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\artifacts\otp-library-consumer-5855adfad8914fcf8c0a83c5e1683ad2/build-cache -o C:\Users\Maksim\.codex\worktrees\otp29-parity-connected-gate\Erlang.Net\artifacts\packages
