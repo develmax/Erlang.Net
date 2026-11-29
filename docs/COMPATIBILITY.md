@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2079 confirms the complete normalized instructions of net_adm:collect_host_nodes/2, selects nested decision behavior in Windows ERTS, and prepares all 15 measured images. Whole-file acceptance remains open across the 12-module cohort. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
 Part 2078 verifies the corrected XML name-conversion instructions, three exact direct BEAM controls and selected native XML and scheduler behavior. Whole-file differences remain across the 12-module direct cohort. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
 
 Part 2077 adds 16 exact file, instruction chunk and native preparation observations across the two scopes. The selected scheduler and XML behavior agrees. [Validation](validation/part-2077-historical-source-witnesses/README.md).

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2079 reuses the direct compiler frame placement, terminal register plans, and SDK collections for the pinned OTP 29.1.1 beam_ssa_pre_codegen and SSA sink rules. No .NET package or reference runtime dependency was added. The OTP source remains the Apache-2.0 development oracle. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
 Part 2078 uses the existing BEAM block ownership planner, value liveness and terminal lowering with .NET PriorityQueue and SortedSet for disjoint Y intervals. The pinned Apache-2.0 OTP pre-codegen and Core folder supply the allocation and literal-prefix rules. Existing SDK and upstream notices apply. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
 
 Part 2076 reuses the public .NET collection, delegate and async primitives with the existing OTP-29.1.1 binding and SSA evidence. The read-only binding optimization stays archived as an experiment. No external dependency is required. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).

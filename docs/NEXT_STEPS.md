@@ -1,5 +1,7 @@
 # Next steps
 
+Extend the shared frame and Y allocation from checked call decision trees to guarded and joined continuations. Use os_mon:get_env/2 and log_mf_h:read_index_file/1 to separate nested dynamic calls and exceptional paths after selection. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
 Extend the checked projection model to structured multi-block arms using the pinned sink and flow analysis. The active source-pass comparison has 66 Equal, 1 Unsupported and 1299 pending. Preserve the xmerl_xsd documentation host failure for its own correction. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
 
 Continue the uncached five-lane comparison and isolate any new differing source image before changing inputs. Use the 623-path historical worklist and the direct frame diagnosis for focused coverage. [Validation](validation/part-2077-historical-source-witnesses/README.md).

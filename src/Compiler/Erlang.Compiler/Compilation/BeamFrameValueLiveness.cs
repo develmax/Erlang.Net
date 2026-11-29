@@ -79,4 +79,29 @@ internal static class BeamFrameValueLiveness
         // OTP's turn_yregs converts allocation order to the physical frame.
         return (width, unturned.ToDictionary(pair => pair.Key, pair => width - 1 - pair.Value));
     }
+
+    // Allocation order is the first range start, followed by the value identity.
+    // Inactive values keep their homes and conflict only on intersecting ranges.
+    internal static (int Width, Dictionary<int, int> Homes) AllocateBranchedYSlots(IEnumerable<Interval> intervals)
+    {
+        var pools = new List<List<Interval>>();
+        var homes = new Dictionary<int, int>();
+        foreach (var value in intervals.GroupBy(interval => interval.Value)
+            .Select(group => group.OrderBy(range => range.Begin).ToArray())
+            .OrderBy(ranges => ranges[0].Begin).ThenBy(ranges => ranges[0].Value))
+        {
+            int home = pools.FindIndex(pool => !pool.Any(occupied => value.Any(range =>
+                occupied.Begin < range.End && range.Begin < occupied.End)));
+            if (home < 0)
+            {
+                home = pools.Count;
+                pools.Add([]);
+            }
+
+            pools[home].AddRange(value);
+            homes.Add(value[0].Value, home);
+        }
+
+        return (pools.Count, homes.ToDictionary(pair => pair.Key, pair => pools.Count - 1 - pair.Value));
+    }
 }

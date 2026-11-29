@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2079 places the shared frame and allocates multi-range Y homes for nested checked call decisions. The complete normalized collect_host_nodes/2 now agrees with OTP. The same 12 direct images remain Different and the three exact controls remain Equal. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
 Part 2078 applies shared branch-owned frame placement and Y-slot allocation in the direct compiler. The checked XML name conversion now matches the complete normalized OTP function. The 12 direct files retain their whole-file differences and three controls remain exact. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
 
 Part 2077 confirms 51 exact files on the active 1,366-path acceptance and 12 exact files in a separate historical diagnostic. The historical tally reaches 202 confirmed source witnesses. [Validation](validation/part-2077-historical-source-witnesses/README.md).

@@ -1,0 +1,28 @@
+  Определение проектов для восстановления...
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Otp\Managed\Erlang.Otp.Behaviours\Erlang.Otp.Behaviours.csproj (за 205 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj (за 205 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Otp\Managed\Erlang.Otp.Kernel\Erlang.Otp.Kernel.csproj (за 205 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Terms\Erlang.Terms.csproj (за 6 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\Erlang.Serialization.csproj (за 6 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tools\Validation\Erlang.BeamCorpus\Erlang.BeamCorpus.csproj (за 27 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Erlang.Runtime.Core.csproj (за 3 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime\Erlang.Runtime.csproj (за 8 мс).
+  Восстановлен C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Otp\Managed\Erlang.Otp.Stdlib\Erlang.Otp.Stdlib.csproj (за 4 мс).
+  Erlang.Terms -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Terms.dll
+  Erlang.Serialization -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Serialization.dll
+  Erlang.Runtime.Core -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Runtime.dll
+  Erlang.Otp.Stdlib -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Otp.Stdlib.dll
+  Erlang.Otp.Kernel -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Otp.Kernel.dll
+  Erlang.Runtime -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Runtime.Bundle.dll
+  Erlang.Otp.Behaviours -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-branch-frames-2079\bin\Erlang.Otp.Behaviours.dll
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.InheritedResultCases.cs(106,81): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "Reserved" из "BeamModuleCompiler.GeneralEmitter.InheritedTerminalFrame.InheritedTerminalFrame(int, IReadOnlyDictionary<int, (int Tag, int Register)>, IReadOnlyDictionary<int, int>)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.InheritedResultCases.cs(107,78): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "Reserved" из "BeamModuleCompiler.GeneralEmitter.InheritedTerminalFrame.InheritedTerminalFrame(int, IReadOnlyDictionary<int, (int Tag, int Register)>, IReadOnlyDictionary<int, int>)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.InheritedResultCases.cs(106,81): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "Reserved" из "BeamModuleCompiler.GeneralEmitter.InheritedTerminalFrame.InheritedTerminalFrame(int, IReadOnlyDictionary<int, (int Tag, int Register)>, IReadOnlyDictionary<int, int>)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.InheritedResultCases.cs(107,78): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "Reserved" из "BeamModuleCompiler.GeneralEmitter.InheritedTerminalFrame.InheritedTerminalFrame(int, IReadOnlyDictionary<int, (int Tag, int Register)>, IReadOnlyDictionary<int, int>)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 2
+
+Прошло времени 00:02:43.98

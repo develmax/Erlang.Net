@@ -10,7 +10,7 @@ internal static class BeamFramePlacementChecks
 {
     internal const string TestName = "compiler/beam/places-frames-on-owned-virtual-control-flow";
 
-    internal static Task Run()
+    internal static async Task Run()
     {
         CheckDisjointDemands();
         CheckMixedOwners();
@@ -18,8 +18,7 @@ internal static class BeamFramePlacementChecks
         CheckExceptionEdges();
         CheckReceiveLoopHeader();
         CheckSharedTupleFrames();
-
-        return Task.CompletedTask;
+        await CheckNestedCallDecisionFrames();
     }
 
     private const string SharedTupleFixture = "beam_shared_checked_tuple_frames.erl";
@@ -64,6 +63,80 @@ internal static class BeamFramePlacementChecks
         }
 
         static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
+    }
+
+    private const string NestedCallFixture = "beam_nested_call_decision_frames.erl";
+    private const string WrongNestedCallFrame = "The checked call decision must retain its tuple once and sink the field past the selected call.";
+    private const string NestedCallSource = """
+        -module(beam_nested_call_decision_frames).
+        -export([flow/2]).
+        flow(Key, Mode) ->
+            case probe(Key) of
+                {ok, Value} ->
+                    case Mode of
+                        slow -> finish(Value, atom_to_list(Key));
+                        _ -> {quick, Value}
+                    end;
+                _ -> missed
+            end.
+        probe(missing) -> error;
+        probe(Key) -> {ok, Key}.
+        finish(Value, Converted) -> {Value, Converted}.
+        """;
+
+    private static async Task CheckNestedCallDecisionFrames()
+    {
+        byte[] beam = CodeGeneration.CompileBeamModule(NestedCallSource, NestedCallFixture);
+        object code = Code(beam);
+        object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
+        object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
+        int first = (int)Property(functions[0], "FirstInstructionIndex");
+        int next = (int)Property(functions[1], "FirstInstructionIndex");
+        object[] body = instructions[first..next];
+        byte[] ops = body.Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
+        int frame = Array.IndexOf(ops, Allocate);
+        int call = Array.IndexOf(ops, ExternalCall);
+        int field = Array.IndexOf(ops, GetTupleElement);
+        if (frame < 0 || call < 0 || field <= call
+            || Array.IndexOf(ops, IsTaggedTuple) <= frame || Array.IndexOf(ops, ExactEqualTest) <= frame
+            || ((IEnumerable)Property(body[frame], "Operands")).Cast<object>().First() is not { } width
+            || (BigInteger)Property(width, "Value") != 3)
+        {
+            throw new InvalidOperationException(WrongNestedCallFrame);
+        }
+
+        BeamModule image = BeamModule.Prepare(beam);
+        await using var runtime = new ProcessRuntime();
+        await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        await actor.InvokeAsync(async context =>
+        {
+            Term ok = Term.A("ok");
+            Term slow = Term.A("slow");
+            Term number = Term.I(17);
+            if (!Term.Tuple(ok, Term.String("ok")).Equals(await image.Invoke(
+                context,
+                "flow",
+                ok,
+                slow
+            ))
+                || !Term.Tuple(Term.A("quick"), number).Equals(await image.Invoke(
+                    context,
+                    "flow",
+                    number,
+                    Term.A("fast")
+                ))
+                || !Term.A("missed").Equals(await image.Invoke(
+                    context,
+                    "flow",
+                    Term.A("missing"),
+                    slow
+                )))
+            {
+                throw new InvalidOperationException(WrongNestedCallFrame);
+            }
+
+            return Nil.Value;
+        });
     }
 
     private static void CheckDisjointDemands()

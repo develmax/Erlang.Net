@@ -69,7 +69,8 @@ internal sealed partial class BeamModuleCompiler
 
         private sealed record InheritedTerminalFrame(
             int Width,
-            IReadOnlyDictionary<int, (int Tag, int Register)> Homes
+            IReadOnlyDictionary<int, (int Tag, int Register)> Homes,
+            IReadOnlyDictionary<int, int>? Reserved = null
         );
 
         private sealed record TerminalConstructionPlan(
@@ -827,8 +828,10 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                slots = inherited.Homes.Where(pair => pair.Value.Tag == YRegisterTag && lastUse.ContainsKey(pair.Key))
-                    .ToDictionary(pair => pair.Key, pair => pair.Value.Register);
+                slots = inherited.Reserved is { } reserved
+                    ? reserved.Where(pair => lastUse.ContainsKey(pair.Key)).ToDictionary()
+                    : inherited.Homes.Where(pair => pair.Value.Tag == YRegisterTag && lastUse.ContainsKey(pair.Key))
+                        .ToDictionary(pair => pair.Key, pair => pair.Value.Register);
                 if (saved.Any(value => !slots.ContainsKey(value)))
                 {
                     return null;
@@ -843,9 +846,9 @@ internal sealed partial class BeamModuleCompiler
             {
                 slotEnd[slot] = Math.Max(slotEnd[slot], lastUse[value]);
             }
-            var values = inherited is null
-                ? entryValues.ToDictionary(value => value, value => (Tag: XRegisterTag, Register: value))
-                : new Dictionary<int, (int Tag, int Register)>(inherited.Homes);
+            var values = entryValues.ToDictionary(value => value, value => inherited is null
+                ? (Tag: XRegisterTag, Register: value)
+                : inherited.Homes[value]);
             int frameLive = 0;
             TerminalProjection[] projections = [];
             var calls = new List<AllocatedTerminalCall>();
@@ -1043,7 +1046,7 @@ internal sealed partial class BeamModuleCompiler
                     int position = callPositions[calls.Count];
                     // An outgoing read can retire the current value even when a later call
                     // will store a new value in the same frame slot.
-                    clearedArguments = call.SavedInputs.Where(input => slotEnd[input.Source] > position
+                    clearedArguments = call.SavedInputs.Where(input => (inherited?.Reserved is not null || slotEnd[input.Source] > position)
                             && requested.Arguments[input.Destination].Value is int value && lastUse[value] == position)
                         .Select(input => input.Source - removed).Distinct().Order().ToArray();
                 }

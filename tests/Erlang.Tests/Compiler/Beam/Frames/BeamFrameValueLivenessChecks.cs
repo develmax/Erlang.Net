@@ -36,6 +36,14 @@ internal static class BeamFrameValueLivenessChecks
             throw new InvalidOperationException(WrongYSlots);
         }
 
+        var (branchedWidth, branchedHomes) = BeamFrameValueLiveness.AllocateBranchedYSlots(
+            [new(0, 0, 2), new(0, 5, 8), new(1, 2, 5), new(2, 4, 6)]
+        );
+        if (branchedWidth != 2 || branchedHomes[0] != 1 || branchedHomes[1] != 1 || branchedHomes[2] != 0)
+        {
+            throw new InvalidOperationException(WrongYSlots);
+        }
+
         return Task.CompletedTask;
     }
 }

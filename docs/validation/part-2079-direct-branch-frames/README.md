@@ -1,0 +1,24 @@
+# Part 2079 — Share Y homes across checked call decisions
+
+Parent source is `4a6ddb5c76b7602f5b8d41264683574f53f587f3`. The original compiler and Windows ERTS are OTP 29.1.1 at `ad05823719d77c8faee87348ea39513d4e2f99c5`. The candidate SDK is 10.0.400. [Candidate build and selection](candidate/receipt.json).
+
+An ordinary call that produces the selector requires a frame at its dominating block. Its tagged-tuple and default continuations inherit the same frame. Nested literal decisions over an entry argument or a checked field reuse that ownership. The compiler resolves each leaf before emitting instructions. Each saved value has one Y home across its live ranges. Mutually exclusive leaf-local values can reuse a home in a gap between ranges. The allocator tests half-open range intersections, takes the lowest compatible home and reverses the resulting pool indices as in `beam_ssa_pre_codegen`. The emitter sinks a checked read through an intervening call only when the existing projection planner proves a single using region and its call restrictions. Deferred fields are read from the preserved tuple. No extra dependency was added.
+
+The current admission requires a checked tagged tuple followed by an unguarded default. Nested decisions use a literal and default with ordinary terminal continuations. General guarded decisions, shared continuations with phi nodes, and exceptional or receive edges still require separate emitter integration. Existing inherited-frame calls continue to use their provided homes.
+
+## File and instruction evidence
+
+| Uncached direct comparison | Equal | Different | Unsupported | SourceRejected | Wall time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same 12 Windows release modules | 0 | 12 | 0 | 0 | 12.57 s |
+| Separate exact controls | 3 | 0 | 0 | 0 | 2.53 s |
+
+There are zero new and zero lost whole-file matches. Eleven of the 12 images reproduce the parent bytes. `net_adm.beam` changes from 9,900 to 9,908 bytes against 9,840 bytes in the oracle. Its `collect_host_nodes/2` now reproduces the complete OTP body including operands and source lines after local label renumbering. It has three Y slots at the root, retains the tuple across the intervening call, and reads the field after that call. The prior insufficient-frame witness is absent from the ranked allocation operands. The larger excess-frame family remains. The corpus program reports exit 1 for the 12 actual differences. [Selection](modules.txt) · [Whole files](candidate/report.json) · [Physical delta](physical-delta.json) · [Body proof](function-equality.terms) · [Rank](rank.terms).
+
+## Load and behavior evidence
+
+Windows ERTS successfully prepares all 15 candidate and control images. It loads both versions of `net_adm` and agrees on localhost, local-node ping and the export table. That module probe does not invoke private `collect_host_nodes/2`. The permanent nested call fixture loads and agrees on the taken effect branch, effect-free branch, tuple miss and badarg in separate stock ERTS processes. The managed regression exercises the three ordinary paths and the frame width and projection order. The liveness regression checks a reusable hole and a crossing range. All eight exact managed cases passed. [Prepare](native-prepare.terms) · [Module probe](net_adm-candidate.terms) · [Fixture](fixture/candidate.terms) · [Managed results](focused.json).
+
+The initial Release compile exposed an existing caller of the inherited frame path. That caller retains the established default slot mapping. The first isolated test build lacked reference assemblies. Its exact error is retained, alongside the successful retake using the already built dependencies and the verified candidate compiler. The initial targeted layout staging lacked empty source roots, and the corrected SDK layout check reports zero files needing formatting. The full project matrix and full release acceptance are outside this local evidence. The independent release comparison stays on its frozen source-pass inputs. [Initial compile](build.log) · [Initial test build](test-build.log) · [Final build](build-final.log) · [Layout](style-final.log) · [Independent comparison snapshot](frozen-corpus-status.json).
+
+The local endpoint name is redacted in the tracked probe display. The raw pinned and candidate outputs were compared byte for byte before redaction and remain in the isolated validation artifacts. Source admission passes all 13 focused plans, verifies 5,770 Resource529 dependencies and checks exact membership of 6,437 Pending paths. A stale nested Pending seal was found and corrected, and the original failure was retained. [Source admission](source-admission.json) · [Initial failure](source-admission-initial.json) · [Resource529](source-admission-resource.json) · [Pending membership](source-admission-membership.json).

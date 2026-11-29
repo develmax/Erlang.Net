@@ -1,0 +1,86 @@
+[
+  {
+    "Path": "lib/snmp-5.20.5/ebin/snmp_app.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 5876,
+    "CandidateBytes": 5876,
+    "OtpBytes": 5548
+  },
+  {
+    "Path": "lib/os_mon-2.12/ebin/os_mon.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 8144,
+    "CandidateBytes": 8144,
+    "OtpBytes": 8052
+  },
+  {
+    "Path": "lib/stdlib-8.1/ebin/log_mf_h.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 8756,
+    "CandidateBytes": 8756,
+    "OtpBytes": 8592
+  },
+  {
+    "Path": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 9048,
+    "CandidateBytes": 9048,
+    "OtpBytes": 9060
+  },
+  {
+    "Path": "lib/runtime_tools-2.5/ebin/scheduler.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 9464,
+    "CandidateBytes": 9464,
+    "OtpBytes": 9424
+  },
+  {
+    "Path": "lib/diameter-2.7.2/ebin/diameter_etcp.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 9864,
+    "CandidateBytes": 9864,
+    "OtpBytes": 9700
+  },
+  {
+    "Path": "lib/eunit-2.11/ebin/eunit.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 9904,
+    "CandidateBytes": 9904,
+    "OtpBytes": 9832
+  },
+  {
+    "Path": "lib/kernel-11.0.4/ebin/net_adm.beam",
+    "ParentEqualToCandidate": false,
+    "ParentBytes": 9900,
+    "CandidateBytes": 9908,
+    "OtpBytes": 9840
+  },
+  {
+    "Path": "lib/tools-4.2.3/ebin/cprof.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 10332,
+    "CandidateBytes": 10332,
+    "OtpBytes": 10320
+  },
+  {
+    "Path": "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 10536,
+    "CandidateBytes": 10536,
+    "OtpBytes": 10512
+  },
+  {
+    "Path": "lib/compiler-10.0.6/ebin/sys_messages.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 11488,
+    "CandidateBytes": 11488,
+    "OtpBytes": 11184
+  },
+  {
+    "Path": "lib/inets-9.8/ebin/httpd_script_env.beam",
+    "ParentEqualToCandidate": true,
+    "ParentBytes": 11552,
+    "CandidateBytes": 11552,
+    "OtpBytes": 11240
+  }
+]
