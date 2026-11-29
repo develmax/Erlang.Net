@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2069 verifies 16 newly persisted paths and native preparation, bringing the physically checked active subset to 33. Record expansion and graph observations agree. The historical worklist now has 170 verified source witnesses and 655 pending paths. [Validation](validation/part-2069-native-release-delta/README.md).
+
 Part 2068 preserves two exact controls and their native admission in the isolated large-root observation trial. The measured scope does not justify replacing the assembly set in the active acceptance. [Validation](validation/part-2068-large-root-observation/README.md).
 
 Part 2067 updates the canonical ranked worklist to 155 archived source matches among the 825 historical direct differences. The current acceptance snapshot contains 17 exact physical outputs, all prepared by Windows ERTS. Diameter dictionary and Merl observations agree. [Validation](validation/part-2067-updated-ranked-worklist/README.md).

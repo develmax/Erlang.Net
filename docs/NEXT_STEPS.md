@@ -1,5 +1,7 @@
 # Next steps
 
+Use the 655-path historical worklist with the active acceptance report. Native verification already covers the first 33 persisted outputs. Retain the first actual failure for common-pass analysis. [Validation](validation/part-2069-native-release-delta/README.md).
+
 Keep the current pinned assembly set and four running lanes. Preserve the first actual source-pass residual and recover its shared cause before changing inputs. [Validation](validation/part-2068-large-root-observation/README.md).
 
 Use the updated 670-path historical worklist and the four-lane progress stream. Derive any implementation changes from actual source-pass comparison failures and keep the pinned native checks scoped. [Validation](validation/part-2067-updated-ranked-worklist/README.md).

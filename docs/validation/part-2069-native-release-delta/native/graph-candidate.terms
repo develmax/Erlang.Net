@@ -1,0 +1,4 @@
+{[north,east,south],
+ [{east,south,second},{north,east,first}],
+ {error,{bad_edge,{south,north}},
+        {graph,acyclic_add_edge,4,[{file,"graph.erl"},{line,488}]}}}.
