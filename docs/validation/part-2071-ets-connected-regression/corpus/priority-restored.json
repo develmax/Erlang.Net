@@ -1,0 +1,36 @@
+{
+  "Observed": "2026-11-29T10:55:14.1100950+03:00",
+  "Confirmed": [
+    {
+      "Lane": "lane-1",
+      "Pid": 34112,
+      "Previous": "BelowNormal",
+      "Current": "Normal"
+    },
+    {
+      "Lane": "lane-2",
+      "Pid": 11520,
+      "Previous": "BelowNormal",
+      "Current": "Normal"
+    },
+    {
+      "Lane": "lane-3",
+      "Pid": 44460,
+      "Previous": "BelowNormal",
+      "Current": "Normal"
+    },
+    {
+      "Lane": "lane-4",
+      "Pid": 25448,
+      "Previous": "BelowNormal",
+      "Current": "Normal"
+    },
+    {
+      "Lane": "lane-5",
+      "Pid": 41796,
+      "Previous": "BelowNormal",
+      "Current": "Normal"
+    }
+  ],
+  "Reason": "The exclusion interval for project validation completed"
+}

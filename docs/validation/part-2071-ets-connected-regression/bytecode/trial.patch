@@ -1,0 +1,52 @@
+diff --git a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs b/D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/source-built-pass-bytecode/BeamSourcePassCompiler.cs
+index 23aa65738..e35b9564c 100644
+--- a/C:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net/src/Compiler/Erlang.Compiler/Compilation/BeamSourcePassCompiler.cs
++++ b/D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/source-built-pass-bytecode/BeamSourcePassCompiler.cs
+@@ -27,10 +27,45 @@ public sealed class BeamSourcePassCompiler : IAsyncDisposable
+         try
+         {
+             compiler.RegisterHostServices();
+-            foreach (ModuleDefinition module in passModules)
++            ModuleDefinition[] definitions = passModules.ToArray();
++            string? passBytecode = Environment.GetEnvironmentVariable("ERLANG_PASS_TRIAL_SOURCE_BUILT_IMAGE");
++            string? bytecodeModule = passBytecode is null ? null : Path.GetFileNameWithoutExtension(passBytecode);
++            if (bytecodeModule is not null && !definitions.Any(module => module.Name == bytecodeModule))
++            {
++                throw new InvalidOperationException("Trial input has no admitted source pass definition.");
++            }
++
++            foreach (ModuleDefinition module in definitions)
+             {
+                 cancellation.ThrowIfCancellationRequested();
+-                compiler.RegisterModule(module with { UsesHostPassBindings = true });
++                if (module.Name != bytecodeModule)
++                {
++                    compiler.RegisterModule(module with { UsesHostPassBindings = true });
++                }
++            }
++
++            if (passBytecode is not null)
++            {
++                var dependencies = new BeamDependencySelection(
++                    definitions.Select(module => module.Name).Concat(runtime.Modules.Exports.Select(export => export.Module))
++                );
++                using PreparedBeamImage prepared = runtime.Modules.PrepareBeam(
++                    File.ReadAllBytes(passBytecode),
++                    dependencies
++                );
++                if (prepared.Name != bytecodeModule)
++                {
++                    throw new InvalidOperationException("Trial source pass image does not match its admitted name.");
++                }
++
++                await runtime.InitializeModulesAsync(registry =>
++                {
++                    BeamPublicationResult published = registry.PublishPreparedBeam(prepared);
++                    if (published.Status != BeamPublicationStatus.Published)
++                    {
++                        throw new InvalidOperationException($"Trial source pass publish failed: {published}");
++                    }
++                });
+             }
+ 
+             return compiler;

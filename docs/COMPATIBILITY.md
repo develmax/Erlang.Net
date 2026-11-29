@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2071 verifies the indexed ETS package against the complete managed catalog and the original native and packaging scopes. The registry remains at 733 MFAs, with 180 verified, 514 needing verification and 39 known differences. The native release sample has seven exact images and one preloaded preparation-only case. [Validation](validation/part-2071-ets-connected-regression/README.md).
+
 Part 2070 preserves exact integer ETS key grouping, mixed numeric key semantics and fixation in the selected runtime contracts. Two complete source-built release images match and load. Public exports and classifications stay unchanged. [Validation](validation/part-2070-ets-integer-index/README.md).
 
 Part 2069 adds 16 exact physical BEAM outputs and Windows ERTS preparation results, with selected record expansion and graph execution and rejection cases. Whole-release acceptance continues. [Validation](validation/part-2069-native-release-delta/README.md).

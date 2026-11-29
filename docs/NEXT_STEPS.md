@@ -1,8 +1,8 @@
 # Next steps
 
-Run the connected project gate and all 1,366 uncached comparisons on the indexed ETS package. Its source-only audit includes 63 inliner inputs and broader ETS dependencies. Complete readiness from the resulting full test report. [Validation](validation/part-2070-ets-integer-index/README.md).
+Continue the 1,366-path uncached Windows release comparison on the indexed ETS assembly set. Preserve the first actual non-equal row and its physical image, then rank affected functions by the earliest common compiler pass. The release snapshot has seven exact completed paths and 1,359 pending paths. The connected project regression and readiness are archived. [Validation](validation/part-2071-ets-connected-regression/README.md).
 
-Use the 655-path historical worklist with the active acceptance report. Native verification already covers the first 33 persisted outputs. Retain the first actual failure for common-pass analysis. [Validation](validation/part-2069-native-release-delta/README.md).
+Consult the 654-path historical worklist when a fresh result differs. The current uncached run and the archived worklist each retain their own input and comparison identities. [Ranked worklist](validation/part-2071-ets-connected-regression/worklist/cumulative-summary.terms).
 
 Keep the current pinned assembly set and four running lanes. Preserve the first actual source-pass residual and recover its shared cause before changing inputs. [Validation](validation/part-2068-large-root-observation/README.md).
 

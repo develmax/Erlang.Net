@@ -7875,7 +7875,7 @@
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsPrimaryIndex420.cs",
-      "Sha256": "5BA76454987A2CFE7253A96EB20E912550AA48D64B6A55F573481EA5361261E7"
+      "Sha256": "8CE60CCF8D2E312ED259CE956161128BEAEE98FDF202AF3DA76C43C52C52DA3C"
     },
     {
       "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsQueryBinding414.cs",
@@ -34605,8 +34605,8 @@
       "Key": "rpc:call/5"
     }
   ],
-  "ComparisonTestReport": "validation/part-2044-inline-ets-provider/repository-gate/tests.json",
-  "LocalPassedTests": 10717,
+  "ComparisonTestReport": "validation/part-2063-connected-regression-continuation/tests.json",
+  "LocalPassedTests": 10718,
   "RegisteredMfas": 733,
   "PreviousRegisteredMfas": 733,
   "RegisteredMfaDelta": 0,
@@ -34682,6 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2071 applies exact integer ETS group indexing and preserves previous physical ordering. The complete managed catalog has 10,718 passing cases across the original execution and three focused recoveries. The registry retains its previous classification.",
         "Selectable erts_internal with multi-scheduling and node/dist inventory. OTP 29.1.1 focused evidence is recorded in validation/erts-internal-part-593/.",
         "Part557: real persistent native async accounting and authenticated physical ownership; independent logical port close, reservation rollback/reason retirement, terminal source-tail cause and successful-return cancellation boundary including no-op. Final23native and101affected EACH Debug/Release with470raw/93inputs/Pending4820 and16admissions; whole statistics/platform/default-poll scope and final-head CI remain open.",
         "Part533 scoped guest-message custody: explicit queue/recipient/origin ownership; trusted Source/BEAM receives, protected snapshots and ordered process_info replies; opaque Host input transactions; current native ETS/persistent identity detachment; reentrant closure and asynchronous queue retirement respecting the specific ETS-observation fence and default-scheduler physical continuations independent of actor affinity. Complete9294-test Windows report preserves every9263 authenticated previous CI name. Actual original atomics/counters, unchanged original BEAM send lifetime and both native-loader whole queue/family streams pass. These finite foundations do not promote whole P1/P2/P4 or public API contracts.",
@@ -34861,6 +34862,7 @@
       "Project": "src/Compiler/Erlang.Compiler",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2071 confirms an exact source-built erlang.beam and Windows ERTS preparation. The complete 1,366-path uncached comparison continues on the indexed ETS runtime.",
         "Part 1989 passed all 10,410 managed cases and the complete linked gate. The release has 513 byte-exact files and 48 new normalized bodies with zero losses.",
         "Part 1988 passed all 10,397 linked managed cases. The uncached Windows release records 513 exact images and 17 normalized gains with zero losses.",
         "Part 1987 records 603 focused passes and 63 normalized instruction gains with zero losses. The 1,366-file Windows release remains at 512 exact files. The linked repository source is still Part 1983.",

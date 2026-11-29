@@ -1,0 +1,192 @@
+{
+  "Observed": "2026-11-29T10:43:45.3537145+03:00",
+  "JsonSha256": "7DEE1FD4609CEAF2F0A8BDCBB50F0821ECB1377292EBC21B6DE9BA7C68E5A654",
+  "PreviousReport": "validation/part-2063-connected-regression-continuation/tests.json",
+  "TestSnapshotSha256": "2F2D1BD03C161571743459A5C2704E6DE7FD1FFFDF210928E947E870DB170171",
+  "MarkdownSha256": "9CBEF7A94F6D0AB02CE11EC9D45086AF18E94BF0C650A64D27101EF1585698F3",
+  "Statuses": [
+    {
+      "Name": "Known differences",
+      "Count": 39
+    },
+    {
+      "Name": "Needs verification",
+      "Count": 514
+    },
+    {
+      "Name": "Verified compatible",
+      "Count": 180
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "application",
+      "RegisteredMfas": 4,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 4,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "binary",
+      "RegisteredMfas": 31,
+      "VerifiedCompatibleMfas": 31,
+      "NeedsVerificationMfas": 0,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "erlang",
+      "RegisteredMfas": 351,
+      "VerifiedCompatibleMfas": 83,
+      "NeedsVerificationMfas": 255,
+      "KnownDifferenceMfas": 13,
+      "Delta": 0
+    },
+    {
+      "Name": "erpc",
+      "RegisteredMfas": 3,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 3,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "error_logger",
+      "RegisteredMfas": 2,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 2,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "erts_internal",
+      "RegisteredMfas": 7,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 7,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "gen_server",
+      "RegisteredMfas": 10,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 10,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "io",
+      "RegisteredMfas": 1,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 1,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "lists",
+      "RegisteredMfas": 91,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 91,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "logger",
+      "RegisteredMfas": 26,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 26,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "maps",
+      "RegisteredMfas": 34,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 34,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "math",
+      "RegisteredMfas": 26,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 26,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "ordsets",
+      "RegisteredMfas": 21,
+      "VerifiedCompatibleMfas": 6,
+      "NeedsVerificationMfas": 0,
+      "KnownDifferenceMfas": 15,
+      "Delta": 0
+    },
+    {
+      "Name": "proc_lib",
+      "RegisteredMfas": 39,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 28,
+      "KnownDifferenceMfas": 11,
+      "Delta": 0
+    },
+    {
+      "Name": "proplists",
+      "RegisteredMfas": 22,
+      "VerifiedCompatibleMfas": 22,
+      "NeedsVerificationMfas": 0,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "queue",
+      "RegisteredMfas": 38,
+      "VerifiedCompatibleMfas": 38,
+      "NeedsVerificationMfas": 0,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "records",
+      "RegisteredMfas": 8,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 8,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "rpc",
+      "RegisteredMfas": 2,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 2,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "string",
+      "RegisteredMfas": 1,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 1,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "supervisor",
+      "RegisteredMfas": 14,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 14,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    },
+    {
+      "Name": "sys",
+      "RegisteredMfas": 2,
+      "VerifiedCompatibleMfas": 0,
+      "NeedsVerificationMfas": 2,
+      "KnownDifferenceMfas": 0,
+      "Delta": 0
+    }
+  ],
+  "PublishedJsonSha256": "B948A903B9713C646C391AC9424E1290B383EF5E319782FF68E79C6B9A1A4D7A"
+}

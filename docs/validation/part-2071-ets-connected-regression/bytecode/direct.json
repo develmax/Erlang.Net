@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\cerl_inline.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\cerl_inline.erl",
+      "Detail": "Original length 81504, generated length 86684. AtU8 5301-\u003E5557, Code 25428-\u003E29630, ImpT 2176-\u003E2212, ExpT 64-\u003E64, FunT 796-\u003E796, LitT 476-\u003E486, LocT 2116-\u003E2572, Attr 39-\u003E39, Line 1572-\u003E1894, Type 130-\u003E22",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\core_lib.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\core_lib.erl",
+      "Detail": "Original length 11984, generated length 11944. AtU8 947-\u003E721, Code 2183-\u003E2650, ImpT 64-\u003E76, ExpT 52-\u003E52, FunT 388-\u003E172, LocT 352-\u003E268, Attr 314-\u003E314, Line 96-\u003E100",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

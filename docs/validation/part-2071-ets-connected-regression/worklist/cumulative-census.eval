@@ -1,0 +1,16 @@
+[PreviousSummary, SubsetSummary, Output]=init:get_plain_arguments(),
+{ok,[Old]}=file:consult(PreviousSummary),
+{ok,[Subset]}=file:consult(SubsetSummary),
+Archived=archived_source_matches, Pending=needs_source_witness,
+Seen=maps:from_list(Subset),
+true=length(Old)=:=maps:size(Seen),
+Combined=[begin
+    Current=maps:get(F,Seen),
+    {Count,Functions}=maps:get(Archived,Current,{0,0}),
+    {OldCount,OldFunctions}=maps:get(Archived,Previous,{0,0}),
+    Remaining={PendingCount,PendingFunctions}=maps:get(Pending,Current,{0,0}),
+    {PendingCount+Count,PendingFunctions+Functions} =:= maps:get(Pending,Previous,{0,0}) orelse erlang:error({bad_historical_delta,F}),
+    {F,#{Archived=>{OldCount+Count,OldFunctions+Functions},Pending=>Remaining}}
+end || {F,Previous} <- Old],
+ok=file:write_file(Output,io_lib:format("~tp.~n",[Combined])),
+halt().

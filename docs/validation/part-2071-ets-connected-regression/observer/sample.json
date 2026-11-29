@@ -1,0 +1,323 @@
+{
+  "Threads": [
+    {
+      "Thread": "Thread (25520)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (41544)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (17292)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1486.476955852692
+    },
+    {
+      "Thread": "Thread (45232)",
+      "Unit": "milliseconds",
+      "InEvaluation": 629.6472621313069
+    },
+    {
+      "Thread": "Thread (17240)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2087.882846205728
+    },
+    {
+      "Thread": "Thread (30828)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1599.9124850019443
+    },
+    {
+      "Thread": "Thread (43604)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2273.078817887489
+    },
+    {
+      "Thread": "Thread (41012)",
+      "Unit": "milliseconds",
+      "InEvaluation": 4100.467925029918
+    },
+    {
+      "Thread": "Thread (45044)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2175.5800625827796
+    },
+    {
+      "Thread": "Thread (21936)",
+      "Unit": "milliseconds",
+      "InEvaluation": 5071.097855051039
+    },
+    {
+      "Thread": "Thread (36752)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2274.528334079162
+    },
+    {
+      "Thread": "Thread (37384)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1616.276898623472
+    },
+    {
+      "Thread": "Thread (10872)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1376.2768741237605
+    },
+    {
+      "Thread": "Thread (35420)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2278.3454970428484
+    },
+    {
+      "Thread": "Thread (32848)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1404.6730707895292
+    },
+    {
+      "Thread": "Thread (21124)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1218.4380061405236
+    },
+    {
+      "Thread": "Thread (38200)",
+      "Unit": "milliseconds",
+      "InEvaluation": 718.8498434854544
+    },
+    {
+      "Thread": "Thread (39008)",
+      "Unit": "milliseconds",
+      "InEvaluation": 458.9599553337007
+    },
+    {
+      "Thread": "Thread (29464)",
+      "Unit": "milliseconds",
+      "InEvaluation": 370.31694705295604
+    },
+    {
+      "Thread": "Thread (18004)",
+      "Unit": "milliseconds",
+      "InEvaluation": 263.6758377409019
+    },
+    {
+      "Thread": "Thread (43012)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (42224)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (27568)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2912.45063752406
+    },
+    {
+      "Thread": "Thread (25076)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1584.6214743368125
+    },
+    {
+      "Thread": "Thread (8004)",
+      "Unit": "milliseconds",
+      "InEvaluation": 1987.7417109269973
+    },
+    {
+      "Thread": "Thread (39140)",
+      "Unit": "milliseconds",
+      "InEvaluation": 2040.1522172819186
+    },
+    {
+      "Thread": "Thread (43744)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (7116)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (23324)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (42380)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (45680)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (23696)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (26100)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (5656)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (42964)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (43828)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (45432)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (37376)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    },
+    {
+      "Thread": "Thread (25008)",
+      "Unit": "milliseconds",
+      "InEvaluation": 0
+    }
+  ],
+  "Leaf": [
+    [
+      "CPU_TIME",
+      31571.446602557087
+    ],
+    [
+      "UNMANAGED_CODE_TIME",
+      8358.004622055592
+    ],
+    [
+      "Erlang.Runtime!Erlang.RuntimeKnownNodes.Observe(class Erlang.Term)",
+      0.0001495990682833792
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.Execution+<EvaluateCore>d__24.MoveNext()",
+      4.609125333843167e-05
+    ],
+    [
+      "Erlang.Runtime!Erlang.ModuleRegistry.CallWithDispatch(class Erlang.ProcessContext,class System.String,class System.String,class Erlang.Term[],value class Erlang.ModuleCallDispatchKind&,bool&,class System.Func`2<class Erlang.ProcessContext,class System.IDisposable>)",
+      2.2412107718139396e-05
+    ],
+    [
+      "System.Private.CoreLib.il!System.Collections.Generic.HashSet`1[System.__Canon].Resize(int32,bool)",
+      9.21954699606431e-06
+    ],
+    [
+      "System.Private.CoreLib.il!System.Collections.Generic.GenericComparer`1[System.__Canon].Compare(!0,!0)",
+      9.193612413582741e-06
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.ExpressionBindings.Merge(class System.Collections.Generic.IReadOnlyDictionary`2<class System.String,class Erlang.Term>,class System.Collections.Generic.IReadOnlyDictionary`2<class System.String,class Erlang.Term>)",
+      8.566280939703574e-06
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.Execution+<InvokeTargetAsync>d__33.MoveNext()",
+      8.305925689455762e-06
+    ],
+    [
+      "System.Private.CoreLib.il!System.Runtime.EH.DispatchEx(value class System.Runtime.StackFrameIterator&,value class ExInfo&)",
+      7.502556627514423e-06
+    ],
+    [
+      "Erlang.Runtime!Erlang.ModuleRegistry.InvokeSelectedCore506(class Erlang.ProcessContext,class System.String,class System.String,class Erlang.Term[],class Erlang.ErlangFunction,class Erlang.ModuleCodeImage,class System.IDisposable)",
+      5.404283911047969e-06
+    ],
+    [
+      "System.Collections.il!System.Collections.Generic.Stack`1[System.__Canon].PushWithResize(!0)",
+      3.837203621515073e-06
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.CompiledExpressionBindings+<EvaluateList>d__0.MoveNext()",
+      3.3956551988012507e-06
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.Execution+<Evaluate>d__23.MoveNext()",
+      3.009992269653594e-06
+    ],
+    [
+      "System.Private.CoreLib.il!System.Threading.Tasks.TaskSchedulerAwaitTaskContinuation+<>c.<Run>b__2_0(class System.Object)",
+      2.9264397198858205e-06
+    ],
+    [
+      "Erlang.Runtime!Erlang.ProcessContext+SourceLocationScope.Dispose()",
+      2.2472377168014646e-06
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.SourceStoredFunctionRecipe.Register(class Erlang.RuntimeFunctionEntries,class Erlang.Compiler.ModuleDefinition,class Erlang.LocalFunctionIdentity,class Fun,class System.String,class System.Collections.Generic.IEnumerable`1<class System.String>,class Erlang.ModuleCodeImage,int32)",
+      1.452636752219405e-06
+    ],
+    [
+      "System.Private.CoreLib.il!System.Collections.Generic.Dictionary`2[System.__Canon,System.__Canon].Initialize(int32)",
+      1.2529371815617196e-06
+    ],
+    [
+      "Erlang.Runtime!Erlang.ProcessTermHeap506.ValidateLocalGraph(class Erlang.Term)",
+      1.1108404578408226e-06
+    ],
+    [
+      "Erlang.Otp.Stdlib!Erlang.ListFunctions+<Run>d__0.MoveNext()",
+      9.618761396268383e-07
+    ],
+    [
+      "Erlang.Terms!Erlang.TermOrder.ComparePurposeSnapshot(class Erlang.Term,class Erlang.Term,bool,value class Erlang.NodeComparisonContext&,value class Erlang.TermComparisonPurpose)",
+      8.07952801551437e-07
+    ],
+    [
+      "System.Private.CoreLib.il!System.Threading.Tasks.TaskExceptionHolder.AddFaultException(class System.Object)",
+      6.776811005693162e-07
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.Execution+<InvokeFrameCore506>d__14.MoveNext()",
+      5.556112228077836e-07
+    ],
+    [
+      "Erlang.Runtime!Erlang.ProcessDictionary.TryGetValue(class Erlang.Term,class Erlang.Term&)",
+      4.1255952965002507e-07
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.ComprehensionExecution+<>c__DisplayClass3_0+<<Evaluate>g__Qualifiers|2>d.MoveNext()",
+      2.1686537365894765e-07
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.ClosureCaptures+Collector.Parallel(class System.Collections.Generic.IEnumerable`1<class Erlang.Compiler.Expr>,class System.Collections.Generic.HashSet`1<class System.String>)",
+      1.6193394003494177e-07
+    ],
+    [
+      "Erlang.Compiler!Erlang.Compiler.Execution+<InvokeAnonymousFrameCore506>d__19.MoveNext()",
+      1.2493092071963474e-07
+    ],
+    [
+      "System.Private.CoreLib.il!System.Threading.Tasks.Task.TrySetException(class System.Object)",
+      1.117696228902787e-07
+    ],
+    [
+      "Erlang.Runtime!Erlang.RuntimeMapPut.Put(class Erlang.ProcessRuntime,class Erlang.MapTerm,class Erlang.Term,class Erlang.Term)",
+      5.359834176488221e-08
+    ]
+  ],
+  "Inclusive": {
+    "Bindings": 18293.521474204234,
+    "Registry": 29113.08345397931,
+    "Observe": 22101.795530931668,
+    "Exceptions": 2716.220422828699
+  }
+}

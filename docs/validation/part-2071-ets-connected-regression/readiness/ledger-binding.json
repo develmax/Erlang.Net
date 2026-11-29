@@ -1,0 +1,25 @@
+{
+  "CurrentLedger": "38C9133F83DE2BF1E75A80218243CD20CA525CA10608EFCEF8AE9418CE33D16A",
+  "PriorLedger": "A84E796EE9AB57A034F962562822A5E7E05ECCAA6BEDF7DF103E12078C76D7CD",
+  "PackagesUseCurrentEtsTest": true,
+  "RegistryStatusCounts": [
+    {
+      "Name": "Known differences",
+      "Count": 39
+    },
+    {
+      "Name": "Needs verification",
+      "Count": 514
+    },
+    {
+      "Name": "Verified compatible",
+      "Count": 180
+    }
+  ],
+  "EtsRows": 0,
+  "Proof": "3859BD5D14079FBCCF317B446B663E5C0694D89F0669689048A0D3177A26E6C4",
+  "CurrentSourceSha256": "8CE60CCF8D2E312ED259CE956161128BEAEE98FDF202AF3DA76C43C52C52DA3C",
+  "PriorSourceSha256": "5BA76454987A2CFE7253A96EB20E912550AA48D64B6A55F573481EA5361261E7",
+  "Reviewed": "2026-11-29T10:42:46.6419403+03:00",
+  "Path": "src/Runtime/Erlang.Runtime.Core/Storage/EtsPrimaryIndex420.cs"
+}

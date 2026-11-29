@@ -1,0 +1,48 @@
+{
+  "Observed": "2026-11-29T10:55:14.5359158+03:00",
+  "Revision": "40acbf4b1f2847a0b2aefa93a4c9b462b15d744c",
+  "Reference": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Scope": 1366,
+  "Compared": 7,
+  "Missing": 1359,
+  "Counts": {
+    "Equal": 7,
+    "Different": 0,
+    "Unsupported": 0,
+    "SourceRejected": 0
+  },
+  "Other": {},
+  "Lanes": [
+    {
+      "Lane": "lane-1",
+      "Compared": 1,
+      "Assigned": 273,
+      "Exit": null
+    },
+    {
+      "Lane": "lane-2",
+      "Compared": 1,
+      "Assigned": 274,
+      "Exit": null
+    },
+    {
+      "Lane": "lane-3",
+      "Compared": 1,
+      "Assigned": 273,
+      "Exit": null
+    },
+    {
+      "Lane": "lane-4",
+      "Compared": 3,
+      "Assigned": 273,
+      "Exit": null
+    },
+    {
+      "Lane": "lane-5",
+      "Compared": 1,
+      "Assigned": 273,
+      "Exit": null
+    }
+  ],
+  "NonEqual": []
+}

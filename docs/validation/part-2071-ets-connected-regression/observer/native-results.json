@@ -1,0 +1,34 @@
+[
+  {
+    "Leg": "parent",
+    "Path": "lib\\compiler-10.0.6\\ebin\\sys_pre_attributes.beam",
+    "Equal": true,
+    "SHA256": "38AD012A44977E9F654A9E0B40345100494808711C398A4268B17A0CC1B30CBD",
+    "ErlangLoaded": true,
+    "AttributeProbe": true
+  },
+  {
+    "Leg": "parent",
+    "Path": "lib\\inets-9.8\\ebin\\http_uri.beam",
+    "Equal": true,
+    "SHA256": "7D7A512D72E116DE1A9CD8E72338D2D4B03D56923783BCE834B35C69DA0A575E",
+    "ErlangLoaded": true,
+    "AttributeProbe": false
+  },
+  {
+    "Leg": "candidate",
+    "Path": "lib\\compiler-10.0.6\\ebin\\sys_pre_attributes.beam",
+    "Equal": true,
+    "SHA256": "38AD012A44977E9F654A9E0B40345100494808711C398A4268B17A0CC1B30CBD",
+    "ErlangLoaded": true,
+    "AttributeProbe": true
+  },
+  {
+    "Leg": "candidate",
+    "Path": "lib\\inets-9.8\\ebin\\http_uri.beam",
+    "Equal": true,
+    "SHA256": "7D7A512D72E116DE1A9CD8E72338D2D4B03D56923783BCE834B35C69DA0A575E",
+    "ErlangLoaded": true,
+    "AttributeProbe": false
+  }
+]

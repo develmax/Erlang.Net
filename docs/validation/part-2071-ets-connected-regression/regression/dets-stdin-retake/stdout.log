@@ -1,0 +1,8 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS runtime/dets/managed-public-otp-contracts
+PASS runtime/dets/original-public-otp-contracts
+Expect corrupt table:
+PASS runtime/dets/managed-upstream-cases
+Expect corrupt table:
+PASS runtime/dets/original-upstream-cases
+4/4 passed

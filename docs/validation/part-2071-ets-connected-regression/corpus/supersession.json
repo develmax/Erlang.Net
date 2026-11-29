@@ -1,0 +1,13 @@
+{
+  "PriorObservation": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/superseded-progress.json",
+  "StoppedPids": [
+    15212,
+    32804,
+    44180,
+    37372
+  ],
+  "Supersedes": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/acceptance-server-lanes-2066/partition-v2.json",
+  "Recorded": "2026-11-29T09:25:17.7628946+03:00",
+  "Reason": "The final staged ETS index changed. Compiler source reachability through compiler, lint and doc invalidates results of the previous runtime for final acceptance.",
+  "Revision": "40acbf4b1f2847a0b2aefa93a4c9b462b15d744c"
+}
