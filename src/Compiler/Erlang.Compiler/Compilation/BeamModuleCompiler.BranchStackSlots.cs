@@ -15,7 +15,8 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<int>? trimEpochOwners = null,
         int? firstOwnedInstruction = null,
         bool allowSerialTryHandlers = false,
-        bool allowNestedTryHandlers = false
+        bool allowNestedTryHandlers = false,
+        BranchStackRewrites? rewrites = null
     )
     {
         if (entry + 1 >= end || body[entry].Definition.Opcode != Label)
@@ -233,9 +234,9 @@ internal sealed partial class BeamModuleCompiler
             {
                 BeamOperand operand = instruction.Operands[position];
                 bool exceptionExit = operand.Value.IsZero
-                    && ((allowGcBifExceptionExit && handlerEntry < 0 || serialEntries is not null)
+                    && ((allowGcBifExceptionExit && (handlerEntry < 0 || rewrites is not null) || serialEntries is not null)
                         && opcode is GcBifOne or GcBifTwo or GcBifThree
-                        || serialEntries is not null && opcode is BifOne or BifTwo or BifThree);
+                        || (serialEntries is not null || rewrites is not null) && opcode is BifOne or BifTwo or BifThree);
                 if (!call && !exceptionExit && opcode is not (TryEnter or CatchEnter)
                     && operand.Kind == BeamOperandParameters.Label && operand.Value != clauseFailure)
                 {
@@ -345,28 +346,42 @@ internal sealed partial class BeamModuleCompiler
             AddStackInterference(inner, outer, conflicts);
         }
 
-        bool changed;
-        do
+        ComputeLive();
+        if (rewrites is not null)
         {
-            changed = false;
-            for (int index = effects.Length - 1; index >= 0; index--)
+            PlanBranchStackCopies(
+                body,
+                start,
+                effects,
+                live,
+                exceptional,
+                rewrites
+            );
+            if (rewrites.Removed.Count == 0)
             {
-                var (reads, writes, fallsThrough, targets) = effects[index];
-                BigInteger next = fallsThrough ? live[index + 1] : BigInteger.Zero;
-                // A failing instruction defines its destination on the fallthrough edge only.
-                BigInteger before = reads | (next & ~writes);
-                if (targets is not null)
+                return null;
+            }
+
+            Array.Clear(live);
+            ComputeLive();
+            Array.Fill(firstUse, int.MaxValue);
+            for (int index = 0; index < effects.Length; index++)
+            {
+                if (body[start + index].Definition.Opcode == InitYRegisters)
                 {
-                    foreach (int target in targets)
-                    {
-                        before |= live[target];
-                    }
+                    continue;
                 }
 
-                changed |= before != live[index];
-                live[index] = before;
+                BigInteger mentioned = effects[index].Reads | effects[index].Writes;
+                for (int slot = 0; slot < frame; slot++)
+                {
+                    if (!(mentioned & masks[slot]).IsZero && firstUse[slot] == int.MaxValue)
+                    {
+                        firstUse[slot] = start + index;
+                    }
+                }
             }
-        } while (hasBackEdge && changed);
+        }
 
         for (int index = 0; index < effects.Length; index++)
         {
@@ -389,8 +404,8 @@ internal sealed partial class BeamModuleCompiler
                     || allowAtomicProjectionAliasing && trim == end && (handlerEntry < 0
                         ? IsAtomicStackProjection(instruction)
                         : handlerFreeInstructions?[index] == true && IsAtomicStackAliasCandidate(instruction)
-                            && !instruction.Operands.Any(operand => operand.Kind == BeamOperandParameters.Y
-                                && operand.Value == handlerSlot));
+                            && (rewrites is not null || !instruction.Operands.Any(operand => operand.Kind == BeamOperandParameters.Y
+                                && operand.Value == handlerSlot)));
                 BigInteger occupied = next | (readsBeforeWrite ? BigInteger.Zero : reads)
                     | (initializes ? BigInteger.Zero : writes);
                 if (targets is not null && (exceptional?.Contains(index) == true
@@ -438,7 +453,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        if (groups.Count == 0 || groups.Count >= frame
+        if (groups.Count == 0 && rewrites is null || groups.Count >= frame
             || tagDepths is not null && tagDepths.GroupBy(slot => slot.Value)
                 .Any(level => level.Select(slot => slots[slot.Key]).Distinct().Count() != 1))
         {
@@ -453,7 +468,59 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        if (rewrites is not null)
+        {
+            for (int index = 0; index < effects.Length; index++)
+            {
+                if (body[start + index].Definition.Opcode != InitYRegisters)
+                {
+                    continue;
+                }
+
+                BigInteger later = live[index + 1];
+                var safe = new HashSet<int>();
+                foreach (BeamOperand operand in body[start + index].Operands.Skip(1))
+                {
+                    int cleared = (int)operand.Value;
+                    int home = slots[cleared];
+                    if (home >= 0 && !Enumerable.Range(0, frame).Any(other =>
+                        other != cleared && slots[other] == home && !(later & masks[other]).IsZero))
+                    {
+                        safe.Add(cleared);
+                    }
+                }
+
+                rewrites.Clears.Add(start + index, safe);
+            }
+        }
+
         return (groups.Count, slots, trim < end ? (trim, removed, keptSlots) : null);
+
+        void ComputeLive()
+        {
+            bool changed;
+            do
+            {
+                changed = false;
+                for (int index = effects.Length - 1; index >= 0; index--)
+                {
+                    var (reads, writes, fallsThrough, targets) = effects[index];
+                    BigInteger next = fallsThrough ? live[index + 1] : BigInteger.Zero;
+                    // A failing instruction defines its destination on the fallthrough edge only.
+                    BigInteger before = reads | (next & ~writes);
+                    if (targets is not null)
+                    {
+                        foreach (int target in targets)
+                        {
+                            before |= live[target];
+                        }
+                    }
+
+                    changed |= before != live[index];
+                    live[index] = before;
+                }
+            } while (hasBackEdge && changed);
+        }
 
         bool InTrimmedEpoch(int index) => trimEpochOwners is null
             ? index > trim

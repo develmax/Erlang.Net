@@ -19,6 +19,7 @@ internal static class BeamFramePlacementChecks
         CheckReceiveLoopHeader();
         CheckSharedTupleFrames();
         await CheckNestedCallDecisionFrames();
+        await CheckGuardedFrameJoins();
     }
 
     private const string SharedTupleFixture = "beam_shared_checked_tuple_frames.erl";
@@ -142,6 +143,110 @@ internal static class BeamFramePlacementChecks
 
             return Nil.Value;
         });
+    }
+
+    private const string GuardedFrameFixture = "beam_guarded_frame_joins.erl";
+    private const string WrongGuardedFrame = "Guard and handler continuations must preserve only the values that survive the next edge.";
+    private const string GuardedFrameSource = """
+        -module(beam_guarded_frame_joins).
+        -export([guarded/1, read_index/1, protected/2, retained/2]).
+        guarded(Nr) ->
+            Normal = erlang:system_info(schedulers),
+            Cpu = Normal + erlang:system_info(dirty_cpu_schedulers),
+            case Nr of
+                _ when Nr =< Normal -> normal;
+                _ when Nr =< Cpu -> cpu;
+                _ -> io
+            end.
+        read_index(Dir) ->
+            case file:open(Dir ++ "/index", [raw, read]) of
+                {ok, Fd} ->
+                    Result = case catch file:read(Fd, 1) of
+                        {ok, [Index]} -> {ok, Index};
+                        _ -> error
+                    end,
+                    ok = file:close(Fd),
+                    Result;
+                _ -> error
+            end.
+        protected(Mode, Value) when is_atom(Mode) ->
+            try need(Value) of
+                N when is_integer(N) -> {ok, N};
+                Other -> {other, Other}
+            catch
+                error:Reason -> {caught, Reason}
+            end;
+        protected(_, Value) -> {plain, Value}.
+        retained(Old, Value) ->
+            try need(Value) of
+                Result -> {ok, Result}
+            catch
+                error:Reason -> {Old, Reason}
+            end.
+        need(fail) -> erlang:error(failed);
+        need(Value) -> Value.
+        """;
+
+    private static async Task CheckGuardedFrameJoins()
+    {
+        byte[] beam = CodeGeneration.CompileBeamModule(GuardedFrameSource, GuardedFrameFixture);
+        object code = Code(beam);
+        object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
+        object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
+        if (Width("guarded") != 2 || Width("read_index") >= 4)
+        {
+            throw new InvalidOperationException(WrongGuardedFrame);
+        }
+
+        await using var runtime = new ProcessRuntime();
+        await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        BeamModule image = BeamModule.Prepare(beam);
+        await actor.InvokeAsync(async context =>
+        {
+            Term mode = Term.A("active");
+            Term number = Term.I(7);
+            Term value = Term.A("value");
+            if (!Term.Tuple(Term.A("ok"), number).Equals(await image.Invoke(
+                context,
+                "protected",
+                mode,
+                number
+            ))
+                || !Term.Tuple(Term.A("other"), value).Equals(await image.Invoke(
+                    context,
+                    "protected",
+                    mode,
+                    value
+                ))
+                || !Term.Tuple(Term.A("caught"), Term.A("failed")).Equals(await image.Invoke(
+                    context,
+                    "protected",
+                    mode,
+                    Term.A("fail")
+                ))
+                || !Term.Tuple(Term.A("plain"), value).Equals(await image.Invoke(
+                    context,
+                    "protected",
+                    number,
+                    value
+                )))
+            {
+                throw new InvalidOperationException(WrongGuardedFrame);
+            }
+
+            return Nil.Value;
+        });
+
+        int Width(string function)
+        {
+            int index = Array.FindIndex(functions, value => (string)Property(value, "Name") == function);
+            int first = (int)Property(functions[index], "FirstInstructionIndex");
+            int next = (int)Property(functions[index + 1], "FirstInstructionIndex");
+            object allocation = instructions[first..next].Single(instruction =>
+                (byte)Property(Property(instruction, "Definition"), "Opcode") is Allocate or AllocateHeap);
+
+            return (int)(BigInteger)Property(((IEnumerable)Property(allocation, "Operands")).Cast<object>().First(), "Value");
+        }
     }
 
     private static void CheckDisjointDemands()

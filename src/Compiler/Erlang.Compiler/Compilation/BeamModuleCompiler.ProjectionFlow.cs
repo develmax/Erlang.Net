@@ -54,6 +54,8 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        internal IReadOnlyList<int> SuccessorsOf(int instruction) => successors[instruction];
+
         internal bool TryGetSingleForwardTarget(int from, int label, out int target) =>
             labels.TryGetValue(label, out target) && target > from
             && predecessors[target].Count == 1 && predecessors[target][0] == from;

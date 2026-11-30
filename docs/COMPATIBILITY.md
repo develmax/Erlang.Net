@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2081 confirms selected behavior and exports for all seven changed modules in Windows ERTS. Their source-level guard, join and exception cases are also exercised by an isolated oracle fixture. All 12 measured release byte comparisons remain Different. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
 Part 2080 retains the complete normalized net_adm body proof, validates the skipped-field fixture and prepares the final 15 images in Windows ERTS. The cohort retains 12 Different and 3 Equal controls. [Validation](validation/part-2080-dense-branch-projections/README.md).
 
 Part 2079 confirms the complete normalized instructions of net_adm:collect_host_nodes/2, selects nested decision behavior in Windows ERTS, and prepares all 15 measured images. Whole-file acceptance remains open across the 12-module cohort. [Validation](validation/part-2079-direct-branch-frames/README.md).

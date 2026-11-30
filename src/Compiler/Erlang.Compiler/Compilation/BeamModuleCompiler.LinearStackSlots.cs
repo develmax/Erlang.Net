@@ -28,7 +28,8 @@ internal sealed partial class BeamModuleCompiler
         bool atomicOnly,
         bool nestedCheckedEntriesOnly = false,
         IReadOnlySet<int>? entriesToCompact = null,
-        IReadOnlyDictionary<int, (int Count, int[] Slots)>? provenBranchLayouts = null
+        IReadOnlyDictionary<int, (int Count, int[] Slots)>? provenBranchLayouts = null,
+        BranchStackRewrites? branchRewrites = null
     )
     {
         using var output = new MemoryStream();
@@ -163,6 +164,22 @@ internal sealed partial class BeamModuleCompiler
             {
                 BeamInstruction instruction = body[index];
                 int next = body[index + 1].Offset;
+                if (branchRewrites?.Removed.Contains(index) == true)
+                {
+                    output.Write(code.Span[copied..instruction.Offset]);
+                    copied = next;
+                    continue;
+                }
+
+                if (branchRewrites?.ExtraHeapRoots.Contains(index) == true)
+                {
+                    // The original live count is zero and occupies one compact byte.
+                    output.Write(code.Span[copied..(next - CompactRegisterCountWidth(0))]);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                    copied = next;
+                    continue;
+                }
+
                 int originalShift = 0;
                 int allocatedShift = 0;
                 if (plan.Trim is { } trim && index >= trim.Index)
@@ -188,8 +205,9 @@ internal sealed partial class BeamModuleCompiler
                 {
                     // Clearing an old slot must leave its live alias intact.
                     int[] cleared = instruction.Operands.Skip(1)
+                        .Where(slot => branchRewrites?.Clears.GetValueOrDefault(index)?.Contains((int)slot.Value) != false)
                         .Select(slot => plan.Slots[(int)slot.Value + originalShift])
-                        .Where(register => register >= 0 && (atomicOnly || useValueLiveness || linear is null || !Enumerable.Range(0, plan.Slots.Length)
+                        .Where(register => register >= 0 && (branchRewrites is not null || atomicOnly || useValueLiveness || linear is null || !Enumerable.Range(0, plan.Slots.Length)
                             .Any(slot => plan.Slots[slot] == register
                                 && linear.Value.Uses[slot].First < index && linear.Value.Uses[slot].Last > index)))
                         .Select(register => register - allocatedShift)
@@ -224,6 +242,20 @@ internal sealed partial class BeamModuleCompiler
                     BeamCompactWriter.Write(output, BeamWire.UnsignedTag, plan.Count - allocatedShift);
                     _ = BeamCompactReader.Read(cursor);
                     copied = offset + cursor.Position;
+                    if (branchRewrites is not null && instruction.Definition.Opcode is Allocate or AllocateHeap)
+                    {
+                        int[] additional = branchRewrites.Removed.Where(at => entry < at && at < end)
+                            .Select(at => plan.Slots[(int)body[at].Operands[1].Value])
+                            .Where(slot => slot >= 0).Distinct().Order().ToArray();
+                        if (additional.Length != 0)
+                        {
+                            // A dropped store can have been the first initialization in this frame.
+                            output.Write(code.Span[copied..next]);
+                            WriteFrameInitialization(output, additional);
+                            copied = next;
+                        }
+                    }
+
                     continue;
                 }
 
@@ -238,7 +270,15 @@ internal sealed partial class BeamModuleCompiler
                     int logicalSlot = split is { } renamed && slot == renamed.Slot
                         && (index == renamed.Definition || index == renamed.Read) ? renamed.Replacement : slot;
                     output.Write(code.Span[copied..from]);
-                    BeamCompactWriter.Write(output, YRegisterTag, plan.Slots[logicalSlot + originalShift] - allocatedShift);
+                    if (branchRewrites?.Reads.TryGetValue((index, slot), out BeamOperand? replacement) == true)
+                    {
+                        WriteTupleJoinOperand(output, replacement);
+                    }
+                    else
+                    {
+                        BeamCompactWriter.Write(output, YRegisterTag, plan.Slots[logicalSlot + originalShift] - allocatedShift);
+                    }
+
                     copied = to;
                 }
             }

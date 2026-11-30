@@ -1,0 +1,39 @@
+[Manifest, Dir, Output] = init:get_plain_arguments(),
+{ok,[Items]} = file:consult(Manifest),
+Results = lists:map(fun({File,Path}) ->
+    Mod = list_to_atom(filename:basename(File, ".beam")),
+    {ok,Bytes} = file:read_file(Path),
+    true = code:unstick_mod(Mod),
+    {module,Mod} = code:load_binary(Mod,Path,Bytes),
+    Samples = case Mod of
+        asn1ct_func -> {asn1ct_func:need({binary,copy,1}), asn1ct_func:need({erlang,hd,1})};
+        sys_messages -> sys_messages:format_messages("fixture.erl", "test: ", [{none,erl_lint,{unbound_var,'X'}}], []);
+        eunit -> eunit:test(fun() -> ok end, [no_tty]);
+        os_mon ->
+            Key = system_memory_high_watermark,
+            ok = application:unset_env(os_mon, Key),
+            A = os_mon:get_env(memsup, Key),
+            ok = application:set_env(os_mon, Key, 0.85),
+            B = os_mon:get_env(memsup, Key),
+            ok = application:set_env(os_mon, Key, bad),
+            C = os_mon:get_env(memsup, Key),
+            {A,B,C};
+        scheduler ->
+            _ = erlang:system_flag(scheduler_wall_time, true),
+            {scheduler_wall_time, Stats} = scheduler:sample(),
+            lists:sort([{Tag, Id} || {Tag, Id, _, _} <- Stats]);
+        log_mf_h ->
+            {ok, State1} = log_mf_h:init(log_mf_h:init(Dir, 4096, 5)),
+            State1 = log_mf_h:terminate(normal, State1),
+            Index = filename:join(Dir, "index"),
+            ok = file:write_file(Index, <<3>>),
+            {ok, State2} = log_mf_h:init(log_mf_h:init(Dir, 4096, 5)),
+            State2 = log_mf_h:terminate(normal, State2),
+            {ok, IndexBytes} = file:read_file(Index),
+            {element(6, State1),element(6, State2),IndexBytes};
+        cprof -> {cprof:analyse(cprof),cprof:analyse(cprof,2)}
+    end,
+    {Mod,lists:sort(Mod:module_info(exports)),Samples}
+end, Items),
+ok = file:write_file(Output,io_lib:format("~tp.~n",[Results])),
+halt().

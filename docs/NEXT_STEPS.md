@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2081 instruction deltas to tackle the remaining projection and trim after log_mf_h:read_index_file/1 joins. Retain the new native guard and handler evidence while extending support to trimmed and receive frame epochs. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
 Continue with guarded and shared continuations after the validated dense-projection correction. Use the ranked Part 2079 data and preserve the final Part 2080 direct cohort. [Validation](validation/part-2080-dense-branch-projections/README.md).
 
 Extend the shared frame and Y allocation from checked call decision trees to guarded and joined continuations. Use os_mon:get_env/2 and log_mf_h:read_index_file/1 to separate nested dynamic calls and exceptional paths after selection. [Validation](validation/part-2079-direct-branch-frames/README.md).

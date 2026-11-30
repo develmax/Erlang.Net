@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2081 recomputes live Y values across guard, join and handler edges. Eight release functions now use one fewer slot. The 12 measured direct files remain Different and the three controls remain Equal. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
 Part 2080 preserves a dense X prefix in nested checked call leaves with skipped fields. The 12 direct and three control images reproduce Part 2079 bytes. Eight focused tests pass on the final emitter. [Validation](validation/part-2080-dense-branch-projections/README.md).
 
 Part 2079 places the shared frame and allocates multi-range Y homes for nested checked call decisions. The complete normalized collect_host_nodes/2 now agrees with OTP. The same 12 direct images remain Different and the three exact controls remain Equal. [Validation](validation/part-2079-direct-branch-frames/README.md).

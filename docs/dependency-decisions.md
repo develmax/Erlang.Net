@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2081 reuses the direct emitter dominance and stack edge analyses, the existing compact operand writer, and SDK collections. It follows pinned OTP 29.1.1 pre-codegen frame and liveness rules with no new dependency or reference bytes in production. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
 Part 2080 maintains dense X roots for the existing terminal call-decision lowering and uses the existing BEAM construction and frame logic. No dependency or OTP pin changed. [Validation](validation/part-2080-dense-branch-projections/README.md).
 
 Part 2079 reuses the direct compiler frame placement, terminal register plans, and SDK collections for the pinned OTP 29.1.1 beam_ssa_pre_codegen and SSA sink rules. No .NET package or reference runtime dependency was added. The OTP source remains the Apache-2.0 development oracle. [Validation](validation/part-2079-direct-branch-frames/README.md).

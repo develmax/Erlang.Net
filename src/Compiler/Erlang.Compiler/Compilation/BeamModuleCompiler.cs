@@ -1694,6 +1694,8 @@ internal sealed partial class BeamModuleCompiler(
         code = RemoveRepeatedFallthroughFrameWrites(code, labelCount) ?? code;
         code = ClearProtectedSendArgumentRoots(code, labelCount) ?? code;
         code = CompactDisjointTrySlotLifetimes(code, labelCount) ?? code;
+        code = ReallocateComplexBranchFrames(code, labelCount) ?? code;
+        code = PlaceGuardedEffectFrames(code, labelCount) ?? code;
         code = AnnotateSavedConsRecordFields(code, labelCount) ?? code;
         code = ScheduleDeclaredNativeFrameEntry(code, labelCount) ?? code;
         code = ClearRetiredConsSlotBeforeCall(code, labelCount) ?? code;
