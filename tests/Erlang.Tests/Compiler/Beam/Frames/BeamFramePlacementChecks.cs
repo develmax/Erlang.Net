@@ -149,7 +149,7 @@ internal static class BeamFramePlacementChecks
     private const string WrongGuardedFrame = "Guard and handler continuations must preserve only the values that survive the next edge.";
     private const string GuardedFrameSource = """
         -module(beam_guarded_frame_joins).
-        -export([guarded/1, read_index/1, protected/2, retained/2]).
+        -export([guarded/1, read_index/1, read_tagged/1, read_pair/1, protected/2, retained/2]).
         guarded(Nr) ->
             Normal = erlang:system_info(schedulers),
             Cpu = Normal + erlang:system_info(dirty_cpu_schedulers),
@@ -168,6 +168,28 @@ internal static class BeamFramePlacementChecks
                     ok = file:close(Fd),
                     Result;
                 _ -> error
+            end.
+        read_tagged(Dir) ->
+            case file:open(Dir ++ "/tagged", [raw, read]) of
+                {ok, Fd} ->
+                    Result = case catch file:read(Fd, 1) of
+                        {ok, [Index]} -> {tagged, Index, Index};
+                        _ -> missing
+                    end,
+                    ok = file:close(Fd),
+                    Result;
+                _ -> unavailable
+            end.
+        read_pair(Dir) ->
+            case file:open(Dir ++ "/pair", [raw, read]) of
+                {ok, Fd} ->
+                    Result = case catch file:read(Fd, 2) of
+                        {ok, [A,B]} -> {pair,A,B};
+                        _ -> short
+                    end,
+                    ok = file:close(Fd),
+                    Result;
+                _ -> unavailable
             end.
         protected(Mode, Value) when is_atom(Mode) ->
             try need(Value) of
@@ -193,7 +215,8 @@ internal static class BeamFramePlacementChecks
         object code = Code(beam);
         object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
-        if (Width("guarded") != 2 || Width("read_index") >= 4)
+        if (Width(Body("guarded")) != 2 || !HasCompactJoin(Body("read_index"), 1)
+            || !HasCompactJoin(Body("read_tagged"), 1) || !HasCompactJoin(Body("read_pair"), 2))
         {
             throw new InvalidOperationException(WrongGuardedFrame);
         }
@@ -237,16 +260,42 @@ internal static class BeamFramePlacementChecks
             return Nil.Value;
         });
 
-        int Width(string function)
+        object[] Body(string function)
         {
             int index = Array.FindIndex(functions, value => (string)Property(value, "Name") == function);
             int first = (int)Property(functions[index], "FirstInstructionIndex");
             int next = (int)Property(functions[index + 1], "FirstInstructionIndex");
-            object allocation = instructions[first..next].Single(instruction =>
-                (byte)Property(Property(instruction, "Definition"), "Opcode") is Allocate or AllocateHeap);
 
-            return (int)(BigInteger)Property(((IEnumerable)Property(allocation, "Operands")).Cast<object>().First(), "Value");
+            return instructions[first..next];
         }
+
+        static bool HasCompactJoin(object[] body, int length)
+        {
+            if (Width(body) != 2 || body.SingleOrDefault(instruction => Opcode(instruction) == TrimFrame) is not { } trim)
+            {
+                return false;
+            }
+
+            int position = Array.IndexOf(body, trim);
+            object[] projections = body.Where(instruction => Opcode(instruction) == GetList).ToArray();
+
+            return Operands(trim).Select(OperandValue).SequenceEqual([BigInteger.One, BigInteger.One])
+                && Opcode(body[position - 1]) == Move
+                && body.Skip(position + 1).First(instruction => Opcode(instruction) != Line) is { } call
+                && Opcode(call) is LocalCall or ExternalCall
+                && projections.Length == length && projections.SelectMany(Operands)
+                    .All(operand => (string)Property(operand, "Kind") == "x");
+        }
+
+        static int Width(object[] body) => (int)OperandValue(Operands(
+            body.Single(instruction => Opcode(instruction) is Allocate or AllocateHeap)
+        ).First());
+
+        static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
+
+        static IEnumerable<object> Operands(object instruction) => ((IEnumerable)Property(instruction, "Operands")).Cast<object>();
+
+        static BigInteger OperandValue(object operand) => (BigInteger)Property(operand, "Value");
     }
 
     private static void CheckDisjointDemands()

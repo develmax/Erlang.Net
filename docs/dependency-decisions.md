@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2082 uses the existing BEAM operand and flow infrastructure with the pinned OTP checked list, liveness and frame trim rules. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
 Part 2081 reuses the direct emitter dominance and stack edge analyses, the existing compact operand writer, and SDK collections. It follows pinned OTP 29.1.1 pre-codegen frame and liveness rules with no new dependency or reference bytes in production. [Validation](validation/part-2081-complex-branch-frames/README.md).
 
 Part 2080 maintains dense X roots for the existing terminal call-decision lowering and uses the existing BEAM construction and frame logic. No dependency or OTP pin changed. [Validation](validation/part-2080-dense-branch-projections/README.md).

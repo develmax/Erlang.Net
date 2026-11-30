@@ -1775,6 +1775,7 @@ internal sealed partial class BeamModuleCompiler(
         code = ReserveComparedFieldSlot(code, labelCount) ?? code;
         code = AnnotateCheckedIntegerOrderInputs(code, labelCount) ?? code;
         code = DelayCheckedEntryCarrierFrames(code, labelCount) ?? code;
+        code = TrimClosedCatchListJoins(code, labelCount) ?? code;
         if (OrderFinalPhysicalLabelsCore(
             code,
             labelCount,
