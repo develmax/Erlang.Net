@@ -66,6 +66,16 @@ internal sealed partial class BeamModuleCompiler
                     enter--;
                 }
 
+                // Catch overwrites its tag. An entry spill into that home is dead
+                // when the entire prefix and the frameless result ignore it.
+                BeamOperand handler = body[enter].Operands[0];
+                if (index < enter && IsMove(body[index], X(0), handler)
+                    && !Enumerable.Range(index + 1, enter - index - 1).Any(at => body[at].Operands.Any(operand =>
+                        SameProjectionRegister(operand, handler))))
+                {
+                    index++;
+                }
+
                 // The field checked by the preceding tuple match can feed the
                 // surviving slot directly. X0 is reloaded before the call.
                 int capture = enter - 1;

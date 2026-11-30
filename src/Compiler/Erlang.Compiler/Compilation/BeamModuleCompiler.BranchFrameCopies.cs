@@ -43,10 +43,12 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var region = Enumerable.Range(entry, end - entry);
+            // Handler-aware frame passes allocate and reserve their own tags.
+            // The late copy pass does not replace those frame layouts.
             if (!region.Any(index => IsEntryFramePredicate(body[index].Definition.Opcode)
-                    || body[index].Definition.Opcode is SelectValue or SelectTupleArity or CatchEnter or TryEnter)
+                    || body[index].Definition.Opcode is SelectValue or SelectTupleArity)
                 || region.Any(index => body[index].Definition.Opcode is TrimFrame or DebugLine or ExecutableLine
-                    or LoopReceive or LoopReceiveEnd or Wait or WaitTimeout or RemoveMessage or ReceiveTimeout
+                    or TryEnter or CatchEnter or LoopReceive or LoopReceiveEnd or Wait or WaitTimeout or RemoveMessage or ReceiveTimeout
                     or ReceiveMarkerBind or ReceiveMarkerClear or ReceiveMarkerReserve or ReceiveMarkerUse
                     || body[index].Definition.Name is "recv_mark" or "recv_set"))
             {
@@ -60,7 +62,6 @@ internal sealed partial class BeamModuleCompiler
                 end,
                 allowGcBifExceptionExit: true,
                 allowAtomicProjectionAliasing: true,
-                allowSerialTryHandlers: region.Count(index => body[index].Definition.Opcode == TryEnter) > 1,
                 rewrites: changes
             ) is not { Trim: null } layout)
             {
@@ -94,7 +95,7 @@ internal sealed partial class BeamModuleCompiler
         );
     }
 
-    private static void PlanBranchStackCopies(
+    private static bool TryPlanBranchStackCopies(
         IReadOnlyList<BeamInstruction> body,
         int start,
         (BigInteger Reads, BigInteger Writes, bool FallsThrough, List<int>? Targets)[] effects,
@@ -238,6 +239,23 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            // These uses already carry constraints chosen when emitting the body.
+            // A late copy substitution cannot rebuild the guard's typed interval,
+            // the register restore on a failure edge, or a stack copy into a join.
+            if (constant is null && uses.Any(at =>
+            {
+                BeamInstruction use = body[start + at];
+
+                return use.Definition.Opcode == Move && (SameProjectionRegister(use.Operands[1], source)
+                        || use.Operands[1].Kind == BeamOperandParameters.Y
+                            && Successors(at).Any(target => incoming[target].Count > 1))
+                    || IsEntryFramePredicate(use.Definition.Opcode) && use.Operands.Any(operand =>
+                        operand.Kind == BeamOperandParameters.Y && operand.Value == slot && operand.TypeIndex is not null);
+            }))
+            {
+                return false;
+            }
+
             rewrites.ExtraHeapRoots.UnionWith(heaps);
             foreach (int at in uses)
             {
@@ -250,6 +268,8 @@ internal sealed partial class BeamModuleCompiler
             bool HasLiveExceptionEdge(int at) => exceptional?.Contains(at) == true
                 && effects[at].Targets?.Any(target => !(live[target] & mask).IsZero) == true;
         }
+
+        return true;
 
         IEnumerable<int> Successors(int index)
         {

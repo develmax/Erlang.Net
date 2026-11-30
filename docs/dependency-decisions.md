@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2088 uses the pinned Apache-2.0 OTP sys_core_alias and beam_ssa_pre_codegen rules, the existing grouped entry carrier and catch layout emitters, and existing exception-aware allocation passes. The late branch copy planner retains already selected guard, continuation, and handler layouts when its proof cannot reconstruct them. No dependency was added. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
 Part 2087 reuses the C# selective receive and argument emitters with the pinned Apache-2.0 OTP beam_ssa_codegen order_moves scheduling and receive lowering. Retained tuple and message lifetimes are proved by the accepted source shape. No new dependency was added. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
 
 Part 2086 uses the existing checked list, tail-call and marker encoders plus source list facts. The pinned Apache-2.0 OTP beam_ssa_recv and beam_ssa_pre_codegen sources govern fresh-reference placement and checked branch frame ownership. No new dependency was added. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).

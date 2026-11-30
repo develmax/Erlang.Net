@@ -349,15 +349,14 @@ internal sealed partial class BeamModuleCompiler
         ComputeLive();
         if (rewrites is not null)
         {
-            PlanBranchStackCopies(
+            if (!TryPlanBranchStackCopies(
                 body,
                 start,
                 effects,
                 live,
                 exceptional,
                 rewrites
-            );
-            if (rewrites.Removed.Count == 0)
+            ) || rewrites.Removed.Count == 0)
             {
                 return null;
             }
