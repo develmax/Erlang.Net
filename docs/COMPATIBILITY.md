@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2084 verifies shared tagged dispatch against OTP with an EUnit run and a fixture for a successful tail call, an identity return and the original rejected selector. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
 Part 2083 verifies the selected log rotation, XML parsing, network-administration results and disjoint constructor cases in Windows ERTS. The direct twelve-file byte gate remains open. [Validation](validation/part-2083-direct-constructor-order/README.md).
 
 Part 2082 verifies the checked list join with separate exact instruction, whole-file and Windows ERTS evidence. The selected log index rotation and exact-length list fixtures agree with pinned OTP. [Validation](validation/part-2082-closed-catch-list-joins/README.md).

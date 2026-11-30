@@ -1,5 +1,7 @@
 # Next steps
 
+Use the updated twelve-module differences to batch source-level liveness and field scheduling. The earliest remaining xmerl_sax_old_dom blockers are projections across calls in parse_attributes/6 and multi-arm record updates in build_dom/2. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
 For xmerl_sax_old_dom, compare the remaining build_dom/2 and parse_attributes/6 blocks before and after OTP projection sinking, Y allocation and type propagation. Retain the accepted cons order and tagged tuple reuse while closing the remaining whole-file differences. [Validation](validation/part-2083-direct-constructor-order/README.md).
 
 Use the remaining log_mf_h:write_index_file/2 and other listed instruction differences to close the residual code and metadata gaps. Preserve the normalized read_index_file/1 proof in the selected cohort. [Validation](validation/part-2082-closed-catch-list-joins/README.md).

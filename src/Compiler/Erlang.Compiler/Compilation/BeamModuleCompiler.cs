@@ -1816,6 +1816,11 @@ internal sealed partial class BeamModuleCompiler(
             (code, labelCount) = identityReturns;
         }
 
+        if (CombineTerminalTaggedCallCases(code, labelCount) is { } taggedCases)
+        {
+            (code, labelCount) = taggedCases;
+        }
+
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);

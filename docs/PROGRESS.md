@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2084 shares tuple checks after a call, reproducing the complete normalized eunit:test/3 body. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
 Part 2083 reuses the checked tagged tuple in log_mf_h:handle_info/2 and emits the cons arm first in xmerl_sax_old_dom:parse_attributes/6. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2083-direct-constructor-order/README.md).
 
 Part 2082 reproduces the complete normalized log_mf_h:read_index_file/1 body with a two-slot frame and a one-slot trim. The same direct cohort retains 12 Different and all three controls remain Equal. [Validation](validation/part-2082-closed-catch-list-joins/README.md).

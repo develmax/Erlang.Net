@@ -13,7 +13,8 @@ internal static class BeamEntryTupleCarrierChecks
 
     internal const string Source = """
         -module(entry_tuple_carrier_probe).
-        -export([pick/3, observe/1, swapped/1, tagged/2, retagged/2, collect/2, consume/2]).
+        -export([pick/3, observe/1, swapped/1, tagged/2, retagged/2, collect/2, consume/2,
+                 dispatch/3, keep/1]).
 
         pick(Wanted, [{K,V}|Rest], {Previous,Payload}) ->
             if
@@ -39,6 +40,15 @@ internal static class BeamEntryTupleCarrierChecks
             Result = consume(A, {B,C}),
             collect(Rest, [{Result,D}|Acc]).
 
+        dispatch(Server, Test, Options) ->
+            Listeners = keep(Options),
+            Serial = dispatcher:start(Listeners),
+            case dispatcher:result(Server, Serial, Test, Options) of
+                {ok, Value} -> consume(Value, Listeners);
+                {error, Reason} -> {error, Reason}
+            end.
+
+        keep(Options) -> dispatcher:keep(Options).
         consume(_, Value) -> Value.
         """;
 
@@ -49,6 +59,7 @@ internal static class BeamEntryTupleCarrierChecks
             || TupleConstructors(optimized, "swapped") != 1
             || TupleConstructors(optimized, "tagged") != 0
             || TupleConstructors(optimized, "retagged") != 1
+            || !FunctionOpcodes(optimized, "dispatch").Contains(SelectValue)
             || FunctionOpcodes(optimized, "collect").First(opcode => opcode is IsNonemptyList or IsNil) != IsNonemptyList)
         {
             throw new InvalidOperationException(BeamEntryTupleCarrierDiagnostics.WrongConstructor);
