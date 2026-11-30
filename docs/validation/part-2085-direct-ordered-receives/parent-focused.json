@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/shares-accepted-receive-tails-across-tuple-arities"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Expected successful receives before all retry and wait blocks.\r\n   at Erlang.Tests.BeamSharedReceiveTailChecks.RequireOrderedContinuation(Object code) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Receive\\BeamSharedReceiveTailChecks.cs:line 164\r\n   at Erlang.Tests.BeamSharedReceiveTailChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Receive\\BeamSharedReceiveTailChecks.cs:line 70\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 2018
+    }
+  ]
+}

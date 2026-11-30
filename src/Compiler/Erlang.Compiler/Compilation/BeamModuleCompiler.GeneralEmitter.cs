@@ -4048,6 +4048,11 @@ internal sealed partial class BeamModuleCompiler
             bool reuseCallSlots = false
         )
         {
+            if (start == 0 && reuseCallSlots && TryEmitOrderedReceiveSequence(sequence))
+            {
+                return null;
+            }
+
             if (start == 0 && reuseCallSlots && TryEmitNestedSingletonConsCall(sequence.Items, failures))
             {
                 start = 2;
@@ -10000,7 +10005,8 @@ internal sealed partial class BeamModuleCompiler
             int? receiveResultField = null,
             int valueTag = YRegisterTag,
             int? tupleScratch = null,
-            bool properListValue = false
+            bool properListValue = false,
+            bool useLastBoundReceiveField = false
         )
         {
             switch (pattern)
@@ -10113,6 +10119,14 @@ internal sealed partial class BeamModuleCompiler
                             owner.Op(GetTupleElement, valueTag, value);
                             owner.Operand(BeamWire.UnsignedTag, index);
                             owner.Operand(XRegisterTag, 0);
+                            continue;
+                        }
+
+                        if (useLastBoundReceiveField && index == tuple.Items.Count - 1
+                            && item is Pattern.Variable boundField && variables.ContainsKey(boundField.Name))
+                        {
+                            owner.EmitTuplePart(value, index, 0, valueTag);
+                            Pattern(item, 0, failure, valueTag: XRegisterTag);
                             continue;
                         }
 

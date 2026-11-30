@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2085 reuses the direct receive emitter, capture analysis, existing short-root clearing and frame encoders. Pinned Apache-2.0 OTP beam_ssa and beam_ssa_codegen define the block order and wait operations. No package or external compiler dependency was added. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
 Part 2084 ports the disjoint exact tag partition from the pinned Apache-2.0 OTP beam_core_to_ssa decision builder through the existing C# flow graph, liveness and compact operand writer. It adds no dependency. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
 
 Part 2083 reuses the C# checked-entry alias matcher, list lowering, and .NET collection types. The pinned Apache-2.0 OTP sys_core_alias and beam_core_to_ssa sources define constructor reuse and disjoint type ordering. This compiler work requires no additional package. [Validation](validation/part-2083-direct-constructor-order/README.md).

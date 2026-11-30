@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2085 verifies consecutive and nested receive layout, selected EUnit behavior, and preservation of out-of-order and unmatched messages. Whole-file parity for the twelve direct candidates remains open. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
 Part 2084 verifies shared tagged dispatch against OTP with an EUnit run and a fixture for a successful tail call, an identity return and the original rejected selector. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
 
 Part 2083 verifies the selected log rotation, XML parsing, network-administration results and disjoint constructor cases in Windows ERTS. The direct twelve-file byte gate remains open. [Validation](validation/part-2083-direct-constructor-order/README.md).

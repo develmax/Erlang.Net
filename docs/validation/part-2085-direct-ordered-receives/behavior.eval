@@ -1,0 +1,32 @@
+[ReleaseRoot,ControlRoot,Fixture,Modules,Controls] = init:get_plain_arguments(),
+Paths = fun(List) ->
+    {ok, Data} = file:read_file(List),
+    [binary_to_list(P) || P <- binary:split(Data,[<<13,10>>,<<10>>,<<13>>],[global,trim_all])]
+end,
+Read = fun(P, Root) ->
+    Path = filename:join(Root,P),
+    {ok,Bytes} = file:read_file(Path),
+    {list_to_atom(filename:basename(P,".beam")),Path,Bytes}
+end,
+Images = [Read(P,ReleaseRoot) || P <- Paths(Modules)] ++ [Read(P,ControlRoot) || P <- Paths(Controls)],
+Prepared = [begin true=is_reference(erlang:prepare_loading(M,B)), M end || {M,_,B} <- Images],
+[{eunit,EPath,EBytes}] = [E || E={eunit,_,_} <- Images],
+code:unstick_mod(eunit),
+{module,eunit} = code:load_binary(eunit,EPath,EBytes),
+ok = eunit:test(fun() -> ok end,[no_tty]),
+{module,beam_shared_receive_tail} = code:load_abs(filename:join(Fixture,"beam_shared_receive_tail")),
+Parent = self(),
+Worker = spawn(fun() ->
+    Parent ! {ready,self()},
+    Result = beam_shared_receive_tail:receive_chain(1,Parent),
+    receive Miss = {begin_step,1.0} -> Parent ! {finished,Result,Miss} end
+end),
+receive {ready,Worker} -> ok after 2000 -> erlang:error(worker_start) end,
+Worker ! {result,1,value},
+Worker ! {begin_step,1.0},
+Worker ! {end_step,1},
+Worker ! {begin_step,1},
+Events = [receive Any -> Any after 3000 -> erlang:error(worker_timeout) end || _ <- [1,2,3]],
+[began,ended,{finished,value,{begin_step,1.0}}] = Events,
+io:format("~tp.~n",[#{prepared=>Prepared,eunit=>ok,exports=>lists:sort(eunit:module_info(exports)),events=>Events}]),
+halt().

@@ -10,10 +10,11 @@ internal static class BeamSharedReceiveTailChecks
 {
     internal const string TestName = "compiler/beam/shares-accepted-receive-tails-across-tuple-arities";
     private const string BrokenDispatch = "Expected one accepted receive tail after both tagged arities, with matching fields only.";
+    private const string BrokenContinuationLayout = "Expected successful receives before all retry and wait blocks.";
     private const string BrokenQueue = "The receive changed an accepted result, an unmatched message or its mailbox order.";
     private const string Source = """
         -module(beam_shared_receive_tail).
-        -export([drain/1, guarded/1, payload/1, repeated/1]).
+        -export([drain/1, guarded/1, payload/1, repeated/1, receive_chain/2]).
 
         drain(Key) ->
             receive
@@ -50,12 +51,23 @@ internal static class BeamSharedReceiveTailChecks
             after 0 ->
                 repeated_timeout
             end.
+
+        receive_chain(Reference, Observer) ->
+            receive {begin_step, Reference} -> erlang:send(Observer, began) end,
+            receive
+                {end_step, Reference} ->
+                    notify(Observer, Reference),
+                    receive {result, Reference, Result} -> Result end
+            end.
+
+        notify(Observer, _Reference) -> erlang:send(Observer, ended).
         """;
 
     internal static async Task Run()
     {
         byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_shared_receive_tail.erl");
         RequireSharedDispatch(Code(image));
+        RequireOrderedContinuation(Code(image));
 
         BeamModule beam = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -114,20 +126,49 @@ internal static class BeamSharedReceiveTailChecks
                 throw new InvalidOperationException(BrokenQueue);
             }
 
+            Term early = Term.Tuple(Term.A("result"), key, Term.A("result_value"));
+            Term wrongKey = Term.Tuple(Term.A("begin_step"), new FloatTerm(1.0));
+            context.Mailbox.Send(early);
+            context.Mailbox.Send(wrongKey);
+            context.Mailbox.Send(Term.Tuple(Term.A("end_step"), key));
+            context.Mailbox.Send(Term.Tuple(Term.A("begin_step"), key));
+            Term chain = await beam.Invoke(
+                context,
+                "receive_chain",
+                key,
+                context.Self
+            );
+            if (!chain.Equals(Term.A("result_value"))
+                || !wrongKey.Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || !Term.A("began").Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || !Term.A("ended").Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || await context.ReceiveAsync(value => value, TimeSpan.Zero) is not null)
+            {
+                throw new InvalidOperationException(BrokenQueue);
+            }
+
             return Nil.Value;
         });
     }
 
+    private static void RequireOrderedContinuation(object code)
+    {
+        var control = ReadInstructions(code, "receive_chain")
+            .Select(instruction => instruction.Opcode)
+            .Where(opcode => opcode is LoopReceive or RemoveMessage or Return or LoopReceiveEnd or Wait or Jump)
+            .ToArray();
+        if (!control.AsSpan().SequenceEqual(
+            [LoopReceive, RemoveMessage, LoopReceive, RemoveMessage, LoopReceive, RemoveMessage, Return,
+                LoopReceiveEnd, Wait, LoopReceiveEnd, Wait, LoopReceiveEnd, Wait]))
+        {
+            throw new InvalidOperationException(BrokenContinuationLayout);
+        }
+    }
+
     private static void RequireSharedDispatch(object code)
     {
-        var functions = (IEnumerable)Property(code, "Functions");
-        object function = functions.Cast<object>().Single(item => (string)Property(item, "Name") == "drain");
-        int first = (int)Property(function, "FirstInstructionIndex");
-        int end = (int)Property(function, "EndInstructionIndex");
-        var instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>()
-            .Skip(first).Take(end - first)
-            .Select(instruction => (Instruction: instruction, Opcode: (byte)Property(Property(instruction, "Definition"), "Opcode")))
-            .ToArray();
+        var instructions = ReadInstructions(code, "drain");
+
         int[] fields = instructions.Where(instruction => instruction.Opcode == GetTupleElement)
             .Select(instruction => ((IEnumerable)Property(instruction.Instruction, "Operands")).Cast<object>().ElementAt(1))
             .Select(operand => (int)(BigInteger)Property(operand, "Value"))
@@ -142,5 +183,18 @@ internal static class BeamSharedReceiveTailChecks
         {
             throw new InvalidOperationException(BrokenDispatch);
         }
+    }
+
+    private static (object Instruction, byte Opcode)[] ReadInstructions(object code, string name)
+    {
+        var functions = (IEnumerable)Property(code, "Functions");
+        object function = functions.Cast<object>().Single(item => (string)Property(item, "Name") == name);
+        int first = (int)Property(function, "FirstInstructionIndex");
+        int end = (int)Property(function, "EndInstructionIndex");
+
+        return ((IEnumerable)Property(code, "Instructions")).Cast<object>()
+            .Skip(first).Take(end - first)
+            .Select(instruction => (Instruction: instruction, Opcode: (byte)Property(Property(instruction, "Definition"), "Opcode")))
+            .ToArray();
     }
 }
