@@ -1,0 +1,26 @@
+~~ event_logger/1
+{label,1}
+{line,[{location,[101,117,110,105,116,46,101,114,108],253}]}
+{func_info,{atom,eunit},{atom,event_logger},1}
+{label,2}
+{allocate,1,1}
+{init_yregs,{list,[{y,0}]}}
+{move,{literal,[write]},{x,1}}
+{line,[{location,[101,117,110,105,116,46,101,114,108],254}]}
+{call_ext,2,{extfunc,file,open,2}}
+{move,{x,0},{y,0}}
+{test,is_tagged_tuple,{f,6},[{x,0},2,{atom,ok}]}
+{label,3}
+{loop_rec,{f,5},{x,0}}
+{test,is_tagged_tuple,{f,4},[{x,0},2,{atom,start}]}
+remove_message
+{get_tuple_element,{x,0},1,{x,0}}
+{get_tuple_element,{y,0},1,{x,1}}
+{call_last,2,{eunit,event_logger_loop,2},1}
+{label,4}
+{loop_rec_end,{f,3}}
+{label,5}
+{wait,{f,3}}
+{label,6}
+{line,[{location,[101,117,110,105,116,46,101,114,108],261}]}
+{call_ext_last,1,{extfunc,erlang,exit,1},1}

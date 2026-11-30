@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2087 verifies candidate EUnit event logging and fresh closure calls under Windows ERTS. All twelve direct release files still differ from the installed reference. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
 Part 2086 verifies the monitored process, preservation of an unrelated DOWN message, recursive sends and failure on an improper list under Windows ERTS. The full twelve-file byte gate remains open. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
 
 Part 2085 verifies consecutive and nested receive layout, selected EUnit behavior, and preservation of out-of-order and unmatched messages. Whole-file parity for the twelve direct candidates remains open. [Validation](validation/part-2085-direct-ordered-receives/README.md).

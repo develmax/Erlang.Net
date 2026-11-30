@@ -127,17 +127,17 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
+                {
+                    Body: Expr.Sequence
                     {
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                        }
-                    }];
+                    }
+                }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
@@ -152,15 +152,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }];
             bool taggedParser = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
-                    {
-                        Clauses: [
-                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+                    Clauses: [
+                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
             ]
-                    }
-                }];
+                }
+            }];
             bool recordDetails = function.Clauses is [
                 {
                     Body: Expr.Case
@@ -492,7 +492,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitFramelessElementArgument(function)
                 || TryEmitSplitDictionaryRecordTail(function)
                 || TryEmitDictionaryArgumentContinuation(function)
-                || TryEmitPrivateTuplePayloadResult(function) || TryEmitEffectBeforeReceiveCallCase(function))
+                || TryEmitPrivateTuplePayloadResult(function) || TryEmitCheckedCallReceiveTail(function)
+                || TryEmitEffectBeforeReceiveCallCase(function))
             {
                 return;
             }
@@ -1827,18 +1828,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -10125,8 +10126,18 @@ internal sealed partial class BeamModuleCompiler
                         if (useLastBoundReceiveField && index == tuple.Items.Count - 1
                             && item is Pattern.Variable boundField && variables.ContainsKey(boundField.Name))
                         {
-                            owner.EmitTuplePart(value, index, 0, valueTag);
-                            Pattern(item, 0, failure, valueTag: XRegisterTag);
+                            owner.EmitTuplePart(
+                                value,
+                                index,
+                                0,
+                                valueTag
+                            );
+                            Pattern(
+                                item,
+                                0,
+                                failure,
+                                valueTag: XRegisterTag
+                            );
                             continue;
                         }
 

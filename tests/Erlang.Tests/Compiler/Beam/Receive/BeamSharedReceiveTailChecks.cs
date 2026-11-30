@@ -12,10 +12,12 @@ internal static class BeamSharedReceiveTailChecks
     private const string BrokenDispatch = "Expected one accepted receive tail after both tagged arities, with matching fields only.";
     private const string BrokenContinuationLayout = "Expected successful receives before all retry and wait blocks.";
     private const string BrokenEffectLayout = "Expected the checked cons frame before extraction and a reserved monitor marker.";
+    private const string BrokenCheckedTail = "Expected the receive tail to extract both fields after consuming the message.";
+    private const string BrokenCallOrder = "Expected the frame load to precede forwarding the call result.";
     private const string BrokenQueue = "The receive changed an accepted result, an unmatched message or its mailbox order.";
     private const string Source = """
         -module(beam_shared_receive_tail).
-        -export([drain/1, guarded/1, payload/1, repeated/1, receive_chain/2, monitor_list/1, send_list/2]).
+        -export([drain/1, guarded/1, payload/1, repeated/1, receive_chain/2, monitor_list/1, send_list/2, receive_after_call/1, after_closure/3]).
 
         drain(Key) ->
             receive
@@ -74,6 +76,22 @@ internal static class BeamSharedReceiveTailChecks
             Pid ! Msg,
             send_list(Rest, Msg);
         send_list([], _) -> ok.
+
+        receive_after_call(Input) ->
+            case beam_receive_probe_support:select(Input) of
+                {ready, Resource} ->
+                    receive {take, Ticket} -> receive_value(Ticket, Resource) end;
+                Failure ->
+                    exit(Failure)
+            end.
+
+        receive_value(Ticket, Resource) -> {Ticket, Resource}.
+
+        after_closure(First, Second, Third) ->
+            Pid = spawn(fun dormant/0),
+            beam_receive_probe_support:dispatch(First, Pid, Second, Third).
+
+        dormant() -> ok.
         """;
 
     internal static async Task Run()
@@ -82,6 +100,8 @@ internal static class BeamSharedReceiveTailChecks
         RequireSharedDispatch(Code(image));
         RequireOrderedContinuation(Code(image));
         RequireConsEffectFrames(Code(image));
+        RequireCheckedReceiveTail(Code(image));
+        RequireClosureCallOrder(Code(image));
 
         BeamModule beam = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -192,6 +212,31 @@ internal static class BeamSharedReceiveTailChecks
                 LoopReceiveEnd, Wait, LoopReceiveEnd, Wait, LoopReceiveEnd, Wait]))
         {
             throw new InvalidOperationException(BrokenContinuationLayout);
+        }
+    }
+
+    private static void RequireCheckedReceiveTail(object code)
+    {
+        byte[] opcodes = ReadInstructions(code, "receive_after_call").Select(instruction => instruction.Opcode).ToArray();
+        int received = Array.IndexOf(opcodes, RemoveMessage);
+        int selected = Array.IndexOf(opcodes, LoopReceive);
+        if (selected < 0 || received <= selected || opcodes[(selected + 1)..received].Contains(GetTupleElement)
+            || !opcodes.AsSpan(received + 1, 3).SequenceEqual([GetTupleElement, GetTupleElement, TailLocalCallWithFrame]))
+        {
+            throw new InvalidOperationException(BrokenCheckedTail);
+        }
+    }
+
+    private static void RequireClosureCallOrder(object code)
+    {
+        var instructions = ReadInstructions(code, "after_closure");
+        int call = Array.FindIndex(instructions, instruction => instruction.Opcode == ExternalCall);
+        var moves = instructions.Skip(call + 1).TakeWhile(instruction => instruction.Opcode == Move);
+        int[] destinations = moves.Select(instruction => ((IEnumerable)Property(instruction.Instruction, "Operands")).Cast<object>().Last())
+            .Select(operand => (int)(BigInteger)Property(operand, "Value")).ToArray();
+        if (call < 0 || !destinations.AsSpan().SequenceEqual([2, 1, 3, 0]))
+        {
+            throw new InvalidOperationException(BrokenCallOrder);
         }
     }
 

@@ -1,5 +1,7 @@
 # Next steps
 
+Restore the five Windows compiler checks first seen failing in Part 2081 and the adjacent-record rejection first seen failing in Part 2083. Then continue with the EUnit listeners, guarded mailbox loop, option constructors and closure digest. Run the same twelve byte comparisons and exact controls. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
 The remaining EUnit bodies are submit/3, listeners/1, start_listeners/1, event_logger/1, event_logger_loop/2 and all_options/1. Separate constructor liveness and closure ordering from guarded receive layout and try cleanup while keeping the checked-cons proof. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
 
 EUnit still needs fresh monitor marker placement and construction and frame scheduling for eight differing bodies. Derive scan marker ownership from the freshly returned monitor reference and keep the now-matching test/3 and test_run/2 bodies as controls. [Validation](validation/part-2085-direct-ordered-receives/README.md).

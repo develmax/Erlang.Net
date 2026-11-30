@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2087 matches the complete normalized eunit:event_logger/1 body and the submit/3 tail argument order. The same twelve direct files remain Different and three controls remain Equal. Six inherited Windows Runtime Platform failures reproduce locally. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
 Part 2086 matches the normalized eunit cast and listener-wait functions. The checked cons frame retains the required operands and a fresh monitor marker. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
 
 Part 2085 emits consecutive receive success paths before the retry and wait blocks. The complete normalized eunit:test_run/2 body matches OTP. The same twelve direct files remain Different and the three controls remain Equal. [Validation](validation/part-2085-direct-ordered-receives/README.md).

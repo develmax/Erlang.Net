@@ -1,0 +1,32 @@
+Error! Failed to eval: [Root,ControlRoot,Fixture,Support,Selection,Controls,Log] = init:get_plain_arguments(),
+Paths = fun(Name) ->
+    {ok, Data} = file:read_file(Name),
+    [binary_to_list(P) || P <- binary:split(Data,[<<13,10>>,<<10>>,<<13>>],[global,trim_all])]
+end,
+Image = fun(P,Dir) ->
+    Path = filename:join(Dir,P),
+    {ok,Bytes} = file:read_file(Path),
+    {list_to_atom(filename:basename(P,".beam")),Path,Bytes}
+end,
+Modules = [Image(P,Root) || P <- Paths(Selection)] ++ [Image(P,ControlRoot) || P <- Paths(Controls)],
+Prepared = [begin true = is_reference(erlang:prepare_loading(M,B)), M end || {M,_,B} <- Modules],
+[{eunit,EPath,EBytes}] = [I || I={eunit,_,_} <- Modules],
+code:unstick_mod(eunit),
+{module,eunit} = code:load_binary(eunit,EPath,EBytes),
+ok = eunit:test(fun() -> ok end, [no_tty,{event_log,Log}]),
+{ok,EventLog} = file:read_file(Log),
+true = binary:match(EventLog, <<"{status">>) =/= nomatch,
+{module,beam_receive_probe_support} = code:load_abs(filename:join(Support,"beam_receive_probe_support")),
+{module,beam_shared_receive_tail} = code:load_abs(filename:join(Fixture,"beam_shared_receive_tail")),
+self() ! unrelated,
+self() ! {take,ticket},
+{ticket,resource} = beam_shared_receive_tail:receive_after_call({ready,resource}),
+unrelated = receive Other -> Other after 500 -> missing end,
+exit_reason = try beam_shared_receive_tail:receive_after_call(exit_reason) of Value -> Value catch exit:Reason -> Reason end,
+io:format("~tp.~n",[#{prepared=>Prepared,eunit_event_log_written=>true,
+                     fixture=>{ticket,resource,unrelated,exit_reason}}]),
+halt().
+
+Runtime terminating during boot ({{badmatch,{'EXIT',<0.83.0>,normal}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/direct-checked-receive-call-2087/reference-crash.dump...done
