@@ -149,7 +149,7 @@ internal static class BeamFramePlacementChecks
     private const string WrongGuardedFrame = "Guard and handler continuations must preserve only the values that survive the next edge.";
     private const string GuardedFrameSource = """
         -module(beam_guarded_frame_joins).
-        -export([guarded/1, read_index/1, read_tagged/1, read_pair/1, protected/2, retained/2]).
+        -export([guarded/1, read_index/1, read_tagged/1, read_pair/1, protected/2, retained/2, walk/1]).
         guarded(Nr) ->
             Normal = erlang:system_info(schedulers),
             Cpu = Normal + erlang:system_info(dirty_cpu_schedulers),
@@ -207,6 +207,9 @@ internal static class BeamFramePlacementChecks
             end.
         need(fail) -> erlang:error(failed);
         need(Value) -> Value.
+        walk([P|Ps]) when is_pid(P); is_atom(P) -> [P|walk(Ps)];
+        walk([{M,Arg}|Ps]) when is_atom(M) -> [M:atom_to_list(Arg)|walk(Ps)];
+        walk([]) -> [].
         """;
 
     private static async Task CheckGuardedFrameJoins()
@@ -216,7 +219,8 @@ internal static class BeamFramePlacementChecks
         object[] functions = ((IEnumerable)Property(code, "Functions")).Cast<object>().ToArray();
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         if (Width(Body("guarded")) != 2 || !HasCompactJoin(Body("read_index"), 1)
-            || !HasCompactJoin(Body("read_tagged"), 1) || !HasCompactJoin(Body("read_pair"), 2))
+            || !HasCompactJoin(Body("read_tagged"), 1) || !HasCompactJoin(Body("read_pair"), 2)
+            || !HasGuardedRecursionFrames(Body("walk")))
         {
             throw new InvalidOperationException(WrongGuardedFrame);
         }
@@ -290,6 +294,19 @@ internal static class BeamFramePlacementChecks
         static int Width(object[] body) => (int)OperandValue(Operands(
             body.Single(instruction => Opcode(instruction) is Allocate or AllocateHeap)
         ).First());
+
+        static bool HasGuardedRecursionFrames(object[] body)
+        {
+            object[] frames = body.Where(instruction => Opcode(instruction) == Allocate).ToArray();
+            int pid = Array.FindIndex(body, instruction => Opcode(instruction) == IsPid);
+            int tuple = Array.FindIndex(body, instruction => Opcode(instruction) == TestArity);
+            int apply = Array.FindIndex(body, instruction => Opcode(instruction) == DynamicApply);
+
+            return frames.Length == 2 && pid >= 0 && pid < Array.IndexOf(body, frames[0])
+                && tuple > pid && tuple < Array.IndexOf(body, frames[1])
+                && frames.Select(frame => OperandValue(Operands(frame).First())).All(width => width.IsOne)
+                && apply >= 0 && Opcode(body[apply + 1]) == Swap;
+        }
 
         static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");
 

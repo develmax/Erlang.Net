@@ -34682,6 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2089 verifies guarded list recursion with branch-owned frames and dynamic call result reuse. Part 2071 remains the full managed baseline.",
         "Part 2088 verifies focused direct-emitter regressions and the separately pinned TLS image. Part 2071 remains the full managed baseline.",
         "Part 2087 verifies selective receive and fresh closure call lowering. Part 2071 remains the full managed baseline.",
         "Part 2086 verifies checked cons frame placement and fresh monitor markers in direct BEAM lowering. The Part 2071 full managed and compatibility snapshot retains its scope.",

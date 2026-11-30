@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2089 emits one-slot branch-owned frames for guarded list recursion. The normalized eunit:start_listeners/1 body matches pinned OTP. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
 Part 2088 restores six previously failing Windows compiler checks and the exact installed inet_epmd_tls_socket image. The twelve-file release selection remains 0 Equal, 12 Different. The read_index_file/1 body retains its pinned two-slot and trim layout. [Validation](validation/part-2088-direct-frame-regressions/README.md).
 
 Part 2087 matches the complete normalized eunit:event_logger/1 body and the submit/3 tail argument order. The same twelve direct files remain Different and three controls remain Equal. Six inherited Windows Runtime Platform failures reproduce locally. [Validation](validation/part-2087-direct-checked-receive-call/README.md).

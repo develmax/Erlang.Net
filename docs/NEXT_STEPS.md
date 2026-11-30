@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with EUnit constructor lifetime in listeners/1, the guarded mailbox loop, and the post-try call projections in all_options/1. Recompute the dependent submit/3 closure uniq after matching the complete emitted module. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
 Run the required project gates on the published head and continue the twelve-file comparison. EUnit has five remaining instruction bodies, including four control-flow or constructor bodies and a dependent closure uniq. The xmerl build_dom/2 and parse_attributes/6 bodies need record-projection placement and frame lifetime work. [Validation](validation/part-2088-direct-frame-regressions/README.md).
 
 Restore the five Windows compiler checks first seen failing in Part 2081 and the adjacent-record rejection first seen failing in Part 2083. Then continue with the EUnit listeners, guarded mailbox loop, option constructors and closure digest. Run the same twelve byte comparisons and exact controls. [Validation](validation/part-2087-direct-checked-receive-call/README.md).

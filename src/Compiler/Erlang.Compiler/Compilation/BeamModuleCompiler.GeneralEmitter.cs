@@ -1455,6 +1455,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitAtomOwnedTupleEntries(function, functionInfo)
                     || TryEmitOuterRecordLiteralEntry(function, functionInfo)
                     || TryEmitListGuardedTupleApplyEntry(function, functionInfo)
+                    || TryEmitGuardedConsApplyRecursion(function, functionInfo)
                     || TryEmitGroupedTupleEntry(function, functionInfo)
                     || TryEmitSharedTaggedTupleDispatch(function, functionInfo)
                     || TryEmitTupleAndAtomTailDispatch(function, functionInfo)))
