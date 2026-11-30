@@ -1,5 +1,7 @@
 # Next steps
 
+For xmerl_sax_old_dom, compare the remaining build_dom/2 and parse_attributes/6 blocks before and after OTP projection sinking, Y allocation and type propagation. Retain the accepted cons order and tagged tuple reuse while closing the remaining whole-file differences. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
 Use the remaining log_mf_h:write_index_file/2 and other listed instruction differences to close the residual code and metadata gaps. Preserve the normalized read_index_file/1 proof in the selected cohort. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
 
 Use the Part 2081 instruction deltas to tackle the remaining projection and trim after log_mf_h:read_index_file/1 joins. Retain the new native guard and handler evidence while extending support to trimmed and receive frame epochs. [Validation](validation/part-2081-complex-branch-frames/README.md).

@@ -34682,6 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2083 adds direct-emitter verification for checked tagged tuple reuse and cons before nil. The Part 2071 full managed and compatibility snapshot retains its scope.",
         "Part 2082 verifies compact closed catch list joins and retains the previous guarded placement evidence. Full managed and compatibility evidence retains the Part 2071 scope.",
         "Part 2071 applies exact integer ETS group indexing and preserves previous physical ordering. The complete managed catalog has 10,718 passing cases across the original execution and three focused recoveries. The registry retains its previous classification.",
         "Selectable erts_internal with multi-scheduling and node/dist inventory. OTP 29.1.1 focused evidence is recorded in validation/erts-internal-part-593/.",

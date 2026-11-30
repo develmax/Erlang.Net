@@ -1,0 +1,42 @@
+{
+  "Partial": true,
+  "SelectedCount": 5,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/forwards-root-entry-cons-to-local-tail-call",
+    "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+    "compiler/beam/retains-matched-entry-cons-through-an-ordinary-call",
+    "compiler/beam/reuses-a-terminal-tuple-projection-without-losing-fallback",
+    "compiler/beam/tagged-case-reuses-the-matched-tuple"
+  ],
+  "Passed": 5,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/tagged-case-reuses-the-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 1423
+    },
+    {
+      "Name": "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+      "Status": "Passed",
+      "Milliseconds": 1005
+    },
+    {
+      "Name": "compiler/beam/reuses-a-terminal-tuple-projection-without-losing-fallback",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "compiler/beam/forwards-root-entry-cons-to-local-tail-call",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "compiler/beam/retains-matched-entry-cons-through-an-ordinary-call",
+      "Status": "Passed",
+      "Milliseconds": 141
+    }
+  ]
+}

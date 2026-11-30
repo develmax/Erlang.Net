@@ -13,7 +13,7 @@ internal static class BeamEntryTupleCarrierChecks
 
     internal const string Source = """
         -module(entry_tuple_carrier_probe).
-        -export([pick/3, observe/1, swapped/1, consume/2]).
+        -export([pick/3, observe/1, swapped/1, tagged/2, retagged/2, collect/2, consume/2]).
 
         pick(Wanted, [{K,V}|Rest], {Previous,Payload}) ->
             if
@@ -28,6 +28,17 @@ internal static class BeamEntryTupleCarrierChecks
             ?MODULE:consume(C, {A,B,C}).
 
         swapped({A,B}) -> ?MODULE:consume(swapped, {B,A}).
+        tagged({event,A,B}, Context) -> consume(Context, {event,A,B});
+        tagged(_, _) -> absent.
+
+        retagged({event,A,B}, Context) -> consume(Context, {other,A,B});
+        retagged(_, _) -> absent.
+
+        collect([], Acc) -> Acc;
+        collect([{A,B,C,D}|Rest], Acc) ->
+            Result = consume(A, {B,C}),
+            collect(Rest, [{Result,D}|Acc]).
+
         consume(_, Value) -> Value.
         """;
 
@@ -35,7 +46,10 @@ internal static class BeamEntryTupleCarrierChecks
     {
         byte[] optimized = CodeGeneration.CompileBeamModule(Source, Fixture);
         if (TupleConstructors(optimized, "pick") != 0 || TupleConstructors(optimized, "observe") != 0
-            || TupleConstructors(optimized, "swapped") != 1)
+            || TupleConstructors(optimized, "swapped") != 1
+            || TupleConstructors(optimized, "tagged") != 0
+            || TupleConstructors(optimized, "retagged") != 1
+            || FunctionOpcodes(optimized, "collect").First(opcode => opcode is IsNonemptyList or IsNil) != IsNonemptyList)
         {
             throw new InvalidOperationException(BeamEntryTupleCarrierDiagnostics.WrongConstructor);
         }
@@ -73,7 +87,10 @@ internal static class BeamEntryTupleCarrierChecks
         return Task.CompletedTask;
     }
 
-    private static int TupleConstructors(byte[] beam, string name)
+    private static int TupleConstructors(byte[] beam, string name) =>
+        FunctionOpcodes(beam, name).Count(opcode => opcode == PutTuple);
+
+    private static IEnumerable<byte> FunctionOpcodes(byte[] beam, string name)
     {
         object code = Code(beam);
         object[] instructions = Items(code, "Instructions").ToArray();
@@ -90,7 +107,7 @@ internal static class BeamEntryTupleCarrierChecks
 
         return instructions.Skip(start + 1)
             .TakeWhile(instruction => Opcode(instruction) != FunctionInfo)
-            .Count(instruction => Opcode(instruction) == PutTuple);
+            .Select(Opcode);
     }
 
     private static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");

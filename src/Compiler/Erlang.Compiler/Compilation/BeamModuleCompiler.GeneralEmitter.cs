@@ -1669,6 +1669,16 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
+            if (listFallback is null && recursiveClosure is null && clauses.Count == function.Clauses.Count
+                && !owner.ModuleOptimizationDisabled
+                && ReadNilBeforeConsInput(clauses, out var consFirst) >= 0
+                && ReadEntryListReturn(consFirst) is { } reorderedList)
+            {
+                clauses = consFirst;
+                function = function with { Clauses = clauses };
+                listFallback = reorderedList;
+            }
+
             if (listFallback is not null)
             {
                 EmitListFallbackTest();

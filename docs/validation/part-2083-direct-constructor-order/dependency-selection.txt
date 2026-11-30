@@ -1,0 +1,5 @@
+compiler/beam/forwards-root-entry-cons-to-local-tail-call
+compiler/beam/tagged-case-reuses-the-matched-tuple
+compiler/beam/reuses-a-terminal-tuple-projection-without-losing-fallback
+compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction
+compiler/beam/retains-matched-entry-cons-through-an-ordinary-call

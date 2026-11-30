@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2083 verifies the selected log rotation, XML parsing, network-administration results and disjoint constructor cases in Windows ERTS. The direct twelve-file byte gate remains open. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
 Part 2082 verifies the checked list join with separate exact instruction, whole-file and Windows ERTS evidence. The selected log index rotation and exact-length list fixtures agree with pinned OTP. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
 
 Part 2081 confirms selected behavior and exports for all seven changed modules in Windows ERTS. Their source-level guard, join and exception cases are also exercised by an isolated oracle fixture. All 12 measured release byte comparisons remain Different. [Validation](validation/part-2081-complex-branch-frames/README.md).

@@ -1,0 +1,43 @@
+[ReleaseRoot, Fixture, Folder, Manifest] = init:get_plain_arguments(),
+{ok, Selection} = file:read_file(Manifest),
+Paths = [binary_to_list(P) || P <- binary:split(Selection,[<<13,10>>,<<10>>,<<13>>],[global,trim_all])],
+All = [begin
+    Image = filename:join(ReleaseRoot, P),
+    {ok, Bytes} = file:read_file(Image),
+    Mod = list_to_atom(filename:basename(P, ".beam")),
+    true = is_reference(erlang:prepare_loading(Mod, Bytes)),
+    Mod
+end || P <- Paths],
+Load = fun(Mod) ->
+    [Rel] = [R || R <- Paths, filename:basename(R,".beam") =:= atom_to_list(Mod)],
+    Path = filename:join(ReleaseRoot, Rel),
+    {ok, Bytes} = file:read_file(Path),
+    code:unstick_mod(Mod),
+    {module, Mod} = code:load_binary(Mod, Path, Bytes)
+end,
+Results = lists:map(fun(Mod) -> {module, Mod} = Load(Mod), {Mod,lists:sort(Mod:module_info(exports))} end, [log_mf_h,net_adm,xmerl_sax_old_dom]),
+{ok,S1} = log_mf_h:init(log_mf_h:init(Folder,4096,5)),
+S1 = log_mf_h:terminate(normal,S1),
+Index = filename:join(Folder,"index"),
+ok = file:write_file(Index,<<3>>),
+{ok,S2} = log_mf_h:init(log_mf_h:init(Folder,4096,5)),
+S2 = log_mf_h:terminate(normal,S2),
+{ok, IndexBytes} = file:read_file(Index),
+Log = {element(6,S1),element(6,S2),IndexBytes},
+Invalid = try net_adm:names({256,1,1,1}) of Value -> Value catch error:Reason -> {error,Reason} end,
+Net = {net_adm:ping(nonode@nohost),net_adm:localhost(),Invalid},
+XMLs = ["<r/>","<r a='b' c='d'><inside/></r>",
+        "<r xmlns:q='urn:q' q:a='b'><q:n/></r>"],
+XML = [begin
+    {ok,State,_} = xmerl_sax_parser:stream(Text,[{event_fun, fun xmerl_sax_old_dom:event/3},
+                                              {event_state,xmerl_sax_old_dom:initial_state()}]),
+    xmerl_sax_old_dom:get_dom(State)
+end || Text <- XMLs],
+{module,entry_tuple_carrier_probe} = code:load_abs(filename:join(Fixture,"entry_tuple_carrier_probe")),
+F = entry_tuple_carrier_probe,
+Bad = try F:collect([invalid],[]) of Other -> {unexpected,Other}
+    catch error:function_clause -> function_clause end,
+Fixtures = {F:tagged({event,1,2},tag),F:tagged({other,1,2},tag),
+            F:retagged({event,1,2},tag),F:collect([],seed), F:collect([{a,b,c,d},{e,f,g,h}],[]),Bad},
+io:format("~tp.~n",[#{prepared=>All, exports=>Results, log=>Log, net=>Net, xml=>XML, fixtures=>Fixtures}]),
+halt().
