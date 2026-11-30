@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2086 uses the existing checked list, tail-call and marker encoders plus source list facts. The pinned Apache-2.0 OTP beam_ssa_recv and beam_ssa_pre_codegen sources govern fresh-reference placement and checked branch frame ownership. No new dependency was added. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
 Part 2085 reuses the direct receive emitter, capture analysis, existing short-root clearing and frame encoders. Pinned Apache-2.0 OTP beam_ssa and beam_ssa_codegen define the block order and wait operations. No package or external compiler dependency was added. [Validation](validation/part-2085-direct-ordered-receives/README.md).
 
 Part 2084 ports the disjoint exact tag partition from the pinned Apache-2.0 OTP beam_core_to_ssa decision builder through the existing C# flow graph, liveness and compact operand writer. It adds no dependency. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).

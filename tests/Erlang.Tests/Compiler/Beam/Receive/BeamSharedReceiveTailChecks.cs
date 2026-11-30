@@ -11,10 +11,11 @@ internal static class BeamSharedReceiveTailChecks
     internal const string TestName = "compiler/beam/shares-accepted-receive-tails-across-tuple-arities";
     private const string BrokenDispatch = "Expected one accepted receive tail after both tagged arities, with matching fields only.";
     private const string BrokenContinuationLayout = "Expected successful receives before all retry and wait blocks.";
+    private const string BrokenEffectLayout = "Expected the checked cons frame before extraction and a reserved monitor marker.";
     private const string BrokenQueue = "The receive changed an accepted result, an unmatched message or its mailbox order.";
     private const string Source = """
         -module(beam_shared_receive_tail).
-        -export([drain/1, guarded/1, payload/1, repeated/1, receive_chain/2]).
+        -export([drain/1, guarded/1, payload/1, repeated/1, receive_chain/2, monitor_list/1, send_list/2]).
 
         drain(Key) ->
             receive
@@ -61,6 +62,18 @@ internal static class BeamSharedReceiveTailChecks
             end.
 
         notify(Observer, _Reference) -> erlang:send(Observer, ended).
+
+        monitor_list([Pid|Rest]) ->
+            Ref = erlang:monitor(process, Pid),
+            receive
+                {'DOWN', Ref, process, Pid, _} -> monitor_list(Rest)
+            end;
+        monitor_list([]) -> ok.
+
+        send_list([Pid|Rest], Msg) ->
+            Pid ! Msg,
+            send_list(Rest, Msg);
+        send_list([], _) -> ok.
         """;
 
     internal static async Task Run()
@@ -68,6 +81,7 @@ internal static class BeamSharedReceiveTailChecks
         byte[] image = CodeGeneration.CompileBeamModule(Source, "beam_shared_receive_tail.erl");
         RequireSharedDispatch(Code(image));
         RequireOrderedContinuation(Code(image));
+        RequireConsEffectFrames(Code(image));
 
         BeamModule beam = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -147,6 +161,22 @@ internal static class BeamSharedReceiveTailChecks
                 throw new InvalidOperationException(BrokenQueue);
             }
 
+            Term observers = Term.List(context.Self, context.Self);
+            Term message = Term.A("observed");
+            Term sent = await beam.Invoke(
+                context,
+                "send_list",
+                observers,
+                message
+            );
+            Term empty = await beam.Invoke(context, "monitor_list", Nil.Value);
+            if (!sent.Equals(Term.A("ok")) || !empty.Equals(Term.A("ok"))
+                || !message.Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || !message.Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero)))
+            {
+                throw new InvalidOperationException(BrokenQueue);
+            }
+
             return Nil.Value;
         });
     }
@@ -162,6 +192,21 @@ internal static class BeamSharedReceiveTailChecks
                 LoopReceiveEnd, Wait, LoopReceiveEnd, Wait, LoopReceiveEnd, Wait]))
         {
             throw new InvalidOperationException(BrokenContinuationLayout);
+        }
+    }
+
+    private static void RequireConsEffectFrames(object code)
+    {
+        byte[] monitor = ReadInstructions(code, "monitor_list").Select(instruction => instruction.Opcode).ToArray();
+        byte[] send = ReadInstructions(code, "send_list").Select(instruction => instruction.Opcode).ToArray();
+        if (Array.IndexOf(monitor, Allocate) >= Array.IndexOf(monitor, GetList)
+            || Array.IndexOf(send, Allocate) >= Array.IndexOf(send, GetList)
+            || !monitor.Where(opcode => opcode is ReceiveMarkerReserve or ReceiveMarkerBind or ReceiveMarkerUse
+                or ReceiveMarkerClear or RemoveMessage).SequenceEqual(
+                [ReceiveMarkerReserve, ReceiveMarkerBind, ReceiveMarkerUse, ReceiveMarkerClear, RemoveMessage])
+            || !monitor.Contains(IsNil) || !send.Contains(IsNil))
+        {
+            throw new InvalidOperationException(BrokenEffectLayout);
         }
     }
 

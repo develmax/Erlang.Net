@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2086 matches the normalized eunit cast and listener-wait functions. The checked cons frame retains the required operands and a fresh monitor marker. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
 Part 2085 emits consecutive receive success paths before the retry and wait blocks. The complete normalized eunit:test_run/2 body matches OTP. The same twelve direct files remain Different and the three controls remain Equal. [Validation](validation/part-2085-direct-ordered-receives/README.md).
 
 Part 2084 shares tuple checks after a call, reproducing the complete normalized eunit:test/3 body. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).

@@ -15,7 +15,8 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (TryEmitPlannedProjectedEntry(function, functionInfo)
+            if (TryEmitCheckedConsEffectLoop(function, functionInfo)
+                || TryEmitPlannedProjectedEntry(function, functionInfo)
                 || TryEmitOrderedPairDistanceSelection(function, functionInfo)
                 || TryEmitClosedSignalCounterLoop(function)
                 || TryEmitBoundedListPredicate(function)

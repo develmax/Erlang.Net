@@ -1,0 +1,37 @@
+[Root,ControlRoot,Fixture,ModuleList,ControlList] = init:get_plain_arguments(),
+Paths = fun(List) ->
+    {ok, Scope} = file:read_file(List),
+    [binary_to_list(P) || P <- binary:split(Scope,[<<13,10>>,<<10>>,<<13>>],[global,trim_all])]
+end,
+Read = fun(P, Directory) ->
+    Path = filename:join(Directory,P),
+    {ok, Bytes} = file:read_file(Path),
+    {list_to_atom(filename:basename(P,".beam")),Path,Bytes}
+end,
+Images = [Read(P,Root) || P <- Paths(ModuleList)] ++ [Read(P,ControlRoot) || P <- Paths(ControlList)],
+Prepared = [begin true = is_reference(erlang:prepare_loading(M,B)), M end || {M,_,B} <- Images],
+[{eunit,EPath,EBytes}] = [E || E={eunit,_,_} <- Images],
+code:unstick_mod(eunit),
+{module,eunit} = code:load_binary(eunit,EPath,EBytes),
+ok = eunit:test(fun() -> ok end, [no_tty]),
+{module,beam_shared_receive_tail} = code:load_abs(filename:join(Fixture,"beam_shared_receive_tail")),
+Self = self(),
+Owner = spawn(fun() ->
+    First = spawn(fun() -> ok end),
+    Second = spawn(fun() -> ok end),
+    Sent = {'DOWN',make_ref(),process,First,unrelated},
+    self() ! Sent,
+    ok = beam_shared_receive_tail:monitor_list([First,Second]),
+    receive Sent -> Self ! retained after 500 -> erlang:error(unrelated_missing) end
+end),
+receive retained -> ok after 3000 -> erlang:error({monitor_timeout,is_process_alive(Owner)}) end,
+ok = beam_shared_receive_tail:send_list([self(),self()],each),
+each = receive Item1 -> Item1 after 1000 -> missing end,
+each = receive Item2 -> Item2 after 1000 -> missing end,
+Reject = fun(F) -> try F() of Unexpected -> {unexpected,Unexpected} catch error:function_clause -> function_clause end end,
+function_clause = Reject(fun() -> beam_shared_receive_tail:monitor_list(invalid) end),
+function_clause = Reject(fun() -> beam_shared_receive_tail:send_list([self()|invalid],before_error) end),
+before_error = receive Item3 -> Item3 after 1000 -> missing end,
+io:format("~tp.~n",[#{prepared=>Prepared,eunit=>ok,exports=>lists:sort(eunit:module_info(exports)),
+                     monitor=>retained,send=>[each,each,before_error],malformed=>function_clause}]),
+halt().

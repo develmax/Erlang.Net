@@ -1,5 +1,7 @@
 # Next steps
 
+The remaining EUnit bodies are submit/3, listeners/1, start_listeners/1, event_logger/1, event_logger_loop/2 and all_options/1. Separate constructor liveness and closure ordering from guarded receive layout and try cleanup while keeping the checked-cons proof. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
 EUnit still needs fresh monitor marker placement and construction and frame scheduling for eight differing bodies. Derive scan marker ownership from the freshly returned monitor reference and keep the now-matching test/3 and test_run/2 bodies as controls. [Validation](validation/part-2085-direct-ordered-receives/README.md).
 
 Use the updated twelve-module differences to batch source-level liveness and field scheduling. The earliest remaining xmerl_sax_old_dom blockers are projections across calls in parse_attributes/6 and multi-arm record updates in build_dom/2. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).

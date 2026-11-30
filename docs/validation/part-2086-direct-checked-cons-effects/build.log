@@ -1,0 +1,22 @@
+  Определение проектов для восстановления...
+  Все проекты обновлены для восстановления.
+  Erlang.Terms -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Terms.dll
+  Erlang.Serialization -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Serialization.dll
+  Erlang.Runtime.Core -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Runtime.dll
+  Erlang.Otp.Stdlib -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Otp.Stdlib.dll
+  Erlang.Otp.Kernel -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Otp.Kernel.dll
+  Erlang.Runtime -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Runtime.Bundle.dll
+  Erlang.Otp.Behaviours -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Otp.Behaviours.dll
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.MonitoredReceive.cs(49,91): error CS0119: "BeamModuleCompiler.GeneralEmitter.Pattern(Pattern, int, int, Pattern?, bool, bool, bool, HashSet<int>?, int?, int, int?, bool, bool)" является метод, который недопустим в данном контексте. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.MonitoredReceive.cs(84,49): error CS1061: "Expr" не содержит определения "SourceLine", и не удалось найти доступный метод расширения "SourceLine", принимающий тип "Expr" в качестве первого аргумента (возможно, пропущена директива using или ссылка на сборку). [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+  Erlang.PortProbe -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.PortProbe.dll
+  Erlang.Style -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-checked-cons-effects-2086\bin\Erlang.Style.dll
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.MonitoredReceive.cs(49,91): error CS0119: "BeamModuleCompiler.GeneralEmitter.Pattern(Pattern, int, int, Pattern?, bool, bool, bool, HashSet<int>?, int?, int, int?, bool, bool)" является метод, который недопустим в данном контексте. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.MonitoredReceive.cs(84,49): error CS1061: "Expr" не содержит определения "SourceLine", и не удалось найти доступный метод расширения "SourceLine", принимающий тип "Expr" в качестве первого аргумента (возможно, пропущена директива using или ссылка на сборку). [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 2
+
+Прошло времени 00:01:15.79
