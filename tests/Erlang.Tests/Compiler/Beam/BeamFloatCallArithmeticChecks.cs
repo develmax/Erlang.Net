@@ -13,12 +13,24 @@ internal static class BeamFloatCallArithmeticChecks
     private const string WrongArithmetic = "A floating operand did not select the float register path or changed an integer control.";
     internal const string Source = """
         -module(float_call_arithmetic_probe).
-        -export([scale/1, reverse/1, integer/1, ratio/2, effectful/2]).
+        -export([scale/1, reverse/1, integer/1, ratio/2, effectful/2, closed/2, escaped/0, mixed/1, shadow/1]).
         scale(T) -> round(erlang:element(1, T) * 1.5).
         reverse(T) -> round(1.5 * erlang:element(1, T)).
         integer(T) -> round(erlang:element(1, T) * 2).
         ratio(A, B) -> if B == 0.0 -> 0.0; true -> A / B end.
         effectful(A, B) -> if B == 0.0 -> 0.0; true -> lists:sum(A) / B end.
+        closed(A, B) ->
+            {closed_percent(ratio(A, B)), invoke(fun(X) -> closed_percent(ratio(X, B)) end, A)}.
+        invoke(F, X) -> F(X).
+        closed_percent(F) -> float_to_list(F * 100, [{decimals, 1}]) ++ "%".
+        escaped() -> fun escape_percent/1.
+        escape_percent(F) -> float_to_list(F * 100, [{decimals, 1}]) ++ "%".
+        mixed(F) -> mixed_percent(F).
+        mixed_percent(F) -> float_to_list(F * 100, [{decimals, 1}]) ++ "%".
+        shadow(N) ->
+            X = ratio(N, 2),
+            {X, fun(X) -> shadow_percent(X) end}.
+        shadow_percent(F) -> float_to_list(F * 100, [{decimals, 1}]) ++ "%".
         """;
 
     internal static async Task Run()
@@ -33,7 +45,12 @@ internal static class BeamFloatCallArithmeticChecks
             || Body("ratio").Count(instruction => Opcode(instruction) == FloatConvert) != 2
             || !Body("ratio").Any(instruction => Opcode(instruction) == NumericEqualTest)
             || Body("ratio").Any(instruction => Opcode(instruction) is Allocate or AllocateHeap or Deallocate)
-            || !Body("effectful").Any(instruction => Opcode(instruction) == ExternalCall))
+            || !Body("effectful").Any(instruction => Opcode(instruction) == ExternalCall)
+            || !Body("closed_percent").Any(instruction => Opcode(instruction) == FloatMultiply)
+            || !Body("closed_percent").Any(instruction => Opcode(instruction) == AllocateHeap)
+            || Body("escape_percent").Any(instruction => Opcode(instruction) == FloatMultiply)
+            || Body("mixed_percent").Any(instruction => Opcode(instruction) == FloatMultiply)
+            || Body("shadow_percent").Any(instruction => Opcode(instruction) == FloatMultiply))
         {
             throw new InvalidOperationException(WrongArithmetic);
         }

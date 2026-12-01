@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2102 matches the normalized scheduler percent/1 code using closed local float input facts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2102-closed-float-input/README.md).
+
 Part 2101 matches the normalized scheduler sample callback and preserves its observed row classes. The twelve-file sample remains at one Equal. [Validation](validation/part-2101-retained-callback-field/README.md).
 
 Part 2100 matches the normalized scheduler accumulator and eliminates its five-slot frame. The twelve-file sample remains at one Equal. [Validation](validation/part-2100-checked-tuple-leaf/README.md).

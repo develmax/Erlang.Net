@@ -1,5 +1,7 @@
 # Next steps
 
+Compare scheduler utilization/1 and utilization/2 frame scheduling, the utilization callback and the missing sched_tag/1 type descriptor. Keep the percent/1 and sample callback instruction controls. [Validation](validation/part-2102-closed-float-input/README.md).
+
 Compare entry homes for the two checked utilization callback inputs and move its pure constructor after the final call. Keep the exact sample callback control. [Validation](validation/part-2101-retained-callback-field/README.md).
 
 Close utilization entry frames, callback projection order and private float input facts. Carry the exact scheduler helper and accumulator as instruction controls. [Validation](validation/part-2100-checked-tuple-leaf/README.md).

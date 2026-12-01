@@ -127,17 +127,17 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                    }
-                }];
+                        }
+                    }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
@@ -606,7 +606,8 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            if (recursiveClosure is null && TryEmitCheckedTupleArithmeticClauses(function, owner.nextLabel - 2))
+            if (recursiveClosure is null && (TryEmitCheckedTupleArithmeticClauses(function, owner.nextLabel - 2)
+                || TryEmitKnownFloatConversionAppend(function)))
             {
                 return;
             }
@@ -5411,6 +5412,7 @@ internal sealed partial class BeamModuleCompiler
 
         private PairFacts PairAnalysisTop => PairFacts.NoReturn
             | (observeListArithmeticCalls ? PairFacts.BitValue | PairFacts.BitList : PairFacts.Unknown)
+            | (inferFloatArguments ? PairFacts.Float : PairFacts.Unknown)
             | (inferNumericPairs ? PairFacts.Numeric | PairFacts.NumericLength
                 | PairFacts.NonnegativeNumber | PairFacts.NonpositiveNumber | PairFacts.NonnegativeIfNumeric | PairFacts.Atom | PairFacts.List : PairFacts.Unknown)
             | (collectNumericPairCalls
@@ -5643,7 +5645,7 @@ internal sealed partial class BeamModuleCompiler
                     return value.Value.IsZero ? PairFacts.Natural | PairFacts.NonpositiveNumber
                         : PairFacts.Integer | PairFacts.NonpositiveNumber;
                 case Expr.Literal { Value: FloatTerm } when inferNumericPairs:
-                    return PairFacts.Numeric;
+                    return PairFacts.Numeric | (inferFloatArguments ? PairFacts.Float : PairFacts.Unknown);
                 case Expr.Literal { Value: Nil }:
                     return observeListArithmeticCalls ? PairFacts.BitList : PairFacts.ProperList;
                 case Expr.Literal { Value: Cons } when inferNonemptyPairLengths:
@@ -5682,6 +5684,37 @@ internal sealed partial class BeamModuleCompiler
 
                     return pairAtoms | ((secondFacts & PairFacts.Natural) == PairFacts.Natural
                         ? PairFacts.Length : (secondFacts & PairFacts.Numeric) != 0 ? PairFacts.NumericLength : PairFacts.Unknown);
+                case Expr.Tuple tuple when inferFloatArguments:
+                    foreach (Expr item in tuple.Items)
+                    {
+                        ReadPairFacts(item, bindings, contexts);
+                    }
+
+                    return PairFacts.Unknown;
+                case Expr.Fun fun when inferFloatArguments
+                    && fun.Clauses.All(clause => clause.Patterns.All(IsRecursiveListPattern)):
+                    foreach (Clause clause in fun.Clauses)
+                    {
+                        var closureScope = new Dictionary<string, PairFacts>(bindings, StringComparer.Ordinal);
+                        foreach (string name in clause.Patterns.SelectMany(Semantics.Variables))
+                        {
+                            closureScope.Remove(name);
+                        }
+
+                        if (fun.SelfName is { } self)
+                        {
+                            closureScope.Remove(self);
+                        }
+
+                        ReadPairBranches(
+                            [clause],
+                            new PairFacts[clause.Patterns.Count],
+                            closureScope,
+                            contexts
+                        );
+                    }
+
+                    return PairFacts.Unknown;
                 case Expr.RecordConstruction { Wildcard: null } record when collectNumericPairCalls
                     && record.Definition.Fields.All(field => field.Value is Expr.Literal):
                     // The explicit field expressions use the surrounding bindings.
@@ -5692,6 +5725,16 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     return PairFacts.Unknown;
+                case Expr.Binary { Operator: ErlangOperators.Divide } division when inferFloatArguments:
+                    ReadPairFacts(division.Left, bindings, contexts);
+                    ReadPairFacts(division.Right, bindings, contexts);
+
+                    return PairFacts.Numeric | PairFacts.Float;
+                case Expr.Binary { Operator: ErlangOperators.Multiply or ErlangOperators.Minus } numeric when inferFloatArguments:
+                    PairFacts lhs = ReadPairFacts(numeric.Left, bindings, contexts);
+                    PairFacts rhs = ReadPairFacts(numeric.Right, bindings, contexts);
+
+                    return PairFacts.Numeric | ((lhs | rhs) & PairFacts.Float);
                 case Expr.Binary binary when observeListArithmeticCalls
                     && binary.Operator != ErlangOperators.Plus && IsRegisterArithmeticOperator(binary.Operator):
                     var leftFacts = ReadPairFacts(binary.Left, bindings, contexts);
@@ -5725,6 +5768,11 @@ internal sealed partial class BeamModuleCompiler
                 case Expr.Binary { Operator: ErlangOperators.Plus } addition:
                     PairFacts left = ReadPairFacts(addition.Left, bindings, contexts);
                     PairFacts right = ReadPairFacts(addition.Right, bindings, contexts);
+                    if (inferFloatArguments && ((left | right) & PairFacts.Float) != 0)
+                    {
+                        return PairFacts.Numeric | PairFacts.Float;
+                    }
+
                     if ((left & right & PairFacts.Natural) == PairFacts.Natural
                         && ((left | right) & PairFacts.Positive) == PairFacts.Positive)
                     {

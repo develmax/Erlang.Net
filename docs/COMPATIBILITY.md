@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2102 verifies scheduler utilization formatting, arithmetic errors and generator errors on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2102-closed-float-input/README.md).
+
 Part 2101 verifies scheduler sample row shape, order and tags after retaining a shared callback field. The full scheduler image differs. [Validation](validation/part-2101-retained-callback-field/README.md).
 
 Part 2100 verifies the checked tuple accumulator and Windows ERTS scheduler values and rejected tags. The full scheduler image differs. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
