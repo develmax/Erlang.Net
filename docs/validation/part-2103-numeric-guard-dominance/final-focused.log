@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/types-numeric-case-comparisons-across-local-calls
+PASS compiler/beam/converts-call-results-for-floating-multiplication
+PASS compiler/beam/repeated-numeric-operand
+4/4 passed

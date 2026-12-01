@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2103 reuses the C# comparison annotator and control-flow index, following the pinned Apache-2.0 OTP beam_call_types and beam_ssa_type success facts. No dependency was added. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
 Part 2102 reuses the C# local argument flow and float heap encoder, following the pinned Apache-2.0 OTP beam_ssa_type and beam_ssa_codegen. No dependency was added. [Validation](validation/part-2102-closed-float-input/README.md).
 
 Part 2101 reuses the C# tuple construction and operand preparation with the pinned Apache-2.0 OTP frame and liveness rules. No dependency was added. [Validation](validation/part-2101-retained-callback-field/README.md).

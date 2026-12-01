@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2103 verifies scheduler sample tags, utilization formatting and rejected inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
 Part 2102 verifies scheduler utilization formatting, arithmetic errors and generator errors on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2102-closed-float-input/README.md).
 
 Part 2101 verifies scheduler sample row shape, order and tags after retaining a shared callback field. The full scheduler image differs. [Validation](validation/part-2101-retained-callback-field/README.md).

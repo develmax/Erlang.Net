@@ -21,6 +21,21 @@ internal static class BeamAdjacentNumericResultChecks
             Number - 2.
         """;
 
+    private const string OrderedGuardMessage = "Ordered guards must retain number types only across dominated branches.";
+    private const string OrderedGuardSource = """
+        -module(beam_adjacent_numeric).
+        %% options
+        -export([classify/1]).
+        classify(Input) ->
+            First = erlang:get(first),
+            Sum = First + erlang:get(second),
+            case Input of
+                _ when Input =< First -> first;
+                _ when Input =< Sum -> second;
+                _ -> other
+            end.
+        """;
+
     internal static Task RunRepeatedInput()
     {
         byte[] same = Compile(RepeatedInputSource);
@@ -34,6 +49,44 @@ internal static class BeamAdjacentNumericResultChecks
             || BinaryBifInputType(disabled) is not null)
         {
             throw new InvalidOperationException(RepeatedInputMessage);
+        }
+
+        byte[] ordered = Compile(OrderedGuardSource);
+        byte[] opaque = Compile(OrderedGuardSource.Replace("First + erlang:get(second)", "erlang:get(second)", StringComparison.Ordinal));
+        byte[] orderedDisabled = Compile(
+            OrderedGuardSource.Replace("%% options", "-compile(no_ssa_opt).", StringComparison.Ordinal),
+            disabled: true
+        );
+        if (InstructionInputType(
+            ordered,
+            IsGreaterOrEqual,
+            1,
+            first: true
+        ) != NumberType
+            || InstructionInputType(ordered, IsGreaterOrEqual, 1) != NumberType
+            || InstructionInputType(
+                ordered,
+                IsGreaterOrEqual,
+                2,
+                first: true
+            ) is not null
+            || InstructionInputType(ordered, IsGreaterOrEqual, 2) is not null
+            || InstructionInputType(
+                opaque,
+                IsGreaterOrEqual,
+                1,
+                first: true
+            ) is not null
+            || InstructionInputType(opaque, IsGreaterOrEqual, 1) is not null
+            || InstructionInputType(
+                orderedDisabled,
+                IsGreaterOrEqual,
+                1,
+                first: true
+            ) is not null
+            || InstructionInputType(orderedDisabled, IsGreaterOrEqual, 1) is not null)
+        {
+            throw new InvalidOperationException(OrderedGuardMessage);
         }
 
         return Task.CompletedTask;
