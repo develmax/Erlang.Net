@@ -1,5 +1,7 @@
 # Next steps
 
+Schedule zipped row arithmetic before the recursive frame and defer tuple allocation until after the recursive call. Keep the existing skip and error checks. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
 Compare zipped generator admission and helper ordering for scheduler and cprof. Resolve the parent dispatch and helper frame placement for asn1ct_func. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
 
 Follow the eleven-image work list, starting with discarded tuple-generator and zipped comprehension helper lowering. Close the host_file/0 direct result join and retain the exact EUnit and Xmerl namespace-arm controls. [Validation](validation/part-2095-matched-list-case-frame/README.md).

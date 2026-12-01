@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2097 checks paired tuple rows and the scheduler utilization values and error reasons on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
 Part 2096 verifies callback order for the asn1ct_func generation scenario on Windows ERTS. The full ASN.1 release image differs. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
 
 Part 2095 verifies matched list reuse in the net_adm host-file case and Windows ERTS behavior for found and missing files. The full net_adm release image differs. [Validation](validation/part-2095-matched-list-case-frame/README.md).

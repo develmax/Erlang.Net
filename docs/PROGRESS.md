@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2097 emits the scheduler zip helper in OTP order and matches the atom and import chunks. The twelve-file sample remains at one Equal. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
 Part 2096 emits the missing asn1ct_func generator helper and matches LocT. The twelve-file sample remains at one Equal. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
 
 Part 2095 retains the matched singleton and reduces the host_file/0 frame to one Y slot. EUnit remains the sole Equal file in the twelve-image sample. [Validation](validation/part-2095-matched-list-case-frame/README.md).

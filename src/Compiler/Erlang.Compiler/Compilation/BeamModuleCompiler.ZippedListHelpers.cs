@@ -113,11 +113,86 @@ internal sealed partial class BeamModuleCompiler
         ), helperLocation);
     }
 
+    private (Expr.Call Call, FunctionDefinition Helper, BeamSourceLocation Location)? PlanTupleListZip(
+        FunctionDefinition owner,
+        Expr.ListComprehension comprehension,
+        BeamSourceLocation location,
+        int coreOrdinal,
+        int ssaOrdinal
+    )
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || comprehension.Items is not [var element]
+            || comprehension.Qualifiers is not [ComprehensionQualifier.Zip zip]
+            || zip.Generators.Count != ZippedListArity)
+        {
+            return null;
+        }
+
+        if (zip.Generators[0] is not ComprehensionQualifier.Generator { Strict: false } generator
+            || generator.Pattern is not Pattern.Tuple left || generator.Source is not Expr.Variable first
+            || !IsRecursiveListPattern(left))
+        {
+            return null;
+        }
+
+        if (zip.Generators[1] is not ComprehensionQualifier.Generator { Strict: false } secondGenerator
+            || secondGenerator.Pattern is not Pattern.Tuple right || secondGenerator.Source is not Expr.Variable second
+            || !IsRecursiveListPattern(right))
+        {
+            return null;
+        }
+
+        // The helper has no outer captures. Generator patterns share their
+        // row bindings, including equality tests on names used on both sides.
+        var row = Semantics.Variables(left).Concat(Semantics.Variables(right)).ToHashSet(StringComparer.Ordinal);
+        if (LocalFunctionEntries.Walk(element).Any(expression => expression switch
+            {
+                Expr.Variable variable => !row.Contains(variable.Name),
+                Expr.Literal or Expr.Tuple or Expr.Binary or Expr.Unary => false,
+                _ => true
+            }))
+        {
+            return null;
+        }
+
+        string name = GeneratedComprehensionNames.Function(
+            owner.Name,
+            owner.Arity,
+            GeneratedComprehensionNames.ZipList,
+            coreOrdinal,
+            ZippedListArity,
+            ssaOrdinal
+        );
+        int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
+            : comprehension.PreprocessorLine != 0 ? comprehension.PreprocessorLine
+            : comprehension.Source?.Line ?? location.Line;
+        var helperLocation = new BeamSourceLocation(generator.GeneratorFile ?? comprehension.PreprocessorFile ?? location.File, line);
+        var call = new Expr.Call(null, name, [first, second])
+        {
+            SourceLine = line,
+            PreprocessorFile = helperLocation.File
+        };
+
+        return (call, BuildZippedListHelper(
+            name,
+            left,
+            right,
+            element,
+            skipMismatchedRows: true,
+            invalidSource: new BeamSourceLocation(
+                generator.InputFile ?? helperLocation.File,
+                generator.InputLine == 0 ? helperLocation.Line : generator.InputLine
+            )
+        ), helperLocation);
+    }
+
     private static FunctionDefinition BuildZippedListHelper(
         string helper,
         Pattern firstPattern,
         Pattern secondPattern,
-        Expr element
+        Expr element,
+        bool skipMismatchedRows = false,
+        BeamSourceLocation? invalidSource = null
     )
     {
         const string left = "$zipped_left_cursor";
@@ -125,8 +200,13 @@ internal sealed partial class BeamModuleCompiler
         var recur = new Expr.Call(null, helper, [new Expr.Variable(left), new Expr.Variable(right)]);
         var suffixes = new Expr.Tuple([new Expr.Variable(left), new Expr.Variable(right)]);
         var failure = new Expr.Tuple([new Expr.Literal(Term.A(ComprehensionErrorReasons.BadGenerators)), suffixes]);
-        Clause[] clauses =
-        [
+        var invalid = new Expr.Call(ErlangModuleNames.Module, AutoImportNames.Error, [failure])
+        {
+            SourceLine = invalidSource?.Line ?? 0,
+            PreprocessorFile = invalidSource?.File
+        };
+        var clauses = new List<Clause>
+        {
             new(
                 [
                     new Pattern.List([firstPattern], new Pattern.Variable(left)),
@@ -134,14 +214,22 @@ internal sealed partial class BeamModuleCompiler
                 ],
                 null,
                 new Expr.List([element], recur)
-            ),
-            new([new Pattern.Literal(Nil.Value), new Pattern.Literal(Nil.Value)], null, new Expr.Literal(Nil.Value)),
-            new(
-                [new Pattern.Variable(left), new Pattern.Variable(right)],
-                null,
-                new Expr.Call(ErlangModuleNames.Module, AutoImportNames.Error, [failure])
             )
-        ];
+        };
+        if (skipMismatchedRows)
+        {
+            clauses.Add(new Clause(
+                [
+                    new Pattern.List([new Pattern.Any()], new Pattern.Variable(left)),
+                    new Pattern.List([new Pattern.Any()], new Pattern.Variable(right))
+                ],
+                null,
+                recur
+            ));
+        }
+
+        clauses.Add(new Clause([new Pattern.Literal(Nil.Value), new Pattern.Literal(Nil.Value)], null, new Expr.Literal(Nil.Value)));
+        clauses.Add(new Clause([new Pattern.Variable(left), new Pattern.Variable(right)], null, invalid));
 
         return new FunctionDefinition(helper, ZippedListArity, clauses);
     }

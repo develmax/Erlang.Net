@@ -107,6 +107,19 @@ internal sealed partial class BeamModuleCompiler
                     ? ReadConstructorColumnComprehensionOrder(function.Clauses) : null;
             var ssaDefinitions = Ordered(ListComprehensionOrder.Ssa).ToArray();
             definitions = Ordered(ListComprehensionOrder.Definition).ToArray();
+
+            // Constructor reordering cannot interleave definitions from source clauses that have none.
+            if (comprehensions is [{ Qualifiers: [ComprehensionQualifier.Zip] } zip]
+                && ssaDefinitions.Length != core.Length && function.Clauses.Count > 1)
+            {
+                var owningClause = function.Clauses.First(clause =>
+                    LocalFunctionEntries.Walk(clause.Body).Any(expression => ReferenceEquals(expression, zip)));
+                if (OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Core).Count() == core.Length)
+                {
+                    ssaDefinitions = OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Ssa).ToArray();
+                    definitions = OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Definition).ToArray();
+                }
+            }
             if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
                 && core.Length == comprehensions.Length + anonymous.Length
                 && (ssaDefinitions.Length != core.Length || definitions.Length != core.Length)
@@ -251,6 +264,23 @@ internal sealed partial class BeamModuleCompiler
 
             var clause = nestedClosureMapping?.Clause ?? function.Clauses.First(candidate =>
                 LocalFunctionEntries.Walk(candidate.Body).Any(expression => ReferenceEquals(expression, comprehension)));
+            if (!discarded && comprehension.Qualifiers is [ComprehensionQualifier.Zip]
+                && !expressions.OfType<Expr.Binary>().Any(binary =>
+                    binary.Operator == ErlangOperators.Append && ReferenceEquals(binary.Left, comprehension))
+                && PlanTupleListZip(
+                    function,
+                    comprehension,
+                    location,
+                    names[comprehension],
+                    helperOrdinals[index]
+                ) is { } zip
+                && !declared.Contains((zip.Helper.Name, zip.Helper.Arity)))
+            {
+                helpers.Add(comprehension, [(zip.Helper, zip.Location)]);
+                replacements.Add(comprehension, zip.Call);
+                continue;
+            }
+
             string name = MappingName(
                 function.Name,
                 function.Arity,

@@ -11,16 +11,21 @@ internal static class BeamZippedListHelperChecks
     internal const string TestName = "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper";
     private const string Module = "beam_zipped_list_helper";
     private const string Helper = "-zip/2-zlc$^0/2-0-";
+    private const string TupleHelper = "-tuple_rows/2-zlc$^0/2-0-";
     private const string FilteredHelper = "-filtered/2-zlc$^0/2-0-";
     private const string WrongLayout = "Expected the zipped helper to retain only the mapped head across recursion.";
     private const string WrongValue = "The zipped helper changed the result, mapper order, or failing suffixes.";
     private const string Source = """
         -module(beam_zipped_list_helper).
-        -export([zip/2, filtered/2]).
+        -export([zip/2, filtered/2, tuple_rows/2]).
         zip(Left, Right) ->
             [map_pair(A, B) || A <- Left && B <- Right].
         filtered(Left, Right) ->
             [map_pair(A, B) || A <- Left && B <- Right, A =/= B].
+        tuple_rows(Left, Right) ->
+            Rows = [{Tag, Id, After - Before} ||
+                {Tag, Id, Before} <- Left && {Tag, Id, After} <- Right],
+            {rows, Rows}.
         map_pair(fail, Value) ->
             erlang:error({mapper, Value});
         map_pair(Left, Right) ->
@@ -79,15 +84,49 @@ internal static class BeamZippedListHelperChecks
                 Term.List(three)
             );
 
+            Term tag = Term.A("tag");
+            Term other = Term.A("other");
+            Term left = Term.List(Term.Tuple(tag, one, one), Term.Tuple(tag, two, one), improper);
+            Term right = Term.List(Term.Tuple(tag, one, three), Term.Tuple(other, two, four), Term.Tuple(tag, three, four));
+            if (!Term.Tuple(Term.A("rows"), Term.List(Term.Tuple(tag, one, two))).Equals(
+                    await module.Invoke(
+                        context,
+                        "tuple_rows",
+                        left,
+                        right
+                    )))
+            {
+                throw new InvalidOperationException(WrongValue);
+            }
+
+            Term badTail = Term.Tuple(Term.A(ComprehensionErrorReasons.BadGenerators), Term.Tuple(improper, Nil.Value));
+            await RequireFailure(
+                badTail,
+                new Cons(Term.Tuple(tag, one, one), improper),
+                Term.List(Term.Tuple(tag, one, three)),
+                function: "tuple_rows"
+            );
+            await RequireFailure(
+                Term.A("badarith"),
+                Term.List(Term.Tuple(tag, one, improper)),
+                Term.List(Term.Tuple(tag, one, three), Term.Tuple(tag, two, four)),
+                function: "tuple_rows"
+            );
+
             return Nil.Value;
 
-            async Task RequireFailure(Term reason, Term left, Term right)
+            async Task RequireFailure(
+                Term reason,
+                Term left,
+                Term right,
+                string function = "zip"
+            )
             {
                 try
                 {
                     await module.Invoke(
                         context,
-                        "zip",
+                        function,
                         left,
                         right
                     );
@@ -111,9 +150,11 @@ internal static class BeamZippedListHelperChecks
         int entry = (int)Property(helper, "EntryLabel");
         int mapperEntry = (int)Property(mapper, "EntryLabel");
         object[] body = Body(helper);
+        object? tupleHelper = functions.SingleOrDefault(function => (string)Property(function, "Name") == TupleHelper);
         object[] ownerBody = Body(owner);
 
-        if (functions.Any(function => (string)Property(function, "Name") == FilteredHelper)
+        if (tupleHelper is null || !Body(tupleHelper).Any(instruction => Opcode(instruction) == GcBifTwo)
+            || functions.Any(function => (string)Property(function, "Name") == FilteredHelper)
             || ownerBody.Select(Opcode).ToArray() is not [TailLocalCall]
             || Values(ownerBody[0]) is not [2, var jump] || jump != entry
             || body.Select(Opcode).ToArray() is not [
