@@ -153,7 +153,13 @@ internal static class BeamZippedListHelperChecks
         object? tupleHelper = functions.SingleOrDefault(function => (string)Property(function, "Name") == TupleHelper);
         object[] ownerBody = Body(owner);
 
-        if (tupleHelper is null || !Body(tupleHelper).Any(instruction => Opcode(instruction) == GcBifTwo)
+        object[] computed = tupleHelper is null ? [] : Body(tupleHelper);
+        int operation = Array.FindIndex(computed, instruction => Opcode(instruction) == GcBifTwo);
+        int frame = Array.FindIndex(computed, instruction => Opcode(instruction) == Allocate);
+        int recurse = Array.FindIndex(computed, instruction => Opcode(instruction) == LocalCall);
+        int constructor = Array.FindIndex(computed, instruction => Opcode(instruction) == PutTuple);
+        if (operation < 0 || frame <= operation || recurse <= frame || constructor <= recurse
+            || Values(computed[frame]) is not [3, 9]
             || functions.Any(function => (string)Property(function, "Name") == FilteredHelper)
             || ownerBody.Select(Opcode).ToArray() is not [TailLocalCall]
             || Values(ownerBody[0]) is not [2, var jump] || jump != entry

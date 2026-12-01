@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/forwards-terminal-closures-without-a-frame",
+    "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper",
+    "compiler/beam/outlines-discarded-list-item-blocks-with-lexical-bindings",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 24356
+    },
+    {
+      "Name": "compiler/beam/outlines-discarded-list-item-blocks-with-lexical-bindings",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "compiler/beam/forwards-terminal-closures-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 60
+    }
+  ]
+}

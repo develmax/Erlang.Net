@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2099 verifies the computed scheduler zip rows and tested error ordering on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
 Part 2098 verifies the zero denominator and mixed scheduler sample paths on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2098-frameless-division-closure/README.md).
 
 Part 2097 checks paired tuple rows and the scheduler utilization values and error reasons on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2097-tuple-list-zip/README.md).

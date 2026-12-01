@@ -1,5 +1,7 @@
 # Next steps
 
+Audit scheduler accumulator and callback projections, utilization entry frames and float input facts. Preserve the exact zip helper and whole-file EUnit control. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
 Close the zipped recursive frame and tuple allocation order. Audit the private input facts for scheduler percent/1 before changing its multiplication path. [Validation](validation/part-2098-frameless-division-closure/README.md).
 
 Schedule zipped row arithmetic before the recursive frame and defer tuple allocation until after the recursive call. Keep the existing skip and error checks. [Validation](validation/part-2097-tuple-list-zip/README.md).

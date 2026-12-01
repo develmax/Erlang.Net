@@ -751,6 +751,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitProvenTupleOptionGenerator(function)
                 || TryEmitNestedListGenerators(function)
                 || TryEmitNestedListCursorLayout(function)
+                || TryEmitComputedTupleZip(function)
                 || TryEmitRecursiveListCallMapping(function)
                 || TryEmitProvenTupleListFilter(function)
                 || TryEmitIdentityListComprehension(function) || TryEmitCapturedListMapping(function)

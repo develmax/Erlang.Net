@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2099 reuses the C# cons continuation and pinned Apache-2.0 OTP frame and liveness rules for computed zip rows. No dependency was added. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
 Part 2098 reuses the C# comparison, float and tail-call emitters with the pinned Apache-2.0 OTP frame criteria. No dependency was added. [Validation](validation/part-2098-frameless-division-closure/README.md).
 
 Part 2097 reuses the C# zip helper and local definition ordering with pinned Apache-2.0 OTP v3_core zip semantics. No dependency was added. [Validation](validation/part-2097-tuple-list-zip/README.md).

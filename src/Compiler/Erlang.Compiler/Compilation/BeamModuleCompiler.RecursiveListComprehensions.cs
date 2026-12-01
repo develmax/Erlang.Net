@@ -276,6 +276,7 @@ internal sealed partial class BeamModuleCompiler
                 ) is { } zip
                 && !declared.Contains((zip.Helper.Name, zip.Helper.Arity)))
             {
+                tupleListZipHelpers.Add(zip.Helper.Name);
                 helpers.Add(comprehension, [(zip.Helper, zip.Location)]);
                 replacements.Add(comprehension, zip.Call);
                 continue;

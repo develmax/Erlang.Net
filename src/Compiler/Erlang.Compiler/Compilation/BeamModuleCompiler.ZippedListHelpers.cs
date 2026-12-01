@@ -11,6 +11,7 @@ internal sealed partial class BeamModuleCompiler
 
     private readonly Dictionary<(string Name, int Arity), ZippedListPlan> zippedListOwners = [];
     private readonly Dictionary<(string Name, int Arity), ZippedListPlan> zippedListHelpers = [];
+    private readonly HashSet<string> tupleListZipHelpers = new(StringComparer.Ordinal);
 
     private (FunctionDefinition Function, BeamSourceLocation Location)? ExtractZippedListMapper(
         FunctionDefinition function,
@@ -22,43 +23,43 @@ internal sealed partial class BeamModuleCompiler
         if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || function.Arity != ZippedListArity
             || IsDeclaredNative((function.Name, function.Arity))
             || function.Clauses is not [
-                {
-                    Patterns: [
+            {
+                Patterns: [
                         Pattern.Variable { Name: not VariableScopeNames.Wildcard } firstParameter,
                         Pattern.Variable { Name: not VariableScopeNames.Wildcard } secondParameter
                     ],
-                    Guard: null,
-                    Body: Expr.ListComprehension
-                    {
-                        Items: [
+                Guard: null,
+                Body: Expr.ListComprehension
+                {
+                    Items: [
                             Expr.Call
-                        {
-                            Module: null,
-                            DynamicRemote: false,
-                            Arguments: [Expr.Variable firstItem, Expr.Variable secondItem]
-                        } mapper
+                    {
+                        Module: null,
+                        DynamicRemote: false,
+                        Arguments: [Expr.Variable firstItem, Expr.Variable secondItem]
+                    } mapper
                         ],
-                        Qualifiers: [
+                    Qualifiers: [
                             ComprehensionQualifier.Zip
+                    {
+                        Generators: [
+                                    ComprehensionQualifier.Generator
                         {
-                            Generators: [
+                            Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } firstPattern,
+                            Source: Expr.Variable firstSource,
+                            Strict: false
+                        } firstGenerator,
                                     ComprehensionQualifier.Generator
-                            {
-                                Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } firstPattern,
-                                Source: Expr.Variable firstSource,
-                                Strict: false
-                            } firstGenerator,
-                                    ComprehensionQualifier.Generator
-                            {
-                                Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } secondPattern,
-                                Source: Expr.Variable secondSource,
-                                Strict: false
-                            } secondGenerator
+                        {
+                            Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } secondPattern,
+                            Source: Expr.Variable secondSource,
+                            Strict: false
+                        } secondGenerator
                                 ]
-                        }
+                    }
                         ]
-                    } comprehension
-                }
+                } comprehension
+            }
             ]
             || firstParameter.Name == secondParameter.Name
             || firstParameter.Name != firstSource.Name || secondParameter.Name != secondSource.Name
@@ -234,6 +235,195 @@ internal sealed partial class BeamModuleCompiler
         return new FunctionDefinition(helper, ZippedListArity, clauses);
     }
 
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitComputedTupleZip(FunctionDefinition function)
+        {
+            if (!owner.tupleListZipHelpers.Contains(function.Name) || function.Clauses is not [var matched, _, _, var invalid]
+                || matched.Patterns is not
+                [
+                    Pattern.List { Items: [Pattern.Tuple left], Tail: Pattern.Variable firstTail },
+                    Pattern.List { Items: [Pattern.Tuple right], Tail: Pattern.Variable secondTail }
+                ]
+                || matched.Body is not Expr.List { Items: [Expr.Tuple row], Tail: Expr.Call recur }
+                || invalid.Body is not Expr.Call invalidCall)
+            {
+                return false;
+            }
+
+            // Keep the cursor roots until every pattern check has finished.
+            // A direct arithmetic failure must happen before the recursive call.
+            int width = left.Items.Count;
+            if (right.Items.Count != width || row.Items.Count != width
+                || !ReadFields(left, out string[] first) || !ReadFields(right, out string[] second))
+            {
+                return false;
+            }
+
+            int shared = 0;
+            while (shared < width && first[shared] == second[shared])
+            {
+                if (row.Items[shared] is not Expr.Variable variable || variable.Name != first[shared])
+                {
+                    return false;
+                }
+
+                shared++;
+            }
+
+            const int firstCursor = 0;
+            const int secondCursor = 1;
+            const int firstRow = 2;
+            const int firstRest = 3;
+            const int secondRow = 4;
+            const int secondRest = 5;
+            const int firstShared = 6;
+            const int equalityScratch = firstShared + 1;
+            int arithmeticCount = width - shared;
+            int live = firstShared + shared + 1;
+            if (shared == 0 || arithmeticCount is < 1 or > 2 || live >= FirstReservedXRegister
+                || first.Skip(shared).Intersect(second.Skip(shared), StringComparer.Ordinal).Any())
+            {
+                return false;
+            }
+
+            var arithmetic = new (Expr.Binary Expression, bool StartsWithFirstRow)[arithmeticCount];
+            for (int index = 0; index < arithmeticCount; index++)
+            {
+                int field = shared + index;
+                if (row.Items[field] is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                        Left: Expr.Variable a,
+                        Right: Expr.Variable b
+                    } expression)
+                {
+                    return false;
+                }
+
+                bool startsWithFirst = a.Name == first[field] && b.Name == second[field];
+                if (!startsWithFirst && (a.Name != second[field] || b.Name != first[field]))
+                {
+                    return false;
+                }
+
+                arithmetic[index] = (expression, startsWithFirst);
+            }
+
+            var inputs = Enumerable.Repeat(VariableScopeNames.Wildcard, live).ToArray();
+            inputs[firstRest] = firstTail.Name;
+            inputs[secondRest] = secondTail.Name;
+            Expr.Call recursiveCall = recur with { SourceLine = location.Line, PreprocessorFile = location.File };
+            if (ReadEntryCall(recursiveCall, inputs) is not { Module: null } call)
+            {
+                return false;
+            }
+
+            int skip = Label();
+            int firstEmpty = Label();
+            int bad = Label();
+            owner.EmitNonemptyList(firstCursor, firstEmpty);
+            owner.EmitListParts(
+                firstCursor,
+                XRegisterTag,
+                firstRow,
+                XRegisterTag,
+                firstRest
+            );
+            owner.EmitTupleCheck(firstRow, width, skip);
+            owner.EmitNonemptyList(secondCursor, bad);
+            owner.EmitListParts(
+                secondCursor,
+                XRegisterTag,
+                secondRow,
+                XRegisterTag,
+                secondRest
+            );
+            owner.EmitTupleCheck(secondRow, width, skip);
+
+            var saved = new int[width];
+            for (int field = 0; field < shared; field++)
+            {
+                int register = field == 0 ? firstShared : equalityScratch + field;
+                saved[field] = register;
+                if (field == 0)
+                {
+                    owner.EmitTuplePart(firstRow, field, register);
+                    owner.EmitTuplePart(secondRow, field, equalityScratch);
+                }
+                else
+                {
+                    owner.EmitTuplePart(secondRow, field, equalityScratch);
+                    owner.EmitTuplePart(firstRow, field, register);
+                }
+
+                owner.Op(ExactEqualTest, LabelTag, skip);
+                owner.Operand(XRegisterTag, equalityScratch);
+                owner.Operand(XRegisterTag, register);
+            }
+
+            var previous = location;
+            for (int index = 0; index < arithmetic.Length; index++)
+            {
+                var (expression, startsWithFirst) = arithmetic[index];
+                int field = shared + index;
+                owner.EmitTuplePart(startsWithFirst ? firstRow : secondRow, field, index);
+                owner.EmitTuplePart(startsWithFirst ? secondRow : firstRow, field, index + 1);
+                owner.EmitArithmeticLine(expression.SourceLine, ref previous);
+                owner.GcArithmetic(
+                    GcBifTwo,
+                    expression.Operator,
+                    live,
+                    index,
+                    (XRegisterTag, index, 0),
+                    (XRegisterTag, index + 1, 0)
+                );
+                saved[field] = index;
+            }
+
+            var construction = new EntryConstructedArgument(
+                1,
+                true,
+                saved.Select(register => ((int?)register, (Term?)null)).ToArray()
+            );
+            EmitConsCallResult(
+                new ConsCallResult(
+                    call,
+                    saved,
+                    null,
+                    construction,
+                    ExtractHead: false
+                ),
+                live,
+                previous: previous
+            );
+
+            Mark(skip);
+            owner.EmitNonemptyList(secondCursor, bad);
+            owner.Op(GetTail, XRegisterTag, secondCursor);
+            owner.Operand(XRegisterTag, secondCursor);
+            owner.MoveToX0(XRegisterTag, firstRest);
+            EmitRegisterTailTarget(recur, recur.Arguments.Count);
+            owner.EmitZippedListEnd(
+                firstEmpty,
+                bad,
+                firstProperList: false,
+                secondProperList: false,
+                invalidCall: invalidCall
+            );
+
+            return true;
+        }
+
+        private static bool ReadFields(Pattern.Tuple shape, out string[] fields)
+        {
+            fields = shape.Items.OfType<Pattern.Variable>().Select(item => item.Name).ToArray();
+
+            return fields.Length == shape.Items.Count && !fields.Contains(VariableScopeNames.Wildcard)
+                && fields.Distinct(StringComparer.Ordinal).Count() == fields.Length;
+        }
+    }
+
     private void EmitZippedListHelper(int entry, int mapper)
     {
         const int firstCursor = 0;
@@ -312,7 +502,8 @@ internal sealed partial class BeamModuleCompiler
         int firstEmpty,
         int invalid,
         bool firstProperList,
-        bool secondProperList
+        bool secondProperList,
+        Expr.Call? invalidCall = null
     )
     {
         const int firstCursor = 0;
@@ -344,6 +535,11 @@ internal sealed partial class BeamModuleCompiler
         Operand(XRegisterTag, firstCursor);
         Operand(XRegisterTag, secondCursor);
         EmitProtectedPair(AtomTag, Intern(ComprehensionErrorReasons.BadGenerators));
+        if (invalidCall is not null)
+        {
+            EmitCallLine(invalidCall, lastEmittedLine);
+        }
+
         Op(TailExternalCall, BeamWire.UnsignedTag, 1);
         Operand(BeamWire.UnsignedTag, Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
     }
