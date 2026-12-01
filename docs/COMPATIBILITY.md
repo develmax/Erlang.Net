@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2091 verifies whole-file release byte parity for eunit.beam, including the closure digest and metadata. Selected Windows ERTS probes verify list and singleton options, exceptions after try success, closure capture and effect order. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
 Part 2090 verifies selected mailbox behavior for a shared receive dispatcher, including exact bound-key rejection, retention of unmatched messages and finalizer failure on Windows ERTS. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
 
 Part 2089 verifies guarded list recursion with a checked dynamic apply before processing the tail. The Windows ERTS probe covers both ordinary inputs and rejection of invalid input. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).

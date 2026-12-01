@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2091 reuses the C# call, constructor and closure encoders and the pinned Apache-2.0 OTP SSA ordering, exception edges and frame-slot lifetimes. The module digest is calculated by the existing serializer. No dependency was added. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
 Part 2090 reuses the C# receive, operand and call emitters with the pinned Apache-2.0 OTP tuple constructor dispatch, heap scheduling and frame-release behavior. No dependency was added. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
 
 Part 2089 reuses the C# forward guard, call and constructor emitters with the pinned Apache-2.0 OTP SSA frame-capability and live-value rules. No dependency was added. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).

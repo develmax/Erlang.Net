@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "4E004415355FA2D364B5F36C4A79E7822E16AFC50B3C6012D9863F87AA4F0528",
+      "Sha256": "DE385F2F6543B4B47E3DE3E13DB309233DE51D3CCA8740905365C752A32C28AC",
       "HashMode": "TextLF"
     },
     {
@@ -19441,8 +19441,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1522240,
-      "Sha256": "03BA7BA3AB551802666FF81B9EFBBB204C9FB1B387E421571F29506C7B76F052",
+      "Bytes": 1522740,
+      "Sha256": "6A92DB3F9FE6B042B4F31F3683FEBD5D59F61B96F84ACC601CFD3D91F4455321",
       "HashMode": "TextLF"
     },
     {
@@ -22740,6 +22740,12 @@
       "HashMode": "TextLF"
     },
     {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeferredTupleListClosure.cs",
+      "Bytes": 8801,
+      "Sha256": "FD031BDC195A22A79AF3A0FC4DA22ACB72EAE6ADC9B6CB2BE8F37EC3DE329701",
+      "HashMode": "TextLF"
+    },
+    {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeferredTupleListArgument.cs",
       "Bytes": 6479,
       "Sha256": "BB46FFB0D9568F2670F535C3D60CB517A64186CD9406041DDB19D9A8B0CD30D3",
@@ -23347,8 +23353,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
-      "Bytes": 718990,
-      "Sha256": "2046E1E83234422BA64AADB1DACF18039D30881B7F2EBFE4CA27306AB1EFCB43",
+      "Bytes": 719111,
+      "Sha256": "05FB1FBF003BEBAA873062A9E3864BCE9781BF265E7441606F94029938B32D5E",
       "HashMode": "TextLF"
     },
     {
@@ -25041,6 +25047,12 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PostCallResultListBranches.cs",
       "Bytes": 6017,
       "Sha256": "9350741238F7AAA45D697D533396E27BE71EC600806D497BD15DDC94928ACCD4",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PostTryTaggedListAppend.cs",
+      "Bytes": 11633,
+      "Sha256": "FA103FED132D615232580C0B3EAEF03E0CE213FB5B8F53967B57E058BB640886",
       "HashMode": "TextLF"
     },
     {

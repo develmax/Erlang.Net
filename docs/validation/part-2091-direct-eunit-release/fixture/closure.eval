@@ -1,0 +1,16 @@
+[Dir] = init:get_plain_arguments(),
+{module,beam_deferred_list_closure} = code:load_abs(filename:join(Dir,"beam_deferred_list_closure")),
+Check = fun(Options, Result, Trace) ->
+    put(trace, []),
+    Result = beam_deferred_list_closure:select_list(Options),
+    Trace = lists:reverse(get(trace)),
+    {Result,Trace}
+end,
+Plain = [{report,payload}],
+Default = [{report,payload},{log,42}],
+Path = [{log,[path]},{report,payload}],
+Results = [Check(Plain,[{fixed,Plain},payload],[collect,consume,select]),
+           Check(Default,[[default],{fixed,Default},payload],[collect,consume,select,invoke]),
+           Check(Path,[[path],{fixed,Path},payload],[collect,consume,select,invoke])],
+io:format("~tp~n",[Results]),
+halt().

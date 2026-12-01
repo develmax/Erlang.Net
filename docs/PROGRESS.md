@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2091 matches the whole Windows OTP 29.1.1 eunit.beam file through the direct compiler. The post-try and retained-list layouts also restore the dependent closure digest. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
 Part 2090 shares same-arity tagged receive dispatch and trims the terminating branch. The normalized eunit:event_logger_loop/2 body agrees with pinned OTP. The same twelve release images remain Different. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
 
 Part 2089 emits one-slot branch-owned frames for guarded list recursion. The normalized eunit:start_listeners/1 body matches pinned OTP. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).

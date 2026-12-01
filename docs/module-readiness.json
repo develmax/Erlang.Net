@@ -34682,6 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
+        "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",
         "Part 2089 verifies guarded list recursion with branch-owned frames and dynamic call result reuse. Part 2071 remains the full managed baseline.",
         "Part 2088 verifies focused direct-emitter regressions and the separately pinned TLS image. Part 2071 remains the full managed baseline.",

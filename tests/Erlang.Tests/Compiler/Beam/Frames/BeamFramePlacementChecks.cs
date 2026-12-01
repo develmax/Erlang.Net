@@ -150,6 +150,7 @@ internal static class BeamFramePlacementChecks
     private const string GuardedFrameSource = """
         -module(beam_guarded_frame_joins).
         -export([guarded/1, read_index/1, read_tagged/1, read_pair/1, protected/2, retained/2, walk/1]).
+        -export([try_append/1, list_capture/1]).
         guarded(Nr) ->
             Normal = erlang:system_info(schedulers),
             Cpu = Normal + erlang:system_info(dirty_cpu_schedulers),
@@ -210,6 +211,36 @@ internal static class BeamFramePlacementChecks
         walk([P|Ps]) when is_pid(P); is_atom(P) -> [P|walk(Ps)];
         walk([{M,Arg}|Ps]) when is_atom(M) -> [M:atom_to_list(Arg)|walk(Ps)];
         walk([]) -> [].
+
+        try_append(Options) ->
+            try lookup(option_source) of
+                absent -> Options;
+                Text ->
+                    {scanned, Tokens, _} = scanner(Text),
+                    {parsed, Value} = parser(Tokens ++ [{end_marker, annotation(1)}]),
+                    if is_list(Value) -> Options ++ Value;
+                       true -> Options ++ [Value]
+                    end
+            catch _:_ -> Options
+            end.
+        lookup(Key) -> get(Key).
+        scanner(Value) -> {scanned, [Value], meta}.
+        annotation(Value) -> Value.
+        parser([Value, {end_marker, 1}]) -> {parsed, Value}.
+
+        list_capture(Options) ->
+            List = [{always, Options} | collect(report, Options)],
+            Result = consume(List),
+            case select(log, Options) of
+                absent -> Result;
+                Selected ->
+                    Captured = if is_list(Selected) -> Selected; true -> [default] end,
+                    [invoke(fun() -> Captured end) | Result]
+            end.
+        collect(Key, Options) -> proplists:get_all_values(Key, Options).
+        consume(List) -> List.
+        select(Key, Options) -> proplists:get_value(Key, Options, absent).
+        invoke(Callback) -> Callback().
         """;
 
     private static async Task CheckGuardedFrameJoins()
@@ -220,7 +251,9 @@ internal static class BeamFramePlacementChecks
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
         if (Width(Body("guarded")) != 2 || !HasCompactJoin(Body("read_index"), 1)
             || !HasCompactJoin(Body("read_tagged"), 1) || !HasCompactJoin(Body("read_pair"), 2)
-            || !HasGuardedRecursionFrames(Body("walk")))
+            || !HasGuardedRecursionFrames(Body("walk"))
+            || !HasPostTryContinuation(Body("try_append"))
+            || !HasDeferredListFrame(Body("list_capture")))
         {
             throw new InvalidOperationException(WrongGuardedFrame);
         }
@@ -306,6 +339,28 @@ internal static class BeamFramePlacementChecks
                 && tuple > pid && tuple < Array.IndexOf(body, frames[1])
                 && frames.Select(frame => OperandValue(Operands(frame).First())).All(width => width.IsOne)
                 && apply >= 0 && Opcode(body[apply + 1]) == Swap;
+        }
+
+        static bool HasPostTryContinuation(object[] body)
+        {
+            byte[] control = body.Select(Opcode)
+                .Where(opcode => opcode is TryEnter or TryEnd or TryCase or IsTaggedTuple or BadMatch)
+                .ToArray();
+
+            return Width(body) == 2 && control.AsSpan().SequenceEqual(
+                [TryEnter, TryEnd, IsTaggedTuple, IsTaggedTuple, TryCase, BadMatch, BadMatch]
+            );
+        }
+
+        static bool HasDeferredListFrame(object[] body)
+        {
+            byte[] control = body.Select(Opcode)
+                .Where(opcode => opcode is LocalCall or PutTuple or PutList or MakeFun)
+                .ToArray();
+
+            return Width(body) == 1 && control.AsSpan().SequenceEqual(
+                [LocalCall, PutTuple, PutList, LocalCall, LocalCall, MakeFun, LocalCall, PutList]
+            );
         }
 
         static byte Opcode(object instruction) => (byte)Property(Property(instruction, "Definition"), "Opcode");

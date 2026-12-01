@@ -1,5 +1,7 @@
 # Next steps
 
+Carry forward EUnit as an exact control. Audit the remaining xmerl_sax_old_dom build_dom/2 and parse_attributes/6 bodies for shared checked record projections and list accumulator lifetimes, then extend the measured group by affected dependencies. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
 Continue with EUnit constructor lifetime in listeners/1 and post-try call projections in all_options/1. Then compare the complete module, including the dependent submit/3 closure digest. Check Runtime Terms on the current hosted head after the earlier ETS timeout. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
 
 Continue with EUnit constructor lifetime in listeners/1, the guarded mailbox loop, and the post-try call projections in all_options/1. Recompute the dependent submit/3 closure uniq after matching the complete emitted module. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).

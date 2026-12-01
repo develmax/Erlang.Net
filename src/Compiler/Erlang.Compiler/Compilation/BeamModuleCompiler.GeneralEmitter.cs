@@ -690,6 +690,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitSerialCaughtCallSelection(function)
                 || TryEmitNestedCaughtAtomSelection(function)
                 || TryEmitProtectedTaggedCallDispatch(function)
+                || TryEmitPostTryTaggedListAppend(function)
+                || TryEmitDeferredTupleListClosure(function)
                 || TryEmitProtectedSingletonOptions(function)
                 || TryEmitProvenCatchArgumentPreparation(function)
                 || TryEmitCaughtPreparedTupleCall(function) || TryEmitProtectedCallTuple(function) || TryEmitTerminalProtectedTuples(function)
