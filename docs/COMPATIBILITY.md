@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2093 verifies the counted case pair on proper, improper, and empty lists and preserves the source case and arithmetic errors. The full Xmerl release image differs. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+
 Part 2092 verifies a checked tuple accumulator with deferred projections and a positive counter proved from closed local calls. The xmerl_sax_old_dom release file still differs. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 
 Part 2091 verifies whole-file release byte parity for eunit.beam, including the closure digest and metadata. Selected Windows ERTS probes verify list and singleton options, exceptions after try success, closure capture and effect order. [Validation](validation/part-2091-direct-eunit-release/README.md).

@@ -15,7 +15,7 @@ internal static class BeamConstructedCasePairChecks
     private const string WrongValue = "The case pair changed the returned value, effect order, or failure.";
     private const string Source = """
         -module(beam_constructed_case_pair).
-        -export([run/1, opaque/2, observed/0]).
+        -export([run/1, opaque/2, counted/1, bound/2, observed/0]).
 
         run(Input) ->
             {First, Second} = case Input of
@@ -31,6 +31,20 @@ internal static class BeamConstructedCasePairChecks
             end,
             {ok, First, Second}.
 
+        counted(Input) ->
+            {First, Second} = case Input of
+                [] -> {2, [seed]};
+                [N | Rest] -> {N, [seed, N+2 | Rest]}
+            end,
+            {ok, First, Second}.
+
+        bound(Input, N) ->
+            {First, Second} = case Input of
+                [] -> {2, [seed]};
+                [N | Rest] -> {N, [seed, N+2 | Rest]}
+            end,
+            {ok, First, Second}.
+
         touch(N) -> erlang:put(observed, N), N.
         observed() -> erlang:get(observed).
         """;
@@ -43,9 +57,15 @@ internal static class BeamConstructedCasePairChecks
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         byte[] positive = Body("run");
         byte[] unknown = Body("opaque");
+        byte[] counted = Body("counted");
+        byte[] bound = Body("bound");
         if (positive.Count(op => op == PutTuple) != 1 || positive.Contains(BadMatch)
             || positive.Contains(TestArity) || !positive.Contains(CaseEnd)
-            || !unknown.Contains(BadMatch))
+            || !unknown.Contains(BadMatch)
+            || Array.IndexOf(counted, IsNonemptyList) < 0
+            || Array.IndexOf(counted, IsNil) <= Array.IndexOf(counted, IsNonemptyList)
+            || Array.IndexOf(bound, IsNil) < 0
+            || Array.IndexOf(bound, IsNonemptyList) <= Array.IndexOf(bound, IsNil))
         {
             throw new InvalidOperationException(WrongShape);
         }
@@ -76,6 +96,19 @@ internal static class BeamConstructedCasePairChecks
             {
                 throw new InvalidOperationException(WrongValue);
             }
+
+            Term seed = Term.A("seed");
+            Term improper = new Cons(three, wrong);
+            Term joined = new Cons(seed, new Cons(five, wrong));
+            if (!Term.Tuple(ok, Term.I(2), Term.List(seed)).Equals(await module.Invoke(context, "counted", Nil.Value))
+                || !Term.Tuple(ok, three, joined).Equals(await module.Invoke(context, "counted", improper)))
+            {
+                throw new InvalidOperationException(WrongValue);
+            }
+
+            await HasFailure("counted", [wrong], Term.Tuple(Term.A("case_clause"), wrong));
+            await HasFailure("counted", [Term.List(wrong)], Term.A("badarith"));
+            await HasFailure("bound", [Term.List(three), four], Term.Tuple(Term.A("case_clause"), Term.List(three)));
 
             return Nil.Value;
 

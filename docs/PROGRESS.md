@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2093 keeps the counted list head, tail and increment in X registers through the pair join in build_dom/2. EUnit remains Equal and Xmerl remains Different. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+
 Part 2092 matches the normalized parse_attributes/6 body with a retained tuple and a trimmed recursive frame. The remaining xmerl_sax_old_dom instruction mismatch is build_dom/2. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 
 Part 2091 matches the whole Windows OTP 29.1.1 eunit.beam file through the direct compiler. The post-try and retained-list layouts also restore the dependent closure digest. [Validation](validation/part-2091-direct-eunit-release/README.md).

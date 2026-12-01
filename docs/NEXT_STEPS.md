@@ -1,5 +1,7 @@
 # Next steps
 
+Close build_dom/2 projection lifetimes and frame scheduling. The start branch still spills event and state fields too early. The end branch still uses a larger frame and different nested update forms. Preserve the counting pair and the exact EUnit and parse_attributes/6 controls. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+
 Close build_dom/2, starting with the checked event and state projections, the start-element counter join, and the end-element record update continuation. Carry forward EUnit and parse_attributes/6 as controls. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 
 Carry forward EUnit as an exact control. Audit the remaining xmerl_sax_old_dom build_dom/2 and parse_attributes/6 bodies for shared checked record projections and list accumulator lifetimes, then extend the measured group by affected dependencies. [Validation](validation/part-2091-direct-eunit-release/README.md).

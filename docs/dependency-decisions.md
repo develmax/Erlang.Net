@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2093 reuses the C# constructed-case pair binder and the pinned Apache-2.0 OTP constructor dispatch and GC root scheduling rules for the counted list case. No dependency was added. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+
 Part 2092 reuses the C# closed local counter proof and constructor encoders with the pinned Apache-2.0 OTP rules for retaining checked tuples, assigning Y homes and releasing dead slots. No dependency was added. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 
 Part 2091 reuses the C# call, constructor and closure encoders and the pinned Apache-2.0 OTP SSA ordering, exception edges and frame-slot lifetimes. The module digest is calculated by the existing serializer. No dependency was added. [Validation](validation/part-2091-direct-eunit-release/README.md).

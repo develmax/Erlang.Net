@@ -14432,7 +14432,10 @@ internal sealed partial class BeamModuleCompiler
             // can join as values before the two fresh source bindings enter scope.
             int firstSlot = Slot();
             int secondSlot = Slot();
-            EmitCase(decision, null, (firstSlot, secondSlot));
+            if (!TryEmitCountingListPair(decision, firstSlot, secondSlot))
+            {
+                EmitCase(decision, null, (firstSlot, secondSlot));
+            }
             variables.Add(first.Name, firstSlot);
             variables.Add(second.Name, secondSlot);
 
