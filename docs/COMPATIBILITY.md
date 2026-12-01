@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2101 verifies scheduler sample row shape, order and tags after retaining a shared callback field. The full scheduler image differs. [Validation](validation/part-2101-retained-callback-field/README.md).
+
 Part 2100 verifies the checked tuple accumulator and Windows ERTS scheduler values and rejected tags. The full scheduler image differs. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
 
 Part 2099 verifies the computed scheduler zip rows and tested error ordering on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2099-zipped-row-frame/README.md).

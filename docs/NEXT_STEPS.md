@@ -1,5 +1,7 @@
 # Next steps
 
+Compare entry homes for the two checked utilization callback inputs and move its pure constructor after the final call. Keep the exact sample callback control. [Validation](validation/part-2101-retained-callback-field/README.md).
+
 Close utilization entry frames, callback projection order and private float input facts. Carry the exact scheduler helper and accumulator as instruction controls. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
 
 Audit scheduler accumulator and callback projections, utilization entry frames and float input facts. Preserve the exact zip helper and whole-file EUnit control. [Validation](validation/part-2099-zipped-row-frame/README.md).
