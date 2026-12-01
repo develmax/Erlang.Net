@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2104 places the integer guards before allocation in scheduler utilization/1 and separates both calling arms. The same twelve-file sample remains at one Equal. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
 Part 2103 matches the normalized scheduler sched_tag/1 comparisons by deriving numeric operands on the success edge of arithmetic. The same twelve-file sample remains at one Equal. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
 
 Part 2102 matches the normalized scheduler percent/1 code using closed local float input facts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2102-closed-float-input/README.md).

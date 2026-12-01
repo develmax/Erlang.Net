@@ -1,5 +1,7 @@
 # Next steps
 
+Keep the timeout expression in X registers across the receive retry and finish the tuple entry dispatch before that arm allocates. Use separate branch liveness for utilization/2 and the fold callback. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
 Use dominance and liveness to place independent frames for the integer and tuple entries of scheduler utilization/1 and the equal-tag and conversion arms of utilization/2. Keep the callback and numeric guard controls. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
 
 Compare scheduler utilization/1 and utilization/2 frame scheduling, the utilization callback and the missing sched_tag/1 type descriptor. Keep the percent/1 and sample callback instruction controls. [Validation](validation/part-2102-closed-float-input/README.md).

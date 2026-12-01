@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2104 verifies the integer and tuple entries of scheduler utilization/1 and five function_clause inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
 Part 2103 verifies scheduler sample tags, utilization formatting and rejected inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
 
 Part 2102 verifies scheduler utilization formatting, arithmetic errors and generator errors on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2102-closed-float-input/README.md).
