@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2100 verifies the checked tuple accumulator and Windows ERTS scheduler values and rejected tags. The full scheduler image differs. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
 Part 2099 verifies the computed scheduler zip rows and tested error ordering on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2099-zipped-row-frame/README.md).
 
 Part 2098 verifies the zero denominator and mixed scheduler sample paths on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2098-frameless-division-closure/README.md).

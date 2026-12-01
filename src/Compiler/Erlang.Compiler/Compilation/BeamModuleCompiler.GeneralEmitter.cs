@@ -606,6 +606,11 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
+            if (recursiveClosure is null && TryEmitCheckedTupleArithmeticClauses(function, owner.nextLabel - 2))
+            {
+                return;
+            }
+
             if (function.Clauses is [var containerClause]
                 && (owner.TryEmitLocalFunctionContainer(containerClause, entries) || owner.TryEmitConstantBoundTuple(containerClause)
                     || owner.TryEmitSiblingConstructors(containerClause) || TryEmitSiblingLeafRegisters(containerClause)))

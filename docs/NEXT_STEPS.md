@@ -1,5 +1,7 @@
 # Next steps
 
+Close utilization entry frames, callback projection order and private float input facts. Carry the exact scheduler helper and accumulator as instruction controls. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
 Audit scheduler accumulator and callback projections, utilization entry frames and float input facts. Preserve the exact zip helper and whole-file EUnit control. [Validation](validation/part-2099-zipped-row-frame/README.md).
 
 Close the zipped recursive frame and tuple allocation order. Audit the private input facts for scheduler percent/1 before changing its multiplication path. [Validation](validation/part-2098-frameless-division-closure/README.md).

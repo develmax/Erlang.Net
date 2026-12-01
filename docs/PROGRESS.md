@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2100 matches the normalized scheduler accumulator and eliminates its five-slot frame. The twelve-file sample remains at one Equal. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
 Part 2099 matches the normalized scheduler zip helper and reduces its frame to four slots. The twelve-file sample remains at one Equal. [Validation](validation/part-2099-zipped-row-frame/README.md).
 
 Part 2098 matches the normalized scheduler safe_div/2 and remove_io/1 bodies. The twelve-file sample remains at one Equal. [Validation](validation/part-2098-frameless-division-closure/README.md).

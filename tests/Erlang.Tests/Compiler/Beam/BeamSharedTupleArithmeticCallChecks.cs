@@ -15,7 +15,7 @@ internal static class BeamSharedTupleArithmeticCallChecks
     private const string WrongControl = "A guarded source clause used the unguarded tuple continuation.";
     private const string Source = """
         -module(beam_tuple_arithmetic_call_probe).
-        -export([run/1, control/1, seed/0]).
+        -export([run/1, control/1, seed/0, leaf/4]).
 
         run({_,17}) ->
             seed();
@@ -28,11 +28,16 @@ internal static class BeamSharedTupleArithmeticCallChecks
             (Base bsl Width) bor (seed() band (1 bsl Width - 1)).
 
         seed() -> erlang:put(observed, next).
+
+        leaf(skip, _, _, State) -> State;
+        leaf(Tag, A, B, {X,Y,Z}) when Tag =:= red; Tag =:= blue ->
+            {A + X, B - Y, Z + 1}.
         """;
 
-    internal static Task Run()
+    internal static async Task Run()
     {
-        object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
+        byte[] image = CodeGeneration.CompileBeamModule(Source, Fixture);
+        object code = Code(image);
         object[] instructions = Children(code, "Instructions").ToArray();
         string[] atoms = Children(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
         object[] body = Body("run");
@@ -58,7 +63,42 @@ internal static class BeamSharedTupleArithmeticCallChecks
             throw new InvalidOperationException(WrongControl);
         }
 
-        return Task.CompletedTask;
+        object[] leaf = Body("leaf");
+        if (leaf.Any(instruction => Opcode(instruction) is Allocate or AllocateHeap or Deallocate)
+            || leaf.Count(instruction => Opcode(instruction) == GcBifTwo) != 3
+            || !leaf.Any(instruction => Opcode(instruction) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongSlots);
+        }
+
+        var module = BeamModule.Prepare(image);
+        await using var runtime = new ProcessRuntime();
+        await using var actor = new RuntimeNodeFoundationHostActor(runtime);
+        await actor.InvokeAsync(async context =>
+        {
+            Term state = Term.Tuple(Term.I(2), Term.I(3), Term.I(4));
+            Term bypass = Term.A("bypass");
+            if (!Term.Tuple(Term.I(8), Term.I(4), Term.I(5)).Equals(await module.Invoke(
+                    context,
+                    "leaf",
+                    [Term.A("red"), Term.I(6), Term.I(7), state]
+                ))
+                || !bypass.Equals(await module.Invoke(context, "leaf", [Term.A("skip"), bypass, bypass, bypass])))
+            {
+                throw new InvalidOperationException(WrongControl);
+            }
+
+            try
+            {
+                await module.Invoke(context, "leaf", [Term.A("other"), bypass, bypass, state]);
+            }
+            catch (ErlangException error) when (error.Reason.Equals(Term.A("function_clause")))
+            {
+                return Nil.Value;
+            }
+
+            throw new InvalidOperationException(WrongControl);
+        });
 
         object[] Body(string name)
         {
