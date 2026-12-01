@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2092 reuses the C# closed local counter proof and constructor encoders with the pinned Apache-2.0 OTP rules for retaining checked tuples, assigning Y homes and releasing dead slots. No dependency was added. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
 Part 2091 reuses the C# call, constructor and closure encoders and the pinned Apache-2.0 OTP SSA ordering, exception edges and frame-slot lifetimes. The module digest is calculated by the existing serializer. No dependency was added. [Validation](validation/part-2091-direct-eunit-release/README.md).
 
 Part 2090 reuses the C# receive, operand and call emitters with the pinned Apache-2.0 OTP tuple constructor dispatch, heap scheduling and frame-release behavior. No dependency was added. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).

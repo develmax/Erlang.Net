@@ -868,6 +868,7 @@ internal sealed partial class BeamModuleCompiler
 
             if (TryEmitPairedListAccumulator(function)
                 || TryEmitCounteredTupleConsAccumulator(function, owner.nextLabel - 2)
+                || TryEmitDeferredTupleAccumulator(function, owner.nextLabel - 2)
                 || TryEmitCountedMaskAccumulator(function) || TryEmitGuardedMaskAccumulatorEntry(function)
                 || TryEmitPositionedBinaryAccumulator(function) || TryEmitDecodedIntegerPrefix(function)
                 || TryEmitCountedTermFold(function)

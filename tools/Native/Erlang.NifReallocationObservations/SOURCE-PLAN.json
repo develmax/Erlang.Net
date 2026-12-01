@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "DE385F2F6543B4B47E3DE3E13DB309233DE51D3CCA8740905365C752A32C28AC",
+      "Sha256": "5CF4FA6847973A10B22E5F5F1ACAAB10A6BDD40DF8A9E91D08144D0CCBF4FDEE",
       "HashMode": "TextLF"
     },
     {
@@ -19441,8 +19441,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1522740,
-      "Sha256": "6A92DB3F9FE6B042B4F31F3683FEBD5D59F61B96F84ACC601CFD3D91F4455321",
+      "Bytes": 1522991,
+      "Sha256": "B35B575A1E8398BE093AE66B9F87F41E575B956B9FEDB2375C181734B2893559",
       "HashMode": "TextLF"
     },
     {
@@ -22615,8 +22615,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CounteredTupleConsAccumulator.cs",
-      "Bytes": 8739,
-      "Sha256": "A3231FE2A81B8017720E14D8BAF8E8FCC53ED08C845BE05E44E79E6AB1135499",
+      "Bytes": 8999,
+      "Sha256": "8C3116B34AE25682A818B5FC31734F779229D65A2D0C83DA49D9F6240A5B108D",
       "HashMode": "TextLF"
     },
     {
@@ -22743,6 +22743,12 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeferredTupleListClosure.cs",
       "Bytes": 8801,
       "Sha256": "FD031BDC195A22A79AF3A0FC4DA22ACB72EAE6ADC9B6CB2BE8F37EC3DE329701",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeferredTupleAccumulator.cs",
+      "Bytes": 13559,
+      "Sha256": "B7BFC0B30455CF1DFD1DCED5BD7EFE3D83BF445E8A3468CFABFD1F52C073B9FA",
       "HashMode": "TextLF"
     },
     {
@@ -23353,8 +23359,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
-      "Bytes": 719111,
-      "Sha256": "05FB1FBF003BEBAA873062A9E3864BCE9781BF265E7441606F94029938B32D5E",
+      "Bytes": 719193,
+      "Sha256": "8000B2C51D1BD6BA006D3A750878D14BCA95F1222A500564004FB9945BDD0EBF",
       "HashMode": "TextLF"
     },
     {

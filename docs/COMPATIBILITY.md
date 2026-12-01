@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2092 verifies a checked tuple accumulator with deferred projections and a positive counter proved from closed local calls. The xmerl_sax_old_dom release file still differs. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
 Part 2091 verifies whole-file release byte parity for eunit.beam, including the closure digest and metadata. Selected Windows ERTS probes verify list and singleton options, exceptions after try success, closure capture and effect order. [Validation](validation/part-2091-direct-eunit-release/README.md).
 
 Part 2090 verifies selected mailbox behavior for a shared receive dispatcher, including exact bound-key rejection, retention of unmatched messages and finalizer failure on Windows ERTS. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).

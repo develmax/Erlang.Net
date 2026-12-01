@@ -1,5 +1,7 @@
 # Next steps
 
+Close build_dom/2, starting with the checked event and state projections, the start-element counter join, and the end-element record update continuation. Carry forward EUnit and parse_attributes/6 as controls. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
 Carry forward EUnit as an exact control. Audit the remaining xmerl_sax_old_dom build_dom/2 and parse_attributes/6 bodies for shared checked record projections and list accumulator lifetimes, then extend the measured group by affected dependencies. [Validation](validation/part-2091-direct-eunit-release/README.md).
 
 Continue with EUnit constructor lifetime in listeners/1 and post-try call projections in all_options/1. Then compare the complete module, including the dependent submit/3 closure digest. Check Runtime Terms on the current hosted head after the earlier ETS timeout. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
