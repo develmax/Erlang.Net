@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2095 retains the matched singleton and reduces the host_file/0 frame to one Y slot. EUnit remains the sole Equal file in the twelve-image sample. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
 Part 2094 keeps the checked record in one Y slot through the namespace end call in build_dom/2. EUnit remains Equal and Xmerl remains Different. [Validation](validation/part-2094-direct-checked-record-call/README.md).
 
 Part 2092 matches the normalized parse_attributes/6 body with a retained tuple and a trimmed recursive frame. The remaining xmerl_sax_old_dom instruction mismatch is build_dom/2. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).

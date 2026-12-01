@@ -1,5 +1,7 @@
 # Next steps
 
+Follow the eleven-image work list, starting with discarded tuple-generator and zipped comprehension helper lowering. Close the host_file/0 direct result join and retain the exact EUnit and Xmerl namespace-arm controls. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
 Close the start-element projection lifetimes and the end-element nested update forms in build_dom/2. Preserve the exact namespace arm, EUnit and parse_attributes/6 controls. [Validation](validation/part-2094-direct-checked-record-call/README.md).
 
 Close build_dom/2, starting with the checked event and state projections, the start-element counter join, and the end-element record update continuation. Carry forward EUnit and parse_attributes/6 as controls. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).

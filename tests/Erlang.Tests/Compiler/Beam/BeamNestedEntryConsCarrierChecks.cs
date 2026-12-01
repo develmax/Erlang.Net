@@ -12,7 +12,7 @@ internal static class BeamNestedEntryConsCarrierChecks
     private const string WrongValue = "Unexpected list or guard behavior from the retained field.";
     private const string Source = """
         -module(nested_entry_cons_carrier).
-        -export([keep/1, live_tail/1]).
+        -export([keep/1, live_tail/1, matched_case/1, rebuilt_case/1, seed/2]).
 
         keep({Label, [Head | Tail]}) when is_tuple(Head) ->
             {lists:reverse(Label), lists:reverse([Head | Tail])};
@@ -23,6 +23,25 @@ internal static class BeamNestedEntryConsCarrierChecks
             {lists:reverse(Label), lists:reverse([Head | Tail]), Tail};
         live_tail({Label, Value}) ->
             {Label, Value}.
+
+        matched_case(Key) ->
+            Value = case erlang:get(Key) of
+                {ok, [[Head]]} -> [Head];
+                _ -> []
+            end,
+            erlang:put(Key, Value),
+            Value.
+
+        rebuilt_case(Key) ->
+            Value = case erlang:get(Key) of
+                {ok, [[Head]]} -> [{changed, Head}];
+                _ -> []
+            end,
+            erlang:put(Key, Value),
+            Value.
+
+        seed(Key, Input) ->
+            erlang:put(Key, Input).
         """;
 
     internal static async Task Run()
@@ -31,14 +50,17 @@ internal static class BeamNestedEntryConsCarrierChecks
         byte[] opcodes = ((IEnumerable)Property(Code(bytes), "Instructions")).Cast<object>()
             .Select(instruction => (byte)Property(Property(instruction, "Definition"), "Opcode")).ToArray();
         int[] entries = Enumerable.Range(0, opcodes.Length).Where(index => opcodes[index] == FunctionInfo).ToArray();
-        if (entries.Length < 3)
+        if (entries.Length < 5)
         {
             throw new InvalidOperationException(WrongLayout);
         }
 
         byte[] kept = opcodes[entries[0]..entries[1]];
         byte[] retainedTail = opcodes[entries[1]..entries[2]];
-        if (!kept.Contains(GetHead) || kept.Contains(PutList) || !retainedTail.Contains(PutList))
+        byte[] matchedCase = opcodes[entries[2]..entries[3]];
+        byte[] rebuiltCase = opcodes[entries[3]..entries[4]];
+        if (!kept.Contains(GetHead) || kept.Contains(PutList) || !retainedTail.Contains(PutList)
+            || !matchedCase.Contains(GetTail) || matchedCase.Contains(PutList) || !rebuiltCase.Contains(PutList))
         {
             throw new InvalidOperationException(WrongLayout);
         }
@@ -59,6 +81,42 @@ internal static class BeamNestedEntryConsCarrierChecks
             if (!Term.Tuple(reversedLabel, reversed).Equals(await image.Invoke(context, "keep", original))
                 || !Term.Tuple(reversedLabel, reversed, tail).Equals(await image.Invoke(context, "live_tail", original))
                 || !guardFailure.Equals(await image.Invoke(context, "keep", guardFailure)))
+            {
+                throw new InvalidOperationException(WrongValue);
+            }
+
+            Term key = Term.A("case_value");
+            Term matched = Term.List(first);
+            Term tagged = Term.Tuple(Term.A("ok"), Term.List(matched));
+            await image.Invoke(
+                context,
+                "seed",
+                key,
+                tagged
+            );
+            if (!matched.Equals(await image.Invoke(context, "matched_case", key)))
+            {
+                throw new InvalidOperationException(WrongValue);
+            }
+
+            await image.Invoke(
+                context,
+                "seed",
+                key,
+                tagged
+            );
+            if (!Term.List(Term.Tuple(Term.A("changed"), first)).Equals(await image.Invoke(context, "rebuilt_case", key)))
+            {
+                throw new InvalidOperationException(WrongValue);
+            }
+
+            await image.Invoke(
+                context,
+                "seed",
+                key,
+                Term.Tuple(Term.A("ok"), Term.List(Term.List(first, second)))
+            );
+            if (!Nil.Value.Equals(await image.Invoke(context, "matched_case", key)))
             {
                 throw new InvalidOperationException(WrongValue);
             }

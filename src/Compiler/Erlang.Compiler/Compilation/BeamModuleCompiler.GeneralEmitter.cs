@@ -12094,6 +12094,15 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
             }
+            if (savedInput is null && exports is null && destinations is null && guardFailure is null
+                && ownedResult is null && !returnResult && !tailFallback
+                && TryEmitMatchedSingletonCase(decision))
+            {
+                checkedRecordBindings = incomingRecords;
+
+                return;
+            }
+
             if (exports is null && destinations is null && guardFailure is null
                 && TryCaseSelection(
                     decision,
