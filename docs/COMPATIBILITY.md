@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2093 verifies the counted case pair on proper, improper, and empty lists and preserves the source case and arithmetic errors. The full Xmerl release image differs. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+Part 2094 verifies the Xmerl namespace end arm, including malformed namespace list and invalid record failures. The full Xmerl release image differs. [Validation](validation/part-2094-direct-checked-record-call/README.md).
 
 Part 2092 verifies a checked tuple accumulator with deferred projections and a positive counter proved from closed local calls. The xmerl_sax_old_dom release file still differs. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 

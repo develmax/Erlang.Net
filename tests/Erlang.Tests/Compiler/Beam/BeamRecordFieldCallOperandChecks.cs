@@ -13,12 +13,14 @@ internal static class BeamRecordFieldCallOperandChecks
     private const string WrongProjection = "The two projections did not share the checked record and its bounded call frame.";
     private const string WrongCapture = "The record proof did not distinguish checked captures from arbitrary input.";
     private const string WrongMoves = "The independent tail argument move did not precede the forwarding chain.";
+    private const string WrongUpdate = "The checked record update must keep one saved tuple and prepare its call in registers.";
 
     private const string Source = """
         -module(beam_record_field_call_operands).
-        -export([handle/2, unchecked/2, invoke/1]).
+        -export([handle/2, unchecked/2, invoke/1, change/2]).
         -record(sample_state, {consumers}).
         -record(sample_event, {name, data}).
+        -record(holder, {nodes, pending}).
 
         handle(Event, State=#sample_state{consumers=Receivers}) ->
             record_call_probe:before(entered),
@@ -37,6 +39,15 @@ internal static class BeamRecordFieldCallOperandChecks
 
         invoke(Value) ->
             record_call_probe:triple(first, second, Value).
+
+        change({forget, Key}, #holder{nodes=Nodes} = State) ->
+            State#holder{nodes=lists:keydelete(Key, 1, Nodes)};
+        change({retain, Value}, #holder{pending=[_|Rest]} = State) ->
+            State#holder{pending=[Value|Rest]};
+        change({passthrough, _, _}, State) ->
+            State;
+        change(_, State) ->
+            State.
         """;
 
     internal static Task Run()
@@ -66,6 +77,9 @@ internal static class BeamRecordFieldCallOperandChecks
             throw new InvalidOperationException(WrongMoves);
         }
 
+        VerifyCheckedUpdate(code, Operations("change"));
+        VerifyPinnedRecordUpdate();
+
         return Task.CompletedTask;
 
         bool TestsRecord(object instruction, string tag) => Opcode(instruction) == IsTaggedTuple
@@ -79,6 +93,58 @@ internal static class BeamRecordFieldCallOperandChecks
             return entry >= 0
                 ? instructions.Skip(entry + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo).ToArray()
                 : throw new InvalidOperationException(WrongProjection);
+        }
+    }
+
+    private static void VerifyPinnedRecordUpdate()
+    {
+        const string module = "xmerl_sax_old_dom";
+        const string source = module + ".erl";
+        DirectoryInfo temporary = Directory.CreateTempSubdirectory("erlang-record-entry-");
+        try
+        {
+            foreach (string file in new[] { source, module + ".hrl", "xmerl_internal.hrl" })
+            {
+                File.WriteAllBytes(Path.Combine(temporary.FullName, file), BeamModuleEmissionChecks.Read(file));
+            }
+
+            var profile = OtpWindowsReleaseProfiles.Find("xmerl-2.2", module);
+            object code = Code(CodeGeneration.CompileBeamFile(Path.Combine(temporary.FullName, source), buildProfile: profile));
+            object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "build_dom");
+            int start = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+            VerifyCheckedUpdate(code, Items(code, "Instructions").Skip(start).Take(end - start).ToArray());
+        }
+        finally
+        {
+            temporary.Delete(recursive: true);
+        }
+    }
+
+    private static void VerifyCheckedUpdate(object code, object[] update)
+    {
+        object structure = Property(code, "Structure");
+        string[] atoms = Items(structure, "Atoms").Cast<string>().ToArray();
+        object[] imports = Items(structure, "Imports").ToArray();
+        int keyDelete = Array.FindIndex(
+            imports,
+            item =>
+            atoms[(int)Property(item, "ModuleAtomIndex")] == "lists"
+            && atoms[(int)Property(item, "FunctionAtomIndex")] == "keydelete"
+            && (int)Property(item, "Arity") == 3
+        );
+        int call = Array.FindIndex(update, instruction => Opcode(instruction) == ExternalCall
+            && Value(Operands(instruction)[1]) == keyDelete);
+        int allocation = call < 4 ? -1 : Array.FindLastIndex(update, call, instruction => Opcode(instruction) == Allocate);
+        if (allocation <= 0 || call + 2 >= update.Length || Value(Operands(update[allocation])[0]) != 1
+            || Opcode(update[allocation - 1]) != IsTaggedTuple
+            || Opcode(update[allocation + 1]) != Move
+            || Opcode(update[allocation + 2]) != GetTupleElement
+            || (string)Property(Operands(update[allocation + 2])[2], "Kind") != BeamBinaryHostNames.X
+            || Value(Operands(update[allocation + 2])[2]) != 2
+            || Opcode(update[call + 2]) != UpdateRecord)
+        {
+            throw new InvalidOperationException(WrongUpdate);
         }
     }
 

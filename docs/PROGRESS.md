@@ -1,6 +1,6 @@
 # Project progress
 
-Part 2093 keeps the counted list head, tail and increment in X registers through the pair join in build_dom/2. EUnit remains Equal and Xmerl remains Different. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+Part 2094 keeps the checked record in one Y slot through the namespace end call in build_dom/2. EUnit remains Equal and Xmerl remains Different. [Validation](validation/part-2094-direct-checked-record-call/README.md).
 
 Part 2092 matches the normalized parse_attributes/6 body with a retained tuple and a trimmed recursive frame. The remaining xmerl_sax_old_dom instruction mismatch is build_dom/2. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 

@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The checked record update must keep one saved tuple and prepare its call in registers.\r\n   at Erlang.Tests.BeamRecordFieldCallOperandChecks.VerifyCheckedUpdate(Object code, Object[] update) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRecordFieldCallOperandChecks.cs:line 147\r\n   at Erlang.Tests.BeamRecordFieldCallOperandChecks.VerifyPinnedRecordUpdate() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRecordFieldCallOperandChecks.cs:line 113\r\n   at Erlang.Tests.BeamRecordFieldCallOperandChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamRecordFieldCallOperandChecks.cs:line 81\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 2520
+    }
+  ]
+}

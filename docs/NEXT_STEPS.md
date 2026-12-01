@@ -1,6 +1,6 @@
 # Next steps
 
-Close build_dom/2 projection lifetimes and frame scheduling. The start branch still spills event and state fields too early. The end branch still uses a larger frame and different nested update forms. Preserve the counting pair and the exact EUnit and parse_attributes/6 controls. [Validation](validation/part-2093-direct-counting-list-pair/README.md).
+Close the start-element projection lifetimes and the end-element nested update forms in build_dom/2. Preserve the exact namespace arm, EUnit and parse_attributes/6 controls. [Validation](validation/part-2094-direct-checked-record-call/README.md).
 
 Close build_dom/2, starting with the checked event and state projections, the start-element counter join, and the end-element record update continuation. Carry forward EUnit and parse_attributes/6 as controls. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
 
