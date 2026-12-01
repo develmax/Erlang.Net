@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2098 matches the normalized scheduler safe_div/2 and remove_io/1 bodies. The twelve-file sample remains at one Equal. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
 Part 2097 emits the scheduler zip helper in OTP order and matches the atom and import chunks. The twelve-file sample remains at one Equal. [Validation](validation/part-2097-tuple-list-zip/README.md).
 
 Part 2096 emits the missing asn1ct_func generator helper and matches LocT. The twelve-file sample remains at one Equal. [Validation](validation/part-2096-discarded-tuple-effects/README.md).

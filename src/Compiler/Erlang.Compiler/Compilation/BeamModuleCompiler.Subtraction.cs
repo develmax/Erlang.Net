@@ -481,6 +481,11 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitDirectArithmetic(FunctionDefinition function)
         {
+            if (TryEmitEntryDivisionConditional(function))
+            {
+                return true;
+            }
+
             if (function.Clauses is [{ Guard: null } clause] && HasUnconditionalParameters(clause))
             {
                 Expr[]? operands = clause.Body switch

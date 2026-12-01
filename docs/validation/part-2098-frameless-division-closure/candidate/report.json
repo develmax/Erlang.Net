@@ -1,0 +1,94 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 12,
+  "Counts": {
+    "Different": 11,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_func.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_func.erl",
+      "Detail": "Original length 9060, generated length 9076. AtU8 669-\u003E669, Code 2056-\u003E2076, ImpT 448-\u003E448, Attr 39-\u003E39, Line 142-\u003E142, Type 14-\u003E12",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_messages.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\sys_messages.erl",
+      "Detail": "Original length 11184, generated length 11488. AtU8 574-\u003E602, Code 2733-\u003E3070, ImpT 244-\u003E256, ExpT 52-\u003E52, LocT 184-\u003E196, Attr 39-\u003E39, Line 140-\u003E144, Type 123-\u003E34",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_etcp.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\transport\\diameter_etcp.erl",
+      "Detail": "Original length 9700, generated length 9864. AtU8 587-\u003E587, Code 2248-\u003E2439, ImpT 232-\u003E232, FunT 52-\u003E52, LitT 136-\u003E109, LocT 160-\u003E160, Attr 98-\u003E98, Line 198-\u003E198, Type 14-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit.beam",
+      "Status": "Equal",
+      "Source": "lib\\eunit-2.11\\src\\eunit.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_script_env.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\httpd_script_env.erl",
+      "Detail": "Original length 11240, generated length 11552. AtU8 929-\u003E929, Code 2309-\u003E2614, ImpT 256-\u003E256, ExpT 40-\u003E40, FunT 28-\u003E28, LitT 501-\u003E501, LocT 232-\u003E232, Attr 62-\u003E62, Line 154-\u003E164, Type 12-\u003E10",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\net_adm.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\net_adm.erl",
+      "Detail": "Original length 9840, generated length 9904. AtU8 583-\u003E583, Code 1597-\u003E1681, ImpT 280-\u003E280, ExpT 160-\u003E160, LocT 124-\u003E124, Attr 39-\u003E39, Line 130-\u003E132, Type 30-\u003E12",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\os_mon-2.12\\ebin\\os_mon.beam",
+      "Status": "Different",
+      "Source": "lib\\os_mon-2.12\\src\\os_mon.erl",
+      "Detail": "Original length 8052, generated length 8140. AtU8 604-\u003E600, Code 1503-\u003E1608, ImpT 232-\u003E220, ExpT 112-\u003E112, LitT 800-\u003E800, LocT 64-\u003E64, Attr 102-\u003E102, Line 112-\u003E112, Type 14-\u003E14",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\runtime_tools-2.5\\ebin\\scheduler.beam",
+      "Status": "Different",
+      "Source": "lib\\runtime_tools-2.5\\src\\scheduler.erl",
+      "Detail": "Original length 9424, generated length 9480. Code 1645-\u003E1732, ExpT 100-\u003E100, FunT 76-\u003E76, LitT 86-\u003E72, LocT 148-\u003E148, Attr 39-\u003E39, Line 110-\u003E110, Type 24-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_app.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\app\\snmp_app.erl",
+      "Detail": "Original length 5548, generated length 5876. AtU8 297-\u003E323, Code 859-\u003E1070, ImpT 148-\u003E172, ExpT 148-\u003E148, FunT 28-\u003E28, LitT 119-\u003E167, LocT 64-\u003E76, Attr 96-\u003E96, Line 84-\u003E92",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\log_mf_h.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\log_mf_h.erl",
+      "Detail": "Original length 8592, generated length 8724. AtU8 348-\u003E354, Code 1374-\u003E1537, ImpT 196-\u003E196, ExpT 124-\u003E124, FunT 28-\u003E28, LocT 88-\u003E88, Attr 69-\u003E69, Line 110-\u003E112, Type 69-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\cprof.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\cprof.erl",
+      "Detail": "Original length 10320, generated length 10332. AtU8 426-\u003E334, Code 1783-\u003E1936, ImpT 136-\u003E148, ExpT 292-\u003E292, FunT 52-\u003E52, LocT 124-\u003E76, Attr 91-\u003E91, Line 94-\u003E90, Type 18-\u003E12",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_old_dom.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_old_dom.erl",
+      "Detail": "Original length 10512, generated length 10508. AtU8 603-\u003E603, Code 2297-\u003E2300, ImpT 136-\u003E136, FunT 28-\u003E28, LocT 88-\u003E88, Attr 39-\u003E39, Type 30-\u003E26",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Next steps
 
+Close the zipped recursive frame and tuple allocation order. Audit the private input facts for scheduler percent/1 before changing its multiplication path. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
 Schedule zipped row arithmetic before the recursive frame and defer tuple allocation until after the recursive call. Keep the existing skip and error checks. [Validation](validation/part-2097-tuple-list-zip/README.md).
 
 Compare zipped generator admission and helper ordering for scheduler and cprof. Resolve the parent dispatch and helper frame placement for asn1ct_func. [Validation](validation/part-2096-discarded-tuple-effects/README.md).

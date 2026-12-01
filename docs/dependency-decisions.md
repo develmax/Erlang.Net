@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2098 reuses the C# comparison, float and tail-call emitters with the pinned Apache-2.0 OTP frame criteria. No dependency was added. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
 Part 2097 reuses the C# zip helper and local definition ordering with pinned Apache-2.0 OTP v3_core zip semantics. No dependency was added. [Validation](validation/part-2097-tuple-list-zip/README.md).
 
 Part 2096 reuses the C# recursive list helper and lexical capture scan with the pinned Apache-2.0 OTP v3_core generator semantics. No dependency was added. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
