@@ -14,10 +14,12 @@ internal static class BeamSharedReceiveTailChecks
     private const string BrokenEffectLayout = "Expected the checked cons frame before extraction and a reserved monitor marker.";
     private const string BrokenCheckedTail = "Expected the receive tail to extract both fields after consuming the message.";
     private const string BrokenCallOrder = "Expected the frame load to precede forwarding the call result.";
+    private const string BrokenTaggedLoop = "Expected a shared receive dispatch and a zero-width terminal frame.";
     private const string BrokenQueue = "The receive changed an accepted result, an unmatched message or its mailbox order.";
     private const string Source = """
         -module(beam_shared_receive_tail).
         -export([drain/1, guarded/1, payload/1, repeated/1, receive_chain/2, monitor_list/1, send_list/2, receive_after_call/1, after_closure/3]).
+        -export([tagged_loop/2]).
 
         drain(Key) ->
             receive
@@ -92,6 +94,19 @@ internal static class BeamSharedReceiveTailChecks
             beam_receive_probe_support:dispatch(First, Pid, Second, Third).
 
         dormant() -> ok.
+
+        tagged_loop(Key, Observer) ->
+            receive
+                {packet, _, _} = Message ->
+                    report(Observer, reported, [Message]),
+                    tagged_loop(Key, Observer);
+                {stopped, Key, _} ->
+                    done(Observer),
+                    exit(stopped)
+            end.
+
+        report(Observer, Tag, [Message]) -> Observer ! {Tag, Message}.
+        done(Observer) -> Observer ! closed.
         """;
 
     internal static async Task Run()
@@ -102,6 +117,7 @@ internal static class BeamSharedReceiveTailChecks
         RequireConsEffectFrames(Code(image));
         RequireCheckedReceiveTail(Code(image));
         RequireClosureCallOrder(Code(image));
+        RequireTaggedLoop(Code(image));
 
         BeamModule beam = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
@@ -197,8 +213,52 @@ internal static class BeamSharedReceiveTailChecks
                 throw new InvalidOperationException(BrokenQueue);
             }
 
+            Term wrongStop = Term.Tuple(Term.A("stopped"), new FloatTerm(1.0), Nil.Value);
+            Term report = Term.Tuple(Term.A("packet"), Term.I(99), Term.A("message"));
+            context.Mailbox.Send(wrongStop);
+            context.Mailbox.Send(report);
+            context.Mailbox.Send(Term.Tuple(Term.A("stopped"), key, Nil.Value));
+            Term? failure = null;
+            try
+            {
+                await beam.Invoke(
+                    context,
+                    "tagged_loop",
+                    key,
+                    context.Self
+                );
+            }
+            catch (ErlangException exception) when (exception.ExceptionClass == ErlangExceptionClasses.Exit)
+            {
+                failure = exception.Reason;
+            }
+
+            if (!Term.A("stopped").Equals(failure)
+                || !wrongStop.Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || !Term.Tuple(Term.A("reported"), report).Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || !Term.A("closed").Equals(await context.ReceiveAsync(value => value, TimeSpan.Zero))
+                || await context.ReceiveAsync(value => value, TimeSpan.Zero) is not null)
+            {
+                throw new InvalidOperationException(BrokenQueue);
+            }
+
             return Nil.Value;
         });
+    }
+
+    private static void RequireTaggedLoop(object code)
+    {
+        var control = ReadInstructions(code, "tagged_loop")
+            .Select(instruction => instruction.Opcode)
+            .Where(opcode => opcode is LoopReceive or TestArity or SelectValue or ExactEqualTest
+                or RemoveMessage or TrimFrame or TestHeap or LoopReceiveEnd or Wait)
+            .ToArray();
+        if (!control.AsSpan().SequenceEqual(
+            [LoopReceive, TestArity, SelectValue, ExactEqualTest, RemoveMessage, TrimFrame,
+                TestHeap, RemoveMessage, LoopReceiveEnd, Wait]))
+        {
+            throw new InvalidOperationException(BrokenTaggedLoop);
+        }
     }
 
     private static void RequireOrderedContinuation(object code)

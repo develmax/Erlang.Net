@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2090 shares same-arity tagged receive dispatch and trims the terminating branch. The normalized eunit:event_logger_loop/2 body agrees with pinned OTP. The same twelve release images remain Different. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
 Part 2089 emits one-slot branch-owned frames for guarded list recursion. The normalized eunit:start_listeners/1 body matches pinned OTP. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
 
 Part 2088 restores six previously failing Windows compiler checks and the exact installed inet_epmd_tls_socket image. The twelve-file release selection remains 0 Equal, 12 Different. The read_index_file/1 body retains its pinned two-slot and trim layout. [Validation](validation/part-2088-direct-frame-regressions/README.md).

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2090 verifies selected mailbox behavior for a shared receive dispatcher, including exact bound-key rejection, retention of unmatched messages and finalizer failure on Windows ERTS. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
 Part 2089 verifies guarded list recursion with a checked dynamic apply before processing the tail. The Windows ERTS probe covers both ordinary inputs and rejection of invalid input. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
 
 Part 2088 verifies the byte equality of the separately measured inet_epmd_tls_socket release image and the existing 35 selected compiler tests. Selected Windows ERTS behavior and exports agree for the four candidates that changed. The twelve-file and 1,366-file acceptance gates remain open. [Validation](validation/part-2088-direct-frame-regressions/README.md).

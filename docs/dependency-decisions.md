@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2090 reuses the C# receive, operand and call emitters with the pinned Apache-2.0 OTP tuple constructor dispatch, heap scheduling and frame-release behavior. No dependency was added. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
 Part 2089 reuses the C# forward guard, call and constructor emitters with the pinned Apache-2.0 OTP SSA frame-capability and live-value rules. No dependency was added. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
 
 Part 2088 uses the pinned Apache-2.0 OTP sys_core_alias and beam_ssa_pre_codegen rules, the existing grouped entry carrier and catch layout emitters, and existing exception-aware allocation passes. The late branch copy planner retains already selected guard, continuation, and handler layouts when its proof cannot reconstruct them. No dependency was added. [Validation](validation/part-2088-direct-frame-regressions/README.md).

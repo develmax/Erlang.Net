@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "594A195F49BE9395D5D8738B9AAECD973E460C5B1B12CE1F37EE2B29FC3B9A7C",
+      "Sha256": "4E004415355FA2D364B5F36C4A79E7822E16AFC50B3C6012D9863F87AA4F0528",
       "HashMode": "TextLF"
     },
     {
@@ -19441,8 +19441,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1521991,
-      "Sha256": "32B1A1B98BC8D3491B2DD14910EA729B6A7A84825A9A07A3BDB332A74E51836D",
+      "Bytes": 1522240,
+      "Sha256": "03BA7BA3AB551802666FF81B9EFBBB204C9FB1B387E421571F29506C7B76F052",
       "HashMode": "TextLF"
     },
     {
@@ -23347,8 +23347,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
-      "Bytes": 718930,
-      "Sha256": "D4B7D8FEA819667461558A1994B41F44BDCA6A4E8F6500AEDA65FC7ECCC1E5DA",
+      "Bytes": 718990,
+      "Sha256": "2046E1E83234422BA64AADB1DACF18039D30881B7F2EBFE4CA27306AB1EFCB43",
       "HashMode": "TextLF"
     },
     {
@@ -26163,6 +26163,12 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SharedTaggedHeadDispatch.cs",
       "Bytes": 5790,
       "Sha256": "8B60D061C5D1C02AB7B9871BAD3E4BAE4BD6B60DB535E174863CB3F455F4ED61",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SharedTaggedReceiveLoop.cs",
+      "Bytes": 7425,
+      "Sha256": "96655472BA26CC25DD3C4160E03EE30235486B1131D89D2F6F34F4D1849C78A5",
       "HashMode": "TextLF"
     },
     {

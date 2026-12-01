@@ -1,0 +1,14 @@
+2026-11-30T21:24:13.2585141Z FAIL runtime/atomics590/ets-domain-source-drop-destination-retirement: System.TimeoutException: The operation has timed out.
+2026-11-30T21:24:13.2586182Z    at Erlang.Tests.RuntimeNodeFoundationHostActor.InvokeAsync[T](Func`2 command) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Execution\RuntimeNodeFoundationHostActor.cs:line 51
+2026-11-30T21:24:13.2587022Z    at Erlang.Tests.AtomicsStore590Checks.<>c__DisplayClass3_5.<<Run>b__7>d.MoveNext() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Storage\Atomics\AtomicsStore590Checks.cs:line 146
+2026-11-30T21:24:13.2587577Z --- End of stack trace from previous location ---
+2026-11-30T21:24:13.2588131Z    at Erlang.Tests.AtomicsStore590Checks.<>c__DisplayClass3_0.<<Run>b__0>d.MoveNext() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Storage\Atomics\AtomicsStore590Checks.cs:line 234
+2026-11-30T21:24:13.2588639Z --- End of stack trace from previous location ---
+2026-11-30T21:24:13.2589428Z    at Erlang.Tests.AtomicsStore590Checks.<>c__DisplayClass3_0.<<Run>b__0>d.MoveNext() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Storage\Atomics\AtomicsStore590Checks.cs:line 347
+2026-11-30T21:24:13.2589912Z --- End of stack trace from previous location ---
+2026-11-30T21:24:13.2590380Z    at Erlang.Tests.AtomicsP2a586Checks.Run(Func`2 body) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Storage\Atomics\AtomicsP2a586Checks.cs:line 61
+2026-11-30T21:24:13.2591029Z    at Erlang.Tests.AtomicsP2a586Checks.Run(Func`2 body) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Storage\Atomics\AtomicsP2a586Checks.cs:line 71
+2026-11-30T21:24:13.2591866Z    at Erlang.Tests.AtomicsStore590Checks.EtsHandoff() in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Runtime\Storage\Atomics\AtomicsStore590Checks.cs:line 17
+2026-11-30T21:24:13.2592434Z    at Program.<Main>$(String[] args) in D:\a\Erlang.Net\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+2026-11-30T21:24:13.2946447Z PASS runtime/atomics590/persistent-domain-source-drop-destination-retirement
+2026-11-30T21:26:29.7093177Z 1694/1695 passed

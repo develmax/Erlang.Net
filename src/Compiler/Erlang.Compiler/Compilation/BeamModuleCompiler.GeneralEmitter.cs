@@ -710,6 +710,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitSharedTuplePrefix(function) || TryEmitSharedTupleArithmeticCall(function) || TryEmitComputedScalar(function)
                 || owner.TryEmitNestedTupleDynamicTail(function, location)
                 || TryEmitRegisterReceiveStateTail(function)
+                || TryEmitSharedTaggedReceiveLoop(function)
                 || TryEmitGuardedMessageClosureTail(function)
                 || TryEmitForwardReceivedMessageLoop(function)
                 || TryEmitProtectedMessageLoop(function)
