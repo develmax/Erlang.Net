@@ -1,0 +1,22 @@
+[Image, Work] = init:get_plain_arguments(),
+{module, asn1ct_func} = code:load_abs(filename:rootname(Image)),
+Out = filename:join(Work, "generated.erl"),
+{ok,Fd} = file:open(Out,[write,binary,raw]),
+ok = asn1ct_func:start_link(),
+Later = fun(Handler,Name) ->
+    ok = file:write(Handler, atom_to_list(Name)),
+    ignored_result
+end,
+Earlier = fun(Handler,Name) ->
+    later3 = asn1ct_func:call_gen("later", third, Later),
+    ok = file:write(Handler, atom_to_list(Name)),
+    another_ignored_result
+end,
+first1 = asn1ct_func:call_gen("first", first, Earlier),
+second2 = asn1ct_func:call_gen("second", second, Later),
+ok = asn1ct_func:generate(Fd),
+ok = file:close(Fd),
+{ok, Bytes} = file:read_file(Out),
+<<10,"first1",10,"second2",10,"later3">> = Bytes,
+io:format("~w~n", [Bytes]),
+halt().

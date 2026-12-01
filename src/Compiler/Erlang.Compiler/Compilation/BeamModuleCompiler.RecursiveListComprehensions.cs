@@ -820,16 +820,17 @@ internal sealed partial class BeamModuleCompiler
                 || appendTail is null && expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
                     && ReferenceEquals(left, comprehension));
 
-        bool tupleElement = !discarded && !guardedElement && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+        bool tupleGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && comprehension.Qualifiers is
             [
                 ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: Expr.Variable }
             ]
             && IsRecursiveListPattern(tuple);
+        bool tupleElement = !discarded && !guardedElement && tupleGenerator;
         bool lexicalOutput = !discarded || IsDiscardedLexicalListEffect(comprehension);
         bool sequentialElement = lexicalOutput && comprehension.Items is [Expr.Block or Expr.Sequence or Expr.Match]
             && comprehension.Qualifiers is [ComprehensionQualifier.Generator sequential, ..]
-            && (!sequential.Strict && (sequential.Pattern is Pattern.Variable || tupleElement)
+            && (!sequential.Strict && (sequential.Pattern is Pattern.Variable || tupleGenerator)
                 || sequential.Strict && sequential.Pattern is AliasPattern sequentialAlias
                     && IsRecursiveTupleGeneratorAlias(sequentialAlias));
 
@@ -1372,9 +1373,10 @@ internal sealed partial class BeamModuleCompiler
                 Items: [var effect and (Expr.Block or Expr.Sequence)],
                 Qualifiers: [ComprehensionQualifier.Generator
                 {
-                    Strict: false, Pattern: Pattern.Variable, Source: Expr.Variable
+                    Strict: false, Pattern: var pattern, Source: Expr.Variable
                 }]
-            })
+            }
+            || pattern is not Pattern.Variable && (pattern is not Pattern.Tuple || !IsRecursiveListPattern(pattern)))
         {
             return false;
         }
@@ -1383,8 +1385,8 @@ internal sealed partial class BeamModuleCompiler
         // Branch locals stay in the block and only enclosing references are captured.
         return LocalFunctionEntries.Walk(effect).All(expression => expression is not
             (Expr.Fun or Expr.ListComprehension or Expr.MapComprehension or Expr.BinaryComprehension
-            or Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe or Expr.Case or Expr.Apply
-            or Expr.Call { DynamicRemote: true }));
+            or Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe or Expr.Case
+            or Expr.Apply { Function: not Expr.Variable } or Expr.Call { DynamicRemote: true }));
     }
 
     private static bool IsComputedDiscardedListSource(Expr source) =>

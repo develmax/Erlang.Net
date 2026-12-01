@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2096 reuses the C# recursive list helper and lexical capture scan with the pinned Apache-2.0 OTP v3_core generator semantics. No dependency was added. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
 Part 2095 reuses the C# matched constructor and register case emitters with the pinned Apache-2.0 OTP sys_core_alias rules. No dependency was added. [Validation](validation/part-2095-matched-list-case-frame/README.md).
 
 Part 2094 reuses the direct C# saved-record update planner and pinned Apache-2.0 OTP register liveness rules. The test compiles existing vendored Xmerl source. No dependency was added. [Validation](validation/part-2094-direct-checked-record-call/README.md).
