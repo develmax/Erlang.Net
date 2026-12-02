@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2106 matches normalized log_mf_h inc/2 instructions and removes four bytes from its generated image. The same twelve-file sample remains at one Equal. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
 Part 2105 removes the stack spill for computed delay-only receive timeouts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2105-delay-timeout-register/README.md).
 
 Part 2104 places the integer guards before allocation in scheduler utilization/1 and separates both calling arms. The same twelve-file sample remains at one Equal. [Validation](validation/part-2104-disjoint-guard-chain/README.md).

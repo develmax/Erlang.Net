@@ -13,10 +13,11 @@ internal static class BeamFloatCallArithmeticChecks
     private const string WrongArithmetic = "A floating operand did not select the float register path or changed an integer control.";
     internal const string Source = """
         -module(float_call_arithmetic_probe).
-        -export([scale/1, reverse/1, integer/1, ratio/2, effectful/2, closed/2, escaped/0, mixed/1, shadow/1]).
+        -export([scale/1, reverse/1, integer/1, ratio/2, effectful/2, closed/2, escaped/0, mixed/1, shadow/1, advance/2]).
         scale(T) -> round(erlang:element(1, T) * 1.5).
         reverse(T) -> round(1.5 * erlang:element(1, T)).
         integer(T) -> round(erlang:element(1, T) * 2).
+        advance(N, Max) -> if N < Max -> N + 1; true -> 1 end.
         ratio(A, B) -> if B == 0.0 -> 0.0; true -> A / B end.
         effectful(A, B) -> if B == 0.0 -> 0.0; true -> lists:sum(A) / B end.
         closed(A, B) ->
@@ -55,6 +56,13 @@ internal static class BeamFloatCallArithmeticChecks
             throw new InvalidOperationException(WrongArithmetic);
         }
 
+        var addition = Items(Body("advance").Single(instruction => Opcode(instruction) == GcBifTwo), "Operands").ToArray();
+        if (Body("advance").Any(instruction => Opcode(instruction) is Allocate or AllocateHeap or Deallocate)
+            || Value(addition[1]) != 1 || (string)Property(addition[^1], "Kind") != "x" || Value(addition[^1]) != 0)
+        {
+            throw new InvalidOperationException(WrongArithmetic);
+        }
+
         var module = BeamModule.Prepare(image);
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -67,16 +75,31 @@ internal static class BeamFloatCallArithmeticChecks
                 throw new InvalidOperationException(WrongArithmetic);
             }
 
-            try
+            if (!Term.I(4).Equals(await module.Invoke(context, "advance", [Term.I(3), Term.I(8)]))
+                || !Term.I(1).Equals(await module.Invoke(context, "advance", [Term.I(3), Term.I(3)]))
+                || !Term.I(1).Equals(await module.Invoke(context, "advance", [invalid, Term.I(3)])))
             {
-                await module.Invoke(context, "ratio", [invalid, Term.I(2)]);
-            }
-            catch (ErlangException error) when (error.Reason.Equals(Term.A("badarith")))
-            {
-                return Nil.Value;
+                throw new InvalidOperationException(WrongArithmetic);
             }
 
-            throw new InvalidOperationException(WrongArithmetic);
+            await RequireArithmeticError("advance", Nil.Value);
+            await RequireArithmeticError("ratio", Term.I(2));
+
+            return Nil.Value;
+
+            async Task RequireArithmeticError(string function, Term right)
+            {
+                try
+                {
+                    await module.Invoke(context, function, [invalid, right]);
+                }
+                catch (ErlangException error) when (error.Reason.Equals(Term.A("badarith")))
+                {
+                    return;
+                }
+
+                throw new InvalidOperationException(WrongArithmetic);
+            }
         });
 
         IEnumerable<object> Body(string name)

@@ -1,5 +1,7 @@
 # Next steps
 
+Apply instruction and type analysis to log_mf_h put_int16/1 and finish file_open/2 and write_index_file/2 frame placement. Retain inc/2 and read_index_file/1 as exact instruction controls. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
 Retain the preceding call result in X through the timeout arithmetic and relocate the tuple-arm checks before allocation. The log_mf_h read_index_file/1 instructions agree, while six other functions still have instruction differences. [Validation](validation/part-2105-delay-timeout-register/README.md).
 
 Keep the timeout expression in X registers across the receive retry and finish the tuple entry dispatch before that arm allocates. Use separate branch liveness for utilization/2 and the fold callback. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
