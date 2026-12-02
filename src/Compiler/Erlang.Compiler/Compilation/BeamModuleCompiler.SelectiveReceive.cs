@@ -315,7 +315,16 @@ internal sealed partial class BeamModuleCompiler
             }
 
             bool infinite = timeout is null or Expr.Literal { Value: Atom { Name: ReceiveTimeoutAtoms.Infinity } };
-            int? timeoutSlot = infinite ? null : GuardSlot(timeout!, null);
+            // Delay-only receives do not install a matcher that could replace X0.
+            bool timeoutInRegister = !infinite && receive.Clauses.Count == 0 && coldBlocks is null
+                && freshReferenceSlot is null && !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && timeout is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(timeout!, out _);
+            if (timeoutInRegister)
+            {
+                Expression(timeout!);
+            }
+
+            int? timeoutSlot = infinite || timeoutInRegister ? null : GuardSlot(timeout!, null);
             var original = new Dictionary<string, int>(variables, StringComparer.Ordinal);
             var joined = ReserveBranchExports(exports);
             bool tupleOnly = receive.Clauses.All(clause => clause.Patterns[0] is Pattern.Tuple);
@@ -620,7 +629,14 @@ internal sealed partial class BeamModuleCompiler
                 if (timeout is not Expr.Literal { Value: Integer { Value.IsZero: true } })
                 {
                     owner.Op(WaitTimeout, LabelTag, scan);
-                    GuardOperand(timeout!, timeoutSlot);
+                    if (timeoutInRegister)
+                    {
+                        owner.Operand(XRegisterTag, 0);
+                    }
+                    else
+                    {
+                        GuardOperand(timeout!, timeoutSlot);
+                    }
                 }
 
                 owner.instructions.WriteByte(ReceiveTimeout);

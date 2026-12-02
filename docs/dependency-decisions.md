@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2105 uses the existing expression emitter and the delay-only wait_timeout layout from pinned Apache-2.0 OTP. The checked .NET BEAM receiver model supports X operands for this wait without a mailbox matcher. No dependency was added. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
 Part 2104 extends the C# disjoint frame planner and reuses its control-flow and stack ownership checks. The pinned Apache-2.0 OTP beam_ssa_pre_codegen supplies the dominance rule for frame placement. No dependency was added. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
 
 Part 2103 reuses the C# comparison annotator and control-flow index, following the pinned Apache-2.0 OTP beam_call_types and beam_ssa_type success facts. No dependency was added. [Validation](validation/part-2103-numeric-guard-dominance/README.md).

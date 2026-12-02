@@ -1,5 +1,7 @@
 # Next steps
 
+Retain the preceding call result in X through the timeout arithmetic and relocate the tuple-arm checks before allocation. The log_mf_h read_index_file/1 instructions agree, while six other functions still have instruction differences. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
 Keep the timeout expression in X registers across the receive retry and finish the tuple entry dispatch before that arm allocates. Use separate branch liveness for utilization/2 and the fold callback. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
 
 Use dominance and liveness to place independent frames for the integer and tuple entries of scheduler utilization/1 and the equal-tag and conversion arms of utilization/2. Keep the callback and numeric guard controls. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
