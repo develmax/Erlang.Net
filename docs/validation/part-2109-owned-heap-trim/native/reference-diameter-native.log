@@ -1,0 +1,24 @@
+=ERROR REPORT==== 3-Dec-2026::02:08:24.382000 ===
+Error in process <0.82.0> with exit value:
+{undef,[{diameter_etcp,acceptor,
+                       [<0.10.0>,#Ref<0.752850886.3304062977.240467>,<0.10.0>],
+                       []},
+        {erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},
+        {erl_eval,expr_list,7,[{file,"erl_eval.erl"},{line,1664}]},
+        {erl_eval,expr_list,5,[{file,"erl_eval.erl"},{line,1660}]},
+        {erl_eval,expr,6,[{file,"erl_eval.erl"},{line,451}]},
+        {erl_eval,expr,6,[{file,"erl_eval.erl"},{line,838}]}]}
+
+Error! Failed to eval: [Image] = init:get_plain_arguments(),
+{module,diameter_etcp} = code:load_abs(filename:rootname(Image)),
+Parent = self(), Ref = make_ref(),
+{Worker,Mon} = spawn_monitor(fun() -> Parent ! {result,self(),diameter_etcp:acceptor(Parent,Ref,Parent)} end),
+receive {accept,Worker} -> ok after 5000 -> error(no_accept) end,
+receive {result,Worker,accept} -> ok after 5000 -> error(no_result) end,
+receive {'DOWN',Mon,process,Worker,normal} -> ok after 5000 -> error(no_down) end,
+io:format("~w~n",[{accept,accept,normal}]), halt().
+
+
+Runtime terminating during boot ({no_accept,[{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: erl_crash.dump...done

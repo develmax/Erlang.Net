@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/splits-disjoint-tagged-entry-call-frames
+PASS compiler/beam/compacts-dead-slots-across-an-owned-trim
+PASS compiler/beam/compacts-fully-transient-outgoing-slots
+4/4 passed

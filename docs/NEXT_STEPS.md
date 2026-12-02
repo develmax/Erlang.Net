@@ -1,5 +1,7 @@
 # Next steps
 
+Schedule the eight remaining excess allocate frames by common CFG and liveness conditions. Resolve the remaining ASN.1 call_gen/4 frame and Type metadata. Recheck the three exact controls and twelve full images. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
 Resolve the remaining Code schedules in xmerl build_dom/2 and compare the whole image, including FunT and Attr. Retain the exact Type chunk as a control. [Validation](validation/part-2108-atom-through-projection/README.md).
 
 Keep checked tuple carriers across the early calls in xmerl build_dom/2, then schedule the remaining projections, joins and Y slots. The opcode ranking and per-function backlog cover all eleven differing modules. [Validation](validation/part-2107-keyfind-continuation/README.md).

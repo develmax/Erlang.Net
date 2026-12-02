@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2109 removes dead spill slots from owned heap frames and transient sends. Two release files changed and the twelve-file sample remains at one Equal. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
 Part 2108 matches the complete xmerl Type chunk by carrying a local atom return through tuple projection to a register comparison. The twelve-file sample remains at one Equal. [Validation](validation/part-2108-atom-through-projection/README.md).
 
 Part 2107 lowers a keyfind result case before the joined continuation in xmerl build_dom/2. The same twelve-file sample remains at one Equal. [Validation](validation/part-2107-keyfind-continuation/README.md).

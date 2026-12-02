@@ -1822,6 +1822,7 @@ internal sealed partial class BeamModuleCompiler(
         }
 
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
+        code = CompactDeadSlotsThroughOwnedTrim(code, labelCount) ?? code;
         if (PartitionKnownKeyFindReturns(code, labelCount) is { } lateKeyFindPartition)
         {
             (code, labelCount) = lateKeyFindPartition;
