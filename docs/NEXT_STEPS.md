@@ -1,5 +1,7 @@
 # Next steps
 
+Resolve the remaining Code schedules in xmerl build_dom/2 and compare the whole image, including FunT and Attr. Retain the exact Type chunk as a control. [Validation](validation/part-2108-atom-through-projection/README.md).
+
 Keep checked tuple carriers across the early calls in xmerl build_dom/2, then schedule the remaining projections, joins and Y slots. The opcode ranking and per-function backlog cover all eleven differing modules. [Validation](validation/part-2107-keyfind-continuation/README.md).
 
 Apply instruction and type analysis to log_mf_h put_int16/1 and finish file_open/2 and write_index_file/2 frame placement. Retain inc/2 and read_index_file/1 as exact instruction controls. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).

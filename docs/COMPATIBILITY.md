@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2108 verifies local result types through tuple projections and rechecks the pinned xmerl DOM and error observations. [Validation](validation/part-2108-atom-through-projection/README.md).
+
 Part 2107 matches the observed xmerl DOM results with absent, default and qualified namespaces and preserves the invalid attribute failure. [Validation](validation/part-2107-keyfind-continuation/README.md).
 
 Part 2106 verifies guarded terminal arithmetic including fallback and badarith and matches four Windows ERTS log index transitions. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
