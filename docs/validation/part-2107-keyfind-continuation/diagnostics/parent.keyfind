@@ -1,0 +1,11 @@
+{call_ext,3,{extfunc,lists,keyfind,3}}
+{test,is_eq_exact,{f,8},[{x,0},{atom,false}]}
+{move,nil,{x,0}}
+{jump,{f,9}}
+{label,8}
+{test,is_tuple,{f,27},[{x,0}]}
+{test,test_arity,{f,27},[{x,0},2]}
+{get_tuple_element,{x,0},1,{y,0}}
+{move,{y,0},{x,0}}
+{label,9}
+{move,{x,0},{y,0}}

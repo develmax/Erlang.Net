@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2107 reuses the keyfind result proof, control-flow index and comparison encoder. The pinned Apache-2.0 OTP beam_call_types supplies the atom-or-tuple result. No dependency was added. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
 Part 2106 reuses the existing entry comparison and direct arithmetic emitters. Pinned Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen supply liveness and return placement. No dependency was added. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
 
 Part 2105 uses the existing expression emitter and the delay-only wait_timeout layout from pinned Apache-2.0 OTP. The checked .NET BEAM receiver model supports X operands for this wait without a mailbox matcher. No dependency was added. [Validation](validation/part-2105-delay-timeout-register/README.md).

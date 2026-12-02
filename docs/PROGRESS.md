@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2107 lowers a keyfind result case before the joined continuation in xmerl build_dom/2. The same twelve-file sample remains at one Equal. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
 Part 2106 matches normalized log_mf_h inc/2 instructions and removes four bytes from its generated image. The same twelve-file sample remains at one Equal. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
 
 Part 2105 removes the stack spill for computed delay-only receive timeouts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2105-delay-timeout-register/README.md).

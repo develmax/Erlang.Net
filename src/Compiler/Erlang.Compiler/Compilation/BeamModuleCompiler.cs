@@ -1822,6 +1822,11 @@ internal sealed partial class BeamModuleCompiler(
         }
 
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
+        if (PartitionKnownKeyFindReturns(code, labelCount) is { } lateKeyFindPartition)
+        {
+            (code, labelCount) = lateKeyFindPartition;
+        }
+
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

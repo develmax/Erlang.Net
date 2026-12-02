@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2107 matches the observed xmerl DOM results with absent, default and qualified namespaces and preserves the invalid attribute failure. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
 Part 2106 verifies guarded terminal arithmetic including fallback and badarith and matches four Windows ERTS log index transitions. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
 
 Part 2105 verifies computed delay-only receive timeout operands and preserves the stack-backed selective timeout. Both scheduler utilization/1 entries and five invalid inputs agree on Windows ERTS. [Validation](validation/part-2105-delay-timeout-register/README.md).
