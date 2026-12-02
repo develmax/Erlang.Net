@@ -1,5 +1,73 @@
 # Project progress
 
+Part 2109 removes dead spill slots from owned heap frames and transient sends. Two release files changed and the twelve-file sample remains at one Equal. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Part 2108 matches the complete xmerl Type chunk by carrying a local atom return through tuple projection to a register comparison. The twelve-file sample remains at one Equal. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Part 2107 lowers a keyfind result case before the joined continuation in xmerl build_dom/2. The same twelve-file sample remains at one Equal. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Part 2106 matches normalized log_mf_h inc/2 instructions and removes four bytes from its generated image. The same twelve-file sample remains at one Equal. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Part 2105 removes the stack spill for computed delay-only receive timeouts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Part 2104 places the integer guards before allocation in scheduler utilization/1 and separates both calling arms. The same twelve-file sample remains at one Equal. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Part 2103 matches the normalized scheduler sched_tag/1 comparisons by deriving numeric operands on the success edge of arithmetic. The same twelve-file sample remains at one Equal. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Part 2102 matches the normalized scheduler percent/1 code using closed local float input facts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Part 2101 matches the normalized scheduler sample callback and preserves its observed row classes. The twelve-file sample remains at one Equal. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Part 2100 matches the normalized scheduler accumulator and eliminates its five-slot frame. The twelve-file sample remains at one Equal. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Part 2099 matches the normalized scheduler zip helper and reduces its frame to four slots. The twelve-file sample remains at one Equal. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Part 2098 matches the normalized scheduler safe_div/2 and remove_io/1 bodies. The twelve-file sample remains at one Equal. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Part 2097 emits the scheduler zip helper in OTP order and matches the atom and import chunks. The twelve-file sample remains at one Equal. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Part 2096 emits the missing asn1ct_func generator helper and matches LocT. The twelve-file sample remains at one Equal. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Part 2095 retains the matched singleton and reduces the host_file/0 frame to one Y slot. EUnit remains the sole Equal file in the twelve-image sample. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Part 2094 keeps the checked record in one Y slot through the namespace end call in build_dom/2. EUnit remains Equal and Xmerl remains Different. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Part 2092 matches the normalized parse_attributes/6 body with a retained tuple and a trimmed recursive frame. The remaining xmerl_sax_old_dom instruction mismatch is build_dom/2. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Part 2091 matches the whole Windows OTP 29.1.1 eunit.beam file through the direct compiler. The post-try and retained-list layouts also restore the dependent closure digest. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Part 2090 shares same-arity tagged receive dispatch and trims the terminating branch. The normalized eunit:event_logger_loop/2 body agrees with pinned OTP. The same twelve release images remain Different. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Part 2089 emits one-slot branch-owned frames for guarded list recursion. The normalized eunit:start_listeners/1 body matches pinned OTP. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Part 2088 restores six previously failing Windows compiler checks and the exact installed inet_epmd_tls_socket image. The twelve-file release selection remains 0 Equal, 12 Different. The read_index_file/1 body retains its pinned two-slot and trim layout. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Part 2087 matches the complete normalized eunit:event_logger/1 body and the submit/3 tail argument order. The same twelve direct files remain Different and three controls remain Equal. Six inherited Windows Runtime Platform failures reproduce locally. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+Part 2086 matches the normalized eunit cast and listener-wait functions. The checked cons frame retains the required operands and a fresh monitor marker. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+Part 2085 emits consecutive receive success paths before the retry and wait blocks. The complete normalized eunit:test_run/2 body matches OTP. The same twelve direct files remain Different and the three controls remain Equal. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Part 2084 shares tuple checks after a call, reproducing the complete normalized eunit:test/3 body. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+Part 2083 reuses the checked tagged tuple in log_mf_h:handle_info/2 and emits the cons arm first in xmerl_sax_old_dom:parse_attributes/6. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Part 2082 reproduces the complete normalized log_mf_h:read_index_file/1 body with a two-slot frame and a one-slot trim. The same direct cohort retains 12 Different and all three controls remain Equal. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Part 2081 recomputes live Y values across guard, join and handler edges. Eight release functions now use one fewer slot. The 12 measured direct files remain Different and the three controls remain Equal. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Part 2080 preserves a dense X prefix in nested checked call leaves with skipped fields. The 12 direct and three control images reproduce Part 2079 bytes. Eight focused tests pass on the final emitter. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Part 2079 places the shared frame and allocates multi-range Y homes for nested checked call decisions. The complete normalized collect_host_nodes/2 now agrees with OTP. The same 12 direct images remain Different and the three exact controls remain Equal. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Part 2078 applies shared branch-owned frame placement and Y-slot allocation in the direct compiler. The checked XML name conversion now matches the complete normalized OTP function. The 12 direct files retain their whole-file differences and three controls remain exact. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Part 2077 confirms 51 exact files on the active 1,366-path acceptance and 12 exact files in a separate historical diagnostic. The historical tally reaches 202 confirmed source witnesses. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
+Part 2076 measures a read-only binding experiment and re-ranks 12 current direct-emitter differences. Three managed source-pass controls retain exact bytes, with a 41.737-second observed wall-time reduction. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
+Part 2075 verifies 47 exact Windows release images from the indexed ETS compiler. All 47 prepare in pinned ERTS. Seventeen historical direct differences gain an exact source comparison. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Part 2074 fixes the PR 144 dispatcher rollback test. A held guest keeps admission failure within the dispatcher while the test checks storage rollback and subsequent physical drain. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2073 preserves the exact Monitor645 source-freeze bytes on Windows checkouts. The source-admission validator keeps the reviewed raw SHA-256. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

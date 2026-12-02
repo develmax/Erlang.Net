@@ -1,0 +1,132 @@
+{
+  "Partial": true,
+  "SelectedCount": 20,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/advances-trim-over-a-cleared-prefix",
+    "compiler/beam/allocates-catch-frame-only-on-protected-branch",
+    "compiler/beam/checks-an-arity-arm-tag-before-its-frame",
+    "compiler/beam/checks-nested-entry-before-single-effect-allocation",
+    "compiler/beam/compacts-an-owned-frame-beside-a-sibling-partial-trim",
+    "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+    "compiler/beam/forwards-joined-literal-through-exclusive-call-arms",
+    "compiler/beam/guard-bif-leaf-removes-unused-frame",
+    "compiler/beam/orders-independent-literal-copies-by-the-join-peer",
+    "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+    "compiler/beam/places-frames-on-owned-virtual-control-flow",
+    "compiler/beam/places-independent-protected-frames-after-literal-entry-guard",
+    "compiler/beam/reuses-dead-stack-inputs-in-atomic-projections",
+    "compiler/beam/reuses-disjoint-try-tag-stack-slots",
+    "compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler",
+    "compiler/beam/saves-source-values-used-after-register-clobbers",
+    "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+    "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+    "compiler/beam/trims-owned-branch-with-one-retained-result",
+    "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks"
+  ],
+  "Passed": 20,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/compacts-an-owned-frame-beside-a-sibling-partial-trim",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/places-frames-on-owned-virtual-control-flow",
+      "Status": "Passed",
+      "Milliseconds": 2543
+    },
+    {
+      "Name": "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/reuses-dead-stack-inputs-in-atomic-projections",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/checks-an-arity-arm-tag-before-its-frame",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/trims-owned-branch-with-one-retained-result",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/guard-bif-leaf-removes-unused-frame",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/saves-source-values-used-after-register-clobbers",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/forwards-joined-literal-through-exclusive-call-arms",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/advances-trim-over-a-cleared-prefix",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-independent-literal-copies-by-the-join-peer",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/reuses-disjoint-try-tag-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/places-independent-protected-frames-after-literal-entry-guard",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/allocates-catch-frame-only-on-protected-branch",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/checks-nested-entry-before-single-effect-allocation",
+      "Status": "Passed",
+      "Milliseconds": 36
+    }
+  ]
+}

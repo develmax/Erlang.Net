@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+    "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 24955
+    },
+    {
+      "Name": "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 55
+    }
+  ]
+}

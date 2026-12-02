@@ -1,0 +1,7 @@
+#{prepared =>
+      [snmp_app,os_mon,log_mf_h,asn1ct_func,scheduler,diameter_etcp,eunit,
+       net_adm,cprof,xmerl_sax_old_dom,sys_messages,httpd_script_env,
+       prim_eval,disk_log_sup,mnesia_registry],
+  eunit_event_log_written => true,
+  fixture => {ticket,resource,unrelated,exit_reason},
+  closure => {first,second,third}}.

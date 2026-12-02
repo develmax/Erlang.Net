@@ -71,24 +71,12 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            var sourceTags = new HashSet<Atom>();
-            bool hasRepeatedTags = false;
-            foreach (Clause clause in clauses)
-            {
-                if (EntryShape(clause.Patterns[input]) is not Pattern.Tuple tuple || !HasTupleTag(tuple, out Atom tag))
-                {
-                    return false;
-                }
-
-                hasRepeatedTags |= !sourceTags.Add(tag);
-            }
-
             int tagRegister = clauses[0].Patterns.Count;
             var order = Comparer<Atom>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
             var buckets = new SortedDictionary<Atom, List<TaggedEntryArm>>(order);
             foreach (Clause clause in clauses)
             {
-                if (ReadFlatTaggedEntryArm(clause, input, allowCarrierAlias: hasRepeatedTags) is not { } arm)
+                if (ReadFlatTaggedEntryArm(clause, input, allowCarrierAlias: true) is not { } arm)
                 {
                     return false;
                 }
@@ -309,7 +297,7 @@ internal sealed partial class BeamModuleCompiler
             var tags = new HashSet<Atom>();
             foreach (Clause clause in clauses)
             {
-                if (ReadFlatTaggedEntryArm(clause, input) is not { } arm
+                if (ReadFlatTaggedEntryArm(clause, input, allowCarrierAlias: true) is not { } arm
                     || !tags.Add(arm.Tag) || clause.Patterns.Count + arm.Fields.Length >= FirstReservedXRegister)
                 {
                     return false;

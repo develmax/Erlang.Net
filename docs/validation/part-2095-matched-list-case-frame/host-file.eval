@@ -1,0 +1,13 @@
+[Image, Work] = init:get_plain_arguments(),
+ok = file:set_cwd(Work),
+true = code:unstick_mod(net_adm),
+{module, net_adm} = code:load_abs(filename:rootname(Image)),
+ok = file:write_file(".hosts.erlang", "first_host.\nsecond_host.\n"),
+Found = net_adm:host_file(),
+[first_host,second_host] = Found,
+ok = file:delete(".hosts.erlang"),
+Missing = net_adm:host_file(),
+{error,enoent} = Missing,
+io:format("~w~n", [{Found,Missing}]),
+halt().
+

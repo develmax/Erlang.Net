@@ -20,7 +20,12 @@ internal static class BeamOwnedDeadTrimSlotsChecks
             || Rewrite(compiler, Fixture(conflictingEdge: true)) is not null
             || Rewrite(compiler, MultipleEpochFixture()) is not { } multiple
             || !multiple.SequenceEqual(MultipleEpochFixture(compact: true))
-            || Rewrite(compiler, multiple) is not null)
+            || Rewrite(compiler, multiple) is not null
+            || Rewrite(compiler, Fixture(withHeap: true)) is not { } heap
+            || !heap.SequenceEqual(Fixture(compact: true, withHeap: true))
+            || Rewrite(compiler, Fixture(conflictingEdge: true, withHeap: true)) is not null
+            || Rewrite(compiler, CompleteTrimFixture()) is not { } complete
+            || !complete.SequenceEqual(CompleteTrimFixture(compact: true)))
         {
             throw new InvalidOperationException(InvalidLayout);
         }
@@ -60,15 +65,11 @@ internal static class BeamOwnedDeadTrimSlotsChecks
         ];
     }
 
-    private static byte[] Fixture(bool compact = false, bool conflictingEdge = false)
+    private static byte[] CompleteTrimFixture(bool compact = false)
     {
-        byte width = U(compact ? 2 : 4);
-        byte dropped = U(compact ? 1 : 2);
-        byte kept = U(compact ? 1 : 2);
-        byte stored = Y(compact ? 1 : 2);
-        byte[] initial = compact ? [] : [InitYRegisters, ExtendedListOperand, U(2), Y(1), Y(3)];
-        byte[] jump = conflictingEdge ? [IsAtom, F(3), X(0)] : [];
-        byte[] join = conflictingEdge ? [Label, U(3)] : [];
+        byte width = U(compact ? 1 : 3);
+        byte[] initial = compact ? [] : [InitYRegisters, ExtendedListOperand, U(2), Y(0), Y(1)];
+        byte saved = Y(compact ? 0 : 2);
 
         return
         [
@@ -77,7 +78,31 @@ internal static class BeamOwnedDeadTrimSlotsChecks
                 2,
                 1,
                 2
-            ), Allocate, width, U(2), .. initial,
+            ), AllocateHeap, width, U(4), U(2), .. initial,
+            Move, X(1), saved, ExternalCall, U(1), U(0), Move, saved, X(0),
+            TrimFrame, width, U(0), ExternalCall, U(1), U(0), Deallocate, U(0), Return, EndCode
+        ];
+    }
+
+    private static byte[] Fixture(bool compact = false, bool conflictingEdge = false, bool withHeap = false)
+    {
+        byte width = U(compact ? 2 : 4);
+        byte dropped = U(compact ? 1 : 2);
+        byte kept = U(compact ? 1 : 2);
+        byte stored = Y(compact ? 1 : 2);
+        byte[] initial = compact ? [] : [InitYRegisters, ExtendedListOperand, U(2), Y(1), Y(3)];
+        byte[] jump = conflictingEdge ? [IsAtom, F(3), X(0)] : [];
+        byte[] join = conflictingEdge ? [Label, U(3)] : [];
+        byte[] allocation = withHeap ? [AllocateHeap, width, U(4), U(2)] : [Allocate, width, U(2)];
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ), .. allocation, .. initial,
             Move, X(0), Y(0), Move, X(1), stored, ExternalCall, U(2), U(0),
             Move, Y(0), X(0), .. jump, TrimFrame, dropped, kept, .. join,
             Move, Y(0), X(0), Deallocate, kept, Return, EndCode

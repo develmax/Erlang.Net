@@ -33,6 +33,13 @@ internal static class BeamTransientOutgoingSlotChecks
             throw new InvalidOperationException(InvalidLayout);
         }
 
+        if (Rewrite(compiler, SendFrame()) is not { } sent
+            || !sent.SequenceEqual(SendFrame(compact: true))
+            || Rewrite(compiler, SendFrame(readsSavedAfterSend: true)) is not null)
+        {
+            throw new InvalidOperationException(InvalidLayout);
+        }
+
         if (Rewrite(compiler, RotatingProjections()) is not { } rotated
             || !rotated.SequenceEqual(RotatingProjections(compact: true))
             || Rewrite(compiler, RotatingProjections(overwritesCarrier: true)) is not null)
@@ -65,6 +72,26 @@ internal static class BeamTransientOutgoingSlotChecks
             (ReadOnlyMemory<byte>)instructions,
             5
         );
+
+    private static byte[] SendFrame(bool compact = false, bool readsSavedAfterSend = false)
+    {
+        byte width = U(compact ? 1 : 2);
+        byte[] clear = compact ? [] : [InitYRegisters, ExtendedListOperand, U(1), Y(1)];
+        byte[] arguments = compact ? [Move, X(0), X(1), Move, Y(0), X(0)]
+            : [Move, X(0), Y(1), Move, Y(0), X(0), Move, Y(1), X(1)];
+        byte source = Y(readsSavedAfterSend ? 1 : 0);
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ), Allocate, width, U(2), .. clear, Move, X(1), Y(0),
+            .. arguments, Send, Move, source, X(0), Deallocate, width, Return, EndCode
+        ];
+    }
 
     private static byte[] CheckedWait(bool separate = false, bool clobbersOldValue = false)
     {

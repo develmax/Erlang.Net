@@ -1694,6 +1694,8 @@ internal sealed partial class BeamModuleCompiler(
         code = RemoveRepeatedFallthroughFrameWrites(code, labelCount) ?? code;
         code = ClearProtectedSendArgumentRoots(code, labelCount) ?? code;
         code = CompactDisjointTrySlotLifetimes(code, labelCount) ?? code;
+        code = ReallocateComplexBranchFrames(code, labelCount) ?? code;
+        code = PlaceGuardedEffectFrames(code, labelCount) ?? code;
         code = AnnotateSavedConsRecordFields(code, labelCount) ?? code;
         code = ScheduleDeclaredNativeFrameEntry(code, labelCount) ?? code;
         code = ClearRetiredConsSlotBeforeCall(code, labelCount) ?? code;
@@ -1773,6 +1775,7 @@ internal sealed partial class BeamModuleCompiler(
         code = ReserveComparedFieldSlot(code, labelCount) ?? code;
         code = AnnotateCheckedIntegerOrderInputs(code, labelCount) ?? code;
         code = DelayCheckedEntryCarrierFrames(code, labelCount) ?? code;
+        code = TrimClosedCatchListJoins(code, labelCount) ?? code;
         if (OrderFinalPhysicalLabelsCore(
             code,
             labelCount,
@@ -1813,7 +1816,18 @@ internal sealed partial class BeamModuleCompiler(
             (code, labelCount) = identityReturns;
         }
 
+        if (CombineTerminalTaggedCallCases(code, labelCount) is { } taggedCases)
+        {
+            (code, labelCount) = taggedCases;
+        }
+
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
+        code = CompactDeadSlotsThroughOwnedTrim(code, labelCount) ?? code;
+        if (PartitionKnownKeyFindReturns(code, labelCount) is { } lateKeyFindPartition)
+        {
+            (code, labelCount) = lateKeyFindPartition;
+        }
+
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

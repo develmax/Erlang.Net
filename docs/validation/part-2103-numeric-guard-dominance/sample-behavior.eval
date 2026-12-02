@@ -1,0 +1,17 @@
+[Image] = init:get_plain_arguments(),
+{module,scheduler} = code:load_abs(filename:rootname(Image)),
+_ = erlang:system_flag(scheduler_wall_time, true),
+{scheduler_wall_time, Rows} = scheduler:sample(),
+{scheduler_wall_time_all, All} = scheduler:sample_all(),
+RowsOk = fun(Sample) ->
+    true = lists:all(fun({Tag, I, A, T}) -> lists:member(Tag, [normal,cpu,io])
+                                      andalso is_integer(I) andalso is_integer(A)
+                                      andalso is_integer(T) andalso A =< T end, Sample),
+    Keys = [{I, Tag} || {Tag, I, _, _} <- Sample],
+    Keys = lists:sort(Keys),
+    Keys
+end,
+Native = {RowsOk(Rows), RowsOk(All)},
+_ = erlang:system_flag(scheduler_wall_time, false),
+io:format("~w~n", [Native]),
+halt().

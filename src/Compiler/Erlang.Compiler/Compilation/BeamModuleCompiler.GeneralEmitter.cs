@@ -152,15 +152,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }];
             bool taggedParser = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
-                    {
-                        Clauses: [
-                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+                    Clauses: [
+                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
             ]
-                    }
-                }];
+                }
+            }];
             bool recordDetails = function.Clauses is [
                 {
                     Body: Expr.Case
@@ -492,7 +492,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitFramelessElementArgument(function)
                 || TryEmitSplitDictionaryRecordTail(function)
                 || TryEmitDictionaryArgumentContinuation(function)
-                || TryEmitPrivateTuplePayloadResult(function) || TryEmitEffectBeforeReceiveCallCase(function))
+                || TryEmitPrivateTuplePayloadResult(function) || TryEmitCheckedCallReceiveTail(function)
+                || TryEmitEffectBeforeReceiveCallCase(function))
             {
                 return;
             }
@@ -571,7 +572,8 @@ internal sealed partial class BeamModuleCompiler
 
                 return;
             }
-            if (TryEmitPlannedTerminalTupleCase(function)
+            if (TryEmitCheckedCallDecisionFrames(function)
+                || TryEmitPlannedTerminalTupleCase(function)
                 || function.Clauses.Count == 1 && TryEmitPlannedProjectedEntry(function, owner.nextLabel - 2)
                 || TryEmitPlannedLiteralJoin(function) || TryEmitPlannedTerminalCase(function)
                 || TryEmitPlannedOrderedAtoms(function) || TryEmitTerminalMapDefault(function)
@@ -600,6 +602,12 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitForwardedRecordList(function)
                 || TryEmitRetainedRecordEffects(function)
                 || TryEmitDeferredRecordFieldCall(function) || TryEmitRecordFieldCallAndReturn(function))
+            {
+                return;
+            }
+
+            if (recursiveClosure is null && (TryEmitCheckedTupleArithmeticClauses(function, owner.nextLabel - 2)
+                || TryEmitKnownFloatConversionAppend(function)))
             {
                 return;
             }
@@ -688,6 +696,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitSerialCaughtCallSelection(function)
                 || TryEmitNestedCaughtAtomSelection(function)
                 || TryEmitProtectedTaggedCallDispatch(function)
+                || TryEmitPostTryTaggedListAppend(function)
+                || TryEmitDeferredTupleListClosure(function)
                 || TryEmitProtectedSingletonOptions(function)
                 || TryEmitProvenCatchArgumentPreparation(function)
                 || TryEmitCaughtPreparedTupleCall(function) || TryEmitProtectedCallTuple(function) || TryEmitTerminalProtectedTuples(function)
@@ -708,6 +718,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitSharedTuplePrefix(function) || TryEmitSharedTupleArithmeticCall(function) || TryEmitComputedScalar(function)
                 || owner.TryEmitNestedTupleDynamicTail(function, location)
                 || TryEmitRegisterReceiveStateTail(function)
+                || TryEmitSharedTaggedReceiveLoop(function)
                 || TryEmitGuardedMessageClosureTail(function)
                 || TryEmitForwardReceivedMessageLoop(function)
                 || TryEmitProtectedMessageLoop(function)
@@ -746,6 +757,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitProvenTupleOptionGenerator(function)
                 || TryEmitNestedListGenerators(function)
                 || TryEmitNestedListCursorLayout(function)
+                || TryEmitComputedTupleZip(function)
                 || TryEmitRecursiveListCallMapping(function)
                 || TryEmitProvenTupleListFilter(function)
                 || TryEmitIdentityListComprehension(function) || TryEmitCapturedListMapping(function)
@@ -863,6 +875,7 @@ internal sealed partial class BeamModuleCompiler
 
             if (TryEmitPairedListAccumulator(function)
                 || TryEmitCounteredTupleConsAccumulator(function, owner.nextLabel - 2)
+                || TryEmitDeferredTupleAccumulator(function, owner.nextLabel - 2)
                 || TryEmitCountedMaskAccumulator(function) || TryEmitGuardedMaskAccumulatorEntry(function)
                 || TryEmitPositionedBinaryAccumulator(function) || TryEmitDecodedIntegerPrefix(function)
                 || TryEmitCountedTermFold(function)
@@ -1453,6 +1466,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitAtomOwnedTupleEntries(function, functionInfo)
                     || TryEmitOuterRecordLiteralEntry(function, functionInfo)
                     || TryEmitListGuardedTupleApplyEntry(function, functionInfo)
+                    || TryEmitGuardedConsApplyRecursion(function, functionInfo)
                     || TryEmitGroupedTupleEntry(function, functionInfo)
                     || TryEmitSharedTaggedTupleDispatch(function, functionInfo)
                     || TryEmitTupleAndAtomTailDispatch(function, functionInfo)))
@@ -1608,6 +1622,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitArithmeticListEntry(function, functionInfo)
                     || TryEmitLiteralTupleClosures(function, functionInfo)
                     || TryEmitNilTailAndFramedCons(clauses, functionInfo)
+                    || TryEmitSharedCheckedTupleFrames(function, functionInfo)
                     || TryEmitSeparateEntryFrames(function, functionInfo)))
             {
                 return;
@@ -1665,6 +1680,16 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitStructuralListEntry(function, functionInfo)))
             {
                 return;
+            }
+
+            if (listFallback is null && recursiveClosure is null && clauses.Count == function.Clauses.Count
+                && !owner.ModuleOptimizationDisabled
+                && ReadNilBeforeConsInput(clauses, out var consFirst) >= 0
+                && ReadEntryListReturn(consFirst) is { } reorderedList)
+            {
+                clauses = consFirst;
+                function = function with { Clauses = clauses };
+                listFallback = reorderedList;
             }
 
             if (listFallback is not null)
@@ -1815,18 +1840,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -4036,6 +4061,11 @@ internal sealed partial class BeamModuleCompiler
             bool reuseCallSlots = false
         )
         {
+            if (start == 0 && reuseCallSlots && TryEmitOrderedReceiveSequence(sequence))
+            {
+                return null;
+            }
+
             if (start == 0 && reuseCallSlots && TryEmitNestedSingletonConsCall(sequence.Items, failures))
             {
                 start = 2;
@@ -5382,6 +5412,7 @@ internal sealed partial class BeamModuleCompiler
 
         private PairFacts PairAnalysisTop => PairFacts.NoReturn
             | (observeListArithmeticCalls ? PairFacts.BitValue | PairFacts.BitList : PairFacts.Unknown)
+            | (inferFloatArguments ? PairFacts.Float : PairFacts.Unknown)
             | (inferNumericPairs ? PairFacts.Numeric | PairFacts.NumericLength
                 | PairFacts.NonnegativeNumber | PairFacts.NonpositiveNumber | PairFacts.NonnegativeIfNumeric | PairFacts.Atom | PairFacts.List : PairFacts.Unknown)
             | (collectNumericPairCalls
@@ -5614,7 +5645,7 @@ internal sealed partial class BeamModuleCompiler
                     return value.Value.IsZero ? PairFacts.Natural | PairFacts.NonpositiveNumber
                         : PairFacts.Integer | PairFacts.NonpositiveNumber;
                 case Expr.Literal { Value: FloatTerm } when inferNumericPairs:
-                    return PairFacts.Numeric;
+                    return PairFacts.Numeric | (inferFloatArguments ? PairFacts.Float : PairFacts.Unknown);
                 case Expr.Literal { Value: Nil }:
                     return observeListArithmeticCalls ? PairFacts.BitList : PairFacts.ProperList;
                 case Expr.Literal { Value: Cons } when inferNonemptyPairLengths:
@@ -5653,6 +5684,37 @@ internal sealed partial class BeamModuleCompiler
 
                     return pairAtoms | ((secondFacts & PairFacts.Natural) == PairFacts.Natural
                         ? PairFacts.Length : (secondFacts & PairFacts.Numeric) != 0 ? PairFacts.NumericLength : PairFacts.Unknown);
+                case Expr.Tuple tuple when inferFloatArguments:
+                    foreach (Expr item in tuple.Items)
+                    {
+                        ReadPairFacts(item, bindings, contexts);
+                    }
+
+                    return PairFacts.Unknown;
+                case Expr.Fun fun when inferFloatArguments
+                    && fun.Clauses.All(clause => clause.Patterns.All(IsRecursiveListPattern)):
+                    foreach (Clause clause in fun.Clauses)
+                    {
+                        var closureScope = new Dictionary<string, PairFacts>(bindings, StringComparer.Ordinal);
+                        foreach (string name in clause.Patterns.SelectMany(Semantics.Variables))
+                        {
+                            closureScope.Remove(name);
+                        }
+
+                        if (fun.SelfName is { } self)
+                        {
+                            closureScope.Remove(self);
+                        }
+
+                        ReadPairBranches(
+                            [clause],
+                            new PairFacts[clause.Patterns.Count],
+                            closureScope,
+                            contexts
+                        );
+                    }
+
+                    return PairFacts.Unknown;
                 case Expr.RecordConstruction { Wildcard: null } record when collectNumericPairCalls
                     && record.Definition.Fields.All(field => field.Value is Expr.Literal):
                     // The explicit field expressions use the surrounding bindings.
@@ -5663,6 +5725,16 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     return PairFacts.Unknown;
+                case Expr.Binary { Operator: ErlangOperators.Divide } division when inferFloatArguments:
+                    ReadPairFacts(division.Left, bindings, contexts);
+                    ReadPairFacts(division.Right, bindings, contexts);
+
+                    return PairFacts.Numeric | PairFacts.Float;
+                case Expr.Binary { Operator: ErlangOperators.Multiply or ErlangOperators.Minus } numeric when inferFloatArguments:
+                    PairFacts lhs = ReadPairFacts(numeric.Left, bindings, contexts);
+                    PairFacts rhs = ReadPairFacts(numeric.Right, bindings, contexts);
+
+                    return PairFacts.Numeric | ((lhs | rhs) & PairFacts.Float);
                 case Expr.Binary binary when observeListArithmeticCalls
                     && binary.Operator != ErlangOperators.Plus && IsRegisterArithmeticOperator(binary.Operator):
                     var leftFacts = ReadPairFacts(binary.Left, bindings, contexts);
@@ -5696,6 +5768,11 @@ internal sealed partial class BeamModuleCompiler
                 case Expr.Binary { Operator: ErlangOperators.Plus } addition:
                     PairFacts left = ReadPairFacts(addition.Left, bindings, contexts);
                     PairFacts right = ReadPairFacts(addition.Right, bindings, contexts);
+                    if (inferFloatArguments && ((left | right) & PairFacts.Float) != 0)
+                    {
+                        return PairFacts.Numeric | PairFacts.Float;
+                    }
+
                     if ((left & right & PairFacts.Natural) == PairFacts.Natural
                         && ((left | right) & PairFacts.Positive) == PairFacts.Positive)
                     {
@@ -9988,7 +10065,8 @@ internal sealed partial class BeamModuleCompiler
             int? receiveResultField = null,
             int valueTag = YRegisterTag,
             int? tupleScratch = null,
-            bool properListValue = false
+            bool properListValue = false,
+            bool useLastBoundReceiveField = false
         )
         {
             switch (pattern)
@@ -10101,6 +10179,24 @@ internal sealed partial class BeamModuleCompiler
                             owner.Op(GetTupleElement, valueTag, value);
                             owner.Operand(BeamWire.UnsignedTag, index);
                             owner.Operand(XRegisterTag, 0);
+                            continue;
+                        }
+
+                        if (useLastBoundReceiveField && index == tuple.Items.Count - 1
+                            && item is Pattern.Variable boundField && variables.ContainsKey(boundField.Name))
+                        {
+                            owner.EmitTuplePart(
+                                value,
+                                index,
+                                0,
+                                valueTag
+                            );
+                            Pattern(
+                                item,
+                                0,
+                                failure,
+                                valueTag: XRegisterTag
+                            );
                             continue;
                         }
 
@@ -12052,6 +12148,15 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
             }
+            if (savedInput is null && exports is null && destinations is null && guardFailure is null
+                && ownedResult is null && !returnResult && !tailFallback
+                && TryEmitMatchedSingletonCase(decision))
+            {
+                checkedRecordBindings = incomingRecords;
+
+                return;
+            }
+
             if (exports is null && destinations is null && guardFailure is null
                 && TryCaseSelection(
                     decision,
@@ -14390,7 +14495,10 @@ internal sealed partial class BeamModuleCompiler
             // can join as values before the two fresh source bindings enter scope.
             int firstSlot = Slot();
             int secondSlot = Slot();
-            EmitCase(decision, null, (firstSlot, secondSlot));
+            if (!TryEmitCountingListPair(decision, firstSlot, secondSlot))
+            {
+                EmitCase(decision, null, (firstSlot, secondSlot));
+            }
             variables.Add(first.Name, firstSlot);
             variables.Add(second.Name, secondSlot);
 

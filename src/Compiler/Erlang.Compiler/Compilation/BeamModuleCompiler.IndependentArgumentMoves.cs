@@ -975,6 +975,26 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
+    private static bool CallConsumesFreshClosure(IReadOnlyList<BeamInstruction> body, int call)
+    {
+        if (body[call] is not { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value.IsOne: true }, _] })
+        {
+            return false;
+        }
+
+        int producer = call - 1;
+        while (producer >= 0 && body[producer].Definition.Opcode == Line)
+        {
+            producer--;
+        }
+
+        return producer >= 0 && body[producer] is
+        {
+            Definition.Opcode: MakeFun,
+            Operands: [_, { Kind: BeamOperandParameters.X, Value.IsZero: true }, { Value.IsZero: true }]
+        };
+    }
+
     private static int[]? ReadCallResultArgumentMoveOrder(
         IReadOnlyList<BeamInstruction> body,
         int start,
@@ -999,6 +1019,9 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        // A call consuming a freshly constructed zero-environment closure
+        // leaves its result in X0. Other outgoing arguments can use the frame.
+        bool closureInput = framedTail && CallConsumesFreshClosure(body, start - 1);
         var byDestination = new int[arity];
         Array.Fill(byDestination, -1);
         bool copiedResult = false;
@@ -1030,7 +1053,7 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
             else if (!IsNonRegisterValue(source)
-                && !(destination.Value.IsZero && source is { Kind: BeamOperandParameters.Y, TypeIndex: null }))
+                && !((destination.Value.IsZero || closureInput) && source is { Kind: BeamOperandParameters.Y, TypeIndex: null }))
             {
                 return null;
             }

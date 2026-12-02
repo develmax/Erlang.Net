@@ -1,0 +1,8 @@
+#{index => [error,{ok,19},error],
+  guarded_and_protected =>
+      [normal,cpu,io,
+       {ok,7},
+       {other,value},
+       {caught,failed},
+       {plain,value},
+       {value,failed}]}.

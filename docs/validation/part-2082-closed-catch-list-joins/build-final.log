@@ -1,0 +1,18 @@
+  Erlang.Terms -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Terms.dll
+  Erlang.Serialization -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Serialization.dll
+  Erlang.Runtime.Core -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Runtime.dll
+  Erlang.Otp.Stdlib -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Otp.Stdlib.dll
+  Erlang.Otp.Kernel -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Otp.Kernel.dll
+  Erlang.Runtime -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Runtime.Bundle.dll
+  Erlang.Otp.Behaviours -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\final-bin\Erlang.Otp.Behaviours.dll
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(239,65): error CS0136: Локальная переменная или параметр с именем "rejected" нельзя объявить в данной области, так как это имя используется во включающей локальной области для определения локальной переменной или параметра [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(359,16): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "HeadRegisters" из "BeamModuleCompiler.ClosedCatchListJoin.ClosedCatchListJoin(int, int, int, int, int, int, int, int, int, BeamOperand, IReadOnlyDictionary<int, int>)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(239,65): error CS0136: Локальная переменная или параметр с именем "rejected" нельзя объявить в данной области, так как это имя используется во включающей локальной области для определения локальной переменной или параметра [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(359,16): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "HeadRegisters" из "BeamModuleCompiler.ClosedCatchListJoin.ClosedCatchListJoin(int, int, int, int, int, int, int, int, int, BeamOperand, IReadOnlyDictionary<int, int>)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 2
+
+Прошло времени 00:00:58.80

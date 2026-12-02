@@ -60,7 +60,8 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 if (tuple is not { Items.Count: >= 2 and < CoreAliasDepthLimit }
-                    || !tuple.Items.All(item => item is Pattern.Variable { Name: not VariableScopeNames.Wildcard }))
+                    || !tuple.Items.Any(item => item is Pattern.Variable)
+                    || !tuple.Items.All(item => item is Pattern.Literal or Pattern.Variable { Name: not VariableScopeNames.Wildcard }))
                 {
                     continue;
                 }
@@ -69,7 +70,8 @@ internal sealed partial class BeamModuleCompiler
                 var alias = new Expr.Variable(name);
                 Expr replacement = ReuseEntryCarrierInBody(body, tuple, alias);
                 if (list is { Tail: Pattern.Variable { Name: not VariableScopeNames.Wildcard } }
-                    && tuple.Items.Count == 2 && ReferenceEquals(body, replacement)
+                    && tuple.Items is [Pattern.Variable, Pattern.Variable]
+                    && ReferenceEquals(body, replacement)
                     && ReuseEntryPairConsInBooleanCase(
                         function,
                         body,

@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+    "compiler/beam/rebuild-installed-otp-release-images",
+    "compiler/beam/retains-two-required-sized-string-reads",
+    "compiler/beam/rooted-call-arithmetic-corridors",
+    "compiler/beam/validated-call-value-registers",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 0,
+  "Failed": 6,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Generated module differs from OTP: beam_maybe_listener_bind_probe\r\n   at Erlang.Tests.BeamModuleEmissionChecks.CompareFixture(String module) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamModuleEmissionChecks.cs:line 8909\r\n   at Erlang.Tests.BeamModuleEmissionChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamModuleEmissionChecks.cs:line 351\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 4025
+    },
+    {
+      "Name": "compiler/beam/validated-call-value-registers",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Size validation changed a frame with a dependent exit or live handler.\r\n   at Erlang.Tests.BeamValidatedCallValueChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Calls\\BeamValidatedCallValueChecks.cs:line 88\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/rooted-call-arithmetic-corridors",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Arithmetic moved across an active guard or exception handler.\r\n   at Erlang.Tests.BeamCallArithmeticCorridorChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Calls\\BeamCallArithmeticCorridorChecks.cs:line 61\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The short badrecord exit and its line belong after the ordinary grouped entry arms.\r\n   at Erlang.Tests.BeamCheckedResultRecordContinuationChecks.VerifyInstructions(Byte[] beam) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamCheckedResultRecordContinuationChecks.cs:line 233\r\n   at Erlang.Tests.BeamCheckedResultRecordContinuationChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamCheckedResultRecordContinuationChecks.cs:line 81\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "compiler/beam/retains-two-required-sized-string-reads",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Two proven sized reads did not share the expected frame and error branches.\r\n   at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSizedRequiredDecoderPairChecks.cs:line 105\r\n   at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSizedRequiredDecoderPairChecks.cs:line 105\r\n   at Erlang.Tests.BeamSizedRequiredDecoderPairChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamSizedRequiredDecoderPairChecks.cs:line 105\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 1583
+    },
+    {
+      "Name": "compiler/beam/rebuild-installed-otp-release-images",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Regenerated OTP release image differs: inet_epmd_tls_socket\r\n   at Erlang.Tests.BeamReleaseImageChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamReleaseImageChecks.cs:line 347\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 20902
+    }
+  ]
+}

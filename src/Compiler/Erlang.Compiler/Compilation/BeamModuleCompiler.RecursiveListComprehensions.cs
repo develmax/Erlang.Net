@@ -107,6 +107,19 @@ internal sealed partial class BeamModuleCompiler
                     ? ReadConstructorColumnComprehensionOrder(function.Clauses) : null;
             var ssaDefinitions = Ordered(ListComprehensionOrder.Ssa).ToArray();
             definitions = Ordered(ListComprehensionOrder.Definition).ToArray();
+
+            // Constructor reordering cannot interleave definitions from source clauses that have none.
+            if (comprehensions is [{ Qualifiers: [ComprehensionQualifier.Zip] } zip]
+                && ssaDefinitions.Length != core.Length && function.Clauses.Count > 1)
+            {
+                var owningClause = function.Clauses.First(clause =>
+                    LocalFunctionEntries.Walk(clause.Body).Any(expression => ReferenceEquals(expression, zip)));
+                if (OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Core).Count() == core.Length)
+                {
+                    ssaDefinitions = OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Ssa).ToArray();
+                    definitions = OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Definition).ToArray();
+                }
+            }
             if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
                 && core.Length == comprehensions.Length + anonymous.Length
                 && (ssaDefinitions.Length != core.Length || definitions.Length != core.Length)
@@ -251,6 +264,24 @@ internal sealed partial class BeamModuleCompiler
 
             var clause = nestedClosureMapping?.Clause ?? function.Clauses.First(candidate =>
                 LocalFunctionEntries.Walk(candidate.Body).Any(expression => ReferenceEquals(expression, comprehension)));
+            if (!discarded && comprehension.Qualifiers is [ComprehensionQualifier.Zip]
+                && !expressions.OfType<Expr.Binary>().Any(binary =>
+                    binary.Operator == ErlangOperators.Append && ReferenceEquals(binary.Left, comprehension))
+                && PlanTupleListZip(
+                    function,
+                    comprehension,
+                    location,
+                    names[comprehension],
+                    helperOrdinals[index]
+                ) is { } zip
+                && !declared.Contains((zip.Helper.Name, zip.Helper.Arity)))
+            {
+                tupleListZipHelpers.Add(zip.Helper.Name);
+                helpers.Add(comprehension, [(zip.Helper, zip.Location)]);
+                replacements.Add(comprehension, zip.Call);
+                continue;
+            }
+
             string name = MappingName(
                 function.Name,
                 function.Arity,
@@ -820,16 +851,17 @@ internal sealed partial class BeamModuleCompiler
                 || appendTail is null && expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
                     && ReferenceEquals(left, comprehension));
 
-        bool tupleElement = !discarded && !guardedElement && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+        bool tupleGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && comprehension.Qualifiers is
             [
                 ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: Expr.Variable }
             ]
             && IsRecursiveListPattern(tuple);
+        bool tupleElement = !discarded && !guardedElement && tupleGenerator;
         bool lexicalOutput = !discarded || IsDiscardedLexicalListEffect(comprehension);
         bool sequentialElement = lexicalOutput && comprehension.Items is [Expr.Block or Expr.Sequence or Expr.Match]
             && comprehension.Qualifiers is [ComprehensionQualifier.Generator sequential, ..]
-            && (!sequential.Strict && (sequential.Pattern is Pattern.Variable || tupleElement)
+            && (!sequential.Strict && (sequential.Pattern is Pattern.Variable || tupleGenerator)
                 || sequential.Strict && sequential.Pattern is AliasPattern sequentialAlias
                     && IsRecursiveTupleGeneratorAlias(sequentialAlias));
 
@@ -1372,9 +1404,10 @@ internal sealed partial class BeamModuleCompiler
                 Items: [var effect and (Expr.Block or Expr.Sequence)],
                 Qualifiers: [ComprehensionQualifier.Generator
                 {
-                    Strict: false, Pattern: Pattern.Variable, Source: Expr.Variable
+                    Strict: false, Pattern: var pattern, Source: Expr.Variable
                 }]
-            })
+            }
+            || pattern is not Pattern.Variable && (pattern is not Pattern.Tuple || !IsRecursiveListPattern(pattern)))
         {
             return false;
         }
@@ -1383,8 +1416,8 @@ internal sealed partial class BeamModuleCompiler
         // Branch locals stay in the block and only enclosing references are captured.
         return LocalFunctionEntries.Walk(effect).All(expression => expression is not
             (Expr.Fun or Expr.ListComprehension or Expr.MapComprehension or Expr.BinaryComprehension
-            or Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe or Expr.Case or Expr.Apply
-            or Expr.Call { DynamicRemote: true }));
+            or Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe or Expr.Case
+            or Expr.Apply { Function: not Expr.Variable } or Expr.Call { DynamicRemote: true }));
     }
 
     private static bool IsComputedDiscardedListSource(Expr source) =>

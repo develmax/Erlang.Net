@@ -162,12 +162,143 @@ internal sealed partial class BeamModuleCompiler
                 _ => false
             };
 
+        private bool TryEmitOrderedReceiveSequence(Expr.Sequence sequence)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || !ReadOrderedReceiveCount(sequence, terminal: true, out int count) || count < 2)
+            {
+                return false;
+            }
+
+            var coldBlocks = new List<(int Scan, int Retry, int Wait)>(count);
+            EmitOrderedReceiveContinuation(sequence, coldBlocks);
+            for (int index = coldBlocks.Count - 1; index >= 0; index--)
+            {
+                var (scan, retry, wait) = coldBlocks[index];
+                Mark(retry);
+                owner.Op(LoopReceiveEnd, LabelTag, scan);
+                Mark(wait);
+                owner.Op(Wait, LabelTag, scan);
+            }
+
+            return true;
+        }
+
+        private bool ReadOrderedReceiveCount(Expr expression, bool terminal, out int count)
+        {
+            count = 0;
+            switch (expression)
+            {
+                case Expr.Sequence sequence when terminal && sequence.Items[^1] is Expr.Receive:
+                    foreach (Expr item in sequence.Items.Take(sequence.Items.Count - 1))
+                    {
+                        if (!ReadOrderedReceiveCount(item, terminal: false, out int part))
+                        {
+                            return false;
+                        }
+
+                        count += part;
+                    }
+
+                    if (!ReadOrderedReceiveCount(sequence.Items[^1], terminal: true, out int last))
+                    {
+                        return false;
+                    }
+
+                    count += last;
+
+                    return true;
+                case Expr.Receive { Timeout: null, After: null, Clauses: [var clause] }
+                    when IsFlatUnguardedReceiveTuple(clause):
+                    // Discarded receives cannot introduce a binding visible to a
+                    // later expression under this layout. Direct effects keep
+                    // the normal evaluation and slot management.
+                    if (!terminal && (clause.Patterns.SelectMany(Semantics.Variables).Any(name =>
+                            name != VariableScopeNames.Wildcard && !variables.ContainsKey(name))
+                        || clause.Body is not (Expr.Call or Expr.Literal or Expr.Variable))
+                        || !ReadOrderedReceiveCount(clause.Body, terminal, out int nested))
+                    {
+                        return false;
+                    }
+
+                    count = nested + 1;
+
+                    return true;
+                case Expr.Call:
+                case Expr.Literal:
+                case Expr.Variable:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private void EmitOrderedReceiveContinuation(Expr continuation, List<(int Scan, int Retry, int Wait)> coldBlocks)
+        {
+            if (continuation is Expr.Sequence sequence)
+            {
+                for (int index = 0; index < sequence.Items.Count - 1; index++)
+                {
+                    if (sequence.Items[index] is Expr.Receive receive)
+                    {
+                        EmitReceive(receive, discardResult: true, coldBlocks: coldBlocks);
+                    }
+                    else
+                    {
+                        EmitOrderedReceiveEffect(sequence, index);
+                    }
+                }
+
+                continuation = sequence.Items[^1];
+            }
+
+            EmitReceive((Expr.Receive)continuation, terminal: true, coldBlocks: coldBlocks);
+        }
+
+        private void EmitOrderedReceiveEffect(Expr.Sequence sequence, int index)
+        {
+            Expr item = sequence.Items[index];
+            var bindings = variables.Select(pair => new Pattern.Variable(pair.Key)).ToArray();
+            if (index == sequence.Items.Count - 2 && item is Expr.Call { DynamicRemote: false } call
+                && deferredPairMembers.Count == 0 && TryResolveOrdinaryCall(call, out string? module)
+                && call.Arguments.OfType<Expr.Variable>().All(argument => variables.ContainsKey(argument.Name))
+                && ReadUsedEntryParameters(new Clause(bindings, null, sequence.Items[^1])) is { } used)
+            {
+                var retained = used.Select(name => variables[name]).ToHashSet();
+                int[] expired = call.Arguments.OfType<Expr.Variable>().Select(argument => variables[argument.Name])
+                    .Where(slot => !retained.Contains(slot)).Distinct().Order().ToArray();
+                if (expired.Length != 0)
+                {
+                    for (int argument = call.Arguments.Count - 1; argument >= 0; argument--)
+                    {
+                        EmitFinalCallOperand(call.Arguments[argument], argument);
+                    }
+
+                    // The last call consumes the loaded values in X. No later
+                    // receive or nested guard uses those saved Y homes.
+                    owner.EmitSlotKills(expired);
+                    owner.EmitCallLine(call, location);
+                    Call(module, call.Function, call.Arguments.Count);
+
+                    return;
+                }
+            }
+
+            DiscardSequenceItem(
+                sequence.Items,
+                index,
+                null,
+                reuseCallSlots: true
+            );
+        }
+
         private void EmitReceive(
             Expr.Receive receive,
             IReadOnlyList<string>? exports = null,
             bool terminal = false,
             int? freshReferenceSlot = null,
-            bool discardResult = false
+            bool discardResult = false,
+            List<(int Scan, int Retry, int Wait)>? coldBlocks = null
         )
         {
             Expr? timeout = receive.Timeout;
@@ -184,7 +315,16 @@ internal sealed partial class BeamModuleCompiler
             }
 
             bool infinite = timeout is null or Expr.Literal { Value: Atom { Name: ReceiveTimeoutAtoms.Infinity } };
-            int? timeoutSlot = infinite ? null : GuardSlot(timeout!, null);
+            // Delay-only receives do not install a matcher that could replace X0.
+            bool timeoutInRegister = !infinite && receive.Clauses.Count == 0 && coldBlocks is null
+                && freshReferenceSlot is null && !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && timeout is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(timeout!, out _);
+            if (timeoutInRegister)
+            {
+                Expression(timeout!);
+            }
+
+            int? timeoutSlot = infinite || timeoutInRegister ? null : GuardSlot(timeout!, null);
             var original = new Dictionary<string, int>(variables, StringComparer.Ordinal);
             var joined = ReserveBranchExports(exports);
             bool tupleOnly = receive.Clauses.All(clause => clause.Patterns[0] is Pattern.Tuple);
@@ -204,7 +344,15 @@ internal sealed partial class BeamModuleCompiler
                 ? Enumerable.Range(0, receive.Clauses.Count + 2).Select(_ => Label()).ToArray()
                 : null;
             int wait = layoutLabels is not null ? layoutLabels[^1] : receive.Clauses.Count == 0 ? scan : Label();
-            int done = terminal ? 0 : Label();
+            int done = terminal || coldBlocks is not null ? 0 : Label();
+            int deferredRetry = 0;
+            if (coldBlocks is not null)
+            {
+                // Linearize the success continuation first and retain the
+                // independent retry/wait pair in reverse nesting order.
+                deferredRetry = Label();
+                coldBlocks.Add((scan, deferredRetry, wait));
+            }
 
             if (freshReferenceSlot is int reference)
             {
@@ -255,7 +403,7 @@ internal sealed partial class BeamModuleCompiler
                 bool exhaustive = false;
                 // Distinct tuple arities cannot match the same message. Within an arity
                 // group, keep source order so guards and overlapping patterns behave as before.
-                int retry = 0;
+                int retry = deferredRetry;
                 var groups = new List<(int Label, IReadOnlyList<Clause> Clauses, int[]? ClauseLabels)>();
                 if (sharedTail is { } shared && layoutLabels is not null)
                 {
@@ -309,7 +457,7 @@ internal sealed partial class BeamModuleCompiler
                         Clause clause = group.Clauses[index];
                         variables = new(original, StringComparer.Ordinal);
                         nextSlot = branchBase;
-                        int next = group.Label != 0 && index == group.Clauses.Count - 1
+                        int next = deferredRetry != 0 || group.Label != 0 && index == group.Clauses.Count - 1
                             ? retry : group.ClauseLabels?[index] ?? Label();
                         if (!IsReceivePattern(clause.Patterns[0]))
                         {
@@ -345,7 +493,8 @@ internal sealed partial class BeamModuleCompiler
                                     next,
                                     checkedShape: group.Label != 0 ? clause.Patterns[0] : null,
                                     checkedTupleTag: false,
-                                    receiveResultField: resultField
+                                    receiveResultField: resultField,
+                                    useLastBoundReceiveField: deferredRetry != 0
                                 );
                             }
                             Guard(clause.Guard, next);
@@ -410,12 +559,19 @@ internal sealed partial class BeamModuleCompiler
                                     }
                                 }
                             }
-                            EmitReceiveBranch(
-                                clause.Body,
-                                joined,
-                                terminal,
-                                discardResult
-                            );
+                            if (terminal && coldBlocks is not null && clause.Body is (Expr.Receive or Expr.Sequence))
+                            {
+                                EmitOrderedReceiveContinuation(clause.Body, coldBlocks);
+                            }
+                            else
+                            {
+                                EmitReceiveBranch(
+                                    clause.Body,
+                                    joined,
+                                    terminal,
+                                    discardResult
+                                );
+                            }
                         }
                         if (terminal && clause.Body is Expr.Variable or Expr.Literal
                             && IsFlatUnguardedReceiveTuple(clause))
@@ -425,7 +581,7 @@ internal sealed partial class BeamModuleCompiler
                             nextSlot = branchBase;
                         }
                         branchLimit = Math.Max(branchLimit, nextSlot);
-                        if (!terminal)
+                        if (!terminal && coldBlocks is null)
                         {
                             JumpTo(done);
                         }
@@ -443,23 +599,29 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                if (retry != 0)
-                {
-                    Mark(retry);
-                }
-
                 nextSlot = branchLimit;
-                if (!exhaustive)
+                if (coldBlocks is null)
                 {
-                    owner.Op(LoopReceiveEnd, LabelTag, scan);
+                    if (retry != 0)
+                    {
+                        Mark(retry);
+                    }
+
+                    if (!exhaustive)
+                    {
+                        owner.Op(LoopReceiveEnd, LabelTag, scan);
+                    }
+                    Mark(wait);
                 }
-                Mark(wait);
             }
 
             variables = new(original, StringComparer.Ordinal);
             if (infinite)
             {
-                owner.Op(Wait, LabelTag, scan);
+                if (coldBlocks is null)
+                {
+                    owner.Op(Wait, LabelTag, scan);
+                }
             }
             else
             {
@@ -467,7 +629,14 @@ internal sealed partial class BeamModuleCompiler
                 if (timeout is not Expr.Literal { Value: Integer { Value.IsZero: true } })
                 {
                     owner.Op(WaitTimeout, LabelTag, scan);
-                    GuardOperand(timeout!, timeoutSlot);
+                    if (timeoutInRegister)
+                    {
+                        owner.Operand(XRegisterTag, 0);
+                    }
+                    else
+                    {
+                        GuardOperand(timeout!, timeoutSlot);
+                    }
                 }
 
                 owner.instructions.WriteByte(ReceiveTimeout);
@@ -479,7 +648,7 @@ internal sealed partial class BeamModuleCompiler
                 );
             }
 
-            if (!terminal)
+            if (!terminal && coldBlocks is null)
             {
                 Mark(done);
             }

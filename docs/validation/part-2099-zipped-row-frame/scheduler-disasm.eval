@@ -1,0 +1,14 @@
+[Path] = init:get_plain_arguments(),
+{beam_file, _, _, _, _, Fs} = beam_disasm:file(Path),
+Ops = fun Norm({label,N}, Base) -> {label,N-Base};
+          Norm({f,N}, Base) when N > 0 -> {f,N-Base};
+          Norm({make_fun3,F,I,_Digest,D,E}, _) -> {make_fun3,F,I,ignored_digest,D,E};
+          Norm(T, Base) when is_tuple(T) -> list_to_tuple([Norm(I,Base) || I <- tuple_to_list(T)]);
+          Norm(L, Base) when is_list(L) -> [Norm(I,Base) || I <- L];
+          Norm(X, _) -> X
+      end,
+lists:foreach(fun({function, Name, A, _, [{label,Base}|_] = Code}) ->
+  io:format("~~ ~w/~w~n", [Name,A]),
+  lists:foreach(fun(I) -> io:format("~w~n", [Ops(I,Base-1)]) end, Code)
+end, Fs),
+halt().

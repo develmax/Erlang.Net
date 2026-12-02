@@ -87,29 +87,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            long? lower = null;
-            if (!HasOnlyLocalCalls(
-                function,
-                function.Arity,
-                (caller, call) =>
-                {
-                    if (ReferenceEquals(caller, function))
-                    {
-                        return ReferenceEquals(call, recur);
-                    }
-
-                    if (call.Arguments[2] is not Expr.Literal { Value: Integer seed }
-                        || seed.Value <= 0 || seed.Value > long.MaxValue)
-                    {
-                        return false;
-                    }
-
-                    long value = (long)seed.Value;
-                    lower = Math.Min(lower ?? value, value);
-
-                    return true;
-                }
-            ) || lower is not long minimum)
+            if (ReadPositiveRecursiveCounterMinimum(function, recur, 2) is not long minimum)
             {
                 return false;
             }
@@ -206,6 +184,35 @@ internal sealed partial class BeamModuleCompiler
                 XRegisterTag,
                 target
             );
+        }
+
+        private long? ReadPositiveRecursiveCounterMinimum(FunctionDefinition function, Expr.Call recur, int counter)
+        {
+            long? lower = null;
+            bool closed = HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (caller, call) =>
+                {
+                    if (ReferenceEquals(caller, function))
+                    {
+                        return ReferenceEquals(call, recur);
+                    }
+
+                    if (call.Arguments[counter] is not Expr.Literal { Value: Integer seed }
+                        || seed.Value <= 0 || seed.Value > long.MaxValue)
+                    {
+                        return false;
+                    }
+
+                    long value = (long)seed.Value;
+                    lower = Math.Min(lower ?? value, value);
+
+                    return true;
+                }
+            );
+
+            return closed ? lower : null;
         }
     }
 }

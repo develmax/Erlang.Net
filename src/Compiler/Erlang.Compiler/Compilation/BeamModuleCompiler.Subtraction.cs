@@ -481,6 +481,38 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitDirectArithmetic(FunctionDefinition function)
         {
+            if (TryEmitEntryDivisionConditional(function))
+            {
+                return true;
+            }
+
+            if (!owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && function.Clauses is
+                [
+                {
+                    Guard: null,
+                    Body: Expr.If
+                    {
+                        Clauses: [var acceptedArm, { Guard: Expr.Literal { Value: Atom { Name: "true" } }, Body: Expr.Literal fallbackArm }]
+                    }
+                } conditional
+                ]
+                && ReadEntryArithmetic(acceptedArm with { Patterns = conditional.Patterns }) is { } direct)
+            {
+                int rejectedArm = Label();
+                foreach (Expr.Binary comparison in direct.Tests)
+                {
+                    EmitEntryComparison(conditional, comparison, rejectedArm);
+                }
+
+                EmitEntryArithmeticReturn(conditional, direct.Arithmetic);
+                Mark(rejectedArm);
+                owner.EmitConstant(fallbackArm.Value, 0);
+                owner.instructions.WriteByte(Return);
+
+                return true;
+            }
+
             if (function.Clauses is [{ Guard: null } clause] && HasUnconditionalParameters(clause))
             {
                 Expr[]? operands = clause.Body switch

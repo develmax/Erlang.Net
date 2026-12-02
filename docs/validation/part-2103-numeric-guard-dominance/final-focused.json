@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/converts-call-results-for-floating-multiplication",
+    "compiler/beam/repeated-numeric-operand",
+    "compiler/beam/types-numeric-case-comparisons-across-local-calls",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 17751
+    },
+    {
+      "Name": "compiler/beam/types-numeric-case-comparisons-across-local-calls",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/converts-call-results-for-floating-multiplication",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/repeated-numeric-operand",
+      "Status": "Passed",
+      "Milliseconds": 20
+    }
+  ]
+}

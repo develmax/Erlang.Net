@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/emits-immediate-selective-timeout"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/emits-immediate-selective-timeout",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The selective receive did not preserve its timeout and scan instructions.\r\n   at Erlang.Tests.BeamZeroSelectiveTimeoutChecks.RequireTimeoutOperand(Object code, String name, String expected) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Receive\\BeamZeroSelectiveTimeoutChecks.cs:line 120\r\n   at Erlang.Tests.BeamZeroSelectiveTimeoutChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Receive\\BeamZeroSelectiveTimeoutChecks.cs:line 61\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 2460
+    }
+  ]
+}

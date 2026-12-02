@@ -14,7 +14,7 @@ internal static class BeamAtomCallEqualityChecks
 
     private const string Source = """
         -module(beam_atom_call_equality).
-        -export([known/1, custom/1, boolean_branch/1, protected/1, open_protected/1, selected/1]).
+        -export([known/1, custom/1, boolean_branch/1, protected/1, open_protected/1, selected/1, projected/2, projected_open/2]).
 
         known(Selector) ->
             case flags(Selector) of yes -> 1; _ -> 0 end.
@@ -27,6 +27,12 @@ internal static class BeamAtomCallEqualityChecks
             case process_value(Value) of yes -> 1; _ -> 0 end.
 
         process_value(Value) -> erlang:put(fixture_key, Value).
+
+        projected(Selector, {Tag, _} = Carrier) ->
+            case flags(Selector) of Tag -> Carrier; _ -> none end.
+
+        projected_open(Selector, {Tag, _} = Carrier) ->
+            case process_value(Selector) of Tag -> Carrier; _ -> none end.
 
         boolean_branch(Selector) ->
             case boolean_result(Selector) of true -> 1; _ -> 0 end.
@@ -66,7 +72,9 @@ internal static class BeamAtomCallEqualityChecks
         object[] instructions = Items(code, "Instructions").ToArray();
         if (!HasAtomResultTest("known") || HasAtomResultTest("custom") || HasAtomResultTest("boolean_branch")
             || !HasAtomResultTest("protected") || HasAtomResultTest("open_protected")
-            || !HasAtomResultTest("selected", SelectValue, operand: 0))
+            || !HasAtomResultTest("selected", SelectValue, operand: 0)
+            || !(HasAtomResultTest("projected") || HasAtomResultTest("projected", operand: 2))
+            || HasAtomResultTest("projected_open") || HasAtomResultTest("projected_open", operand: 2))
         {
             throw new InvalidOperationException(Unexpected);
         }

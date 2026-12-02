@@ -1,5 +1,73 @@
 # Next steps
 
+Schedule the eight remaining excess allocate frames by common CFG and liveness conditions. Resolve the remaining ASN.1 call_gen/4 frame and Type metadata. Recheck the three exact controls and twelve full images. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Resolve the remaining Code schedules in xmerl build_dom/2 and compare the whole image, including FunT and Attr. Retain the exact Type chunk as a control. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Keep checked tuple carriers across the early calls in xmerl build_dom/2, then schedule the remaining projections, joins and Y slots. The opcode ranking and per-function backlog cover all eleven differing modules. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Apply instruction and type analysis to log_mf_h put_int16/1 and finish file_open/2 and write_index_file/2 frame placement. Retain inc/2 and read_index_file/1 as exact instruction controls. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Retain the preceding call result in X through the timeout arithmetic and relocate the tuple-arm checks before allocation. The log_mf_h read_index_file/1 instructions agree, while six other functions still have instruction differences. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Keep the timeout expression in X registers across the receive retry and finish the tuple entry dispatch before that arm allocates. Use separate branch liveness for utilization/2 and the fold callback. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Use dominance and liveness to place independent frames for the integer and tuple entries of scheduler utilization/1 and the equal-tag and conversion arms of utilization/2. Keep the callback and numeric guard controls. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Compare scheduler utilization/1 and utilization/2 frame scheduling, the utilization callback and the missing sched_tag/1 type descriptor. Keep the percent/1 and sample callback instruction controls. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Compare entry homes for the two checked utilization callback inputs and move its pure constructor after the final call. Keep the exact sample callback control. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Close utilization entry frames, callback projection order and private float input facts. Carry the exact scheduler helper and accumulator as instruction controls. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Audit scheduler accumulator and callback projections, utilization entry frames and float input facts. Preserve the exact zip helper and whole-file EUnit control. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Close the zipped recursive frame and tuple allocation order. Audit the private input facts for scheduler percent/1 before changing its multiplication path. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Schedule zipped row arithmetic before the recursive frame and defer tuple allocation until after the recursive call. Keep the existing skip and error checks. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Compare zipped generator admission and helper ordering for scheduler and cprof. Resolve the parent dispatch and helper frame placement for asn1ct_func. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Follow the eleven-image work list, starting with discarded tuple-generator and zipped comprehension helper lowering. Close the host_file/0 direct result join and retain the exact EUnit and Xmerl namespace-arm controls. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Close the start-element projection lifetimes and the end-element nested update forms in build_dom/2. Preserve the exact namespace arm, EUnit and parse_attributes/6 controls. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Close build_dom/2, starting with the checked event and state projections, the start-element counter join, and the end-element record update continuation. Carry forward EUnit and parse_attributes/6 as controls. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Carry forward EUnit as an exact control. Audit the remaining xmerl_sax_old_dom build_dom/2 and parse_attributes/6 bodies for shared checked record projections and list accumulator lifetimes, then extend the measured group by affected dependencies. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Continue with EUnit constructor lifetime in listeners/1 and post-try call projections in all_options/1. Then compare the complete module, including the dependent submit/3 closure digest. Check Runtime Terms on the current hosted head after the earlier ETS timeout. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Continue with EUnit constructor lifetime in listeners/1, the guarded mailbox loop, and the post-try call projections in all_options/1. Recompute the dependent submit/3 closure uniq after matching the complete emitted module. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Run the required project gates on the published head and continue the twelve-file comparison. EUnit has five remaining instruction bodies, including four control-flow or constructor bodies and a dependent closure uniq. The xmerl build_dom/2 and parse_attributes/6 bodies need record-projection placement and frame lifetime work. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Restore the five Windows compiler checks first seen failing in Part 2081 and the adjacent-record rejection first seen failing in Part 2083. Then continue with the EUnit listeners, guarded mailbox loop, option constructors and closure digest. Run the same twelve byte comparisons and exact controls. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+The remaining EUnit bodies are submit/3, listeners/1, start_listeners/1, event_logger/1, event_logger_loop/2 and all_options/1. Separate constructor liveness and closure ordering from guarded receive layout and try cleanup while keeping the checked-cons proof. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+EUnit still needs fresh monitor marker placement and construction and frame scheduling for eight differing bodies. Derive scan marker ownership from the freshly returned monitor reference and keep the now-matching test/3 and test_run/2 bodies as controls. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Use the updated twelve-module differences to batch source-level liveness and field scheduling. The earliest remaining xmerl_sax_old_dom blockers are projections across calls in parse_attributes/6 and multi-arm record updates in build_dom/2. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+For xmerl_sax_old_dom, compare the remaining build_dom/2 and parse_attributes/6 blocks before and after OTP projection sinking, Y allocation and type propagation. Retain the accepted cons order and tagged tuple reuse while closing the remaining whole-file differences. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Use the remaining log_mf_h:write_index_file/2 and other listed instruction differences to close the residual code and metadata gaps. Preserve the normalized read_index_file/1 proof in the selected cohort. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Use the Part 2081 instruction deltas to tackle the remaining projection and trim after log_mf_h:read_index_file/1 joins. Retain the new native guard and handler evidence while extending support to trimmed and receive frame epochs. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Continue with guarded and shared continuations after the validated dense-projection correction. Use the ranked Part 2079 data and preserve the final Part 2080 direct cohort. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Extend the shared frame and Y allocation from checked call decision trees to guarded and joined continuations. Use os_mon:get_env/2 and log_mf_h:read_index_file/1 to separate nested dynamic calls and exceptional paths after selection. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Extend the checked projection model to structured multi-block arms using the pinned sink and flow analysis. The active source-pass comparison has 66 Equal, 1 Unsupported and 1299 pending. Preserve the xmerl_xsd documentation host failure for its own correction. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Continue the uncached five-lane comparison and isolate any new differing source image before changing inputs. Use the 623-path historical worklist and the direct frame diagnosis for focused coverage. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
+Use the direct emitter witnesses to connect checked projections to frame placement and Y-register lifetimes. Continue the independent uncached source-pass release run on its frozen assemblies. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
+Continue the five-way uncached acceptance on the indexed ETS assemblies. The verified physical snapshot covers 47 of 1,366 paths. Use the updated 637-path historical worklist to select independent diagnostic comparisons. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Verify the final PR 144 head after the dispatch rollback test correction. Continue the independent release comparison from its persisted results. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Verify the exact PR 144 head on GitHub after the Monitor645 checkout correction. Track the independent uncached release comparison from its persisted results. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

@@ -1138,6 +1138,14 @@ internal sealed partial class BeamModuleCompiler
             }
 
             EmitChecks();
+            if (sharedEntry is not null && ReadCheckedEntryRecordCallUpdate(clause, bindings) is { } update)
+            {
+                update();
+                peakSlot = Math.Max(peakSlot, nextSlot + 1);
+
+                return true;
+            }
+
             if (sharedEntry?.Failures is { } effectFailures && (TryEmitFiniteEntryEffects(clause.Body, bindings, effectFailures)
                 || TryEmitSelectedEntryEffectResult(clause, bindings, effectFailures)
                 || TryEmitSingleEntryEffect(clause, bindings) || TryEmitLinearEntryEffects(clause, bindings)))

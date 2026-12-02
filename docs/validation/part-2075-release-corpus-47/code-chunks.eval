@@ -1,0 +1,10 @@
+[Reference,Manifest,Output] = init:get_plain_arguments(),
+{ok,[Rows]}=file:consult(Manifest),
+Result=lists:map(fun({Relative,Generated}) ->
+    ReferencePath=filename:join(Reference,Relative),
+    {ok,{Module,[{"Code",First}]}}=beam_lib:chunks(ReferencePath,["Code"]),
+    {ok,{Module,[{"Code",Second}]}}=beam_lib:chunks(Generated,["Code"]),
+    {Relative,byte_size(First),First=:=Second}
+end,Rows),
+ok=file:write_file(Output,[io_lib:format("~tp.~n",[Row])||Row<-Result]),
+halt(case lists:all(fun({_,_,Equal}) -> Equal end,Result) of true -> 0; false -> 1 end).

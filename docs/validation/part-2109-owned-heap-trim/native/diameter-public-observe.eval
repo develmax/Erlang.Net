@@ -1,0 +1,25 @@
+[Image] = init:get_plain_arguments(),
+{module,diameter_etcp} = code:load_abs(filename:rootname(Image)),
+{ok,_Sup} = diameter_etcp_sup:start_link(diameter_etcp_sup),
+Listener = self(),
+{Caller,Monitor} = spawn_monitor(fun() ->
+    {ok,Acceptor} = diameter_etcp:accept(Listener),
+    Listener ! {ready,self(),Acceptor},
+    receive {tcp,Acceptor,<<"probe">>} -> Listener ! {data,Acceptor} end,
+    receive done -> ok end
+end),
+Acceptor = receive {accept,A} -> A after 5000 -> error(no_accept) end,
+Acceptor ! {connect,self()},
+receive {ready,Caller,Acceptor} -> ok after 5000 -> error(no_ready) end,
+Acceptor ! {recv,<<"probe">>},
+receive {data,Acceptor} -> ok after 5000 -> error(no_data) end,
+Ref = monitor(process,Acceptor),
+diameter_etcp:close(Acceptor),
+receive {close,Acceptor} -> ok after 5000 -> error(no_close) end,
+Reason = receive {'DOWN',Ref,process,Acceptor,R} -> R after 5000 -> error(no_down) end,
+Caller ! done,
+receive {'DOWN',Monitor,process,Caller,normal} -> ok after 5000 -> error(no_caller_down) end,
+io:format("~w~n",[{accept,ready,<<"probe">>,Reason,normal}]), halt().
+
+
+

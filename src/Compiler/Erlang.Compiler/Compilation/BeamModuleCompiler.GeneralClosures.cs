@@ -11,7 +11,7 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitClosureArgumentTail(FunctionDefinition function)
         {
-            if (TryEmitDeclaredReferenceArgumentTail(function))
+            if (TryEmitDeclaredReferenceArgumentTail(function) || TryEmitForwardedClosureArgumentTail(function))
             {
                 return true;
             }
@@ -41,6 +41,40 @@ internal sealed partial class BeamModuleCompiler
             }
 
             EmitGeneralClosure(closure, captureRegisters: registers);
+            EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count);
+
+            return true;
+        }
+
+        private bool TryEmitForwardedClosureArgumentTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not
+                [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable { Name: not VariableScopeNames.Wildcard } incoming],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Fun { SelfName: null } closure, Expr.Variable forwarded]
+                    } call
+                }
+                ]
+                || forwarded.Name != incoming.Name
+                || !TryResolveOrdinaryCall(call, out string? module, preparedArgument: 0)
+                || module == ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            var bindings = new Dictionary<string, Term>(StringComparer.Ordinal) { [incoming.Name] = Nil.Value };
+            if (ClosureCaptures.Capture(closure, bindings).Count != 0)
+            {
+                return false;
+            }
+
+            owner.EmitClosureAllocation(0, 1, 1);
+            EmitGeneralClosure(closure, heapChecked: true, destination: 1);
+            owner.EmitOrderedTailMoves([(0, 1), (1, 0)], []);
             EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count);
 
             return true;

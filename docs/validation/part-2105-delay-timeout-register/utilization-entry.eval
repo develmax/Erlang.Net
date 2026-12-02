@@ -1,0 +1,26 @@
+[Image] = init:get_plain_arguments(),
+{module,scheduler} = code:load_abs(filename:rootname(Image)),
+_ = erlang:system_flag(scheduler_wall_time, true),
+Sample = scheduler:sample(),
+SampleAll = scheduler:sample_all(),
+Check = fun(Rows) ->
+  [{total, Total, TotalText}|_] = Rows,
+  true = is_float(Total) andalso is_list(TotalText),
+  [{Tag,Id} || {Tag,Id,R,Text} <- Rows, is_float(R), is_list(Text)]
+end,
+Before = erlang:monotonic_time(millisecond),
+FromSeconds = Check(scheduler:utilization(1)),
+true = erlang:monotonic_time(millisecond) - Before >= 1000,
+_ = erlang:system_flag(scheduler_wall_time, true),
+FromSample = Check(scheduler:utilization(Sample)),
+FromAll = Check(scheduler:utilization(SampleAll)),
+FromSeconds = FromSample,
+true = length(FromAll) > length(FromSample),
+Reject = fun(X) ->
+  try scheduler:utilization(X) of Other -> {unexpected,Other}
+  catch error:Reason -> Reason end
+end,
+Rejected = [Reject(X) || X <- [0,-1,1.0,not_a_sample,{wrong,[]}]],
+[function_clause,function_clause,function_clause,function_clause,function_clause] = Rejected,
+io:format("~w~n", [{FromSeconds,FromSample,FromAll,Rejected}]),
+halt().

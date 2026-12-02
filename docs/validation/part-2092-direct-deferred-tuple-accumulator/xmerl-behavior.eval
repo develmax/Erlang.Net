@@ -1,0 +1,22 @@
+[Beam] = init:get_plain_arguments(),
+{ok, Bytes} = file:read_file(Beam),
+code:unstick_mod(xmerl_sax_old_dom),
+{module, xmerl_sax_old_dom} = code:load_binary(xmerl_sax_old_dom, Beam, Bytes),
+Parse = fun(Text) ->
+    {ok, State, Rest} = xmerl_sax_parser:stream(Text,[{event_fun,fun xmerl_sax_old_dom:event/3},
+                                                    {event_state,xmerl_sax_old_dom:initial_state()}]),
+    true = Rest =:= [] orelse Rest =:= <<>>,
+    [{xmlElement,_,_,_,_,_,_,_,_,_,_,_}|_] = Dom = xmerl_sax_old_dom:get_dom(State),
+    Dom
+end,
+Inputs = [<<"<root/>">>, <<"<root a='one' xmlns:p='urn:p' p:b='two'><p:child c='three'>text</p:child></root>">>],
+Results = [Parse(Input) || Input <- Inputs],
+Bad = {startElement, [], "root", {[],"root"}, [{bad_attribute}]},
+function_clause = try xmerl_sax_old_dom:event(Bad, 1, xmerl_sax_old_dom:initial_state()) of
+                   Other -> {unexpected,Other}
+                  catch error:function_clause:Stack ->
+                    [{xmerl_sax_old_dom,parse_attributes,_,_}|_] = Stack,
+                    function_clause
+                  end,
+io:format("~tp~n",[#{dom=>Results,invalid_attribute=>function_clause}]),
+halt().

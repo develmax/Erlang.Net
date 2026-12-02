@@ -26,11 +26,13 @@ internal sealed partial class BeamModuleCompiler
         AtomOrTuple = 1 << 17,
         AtomInFirstPairField = 1 << 18,
         AtomInSecondPairField = 1 << 19,
+        Float = 1 << 20,
         NoReturn = Positive | PositiveLength | ProperList | NonemptyList
     }
 
     private NumericPairFlow? numericPairFlow;
     private NumericPairFlow? nonemptyPairLengthFlow;
+    private NumericPairFlow? floatArgumentFlow;
 
     private sealed class NumericPairFlow(PairFacts top)
     {
@@ -66,10 +68,12 @@ internal sealed partial class BeamModuleCompiler
     {
         private NumericPairFlow? activeNumericPairFlow;
         private bool collectNumericPairCalls;
+        private bool inferFloatArguments;
 
         private NumericPairFlow GetNumericPairFlow()
         {
-            if ((inferNonemptyPairLengths ? owner.nonemptyPairLengthFlow : owner.numericPairFlow) is { } cached)
+            if ((inferFloatArguments ? owner.floatArgumentFlow : inferNonemptyPairLengths
+                ? owner.nonemptyPairLengthFlow : owner.numericPairFlow) is { } cached)
             {
                 return cached;
             }
@@ -121,7 +125,11 @@ internal sealed partial class BeamModuleCompiler
                 inferNumericPairs = false;
             }
 
-            if (inferNonemptyPairLengths)
+            if (inferFloatArguments)
+            {
+                owner.floatArgumentFlow = flow;
+            }
+            else if (inferNonemptyPairLengths)
             {
                 owner.nonemptyPairLengthFlow = flow;
             }
@@ -154,6 +162,25 @@ internal sealed partial class BeamModuleCompiler
 
             return flow.Entries.TryGetValue((function.Name, function.Arity), out var entry)
                 ? entry.Arguments[index] : PairFacts.Unknown;
+        }
+
+        private bool HasProvenFloatArgument(FunctionDefinition function, int index)
+        {
+            var signature = (function.Name, function.Arity);
+            if (!CanUseEntryTypeFacts() || owner.exportedFunctions.Contains(signature) || owner.IsDeclaredNative(signature))
+            {
+                return false;
+            }
+
+            inferFloatArguments = true;
+            try
+            {
+                return (ReadJoinedNumericArgument(function, index) & PairFacts.Float) != 0;
+            }
+            finally
+            {
+                inferFloatArguments = false;
+            }
         }
 
         internal int ReadLocalAtomComparisonResultType((string Name, int Arity) signature)

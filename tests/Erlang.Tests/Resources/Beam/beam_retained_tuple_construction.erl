@@ -1,7 +1,7 @@
 -module(beam_retained_tuple_construction).
 -export([pack/2, packed_change/2, shared_before_call/2, duplicate_head/2, guarded/2, recursive_single/3,
          shadowed/2, invoke_shadow/3, rejected_head/1, rejected_guard/1,
-         explicit_failure/2, observed_failure/1, direct_second/1, direct_third/2, repeated_producer_input/1]).
+         explicit_failure/2, observed_failure/1, direct_second/1, direct_third/2, repeated_producer_input/1, echo_field/1]).
 
 pack({A,B,Payload,C}, Key) ->
     R = put(Key, Payload),
@@ -80,3 +80,12 @@ describe(Key, Default, Payload) ->
 
 pair(First, Second) ->
     {First,Second}.
+
+echo_field(Row) ->
+    call_callback(fun({Payload,A,B}) -> {encode(Payload),Payload,A,B} end, Row).
+
+call_callback(Callback, Row) ->
+    Callback(Row).
+
+encode(Payload) ->
+    {encoded,Payload}.

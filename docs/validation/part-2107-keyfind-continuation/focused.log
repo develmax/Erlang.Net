@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/keyfind-result-typed-tuple-test
+PASS compiler/beam/converts-call-results-for-floating-multiplication
+PASS compiler/beam/partitions-keyfind-tuple-before-false-with-bound-key
+4/4 passed

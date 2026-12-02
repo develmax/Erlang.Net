@@ -15,7 +15,8 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (TryEmitPlannedProjectedEntry(function, functionInfo)
+            if (TryEmitCheckedConsEffectLoop(function, functionInfo)
+                || TryEmitPlannedProjectedEntry(function, functionInfo)
                 || TryEmitOrderedPairDistanceSelection(function, functionInfo)
                 || TryEmitClosedSignalCounterLoop(function)
                 || TryEmitBoundedListPredicate(function)
@@ -2409,16 +2410,15 @@ internal sealed partial class BeamModuleCompiler
             bool ReadNonemptyList(Pattern pattern)
             {
                 if (pattern is AliasPattern alias
-                    && TryReadPatternAlias(alias, out var aliasName, out var shape)
-                    && shape is Pattern.List { Items: [Pattern.Variable aliasHead], Tail: Pattern.Variable aliasTail })
+                    && TryReadPatternAlias(alias, out var aliasName, out var shape))
                 {
-                    // The alias is a fresh binding on the cons arm. Nil and cons remain
-                    // disjoint, and the branch still emits its original alias.
-                    return Add(aliasName) && Add(aliasHead) && Add(aliasTail);
+                    return Add(aliasName) && ReadNonemptyList(shape);
                 }
 
-                return pattern is Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }
-                    && Add(head) && Add(tail);
+                // Constructor dispatch puts cons ahead of nil. A checked tuple
+                // in the head does not change the outer constructor or its retry.
+                return pattern is Pattern.List { Items: [var head], Tail: Pattern.Variable tail }
+                    && (head is Pattern.Literal || ReadNonemptyParameter(head)) && Add(tail);
             }
 
             bool ReadNonemptyParameter(Pattern pattern) => pattern switch

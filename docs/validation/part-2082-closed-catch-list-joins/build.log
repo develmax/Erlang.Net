@@ -1,0 +1,20 @@
+  Erlang.Terms -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Terms.dll
+  Erlang.Serialization -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Serialization.dll
+  Erlang.Runtime.Core -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Runtime.dll
+  Erlang.Otp.Stdlib -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Otp.Stdlib.dll
+  Erlang.Otp.Kernel -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Otp.Kernel.dll
+  Erlang.Runtime -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Runtime.Bundle.dll
+  Erlang.Otp.Behaviours -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-catch-list-join-2082\bin\Erlang.Otp.Behaviours.dll
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(233,98): error CS1503: Аргумент 1: не удается преобразовать из "System.Range" в "int". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(234,35): error CS1929: "BeamOperand" не содержит определение для "Contains", и наиболее подходящий перегруженный метод расширения "MemoryExtensions.Contains<BeamOperand>(ReadOnlySpan<BeamOperand>, BeamOperand)" требует наличия получателя типа "System.ReadOnlySpan<Erlang.BeamOperand>". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(234,67): error CS0411: Аргументы типа для метода "ImmutableArrayExtensions.Any<T>(ImmutableArray<T>, Func<T, bool>)" не могут определяться по использованию. Попытайтесь явно определить аргументы типа. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(233,98): error CS1503: Аргумент 1: не удается преобразовать из "System.Range" в "int". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(234,35): error CS1929: "BeamOperand" не содержит определение для "Contains", и наиболее подходящий перегруженный метод расширения "MemoryExtensions.Contains<BeamOperand>(ReadOnlySpan<BeamOperand>, BeamOperand)" требует наличия получателя типа "System.ReadOnlySpan<Erlang.BeamOperand>". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ClosedCatchListJoins.cs(234,67): error CS0411: Аргументы типа для метода "ImmutableArrayExtensions.Any<T>(ImmutableArray<T>, Func<T, bool>)" не могут определяться по использованию. Попытайтесь явно определить аргументы типа. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 3
+
+Прошло времени 00:01:11.02

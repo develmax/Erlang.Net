@@ -1,0 +1,13 @@
+{"Partial":true,"SelectedCount":11,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/shares-a-checked-tuple-across-a-guard-retry
+PASS compiler/beam/validated-call-value-registers
+PASS compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture
+PASS compiler/beam/reuses-dead-stack-inputs-in-atomic-projections
+PASS compiler/beam/tagged-case-reuses-the-matched-tuple
+PASS compiler/beam/partitions-atom-leading-tagged-tuple-case
+PASS compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls
+PASS compiler/beam/saves-source-values-used-after-register-clobbers
+PASS compiler/beam/binds-unboxed-pair-results-of-a-constructed-case
+PASS compiler/beam/retains-matched-entry-cons-through-an-ordinary-call
+11/11 passed

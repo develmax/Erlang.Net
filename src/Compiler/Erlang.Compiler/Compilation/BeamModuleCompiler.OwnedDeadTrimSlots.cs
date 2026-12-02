@@ -37,7 +37,7 @@ internal sealed partial class BeamModuleCompiler
         {
             switch (body[index].Definition.Opcode)
             {
-                case Allocate when allocation < 0:
+                case Allocate or AllocateHeap when allocation < 0:
                     allocation = index;
                     break;
 
@@ -67,7 +67,7 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!origins.TryGetValue(frame.Owners[trim - start], out int origin)
                 || body[trim] is not { Operands: [{ Value: var removed }, { Value: var kept }] }
-                || removed.Sign <= 0 || kept.Sign <= 0 || removed + origin + kept != width)
+                || removed.Sign <= 0 || kept.Sign < 0 || removed + origin + kept != width)
             {
                 return null;
             }
@@ -105,11 +105,6 @@ internal sealed partial class BeamModuleCompiler
         foreach (var (owner, origin) in origins)
         {
             int kept = size - prefix[origin];
-            if (kept == 0)
-            {
-                return null;
-            }
-
             var slots = new int[width - origin];
             for (int slot = 0; slot < slots.Length; slot++)
             {

@@ -7,6 +7,9 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // sys_core_fold:eval_append/3 limits expansion of a literal prefix.
+        private const int TerminalAppendLiteralPrefixLimit = 4;
+
         private readonly record struct VirtualOperand(int? Value, Term? Literal);
 
         private sealed record TerminalConstruction(int Result, bool Cons, VirtualOperand[] Inputs);
@@ -66,7 +69,8 @@ internal sealed partial class BeamModuleCompiler
 
         private sealed record InheritedTerminalFrame(
             int Width,
-            IReadOnlyDictionary<int, (int Tag, int Register)> Homes
+            IReadOnlyDictionary<int, (int Tag, int Register)> Homes,
+            IReadOnlyDictionary<int, int>? Reserved = null
         );
 
         private sealed record TerminalConstructionPlan(
@@ -582,6 +586,9 @@ internal sealed partial class BeamModuleCompiler
                         return Lower(block.Body);
                     case Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.List { Tail: null } list, Right: var appendTail } when lowerAppend:
                         return Lower(list with { Tail = appendTail });
+                    case Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Literal literal, Right: var literalTail }
+                        when lowerAppend && ReadTerminalAppendPrefix(literal.Value) is { } prefix:
+                        return Lower(new Expr.List(prefix, literalTail));
                     case Expr.Binary { Operator: ErlangOperators.Append } append when lowerAppend:
                         return Lower(new Expr.Call(ErlangModuleNames.Module, ErlangOperators.Append, [append.Left, append.Right])
                         {
@@ -703,6 +710,18 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private static Expr[]? ReadTerminalAppendPrefix(Term literal)
+        {
+            var items = new List<Expr>();
+            while (literal is Cons list && items.Count < TerminalAppendLiteralPrefixLimit)
+            {
+                items.Add(new Expr.Literal(list.Head));
+                literal = list.Tail;
+            }
+
+            return literal is Nil ? items.ToArray() : null;
+        }
+
         private static TerminalConstruction[]? AssignConstructionRegions(
             List<VirtualTerminalCall> calls,
             List<TerminalConstruction> constructions,
@@ -809,8 +828,10 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                slots = inherited.Homes.Where(pair => pair.Value.Tag == YRegisterTag && lastUse.ContainsKey(pair.Key))
-                    .ToDictionary(pair => pair.Key, pair => pair.Value.Register);
+                slots = inherited.Reserved is { } reserved
+                    ? reserved.Where(pair => lastUse.ContainsKey(pair.Key)).ToDictionary()
+                    : inherited.Homes.Where(pair => pair.Value.Tag == YRegisterTag && lastUse.ContainsKey(pair.Key))
+                        .ToDictionary(pair => pair.Key, pair => pair.Value.Register);
                 if (saved.Any(value => !slots.ContainsKey(value)))
                 {
                     return null;
@@ -825,9 +846,9 @@ internal sealed partial class BeamModuleCompiler
             {
                 slotEnd[slot] = Math.Max(slotEnd[slot], lastUse[value]);
             }
-            var values = inherited is null
-                ? entryValues.ToDictionary(value => value, value => (Tag: XRegisterTag, Register: value))
-                : new Dictionary<int, (int Tag, int Register)>(inherited.Homes);
+            var values = entryValues.ToDictionary(value => value, value => inherited is null
+                ? (Tag: XRegisterTag, Register: value)
+                : inherited.Homes[value]);
             int frameLive = 0;
             TerminalProjection[] projections = [];
             var calls = new List<AllocatedTerminalCall>();
@@ -1025,7 +1046,7 @@ internal sealed partial class BeamModuleCompiler
                     int position = callPositions[calls.Count];
                     // An outgoing read can retire the current value even when a later call
                     // will store a new value in the same frame slot.
-                    clearedArguments = call.SavedInputs.Where(input => slotEnd[input.Source] > position
+                    clearedArguments = call.SavedInputs.Where(input => (inherited?.Reserved is not null || slotEnd[input.Source] > position)
                             && requested.Arguments[input.Destination].Value is int value && lastUse[value] == position)
                         .Select(input => input.Source - removed).Distinct().Order().ToArray();
                 }
@@ -1220,31 +1241,12 @@ internal sealed partial class BeamModuleCompiler
         {
             int[] callPositions = TerminalCallPositions(arm);
             var resultStores = TerminalResultStorePositions(arm, callPositions);
-            var intervals = saved.Select(value => (Value: value, Begin: resultStores.GetValueOrDefault(value), End: lastUse[value]))
-                .OrderBy(interval => interval.Begin).ThenBy(interval => interval.Value);
-            var unturned = new Dictionary<int, int>();
-            var active = new Dictionary<int, int>();
-            int width = 0;
-            foreach (var interval in intervals)
-            {
-                foreach (var expired in active.Where(pair => pair.Value <= interval.Begin).ToArray())
-                {
-                    active.Remove(expired.Key);
-                }
-
-                int selected = 0;
-                while (active.ContainsKey(selected))
-                {
-                    selected++;
-                }
-
-                active.Add(selected, interval.End);
-                unturned.Add(interval.Value, selected);
-                width = Math.Max(width, selected + 1);
-            }
-
-            // Y pools are numbered by allocation, then reversed for BEAM.
-            var locations = unturned.ToDictionary(pair => pair.Key, pair => width - 1 - pair.Value);
+            var intervals = saved.Select(value => new BeamFrameValueLiveness.Interval(
+                value,
+                resultStores.GetValueOrDefault(value),
+                lastUse[value]
+            ));
+            var (width, locations) = BeamFrameValueLiveness.AllocateYSlots(intervals);
             int[] entrySpills = Enumerable.Repeat(-1, width).ToArray();
             foreach (var (value, slot) in locations)
             {

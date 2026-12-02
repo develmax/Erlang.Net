@@ -1,0 +1,148 @@
+{
+  "Otp": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Revision": "40acbf4b1f2847a0b2aefa93a4c9b462b15d744c",
+  "Timestamp": "2026-11-29T20:48:57.042897+03:00",
+  "ElapsedMilliseconds": 260.61749999644235,
+  "FullScope": 1366,
+  "ActiveEqual": 51,
+  "ActiveMissing": 1315,
+  "ActiveDifferent": 0,
+  "ActiveUnsupported": 0,
+  "ActiveSourceRejected": 0,
+  "NewActiveImages": [
+    {
+      "Path": "lib/crypto-5.10/ebin/crypto.beam",
+      "Sha256": "d0ff5973fead5133a5d7cce5ec75b1430e98634424ef46f3ddaa9bca7cd50cbf",
+      "Bytes": 126768,
+      "Milliseconds": 3187558.8116,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/crypto-5.10/ebin/crypto.beam"
+    },
+    {
+      "Path": "lib/runtime_tools-2.5/ebin/runtime_tools_sup.beam",
+      "Sha256": "96099d787a82322aebe913dcf26f20cf90528536265f3e64de0b21060ba47cda",
+      "Bytes": 1884,
+      "Milliseconds": 2103.1601,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/runtime_tools-2.5/ebin/runtime_tools_sup.beam"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/erl_lint.beam",
+      "Sha256": "9ef04ca666062d2a9127d407152de5e7088593dff830489299ee9b450effa83c",
+      "Bytes": 289396,
+      "Milliseconds": 10641846.1938,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/stdlib-8.1/ebin/erl_lint.beam"
+    },
+    {
+      "Path": "lib/ftp-1.2.6/ebin/ftp_app.beam",
+      "Sha256": "a79ce9f5d2f125ec4f15a70442aed99968ed908000f80a888569ece93d1bab4b",
+      "Bytes": 1504,
+      "Milliseconds": 2511.7376,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/ftp-1.2.6/ebin/ftp_app.beam"
+    }
+  ],
+  "Scout": [
+    {
+      "Path": "lib/snmp-5.20.5/ebin/snmp_app.beam",
+      "Sha256": "96236fb28abcbe47d044153155fd9b989dd592cc2db34c5336e19946c2828150",
+      "Bytes": 5548,
+      "Milliseconds": 43518.8924,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/snmp-5.20.5/ebin/snmp_app.beam"
+    },
+    {
+      "Path": "lib/os_mon-2.12/ebin/os_mon.beam",
+      "Sha256": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1",
+      "Bytes": 8052,
+      "Milliseconds": 67769.1174,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/os_mon-2.12/ebin/os_mon.beam"
+    },
+    {
+      "Path": "lib/stdlib-8.1/ebin/log_mf_h.beam",
+      "Sha256": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349",
+      "Bytes": 8592,
+      "Milliseconds": 97144.4705,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/stdlib-8.1/ebin/log_mf_h.beam"
+    },
+    {
+      "Path": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+      "Sha256": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2",
+      "Bytes": 9060,
+      "Milliseconds": 73133.0678,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/asn1-5.5.2/ebin/asn1ct_func.beam"
+    },
+    {
+      "Path": "lib/runtime_tools-2.5/ebin/scheduler.beam",
+      "Sha256": "ff7c2aad938e6fef33b6b3a0eb93f090510d833a7b22a5f304bff4c72dfbdebe",
+      "Bytes": 9424,
+      "Milliseconds": 61407.4839,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/runtime_tools-2.5/ebin/scheduler.beam"
+    },
+    {
+      "Path": "lib/diameter-2.7.2/ebin/diameter_etcp.beam",
+      "Sha256": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+      "Bytes": 9700,
+      "Milliseconds": 72230.4345,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/diameter-2.7.2/ebin/diameter_etcp.beam"
+    },
+    {
+      "Path": "lib/eunit-2.11/ebin/eunit.beam",
+      "Sha256": "e9305e6b8e3ea0e594db0872b16e840e7cde8497e1d9e804a02782aa328cf1f1",
+      "Bytes": 9832,
+      "Milliseconds": 64966.7407,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/eunit-2.11/ebin/eunit.beam"
+    },
+    {
+      "Path": "lib/kernel-11.0.4/ebin/net_adm.beam",
+      "Sha256": "9016893e45cc2ac4151b6727fb836250530ca9f9e2c82d260982b8662b12ca50",
+      "Bytes": 9840,
+      "Milliseconds": 54086.9931,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/kernel-11.0.4/ebin/net_adm.beam"
+    },
+    {
+      "Path": "lib/tools-4.2.3/ebin/cprof.beam",
+      "Sha256": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8",
+      "Bytes": 10320,
+      "Milliseconds": 50681.0962,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/tools-4.2.3/ebin/cprof.beam"
+    },
+    {
+      "Path": "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam",
+      "Sha256": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401",
+      "Bytes": 10512,
+      "Milliseconds": 143359.5409,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam"
+    },
+    {
+      "Path": "lib/compiler-10.0.6/ebin/sys_messages.beam",
+      "Sha256": "c8c944ed8bde9d34ad7219a33e9b4bd8ce71cb2f26e59b8c4d764e551c946856",
+      "Bytes": 11184,
+      "Milliseconds": 340906.8824,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/compiler-10.0.6/ebin/sys_messages.beam"
+    },
+    {
+      "Path": "lib/inets-9.8/ebin/httpd_script_env.beam",
+      "Sha256": "6ce610706ef4e1633acce5e2fde583b6bd2a2b17bea257de7e5d4fe907e2e2a6",
+      "Bytes": 11240,
+      "Milliseconds": 95408.4936,
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/binding-readonly-2075/historical-scout/report.json.generated/lib/inets-9.8/ebin/httpd_script_env.beam"
+    }
+  ],
+  "ScoutOverlap": [],
+  "Archived": 202,
+  "HistoricalRemaining": 623,
+  "Gains": [
+    "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "lib/compiler-10.0.6/ebin/sys_messages.beam",
+    "lib/crypto-5.10/ebin/crypto.beam",
+    "lib/diameter-2.7.2/ebin/diameter_etcp.beam",
+    "lib/eunit-2.11/ebin/eunit.beam",
+    "lib/inets-9.8/ebin/httpd_script_env.beam",
+    "lib/kernel-11.0.4/ebin/net_adm.beam",
+    "lib/os_mon-2.12/ebin/os_mon.beam",
+    "lib/runtime_tools-2.5/ebin/scheduler.beam",
+    "lib/snmp-5.20.5/ebin/snmp_app.beam",
+    "lib/stdlib-8.1/ebin/erl_lint.beam",
+    "lib/stdlib-8.1/ebin/log_mf_h.beam",
+    "lib/tools-4.2.3/ebin/cprof.beam",
+    "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam"
+  ],
+  "Losses": []
+}

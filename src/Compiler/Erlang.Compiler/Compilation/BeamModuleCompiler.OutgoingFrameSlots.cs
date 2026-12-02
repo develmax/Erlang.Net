@@ -330,6 +330,13 @@ internal sealed partial class BeamModuleCompiler
         {
             BeamInstruction instruction = body[index];
             byte opcode = instruction.Definition.Opcode;
+            if (opcode == Send)
+            {
+                const int SendArgumentCount = 2;
+
+                return destination.Value < SendArgumentCount ? index : null;
+            }
+
             if (ReadFixedOutgoingCallArity(instruction) is { } arity)
             {
                 return destination.Value < arity ? index : null;

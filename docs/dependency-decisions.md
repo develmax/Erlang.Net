@@ -1,5 +1,69 @@
 # Dependency and compatibility decisions
 
+Part 2109 reuses C# frame ownership and trim liveness and uses the pinned Apache-2.0 OTP beam_trim and the fixed send operands as reference. No dependency was added. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Part 2108 reuses C# local call result inference and preserves that fact over nonclobbering tuple projections. The pinned Apache-2.0 OTP beam_ssa_type and beam_call_types describe the source type and its annotation. No dependency was added. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Part 2107 reuses the keyfind result proof, control-flow index and comparison encoder. The pinned Apache-2.0 OTP beam_call_types supplies the atom-or-tuple result. No dependency was added. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Part 2106 reuses the existing entry comparison and direct arithmetic emitters. Pinned Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen supply liveness and return placement. No dependency was added. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Part 2105 uses the existing expression emitter and the delay-only wait_timeout layout from pinned Apache-2.0 OTP. The checked .NET BEAM receiver model supports X operands for this wait without a mailbox matcher. No dependency was added. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Part 2104 extends the C# disjoint frame planner and reuses its control-flow and stack ownership checks. The pinned Apache-2.0 OTP beam_ssa_pre_codegen supplies the dominance rule for frame placement. No dependency was added. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Part 2103 reuses the C# comparison annotator and control-flow index, following the pinned Apache-2.0 OTP beam_call_types and beam_ssa_type success facts. No dependency was added. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Part 2102 reuses the C# local argument flow and float heap encoder, following the pinned Apache-2.0 OTP beam_ssa_type and beam_ssa_codegen. No dependency was added. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Part 2101 reuses the C# tuple construction and operand preparation with the pinned Apache-2.0 OTP frame and liveness rules. No dependency was added. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Part 2100 reuses the C# membership, projection and heap encoders and the pinned Apache-2.0 OTP frame and liveness rules. No dependency was added. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Part 2099 reuses the C# cons continuation and pinned Apache-2.0 OTP frame and liveness rules for computed zip rows. No dependency was added. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Part 2098 reuses the C# comparison, float and tail-call emitters with the pinned Apache-2.0 OTP frame criteria. No dependency was added. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Part 2097 reuses the C# zip helper and local definition ordering with pinned Apache-2.0 OTP v3_core zip semantics. No dependency was added. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Part 2096 reuses the C# recursive list helper and lexical capture scan with the pinned Apache-2.0 OTP v3_core generator semantics. No dependency was added. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Part 2095 reuses the C# matched constructor and register case emitters with the pinned Apache-2.0 OTP sys_core_alias rules. No dependency was added. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Part 2094 reuses the direct C# saved-record update planner and pinned Apache-2.0 OTP register liveness rules. The test compiles existing vendored Xmerl source. No dependency was added. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Part 2092 reuses the C# closed local counter proof and constructor encoders with the pinned Apache-2.0 OTP rules for retaining checked tuples, assigning Y homes and releasing dead slots. No dependency was added. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Part 2091 reuses the C# call, constructor and closure encoders and the pinned Apache-2.0 OTP SSA ordering, exception edges and frame-slot lifetimes. The module digest is calculated by the existing serializer. No dependency was added. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Part 2090 reuses the C# receive, operand and call emitters with the pinned Apache-2.0 OTP tuple constructor dispatch, heap scheduling and frame-release behavior. No dependency was added. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Part 2089 reuses the C# forward guard, call and constructor emitters with the pinned Apache-2.0 OTP SSA frame-capability and live-value rules. No dependency was added. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Part 2088 uses the pinned Apache-2.0 OTP sys_core_alias and beam_ssa_pre_codegen rules, the existing grouped entry carrier and catch layout emitters, and existing exception-aware allocation passes. The late branch copy planner retains already selected guard, continuation, and handler layouts when its proof cannot reconstruct them. No dependency was added. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Part 2087 reuses the C# selective receive and argument emitters with the pinned Apache-2.0 OTP beam_ssa_codegen order_moves scheduling and receive lowering. Retained tuple and message lifetimes are proved by the accepted source shape. No new dependency was added. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+Part 2086 uses the existing checked list, tail-call and marker encoders plus source list facts. The pinned Apache-2.0 OTP beam_ssa_recv and beam_ssa_pre_codegen sources govern fresh-reference placement and checked branch frame ownership. No new dependency was added. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+Part 2085 reuses the direct receive emitter, capture analysis, existing short-root clearing and frame encoders. Pinned Apache-2.0 OTP beam_ssa and beam_ssa_codegen define the block order and wait operations. No package or external compiler dependency was added. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Part 2084 ports the disjoint exact tag partition from the pinned Apache-2.0 OTP beam_core_to_ssa decision builder through the existing C# flow graph, liveness and compact operand writer. It adds no dependency. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+Part 2083 reuses the C# checked-entry alias matcher, list lowering, and .NET collection types. The pinned Apache-2.0 OTP sys_core_alias and beam_core_to_ssa sources define constructor reuse and disjoint type ordering. This compiler work requires no additional package. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Part 2082 uses the existing BEAM operand and flow infrastructure with the pinned OTP checked list, liveness and frame trim rules. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Part 2081 reuses the direct emitter dominance and stack edge analyses, the existing compact operand writer, and SDK collections. It follows pinned OTP 29.1.1 pre-codegen frame and liveness rules with no new dependency or reference bytes in production. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Part 2080 maintains dense X roots for the existing terminal call-decision lowering and uses the existing BEAM construction and frame logic. No dependency or OTP pin changed. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Part 2079 reuses the direct compiler frame placement, terminal register plans, and SDK collections for the pinned OTP 29.1.1 beam_ssa_pre_codegen and SSA sink rules. No .NET package or reference runtime dependency was added. The OTP source remains the Apache-2.0 development oracle. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Part 2078 uses the existing BEAM block ownership planner, value liveness and terminal lowering with .NET PriorityQueue and SortedSet for disjoint Y intervals. The pinned Apache-2.0 OTP pre-codegen and Core folder supply the allocation and literal-prefix rules. Existing SDK and upstream notices apply. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Part 2076 reuses the public .NET collection, delegate and async primitives with the existing OTP-29.1.1 binding and SSA evidence. The read-only binding optimization stays archived as an experiment. No external dependency is required. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
 Part 2074 uses the existing dispatcher, VM owner registry, test observation helpers and TaskCompletionSource in the installed .NET SDK to hold and close a real guest. No external package is required. The observed invariant is specific to this managed runtime path and retains the existing OTP pin. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2070 reuses the existing .NET SDK collections and System.Numerics.BigInteger for exact integer group lookup. The installed .NET SDK license and notices remain applicable. The pinned OTP Core inliner establishes the real private integer set workload. The existing ETS storage and ownership path remains authoritative. No third-party dependency was added. [Validation](validation/part-2070-ets-integer-index/README.md).

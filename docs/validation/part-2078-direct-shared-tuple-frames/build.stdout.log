@@ -1,0 +1,18 @@
+  Erlang.Terms -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Terms.dll
+  Erlang.Serialization -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Serialization.dll
+  Erlang.Runtime.Core -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Runtime.dll
+  Erlang.Otp.Stdlib -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Otp.Stdlib.dll
+  Erlang.Otp.Kernel -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Otp.Kernel.dll
+  Erlang.Runtime -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Runtime.Bundle.dll
+  Erlang.Otp.Behaviours -> D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\parity-inputs-20261118\direct-shared-frame-2078\tool-bin\Erlang.Otp.Behaviours.dll
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.SharedCheckedTupleFrames.cs(166,17): error CS0119: "BeamModuleCompiler.GeneralEmitter.Pattern(Pattern, int, int, Pattern?, bool, bool, bool, HashSet<int>?, int?, int, int?, bool)" является метод, который недопустим в данном контексте. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.SharedCheckedTupleFrames.cs(166,17): error CS8422: Статическая локальная функция не может содержать ссылку на "this" или "base". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.SharedCheckedTupleFrames.cs(166,17): error CS0119: "BeamModuleCompiler.GeneralEmitter.Pattern(Pattern, int, int, Pattern?, bool, bool, bool, HashSet<int>?, int?, int, int?, bool)" является метод, который недопустим в данном контексте. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.SharedCheckedTupleFrames.cs(166,17): error CS8422: Статическая локальная функция не может содержать ссылку на "this" или "base". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 2
+
+Прошло времени 00:02:27.64

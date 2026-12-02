@@ -1,0 +1,14 @@
+[Image, Out] = init:get_plain_arguments(),
+{module,asn1ct_func} = code:load_abs(filename:rootname(Image)),
+{ok,Fd} = file:open(Out,[write,binary,raw]),
+put(gen_file_out,Fd),
+ok = asn1ct_func:call(binary,"copy",["A","B"]),
+ok = asn1ct_func:call(erlang,"length",["C"]),
+try asn1ct_func:call(binary,"copy",not_a_list) of
+  Other -> erlang:error({unexpected_result,Other})
+catch error:badarg -> ok
+end,
+ok = file:close(Fd),
+{ok,<<"binary:copy(A, B)length(C)">> = Bytes} = file:read_file(Out),
+io:format("~w~n",[Bytes]),
+halt().

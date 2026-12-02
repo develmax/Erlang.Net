@@ -20,7 +20,16 @@ internal sealed partial class BeamModuleCompiler
         AddResult(node, 1, AtomTypeBits);
         AddResult(self, 0, PidTypeBits);
         AddResult(makeRef, 0, ReferenceTypeBits);
-        if (resultTypes.Count == 0 || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        var arithmeticImports = new HashSet<int>();
+        if (code.Span.Contains(IsLess) || code.Span.Contains(IsGreaterOrEqual))
+        {
+            AddArithmetic(ErlangOperators.Plus);
+            AddArithmetic(ErlangOperators.Minus);
+            AddArithmetic(ErlangOperators.Multiply);
+        }
+
+        if (resultTypes.Count == 0 && arithmeticImports.Count == 0
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
             return null;
         }
@@ -30,8 +39,11 @@ internal sealed partial class BeamModuleCompiler
         var facts = new Dictionary<(string Kind, int Register), int>();
         using var output = new MemoryStream(code.Length);
         int copied = 0;
-        foreach (BeamInstruction instruction in body)
+        var arithmeticComparisons = arithmeticImports.Count == 0
+            ? [] : ReadProvenArithmeticComparisons(body, arithmeticImports);
+        for (int index = 0; index < body.Count; index++)
         {
+            BeamInstruction instruction = body[index];
             byte opcode = instruction.Definition.Opcode;
             var operands = instruction.Operands;
             int first = opcode switch
@@ -44,6 +56,18 @@ internal sealed partial class BeamModuleCompiler
             {
                 Annotate(first);
                 Annotate(first + 1);
+            }
+
+            if (arithmeticComparisons.TryGetValue(index, out int arithmeticOperand))
+            {
+                copied = AnnotateRegisterInput(
+                    code,
+                    output,
+                    copied,
+                    instruction,
+                    arithmeticOperand,
+                    NumberTypeBits
+                );
             }
 
             // Failure destinations and frame entries start a new proof. A
@@ -125,6 +149,15 @@ internal sealed partial class BeamModuleCompiler
         int ReadImport(int member, int arity) =>
             imports.TryGetValue((erlang, member, arity), out int import) ? emittedImports?[import] ?? import : -1;
 
+        void AddArithmetic(string name)
+        {
+            int import = ReadImport(atoms.GetValueOrDefault(name), 2);
+            if (import >= 0)
+            {
+                arithmeticImports.Add(import);
+            }
+        }
+
         void AddResult(int member, int arity, int type)
         {
             int import = ReadImport(member, arity);
@@ -156,6 +189,79 @@ internal sealed partial class BeamModuleCompiler
             {
                 facts.Remove(key);
             }
+        }
+    }
+
+    private static Dictionary<int, int> ReadProvenArithmeticComparisons(
+        IReadOnlyList<BeamInstruction> body,
+        HashSet<int> arithmeticImports
+    )
+    {
+        var comparisons = new Dictionary<int, int>();
+        BeamProjectionFlow? flow = null;
+        for (int index = 0; index < body.Count; index++)
+        {
+            var arithmetic = body[index];
+            if (!IsOrdinaryBinaryBif(arithmetic, arithmeticImports))
+            {
+                continue;
+            }
+
+            var inputs = arithmetic.Operands;
+            BeamOperand destination = inputs[^1];
+            // Mixed arithmetic proves both surviving inputs and its result on success.
+            // X registers outside the GC root prefix have no value after the operation.
+            int live = (int)inputs[1].Value;
+            int comparison = SkipLines(index + 1);
+            while (comparison < body.Count && body[comparison] is
+                {
+                    Definition.Opcode: IsLess or IsGreaterOrEqual,
+                    Operands: [var failure, var left, var right]
+                })
+            {
+                bool leftProven = IsKnownNumber(left);
+                bool rightProven = IsKnownNumber(right);
+                if (leftProven == rightProven)
+                {
+                    break;
+                }
+
+                comparisons.TryAdd(comparison, leftProven ? 1 : 2);
+                // An ordered test leaves both inputs untouched on failure.
+                // A shared target requires a join of all incoming facts.
+                flow ??= new BeamProjectionFlow(body);
+                if (failure.Kind != BeamOperandParameters.Label
+                    || !flow.TryGetSingleForwardTarget(comparison, (int)failure.Value, out int target))
+                {
+                    break;
+                }
+
+                comparison = SkipLines(target + 1);
+            }
+
+            bool IsKnownNumber(BeamOperand operand)
+            {
+                if (operand.TypeIndex.HasValue || operand.Kind is not (BeamOperandParameters.X or BeamOperandParameters.Y))
+                {
+                    return false;
+                }
+
+                return SameProjectionRegister(operand, destination)
+                    || (operand.Kind == BeamOperandParameters.Y || operand.Value < live)
+                    && (SameProjectionRegister(operand, inputs[3]) || SameProjectionRegister(operand, inputs[4]));
+            }
+        }
+
+        return comparisons;
+
+        int SkipLines(int index)
+        {
+            while (index < body.Count && body[index].Definition.Opcode == Line)
+            {
+                index++;
+            }
+
+            return index;
         }
     }
 }

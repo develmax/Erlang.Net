@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/splits-disjoint-tagged-entry-call-frames
+PASS compiler/beam/repeated-numeric-operand
+PASS compiler/beam/partitions-disjoint-tuple-and-atom-entry-frames
+4/4 passed

@@ -1,5 +1,73 @@
 # Compatibility overview
 
+Part 2109 verifies selected frame liveness rules and Windows ERTS behavior for ASN.1 output and Diameter accept, message delivery and close notification. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Part 2108 verifies local result types through tuple projections and rechecks the pinned xmerl DOM and error observations. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Part 2107 matches the observed xmerl DOM results with absent, default and qualified namespaces and preserves the invalid attribute failure. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Part 2106 verifies guarded terminal arithmetic including fallback and badarith and matches four Windows ERTS log index transitions. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Part 2105 verifies computed delay-only receive timeout operands and preserves the stack-backed selective timeout. Both scheduler utilization/1 entries and five invalid inputs agree on Windows ERTS. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Part 2104 verifies the integer and tuple entries of scheduler utilization/1 and five function_clause inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Part 2103 verifies scheduler sample tags, utilization formatting and rejected inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Part 2102 verifies scheduler utilization formatting, arithmetic errors and generator errors on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Part 2101 verifies scheduler sample row shape, order and tags after retaining a shared callback field. The full scheduler image differs. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Part 2100 verifies the checked tuple accumulator and Windows ERTS scheduler values and rejected tags. The full scheduler image differs. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Part 2099 verifies the computed scheduler zip rows and tested error ordering on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Part 2098 verifies the zero denominator and mixed scheduler sample paths on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Part 2097 checks paired tuple rows and the scheduler utilization values and error reasons on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Part 2096 verifies callback order for the asn1ct_func generation scenario on Windows ERTS. The full ASN.1 release image differs. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Part 2095 verifies matched list reuse in the net_adm host-file case and Windows ERTS behavior for found and missing files. The full net_adm release image differs. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Part 2094 verifies the Xmerl namespace end arm, including malformed namespace list and invalid record failures. The full Xmerl release image differs. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Part 2092 verifies a checked tuple accumulator with deferred projections and a positive counter proved from closed local calls. The xmerl_sax_old_dom release file still differs. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Part 2091 verifies whole-file release byte parity for eunit.beam, including the closure digest and metadata. Selected Windows ERTS probes verify list and singleton options, exceptions after try success, closure capture and effect order. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Part 2090 verifies selected mailbox behavior for a shared receive dispatcher, including exact bound-key rejection, retention of unmatched messages and finalizer failure on Windows ERTS. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Part 2089 verifies guarded list recursion with a checked dynamic apply before processing the tail. The Windows ERTS probe covers both ordinary inputs and rejection of invalid input. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Part 2088 verifies the byte equality of the separately measured inet_epmd_tls_socket release image and the existing 35 selected compiler tests. Selected Windows ERTS behavior and exports agree for the four candidates that changed. The twelve-file and 1,366-file acceptance gates remain open. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Part 2087 verifies candidate EUnit event logging and fresh closure calls under Windows ERTS. All twelve direct release files still differ from the installed reference. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+Part 2086 verifies the monitored process, preservation of an unrelated DOWN message, recursive sends and failure on an improper list under Windows ERTS. The full twelve-file byte gate remains open. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+Part 2085 verifies consecutive and nested receive layout, selected EUnit behavior, and preservation of out-of-order and unmatched messages. Whole-file parity for the twelve direct candidates remains open. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Part 2084 verifies shared tagged dispatch against OTP with an EUnit run and a fixture for a successful tail call, an identity return and the original rejected selector. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+Part 2083 verifies the selected log rotation, XML parsing, network-administration results and disjoint constructor cases in Windows ERTS. The direct twelve-file byte gate remains open. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Part 2082 verifies the checked list join with separate exact instruction, whole-file and Windows ERTS evidence. The selected log index rotation and exact-length list fixtures agree with pinned OTP. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Part 2081 confirms selected behavior and exports for all seven changed modules in Windows ERTS. Their source-level guard, join and exception cases are also exercised by an isolated oracle fixture. All 12 measured release byte comparisons remain Different. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Part 2080 retains the complete normalized net_adm body proof, validates the skipped-field fixture and prepares the final 15 images in Windows ERTS. The cohort retains 12 Different and 3 Equal controls. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Part 2079 confirms the complete normalized instructions of net_adm:collect_host_nodes/2, selects nested decision behavior in Windows ERTS, and prepares all 15 measured images. Whole-file acceptance remains open across the 12-module cohort. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Part 2078 verifies the corrected XML name-conversion instructions, three exact direct BEAM controls and selected native XML and scheduler behavior. Whole-file differences remain across the 12-module direct cohort. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Part 2077 adds 16 exact file, instruction chunk and native preparation observations across the two scopes. The selected scheduler and XML behavior agrees. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
+Part 2076 distinguishes twelve direct-emitter byte differences from the passing source-pass controls. The selected direct scheduler and XML callback behavior agrees with Windows OTP. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
+Part 2075 records whole-file equality and native preparation for 47 Windows release images, with an exact DETS supervisor callback observation. Compatibility classifications retain their existing scope. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Part 2074 makes the existing storage rollback test exercise dispatcher rejection and actual owner cleanup. Runtime behavior and registered compatibility retain the Part 2071 evidence scope. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2073 preserves the Monitor645 source identity on Windows checkouts. The managed compatibility classifications and runtime coverage use the Part 2071 evidence. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

@@ -83,15 +83,73 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            var fields = projected.ToDictionary(field => field.Name, StringComparer.Ordinal);
+            var fields = projected.ToDictionary(field => field.Name, field => (field.Input, field.Field), StringComparer.Ordinal);
             for (int index = 0; index < patterns.Count; index++)
             {
                 if (patterns[index] is Pattern.Variable { Name: not VariableScopeNames.Wildcard } input)
                 {
-                    fields.TryAdd(input.Name, (input.Name, index, -1));
+                    fields.TryAdd(input.Name, (index, -1));
                 }
             }
 
+            return PlanCheckedRecordCallUpdate(
+                update.Arity,
+                fieldIndex,
+                source,
+                call,
+                module,
+                fields,
+                prefix
+            );
+        }
+
+        private Action? ReadCheckedEntryRecordCallUpdate(
+            Clause clause,
+            Dictionary<string, (int Input, int? Field)> bindings
+        )
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || clause.Guard is not null
+                || clause.Body is not Expr.RecordUpdate
+                {
+                    Value: Expr.Variable source, Fields: [{ Value: Expr.Call call, Index: var field }]
+                } update
+                || !bindings.TryGetValue(source.Name, out var carrier) || carrier.Field is not null
+                || carrier.Input >= clause.Patterns.Count || clause.Patterns[carrier.Input] is not AliasPattern alias
+                || !TryReadPatternAlias(alias, out var variable, out var shape) || variable.Name != source.Name
+                || shape is not Pattern.Tuple tuple || tuple.Items.Count != update.Arity
+                || !HasTupleTag(tuple, out Atom tag) || tag.Name != update.Name
+                || !TryResolveOrdinaryCallTarget(call, out string? module))
+            {
+                return null;
+            }
+
+            var fields = bindings.ToDictionary(
+                binding => binding.Key,
+                binding => (binding.Value.Input, binding.Value.Field ?? -1),
+                StringComparer.Ordinal
+            );
+
+            return PlanCheckedRecordCallUpdate(
+                update.Arity,
+                field,
+                carrier.Input,
+                call,
+                module,
+                fields,
+                []
+            );
+        }
+
+        private Action? PlanCheckedRecordCallUpdate(
+            int recordWidth,
+            int field,
+            int source,
+            Expr.Call call,
+            string? module,
+            IReadOnlyDictionary<string, (int Input, int Field)> fields,
+            Term[] wrapper
+        )
+        {
             var arguments = new List<(int Destination, int Input, int Field, Term? Constant)>();
             var overwritten = new HashSet<int>();
             for (int index = call.Arguments.Count - 1; index >= 0; index--)
@@ -148,10 +206,15 @@ internal sealed partial class BeamModuleCompiler
 
                 owner.EmitCallLine(call, location);
                 Call(module, call.Function, call.Arguments.Count);
-                owner.Op(TestHeap, BeamWire.UnsignedTag, update.Arity + prefix.Length + 3);
+                int recordHeap = recordWidth + 1;
+                int wrapperHeap = wrapper.Length == 0 ? 0 : wrapper.Length + 2;
+                owner.Op(TestHeap, BeamWire.UnsignedTag, recordHeap + wrapperHeap);
                 owner.Operand(BeamWire.UnsignedTag, 1);
-                EmitSavedRecordUpdate(update.Arity, fieldIndex);
-                EmitRecordUpdateWrapper(prefix);
+                EmitSavedRecordUpdate(recordWidth, field);
+                if (wrapper.Length != 0)
+                {
+                    EmitRecordUpdateWrapper(wrapper);
+                }
                 owner.EmitFrameReturn(1);
             };
         }
