@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=systools_lib,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:werror([warnings_as_errors],[warning]),false=M:werror([],[]),[]=M:get_path(bad),D=filename:dirname(code:which(packed_calls)),F=filename:join(D,"rows.terms"),{ok,{tables,[{tab,[]}]}}=M:read_term(F),Missing=filename:join(D,"missing.terms"),{error,{open,Missing,enoent}}=M:read_term(Missing),{error,badarg}=M:get_dirs(7),[]=M:get_path([]),{ok,[_]}=M:get_dirs(D),
+io:format("ok ~p~n",[M]),halt().

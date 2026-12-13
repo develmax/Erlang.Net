@@ -16,6 +16,11 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (ExtractTaggedReverseProjection(function, location, declared) is { } taggedProjection)
+        {
+            return taggedProjection;
+        }
+
         if (ExtractKeyedRows(function, location, declared) is { } keyed)
         {
             return keyed;
@@ -264,7 +269,8 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Pattern: Pattern.Variable { Name: VariableScopeNames.Wildcard }, Value: var assigned
                     } && ReferenceEquals(assigned, comprehension)));
-            if (discarded && !IsDiscardedListEffect(comprehension)
+            var keyedRow = ReadKeyedTraversal(comprehension, discarded);
+            if (discarded && !IsDiscardedListEffect(comprehension) && keyedRow is null
                 || !discarded && expressions.OfType<Expr.Match>().Any(match =>
                     match.Pattern is Pattern.Variable { Name: VariableScopeNames.Wildcard }
                     && ReferenceEquals(match.Value, comprehension)))
@@ -363,7 +369,15 @@ internal sealed partial class BeamModuleCompiler
                 computedTail = rightHelper;
             }
 
-            var plan = PlanRecursiveListComprehension(
+            var keyedPlan = keyedRow is null ? null : PlanKeyedTraversal(
+                comprehension,
+                location,
+                name,
+                discarded,
+                appendTail,
+                localFunctions
+            );
+            var plan = keyedPlan ?? PlanRecursiveListComprehension(
                 comprehension,
                 clause,
                 location,
@@ -384,6 +398,11 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 continue;
+            }
+
+            if (keyedPlan is not null && keyedRow is not null)
+            {
+                keyedTraversals[(name, mapping.Helper.Arity)] = keyedRow;
             }
 
             helpers.Add(comprehension, [(mapping.Helper, mapping.Location)]);
@@ -1821,7 +1840,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],

@@ -223,8 +223,8 @@ internal sealed partial class BeamModuleCompiler
         {
             var closureEntries = shareReturns || closures.Count == 0 ? null : closures
                 .Where(closure => closure.Body is not null || closure.General is not null)
-                .Select(closure => MapClosureEntryLabel(closure.Entry))
-                .ToHashSet();
+                .GroupBy(closure => MapClosureEntryLabel(closure.Entry))
+                .ToDictionary(group => group.Key, group => group.All(closure => closure.Arity - closure.CaptureCount == 1));
             byte[]? simplified = SimplifyValueSelections(code, body, labelOperands)
                 ?? (shareReturns ? null : OrderSharedEntryAtomClauses(
                     code,

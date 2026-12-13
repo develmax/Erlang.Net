@@ -1,0 +1,438 @@
+{
+  "Partial": true,
+  "SelectedCount": 71,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/zip-binary-binary",
+    "compiler/operators/zip-binary-dynamic",
+    "compiler/operators/zip-binary-incoming-size",
+    "compiler/operators/zip-binary-list",
+    "compiler/operators/zip-binary-long-list-empty",
+    "compiler/operators/zip-binary-mismatch",
+    "compiler/operators/zip-binary-partial",
+    "compiler/operators/zip-binary-shared-variable",
+    "compiler/operators/zip-binary-short",
+    "compiler/operators/zip-binary-signed",
+    "compiler/operators/zip-binary-strict-mismatch",
+    "compiler/operators/zip-binary-strict-partial",
+    "compiler/operators/zip-binary-template",
+    "compiler/operators/zip-binary-utf",
+    "compiler/operators/zip-effect-order",
+    "compiler/operators/zip-filter",
+    "compiler/operators/zip-incoming-map-key",
+    "compiler/operators/zip-invalid-list",
+    "compiler/operators/zip-invalid-map-before-source-error",
+    "compiler/operators/zip-lists",
+    "compiler/operators/zip-map-binary",
+    "compiler/operators/zip-map-iterator",
+    "compiler/operators/zip-map-list",
+    "compiler/operators/zip-map-long",
+    "compiler/operators/zip-map-map",
+    "compiler/operators/zip-map-none",
+    "compiler/operators/zip-map-numeric-default",
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/operators/zip-map-short",
+    "compiler/operators/zip-map-strict",
+    "compiler/operators/zip-map-template",
+    "compiler/operators/zip-map-tuple-chain",
+    "compiler/operators/zip-shadow-map-key",
+    "compiler/operators/zip-source-error-before-validation",
+    "compiler/operators/zip-strict-partial-list-first",
+    "compiler/operators/zip-zero-binary-finite-list",
+    "compiler/proplists-family-compiled-contracts",
+    "compiler/proplists/from-map-own-context-routes",
+    "compiler/quoted-unicode-valid-codepoint-order",
+    "compiler/receive-after-zero",
+    "compiler/receive483/foreign-receive-branch-refused",
+    "compiler/receive483/original-image/ct_ssh",
+    "compiler/receive483/original-image/mnesia_loader",
+    "compiler/receive483/original-image/mod_cgi",
+    "compiler/receive483/original-image/mod_esi",
+    "compiler/receive483/original-image/snmpm_server",
+    "compiler/receive483/original-image/test_server_node",
+    "compiler/receive483/original-image/tftp_engine",
+    "compiler/receive483/uninitialized-binary-subject-refused",
+    "compiler/receive483/uninitialized-function-arity-refused",
+    "compiler/receive483/unsupported-function-arity-role-refused",
+    "compiler/receive484/original-megaco-image",
+    "compiler/selective-receive-clause-order",
+    "compiler/single-assignment-mismatch",
+    "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+    "compiler/source-bif-return-contract-protection-and-registry-override",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/source/otp-preprocessor-conditional-errors",
+    "compiler/spawn-fun-child-self",
+    "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/tail-recursion-50000",
+    "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+    "compiler/try/invalid-grammar/try ok end",
+    "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/unbound-diagnostic",
+    "compiler/zip/illegal-guard",
+    "compiler/zip/no-progress-local-policy"
+  ],
+  "Passed": 71,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/receive484/original-megaco-image",
+      "Status": "Passed",
+      "Milliseconds": 594
+    },
+    {
+      "Name": "compiler/receive483/uninitialized-binary-subject-refused",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/receive483/uninitialized-function-arity-refused",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/receive483/unsupported-function-arity-role-refused",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/receive483/foreign-receive-branch-refused",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/receive483/original-image/ct_ssh",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/receive483/original-image/test_server_node",
+      "Status": "Passed",
+      "Milliseconds": 159
+    },
+    {
+      "Name": "compiler/receive483/original-image/mod_cgi",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/receive483/original-image/mod_esi",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/receive483/original-image/mnesia_loader",
+      "Status": "Passed",
+      "Milliseconds": 226
+    },
+    {
+      "Name": "compiler/receive483/original-image/snmpm_server",
+      "Status": "Passed",
+      "Milliseconds": 659
+    },
+    {
+      "Name": "compiler/receive483/original-image/tftp_engine",
+      "Status": "Passed",
+      "Milliseconds": 228
+    },
+    {
+      "Name": "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "compiler/quoted-unicode-valid-codepoint-order",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/receive-after-zero",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/single-assignment-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/unbound-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/selective-receive-clause-order",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/tail-recursion-50000",
+      "Status": "Passed",
+      "Milliseconds": 4798
+    },
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/zip/no-progress-local-policy",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/operators/zip-lists",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/operators/zip-filter",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/operators/zip-invalid-list",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/operators/zip-source-error-before-validation",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/operators/zip-effect-order",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/operators/zip-binary-list",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/operators/zip-binary-binary",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/operators/zip-binary-shared-variable",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/operators/zip-binary-partial",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/operators/zip-binary-strict-partial",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/operators/zip-strict-partial-list-first",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/operators/zip-binary-long-list-empty",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/operators/zip-binary-short",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/zip-binary-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/operators/zip-binary-strict-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/zip-binary-dynamic",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/zip-binary-utf",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/zip-binary-signed",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/zip-binary-template",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/zip-binary-incoming-size",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/zip-zero-binary-finite-list",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/zip-map-list",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/operators/zip-map-map",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/operators/zip-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/zip-map-iterator",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/zip-map-tuple-chain",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/operators/zip-map-none",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/zip-map-short",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/zip-map-long",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/operators/zip-map-strict",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-invalid-map-before-source-error",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/zip-map-template",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-incoming-map-key",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/zip-shadow-map-key",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/source/otp-preprocessor-conditional-errors",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/proplists-family-compiled-contracts",
+      "Status": "Passed",
+      "Milliseconds": 3264
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/proplists/from-map-own-context-routes",
+      "Status": "Passed",
+      "Milliseconds": 229
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 450
+    },
+    {
+      "Name": "compiler/source-bif-return-contract-protection-and-registry-override",
+      "Status": "Passed",
+      "Milliseconds": 501
+    }
+  ]
+}

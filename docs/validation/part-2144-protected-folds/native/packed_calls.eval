@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=packed_calls,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+P=self(),{one,two,[P,a,b,c]}=M:pass(a,b,c),{one,two,[tag,a,b,c]}=M:local(a,b,c),true=M:check(low,3),false=M:check(high,8),true=M:check(middle,5.0),{error,function_clause}=Reason(fun()->M:check(no,0) end),{first,1}=M:tag([]),{second,2}=M:tag(on),[{item,a},{item,b}]=M:run([a,b]),
+io:format("ok ~p~n",[M]),halt().

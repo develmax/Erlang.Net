@@ -256,6 +256,18 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            // A call result loaded for a phi predecessor is a reserved
+            // input to the common continuation. Other incoming edges can
+            // compute the same outgoing argument in a different register.
+            if (index > 0 && constant is null && source.Value.IsZero
+                && IsResultCall(body[start + index - 1].Definition.Opcode)
+                && uses.Any(at => body[start + at].Definition.Opcode == Move
+                    && Successors(at).Any(next => body[start + next].Definition.Opcode == Jump
+                        && Successors(next).Any(join => incoming[join].Count > 1))))
+            {
+                continue;
+            }
+
             rewrites.ExtraHeapRoots.UnionWith(heaps);
             foreach (int at in uses)
             {

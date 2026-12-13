@@ -755,7 +755,7 @@ internal sealed partial class BeamModuleCompiler(
                     }
 
                     int selectorType = 0;
-                    if (function.Clauses.Count >= 2 && function.Clauses[0].Patterns is [Pattern.Literal { Value: Atom }])
+                    if (function.Clauses.Count >= 2 && function.Clauses[0].Patterns is [Pattern.Literal { Value: Atom or Integer }])
                     {
                         var analyzer = new GeneralEmitter(
                             this,
@@ -764,7 +764,9 @@ internal sealed partial class BeamModuleCompiler(
                             line,
                             frameSize: 0
                         );
-                        selectorType = analyzer.ReadAtomEntryType(function, 0);
+                        selectorType = function.Clauses[0].Patterns[0] is Pattern.Literal { Value: Atom }
+                            ? analyzer.ReadAtomEntryType(function, 0)
+                            : analyzer.ReadNumericDispatchType(function);
                     }
 
                     EmitFunctionBody(

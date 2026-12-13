@@ -1,0 +1,140 @@
+{
+  "httpd_acceptor": {
+    "total": 14,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_config": {
+    "total": 25,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_proxy": {
+    "total": 13,
+    "equal": 13,
+    "old": 4,
+    "gained": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ]
+  },
+  "mnesia_text": {
+    "total": 24,
+    "equal": 21,
+    "old": 19,
+    "gained": [
+      "dump_tab/2",
+      "dump_to_textfile/2"
+    ],
+    "lost": [],
+    "changed": [
+      "dump_tab/2",
+      "dump_to_textfile/2"
+    ]
+  },
+  "sasl": {
+    "total": 19,
+    "equal": 6,
+    "old": 5,
+    "gained": [
+      "init/1"
+    ],
+    "lost": [],
+    "changed": [
+      "init/1"
+    ]
+  },
+  "snmpa_set": {
+    "total": 16,
+    "equal": 16,
+    "old": 7,
+    "gained": [
+      "do_set/2",
+      "do_subagent_set/1",
+      "set_phase_one/2",
+      "set_phase_one_my_variables/1",
+      "set_phase_one_subagents/2",
+      "set_phase_two/2",
+      "set_phase_two_subagents/1",
+      "set_phase_two_undo/2",
+      "set_phase_two_undo_subagents/1"
+    ],
+    "lost": [],
+    "changed": [
+      "do_set/2",
+      "do_subagent_set/1",
+      "set_phase_one/2",
+      "set_phase_one_my_variables/1",
+      "set_phase_one_subagents/2",
+      "set_phase_two/2",
+      "set_phase_two_subagents/1",
+      "set_phase_two_undo/2",
+      "set_phase_two_undo_subagents/1"
+    ]
+  },
+  "systools_lib": {
+    "total": 22,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tftp_binary": {
+    "total": 15,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "wxe_master": {
+    "total": 17,
+    "equal": 16,
+    "old": 9,
+    "gained": [
+      "'-handle_call/3-fun-1-'/2",
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "'-handle_info/2-fun-0-'/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init_env/1",
+      "init_opengl/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-handle_call/3-fun-1-'/2",
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "'-handle_info/2-fun-0-'/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init_env/1",
+      "init_opengl/0"
+    ]
+  }
+}

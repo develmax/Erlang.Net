@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2144 reuses C# capture analysis, call resolution, receive lowering and register allocation. Apache-2.0 OTP sys_core_fold, cerl_inline, beam_kernel_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide callback expansion, selective receive and allocation. No new dependency. [Validation](validation/part-2144-protected-folds/README.md).
+
 Part 2143 reuses C# capture analysis, call resolution, receive lowering and register allocation. Apache-2.0 OTP sys_core_fold, cerl_inline, beam_kernel_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide callback expansion, selective receive and allocation. No new dependency. [Validation](validation/part-2143-predicate-closures/README.md).
 
 Part 2142 reuses BeamSourceReachability, C# register scheduling, record and generator emission, and release template analysis. Apache-2.0 OTP beam_ssa_bool, beam_ssa_opt, beam_ssa_alias, beam_ssa_pre_codegen, beam_types and beam_trim guide guard folding, range propagation, ownership and frame layout. No new dependency. [Validation](validation/part-2142-guard-branches/README.md).

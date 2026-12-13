@@ -1784,6 +1784,96 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPackedCalls = "Keep local node calls distinct from BIFs and construct the argument list before dispatch.";
+
+    private static void VerifyPackedCalls()
+    {
+        const string source = """
+            -module(packed_calls).
+            -compile({no_auto_import,[node/0]}).
+            -export([pass/3,local/3,check/2,tag/1,run/1]).
+            pass(A,B,C) -> L=[self(),A,B,C], dispatch(one,two,L).
+            local(A,B,C) -> L=[node(),A,B,C], dispatch(one,two,L).
+            node() -> tag.
+            dispatch(K,V,L) -> {K,V,L}.
+            check(low,N) -> 3 =< N;
+            check(high,N) -> 8 > N;
+            check(middle,N) -> 5 =< N.
+            tag([]) -> K=first,{K,1};
+            tag(on) -> K=second,{K,2}.
+            run(L) -> F=fun(X)->{item,X} end, lists:map(F,L).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "packed_calls.erl"));
+        if (!Body("pass").Any(item => Opcode(item) == BifZero)
+            || Body("pass").Any(item => Opcode(item) == Allocate)
+            || Body("local").Any(item => Opcode(item) == BifZero)
+            || !Body("local").Any(item => Opcode(item) == TailLocalCallWithFrame)
+            || Body("check").Count(item => Opcode(item) == BifTwo) != 3
+            || Body("run").Any(item => Opcode(item) == AllocateHeap)
+            || !Body("tag").Any(item => Opcode(item) == IsNil))
+        {
+            throw new InvalidOperationException(WrongPackedCalls);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongTraversal = "Guard dominance requires matching bounds and a numeric selector requires every caller to be known.";
+
+    private static void VerifyTraversal()
+    {
+        const string source = """
+            -module(lookup_cases).
+            -export([list/1,other/1,identity/1,decode/1,closed/1,open/1,escape/0]).
+            list(L)->lists:sort([{K,decode(if N =< 4->N;true->N-4 end)}
+                          || {{key,K},N} <- identity(L), is_atom(K) andalso K =/= hidden, not (N =< 4)]).
+            other(L)->lists:sort([{K,decode(if N =< 6->N;true->N-4 end)}
+                          || {{key,K},N} <- identity(L), is_atom(K) andalso K =/= hidden, not (N =< 4)]).
+            identity(L)->L.
+            decode(N)->N.
+            closed(X)->rank(X-1).
+            rank(1)->a;
+            rank(2)->b;
+            rank(3)->c.
+            open(X)->escaped(X-1).
+            escaped(1)->a;
+            escaped(2)->b;
+            escaped(3)->c.
+            escape()->fun escaped/1.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "lookup_cases.erl"));
+        if (!Body("-list/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || !Body("other").Any(item => Opcode(item) == IsGreaterOrEqual)
+            || !IsTyped("rank") || IsTyped("escaped"))
+        {
+            throw new InvalidOperationException(WrongTraversal);
+        }
+
+        bool IsTyped(string name)
+        {
+            object selector = Body(name).Single(item => Opcode(item) == SelectValue);
+            object input = Items(selector, "Operands").First();
+
+            return input.GetType().GetProperty("TypeIndex")!.GetValue(input) is int;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1830,6 +1920,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchProofs();
         VerifyObservedReplies();
         VerifyPredicateClosures();
+        VerifyPackedCalls();
+        VerifyTraversal();
         VerifyForwardedFlags();
 
         return Task.CompletedTask;

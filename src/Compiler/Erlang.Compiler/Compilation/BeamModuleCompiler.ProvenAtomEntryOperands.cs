@@ -53,7 +53,10 @@ internal sealed partial class BeamModuleCompiler
                     })
                 {
                     int argument = (int)tested.Value;
+                    // An exhaustive boolean split already encodes both
+                    // outcomes. Do not widen its input back to any atom.
                     if (argument < signature.Arity
+                        && !closedBooleanEntries.Contains((signature.Name, signature.Arity, argument))
                         && HasSingleSourceAtomTest(definition, argument, names[(int)literal.Value - 1]))
                     {
                         Annotate(

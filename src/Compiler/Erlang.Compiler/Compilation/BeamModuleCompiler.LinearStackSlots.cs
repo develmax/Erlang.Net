@@ -9,7 +9,7 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
         bool useValueLiveness = false,
-        IReadOnlySet<int>? closureEntries = null
+        IReadOnlyDictionary<int, bool>? closureEntries = null
     ) => RewriteReusedStackSlots(
         code,
         body,
@@ -24,7 +24,7 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
         bool useValueLiveness,
-        IReadOnlySet<int>? closureEntries,
+        IReadOnlyDictionary<int, bool>? closureEntries,
         bool atomicOnly,
         bool nestedCheckedEntriesOnly = false,
         IReadOnlySet<int>? entriesToCompact = null,
@@ -141,12 +141,14 @@ internal sealed partial class BeamModuleCompiler
             if (!atomicOnly && useValueLiveness && allocation is null)
             {
                 int entryFrame = FindEntryFrameAllocation(body, entry, end);
-                bool closure = entryFrame >= 0 && closureEntries?.Contains((int)body[entry].Operands[0].Value) == true;
+                bool unary = false;
+                bool closure = entryFrame >= 0 && closureEntries?.TryGetValue((int)body[entry].Operands[0].Value, out unary) == true;
                 allocation = PlanSavedEntrySlotOrder(
                     body,
                     entryFrame,
                     end,
-                    closure
+                    closure,
+                    unary
                 );
             }
 
@@ -298,7 +300,8 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         int allocation,
         int end,
-        bool closure
+        bool closure,
+        bool unary
     )
     {
         if (allocation < 0)
@@ -322,6 +325,19 @@ internal sealed partial class BeamModuleCompiler
 
         // A full closure frame can follow the evaluation order of lifted arguments.
         if (count < 2 || count > live || count >= end - allocation || (closure && count == live))
+        {
+            return null;
+        }
+
+        // The parameter of a lifted unary function is defined after its
+        // environment. Keep the parameter-first frame when the last captured
+        // value stays in X for the first call.
+        if (unary && live == count + 1 && body[allocation + 1] is
+            {
+                Definition.Opcode: Move, Operands: [
+                { Kind: BeamOperandParameters.X, Value.IsZero: true },
+                { Kind: BeamOperandParameters.Y, Value.IsZero: true }]
+            })
         {
             return null;
         }

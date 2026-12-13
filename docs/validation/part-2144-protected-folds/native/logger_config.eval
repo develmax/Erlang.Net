@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=logger_config,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+T=ets:new(cfg,[set]),{error,{not_found,missing}}=M:get(T,missing),true=ets:insert(T,{{'$handler_config$',example},yes}),{ok,yes}=M:get(T,example),true=is_boolean(M:allow(info)),{error,function_clause}=Reason(fun()->M:allow(unrecognized) end),ok=M:set_module_level([example_scoped],info),true=lists:member({example_scoped,info},M:get_module_level()),true=M:allow(info,example_scoped),false=M:allow(debug,example_scoped),ok=M:unset_module_level([example_scoped]),false=lists:keymember(example_scoped,1,M:get_module_level()),Bag=ets:new(test,[bag]),K={'$handler_config$',dup},true=ets:insert(Bag,[{K,a},{K,b}]),{error,{case_clause,[_,_]}}=Reason(fun()->M:get(Bag,dup) end),
+io:format("ok ~p~n",[M]),halt().
