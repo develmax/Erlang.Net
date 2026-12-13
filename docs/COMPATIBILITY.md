@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2114 verifies selected cprof reports with inactive and active counters. Seven sections of the generated file still differ. [Validation](validation/part-2114-sibling-generators/README.md).
+
 Part 2113 covers local ping_list and world_list observations and malformed inputs on Windows. Distributed operation remains unverified. [Validation](validation/part-2113-aliased-entry-lists/README.md).
 
 Part 2112 checks CGI and ESI script elements and selected errors in Windows ERTS. Other functions still differ. [Validation](validation/part-2112-projected-tail-frames/README.md).

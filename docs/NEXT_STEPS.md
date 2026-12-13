@@ -1,5 +1,7 @@
 # Next steps
 
+Use the function difference table to prioritize checked projections, generator proofs and frame slot ordering. Retain both counter states in the cprof checks. [Validation](validation/part-2114-sibling-generators/README.md).
+
 Reconcile entry slot ordering and subsequent trims in net_adm and establish element types before removing generator checks. [Validation](validation/part-2113-aliased-entry-lists/README.md).
 
 Resolve the remaining five projection and allocation differences in diameter_etcp, httpd_script_env and log_mf_h. [Validation](validation/part-2112-projected-tail-frames/README.md).

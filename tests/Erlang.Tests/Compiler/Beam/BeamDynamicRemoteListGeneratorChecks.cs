@@ -9,7 +9,16 @@ internal static class BeamDynamicRemoteListGeneratorChecks
     internal const string TestName = "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer";
     private const string Source = """
         -module(beam_dynamic_remote_list_generator).
-        -export([run/3, protected/2]).
+        -export([run/3, protected/2, siblings/3]).
+
+        siblings(Module, Source, Limit) ->
+            Cells = [begin
+                         Pair = {Value, Module},
+                         [Key|Pair]
+                     end || {Key, Value} <- Module:hd(Source)],
+            Numbers = [Cell || [N|_] = Cell <- Cells, is_integer(N)],
+            Selected = [Cell || Cell = [N|_] <- Numbers, N >= Limit],
+            [{Pair, Key} || [Key|Pair] <- Selected].
 
         run(Module, Source, Tag) ->
             [{Tag, Value} || {ok, Value} <- Module:hd(Source)].
@@ -31,6 +40,14 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             throw new InvalidOperationException("The dynamic producer must stay in its original unprotected parent.");
         }
 
+        if (!generated.Contains(("-siblings/3-lc$^0/1-0-", 2))
+            || !generated.Contains(("-siblings/3-lc$^1/1-1-", 1))
+            || !generated.Contains(("-siblings/3-lc$^2/1-2-", 2))
+            || !generated.Contains(("-siblings/3-lc$^3/1-3-", 1)))
+        {
+            throw new InvalidOperationException("Each sibling must receive its own generator helper and only its free variables.");
+        }
+
         var module = BeamModule.Prepare(image, new BeamDependencySelection([ErlangModuleNames.Module]));
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -42,6 +59,22 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             Term ok = Term.A("ok");
             Term tag = Term.A("tag");
             Term other = Term.A("other");
+            Term inputs = Term.List(
+                Term.Tuple(second, tag),
+                other,
+                Term.Tuple(first, ok),
+                Term.Tuple(other, tag),
+                Term.Tuple(second, ok)
+            );
+            Term selected = Term.List(
+                Term.Tuple(Term.Tuple(tag, erlang), second),
+                Term.Tuple(Term.Tuple(ok, erlang), second)
+            );
+            if (!selected.Equals(await module.Invoke(context, "siblings", [erlang, Term.List(inputs), second])))
+            {
+                throw new InvalidOperationException("Sibling generators changed alias matching, filtering, captures or source order.");
+            }
+
             Term rows = Term.List(Term.Tuple(ok, first), other, Term.Tuple(ok, second));
             Term expected = Term.List(Term.Tuple(tag, first), Term.Tuple(tag, second));
             if (!expected.Equals(await module.Invoke(context, "run", [erlang, Term.List(rows), tag]))

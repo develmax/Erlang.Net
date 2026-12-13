@@ -851,12 +851,34 @@ internal sealed partial class BeamModuleCompiler
                 || appendTail is null && expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
                     && ReferenceEquals(left, comprehension));
 
+        // The dynamic producer remains the first argument of the parent call.
+        // Its receiver, member and arguments are evaluated before the helper binds a row.
+        bool dynamicRemoteSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && !discarded && appendTail is null
+            && comprehension.Qualifiers is
+            [
+                ComprehensionQualifier.Generator
+            {
+                Strict: false,
+                Source: Expr.Call
+                {
+                    DynamicRemote: true,
+                    Arguments: [Expr.Variable, Expr.Literal { Value: Atom }, Expr.List { Tail: null } arguments]
+                }
+            }
+            ]
+            && arguments.Items.All(argument => argument is Expr.Variable or Expr.Literal)
+            && !LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
+                expression is Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe
+                || expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
+                    && ReferenceEquals(left, comprehension));
+
         bool tupleGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && comprehension.Qualifiers is
             [
-                ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: Expr.Variable }
+                ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: var tupleSource }
             ]
-            && IsRecursiveListPattern(tuple);
+            && (tupleSource is Expr.Variable || dynamicRemoteSource) && IsRecursiveListPattern(tuple);
         bool tupleElement = !discarded && !guardedElement && tupleGenerator;
         bool lexicalOutput = !discarded || IsDiscardedLexicalListEffect(comprehension);
         bool sequentialElement = lexicalOutput && comprehension.Items is [Expr.Block or Expr.Sequence or Expr.Match]
@@ -886,28 +908,6 @@ internal sealed partial class BeamModuleCompiler
             Strict: false, Pattern: Pattern.Variable, Source: Expr.RecordAccess { Value: Expr.Variable }
         }, ..
         ];
-
-        // The dynamic producer remains the first argument of the parent call.
-        // Its receiver, member and arguments are evaluated before the helper binds a row.
-        bool dynamicRemoteSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
-            && !independent && !discarded && appendTail is null
-            && comprehension.Qualifiers is
-            [
-                ComprehensionQualifier.Generator
-            {
-                Strict: false,
-                Source: Expr.Call
-                {
-                    DynamicRemote: true,
-                    Arguments: [Expr.Variable, Expr.Literal { Value: Atom }, Expr.List { Tail: null } arguments]
-                }
-            }
-            ]
-            && arguments.Items.All(argument => argument is Expr.Variable or Expr.Literal)
-            && !LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
-                expression is Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe
-                || expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
-                    && ReferenceEquals(left, comprehension));
 
         // An unfiltered relaxed alias needs only the accepting branch's fresh
         // bindings. Other comprehensions do not share or alter those bindings.
@@ -939,6 +939,22 @@ internal sealed partial class BeamModuleCompiler
                 orderedFilters = filters;
             }
         }
+
+        // v3_core:lc_tq1 keeps the alias in the accepting pattern. A
+        // rejected cell or false guard takes the recursive skip branch.
+        bool retainedCons = independent && !discarded && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && appendTail is null && filter is not null && ComprehensionGuard.IsTest(filter, sourceModule)
+            && comprehension is
+            {
+                Items: [Expr.Variable returnedCell],
+                Qualifiers: [
+                ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: AliasPattern cellAlias, Source: Expr.Variable
+                },
+                ComprehensionQualifier.Filter]
+            }
+            && IsRetainedConsAlias(cellAlias, returnedCell.Name);
 
         if (comprehension is not
             {
@@ -979,7 +995,7 @@ internal sealed partial class BeamModuleCompiler
                             && !LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
                                 expression is Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe))
                 || item is AliasPattern alias && SsaTypeInferenceEnabled && !discarded
-                    && (orderedFilters is not null && IsRecursiveTupleGeneratorAlias(alias)
+                    && (retainedCons || orderedFilters is not null && IsRecursiveTupleGeneratorAlias(alias)
                         || comprehension.Qualifiers.Count == 1 && ReadTupleListProjection(alias, mapped) is not null
                         || (!independent || generator.Strict || independentTupleAlias
                             || allowGuardedAliasSibling && IsOwnedTupleAliasFilter(alias, mapped, filter))
@@ -1431,6 +1447,17 @@ internal sealed partial class BeamModuleCompiler
         Arguments.Count: 1
     } call && (call is { Module: "lists", Function: "reverse" or "sort" }
         || call is { Module: "maps", Function: "keys" or "values" or "to_list" });
+
+    private static bool IsRetainedConsAlias(AliasPattern alias, string name)
+    {
+        return Matches(alias.Left, alias.Right) || Matches(alias.Right, alias.Left);
+
+        bool Matches(Pattern binding, Pattern shape) => binding is Pattern.Variable whole
+            && whole.Name == name && whole.Name != VariableScopeNames.Wildcard
+            && shape is Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }
+            && head.Name != whole.Name && tail.Name != whole.Name
+            && (head.Name != tail.Name || head.Name == VariableScopeNames.Wildcard);
+    }
 
     private static bool IsRecursiveTupleGeneratorAlias(AliasPattern alias) => alias switch
     {

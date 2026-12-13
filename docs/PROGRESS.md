@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2114 restores four missing cprof helpers and reduces the analyse/2 frame to three slots. Normalized matches stand at 181 of 266 functions. EUnit remains the sole complete match among twelve. [Validation](validation/part-2114-sibling-generators/README.md).
+
 Part 2113 moves two net_adm list projections into their frames. One of twelve release files matches. [Validation](validation/part-2113-aliased-entry-lists/README.md).
 
 Part 2112 removes the three-slot frame from a checked httpd_script_env tail call. One of twelve release files matches. [Validation](validation/part-2112-projected-tail-frames/README.md).
