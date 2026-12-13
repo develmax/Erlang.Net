@@ -48,7 +48,11 @@ public abstract record Expr
         internal int SourceLine { get; init; }
         internal string? PreprocessorFile { get; init; }
     }
-    public sealed record Map(Expr? Base, IReadOnlyList<MapField> Fields) : Expr;
+    public sealed record Map(Expr? Base, IReadOnlyList<MapField> Fields) : Expr
+    {
+        internal int FailureSourceLine { get; init; }
+        internal string? FailureSourceFile { get; init; }
+    }
     public sealed record Bits(IReadOnlyList<BitSegment> Segments) : Expr
     {
         public int SourceLine { get; init; }

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with arithmetic, call resolution and binary match ranges across the 42 remaining scout images. Keep 21 whole-file controls. [Validation](validation/part-2132-record-projections/README.md).
+
 Work through the 44 remaining scout files by shared record tests, frame placement and guarded projections. Preserve all 19 exact images as controls. The two remaining ct_hooks_lock functions involve shared record and list patterns. [Validation](validation/part-2131-closed-callbacks/README.md).
 
 Investigate the 46 remaining scout differences, starting with shared frame width, heap and placement proofs. Keep the 17 exact paths as controls and reserve the full run for release acceptance. [Validation](validation/part-2130-projection-lifetimes/README.md).

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2132 adds ct_hooks_lock and httpd_logger. Six of the 48 selected Windows files now match and the previous fifteen controls are unchanged. [Validation](validation/part-2132-record-projections/README.md).
+
 Part 2131 brings the small Windows selection to 4/48 whole-file matches. All previous controls remain equal. Targeted rechecks closed both local test failures. [Validation](validation/part-2131-closed-callbacks/README.md).
 
 Two additional whole Windows files match in the 48-file selection. The previous twelve and three controls remain equal. All 298 focused tests passed. [Validation](validation/part-2130-projection-lifetimes/README.md).

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2132 reuses C# record tests, the call argument planner, exact key ordering, range trimming and the literal reader with its external function factory. Reference algorithms come from Apache-2.0 OTP erl_parse, v3_core, beam_ssa_opt, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2132-record-projections/README.md).
+
 Part 2131 extends existing C# closure emission, call construction, checked pair scheduling and throw analysis. Pinned Apache-2.0 OTP beam_bounds, beam_ssa_throw, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen provide the algorithms. No new dependency. [Validation](validation/part-2131-closed-callbacks/README.md).
 
 Part 2130 extends the existing C# liveness graph, entry facts, list lowering and frame trimming. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide the constraints. No new dependency. [Validation](validation/part-2130-projection-lifetimes/README.md).

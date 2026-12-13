@@ -27,6 +27,7 @@ internal sealed partial class BeamModuleCompiler
         )
         {
             internal int? SelfRegister { get; init; }
+            internal int? MapSourceSlot { get; init; }
         }
 
         private (EntryCall Call, CallArgumentConstructions Arguments)? ReadConstructedSelectorCall(
@@ -73,7 +74,8 @@ internal sealed partial class BeamModuleCompiler
             bool allowMap = false,
             bool preserveX0 = false,
             bool stageConsOperands = false,
-            Func<Expr.Call, bool>? isSelf = null
+            Func<Expr.Call, bool>? isSelf = null,
+            Expr.Map? savedMapUpdate = null
         )
         {
             var namedReads = inputs is null ? null : (bindings?.Select(binding => binding.Value) ?? []).Concat(arguments)
@@ -218,8 +220,24 @@ internal sealed partial class BeamModuleCompiler
                     return new ConstructionOperand(XRegisterTag, selfRegister);
                 }
 
-                if (allowMap && expression is Expr.Map { Base: null } map)
+                if (savedMapUpdate is not null && ReadExternalFunctionLiteral(expression) is { } external)
                 {
+                    return new ConstructionOperand(0, 0, external);
+                }
+
+                if (expression is Expr.Map map
+                    && (allowMap && map.Base is null || ReferenceEquals(map, savedMapUpdate)))
+                {
+                    if (map.Base is not null)
+                    {
+                        if (map.Base is not Expr.Variable mapInput || !saved.TryGetValue(mapInput.Name, out int sourceSlot))
+                        {
+                            return null;
+                        }
+
+                        plan = plan with { MapSourceSlot = sourceSlot };
+                    }
+
                     var fields = new SortedDictionary<Term, ConstructionOperand>(
                         Comparer<Term>.Create((left, right) => TermOrder.Compare(left, right, exact: true)));
                     foreach (MapField field in map.Fields)
@@ -424,10 +442,11 @@ internal sealed partial class BeamModuleCompiler
                     EmitMapInstruction(
                         exact: false,
                         failure: 0,
-                        source: null,
+                        source: plan.MapSourceSlot is int saved ? StackSlot(saved) : null,
                         live: live,
                         count: construction.Operands.Length / 2,
-                        destination: construction.Register
+                        destination: construction.Register,
+                        sourceTag: plan.MapSourceSlot.HasValue ? YRegisterTag : XRegisterTag
                     );
                 }
                 else if (construction.IsTuple)

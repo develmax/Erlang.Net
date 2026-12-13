@@ -513,7 +513,7 @@ public sealed partial class Parser
             if (Take(ErlangSyntaxTokens.MapPrefix))
             {
                 Token postfix = tokens[position - 1];
-                result = Is(ErlangSyntaxTokens.OpenTuple) ? ParseMap(result) : ParseRecord(result);
+                result = Is(ErlangSyntaxTokens.OpenTuple) ? ParseMap(result, postfix) : ParseRecord(result);
                 if (allowBeamOnLoad)
                 {
                     debugOperators.Add(result, postfix);
@@ -1288,7 +1288,22 @@ public sealed partial class Parser
             Expect(ErlangSyntaxTokens.CloseTuple);
         }
 
-        return new Expr.Map(mapBase, fields);
+        if (mapBase is null || source is null)
+        {
+            return new Expr.Map(mapBase, fields);
+        }
+
+        // erl_parse.yrl annotates updates with the '#' token, even for a
+        // multiline base or a field list on a later line.
+        int updateIndex = Array.BinarySearch(sourceLineStarts, source.Start);
+
+        return new Expr.Map(mapBase, fields)
+        {
+            FailureSourceLine = source.PreprocessorLine != 0
+                ? source.PreprocessorLine
+                : updateIndex >= 0 ? updateIndex + 1 : ~updateIndex,
+            FailureSourceFile = source.PreprocessorFile
+        };
     }
 
     private List<Expr> Arguments()

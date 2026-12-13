@@ -14,7 +14,8 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            return TryEmitNestedRecordPath(function, failure) || TryEmitTaggedFieldLookup(function)
+            return TryEmitRecordMapJoin(function, failure) || TryEmitSelectedMapResults(function, failure)
+                || TryEmitRecordTransitions(function, failure) || TryEmitNestedRecordPath(function, failure) || TryEmitTaggedFieldLookup(function)
                 || TryEmitAlternativeFieldGuards(function, failure) || TryEmitProjectedAppendChain(function)
                 || TryEmitCapturedAndForwarded(function) || TryEmitProtectedListFold(function, failure)
                 || TryEmitNonemptyReduction(function, failure) || TryEmitConvertedPair(function, failure)

@@ -617,6 +617,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitRegisterCapturedClosure(function) || TryEmitClosureArgumentTail(function)
                 || TryEmitClosedMapTailContinuation(function)
                 || TryEmitDirectMapTailArgument(function)
+                || TryEmitMapTailAfterCall(function)
                 || TryEmitCheckedMapFieldTail(function) || TryEmitIdentityFailureCallChain(function)
                 || TryEmitNestedArgumentTailCall(function, capturedExitOnly: true)
                 || TryEmitGuardedBinaryMeasurement(function)

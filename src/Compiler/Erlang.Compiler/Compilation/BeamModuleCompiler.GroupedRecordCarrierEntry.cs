@@ -6,6 +6,741 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record StateHead(Atom Tag, Pattern.Variable Alias, IReadOnlyList<Pattern> Fields)
+        {
+            public int Width => Fields.Count;
+        }
+
+        private sealed record StateResult(Term[] Prefix, Expr.RecordUpdate Update)
+        {
+            public int Words => Prefix.Length + 2;
+        }
+
+        private static StateHead? ReadStateHead(Pattern pattern)
+        {
+            if (pattern is not AliasPattern alias || !TryReadPatternAlias(alias, out var state, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple
+                || state.Name == VariableScopeNames.Wildcard)
+            {
+                return null;
+            }
+
+            return new(tag, state, tuple.Items);
+        }
+
+        private static StateResult? ReadStateResult(Expr body, StateHead state)
+        {
+            if (body is not Expr.Tuple { Items: [.., Expr.RecordUpdate { Value: Expr.Variable source } change] } tuple
+                || change.Name != state.Tag.Name || change.Arity != state.Width || source.Name != state.Alias.Name
+                || tuple.Items.SkipLast(1).Any(item => item is not Expr.Literal))
+            {
+                return null;
+            }
+
+            return new(tuple.Items.SkipLast(1).Cast<Expr.Literal>().Select(item => item.Value).ToArray(), change);
+        }
+
+        private void EmitStateEnvelope(
+            Term[] prefix,
+            int tag,
+            int register,
+            int? frame
+        )
+        {
+            owner.EmitTupleHeader(XRegisterTag, prefix.Length + 1);
+            foreach (Term constant in prefix)
+            {
+                owner.LiteralOperand(constant);
+            }
+
+            owner.Operand(tag, register);
+            if (frame.HasValue)
+            {
+                owner.EmitFrameReturn(frame.Value);
+            }
+            else
+            {
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
+        private static bool ContainsOnlyFields(StateHead state, params int[] fields)
+        {
+            for (int index = 1; index < state.Width; index++)
+            {
+                if (!fields.Contains(index) && !IsWildcard(state.Fields[index]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private sealed record QueueAlternative(
+            StateHead State,
+            StateResult Result,
+            Pattern.Variable Current,
+            Pattern.Variable Token,
+            Atom Tag,
+            int Binding,
+            int Queue,
+            Expr.Call? Before,
+            Expr.Call? Notify,
+            Term? Response,
+            Expr.Call? Acquire,
+            Term? Category,
+            Term? EmptyValue,
+            Term? Options,
+            Term? NewTag
+        );
+
+        private QueueAlternative? ReadQueueAlternative(Clause clause, bool queued, bool release)
+        {
+            if (clause.Guard is not null || ReadStateHead(clause.Patterns[^1]) is not { } state)
+            {
+                return null;
+            }
+
+            var sequence = clause.Body is Expr.Sequence steps ? steps.Items : new[] { clause.Body };
+            if (sequence.Count != 1 + (release ? 1 : 0) + (queued ? 2 : 0)
+                || ReadStateResult(sequence[^1], state) is not { } result
+                || result.Update.Fields.Count != (queued ? 2 : 1))
+            {
+                return null;
+            }
+
+            var change = result.Update.Fields[0];
+            int binding = change.Index;
+            if (state.Fields[binding] is not Pattern.Tuple
+                {
+                    Items: [Pattern.Literal { Value: Atom tag },
+                    Pattern.Variable current, Pattern.Variable token]
+                }
+                || !DistinctBindings(state.Alias, current, token))
+            {
+                return null;
+            }
+
+            Expr.Call? before = null;
+            Term? options = null;
+            if (release)
+            {
+                if (sequence[0] is not Expr.Call { Arguments: [Expr.Variable arg, var flags] } drop
+                    || !TryResolveOrdinaryCallTarget(drop, out _) || arg.Name != token.Name
+                    || !TryFoldSourceConstant(flags, out options))
+                {
+                    return null;
+                }
+
+                before = drop;
+            }
+
+            if (!queued)
+            {
+                int empty = state.Fields.ToList().FindIndex(IsEmptyListPattern);
+                if (empty <= binding || !ContainsOnlyFields(state, binding, empty) || change.Value is not Expr.Literal value)
+                {
+                    return null;
+                }
+
+                return new(
+                    state,
+                    result,
+                    current,
+                    token,
+                    tag,
+                    binding,
+                    empty,
+                    before,
+                    null,
+                    null,
+                    null,
+                    null,
+                    value.Value,
+                    options,
+                    null
+                );
+            }
+
+            var remaining = result.Update.Fields[1];
+            int queue = remaining.Index;
+            if (queue <= binding || !ContainsOnlyFields(state, binding, queue)
+                || state.Fields[queue] is not Pattern.List
+                {
+                    Items: [Pattern.Tuple { Items: [Pattern.Variable recipient, Pattern.Variable next] }],
+                    Tail: Pattern.Variable rest
+                }
+                || remaining.Value is not Expr.Variable tail || tail.Name != rest.Name
+                || sequence[^3] is not Expr.Call { Arguments: [Expr.Variable destination, Expr.Literal response] } notify
+                || destination.Name != recipient.Name || !TryResolveOrdinaryCallTarget(notify, out _)
+                || sequence[^2] is not Expr.Match
+                {
+                    Pattern: Pattern.Variable fresh,
+                    Value: Expr.Call { Arguments: [Expr.Literal category, Expr.Variable target] } acquire
+                }
+                || !TryResolveOrdinaryCallTarget(acquire, out _) || target.Name != next.Name
+                || change.Value is not Expr.Tuple { Items: [Expr.Literal newTag, Expr.Variable who, Expr.Variable acquired] }
+                || who.Name != next.Name || acquired.Name != fresh.Name
+                || !DistinctBindings(
+                    state.Alias,
+                    current,
+                    token,
+                    recipient,
+                    next,
+                    rest,
+                    fresh
+                ))
+            {
+                return null;
+            }
+
+            return new(
+                state,
+                result,
+                current,
+                token,
+                tag,
+                binding,
+                queue,
+                before,
+                notify,
+                response.Value,
+                acquire,
+                category.Value,
+                null,
+                options,
+                newTag.Value
+            );
+        }
+
+        private void EmitQueueBranches(
+            QueueAlternative pending,
+            QueueAlternative empty,
+            int reject,
+            int branch
+        )
+        {
+            // Argument registers stay live through every failing test. If a
+            // local default returns only the state, the request may die earlier.
+            bool release = pending.Before is not null;
+            int state = release ? 2 : 1;
+            int token = release ? 0 : 2;
+            int current = release ? 1 : 3;
+            int queue = release ? 3 : 4;
+            int pair = release ? 5 : 7;
+            int destination = pair + 1;
+            int next = Label();
+            int width = pending.State.Width;
+            owner.EmitRecordTest(
+                reject,
+                XRegisterTag,
+                state,
+                pending.State.Tag,
+                width
+            );
+            owner.EmitTuplePart(state, pending.Binding, token);
+            owner.EmitRecordTest(
+                reject,
+                XRegisterTag,
+                token,
+                pending.Tag,
+                3
+            );
+            owner.EmitTuplePart(token, 1, current);
+            owner.EmitTuplePart(token, 2, token);
+            owner.EmitTuplePart(state, pending.Queue, queue);
+            if (!release)
+            {
+                owner.EmitTuplePart(0, 1, 5);
+                owner.EmitTuplePart(0, 3, 6);
+            }
+
+            owner.EmitNonemptyList(queue, next);
+            owner.EmitListParts(
+                queue,
+                XRegisterTag,
+                pair,
+                XRegisterTag,
+                queue
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                pair,
+                2,
+                reject
+            );
+            // This field is a live input of the success frame, even though
+            // the remaining repeated-variable tests do not consume it.
+            owner.frameEntryTupleReads.Add((branch, pair, 1, destination));
+            owner.EmitTuplePart(pair, 1, destination);
+            CheckIdentity();
+
+            // The recipient is used once. Keep the pair only if a prior
+            // effect prevents sinking its first projection to the outgoing X0.
+            var at = location;
+            EmitFrameAllocation(destination + 1, release ? 4 : 3);
+            SaveOutgoingX(destination, 0);
+            if (release)
+            {
+                SaveOutgoingX(pair, 1);
+                SaveOutgoingX(queue, 2);
+                SaveOutgoingX(state, 3);
+                owner.EmitConstant(pending.Options!, 1);
+                at = EmitBranchCall(pending.Before!, at);
+                EmitSavedRecordField(1, 0, 0);
+                owner.EmitConstant(pending.Response!, 1);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                EmitRangeTrim(1, 3);
+            }
+            else
+            {
+                SaveOutgoingX(queue, 1);
+                SaveOutgoingX(state, 2);
+                owner.EmitTuplePart(pair, 0, 0);
+                owner.EmitConstant(pending.Response!, 1);
+            }
+
+            at = EmitBranchCall(pending.Notify!, at);
+            ReloadOutgoingY(0, 1);
+            owner.EmitConstant(pending.Category!, 0);
+            EmitBranchCall(pending.Acquire!, at);
+            EmitOwnedRecordHeap(width + 1 + 4 + pending.Result.Words, 1);
+            EmitBindingTuple(pending.NewTag!);
+            EmitStackRecordUpdate(
+                width,
+                2,
+                false,
+                (pending.Binding, XRegisterTag, 0, TupleTypeBits),
+                (pending.Queue, YRegisterTag, 1, 0)
+            );
+            EmitStateEnvelope(
+                pending.Result.Prefix,
+                XRegisterTag,
+                0,
+                3
+            );
+
+            Mark(next);
+            owner.EmitNilTest(XRegisterTag, queue, reject);
+            CheckIdentity();
+            if (release)
+            {
+                EmitFrameAllocation(state + 1, 1);
+                SaveOutgoingX(state, 0);
+                owner.EmitConstant(empty.Options!, 1);
+                EmitBranchCall(empty.Before!, location);
+            }
+
+            EmitOwnedRecordHeap(width + 1 + empty.Result.Words, release ? 0 : state + 1);
+            EmitOwnedRecordUpdate(
+                width,
+                release ? YRegisterTag : XRegisterTag,
+                release ? 0 : state,
+                0,
+                [(empty.Binding, 0, 0, empty.EmptyValue)]
+            );
+            EmitStateEnvelope(
+                empty.Result.Prefix,
+                XRegisterTag,
+                0,
+                release ? 1 : null
+            );
+
+            void CheckIdentity()
+            {
+                owner.Op(ExactEqualTest, LabelTag, reject);
+                owner.Operand(XRegisterTag, current);
+                owner.Operand(XRegisterTag, release ? 4 : 6);
+                if (!release)
+                {
+                    owner.Op(ExactEqualTest, LabelTag, reject);
+                    owner.Operand(XRegisterTag, token);
+                    owner.Operand(XRegisterTag, 5);
+                }
+            }
+        }
+
+        private void EmitBindingTuple(Term tag)
+        {
+            owner.EmitTupleHeader(XRegisterTag, 3);
+            owner.LiteralOperand(tag);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+        }
+
+        private static bool SameQueue(QueueAlternative queued, QueueAlternative empty) =>
+            queued.State.Tag.Equals(empty.State.Tag) && queued.State.Width == empty.State.Width
+            && queued.Tag.Equals(empty.Tag) && queued.Binding == empty.Binding && queued.Queue == empty.Queue;
+
+        private bool TryEmitRecordTransitions(FunctionDefinition function, int failure)
+        {
+            if (owner.OnLoadFunction is not null || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses.Count < 2 || function.Clauses.Any(clause => clause.Guard is not null))
+            {
+                return false;
+            }
+
+            if (function.Arity == 2 && function.Clauses is [var first, var second]
+                && ReadQueueAlternative(first, true, false) is { } pending
+                && ReadQueueAlternative(second, false, false) is { } empty && SameQueue(pending, empty)
+                && ReadQueueMessage(first, pending) is { } message && ReadQueueMessage(second, empty) is { } otherMessage && message.Equals(otherMessage))
+            {
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    0,
+                    message.Tag,
+                    5
+                );
+                owner.EmitTuplePart(0, 2, 2);
+                owner.EmitAtomTest(2, message.Category.Name, failure);
+                EmitQueueBranches(
+                    pending,
+                    empty,
+                    failure,
+                    failure + 1
+                );
+
+                return true;
+            }
+
+            if (function.Arity != 3 || function.Clauses.Count < 4)
+            {
+                return false;
+            }
+
+            // Build disjoint groups without emitting any labels until every
+            // alternative is proven. Preserve source order inside each tag.
+            var groups = new Dictionary<Atom, List<Clause>>();
+            foreach (var clause in function.Clauses)
+            {
+                if (clause.Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable argument] },
+                        Pattern.Variable caller, _] || !DistinctBindings(argument, caller))
+                {
+                    return false;
+                }
+
+                if (!groups.TryGetValue(tag, out var rows))
+                {
+                    rows = [];
+                    groups.Add(tag, rows);
+                }
+
+                rows.Add(clause);
+            }
+
+            if (groups.Count < 2)
+            {
+                return false;
+            }
+
+            var plans = new List<(Atom Tag, Action<int> Emit)>();
+            foreach (var (tag, rows) in groups.OrderByDescending(pair => pair.Key, Comparer<Atom>.Create(CompareAtoms)))
+            {
+                if (ReadTransitionGroup(rows, failure) is not { } emit)
+                {
+                    return false;
+                }
+
+                plans.Add((tag, emit));
+            }
+
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                failure
+            );
+            owner.EmitTuplePart(0, 0, 3);
+            owner.EmitTuplePart(0, 1, 4);
+            var branches = plans.Select(plan => (plan.Tag, plan.Emit, Target: Label())).ToArray();
+            EmitAtomMatrixSelection(3, failure, branches.Reverse().Select(branch => (branch.Tag, branch.Target)));
+            foreach (var branch in branches)
+            {
+                Mark(branch.Target);
+                branch.Emit(branch.Target);
+            }
+
+            return true;
+        }
+
+        private static (Atom Tag, Atom Category)? ReadQueueMessage(Clause clause, QueueAlternative branch)
+        {
+            if (clause.Patterns[0] is not Pattern.Tuple
+                {
+                    Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable reference,
+                    Pattern.Literal { Value: Atom category }, Pattern.Variable current, var ignored]
+                }
+                || !IsWildcard(ignored) || reference.Name != branch.Token.Name || current.Name != branch.Current.Name)
+            {
+                return null;
+            }
+
+            return (tag, category);
+        }
+
+        private Action<int>? ReadTransitionGroup(List<Clause> rows, int failure)
+        {
+            if (rows is [var matched, var other] && ReadStateHead(matched.Patterns[2]) is { } state
+                && ReadStateHead(other.Patterns[2]) is { } fallback)
+            {
+                var insertion = ReadQueueInsertion(
+                    matched,
+                    state,
+                    other,
+                    fallback,
+                    failure
+                );
+
+                return insertion is null ? null : _ => insertion();
+            }
+
+            if (rows.Count is not (2 or 3) || rows[^1].Patterns[2] is not Pattern.Variable original
+                || !DistinctBindings(RequestValue(rows[^1]), RequestCaller(rows[^1]), original)
+                || ReadUnchangedResult(rows[^1].Body, original) is not { } unchanged)
+            {
+                return null;
+            }
+
+            Action<int, int>? body = null;
+            if (rows is [var select, _] && ReadStateHead(select.Patterns[2]) is { } checkedState)
+            {
+                if (ReadCheckedStateEffect(select, checkedState) is { } effect)
+                {
+                    body = (reject, _) => effect(reject);
+                }
+            }
+            else if (rows is [var clear, var advance, _]
+                && ReadQueueAlternative(clear, false, true) is { } nil
+                && ReadQueueAlternative(advance, true, true) is { } pending && SameQueue(pending, nil)
+                && MatchesRequest(clear, nil) && MatchesRequest(advance, pending))
+            {
+                body = (reject, branch) => EmitQueueBranches(
+                    pending,
+                    nil,
+                    reject,
+                    branch
+                );
+            }
+
+            if (body is null)
+            {
+                return null;
+            }
+
+            return branch =>
+            {
+                int reject = Label();
+                body(reject, branch);
+                Mark(reject);
+                EmitOwnedRecordHeap(unchanged.Length + 2, 3);
+                EmitStateEnvelope(
+                    unchanged,
+                    XRegisterTag,
+                    2,
+                    null
+                );
+            };
+
+            static bool MatchesRequest(Clause clause, QueueAlternative branch)
+            {
+                string ignored = RequestCaller(clause).Name;
+
+                return RequestValue(clause).Name == branch.Current.Name
+                    && !clause.Patterns.Skip(2).SelectMany(Semantics.Variables).Contains(ignored)
+                    && !LocalFunctionEntries.Walk(clause.Body).OfType<Expr.Match>().Any(match =>
+                        match.Pattern is Pattern.Variable variable && variable.Name == ignored);
+            }
+        }
+
+        private static Pattern.Variable RequestValue(Clause clause) =>
+            (Pattern.Variable)((Pattern.Tuple)clause.Patterns[0]).Items[1];
+
+        private static Pattern.Variable RequestCaller(Clause clause) => (Pattern.Variable)clause.Patterns[1];
+
+        private static Term[]? ReadUnchangedResult(Expr expression, Pattern.Variable state) =>
+            expression is Expr.Tuple { Items: [.., Expr.Variable value] } tuple && value.Name == state.Name
+                && tuple.Items.SkipLast(1).All(item => item is Expr.Literal)
+                ? tuple.Items.SkipLast(1).Cast<Expr.Literal>().Select(item => item.Value).ToArray() : null;
+
+        private Action<int>? ReadCheckedStateEffect(Clause clause, StateHead state)
+        {
+            if (clause.Body is not Expr.Sequence
+                {
+                    Items: [Expr.Match
+                    {
+                        Pattern: var discard,
+                        Value: Expr.Call { Arguments: [Expr.Variable input] } call
+                    }, var result]
+                }
+                || !IsWildcard(discard) || !TryResolveOrdinaryCallTarget(call, out _)
+                || !DistinctBindings(
+                    RequestValue(clause),
+                    RequestCaller(clause),
+                    state.Alias,
+                    new Pattern.Variable(input.Name)
+                )
+                || ReadUnchangedResult(result, state.Alias) is not { } prefix)
+            {
+                return null;
+            }
+
+            int key = state.Fields.ToList().FindIndex(item => item is Pattern.Variable v && v.Name == RequestValue(clause).Name);
+            int field = state.Fields.ToList().FindIndex(item => item is Pattern.Variable v && v.Name == input.Name);
+            if (key < 1 || field < 1 || !ContainsOnlyFields(state, key, field))
+            {
+                return null;
+            }
+
+            return reject =>
+            {
+                owner.EmitRecordTest(
+                    reject,
+                    XRegisterTag,
+                    2,
+                    state.Tag,
+                    state.Width
+                );
+                owner.EmitTuplePart(2, key, 0);
+                owner.Op(ExactEqualTest, LabelTag, reject);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 4);
+                EmitFrameAllocation(3, 1);
+                SaveOutgoingX(2, 0);
+                owner.EmitTuplePart(2, field, 0);
+                EmitBranchCall(call, location);
+                EmitOwnedRecordHeap(prefix.Length + 2, 0);
+                EmitStateEnvelope(
+                    prefix,
+                    YRegisterTag,
+                    0,
+                    1
+                );
+            };
+        }
+
+        private Action? ReadQueueInsertion(
+            Clause first,
+            StateHead state,
+            Clause second,
+            StateHead fallback,
+            int failure
+        )
+        {
+            var current = RequestValue(first);
+            if (state.Width != fallback.Width || state.Tag.Name != fallback.Tag.Name
+                || first.Body is not Expr.Sequence
+                {
+                    Items: [Expr.Match
+                    {
+                        Pattern: Pattern.Variable token,
+                        Value: Expr.Call { Arguments: [Expr.Literal category, Expr.Variable target] } acquire
+                    }, var taken]
+                }
+                || !DistinctBindings(
+                    current,
+                    RequestCaller(first),
+                    state.Alias,
+                    token
+                )
+                || target.Name != current.Name || !TryResolveOrdinaryCallTarget(acquire, out _)
+                || ReadStateResult(taken, state) is not { Update.Fields: [var binding] } success
+                || binding.Value is not Expr.Tuple { Items: [Expr.Literal tag, Expr.Variable who, Expr.Variable reference] }
+                || who.Name != current.Name || reference.Name != token.Name
+                || ReadStateResult(second.Body, fallback) is not { Update.Fields: [var change] } waiting
+                || change.Value is not Expr.Binary
+                {
+                    Operator: ErlangOperators.Append, Left: Expr.Variable list,
+                    Right: Expr.List { Tail: null, Items: [Expr.Tuple pair] }
+                } append
+                || !MatchesVariables(pair.Items, RequestCaller(second), RequestValue(second))
+                || state.Fields[binding.Index] is not Pattern.Literal { Value: Atom closed }
+                || change.Index <= binding.Index || !IsEmptyListPattern(state.Fields[change.Index])
+                || !ContainsOnlyFields(state, binding.Index, change.Index) || !ContainsOnlyFields(fallback, change.Index)
+                || fallback.Fields[change.Index] is not Pattern.Variable queue || queue.Name != list.Name
+                || !DistinctBindings(
+                    RequestValue(second),
+                    RequestCaller(second),
+                    fallback.Alias,
+                    queue
+                ))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int enqueue = Label();
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    2,
+                    state.Tag,
+                    state.Width
+                );
+                owner.EmitTuplePart(2, binding.Index, 0);
+                owner.EmitTuplePart(2, change.Index, 3);
+                owner.EmitAtomTest(0, closed.Name, enqueue);
+                owner.EmitNilTest(XRegisterTag, 3, enqueue);
+                EmitFrameAllocation(5, 2);
+                SaveOutgoingX(4, 0);
+                SaveOutgoingX(2, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    4,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(category.Value, 0);
+                EmitBranchCall(acquire, location);
+                EmitOwnedRecordHeap(state.Width + 1 + 4 + success.Words, 1);
+                EmitBindingTuple(tag.Value);
+                EmitStackRecordUpdate(
+                    state.Width,
+                    1,
+                    false,
+                    (binding.Index, XRegisterTag, 0, TupleTypeBits)
+                );
+                EmitStateEnvelope(
+                    success.Prefix,
+                    XRegisterTag,
+                    0,
+                    2
+                );
+
+                Mark(enqueue);
+                EmitFrameAllocation(5, 1, 3 + ConsHeapWords);
+                SaveOutgoingX(2, 0);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 1);
+                owner.Operand(XRegisterTag, 4);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 1);
+                owner.MoveToX0(XRegisterTag, 3);
+                var at = location;
+                owner.EmitArithmeticLine(append.SourceLine, ref at);
+                Call(ErlangModuleNames.Module, ErlangOperators.Append, 2);
+                EmitOwnedRecordHeap(state.Width + 1 + waiting.Words, 1);
+                EmitStackRecordUpdate(
+                    state.Width,
+                    0,
+                    false,
+                    (change.Index, XRegisterTag, 0, ProperListTypeBits)
+                );
+                EmitStateEnvelope(
+                    waiting.Prefix,
+                    XRegisterTag,
+                    0,
+                    1
+                );
+            };
+        }
+
         private bool TryEmitDeferredRecordFields(
             Clause clause,
             int input,

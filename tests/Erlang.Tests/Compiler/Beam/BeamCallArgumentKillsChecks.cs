@@ -761,6 +761,80 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordJoin = "Record alternatives must preserve entry arguments and projected map roots across calls.";
+
+    private static void VerifyRecordJoins()
+    {
+        const string source = """
+            -module(record_flow).
+            -export([route/3,touch/1,finish/3,cb/1,strict/2,convert/1,build/4,look/2,apply_one/1,transition/2]).
+            -record(inner,{x,y}).
+            -record(outer,{info,data,kind,opt}).
+            -record(s,{ref,pending}).
+            route(A,#{payload:=Base}=M,B)->
+                ?MODULE:finish(A,?MODULE:touch(M),
+                               Base
+                                  #{z=>fun ?MODULE:cb/1,a=>[tag,B,A]}).
+            touch(V)->put(touched,true),V.
+            finish(A,B,C)->{A,B,C}.
+            cb(X)->X.
+            strict(A,M)->?MODULE:finish(A,?MODULE:touch(A),M#{missing:=A}).
+            convert(#{p:=K}=M) when K=:=one; K=:=two ->
+                #{pair:={L,R},v:=V}=M,
+                {ok,[atom_to_list(K),R,L,V]};
+            convert(#{p:=K=three,extra:=A}=M) ->
+                #{pair:={L,R},v:=V}=M,
+                {ok,[atom_to_list(K),A,L,R,V]};
+            convert(#{p:=K=three}=M) ->
+                #{pair:={L,R},v:=V}=M,
+                {ok,[atom_to_list(K),L,R,V]}.
+            build(Kind,R,#outer{info=#inner{x=X,y=Y},data=Db,kind=T,opt=Opt},S)->
+                N=?MODULE:look(Db,name),
+                A=#{kind=>Kind,r=>R,x=>X,y=>Y,n=>N,s=>S},
+                B=case Opt of none->A; _->A#{more=>Opt} end,
+                case Kind of special->B#{type=>apply_one(T)}; _->B end.
+            look(V,name)->put(looked,true),V.
+            apply_one(T)->{type,T}.
+            transition({notice,Ref,kind,P,_},#s{ref={active,P,Ref},pending=[{F,N}|Rest]}=S)->
+                ?MODULE:look(F,name),
+                NewRef=monitor(process,N),
+                {updated,S#s{ref={active,N,NewRef},pending=Rest}};
+            transition({notice,Ref,kind,P,_},#s{ref={active,P,Ref},pending=[]}=S)->
+                {updated,S#s{ref=idle}}.
+            """;
+        var options = new EtfDecodeOptions
+        {
+            ExternalFunctionFactory = (identity, _) => new FunctionTerm(identity, (_, arguments) => ValueTask.FromResult(arguments[0]))
+        };
+        var structure = BeamBinaryHostAccess.Call(
+            BeamBinaryHostAccess.Type("BeamStructureReader"),
+            "Read",
+            new ReadOnlyMemory<byte>(CodeGeneration.CompileBeamModule(source, "record_flow.erl")),
+            options
+        );
+        object code = BeamBinaryHostAccess.Call(BeamBinaryHostAccess.Type("BeamLinkedCodeReader"), "Read", structure);
+        if (!Body("transition").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
+            || Body("transition").Count(i => Opcode(i) == UpdateRecord) != 2
+            || !Body("convert").Any(i => Opcode(i) == SelectValue)
+            || Body("convert").Count(i => Opcode(i) == BadMatch) != 3
+            || !Body("build").Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 4)
+            || !Body("route").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
+            || !Body("route").Any(i => Opcode(i) == IsMap && (string)Property(Items(i, "Operands").Last(), "Kind") == "y")
+            || !Body("strict").Any(i => Opcode(i) == PutMapExact))
+        {
+            throw new InvalidOperationException(WrongRecordJoin);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -792,6 +866,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRangePlans();
         VerifyProjectedLifetimes();
         VerifyCallbackFrames();
+        VerifyRecordJoins();
 
         return Task.CompletedTask;
 
