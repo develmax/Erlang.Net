@@ -6,6 +6,249 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record MaskUpdate(
+            Atom Selector,
+            Expr.Call Recur,
+            Expr.Binary Operation,
+            long Mask
+        );
+
+        private bool TryEmitClosedMaskFold(FunctionDefinition function)
+        {
+            var signature = (function.Name, function.Arity);
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.Arity != 2 || function.IsInlineFailure || owner.IsDeclaredNative(signature)
+                || !entries.TryGetValue(signature, out int entry) || function.Clauses.Count < 4
+                || function.Clauses[^2] is not
+                {
+                    Guard: null, Patterns: [var empty, Pattern.Variable result], Body: Expr.Variable returned
+                }
+                || !IsEmptyListPattern(empty) || !DistinctBindings(result) || result.Name != returned.Name
+                || function.Clauses[^1] is not { Guard: null } fallback || !HasUnconditionalParameters(fallback)
+                || ReadThrow(fallback.Body) is not { } reject)
+            {
+                return false;
+            }
+
+            Atom? tag = null;
+            var updates = new List<MaskUpdate>();
+            var selectors = new HashSet<Atom>();
+            foreach (var clause in function.Clauses.Take(function.Clauses.Count - 2))
+            {
+                if (clause is not
+                    {
+                        Guard: null,
+                        Patterns: [
+                            Pattern.List
+                        {
+                            Items: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom key }, Pattern.Literal { Value: Atom selector }] }],
+                            Tail: Pattern.Variable rest
+                        },
+                            Pattern.Variable accumulator
+                        ],
+                        Body: Expr.Call
+                        {
+                            Module: null, DynamicRemote: false,
+                            Arguments: [
+                                Expr.Variable tail,
+                                Expr.Binary
+                            {
+                                Operator: ErlangOperators.BitwiseOr or ErlangOperators.BitwiseAnd,
+                                Left: Expr.Variable input, Right: var operand
+                            } operation
+                            ]
+                        } recur
+                    }
+                    || recur.Function != function.Name || !DistinctBindings(rest, accumulator)
+                    || rest.Name != tail.Name || accumulator.Name != input.Name || tag is not null && !tag.Equals(key)
+                    || !selectors.Add(selector) || !TryFoldSourceConstant(operand, out var constant) || constant is not Integer mask
+                    || mask.Value < BeamBinaryExtractRangeLimits.MinimumEncodedInteger
+                    || mask.Value > BeamBinaryExtractRangeLimits.MaximumEncodedInteger
+                    || operation.Operator == ErlangOperators.BitwiseOr && mask.Value.Sign < 0)
+                {
+                    return false;
+                }
+
+                tag = key;
+                updates.Add(new(
+                    selector,
+                    recur,
+                    operation,
+                    (long)mask.Value
+                ));
+            }
+
+            if (tag is null || ReadClosedMaskRange(function, updates) is not { } bounds)
+            {
+                return false;
+            }
+
+            // The non-list path still needs X0 for the nil test. Inside the
+            // cons branch every rejection discards the input, so GET_LIST
+            // can put the tail in X0 and the projection can replace the head.
+            updates.Sort((a, b) => TermOrder.Compare(a.Selector, b.Selector, exact: true));
+            int[] targets = updates.Select(_ => Label()).Reverse().ToArray();
+            int nonCons = Label();
+            int invalid = Label();
+            owner.EmitNonemptyList(0, nonCons);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTaggedTuple, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(tag);
+            owner.EmitTuplePart(2, 1, 2);
+            owner.EmitMembershipSelect(2, invalid, updates.Select((update, i) => ((Term)update.Selector, targets[i])));
+
+            for (int i = updates.Count - 1; i >= 0; i--)
+            {
+                Mark(targets[i]);
+                var update = updates[i];
+                var range = MaskResultRange(bounds, update);
+                if (range.Lower == range.Upper)
+                {
+                    owner.EmitConstant(Term.I(range.Lower), 1);
+                }
+                else
+                {
+                    var at = location;
+                    owner.EmitArithmeticLine(update.Operation.SourceLine, ref at);
+                    EmitCheckedArithmetic(update.Operation.Operator, function.Arity);
+                    owner.EmitTypedRegister(
+                        1,
+                        IntegerTypeBits,
+                        bounds.Lower,
+                        bounds.Upper
+                    );
+                    owner.LiteralOperand(Term.I(update.Mask));
+                    owner.Operand(XRegisterTag, 1);
+                }
+
+                EmitTailLocal(owner.LocalCallTarget(function.Name, function.Arity, entry), function.Arity, null);
+            }
+
+            Mark(nonCons);
+            owner.EmitNilTest(XRegisterTag, 0, invalid);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(invalid);
+            if (ReadStackFreeThrow(reject.Call, requireCallerHandler: true) is { } raised)
+            {
+                owner.EmitConstant(reject.Value, 1);
+                owner.EmitConstant(Nil.Value, 2);
+                owner.EmitConstant(Term.A(ErlangExceptionClasses.Throw), 0);
+                EmitRegisterTailTarget(raised, raised.Arguments.Count);
+            }
+            else
+            {
+                owner.EmitConstant(reject.Value, 0);
+                EmitRegisterTailTarget(reject.Call with { Module = ErlangModuleNames.Module }, 1);
+            }
+
+            return true;
+        }
+
+        private (long Lower, long Upper)? ReadClosedMaskRange(FunctionDefinition function, List<MaskUpdate> updates)
+        {
+            long lower = long.MaxValue;
+            long upper = 0;
+            if (!HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (caller, call) =>
+            {
+                if ((caller.Name, caller.Arity) == (function.Name, function.Arity))
+                {
+                    return updates.Any(update => ReferenceEquals(call, update.Recur));
+                }
+
+                if (!TryFoldSourceConstant(call.Arguments[1], out var argument) || argument is not Integer seed
+                    || seed.Value.Sign < 0 || seed.Value > BeamBinaryExtractRangeLimits.MaximumEncodedInteger)
+                {
+                    return false;
+                }
+
+                lower = Math.Min(lower, (long)seed.Value);
+                upper = Math.Max(upper, (long)seed.Value);
+
+                return true;
+            }
+            ) || lower == long.MaxValue)
+            {
+                return null;
+            }
+
+            // Join the entry seeds with all back edges to a fixed point. No
+            // accepted update can introduce a bit beyond the input/mask width.
+            (long Lower, long Upper) before;
+            do
+            {
+                before = (lower, upper);
+                foreach (var update in updates)
+                {
+                    var next = MaskResultRange(before, update);
+                    lower = Math.Min(lower, next.Lower);
+                    upper = Math.Max(upper, next.Upper);
+                }
+            }
+            while (before != (lower, upper));
+
+            return (lower, upper);
+        }
+
+        // beam_bounds:bounds/3 for a nonnegative finite interval and a
+        // constant right operand. Negative AND masks use OTP's coarse
+        // approximation even where exact bit analysis would be stronger.
+        private static (long Lower, long Upper) MaskResultRange((long Lower, long Upper) input, MaskUpdate update)
+        {
+            long mask = update.Mask;
+            if (mask < 0)
+            {
+                return (0, input.Upper);
+            }
+
+            bool union = update.Operation.Operator == ErlangOperators.BitwiseOr;
+            long fixedBits = union ? mask : ~mask & BeamBinaryExtractRangeLimits.MaximumEncodedInteger;
+            long lower = input.Lower;
+            long upper = input.Upper;
+            bool minimize = true;
+            bool maximize = true;
+
+            // For singleton C=D in min_band/max_band and min_bor/max_bor
+            // only the left bound can be adjusted. At the highest feasible
+            // forced bit, clear the lower suffix or set the upper suffix.
+            for (long bit = 1L << System.Numerics.BitOperations.Log2((ulong)fixedBits); bit != 0; bit >>= 1)
+            {
+                if ((fixedBits & bit) == 0)
+                {
+                    continue;
+                }
+
+                if (minimize && (lower & bit) == 0)
+                {
+                    long candidate = (lower | bit) & -bit;
+                    if (candidate <= input.Upper)
+                    {
+                        lower = candidate;
+                        minimize = false;
+                    }
+                }
+
+                if (maximize && (upper & bit) != 0)
+                {
+                    long candidate = (upper - bit) | (bit - 1);
+                    if (candidate >= input.Lower)
+                    {
+                        upper = candidate;
+                        maximize = false;
+                    }
+                }
+            }
+
+            return union ? (lower | mask, upper | mask) : (lower & mask, upper & mask);
+        }
+
         private bool TryEmitCountedMaskAccumulator(FunctionDefinition function)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled

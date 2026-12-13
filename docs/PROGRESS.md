@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2131 brings the small Windows selection to 4/48 whole-file matches. All previous controls remain equal. Targeted rechecks closed both local test failures. [Validation](validation/part-2131-closed-callbacks/README.md).
+
 Two additional whole Windows files match in the 48-file selection. The previous twelve and three controls remain equal. All 298 focused tests passed. [Validation](validation/part-2130-projection-lifetimes/README.md).
 
 Part 2129 confirms 12/12 whole BEAM files, 12/12 native comparisons and 10,718/10,718 local tests. The remaining validation steps passed after correcting Python selection. [Validation](validation/part-2129-connected-windows-gate/README.md).

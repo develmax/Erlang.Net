@@ -321,7 +321,12 @@ internal sealed partial class BeamModuleCompiler
                     // A constructor consumes its operands before writing the result.
                     // Keep every input occupied, including a separate read of the
                     // destination register. The caller proves it dead on failure.
-                    if (index == last && opcode is (PutTuple or PutList)
+                    // Leave a group of adjacent field loads feeding a cons
+                    // intact for ScheduleCheckedPairListArguments. Promoting
+                    // only its suffix would strand the first field across GC.
+                    if (index == last && (opcode == PutTuple || opcode == PutList
+                        && (first == 0 || body[first - 1].Definition.Opcode != GetTupleElement)
+                        && (first + 1 >= last || body[first + 1].Definition.Opcode != GetTupleElement))
                         && position == StackWriteOperand(instruction)
                         && !beforeFirstCall && heaps.Count > 0
                         && body[first].Definition.Opcode == GetTupleElement)

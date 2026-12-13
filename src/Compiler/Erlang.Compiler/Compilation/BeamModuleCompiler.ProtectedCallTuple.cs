@@ -100,7 +100,7 @@ internal sealed partial class BeamModuleCompiler
                                         Items:
                                             [
                                                 Pattern.Literal { Value: Atom kind },
-                                                Pattern.Literal { Value: Atom reason },
+                                                var reasonPattern,
                                                 Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                             ]
                                     }
@@ -123,7 +123,22 @@ internal sealed partial class BeamModuleCompiler
                 body = block.Body;
             }
 
-            if (body is not Expr.Tuple { Items: [Expr.Literal tag, Expr.Call call] })
+            if (body is Expr.Call consumer && reasonPattern is Pattern.Tuple reasonTuple
+                && HasTupleTag(reasonTuple, out Atom reasonTag)
+                && reasonTuple.Items.Skip(1).All(item => item is Pattern.Variable { Name: VariableScopeNames.Wildcard }))
+            {
+                return TryEmitPreparedTryCall(
+                    clause,
+                    consumer,
+                    kind,
+                    reasonTag,
+                    reasonTuple.Items.Count,
+                    constant
+                );
+            }
+
+            if (reasonPattern is not Pattern.Literal { Value: Atom reason }
+                || body is not Expr.Tuple { Items: [Expr.Literal tag, Expr.Call call] })
             {
                 return false;
             }
@@ -138,7 +153,6 @@ internal sealed partial class BeamModuleCompiler
             // The call consumes the incoming operands before the try succeeds.
             // Keep the landingpad operands in X and construct the success tuple after releasing the tag.
             int handler = Label();
-            int unmatched = Label();
             EmitFrameAllocation(EntryCallLiveCount(producer, parameters), 1);
             owner.Op(TryEnter, YRegisterTag, 0);
             owner.Operand(LabelTag, handler);
@@ -151,22 +165,110 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, 0);
             owner.EmitFrameReturn(1);
 
+            EmitConstantCatchLanding(
+                handler,
+                kind,
+                constant,
+                unmatched =>
+                {
+                    owner.Op(ExactEqualTest, LabelTag, unmatched);
+                    owner.Operand(XRegisterTag, 1);
+                    owner.LiteralOperand(reason);
+                }
+            );
+
+            return true;
+        }
+
+        private bool TryEmitPreparedTryCall(
+            Clause clause,
+            Expr.Call call,
+            Atom kind,
+            Atom reasonTag,
+            int reasonArity,
+            Term fallback
+        )
+        {
+            if (recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || clause.Patterns.Count >= FirstReservedXRegister || call.Arguments.Count >= FirstReservedXRegister
+                || !TryResolveOrdinaryCallTarget(call, out string? module)
+                || module is null or ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            var inputs = clause.Patterns.Cast<Pattern.Variable>()
+                .Select((variable, register) => (variable.Name, Register: register))
+                .Where(input => input.Name != VariableScopeNames.Wildcard)
+                .ToDictionary(input => input.Name, input => input.Register, StringComparer.Ordinal);
+            if (ReadCallArgumentConstructions(
+                call.Arguments,
+                -1,
+                new Dictionary<string, int>(),
+                inputs: inputs,
+                isSelf: IsReceiverSelf
+            ) is not { Loads.Count: 0, Moves.Count: 0 } plan)
+            {
+                return false;
+            }
+
+            // beam_ssa_opt:shrink_try hoists the non-throwing prefix. The
+            // constructors and resolved self/0 cannot throw. The actual call
+            // remains protected, with its source line and final argument moves.
+            int handler = Label();
+            EmitFrameAllocation(plan.Live, 1, plan.Constructions.Sum(item => item.HeapWords));
+            EmitCallArgumentConstructions(
+                plan,
+                -1,
+                heapChecked: true,
+                afterConstruction: () =>
+                {
+                    owner.Op(TryEnter, YRegisterTag, 0);
+                    owner.Operand(LabelTag, handler);
+                }
+            );
+            MarkPlannedMapDefault(call, module);
+            owner.EmitCallLine(call, location);
+            Call(module, call.Function, call.Arguments.Count);
+            owner.Op(TryEnd, YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            EmitConstantCatchLanding(
+                handler,
+                kind,
+                fallback,
+                unmatched => EmitDetailRecordTest(
+                    1,
+                    reasonArity,
+                    reasonTag,
+                    unmatched
+                )
+            );
+
+            return true;
+        }
+
+        private void EmitConstantCatchLanding(
+            int handler,
+            Atom kind,
+            Term constant,
+            Action<int> testReason
+        )
+        {
+            // beam_ssa_codegen:cg_try leaves class, reason and raw trace in
+            // X0..X2 when neither test nor the constant fallback needs a call.
+            int unmatched = Label();
             Mark(handler);
             owner.Op(TryCase, YRegisterTag, 0);
             owner.Op(ExactEqualTest, LabelTag, unmatched);
             owner.EmitTypedRegister(0, AtomTypeBits);
             owner.LiteralOperand(kind);
-            owner.Op(ExactEqualTest, LabelTag, unmatched);
-            owner.Operand(XRegisterTag, 1);
-            owner.LiteralOperand(reason);
+            testReason(unmatched);
             owner.EmitConstant(constant, 0);
             owner.EmitFrameReturn(1);
 
             Mark(unmatched);
             owner.Op(Raise, XRegisterTag, 2);
             owner.Operand(XRegisterTag, 1);
-
-            return true;
         }
     }
 }

@@ -24,7 +24,10 @@ internal sealed partial class BeamModuleCompiler
             List<(int Destination, Term Value)> Constants,
             List<(int Destination, int Source)> Moves,
             int Live
-        );
+        )
+        {
+            internal int? SelfRegister { get; init; }
+        }
 
         private (EntryCall Call, CallArgumentConstructions Arguments)? ReadConstructedSelectorCall(
             Expr.Call selector,
@@ -69,7 +72,8 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlyList<(string Name, Expr Value)>? bindings = null,
             bool allowMap = false,
             bool preserveX0 = false,
-            bool stageConsOperands = false
+            bool stageConsOperands = false,
+            Func<Expr.Call, bool>? isSelf = null
         )
         {
             var namedReads = inputs is null ? null : (bindings?.Select(binding => binding.Value) ?? []).Concat(arguments)
@@ -186,6 +190,32 @@ internal sealed partial class BeamModuleCompiler
                 if (expression is Expr.Variable bound && locals?.TryGetValue(bound.Name, out var operand) == true)
                 {
                     return operand;
+                }
+
+                if (expression is Expr.Call bif && isSelf?.Invoke(bif) == true)
+                {
+                    // Only the first non-constant producer may be staged. Its result
+                    // is defined after the heap check and is not an incoming GC root.
+                    if (inputs is null || plan.SelfRegister.HasValue || plan.Constructions.Count != 0)
+                    {
+                        return null;
+                    }
+
+                    int selfRegister = 0;
+                    while (occupied.Contains(selfRegister))
+                    {
+                        selfRegister++;
+                    }
+
+                    if (selfRegister >= FirstReservedXRegister)
+                    {
+                        return null;
+                    }
+
+                    occupied.Add(selfRegister);
+                    plan = plan with { SelfRegister = selfRegister };
+
+                    return new ConstructionOperand(XRegisterTag, selfRegister);
                 }
 
                 if (allowMap && expression is Expr.Map { Base: null } map)
@@ -380,6 +410,11 @@ internal sealed partial class BeamModuleCompiler
             {
                 owner.Op(TestHeap, BeamWire.UnsignedTag, heapWords);
                 owner.Operand(BeamWire.UnsignedTag, plan.Live);
+            }
+
+            if (plan.SelfRegister is int selfRegister)
+            {
+                EmitReceiverSelf(selfRegister);
             }
 
             foreach (var construction in plan.Constructions)

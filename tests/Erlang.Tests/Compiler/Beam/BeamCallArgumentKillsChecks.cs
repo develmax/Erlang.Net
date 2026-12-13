@@ -663,6 +663,104 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackFrame = "Callback frames and exception argument roots must follow the proven entry edges.";
+
+    private static void VerifyCallbackFrames()
+    {
+        const string source = """
+            -module(callback_flow).
+            -export([relay/1,wrap/1,choose/2,ask/0,send/1,action/2,action/3,unsafe/1,handler/1,strict/1,
+                     run/2,neg/2,finish/3]).
+            choose(Name,L) ->
+                Rows=[{?MODULE,fun a/1},{?MODULE,fun b/1}],
+                walk(Rows,Name,clean(L)).
+            a(one)->true;
+            a(two)->true;
+            a({other,_})->true;
+            a(_)->false.
+            b({three,_,_})->true;
+            b(three)->true;
+            b(_)->false.
+            clean(L) ->
+                L1=pass(L,fun a/1,x),
+                pass(L1,fun b/1,y).
+            pass(L,_,_) -> L.
+            walk([],N,L) -> done(N,L);
+            walk([{M,F}|T],N,L) ->
+                case lists:any(F,L) of
+                    true -> {Y,Z}=lists:partition(fun(X)->F(X) end,L), M:finish(N,Z,Y);
+                    false -> walk(T,N,L)
+                end.
+            done(N,L)->{none,N,L}.
+            finish(N,Z,Y)->{N,Z,Y}.
+            ask()->try ?MODULE:action(ok,{from,self()},forever) catch exit:{missing,_}->absent end.
+            send(V)->try ?MODULE:action(ok,{from,V}) catch exit:{missing,_}->absent end.
+            action(ok,{from,V},forever)->V.
+            action(ok,{from,fail})->exit({missing,server});
+            action(ok,{from,wrong})->exit({missing,server,extra});
+            action(ok,{from,err})->erlang:error({missing,server});
+            action(ok,{from,V})->V.
+            unsafe(V)->try ?MODULE:action(ok,{from,element(1,V)}) catch error:badarg->invalid end.
+            handler(V)->try ?MODULE:action(ok,{from,V}) catch exit:{missing,X}->X end.
+            strict(V)->try ?MODULE:action(ok,{from,V}) catch exit:{missing,other}->absent end.
+            run(K,L)->
+                try A=flags(L,1), finish_flags(K,A)
+                catch throw:invalid->Meta=[{error_info,#{cause=>invalid}}],error(badarg,[K,L],Meta);
+                      error:E->Args=[K,L],error(E,Args,[{error_info,#{module=>test}}])
+                end.
+            flags([{flag,set}|T],A)->flags(T,A bor 1);
+            flags([{flag,clear}|T],A)->flags(T,A band (bnot 1));
+            flags([],A)->A;
+            flags(_,_)->throw(invalid).
+            finish_flags(fail,_)->throw(other);
+            finish_flags(error,_)->error(oops);
+            finish_flags(_,A)->A.
+            neg(K,V)->try ?MODULE:action(K,-V)
+                catch error:E -> Args=[K,V],error(E,Args,[{error_info,#{module=>test}}]) end.
+            relay(L)->_= [action(ok,X) || {X,_} <- L], ok.
+            wrap(X)->case echo(X) of {error,{busy,P}}->{ready,P}; V->V end.
+            echo(X)->X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_flow.erl"));
+        if (Body("wrap").Count(i => Opcode(i) == Return) != 2
+            || !Body("-relay/1-lc$^0/1-0-").Any(i => Opcode(i) == GetList && Value(Items(i, "Operands").Last()) == 0)
+            || !Body("choose").Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 2)
+            || !Body("clean").Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 0)
+            || !Body("walk").Any(i => Opcode(i) == TrimFrame)
+            || Body("walk").Any(i => Opcode(i) == IsTuple)
+            || !Body("-walk/3-fun-0-").Any(i => Opcode(i) == CallFunTyped)
+            || !Body("a").Any(i => Opcode(i) == SelectValue)
+            || !Body("b").Any(i => Opcode(i) == BifTwo)
+            || !Body("ask").Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 1)
+            || !Body("send").TakeWhile(i => Opcode(i) != TryEnter).Any(i => Opcode(i) == PutTuple)
+            || Body("unsafe").TakeWhile(i => Opcode(i) != TryEnter).Any(i => Opcode(i) == PutTuple)
+            || !Body("run").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
+            || !Body("neg").Any(i => Opcode(i) == Swap)
+            || Body("flags").Count(i => Opcode(i) == GcBifTwo) != 1)
+        {
+            throw new InvalidOperationException(WrongCallbackFrame);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("-export([relay", "-export([walk/3,flags/2,relay", StringComparison.Ordinal),
+            "callback_flow.erl"));
+        if (!Body("walk").Any(i => Opcode(i) == IsTuple)
+            || Body("-walk/3-fun-0-").Any(i => Opcode(i) == CallFunTyped)
+            || Body("flags").Count(i => Opcode(i) == GcBifTwo) != 2)
+        {
+            throw new InvalidOperationException(WrongCallbackFrame);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -693,6 +791,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedFolds();
         VerifyRangePlans();
         VerifyProjectedLifetimes();
+        VerifyCallbackFrames();
 
         return Task.CompletedTask;
 

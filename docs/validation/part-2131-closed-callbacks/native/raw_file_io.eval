@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(), M=raw_file_io,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+{ok,F}=M:open(File,[read,binary]),{ok,<<"FOR1">>}=file:read(F,4),ok=file:close(F),
+{ok,G}=M:open(File,[read]),{ok,"FOR1"}=file:read(G,4),ok=file:close(G), {error,enoent}=M:open(File++".missing",[read,binary]),
+io:format("~w ok~n",[M]),halt().

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The direct compiler also matches atomics and raw_file_io in full. ct_hooks_lock has 11/13 matching instruction bodies and still differs at file level. Native execution covers selected paths only. [Validation](validation/part-2131-closed-callbacks/README.md).
+
 The direct emitter now matches tftp_sup and asn1ct_name byte for byte. Six changed modules passed selected ERTS probes. The other 46 scout images still differ. [Validation](validation/part-2130-projection-lifetimes/README.md).
 
 Twelve byte-identical images and selected native contracts are confirmed. A disjoint 48-image scout still differs. The complete release remains open. [Validation](validation/part-2129-connected-windows-gate/README.md).

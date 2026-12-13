@@ -434,6 +434,28 @@ internal sealed partial class BeamModuleCompiler
                 // The SSA handler can use the trace both for rethrow and in another catch arm.
                 return ThrowHandling.StackObserved;
             }
+
+            // beam_ssa_throw:ois_successors/2 follows every switch edge,
+            // including the default resume of an incomplete class switch.
+            // A singleton class comparison is a branch and can be pruned.
+            var classes = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var alternative in tried.Catches)
+            {
+                if (alternative.Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom exceptionClass }, _, _] }])
+                {
+                    classes.Clear();
+                    break;
+                }
+
+                classes.Add(exceptionClass.Name);
+            }
+
+            if (classes.Count > 1 && (!classes.Contains(ErlangExceptionClasses.Throw)
+                || !classes.Contains(ErlangExceptionClasses.Error) || !classes.Contains(ErlangExceptionClasses.Exit)))
+            {
+                return ThrowHandling.StackObserved;
+            }
+
             if (tried.Catches.SelectMany(handler => handler.Patterns)
                 .OfType<Pattern.Tuple>()
                 .Where(tuple => tuple.Items is

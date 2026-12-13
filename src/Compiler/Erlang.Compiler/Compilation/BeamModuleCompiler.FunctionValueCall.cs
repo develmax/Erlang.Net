@@ -9,6 +9,8 @@ internal sealed partial class BeamModuleCompiler
         || expression is not Expr.Fun { SelfName: not null }
             && LocalFunctionEntries.Children(expression).Any(HasFunctionValueCall);
 
+    private readonly HashSet<Expr.Apply> provenCallbackSites = new(ReferenceEqualityComparer.Instance);
+
     private sealed partial class GeneralEmitter
     {
         private bool TryEmitDirectFunctionValueCall(FunctionDefinition function)
@@ -92,6 +94,15 @@ internal sealed partial class BeamModuleCompiler
         {
             var previous = location;
             owner.EmitArithmeticLine(apply.SourceLine, ref previous);
+            if (owner.provenCallbackSites.Contains(apply))
+            {
+                owner.Op(CallFunTyped, AtomTag, owner.Intern(SafeFunctionCallAtom));
+                owner.Operand(BeamWire.UnsignedTag, apply.Arguments.Count);
+                owner.EmitTypedRegister(apply.Arguments.Count, FunTypeBits);
+
+                return;
+            }
+
             owner.Op(CallFun, BeamWire.UnsignedTag, apply.Arguments.Count);
         }
     }

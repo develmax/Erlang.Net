@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2131 extends existing C# closure emission, call construction, checked pair scheduling and throw analysis. Pinned Apache-2.0 OTP beam_bounds, beam_ssa_throw, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen provide the algorithms. No new dependency. [Validation](validation/part-2131-closed-callbacks/README.md).
+
 Part 2130 extends the existing C# liveness graph, entry facts, list lowering and frame trimming. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide the constraints. No new dependency. [Validation](validation/part-2130-projection-lifetimes/README.md).
 
 Part 2129 reused the local C# emitter, BeamCorpus and pinned Apache-2.0 OTP diagnostics. No new library or production code. [Validation](validation/part-2129-connected-windows-gate/README.md).
