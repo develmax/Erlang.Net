@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=logger_disk_log_h,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+#{prev_log_result:=ok,prev_sync_result:=ok,prev_disk_log_info:=undefined,other:=kept}=M:reset_state(name,#{other=>kept}),{error,{badmap,1}}=Reason(fun()->M:reset_state(name,1) end),
+io:format("ok ~p~n",[M]),halt().

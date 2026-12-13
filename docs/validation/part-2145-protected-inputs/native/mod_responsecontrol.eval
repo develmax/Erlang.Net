@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=mod_responsecontrol,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+D=[{status,{400,[],bad}}],{proceed,D}=M:do(setelement(3,erlang:make_tuple(14,undefined,[{1,mod}]),D)),{error,{badrecord,bad}}=Reason(fun()->M:do(bad) end),
+io:format("ok ~p~n",[M]),halt().

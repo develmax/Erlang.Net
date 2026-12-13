@@ -170,7 +170,12 @@ internal sealed partial class BeamModuleCompiler
         return true;
     }
 
-    private void EmitDeclaredFunctionReference(Expr.FunctionReference reference, int entry, int register)
+    private void EmitDeclaredFunctionReference(
+        Expr.FunctionReference reference,
+        int entry,
+        int register,
+        int registerTag = XRegisterTag
+    )
     {
         int index = closures.FindIndex(closure => closure is { Body: null, General: null } && closure.Entry == entry);
         if (index < 0)
@@ -187,7 +192,7 @@ internal sealed partial class BeamModuleCompiler
             { Entry = entry });
         }
         Op(MakeFun, BeamWire.UnsignedTag, index);
-        Operand(XRegisterTag, register);
+        Operand(registerTag, register);
         instructions.WriteByte(ExtendedListOperand);
         Operand(BeamWire.UnsignedTag, 0);
     }

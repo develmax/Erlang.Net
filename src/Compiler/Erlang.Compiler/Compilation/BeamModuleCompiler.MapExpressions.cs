@@ -969,6 +969,11 @@ internal sealed partial class BeamModuleCompiler
             {
                 Mark(invalid);
                 EmitBadMapTuple(source!.Value);
+                if (map.FailureSourceLine > 0)
+                {
+                    owner.EmitLine(new BeamSourceLocation(map.FailureSourceFile ?? location.File, map.FailureSourceLine));
+                }
+
                 owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
                 owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangModuleNames.Error, 1));
             }

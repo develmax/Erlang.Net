@@ -1163,6 +1163,7 @@ public sealed partial class Parser
             nativeRecords.ContainsKey(Current.Text) || importedRecords.ContainsKey(Current.Text) ||
             position + 1 < tokens.Count && tokens[position + 1].Text == ErlangSyntaxTokens.ModuleQualifier)
             return ParseNativeRecord(recordBase);
+        Token constructionToken = tokens[position - 1];
         Token recordToken = Current;
         string name = Name();
         if (!records.TryGetValue(name, out var definition))
@@ -1232,7 +1233,17 @@ public sealed partial class Parser
             Expect(ErlangSyntaxTokens.CloseTuple);
         }
         if (recordBase is null)
-            return new Expr.RecordConstruction(definition, fields, wildcard);
+        {
+            int constructionLine = Array.BinarySearch(sourceLineStarts, constructionToken.Start);
+
+            return new Expr.RecordConstruction(definition, fields, wildcard)
+            {
+                SourceLine = constructionToken.PreprocessorLine != 0
+                    ? constructionToken.PreprocessorLine
+                    : constructionLine >= 0 ? constructionLine + 1 : ~constructionLine,
+                PreprocessorFile = constructionToken.PreprocessorFile
+            };
+        }
         if (wildcard is not null)
             throw RecordError(RecordDiagnostics.WildcardUpdate);
 

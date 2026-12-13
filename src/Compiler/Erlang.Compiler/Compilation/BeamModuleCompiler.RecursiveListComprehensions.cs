@@ -21,6 +21,16 @@ internal sealed partial class BeamModuleCompiler
             return taggedProjection;
         }
 
+        if (ExtractProtectedProjection(function, location, declared) is { } protectedProjection)
+        {
+            return protectedProjection;
+        }
+
+        if (ExtractLookupProjection(function, location, declared) is { } lookupProjection)
+        {
+            return lookupProjection;
+        }
+
         if (ExtractKeyedRows(function, location, declared) is { } keyed)
         {
             return keyed;

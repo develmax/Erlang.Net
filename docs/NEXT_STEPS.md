@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2145 ranking for the 22 residual paths, beginning with the remaining list cursors, guard matrices and callback lifetimes. Preserve 113 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2145-protected-inputs/README.md).
+
 Use the Part 2144 ranking for the 29 residual paths, beginning with record guards and binary update branches. Preserve 106 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2144-protected-folds/README.md).
 
 Use the Part 2143 ranking for the 37 residual paths, beginning with tuple folds, captured builders and protected effects. Preserve 98 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2143-predicate-closures/README.md).

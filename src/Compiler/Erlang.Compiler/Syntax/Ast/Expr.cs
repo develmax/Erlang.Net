@@ -6,7 +6,11 @@ namespace Erlang.Compiler;
 
 public abstract record Expr
 {
-    public sealed record RecordConstruction(RecordDefinition Definition, IReadOnlyList<RecordField> Fields, Expr? Wildcard) : Expr;
+    public sealed record RecordConstruction(RecordDefinition Definition, IReadOnlyList<RecordField> Fields, Expr? Wildcard) : Expr
+    {
+        internal int SourceLine { get; init; }
+        internal string? PreprocessorFile { get; init; }
+    }
     public sealed record RecordTest(Expr Value, string Name, int Arity) : Expr;
     public sealed record RecordAccess(
         Expr Value,

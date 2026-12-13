@@ -1,0 +1,124 @@
+{
+  "diameter_stats": {
+    "total": 43,
+    "equal": 34,
+    "old": 21,
+    "gained": [
+      "'-read/2-lc$^0/1-0-'/1",
+      "'-readr/1-lc$^0/1-0-'/1",
+      "'-sum/1-lc$^0/1-0-'/1",
+      "flush/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "read/1",
+      "reg/2",
+      "sum/1",
+      "update_counter/1",
+      "update_counter/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-read/2-lc$^0/1-0-'/1",
+      "'-readr/1-lc$^0/1-0-'/1",
+      "'-sum/1-lc$^0/1-0-'/1",
+      "flush/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "read/1",
+      "reg/2",
+      "sum/1",
+      "update_counter/1",
+      "update_counter/2"
+    ]
+  },
+  "logger_disk_log_h": {
+    "total": 25,
+    "equal": 25,
+    "old": 14,
+    "gained": [
+      "check_config/1",
+      "check_config/4",
+      "check_h_config/1",
+      "error_notify_new/4",
+      "handle_info/3",
+      "init/2",
+      "maybe_notify_error/5",
+      "maybe_notify_status/5",
+      "merge_default_logopts/2",
+      "open_disk_log/5",
+      "reset_state/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check_config/1",
+      "check_config/4",
+      "check_h_config/1",
+      "error_notify_new/4",
+      "handle_info/3",
+      "init/2",
+      "maybe_notify_error/5",
+      "maybe_notify_status/5",
+      "merge_default_logopts/2",
+      "open_disk_log/5",
+      "reset_state/2"
+    ]
+  },
+  "mod_responsecontrol": {
+    "total": 15,
+    "equal": 12,
+    "old": 4,
+    "gained": [
+      "control/3",
+      "control_if_range/4",
+      "control_match/4",
+      "control_modification_data/3",
+      "control_range/3",
+      "do/1",
+      "do_responsecontrol/1",
+      "strip_date/1"
+    ],
+    "lost": [],
+    "changed": [
+      "control/3",
+      "control_if_range/4",
+      "control_match/4",
+      "control_modification_data/3",
+      "control_range/3",
+      "do/1",
+      "do_responsecontrol/1",
+      "strip_date/1"
+    ]
+  },
+  "versions": {
+    "total": 25,
+    "equal": 17,
+    "old": 8,
+    "gained": [
+      "check/1",
+      "chk_vl/1",
+      "chk_vl_tail/1",
+      "compare/2",
+      "list_check/1",
+      "list_compare/2",
+      "list_to_string/1",
+      "vl2vs/2",
+      "vl2vs_tail/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check/1",
+      "chk_vl/1",
+      "chk_vl_tail/1",
+      "compare/2",
+      "list_check/1",
+      "list_compare/2",
+      "list_to_string/1",
+      "vl2vs/2",
+      "vl2vs_tail/2"
+    ]
+  }
+}

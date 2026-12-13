@@ -1874,6 +1874,119 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDefaultLocations = "Use construction lines for omitted fields and preserve explicit and wildcard call locations.";
+
+    private static void VerifyDefaultLocations()
+    {
+        const string source = """
+            -module(record_site).
+            -export([first/0,second/0,explicit/0,wild/0,wrap/1,strict/1,pair/2,checked/1]).
+            -record(box,{key=os:type(),value={tag,os:type()}}).
+            first() ->
+             #box{}.
+            second() ->
+             #box{}.
+            explicit() ->
+             #box{key=
+              os:type(),value=manual}.
+            wild() ->
+             #box{_=
+              os:type()}.
+            wrap(X) -> try _=strict(X), true catch _:_ -> false end.
+            strict(ok)->ok.
+            pair(A,B) -> try map(strict(A),strict(B)) catch _:_ -> error(badarg,[A,B]) end.
+            map(A,B)->{A,B}.
+            checked([])->true;
+            checked([X])->true=(is_integer(X) andalso X>0);
+            checked([X|Xs])->true=(is_integer(X) andalso X>=0),checked(Xs).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "record_site.erl"));
+        var locations = ((IEnumerable)Property(code, "SourceLocations")).Cast<Term>().ToArray();
+        if (!CallsAt("first", 5) || !CallsAt("second", 7) || !CallsAt("explicit", 10)
+            || !CallsAt("wild", 13) || !Body("pair").Any(item => Opcode(item) == TryCase)
+            || Body("checked").Count(item => Opcode(item) == BadMatch) != 2)
+        {
+            throw new InvalidOperationException(WrongDefaultLocations);
+        }
+
+        bool CallsAt(string name, int expected)
+        {
+            var lines = Body(name).Where(item => Opcode(item) == Line)
+                .Select(item => locations[(int)Value(Items(item, "Operands").Single())]).ToArray();
+
+            return lines.Any(item => item is Cons { Tail: Cons { Head: TupleTerm { Items: [_, Integer number] } } }
+                    && number.Value == expected)
+                && !lines.Any(item => item is Cons { Tail: Cons { Head: TupleTerm { Items: [_, Integer number] } } }
+                    && number.Value == 3);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongDeferredRead = "Keep projected fields before nested tuple guards and track the input binary unit independently from its match context.";
+
+    private static void VerifyDeferredRead()
+    {
+        const string filter = """
+            -module(projected_filter).
+            -export([members/2]).
+            fields({A,B,C}) -> {A,B,C}.
+            members(Source, Key) ->
+                {A,B,C} = fields(Source),
+                case invoke(fun() -> read({Key,A,B,C}) end) of
+                    {failed, Why} -> {error, Why};
+                    {ready, Rows} ->
+                        {ok, [V || {item,{K,X,Y,Z},V} <- Rows,
+                                   K == Key, X == A, Y == B, Z == C]}
+                end.
+            invoke(F) -> F().
+            read(Key) -> {ready,[{item,Key,yes},{item,{other,a,b,c},no},bad]}.
+            """;
+        const string slice = """
+            -module(binary_unit_site).
+            -export([take/1]).
+            -record(span, {width, bytes, marker}).
+
+            take(#span{bytes = Bin} = State) when is_binary(Bin) ->
+                N = State#span.width,
+                if
+                    byte_size(Bin) >= N ->
+                        <<Head:N/binary, Tail/binary>> = Bin,
+                        Next = State#span{bytes = Tail},
+                        {chunk, Head, Next};
+                    byte_size(Bin) < N ->
+                        {end_of_input, Bin, State#span.marker}
+                end;
+            take(Old) ->
+                Upgraded = convert(Old),
+                take(Upgraded).
+
+            convert({old, Bytes, N}) ->
+                #span{width = N, bytes = Bytes, marker = converted}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(filter, "projected_filter.erl"));
+        var fn = Items(code, "Functions").Single(item => ((string)Property(item, "Name")).Contains("-lc$", StringComparison.Ordinal));
+        int start = (int)Property(fn, "FirstInstructionIndex");
+        int end = (int)Property(fn, "EndInstructionIndex");
+        var opcodes = Items(code, "Instructions").Skip(start).Take(end - start).Select(Opcode).ToArray();
+        byte[] image = CodeGeneration.CompileBeamModule(slice, "binary_unit_site.erl");
+        var types = BeamDocumentationEmissionChecks.Chunks(image).Single(chunk => chunk.Id == "Type").Data;
+        int guard = Array.IndexOf(opcodes, IsTuple);
+        if (guard < 2 || opcodes[guard - 1] != GetTupleElement || opcodes[guard - 2] != GetTupleElement
+            || !types.AsSpan(10).StartsWith(new byte[] { 0x80, 0x02, 0x07 })
+            || !types.AsSpan(31).StartsWith(new byte[] { 0x00, 0x02 }))
+        {
+            throw new InvalidOperationException(WrongDeferredRead);
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1922,6 +2035,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPredicateClosures();
         VerifyPackedCalls();
         VerifyTraversal();
+        VerifyDefaultLocations();
+        VerifyDeferredRead();
         VerifyForwardedFlags();
 
         return Task.CompletedTask;
