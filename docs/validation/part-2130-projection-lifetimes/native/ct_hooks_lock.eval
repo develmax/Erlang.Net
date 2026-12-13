@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(), M=ct_hooks_lock,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+{ok,P}=M:start(check), true=is_pid(P), {ok,P}=M:start(check),
+io:format("~w ok~n",[M]),halt().

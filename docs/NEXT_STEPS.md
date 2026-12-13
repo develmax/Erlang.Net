@@ -1,5 +1,7 @@
 # Next steps
 
+Investigate the 46 remaining scout differences, starting with shared frame width, heap and placement proofs. Keep the 17 exact paths as controls and reserve the full run for release acceptance. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
 Prioritize the 48-file direct scout by common frame placement, projection and map-entry proofs. Keep the twelve exact images as controls. [Validation](validation/part-2129-connected-windows-gate/README.md).
 
 Run the local connected regression on the frozen compiler and prioritize the remaining release corpus by shared causes. [Validation](validation/part-2128-source-range-folds/README.md).

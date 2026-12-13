@@ -569,6 +569,100 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjection = "Projected values must survive rejection and only live bindings may span calls.";
+
+    private static void VerifyProjectedLifetimes()
+    {
+        const string source = """
+            -module(projection_flow).
+            -export([lookup/2,request/1,post/1,scan/2,prefix/1,unknown/1,advance/1,start/0,
+                     entry/2,overlap/1,guarded/1,select/2,strict/1,refresh/2]).
+            lookup(L,K) ->
+                case lists:keyfind(K,1,L) of
+                    false -> missing;
+                    {K,N} when N =< 2 -> K;
+                    {K,N} when N > 2 -> list_to_atom(lists:concat([K,N-2]))
+                end.
+            scan([],K) -> K;
+            scan([{K,D}|_],K) -> list_to_atom(lists:concat([K,D]));
+            scan([_|T],K) -> scan(T,K).
+            refresh(L,K) ->
+                case lists:keyfind(K,1,L) of
+                    false -> [{K,2}|L];
+                    {K,N} -> T=lists:keydelete(K,1,L), [{K,N+2}|T]
+                end.
+            request(A) ->
+                P=get(worker), R=monitor(process,P), P ! {self(),A},
+                receive {answer,V} -> V; {'DOWN',R,process,P,Why} -> error({stopped,Why}) end.
+            post(A) -> get(worker) ! {self(),A}, ok.
+            start() ->
+                Me=self(),
+                case get(worker) of
+                    undefined -> put(worker,spawn_link(fun() -> Id=monitor(process,Me), loop({Id,Me},[]) end)), ok;
+                    _ -> reset()
+                end.
+            reset() -> post(empty).
+            loop({R,P}=Context,L) ->
+                receive
+                    {_,empty} -> loop(Context,[]);
+                    {Who,{ask,V}} -> Who ! {answer,scan(L,V)}, loop(Context,L);
+                    {_Who,{bump,V}} -> loop(Context,refresh(L,V));
+                    {'DOWN',R,process,P,Why} -> exit(Why)
+                end.
+            prefix(A) -> bounded(lists:reverse(atom_to_list(A))).
+            bounded([H|T]) -> if H < 68+1, H > 65-1 -> [H|bounded(T)]; true -> [] end.
+            unknown([H|T]) -> if H < 68+1, H > 65-1 -> [H|unknown(T)]; true -> [] end.
+            advance(K) -> lists:reverse(build(K,list_to_integer(K),[],0)).
+            build(K,Limit,A,I) ->
+                Next=I+2,
+                if Next > Limit -> A;
+                   true -> build(K,Limit,[list_to_atom(lists:concat([K,Next]))|A],Next)
+                end.
+            entry(#{left:=L,right:=R,keep:=K}=M,X) -> V=erlang:phash2({X,L,R}), maps:put(K,V,M).
+            overlap(#{x:=A,y:=A}) -> erlang:phash2(A).
+            guarded(#{x:=X}) when X>0 -> X;
+            guarded(M) -> M.
+            select(L,P) -> [I || {I,Q,_,_} <- L, Q =:= P].
+            strict(L) -> [I || {I,_} <:- L].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projection_flow.erl"));
+        if (Body("loop").Count(i => Opcode(i) == TrimFrame) != 3
+            || Body("loop").Any(i => Opcode(i) == GetTupleElement && (string)Property(Items(i, "Operands").First(), "Kind") == "y")
+            || Body("request").Count(i => Opcode(i) == RemoveMessage) != 2
+            || !Body("post").Any(i => Opcode(i) == Swap)
+            || !Body("scan").Any(i => Opcode(i) == GetList && Value(Items(i, "Operands").Last()) == 0)
+            || Body("bounded").Count(i => Opcode(i) == IsGreaterOrEqual) != 2
+            || Body("unknown").Count(i => Opcode(i) == IsGreaterOrEqual) == 2
+            || !Body("build").Any(i => Opcode(i) == AllocateHeap)
+            || !Body("lookup").Any(i => Opcode(i) == CaseEnd)
+            || !Body("refresh").Any(i => Opcode(i) == CaseEnd)
+            || Array.FindIndex(Body("entry"), i => Opcode(i) == GetMapElements) is not > 0
+            || Array.FindIndex(Body("entry"), i => Opcode(i) == GetMapElements)
+                >= Array.FindIndex(Body("entry"), i => Opcode(i) is Allocate or AllocateHeap)
+            || !Body("overlap").Any(i => Opcode(i) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongProjection);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("-export([lookup", "-export([loop/2,bounded/1,lookup", StringComparison.Ordinal),
+            "projection_flow.erl"));
+        if (!Body("loop").TakeWhile(i => Opcode(i) != Allocate).Any(i => Opcode(i) == IsTuple)
+            || Body("bounded").Count(i => Opcode(i) == IsGreaterOrEqual) == 2)
+        {
+            throw new InvalidOperationException(WrongProjection);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -598,6 +692,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMessageLifetimes();
         VerifyCheckedFolds();
         VerifyRangePlans();
+        VerifyProjectedLifetimes();
 
         return Task.CompletedTask;
 

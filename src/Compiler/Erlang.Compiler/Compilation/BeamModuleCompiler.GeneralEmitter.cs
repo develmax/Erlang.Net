@@ -59,15 +59,15 @@ internal sealed partial class BeamModuleCompiler
                 or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
                 }];
             bool optionDispatch = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
+                    Value: Expr.Call
                     {
-                        Value: Expr.Call
-                        {
-                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                    }
-                }];
+                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                }
+            }];
             bool detailTab = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -78,30 +78,30 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }]
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match, Expr.Call, Expr.Call, Expr.Match,
                     Expr.Match { Value: Expr.Call { Function: AutoImportNames.Apply } }, Expr.Call, Expr.Call, Expr.Variable]
-                    }
-                }];
+                        }
+                    }];
             bool pageRecord = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                    }
-                }];
+                }
+            }];
             bool mapDefaultCase = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                    }
-                }];
+                }
+            }];
             bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -120,10 +120,10 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }];
             bool interleavedCalls = function.Clauses is [
-            {
-                Patterns: [], Body: Expr.Sequence
-                { Items: [Expr.Call, Expr.Match, .., Expr.Call, Expr.List or Expr.Binary { Operator: ErlangOperators.Append }] }
-            }];
+                {
+                    Patterns: [], Body: Expr.Sequence
+                    { Items: [Expr.Call, Expr.Match, .., Expr.Call, Expr.List or Expr.Binary { Operator: ErlangOperators.Append }] }
+                }];
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
@@ -214,10 +214,10 @@ internal sealed partial class BeamModuleCompiler
             bool recordPredicate = function.Clauses is [{ Body: var recordBody }] && ReadRecordTest(recordBody) is not null;
             bool numericComparison = function.Clauses is [{ Body: Expr.Binary binary }] && IsNumericEquality(binary);
             bool subtraction = function.Clauses is [
-                {
-                    Body: Expr.Binary { Operator: ErlangOperators.Minus }
+            {
+                Body: Expr.Binary { Operator: ErlangOperators.Minus }
                 or Expr.Unary { Operator: ErlangOperators.Minus, Operand: not Expr.Literal }
-                }];
+            }];
             bool functionReference = function.Clauses is [{ Body: Expr.Call or Expr.Tuple or Expr.List } referenceClause]
                 && LocalFunctionEntries.Walk(referenceClause.Body).Any(expression => expression is Expr.FunctionReference);
             bool conditional = function.Clauses is [{ Body: Expr.If or Expr.Block }]
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-                {
-                    Patterns: [Pattern.Variable key],
-                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+            {
+                Patterns: [Pattern.Variable key],
+                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -896,7 +896,7 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            if (TryEmitPairedListAccumulator(function)
+            if (TryEmitIncreasingConsLoop(function) || TryEmitPairedListAccumulator(function)
                 || TryEmitCounteredTupleConsAccumulator(function, owner.nextLabel - 2)
                 || TryEmitDeferredTupleAccumulator(function, owner.nextLabel - 2)
                 || TryEmitCountedMaskAccumulator(function) || TryEmitGuardedMaskAccumulatorEntry(function)
@@ -1743,6 +1743,29 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
+            // A unique, unguarded map head can reject directly at func_info. Treat the
+            // projected fields as entry values only for liveness and register allocation.
+            int entryWidth = function.Arity;
+            if (recursiveClosure is null && entryInfo is null && !owner.ModuleOptimizationDisabled
+                && owner.SsaTypeInferenceEnabled && owner.receiveScratchRegisters is null
+                && !owner.IsDeclaredNative((function.Name, function.Arity))
+                && clauses.Count == 1 && function.Clauses.Count == 1 && clauses[0].Guard is null
+                && clauses[0].Body is Expr.Call or Expr.Sequence { Items: [Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call }, ..] }
+                && ReadEntryMapProjection(clauses[0]) is { } projection)
+            {
+                var projectedClause = clauses[0] with
+                {
+                    Patterns = projection.Parameters.Select(name => (Erlang.Pattern)new Pattern.Variable(name)).ToArray()
+                };
+                if (ReadUsedEntryParameters(projectedClause) is { } used
+                    && projection.Fields.All(field => used.Contains(field.Variable.Name)))
+                {
+                    EmitEntryMapProjection(projection, function.Arity, functionInfo);
+                    clauses = [projectedClause];
+                    entryWidth = projection.Parameters.Length;
+                }
+            }
+
             Pattern?[]? entryPatterns = null;
             (bool Shape, bool Arity, bool Tag)[]? sharedEntryTests = null;
             Expr? entryGuard = null;
@@ -1863,18 +1886,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -1883,13 +1906,13 @@ internal sealed partial class BeamModuleCompiler
             }
             var entryRegisters = new Dictionary<string, int>(StringComparer.Ordinal);
             HashSet<string>? entrySurvivors = null;
-            int nextEntryRegister = function.Arity;
+            int nextEntryRegister = entryWidth;
             if (entryBindings != 0 && clauses[0].Body is Expr.Sequence entryBody)
             {
                 var continuation = new Expr.Sequence(entryBody.Items.Skip(entryBindings).ToArray());
                 usedParameters = ReadUsedEntryParameters(new Clause(clauses[0].Patterns, null, continuation))
                     ?? usedParameters;
-                if (function.Arity + entryBindings <= FirstReservedXRegister)
+                if (entryWidth + entryBindings <= FirstReservedXRegister)
                 {
                     var candidates = clauses[0].Patterns.Concat(entryBody.Items.Take(entryBindings)
                         .Cast<Expr.Match>().Select(match => match.Pattern)).ToArray();
@@ -1898,7 +1921,7 @@ internal sealed partial class BeamModuleCompiler
 
                 if (usedParameters is not null)
                 {
-                    for (int index = 0; index < function.Arity; index++)
+                    for (int index = 0; index < entryWidth; index++)
                     {
                         string parameter = ((Pattern.Variable)clauses[0].Patterns[index]).Name;
                         if (!usedParameters.Contains(parameter))
@@ -2051,7 +2074,7 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            int live = entryCaseArguments?.Live ?? function.Arity;
+            int live = entryCaseArguments?.Live ?? entryWidth;
             int headRegister = -1;
             int tailRegister = -1;
             bool checkedConsHead = false;
@@ -2121,7 +2144,7 @@ internal sealed partial class BeamModuleCompiler
             int entryHeapWords = entryCaseArguments?.Constructions.Sum(construction => construction.HeapWords)
                 ?? firstCall?.ConstructedArgument?.HeapWords ?? 0;
             EmitFrameAllocation(live, frameSize, heapWords: entryHeapWords);
-            int[] arguments = new int[function.Arity];
+            int[] arguments = new int[entryWidth];
             int argumentBase = nextSlot;
             Expr.Case? foldedEntryCase = entryCallCase is not null && ReferenceEquals(clauses[0].Body, entryCallCase)
                 ? FoldEntryCaseFallback(entryCallCase, clauses[0].Patterns) : null;
@@ -11230,10 +11253,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Variable result],
-                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                            }],
+                        {
+                            Guard: null, Patterns: [Pattern.Variable result],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                        }],
                         Catches: [var handler]
                     }
                 }
@@ -16469,10 +16492,10 @@ internal sealed partial class BeamModuleCompiler
                     JumpTo(done);
                 }
                 else if (expression.Clauses is [
-                {
-                    Guard: null, Patterns: [Pattern.Variable success],
-                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                }]
+                    {
+                        Guard: null, Patterns: [Pattern.Variable success],
+                        Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                    }]
                     && success.Name != VariableScopeNames.Wildcard && success.Name == value.Name
                     && !variables.ContainsKey(success.Name))
                 {

@@ -18,6 +18,29 @@ internal sealed partial class BeamModuleCompiler
                 return TryEmitLiteralMapFieldTail(function);
             }
 
+            if (ReadEntryMapProjection(clause) is not { } projection
+                || projection.Fields.Any(field => !call.Arguments.OfType<Expr.Variable>().Any(value => value.Name == field.Variable.Name))
+                || ReadEntryCall(call, projection.Parameters) is not { } tail)
+            {
+                return false;
+            }
+
+            EmitEntryMapProjection(projection, function.Arity, owner.nextLabel - 2);
+            EmitEntryCallArguments(tail);
+            owner.Op(TailLocalCall, BeamWire.UnsignedTag, call.Arguments.Count);
+            owner.Operand(LabelTag, entries[(call.Function, call.Arguments.Count)]);
+
+            return true;
+        }
+
+        private sealed record EntryMapProjection(
+            int Input,
+            (Atom Key, Pattern.Variable Variable)[] Fields,
+            string[] Parameters
+        );
+
+        private static EntryMapProjection? ReadEntryMapProjection(Clause clause)
+        {
             int mapInput = -1;
             (Atom Key, Pattern.Variable Variable)[]? fields = null;
             var parameters = new List<string>();
@@ -41,7 +64,7 @@ internal sealed partial class BeamModuleCompiler
                     || ReadAtomMapFields(map) is not { Length: > 0 } projected
                     || projected.Any(field => field.Variable.Name == VariableScopeNames.Wildcard))
                 {
-                    return false;
+                    return null;
                 }
 
                 mapInput = index;
@@ -49,21 +72,27 @@ internal sealed partial class BeamModuleCompiler
                 parameters.Add(aliasName);
             }
 
-            if (fields is null || function.Arity + fields.Length >= FirstReservedXRegister)
+            if (fields is null || clause.Patterns.Count + fields.Length >= FirstReservedXRegister)
             {
-                return false;
+                return null;
             }
 
             parameters.AddRange(fields.Select(field => field.Variable.Name));
             string[] names = parameters.Where(name => name != VariableScopeNames.Wildcard).ToArray();
-            if (names.Distinct(StringComparer.Ordinal).Count() != names.Length
-                || fields.Any(field => !call.Arguments.OfType<Expr.Variable>().Any(value => value.Name == field.Variable.Name))
-                || ReadEntryCall(call, parameters.ToArray()) is not { } tail)
+            if (names.Distinct(StringComparer.Ordinal).Count() != names.Length)
             {
-                return false;
+                return null;
             }
 
-            int failure = owner.nextLabel - 2;
+            return new EntryMapProjection(mapInput, fields, parameters.ToArray());
+        }
+
+        private void EmitEntryMapProjection(EntryMapProjection projection, int arity, int failure)
+        {
+            // Keep the original X arguments intact on either failure. As in beam_block,
+            // a later independent extraction precedes earlier ones in the combined list.
+            int mapInput = projection.Input;
+            var fields = projection.Fields;
             EmitMapTest(mapInput, failure);
             owner.Op(GetMapElements, LabelTag, failure);
             owner.EmitTypedRegister(mapInput, MapTypeBits);
@@ -72,14 +101,8 @@ internal sealed partial class BeamModuleCompiler
             for (int index = fields.Length - 1; index >= 0; index--)
             {
                 owner.LiteralOperand(fields[index].Key);
-                owner.Operand(XRegisterTag, function.Arity + index);
+                owner.Operand(XRegisterTag, arity + index);
             }
-
-            EmitEntryCallArguments(tail);
-            owner.Op(TailLocalCall, BeamWire.UnsignedTag, call.Arguments.Count);
-            owner.Operand(LabelTag, entries[(call.Function, call.Arguments.Count)]);
-
-            return true;
         }
 
         private bool TryEmitLiteralMapFieldTail(FunctionDefinition function)
@@ -113,7 +136,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Fields:
                         [
-                        { Key: Expr.Literal { Value: Atom field }, Value: Pattern.Literal { Value: Atom expected } }
+                            { Key: Expr.Literal { Value: Atom field }, Value: Pattern.Literal { Value: Atom expected } }
                         ]
                     } || binding.Name == VariableScopeNames.Wildcard)
                 {

@@ -1,5 +1,7 @@
 # Project progress
 
+Two additional whole Windows files match in the 48-file selection. The previous twelve and three controls remain equal. All 298 focused tests passed. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
 Part 2129 confirms 12/12 whole BEAM files, 12/12 native comparisons and 10,718/10,718 local tests. The remaining validation steps passed after correcting Python selection. [Validation](validation/part-2129-connected-windows-gate/README.md).
 
 Part 2128 matched all twelve requested Windows BEAM files byte for byte and retained all three independent controls. [Validation](validation/part-2128-source-range-folds/README.md).

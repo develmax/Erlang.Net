@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The direct emitter now matches tftp_sup and asn1ct_name byte for byte. Six changed modules passed selected ERTS probes. The other 46 scout images still differ. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
 Twelve byte-identical images and selected native contracts are confirmed. A disjoint 48-image scout still differs. The complete release remains open. [Validation](validation/part-2129-connected-windows-gate/README.md).
 
 All 266 normalized functions and all twelve files match in this cohort. Other Windows release paths remain outside this measurement. [Validation](validation/part-2128-source-range-folds/README.md).

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(), M=asn1ct_name,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+ok=M:start(), Pid=get(M), true=is_pid(Pid), Pid ! {self(),{ignored,z}}, Pid ! {'DOWN',make_ref(),process,self(),fake},
+a=M:curr(a), []=M:all(a), a1=M:next(a), {'EXIT','cant get prev of none'}=(catch M:prev(a)),
+ok=M:new(a), a=M:prev(a), ok=M:new(b), ok=M:new(a), a1=M:prev(a), a3=M:next(a), [a1,a2]=M:all(a), b1=M:curr(b),
+ok=M:start(), Pid=get(M), []=M:all(a), ok=M:new(a), ok=M:clear(), a=M:curr(a), true=is_process_alive(Pid),
+io:format("~w ok~n",[M]),halt().

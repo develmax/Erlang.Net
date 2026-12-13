@@ -10,6 +10,81 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitBoundedListPrefix(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Body: Expr.If
+                    {
+                        Clauses: [
+                        {
+                            Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.AndAlso,
+                                Left: Expr.Binary { Operator: ErlangOperators.Less, Left: Expr.Variable first, Right: var high },
+                                Right: Expr.Binary { Operator: ErlangOperators.Greater, Left: Expr.Variable second, Right: var low }
+                            },
+                            Body: Expr.List
+                            {
+                                Items: [Expr.Variable value], Tail: Expr.Call
+                                { Module: null, DynamicRemote: false, Arguments: [Expr.Variable rest] } recur
+                            }
+                        },
+                        {
+                            Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                            Body: Expr.List { Items: [], Tail: null }
+                        }]
+                    }
+                }]
+                || !DistinctBindings(head, tail) || first.Name != head.Name || second.Name != head.Name
+                || value.Name != head.Name || rest.Name != tail.Name || recur.Function != function.Name
+                || !AttributeLiteral.TryNormalizeConstant(high, out var upper) || upper is not Integer maximum
+                || !AttributeLiteral.TryNormalizeConstant(low, out var lower) || lower is not Integer minimum
+                || !CanUseEntryTypeFacts()
+                || owner.ReadResultAlternatives()?.ReadListElements((function.Name, 1), 0) is not { } elements
+                || maximum.Value > elements.Upper || minimum.Value < elements.Lower - 1L
+                || minimum.Value + 1 >= maximum.Value)
+            {
+                return false;
+            }
+
+            // Only integer elements permit replacing strict comparisons with
+            // inclusive bounds. The second test sees the first test's interval.
+            int stop = Label();
+            owner.EmitNonemptyList(0, failure);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsGreaterOrEqual, LabelTag, stop);
+            owner.LiteralOperand(Term.I((long)maximum.Value - 1));
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                elements.Lower,
+                elements.Upper
+            );
+            owner.Op(IsGreaterOrEqual, LabelTag, stop);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                elements.Lower,
+                (long)maximum.Value - 1
+            );
+            owner.LiteralOperand(Term.I((long)(minimum.Value + 1)));
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            EmitBranchCall(recur, location);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(stop);
+            owner.EmitLiteralReturn(Nil.Value);
+
+            return true;
+        }
+
         private bool TryEmitResultListLoop(FunctionDefinition function, int failure)
         {
             if (recursiveClosure is not null || owner.receiveScratchRegisters is not null || !owner.SsaTypeInferenceEnabled

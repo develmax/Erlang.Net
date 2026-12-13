@@ -6,6 +6,325 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record StateTransition(
+            Atom Tag,
+            Expr.Call Handler,
+            Atom? Reply,
+            Expr.Binary? Send
+        );
+
+        private bool HasMonitorSeed(FunctionDefinition caller, Expr.Call site)
+        {
+            if (site.Arguments is not [Expr.Tuple { Items: [Expr.Variable token, Expr.Variable target] }, _])
+            {
+                return false;
+            }
+
+            // The closure must capture self from this scope. An arbitrary pair
+            // or a second way to enter the loop needs the ordinary head checks.
+            foreach (var clause in caller.Clauses)
+            {
+                if (clause.Body is not Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable pid,
+                            Value: Expr.Call
+                            {
+                                Module: null or ErlangModuleNames.Module, DynamicRemote: false,
+                                Function: AutoImportNames.Self, Arguments: []
+                            } self
+                        }, var continuation]
+                    }
+                    || pid.Name != target.Name || !owner.ResolvesErlangBif(self))
+                {
+                    continue;
+                }
+
+                foreach (var closure in LocalFunctionEntries.Walk(continuation).OfType<Expr.Fun>())
+                {
+                    if (closure is
+                        {
+                            SelfName: null, Clauses: [
+                                {
+                                    Patterns: [], Guard: null,
+                                    Body: Expr.Sequence
+                                    {
+                                        Items: [
+                            Expr.Match
+                                        {
+                                            Pattern: Pattern.Variable reference,
+                                            Value: Expr.Call
+                                            {
+                                                Module: null or ErlangModuleNames.Module, DynamicRemote: false,
+                                                Function: AutoImportNames.Monitor, Arguments: [_, Expr.Variable watched]
+                                            } monitor
+                                        }, var tail]
+                                    }
+                                }]
+                        }
+                        && ReferenceEquals(site, tail) && reference.Name == token.Name && watched.Name == pid.Name
+                        && DistinctBindings(pid, reference) && owner.ResolvesErlangBif(monitor)
+                        && LocalFunctionEntries.Walk(continuation).Count(expr => expr is Expr.Fun) == 1)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private bool TryEmitMonitoredStateLoop(FunctionDefinition function, Clause clause)
+        {
+            if (!owner.ReceiveOptimizationEnabled || !CanUseEntryTypeFacts()
+                || clause.Patterns is not [AliasPattern alias, Pattern.Variable state]
+                || !TryReadPatternAlias(alias, out var pair, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Variable reference, Pattern.Variable pid] }
+                || !DistinctBindings(
+                    pair,
+                    state,
+                    reference,
+                    pid
+                )
+                || clause.Body is not Expr.Receive { Timeout: null, After: null, Clauses: var arms }
+                || arms.Count < 4 || arms.Any(arm => arm.Guard is not null)
+                || arms[0] is not
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable ignored, Pattern.Literal { Value: Atom reset }] }],
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false,
+                        Arguments: [Expr.Variable saved, Expr.List { Tail: null, Items: [] }]
+                    } clear
+                }
+                || !IsWildcard(ignored) && !DistinctBindings(
+                    pair,
+                    state,
+                    reference,
+                    pid,
+                    ignored
+                )
+                || saved.Name != pair.Name || clear.Function != function.Name
+                || arms[^1] is not
+                {
+                    Patterns: [Pattern.Tuple
+                    {
+                        Items: [
+                    Pattern.Literal { Value: Atom eventTag }, Pattern.Variable token, Pattern.Literal { Value: Atom kind },
+                    Pattern.Variable target, Pattern.Variable reason]
+                    }],
+                    Body: Expr.Call
+                    {
+                        Module: null or ErlangModuleNames.Module, Function: AutoImportNames.Exit,
+                        DynamicRemote: false, Arguments: [Expr.Variable detail]
+                    } terminate
+                }
+                || token.Name != reference.Name || target.Name != pid.Name || detail.Name != reason.Name
+                || !DistinctBindings(
+                    pair,
+                    state,
+                    reference,
+                    pid,
+                    reason
+                ) || !owner.ResolvesErlangBif(terminate)
+                || !entries.TryGetValue((function.Name, 2), out int entry))
+            {
+                return false;
+            }
+
+            var transitions = new List<StateTransition>();
+            var edges = new HashSet<Expr.Call>(ReferenceEqualityComparer.Instance) { clear };
+            foreach (var arm in arms.Skip(1).SkipLast(1))
+            {
+                if (arm.Patterns is not [Pattern.Tuple
+                    {
+                        Items: [Pattern.Variable sender,
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable input] }]
+                    }]
+                    || !DistinctBindings(
+                        pair,
+                        state,
+                        reference,
+                        pid,
+                        sender,
+                        input
+                    )
+                    || transitions.Any(transition => transition.Tag.Name == tag.Name))
+                {
+                    return false;
+                }
+
+                var tail = arm.Body;
+                Expr.Binary? send = null;
+                Atom? reply = null;
+                Expr.Call? handler = null;
+                if (tail is Expr.Sequence
+                    {
+                        Items: [Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send,
+                            Left: Expr.Variable recipient, Right: Expr.Tuple { Items: [Expr.Literal { Value: Atom result }, Expr.Call query] }
+                        } message,
+                    var next]
+                    } && recipient.Name == sender.Name)
+                {
+                    tail = next;
+                    reply = result;
+                    handler = query;
+                    send = message;
+                }
+
+                if (tail is not Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable context, var value] } recur
+                    || context.Name != pair.Name || recur.Function != function.Name
+                    || reply is not null && (value is not Expr.Variable pass || pass.Name != state.Name))
+                {
+                    return false;
+                }
+
+                handler ??= value as Expr.Call;
+                if (handler is null || !MatchesVariables(handler.Arguments, state, input) || !TryResolveOrdinaryCallTarget(handler, out _))
+                {
+                    return false;
+                }
+
+                transitions.Add(new StateTransition(
+                    tag,
+                    handler,
+                    reply,
+                    send
+                ));
+                edges.Add(recur);
+            }
+
+            bool seeded = false;
+            if (!HasOnlyLocalCalls(function, 2, (caller, site) => edges.Contains(site)
+                || (seeded = HasMonitorSeed(caller, site))) || !seeded)
+            {
+                return false;
+            }
+            const int frame = 4;
+            const int pairSlot = 3;
+            const int stateSlot = 2;
+            const int refSlot = 1;
+            const int pidSlot = 0;
+            int loop = Label();
+            int down = Label();
+            int command = Label();
+            var ordered = transitions.OrderBy(t => t.Tag, Comparer<Atom>.Create(CompareAtoms)).ToArray();
+            var blocks = ordered.Reverse().Select(t => (Transition: t, Target: Label())).ToArray();
+            int simple = Label();
+            int skip = Label();
+            int wait = Label();
+            int destination = owner.LocalCallTarget(function.Name, 2, entry);
+            EmitFrameAllocation(2, frame);
+            SaveOutgoingX(1, stateSlot);
+            SaveOutgoingX(0, pairSlot);
+            SaveRequestField(0, 0, refSlot);
+            SaveRequestField(0, 1, pidSlot);
+            Mark(loop);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTuple, LabelTag, skip);
+            owner.Operand(XRegisterTag, 0);
+            EmitTwoArities(
+                2,
+                command,
+                5,
+                down,
+                skip
+            );
+            Mark(down);
+            for (int field = 0; field < 4; field++)
+            {
+                owner.EmitTuplePart(0, field, field + 1);
+            }
+
+            owner.EmitAtomTest(1, eventTag.Name, skip);
+            owner.EmitAtomTest(3, kind.Name, skip);
+            EmitReceiveCompare(
+                2,
+                refSlot,
+                skip,
+                true
+            );
+            owner.Op(ExactEqualTest, LabelTag, skip);
+            owner.Operand(XRegisterTag, 4);
+            owner.EmitTypedRegister(pidSlot, PidTypeBits, registerTag: YRegisterTag);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitTuplePart(0, 4, 0);
+            EmitBranchTail(terminate, frame, location);
+
+            Mark(command);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(IsTuple, LabelTag, simple);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, skip);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitAtomMatrixSelection(2, skip, blocks.Reverse().Select(block => (block.Transition.Tag, block.Target)));
+            foreach (var (transition, label) in blocks)
+            {
+                Mark(label);
+                // Only the committed reply path may replace the monitor reference.
+                if (transition.Reply is not null)
+                {
+                    SaveOutgoingX(1, refSlot);
+                }
+
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.instructions.WriteByte(RemoveMessage);
+                if (transition.Reply is null)
+                {
+                    ReloadOutgoingY(stateSlot, 0);
+                    EmitRangeTrim(pairSlot, 1);
+                    EmitBranchCall(transition.Handler, location);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        XRegisterTag,
+                        1
+                    );
+                    ReloadOutgoingY(0, 0);
+                    EmitTailLocal(destination, 2, 1);
+                    continue;
+                }
+
+                EmitRangeTrim(1, 3);
+                ReloadOutgoingY(stateSlot - 1, 0);
+                var at = EmitBranchCall(transition.Handler, location);
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                owner.LiteralOperand(transition.Reply);
+                owner.Operand(XRegisterTag, 0);
+                ReloadOutgoingY(refSlot - 1, 0);
+                EmitRangeTrim(1, 2);
+                EmitMessageSource(transition.Send!, at);
+                ReloadOutgoingY(stateSlot - 2, 1);
+                ReloadOutgoingY(pairSlot - 2, 0);
+                EmitTailLocal(destination, 2, 2);
+            }
+
+            Mark(simple);
+            owner.EmitAtomTest(0, reset.Name, skip);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitConstant(Nil.Value, 1);
+            ReloadOutgoingY(pairSlot, 0);
+            EmitTailLocal(destination, 2, frame);
+            EmitWaitEdges(loop, skip, wait);
+
+            return true;
+        }
+
 
         private bool TryEmitCheckedConsEffectLoop(FunctionDefinition function, int functionInfo)
         {

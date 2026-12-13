@@ -49,6 +49,18 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            if (heaps.Count > 0)
+            {
+                CoalesceLastCheckedProjection(
+                    body,
+                    entry,
+                    first,
+                    register,
+                    flow!,
+                    edits
+                );
+            }
+
             int from = body[first].Offset;
             int to = body[last + 1].Offset;
             while (operand < stackOperands.Count && stackOperands[operand].Start < from)
@@ -99,6 +111,54 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private static void CoalesceLastCheckedProjection(
+        IReadOnlyList<BeamInstruction> body,
+        int entry,
+        int first,
+        int register,
+        BeamProjectionFlow flow,
+        List<CodeEdit> edits
+    )
+    {
+        // The outer projection can consume the final result register in place
+        // only when neither failure needs its old value or the inner tuple.
+        if (first - entry < 3 || body[first - 3] is not
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } outer, _,
+                { Kind: BeamOperandParameters.X, TypeIndex: null } inner]
+            }
+            || outer.Value != register || inner.Value == register
+            || body[first - 2] is not { Definition.Opcode: IsTuple, Operands: [_, var checkedTuple] }
+            || body[first - 1] is not { Definition.Opcode: TestArity, Operands: [_, var checkedArity, var arity] }
+            || body[first] is not { Definition.Opcode: GetTupleElement, Operands: [var tuple, _, _] }
+            || checkedTuple != inner || checkedArity != inner || tuple != inner
+            || !flow.IsBranchTemporaryDead(first, inner)
+            || !flow.IsGuardTemporaryDeadOnFailure(first - 2, outer, preserveHeapRoots: true)
+            || !flow.IsGuardTemporaryDeadOnFailure(first - 2, inner, preserveHeapRoots: true)
+            || !flow.IsGuardTemporaryDeadOnFailure(first - 1, outer, preserveHeapRoots: true)
+            || !flow.IsGuardTemporaryDeadOnFailure(first - 1, inner, preserveHeapRoots: true))
+        {
+            return;
+        }
+
+        int width = CompactRegisterCountWidth((int)inner.Value);
+        ReplaceEndingAt(body[first - 2].Offset);
+        ReplaceEndingAt(body[first - 1].Offset);
+        ReplaceEndingAt(body[first].Offset - CompactRegisterCountWidth((int)arity.Value));
+        ReplaceEndingAt(body[first].Offset + sizeof(byte) + width);
+
+        void ReplaceEndingAt(int end)
+        {
+            edits.Add(new(
+                end - width,
+                end,
+                XRegisterTag,
+                register
+            ));
+        }
     }
 
     private static (int Slot, int First, int Last, HashSet<int> UsedX, List<int> Heaps)? PlanTransientFrameSlot(
@@ -258,6 +318,17 @@ internal sealed partial class BeamModuleCompiler
                 BeamOperand operand = instruction.Operands[position];
                 if (operand.Kind == BeamOperandParameters.X)
                 {
+                    // A constructor consumes its operands before writing the result.
+                    // Keep every input occupied, including a separate read of the
+                    // destination register. The caller proves it dead on failure.
+                    if (index == last && opcode is (PutTuple or PutList)
+                        && position == StackWriteOperand(instruction)
+                        && !beforeFirstCall && heaps.Count > 0
+                        && body[first].Definition.Opcode == GetTupleElement)
+                    {
+                        continue;
+                    }
+
                     usedX.Add((int)operand.Value);
                 }
                 else if (index == first && operand.Kind == BeamOperandParameters.Y && operand.Value == slot

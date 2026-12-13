@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(), M=projection_flow,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+ok=M:start(), ok=M:post({bump,k}),k2=M:request({ask,k}), ok=M:post({bump,k}), k4=M:request({ask,k}),
+k3=M:scan([no,{a,4},{k,3}],k), k=M:lookup([{k,2}],k), k1=M:lookup([{k,3}],k), missing=M:lookup([],k), {case_clause,{1.0,2}}=Reason(fun()->M:lookup([{1.0,2}],1) end),
+function_clause=Reason(fun()->M:scan([x|bad],k) end),
+"AB"=M:prefix('zBA'),[64.5]=M:unknown([64.5,0]),['42','44']=M:advance("4"),
+#{k:=Val}=M:entry(#{left=>a,right=>b,keep=>k},x),Val=erlang:phash2({x,a,b}),
+function_clause=Reason(fun()->M:entry(#{left=>a},x) end),function_clause=Reason(fun()->M:entry(z,x) end),
+function_clause=Reason(fun()->M:overlap(#{x=>1,y=>1.0}) end),#{x:=-1}=M:guarded(#{x=>-1}),ok=M:guarded(ok),
+[a]=M:select([{a,1,x,y},bad,{b,1.0,x,y}],1),{badmatch,bad}=Reason(fun()->M:strict([bad]) end),
+io:format("~w ok~n",[M]),halt().

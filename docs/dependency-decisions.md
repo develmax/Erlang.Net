@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2130 extends the existing C# liveness graph, entry facts, list lowering and frame trimming. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide the constraints. No new dependency. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
 Part 2129 reused the local C# emitter, BeamCorpus and pinned Apache-2.0 OTP diagnostics. No new library or production code. [Validation](validation/part-2129-connected-windows-gate/README.md).
 
 Part 2128 reused C# frame scheduling, call proofs and type encoding against pinned Apache-2.0 cerl_inline, beam_ssa_type, beam_ssa_pre_codegen and beam_trim. No dependency added. [Validation](validation/part-2128-source-range-folds/README.md).
