@@ -658,6 +658,95 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
+    private ReadOnlyMemory<byte> ScheduleRetiredCallInputs(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(DynamicApply) && !code.Span.Contains(TrimFrame)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return code;
+        }
+
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        var x1 = new BeamOperand(BeamOperandParameters.X, 1);
+        var x2 = new BeamOperand(BeamOperandParameters.X, 2);
+        var y0 = new BeamOperand(BeamOperandParameters.Y, 0);
+        var y1 = new BeamOperand(BeamOperandParameters.Y, 1);
+        using var output = new MemoryStream();
+        int copied = 0;
+        bool protectedFrame = false;
+        for (int i = 1; i + 4 < body.Count; i++)
+        {
+            if (body[i - 1].Definition.Opcode == FunctionInfo)
+            {
+                protectedFrame = false;
+            }
+            else if (body[i - 1].Definition.Opcode is CatchEnter or TryEnter)
+            {
+                protectedFrame = true;
+            }
+
+            // order_moves: use the incoming register for the receiver while
+            // it still aliases the spill. Install the literal argument last.
+            int apply = i + (body[i + 3].Definition.Opcode == Line ? 4 : 3);
+            if (body[i - 1] is { Definition.Opcode: Move, Operands: [var source, { Kind: BeamOperandParameters.Y } home] }
+                && source == x0 && body[i] is { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Atom }, var dest] }
+                && dest == x0 && IsMove(i + 1, home, x1)
+                && body[i + 2] is { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Atom }, var member] }
+                && member == x2 && body[apply] is { Definition.Opcode: DynamicApply, Operands: [var count] } && count.Value == 1)
+            {
+                Copy(copied, i);
+                MoveValue(x0, x1);
+                Copy(body[i + 2].Offset, i + 3);
+                Copy(body[i].Offset, i + 1);
+                copied = body[i + 3].Offset;
+                i += 2;
+                continue;
+            }
+
+            // A straight-line two-argument call kills X2. If its outgoing
+            // spill is immediately trimmed, the old Y0 dies at argument
+            // setup. Move the trim ahead of the call and omit the dead spill.
+            int call = i + (body[i + 3].Definition.Opcode == Line ? 4 : 3);
+            if (!protectedFrame && call + 3 < body.Count
+                && body[i - 1].Definition.Opcode is LocalCall or ExternalCall
+                && IsMove(i, y1, x1) && IsMove(i + 1, x0, y1) && IsMove(i + 2, y0, x0)
+                && body[call].Definition.Opcode is LocalCall or ExternalCall && body[call].Operands[0].Value == 2
+                && IsMove(call + 1, x0, y0)
+                && body[call + 2] is { Definition.Opcode: TrimFrame, Operands: [var trim, var kept] } && trim.Value == 1 && kept.Value > 0)
+            {
+                Copy(copied, i);
+                MoveValue(y0, x2);
+                Copy(body[i].Offset, i + 2);
+                Copy(body[call + 2].Offset, call + 3);
+                MoveValue(x2, x0);
+                Copy(body[i + 3].Offset, call + 1);
+                copied = body[call + 3].Offset;
+                i = call + 2;
+            }
+        }
+
+        if (copied == 0)
+        {
+            return code;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        bool IsMove(int index, BeamOperand from, BeamOperand to) =>
+            body[index] is { Definition.Opcode: Move, Operands: [var input, var result] } && input == from && result == to;
+
+        void Copy(int from, int end) => output.Write(code.Span[from..body[end].Offset]);
+
+        void MoveValue(BeamOperand from, BeamOperand to)
+        {
+            output.WriteByte(Move);
+            WriteRegister(output, from);
+            WriteRegister(output, to);
+        }
+    }
+
     private static bool IsExchangeReturningCall(BeamInstruction instruction, int minimumArity) =>
         instruction.Definition.Opcode is LocalCall or ExternalCall && instruction.Operands[0].Value >= minimumArity;
 }

@@ -10,7 +10,39 @@ internal static class BeamDynamicRemoteListGeneratorChecks
     internal const string TestName = "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer";
     private const string Source = """
         -module(beam_dynamic_remote_list_generator).
-        -export([run/3, protected/2, siblings/3, unknown/1, ordered/1, mismatch/1, guarded/2]).
+        -export([run/3, protected/2, siblings/3, unknown/1, ordered/1, mismatch/1, guarded/2, project/2, pairs/2, untyped/1, checked/2]).
+
+        project(Items, Tag) ->
+            Rows = [row(element(2, Item), Tag) || Item <- Items],
+            [{N, Key, Value} || {Key, N, Value} <- Rows, N > 1, Key =/= skip].
+
+        row(Key, Tag) when is_atom(Key) ->
+            Count = lists:foldl(fun (X, Sum) -> Sum+X end, 0, Tag),
+            {Key, Count, Tag}.
+
+        checked(Items, Tag) ->
+            [begin
+                 Key = {Tag, A, B},
+                 {Value, _} = erlang:append_element(Key, marker),
+                 [Value|Key]
+             end || {A, B} <- Items].
+
+        untyped(Items) ->
+            Rows = [unknown_row(X) || X <- Items],
+            [{N, Key, Value} || {Key, N, Value} <- Rows, N > 1, Key =/= skip].
+
+        unknown_row(X) -> X.
+
+        pairs(Module, Flag) when is_atom(Module), is_integer(Flag) ->
+            Rows = [begin
+                        Key = {Module,A,B},
+                        {Value,_} = erlang:trace_info(Key, traced),
+                        [Value|Key]
+                    end || {A,B} <- Module:module_info(functions)],
+            Numbers = [Cell || [N|_]=Cell <- Rows, is_integer(N)],
+            Count = lists:foldl(fun ([N|_], Sum) -> Sum+N end, 0, Numbers),
+            Selected = [Row || [X|_]=Row <- Numbers, X >= Flag],
+            {Module, Count, lists:sort(Selected)}.
 
         siblings(Module, Source, Limit) ->
             Cells = [begin
@@ -67,6 +99,20 @@ internal static class BeamDynamicRemoteListGeneratorChecks
 
         object code = Code(image);
         object[] instructions = ((IEnumerable)Property(code, "Instructions")).Cast<object>().ToArray();
+        byte[] projected = Opcodes("-project/2-lc$^0/1-0-");
+        byte[] permuted = Opcodes("-project/2-lc$^1/1-1-");
+        byte[] checkedRow = Opcodes("-pairs/2-lc$^0/1-0-");
+        byte[] parent = Opcodes("pairs");
+        if (Array.IndexOf(projected, BifTwo) < 0 || Array.IndexOf(projected, BifTwo) >= Array.IndexOf(projected, Allocate)
+            || !projected.Contains(TrimFrame)
+            || permuted.Contains(TestArity) || !Opcodes("-untyped/1-lc$^1/1-1-").Contains(TestArity)
+            || Array.LastIndexOf(checkedRow, GetTupleElement) <= Array.LastIndexOf(checkedRow, LocalCall)
+            || !checkedRow.Contains(BadMatch) || !parent.Contains(TrimFrame)
+            || Array.IndexOf(parent, TrimFrame) >= Array.LastIndexOf(parent, LocalCall))
+        {
+            throw new InvalidOperationException($"Unexpected mapper lifetimes {string.Join(',', projected)} / {string.Join(',', permuted)} / {string.Join(',', checkedRow)} / {string.Join(',', parent)}");
+        }
+
         byte[] filter = Opcodes("-siblings/3-lc$^1/1-1-");
         byte[] pairs = Opcodes("-siblings/3-lc$^3/1-3-");
         if (filter.Count(op => op == IsNonemptyList) != 1 || !filter.Contains(GetHead)
@@ -104,7 +150,7 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             return instructions[start..end];
         }
 
-        var module = BeamModule.Prepare(image, new BeamDependencySelection([ErlangModuleNames.Module]));
+        var module = BeamModule.Prepare(image, new BeamDependencySelection([ErlangModuleNames.Module, "lists"]));
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
         await actor.InvokeAsync(async context =>
@@ -129,6 +175,36 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             if (!selected.Equals(await module.Invoke(context, "siblings", [erlang, Term.List(inputs), second])))
             {
                 throw new InvalidOperationException("Sibling generators changed alias matching, filtering, captures or source order.");
+            }
+
+            if (!Nil.Value.Equals(await module.Invoke(context, "checked", [Term.List(other), tag]))
+                || !Nil.Value.Equals(await module.Invoke(context, "untyped", [Term.List(other)])))
+            {
+                throw new InvalidOperationException("Unproven rows must retain their skip edge.");
+            }
+
+            try
+            {
+                await module.Invoke(context, "checked", [Term.List(Term.Tuple(first, second), Term.Tuple(second, first)), tag]);
+                throw new InvalidOperationException("A failed row match must precede processing of the tail.");
+            }
+            catch (ErlangException error) when (error.Reason.Equals(
+                Term.Tuple(Term.A("badmatch"), Term.Tuple(
+                    tag,
+                    first,
+                    second,
+                    Term.A("marker")
+                ))))
+            {
+            }
+
+            try
+            {
+                await module.Invoke(context, "project", [Term.List(other), Nil.Value]);
+                throw new InvalidOperationException("Element projection must retain badarg.");
+            }
+            catch (ErlangException error) when (error.Reason.Equals(Term.A("badarg")))
+            {
             }
 
             Term cell = new Cons(first, other);

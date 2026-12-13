@@ -8,6 +8,8 @@ public sealed record FunctionDefinition(string Name, int Arity, IReadOnlyList<Cl
 {
     internal bool IsInlineFailure { get; init; }
     internal bool IsClosedListMapper { get; init; }
+    internal Expr.ListComprehension? RecursiveGenerator { get; init; }
+    internal int[]? MappedReturnTypes { get; init; }
     internal bool IsRecursiveListMapper { get; init; }
     internal int? CapturedListLengthParameter { get; init; }
     internal bool HasProperListResult { get; init; }

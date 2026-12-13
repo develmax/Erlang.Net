@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Unexpected mapper lifetimes 56,65,12,172,64,64,11,4,64,64,64,136,64,4,16,69,18,19,1,52,19,1,16,164,78 / 56,65,57,58,66,66,39,44,66,12,64,64,64,64,4,16,164,69,18,19,1,64,6,1,19 / 56,65,57,58,66,66,13,172,64,64,164,64,64,153,7,57,58,66,16,69,64,64,64,64,136,4,16,69,18,19,1,64,6,1,52,19,1,16,164,153,78,1,153,72 / 48,45,12,172,64,64,64,64,64,153,112,64,4,153,4,16,171,64,64,64,64,153,7,64,64,64,153,4,64,136,153,7,16,164,18,19\r\n   at Erlang.Tests.BeamDynamicRemoteListGeneratorChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamDynamicRemoteListGeneratorChecks.cs:line 113\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 3172
+    }
+  ]
+}

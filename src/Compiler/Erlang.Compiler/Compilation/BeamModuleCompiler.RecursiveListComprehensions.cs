@@ -1227,6 +1227,10 @@ internal sealed partial class BeamModuleCompiler
                 ? null : ReadCapturedListLength(parentClause, comprehension, captures),
             // Here the result is constructed from a nil base, a recursive call, and optional cons cells.
             HasProperListResult = !discarded && !properSource && appendTail is null,
+            RecursiveGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !generator.Strict && !discarded && appendTail is null
+                ? comprehension : null,
+            MappedReturnTypes = filter is not null && captures.Length == 0 && item is Pattern.Tuple
+                ? ReadMappedReturnTypes(ReadListProducerElement(parentClause, comprehension, source), localFunctions) : null,
             HasProvenRecursiveConsInput = provenCells,
             RecursiveIntegerCapture = integerCapture,
             HasProvenRecursiveTupleInput = hasProvenTupleInput,
@@ -2052,6 +2056,484 @@ internal sealed partial class BeamModuleCompiler
                 owner.EmitLine(location);
             }
             owner.EmitRecursiveCons(recurse, 2);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+    }
+
+    // The only exits of a single-clause producer are a successful return
+    // and an exception. Infer facts on the former edge only.
+    private int[]? ReadMappedReturnTypes(
+        Expr? element,
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions
+    )
+    {
+        if (element is not Expr.Call { Module: null, DynamicRemote: false } call
+            || !functions.TryGetValue((call.Function, call.Arguments.Count), out var target)
+            || target.Clauses is not [{ Body: Expr.Sequence sequence } clause]
+            || sequence.Items.LastOrDefault() is not Expr.Tuple result)
+        {
+            return null;
+        }
+
+        var types = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var parameter in clause.Patterns.OfType<Pattern.Variable>())
+        {
+            if (clause.Guard is { } guard && ProvesAtom(guard, parameter.Name))
+            {
+                types[parameter.Name] = AtomTypeBits;
+            }
+        }
+
+        foreach (var binding in sequence.Items.OfType<Expr.Match>())
+        {
+            // A fold can also return its initial accumulator on empty input.
+            if (binding is
+                {
+                    Pattern: Pattern.Variable name,
+                    Value: Expr.Call
+                    {
+                        Module: "lists", Function: "foldl", DynamicRemote: false,
+                        Arguments: [Expr.Fun { Clauses: [{ Body: Expr.Binary { Operator: ErlangOperators.Plus } }] },
+                            Expr.Literal { Value: Integer }, _]
+                    }
+                })
+            {
+                types[name.Name] = NumberTypeBits;
+            }
+        }
+
+        return result.Items.Select(item => item is Expr.Variable variable ? types.GetValueOrDefault(variable.Name) : 0).ToArray();
+
+        bool ProvesAtom(Expr guard, string name) => guard switch
+        {
+            Expr.Call
+            {
+                Module: null or ErlangModuleNames.Module, Function: AutoImportNames.IsAtom,
+                DynamicRemote: false, Arguments: [Expr.Variable variable]
+            } test =>
+                variable.Name == name && ResolvesErlangBif(test),
+            Expr.Binary { Operator: ErlangOperators.AndAlso } both =>
+                ProvesAtom(both.Left, name) || ProvesAtom(both.Right, name),
+            Expr.GuardAlternatives { Items.Count: > 0 } alternatives =>
+                alternatives.Items.All(item => ProvesAtom(item, name)),
+            _ => false
+        };
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitMappedCallFrame(FunctionDefinition function)
+        {
+            if (function.RecursiveGenerator is not { Items: [var mapped], Qualifiers: [ComprehensionQualifier.Generator generator, ..] } plan
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            if (plan.Qualifiers.Count > 1)
+            {
+                return TryEmitOrderedTupleGuards(function, plan, entry);
+            }
+
+            if (function.Clauses[0].Patterns is not [_, Pattern.Variable capture])
+            {
+                return false;
+            }
+
+            if (generator.Pattern is Pattern.Tuple row)
+            {
+                return TryEmitCheckedRowCall(
+                    function,
+                    entry,
+                    row,
+                    capture.Name,
+                    mapped
+                );
+            }
+
+            if (generator.Pattern is not Pattern.Variable input || input.Name == VariableScopeNames.Wildcard
+                || mapped is not Expr.Call
+                {
+                    DynamicRemote: false, Module: null,
+                    Arguments: [Expr.Call
+                    {
+                        Module: null or ErlangModuleNames.Module, DynamicRemote: false, Function: AutoImportNames.Element,
+                        Arguments: [Expr.Literal { Value: Integer position }, Expr.Variable source]
+                    } projection, Expr.Variable second]
+                } call || source.Name != input.Name || second.Name != capture.Name
+                || position.Value.Sign <= 0 || position.Value > int.MaxValue
+                || !owner.ResolvesErlangBif(projection) || !entries.ContainsKey((call.Function, 2)))
+            {
+                return false;
+            }
+
+            // Keep the potentially failing BIF before the frame. Only the
+            // remaining list and the forwarded argument live across the call.
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            var current = CallLocation(projection, location);
+            if (current != location)
+            {
+                owner.EmitLine(current);
+            }
+
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, projection.Function, 2));
+            owner.Operand(BeamWire.IntegerTag, (int)position.Value);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 2);
+            EmitFrameAllocation(3, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            var target = CallLocation(call, current);
+            if (target != current)
+            {
+                owner.EmitLine(target);
+            }
+
+            Call(null, call.Function, 2);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            if (target != location)
+            {
+                owner.EmitLine(location);
+            }
+
+            owner.EmitRecursiveCons(entry, function.Arity);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
+        private bool TryEmitCheckedRowCall(
+            FunctionDefinition function,
+            int entry,
+            Pattern.Tuple row,
+            string capture,
+            Expr mapped
+        )
+        {
+            if (mapped is Expr.Block block)
+            {
+                mapped = block.Body;
+            }
+
+            if (mapped is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match { Pattern: Pattern.Variable key, Value: Expr.Tuple tuple },
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Tuple result, Value: Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false,
+                            Arguments: [Expr.Variable argument, Expr.Literal { Value: Atom option }]
+                        } call
+                    } match,
+                        Expr.List { Items: [Expr.Variable field], Tail: Expr.Variable tail }
+                    ]
+                }
+                || row.Items.Count != 2 || tuple.Items.Count != row.Items.Count + 1
+                || key.Name != argument.Name || key.Name != tail.Name || key.Name == field.Name
+                || row.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || result.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || result.Items.Cast<Pattern.Variable>().Count(item => item.Name != VariableScopeNames.Wildcard) != 1)
+            {
+                return false;
+            }
+
+            var names = row.Items.Cast<Pattern.Variable>().Select(item => item.Name).Prepend(capture).ToArray();
+            int selected = result.Items.Cast<Pattern.Variable>().Select(item => item.Name).ToList().IndexOf(field.Name);
+            if (selected < 0 || names.Append(key.Name).Append(field.Name).Distinct().Count() != names.Length + 2
+                || names.Contains(VariableScopeNames.Wildcard) || field.Name == VariableScopeNames.Wildcard
+                || key.Name == VariableScopeNames.Wildcard || tuple.Items.Any(item => item is not Expr.Variable)
+                || !tuple.Items.Cast<Expr.Variable>().Select(item => item.Name).SequenceEqual(names))
+            {
+                return false;
+            }
+
+            // The relaxed row test must be able to skip without unwinding.
+            // Build the retained tuple in its home slot after both tests.
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                row.Items.Count,
+                skip
+            );
+            EmitFrameAllocation(3, 4, tuple.Items.Count + 1);
+            EmitFrameInitialization(0, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                3
+            );
+            owner.EmitTuplePart(2, 0, 0);
+            owner.EmitTuplePart(2, 1, 1);
+            owner.EmitTupleHeader(YRegisterTag, tuple.Items.Count, 1);
+            owner.Operand(YRegisterTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitConstant(option, 1);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            var current = CallLocation(call, location);
+            if (current != location)
+            {
+                owner.EmitLine(current);
+            }
+
+            Call(call.Module, call.Function, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            // Allocate the cold failure label after the generator exit labels.
+            int invalid = function.Clauses[^1].Body is Expr.Call ? Label() : 0;
+            int failed = Label();
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                result.Items.Count,
+                failed
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                3,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                3
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            if (current != location)
+            {
+                owner.EmitLine(location);
+            }
+
+            // The field is safe to sink across recursion only on the success edge.
+            owner.EmitFieldCall(function.Arity, entry);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, 2 * ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTuplePart(
+                1,
+                selected,
+                1,
+                YRegisterTag
+            );
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 2);
+            if (invalid != 0 && function.Clauses[^1].Body is Expr.Call error)
+            {
+                var source = CallLocation(error, location);
+                owner.EmitMappingEnd(empty, invalid, source != location ? source : null);
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, empty);
+            }
+
+            Mark(failed);
+            owner.EmitLine(match.SourceLine == 0 ? current : new BeamSourceLocation(match.PreprocessorFile, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
+        private bool TryEmitOrderedTupleGuards(FunctionDefinition function, Expr.ListComprehension plan, int entry)
+        {
+            if (function.Arity != 1 || function.MappedReturnTypes is not { Length: >= 2 } types
+                || types.Length >= FirstReservedXRegister - 1
+                || plan is not
+                {
+                    Items: [Expr.Tuple output],
+                    Qualifiers: [
+                        ComprehensionQualifier.Generator { Pattern: Pattern.Tuple row },
+                        ComprehensionQualifier.Filter
+                    {
+                        Expression: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Greater, Left: Expr.Variable number, Right: Expr.Literal { Value: Integer limit }
+                        }
+                    },
+                        ComprehensionQualifier.Filter
+                    {
+                        Expression: Expr.Binary
+                        {
+                            Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable atom, Right: Expr.Literal { Value: Atom excluded }
+                        }
+                    }
+                    ]
+                }
+                || row.Items.Count != types.Length || output.Items.Count != types.Length
+                || row.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || output.Items.Any(item => item is not Expr.Variable))
+            {
+                return false;
+            }
+
+            var names = row.Items.Cast<Pattern.Variable>().Select(item => item.Name).ToArray();
+            int[] order = output.Items.Cast<Expr.Variable>().Select(item => Array.IndexOf(names, item.Name)).ToArray();
+            int numeric = Array.IndexOf(names, number.Name);
+            int symbol = Array.IndexOf(names, atom.Name);
+            if (numeric < 0 || symbol < 0 || types[numeric] != NumberTypeBits || types[symbol] != AtomTypeBits
+                || names.Contains(VariableScopeNames.Wildcard) || order.Contains(-1) || order.Distinct().Count() != types.Length)
+            {
+                return false;
+            }
+
+            // Delay the second guard's projection to its edge. The last
+            // extraction can overwrite the source. No frame on either skip.
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            int[] registers = new int[types.Length];
+            int next = 2;
+            for (int field = 0; field < types.Length; field++)
+            {
+                if (field != symbol)
+                {
+                    registers[field] = next++;
+                    owner.EmitTuplePart(1, field, registers[field]);
+                }
+            }
+
+            owner.Op(IsLess, LabelTag, skip);
+            owner.LiteralOperand(limit);
+            owner.EmitTypedRegister(registers[numeric], types[numeric]);
+            registers[symbol] = 1;
+            owner.EmitTuplePart(1, symbol, 1);
+            owner.Op(ExactNotEqualTest, LabelTag, skip);
+            owner.EmitTypedRegister(1, types[symbol]);
+            owner.LiteralOperand(excluded);
+            EmitFrameAllocation(types.Length + 1, types.Length);
+            for (int slot = 0; slot < types.Length; slot++)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    slot + 1,
+                    YRegisterTag,
+                    slot
+                );
+            }
+
+            owner.EmitFieldCall(1, entry);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords + types.Length + 1);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTupleHeader(XRegisterTag, types.Length, 1);
+            foreach (int field in order)
+            {
+                owner.Operand(YRegisterTag, registers[field] - 1);
+            }
+
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(types.Length);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 1);
             EmitRecursiveListMappingEnd(function, empty);
 
             return true;

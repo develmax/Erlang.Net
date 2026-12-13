@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2117 reuses the C# recursive helper planner, operand writer and decoded instruction stream. Pinned OTP compiler sources under Apache-2.0 guide placement, liveness and trim. No new dependency. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
+
 Part 2116 reuses entry guard emission and comprehension dominance with pinned Apache-2.0 OTP beam_call_types and beam_ssa_type rules. No dependency was added. [Validation](validation/part-2116-mapped-field-proofs/README.md).
 
 Part 2115 reuses the C# dominance analysis and recursive cons emitter with pinned Apache-2.0 OTP beam_ssa_type and beam_types. No dependency was added. [Validation](validation/part-2115-cons-element-proofs/README.md).

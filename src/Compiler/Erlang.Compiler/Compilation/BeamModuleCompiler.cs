@@ -1833,6 +1833,7 @@ internal sealed partial class BeamModuleCompiler(
             (code, labelCount) = lateKeyFindPartition;
         }
 
+        code = ScheduleRetiredCallInputs(code, labelCount);
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2117 matches cprof and eunit byte for byte in the twelve-file cohort. The other ten differ. All three controls match. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
+
 Part 2116 reaches 185 of 266 matching normalized function listings. One of twelve release files and the three separate controls match byte for byte. [Validation](validation/part-2116-mapped-field-proofs/README.md).
 
 Part 2115 brings two cprof helper listings into agreement. The total is 183 of 266 normalized functions and one of twelve whole files. [Validation](validation/part-2115-cons-element-proofs/README.md).
