@@ -1158,6 +1158,87 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedClosures = "Lifted definitions, frame liveness and delayed construction must preserve evaluation order.";
+
+    private static void VerifyNestedClosures()
+    {
+        const string source = """
+            -module(closure_paths).
+            -export([post/1,save/2,store/2,empty/0,fold/1,run/2,child/2,reduce/2,build/2,alternate/2,fetch/1,reverse/1,probe/1,spawn_one/2,echo/1,closed/1,live/1,branch/3]).
+            empty()->#{}.
+            fold([C|Cs]) when C>=3 andalso C=<8->[C+7|Cs];
+            fold(L)->L.
+            run(N,S)->fun(X)->case X of
+                0->[];
+                1->[?MODULE:live(fun()->reduce(N,S-1) end)];
+                _->T=?MODULE:live(fun()->reduce(N,S div X) end),?MODULE:child(X,T)
+            end end.
+            child(X,T)->{X,T}.
+            reduce(A,B)->{A,B}.
+            live(F)->F().
+            build(A,7)->?MODULE:echo([?MODULE:echo(A),?MODULE:empty()]);
+            build(A,B)->?MODULE:echo([{a,reduce(child(1,B),reduce(A,B))},{b,child(B,?MODULE:empty())},{c,reduce(A,1)}]).
+            alternate(A,B)->fun(X)->fun()->reduce(B,X div A) end end.
+            fetch(N)->case binary_to_term(<<131,97,N:8>>) of
+                none->none;
+                V->case hd(atom_to_list(V)) of
+                    90 when N>2->fetch(N-1);
+                    90->bad;
+                    _->V
+                end
+            end.
+            reverse(X)->lists:reverse(X).
+            probe(X)->case ?MODULE:branch(k,X,[]) of
+                {ok,K}->Extra=?MODULE:echo(K),{v,K,Extra};
+                T->T
+            end.
+            branch(_,X,_)->X.
+            spawn_one(A,B)->V={data,A,B},spawn_link(fun()->echo(V) end).
+            echo(V)->V.
+            closed(X)->?MODULE:echo(?MODULE:child(?MODULE:child(1,X-2),fun(Y)->echo(Y) end)).
+            post(To)->To!{self(),start},save(To,[]).
+            save(To,Args)->{To,Args}.
+            store(Fd,Data)->try
+                V=erlang:iolist_to_iovec(Data),
+                save(Fd,[put,V])
+            catch error:badarg->{error,badarg} end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "closure_paths.erl"));
+        var functions = Items(code, "Functions").Select(item => (string)Property(item, "Name")).ToArray();
+        int outer = Array.IndexOf(functions, "-alternate/2-fun-1-");
+        if (outer < 0 || functions[outer + 1] != "-alternate/2-fun-0-"
+            || !Body("-run/2-fun-2-").Any(i => Opcode(i) == SelectValue)
+            || Body("-run/2-fun-1-").Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || !Body("closed").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").Last()) == 1)
+            || !Body("post").Any(i => Opcode(i) == AllocateHeap)
+            || !Body("store").Any(i => Opcode(i) == InitYRegisters)
+            || Body("fold").Count(i => Opcode(i) == IsGreaterOrEqual) != 2
+            || !Body("probe").Any(i => Opcode(i) == IsTaggedTuple)
+            || !Body("build").Any(i => Opcode(i) == Swap)
+            || !Body("build").Any(i => Opcode(i) == TestHeap && Value(Items(i, "Operands").First()) == 15)
+            || Body("spawn_one").Count(i => Opcode(i) == TestHeap) != 1
+            || !Body("fetch").TakeWhile(i => Opcode(i) != Allocate).Any(i => Opcode(i) == CreateBinary))
+        {
+            throw new InvalidOperationException(WrongNestedClosures);
+        }
+
+        string captured = source.Replace("fun(Y)->echo(Y)", "fun(Y)->echo({Y,X})", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(captured, "closure_paths.erl"));
+        if (!Body("closed").Any(i => Opcode(i) is Allocate or AllocateHeap && Value(Items(i, "Operands").First()) > 0))
+        {
+            throw new InvalidOperationException(WrongNestedClosures);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1194,6 +1275,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNumericState();
         VerifyNestedTags();
         VerifyByteAlternatives();
+        VerifyNestedClosures();
 
         return Task.CompletedTask;
 

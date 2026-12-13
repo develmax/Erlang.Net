@@ -1,0 +1,174 @@
+{
+  "ct_quickcheck_ext": {
+    "total": 25,
+    "equal": 25,
+    "old": 17,
+    "gained": [
+      "'-make_list/2-fun-1-'/3",
+      "'-make_list/2-fun-2-'/3",
+      "'-make_tuple/2-fun-1-'/3",
+      "'-make_tuple/2-fun-2-'/3",
+      "existing_atom/1",
+      "get_existing_atom/1",
+      "safe_any/2",
+      "safe_tuple/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-make_list/2-fun-1-'/3",
+      "'-make_list/2-fun-2-'/3",
+      "'-make_tuple/2-fun-1-'/3",
+      "'-make_tuple/2-fun-2-'/3",
+      "existing_atom/1",
+      "get_existing_atom/1",
+      "safe_any/2",
+      "safe_tuple/0"
+    ]
+  },
+  "dialyzer_worker": {
+    "total": 11,
+    "equal": 11,
+    "old": 5,
+    "gained": [
+      "init/1",
+      "launch/4",
+      "run/1",
+      "run_job/1",
+      "start_compilation/1",
+      "wait_for_success_typings/4"
+    ],
+    "lost": [],
+    "changed": [
+      "init/1",
+      "launch/4",
+      "run/1",
+      "run_job/1",
+      "start_compilation/1",
+      "wait_for_success_typings/4"
+    ]
+  },
+  "httpd_custom": {
+    "total": 12,
+    "equal": 12,
+    "old": 6,
+    "gained": [
+      "'-response_default_headers/1-lc$^0/1-0-'/1",
+      "customize_headers/3",
+      "httpify/1",
+      "new_key/1",
+      "response_default_headers/1",
+      "upify2/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-response_default_headers/1-lc$^0/1-0-'/1",
+      "customize_headers/3",
+      "httpify/1",
+      "new_key/1",
+      "response_default_headers/1",
+      "upify2/1"
+    ]
+  },
+  "megaco_flex_scanner_handler": {
+    "total": 16,
+    "equal": 16,
+    "old": 11,
+    "gained": [
+      "code_change/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "start_link/1"
+    ],
+    "lost": [],
+    "changed": [
+      "code_change/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "start_link/1"
+    ]
+  },
+  "os_mon_sysinfo": {
+    "total": 16,
+    "equal": 16,
+    "old": 7,
+    "gained": [
+      "get_data/2",
+      "get_disk_info1/1",
+      "get_disk_info1/2",
+      "get_mem_info1/1",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "start_portprogram/0",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "get_data/2",
+      "get_disk_info1/1",
+      "get_disk_info1/2",
+      "get_mem_info1/1",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "start_portprogram/0",
+      "terminate/2"
+    ]
+  },
+  "raw_file_io_compressed": {
+    "total": 26,
+    "equal": 26,
+    "old": 17,
+    "gained": [
+      "'-pwrite/2-lc$^0/1-0-'/1",
+      "get_fd_data/1",
+      "open_layer/3",
+      "open_next_layer/4",
+      "pwrite/2",
+      "pwrite/3",
+      "start_server_module/4",
+      "wrap_call/2",
+      "write/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-pwrite/2-lc$^0/1-0-'/1",
+      "get_fd_data/1",
+      "open_layer/3",
+      "open_next_layer/4",
+      "pwrite/2",
+      "pwrite/3",
+      "start_server_module/4",
+      "wrap_call/2",
+      "write/2"
+    ]
+  },
+  "raw_file_io_list": {
+    "total": 23,
+    "equal": 23,
+    "old": 15,
+    "gained": [
+      "'-pread/2-lc$^0/1-0-'/1",
+      "ipread_s32bu_p32bu/3",
+      "open_layer/3",
+      "pread/2",
+      "pread/3",
+      "read/2",
+      "read_line/1",
+      "sendfile/8"
+    ],
+    "lost": [],
+    "changed": [
+      "'-pread/2-lc$^0/1-0-'/1",
+      "ipread_s32bu_p32bu/3",
+      "open_layer/3",
+      "pread/2",
+      "pread/3",
+      "read/2",
+      "read_line/1",
+      "sendfile/8"
+    ]
+  }
+}

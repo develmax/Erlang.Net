@@ -6,6 +6,680 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitTaggedCallbackPaths(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return false;
+            }
+
+            return function.Clauses switch
+            {
+                [{ Guard: null } clause] => TryEmitExtendedPairResult(clause) || TryEmitWrappedPairDispatch(clause),
+                [_, _, _] => TryEmitAlternativeRecordChanges(function) || TryEmitTaggedStateRequests(function),
+                [_, _, _, _] => TryEmitTaggedStateSignals(function),
+                _ => false
+            };
+        }
+
+        private bool TryEmitExtendedPairResult(Clause clause)
+        {
+            if (clause is not
+                {
+                    Patterns: [Pattern.Variable input],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Literal key, Expr.Variable argument, var options] } begin,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable value] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                        Expr.Match
+                                {
+                                    Pattern: Pattern.Variable extra,
+                                    Value: Expr.Call { Arguments: [Expr.Variable supplied] } project
+                                },
+                                        Expr.Tuple { Items: [Expr.Literal reply, Expr.Variable saved, Expr.Variable added] }]
+                            }
+                        },
+                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable returned }]
+                    }
+                }
+                || !DistinctBindings(input, value, extra) || !DistinctBindings(input, other)
+                || argument.Name != input.Name || supplied.Name != value.Name || saved.Name != value.Name
+                || added.Name != extra.Name || returned.Name != other.Name
+                || !AttributeLiteral.TryNormalizeConstant(options, out Term initial)
+                || !TryResolveOrdinaryCallTarget(begin, out _) || !TryResolveOrdinaryCallTarget(project, out _))
+            {
+                return false;
+            }
+
+            int passthrough = Label();
+            EmitFrameAllocation(1, 1);
+            EmitFrameInitialization(0, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(initial, 2);
+            owner.EmitConstant(key.Value, 0);
+            var at = EmitBranchCall(begin, location);
+            owner.EmitRecordTest(
+                passthrough,
+                XRegisterTag,
+                0,
+                tag,
+                2
+            );
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            ReloadOutgoingY(0, 0);
+            EmitBranchCall(project, at);
+            EmitStateReply(
+                reply.Value,
+                1,
+                4,
+                true
+            );
+            Mark(passthrough);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
+        // A chain of literal-key pairs (or one-field records) may wrap a single dynamic value.
+        // Each construction is pure, and consumes its immediate predecessor in X0.
+        private (int Words, Action Emit)? ReadCallbackWrappers(
+            Expr expression,
+            string name,
+            int tag,
+            int register
+        )
+        {
+            var layers = new Stack<(Term Prefix, Term? Suffix)>();
+            int words = 0;
+            while (expression is Expr.Tuple or Expr.RecordConstruction)
+            {
+                if (expression is Expr.RecordConstruction record)
+                {
+                    if (record.Definition.Fields.Count != 1 || record.Fields.Count != 1 || record.Wildcard is not null)
+                    {
+                        return null;
+                    }
+
+                    expression = RecordExpressions.Create(record);
+                }
+
+                var tuple = (Expr.Tuple)expression;
+                if (tuple.Items.Count is not (2 or 3)
+                    || !AttributeLiteral.TryNormalizeConstant(tuple.Items[0], out Term prefix))
+                {
+                    return null;
+                }
+
+                Term? suffix = null;
+                if (tuple.Items.Count == 3)
+                {
+                    if (!AttributeLiteral.TryNormalizeConstant(tuple.Items[2], out Term tail))
+                    {
+                        return null;
+                    }
+
+                    suffix = tail;
+                }
+
+                layers.Push((prefix, suffix));
+                words += tuple.Items.Count + 1;
+                expression = tuple.Items[1];
+            }
+
+            if (layers.Count == 0 || expression is not Expr.Variable leaf || leaf.Name != name)
+            {
+                return null;
+            }
+
+            return (words, () =>
+            {
+                int inputTag = tag;
+                int source = register;
+                foreach (var layer in layers)
+                {
+                    owner.EmitTupleHeader(XRegisterTag, layer.Suffix is null ? 2 : 3);
+                    owner.LiteralOperand(layer.Prefix);
+                    owner.Operand(inputTag, source);
+                    if (layer.Suffix is not null)
+                    {
+                        owner.LiteralOperand(layer.Suffix);
+                    }
+
+                    inputTag = XRegisterTag;
+                    source = 0;
+                }
+            }
+            );
+        }
+
+        private bool TryEmitWrappedPairDispatch(Clause clause)
+        {
+            if (clause is not
+                {
+                    Patterns: [Pattern.Variable ignored], Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call { Arguments: [Expr.Literal first, Expr.Literal second] } effect,
+                            Expr.Case { Value: Expr.Call { Arguments: [] } producer, Clauses.Count: >= 2 } choice]
+                    }
+                }
+                || !TryResolveOrdinaryCallTarget(producer, out _)
+                || !TryResolveOrdinaryCallTarget(effect, out _) && !(effect is
+                {
+                    DynamicRemote: false, Module: null or ErlangModuleNames.Module, Function: AutoImportNames.ProcessFlag
+                } && owner.ResolvesErlangBif(effect)))
+            {
+                return false;
+            }
+
+            var arms = new SortedDictionary<Atom, (int Words, Action Emit)>(Comparer<Atom>.Create(CompareAtoms));
+            foreach (Clause branch in choice.Clauses)
+            {
+                if (branch is not { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom key }, Pattern.Variable value] }] }
+                    || value.Name == ignored.Name || value.Name == VariableScopeNames.Wildcard
+                    || ReadCallbackWrappers(
+                        branch.Body,
+                        value.Name,
+                        XRegisterTag,
+                        2
+                    ) is not { } plan
+                    || !arms.TryAdd(key, plan))
+                {
+                    return false;
+                }
+            }
+
+            var blocks = arms.Reverse().Select(arm => (Key: arm.Key, Target: Label(), Plan: arm.Value)).ToArray();
+            int error = Label();
+            EmitFrameAllocation(0, 0);
+            owner.EmitConstant(second.Value, 1);
+            owner.EmitConstant(first.Value, 0);
+            var at = EmitBranchCall(effect, location);
+            EmitBranchCall(producer, at);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                error
+            );
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            EmitAtomMatrixSelection(1, error, blocks.Reverse().Select(block => (block.Key, block.Target)));
+            foreach (var block in blocks)
+            {
+                Mark(block.Target);
+                EmitOwnedRecordHeap(block.Plan.Words, 3);
+                block.Plan.Emit();
+                owner.EmitFrameReturn();
+            }
+
+            Mark(error);
+            EmitCaseEnd(null);
+
+            return true;
+        }
+
+        private bool TryEmitAlternativeRecordChanges(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                { Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom mode }, Pattern.Variable ignored] }, _, _] } first,
+                { Patterns: [Pattern.Variable any, _, _] } second,
+                {
+                    Guard: null, Patterns: [_, Pattern.Variable retained, _],
+                    Body: Expr.Tuple { Items: [Expr.Literal reply, Expr.Variable original] }
+                } fallback]
+                || !HasUnconditionalParameters(fallback) || retained.Name != original.Name || retained.Name == VariableScopeNames.Wildcard
+                || ReadChange(first, ignored) is not { } restricted || ReadChange(second, any) is not { } general
+                || restricted.Width != general.Width || !restricted.Tag.Equals(general.Tag))
+            {
+                return false;
+            }
+
+            int alternative = Label();
+            int unchanged = Label();
+            owner.EmitRecordTest(
+                alternative,
+                XRegisterTag,
+                0,
+                mode,
+                2
+            );
+            // The second arm tests exactly the same state shape. A shape failure skips both arms,
+            // whereas a selector mismatch must still try the second arm.
+            restricted.Emit(unchanged, alternative);
+            Mark(alternative);
+            general.Emit(unchanged, unchanged);
+            Mark(unchanged);
+            EmitOwnedRecordHeap(3, 2);
+            EmitStateEnvelope(
+                [reply.Value],
+                XRegisterTag,
+                1,
+                null
+            );
+
+            return true;
+
+            (Atom Tag, int Width, Action<int, int> Emit)? ReadChange(Clause branch, Pattern.Variable unused)
+            {
+                if (branch is not
+                    {
+                        Guard: null, Patterns: [_, var input, Pattern.Literal { Value: Atom selector }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Variable result,
+                                Value: Expr.Call { Arguments: [Expr.Variable argument] } convert
+                            },
+                                var returned]
+                        }
+                    }
+                    || ReadStateHead(input) is not { Fields: [_, Pattern.Variable field] } state
+                    || !DistinctBindings(state.Alias, field, result) || unused.Name == state.Alias.Name
+                    || unused.Name == field.Name || unused.Name == result.Name || argument.Name != field.Name
+                    || !TryResolveOrdinaryCallTarget(convert, out _) || ReadStateResult(returned, state) is not { } output
+                    || output.Update.Fields is not [{ Index: 1, Value: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable data] } }]
+                    || data.Name != result.Name)
+                {
+                    return null;
+                }
+
+                return (state.Tag, state.Width, (badState, badSelector) =>
+                {
+                    owner.EmitRecordTest(
+                        badState,
+                        XRegisterTag,
+                        1,
+                        state.Tag,
+                        state.Width
+                    );
+                    owner.EmitAtomTest(2, selector.Name, badSelector);
+                    EmitFrameAllocation(2, 1);
+                    SaveOutgoingX(1, 0);
+                    owner.EmitTuplePart(1, 1, 0);
+                    EmitBranchCall(convert, location);
+                    EmitOwnedRecordHeap(3 + state.Width + 1 + output.Words, 1);
+                    EmitResultWrapper(tag, XRegisterTag, 0);
+                    EmitStackRecordUpdate(
+                        state.Width,
+                        0,
+                        false,
+                        (1, XRegisterTag, 0, TupleTypeBits)
+                    );
+                    EmitStateEnvelope(
+                        output.Prefix,
+                        XRegisterTag,
+                        0,
+                        1
+                    );
+                }
+                );
+            }
+        }
+
+        private bool TryEmitTaggedStateRequests(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom read }, Pattern.Variable unused, var first],
+                    Body: Expr.Tuple { Items: [Expr.Literal response, Expr.Variable projected, Expr.Variable original] }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom write }, Pattern.Variable ignored, var second],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call { Arguments: [Expr.Variable argument] } effect,
+                            Expr.Match { Pattern: Pattern.Variable a, Value: Expr.Literal left },
+                            Expr.Match { Pattern: Pattern.Variable b, Value: Expr.Literal right },
+                            Expr.Tuple { Items: [Expr.Literal changed, Expr.Variable x, Expr.Variable y, Expr.Variable preserved] }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable request, Pattern.Variable sender, Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call
+                        {
+                            Arguments: [Expr.Literal message, Expr.List { Tail: null, Items: [Expr.Variable from, Expr.Variable received] }]
+                        } warn,
+                            Expr.Tuple { Items: [Expr.Literal rejected, var reason, Expr.Variable retained] }]
+                    }
+                }]
+                || read.Equals(write) || ReadStateHead(first) is not { Fields: [_, Pattern.Variable value] } simple
+                || !DistinctBindings(value, simple.Alias) || unused.Name == value.Name || unused.Name == simple.Alias.Name
+                || projected.Name != value.Name || original.Name != simple.Alias.Name
+                || ReadStateHead(second) is not
+                {
+                    Fields: [_, Pattern.Tuple { Items: [Pattern.Literal { Value: Atom child }, Pattern.Variable payload] }]
+                } nested
+                || !DistinctBindings(
+                    nested.Alias,
+                    payload,
+                    a,
+                    b
+                )
+                || !IsWildcard(ignored) && !DistinctBindings(
+                    nested.Alias,
+                    payload,
+                    a,
+                    b,
+                    ignored
+                )
+                || argument.Name != payload.Name || x.Name != a.Name || y.Name != b.Name || preserved.Name != nested.Alias.Name
+                || !DistinctBindings(request, sender, state) || from.Name != sender.Name || received.Name != request.Name || retained.Name != state.Name
+                || !TryResolveOrdinaryCallTarget(effect, out _) || !TryResolveOrdinaryCallTarget(warn, out _)
+                || ReadCallbackWrappers(
+                    reason,
+                    request.Name,
+                    YRegisterTag,
+                    1
+                ) is not { } wrap)
+            {
+                return false;
+            }
+
+            int earlier = Label();
+            int later = Label();
+            int fallback = Label();
+            bool readFirst = CompareAtoms(read, write) < 0;
+            owner.EmitAtomSelection(
+                0,
+                fallback,
+                readFirst ? read.Name : write.Name,
+                later,
+                readFirst ? write.Name : read.Name,
+                earlier
+            );
+            Mark(earlier);
+            EmitRequest(!readFirst);
+            Mark(later);
+            EmitRequest(readFirst);
+            Mark(fallback);
+            EmitFrameAllocation(3, 2, 4);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(0, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 1);
+            owner.EmitConstant(message.Value, 0);
+            EmitBranchCall(warn, location);
+            EmitOwnedRecordHeap(wrap.Words + 4, 0);
+            wrap.Emit();
+            EmitStateReply(
+                rejected.Value,
+                2,
+                0,
+                false
+            );
+
+            return true;
+
+            void EmitRequest(bool projection)
+            {
+                if (projection)
+                {
+                    owner.EmitRecordTest(
+                        fallback,
+                        XRegisterTag,
+                        2,
+                        simple.Tag,
+                        simple.Width
+                    );
+                    EmitOwnedRecordHeap(4, 3);
+                    owner.EmitTuplePart(2, 1, 0);
+                    owner.EmitTupleHeader(XRegisterTag, 3);
+                    owner.LiteralOperand(response.Value);
+                    owner.Operand(XRegisterTag, 0);
+                    owner.Operand(XRegisterTag, 2);
+                    owner.instructions.WriteByte(Return);
+
+                    return;
+                }
+
+                owner.EmitRecordTest(
+                    fallback,
+                    XRegisterTag,
+                    2,
+                    nested.Tag,
+                    nested.Width
+                );
+                owner.EmitTuplePart(2, 1, 3);
+                owner.EmitRecordTest(
+                    fallback,
+                    XRegisterTag,
+                    3,
+                    child,
+                    2
+                );
+                EmitFrameAllocation(4, 1);
+                SaveOutgoingX(2, 0);
+                owner.EmitTuplePart(3, 1, 0);
+                EmitBranchCall(effect, location);
+                EmitOwnedRecordHeap(5, 0);
+                EmitStateEnvelope(
+                    [changed.Value, left.Value, right.Value],
+                    YRegisterTag,
+                    0,
+                    1
+                );
+            }
+        }
+
+        private bool TryEmitTaggedStateSignals(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable id, Pattern.Variable detail] }, var input],
+                    Body: Expr.Case { Value: Expr.Call { Arguments: [Expr.Variable first, Expr.Variable second] } check } decision
+                },
+                {
+                    Patterns: [
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom same }, Pattern.Variable tested, Pattern.Variable ignored] },
+                        Pattern.Variable state],
+                    Guard: Expr.Call
+                    {
+                        Module: null or ErlangModuleNames.Module, DynamicRemote: false, Function: AutoImportNames.IsPort,
+                        Arguments: [Expr.Variable subject]
+                    } guard,
+                    Body: Expr.Tuple { Items: [Expr.Literal accepted, Expr.Variable untouched] }
+                },
+                {
+                    Guard: null,
+                    Patterns: [
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom again }, Pattern.Variable key, Pattern.Variable payload] },
+                        Pattern.Variable saved],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call
+                        {
+                            Arguments: [Expr.Literal format, Expr.List { Tail: null, Items: [Expr.Variable a, Expr.Variable b] }]
+                        } warn,
+                            Expr.Tuple { Items: [Expr.Literal handled, Expr.Variable preserved] }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable message, Pattern.Variable current],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call
+                        {
+                            Arguments: [Expr.Literal otherFormat, Expr.List { Tail: null, Items: [Expr.Variable item] }]
+                        } fallback,
+                            Expr.Tuple { Items: [Expr.Literal otherwise, Expr.Variable unchanged] }]
+                    }
+                }]
+                || !tag.Equals(same) || !tag.Equals(again)
+                || ReadStateHead(input) is not
+                {
+                    Fields: [_, Pattern.Tuple { Items: [Pattern.Literal { Value: Atom nested }, Pattern.Variable value] }]
+                } record
+                || !DistinctBindings(
+                    id,
+                    detail,
+                    record.Alias,
+                    value
+                ) || first.Name != id.Name || second.Name != value.Name
+                || !DistinctBindings(tested, state) || ignored.Name == tested.Name || ignored.Name == state.Name
+                || !owner.ResolvesErlangBif(guard) || subject.Name != tested.Name || untouched.Name != state.Name
+                || !DistinctBindings(key, payload, saved) || a.Name != key.Name || b.Name != payload.Name || preserved.Name != saved.Name
+                || !DistinctBindings(message, current) || item.Name != message.Name || unchanged.Name != current.Name
+                || !TryResolveOrdinaryCallTarget(check, out _) || !TryResolveOrdinaryCallTarget(warn, out _)
+                || !TryResolveOrdinaryCallTarget(fallback, out _) || !ReadBooleanBranches(decision, out var yes, out var no)
+                || no is not Expr.Tuple { Items: [Expr.Literal negative, Expr.Variable original] } || original.Name != record.Alias.Name
+                || yes is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Call
+                    {
+                        Arguments: [Expr.Literal description, Expr.List { Tail: null, Items: [Expr.Variable origin, Expr.Variable reason] }]
+                    } log,
+                        Expr.Tuple
+                    {
+                        Items: [
+                                Expr.Literal positive,
+                                Expr.Tuple { Items: [Expr.Literal failure, Expr.Variable source, Expr.Variable error] },
+                                Expr.Variable retained]
+                    }]
+                }
+                || !TryResolveOrdinaryCallTarget(log, out _) || origin.Name != id.Name || reason.Name != detail.Name
+                || source.Name != id.Name || error.Name != detail.Name || retained.Name != record.Alias.Name)
+            {
+                return false;
+            }
+
+            int matched = Label();
+            int rejected = Label();
+            int testPort = Label();
+            int unexpected = Label();
+            int other = Label();
+            int badCase = Label();
+            owner.EmitRecordTest(
+                other,
+                XRegisterTag,
+                0,
+                tag,
+                3
+            );
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitTuplePart(0, 2, 0);
+            owner.EmitRecordTest(
+                testPort,
+                XRegisterTag,
+                1,
+                record.Tag,
+                record.Width
+            );
+            owner.EmitTuplePart(1, 1, 3);
+            owner.EmitRecordTest(
+                testPort,
+                XRegisterTag,
+                3,
+                nested,
+                2
+            );
+            EmitFrameAllocation(4, 3);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(0, 1);
+            SaveOutgoingX(1, 2);
+            owner.EmitTuplePart(3, 1, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            var at = EmitBranchCall(check, location);
+            // A remote predicate may return an arbitrary term. Preserve the original case_clause failure.
+            owner.EmitAtomSelection(
+                0,
+                badCase,
+                ErlangBooleanAtoms.False,
+                rejected,
+                ErlangBooleanAtoms.True,
+                matched
+            );
+            Mark(matched);
+            EmitOwnedRecordHeap(4, 0);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 1), null, 0);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 1);
+            owner.EmitConstant(description.Value, 0);
+            EmitBranchCall(log, at);
+            EmitOwnedRecordHeap(8, 0);
+            owner.EmitTupleHeader(XRegisterTag, 3);
+            owner.LiteralOperand(failure.Value);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(YRegisterTag, 1);
+            owner.EmitTupleHeader(XRegisterTag, 3);
+            owner.LiteralOperand(positive.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 2);
+            owner.EmitFrameReturn(3);
+
+            Mark(rejected);
+            EmitOwnedRecordHeap(3, 0);
+            EmitStateEnvelope(
+                [negative.Value],
+                YRegisterTag,
+                2,
+                3
+            );
+            Mark(testPort);
+            owner.Op(IsPort, LabelTag, unexpected);
+            owner.Operand(XRegisterTag, 2);
+            EmitOwnedRecordHeap(3, 2);
+            EmitStateEnvelope(
+                [accepted.Value],
+                XRegisterTag,
+                1,
+                null
+            );
+            Mark(unexpected);
+            EmitFrameAllocation(3, 1, 4);
+            SaveOutgoingX(1, 0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 2), 0, 1);
+            owner.EmitConstant(format.Value, 0);
+            EmitBranchCall(warn, location);
+            EmitOwnedRecordHeap(3, 0);
+            EmitStateEnvelope(
+                [handled.Value],
+                YRegisterTag,
+                0,
+                1
+            );
+            Mark(other);
+            EmitFrameAllocation(2, 1, 2);
+            SaveOutgoingX(1, 0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 1);
+            owner.EmitConstant(otherFormat.Value, 0);
+            EmitBranchCall(fallback, location);
+            EmitOwnedRecordHeap(3, 0);
+            EmitStateEnvelope(
+                [otherwise.Value],
+                YRegisterTag,
+                0,
+                1
+            );
+            Mark(badCase);
+            EmitCaseEnd(at);
+
+            return true;
+        }
+
         private bool TryEmitRecordArithmeticPaths(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null

@@ -1,0 +1,216 @@
+{
+  "Partial": true,
+  "SelectedCount": 34,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/operators/zip-map-short",
+    "compiler/operators/zip-map-strict",
+    "compiler/operators/zip-map-template",
+    "compiler/operators/zip-map-tuple-chain",
+    "compiler/operators/zip-shadow-map-key",
+    "compiler/operators/zip-zero-binary-finite-list",
+    "compiler/proplists/from-map-own-context-routes",
+    "compiler/receive-after-zero",
+    "compiler/receive483/foreign-receive-branch-refused",
+    "compiler/receive483/original-image/ct_ssh",
+    "compiler/receive483/original-image/mnesia_loader",
+    "compiler/receive483/original-image/mod_cgi",
+    "compiler/receive483/original-image/mod_esi",
+    "compiler/receive483/original-image/snmpm_server",
+    "compiler/receive483/original-image/test_server_node",
+    "compiler/receive483/original-image/tftp_engine",
+    "compiler/receive483/uninitialized-binary-subject-refused",
+    "compiler/receive483/uninitialized-function-arity-refused",
+    "compiler/receive483/unsupported-function-arity-role-refused",
+    "compiler/receive484/original-megaco-image",
+    "compiler/selective-receive-clause-order",
+    "compiler/single-assignment-mismatch",
+    "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+    "compiler/source-bif-return-contract-protection-and-registry-override",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/spawn-fun-child-self",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+    "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/zip/illegal-guard"
+  ],
+  "Passed": 34,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/receive484/original-megaco-image",
+      "Status": "Passed",
+      "Milliseconds": 308
+    },
+    {
+      "Name": "compiler/receive483/uninitialized-binary-subject-refused",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/receive483/uninitialized-function-arity-refused",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/receive483/unsupported-function-arity-role-refused",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/receive483/foreign-receive-branch-refused",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/receive483/original-image/ct_ssh",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/receive483/original-image/test_server_node",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/receive483/original-image/mod_cgi",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/receive483/original-image/mod_esi",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/receive483/original-image/mnesia_loader",
+      "Status": "Passed",
+      "Milliseconds": 123
+    },
+    {
+      "Name": "compiler/receive483/original-image/snmpm_server",
+      "Status": "Passed",
+      "Milliseconds": 241
+    },
+    {
+      "Name": "compiler/receive483/original-image/tftp_engine",
+      "Status": "Passed",
+      "Milliseconds": 94
+    },
+    {
+      "Name": "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "compiler/receive-after-zero",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/single-assignment-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/selective-receive-clause-order",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/operators/zip-zero-binary-finite-list",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/zip-map-tuple-chain",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-map-short",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-strict",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/zip-map-template",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-shadow-map-key",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/proplists/from-map-own-context-routes",
+      "Status": "Passed",
+      "Milliseconds": 1190
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 374
+    },
+    {
+      "Name": "compiler/source-bif-return-contract-protection-and-registry-override",
+      "Status": "Passed",
+      "Milliseconds": 342
+    }
+  ]
+}

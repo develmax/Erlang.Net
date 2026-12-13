@@ -1,5 +1,7 @@
 # Next steps
 
+Continue 26 scout files with release inlining, tuple decisions and closed map transitions. Keep 37 matches. [Validation](validation/part-2137-captured-callbacks/README.md).
+
 Continue 33 scout files with captured callback arguments, failure edges and nested call scheduling. Keep 30 matches. [Validation](validation/part-2136-byte-matrix/README.md).
 
 Continue 37 open scout files with shared binary positions, record guards and receive loops. Keep 26 exact controls. [Validation](validation/part-2135-nested-selection/README.md).

@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=closure_paths,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[10,a]=M:fold([3,a]),[15]=M:fold([8]),[2]=M:fold([2]),[9]=M:fold([9]),[11.5]=M:fold([4.5]),
+R=M:run(v,10),[]=R(0),[{v,9}]=R(1),{3,{v,3}}=R(3),{error,badarith}=Reason(fun()->R(a) end),
+C=(M:alternate(2,k))(10),{k,5}=C(),{v,key,key}=M:probe({ok,key}),no=M:probe(no),
+[{a,{{1,y},{x,y}}},{b,{y,#{}}},{c,{x,1}}]=M:build(x,y),[x,#{}]=M:build(x,7),
+{{1,6},G}=M:closed(8),ok=G(ok),{error,badarg}=Reason(fun()->M:fetch(7) end),
+Self=self(),{Self,[]}=M:post(Self),receive {Self,start}->ok after 0->error(no_post) end,
+{error,badarg}=M:store(fd,invalid),{fd,[put,_]}=M:store(fd,[<<"test">>]),
+io:format("ok ~p~n",[M]),halt().

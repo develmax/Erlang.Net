@@ -1,0 +1,15 @@
+-module(eqc_gen).
+-export([choose/2,bind/2,oneof/1,int/0,real/0,frequency/1,bitstring/0,resize/2,lazy/1,list/1,list/2,noshrink/1,sized/1]).
+choose(A,B)->{A,B}.
+bind(V,F)->{V,F}.
+oneof(L)->L.
+int()->integer.
+real()->real.
+frequency(L)->L.
+bitstring()->bits.
+resize(N,V)->{N,V}.
+lazy(F)->F.
+list(V)->[V].
+list(N,F)->{N,F}.
+noshrink(V)->V.
+sized(F)->F.

@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=os_mon_sysinfo,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+S={state,self()},self()!{other,{data,"o"}},self()!{self(),{data,"x"}},self()!{self(),{data,"y"}},self()!{self(),{data,"o"}},
+{reply,["x","y"],S}=M:handle_call(get_disk_info,from,S),
+receive {other,_}->ok after 0->error(other) end,receive {_,{command,"d"}}->ok after 0->error(command) end,
+self()!{self(),{data,"o"}},{reply,[],S}=M:handle_call({get_disk_info,"R"},from,S),
+receive {_,{command,[$d,$R,0]}}->ok after 0->error(root) end,
+self()!{'EXIT',self(),failed},{exit,{port_died,failed}}=Reason(fun()->M:handle_call(get_mem_info,from,S) end),
+{error,{badrecord,bad}}=Reason(fun()->M:handle_call(get_mem_info,from,bad) end),
+ok=M:terminate(normal,{state,not_used}),
+io:format("ok ~p~n",[M]),halt().

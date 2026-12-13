@@ -6,6 +6,254 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+
+        private bool TryEmitClosurePipelines(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
+                || function.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause))
+            {
+                return false;
+            }
+
+            return recursiveClosure is null ? TryEmitCallThenClosure(clause)
+                : recursiveClosure.SelfName is null && (TryEmitCapturedArithmetic(clause) || TryEmitCapturedChoice(clause));
+        }
+
+        // A lifted callee can overwrite its last two arguments as soon as their
+        // arithmetic consumer runs. The leading operands already occupy the tail ABI.
+        private bool TryEmitCapturedArithmetic(Clause clause)
+        {
+            if (clause.Body is not Expr.Call { Module: null, DynamicRemote: false } tail
+                || tail.Arguments is not [.., Expr.Binary { Left: Expr.Variable l, Right: Expr.Variable r } op]
+                || !IsIntegerRegisterArithmetic(op.Operator)
+                || clause.Patterns.Count != tail.Arguments.Count + 1
+                || clause.Patterns is not [.., Pattern.Variable left, Pattern.Variable right]
+                || l.Name != left.Name || r.Name != right.Name
+                || !entries.TryGetValue((tail.Function, tail.Arguments.Count), out int entry))
+            {
+                return false;
+            }
+
+            int target = tail.Arguments.Count - 1;
+            for (int i = 0; i < target; i++)
+            {
+                if (tail.Arguments[i] is not Expr.Variable input || clause.Patterns[i] is not Pattern.Variable bound
+                    || input.Name != bound.Name)
+                {
+                    return false;
+                }
+            }
+
+            var at = location;
+            owner.EmitArithmeticLine(op.SourceLine, ref at);
+            EmitCheckedArithmetic(op.Operator, target + 2);
+            owner.Operand(XRegisterTag, target);
+            owner.Operand(XRegisterTag, target + 1);
+            owner.Operand(XRegisterTag, target);
+            owner.EmitCallLine(tail, at);
+            EmitTailLocal(owner.LocalCallTarget(tail.Function, tail.Arguments.Count, entry), tail.Arguments.Count, null);
+
+            return true;
+        }
+
+        // Walk unary wrappers from the outside. A closed fun has no live inputs
+        // and its allocation may follow evaluation of the complete first argument.
+        private bool TryEmitCallThenClosure(Clause clause)
+        {
+            var after = new Stack<Expr.Call>();
+            Expr body = clause.Body;
+            while (body is Expr.Call { Arguments: [Expr.Call child] } layer && TryResolveOrdinaryCallTarget(layer, out _))
+            {
+                after.Push(layer);
+                body = child;
+            }
+
+            if (body is not Expr.Call { Arguments: [Expr.Call start, Expr.Fun { SelfName: null } fun] } bind
+                || !TryResolveOrdinaryCallTarget(bind, out _))
+            {
+                return false;
+            }
+
+            var before = new Stack<Expr.Call>();
+            while (start is { Arguments: [Expr.Call inner] } && TryResolveOrdinaryCallTarget(start, out _))
+            {
+                before.Push(start);
+                start = inner;
+            }
+
+            if (!TryResolveOrdinaryCallTarget(start, out _))
+            {
+                return false;
+            }
+
+            var at = location;
+            if (clause.Patterns is [] && start.Arguments is [])
+            {
+                EmitFrameAllocation(0, 0);
+            }
+            else if (clause.Patterns is [Pattern.Variable input] && start.Arguments is [
+                Expr.Literal first, Expr.Binary
+            {
+                Operator: ErlangOperators.Minus or ErlangOperators.Plus,
+                Left: Expr.Variable read, Right: Expr.Literal { Value: Integer amount }
+            } op]
+                && read.Name == input.Name && ClosureCaptures.Capture(fun, new Dictionary<string, Term> { [input.Name] = Nil.Value }).Count == 0)
+            {
+                owner.EmitArithmeticLine(op.SourceLine, ref at);
+                EmitCheckedArithmetic(op.Operator, 1);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(amount);
+                owner.Operand(XRegisterTag, 0);
+                EmitFrameAllocation(1, 0);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(first.Value, 0);
+            }
+            else
+            {
+                return false;
+            }
+
+            at = EmitBranchCall(start, at);
+            foreach (var call in before)
+            {
+                at = EmitBranchCall(call, at);
+            }
+
+            owner.EmitClosureAllocation(0, 1, 1);
+            EmitGeneralClosure(fun, heapChecked: true, destination: 1);
+            after.Push(bind);
+            while (after.Count > 1)
+            {
+                at = EmitBranchCall(after.Pop(), at);
+            }
+            EmitBranchTail(after.Pop(), 0, at);
+
+            return true;
+        }
+
+        private bool TryEmitCapturedChoice(Clause clause)
+        {
+            if (clause.Patterns is not [Pattern.Variable key, ..] || recursiveClosure!.CaptureCount != clause.Patterns.Count - 1
+                || clause.Body is not Expr.Case
+                {
+                    Value: Expr.Variable selector, Clauses: [
+                    { Guard: null, Patterns: [Pattern.Literal { Value: Integer a }], Body: var constant },
+                    { Guard: null, Patterns: [Pattern.Literal { Value: Integer b }], Body: var singleton },
+                    {
+                        Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match
+                            {
+                                Pattern: Pattern.Variable saved,
+                                Value: Expr.Call { Arguments: [Expr.Fun { SelfName: null } fallback] } prepare
+                            },
+                            Expr.Call finish]
+                        }
+                    }]
+                }
+                || selector.Name != key.Name || a.Value >= b.Value || !AttributeLiteral.TryNormalizeConstant(constant, out var literal)
+                || !DistinctBindings([.. clause.Patterns.Cast<Pattern.Variable>(), saved])
+                || !TryResolveOrdinaryCallTarget(prepare, out _) || !TryResolveOrdinaryCallTarget(finish, out _))
+            {
+                return false;
+            }
+
+            Expr? item = singleton switch
+            {
+                Expr.List { Items: [var value], Tail: null } => value,
+                Expr.Tuple { Items: [var value] } => value,
+                _ => null
+            };
+            var consume = finish.Arguments is [Expr.Call middle] ? middle : finish;
+            if (item is not Expr.Call { Arguments: [Expr.Fun { SelfName: null } single] } create
+                || !TryResolveOrdinaryCallTarget(create, out _) || !TryResolveOrdinaryCallTarget(consume, out _)
+                || consume.Arguments is not [Expr.Variable original, Expr.Variable result]
+                || original.Name != key.Name || result.Name != saved.Name)
+            {
+                return false;
+            }
+
+            var registers = clause.Patterns.Cast<Pattern.Variable>().Select((p, i) => (p.Name, i)).ToDictionary(x => x.Name, x => x.i);
+            var bindings = registers.ToDictionary(pair => pair.Key, _ => (Term)Nil.Value);
+            var small = ClosureCaptures.Capture(single, bindings);
+            if (small.ContainsKey(key.Name))
+            {
+                return false;
+            }
+
+            int other = Label();
+            int empty = Label();
+            int one = Label();
+            owner.EmitMembershipSelect(0, other, [(a, empty), (b, one)]);
+            Mark(one);
+            EmitThunk(single, small.Count, 0);
+            EmitBranchCall(create, location);
+            EmitOwnedRecordHeap(2, 1);
+            if (singleton is Expr.List)
+            {
+                owner.EmitListFromCallResults(0);
+            }
+            else
+            {
+                owner.EmitTagMatchTuple(0, (XRegisterTag, 0));
+            }
+            owner.EmitFrameReturn(0);
+            Mark(empty);
+            owner.EmitConstant(literal, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(other);
+            EmitThunk(fallback, ClosureCaptures.Capture(fallback, bindings).Count, 1);
+            var at = EmitBranchCall(prepare, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            if (ReferenceEquals(consume, finish))
+            {
+                EmitBranchTail(finish, 1, at);
+            }
+            else
+            {
+                EmitRangeTrim(1, 0);
+                at = EmitBranchCall(consume, at);
+                EmitBranchTail(finish, 0, at);
+            }
+
+            return true;
+
+            void EmitThunk(Expr.Fun thunk, int count, int slots)
+            {
+                owner.Op(AllocateHeap, BeamWire.UnsignedTag, slots);
+                owner.EmitClosureHeap(count, registers.Count, 1);
+                if (slots != 0)
+                {
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        YRegisterTag,
+                        0
+                    );
+                }
+
+                // Outer bindings precede this fun's own argument in lexical order.
+                var previous = entryCaptureOrder;
+                entryCaptureOrder = registers.Where(p => p.Value != 0).ToDictionary(p => p.Key, p => p.Value);
+                EmitGeneralClosure(thunk, heapChecked: true, captureRegisters: registers);
+                entryCaptureOrder = previous;
+            }
+        }
+
         private int anonymousFailureOrdinal;
         private IReadOnlyDictionary<string, int>? entryCaptureOrder;
 

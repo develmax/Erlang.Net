@@ -468,7 +468,18 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (TryEmitRecordArithmeticPaths(function, owner.nextLabel - 2)
+            if (TryEmitCallWrapperPaths(function, owner.nextLabel - 2) || TryEmitMessageRecordPaths(function, owner.nextLabel - 2))
+            {
+                return;
+            }
+
+            if (TryEmitDeferredCallArguments(function) || TryEmitClosurePipelines(function) || TryEmitGuardedTransformPaths(function, owner.nextLabel - 2))
+            {
+                return;
+            }
+
+            if (TryEmitTaggedCallbackPaths(function) || TryEmitTupleCallRanges(function)
+                || TryEmitRecordArithmeticPaths(function, owner.nextLabel - 2)
                 || TryEmitGuardedNumberResult(function, owner.nextLabel - 2) || TryEmitProjectedCallResults(function)
                 || TryEmitEnvelopePaths(function) || TryEmitCallbackPaths(function) || TryEmitProtectedArgumentError(function))
             {
@@ -1906,18 +1917,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence

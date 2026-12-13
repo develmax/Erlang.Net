@@ -6,6 +6,601 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitGuardedTransformPaths(FunctionDefinition function, int functionInfo)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure)
+            {
+                return false;
+            }
+
+            return function.Arity switch
+            {
+                1 when function.IsRecursiveListMapper => TryEmitGuardedPairMapper(function),
+                1 => TryEmitBoundedConsHead(function) || TryEmitAppendPipeline(function, functionInfo)
+                    || TryEmitProperListJoin(function) || TryEmitProtectedZeroApply(function),
+                3 => TryEmitProtectedUnaryApply(function),
+                _ => false
+            };
+        }
+
+        private bool TryEmitBoundedConsHead(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Guard: Expr.Binary { Operator: ErlangOperators.AndAlso } bounds,
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Binary
+                        {
+                            Operator: ErlangOperators.Minus or ErlangOperators.Plus,
+                            Left: Expr.Variable input
+                        } operation],
+                        Tail: Expr.Variable rest
+                    }
+                },
+                { Patterns: [Pattern.Variable other], Guard: null, Body: Expr.Variable identity }]
+                || !DistinctBindings(head, tail) || !DistinctBindings(other) || other.Name != identity.Name
+                || head.Name != input.Name || tail.Name != rest.Name
+                || ReadInclusiveListIntegerBound(bounds.Left, head.Name, true) is not long lower
+                || ReadInclusiveListIntegerBound(bounds.Right, head.Name, false) is not long upper
+                || lower >= upper || lower < BeamBinaryExtractRangeLimits.MinimumEncodedInteger
+                || upper > BeamBinaryExtractRangeLimits.MaximumEncodedInteger
+                || !TryFoldSourceConstant(operation.Right, out var step) || step is not Integer)
+            {
+                return false;
+            }
+
+            // Retain the original argument through both term-order tests. Only the
+            // intersection with the upper bound excludes every non-number.
+            int unchanged = Label();
+            owner.EmitNonemptyList(0, unchanged);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.Op(IsGreaterOrEqual, LabelTag, unchanged);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(new Integer(lower));
+            owner.Op(IsGreaterOrEqual, LabelTag, unchanged);
+            owner.LiteralOperand(new Integer(upper));
+            owner.EmitTypedRegister(1, AnyTypeBits, lower: lower);
+            var current = location;
+            owner.EmitArithmeticLine(operation.SourceLine, ref current);
+            EmitCheckedArithmetic(operation.Operator, 3);
+            owner.EmitTypedRegister(
+                1,
+                NumberTypeBits,
+                lower,
+                upper
+            );
+            owner.LiteralOperand(step);
+            owner.Operand(XRegisterTag, 0);
+            EmitOwnedRecordHeap(ConsHeapWords, 3);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), 2, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(unchanged);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private bool TryEmitGuardedPairMapper(FunctionDefinition function)
+        {
+            if (function.IsStrictRecursiveListMapper || function.HasProvenRecursiveTupleInput
+                || function.HasProvenRecursiveTupleFilterInput || function.Clauses is not [
+                {
+                    Patterns: [Pattern.List
+                    {
+                        Items: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }],
+                        Tail: Pattern.Variable cursor
+                    }],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.AndAlso,
+                        Left: Expr.Call { Function: AutoImportNames.IsList, Arguments: [Expr.Variable first] } left,
+                        Right: Expr.Call { Function: AutoImportNames.IsList, Arguments: [Expr.Variable second] } right
+                    },
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Tuple
+                        {
+                            Items: [Expr.Call { Arguments: [Expr.Variable argument] } transform, Expr.Variable field]
+                        }],
+                        Tail: Expr.Call { Module: null, DynamicRemote: false } next
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [var ignored], Tail: Pattern.Variable rest }],
+                    Body: Expr.Call { Module: null, DynamicRemote: false } retry
+                },
+                { Guard: null, Patterns: [var nil], Body: Expr.Literal { Value: Nil } },
+                { Guard: null, Body: Expr.Call failure }]
+                || !DistinctBindings(key, value, cursor) || first.Name != key.Name || argument.Name != key.Name
+                || second.Name != value.Name || field.Name != value.Name
+                || !owner.ResolvesErlangBif(left) || !owner.ResolvesErlangBif(right)
+                || !IsWildcard(ignored) || !IsEmptyListPattern(nil) || !IsRecursiveListGeneratorFailure(failure)
+                || !MatchesVariables(next.Arguments, cursor) || !MatchesVariables(retry.Arguments, rest)
+                || next.Function != function.Name || retry.Function != function.Name
+                || !TryResolveOrdinaryCallTarget(transform, out _))
+            {
+                return false;
+            }
+
+            int skip = Label();
+            int empty = Label();
+            int entry = entries[(function.Name, 1)];
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitTupleCheck(1, 2, skip);
+            // A failed field test can retry on the untouched tail without
+            // allocating a frame. Reuse the tuple register on its last read.
+            for (int index = 0; index < 2; index++)
+            {
+                int register = 2 - index;
+                owner.EmitTuplePart(1, index, register);
+                owner.Op(IsList, LabelTag, skip);
+                owner.Operand(XRegisterTag, register);
+            }
+
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            var current = EmitBranchCall(transform, location);
+            owner.Op(Swap, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            EmitBranchCall(next, current);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+            owner.EmitFrameReturn(2);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 1);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
+        private bool TryEmitAppendPipeline(FunctionDefinition function, int functionInfo)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable input, Pattern.Variable saved] }],
+                    Body: Expr.Sequence sequence
+                }] || !DistinctBindings(input, saved) || sequence.Items.Count < 2
+                || sequence.Items[^1] is not Expr.Binary
+                {
+                    Operator: ErlangOperators.Append, Left: Expr.Variable result,
+                    Right: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append,
+                        Left: var insert,
+                        Right: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append, Left: Expr.Variable suffix
+                        } inner
+                    }
+                } outer
+                || suffix.Name != saved.Name || !TryFoldSourceConstant(inner.Right, out var end)
+                || ReadFoldedListMapperPrefix(insert) is not { Length: > 0 } prefix)
+            {
+                return false;
+            }
+
+            var bound = new HashSet<string>(StringComparer.Ordinal) { input.Name, saved.Name };
+            var calls = new List<(Expr.Call Call, Term[] Constants)>();
+            string current = input.Name;
+            foreach (var statement in sequence.Items.Take(sequence.Items.Count - 1))
+            {
+                if (statement is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable target,
+                        Value: Expr.Call { Arguments: [Expr.Variable argument, ..] } call
+                    }
+                    || argument.Name != current || IsWildcard(target) || !bound.Add(target.Name)
+                    || call.Arguments.Count > FirstReservedXRegister || !TryResolveOrdinaryCallTarget(call, out _))
+                {
+                    return false;
+                }
+
+                var constants = new Term[call.Arguments.Count - 1];
+                for (int index = 0; index < constants.Length; index++)
+                {
+                    if (!TryFoldSourceConstant(call.Arguments[index + 1], out constants[index]))
+                    {
+                        return false;
+                    }
+                }
+
+                calls.Add((call, constants));
+                current = target.Name;
+            }
+
+            if (result.Name != current)
+            {
+                return false;
+            }
+
+            owner.EmitTupleCheck(0, 2, functionInfo);
+            EmitFrameAllocation(1, 1);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            var at = location;
+            foreach (var operation in calls)
+            {
+                for (int index = 0; index < operation.Constants.Length; index++)
+                {
+                    owner.EmitConstant(operation.Constants[index], index + 1);
+                }
+
+                at = EmitBranchCall(operation.Call, at);
+            }
+
+            // The saved field dies at the inner append. Keep the pipeline's
+            // result in its slot until the outer call, even if the inner call fails.
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(end, 1);
+            owner.EmitArithmeticLine(inner.SourceLine, ref at);
+            EmitAppend();
+            EmitAppendPrefixInX1(prefix);
+            ReloadOutgoingY(0, 0);
+            owner.EmitArithmeticLine(outer.SourceLine, ref at);
+            EmitAppendTail(1);
+
+            return true;
+        }
+
+        private bool TryEmitProperListJoin(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                { Patterns: [var empty], Guard: null, Body: var baseValue },
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable only], Tail: null }],
+                    Guard: null, Body: Expr.Variable singleton
+                },
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable left, Pattern.Variable right], Tail: null }],
+                    Guard: null, Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append, Left: Expr.Variable first,
+                        Right: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append, Left: var pairPrefix, Right: Expr.Variable second
+                        }
+                    } pair
+                },
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Guard: null, Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append, Left: Expr.Variable element,
+                        Right: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append, Left: var recursivePrefix,
+                            Right: Expr.Call { Module: null, DynamicRemote: false } recur
+                        }
+                    } many
+                }]
+                || !IsEmptyListPattern(empty) || !TryFoldSourceConstant(baseValue, out var nil) || nil is not Nil
+                || !DistinctBindings(only) || singleton.Name != only.Name
+                || !DistinctBindings(left, right) || first.Name != left.Name || second.Name != right.Name
+                || !DistinctBindings(head, tail) || element.Name != head.Name
+                || recur.Function != function.Name || !MatchesVariables(recur.Arguments, tail)
+                || ReadFoldedListMapperPrefix(pairPrefix) is not { Length: > 0 } direct
+                || ReadFoldedListMapperPrefix(recursivePrefix) is not { Length: > 0 } recursive)
+            {
+                return false;
+            }
+
+            // Each seed is a proper list on successful return and recursion
+            // consumes exactly one cons. A missing proof must keep function_clause.
+            bool seeded = false;
+            if (!HasOnlyLocalCalls(
+                function,
+                1,
+                (caller, call) =>
+                {
+                    if (ReferenceEquals(caller, function))
+                    {
+                        return ReferenceEquals(call, recur);
+                    }
+
+                    seeded = true;
+                    var source = ResolveBinding(caller, call, call.Arguments[0]);
+
+                    return ProvesProperListReturn(source, []) || ReturnsReversedList(source);
+                }
+            ) || !seeded)
+            {
+                return false;
+            }
+
+            int longer = Label();
+            int one = Label();
+            int none = Label();
+            owner.EmitNonemptyList(0, none);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitNonemptyList(0, one);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                3
+            );
+            owner.Op(IsNil, LabelTag, longer);
+            owner.EmitTypedRegister(3, ProperListTypeBits);
+            EmitOwnedRecordHeap(ConsHeapWords * direct.Length, 3);
+            owner.MoveToX0(XRegisterTag, 1);
+            for (int index = direct.Length - 1; index >= 0; index--)
+            {
+                EmitBranchCons(() => owner.LiteralOperand(direct[index]), 2, index == 0 ? 1 : 2);
+            }
+
+            var at = location;
+            owner.EmitArithmeticLine(pair.SourceLine, ref at);
+            owner.Op(TailExternalCall, BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Append, 2));
+
+            Mark(longer);
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            at = EmitBranchCall(recur, location);
+            EmitAppendPrefixInX1(recursive);
+            ReloadOutgoingY(0, 0);
+            owner.EmitArithmeticLine(many.SourceLine, ref at);
+            EmitAppendTail(1);
+            Mark(one);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(none);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private bool ReturnsReversedList(Expr expression)
+        {
+            // Every finite successful path must exit via lists:reverse/1.
+            // A reverse/2 with an arbitrary second argument can be improper.
+            if (IsReverse(expression))
+            {
+                return true;
+            }
+
+            if (expression is not Expr.Call { Module: null, DynamicRemote: false } call
+                || owner.IsDeclaredNative((call.Function, call.Arguments.Count))
+                || !localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var target)
+                || target.IsInlineFailure || !target.Clauses.Any(clause => IsReverse(clause.Body)))
+            {
+                return false;
+            }
+
+            return target.Clauses.All(clause => IsReverse(clause.Body)
+                || clause.Body is Expr.Call { Module: null, DynamicRemote: false } self
+                    && self.Function == target.Name && self.Arguments.Count == target.Arity);
+
+            static bool IsReverse(Expr source) => source is Expr.Call
+            {
+                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse,
+                DynamicRemote: false, Arguments.Count: 1
+            };
+        }
+
+        private static Expr.Call? ReadUnconditionalRecovery(Expr.Try region) =>
+            region is
+            {
+                After: null,
+                Catches: [
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var stack] }],
+                    Body: Expr.Call recovery
+                }]
+            } && IsWildcard(kind) && IsWildcard(reason) && IsWildcard(stack) ? recovery : null;
+
+        private bool TryEmitProtectedZeroApply(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom identity }],
+                    Body: Expr.Call { Module: null, DynamicRemote: false, Arguments: [] } direct
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable receiver],
+                    Body: Expr.Try
+                    {
+                        Body: Expr.Call invoke,
+                        Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Variable rows],
+                                Body: Expr.Call { Module: null, DynamicRemote: false } process
+                            }]
+                    } region
+                }]
+                || !DistinctBindings(receiver, rows) || !entries.ContainsKey((direct.Function, 0))
+                || ReadFixedApply(invoke) is not
+                {
+                    Module: Expr.Variable module, Function: Expr.Literal { Value: Atom member }, Arguments: []
+                }
+                || module.Name != receiver.Name || !MatchesVariables(process.Arguments, rows)
+                || !entries.TryGetValue((process.Function, 1), out int entry)
+                || !localFunctions.TryGetValue((process.Function, 1), out var mapper) || !mapper.IsRecursiveListMapper
+                || ReadUnconditionalRecovery(region) is not { Module: not null, DynamicRemote: false, Arguments: [] } recovery
+                || !TryResolveOrdinaryCallTarget(recovery, out _))
+            {
+                return false;
+            }
+
+            int dynamicPath = Label();
+            int caught = Label();
+            owner.Op(ExactEqualTest, LabelTag, dynamicPath);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(identity);
+            EmitPreparedTail(direct, location);
+            Mark(dynamicPath);
+            EmitFrameAllocation(1, 1);
+            owner.Op(TryEnter, YRegisterTag, 0);
+            owner.Operand(LabelTag, caught);
+            owner.EmitConstant(member, 1);
+            owner.EmitCallLine(invoke, location);
+            owner.Op(DynamicApply, BeamWire.UnsignedTag, 0);
+            owner.Op(TryEnd, YRegisterTag, 0);
+            // The generated mapper owns its source line and any bad_generator.
+            EmitTailLocal(owner.LocalCallTarget(process.Function, 1, entry), 1, 1);
+            Mark(caught);
+            owner.Op(TryCase, YRegisterTag, 0);
+            EmitBranchTail(recovery, 1, location);
+
+            return true;
+        }
+
+        private bool TryEmitProtectedUnaryApply(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom identity }, Pattern.Variable selector, Pattern.Variable argument],
+                    Body: Expr.Call direct
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable receiver, Pattern.Variable method, Pattern.Variable input],
+                    Body: Expr.Try
+                    {
+                        Body: Expr.Call invoke,
+                        Clauses: [
+                        {
+                            Guard: null,
+                            Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable value] }],
+                            Body: Expr.Call success
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom rejected }],
+                            Body: Expr.Literal { Value: Atom returned }
+                        }]
+                    } region
+                }]
+                || !DistinctBindings(selector, argument)
+                || !DistinctBindings(
+                    receiver,
+                    method,
+                    input,
+                    value
+                )
+                || rejected.Name != returned.Name
+                || ReadFixedApply(invoke) is not
+                {
+                    Module: Expr.Variable module, Function: Expr.Variable member, Arguments: [Expr.Variable source]
+                }
+                || module.Name != receiver.Name || member.Name != method.Name || source.Name != input.Name
+                || ReadUnconditionalRecovery(region) is not { } recovery
+                || FixedReceiver(direct, selector, argument) is not Atom directModule
+                || FixedReceiver(success, method, value) is not Atom successModule
+                || FixedReceiver(recovery, method, input) is not Atom recoveryModule)
+            {
+                return false;
+            }
+
+            int dynamicPath = Label();
+            int notTuple = Label();
+            int caught = Label();
+            int unmatched = Label();
+            owner.Op(ExactEqualTest, LabelTag, dynamicPath);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(identity);
+            EmitFrameAllocation(3, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.EmitConstant(directModule, 1);
+            ApplyTail(direct, 0);
+
+            Mark(dynamicPath);
+            // Only the method and the original argument escape to the handler.
+            // The receiver is dead after dynamic apply.
+            EmitFrameAllocation(3, 3);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            owner.Op(TryEnter, YRegisterTag, 2);
+            owner.Operand(LabelTag, caught);
+            owner.Op(Swap, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitCallLine(invoke, location);
+            owner.Op(DynamicApply, BeamWire.UnsignedTag, 1);
+            owner.Op(TryEnd, YRegisterTag, 2);
+
+            owner.Op(IsTuple, LabelTag, notTuple);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTaggedTuple, LabelTag, unmatched);
+            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(tag);
+            owner.EmitTuplePart(0, 1, 0);
+            ReloadOutgoingY(1, 2);
+            owner.EmitConstant(successModule, 1);
+            ApplyTail(success, 3);
+            Mark(notTuple);
+            owner.Op(ExactEqualTest, LabelTag, unmatched);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(rejected);
+            owner.EmitFrameReturn(3);
+
+            Mark(caught);
+            owner.Op(TryCase, YRegisterTag, 2);
+            owner.EmitConstant(recoveryModule, 1);
+            ReloadOutgoingY(1, 2);
+            ReloadOutgoingY(0, 0);
+            ApplyTail(recovery, 3);
+
+            Mark(unmatched);
+            owner.EmitLine(CallLocation(invoke, location));
+            owner.Op(TryCaseEnd, XRegisterTag, 0);
+
+            return true;
+
+            Atom? FixedReceiver(Expr.Call call, Pattern.Variable expectedMethod, Pattern.Variable expectedArgument) =>
+                ReadFixedApply(call) is
+                {
+                    Module: Expr.Literal { Value: Atom target }, Function: Expr.Variable operation,
+                    Arguments: [Expr.Variable payload]
+                } && operation.Name == expectedMethod.Name && payload.Name == expectedArgument.Name ? target : null;
+
+            void ApplyTail(Expr.Call call, int slots)
+            {
+                owner.EmitCallLine(call, location);
+                owner.Op(TailDynamicApply, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, slots);
+            }
+        }
+
         private bool TryEmitProtectedArgumentError(FunctionDefinition function)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.OnLoadFunction is not null
