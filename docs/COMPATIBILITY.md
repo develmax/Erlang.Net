@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The Windows httpd_script_env image matches. The local test covers loopback and two environment formats. TLS interoperability remains untested. [Validation](validation/part-2127-checked-header-folds/README.md).
+
 The Windows diameter_etcp image matches. Local process messaging does not establish multi-node compatibility. [Validation](validation/part-2126-message-dispatch/README.md).
 
 All os_mon bytes match this Windows build. Bounded configuration and failure probes do not cover live monitoring. [Validation](validation/part-2125-guarded-service-calls/README.md).

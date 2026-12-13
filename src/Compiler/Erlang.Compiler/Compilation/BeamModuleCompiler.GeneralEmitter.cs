@@ -468,7 +468,7 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (TryEmitMessagePaths(function, owner.nextLabel - 2))
+            if (TryEmitCheckedRecordPaths(function, owner.nextLabel - 2) || TryEmitMessagePaths(function, owner.nextLabel - 2))
             {
                 return;
             }

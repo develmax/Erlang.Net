@@ -1,5 +1,7 @@
 # Next steps
 
+Finish sys_messages, then run the connected local regression and refresh acceptance evidence. [Validation](validation/part-2127-checked-header-folds/README.md).
+
 Finish httpd_script_env and sys_messages with a fresh file check after each group. [Validation](validation/part-2126-message-dispatch/README.md).
 
 Continue with diameter_etcp message dispatch and delayed argument construction, then httpd_script_env and sys_messages. [Validation](validation/part-2125-guarded-service-calls/README.md).

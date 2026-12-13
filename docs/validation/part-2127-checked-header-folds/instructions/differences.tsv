@@ -1,0 +1,18 @@
+Module	Function	Status	Instruction	ReferenceOp	DirectOp	Reference	Direct
+sys_messages	'-quote_source_2/7-lc$^0/1-0-'/1	different	5	test,is_nonempty_list	test,is_nonempty_list	{test,is_nonempty_list,{f,3},[{x,0}]}	{test,is_nonempty_list,{f,4},[{x,0}]}
+sys_messages	decorate/5	different	7	test,is_tuple	test,is_tuple	{test,is_tuple,{f,1},[{x,5}]}	{test,is_tuple,{f,3},[{x,5}]}
+sys_messages	decorate/7	different	5	test,is_nil	allocate	{test,is_nil,{f,3},[{tr,{x,0},{t_list,any,any}}]}	{allocate,8,7}
+sys_messages	fmt_line/2	different	5	allocate	allocate	{allocate,1,2}	{allocate,3,2}
+sys_messages	format_messages/4	different	5	test,is_nonempty_list	test,is_nonempty_list	{test,is_nonempty_list,{f,7},[{x,2}]}	{test,is_nonempty_list,{f,4},[{x,2}]}
+sys_messages	line_to_txt/1	different	7	allocate	allocate	{allocate,1,2}	{allocate,3,2}
+sys_messages	list_errors/3	different	5	test,is_nonempty_list	test,is_nonempty_list	{test,is_nonempty_list,{f,7},[{x,1}]}	{test,is_nonempty_list,{f,4},[{x,1}]}
+sys_messages	quote_source/4	extra	1	end	label		{label,1}
+sys_messages	quote_source_1/3	different	5	test,is_integer	allocate	{test,is_integer,{f,3},[{x,1}]}	{allocate,7,3}
+sys_messages	quote_source_2/7	different	6	gc_bif	gc_bif	{gc_bif,'-',{f,0},7,[{tr,{x,2},{t_number,any}},{tr,{x,6},{t_integer,{0,1}}}],{x,7}}	{gc_bif,'-',{f,0},7,[{x,2},{x,6}],{x,7}}
+sys_messages	seek_line/3	different	5	test,is_eq_exact	allocate	{test,is_eq_exact,{f,3},[{tr,{x,2},{t_number,any}},{tr,{x,1},{t_integer,{1,'+inf'}}}]}	{allocate,5,3}
+sys_messages	take_line/2	different	5	test,bs_start_match3	allocate	{test,bs_start_match3,{f,1},2,[{x,0}],{x,2}}	{allocate,3,2}
+sys_messages	take_lines/4	different	5	test,is_ne_exact	allocate	{test,is_ne_exact,{f,3},[{x,0},{literal,<<>>}]}	{allocate,5,4}
+sys_messages	text_to_string/2	different	12	test,is_tuple	test,is_tagged_tuple	{test,is_tuple,{f,5},[{x,0}]}	{test,is_tagged_tuple,{f,4},[{x,0},3,{atom,error}]}
+sys_messages	underline/3	different	9	test,is_eq_exact	allocate	{test,is_eq_exact,{f,4},[{x,2},{x,1}]}	{allocate,2,3}
+sys_messages	underline/4	different	5	test,is_nonempty_list	allocate	{test,is_nonempty_list,{f,4},[{x,0}]}	{allocate,4,4}
+sys_messages	underline_1/2	different	5	test,is_lt	test,is_lt	{test,is_lt,{f,3},[{tr,{x,0},{t_integer,{2,'+inf'}}},{tr,{x,1},any}]}	{test,is_lt,{f,3},[{x,0},{x,1}]}

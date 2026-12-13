@@ -307,6 +307,91 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFold = "A checked record projection or protected list fold has the wrong frame or guard.";
+
+    private static void VerifyCheckedFolds()
+    {
+        const string source = """
+            -module(checked_folds).
+            -export([assemble/3,field/1,extract/1,address/1,headers/4]).
+            -record(info,{pair}).
+            -record(req,{data,kind,handle,headers}).
+            field(#req{data=#info{pair={_,X}}}) -> X.
+            extract(#req{kind={test,_},handle=H}) ->
+                case probe:get(H) of {yes,V} -> V; {no,missing} -> missing; _ -> unknown end;
+            extract(_) -> unknown.
+            address(#req{kind=K,handle=H}) when K == a; element(1,K) == a ->
+                maybe {yes,{V,_}} ?= probe:get(H), probe:format(V) end;
+            address(#req{kind=K,handle=H}) when K == b; element(1,K) == b ->
+                maybe {yes,{V,_}} ?= probe:other(H), probe:format(V) end.
+            assemble(S,R,L) -> probe:base(S,R) ++ probe:more(S,R#req.headers)
+                ++ items(S,R,L) ++ probe:last(S,R).
+            items(S,R,L) -> lists:flatmap(fun({K,V}) -> items(S,K,V,R) end,L).
+            items(a,x,Q,_) -> [{x,Q}];
+            items(b,x,Q,_) -> [{"X",Q}];
+            items(a,y,Q,R) ->
+                A=probe:get(R#req.handle,tag),
+                {_,X,_}=probe:lookup(R#req.handle,Q,A),
+                [{y,Q},{z,X}];
+            items(b,y,Q,R) ->
+                A=probe:get(R#req.handle,tag),
+                {_,X,_}=probe:lookup(R#req.handle,Q,A),
+                [{"Y",Q},{"Z",X}];
+            items(a,w,Q,_) -> [{w,integer_to_list(erlang:iolist_size(Q))}];
+            items(b,w,Q,_) -> [{"W",integer_to_list(erlang:iolist_size(Q))}];
+            items(_,_,_,_) -> [].
+            headers(a,[],A,B) -> [{other,B}|A];
+            headers(_,[],A,_) -> A;
+            headers(S,[{K,[V|_]=Vs}|T],A,B) when is_list(V) ->
+                try convert(S,K,join(Vs)) of E -> headers(S,T,[E|A],B)
+                catch _:_ -> headers(S,T,A,[{K,Vs}|B]) end;
+            headers(S,[{K,V}|T],A,B) when is_list(V) ->
+                try convert(S,K,V) of skip -> headers(S,T,A,B); E -> headers(S,T,[E|A],B)
+                catch _:_ -> headers(S,T,A,[{K,V}|B]) end.
+            convert(a,N,V) ->
+                case probe:upper(N) of
+                    "SKIP" -> skip;
+                    M -> F=probe:map(M,"+","-",[one,two]), {"P"++F,V}
+                end;
+            convert(b,N,V) ->
+                list_to_existing_atom(N),
+                M=probe:map(N,"+","-",[one,two]),
+                F=probe:lower(M),
+                {list_to_atom("p"++F),V}.
+            join([]) -> [];
+            join([V]) -> V;
+            join([V|T]) -> V++" / "++join(T).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_folds.erl"));
+        if (!Body("assemble", 3).Any(i => Opcode(i) == Swap)
+            || Body("field", 1).Count(i => Opcode(i) == GetTupleElement) != 3
+            || Body("extract", 1).Any(i => Opcode(i) == AllocateHeap)
+            || Body("address", 1).Count(i => Opcode(i) == ExactNotEqualTest) != 2
+            || Body("items", 3).Any(i => Opcode(i) == AllocateHeap)
+            || Body("items", 4).Count(i => Opcode(i) == SelectValue) != 3
+            || Body("headers", 4).Count(i => Opcode(i) == TryEnter) != 2
+            || !Body("convert", 3).Any(i => Opcode(i) == TrimFrame)
+            || Body("join", 1).Count(i => Opcode(i) == IsNil) != 1)
+        {
+            throw new InvalidOperationException(WrongFold);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace("-export([assemble", "-export([join/1,assemble", StringComparison.Ordinal), "checked_folds.erl"));
+        if (Body("join", 1).Count(i => Opcode(i) == IsNil) < 2)
+        {
+            throw new InvalidOperationException(WrongFold);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && Convert.ToInt32(Property(item, "Arity")) == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -334,6 +419,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyResultLifetimes();
         VerifyBranchLifetimes();
         VerifyMessageLifetimes();
+        VerifyCheckedFolds();
 
         return Task.CompletedTask;
 
