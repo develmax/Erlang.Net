@@ -46,8 +46,18 @@ internal sealed partial class BeamModuleCompiler
                     Operands: [var list, { Kind: BeamOperandParameters.X, TypeIndex: null } head,
                     { Kind: BeamOperandParameters.X, TypeIndex: null } tail]
                 }
-                || list != source || head == tail || head.Value < incoming.Value || tail.Value < incoming.Value
-                || head.Value + tail.Value != 2 * incoming.Value + 1)
+                || list != source || head == tail)
+            {
+                continue;
+            }
+
+            // The final read of the list may reuse its register for either
+            // component. Only the other projection then extends the live prefix.
+            bool aliasesInput = head == source || tail == source;
+            if (aliasesInput
+                ? (head == source ? tail : head).Value != incoming.Value
+                : head.Value < incoming.Value || tail.Value < incoming.Value
+                    || head.Value + tail.Value != 2 * incoming.Value + 1)
             {
                 continue;
             }
@@ -59,7 +69,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             BeamInstruction frame = body[frameIndex];
-            int oldLive = (int)incoming.Value + 2;
+            int oldLive = (int)incoming.Value + (aliasesInput ? 1 : 2);
             if (frame.Definition.Opcode is not (Allocate or AllocateHeap)
                 || frame.Operands[0].Value < 1 || frame.Operands[^1].Value != oldLive)
             {
@@ -118,7 +128,26 @@ internal sealed partial class BeamModuleCompiler
             int fusedCopy = -1;
             BeamOperand? fusedDestination = null;
             IReadOnlyDictionary<int, BeamOperand>? outgoingCopies = null;
-            if (!feedsCollectingPrelude
+            if (aliasesInput && mixedDestinations)
+            {
+                // The original argument move replaces the aliased component.
+                // That component must already have its own slot. The remaining
+                // scratch is consumed exactly once and is outside the call prefix.
+                if (directTemporary == source || hasProjectionLine
+                    || !flow.IsEntryTemporaryDead(call, directTemporary!)
+                    || body[copies.End] is not { Definition.Opcode: Move, Operands: [var argument, var destination] }
+                    || argument != directTemporary || destination != source
+                    || source.Value >= body[call].Operands[0].Value
+                    || body.Skip(copies.End + 1).Take(call - copies.End - 1).Any(op => op.Definition.Opcode != Line))
+                {
+                    continue;
+                }
+
+                fusedDestination = source;
+                fusedCopy = copies.End;
+                outgoingCopies = new Dictionary<int, BeamOperand>();
+            }
+            else if (!feedsCollectingPrelude
                 && (mixedDestinations || !flow.IsEntryTemporaryDead(copies.End, head)
                     || !flow.IsEntryTemporaryDead(copies.End, tail)))
             {
@@ -151,7 +180,7 @@ internal sealed partial class BeamModuleCompiler
             output.Write(code.Span[body[frameIndex + 1].Offset..body[firstCopy].Offset]);
             for (int index = firstCopy; index < copies.End; index++)
             {
-                if (body[index].Definition.Opcode == Move && body[index].Operands[0].Value < incoming.Value)
+                if (body[index].Definition.Opcode == Move && body[index].Operands[0] != head && body[index].Operands[0] != tail)
                 {
                     output.Write(code.Span[body[index].Offset..body[index + 1].Offset]);
                 }
@@ -379,7 +408,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 tailSlot = slot;
             }
-            else if (source.Value >= incoming.Value)
+            else if (source == head || source == tail || source.Value >= incoming.Value)
             {
                 return null;
             }

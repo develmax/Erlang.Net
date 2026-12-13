@@ -1,0 +1,120 @@
+{
+  "Partial": true,
+  "SelectedCount": 18,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/compacts-dead-slots-across-an-owned-trim",
+    "compiler/beam/compacts-fully-transient-outgoing-slots",
+    "compiler/beam/defers-checked-list-body-payload",
+    "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+    "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+    "compiler/beam/folds-closed-call-argument-cycles",
+    "compiler/beam/forwards-closure-to-outgoing-register",
+    "compiler/beam/forwards-projections-to-terminal-call-arguments",
+    "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+    "compiler/beam/orders-checked-projections-before-tail-argument-cycles",
+    "compiler/beam/plans-deferred-tuple-list-arguments",
+    "compiler/beam/preserves-projection-order-and-shared-caught-call-tails",
+    "compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear",
+    "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+    "compiler/beam/retains-bound-pair-field-and-defers-terminal-tuple",
+    "compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture",
+    "compiler/beam/swaps-checked-projection-into-two-call-arguments",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 18,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 18109
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/swaps-checked-projection-into-two-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/defers-checked-list-body-payload",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/compacts-dead-slots-across-an-owned-trim",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/compacts-fully-transient-outgoing-slots",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/orders-checked-projections-before-tail-argument-cycles",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/retains-bound-pair-field-and-defers-terminal-tuple",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/forwards-closure-to-outgoing-register",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/plans-deferred-tuple-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/beam/preserves-projection-order-and-shared-caught-call-tails",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/forwards-projections-to-terminal-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/folds-closed-call-argument-cycles",
+      "Status": "Passed",
+      "Milliseconds": 1
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2113 covers local ping_list and world_list observations and malformed inputs on Windows. Distributed operation remains unverified. [Validation](validation/part-2113-aliased-entry-lists/README.md).
+
 Part 2112 checks CGI and ESI script elements and selected errors in Windows ERTS. Other functions still differ. [Validation](validation/part-2112-projected-tail-frames/README.md).
 
 Part 2111 verifies selected asn1ct_func output, repeated keys and two error paths on Windows ERTS. The module still differs in six sections. [Validation](validation/part-2111-safe-list-heads/README.md).

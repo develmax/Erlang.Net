@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2113 reuses C# entry projection and liveness analysis with the pinned Apache-2.0 OTP beam_ssa_pre_codegen frame and Y register rules. No dependency was added. [Validation](validation/part-2113-aliased-entry-lists/README.md).
+
 Part 2112 reuses C# tuple proofs and the existing cycle writer following the pinned Apache-2.0 OTP beam_ssa_codegen order_moves and break_up_cycle. No new dependency was added. [Validation](validation/part-2112-projected-tail-frames/README.md).
 
 Part 2111 reuses the existing C# list emitter, literal normalization and call resolution. The pinned Apache-2.0 OTP v3_core safe_list and is_safe guide evaluation order. No dependency was added. [Validation](validation/part-2111-safe-list-heads/README.md).

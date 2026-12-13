@@ -63,7 +63,43 @@ internal static class BeamProjectedEntryListFrameChecks
 
         CheckOutgoingProjectionCopies();
         CheckMixedOutgoingProjectionCopies();
+        CheckReusedListInput();
         CheckCollectingPrelude();
+    }
+
+    private static void CheckReusedListInput()
+    {
+        var compiler = new BeamModuleCompiler("reused_projection_fixture");
+        byte[] entry = [.. Start(
+            1,
+            2,
+            1,
+            2
+        ), IsNonemptyList, F(3), X(0)];
+        byte[] projected = [.. entry, GetList, X(0), X(2), X(0), Allocate, U(2), U(3)];
+        byte[] saved = [Move, X(0), Y(0), Move, X(1), Y(1)];
+        byte[] call = [ExternalCall, U(2), U(0), Deallocate, U(2), Return, Label, U(3), Return, EndCode];
+        byte[] direct = [.. projected, .. saved, Move, X(2), X(0), .. call];
+        byte[] expected = [.. entry, Allocate, U(2), U(2), Move, X(1), Y(1), GetList, X(0), X(0), Y(0), .. call];
+        byte[] both = [.. projected, Move, X(0), Y(0), Move, X(2), Y(1), Move, Y(1), X(0), .. call];
+        byte[] bothExpected = [.. entry, Allocate, U(2), U(2), GetList, X(0), Y(1), Y(0), Move, Y(1), X(0), .. call];
+        byte[] duplicate = [.. projected, Move, X(0), Y(0), Move, X(0), Y(1), Move, X(2), X(0), .. call];
+        byte[] earlierRead = [.. projected, .. saved, Move, X(0), X(1), Move, X(2), X(0), .. call];
+        byte[] live = [.. projected, .. saved, Move, X(2), X(0), ExternalCall, U(3), U(0), .. call[3..]];
+        if (Apply(direct) is not { } result || !result.SequenceEqual(expected)
+            || Apply(both) is not { } savedResult || !savedResult.SequenceEqual(bothExpected)
+            || Apply(duplicate) is not null || Apply(earlierRead) is not null || Apply(live) is not null)
+        {
+            throw new InvalidOperationException(MixedProjection);
+        }
+
+        byte[]? Apply(byte[] bytes) => (byte[]?)Call(
+            compiler,
+            "ProjectEntryListDirectlyIntoFrame",
+            (ReadOnlyMemory<byte>)bytes,
+            4,
+            false
+        );
     }
 
     private static void CheckOutgoingProjectionCopies()

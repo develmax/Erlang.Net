@@ -1,5 +1,7 @@
 # Next steps
 
+Reconcile entry slot ordering and subsequent trims in net_adm and establish element types before removing generator checks. [Validation](validation/part-2113-aliased-entry-lists/README.md).
+
 Resolve the remaining five projection and allocation differences in diameter_etcp, httpd_script_env and log_mf_h. [Validation](validation/part-2112-projected-tail-frames/README.md).
 
 Prioritize projection placement around allocations in diameter_etcp, httpd_script_env and log_mf_h. Preserve the new call_gen/4 construction order. [Validation](validation/part-2111-safe-list-heads/README.md).
