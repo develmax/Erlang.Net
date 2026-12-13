@@ -1,0 +1,19 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 36.9895,
+  "ComparisonMilliseconds": 1037.1147,
+  "Modules": [
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\prim_eval.beam",
+      "Milliseconds": 468.4021
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\disk_log_sup.beam",
+      "Milliseconds": 513.7189
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_registry.beam",
+      "Milliseconds": 14.7923
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with diameter_etcp message dispatch and delayed argument construction, then httpd_script_env and sys_messages. [Validation](validation/part-2125-guarded-service-calls/README.md).
+
 Continue with os_mon call lifetimes, guarded dispatch and list construction. [Validation](validation/part-2124-local-result-domains/README.md).
 
 Propagate closed atom results and atom-or-list results through local selectors. Recheck net_adm and the same cohort. [Validation](validation/part-2123-closed-list-domains/README.md).

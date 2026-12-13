@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2125 reached 9/12 whole files with os_mon and retained all three controls. [Validation](validation/part-2125-guarded-service-calls/README.md).
+
 Part 2124 reached 8/12 whole files with net_adm and retained all three controls. [Validation](validation/part-2124-local-result-domains/README.md).
 
 Part 2123 reached 7/12 exact Windows release images. All 17 snmp_app entries and 5,548 bytes agree. [Validation](validation/part-2123-closed-list-domains/README.md).

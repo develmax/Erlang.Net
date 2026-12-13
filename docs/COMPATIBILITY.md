@@ -1,5 +1,7 @@
 # Compatibility overview
 
+All os_mon bytes match this Windows build. Bounded configuration and failure probes do not cover live monitoring. [Validation](validation/part-2125-guarded-service-calls/README.md).
+
 net_adm matches all bytes in the bounded Windows build. Local host and failure checks do not establish distributed compatibility. [Validation](validation/part-2124-local-result-domains/README.md).
 
 Part 2123 verified selected snmp_app skeleton and failure paths in Windows ERTS. No registered MFA changes. Five images still differ. [Validation](validation/part-2123-closed-list-domains/README.md).

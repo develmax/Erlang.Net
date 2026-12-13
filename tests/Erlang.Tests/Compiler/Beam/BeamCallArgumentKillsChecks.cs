@@ -125,6 +125,101 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranch = "Branch live ranges must retain only the values needed by calls and exception paths.";
+
+    private static void VerifyBranchLifetimes()
+    {
+        const string source = """
+            -module(branch_lifetimes).
+            -export([choice/1,build/1,read/2,run/3,probe/2,choose/1]).
+            choice({b,yes}) -> [a,b];
+            choice({b,_}) -> [a];
+            choice({a,_}) -> [b].
+            choose(X) ->
+                case lists:member(X,choice(probe:data())) of
+                    true -> case key(X) of none -> true; K ->
+                        case probe:get(test,K) of {yes,on} -> true; _ -> false end end;
+                    false -> false
+                end.
+            key(a) -> x; key(_) -> none.
+            build([]) ->
+                H=case probe:data() of {b,_} -> {q,a}; _ -> {q,b} end,
+                A=item(a,choose(a)),
+                B=item(b,choose(b)),
+                C=item(c,choose(c)),
+                {ok,{H,A++B++C}}.
+            item(_,false) -> [];
+            item(a,true) -> [a];
+            item(b,true) -> [b];
+            item(c,true) -> V=probe:data(), K=case V of {b,_} -> k; _ -> t end, [{[V],[K]}].
+            read(M,K) ->
+                case probe:get(cfg,K) of
+                    {yes,V} -> case erlang:apply(M,valid,[K,V]) of
+                        true -> V;
+                        false -> S="bad", probe:warn(S,[M,K,V]), erlang:apply(M,fallback,[K])
+                    end;
+                    absent -> erlang:apply(M,fallback,[K])
+                end.
+            run(S,R,T) ->
+                try probe:request(key(S),R,T)
+                catch exit:{lost,C} ->
+                    case probe:find(tag,1,probe:all()) of
+                        {ok,_Info} -> case choose(S) of
+                            true -> erlang:exit({lost,C});
+                            false -> A="lost", probe:warn(A,[S,self()]), erlang:apply(S,dummy,[R])
+                        end;
+                        false -> B="missing", probe:warn(B,[S,self()]), erlang:apply(S,dummy,[R])
+                    end
+                end.
+            probe(N,O) ->
+                D=probe:home(app),
+                P=probe:join([D,sub,N]),
+                case probe:exists(P) of
+                    true -> probe:use({tag,"a"++P++"b"},O);
+                    false -> A=case probe:data() of {b,_} -> b; _ -> probe:get(key) end,
+                        Q=probe:join([D,sub,A,N]),
+                        probe:use({tag,"a"++Q++"b"},O)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "branch_lifetimes.erl"));
+        if (Body("choice").Any(item => Opcode(item) == Allocate)
+            || Body("choose").Any(item => Opcode(item) == CaseEnd)
+            || Body("build").Count(item => Opcode(item) == TrimFrame) != 2
+            || !Body("item").Any(item => Opcode(item) == SelectValue)
+            || Body("read").Count(item => Opcode(item) == CaseEnd) != 2
+            || Body("read").Count(item => Opcode(item) == TailDynamicApply) != 2
+            || Body("run").Count(item => Opcode(item) == TrimFrame) != 2
+            || Body("probe").Count(item => Opcode(item) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongBranch);
+        }
+
+        var dynamicCalls = source.Replace("erlang:apply(M,valid,[K,V])", "M:valid(K,V)", StringComparison.Ordinal)
+            .Replace("erlang:apply(M,fallback,[K])", "M:fallback(K)", StringComparison.Ordinal)
+            .Replace("erlang:apply(S,dummy,[R])", "S:dummy(R)", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(dynamicCalls, "branch_lifetimes.erl"));
+        if (Body("read").Count(item => Opcode(item) == TrimFrame) != 1
+            || Body("run").Count(item => Opcode(item) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongBranch);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace("choose(b)", "probe:unknown(b)", StringComparison.Ordinal), "branch_lifetimes.erl"));
+        if (Body("item").Count(item => Opcode(item) == ExactEqualTest) < 2 && Body("item").Count(item => Opcode(item) == SelectValue) < 2)
+        {
+            throw new InvalidOperationException(WrongBranch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -150,6 +245,7 @@ internal static class BeamCallArgumentKillsChecks
 
         CheckLiteralAfterListRootKill();
         VerifyResultLifetimes();
+        VerifyBranchLifetimes();
 
         return Task.CompletedTask;
 

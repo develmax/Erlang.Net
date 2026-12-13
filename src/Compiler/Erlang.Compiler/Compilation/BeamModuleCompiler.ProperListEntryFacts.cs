@@ -360,6 +360,10 @@ internal sealed partial class BeamModuleCompiler
         internal bool ProvesNumber((string Name, int Arity) signature, int argument) =>
             ReadEntryArgument(signature, argument) is { IsNumber: true };
 
+        internal IReadOnlySet<Atom>? ReadOnlyAtoms((string Name, int Arity) signature, int argument) =>
+            ReadEntryArgument(signature, argument) is { Possible: Shape.NonList, Atoms: { } atoms }
+                ? atoms.Values.ToHashSet() : null;
+
         internal IReadOnlySet<Atom>? ReadAtoms((string Name, int Arity) signature, int argument) =>
             ReadEntryArgument(signature, argument)?.Atoms?.Values.ToHashSet();
 

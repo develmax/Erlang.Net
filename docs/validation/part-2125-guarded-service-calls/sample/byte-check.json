@@ -1,0 +1,188 @@
+[
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmp_app.beam",
+    "equal": true,
+    "actual": {
+      "size": 5548,
+      "sha256": "96236fb28abcbe47d044153155fd9b989dd592cc2db34c5336e19946c2828150"
+    },
+    "reference": {
+      "size": 5548,
+      "sha256": "96236fb28abcbe47d044153155fd9b989dd592cc2db34c5336e19946c2828150"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/os_mon-2.12/ebin/os_mon.beam",
+    "equal": true,
+    "actual": {
+      "size": 8052,
+      "sha256": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1"
+    },
+    "reference": {
+      "size": 8052,
+      "sha256": "558786ff1e07c30af61e5d8c8aefab0cc4b288b17d83631512147b9de38458a1"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/log_mf_h.beam",
+    "equal": true,
+    "actual": {
+      "size": 8592,
+      "sha256": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349"
+    },
+    "reference": {
+      "size": 8592,
+      "sha256": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "equal": true,
+    "actual": {
+      "size": 9060,
+      "sha256": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2"
+    },
+    "reference": {
+      "size": 9060,
+      "sha256": "c5b8a0213cf6149f9b8b9d564e595430c28d339a6978c7fbace3a9c23db3cea2"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/runtime_tools-2.5/ebin/scheduler.beam",
+    "equal": true,
+    "actual": {
+      "size": 9424,
+      "sha256": "ff7c2aad938e6fef33b6b3a0eb93f090510d833a7b22a5f304bff4c72dfbdebe"
+    },
+    "reference": {
+      "size": 9424,
+      "sha256": "ff7c2aad938e6fef33b6b3a0eb93f090510d833a7b22a5f304bff4c72dfbdebe"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_etcp.beam",
+    "equal": false,
+    "actual": {
+      "size": 9852,
+      "sha256": "7d9d2e17baed6dae1d968964852a188a9f906493d70b5e77d2c3df39d3bf5260"
+    },
+    "reference": {
+      "size": 9700,
+      "sha256": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e"
+    },
+    "differentChunks": [
+      "AtU8",
+      "Attr",
+      "Code",
+      "FunT",
+      "ImpT",
+      "Line",
+      "LitT",
+      "LocT",
+      "Type"
+    ]
+  },
+  {
+    "beam": "lib/eunit-2.11/ebin/eunit.beam",
+    "equal": true,
+    "actual": {
+      "size": 9832,
+      "sha256": "e9305e6b8e3ea0e594db0872b16e840e7cde8497e1d9e804a02782aa328cf1f1"
+    },
+    "reference": {
+      "size": 9832,
+      "sha256": "e9305e6b8e3ea0e594db0872b16e840e7cde8497e1d9e804a02782aa328cf1f1"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/net_adm.beam",
+    "equal": true,
+    "actual": {
+      "size": 9840,
+      "sha256": "9016893e45cc2ac4151b6727fb836250530ca9f9e2c82d260982b8662b12ca50"
+    },
+    "reference": {
+      "size": 9840,
+      "sha256": "9016893e45cc2ac4151b6727fb836250530ca9f9e2c82d260982b8662b12ca50"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/tools-4.2.3/ebin/cprof.beam",
+    "equal": true,
+    "actual": {
+      "size": 10320,
+      "sha256": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8"
+    },
+    "reference": {
+      "size": 10320,
+      "sha256": "1e4e363177fd1d5808e33afeda6b47a322b0f90cc45eb19cbdc9841d975219f8"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam",
+    "equal": true,
+    "actual": {
+      "size": 10512,
+      "sha256": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401"
+    },
+    "reference": {
+      "size": 10512,
+      "sha256": "c8bfef24c28cecd94de969b6903342904a5685f5ef9cc282e50c5818930bf401"
+    },
+    "differentChunks": []
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/sys_messages.beam",
+    "equal": false,
+    "actual": {
+      "size": 11488,
+      "sha256": "fb89ca0c57a1760f0ee0c827170d3856d5b2fd922e20e696f5f97287591d3ee5"
+    },
+    "reference": {
+      "size": 11184,
+      "sha256": "c8c944ed8bde9d34ad7219a33e9b4bd8ce71cb2f26e59b8c4d764e551c946856"
+    },
+    "differentChunks": [
+      "AtU8",
+      "Attr",
+      "Code",
+      "ExpT",
+      "ImpT",
+      "Line",
+      "LocT",
+      "Type"
+    ]
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/httpd_script_env.beam",
+    "equal": false,
+    "actual": {
+      "size": 11536,
+      "sha256": "c1576f601a4992b94c6a76beb165b7ccd614f1122d268e16fdc27f8e6d06463f"
+    },
+    "reference": {
+      "size": 11240,
+      "sha256": "6ce610706ef4e1633acce5e2fde583b6bd2a2b17bea257de7e5d4fe907e2e2a6"
+    },
+    "differentChunks": [
+      "AtU8",
+      "Attr",
+      "Code",
+      "ExpT",
+      "FunT",
+      "ImpT",
+      "Line",
+      "LitT",
+      "LocT",
+      "Type"
+    ]
+  }
+]

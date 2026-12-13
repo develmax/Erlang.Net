@@ -572,7 +572,8 @@ internal sealed partial class BeamModuleCompiler
 
                 return;
             }
-            if (TryEmitCaughtPairArguments(function, owner.nextLabel - 2)
+            if (TryEmitBranchLifetimes(function, owner.nextLabel - 2)
+                || TryEmitCaughtPairArguments(function, owner.nextLabel - 2)
                 || TryEmitMembershipReceive(function) || TryEmitSharedPairValue(function) || TryEmitOptionalSingletonJoin(function)
                 || TryEmitResultListLoop(function, owner.nextLabel - 2)
                 || TryEmitClosedPairEffects(function) || TryEmitPairCollector(function)

@@ -6,6 +6,399 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private void EmitBranchFrame(int arguments, int locals, int handlers = 0)
+        {
+            EmitFrameAllocation(arguments, arguments + locals + handlers);
+            EmitFrameInitialization(0, locals);
+            for (int i = 0; i < arguments; i++)
+            {
+                SaveOutgoingX(arguments - 1 - i, locals + i);
+            }
+        }
+
+        private void EmitCheckedPairSelector(Atom tag, int alternative, int failure)
+        {
+            owner.Op(IsTuple, LabelTag, alternative);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTaggedTuple, LabelTag, failure);
+            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(tag);
+        }
+
+        private void EmitBooleanSelector(int positive, int negative, int failure)
+        {
+            owner.EmitAtomSelection(
+                0,
+                failure,
+                ErlangBooleanAtoms.False,
+                negative,
+                ErlangBooleanAtoms.True,
+                positive
+            );
+            Mark(positive);
+        }
+
+        private void EmitBranchCons(Action head, int? tail, int destination)
+        {
+            owner.instructions.WriteByte(PutList);
+            head();
+            if (tail is int input)
+            {
+                owner.Operand(XRegisterTag, input);
+            }
+            else
+            {
+                owner.LiteralOperand(Nil.Value);
+            }
+
+            owner.Operand(XRegisterTag, destination);
+        }
+
+        private bool IsExpandedApply(Expr.Call call) =>
+            IsApplyBif(call) || call is { DynamicRemote: true, Module: ErlangModuleNames.Module, Function: AutoImportNames.Apply, Arguments.Count: 3 };
+
+        private bool ReadUnaryApply(Expr expression, string receiver, string argument)
+        {
+            return expression is Expr.Call
+            {
+                Arguments: [Expr.Variable module, Expr.Literal { Value: Atom },
+                Expr.List { Items: [Expr.Variable value], Tail: null }]
+            } call
+                && module.Name == receiver && value.Name == argument && IsExpandedApply(call);
+        }
+
+        private void EmitUnaryApply(
+            Expr.Call call,
+            BeamSourceLocation previous,
+            int receiver,
+            int argument,
+            int slots
+        )
+        {
+            ReloadOutgoingY(receiver, 1);
+            owner.EmitConstant(((Expr.Literal)call.Arguments[1]).Value, 2);
+            ReloadOutgoingY(argument, 0);
+            owner.EmitCallLine(call, previous);
+            owner.Op(TailDynamicApply, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, slots);
+        }
+
+        private bool ReadListEffect(
+            Expr body,
+            IReadOnlyList<Pattern.Variable> bound,
+            out Expr.Call effect,
+            out Term prefix,
+            out Expr.Call tail,
+            out IReadOnlyList<Expr> items
+        )
+        {
+            tail = effect = null!;
+            items = null!;
+            prefix = null!;
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                Expr.Match { Pattern: Pattern.Variable name, Value: var constant },
+                Expr.Call { Arguments: [Expr.Variable input, Expr.List { Tail: null } list] } call,
+                Expr.Call apply]
+                } || !DistinctBindings([.. bound, name]) || name.Name != input.Name
+                || !TryFoldSourceConstant(constant, out prefix) || !TryResolveOrdinaryCallTarget(call, out _)
+                || !ReadUnaryApply(apply, bound[0].Name, bound[1].Name))
+            {
+                return false;
+            }
+
+            effect = call;
+            items = list.Items;
+            tail = apply;
+
+            return true;
+        }
+
+        private bool TryEmitValidatedProjection(Clause clause)
+        {
+            if (clause is not
+                {
+                    Patterns: [Pattern.Variable receiver, Pattern.Variable key],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Literal prefix, Expr.Variable field] } query,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable value] }],
+                            Body: Expr.Case
+                            {
+                                Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable module, Expr.Literal { Value: Atom method },
+                                Expr.List { Items: [Expr.Variable first, Expr.Variable second], Tail: null }]
+                                } apply
+                            } validation
+                        },
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom missing }], Body: Expr.Call other }
+                    ]
+                    } outer
+                }
+                || !DistinctBindings(receiver, key, value) || field.Name != key.Name || receiver.Name != module.Name
+                || first.Name != key.Name || second.Name != value.Name || !IsExpandedApply(apply)
+                || !TryResolveOrdinaryCallTarget(query, out _) || !ReadUnaryApply(other, receiver.Name, key.Name)
+                || !ReadBooleanBranches(validation, out var yes, out var no) || yes is not Expr.Variable result || result.Name != value.Name
+                || !ReadListEffect(
+                    no,
+                    [receiver, key, value],
+                    out var effect,
+                    out var format,
+                    out var tail,
+                    out var items
+                )
+                || items is not [Expr.Variable a, Expr.Variable b, Expr.Variable c]
+                || a.Name != receiver.Name || b.Name != key.Name || c.Name != value.Name)
+            {
+                return false;
+            }
+
+            int absent = Label();
+            int invalid = Label();
+            int unexpected = Label();
+            int accepted = Label();
+            int rejected = Label();
+            EmitBranchFrame(2, 1);
+            owner.EmitConstant(prefix.Value, 0);
+            var at = EmitBranchCall(query, location);
+            EmitCheckedPairSelector(tag, absent, unexpected);
+            SaveRequestField(0, 1, 0);
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(2, 2);
+            owner.EmitConstant(method, 3);
+            ReloadOutgoingY(1, 0);
+            owner.EmitCallLine(apply, at);
+            owner.Op(DynamicApply, BeamWire.UnsignedTag, 2);
+            EmitBooleanSelector(accepted, rejected, invalid);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(3);
+            Mark(rejected);
+            EmitOwnedRecordHeap(items.Count * 2, 0);
+            for (int i = 0; i < items.Count; i++)
+            {
+                EmitBranchCons(() => owner.Operand(YRegisterTag, i), i == 0 ? null : 0, i == items.Count - 1 ? 1 : 0);
+            }
+
+            TrimConsumedInput(2);
+            owner.EmitConstant(format, 0);
+            var previous = EmitBranchCall(effect, CallLocation(apply, at));
+            EmitUnaryApply(
+                tail,
+                previous,
+                1,
+                0,
+                2
+            );
+            Mark(absent);
+            owner.EmitAtomTest(0, missing.Name, unexpected);
+            EmitUnaryApply(
+                other,
+                at,
+                2,
+                1,
+                3
+            );
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(validation));
+            EmitBooleanCaseFailure(unexpected, CaseSourceLocation(outer));
+
+            return true;
+        }
+
+        private void EmitBranchTail(Expr.Call call, int slots, BeamSourceLocation previous)
+        {
+            int arity = call.Arguments.Count;
+            owner.EmitCallLine(call, previous);
+            if (call.Module is null && entries.TryGetValue((call.Function, arity), out int entry))
+            {
+                EmitTailLocal(owner.LocalCallTarget(call.Function, arity, entry), arity, slots);
+
+                return;
+            }
+
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, arity);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(call.Module ?? owner.ResolveExternalModule(call.Function, arity)!, call.Function, arity));
+            owner.Operand(BeamWire.UnsignedTag, slots);
+        }
+
+        private Action? ReadRecoveryTail(Expr expression, Pattern.Variable[] bound)
+        {
+            if (!ReadListEffect(
+                expression,
+                bound,
+                out var call,
+                out var format,
+                out var tail,
+                out var items
+            )
+                || items is not [Expr.Variable receiver, Expr.Call { Function: AutoImportNames.Self or AutoImportNames.Node, Arguments: [] } bif]
+                || receiver.Name != bound[0].Name || !owner.ResolvesErlangBif(bif) || bif.DynamicRemote)
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                EmitOwnedRecordHeap(items.Count * 2, 0);
+                owner.Op(BifZero, BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, bif.Function, 0));
+                owner.Operand(XRegisterTag, 0);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 2), 0, 1);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    1,
+                    YRegisterTag,
+                    3
+                );
+                owner.Op(TrimFrame, BeamWire.UnsignedTag, 2);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+                owner.EmitConstant(format, 0);
+                var previous = EmitBranchCall(call, location);
+                EmitUnaryApply(
+                    tail,
+                    previous,
+                    0,
+                    1,
+                    2
+                );
+            };
+        }
+
+        private bool TryEmitRecoveredRequest(Clause clause)
+        {
+            if (clause is not
+                {
+                    Patterns: [Pattern.Variable receiver, Pattern.Variable input, Pattern.Variable option],
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses: [], Body: Expr.Call
+                        {
+                            Arguments: [
+                    Expr.Call { Arguments: [Expr.Variable variable] } resolve, Expr.Variable second, Expr.Variable third]
+                        } request,
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [Pattern.Literal { Value: Atom kind },
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom reason }, Pattern.Variable detail] },
+                        Erlang.Pattern.Any or Pattern.Variable { Name: VariableScopeNames.Wildcard }]
+                                }],
+                                Body: Expr.Case
+                                {
+                                    Value: Expr.Call { Arguments: [Expr.Literal first, Expr.Literal index, Expr.Call { Arguments: [] } all] } find,
+                                    Clauses: [
+                                    {
+                                        Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, var ignored] }],
+                                        Body: Expr.Case { Value: Expr.Call { Arguments: [Expr.Variable target] } predicate } decision
+                                    },
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom absent }], Body: var missing }
+                        ]
+                                } outer
+                            }]
+                    }
+                }
+                || !DistinctBindings(
+                    receiver,
+                    input,
+                    option,
+                    detail
+                ) || variable.Name != receiver.Name || second.Name != input.Name
+                || third.Name != option.Name || target.Name != receiver.Name
+                || ignored is not (Erlang.Pattern.Variable or Erlang.Pattern.Any)
+                || !TryResolveOrdinaryCallTarget(resolve, out _) || !TryResolveOrdinaryCallTarget(request, out _)
+                || !TryResolveOrdinaryCallTarget(all, out _) || !TryResolveOrdinaryCallTarget(find, out _)
+                || !TryResolveOrdinaryCallTarget(predicate, out var module) || module is not null
+                || !ReadBooleanBranches(decision, out var yes, out var no)
+                || !(IsExhaustiveLocalBooleanSelector(predicate) || owner.ReadResultAlternatives()?.ReturnsOnly(
+                    (predicate.Function, 1), Term.A(ErlangBooleanAtoms.True), Term.A(ErlangBooleanAtoms.False)) == true)
+                || yes is not Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom repeated }, Expr.Variable payload] }] } raise
+                || payload.Name != detail.Name || !repeated.Equals(reason) || !TryResolveOrdinaryCallTarget(raise, out _, allowControlTransfer: true))
+            {
+                return false;
+            }
+
+            Pattern.Variable[] bound = [receiver, input, option, detail];
+            if (ignored is Pattern.Variable { Name: not VariableScopeNames.Wildcard } info)
+            {
+                if (!DistinctBindings([.. bound, info]))
+                {
+                    return false;
+                }
+
+                bound = [.. bound, info];
+            }
+
+            if (ReadRecoveryTail(no, bound) is not { } negative
+                || ReadRecoveryTail(missing, [receiver, input, option, detail]) is not { } fallback)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int retry = Label();
+            int other = Label();
+            int propagate = Label();
+            int invalid = Label();
+            EmitBranchFrame(3, 0, 1);
+            owner.Op(TryEnter, YRegisterTag, 3);
+            owner.Operand(LabelTag, handler);
+            var previous = EmitBranchCall(resolve, location);
+            ReloadOutgoingY(0, 2);
+            ReloadOutgoingY(1, 1);
+            EmitFrameInitialization(0, 1);
+            EmitBranchCall(request, previous);
+            owner.Op(TryEnd, YRegisterTag, 3);
+            owner.EmitFrameReturn(4);
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, 3);
+            SaveOutgoingX(1, 3);
+            owner.EmitAtomTest(
+                0,
+                kind.Name,
+                propagate,
+                AtomTypeBits
+            );
+            owner.EmitRecordTest(
+                propagate,
+                XRegisterTag,
+                1,
+                reason,
+                2
+            );
+            previous = EmitBranchCall(all, location);
+            owner.EmitConstant(index.Value, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.EmitConstant(first.Value, 0);
+            previous = EmitBranchCall(find, previous);
+            EmitCheckedPairSelector(tag, other, invalid);
+            ReloadOutgoingY(2, 0);
+            previous = EmitBranchCall(predicate, previous);
+            owner.EmitAtomTest(0, ErlangBooleanAtoms.True, retry);
+            ReloadOutgoingY(3, 0);
+            EmitBranchTail(raise, 4, previous);
+            Mark(retry);
+            negative();
+            Mark(other);
+            owner.EmitAtomTest(0, absent.Name, invalid);
+            fallback();
+            Mark(propagate);
+            owner.Op(Raise, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(outer));
+
+            return true;
+        }
+
         private bool TryEmitCheckedPairContinuations(FunctionDefinition function, int failure)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
