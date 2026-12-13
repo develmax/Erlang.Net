@@ -1,5 +1,7 @@
 # Next steps
 
+Track proven tuple shapes and captured integer types through recursive helpers, then reconcile the remaining branch frames and operand order. [Validation](validation/part-2115-cons-element-proofs/README.md).
+
 Use the function difference table to prioritize checked projections, generator proofs and frame slot ordering. Retain both counter states in the cprof checks. [Validation](validation/part-2114-sibling-generators/README.md).
 
 Reconcile entry slot ordering and subsequent trims in net_adm and establish element types before removing generator checks. [Validation](validation/part-2113-aliased-entry-lists/README.md).

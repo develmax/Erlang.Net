@@ -1170,7 +1170,11 @@ internal sealed partial class BeamModuleCompiler
                 localFunctions,
                 exclusion.Position
             );
-        bool properSource = appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
+        bool provenCells = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && !generator.Strict && !discarded && appendTail is null
+            && (retainedCons || item is Pattern.List)
+            && HasConsComprehensionInput(parentClause, comprehension, source);
+        bool properSource = provenCells || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
                 || source is Expr.Variable provenList && HasProperListBinding(parentClause, comprehension, provenList.Name));
@@ -1197,6 +1201,7 @@ internal sealed partial class BeamModuleCompiler
                 ? null : ReadCapturedListLength(parentClause, comprehension, captures),
             // Here the result is constructed from a nil base, a recursive call, and optional cons cells.
             HasProperListResult = !discarded && !properSource && appendTail is null,
+            HasProvenRecursiveConsInput = provenCells,
             HasProvenRecursiveTupleInput = hasProvenTupleInput,
             HasProvenRecursiveTupleFilterInput = hasProvenTupleFilterInput,
             IsStrictRecursiveListMapper = generator.Strict
@@ -1447,6 +1452,40 @@ internal sealed partial class BeamModuleCompiler
         Arguments.Count: 1
     } call && (call is { Module: "lists", Function: "reverse" or "sort" }
         || call is { Module: "maps", Function: "keys" or "values" or "to_list" });
+
+    private static bool HasConsComprehensionInput(Clause clause, Expr.ListComprehension consumer, Expr source)
+    {
+        // Only the unary list operations preserve the element set without
+        // introducing a callback or another tail.
+        while (source is Expr.Call
+            {
+                Module: "lists", Function: "sort" or "reverse", DynamicRemote: false, Arguments: [var input]
+            })
+        {
+            source = input;
+        }
+
+        if (source is not Expr.Variable binding
+            || ReadDominatingComprehensionValue(clause, consumer, binding.Name) is not Expr.ListComprehension
+            {
+                Items: [var value], Qualifiers: [ComprehensionQualifier.Generator generator, ..]
+            } producer)
+        {
+            return false;
+        }
+
+        // A successful iteration contributes either a constructed cons or
+        // an existing cell that passed this generator's alias pattern.
+        while (value is Expr.Block or Expr.Sequence { Items.Count: > 0 })
+        {
+            value = value is Expr.Block block ? block.Body : ((Expr.Sequence)value).Items[^1];
+        }
+
+        return value is Expr.List { Items.Count: > 0 }
+            || value is Expr.Variable cell && generator.Pattern is AliasPattern alias
+                && producer.Qualifiers.Skip(1).All(qualifier => qualifier is ComprehensionQualifier.Filter)
+                && IsRetainedConsAlias(alias, cell.Name);
+    }
 
     private static bool IsRetainedConsAlias(AliasPattern alias, string name)
     {
