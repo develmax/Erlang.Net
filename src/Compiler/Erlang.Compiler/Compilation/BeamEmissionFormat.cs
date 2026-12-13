@@ -89,6 +89,7 @@ internal static class BeamEmissionFormat
     internal const byte InitializeWritableBinary = 133;
     internal const byte TrimFrame = 136;
     internal const byte GetBinaryUtf8 = 138;
+    internal const byte SkipBinaryUtf8 = 139;
     internal const byte GetBinaryUtf16 = 140;
     internal const byte GetBinaryUtf32 = 142;
     internal const byte Line = 153;

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2146 confirms 7 additional whole-file matches across 22 selected Windows paths. All 113 earlier controls remain equal. The combined sample is 120/135. [Validation](validation/part-2146-guarded-cursors/README.md).
+
 Part 2145 confirms 7 additional whole-file matches across 29 selected Windows paths. All 106 earlier controls remain equal. The combined sample is 113/135. [Validation](validation/part-2145-protected-inputs/README.md).
 
 Part 2144 confirms 8 additional whole-file matches across 37 selected Windows paths. All 98 earlier controls remain equal. The combined sample is 106/135. [Validation](validation/part-2144-protected-folds/README.md).

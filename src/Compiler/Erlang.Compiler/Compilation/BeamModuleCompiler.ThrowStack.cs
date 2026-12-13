@@ -41,6 +41,29 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitForwardedThrow(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [
+                { Guard: null, Patterns: [Erlang.Pattern.Variable input], Body: Expr.Call { DynamicRemote: false } call }]
+                || IsWildcard(input) || !MatchesVariables(call.Arguments, input)
+                || ReadStackFreeThrow(call, requireCallerHandler: true) is not { } raised)
+            {
+                return false;
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(Nil.Value, 2);
+            owner.EmitConstant(Term.A(ErlangExceptionClasses.Throw), 0);
+            EmitPreparedTail(raised, location);
+
+            return true;
+        }
+
         private EntryCall PrepareStackFreeTailThrow(EntryCall entry, string[]? saved = null)
         {
             if (entry.Module != ErlangModuleNames.Module || entry.ConstructedArgument is not null
@@ -598,6 +621,13 @@ internal sealed partial class BeamModuleCompiler
                         break;
                     case Expr.Try tried:
                         Visit(tried.Body);
+                        // The success clauses and the individual handlers are sibling
+                        // scopes. Their local bindings cannot constrain this catch.
+                        if (excluded is not null && tried.Catches.Any(candidate => ReferenceEquals(candidate, excluded)))
+                        {
+                            return;
+                        }
+
                         VisitClauses(tried.Clauses.Concat(tried.Catches));
                         if (tried.After is { } after)
                         {

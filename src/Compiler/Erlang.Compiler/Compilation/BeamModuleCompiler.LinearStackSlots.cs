@@ -750,7 +750,7 @@ internal sealed partial class BeamModuleCompiler
         StartBinaryMatch or StartBinaryMatchKnown => 3,
         CreateBinary or GetBinaryUtf8 or GetBinaryUtf16 or GetBinaryUtf32 => 4,
         GetBinaryInteger or GetBinaryFloat or GetBinarySegment => 6,
-        MatchBinaryString or SkipBinaryBits or SetBinaryPosition => -1,
+        MatchBinaryString or SkipBinaryBits or SkipBinaryUtf8 or SetBinaryPosition => -1,
         _ => StackWriteOperand(instruction)
     };
 

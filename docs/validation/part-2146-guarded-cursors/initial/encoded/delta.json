@@ -1,0 +1,127 @@
+{
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 21,
+    "old": 4,
+    "gained": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ]
+  },
+  "httpd_sup": {
+    "total": 25,
+    "equal": 21,
+    "old": 12,
+    "gained": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_listen/3"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_listen/3"
+    ]
+  },
+  "mod_log": {
+    "total": 18,
+    "equal": 18,
+    "old": 14,
+    "gained": [
+      "create_log/2",
+      "do/1",
+      "load/2",
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_log/2",
+      "do/1",
+      "load/2",
+      "store/2"
+    ]
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 20,
+    "old": 16,
+    "gained": [
+      "io_requests/3",
+      "put_chars/2",
+      "server_loop/1",
+      "wrap_characters_to_binary/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-wrap_characters_to_binary/3-lc$^0/1-0-'/3",
+      "io_requests/3",
+      "put_chars/2",
+      "server_loop/1",
+      "wrap_characters_to_binary/3"
+    ]
+  },
+  "versions": {
+    "total": 25,
+    "equal": 20,
+    "old": 17,
+    "gained": [
+      "chk_i/1",
+      "il2vl/1",
+      "str2int/1"
+    ],
+    "lost": [],
+    "changed": [
+      "chk_i/1",
+      "il2vl/1",
+      "str2int/1"
+    ]
+  }
+}

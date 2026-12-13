@@ -1,0 +1,112 @@
+{
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 22,
+    "old": 4,
+    "gained": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "split/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "split/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ]
+  },
+  "diameter_lib": {
+    "total": 36,
+    "equal": 28,
+    "old": 19,
+    "gained": [
+      "fold_n/3",
+      "for_n/2",
+      "info_report/2",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ],
+    "lost": [],
+    "changed": [
+      "fold_n/3",
+      "for_n/2",
+      "info_report/2",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ]
+  },
+  "httpd_sup": {
+    "total": 25,
+    "equal": 25,
+    "old": 12,
+    "gained": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ]
+  }
+}

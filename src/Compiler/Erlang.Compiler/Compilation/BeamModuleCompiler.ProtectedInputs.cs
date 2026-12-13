@@ -40,7 +40,7 @@ internal sealed partial class BeamModuleCompiler
 
             if (handler is not Expr.Call { Arguments: [Expr.Literal reason, Expr.List { Tail: null } args] } fail
                 || !MatchesVariables(args.Items, inputs) || !TryResolveOrdinaryCallTarget(fail, out _, allowControlTransfer: true)
-                || block.Body is not Expr.Call apply || !TryResolveOrdinaryCallTarget(apply, out _))
+                || block.Body is Expr.Call call && !TryResolveOrdinaryCallTarget(call, out _))
             {
                 return false;
             }
@@ -49,7 +49,12 @@ internal sealed partial class BeamModuleCompiler
             // the intermediate result can die before the final protected call.
             int width;
             Action emit;
-            if (inputs is [var a, var b] && apply.Arguments is [Expr.Call left, Expr.Call right]
+            if (inputs is [var source] && block.Body is Expr.Case decision && TryEmitProtectedLists(decision, source, out var branch))
+            {
+                width = 2;
+                emit = branch;
+            }
+            else if (inputs is [var a, var b] && block.Body is Expr.Call { Arguments: [Expr.Call left, Expr.Call right] } apply
                 && MatchesVariables(left.Arguments, a) && MatchesVariables(right.Arguments, b)
                 && TryResolveOrdinaryCallTarget(left, out _) && TryResolveOrdinaryCallTarget(right, out _))
             {
@@ -71,13 +76,13 @@ internal sealed partial class BeamModuleCompiler
                     EmitBranchCall(apply, at);
                 };
             }
-            else if (inputs is [var item] && apply.Arguments is [Expr.Variable first, Expr.Literal suffix] && first.Name == item.Name)
+            else if (inputs is [var item] && block.Body is Expr.Call { Arguments: [Expr.Variable first, Expr.Literal suffix] } unary && first.Name == item.Name)
             {
                 width = 2;
                 emit = () =>
                 {
                     owner.EmitConstant(suffix.Value, 1);
-                    EmitBranchCall(apply, location);
+                    EmitBranchCall(unary, location);
                 };
             }
             else

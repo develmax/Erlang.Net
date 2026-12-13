@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The 22-file residual sample has 288/475 normalized reference functions and 7/22 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2146-guarded-cursors/README.md).
+
 The 29-file residual sample has 406/668 normalized reference functions and 7/29 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2145-protected-inputs/README.md).
 
 The 37-file residual sample has 414/818 normalized reference functions and 8/37 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2144-protected-folds/README.md).

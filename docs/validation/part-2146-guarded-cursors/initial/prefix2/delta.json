@@ -1,0 +1,67 @@
+{
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 17,
+    "old": 4,
+    "gained": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "section/1",
+      "splitwith/2",
+      "word/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "section/1",
+      "splitwith/2",
+      "word/1"
+    ]
+  },
+  "mod_log": {
+    "total": 18,
+    "equal": 17,
+    "old": 14,
+    "gained": [
+      "create_log/2",
+      "load/2",
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_log/2",
+      "load/2",
+      "store/2"
+    ]
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 17,
+    "old": 16,
+    "gained": [
+      "wrap_characters_to_binary/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-wrap_characters_to_binary/3-lc$^0/1-0-'/3",
+      "wrap_characters_to_binary/3"
+    ]
+  }
+}

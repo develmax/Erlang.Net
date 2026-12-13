@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=guard_site,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+why=M:safe(why),why=M:bound(why,why),{throw,other}=Reason(fun()->M:bound(why,other) end),
+[1,0]=M:read([1,0]),[1,2,3,4]=M:read([1,2,3,4]),{error,trailing}=Reason(fun()->M:read([1,0,0,0]) end),
+{error,function_clause}=Reason(fun()->M:open([1,0|bad]) end),
+{b,a,c}=M:go({a,b,c}),true=M:span(5),false=M:span(12),false=M:span(bad),
+<<97>>=M:utf(<<97>>),<<97,255>>=M:utf(<<97,255>>),{error,prefix}=Reason(fun()->M:utf(<<97,16#e2,16#82,16#ac>>) end),
+put(enabled,true),<<13,10>>=M:pack([10],unicode,latin1),[2,1]=M:format({a,lists,[1,2]}),
+io:format("ok ~p~n",[M]),halt().

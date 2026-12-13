@@ -163,7 +163,10 @@ internal sealed partial class BeamModuleCompiler
                 if (instruction.Operands[position].Kind == BeamOperandParameters.Y
                     && (position == destination || opcode == GetList && position == 2))
                 {
-                    overwritten.Add((int)instruction.Operands[position].Value);
+                    if (!HasGuardedProjectionReplacement(body, index, instruction.Operands[position]))
+                    {
+                        overwritten.Add((int)instruction.Operands[position].Value);
+                    }
                 }
             }
 
