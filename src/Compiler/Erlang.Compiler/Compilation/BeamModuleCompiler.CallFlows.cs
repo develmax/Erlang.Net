@@ -280,6 +280,10 @@ internal sealed partial class BeamModuleCompiler
         Op(CaseEnd, XRegisterTag, 0);
     }
 
+    // beam_types:encode_unit/1 only serializes a size unit for bitstrings.
+    // A match context shares the wire type bit, but has no encoded unit.
+    private void EmitMatchContext(int register) => EmitTypedRegister(register, MatchableTypeBits);
+
     private void EmitTypedRegister(
         int register,
         int type,

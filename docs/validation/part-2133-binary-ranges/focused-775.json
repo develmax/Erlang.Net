@@ -1,0 +1,168 @@
+{
+  "Partial": true,
+  "SelectedCount": 26,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/zip-lists",
+    "compiler/operators/zip-map-binary",
+    "compiler/operators/zip-map-iterator",
+    "compiler/operators/zip-map-list",
+    "compiler/operators/zip-map-long",
+    "compiler/operators/zip-map-map",
+    "compiler/operators/zip-map-none",
+    "compiler/operators/zip-map-numeric-default",
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/operators/zip-map-short",
+    "compiler/operators/zip-map-strict",
+    "compiler/operators/zip-map-template",
+    "compiler/operators/zip-map-tuple-chain",
+    "compiler/operators/zip-shadow-map-key",
+    "compiler/operators/zip-strict-partial-list-first",
+    "compiler/operators/zip-zero-binary-finite-list",
+    "compiler/proplists-family-compiled-contracts",
+    "compiler/proplists/from-map-own-context-routes",
+    "compiler/receive483/uninitialized-binary-subject-refused",
+    "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+    "compiler/source-bif-return-contract-protection-and-registry-override",
+    "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end"
+  ],
+  "Passed": 26,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/receive483/uninitialized-binary-subject-refused",
+      "Status": "Passed",
+      "Milliseconds": 259
+    },
+    {
+      "Name": "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "compiler/operators/zip-lists",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/operators/zip-strict-partial-list-first",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/zip-zero-binary-finite-list",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/zip-map-list",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/operators/zip-map-map",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-iterator",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-tuple-chain",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-none",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/zip-map-short",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-long",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/zip-map-strict",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-template",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/zip-shadow-map-key",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/proplists-family-compiled-contracts",
+      "Status": "Passed",
+      "Milliseconds": 1559
+    },
+    {
+      "Name": "compiler/proplists/from-map-own-context-routes",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 292
+    },
+    {
+      "Name": "compiler/source-bif-return-contract-protection-and-registry-override",
+      "Status": "Passed",
+      "Milliseconds": 465
+    }
+  ]
+}

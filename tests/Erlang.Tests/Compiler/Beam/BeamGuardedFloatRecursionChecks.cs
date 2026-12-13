@@ -36,6 +36,8 @@ internal static class BeamGuardedFloatRecursionChecks
     {
         byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
         object[] instructions = Function(Code(image), "format");
+        var different = Function(Code(image), "different");
+        int differentTail = Array.FindIndex(different, instruction => Opcode(instruction) == TailExternalCall);
         int floatTail = Array.FindIndex(instructions, instruction => Opcode(instruction) == TailExternalCall);
         int allocation = Array.FindIndex(instructions, instruction => Opcode(instruction) is Allocate or AllocateHeap);
         if (floatTail < 0 || allocation <= floatTail
@@ -43,7 +45,12 @@ internal static class BeamGuardedFloatRecursionChecks
             || instructions.Take(floatTail).Count(item => Opcode(item) == FloatConvert) != 1
             || instructions.Take(floatTail).Count(item => Opcode(item) == TestHeap) != 1
             || instructions.Skip(allocation).Count(item => Opcode(item) == GcBifTwo && Value(Operands(item)[1]) == 1) != 2
-            || Function(Code(image), "different").Count(item => Opcode(item) == FloatConvert) != 2)
+            || differentTail < 0
+            || different.Take(differentTail).Any(item => Opcode(item) is Allocate or AllocateHeap)
+            || different.Take(differentTail).Count(item => Opcode(item) == FloatConvert) != 1
+            || different.Take(differentTail).Count(item => Opcode(item) == FloatMove) != 2
+            || !different.Where(item => Opcode(item) == GcBifTwo)
+                .Select(item => Value(Operands(item)[4])).SequenceEqual(new[] { 100, 99 }))
         {
             throw new InvalidOperationException(IncorrectShape);
         }
@@ -63,9 +70,15 @@ internal static class BeamGuardedFloatRecursionChecks
             if (!(await runtime.Modules.Call(
                 context,
                 Module,
-                "format",
-                Term.I(90)
-            )).Equals(Term.Tuple(shortTag, new FloatTerm(9)))
+                "different",
+                Term.I(205)
+            )).Equals(Term.Tuple(longTag, Term.I(2), Term.Tuple(shortTag, new FloatTerm(0.7))))
+                || !(await runtime.Modules.Call(
+                    context,
+                    Module,
+                    "format",
+                    Term.I(90)
+                )).Equals(Term.Tuple(shortTag, new FloatTerm(9)))
                 || !(await runtime.Modules.Call(
                     context,
                     Module,

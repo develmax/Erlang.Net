@@ -59,15 +59,15 @@ internal sealed partial class BeamModuleCompiler
                 or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
                 }];
             bool optionDispatch = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
+                    Value: Expr.Call
                     {
-                        Value: Expr.Call
-                        {
-                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                    }
-                }];
+                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                }
+            }];
             bool detailTab = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -78,30 +78,30 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }]
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match, Expr.Call, Expr.Call, Expr.Match,
                     Expr.Match { Value: Expr.Call { Function: AutoImportNames.Apply } }, Expr.Call, Expr.Call, Expr.Variable]
-                    }
-                }];
+                        }
+                    }];
             bool pageRecord = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                    }
-                }];
+                }
+            }];
             bool mapDefaultCase = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                    }
-                }];
+                }
+            }];
             bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -120,10 +120,10 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }];
             bool interleavedCalls = function.Clauses is [
-            {
-                Patterns: [], Body: Expr.Sequence
-                { Items: [Expr.Call, Expr.Match, .., Expr.Call, Expr.List or Expr.Binary { Operator: ErlangOperators.Append }] }
-            }];
+                {
+                    Patterns: [], Body: Expr.Sequence
+                    { Items: [Expr.Call, Expr.Match, .., Expr.Call, Expr.List or Expr.Binary { Operator: ErlangOperators.Append }] }
+                }];
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
@@ -214,10 +214,10 @@ internal sealed partial class BeamModuleCompiler
             bool recordPredicate = function.Clauses is [{ Body: var recordBody }] && ReadRecordTest(recordBody) is not null;
             bool numericComparison = function.Clauses is [{ Body: Expr.Binary binary }] && IsNumericEquality(binary);
             bool subtraction = function.Clauses is [
-                {
-                    Body: Expr.Binary { Operator: ErlangOperators.Minus }
+            {
+                Body: Expr.Binary { Operator: ErlangOperators.Minus }
                 or Expr.Unary { Operator: ErlangOperators.Minus, Operand: not Expr.Literal }
-                }];
+            }];
             bool functionReference = function.Clauses is [{ Body: Expr.Call or Expr.Tuple or Expr.List } referenceClause]
                 && LocalFunctionEntries.Walk(referenceClause.Body).Any(expression => expression is Expr.FunctionReference);
             bool conditional = function.Clauses is [{ Body: Expr.If or Expr.Block }]
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-                {
-                    Patterns: [Pattern.Variable key],
-                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+            {
+                Patterns: [Pattern.Variable key],
+                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -634,6 +634,8 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (recursiveClosure is null && (TryEmitCheckedTupleArithmeticClauses(function, owner.nextLabel - 2)
+                || TryEmitRoundedMapResult(function, owner.nextLabel - 2)
+                || TryEmitIndexedByte(function) || TryEmitPairedRangeCalls(function) || TryEmitArithmeticConsRecursion(function)
                 || TryEmitKnownFloatConversionAppend(function)))
             {
                 return;
@@ -2156,6 +2158,14 @@ internal sealed partial class BeamModuleCompiler
                 ? FoldEntryCaseFallback(entryCallCase, clauses[0].Patterns) : null;
             Expr.Case? terminalAtomCase = entryCallCase is not null && ReferenceEquals(clauses[0].Body, entryCallCase)
                 ? ReadTerminalAtomCase(entryCallCase, clauses[0].Patterns.OfType<Pattern.Variable>().Select(parameter => parameter.Name)) : null;
+            var returnedMap = entryWidth > function.Arity && !plannedReversedFrame
+                ? ReadForwardedMapReturn(forwardedCall)
+                : null;
+            // Short-lived arguments are consumed preparing the next call.
+            // Keep the map owner in the surviving suffix of the frame.
+            int[]? slotOrder = returnedMap is null ? null : Enumerable.Range(0, entryWidth)
+                .OrderBy(index => clauses[0].Patterns[index] is Pattern.Variable parameter && parameter.Name == returnedMap.Source)
+                .ToArray();
             bool reverseEntryArguments = caughtApply is not null || foldedEntryCase is not null || terminalAtomCase is not null
                 || recursiveClosure is null && clauses.Count == 1 && HasUnconditionalParameters(clauses[0])
                     && (clauses[0].Body is Expr.Sequence { Items: [var firstDynamicItem, ..] } ? firstDynamicItem : clauses[0].Body)
@@ -2164,7 +2174,7 @@ internal sealed partial class BeamModuleCompiler
                         .Any(parameter => parameter.Name == name)) is not null;
             for (int offset = 0; offset < arguments.Length; offset++)
             {
-                int index = reverseEntryArguments ? arguments.Length - 1 - offset : offset;
+                int index = slotOrder?[offset] ?? (reverseEntryArguments ? arguments.Length - 1 - offset : offset);
                 bool needed = directConsHead is not null
                     ? index != sharedConsInput && (directUses is null
                         || directUses.Contains(((Pattern.Variable)clauses[0].Patterns[index]).Name))
@@ -2229,7 +2239,7 @@ internal sealed partial class BeamModuleCompiler
 
             for (int offset = 0; offset < arguments.Length; offset++)
             {
-                int index = reverseEntryArguments ? arguments.Length - 1 - offset : offset;
+                int index = slotOrder?[offset] ?? (reverseEntryArguments ? arguments.Length - 1 - offset : offset);
                 if (arguments[index] >= 0)
                 {
                     owner.MoveRegister(
@@ -2481,6 +2491,15 @@ internal sealed partial class BeamModuleCompiler
 
                     if (saveFirstResult)
                     {
+                        if (entryWidth > function.Arity && TryEmitCapturedBooleanContinuation(
+                            afterFirstCall,
+                            firstResult!.Name,
+                            CallLocation(firstCall.Call, location)
+                        ))
+                        {
+                            return;
+                        }
+
                         if (recursiveClosure is null
                             && TryEmitFirstResultTupleBinding(firstResult!, afterFirstCall) is { } remainder)
                         {
@@ -2493,7 +2512,7 @@ internal sealed partial class BeamModuleCompiler
                     }
                     if (forwardedCall is not null)
                     {
-                        if (EmitForwardedCall(forwardedCall, CallLocation(firstCall.Call, location)))
+                        if (EmitForwardedCall(forwardedCall, CallLocation(firstCall.Call, location), returnedMap))
                         {
                             return;
                         }
@@ -9015,7 +9034,11 @@ internal sealed partial class BeamModuleCompiler
                 && (variable.Name == input || parameters.Contains(variable.Name, StringComparer.Ordinal));
         }
 
-        private bool EmitForwardedCall(ForwardedCall plan, BeamSourceLocation previousCall)
+        private bool EmitForwardedCall(
+            ForwardedCall plan,
+            BeamSourceLocation previousCall,
+            ForwardedMapReturn? returnedMap = null
+        )
         {
             int arity = plan.Call.Arguments.Count;
             var registers = new List<(int Destination, int Source)>();
@@ -9143,6 +9166,40 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 owner.Operand(BeamWire.UnsignedTag, frameSize);
+
+                return true;
+            }
+
+            if (returnedMap is not null && variables.TryGetValue(returnedMap.Source, out int sourceSlot)
+                && sourceSlot > 0 && sourceSlot == nextSlot - 1)
+            {
+                // All outgoing operands are in X. Only the proven map remains
+                // live across the call, and its slot becomes Y0 after trim.
+                EmitRangeTrim(sourceSlot, 1);
+                owner.EmitCallLine(plan.Call, previousCall);
+                Call(plan.Module, plan.Call.Function, arity);
+                EmitMapInstruction(
+                    exact: false,
+                    failure: 0,
+                    source: 0,
+                    live: 1,
+                    count: returnedMap.Fields.Count,
+                    sourceTag: YRegisterTag
+                );
+                foreach (var (key, value) in returnedMap.Fields)
+                {
+                    owner.LiteralOperand(key);
+                    if (value is null)
+                    {
+                        owner.Operand(XRegisterTag, 0);
+                    }
+                    else
+                    {
+                        owner.LiteralOperand(value);
+                    }
+                }
+
+                owner.EmitFrameReturn(1);
 
                 return true;
             }
@@ -16001,24 +16058,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items:
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                        }],
-                        Body: Expr.Call
-                        {
-                            Module: null,
-                            DynamicRemote: false,
-                            Arguments: [Expr.Variable caughtInput]
-                        } caught
-                    }
+                            }],
+                            Body: Expr.Call
+                            {
+                                Module: null,
+                                DynamicRemote: false,
+                                Arguments: [Expr.Variable caughtInput]
+                            } caught
+                        }
                     ]
                 }
                 || input.Name != caughtInput.Name

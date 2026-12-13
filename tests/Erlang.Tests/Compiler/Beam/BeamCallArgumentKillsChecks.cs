@@ -835,6 +835,102 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBinaryRanges = "Byte operations must retain integer proofs, binary units and distinct remote call results.";
+
+    private static void VerifyBinaryRanges()
+    {
+        const string source = """
+            -module(byte_ranges).
+            -export([apply_positions/4,read/2,write/2,signed_value/2,up/1,rounded/2,strict/1,local/1,other/1,
+                     positions/3,change/2,either/2,both/2,overlap/2]).
+            read(B,N)->
+                O=N bsr 3, S=7-(N band 7),
+                <<_:O/binary,V:8,_/binary>>=B,
+                (V bsr S) band 1 =:= 0.
+            write(B,N)->
+                O=N bsr 3, S=7-(N band 7),
+                <<A:O/binary,V:8,Z/binary>>=B,
+                <<A/binary,(V bor (1 bsl S)):8,Z/binary>>.
+            apply_positions(B,E,K,M)->L=positions(E,K,M),reduce(B,L).
+            reduce(B,[])->B;
+            reduce(B,[H|T])->reduce(store(B,H),T).
+            store(B,N)->
+                O=N bsr 3, S=7-(N band 7),
+                <<A:O/binary,V:8,Z/binary>>=B,
+                <<A/binary,(V bor (1 bsl S)):8,Z/binary>>.
+            signed_value(B,N)->
+                O=N bsr 3, S=7-(N band 7),
+                <<_:O/binary,V:8/signed,_/binary>>=B,
+                (V bsr S) band 1 =:= 1.
+            up(X)->math:ceil(X).
+            local(X)->erlang:ceil(X).
+            other(X)->other_math:ceil(X).
+            rounded(K,M)->
+                S=round(math:floor(M/4)),
+                B=binary:copy(<<7>>,S),
+                #{k=>K,m=>M,data=>B}.
+            strict(#{size:=M,data:=D}=Map)->
+                S=round(math:ceil(M/2)),
+                B=binary:copy(<<1>>,S),
+                Map#{data:=B,last:=D}.
+            positions(E,K,M)->
+                A=erlang:phash2({E,first},M),
+                B=erlang:phash2({E,next},M),
+                generate(A,B,K,M,[]).
+            generate(_,_,0,_,R)->R;
+            generate(A,B,K,M,R)->
+                V=(A+(K-1)*B) rem M,
+                generate(A,B,K-1,M,[V|R]).
+            change(#{data:=D,key:=K}=Map,X)->H=seed(X,K), V=join(D,H), Map#{data=>V}.
+            seed(X,K)->[X,K].
+            join(D,H)->{D,H}.
+            either(#{a:=A,b:=B,k:=K},X)->H=seed(X,K),
+                lists:all(fun(P)-> P=:=A end,H) orelse lists:any(fun(P)-> P=:=B end,H).
+            both(#{a:=A,b:=B,k:=K},X)->H=seed(X,K),
+                lists:all(fun(P)-> P=:=A end,H) andalso lists:any(fun(P)-> P=:=B end,H).
+            overlap(#{a:=A,k:=K},X)->H=seed(X,K),
+                lists:all(fun(P)-> P=:=A end,H) orelse lists:any(fun(P)-> P=:=A end,H).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "byte_ranges.erl"));
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        if (!Body("read").Any(i => Opcode(i) == SkipBinaryBits)
+            || !Body("write").Any(i => Opcode(i) == GetBinarySegment)
+            || !Body("write").Any(i => Opcode(i) == CreateBinary)
+            || !types.Any(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit)
+            || Body("signed_value").Any(i => Opcode(i) == SkipBinaryBits)
+            || !TypedPosition("store") || TypedPosition("write")
+            || !Body("up").Any(i => Opcode(i) == TailExternalCall)
+            || !Body("other").Any(i => Opcode(i) == TailExternalCall)
+            || !Body("local").Any(i => Opcode(i) == GcBifOne)
+            || Body("rounded").Count(i => Opcode(i) == FloatConvert) != 1
+            || !Body("strict").Any(i => Opcode(i) == PutMapExact)
+            || Body("generate").Count(i => Opcode(i) == GcBifTwo) != 4
+            || !Body("change").Any(i => Opcode(i) == TrimFrame)
+            || !Body("either").Any(i => Opcode(i) == Swap)
+            || !Body("both").Any(i => Opcode(i) == Swap)
+            || Body("overlap").Any(i => Opcode(i) == Swap))
+        {
+            throw new InvalidOperationException(WrongBinaryRanges);
+        }
+
+        bool TypedPosition(string name)
+        {
+            object position = Items(Body(name).First(i => Opcode(i) == GcBifTwo), "Operands").ElementAt(3);
+
+            return position.GetType().GetProperty("TypeIndex")!.GetValue(position) is int;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -867,6 +963,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedLifetimes();
         VerifyCallbackFrames();
         VerifyRecordJoins();
+        VerifyBinaryRanges();
 
         return Task.CompletedTask;
 

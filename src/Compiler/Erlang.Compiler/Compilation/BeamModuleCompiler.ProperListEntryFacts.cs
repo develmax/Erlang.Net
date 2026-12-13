@@ -243,7 +243,8 @@ internal sealed partial class BeamModuleCompiler
             RecordAtomFields? RecordAtoms = null,
             AtomDomain? PairTags = null,
             AtomDomain? ElementAtoms = null,
-            AtomDomain? ElementTags = null
+            AtomDomain? ElementTags = null,
+            bool IntegerElements = false
         )
         {
             internal static readonly Fact Unreachable = new(Shape.Unreachable);
@@ -275,7 +276,8 @@ internal sealed partial class BeamModuleCompiler
                     (possible & Shape.NonList) != 0 ? RecordAtoms : null,
                     (possible & Shape.NonList) != 0 ? PairTags : null,
                     (possible & Shape.Cons) != 0 ? ElementAtoms : null,
-                    (possible & Shape.Cons) != 0 ? ElementTags : null
+                    (possible & Shape.Cons) != 0 ? ElementTags : null,
+                    (possible & Shape.Cons) != 0 && IntegerElements
                 );
             }
         }
@@ -643,6 +645,15 @@ internal sealed partial class BeamModuleCompiler
                     if (includeAtomDomains && HasBooleanOperatorResult(binary))
                     {
                         return BooleanSuccess;
+                    }
+
+                    // Successful integer-only operators do not require integer input
+                    // proofs. Their failure edges never produce a value for a caller.
+                    if (trackAlternatives && binary.Operator is ErlangOperators.Remainder or ErlangOperators.IntegerDivide
+                        or ErlangOperators.ShiftLeft or ErlangOperators.ShiftRight or ErlangOperators.BitwiseAnd
+                        or ErlangOperators.BitwiseOr)
+                    {
+                        return Fact.UnboundedInteger;
                     }
 
                     // Keep the integer kind without expanding ranges at every recursive step.
@@ -1100,7 +1111,8 @@ internal sealed partial class BeamModuleCompiler
                     possible,
                     Elements: elements,
                     ElementAtoms: atoms,
-                    ElementTags: tags
+                    ElementTags: tags,
+                    IntegerElements: trackAlternatives && head.IsInteger && (!tail.MayContainCons || tail.IntegerElements)
                 );
         }
 
@@ -1116,12 +1128,14 @@ internal sealed partial class BeamModuleCompiler
                     possible,
                     Elements: input.Elements,
                     ElementAtoms: input.ElementAtoms,
-                    ElementTags: input.ElementTags
+                    ElementTags: input.ElementTags,
+                    IntegerElements: input.IntegerElements
                 );
         }
 
         private static Fact ReadHead(Fact list) => list.MayContainCons
             ? list.Elements is { } elements ? new Fact(Shape.NonList, elements)
+                : list.IntegerElements ? Fact.UnboundedInteger
                 : list.ElementAtoms is { } atoms ? new Fact(Shape.NonList, Atoms: atoms)
                 : list.ElementTags is { } tags ? new Fact(Shape.NonList, IsTuplePair: true, PairTags: tags) : Fact.Unknown
             : Fact.Unreachable;
@@ -1170,7 +1184,10 @@ internal sealed partial class BeamModuleCompiler
                 RecordAtomFields.Join(left.RecordAtoms, right.RecordAtoms),
                 AtomDomain.Join(left.PairTags, right.PairTags),
                 JoinElements(left.ElementAtoms, right.ElementAtoms),
-                JoinElements(left.ElementTags, right.ElementTags)
+                JoinElements(left.ElementTags, right.ElementTags),
+                (left.MayContainCons || right.MayContainCons)
+                    && (!left.MayContainCons || left.IntegerElements)
+                    && (!right.MayContainCons || right.IntegerElements)
             );
         }
 

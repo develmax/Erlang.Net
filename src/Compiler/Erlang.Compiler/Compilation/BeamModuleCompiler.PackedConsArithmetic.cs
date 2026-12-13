@@ -6,6 +6,307 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitPairedRangeCalls(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable source, Pattern.Variable count, Pattern.Variable limit],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Variable first,
+                                Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Tuple { Items: [Expr.Variable a, Expr.Literal saltA] }, Expr.Variable rangeA]
+                                } left
+                            },
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Variable second,
+                                Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Tuple { Items: [Expr.Variable b, Expr.Literal saltB] }, Expr.Variable rangeB]
+                                } right
+                            },
+                                Expr.Call
+                            {
+                                Module: null, DynamicRemote: false,
+                                Arguments: [Expr.Variable x, Expr.Variable y, Expr.Variable n, Expr.Variable m, var initial]
+                            } tail]
+                        }
+                    }]
+                || !DistinctBindings(
+                    source,
+                    count,
+                    limit,
+                    first,
+                    second
+                )
+                || a.Name != source.Name || b.Name != source.Name || rangeA.Name != limit.Name || rangeB.Name != limit.Name
+                || x.Name != first.Name || y.Name != second.Name || n.Name != count.Name || m.Name != limit.Name
+                || ReadArithmeticCallRange(left) is null || ReadArithmeticCallRange(right) is null
+                || !AttributeLiteral.TryNormalizeConstant(initial, out Term seed)
+                || !entries.TryGetValue((tail.Function, tail.Arguments.Count), out int entry))
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int savedSource = arity - 1;
+            EmitFrameAllocation(arity, arity, 3);
+            for (int slot = 0; slot < arity; slot++)
+            {
+                SaveOutgoingX(arity - slot - 1, slot);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(saltA.Value);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            var at = EmitBranchCall(left, location);
+
+            // The first result is live in X0 until the last read of the original input, then reuses its slot.
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, savedSource);
+            owner.LiteralOperand(saltB.Value);
+            SaveOutgoingX(0, savedSource);
+            ReloadOutgoingY(0, 2);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            EmitBranchCall(right, at);
+            ReloadOutgoingY(0, 3);
+            ReloadOutgoingY(1, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(seed, 4);
+            ReloadOutgoingY(savedSource, 0);
+            EmitTailLocal(owner.LocalCallTarget(tail.Function, tail.Arguments.Count, entry), tail.Arguments.Count, arity);
+
+            return true;
+        }
+
+        private (long? Lower, long? Upper)? ReadForwardedIntegerRange(FunctionDefinition function, Expr.Call recur, int index)
+        {
+            var signature = (function.Name, function.Arity);
+            var sites = owner.atomCallSites ??= IndexAtomCallSites();
+            if (owner.exportedFunctions.Contains(signature) || owner.IsDeclaredNative(signature)
+                || sites.Indirect.Contains(signature) || !sites.Direct.TryGetValue(signature, out var callers))
+            {
+                return null;
+            }
+
+            (long? Lower, long? Upper)? result = null;
+            foreach (var site in callers)
+            {
+                // The caller verifies that the back edge passes this parameter unchanged.
+                if (ReferenceEquals(site.Call, recur))
+                {
+                    continue;
+                }
+
+                if (site.InNestedScope)
+                {
+                    return null;
+                }
+
+                Expr operand = site.Call.Arguments[index];
+                if (operand is Expr.Variable variable)
+                {
+                    if (FindPriorAtomBinding(site, variable.Name) is not { } binding)
+                    {
+                        return null;
+                    }
+
+                    operand = binding;
+                }
+
+                if (ReadArithmeticCallRange(operand) is not { } known)
+                {
+                    return null;
+                }
+
+                if (result is not { } previous)
+                {
+                    result = known;
+                    continue;
+                }
+
+                result = (
+                    previous.Lower is long lo && known.Lower is long lower ? Math.Min(lo, lower) : null,
+                    previous.Upper is long hi && known.Upper is long upper ? Math.Max(hi, upper) : null);
+            }
+
+            return result;
+        }
+
+        private bool TryEmitArithmeticConsRecursion(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.Arity < 3 || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [
+                { Guard: null, Body: Expr.Variable returned } stop,
+                {
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [
+                                Expr.Match { Pattern: Pattern.Variable value, Value: Expr.Binary expression },
+                                Expr.Call { Module: null, DynamicRemote: false } recur]
+                    }
+                } loop]
+                || !HasUnconditionalParameters(loop) || recur.Function != function.Name || recur.Arguments.Count != function.Arity
+                || stop.Patterns[^1] is not Pattern.Variable accumulator || !DistinctBindings(accumulator)
+                || returned.Name != accumulator.Name
+                || recur.Arguments[^1] is not Expr.List { Items: [Expr.Variable head], Tail: Expr.Variable tail }
+                || head.Name != value.Name)
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int list = arity - 1;
+            var inputs = loop.Patterns.Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings([.. inputs, value]) || tail.Name != inputs[list].Name)
+            {
+                return false;
+            }
+
+            int counter = -1;
+            for (int index = 0; index < list; index++)
+            {
+                if (stop.Patterns[index] is Pattern.Literal { Value: Integer } && counter < 0)
+                {
+                    counter = index;
+                }
+                else if (!IsWildcard(stop.Patterns[index]) || recur.Arguments[index] is not Expr.Variable forwarded
+                    || forwarded.Name != inputs[index].Name)
+                {
+                    return false;
+                }
+            }
+
+            if (counter < 0 || stop.Patterns[counter] is not Pattern.Literal end
+                || recur.Arguments[counter] is not Expr.Binary
+                {
+                    Operator: ErlangOperators.Minus or ErlangOperators.Plus,
+                    Left: Expr.Variable current, Right: Expr.Literal { Value: Integer delta }
+                } step || current.Name != inputs[counter].Name)
+            {
+                return false;
+            }
+
+            // A linear arithmetic expression with a shared counter step needs only one temporary.
+            // Stop before emission if there is any other read of the old counter or a second computed operand.
+            var uses = new Stack<(Expr.Binary Operation, int Register, bool Left)>();
+            var node = expression;
+            while (node.Operator is ErlangOperators.Multiply or ErlangOperators.Plus or ErlangOperators.Minus
+                or ErlangOperators.Remainder or ErlangOperators.IntegerDivide)
+            {
+                bool left = node.Left is Expr.Binary;
+                if ((left ? node.Left : node.Right) is not Expr.Binary child
+                    || (left ? node.Right : node.Left) is not Expr.Variable operand)
+                {
+                    break;
+                }
+
+                int reg = FindAtomParameter(loop.Patterns, operand.Name);
+                if (reg < 0 || reg == counter || reg == list)
+                {
+                    return false;
+                }
+
+                uses.Push((node, reg, left));
+                node = child;
+            }
+
+            if (uses.Count == 0 || node.Operator != step.Operator || node.Left is not Expr.Variable source
+                || source.Name != current.Name || node.Right is not Expr.Literal constant || !delta.Equals(constant.Value))
+            {
+                return false;
+            }
+
+            var ranges = uses.Select(use => use.Register).Distinct()
+                .ToDictionary(register => register, register => ReadForwardedIntegerRange(function, recur, register));
+            if (!ranges.Values.Any(range => range.HasValue))
+            {
+                return false;
+            }
+
+            int again = Label();
+            owner.Op(ExactEqualTest, LabelTag, again);
+            owner.Operand(XRegisterTag, counter);
+            owner.LiteralOperand(end.Value);
+            owner.MoveToX0(XRegisterTag, list);
+            owner.instructions.WriteByte(Return);
+            Mark(again);
+            var at = location;
+            owner.EmitArithmeticLine(node.SourceLine, ref at);
+            EmitCheckedArithmetic(node.Operator, arity);
+            owner.Operand(XRegisterTag, counter);
+            owner.LiteralOperand(delta);
+            owner.Operand(XRegisterTag, counter);
+
+            int prior = counter;
+            int type = NumberTypeBits;
+            foreach (var use in uses)
+            {
+                owner.EmitArithmeticLine(use.Operation.SourceLine, ref at);
+                EmitCheckedArithmetic(use.Operation.Operator, prior == counter ? arity : arity + 1);
+                if (use.Left)
+                {
+                    owner.EmitTypedRegister(prior, type);
+                }
+
+                if (ranges[use.Register] is { } range)
+                {
+                    owner.EmitTypedRegister(
+                        use.Register,
+                        IntegerTypeBits,
+                        range.Lower,
+                        range.Upper
+                    );
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, use.Register);
+                }
+
+                if (!use.Left)
+                {
+                    owner.EmitTypedRegister(prior, type);
+                }
+
+                prior = arity;
+                type = use.Operation.Operator is ErlangOperators.Remainder or ErlangOperators.IntegerDivide
+                    ? IntegerTypeBits : NumberTypeBits;
+                owner.Operand(XRegisterTag, prior);
+            }
+
+            EmitOwnedRecordHeap(2, arity + 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, prior), list, list);
+            EmitPreparedTail(recur, at);
+
+            return true;
+        }
+
         private bool TryEmitSourceRanges(FunctionDefinition function, int failure)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null

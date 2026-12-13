@@ -61,8 +61,8 @@ internal sealed partial class BeamModuleCompiler
                 || recurse.Function != function.Name || !entries.TryGetValue((recurse.Function, 1), out int entry)
                 || !ReadIntegerOperand(fraction, input, out Integer scale)
                 || !TryReadExactFloatDivisor(scale, out double divisor)
-                || !ReadIntegerOperand(quotient, input, out Integer divisorBound) || divisorBound.Value != threshold.Value
-                || !ReadIntegerOperand(remainder, input, out Integer remainderBound) || remainderBound.Value != threshold.Value)
+                || !ReadIntegerOperand(quotient, input, out Integer divisorBound) || divisorBound.Value <= 0
+                || !ReadIntegerOperand(remainder, input, out Integer remainderBound) || remainderBound.Value <= 0)
             {
                 return false;
             }
@@ -110,8 +110,8 @@ internal sealed partial class BeamModuleCompiler
             EmitFrameAllocation(arity, recursiveFrame);
             EmitFrameInitialization(quotientSlot, recursiveFrame);
             previous = location;
-            EmitIntegerOperation(quotient, YRegisterTag);
-            EmitIntegerOperation(remainder, XRegisterTag);
+            EmitIntegerOperation(quotient, divisorBound, YRegisterTag);
+            EmitIntegerOperation(remainder, remainderBound, XRegisterTag);
             owner.EmitCallLine(recurse, previous);
             previous = CallLocation(recurse, previous);
             owner.Op(LocalCall, BeamWire.UnsignedTag, arity);
@@ -132,14 +132,14 @@ internal sealed partial class BeamModuleCompiler
 
             return true;
 
-            void EmitIntegerOperation(Expr.Binary operation, int destination)
+            void EmitIntegerOperation(Expr.Binary operation, Integer operand, int destination)
             {
                 owner.EmitArithmeticLine(operation.SourceLine, ref previous);
                 owner.Op(GcBifTwo, LabelTag, 0);
                 owner.Operand(BeamWire.UnsignedTag, arity);
                 owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation.Operator, 2));
                 owner.EmitTypedRegister(0, IntegerTypeBits, lower: lower);
-                owner.LiteralOperand(threshold);
+                owner.LiteralOperand(operand);
                 owner.Operand(destination, 0);
             }
         }

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the 41 open scout paths with chained float operations, tuple state and receive markers. Keep all 22 matching controls. [Validation](validation/part-2133-binary-ranges/README.md).
+
 Continue with arithmetic, call resolution and binary match ranges across the 42 remaining scout images. Keep 21 whole-file controls. [Validation](validation/part-2132-record-projections/README.md).
 
 Work through the 44 remaining scout files by shared record tests, frame placement and guarded projections. Preserve all 19 exact images as controls. The two remaining ct_hooks_lock functions involve shared record and list patterns. [Validation](validation/part-2131-closed-callbacks/README.md).

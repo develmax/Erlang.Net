@@ -130,12 +130,8 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitArithmeticLine(binary.SourceLine, ref previous);
             if (binary.Operator == ErlangOperators.Divide)
             {
-                owner.instructions.WriteByte(FloatConvert);
-                EmitOperand(binary.Left);
-                EmitFloatRegister(0);
-                owner.instructions.WriteByte(FloatConvert);
-                EmitOperand(binary.Right);
-                EmitFloatRegister(1);
+                EmitDivisionInput(binary.Left, 0, () => EmitOperand(binary.Left));
+                EmitDivisionInput(binary.Right, 1, () => EmitOperand(binary.Right));
                 EmitFloatDivisionResult(live: 0, destination: 0);
 
                 return;

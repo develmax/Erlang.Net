@@ -196,7 +196,7 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(YRegisterTag, position);
             owner.Operand(BeamWire.UnsignedTag, 1);
             owner.Op(SkipBinaryBits, LabelTag, failure);
-            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+            owner.EmitMatchContext(0);
             owner.Operand(YRegisterTag, padding);
             owner.Operand(BeamWire.UnsignedTag, BitSyntaxDefaults.BitStringUnit);
             owner.Operand(BeamWire.UnsignedTag, 0);

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(), M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 7000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,S={123,17,99},put(random_seed,S),{X,T}=M:uniform_s(S),X=M:uniform(),T=get(random_seed),
+{Y,U}=M:uniform_s(100,T),Y=M:uniform(100),U=get(random_seed),
+badarith=Reason(fun()->M:uniform_s({false,4,1}) end),
+io:format("~w~n",[{X,Y,U}]),halt().

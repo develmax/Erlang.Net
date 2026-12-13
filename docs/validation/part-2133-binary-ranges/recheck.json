@@ -1,0 +1,366 @@
+{
+  "Partial": true,
+  "SelectedCount": 59,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/converts-call-results-for-floating-multiplication",
+    "compiler/beam/keeps-guarded-float-base-arm-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-typed-float-rounding-operands-and-captures",
+    "compiler/beam/retains-protected-call-sequence-frames-and-schedules-float-results",
+    "compiler/beam/retains-sorted-optional-decoder-remainders",
+    "compiler/beam/selects-local-function-references-by-exact-integer-guards",
+    "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+    "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+    "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+    "compiler/bits-float-bad-size",
+    "compiler/bits-float-bad-value",
+    "compiler/bits-float-guard-and-map-key",
+    "compiler/bits-float-integer-coercion",
+    "compiler/bits-float-integer-max-boundary",
+    "compiler/bits-float-integer-rounding",
+    "compiler/bits-float-little-native",
+    "compiler/bits-float-narrow-overflow",
+    "compiler/bits-float-pattern-bound-integer",
+    "compiler/bits-float-pattern-invalid-short",
+    "compiler/bits-float-pattern-nonfinite-reject",
+    "compiler/bits-float-pattern-numeric-literal",
+    "compiler/bits-float-pattern-prior-width",
+    "compiler/bits-float-pattern-unaligned",
+    "compiler/bits-float-pattern-zero",
+    "compiler/bits-float-pattern16-rounded",
+    "compiler/bits-float-pattern32",
+    "compiler/bits-float-pattern64-default",
+    "compiler/bits-float-signed-zero",
+    "compiler/bits-float-size",
+    "compiler/bits-float-unit",
+    "compiler/bits-float-unit-without-size-diagnostic",
+    "compiler/bits-float16-all-finite-roundtrip",
+    "compiler/bits-float16-round-once",
+    "compiler/bits-float16-subnormal-vectors",
+    "compiler/bits-float16-vector",
+    "compiler/bits-float32-vector",
+    "compiler/bits-float64-default",
+    "compiler/bits-string-float-default",
+    "compiler/bits-string-float-half",
+    "compiler/bits-string-float-single-little",
+    "compiler/float-store479/destination-bounds-refused",
+    "compiler/float-store479/fills-frame-before-gc",
+    "compiler/float-store479/gc-requires-initialized-roots",
+    "compiler/float-store479/handler-overwrite-refused",
+    "compiler/float-store479/trim-discards-unused-slot",
+    "compiler/float-store479/uninitialized-float-refused",
+    "compiler/float-store479/uninitialized-y-read-refused",
+    "compiler/numeric-integer-division-rounding",
+    "compiler/operators/band-float-error",
+    "compiler/operators/bg-float-invalid-skips",
+    "compiler/operators/bits-float-conversion-after-evaluation",
+    "compiler/operators/bits-float-conversion-before-huge-size",
+    "compiler/operators/bnot-float-error",
+    "compiler/operators/bxor-float-error",
+    "compiler/operators/empty-string-float-unused-width",
+    "compiler/operators/shift-float-count-error",
+    "compiler/operators/shift-float-value-error",
+    "compiler/operators/try-negative-float-stack-pattern"
+  ],
+  "Passed": 59,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/float-store479/fills-frame-before-gc",
+      "Status": "Passed",
+      "Milliseconds": 667
+    },
+    {
+      "Name": "compiler/float-store479/trim-discards-unused-slot",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/float-store479/gc-requires-initialized-roots",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/uninitialized-y-read-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/uninitialized-float-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/destination-bounds-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/handler-overwrite-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/numeric-integer-division-rounding",
+      "Status": "Passed",
+      "Milliseconds": 269
+    },
+    {
+      "Name": "compiler/bits-float-size",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/bits-float16-vector",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/bits-float32-vector",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/bits-float64-default",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/bits-float-little-native",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/bits-float-integer-coercion",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/bits-float-unit",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/bits-float-bad-size",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/bits-float-bad-value",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/bits-float16-round-once",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/bits-float16-subnormal-vectors",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "compiler/bits-float-narrow-overflow",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/bits-float-pattern16-rounded",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/bits-float-integer-rounding",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/bits-float-integer-max-boundary",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/bits-float-pattern32",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/bits-float-pattern64-default",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/bits-float-pattern-unaligned",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/bits-float-pattern-zero",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/bits-float-pattern-nonfinite-reject",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "compiler/bits-float-pattern-invalid-short",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/bits-float-pattern-numeric-literal",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/bits-float-pattern-bound-integer",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/bits-float-signed-zero",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "compiler/bits-float-pattern-prior-width",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/bits-float-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/bits-float-unit-without-size-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-float16-all-finite-roundtrip",
+      "Status": "Passed",
+      "Milliseconds": 1977
+    },
+    {
+      "Name": "compiler/bits-string-float-half",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/bits-string-float-single-little",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/bits-string-float-default",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/bnot-float-error",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/operators/band-float-error",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/bxor-float-error",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/shift-float-count-error",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/shift-float-value-error",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/bits-float-conversion-before-huge-size",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/bits-float-conversion-after-evaluation",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/empty-string-float-unused-width",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/try-negative-float-stack-pattern",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/bg-float-invalid-skips",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/beam/keeps-guarded-float-base-arm-frameless",
+      "Status": "Passed",
+      "Milliseconds": 1397
+    },
+    {
+      "Name": "compiler/beam/converts-call-results-for-floating-multiplication",
+      "Status": "Passed",
+      "Milliseconds": 353
+    },
+    {
+      "Name": "compiler/beam/keeps-typed-float-rounding-operands-and-captures",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/retains-sorted-optional-decoder-remainders",
+      "Status": "Passed",
+      "Milliseconds": 790
+    },
+    {
+      "Name": "compiler/beam/selects-local-function-references-by-exact-integer-guards",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 1305
+    },
+    {
+      "Name": "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/retains-protected-call-sequence-frames-and-schedules-float-results",
+      "Status": "Passed",
+      "Milliseconds": 33
+    }
+  ]
+}
