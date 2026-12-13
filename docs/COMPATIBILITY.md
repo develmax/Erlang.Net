@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Four more complete Windows files agree. Local probes cover FTP split state, loader messages, timer records and isolated distribution callbacks. Full release acceptance remains open. [Validation](validation/part-2136-byte-matrix/README.md).
+
 Both complete Windows files rb_format_supp and xmerl_otpsgml agree. FTP behavior matched the split probes, with parse_lines/3 still different. Full release acceptance remains open. [Validation](validation/part-2135-nested-selection/README.md).
 
 Both complete Windows files random and dbg_debugged agree. The debugger probe used a controlled peer. The full Windows corpus remains open. [Validation](validation/part-2134-numeric-state/README.md).

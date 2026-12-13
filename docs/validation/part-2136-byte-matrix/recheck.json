@@ -1,0 +1,624 @@
+{
+  "Partial": true,
+  "SelectedCount": 102,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/binary-argument-branch-frame",
+    "compiler/beam/binary-extract-keeps-proven-operand-range",
+    "compiler/beam/coalesces-adjacent-binary-construction-strings",
+    "compiler/beam/compacts-atoms-after-binary-instruction-selection",
+    "compiler/beam/constructs-counted-bit-positions-and-forwards-the-proven-payload",
+    "compiler/beam/discarded-binary-tuple-binds-fields-directly",
+    "compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail",
+    "compiler/beam/forwards-owned-position-through-recursive-segment-construction",
+    "compiler/beam/groups-unary-binary-literal-clauses",
+    "compiler/beam/guarded-binary-measurement",
+    "compiler/beam/guarded-byte-groups-reuse-context-and-restore-on-error",
+    "compiler/beam/infers-binary-construction-result-unit",
+    "compiler/beam/keeps-binary-producer-result-on-failure-edges",
+    "compiler/beam/keeps-computed-binary-width-in-registers",
+    "compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-known-variable-width-match-context-in-x",
+    "compiler/beam/keeps-live-binary-context-across-adjacent-field-reads",
+    "compiler/beam/keeps-original-suffix-for-positioned-strict-match-failure",
+    "compiler/beam/keeps-proven-fixed-binary-fields-in-entry-registers",
+    "compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count",
+    "compiler/beam/keeps-the-position-of-unpadded-bitstrings-on-a-failed-match",
+    "compiler/beam/keeps-wide-bit-construction-sign-fill-compact",
+    "compiler/beam/lowers-prepared-map-defaults-in-value-positions",
+    "compiler/beam/lowers-tagged-bit-positions-and-missing-names",
+    "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+    "compiler/beam/moves-positional-arithmetic-before-checked-call-frame",
+    "compiler/beam/plans-owned-positioned-case-selectors",
+    "compiler/beam/positioned-tail-size-delays-materialization",
+    "compiler/beam/positions-prefix-retries-in-delimiter-scanner",
+    "compiler/beam/preserves-alignment-only-for-proved-binary-measurements",
+    "compiler/beam/resumes-a-measured-binary-only-in-a-closed-decoder",
+    "compiler/beam/resumes-closed-indefinite-binary-continuation",
+    "compiler/beam/resumes-private-binary-prefix-context",
+    "compiler/beam/retains-optional-foreign-pair-and-matches-closed-bit-padding",
+    "compiler/beam/retains-original-binary-at-proven-split",
+    "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+    "compiler/beam/reuses-position-for-fixed-binary-segment-list",
+    "compiler/beam/shares-position-in-counted-binary-prefix",
+    "compiler/beam/shares-private-binary-length-prefix",
+    "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+    "compiler/beam/skips-proven-binary-length-payload",
+    "compiler/beam/stage-binary-call-receiver-while-saving-result",
+    "compiler/beam/tail-converts-a-selected-prepared-binary-result",
+    "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+    "compiler/beam/types-a-measured-proved-local-binary-result",
+    "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+    "compiler/beam/uses-binary-append-unit-floor",
+    "compiler/beam/uses-dominating-literal-bit-operands",
+    "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+    "compiler/binary/insert-true-deferred-call-and-integer-match-pin",
+    "compiler/binary/search/seven-contracts-and-error-callers",
+    "compiler/bit-bif-guard-failure-alternative",
+    "compiler/bit-bif-map-pattern-key",
+    "compiler/bit-bifs-qualified-guard",
+    "compiler/bit-size-byte-rounding",
+    "compiler/bit-size-invalid-badarg",
+    "compiler/bits-binary-prefix",
+    "compiler/bits-binary-unit-alignment",
+    "compiler/bits-binary-unit-one",
+    "compiler/bits-empty-default-bytes",
+    "compiler/bits-explicit-all-binary",
+    "compiler/bits-pattern-binary-prefix",
+    "compiler/bits-short-binary",
+    "compiler/bits-utf-truncated-bit-tail",
+    "compiler/byte-size-invalid-badarg",
+    "compiler/comprehension/binary-illegal-guard",
+    "compiler/comprehension/binary-invalid-patterns",
+    "compiler/comprehension/binary-zero-progress-resource-policy",
+    "compiler/frame481/context-forgery-overwrite-position-and-cycle-refused",
+    "compiler/fun-bit-clause-fallback-capture",
+    "compiler/if/map-bit-guard",
+    "compiler/operators/alias-bit-incoming-size",
+    "compiler/operators/bc-nonbit-template",
+    "compiler/operators/begin-bit-size",
+    "compiler/operators/bg-binary-segments",
+    "compiler/operators/bg-byte-binary",
+    "compiler/operators/bg-byte-list",
+    "compiler/operators/bit-precedence",
+    "compiler/operators/guard-bit-operators",
+    "compiler/operators/lc-bit-input-size",
+    "compiler/operators/maybe-bit-pattern",
+    "compiler/operators/mc-binary-source",
+    "compiler/operators/mg-binary-result",
+    "compiler/operators/mg-follow-binary",
+    "compiler/operators/zip-binary-binary",
+    "compiler/operators/zip-binary-dynamic",
+    "compiler/operators/zip-binary-incoming-size",
+    "compiler/operators/zip-binary-list",
+    "compiler/operators/zip-binary-long-list-empty",
+    "compiler/operators/zip-binary-mismatch",
+    "compiler/operators/zip-binary-partial",
+    "compiler/operators/zip-binary-shared-variable",
+    "compiler/operators/zip-binary-short",
+    "compiler/operators/zip-binary-signed",
+    "compiler/operators/zip-binary-strict-mismatch",
+    "compiler/operators/zip-binary-strict-partial",
+    "compiler/operators/zip-binary-template",
+    "compiler/operators/zip-binary-utf",
+    "compiler/operators/zip-map-binary",
+    "compiler/operators/zip-zero-binary-finite-list",
+    "compiler/receive483/uninitialized-binary-subject-refused"
+  ],
+  "Passed": 102,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/receive483/uninitialized-binary-subject-refused",
+      "Status": "Passed",
+      "Milliseconds": 281
+    },
+    {
+      "Name": "compiler/frame481/context-forgery-overwrite-position-and-cycle-refused",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/bits-empty-default-bytes",
+      "Status": "Passed",
+      "Milliseconds": 276
+    },
+    {
+      "Name": "compiler/bits-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/bits-binary-unit-one",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bits-short-binary",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/bits-binary-unit-alignment",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/bits-utf-truncated-bit-tail",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/fun-bit-clause-fallback-capture",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/bits-pattern-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/bits-explicit-all-binary",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/bit-size-byte-rounding",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/bit-size-invalid-badarg",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/byte-size-invalid-badarg",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bit-bifs-qualified-guard",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/bit-bif-guard-failure-alternative",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/bit-bif-map-pattern-key",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/comprehension/binary-invalid-patterns",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/binary-illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/binary-zero-progress-resource-policy",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/bit-precedence",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/guard-bit-operators",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/begin-bit-size",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/maybe-bit-pattern",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/alias-bit-incoming-size",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/lc-bit-input-size",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/bc-nonbit-template",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/bg-byte-list",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/bg-byte-binary",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/bg-binary-segments",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/mc-binary-source",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/mg-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/mg-follow-binary",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-binary-list",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/zip-binary-binary",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-binary-shared-variable",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/zip-binary-partial",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-binary-strict-partial",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/zip-binary-long-list-empty",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-binary-short",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-binary-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/operators/zip-binary-strict-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-binary-dynamic",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-binary-utf",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/zip-binary-signed",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/zip-binary-template",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-binary-incoming-size",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-zero-binary-finite-list",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/zip-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/if/map-bit-guard",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/keeps-live-binary-context-across-adjacent-field-reads",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/guarded-binary-measurement",
+      "Status": "Passed",
+      "Milliseconds": 2169
+    },
+    {
+      "Name": "compiler/beam/binary-argument-branch-frame",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/positioned-tail-size-delays-materialization",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "compiler/beam/keeps-original-suffix-for-positioned-strict-match-failure",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "compiler/beam/plans-owned-positioned-case-selectors",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "compiler/beam/binary-extract-keeps-proven-operand-range",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/discarded-binary-tuple-binds-fields-directly",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "compiler/beam/moves-a-single-bit-list-builder-into-a-writable-helper",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/keeps-the-position-of-unpadded-bitstrings-on-a-failed-match",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/coalesces-adjacent-binary-construction-strings",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-literal-bit-operands",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/keeps-wide-bit-construction-sign-fill-compact",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/forwards-owned-position-through-recursive-segment-construction",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/groups-unary-binary-literal-clauses",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/moves-positional-arithmetic-before-checked-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/lowers-prepared-map-defaults-in-value-positions",
+      "Status": "Passed",
+      "Milliseconds": 224
+    },
+    {
+      "Name": "compiler/beam/resumes-closed-indefinite-binary-continuation",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "compiler/beam/retains-original-binary-at-proven-split",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/shares-position-in-counted-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/reuses-position-for-fixed-binary-segment-list",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/positions-prefix-retries-in-delimiter-scanner",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "compiler/beam/skips-proven-binary-length-payload",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "compiler/beam/resumes-private-binary-prefix-context",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/shares-private-binary-length-prefix",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/stage-binary-call-receiver-while-saving-result",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/keeps-proven-fixed-binary-fields-in-entry-registers",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/guarded-byte-groups-reuse-context-and-restore-on-error",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/retains-optional-foreign-pair-and-matches-closed-bit-padding",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "compiler/beam/preserves-alignment-only-for-proved-binary-measurements",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/types-a-measured-proved-local-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/tail-converts-a-selected-prepared-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/constructs-counted-bit-positions-and-forwards-the-proven-payload",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 1292
+    },
+    {
+      "Name": "compiler/beam/resumes-a-measured-binary-only-in-a-closed-decoder",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "compiler/beam/uses-binary-append-unit-floor",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/lowers-tagged-bit-positions-and-missing-names",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/infers-binary-construction-result-unit",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/keeps-computed-binary-width-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/compacts-atoms-after-binary-instruction-selection",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/keeps-known-variable-width-match-context-in-x",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/keeps-binary-producer-result-on-failure-edges",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/binary/search/seven-contracts-and-error-callers",
+      "Status": "Passed",
+      "Milliseconds": 1679
+    },
+    {
+      "Name": "compiler/binary/insert-true-deferred-call-and-integer-match-pin",
+      "Status": "Passed",
+      "Milliseconds": 297
+    }
+  ]
+}

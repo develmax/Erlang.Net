@@ -1,0 +1,24 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 1,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\ftp-1.2.6\\ebin\\ftp_response.beam",
+      "Status": "Different",
+      "Source": "lib\\ftp-1.2.6\\src\\ftp_response.erl",
+      "Detail": "Original length 7232, generated length 7240. Code 1696-\u003E1703, Attr 39-\u003E39, Type 53-\u003E53",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_late_loader.beam",
+      "Status": "Equal",
+      "Source": "lib\\mnesia-4.27\\src\\mnesia_late_loader.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

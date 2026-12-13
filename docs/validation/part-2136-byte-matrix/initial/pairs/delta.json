@@ -1,0 +1,42 @@
+{
+  "erl_distribution": {
+    "total": 8,
+    "equal": 8,
+    "old": 4,
+    "gained": [
+      "do_start_link/1",
+      "init/1",
+      "start/1",
+      "stop/0"
+    ],
+    "lost": [],
+    "changed": [
+      "do_start_link/1",
+      "init/1",
+      "start/1",
+      "stop/0"
+    ]
+  },
+  "megaco_timer": {
+    "total": 9,
+    "equal": 9,
+    "old": 3,
+    "gained": [
+      "decr/1",
+      "init/1",
+      "restart/1",
+      "return_incr/1",
+      "verify/1",
+      "wait_for/3"
+    ],
+    "lost": [],
+    "changed": [
+      "decr/1",
+      "init/1",
+      "restart/1",
+      "return_incr/1",
+      "verify/1",
+      "wait_for/3"
+    ]
+  }
+}

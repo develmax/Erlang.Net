@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2136 reuses existing C# bit matching, record and arithmetic emission. Reference algorithms come from Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2136-byte-matrix/README.md).
+
 Part 2135 reuses C# tuple tests, source-ordered arithmetic, entry call planning and record updates. Reference algorithms come from Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2135-nested-selection/README.md).
 
 Part 2134 reuses C# float operands, entry calls, tuple construction and mailbox helpers. Reference algorithms come from Apache-2.0 OTP beam_bounds, beam_ssa_opt, beam_ssa_recv, beam_ssa_codegen and genop.tab. No new dependency. [Validation](validation/part-2134-numeric-state/README.md).

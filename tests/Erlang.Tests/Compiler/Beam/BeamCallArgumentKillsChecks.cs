@@ -1095,6 +1095,69 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongByteAlternatives = "Ordered byte matches and guarded state transitions must preserve their failure paths.";
+
+    private static void VerifyByteAlternatives()
+    {
+        const string source = """
+            -module(arithmetic_test).
+            -export([limit/3,adjust/1,pick/1,check/1,probe/1,decision/1,read/3]).
+            -record(state,{a,b,c}).
+            limit(A,B,C)->V=A*B-C,if V<4->4;true->V end.
+            adjust(skip=V)->V;
+            adjust(hold=V)->V;
+            adjust(X) when is_integer(X)->X+3.
+            pick(A) when A=:=never->{A,no};
+            pick(A) when is_integer(A),A>=2->{A,yes};
+            pick(A) when is_record(A,state)->decision(A).
+            decision(V)->{record,V}.
+            check(#state{a=A,b=B,c=C})->
+                ?MODULE:probe(A) andalso ?MODULE:probe(B) andalso decision(C);
+            check(S)->?MODULE:probe(S).
+            probe(X)->X.
+            read(B,Acc,start) when is_binary(B),byte_size(B)<2->{partial,{B,Acc,start}};
+            read(<<X,45,Rest/binary>>,Acc,start)->read(Rest,[45,X|Acc],{X});
+            read(<<13,X,32,Rest/binary>>,Acc,{X})->read(Rest,[32,X,13|Acc],last);
+            read(<<13,X>>=In,Acc,{X})->{partial,{In,Acc,{X}}};
+            read(<<13>>=In,Acc,{_}=State)->{partial,{In,Acc,State}};
+            read(<<>>=In,Acc,{_}=State)->{partial,{In,Acc,State}};
+            read(<<Byte,Rest/binary>>,Acc,{_}=State)->read(Rest,[Byte|Acc],State);
+            read(<<13,10>>,Acc,last)->{ok,lists:reverse([10,13|Acc]),<<>>};
+            read(<<13,10,R/binary>>,Acc,last)->{ok,lists:reverse([10,13|Acc]),R};
+            read(<<13>>=In,Acc,last)->{partial,{In,Acc,last}};
+            read(<<>>=In,Acc,last)->{partial,{In,Acc,last}};
+            read(<<Byte,Rest/binary>>,Acc,last)->read(Rest,[Byte|Acc],last).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "arithmetic_test.erl"));
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        object size = Body("read").First(i => Opcode(i) == GcBifOne);
+        object binary = Items(size, "Operands").ElementAt(3);
+        if (Property(binary, "TypeIndex") is not int index
+            || (byte)Property(types[index], "SizeUnit") != BitSyntaxDefaults.BinaryUnit
+            || Body("limit").Count(i => Opcode(i) == GcBifTwo) != 2
+            || Body("limit").Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || !Body("adjust").Any(i => Opcode(i) == SelectValue)
+            || !Body("pick").Any(i => Opcode(i) == IsTaggedTuple)
+            || Body("check").Count(i => Opcode(i) == SelectValue) != 2
+            || Body("check").Count(i => Opcode(i) == TailExternalCallWithFrame) != 2
+            || Body("read").Count(i => Opcode(i) == StartBinaryMatch) != 1
+            || !Body("read").Any(i => Opcode(i) == SetBinaryPosition)
+            || !Body("read").Any(i => Opcode(i) == GetBinaryPosition))
+        {
+            throw new InvalidOperationException(WrongByteAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1130,6 +1193,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBinaryRanges();
         VerifyNumericState();
         VerifyNestedTags();
+        VerifyByteAlternatives();
 
         return Task.CompletedTask;
 

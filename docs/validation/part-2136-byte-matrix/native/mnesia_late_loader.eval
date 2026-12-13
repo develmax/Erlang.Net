@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(), M=mnesia_late_loader,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 5000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+ok=M:async_late_disc_load(node(),[],a),ok=M:maybe_async_late_disc_load(node(),[],a),
+true=register(M,self()),
+M:async_late_disc_load(node(),[table],why),M:maybe_async_late_disc_load(node(),[table2],test),
+Self=self(),receive {Self,{async_late_disc_load,[table],why}}->ok after 1000->error(missing_async) end,
+receive {Self,{maybe_async_late_disc_load,[table2],test}}->ok after 1000->error(missing_maybe) end,
+unregister(M),{ok,t}=M:system_code_change(t,unused,unused,unused),
+io:format("~w ok~n",[M]),halt().

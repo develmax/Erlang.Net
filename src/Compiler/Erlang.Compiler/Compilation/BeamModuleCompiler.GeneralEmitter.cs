@@ -468,7 +468,9 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (TryEmitCallbackPaths(function) || TryEmitProtectedArgumentError(function))
+            if (TryEmitRecordArithmeticPaths(function, owner.nextLabel - 2)
+                || TryEmitGuardedNumberResult(function, owner.nextLabel - 2) || TryEmitProjectedCallResults(function)
+                || TryEmitEnvelopePaths(function) || TryEmitCallbackPaths(function) || TryEmitProtectedArgumentError(function))
             {
                 return;
             }
@@ -500,6 +502,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitBinaryLengthConsumer(function) || TryEmitIndefiniteBinaryContinuation(function) || TryEmitBinarySplitBoundary(function)
                 || TryEmitPrimitiveBinaryProjection(function) || TryEmitDefiniteBinaryList(function)
                 || TryEmitGuardedBinaryTailCase(function)
+                || TryEmitOrderedByteMatrix(function)
                 || TryEmitRawFixedBinaryTerminals(function)
                 || TryEmitRawPositionedPayload(function)
                 || TryEmitClosedAtomForwarder(function) || TryEmitClosedTryTupleDispatch(function)

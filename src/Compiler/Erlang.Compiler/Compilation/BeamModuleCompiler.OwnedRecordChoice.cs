@@ -6,6 +6,316 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitRecordArithmeticPaths(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return false;
+            }
+
+            return TryEmitComputedRecordPair(function, failure) || TryEmitProvenRecordChoice(function, failure);
+        }
+
+        private bool TryEmitComputedRecordPair(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable calculated,
+                            Value: Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 3 } compute
+                        },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable adjusted,
+                            Value: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable operand] } adjust
+                        },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable updated,
+                            Value: Expr.RecordUpdate
+                            {
+                                Value: Expr.Variable source,
+                                Fields: [{ Value: Expr.Variable earlier } first, { Value: Expr.Variable later } second]
+                            } update
+                        },
+                            Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable result] } finish]
+                    }
+                },
+                {
+                    Guard: { } guard, Patterns: [Pattern.Tuple { Items: [Pattern.Variable unwrapped, Pattern.Literal { Value: Atom marker }] }],
+                    Body: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable next] } recur
+                }]
+                || !TryReadPatternAlias(alias, out var record, out var shape) || shape is not Pattern.Tuple tuple
+                || !ReadRecordColumns(tuple, out Atom tag, out var fields) || fields.Length != compute.Arguments.Count + 1
+                || fields.Any(field => field.Value is not Erlang.Pattern.Variable)
+                || !DistinctBindings([record, calculated, adjusted, updated, .. fields.Select(field => (Pattern.Variable)field.Value)])
+                || !DistinctBindings(unwrapped) || next.Name != unwrapped.Name || recur.Function != function.Name
+                || owner.ReadRecordTest(guard) is not { Value: Expr.Variable checkedInput } check
+                || checkedInput.Name != unwrapped.Name || !tag.Equals(check.Name) || check.Arity != tuple.Items.Count
+                || update.Name != tag.Name || update.Arity != tuple.Items.Count || record.Name != source.Name
+                || first.Index != fields[0].Index || second.Index != fields[^1].Index || ((Pattern.Variable)fields[^1].Value).Name != operand.Name
+                || earlier.Name != calculated.Name || later.Name != adjusted.Name || result.Name != updated.Name
+                || !entries.TryGetValue((finish.Function, 1), out int tail)
+                || !localFunctions.TryGetValue((compute.Function, compute.Arguments.Count), out var arithmetic)
+                || !localFunctions.TryGetValue((adjust.Function, 1), out var adjustment)
+                || owner.IsDeclaredNative((arithmetic.Name, arithmetic.Arity)) || owner.IsDeclaredNative((adjustment.Name, adjustment.Arity))
+                || ReadArithmeticClamp(arithmetic) is not { } clamp || ReadIdentityArithmetic(adjustment) is null)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < compute.Arguments.Count; index++)
+            {
+                if (compute.Arguments[index] is not Expr.Variable input || input.Name != ((Pattern.Variable)fields[index].Value).Name)
+                {
+                    return false;
+                }
+            }
+
+            int main = Label();
+            int wrapped = Label();
+            owner.Op(IsTuple, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            EmitTwoArities(
+                2,
+                wrapped,
+                tuple.Items.Count,
+                main,
+                failure
+            );
+            Mark(main);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitAtomTest(1, tag.Name, failure);
+
+            // The tagged input dominates both the final projection and the update. Keep it in one slot.
+            EmitBranchFrame(1, 1);
+            owner.EmitTuplePart(0, fields[0].Index, 0);
+            for (int index = 1; index < compute.Arguments.Count; index++)
+            {
+                EmitSavedTuplePart(
+                    1,
+                    fields[index].Index,
+                    XRegisterTag,
+                    index
+                );
+            }
+
+            var at = EmitBranchCall(compute, location);
+            EmitSavedTuplePart(
+                1,
+                fields[^1].Index,
+                XRegisterTag,
+                1
+            );
+            SaveOutgoingX(0, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(adjust, at);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            owner.Op(UpdateRecord, AtomTag, owner.Intern(RecordCopyHint));
+            owner.Operand(BeamWire.UnsignedTag, update.Arity);
+            owner.EmitTypedRegister(1, TupleTypeBits, registerTag: YRegisterTag);
+            owner.Operand(XRegisterTag, 0);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, update.Fields.Count * 2);
+            owner.Operand(BeamWire.UnsignedTag, first.Index + 1);
+            owner.EmitTypedRegister(
+                0,
+                NumberTypeBits,
+                lower: (long)clamp.Minimum.Value,
+                registerTag: YRegisterTag
+            );
+            owner.Operand(BeamWire.UnsignedTag, second.Index + 1);
+            owner.EmitTypedRegister(0, AtomTypeBits | IntegerTypeBits);
+            EmitTailLocal(owner.LocalCallTarget(finish.Function, 1, tail), 1, 2);
+
+            Mark(wrapped);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                tag,
+                tuple.Items.Count
+            );
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitAtomTest(2, marker.Name, failure);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitPreparedTail(recur, location);
+
+            return true;
+        }
+
+        private bool TryEmitProvenRecordChoice(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 1 || function.Clauses is not [
+                { Guard: null, Body: Expr.Tuple { Items: [Expr.Variable a, Expr.Variable initial] } },
+                { Guard: null, Body: Expr.Tuple { Items: [Expr.Variable b, Expr.Tuple { Items: [Expr.Variable nested, Expr.Literal marker] }] } },
+                {
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.AndAlso,
+                        Left: Expr.Call
+                        {
+                            Module: null or ErlangModuleNames.Module, DynamicRemote: false,
+                            Function: AutoImportNames.IsInteger, Arguments: [Expr.Variable tested]
+                        } test,
+                        Right: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Greater, Left: Expr.Variable checkedValue, Right: Expr.Literal { Value: Integer threshold }
+                        }
+                    },
+                    Body: Expr.Tuple { Items: [Expr.Variable c, Expr.Variable unchanged] }
+                },
+                { Guard: null, Body: Expr.Tuple { Items: [Expr.Variable d, Expr.Literal fallback] } }]
+                || !owner.ResolvesErlangBif(test) || threshold.Value < long.MinValue || threshold.Value >= long.MaxValue)
+            {
+                return false;
+            }
+
+            var heads = new List<(Atom Name, int Width, int Projection, int Selector, Pattern Key)>();
+            string[] fields = [a.Name, b.Name, c.Name, d.Name];
+            string[] aliases = [initial.Name, nested.Name, unchanged.Name];
+            for (int index = 0; index < function.Clauses.Count; index++)
+            {
+                if (function.Clauses[index].Patterns is not [AliasPattern alias]
+                    || !TryReadPatternAlias(alias, out var record, out var pattern) || pattern is not Pattern.Tuple tuple
+                    || !ReadRecordColumns(tuple, out var tag, out var columns)
+                    || columns is not [(var projection, Pattern.Variable field), (var selector, var key)]
+                    || !DistinctBindings(record, field) || field.Name != fields[index]
+                    || index < aliases.Length && record.Name != aliases[index]
+                    || key is Pattern.Variable variable && !DistinctBindings(record, field, variable))
+                {
+                    return false;
+                }
+
+                heads.Add((tag, tuple.Items.Count, projection, selector, key));
+            }
+
+            var common = heads[0];
+            if (heads.Any(head => !common.Name.Equals(head.Name) || head.Width != common.Width
+                || head.Projection != common.Projection || head.Selector != common.Selector)
+                || heads[0].Key is not Pattern.Literal { Value: Atom direct }
+                || heads[1].Key is not Pattern.Literal { Value: Atom wrapped }
+                || direct.Equals(wrapped)
+                || heads[2].Key is not Pattern.Variable count || count.Name != tested.Name || count.Name != checkedValue.Name
+                || heads[3].Key is not Pattern.Literal { Value: Integer exact } || exact.Value > threshold.Value
+                || !HasGuardedRecordCallers(function, common.Name, common.Width))
+            {
+                return false;
+            }
+
+            int wrap = Label();
+            int numeric = Label();
+            int shared = Label();
+            int literal = Label();
+            owner.EmitTuplePart(0, common.Projection, 1);
+            owner.EmitTuplePart(0, common.Selector, 2);
+            EmitAtomMatrixSelection(
+                2,
+                numeric,
+                new[] { (Key: direct, Target: shared), (Key: wrapped, Target: wrap) }
+                    .OrderBy(arm => arm.Key, Comparer<Atom>.Create(CompareAtoms))
+            );
+            Mark(wrap);
+            EmitOwnedRecordHeap(6, 2);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(marker.Value);
+            EmitPairReturn(null);
+
+            Mark(numeric);
+            owner.Op(IsInteger, LabelTag, literal);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(IsGreaterOrEqual, LabelTag, literal);
+            owner.EmitTypedRegister(2, IntegerTypeBits);
+            owner.LiteralOperand(Term.I((long)threshold.Value + 1));
+            Mark(shared);
+            EmitOwnedRecordHeap(3, 2);
+            EmitPairReturn(null);
+
+            Mark(literal);
+            owner.Op(ExactEqualTest, LabelTag, failure);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(exact);
+            EmitOwnedRecordHeap(3, 2);
+            EmitPairReturn(fallback.Value);
+
+            return true;
+
+            void EmitPairReturn(Term? replacement)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 1);
+                if (replacement is null)
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.LiteralOperand(replacement);
+                }
+
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
+        private bool HasGuardedRecordCallers(FunctionDefinition function, Atom tag, int width)
+        {
+            var signature = (function.Name, function.Arity);
+            var sites = owner.atomCallSites ??= IndexAtomCallSites();
+            if (owner.exportedFunctions.Contains(signature) || sites.Indirect.Contains(signature)
+                || !sites.Direct.TryGetValue(signature, out var calls) || calls.Count == 0)
+            {
+                return false;
+            }
+
+            foreach (var site in calls)
+            {
+                if (site.InNestedScope)
+                {
+                    return false;
+                }
+
+                Expr argument = site.Call.Arguments[0];
+                if (argument is Expr.Variable variable)
+                {
+                    if (site.Clause.Guard is { } guard
+                        && owner.ReadRecordTest(guard) is { Value: Expr.Variable tested } check
+                        && tested.Name == variable.Name && check.Name.Equals(tag) && check.Arity == width)
+                    {
+                        continue;
+                    }
+
+                    if (FindPriorAtomBinding(site, variable.Name) is not { } binding)
+                    {
+                        return false;
+                    }
+
+                    argument = binding;
+                }
+
+                // Only normal returns of an actual record construction or checked update supply this edge.
+                if (argument is Expr.RecordConstruction record && record.Definition.Name == tag.Name
+                    && record.Definition.Fields.Count + 1 == width)
+                {
+                    continue;
+                }
+
+                if (argument is not Expr.RecordUpdate update || update.Name != tag.Name || update.Arity != width)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private bool TryEmitSharedPatternResults(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null

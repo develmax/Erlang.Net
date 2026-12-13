@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=arithmetic_test,
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 5000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+4=M:limit(-1,1,8),5.0=M:limit(3.0,2,1),badarith=Reason(fun()->M:limit(none,1,2) end),
+hold=M:adjust(hold),10=M:adjust(7),function_clause=Reason(fun()->M:adjust(1.0) end),
+{never,no}=M:pick(never),{3,yes}=M:pick(3),function_clause=Reason(fun()->M:pick(1) end),
+{record,ok}=M:check({state,true,true,ok}),false=M:check({state,false,invalid,ok}),
+{badarg,wrong}=Reason(fun()->M:check({state,true,wrong,ok}) end),
+{badarg,first}=Reason(fun()->M:check({state,first,wrong,ok}) end),
+Inputs=[<<>>,<<13>>,<<13,49>>,<<13,50>>,<<13,10,65>>,<<49,45,13,50,32,13,49,32,13,10,70>>,<<13:7>>,other],
+Results=[Reason(fun()->M:read(B,[],S) end)||B<-Inputs,S<-[start,last,{49},{49,50},wrong]],
+io:format("~w~n",[Results]),halt().
