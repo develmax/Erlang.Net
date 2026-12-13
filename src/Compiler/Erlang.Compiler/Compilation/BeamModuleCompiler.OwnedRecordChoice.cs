@@ -4022,10 +4022,11 @@ internal sealed partial class BeamModuleCompiler
             int source,
             int target,
             (int Index, int Tag, int Source, Term? Literal)[] fields,
-            int targetTag = XRegisterTag
+            int targetTag = XRegisterTag,
+            bool unique = false
         )
         {
-            owner.Op(UpdateRecord, AtomTag, owner.Intern(fields.Length == 1 ? "reuse" : "copy"));
+            owner.Op(UpdateRecord, AtomTag, owner.Intern(unique ? UniqueRecordUpdateHint : fields.Length == 1 ? "reuse" : "copy"));
             owner.Operand(BeamWire.UnsignedTag, arity);
             owner.EmitTypedRegister(source, TupleTypeBits, registerTag: tag);
             owner.Operand(targetTag, target);

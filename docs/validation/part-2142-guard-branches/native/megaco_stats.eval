@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=megaco_stats,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+T=stats_probe,M:init(T,[count]),M:inc(T,count),{ok,1}=M:get_stats(T,count),M:inc(T,42,ticks,3),{ok,3}=M:get_stats(T,42,ticks),io:format("~p~n",[{M:get_stats(T),M:reset_stats(T)}]),ets:delete(T),
+io:format("ok ~p~n",[M]),halt().

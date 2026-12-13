@@ -27,6 +27,7 @@ internal static class BeamTargetedInlining
         var releaseTargets = new HashSet<(string, int)>();
         var closedListDispatches = new HashSet<(string, int)>();
         var recursiveListDispatches = new Dictionary<(string, int), (string, int)>();
+        var constructorTemplates = new HashSet<(string, int)>();
         var releaseMapCallbacks = new HashSet<(string, int)>();
         var substitutedReleaseTargets = new HashSet<(string, int)>();
         bool sourceAutomatic = module.AutomaticInlining && !profileInlining.SuppressAutomatic;
@@ -81,6 +82,10 @@ internal static class BeamTargetedInlining
                     if (IsBoundedReleaseMapCallback(candidate, size))
                     {
                         releaseMapCallbacks.Add(signature);
+                    }
+                    else if (IsRecordConstructorTemplate(function, candidate, size))
+                    {
+                        constructorTemplates.Add(signature);
                     }
                     else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
                         && !IsForwardingAdapter(function, candidate, size)
@@ -191,8 +196,9 @@ internal static class BeamTargetedInlining
                     var targetKey = (local.Function, local.Arguments.Count);
                     bool dispatch = dispatches.TryGetValue(targetKey, out var branchTarget);
                     bool releaseLeaf = releaseTargets.Contains(targetKey);
+                    bool constructor = constructorTemplates.Contains(targetKey);
                     if ((!dispatch && !targets.ContainsKey(targetKey))
-                        || releaseLeaf && !local.Arguments.All(IsImmutableReleaseOperand)
+                        || releaseLeaf && !local.Arguments.All(argument => IsInlineOperand(argument, constructor))
                         || recursiveListDispatches.TryGetValue(targetKey, out var sibling)
                             && (sibling == signature || local.Arguments[0] is not Expr.Variable)
                         || closedListDispatches.Contains(targetKey) && local.Arguments[0] is not Expr.Variable
@@ -214,7 +220,7 @@ internal static class BeamTargetedInlining
                     for (int index = 0; index < operands.Length; index++)
                     {
                         Expr argument = local.Arguments[index];
-                        if (argument is Expr.Variable || AttributeLiteral.TryNormalizeConstant(argument, out _))
+                        if (IsInlineOperand(argument, constructor))
                         {
                             operands[index] = argument;
                             continue;
@@ -478,6 +484,68 @@ internal static class BeamTargetedInlining
             );
         }
 
+        bool IsRecordConstructorTemplate(FunctionDefinition target, Clause clause, int baseSize)
+        {
+            if (exports.Contains((target.Name, target.Arity)) || clause.Body is not
+                (Expr.RecordConstruction or Expr.Tuple { Items: [Expr.RecordConstruction, ..] }))
+            {
+                return false;
+            }
+
+            long remaining = Math.Min((long)baseSize + CoreApplyWeight + target.Arity, AutomaticInlineEffort);
+            var inputs = clause.Patterns.OfType<Pattern.Variable>().Select(item => item.Name)
+                .Where(name => name != VariableScopeNames.Wildcard).ToHashSet(StringComparer.Ordinal);
+
+            bool Constructor(Expr expression)
+            {
+                if (remaining <= 0)
+                {
+                    return false;
+                }
+
+                if (expression is Expr.RecordConstruction { Wildcard: null } record)
+                {
+                    if (record.Fields.Any(field => field.Value is not (Expr.RecordConstruction or Expr.Variable)
+                        && !AttributeLiteral.TryNormalizeConstant(field.Value, out _))
+                        || record.Definition.Fields.Any(field => !record.Fields.Any(value => field.Name == value.Name)
+                            && !AttributeLiteral.TryNormalizeConstant(field.Value, out _)))
+                    {
+                        return false;
+                    }
+
+                    expression = RecordExpressions.Create(record);
+                }
+
+                if (expression is Expr.Tuple tuple)
+                {
+                    remaining -= CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count;
+
+                    return remaining > 0 && tuple.Items.All(Constructor);
+                }
+
+                // Allow a single checked offset as the last field of the outer product.
+                // Preserve the operator's original line and any badarith in the inlined body.
+                if (expression is Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus,
+                        Left: Expr.Variable value, Right: Expr.Literal { Value: Integer }
+                    } && clause.Body is Expr.Tuple pair && ReferenceEquals(expression, pair.Items[^1])
+                    && inputs.Contains(value.Name))
+                {
+                    remaining -= CoreApplyWeight + 2 * (CoreArgumentWeight + CoreLiteralWeight);
+
+                    return remaining > 0;
+                }
+
+                remaining -= CoreLiteralWeight;
+
+                return remaining > 0 && (expression is Expr.Variable variable && inputs.Contains(variable.Name)
+                    || AttributeLiteral.TryNormalizeConstant(expression, out _));
+            }
+
+            return Constructor(clause.Body);
+        }
+
         bool IsForwardingAdapter(FunctionDefinition adapter, Clause clause, int baseSize)
         {
             if (adapter.Arity == 0 || exports.Contains((adapter.Name, adapter.Arity))
@@ -503,6 +571,16 @@ internal static class BeamTargetedInlining
             if (cost >= (long)baseSize + CoreApplyWeight + adapter.Arity || cost >= AutomaticInlineEffort)
             {
                 return false;
+            }
+
+            var forwarded = module.DeclaredFunctions.First(target => target.Name == call.Function
+                && target.Arity == call.Arguments.Count);
+            if (forwarded.Clauses is [{ Guard: null, Body: Expr.RecordConstruction } constructor]
+                && module.DeclaredNifs?.Contains((forwarded.Name, forwarded.Arity)) != true
+                && BeamModuleCompiler.HasUnconditionalParameters(constructor)
+                && IsRecordConstructorTemplate(forwarded, constructor, baseSize))
+            {
+                return true;
             }
 
             int sites = 0;
@@ -854,6 +932,10 @@ internal static class BeamTargetedInlining
 
         return size < limit;
     }
+
+    // A singleton with a bound variable has no failure or side effect to reorder.
+    private static bool IsInlineOperand(Expr argument, bool constructor) =>
+        IsImmutableReleaseOperand(argument) || constructor && argument is Expr.List { Items: [Expr.Variable], Tail: null };
 
     private static bool IsImmutableReleaseOperand(Expr operand) =>
         operand is Expr.Variable || AttributeLiteral.TryNormalizeConstant(operand, out _);

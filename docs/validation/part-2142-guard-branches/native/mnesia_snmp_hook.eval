@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=mnesia_snmp_hook,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:check_ustruct([{key,{integer,string}}]),false=M:check_ustruct([{key,{bad,integer}}]),[3,1,97]=M:key_to_oid_i({3,"a"},{integer,string}),{error,badarg}=Reason(fun()->M:key_to_oid_i({3,4},{integer}) end),
+io:format("ok ~p~n",[M]),halt().

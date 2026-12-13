@@ -1,0 +1,98 @@
+{
+  "cerl_clauses": {
+    "total": 16,
+    "equal": 9,
+    "old": 8,
+    "gained": [
+      "eval_guard/1"
+    ],
+    "lost": [],
+    "changed": [
+      "eval_guard/1"
+    ]
+  },
+  "dialyzer_clean_core": {
+    "total": 14,
+    "equal": 11,
+    "old": 8,
+    "gained": [
+      "clean/1",
+      "clean_clause/1",
+      "is_raising_body/1"
+    ],
+    "lost": [],
+    "changed": [
+      "clean/1",
+      "clean_clause/1",
+      "is_raising_body/1"
+    ]
+  },
+  "edoc_refs": {
+    "total": 24,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_bits": {
+    "total": 15,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "os_sup": {
+    "total": 23,
+    "equal": 20,
+    "old": 18,
+    "gained": [
+      "cmd_str/3",
+      "param_type/2"
+    ],
+    "lost": [],
+    "changed": [
+      "cmd_str/3",
+      "param_type/2"
+    ]
+  },
+  "snmpa_get_lib": {
+    "total": 16,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_mini_mib": {
+    "total": 12,
+    "equal": 12,
+    "old": 6,
+    "gained": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ],
+    "lost": [],
+    "changed": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ]
+  },
+  "sys_core_prepare": {
+    "total": 6,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

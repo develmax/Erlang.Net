@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=snmp_index,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+T=M:new({integer,string}),undefined=M:get_last(T),T=M:insert(T,{1,"a"},item),K=[1,1,97],K=M:key_to_oid(T,{1,"a"}),{ok,{K,item}}=M:get_next(T,[]),{ok,{K,item}}=M:get_last(T),M:delete(T,K),M:delete(T),
+io:format("ok ~p~n",[M]),halt().

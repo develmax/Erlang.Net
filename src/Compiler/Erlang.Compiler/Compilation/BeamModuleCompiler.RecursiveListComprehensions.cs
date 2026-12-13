@@ -1216,6 +1216,11 @@ internal sealed partial class BeamModuleCompiler
         }
 
         bool properSource = provenCells || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
+            || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
+                && source is Expr.Call { Module: null, DynamicRemote: false, Arguments: [_, var seedList] } fold
+                && IsNilExpression(seedList) && !IsDeclaredNative((fold.Function, 2))
+                && localFunctions.TryGetValue((fold.Function, 2), out var collector)
+                && GeneralEmitter.IsMemberAccumulator(collector)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
                 || source is Expr.Variable provenList && HasProperListBinding(parentClause, comprehension, provenList.Name));
@@ -1849,13 +1854,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle
@@ -2472,8 +2477,55 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitSingletonProjectionMapper(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || function.Arity != 1 || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable element], Tail: null }] }],
+                    Body: Expr.List { Items: [Expr.Variable kept] }
+                }
+                || IsWildcard(element) || element.Name != kept.Name
+                || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            // Consume the outer cell once. Both inner pattern failures continue with
+            // the same tail in X0, so only a successful projection needs a frame.
+            int skip = Label();
+            int empty = Label();
+            EmitProjectList(
+                0,
+                1,
+                0,
+                empty
+            );
+            EmitProjectList(
+                1,
+                2,
+                1,
+                skip
+            );
+            EmitProjectionTest(IsNil, 1, skip);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(2, 0);
+            owner.EmitRecursiveCons(entry, 1);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, rejectedRegister: 1);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitIdentityListComprehension(FunctionDefinition function)
         {
+            if (TryEmitSingletonProjectionMapper(function))
+            {
+                return true;
+            }
+
             if (!function.IsRecursiveListMapper || function.Clauses[0] is not
                 {
                     Patterns: [Pattern.List { Items: [Pattern.Variable item] }],

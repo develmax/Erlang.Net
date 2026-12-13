@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2142 ranking for the 47 residual paths, beginning with closure inlining and predicate projections in core_lib. Preserve 88 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2142-guard-branches/README.md).
+
 Use the Part 2141 ranking for the remaining 59 diagnostic files. Preserve the 76 confirmed controls and run the connected regression and uncached release comparison at the final gate. [Validation](validation/part-2141-core-guards/README.md).
 
 Use the Part 2140 groups and manifests to close shared generator, guard and frame decisions across the next 72 paths. Preserve the 63 confirmed files. Run full validation and all 1,366 uncached comparisons at the final gate. [Validation](validation/part-2140-list-cursors/README.md).

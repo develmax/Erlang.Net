@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2142 confirms 12 additional whole-file matches across 59 selected Windows paths. All 76 earlier controls remain equal. The combined sample is 88/135. [Validation](validation/part-2142-guard-branches/README.md).
+
 Part 2141 confirms 13 new whole-file matches on 72 selected Windows paths. All 63 earlier controls still match. The combined sample is 76/135. [Validation](validation/part-2141-core-guards/README.md).
 
 Part 2140 completes the 48-path Windows scout with all 15 other controls intact. A separate sample of 72 additional paths found 72 differences. The combined 135 paths cover part of the release. [Validation](validation/part-2140-list-cursors/README.md).

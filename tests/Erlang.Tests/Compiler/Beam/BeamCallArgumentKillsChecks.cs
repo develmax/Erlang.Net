@@ -1573,6 +1573,100 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchProof = "Shared predicate tails and list projections require disjoint keys, a closed selector and proven input shapes.";
+
+    private static void VerifyBranchProofs()
+    {
+        const string source = """
+            -module(branch_cases).
+            -export([check/2,order/2,format/3,closed/2,read/1,open/1,prepare/1,walk/2,walk_unknown/2,one/1]).
+            -record(slot,{port,callback,flag}).
+            check(a,V) when V==true; V==false -> true;
+            check(b,V) -> io_lib:printable_list(V);
+            check(c,{K,L}) when is_atom(K),is_list(L) -> true;
+            check(d,V) -> io_lib:printable_list(V);
+            check(_,_) -> false.
+            order(a,V) when V==true; V==other -> true;
+            order(c,{K,L}) when is_atom(L),is_list(K) -> true;
+            order(_,_) -> false.
+            closed(A,B) -> {make(first,A,B),make(second,A,B)}.
+            make(M,A,B) -> P=lists:last(["pre"]), S=case M of first->"x";second->"y" end,P++"/"++S++A++" "++B.
+            format(M,A,B) -> P=lists:last(["pre"]), S=case M of first->"x";second->"y" end,P++"/"++S++A++" "++B.
+            read(X) -> update(#slot{flag=X}).
+            update(S) -> P=lists:last([key]), C=case lists:last([{one,two,old}]) of
+             {one,two,_}->T=lists:last([value]),{one,two,[T]}; V->V end,
+             {on,S#slot{port=P,callback=C}}.
+            open(S) -> P=lists:last([key]), C=case lists:last([{one,two,old}]) of
+             {one,two,_}->T=lists:last([value]),{one,two,[T]}; V->V end,
+             {on,S#slot{port=P,callback=C}}.
+            one(L)->[V||[V]<-walk(L,[])].
+            prepare(T) -> case T of {ok,X}->X; {fail,E}->exit(E) end.
+            walk([],R)->R;
+            walk([X|Xs],R)->case lists:member(X,Xs) of true->walk(Xs,R);false->walk(Xs,[X|R]) end.
+            walk_unknown(L,R)->[X||X<-walk(L,R)].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "branch_cases.erl"));
+        if (Body("check").Count(item => Opcode(item) == TailExternalCall) != 1
+            || Body("check").Count(item => Opcode(item) == BifOne) != 2
+            || Body("order").Any(item => Opcode(item) == BifOne)
+            || Body("make").Any(item => Opcode(item) == CaseEnd)
+            || !Body("format").Any(item => Opcode(item) == CaseEnd)
+            || Body("update").Any(item => Opcode(item) == BadRecord)
+            || !Body("open").Any(item => Opcode(item) == BadRecord)
+            || Body("-one/1-lc$^0/1-0-").Count(item => Opcode(item) == IsNil) != 1
+            || Body("-one/1-lc$^0/1-0-").Any(item => Opcode(item) == TailExternalCall)
+            || !Body("-walk_unknown/2-lc$^0/1-0-").Any(item => Opcode(item) == TailExternalCall)
+            || !Body("walk").Any(item => Opcode(item) == IsNil))
+        {
+            throw new InvalidOperationException(WrongBranchProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongReachability = "Drop only the recursive helper behind a proven false input. Keep unknown inputs and escaping functions.";
+
+    private static void VerifyForwardedFlags()
+    {
+        const string source = """
+            -module(folded_flags).
+            -export([run/1,open/1,escape/0,known/1]).
+            flag() -> true =:= false.
+            run(X) -> pass(flag() andalso X).
+            pass(B) -> split(B).
+            split(true) -> down(3);
+            split(_) -> done().
+            down(0) -> zero;
+            down(N) -> down(N-1).
+            done() -> default.
+            open(X) -> other(X).
+            other(true) -> up(3);
+            other(_) -> done().
+            up(0) -> full;
+            up(N) -> up(N-1).
+            known(X) -> send_to(flag() andalso X).
+            send_to(B) -> branch(B).
+            branch(true) -> keep(2);
+            branch(_) -> done().
+            keep(0) -> kept;
+            keep(N) -> keep(N-1).
+            escape() -> fun branch/1.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "folded_flags.erl"));
+        var names = Items(code, "Functions").Select(item => (string)Property(item, "Name")).ToHashSet(StringComparer.Ordinal);
+        if (names.Contains("down") || !names.Contains("up") || !names.Contains("keep") || !names.Contains("branch"))
+        {
+            throw new InvalidOperationException(WrongReachability);
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1616,6 +1710,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldInputs();
         VerifyMixedDefinitions();
         VerifySavedArguments();
+        VerifyBranchProofs();
+        VerifyForwardedFlags();
 
         return Task.CompletedTask;
 

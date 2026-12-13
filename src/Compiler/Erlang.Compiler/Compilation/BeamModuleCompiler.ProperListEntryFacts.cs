@@ -40,12 +40,33 @@ internal sealed partial class BeamModuleCompiler
             return (functions, locations);
         }
 
+        GeneralEmitter? facts = null;
         FunctionDefinition[]? rewritten = null;
         var removed = new HashSet<(string Name, int Arity)>();
         for (int index = 0; index < functions.Count; index++)
         {
             var function = functions[index];
             var key = (function.Name, function.Arity);
+            if (!exportedFunctions.Contains(key) && function.Clauses is [
+                { Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }] } unreachable,
+                { Guard: null, Patterns: [Pattern.Variable] } remaining])
+            {
+                facts ??= new GeneralEmitter(
+                    this,
+                    new Dictionary<(string Name, int Arity), int>(),
+                    functions.ToDictionary(candidate => (candidate.Name, candidate.Arity)),
+                    default,
+                    frameSize: 0
+                );
+                if (facts.HasOnlyForwardedFalse(function))
+                {
+                    rewritten ??= functions.ToArray();
+                    rewritten[index] = function with { Clauses = [remaining] };
+                    removed.UnionWith(References([unreachable]));
+                    continue;
+                }
+            }
+
             if (exportedFunctions.Contains(key) || function.Clauses.Count < 3
                 || function.Clauses[^1] is not { Guard: null } fallback)
             {
@@ -106,15 +127,14 @@ internal sealed partial class BeamModuleCompiler
             return (functions, locations);
         }
 
-        removed.ExceptWith(exportedFunctions);
-        foreach (var function in rewritten)
-        {
-            removed.ExceptWith(References(function.Clauses));
-        }
-        int[] retained = Enumerable.Range(0, rewritten.Length)
-            .Where(i => !removed.Contains((rewritten[i].Name, rewritten[i].Arity))).ToArray();
-
-        return (retained.Select(i => rewritten[i]).ToArray(), retained.Select(i => locations[i]).ToArray());
+        // A back edge from a discarded private helper does not keep it alive.
+        // Keep all unaffected roots and walk their remaining direct and fun references.
+        return BeamSourceReachability.Retain(
+            rewritten,
+            locations,
+            function =>
+            exportedFunctions.Contains((function.Name, function.Arity)) || !removed.Contains((function.Name, function.Arity))
+        );
 
         static IEnumerable<(string, int)> References(IReadOnlyList<Clause> clauses)
         {

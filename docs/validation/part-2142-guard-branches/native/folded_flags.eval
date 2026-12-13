@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=folded_flags,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+default=M:run(true),default=M:run(false),full=M:open(true),default=M:known(true),kept=(M:escape())(true),
+io:format("ok ~p~n",[M]),halt().

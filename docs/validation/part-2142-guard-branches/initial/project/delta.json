@@ -1,0 +1,228 @@
+{
+  "cerl_clauses": {
+    "total": 16,
+    "equal": 14,
+    "old": 8,
+    "gained": [
+      "all_vars/1",
+      "eval_guard/1",
+      "is_catchall/1",
+      "match/3",
+      "match_list/2",
+      "match_list/3"
+    ],
+    "lost": [],
+    "changed": [
+      "all_vars/1",
+      "eval_guard/1",
+      "is_catchall/1",
+      "match/3",
+      "match_list/2",
+      "match_list/3"
+    ]
+  },
+  "core_lib": {
+    "total": 33,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_clean_core": {
+    "total": 14,
+    "equal": 14,
+    "old": 8,
+    "gained": [
+      "clean/1",
+      "clean_clause/1",
+      "clean_clauses/1",
+      "clean_letrec/1",
+      "clean_native_record_pairs/1",
+      "is_raising_body/1"
+    ],
+    "lost": [],
+    "changed": [
+      "clean/1",
+      "clean_clause/1",
+      "clean_clauses/1",
+      "clean_letrec/1",
+      "clean_native_record_pairs/1",
+      "is_raising_body/1"
+    ]
+  },
+  "edoc_refs": {
+    "total": 24,
+    "equal": 24,
+    "old": 16,
+    "gained": [
+      "abs_uri/2",
+      "app_ref/2",
+      "get_docgen_link/1",
+      "get_uri/2",
+      "module_absref/2",
+      "module_ref/2",
+      "to_label/1",
+      "to_string/1"
+    ],
+    "lost": [],
+    "changed": [
+      "abs_uri/2",
+      "app_ref/2",
+      "get_docgen_link/1",
+      "get_uri/2",
+      "module_absref/2",
+      "module_ref/2",
+      "to_label/1",
+      "to_string/1"
+    ]
+  },
+  "erl_bits": {
+    "total": 15,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_flex_scanner": {
+    "total": 22,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_stats": {
+    "total": 22,
+    "equal": 22,
+    "old": 11,
+    "gained": [
+      "'-get_handles_and_global_counters/1-lc$^0/1-0-'/1",
+      "do_get_stats/3",
+      "do_inc/3",
+      "do_reset_stats/3",
+      "get_handles_and_global_counters/1",
+      "get_stats/2",
+      "get_stats/3",
+      "inc/4",
+      "remove_duplicates/2",
+      "reset_stats/2",
+      "reset_stats/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_handles_and_global_counters/1-lc$^0/1-0-'/1",
+      "do_get_stats/3",
+      "do_inc/3",
+      "do_reset_stats/3",
+      "get_handles_and_global_counters/1",
+      "get_stats/2",
+      "get_stats/3",
+      "inc/4",
+      "remove_duplicates/2",
+      "reset_stats/2",
+      "reset_stats/3"
+    ]
+  },
+  "os_sup": {
+    "total": 23,
+    "equal": 23,
+    "old": 18,
+    "gained": [
+      "cmd_str/3",
+      "init2/0",
+      "init3/1",
+      "param_type/2",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "cmd_str/3",
+      "init2/0",
+      "init3/1",
+      "param_type/2",
+      "terminate/2"
+    ]
+  },
+  "snmpa_get_lib": {
+    "total": 16,
+    "equal": 16,
+    "old": 10,
+    "gained": [
+      "'-delete_prefixes/2-lc$^0/1-0-'/2",
+      "dbg_apply/3",
+      "split_vbs/3",
+      "split_vbs_gb/3",
+      "split_vbs_view/2",
+      "split_vbs_view/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-delete_prefixes/2-lc$^0/1-0-'/2",
+      "dbg_apply/3",
+      "split_vbs/3",
+      "split_vbs_gb/3",
+      "split_vbs_view/2",
+      "split_vbs_view/4"
+    ]
+  },
+  "snmpa_svbl": {
+    "total": 17,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_index": {
+    "total": 16,
+    "equal": 11,
+    "old": 6,
+    "gained": [
+      "delete/2",
+      "get/2",
+      "get_last/1",
+      "get_next/2",
+      "insert/3"
+    ],
+    "lost": [],
+    "changed": [
+      "delete/2",
+      "get/2",
+      "get_last/1",
+      "get_next/2",
+      "insert/3"
+    ]
+  },
+  "snmp_mini_mib": {
+    "total": 12,
+    "equal": 12,
+    "old": 6,
+    "gained": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ],
+    "lost": [],
+    "changed": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ]
+  },
+  "sys_core_prepare": {
+    "total": 6,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

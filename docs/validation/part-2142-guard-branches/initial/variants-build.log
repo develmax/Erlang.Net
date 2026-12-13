@@ -1,0 +1,9 @@
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.VariantRecordFold.cs(1025,28): error CS8631: Тип "Erlang.Term?" не может быть использован как параметр типа "T" в универсальном типе или методе "MemoryExtensions.SequenceEqual<T>(ReadOnlySpan<T>, ReadOnlySpan<T>)". Допустимость значения NULL для аргумента типа "Erlang.Term?" не соответствует типу ограничения "System.IEquatable<Erlang.Term?>?". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.VariantRecordFold.cs(1025,28): error CS8631: Тип "Erlang.Term?" не может быть использован как параметр типа "T" в универсальном типе или методе "MemoryExtensions.SequenceEqual<T>(ReadOnlySpan<T>, ReadOnlySpan<T>)". Допустимость значения NULL для аргумента типа "Erlang.Term?" не соответствует типу ограничения "System.IEquatable<Erlang.Term?>?". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 1
+
+Прошло времени 00:01:06.64

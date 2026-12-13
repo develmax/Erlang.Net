@@ -573,20 +573,13 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(GetTail, XRegisterTag, 0);
             owner.Operand(XRegisterTag, 0);
             owner.EmitNilTest(XRegisterTag, 0, unchanged);
-            for (int i = parameters.Length - 1; i > 0; --i)
-            {
-                owner.EmitConstant(parameters[i], i);
-            }
-
-            EmitFrameInitialization(0, 1);
-            owner.EmitConstant(parameters[0], 0);
-            EmitBranchCall(request, current);
-            EmitOwnedRecordHeap(ConsHeapWords + 4, 1);
-            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
-            owner.EmitTupleHeader(XRegisterTag, 3);
-            owner.LiteralOperand(tag);
-            owner.LiteralOperand(selector);
-            owner.Operand(XRegisterTag, 0);
+            EmitReplacementTriple(
+                request,
+                parameters,
+                tag,
+                selector,
+                current
+            );
             owner.Op(Jump, LabelTag, join);
             Mark(unchanged);
             owner.MoveToX0(YRegisterTag, 0);
