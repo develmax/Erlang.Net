@@ -1,5 +1,7 @@
 # Next steps
 
+Finish the list generators in ct_proper_ext, the tuple prefixes in xref_scanner and the state transitions in dbg_wx_winman, erts_literal_area_collector and snmp_shadow_table. Preserve 58 matches. [Validation](validation/part-2139-typed-loops/README.md).
+
 Continue 16 scout files with fold results, tuple and list prefix decisions and conditional formatting calls. Preserve 47 matches. [Validation](validation/part-2138-tuple-matrix/README.md).
 
 Continue 26 scout files with release inlining, tuple decisions and closed map transitions. Keep 37 matches. [Validation](validation/part-2137-captured-callbacks/README.md).

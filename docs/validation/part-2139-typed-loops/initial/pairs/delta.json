@@ -1,0 +1,40 @@
+{
+  "format_lib_supp": {
+    "total": 15,
+    "equal": 15,
+    "old": 8,
+    "gained": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_header2/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ],
+    "lost": [],
+    "changed": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_header2/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ]
+  },
+  "ssh_app": {
+    "total": 13,
+    "equal": 7,
+    "old": 5,
+    "gained": [
+      "'-init/1-lc$^0/1-0-'/1",
+      "init/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init/1-lc$^0/1-0-'/1",
+      "init/1"
+    ]
+  }
+}

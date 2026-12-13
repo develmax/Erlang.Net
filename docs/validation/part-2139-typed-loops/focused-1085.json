@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 7,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+    "compiler/try/invalid-grammar/try ok end",
+    "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/zip/illegal-guard"
+  ],
+  "Passed": 7,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 2
+    }
+  ]
+}

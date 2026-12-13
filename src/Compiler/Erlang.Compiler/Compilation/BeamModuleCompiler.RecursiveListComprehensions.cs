@@ -1243,6 +1243,10 @@ internal sealed partial class BeamModuleCompiler
         // Tuple records use the same field expansion in the parent and in a helper.
         // Keep wildcard initializers and unevaluated defaults in the existing path.
         bool CanUseMappedExpression(Expr expression) => CanUseExpression(expression)
+            || !discarded && !generator.Strict && appendTail is null && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+                && source is Expr.List { Tail: null } && item is Pattern.Variable && comprehension.Qualifiers.Count == 1
+                && ReferenceEquals(expression, mapped) && expression is Expr.Map { Base: null } fresh
+                && fresh.Fields.All(field => !field.Exact && field.Key is Expr.Literal { Value: Atom })
             || lexicalElement && (expression is Expr.Block or Expr.Sequence
                 || expression is Expr.Match match && IsRecursiveListPattern(match.Pattern))
             || caseElement && expression is Expr.Case choice
@@ -1625,6 +1629,286 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitMappedConstructors(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.Arity != 1 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 1)))
+            {
+                return false;
+            }
+
+            if (function.IsRecursiveListMapper)
+            {
+                return TryEmitFreshMapMapper(function);
+            }
+
+            if (function.Clauses.Count < 2)
+            {
+                return false;
+            }
+
+            var branches = new SortedDictionary<Atom, Action>(MapKeyOrder);
+            bool dynamicRow = false;
+            foreach (var row in function.Clauses)
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Pattern.List { Items: [Pattern.Literal { Value: Atom key }], Tail: null }],
+                        Body: Expr.Sequence sequence
+                    } || branches.ContainsKey(key))
+                {
+                    return false;
+                }
+
+                var scope = new Dictionary<string, Term>(StringComparer.Ordinal);
+                if (sequence.Items is [Expr.Call { Arguments: [] } action,
+                        Expr.Match { Pattern: Pattern.Variable prefix, Value: var initial },
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Variable list,
+                        Value: Expr.Call { Module: null, DynamicRemote: false, Arguments: [var input] } call
+                    },
+                        Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom tag },
+                            Expr.Tuple { Items: [Expr.Variable a, Expr.Variable b] }]
+                    }]
+                    && DistinctBindings(prefix, list) && a.Name == prefix.Name && b.Name == list.Name
+                    && AttributeLiteral.TryNormalizeConstant(initial, out Term fixedValue)
+                    && AttributeLiteral.TryNormalizeConstant(input, out Term source) && TryResolveOrdinaryCallTarget(action, out _)
+                    && localFunctions.TryGetValue((call.Function, 1), out var helper) && helper.IsRecursiveListMapper
+                    && entries.ContainsKey((call.Function, 1)))
+                {
+                    dynamicRow = true;
+                    branches.Add(
+                        key,
+                        () =>
+                    {
+                        EmitFrameAllocation(0, 0);
+                        var at = EmitBranchCall(action, location);
+                        owner.EmitConstant(source, 0);
+                        EmitBranchCall(call, at);
+                        EmitOwnedRecordHeap(6, 1);
+                        owner.EmitTupleHeader(XRegisterTag, 2);
+                        owner.LiteralOperand(fixedValue);
+                        owner.Operand(XRegisterTag, 0);
+                        owner.EmitTupleHeader(XRegisterTag, 2);
+                        owner.LiteralOperand(tag);
+                        owner.Operand(XRegisterTag, 0);
+                        owner.EmitFrameReturn(0);
+                    }
+                    );
+                    continue;
+                }
+
+                foreach (var item in sequence.Items.SkipLast(1))
+                {
+                    if (item is not Expr.Match { Pattern: Pattern.Variable variable } match || IsWildcard(variable)
+                        || !AttributeLiteral.TryNormalizeConstant(match.Value, out Term constant, scope) || !scope.TryAdd(variable.Name, constant))
+                    {
+                        return false;
+                    }
+                }
+
+                if (sequence.Items.Count == 0 || !AttributeLiteral.TryNormalizeConstant(sequence.Items[^1], out Term result, scope))
+                {
+                    return false;
+                }
+
+                branches.Add(key, () =>
+                {
+                    owner.EmitConstant(result, 0);
+                    owner.instructions.WriteByte(Return);
+                });
+            }
+
+            if (!dynamicRow)
+            {
+                return false;
+            }
+
+            var targets = branches.Keys.Reverse().ToDictionary(key => key, _ => Label());
+            owner.EmitNonemptyList(0, failure);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.Op(SelectValue, XRegisterTag, 1);
+            owner.Operand(LabelTag, failure);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, targets.Count * 2);
+            foreach (var key in branches.Keys)
+            {
+                owner.LiteralOperand(key);
+                owner.Operand(LabelTag, targets[key]);
+            }
+
+            foreach (var (key, emit) in branches.Reverse())
+            {
+                Mark(targets[key]);
+                owner.EmitNilTest(XRegisterTag, 2, failure);
+                emit();
+            }
+
+            return true;
+        }
+
+        private bool TryEmitFreshMapMapper(FunctionDefinition function)
+        {
+            if (function.IsStrictRecursiveListMapper || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable tail }],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Map { Base: null, Fields.Count: > 0 } map],
+                        Tail: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable cursor] } recur
+                    }
+                },
+                { Guard: null, Patterns: [Pattern.Variable empty], Body: Expr.Variable result }]
+                || !DistinctBindings(item, tail) || !DistinctBindings(empty) || empty.Name != result.Name
+                || tail.Name != cursor.Name || recur.Function != function.Name || !entries.ContainsKey((function.Name, 1)))
+            {
+                return false;
+            }
+
+            // Only pure constructor trees can be scheduled tail first. The
+            // operand of each folded literal is delayed until its consumer.
+            var writes = new List<Action>();
+            var fields = new SortedDictionary<Atom, Action>(MapKeyOrder);
+            int words = 0;
+            int live = 2;
+            foreach (var field in map.Fields)
+            {
+                if (field is not { Exact: false, Key: Expr.Literal { Value: Atom key } } || fields.ContainsKey(key)
+                    || Plan(field.Value, live) is not { } value)
+                {
+                    return false;
+                }
+
+                if (field.Value is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(field.Value, out _))
+                {
+                    live++;
+                }
+
+                fields.Add(key, value);
+            }
+
+            if (words == 0)
+            {
+                return false;
+            }
+
+            int done = Label();
+            owner.EmitNonemptyList(0, done);
+            EmitFrameAllocation(1, 1, words);
+            EmitFrameInitialization(0, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            foreach (var write in writes)
+            {
+                write();
+            }
+
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                live,
+                fields.Count,
+                0,
+                YRegisterTag
+            );
+            foreach (var (key, value) in fields)
+            {
+                owner.LiteralOperand(key);
+                value();
+            }
+
+            EmitBranchCall(recur, location);
+            EmitOwnedRecordHeap(2, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            EmitRecursiveListMappingEnd(function, done);
+
+            return true;
+
+            Action? Plan(Expr expression, int destination)
+            {
+                if (destination >= FirstReservedXRegister)
+                {
+                    return null;
+                }
+
+                if (expression is Expr.Variable use && use.Name == item.Name)
+                {
+                    return () => owner.Operand(XRegisterTag, 1);
+                }
+
+                if (AttributeLiteral.TryNormalizeConstant(expression, out var constant))
+                {
+                    return () => owner.LiteralOperand(constant);
+                }
+
+                Action output = () => owner.Operand(XRegisterTag, destination);
+                if (expression is Expr.Tuple tuple)
+                {
+                    var parts = new List<Action>();
+                    int register = destination;
+                    foreach (var element in tuple.Items)
+                    {
+                        if (Plan(element, register) is not { } part)
+                        {
+                            return null;
+                        }
+
+                        parts.Add(part);
+                        if (element is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(element, out _))
+                        {
+                            register++;
+                        }
+                    }
+
+                    words += parts.Count + 1;
+                    writes.Add(() =>
+                    {
+                        owner.EmitTupleHeader(XRegisterTag, parts.Count, destination);
+                        foreach (var part in parts)
+                        {
+                            part();
+                        }
+                    });
+                }
+                else if (expression is Expr.List { Items.Count: > 0, Tail: null } list)
+                {
+                    for (int i = list.Items.Count - 1; i >= 0; i--)
+                    {
+                        bool last = i == list.Items.Count - 1;
+                        if (Plan(list.Items[i], last ? destination : destination + 1) is not { } head)
+                        {
+                            return null;
+                        }
+
+                        words += 2;
+                        writes.Add(() => EmitBranchCons(head, last ? null : destination, destination));
+                    }
+                }
+                else
+                {
+                    return null;
+                }
+
+                return output;
+            }
+        }
+
         private bool TryEmitIdentityListComprehension(FunctionDefinition function)
         {
             if (!function.IsRecursiveListMapper || function.Clauses[0] is not

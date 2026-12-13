@@ -29,6 +29,20 @@ internal sealed partial class BeamModuleCompiler
                     case Expr.Block block:
                         pending.Push(block.Body);
                         break;
+                    case Expr.Try attempt:
+                        // Only normal exits of the body or its handlers can
+                        // supply the result. The value of after is discarded.
+                        if (attempt.Clauses.Count == 0)
+                        {
+                            pending.Push(attempt.Body);
+                        }
+                        else
+                        {
+                            PushClauses(attempt.Clauses);
+                        }
+
+                        PushClauses(attempt.Catches);
+                        break;
                     case Expr.Case decision:
                         PushClauses(decision.Clauses);
                         break;

@@ -69,7 +69,8 @@ internal static class BeamTargetedInlining
                         releaseMapCallbacks.Add(signature);
                     }
                     else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
-                        && !IsForwardingAdapter(function, candidate, size))
+                        && !IsForwardingAdapter(function, candidate, size)
+                        && !IsProjectedMembership(function, candidate, size))
                     {
                         continue;
                     }
@@ -429,6 +430,34 @@ internal static class BeamTargetedInlining
             lines,
             IsInliningRoot
         );
+
+        bool IsProjectedMembership(FunctionDefinition adapter, Clause clause, int baseSize)
+        {
+            if (clause.Patterns is not [Pattern.Variable parameter]
+                || clause.Body is not Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.Member, DynamicRemote: false,
+                    Arguments: [Expr.Literal, Expr.RecordAccess { Value: Expr.Variable input } access]
+                } || parameter.Name != input.Name || parameter.Name == VariableScopeNames.Wildcard)
+            {
+                return false;
+            }
+
+            long cost = 2 * CoreApplyWeight + 3 * (CoreArgumentWeight + CoreLiteralWeight) + CoreClauseWeight;
+            if (cost >= (long)baseSize + CoreApplyWeight + adapter.Arity || cost >= AutomaticInlineEffort)
+            {
+                return false;
+            }
+
+            // A failed projection must keep its original frame. A successful projection is followed by
+            // a tail call, so even an improper list fails in the same external member/2 frame.
+            return BeamModuleCompiler.ProveInlineRecordShape(
+                module,
+                exports,
+                adapter,
+                access
+            );
+        }
 
         bool IsForwardingAdapter(FunctionDefinition adapter, Clause clause, int baseSize)
         {

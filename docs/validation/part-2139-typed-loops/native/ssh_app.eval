@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=ssh_app,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,{#{strategy:=one_for_one},[]}}=M:init([sshc_sup]),{ok,{_,[#{type:=supervisor}]}}=M:init([sshd_sup]),{error,function_clause}=Reason(fun()->M:init([bad]) end),
+io:format("ok ~p~n",[M]),halt().

@@ -40,12 +40,14 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int count = positions.Count;
-            if (count == 2 && positions[1] == positions[0] + 1
-                && closures[positions[0]].ForwardDefinitionOrder && closures[positions[1]].ForwardDefinitionOrder)
+            if (count >= 2 && positions[^1] == positions[0] + count - 1
+                && positions.All(slot => closures[slot].ForwardDefinitionOrder))
             {
                 order ??= new Dictionary<int, int>();
-                order.Add(positions[0], positions[1]);
-                order.Add(positions[1], positions[0]);
+                for (int slot = 0; slot < count; slot++)
+                {
+                    order.Add(positions[slot], positions[count - 1 - slot]);
+                }
 
                 continue;
             }

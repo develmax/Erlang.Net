@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2139 brings the 48-path Windows scout to 43 complete matches. All 15 separate controls agree. The direct corpus count remains open. [Validation](validation/part-2139-typed-loops/README.md).
+
 Part 2138 adds ten Windows files across compiler, EUnit, kernel, XML, HTTP and EDoc. 32 of 48 selected files and all 15 separate controls agree. [Validation](validation/part-2138-tuple-matrix/README.md).
 
 Part 2137 adds seven complete Windows matches in callback, generator and file access paths. 22 of 48 selected files and all 15 separate controls agree. [Validation](validation/part-2137-captured-callbacks/README.md).

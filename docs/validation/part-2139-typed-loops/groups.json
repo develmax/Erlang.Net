@@ -1,0 +1,139 @@
+[
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 11,
+    "modules": 4,
+    "entries": {
+      "ct_proper_ext": [
+        "safe_any/2"
+      ],
+      "dbg_wx_winman": [
+        "handle_cast/2",
+        "inform_all/1",
+        "menuitem/4"
+      ],
+      "erts_literal_area_collector": [
+        "change_prio/3",
+        "check_send_copy_req/3"
+      ],
+      "snmp_shadow_table": [
+        "create_table/4",
+        "create_time_stamp_table/0",
+        "delete_table/1",
+        "delete_time_stamp_table/0",
+        "update/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_kernel_to_ssa guard order and failure labels",
+    "functions": 8,
+    "modules": 5,
+    "entries": {
+      "ct_proper_ext": [
+        "'-distribute/2-lc$^0/1-0-'/1",
+        "distribute_1/2"
+      ],
+      "dbg_wx_winman": [
+        "is_started/1",
+        "raise/1"
+      ],
+      "erts_literal_area_collector": [
+        "send_copy_reqs/4"
+      ],
+      "snmp_shadow_table": [
+        "table_func/2",
+        "verify/4"
+      ],
+      "xref_scanner": [
+        "lex/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame position",
+    "functions": 7,
+    "modules": 3,
+    "entries": {
+      "ct_proper_ext": [
+        "'-distribute_1/2-lc$^0/1-0-'/1"
+      ],
+      "dbg_wx_winman": [
+        "delete_all/1",
+        "handle_call/3",
+        "handle_info/2",
+        "insert/2",
+        "update_windows_menu/2"
+      ],
+      "erts_literal_area_collector": [
+        "msg_loop/4"
+      ]
+    }
+  },
+  {
+    "group": "Function extraction or termination",
+    "functions": 7,
+    "modules": 2,
+    "entries": {
+      "ct_proper_ext": [
+        "'-safe_any/2-lc$^1/1-0-'/2",
+        "'-safe_any/2-lc$^4/1-1-'/2"
+      ],
+      "dbg_wx_winman": [
+        "'-delete_all/1-fun-0-'/1",
+        "'-delete_all/1-fun-0-'/2",
+        "'-delete_all/1-inlined-0-'/1",
+        "'-inform_all/1-inlined-0-'/1",
+        "'-inform_all/1-inlined-1-'/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "ct_proper_ext": [
+        "pick_type/1"
+      ],
+      "erts_literal_area_collector": [
+        "switch_area/0"
+      ],
+      "snmp_shadow_table": [
+        "delete_all/2",
+        "table_func/4"
+      ]
+    }
+  },
+  {
+    "group": "Other gc_bif to gc_bif",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "ct_proper_ext": [
+        "'-existing_atom/1-fun-0-'/1",
+        "rand_int0/1"
+      ]
+    }
+  },
+  {
+    "group": "Other bs_create_bin to bs_create_bin",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ct_proper_ext": [
+        "get_existing_atom/1"
+      ]
+    }
+  },
+  {
+    "group": "Other call_only to call_only",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dbg_wx_winman": [
+        "'-inform_all/1-fun-1-'/2"
+      ]
+    }
+  }
+]

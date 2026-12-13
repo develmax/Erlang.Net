@@ -23,6 +23,571 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitClosedCallbackDefaults(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return false;
+            }
+
+            if (recursiveClosure is { GuardFailure: not null, SelfName: null, CaptureCount: 1 })
+            {
+                return TryEmitGuardedPairDefaults(function);
+            }
+
+            if (recursiveClosure is not null || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [], Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Variable saved, Value: Expr.Call first },
+                    Expr.Match { Pattern: Pattern.Variable constant, Value: var literal },
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable values, Value: Expr.Call
+                            {
+                                Arguments: [
+                        Expr.Fun { SelfName: null, Clauses.Count: > 0 } callback, Expr.Call source]
+                            } map
+                        },
+                    Expr.Call { Arguments: [var tag, Expr.Tuple { Items: [Expr.FunctionReference reference, Expr.Variable data] }] } consume]
+                    }
+                }]
+                || !DistinctBindings(saved, constant, values) || values.Name != data.Name
+                || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
+                || !AttributeLiteral.TryNormalizeConstant(literal, out Term fixedValue)
+                || !AttributeLiteral.TryNormalizeConstant(tag, out Term marker)
+                || new[] { first, source, map, consume }.Any(c => !TryResolveOrdinaryCallTarget(c, out _))
+                || first.Arguments.Concat(source.Arguments).Any(arg => !AttributeLiteral.TryNormalizeConstant(arg, out _)))
+            {
+                return false;
+            }
+
+            // A literal may cross a fun boundary only if no arm shadows its
+            // name. Do not rewrite nested scopes or match/guard uses here.
+            var clauses = new List<Clause>();
+            foreach (var row in callback.Clauses)
+            {
+                if (row.Patterns.Any(p => p is not (Erlang.Pattern.Variable or Erlang.Pattern.Tuple))
+                    || row.Patterns.SelectMany(Semantics.Variables).Any(v => v == constant.Name || v == saved.Name)
+                    || row.Patterns.SelectMany(LocalFunctionEntries.PatternExpressions).Any()
+                    || row.Guard is not null && LocalFunctionEntries.Walk(row.Guard).OfType<Expr.Variable>().Any(v => v.Name == constant.Name)
+                    || LocalFunctionEntries.Walk(row.Body).Any(e => e is not (Expr.Tuple or Expr.Literal or Expr.Variable)))
+                {
+                    return false;
+                }
+
+                clauses.Add(row with
+                {
+                    Body = BeamTargetedInlining.Rewrite(row.Body, expression =>
+                    expression is Expr.Variable use && use.Name == constant.Name ? new Expr.Literal(fixedValue) : expression)
+                });
+            }
+
+            var reduced = callback with { Clauses = clauses };
+            var scope = new Dictionary<string, Term> { [saved.Name] = Nil.Value, [constant.Name] = fixedValue };
+            if (!ClosureCaptures.Capture(reduced, scope).Keys.ToHashSet().SetEquals([saved.Name]))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(0, 1);
+            EmitFrameInitialization(0, 1);
+            var at = Invoke(first, location);
+            var previous = entryCaptureOrder;
+            entryCaptureOrder = new Dictionary<string, int> { [saved.Name] = 0 };
+            owner.EmitClosureAllocation(1, 1, 1);
+            EmitGeneralClosure(
+                reduced,
+                heapChecked: true,
+                destination: 0,
+                x0Capture: saved.Name,
+                destinationTag: YRegisterTag
+            );
+            entryCaptureOrder = previous;
+            at = Invoke(source, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 0);
+            at = EmitBranchCall(map, at);
+            owner.EmitClosureAllocation(3, 1, 1);
+            owner.EmitDeclaredFunctionReference(reference, entry, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(marker, 0);
+            EmitBranchTail(consume, 0, at);
+
+            return true;
+
+            BeamSourceLocation Invoke(Expr.Call call, BeamSourceLocation last)
+            {
+                for (int i = 1; i <= call.Arguments.Count; i++)
+                {
+                    int register = i % call.Arguments.Count;
+                    AttributeLiteral.TryNormalizeConstant(call.Arguments[register], out Term value);
+                    owner.EmitConstant(value, register);
+                }
+
+                return EmitBranchCall(call, last);
+            }
+        }
+
+        private sealed record GuardedPairDefault(int Width, Atom[] Alternatives, Action Emit);
+
+        private GuardedPairDefault? ReadGuardedPairDefault(Clause row)
+        {
+            if (row is not
+                {
+                    Patterns: [var pattern, Pattern.Variable capture], Guard: { } guard,
+                    Body: Expr.Tuple { Items: [Expr.Variable key, Expr.Tuple { Items: [var first, var second] }] }
+                })
+            {
+                return null;
+            }
+
+            IReadOnlyList<Pattern> fields = pattern is Pattern.Tuple tuple ? tuple.Items : [pattern];
+            if (fields.Count is < 1 or > 3 || fields.Count == 1 && pattern is not Erlang.Pattern.Variable
+                || fields.Any(p => p is not Erlang.Pattern.Variable) || !DistinctBindings([capture, .. fields.Cast<Pattern.Variable>()]))
+            {
+                return null;
+            }
+
+            var names = fields.Cast<Pattern.Variable>().Select(v => v.Name).ToArray();
+            int start = fields.Count switch
+            {
+                1 => 0,
+                2 => 2,
+                _ => 1
+            };
+            var checks = Flatten(guard, ErlangOperators.AndAlso).ToArray();
+            if (checks.Length != names.Length || names[0] != key.Name)
+            {
+                return null;
+            }
+
+            var alternatives = new SortedSet<Atom>(MapKeyOrder);
+            for (int i = 0; i < names.Length; i++)
+            {
+                if (checks[i] is Expr.Call call && IsTypeCheck(call, AutoImportNames.IsAtom, names[i]))
+                {
+                    continue;
+                }
+
+                if (i == 0 || i != names.Length - 1)
+                {
+                    return null;
+                }
+
+                foreach (var item in Flatten(checks[i], ErlangOperators.OrElse))
+                {
+                    if (item is not Expr.Binary
+                        {
+                            Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual,
+                            Left: Expr.Variable name, Right: Expr.Literal { Value: Atom tag }
+                        }
+                        || name.Name != names[i] || !alternatives.Add(tag))
+                    {
+                        return null;
+                    }
+                }
+            }
+
+            if (Operand(first) is not { } left || Operand(second) is not { } right)
+            {
+                return null;
+            }
+
+            return new(
+                fields.Count,
+                alternatives.ToArray(),
+                () =>
+            {
+                int inner = fields.Count == 1 ? 1 : 0;
+                EmitOwnedRecordHeap(6, fields.Count == 1 ? 2 : 4);
+                owner.EmitTupleHeader(XRegisterTag, 2, inner);
+                left();
+                right();
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, start);
+                owner.Operand(XRegisterTag, inner);
+                owner.instructions.WriteByte(Return);
+            }
+            );
+
+            Action? Operand(Expr expression)
+            {
+                if (expression is Expr.Literal literal)
+                {
+                    return () => owner.LiteralOperand(literal.Value);
+                }
+
+                if (expression is not Expr.Variable variable)
+                {
+                    return null;
+                }
+
+                if (variable.Name == capture.Name && names.Length < 3)
+                {
+                    return () => owner.Operand(XRegisterTag, 1);
+                }
+
+                int index = Array.IndexOf(names, variable.Name);
+
+                return index < 0 ? null : () => owner.Operand(XRegisterTag, start + index);
+            }
+
+            static IEnumerable<Expr> Flatten(Expr expression, string op) =>
+                expression is Expr.Binary binary && binary.Operator == op
+                    ? Flatten(binary.Left, op).Concat(Flatten(binary.Right, op)) : [expression];
+        }
+
+        private bool TryEmitGuardedPairDefaults(FunctionDefinition function)
+        {
+            if (function.Clauses is not [var scalar, var specific, var general, var triple]
+                || ReadGuardedPairDefault(scalar) is not { Width: 1, Alternatives.Length: 0 } one
+                || ReadGuardedPairDefault(specific) is not { Width: 2, Alternatives.Length: >= 2 } selected
+                || ReadGuardedPairDefault(general) is not { Width: 2, Alternatives.Length: 0 } fallback
+                || ReadGuardedPairDefault(triple) is not { Width: 3, Alternatives.Length: >= 2 } three)
+            {
+                return false;
+            }
+
+            int tuple = Label();
+            int wider = Label();
+            int matched = Label();
+            int narrower = Label();
+            int accepted = Label();
+            int other = Label();
+            int failure = Label();
+            Check(0, tuple);
+            one.Emit();
+            Mark(tuple);
+            owner.Op(IsTuple, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            EmitTwoArities(
+                2,
+                narrower,
+                3,
+                wider,
+                failure
+            );
+            Mark(wider);
+            Select(three, failure, matched);
+            Mark(narrower);
+            Select(selected, other, accepted);
+            Mark(other);
+            Check(3, failure);
+            fallback.Emit();
+            Mark(failure);
+            EmitClosureFailureCall(1);
+
+            return true;
+
+            void Check(int input, int reject)
+            {
+                owner.Op(IsAtom, LabelTag, reject);
+                owner.Operand(XRegisterTag, input);
+            }
+
+            void Select(GuardedPairDefault plan, int reject, int success)
+            {
+                for (int i = 0; i < plan.Width; i++)
+                {
+                    int register = 4 - plan.Width + i;
+                    owner.EmitTuplePart(0, i, register);
+                    if (i + 1 != plan.Width)
+                    {
+                        Check(register, failure);
+                    }
+                }
+
+                owner.Op(SelectValue, XRegisterTag, 3);
+                owner.Operand(LabelTag, reject);
+                owner.instructions.WriteByte(ExtendedListOperand);
+                owner.Operand(BeamWire.UnsignedTag, 2 * plan.Alternatives.Length);
+                foreach (var atom in plan.Alternatives)
+                {
+                    owner.LiteralOperand(atom);
+                    owner.Operand(LabelTag, success);
+                }
+
+                Mark(success);
+                plan.Emit();
+            }
+        }
+
+        private void OrderInlineCallCaptures(Expr.Fun closure, string[] captures)
+        {
+            if (!CanUseEntryTypeFacts() || captures.Length < 2 || parentFunction is not { } parent
+                || owner.SourceModule?.DeclaredFunctions.FirstOrDefault(f => f.Name == parent.Name && f.Arity == parent.Arity)
+                    ?.Clauses is not [{ Guard: null, Body: Expr.Sequence { Items: [.., Expr.Call final] } sequence } row]
+                || !HasUnconditionalParameters(row)
+                || final.Arguments.OfType<Expr.Fun>().Count(f => f.DeclarationLine == closure.DeclarationLine) != 1)
+            {
+                return;
+            }
+
+            // Core names entry arguments by position. Named local let-bindings
+            // introduced by calls follow them in atom order, including imports.
+            var parameters = row.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToArray();
+            var named = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var expression in sequence.Items.SkipLast(1))
+            {
+                if (expression is not Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call { DynamicRemote: false } call }
+                    || binding.Name.StartsWith('\0') || !named.Add(binding.Name) || parameters.Contains(binding.Name)
+                    || !TryResolveOrdinaryCallTarget(call, out var module) || module is null or ErlangModuleNames.Module)
+                {
+                    return;
+                }
+            }
+
+            if (!captures.All(name => parameters.Contains(name) || named.Contains(name)))
+            {
+                return;
+            }
+
+            var sorted = parameters.Where(captures.Contains)
+                .Concat(captures.Where(named.Contains).OrderBy(name => Term.A(name), MapKeyOrder)).ToArray();
+            if (sorted.Length == captures.Length)
+            {
+                sorted.CopyTo(captures, 0);
+            }
+        }
+
+        private bool TryEmitCapturedRecordPaths(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [{ Guard: null, Body: Expr.Sequence sequence } row]
+                || !HasUnconditionalParameters(row))
+            {
+                return false;
+            }
+
+            if (recursiveClosure is { SelfName: null, GuardFailure: null } closure && closure.CaptureCount == function.Arity)
+            {
+                return TryEmitProjectedCaptureUpdate(row, sequence);
+            }
+
+            if (recursiveClosure is not null || row.Patterns is not [Pattern.Variable parameter] || sequence.Items is not [
+                    Expr.Match
+                {
+                    Pattern: Pattern.Variable first,
+                    Value: Expr.Call { Arguments: [var keyA, Expr.Variable firstSource] } readA
+                },
+                    Expr.Match
+                {
+                    Pattern: Pattern.Variable second,
+                    Value: Expr.Call { Arguments: [var keyB, Expr.Variable secondSource] } readB
+                },
+                    Expr.Match
+                {
+                    Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable captured] },
+                    Value: Expr.Call { Arguments: [Expr.Variable a, Expr.Variable b, var extra] } combine
+                } match,
+                    Expr.Call { Arguments: [Expr.Fun { SelfName: null } callback] } launch]
+                || !DistinctBindings(
+                    parameter,
+                    first,
+                    second,
+                    captured
+                ) || parameter.Name != firstSource.Name
+                || parameter.Name != secondSource.Name || first.Name != a.Name || second.Name != b.Name
+                || !TryResolveOrdinaryCallTarget(readA, out _) || !TryResolveOrdinaryCallTarget(readB, out _)
+                || !TryResolveOrdinaryCallTarget(combine, out _) || !TryResolveOrdinaryCallTarget(launch, out _)
+                || !AttributeLiteral.TryNormalizeConstant(keyA, out var firstKey) || !AttributeLiteral.TryNormalizeConstant(keyB, out var secondKey)
+                || !AttributeLiteral.TryNormalizeConstant(extra, out var constant))
+            {
+                return false;
+            }
+
+            var scope = new[] { parameter, first, second, captured }.ToDictionary(p => p.Name, _ => (Term)Nil.Value);
+            if (!ClosureCaptures.Capture(callback, scope).Keys.ToHashSet().SetEquals([parameter.Name, captured.Name]))
+            {
+                return false;
+            }
+
+            int badmatch = Label();
+            EmitBranchFrame(1, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(firstKey, 0);
+            var at = EmitBranchCall(readA, location);
+            SaveOutgoingX(0, 0);
+            ReloadOutgoingY(1, 1);
+            owner.EmitConstant(secondKey, 0);
+            at = EmitBranchCall(readB, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(constant, 2);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 1);
+            at = EmitBranchCall(combine, at);
+            owner.EmitCatchTagTest(0, tag.Name, badmatch);
+            owner.EmitClosureAllocation(2, 1, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            var previous = entryCaptureOrder;
+            entryCaptureOrder = new Dictionary<string, int> { [parameter.Name] = 0, [captured.Name] = 1 };
+            variables.Add(parameter.Name, 0);
+            EmitGeneralClosure(callback, heapChecked: true, x0Capture: captured.Name);
+            variables.Remove(parameter.Name);
+            entryCaptureOrder = previous;
+            EmitBranchTail(launch, 1, at);
+            Mark(badmatch);
+            EmitAccumulatorMatchFailure(
+                match,
+                combine,
+                XRegisterTag,
+                0
+            );
+
+            return true;
+        }
+
+        private bool TryEmitProjectedCaptureUpdate(Clause row, Expr.Sequence sequence)
+        {
+            if (sequence.Items is not [
+                Expr.Call
+                {
+                    Arguments: [Expr.Variable ownerArg, var mode,
+                    Expr.Call
+                    {
+                        Arguments: [var selector, Expr.Tuple
+                        {
+                            Items: [
+                        Expr.Call { Arguments: [var field, Expr.Variable input] } project, var suffix]
+                        }]
+                    } wrap]
+                } first,
+                .., Expr.Match { Pattern: Pattern.Variable value, Value: Expr.Call { Arguments: [Expr.Variable subject] } query },
+                Expr.RecordUpdate { Value: Expr.Variable source, Fields.Count: > 1, FailureSourceLine: > 0 } update]
+                || input.Name != source.Name || ownerArg.Name != subject.Name || subject.Name == source.Name
+                || !AttributeLiteral.TryNormalizeConstant(field, out var key) || !AttributeLiteral.TryNormalizeConstant(mode, out var kind)
+                || !AttributeLiteral.TryNormalizeConstant(selector, out var tag) || !AttributeLiteral.TryNormalizeConstant(suffix, out var tail)
+                || new[] { first, wrap, project, query }.Any(call => !TryResolveOrdinaryCallTarget(call, out _))
+                || !DistinctBindings([.. row.Patterns.Cast<Pattern.Variable>(), value]))
+            {
+                return false;
+            }
+
+            int size = row.Patterns.Count;
+            var slots = row.Patterns.Cast<Pattern.Variable>().Select((p, i) => (p.Name, Slot: size - 1 - i))
+                .ToDictionary(p => p.Name, p => p.Slot);
+            if (!slots.TryGetValue(source.Name, out int record) || !slots.TryGetValue(subject.Name, out int saved))
+            {
+                return false;
+            }
+
+            var effects = new List<EntryCall>();
+            foreach (var expression in sequence.Items.Skip(1).SkipLast(2))
+            {
+                if (expression is not Expr.Call call || ReadEntryCall(call, []) is not { } plan)
+                {
+                    return false;
+                }
+
+                effects.Add(plan);
+            }
+
+            var fields = new List<(int Index, int Tag, int Source, Term? Literal)>();
+            foreach (var replacement in update.Fields.OrderBy(f => f.Index))
+            {
+                int index = replacement.Index;
+                if (index <= 0 || index >= update.Arity || fields.Any(f => f.Index == index))
+                {
+                    return false;
+                }
+
+                if (replacement.Value is Expr.Variable variable && variable.Name == value.Name)
+                {
+                    fields.Add((index, XRegisterTag, 0, null));
+                }
+                else if (replacement.Value is Expr.Variable capture && slots.TryGetValue(capture.Name, out int slot) && slot != saved)
+                {
+                    fields.Add((index, YRegisterTag, slot, null));
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(replacement.Value, out var constant))
+                {
+                    fields.Add((index, 0, 0, constant));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            int bad = Label();
+            EmitBranchFrame(size, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                size - 1 - record,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(key, 0);
+            var at = EmitBranchCall(project, location);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(tail);
+            owner.EmitConstant(tag, 0);
+            at = EmitBranchCall(wrap, at);
+            owner.EmitConstant(kind, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(saved, 0);
+            at = EmitBranchCall(first, at);
+            foreach (var effect in effects)
+            {
+                EmitEntryCall(effect, at);
+                at = CallLocation(effect.Call, at);
+            }
+
+            ReloadOutgoingY(saved, 0);
+            EmitFrameInitialization(saved, saved + 1);
+            EmitBranchCall(query, at);
+            owner.EmitRecordTest(
+                bad,
+                YRegisterTag,
+                record,
+                Term.A(update.Name),
+                update.Arity
+            );
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitOwnedRecordUpdate(
+                update.Arity,
+                YRegisterTag,
+                record,
+                0,
+                fields.ToArray()
+            );
+            owner.EmitFrameReturn(size);
+            Mark(bad);
+            owner.EmitLine(new(update.FailureSourceFile ?? location.File, update.FailureSourceLine));
+            owner.Op(BadRecord, YRegisterTag, record);
+
+            return true;
+        }
+
         private bool TryEmitClosedMatchBody(FunctionDefinition function)
         {
             if (function.Arity != 0 || !CanUseEntryTypeFacts() || recursiveClosure?.SelfName is not null
@@ -1068,6 +1633,10 @@ internal sealed partial class BeamModuleCompiler
             if (UsesCoreNamedCallCaptureOrder(function, captures))
             {
                 Array.Sort(captures, StringComparer.Ordinal);
+            }
+            else
+            {
+                OrderInlineCallCaptures(function, captures);
             }
 
             int declaredArity = function.Clauses[0].Patterns.Count;
