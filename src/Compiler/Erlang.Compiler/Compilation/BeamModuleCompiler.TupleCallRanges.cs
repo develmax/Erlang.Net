@@ -913,12 +913,12 @@ internal sealed partial class BeamModuleCompiler
                         Items: [Expr.RecordUpdate
                         {
                             Value: Expr.Variable record, Fields: [
+                            {
+                                Index: var index, Value: Expr.Call
                                 {
-                                    Index: var index, Value: Expr.Call
-                                    {
-                                        Module: null, DynamicRemote: false, Arguments: [Expr.Variable parameter, Expr.Variable argument]
-                                    } transform
-                                }
+                                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable parameter, Expr.Variable argument]
+                                } transform
+                            }
                             ]
                         } update],
                         Tail: Expr.Call
@@ -1278,7 +1278,7 @@ internal sealed partial class BeamModuleCompiler
                                     Patterns: [MapPattern
                                     {
                                         Fields: [
-                                            { Key: Expr.Literal { Value: Atom key }, Value: Pattern.Literal { Value: Atom expected } }
+                                        { Key: Expr.Literal { Value: Atom key }, Value: Pattern.Literal { Value: Atom expected } }
                                 ]
                                     }], Guard: null, Body: Expr.Literal { Value: Atom returned }
                                 },
@@ -1662,7 +1662,8 @@ internal sealed partial class BeamModuleCompiler
             TupleMatrixRow row,
             IReadOnlyList<(Pattern Field, int Register)> assignments,
             IReadOnlyList<(int Register, int Field, int Output)>? pending = null,
-            int scratch = 0
+            int scratch = 0,
+            bool includeList = false
         )
         {
             if (row.Body is not Expr.Tuple result || assignments.Count == 0)
@@ -1683,7 +1684,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             EntryConstructedArgument? wrap = null;
-            var nested = result.Items.OfType<Expr.Tuple>().ToArray();
+            var nested = result.Items.Where(item => item is Expr.Tuple || includeList && item is Expr.List).ToArray();
             if (nested.Length != 0)
             {
                 if (nested.Length != 1 || scratch >= inputs.Length

@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-            {
-                Patterns: [Pattern.Variable key],
-                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+                {
+                    Patterns: [Pattern.Variable key],
+                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -476,6 +476,44 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
+            if (!function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && !owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                int failure = owner.nextLabel - 2;
+                if (TryEmitCarrierLists(function, failure)
+                    || TryEmitOptionCallback(function, failure)
+                    || TryEmitDecodedOptions(function, failure)
+                    || TryEmitPreparedEffects(function, failure)
+                    || TryEmitRecordPolicies(function)
+                    || TryEmitPairListEffects(function, failure)
+                    || TryEmitListAlternatives(function, failure)
+                    || TryEmitReportedRecordCalls(function, failure)
+                    || TryEmitOptionalRecordEffects(function, failure)
+                    || TryEmitScaledAccumulator(function, failure)
+                    || TryEmitPairProjectionChain(function))
+                {
+                    return;
+                }
+
+                if (recursiveClosure is null && CanUseEntryTypeFacts()
+                    && (TryEmitTaggedConversions(function)
+                        || TryEmitProjectedCallbacks(function, failure)
+                        || TryEmitSavedAppendTail(function)
+                        || TryEmitDynamicCallbackEntries(function)
+                        || TryEmitRecordCallbackMessage(function)
+                        || TryEmitMeasuredCallbacks(function)
+                        || TryEmitDictionaryContinuations(function)
+                        || TryEmitFilteredSearch(function, failure)
+                        || function.Arity is >= 1 and <= 3 && TryEmitStructuralFold(function)
+                        || function.Arity == 1 && (TryEmitSelectedPairState(function, failure)
+                            || TryEmitIndexedReceive(function) || TryEmitExpandedTupleRows(function))
+                        || function.Arity == 3 && TryEmitAdjacentPairs(function)
+                        || function.Arity == 4 && TryEmitMappedTupleRows(function)))
+                {
+                    return;
+                }
+            }
+
             if (TryEmitDelayedGenerators(function) || TryEmitProtectedMembership(function))
             {
                 return;

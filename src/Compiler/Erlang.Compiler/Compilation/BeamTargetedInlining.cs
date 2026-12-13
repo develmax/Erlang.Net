@@ -25,6 +25,8 @@ internal static class BeamTargetedInlining
         var failureStubs = new Dictionary<(string, int), (FunctionDefinition Function, BeamSourceLocation Location)>();
         var automaticCosts = new Dictionary<(string, int), int>();
         var releaseTargets = new HashSet<(string, int)>();
+        var closedListDispatches = new HashSet<(string, int)>();
+        var recursiveListDispatches = new Dictionary<(string, int), (string, int)>();
         var releaseMapCallbacks = new HashSet<(string, int)>();
         var substitutedReleaseTargets = new HashSet<(string, int)>();
         bool sourceAutomatic = module.AutomaticInlining && !profileInlining.SuppressAutomatic;
@@ -35,8 +37,20 @@ internal static class BeamTargetedInlining
             if (!module.InlineTargets.Contains(signature))
             {
                 if ((!sourceAutomatic && profileInlining.Size is null) || module.DeclaredNifs?.Contains(signature) == true
-                    || function.Name == module.OnLoadFunction && function.Arity == 0
-                    || function.Clauses is not [{ Guard: null } candidate]
+                    || function.Name == module.OnLoadFunction && function.Arity == 0)
+                {
+                    continue;
+                }
+                if (!sourceAutomatic && profileInlining.Size is int budget && function.Arity == 1
+                    && function.Clauses.Count > 1 && !exports.Contains(signature)
+                    && IsSmallListDispatch(function, budget))
+                {
+                    dispatches.Add(signature, (function, locations[index]));
+                    releaseTargets.Add(signature);
+
+                    continue;
+                }
+                if (function.Clauses is not [{ Guard: null } candidate]
                     || !BeamModuleCompiler.HasUnconditionalParameters(candidate))
                 {
                     continue;
@@ -70,7 +84,8 @@ internal static class BeamTargetedInlining
                     }
                     else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
                         && !IsForwardingAdapter(function, candidate, size)
-                        && !IsProjectedMembership(function, candidate, size))
+                        && !IsProjectedMembership(function, candidate, size)
+                        && !IsFilterAdapter(function, candidate, size))
                     {
                         continue;
                     }
@@ -178,6 +193,9 @@ internal static class BeamTargetedInlining
                     bool releaseLeaf = releaseTargets.Contains(targetKey);
                     if ((!dispatch && !targets.ContainsKey(targetKey))
                         || releaseLeaf && !local.Arguments.All(IsImmutableReleaseOperand)
+                        || recursiveListDispatches.TryGetValue(targetKey, out var sibling)
+                            && (sibling == signature || local.Arguments[0] is not Expr.Variable)
+                        || closedListDispatches.Contains(targetKey) && local.Arguments[0] is not Expr.Variable
                         || releaseMapCallbacks.Contains(targetKey) && !local.Arguments.All(argument => argument is Expr.Variable)
                         || automaticCosts.TryGetValue(targetKey, out int cost) && cost > remainingEffort
                         || !active.Add(targetKey))
@@ -218,7 +236,8 @@ internal static class BeamTargetedInlining
                             Expr? branchGuard = branch.Guard is { } guard ? RewriteTemplate(guard, names) : null;
                             branches.Add(new([new Pattern.Tuple(patterns)], branchGuard, RewriteTemplate(branch.Body, names)));
                         }
-                        if (!branchTarget.Function.Clauses.Any(branch => branch.Guard is null
+                        if (!closedListDispatches.Contains(targetKey)
+                            && !branchTarget.Function.Clauses.Any(branch => branch.Guard is null
                             && BeamModuleCompiler.HasUnconditionalParameters(branch)))
                         {
                             string stub = FormattableString.Invariant($"-inlined-{local.Function}/{local.Arguments.Count}-");
@@ -505,6 +524,224 @@ internal static class BeamTargetedInlining
             }
 
             return sites == 1;
+        }
+
+        bool IsSmallListDispatch(FunctionDefinition target, int budget)
+        {
+            if (target.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [
+                Pattern.List { Items: [], Tail: null } or Pattern.Literal { Value: Nil }
+            ]
+                } last || !AttributeLiteral.TryNormalizeConstant(last.Body, out var empty) || empty is not Nil)
+            {
+                return false;
+            }
+            var id = (target.Name, target.Arity);
+            long cost = target.Clauses.Count * CoreClauseWeight;
+            foreach (var expression in LocalFunctionEntries.ClauseExpressions(target.Clauses).SelectMany(LocalFunctionEntries.Walk))
+            {
+                if (!IsTemplateExpression(expression))
+                {
+                    return false;
+                }
+                cost += expression is Expr.Call ? CoreApplyWeight : expression is Expr.Variable ? CoreArgumentWeight : CoreConstructorWeight;
+            }
+            if (cost >= budget + (long)CoreApplyWeight + target.Arity || cost >= AutomaticInlineEffort)
+            {
+                return false;
+            }
+
+            if (target.Clauses is [
+                {
+                    Guard: null, Patterns: [Pattern.List
+                    {
+                        Items: [Pattern.Tuple
+                        {
+                            Items: [
+                        Pattern.Literal { Value: Atom }, Pattern.Variable item
+                    ]
+                        }], Tail: Pattern.Variable rest
+                    }],
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false,
+                        Arguments: [Expr.Variable field, Expr.Variable remaining, Expr.Literal or Expr.List { Items: [], Tail: null }]
+                    } branch
+                },
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Variable value], Tail: Expr.Call
+                        {
+                            Module: null, DynamicRemote: false,
+                            Arguments: [Expr.Variable next]
+                        } loop
+                    }
+                }, _
+            ] && item.Name == field.Name && remaining.Name == rest.Name && value.Name == head.Name
+                && next.Name == tail.Name && loop.Function == target.Name
+                && module.DeclaredFunctions.Any(f => f.Name == branch.Function && f.Arity == 3))
+            {
+                // A recursive SCC is unrolled only from outside the cycle.
+                recursiveListDispatches.Add(id, (branch.Function, 3));
+
+                return true;
+            }
+
+            if (target.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Tuple
+                        {
+                            Items: [
+                        Expr.Literal { Value: Atom }, Expr.Call { Function: ListModuleNames.Reverse, DynamicRemote: false, Arguments: [Expr.Variable argument] } reverse
+                    ]
+                        }], Tail: null
+                    }
+                }, _
+            ] || (alias.Left, alias.Right) is not (Pattern.List
+            {
+                Items: [
+                    Pattern.Variable { Name: VariableScopeNames.Wildcard }
+                ], Tail: Pattern.Variable { Name: VariableScopeNames.Wildcard }
+            }, Pattern.Variable binding)
+                || (reverse.Module ?? SourceCallResolution.ExternalModule(module, reverse.Function, 1)) != ListModuleNames.Module
+                || argument.Name != binding.Name || !AllInputsClosed())
+            {
+                return false;
+            }
+            closedListDispatches.Add(id);
+
+            return true;
+
+            bool AllInputsClosed()
+            {
+                var visited = new HashSet<(string, int, int)>();
+                bool seeded = false;
+
+                return Verify(target, 0) && seeded;
+
+                bool Verify(FunctionDefinition function, int slot)
+                {
+                    var key = (function.Name, function.Arity);
+                    if (exports.Contains(key) || module.DeclaredNifs?.Contains(key) == true)
+                    {
+                        return false;
+                    }
+                    if (!visited.Add((key.Name, key.Arity, slot)))
+                    {
+                        return true;
+                    }
+
+                    foreach (var caller in module.DeclaredFunctions)
+                    {
+                        foreach (var row in caller.Clauses)
+                        {
+                            var expressions = LocalFunctionEntries.ClauseExpressions([row]).SelectMany(LocalFunctionEntries.Walk).ToArray();
+                            foreach (var expression in expressions)
+                            {
+                                if (expression is Expr.FunctionReference f && (f.Name, f.Arity) == key)
+                                {
+                                    return false;
+                                }
+                                if (expression is not Expr.Call { Module: null, DynamicRemote: false } call
+                                    || (call.Function, call.Arguments.Count) != key)
+                                {
+                                    continue;
+                                }
+                                if (expressions.Any(e => e is Expr.Fun or Expr.ListComprehension or Expr.MapComprehension
+                                    or Expr.BinaryComprehension && LocalFunctionEntries.Walk(e).Any(n => ReferenceEquals(n, call))))
+                                {
+                                    return false;
+                                }
+                                Expr operand = call.Arguments[slot];
+                                if (AttributeLiteral.TryNormalizeConstant(operand, out Term term) && term is Nil)
+                                {
+                                    seeded = true;
+
+                                    continue;
+                                }
+                                if (operand is Expr.List { Tail: Expr.Variable src })
+                                {
+                                    operand = src;
+                                }
+                                if (operand is not Expr.Variable v || v.Name == VariableScopeNames.Wildcard)
+                                {
+                                    return false;
+                                }
+                                int parameter = Array.FindIndex(row.Patterns.ToArray(), p => p is Pattern.Variable x && x.Name == v.Name);
+                                if (parameter < 0 || !Verify(caller, parameter))
+                                {
+                                    return false;
+                                }
+                            }
+                        }
+                    }
+
+                    return true;
+                }
+            }
+        }
+
+        bool IsFilterAdapter(FunctionDefinition function, Clause clause, int size)
+        {
+            if (exports.Contains((function.Name, function.Arity)))
+            {
+                return false;
+            }
+            bool supported = clause.Body switch
+            {
+                Expr.ListComprehension
+                {
+                    Items: [Expr.Call
+                    {
+                        Function: AutoImportNames.MapGet, DynamicRemote: false,
+                        Arguments: [Expr.Variable, Expr.Variable]
+                    } read],
+                    Qualifiers: [
+                        ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Variable, Source: Expr.Variable },
+                        ComprehensionQualifier.Filter
+                    {
+                        Expression: Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false,
+                            Arguments: [Expr.Variable, Expr.Variable]
+                        }
+                    }
+                    ]
+                } => read.Module == ErlangModuleNames.Module || read.Module is null
+                    && SourceCallResolution.IsGuardAutoImport(module, AutoImportNames.MapGet, 2),
+                Expr.Case
+                {
+                    Value: Expr.Call { Module: not null, DynamicRemote: false, Arguments: [Expr.Literal, Expr.Variable] },
+                    Clauses: [
+                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom }], Body: Expr.Variable },
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom }], Body: Expr.Call
+                        {
+                            Module: null, DynamicRemote: false,
+                            Arguments: [Expr.FunctionReference, Expr.Variable]
+                        }
+                    }
+                    ]
+                } => true,
+                _ => false
+            };
+            if (!supported)
+            {
+                return false;
+            }
+            long cost = LocalFunctionEntries.Walk(clause.Body).Sum(expr => expr is Expr.Call
+                ? CoreApplyWeight : expr is Expr.Variable ? CoreArgumentWeight : CoreConstructorWeight);
+            cost += clause.Body is Expr.ListComprehension
+                ? CoreApplyWeight + 3 * CoreClauseWeight + 2 * CoreConstructorWeight
+                : 3 * CoreClauseWeight;
+
+            return cost < size + (long)CoreApplyWeight + function.Arity && cost < AutomaticInlineEffort;
         }
 
         bool IsInliningRoot(FunctionDefinition function)

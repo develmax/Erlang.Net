@@ -1,0 +1,14 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=beam_clean,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+I=[{label,5},{func_info,{atom,probe},{atom,p},0},{label,6},{line,[]},return],
+{ok,{probe,[{p,0}],[],[],[{function,p,0,2,Out}],3}}=M:module({probe,[{p,0}],[],[],[{function,p,0,6,I}],7},[no_line_info]),
+[{label,1},{func_info,_,_,0},{label,2},return]=Out,
+{error,{badmatch,bad}}=Reason(fun()->M:module({probe,[],[],[],[bad],1},[]) end),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{error,function_clause}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/core-guards-2141/bounded-failure.dump...done

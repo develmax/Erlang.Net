@@ -1,0 +1,138 @@
+{
+  "beam_clean": {
+    "total": 23,
+    "equal": 9,
+    "old": 5,
+    "gained": [
+      "add_to_work_list/2",
+      "find_all_used/3",
+      "remove_lines/1",
+      "update_work_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_to_work_list/2",
+      "find_all_used/3",
+      "remove_lines/1",
+      "update_work_list/2"
+    ]
+  },
+  "megaco_tcp_connection": {
+    "total": 21,
+    "equal": 21,
+    "old": 15,
+    "gained": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ]
+  },
+  "megaco_udp_server": {
+    "total": 21,
+    "equal": 21,
+    "old": 15,
+    "gained": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ]
+  },
+  "nteventlog": {
+    "total": 18,
+    "equal": 18,
+    "old": 12,
+    "gained": [
+      "handle_info/2",
+      "holl_len/2",
+      "init/1",
+      "parse_log/1",
+      "splitlist/2",
+      "start_portprogram/1"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_info/2",
+      "holl_len/2",
+      "init/1",
+      "parse_log/1",
+      "splitlist/2",
+      "start_portprogram/1"
+    ]
+  },
+  "snmpa_mib_storage_dets": {
+    "total": 21,
+    "equal": 16,
+    "old": 15,
+    "gained": [
+      "tab2list/1"
+    ],
+    "lost": [],
+    "changed": [
+      "tab2list/1"
+    ]
+  },
+  "snmpa_mib_storage_ets": {
+    "total": 18,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpa_mib_storage_mnesia": {
+    "total": 24,
+    "equal": 21,
+    "old": 10,
+    "gained": [
+      "'-delete/2-fun-0-'/2",
+      "'-match_delete/2-fun-1-'/2",
+      "'-match_object/2-fun-0-'/2",
+      "'-write/2-fun-0-'/2",
+      "close/1",
+      "delete/2",
+      "match_delete/2",
+      "match_object/2",
+      "read/2",
+      "tab2list/1",
+      "write/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-delete/2-fun-0-'/2",
+      "'-match_delete/2-fun-1-'/2",
+      "'-match_object/2-fun-0-'/2",
+      "'-write/2-fun-0-'/2",
+      "close/1",
+      "delete/2",
+      "match_delete/2",
+      "match_object/2",
+      "read/2",
+      "tab2list/1",
+      "write/2"
+    ]
+  }
+}

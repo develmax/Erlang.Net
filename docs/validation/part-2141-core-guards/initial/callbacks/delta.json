@@ -1,0 +1,92 @@
+{
+  "beam_a": {
+    "total": 9,
+    "equal": 9,
+    "old": 6,
+    "gained": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ],
+    "lost": [],
+    "changed": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ]
+  },
+  "beam_utils": {
+    "total": 7,
+    "equal": 7,
+    "old": 6,
+    "gained": [
+      "replace_labels_1/4"
+    ],
+    "lost": [],
+    "changed": [
+      "replace_labels_1/4"
+    ]
+  },
+  "megaco_tcp_connection": {
+    "total": 21,
+    "equal": 18,
+    "old": 15,
+    "gained": [
+      "handle_call/3",
+      "handle_received_message/5",
+      "process_received_message/4"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_received_message/5",
+      "process_received_message/4"
+    ]
+  },
+  "megaco_udp_server": {
+    "total": 21,
+    "equal": 18,
+    "old": 15,
+    "gained": [
+      "handle_call/3",
+      "handle_received_message/5",
+      "process_received_message/4"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_received_message/5",
+      "process_received_message/4"
+    ]
+  },
+  "nteventlog": {
+    "total": 18,
+    "equal": 16,
+    "old": 12,
+    "gained": [
+      "handle_info/2",
+      "holl_len/2",
+      "parse_log/1",
+      "splitlist/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_info/2",
+      "holl_len/2",
+      "parse_log/1",
+      "splitlist/2"
+    ]
+  },
+  "os_sup": {
+    "total": 23,
+    "equal": 17,
+    "old": 16,
+    "gained": [
+      "handle_info/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_info/2"
+    ]
+  }
+}

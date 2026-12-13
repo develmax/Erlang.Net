@@ -1,0 +1,149 @@
+{function, module, 2, 2}.
+  {label,1}.
+    {line,[{location,"beam_clean.erl",
+                     34}]}.
+    {func_info,{atom,beam_clean},{atom,module},2}.
+  {label,2}.
+    {test,is_tuple,{f,4},[{x,0}]}.
+    {test,test_arity,{f,4},[{x,0},6]}.
+    {allocate,7,2}.
+    {init_yregs,{list,[{y,0},{y,1},{y,2},{y,3},{y,4}]}}.
+    {move,{x,1},{y,5}}.
+    {move,{x,0},{y,6}}.
+    {get_tuple_element,{x,0},4,{x,0}}.
+    {line,[{location,"beam_clean.erl",
+                     35}]}.
+    {call,1,{f,7}}. % move_out_funs/1
+    {'%',
+        {var_info,
+            {x,0},
+            [{type,
+                 {t_list,
+                     {t_tuple,5,true,
+                         #{1 => {t_atom,[function]},5 => {t_list,any,nil}}},
+                     nil}}]}}.
+    {move,{x,0},{y,4}}.
+    {line,[{location,"beam_clean.erl",
+                     36}]}.
+    {call,1,{f,9}}. % '-module/2-lc$^0/1-0-'/1
+    {'%',{var_info,{x,0},[{type,{t_list,any,nil}}]}}.
+    {move,{x,0},{y,3}}.
+    {move,{y,4},{x,0}}.
+    {line,[{location,"beam_clean.erl",
+                     37}]}.
+    {call,1,{f,11}}. % '-module/2-lc$^1/1-1-'/1
+    {'%',
+        {var_info,
+            {x,0},
+            [{type,
+                 {t_list,
+                     {t_tuple,2,true,
+                         #{2 =>
+                               {t_tuple,5,true,
+                                   #{1 => {t_atom,[function]},
+                                     5 => {t_list,any,nil}}}}},
+                     nil}}]}}.
+    {line,[{location,"beam_clean.erl",
+                     37}]}.
+    {call_ext,1,{extfunc,maps,from_list,1}}.
+    {get_tuple_element,{y,6},1,{y,2}}.
+    {get_tuple_element,{y,6},2,{y,1}}.
+    {move,{y,4},{x,3}}.
+    {move,{y,2},{x,1}}.
+    {move,{x,0},{y,4}}.
+    {move,{y,1},{x,2}}.
+    {move,{x,3},{x,0}}.
+    {line,[{location,"beam_clean.erl",
+                     38}]}.
+    {call,3,{f,14}}. % rootset/3
+    {move,{x,0},{y,0}}.
+    {line,[{location,"beam_clean.erl",
+                     39}]}.
+    {call_ext,1,{extfunc,sets,from_list,1}}.
+    {move,{y,4},{x,1}}.
+    {move,{x,0},{x,2}}.
+    {move,{y,0},{x,0}}.
+    {init_yregs,{list,[{y,0}]}}.
+    {line,[{location,"beam_clean.erl",
+                     39}]}.
+    {call,3,{f,17}}. % find_all_used/3
+    {move,{y,4},{x,1}}.
+    {move,{x,0},{x,2}}.
+    {move,{y,3},{x,0}}.
+    {init_yregs,{list,[{y,3},{y,4}]}}.
+    {line,[{location,"beam_clean.erl",
+                     61}]}.
+    {call,3,{f,19}}. % '-module/2-lc$^0/1-2-'/3
+    {'%',
+        {var_info,
+            {x,0},
+            [{type,
+                 {t_list,
+                     {t_tuple,5,true,
+                         #{1 => {t_atom,[function]},5 => {t_list,any,nil}}},
+                     nil}}]}}.
+    {line,[{location,"beam_clean.erl",
+                     41}]}.
+    {call,1,{f,21}}. % clean_labels/1
+    {'%',
+        {var_info,
+            {x,0},
+            [{type,
+                 {t_tuple,2,true,
+                     #{1 =>
+                           {t_list,
+                               {t_tuple,5,true,
+                                   #{1 => {t_atom,[function]},
+                                     4 => {t_integer,{1,'+inf'}}}},
+                               nil},
+                       2 => {t_integer,{1,'+inf'}}}}}]}}.
+    {get_tuple_element,{x,0},1,{y,4}}.
+    {move,{y,5},{x,1}}.
+    {move,{x,0},{y,5}}.
+    {move,{atom,no_line_info},{x,0}}.
+    {line,[{location,"beam_clean.erl",
+                     167}]}.
+    {call_ext,2,{extfunc,proplists,get_bool,2}}.
+    {get_tuple_element,{y,5},0,{y,5}}.
+    {select_val,{x,0},{f,24},{list,[{atom,false},{f,25},{atom,true},{f,26}]}}.
+  {label,26}.
+    {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},0}.
+    {make_fun3,{f,27},0,0,{x,0},{list,[]}}.
+    {'%',{var_info,{x,0},[{fun_type,{t_list,any,nil}}]}}.
+    {move,{y,5},{x,1}}.
+    {init_yregs,{list,[{y,5}]}}.
+    {line,[{location,"beam_clean.erl",
+                     169}]}.
+    {call,2,{f,28}}. % fold_functions/2
+    {'%',
+        {var_info,
+            {x,0},
+            [{type,
+                 {t_list,
+                     {t_tuple,5,true,
+                         #{1 => {t_atom,[function]},
+                           4 => {t_integer,{1,'+inf'}},
+                           5 => {t_list,any,nil}}},
+                     nil}}]}}.
+    {jump,{f,30}}.
+  {label,25}.
+    {move,{y,5},{x,0}}.
+  {label,30}.
+    {test_heap,10,1}.
+    {get_tuple_element,{y,6},0,{x,1}}.
+    {get_tuple_element,{y,6},3,{x,2}}.
+    {put_tuple2,{x,0},{list,[{x,1},{y,2},{y,1},{x,2},{x,0},{y,4}]}}.
+    {put_tuple2,{x,0},{list,[{atom,ok},{x,0}]}}.
+    {deallocate,7}.
+    return.
+  {label,24}.
+    {line,[{location,"beam_clean.erl",
+                     167}]}.
+    {case_end,{x,0}}.
+    {deallocate,7}.
+    return.
+  {label,4}.
+    {jump,{f,1}}.
+    return.
+  {label,3}.
+    if_end.

@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=asn1_db,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:dbstart([]),ok=M:dbnew(local_probe,ber,false),M:dbput(local_probe,k,v),v=M:dbget(local_probe,k),
+M:dbput(local_probe,[{m,2}]),2=M:dbget(local_probe,m),undefined=M:dbget(local_probe,missing),
+ok=M:dbload(local_probe),error=M:dbload(no_such_guard_probe),stopped=M:dbstop(),
+io:format("ok ~p~n",[M]),halt().

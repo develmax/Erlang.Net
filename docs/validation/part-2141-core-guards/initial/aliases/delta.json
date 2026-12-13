@@ -1,0 +1,48 @@
+{
+  "asn1_db": {
+    "total": 22,
+    "equal": 21,
+    "old": 17,
+    "gained": [
+      "dbstart/1",
+      "load_table/4",
+      "path_find/3",
+      "req/1"
+    ],
+    "lost": [],
+    "changed": [
+      "dbstart/1",
+      "load_table/4",
+      "path_find/3",
+      "req/1"
+    ]
+  },
+  "beam_utils": {
+    "total": 7,
+    "equal": 7,
+    "old": 6,
+    "gained": [
+      "replace_labels_1/4"
+    ],
+    "lost": [],
+    "changed": [
+      "replace_labels_1/4"
+    ]
+  },
+  "nteventlog": {
+    "total": 18,
+    "equal": 15,
+    "old": 12,
+    "gained": [
+      "holl_len/2",
+      "parse_log/1",
+      "splitlist/2"
+    ],
+    "lost": [],
+    "changed": [
+      "holl_len/2",
+      "parse_log/1",
+      "splitlist/2"
+    ]
+  }
+}

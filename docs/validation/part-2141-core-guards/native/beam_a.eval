@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=beam_a,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+I=[{label,1},{func_info,{atom,probe},{atom,p},0},{label,2},{test,is_eq_exact,{f,1},[{x,0},{x,0}]},{call_ext_only,0,{extfunc,erlang,self,0}}],
+{ok,{probe,[],[],[],[{function,p,0,2,Out}],3}}=M:module({probe,[],[],[],[{function,p,0,2,I}],3},[]),
+[{label,1},{func_info,_,_,0},{label,2},{call_ext,0,{extfunc,erlang,self,0}},return]=Out,
+io:format("ok ~p~n",[M]),halt().

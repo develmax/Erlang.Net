@@ -83,6 +83,16 @@ internal sealed partial class BeamModuleCompiler(
         (functions, sourceLines) = RemoveCoveredPairFallbacks(functions, sourceLines);
         int declaredCount = functions.Count(function => !function.IsInlineFailure);
         (functions, sourceLines) = ExtractClosedComprehensions(functions, sourceLines);
+        // Inlined failure stubs precede the lifted definitions in Core.
+        // Reversed local emission therefore puts them after the closures.
+        if (hasMixedRecursiveDefinitions)
+        {
+            foreach (var helper in functions.Skip(declaredCount).Where(item => item.IsInlineFailure))
+            {
+                deferredProjections.Add(helper.Name);
+            }
+        }
+
         IndexEntryMatchedMapUpdates(functions);
         using var code = instructions;
         var localEntries = new Dictionary<(string Name, int Arity), int>();
@@ -868,6 +878,13 @@ internal sealed partial class BeamModuleCompiler(
                 exported: false
             );
             deferredEntries.Add(-index, nextLabel - 1);
+            if (function.IsInlineFailure)
+            {
+                Op(Jump, LabelTag, nextLabel - 2);
+
+                return;
+            }
+
             if (mapListIteratorHelpers.TryGetValue((function.Name, function.Arity), out var mapListProjection))
             {
                 EmitMapIteratorHelper(nextLabel - 1, null, mapListProjection);

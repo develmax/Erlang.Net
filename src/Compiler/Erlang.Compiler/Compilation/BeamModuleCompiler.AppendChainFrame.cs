@@ -6,6 +6,138 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+
+        private Term[]? ReadConstantArguments(IEnumerable<Expr> expressions)
+        {
+            var items = new List<Term>();
+            foreach (var expression in expressions)
+            {
+                if (!TryFoldSourceConstant(expression, out var value))
+                {
+                    return null;
+                }
+
+                items.Add(value);
+            }
+
+            return items.ToArray();
+        }
+
+        // A ++ (B ++ (C ++ D)): evaluate the dynamic operands in source order.
+        // Expand only small proper literal prefixes. Reuse the saved tail's
+        // slot for the left result when D itself needs a call.
+        private bool TryEmitSavedAppendTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                {
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [..,
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable bound, Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Append, Left: var start,
+                                Right: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Append,
+                                    Left: Expr.Call { Arguments: [Expr.List { Items: [Expr.Call { Arguments: [var arg] } seed, ..], Tail: null } parts] } combine,
+                                    Right: Expr.Binary { Operator: ErlangOperators.Append, Left: var separator, Right: var end }
+                                } append
+                            }
+                        },
+                    Expr.Call { Arguments: [Expr.Tuple { Items: [var type, Expr.Variable result] }, var options] } finish]
+                    } body
+                } row]
+                || !TryResolveOrdinaryCallTarget(seed, out _) || !TryResolveOrdinaryCallTarget(combine, out _)
+                || !TryResolveOrdinaryCallTarget(finish, out _) && (finish.Function != AutoImportNames.OpenPort || !owner.ResolvesErlangBif(finish))
+                || bound.Name != result.Name || IsWildcard(bound)
+                || AppendPrefix(start) is not { Count: > 0 } before || AppendPrefix(separator) is not { Count: > 0 } after
+                || ReadConstantArguments(before) is not { } prefix || ReadConstantArguments(after) is not { } suffix
+                || ReadConstantArguments(parts.Items.Skip(1)) is not { } rest || !TryFoldSourceConstant(arg, out var input)
+                || !TryFoldSourceConstant(type, out var tag) || !TryFoldSourceConstant(options, out var settings))
+            {
+                return false;
+            }
+
+            var at = location;
+            Expr.Call? convert = null;
+            if (row.Patterns is [Pattern.Variable source] && body.Items.Count == 2
+                && end is Expr.Call { Arguments: [Expr.Variable variable] } transform && variable.Name == source.Name
+                && DistinctBindings(source, bound) && TryResolveOrdinaryCallTarget(transform, out _))
+            {
+                convert = transform;
+                EmitFrameAllocation(1, 1);
+                SaveOutgoingX(0, 0);
+            }
+            else if (row.Patterns.Count == 0 && body.Items is [Expr.Match { Pattern: Pattern.Variable saved, Value: Expr.Call prepare }, _, _]
+                && end is Expr.Variable use && use.Name == saved.Name && DistinctBindings(saved, bound)
+                && TryResolveOrdinaryCallTarget(prepare, out _) && ReadConstantArguments(prepare.Arguments) is { } constants)
+            {
+                EmitFrameAllocation(0, 1);
+                EmitFrameInitialization(0, 1);
+                for (int i = constants.Length - 1; i >= 0; --i)
+                {
+                    owner.EmitConstant(constants[i], i);
+                }
+
+                at = EmitBranchCall(prepare, at);
+                SaveOutgoingX(0, 0);
+            }
+            else
+            {
+                return false;
+            }
+
+            owner.EmitConstant(input, 0);
+            at = EmitBranchCall(seed, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            owner.Op(PutList, XRegisterTag, 0);
+            owner.LiteralOperand(Cons.From(rest));
+            owner.Operand(XRegisterTag, 0);
+            at = EmitBranchCall(combine, at);
+            if (convert is not null)
+            {
+                owner.Op(Swap, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                at = EmitBranchCall(convert, at);
+            }
+
+            EmitOwnedRecordHeap(ConsHeapWords * suffix.Length, 1);
+            for (int i = suffix.Length - 1; i >= 0; --i)
+            {
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(suffix[i]);
+                owner.Operand(convert is null && i == suffix.Length - 1 ? YRegisterTag : XRegisterTag,
+                    convert is null && i < suffix.Length - 1 ? 1 : 0);
+                owner.Operand(XRegisterTag, convert is null || i == 0 ? 1 : 0);
+            }
+
+            if (convert is not null)
+            {
+                owner.MoveToX0(YRegisterTag, 0);
+            }
+
+            EmitRangeTrim(1, 0);
+            owner.EmitArithmeticLine(append.SourceLine, ref at);
+            Call(ErlangModuleNames.Module, ErlangOperators.Append, 2);
+            EmitOwnedRecordHeap(ConsHeapWords * prefix.Length + 3, 1);
+            for (int i = prefix.Length - 1; i >= 0; --i)
+            {
+                EmitBranchCons(() => owner.LiteralOperand(prefix[i]), 0, 0);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(tag);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(settings, 1);
+            EmitBranchTail(finish, 0, at);
+
+            return true;
+        }
+
         private sealed record RangeWindow(
             Expr.Call Collect,
             Expr.Binary Offset,

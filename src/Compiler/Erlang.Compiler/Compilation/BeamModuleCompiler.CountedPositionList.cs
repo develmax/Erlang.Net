@@ -1171,7 +1171,8 @@ internal sealed partial class BeamModuleCompiler
             Func<RewriteLabels, RewriteRow[], Action?> lower,
             Action fallback,
             bool proper = false,
-            Action? complete = null
+            Action? complete = null,
+            Action<int>? nonTuple = null
         )
         {
             var labels = new RewriteLabels(owner.nextLabel);
@@ -1190,6 +1191,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            int scalar = nonTuple is null ? -1 : labels.Reserve();
             labels.Failure = labels.Reserve();
             int empty = tuple == 0 ? -1 : labels.Reserve();
             int info = owner.nextLabel - 2;
@@ -1205,11 +1207,21 @@ internal sealed partial class BeamModuleCompiler
                     0
                 );
             }
-            owner.EmitTupleArityDispatch(labels.Failure, table.AsEnumerable().Reverse().Select(r => (r.Width, r.Target)).ToArray(), tuple);
+            owner.EmitTupleArityDispatch(
+                labels.Failure,
+                table.AsEnumerable().Reverse().Select(r => (r.Width, r.Target)).ToArray(),
+                tuple,
+                typeFailure: nonTuple is null ? null : scalar
+            );
             foreach (var arm in table)
             {
                 Mark(arm.Target);
                 arm.Emit();
+            }
+            if (nonTuple is not null)
+            {
+                Mark(scalar);
+                nonTuple(labels.Failure);
             }
             Mark(labels.Failure);
             fallback();
@@ -1713,7 +1725,7 @@ internal sealed partial class BeamModuleCompiler
                 rows.Add(new(clause, tuple, tag));
             }
 
-            return EmitRewriteWidths(
+            return TryEmitExpandingPrefixes(function, rows, Fallback) || EmitRewriteWidths(
                 rows,
                 1,
                 ReadWidth,

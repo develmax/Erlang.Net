@@ -1,0 +1,23 @@
+[
+  {
+    "Module": "nteventlog",
+    "Image": "original",
+    "Sha256": "51B3AB239AE406D3046737A5C4CBC6DA9B3FC35B4BDD32374E639B58B2B770AB",
+    "Seconds": 0.439418,
+    "Exit": 0,
+    "Output": "8A32C35B48AFED4B2E5098F29A7BA0960485F447FB3B653AE1BBC2D487BC9E8E"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=beam_clean,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "I=[{label,5},{func_info,{atom,probe},{atom,p},0},{label,6},{line,[]},return],",
+  {
+    "Module": "beam_clean",
+    "Image": "original",
+    "Sha256": "09E65456ABA47EE50BF59E0FBE548E7A7AB4145BF6985B820056863AEED1E153",
+    "Seconds": 0.6205915,
+    "Exit": 1,
+    "Output": "F1539F8D8A2697FC27138269C325E4730625DBF39C5F70EB0499C4F9A10D09BA"
+  }
+]

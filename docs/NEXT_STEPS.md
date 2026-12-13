@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2141 ranking for the remaining 59 diagnostic files. Preserve the 76 confirmed controls and run the connected regression and uncached release comparison at the final gate. [Validation](validation/part-2141-core-guards/README.md).
+
 Use the Part 2140 groups and manifests to close shared generator, guard and frame decisions across the next 72 paths. Preserve the 63 confirmed files. Run full validation and all 1,366 uncached comparisons at the final gate. [Validation](validation/part-2140-list-cursors/README.md).
 
 Finish the list generators in ct_proper_ext, the tuple prefixes in xref_scanner and the state transitions in dbg_wx_winman, erts_literal_area_collector and snmp_shadow_table. Preserve 58 matches. [Validation](validation/part-2139-typed-loops/README.md).

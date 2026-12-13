@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=mixed_rows,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,[{node,id,1,2,[a,{group,[v]},b]}]}=M:batch([{node,id,1,2,[a,{record,[v]},b]}]),
+{error,function_clause}=Reason(fun()->M:batch([{node,id,1,2,bad}]) end),
+[1,2]=M:project([{row,1},bad,{row,2}]),[{x,x}]=M:wrap([x]),
+io:format("ok ~p~n",[M]),halt().

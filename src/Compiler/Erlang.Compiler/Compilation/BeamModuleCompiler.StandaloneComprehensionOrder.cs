@@ -46,6 +46,9 @@ internal sealed partial class BeamModuleCompiler
             if (parent.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.ListComprehension }, ..] } } only]
                     && LocalFunctionEntries.Walk(only.Body).Count(expression => expression is Expr.Fun or Expr.ListComprehension
                         or Expr.BinaryComprehension or Expr.MapComprehension) == 1
+                || parent.Clauses is [{ Body: Expr.ListComprehension standaloneList }]
+                    && LocalFunctionEntries.Walk(standaloneList).Count(expression => expression is Expr.Fun
+                        or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension) == 1
                 || writableBinaryListHelpers.ContainsKey((helper.Name, helper.Arity))
                 || HasMapIteratorHelper((helper.Name, helper.Arity))
                 || emptyComprehensionScans.Contains((parent.Name, parent.Arity))

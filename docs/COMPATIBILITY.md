@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The 72-file sample has 754/1470 normalized functions and 13/72 whole files equal. Windows ERTS behavior checks are bounded. The release inlining cost model is approximate. A further 1,231 release paths were outside the measurement. [Validation](validation/part-2141-core-guards/README.md).
+
 The Part 2129 scout now matches 48/48 whole images. The collector check covers loading and metadata only. PropEr calls use a local test double. Release-wide compatibility remains open. [Validation](validation/part-2140-list-cursors/README.md).
 
 Eleven more Windows images agree as whole files. ERTS probes for etop and EDoc cover errors only. The selected 48 files do not measure the entire release. [Validation](validation/part-2139-typed-loops/README.md).

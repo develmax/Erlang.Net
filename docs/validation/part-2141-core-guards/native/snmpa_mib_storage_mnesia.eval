@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=snmpa_mib_storage_mnesia,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:close(invalid),false=M:read({tab,absent_probe},key),{error,_}=M:info({tab,absent_probe}),{error,function_clause}=Reason(fun()->M:match_delete(bad,key) end),
+io:format("ok ~p~n",[M]),halt().

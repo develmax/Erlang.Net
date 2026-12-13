@@ -1440,6 +1440,139 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSavedArguments = "A call argument may reuse its saved slot only after the final read. Keep list shape and arithmetic checks on unproven paths.";
+
+    private static void VerifySavedArguments()
+    {
+        const string source = """
+            -module(guard_cases).
+            -export([series/1,emit/1,raw/1,ending/2,report/1,pass/2,flags/1,no_fold/1,read/1]).
+            series(T)->C="["++lists:concat([lists:last([test]),"c"])++"] "++emit(T),pass({tag,C},[foo]).
+            emit(T)->erlang:atom_to_list(T).
+            raw(T)->C="["++lists:concat([lists:last([test]),"c"])++"] "++T,pass({tag,C},[foo]).
+            pass(X,Y)->{X,Y}.
+            ending(Reason,State)->report([{a,b,3},State|[self(),Reason]]),done.
+            report(L)->put(log,L).
+            flags(F)->A=F band 2>0,B=F band 8>0,C=F band 16>0,[{one,A},{two,B},{three,C}].
+            no_fold(F)->A=F band 2>0,B=F band 8>0,C=F band 16>0,[{one,C},{two,B},{three,A}].
+            read([Id,Choice])->P=case os:type() of {win32,_}->emit(Id);O->exit({bad,O}) end,
+             Q=case Choice of {a,b,[_]}->V=lists:last([ok]),{a,b,[V]};_->Choice end,
+             {ok,{state,P,Q}}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guard_cases.erl"));
+        if (!Body("series").Any(item => Opcode(item) == Swap)
+            || !Body("series").Any(item => Opcode(item) == TrimFrame)
+            || Body("raw").Any(item => Opcode(item) == Swap)
+            || !Body("ending").Any(item => Opcode(item) == AllocateHeap)
+            || Body("flags").Any(item => Opcode(item) == Allocate)
+            || Body("flags").Count(item => Opcode(item) == GcBifTwo) != 3
+            || !Body("no_fold").Any(item => Opcode(item) == Allocate)
+            || Body("read").Count(item => Opcode(item) == IsNil) != 2)
+        {
+            throw new InvalidOperationException(WrongSavedArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFoldInputs = "Tuple tests require a complete proof across all callers. Preserve failure paths for escaping functions and unproven values.";
+
+    private static void VerifyFoldInputs()
+    {
+        const string source = """
+            -module(fold_cases).
+            -export([wrap/1,check/2,escape/2,direct/2,dispatch/2,apply_all/3,from/2,collect/2,strict/1]).
+            wrap(Key)->push(Key,{[],sets:new()}).
+            push(K,{Stack,State}=Pair)->case sets:is_element(K,State) of true->Pair;false->{[K|Stack],sets:add_element(K,State)} end.
+            check(K,Input)->unchecked(K,Input).
+            unchecked(K,{Stack,State}=Pair)->case sets:is_element(K,State) of true->Pair;false->{[K|Stack],sets:add_element(K,State)} end.
+            escape(K,{Stack,State}=Pair)->case sets:is_element(K,State) of true->Pair;false->{[K|Stack],sets:add_element(K,State)} end.
+            dispatch(Arg,{Tag,_}=Data) when Tag==one->direct(Arg,Data);
+            dispatch(Arg,{Tag,_}=Data) when Tag==two->direct(Arg,Data);
+            dispatch(_,Bad)->{error,{unrecognized,Bad}}.
+            direct(A,B)->{B,A}.
+            apply_all({call,M},A,L)->[M:from(E,A)||E<-L].
+            from(X,Y)->{X,Y}.
+            collect(M,L)->[M:from(E,E)||E<-L].
+            strict(L)->[{A,B}||{item,A,B}<:-L].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "fold_cases.erl"));
+        if (Body("push").Any(item => Opcode(item) == TestArity)
+            || !Body("unchecked").Any(item => Opcode(item) == TestArity)
+            || !Body("escape").Any(item => Opcode(item) == TestArity)
+            || !Body("dispatch").Any(item => Opcode(item) == SelectValue)
+            || !Body("apply_all").Any(item => Opcode(item) == DynamicApply)
+            || !Body("-strict/1-lc$^0/1-0-").Any(item => Opcode(item) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongFoldInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongDefinitionOrder = "Emit local helpers in reverse Core order and keep the inline failure behind lifted definitions.";
+
+    private static void VerifyMixedDefinitions()
+    {
+        const string source = """
+            -module(mixed_rows).
+            -export([batch/1,project/1,wrap/1]).
+            batch(L)->{ok,route(L)}.
+            route([{node,N,I,J,V}|R])->Z=scan(V),[{node,N,I,J,Z}|route(R)];
+            route([])->[].
+            scan([{record,B}|Xs])->collect(B,Xs,[]);
+            scan([X|Xs])->[X|scan(Xs)];
+            scan([])->[].
+            collect([{emit,[X],Args,{f,M,A,I}}|Ys],Xs,Acc)->chunk(Acc)++[{f,M,A,I,X,{items,Args}}|collect(Ys,Xs,[])];
+            collect([X|Ys],Xs,Acc)->collect(Ys,Xs,[X|Acc]);
+            collect([],Xs,Acc)->chunk(Acc)++scan(Xs).
+            chunk([_|_]=Acc)->[{group,lists:reverse(Acc)}];
+            chunk([])->[].
+            project(Xs)->[N || {row,N} <- Xs].
+            wrap(L)->lists:map(fun(X)->{X,X} end,L).
+            """;
+        var directory = Directory.CreateTempSubdirectory("mixed_rows_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "mixed_rows.erl");
+            File.WriteAllText(path, source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline), Term.Tuple(Term.A(CompilerOptionNames.InlineSize), Term.I(40))]
+            );
+            var image = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+            var names = Items(image, "Functions").Select(item => (string)Property(item, "Name")).ToArray();
+            if (names is not [.., "-wrap/1-anonymous-0-", "-project/1-lc$^0/1-0-", "-inlined-scan/1-"]
+                || Items(Code(CodeGeneration.CompileBeamModule(source, "mixed_rows.erl")), "Functions")
+                    .Any(item => (string)Property(item, "Name") == "-inlined-scan/1-"))
+            {
+                throw new InvalidOperationException(WrongDefinitionOrder);
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1480,6 +1613,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleCaseOrder();
         VerifyGuardedJoin();
         VerifyCursorProof();
+        VerifyFoldInputs();
+        VerifyMixedDefinitions();
+        VerifySavedArguments();
 
         return Task.CompletedTask;
 

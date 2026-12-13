@@ -237,6 +237,10 @@ internal sealed partial class BeamModuleCompiler
             helpers.Add((helper, location));
         }
 
+        // A failure stub from inlining belongs to the enclosing module.
+        // Once there are also lifted generators, route both kinds through
+        // the definition boundaries even if no generator captures a fun.
+        hasMixedRecursiveDefinitions |= recursiveDefinitionOrder.Count != 0 && functions.Any(function => function.IsInlineFailure);
         OrderStandaloneComprehensionsWithClosures(functions, helpers);
         if (hasMixedRecursiveDefinitions)
         {

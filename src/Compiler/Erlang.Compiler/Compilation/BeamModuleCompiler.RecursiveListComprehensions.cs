@@ -16,6 +16,11 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (ExtractKeyedRows(function, location, declared) is { } keyed)
+        {
+            return keyed;
+        }
+
         if (ExtractDelayedGenerators(
             function,
             location,
@@ -1253,6 +1258,22 @@ internal sealed partial class BeamModuleCompiler
         // Tuple records use the same field expansion in the parent and in a helper.
         // Keep wildcard initializers and unevaluated defaults in the existing path.
         bool CanUseMappedExpression(Expr expression) => CanUseExpression(expression)
+            || ReferenceEquals(expression, mapped)
+                && !discarded && !generator.Strict && appendTail is null
+                && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+                && comprehension.Qualifiers.Count == 1 && source is Expr.Variable
+                && item is Pattern.Variable variable && mapped is Expr.Call
+                {
+                    DynamicRemote: true, Module: ErlangModuleNames.Module, Function: AutoImportNames.Apply,
+                    Arguments: [Expr.Variable module, Expr.Literal { Value: Atom }, Expr.List
+                    {
+                        Tail: null, Items: [Expr.Variable elementName, Expr.Variable capture]
+                    }]
+                } && variable.Name == elementName.Name && module.Name != variable.Name
+                && capture.Name != module.Name && capture.Name != variable.Name
+                && parentClause.Patterns.OfType<Pattern.Variable>().Any(p => p.Name == capture.Name)
+                && !parentClause.Patterns.OfType<Pattern.Variable>().Any(p => p.Name == module.Name)
+                && parentClause.Patterns.SelectMany(Semantics.Variables).Contains(module.Name)
             || !discarded && !generator.Strict && appendTail is null && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
                 && source is Expr.List { Tail: null } && item is Pattern.Variable && comprehension.Qualifiers.Count == 1
                 && ReferenceEquals(expression, mapped) && expression is Expr.Map { Base: null } fresh
