@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2120 verifies the full xmerl_sax_old_dom file and focused Windows ERTS event sequences. Other behavior remains open. [Validation](validation/part-2120-delayed-record-fields/README.md).
+
 Part 2119 verifies 21/21 asn1ct_func functions and the entire release file. Behavior was sampled with focused generator and dependency checks. [Validation](validation/part-2119-shared-tuple-branches/README.md).
 
 Part 2118 checks discarded callback order and generated output on Windows ERTS. Four asn1ct_func functions still differ. [Validation](validation/part-2118-short-lived-operands/README.md).

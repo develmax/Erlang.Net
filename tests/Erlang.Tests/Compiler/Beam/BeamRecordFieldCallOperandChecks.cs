@@ -113,7 +113,19 @@ internal static class BeamRecordFieldCallOperandChecks
             object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "build_dom");
             int start = (int)Property(function, "FirstInstructionIndex");
             int end = (int)Property(function, "EndInstructionIndex");
-            VerifyCheckedUpdate(code, Items(code, "Instructions").Skip(start).Take(end - start).ToArray());
+            var body = Items(code, "Instructions").Skip(start).Take(end - start).ToArray();
+            VerifyCheckedUpdate(code, body);
+            int begin = Array.FindIndex(body, item => Opcode(item) == Allocate);
+            int first = Array.FindIndex(body, begin, item => Opcode(item) == LocalCall);
+            int close = Array.FindIndex(body, first, item => Opcode(item) == Allocate);
+            int fold = Array.FindIndex(body, close, item => Opcode(item) == LocalCall);
+            if (body[begin..first].Count(item => Opcode(item) == GetTupleElement) != 3
+                || Value(Operands(body[close])[0]) != 7 || Value(Operands(body[close])[1]) != 8
+                || body[close..fold].Count(item => Opcode(item) == GetTupleElement) != 1
+                || !body[first..close].Any(item => Opcode(item) == TrimFrame))
+            {
+                throw new InvalidOperationException("Grouped record fields should be read at their first use, after the structural tests.");
+            }
         }
         finally
         {

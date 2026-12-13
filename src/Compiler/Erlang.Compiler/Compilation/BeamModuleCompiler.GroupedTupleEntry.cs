@@ -94,6 +94,7 @@ internal sealed partial class BeamModuleCompiler
             int functionFrame = frameSize;
             int functionPeak = peakSlot;
             var frames = new Dictionary<int, int>();
+            var deferredFailures = new List<(int Label, BeamSourceLocation? Location)>();
             var recordFailures = new List<(int Label, BeamSourceLocation Location)>();
             var checkedEffectExits = new List<CheckedRecordEffectExits>();
             var tupleMatchFailures = new List<(int Label, BeamSourceLocation Location)>();
@@ -105,6 +106,17 @@ internal sealed partial class BeamModuleCompiler
                 var clauses = group.ToArray();
                 peakSlot = argumentBase;
                 frameSize = plannedTupleFrames?.GetValueOrDefault(group.Key, functionFrame) ?? functionFrame;
+                if (argumentBase == 0 && clauses is [var stateArm] && TryEmitDeferredRecordFields(
+                    stateArm,
+                    input,
+                    noMatch,
+                    deferredFailures
+                ))
+                {
+                    frames.Add(group.Key, peakSlot);
+                    continue;
+                }
+
                 if (argumentBase == 0 && clauses is [var checkedArm]
                     && TryEmitCheckedTaggedEntryEffect(checkedArm, input, noMatch))
                 {
@@ -352,6 +364,11 @@ internal sealed partial class BeamModuleCompiler
             {
                 Mark(noMatch);
                 EmitGroupedTupleFallback(fallback, frames);
+            }
+
+            foreach (var (label, at) in deferredFailures)
+            {
+                EmitBooleanCaseFailure(label, at);
             }
 
             // The short record-error exits follow the ordinary entry arms in beam_jump.
