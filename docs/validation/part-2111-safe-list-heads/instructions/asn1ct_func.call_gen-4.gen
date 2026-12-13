@@ -1,0 +1,27 @@
+~ call_gen/4
+{label,1}
+{line,[{location,[97,115,110,49,99,116,95,102,117,110,99,46,101,114,108],57}]}
+{func_info,{atom,asn1ct_func},{atom,call_gen},4}
+{label,2}
+{test,is_function2,{f,1},[{x,2},{integer,2}]}
+{allocate_heap,2,5,4}
+{init_yregs,{list,[{y,0}]}}
+{move,{x,3},{y,1}}
+{put_tuple2,{x,0},{list,[{atom,gen_func},{x,0},{x,1},{x,2}]}}
+{line,[{location,[97,115,110,49,99,116,95,102,117,110,99,46,101,114,108],58}]}
+{call,1,{asn1ct_func,req,1}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,asis},{x,0}]}}
+{move,{x,0},{y,0}}
+{move,nil,{x,1}}
+{move,{y,1},{x,0}}
+{move,{y,0},{y,1}}
+{trim,1,1}
+{line,[{location,[97,115,110,49,99,116,95,102,117,110,99,46,101,114,108],59}]}
+{call,2,{asn1ct_func,call_args,2}}
+{test_heap,6,1}
+{put_list,{x,0},{literal,[[41]]},{x,0}}
+{put_list,{literal,[40]},{x,0},{x,0}}
+{put_list,{y,0},{x,0},{x,0}}
+{call_ext_last,1,{extfunc,asn1ct_gen,emit,1},1}
+

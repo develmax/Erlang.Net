@@ -10710,7 +10710,29 @@ internal sealed partial class BeamModuleCompiler
                     bool headInX = guardFailure is null && tailLiteral is not null
                         && list.Items[count - 1] is Expr.Call or Expr.Tuple;
                     int savedHeadCount = count - (headInX ? 1 : 0);
-                    int?[] items = list.Items.Take(savedHeadCount).Select(item => GuardSlot(item, guardFailure)).ToArray();
+                    // v3_core:safe_list separates effects from safe constructors.
+                    // A tuple of literals and rooted values can stay unbuilt across
+                    // the final call. No tuple field may introduce another effect.
+                    Expr.Tuple?[]? delayedHeads = savedHeadCount > 0 && headInX && owner.SsaTypeInferenceEnabled
+                        && !owner.ModuleOptimizationDisabled && owner.receiveScratchRegisters is null
+                        && list.Items[count - 1] is Expr.Call listProducer && TryResolveOrdinaryCall(listProducer, out _)
+                        && list.Items.Take(savedHeadCount).All(IsSafeListHead)
+                        ? new Expr.Tuple?[savedHeadCount] : null;
+                    int listHeap = count * ConsHeapWords;
+                    int?[] items = new int?[savedHeadCount];
+                    for (int index = 0; index < savedHeadCount; index++)
+                    {
+                        Expr item = list.Items[index];
+                        if (delayedHeads is not null && item is Expr.Tuple pending && !AttributeLiteral.TryNormalizeConstant(item, out _))
+                        {
+                            delayedHeads[index] = pending;
+                            listHeap += pending.Items.Count + 1;
+                            continue;
+                        }
+
+                        items[index] = GuardSlot(item, guardFailure);
+                    }
+
                     Atom? listElementTag = null;
                     if (headInX)
                     {
@@ -10736,19 +10758,33 @@ internal sealed partial class BeamModuleCompiler
 
                     if (listElementTag is not null)
                     {
-                        EmitTaggedRegisterResult(listElementTag, additionalHeapWords: count * ConsHeapWords);
+                        EmitTaggedRegisterResult(listElementTag, additionalHeapWords: listHeap);
                     }
                     else
                     {
-                        owner.Op(TestHeap, BeamWire.UnsignedTag, count * ConsHeapWords);
+                        owner.Op(TestHeap, BeamWire.UnsignedTag, listHeap);
                         owner.Operand(BeamWire.UnsignedTag, Math.Max(tailInX || headInX ? 1 : 0, ReceiveGuardLiveRegisters));
                     }
                     for (int index = count - 1; index >= 0; index--)
                     {
+                        Expr.Tuple? pending = index < savedHeadCount ? delayedHeads?[index] : null;
+                        if (pending is not null)
+                        {
+                            owner.EmitTupleHeader(XRegisterTag, pending.Items.Count, 1);
+                            foreach (Expr listMember in pending.Items)
+                            {
+                                GuardOperand(listMember, listMember is Expr.Variable variable ? variables[variable.Name] : null);
+                            }
+                        }
+
                         owner.instructions.WriteByte(PutList);
                         if (headInX && index == count - 1)
                         {
                             owner.Operand(XRegisterTag, 0);
+                        }
+                        else if (pending is not null)
+                        {
+                            owner.Operand(XRegisterTag, 1);
                         }
                         else
                         {
@@ -11325,6 +11361,14 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(BeamWire.UnsignedTag, member.Index);
             owner.Operand(XRegisterTag, destination);
         }
+
+        private bool IsSafeListHead(Expr item) =>
+            IsRooted(item) || item is Expr.Tuple tuple && tuple.Items.All(IsRooted);
+
+        private bool IsRooted(Expr item) =>
+            AttributeLiteral.TryNormalizeConstant(item, out _)
+            || item is Expr.Variable variable && variables.TryGetValue(variable.Name, out int slot)
+                && slot >= 0 && !deferredPairMembers.ContainsKey(variable.Name);
 
         private bool TryEmitDeferredPairList(Expr.List list, int destination = 0)
         {
@@ -16075,15 +16119,15 @@ internal sealed partial class BeamModuleCompiler
                     After: null, Body: Expr.Call call,
                     Clauses: [{ Guard: null, Patterns: [Pattern.Variable success], Body: Expr.Tuple successful }],
                     Catches: [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
                         {
-                            Guard: null,
-                            Patterns: [Pattern.Tuple
-                            {
-                                Items: [Pattern.Literal { Value: Atom exceptionClass },
+                            Items: [Pattern.Literal { Value: Atom exceptionClass },
                             Pattern.Variable reason, Pattern.Variable { Name: VariableScopeNames.Wildcard }]
-                            }],
-                            Body: Expr.Tuple caught
-                        }]
+                        }],
+                        Body: Expr.Tuple caught
+                    }]
                 })
             {
                 return false;
@@ -16394,10 +16438,10 @@ internal sealed partial class BeamModuleCompiler
                     JumpTo(done);
                 }
                 else if (expression.Clauses is [
-                    {
-                        Guard: null, Patterns: [Pattern.Variable success],
-                        Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                    }]
+                {
+                    Guard: null, Patterns: [Pattern.Variable success],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                }]
                     && success.Name != VariableScopeNames.Wildcard && success.Name == value.Name
                     && !variables.ContainsKey(success.Name))
                 {

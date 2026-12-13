@@ -1,5 +1,7 @@
 # Next steps
 
+Prioritize projection placement around allocations in diameter_etcp, httpd_script_env and log_mf_h. Preserve the new call_gen/4 construction order. [Validation](validation/part-2111-safe-list-heads/README.md).
+
 Resolve the remaining projection and allocation order in scheduler utilization/2 and the six excess allocate widths. Check complete images and retain the two matched closure schedules. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).
 
 Schedule the eight remaining excess allocate frames by common CFG and liveness conditions. Resolve the remaining ASN.1 call_gen/4 frame and Type metadata. Recheck the three exact controls and twelve full images. [Validation](validation/part-2109-owned-heap-trim/README.md).
