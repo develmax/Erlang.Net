@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2118 checks discarded callback order and generated output on Windows ERTS. Four asn1ct_func functions still differ. [Validation](validation/part-2118-short-lived-operands/README.md).
+
 Part 2117 verifies all bytes of cprof and its focused ERTS call-count probes. Wider behavior remains open. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
 
 Part 2116 checks cprof reports at three thresholds and preserves the skip path on incompatible tuple arities. Six cprof sections still differ. [Validation](validation/part-2116-mapped-field-proofs/README.md).

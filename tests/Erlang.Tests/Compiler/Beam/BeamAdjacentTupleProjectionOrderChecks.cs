@@ -36,6 +36,7 @@ internal static class BeamAdjacentTupleProjectionOrderChecks
         object code = Code(image);
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+        VerifyShortLivedOperands();
         object[][] cache = Projections("cache", 2);
         if (cache.Length != 2 || !cache.Select(operands => Value(operands[1])).SequenceEqual([1, 3]))
         {
@@ -108,6 +109,59 @@ internal static class BeamAdjacentTupleProjectionOrderChecks
 
             return instructions.Skip(info + 1).TakeWhile(instruction => Opcode(instruction) != FunctionInfo)
                 .Where(instruction => Opcode(instruction) == GetTupleElement).Select(Operands).ToArray();
+        }
+    }
+
+    private static void VerifyShortLivedOperands()
+    {
+        const string source = """
+            -module(operand_lifetime_probe).
+            -export([guarded/1, send/1, create/1, scan/1, keep/1, forward/1]).
+            -record(data,{lhs=gb_sets:empty(), rhs=gb_trees:empty(), index=2}).
+            guarded({A, B, C}=T) when is_atom(A), is_atom(B), is_integer(C) -> forward({tag,T}).
+            keep({A, B, C}) when is_atom(A), is_atom(B), is_integer(C) -> {C,B,A}.
+            forward(Req) -> gen_server:call(get(marker), Req, infinity).
+            send(Req) -> gen_server:cast(get(marker), Req).
+            create([]) -> S = #data{}, {done, S}.
+            scan(Fd) ->
+                case forward(more) of
+                    [] -> done;
+                    [_|_]=Rows ->
+                        _ = [begin
+                                 ok = file:write(Fd, " "),
+                                 F(Fd, Name)
+                             end || {Name,F} <- Rows],
+                        scan(Fd)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "operand_lifetime_probe.erl"));
+        object[] instructions = Items(code, "Instructions").ToArray();
+        object[] fields = Body("guarded").Where(item => Opcode(item) == GetTupleElement).ToArray();
+        var loop = Body("-scan/1-lc$^0/1-0-");
+        if (fields.Length != 3 || fields.Any(field => Value(Operands(field)[2]) != 1)
+            || Body("send").Any(item => Opcode(item) == Swap)
+            || !Body("forward").Any(item => Opcode(item) == Swap)
+            || Body("create").Select(Opcode).TakeLast(4).SequenceEqual(new byte[] { PutTuple, PutTuple, Deallocate, Return }) == false
+            || !Body("scan").Where(item => Opcode(item) is IsNil or IsNonemptyList).Select(Opcode).SequenceEqual(new byte[] { IsNonemptyList, IsNil })
+            || !loop.Any(item => Opcode(item) == BadMatch)
+            || Array.FindIndex(loop, item => Opcode(item) == GetTupleElement) <= Array.FindIndex(loop, item => Opcode(item) == ExternalCall)
+            || !loop.Any(item => Opcode(item) == TrimFrame)
+            || Body("keep").Where(item => Opcode(item) == GetTupleElement).Select(item => Value(Operands(item)[2])).Distinct().Count() < 2)
+        {
+            throw new InvalidOperationException(string.Join(
+                " / ",
+                new[] { "guarded", "send", "forward", "create", "scan", "-scan/1-lc$^0/1-0-", "keep" }
+                .Select(name => name + " " + string.Join(",", Body(name).Select(Opcode)))
+            ));
+        }
+
+        object[] Body(string name)
+        {
+            object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return instructions[first..end];
         }
     }
 

@@ -1,5 +1,7 @@
 # Next steps
 
+Part 2118 leaves handle_call/3, handle_cast/2, do_get_gen/3 and pull_in_deps/2 in asn1ct_func. Share nested tuple tests before assigning branch-local frames. [Validation](validation/part-2118-short-lived-operands/README.md).
+
 Part 2117 leaves 77 differing functions. Prioritize excess call frames and checked tuple projections. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
 
 Resolve projection and argument order in the four remaining cprof functions. Use the updated list of 81 differing and two extra functions for the cohort. [Validation](validation/part-2116-mapped-field-proofs/README.md).

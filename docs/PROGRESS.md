@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2118 verifies five more functions in asn1ct_func, reaching 194/266 normalized matches and 2/12 whole files. [Validation](validation/part-2118-short-lived-operands/README.md).
+
 Part 2117 matches cprof and eunit byte for byte in the twelve-file cohort. The other ten differ. All three controls match. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
 
 Part 2116 reaches 185 of 266 matching normalized function listings. One of twelve release files and the three separate controls match byte for byte. [Validation](validation/part-2116-mapped-field-proofs/README.md).

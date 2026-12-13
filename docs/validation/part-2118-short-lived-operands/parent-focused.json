@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/orders-independent-tuple-projections"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/orders-independent-tuple-projections",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: guarded 57,58,66,48,66,48,66,45,16,164,6 / send 10,169,78 / forward 10,64,169,78 / create 52,12,172,153,7,64,7,16,164,64,164,18,19 / scan 12,64,64,153,4,52,64,18,19,1,56,64,153,4,64,5,1,153,74 / -scan/1-lc$^0/1-0- 56,65,57,58,66,66,12,64,64,64,64,64,64,153,7,43,64,64,64,153,75,64,64,5,1,64,6,1,52,19,1,16,164,153,78,1,153,72 / keep 57,58,66,48,66,48,66,45,16,164,19\r\n   at Erlang.Tests.BeamAdjacentTupleProjectionOrderChecks.VerifyShortLivedOperands() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamAdjacentTupleProjectionOrderChecks.cs:line 151\r\n   at Erlang.Tests.BeamAdjacentTupleProjectionOrderChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamAdjacentTupleProjectionOrderChecks.cs:line 39\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 2905
+    }
+  ]
+}

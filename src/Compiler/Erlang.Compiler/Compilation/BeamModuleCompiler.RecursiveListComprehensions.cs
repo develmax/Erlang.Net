@@ -2124,6 +2124,156 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitDiscardedRowCallback(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || !owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
+                || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Tuple { Items: [Pattern.Variable value, Pattern.Variable callback] }] }, Pattern.Variable capture],
+                    Body: Expr.Sequence { Items: [var effect, Expr.Call recurse] }
+                } || recurse.Function != function.Name || recurse.Module is not null
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry)
+                || !DistinctBindings(value, callback, capture))
+            {
+                return false;
+            }
+
+            Expr body = effect is Expr.Block block ? block.Body : effect;
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Literal { Value: Atom expected }, Value: Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false, Arguments: [Expr.Variable first, var payload]
+                        } call
+                    } match,
+                        Expr.Apply { Function: Expr.Variable target, Arguments: [Expr.Variable forwarded, Expr.Variable field] } apply
+                    ]
+                } || first.Name != capture.Name || forwarded.Name != capture.Name
+                || target.Name != callback.Name || field.Name != value.Name
+                || !AttributeLiteral.TryNormalizeConstant(payload, out var constant)
+                || function.Clauses[^1].Body is not Expr.Call failure)
+            {
+                return false;
+            }
+
+            // Neither field is live before the effect. Keep the original row
+            // until its result has matched, then release it before call_fun.
+            int skip = Label();
+            int empty = Label();
+            int invalid = Label();
+            int failed = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                2,
+                skip
+            );
+            EmitFrameAllocation(3, 3);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                YRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitConstant(constant, 1);
+            var current = CallLocation(call, location);
+            if (current != location)
+            {
+                owner.EmitLine(current);
+            }
+
+            Call(call.Module, call.Function, 2);
+            owner.Op(ExactEqualTest, LabelTag, failed);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(expected);
+            owner.EmitTuplePart(
+                0,
+                0,
+                1,
+                YRegisterTag
+            );
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                YRegisterTag
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            if (apply.SourceLine != 0 && apply.SourceLine != current.Line)
+            {
+                owner.EmitLine(new BeamSourceLocation(location.File, apply.SourceLine));
+            }
+
+            owner.Op(CallFun, BeamWire.UnsignedTag, apply.Arguments.Count);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                0
+            );
+            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, function.Arity);
+            owner.Operand(LabelTag, entry);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 2);
+            owner.EmitMappingEnd(empty, invalid, failure.SourceLine != 0 ? CallLocation(failure, location) : null);
+            Mark(failed);
+            owner.EmitLine(match.SourceLine == 0 ? current : new BeamSourceLocation(match.PreprocessorFile, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
         private bool TryEmitMappedCallFrame(FunctionDefinition function)
         {
             if (function.RecursiveGenerator is not { Items: [var mapped], Qualifiers: [ComprehensionQualifier.Generator generator, ..] } plan
