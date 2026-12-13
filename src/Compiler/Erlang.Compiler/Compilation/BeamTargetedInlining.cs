@@ -68,7 +68,7 @@ internal static class BeamTargetedInlining
                     {
                         releaseMapCallbacks.Add(signature);
                     }
-                    else if (!IsBoundedReleaseLeaf(candidate, size))
+                    else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size))
                     {
                         continue;
                     }
@@ -437,6 +437,30 @@ internal static class BeamTargetedInlining
                 || releaseTargets.Contains(signature) && !substitutedReleaseTargets.Contains(signature)
                 || exports.Contains(signature) || function.Arity == 0 && function.Name == module.OnLoadFunction;
         }
+    }
+
+    private static bool IsBoundedReleaseDispatch(Clause clause, int baseSize)
+    {
+        if (clause.Body is not Expr.Case
+            {
+                Value: Expr.Call { DynamicRemote: false, Module: not null } selector,
+                Clauses: [{ Guard: null, Patterns: [Pattern.Literal], Body: Expr.Literal },
+                { Guard: null, Patterns: [Pattern.Literal], Body: Expr.Call { Module: null, DynamicRemote: false } continuation }]
+            }
+            || selector.Arguments.Any(a => a is not (Expr.Literal or Expr.Variable))
+            || continuation.Arguments.Any(a => a is not Expr.Variable))
+        {
+            return false;
+        }
+
+        // cerl_inline counts argument transfers and retained clauses. Charge
+        // literal substitutions conservatively, including the failed case arm.
+        long arguments = selector.Arguments.Count + continuation.Arguments.Count;
+        long cost = 2 * CoreApplyWeight + arguments * (CoreArgumentWeight + CoreLiteralWeight)
+            + 3 * CoreClauseWeight + 3 * CoreLiteralWeight;
+        long budget = (long)baseSize + CoreApplyWeight + clause.Patterns.Count;
+
+        return cost < budget && cost < AutomaticInlineEffort;
     }
 
     private static bool IsBoundedReleaseLeaf(Clause clause, int baseSize)

@@ -392,6 +392,183 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRowPlan = "Range values, checked pair projections and dynamic row formatting require distinct live slots.";
+    private const string WrongRangePlan = "The binary position, counter type or private append proof is missing.";
+
+    private static object CompileRange(string source)
+    {
+        var directory = Directory.CreateTempSubdirectory("erlang-range-");
+        try
+        {
+            var path = Path.Combine(directory.FullName, "range_folds.erl");
+            File.WriteAllText(path, source + "\n");
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.4",
+                path,
+                directory.FullName,
+                [],
+                ["inline"],
+                EmitDocumentation: false
+            );
+
+            return Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    private static void VerifyRangePlans()
+    {
+        const string source = """
+            -module(range_folds).
+            -export([read/1,seek/2,mark/3,print/2,convert/2,render/4,show/3]).
+            render(F,P,[{empty,M,E}|T],O) ->
+                R={empty,probe:build("plain",[F,P,M:describe(E)])},
+                [R|render(F,P,T,O)];
+            render(F,P,[{K,M,E}|T],O) ->
+                A=K,B=A,S=snippet(F,A,B,O),
+                R=probe:build("extended",[F,probe:location(A),P,M:describe(E),S]),
+                L=A,[{{F,L},R}|render(F,P,T,O)];
+            render(_,_,[],_) -> [].
+            show(F,[{empty,M,E}|T],O) ->
+                probe:print("short",[F,M:describe(E)]),show(F,T,O);
+            show(F,[{K,M,E}|T],O) ->
+                A=K,B=A,S=snippet(F,A,B,O),
+                probe:print("long",[F,probe:location(A),M:describe(E),S]),show(F,T,O);
+            show(_,[],_) -> done.
+            snippet(F,A,B,O) ->
+                case probe:flag(skip,O) of true -> ""; false -> region(F,A,B) end.
+            region(F,A,B) when is_integer(A) -> region(F,{A,2},B);
+            region(F,A,B) when is_integer(B) -> region(F,A,{B,-2});
+            region(F,{A,I},{B,J}) ->
+                case probe:read(F) of
+                    {yes,Bin} ->
+                        C=case probe:encoding(Bin) of missing -> probe:default(); V -> V end,
+                        D=if A=:=B -> 1; true -> 2 end,
+                        case scan(Bin,4,A-D) of
+                            {found,S} -> window(S,C,A,I,B,J,D);
+                            missing -> ""
+                        end;
+                    {no,_} -> ""
+                end.
+            window(S,C,A,I,B,J,D) ->
+                case collect(S,C,A-D,B+D) of
+                    [] -> "";
+                    L ->
+                        Short=case length(L)=<5+D of
+                            true -> L;
+                            false ->
+                                X=lists:sublist(L,1+D),
+                                Y=lists:reverse(lists:sublist(lists:reverse(L),2+D)),
+                                X++[{1,"!"}]++Y
+                        end,
+                        R=visit(Short,A,I,B,J),
+                        [[print(K,V) || {K,V} <:- R],33]
+                end.
+            collect(<<>>,_,_,_) -> [];
+            collect(S,C,N,K) when N=<K ->
+                {H,T}=split(S,<<>>),
+                [{N,convert(H,C)}|collect(T,C,N+1,K)];
+            collect(_,_,_,_) -> [].
+            visit([{K,V}=P|T],A,I,B,J) when K=:=A,B=:=A ->
+                Z=mark(V,I,J),expand(Z,P,T,A,I,B,J);
+            visit([{K,V}=P|T],A,I,B,J) when K=:=A ->
+                Z=mark(V,I,probe:size(V)+2),expand(Z,P,T,A,I,B,J);
+            visit([{_K,_V}=P|T],A,I,B,J) ->
+                [P|visit(T,A,I,B,J)];
+            visit([],_,_,_,_) -> [].
+            expand([],P,T,A,I,B,J) -> [P|visit(T,A,I,B,J)];
+            expand(Z,{K,_}=P,T,A,I,B,J) -> [P,{-K,Z}|visit(T,A,I,B,J)].
+            read(B) -> split(B,<<>>).
+            seek(B,N) -> scan(B,4,N-2).
+            scan(B,N,N) -> {found,B};
+            scan(<<7,T/binary>>,A,B) -> scan(T,A+2,B);
+            scan(<<19,7,T/binary>>,A,B) -> scan(T,A+2,B);
+            scan(<<_,T/binary>>,A,B) -> scan(T,A,B);
+            scan(<<>>,_,_) -> missing.
+            split(<<7,T/binary>>,A) -> {A,T};
+            split(<<19,7,T/binary>>,A) -> {A,T};
+            split(<<H,T/binary>>,A) -> split(T,<<A/binary,H>>);
+            split(<<>>,A) -> {A,<<>>}.
+            mark(_,A,B) when B<A -> [];
+            mark(L,A,A) -> mark(L,A,A+1);
+            mark(L,A,B) -> pad(L,A,B,2).
+            pad([12|T],A,B,I) when I<A -> [12|pad(T,A,B,I+1)];
+            pad([_|T],A,B,I) when I<A -> [33|pad(T,A,B,I+1)];
+            pad(_,_,B,I) -> fill(I,B).
+            fill(I,B) when I<B -> [64|fill(I+1,B)];
+            fill(_,_) -> "".
+            print(N,T) -> {S,W}=size_text(N),["#",probe:format("~p",[W,S]),T,"!"].
+            size_text(N) ->
+                S=integer_to_list(abs(N)),W=max(3,length(S)),
+                if N<0 -> {"",W}; true -> {S,W} end.
+            convert(B,E) ->
+                case probe:decode(B,E) of
+                    S when is_list(S) -> S;
+                    {bad,S,_} -> S;
+                    {partial,S,_} -> S
+                end.
+            """;
+        object code = CompileRange(source);
+        if (!Body("scan").Any(i => Opcode(i) == SelectValue)
+            || Body("split").Count(i => Opcode(i) == SetBinaryPosition) != 4
+            || Body("pad").Any(i => Opcode(i) == TailLocalCall)
+            || !Body("convert").Any(i => Opcode(i) == SelectValue)
+            || Body("print").Any(i => Opcode(i) == BadMatch)
+            || Body("size_text").Count(i => Opcode(i) == Return) != 2)
+        {
+            throw new InvalidOperationException(WrongRangePlan);
+        }
+
+        var mapper = Items(code, "Functions").Select(fn => (string)Property(fn, "Name"))
+            .Single(name => name.StartsWith("-window/", StringComparison.Ordinal));
+        var interval = Body("region");
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        var limit = Items(Body("fill").Single(i => Opcode(i) == IsLess), "Operands").Last();
+        if (Property(limit, "TypeIndex") is not int index || (long)Property(types[index], "Minimum") != 2
+            || !types.Any(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit))
+        {
+            throw new InvalidOperationException(WrongRangePlan);
+        }
+
+        if (Body("render").Count(i => Opcode(i) == TrimFrame) != 4
+            || Body("show").Count(i => Opcode(i) == TrimFrame) != 3
+            || Body("window").Any(i => Opcode(i) == BadMatch)
+            || Body("collect").Any(i => Opcode(i) == BadMatch)
+            || !Body("visit").Any(i => Opcode(i) == TrimFrame)
+            || Body("expand").Count(i => Opcode(i) == Return) != 2
+            || Body(mapper).Count(i => Opcode(i) == GetTupleElement) != 2
+            || Body(mapper).Any(i => Opcode(i) == IsTuple)
+            || Array.FindIndex(interval, i => Opcode(i) == GetTupleElement) > Array.FindLastIndex(interval, i => Opcode(i) == IsTuple
+                && Value(Items(i, "Operands").Last()) == 2))
+        {
+            throw new InvalidOperationException(WrongRowPlan);
+        }
+
+        code = CompileRange(source.Replace("-export([read", "-export([split/2,visit/5,read", StringComparison.Ordinal));
+        if (!Body(mapper).Any(i => Opcode(i) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongRowPlan);
+        }
+
+        if (Items(Property(code, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
+        {
+            throw new InvalidOperationException(WrongRangePlan);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -420,6 +597,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchLifetimes();
         VerifyMessageLifetimes();
         VerifyCheckedFolds();
+        VerifyRangePlans();
 
         return Task.CompletedTask;
 

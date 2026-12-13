@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2128 reused C# frame scheduling, call proofs and type encoding against pinned Apache-2.0 cerl_inline, beam_ssa_type, beam_ssa_pre_codegen and beam_trim. No dependency added. [Validation](validation/part-2128-source-range-folds/README.md).
+
 Part 2127 reused C# record proofs, closure capture ordering and list constructors with pinned Apache-2.0 beam_ssa_type, beam_ssa_pre_codegen and beam_trim. No dependency added. [Validation](validation/part-2127-checked-header-folds/README.md).
 
 Part 2126 reused C# pattern, record, type and call utilities with pinned Apache-2.0 beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency added. [Validation](validation/part-2126-message-dispatch/README.md).

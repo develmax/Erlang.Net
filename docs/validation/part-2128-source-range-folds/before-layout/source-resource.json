@@ -1,0 +1,68 @@
+{
+  "Passed": false,
+  "PlanSha256": "A24976761EF92A0A311467EEBC9BDE593F4ABC3A9A60C232CB75C7CC030DC221",
+  "Dependencies": 5779,
+  "Failures": [
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AppendChainFrame.cs",
+      "HashMode": "Raw",
+      "Expected": "510714F4097C407DF09DBA7266D07D32AF881BD71A3A94B05002D4F10C302353",
+      "Actual": "488C4697BD76368FBF985B01A24BE9AF8DDE3EDAE42FC239B8E2487F10685C1C"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ArithmeticListEntry.cs",
+      "HashMode": "Raw",
+      "Expected": "8B43D897F5A1CC2A4222FF90B4E43B26AB582622F18E5DB839581E6299B1D9A0",
+      "Actual": "1751B34B7508B7D32439C2F98CFC119830ACCC9AFDAC709FAC580BBC3ABE1EDC"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BinaryLengthConsumer.cs",
+      "HashMode": "Raw",
+      "Expected": "053F0E4133AB03CB81BA1B3D2AC002BFE3518D932B373733AB1099B3B4D82F87",
+      "Actual": "B159A06E25FBD2BF4541966EEE4E14473513165B800BD40C756F8B541EB26DDF"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CheckedCallSequence.cs",
+      "HashMode": "Raw",
+      "Expected": "39236E1B75734A816390144A55C6707D20BB07EDB4D34439E2A2D38FED2D04A3",
+      "Actual": "9D83C6E7F106E838BCCE9D2016BD616E4AED5B5C1558421AA8C2EE8C62237AAD"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PackedConsArithmetic.cs",
+      "HashMode": "Raw",
+      "Expected": "3DE0B996ACD2FAFD00FED26743A02536142D9E4B63E4125C347F46AD1D95B855",
+      "Actual": "75353B8690883B88B1BE91AB30B33E004379BE00D32D8C4E8A78BB1C052976CC"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PositionedDelimiters.cs",
+      "HashMode": "Raw",
+      "Expected": "72B76009E93D3E7D2E7366B0DFFCEFACD62DB2689E867A805642704DE42DE7B7",
+      "Actual": "AD61510D0B176C5BB0D71277AD10744E95256A300E139D56A86915D20160C627"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedConsRecursion.cs",
+      "HashMode": "Raw",
+      "Expected": "DCCF684DEA02D2DA61107FDAF073686E46EFD5453E767A536398F6DD98463903",
+      "Actual": "11D3031C4EF0FF5F17A7F53ED83FF7D4B2B62086F0178B32BF0C06CC00720839"
+    },
+    {
+      "Check": "Dependency",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamTargetedInlining.cs",
+      "HashMode": "Raw",
+      "Expected": "B19D3CAD6BC1645F47F43E7F670E008451C01FF3CC11BA81C30982A260D32546",
+      "Actual": "EAC0BB1A79465E5B701CB49880B47C3CD70AE51F9686AAF804A77A6F556ED6D6"
+    }
+  ],
+  "BuildOrVmExecuted": false,
+  "NativeExecuted": false,
+  "SourcePlanWritten": false,
+  "FullSourceMembershipClaimed": false,
+  "WholeContractsClosed": 0
+}

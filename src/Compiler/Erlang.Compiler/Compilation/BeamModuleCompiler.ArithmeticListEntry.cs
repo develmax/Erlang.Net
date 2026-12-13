@@ -6,6 +6,300 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record IntervalPlan(
+            Expr.Case Decision,
+            Expr.Call Read,
+            Atom Ok,
+            Atom Error,
+            Expr.Call Inspect,
+            Atom Missing,
+            Expr.Call Default,
+            Integer Same,
+            Integer Different,
+            Expr.Call Search,
+            Expr.Binary Offset,
+            Expr.Call Continue
+        );
+
+        private IntervalPlan? ReadIntervalPlan(FunctionDefinition function)
+        {
+            if (function.Clauses is not [var a, var b,
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable input, Pattern.Tuple { Items: [Pattern.Variable start, Pattern.Variable from] },
+                    Pattern.Tuple { Items: [Pattern.Variable end, Pattern.Variable to] }],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable data] } read,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom ok }, Pattern.Variable buffer] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                Expr.Match
+                                {
+                                    Pattern: Pattern.Variable codec, Value: Expr.Case
+                                    {
+                                        Value: Expr.Call { Arguments: [Expr.Variable source] } inspect,
+                                        Clauses: [
+                                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom missing }], Body: Expr.Call { Arguments: [] } fallback },
+                                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable same }]
+                                    }
+                                },
+                                Expr.Match
+                                {
+                                    Pattern: Pattern.Variable amount, Value: Expr.If
+                                    {
+                                        Clauses: [
+                                        {
+                                            Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable lower, Right: Expr.Variable upper },
+                                            Body: Expr.Literal { Value: Integer equal }
+                                        },
+                                        { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: Expr.Literal { Value: Integer different } }]
+                                    }
+                                },
+                                Expr.Case
+                                {
+                                    Value: Expr.Call
+                                    {
+                                        Module: null, DynamicRemote: false, Arguments: [
+                                    Expr.Variable bytes, Expr.Literal, Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Minus,
+                                            Left: Expr.Variable baseValue, Right: Expr.Variable delta
+                                        } offset]
+                                    } search,
+                                    Clauses: [
+                                    {
+                                        Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom found }, Pattern.Variable payload] }],
+                                        Body: Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 7 } next
+                                    },
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom absent }], Body: Expr.Literal { Value: Nil } }]
+                                }]
+                            }
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom error }, var ignored] }],
+                            Body: Expr.Literal { Value: Nil }
+                        }]
+                    } decision
+                }]
+                || !ReadPairNormalization(
+                    a,
+                    1,
+                    function.Name,
+                    out _
+                ) || !ReadPairNormalization(
+                    b,
+                    2,
+                    function.Name,
+                    out _
+                )
+                || !DistinctBindings(
+                    input,
+                    start,
+                    from,
+                    end,
+                    to,
+                    buffer,
+                    codec,
+                    other,
+                    amount,
+                    payload
+                )
+                || !IsWildcard(ignored) || ok.Equals(error) || input.Name != data.Name || source.Name != buffer.Name
+                || other.Name != same.Name || lower.Name != start.Name || upper.Name != end.Name
+                || bytes.Name != buffer.Name || baseValue.Name != start.Name || delta.Name != amount.Name
+                || !MatchesVariables(
+                    next.Arguments,
+                    payload,
+                    codec,
+                    start,
+                    from,
+                    end,
+                    to,
+                    amount
+                )
+                || equal.Value < int.MinValue || equal.Value > int.MaxValue || different.Value < int.MinValue || different.Value > int.MaxValue
+                || !TryResolveOrdinaryCallTarget(read, out _) || !TryResolveOrdinaryCallTarget(inspect, out _)
+                || !TryResolveOrdinaryCallTarget(fallback, out _) || !entries.ContainsKey((next.Function, 7))
+                || !localFunctions.TryGetValue((search.Function, 3), out var scanner) || owner.IsDeclaredNative((search.Function, 3))
+                || scanner.Clauses.Any(row => !(row.Body is Expr.Tuple { Items: [Expr.Literal pairTag, _] } && pairTag.Value.Equals(found)
+                    || row.Body is Expr.Literal atom && atom.Value.Equals(absent)
+                    || row.Body is Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 3 } recursive && recursive.Function == scanner.Name)))
+            {
+                return null;
+            }
+
+            return new(
+                decision,
+                read,
+                ok,
+                error,
+                inspect,
+                missing,
+                fallback,
+                equal,
+                different,
+                search,
+                offset,
+                next
+            );
+        }
+
+        private static bool MatchesVariables(IReadOnlyList<Expr> arguments, params Pattern.Variable[] expected) =>
+            arguments.Count == expected.Length && arguments.Select(expr => (expr as Expr.Variable)?.Name).SequenceEqual(expected.Select(v => v.Name));
+
+        private bool ReadPairNormalization(
+            Clause row,
+            int index,
+            string name,
+            out Term constant
+        )
+        {
+            constant = null!;
+            if (!HasUnconditionalParameters(row) || row.Guard is not Expr.Call guard
+                || !MatchesDispatchGuard(guard, IsInteger, ((Pattern.Variable)row.Patterns[index]).Name)
+                || row.Body is not Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 3 } call || call.Function != name
+                || call.Arguments[index] is not Expr.Tuple { Items: [Expr.Variable value, var suffix] }
+                || value.Name != ((Pattern.Variable)row.Patterns[index]).Name || !TryFoldSourceConstant(suffix, out constant))
+            {
+                return false;
+            }
+
+            return call.Arguments.Select((arg, i) => i == index
+                || arg is Expr.Variable input && input.Name == ((Pattern.Variable)row.Patterns[i]).Name).All(valid => valid);
+        }
+
+        private bool TryEmitIntervalDispatch(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 3 || ReadIntervalPlan(function) is not { } plan)
+            {
+                return false;
+            }
+
+            int pairBranch = 0;
+            for (int i = 1; i <= 2; i++)
+            {
+                var clause = function.Clauses[i - 1];
+                ReadPairNormalization(
+                    clause,
+                    i,
+                    function.Name,
+                    out var constant
+                );
+                int other = Label();
+                owner.Op(IsInteger, LabelTag, other);
+                owner.Operand(XRegisterTag, i);
+                EmitOwnedRecordHeap(3, 3);
+                owner.EmitTupleHeader(XRegisterTag, 2, i);
+                owner.Operand(XRegisterTag, i);
+                owner.LiteralOperand(constant);
+                EmitPreparedTail((Expr.Call)clause.Body, location);
+                Mark(other);
+                pairBranch = other;
+            }
+
+            owner.frameEntryTupleReads.Add((pairBranch, 1, 1, 3));
+            int success = Label();
+            int retain = Label();
+            int separate = Label();
+            int join = Label();
+            int empty = Label();
+            int invalid = Label();
+            EmitTupleShapeTest(
+                XRegisterTag,
+                1,
+                2,
+                failure
+            );
+            owner.EmitTuplePart(1, 1, 3);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                2,
+                failure
+            );
+            EmitFrameAllocation(4, 7);
+            EmitFrameInitialization(0, 3);
+            SaveOutgoingX(3, 4);
+            SaveOutgoingX(2, 5);
+            SaveOutgoingX(1, 6);
+            SaveRequestField(2, 1, 3);
+            var at = EmitBranchCall(plan.Read, location);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                invalid
+            );
+            owner.EmitTuplePart(0, 0, 1);
+            EmitAtomMatrixSelection(
+                1,
+                invalid,
+                new[] { (Key: plan.Ok, Target: success), (Key: plan.Error, Target: empty) }
+                .OrderBy(arm => arm.Key, Comparer<Atom>.Create(CompareAtoms))
+            );
+            Mark(success);
+            SaveRequestField(0, 1, 2);
+            ReloadOutgoingY(2, 0);
+            at = EmitBranchCall(plan.Inspect, at);
+            SaveOutgoingX(0, 1);
+            owner.EmitAtomTest(0, plan.Missing.Name, retain);
+            EmitFrameInitialization(1, 2);
+            EmitBranchCall(plan.Default, at);
+            SaveOutgoingX(0, 1);
+            Mark(retain);
+            for (int i = 5; i <= 6; i++)
+            {
+                owner.Op(GetTupleElement, YRegisterTag, i);
+                owner.Operand(BeamWire.UnsignedTag, 0);
+                owner.Operand(YRegisterTag, i);
+            }
+
+            owner.Op(ExactEqualTest, LabelTag, separate);
+            owner.Operand(YRegisterTag, 6);
+            owner.Operand(YRegisterTag, 5);
+            owner.EmitConstant(plan.Same, 0, YRegisterTag);
+            JumpTo(join);
+            Mark(separate);
+            owner.EmitConstant(plan.Different, 0, YRegisterTag);
+            Mark(join);
+            var previous = location;
+            owner.EmitArithmeticLine(plan.Offset.SourceLine, ref previous);
+            EmitCheckedArithmetic(plan.Offset.Operator, 0);
+            owner.Operand(YRegisterTag, 6);
+            owner.EmitTypedRegister(
+                0,
+                IntegerTypeBits,
+                (long)System.Numerics.BigInteger.Min(plan.Same.Value, plan.Different.Value),
+                (long)System.Numerics.BigInteger.Max(plan.Same.Value, plan.Different.Value),
+                YRegisterTag
+            );
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitConstant(((Expr.Literal)plan.Search.Arguments[1]).Value, 1);
+            ReloadOutgoingY(2, 0);
+            EmitFrameInitialization(2, 3);
+            EmitBranchCall(plan.Search, previous);
+            owner.Op(IsTuple, LabelTag, empty);
+            owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+            owner.EmitTuplePart(0, 1, 0);
+            ReloadOutgoingY(0, 6);
+            ReloadOutgoingY(1, 1);
+            ReloadOutgoingY(3, 5);
+            ReloadOutgoingY(4, 3);
+            ReloadOutgoingY(5, 4);
+            ReloadOutgoingY(6, 2);
+            EmitTailLocal(owner.LocalCallTarget(plan.Continue.Function, 7, entries[(plan.Continue.Function, 7)]), 7, 7);
+            Mark(empty);
+            owner.EmitConstant(Nil.Value, 0);
+            owner.EmitFrameReturn(7);
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(plan.Decision));
+
+            return true;
+        }
+
         private bool TryEmitArithmeticListEntry(FunctionDefinition function, int functionInfo)
         {
             int input = ReadNilBeforeConsInput(function.Clauses, out var ordered);

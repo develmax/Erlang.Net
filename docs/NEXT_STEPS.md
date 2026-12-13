@@ -1,5 +1,7 @@
 # Next steps
 
+Run the local connected regression on the frozen compiler and prioritize the remaining release corpus by shared causes. [Validation](validation/part-2128-source-range-folds/README.md).
+
 Finish sys_messages, then run the connected local regression and refresh acceptance evidence. [Validation](validation/part-2127-checked-header-folds/README.md).
 
 Finish httpd_script_env and sys_messages with a fresh file check after each group. [Validation](validation/part-2126-message-dispatch/README.md).

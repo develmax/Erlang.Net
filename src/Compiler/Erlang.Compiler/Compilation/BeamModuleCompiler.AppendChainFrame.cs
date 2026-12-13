@@ -6,6 +6,305 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record RangeWindow(
+            Expr.Call Collect,
+            Expr.Binary Offset,
+            Expr.Binary Limit,
+            Expr.Call Count,
+            Expr.Binary Threshold,
+            Expr.Call Prefix,
+            Expr.Binary PrefixCount,
+            Expr.Call Reverse,
+            Expr.Call Slice,
+            Expr.Binary SuffixCount,
+            Expr.Call Restore,
+            Expr.Binary Append,
+            Term Separator,
+            Expr.Call Transform,
+            Expr.Call Map,
+            Term Tail,
+            long Minimum,
+            long Maximum
+        );
+
+        private RangeWindow? ReadRangeWindow(FunctionDefinition function)
+        {
+            if (function.Arity != 7 || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable data, Pattern.Variable state, Pattern.Variable start, Pattern.Variable from,
+                    Pattern.Variable end, Pattern.Variable to, Pattern.Variable amount],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Module: null, DynamicRemote: false, Arguments: [Expr.Variable input, Expr.Variable context,
+                    Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable x, Right: Expr.Variable delta } offset,
+                    Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Variable y, Right: Expr.Variable increment } limit]
+                        } collect,
+                        Clauses: [{ Guard: null, Patterns: [var nil], Body: Expr.Literal { Value: Nil } },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable list], Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Match
+                                {
+                                    Pattern: Pattern.Variable shortened, Value: Expr.Case
+                                    {
+                                        Value: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.LessOrEqual, Left: Expr.Call
+                                            {
+                                                Function: AutoImportNames.Length,
+                                                Arguments: [Expr.Variable measured]
+                                            } length, Right: Expr.Binary threshold
+                                        }
+                                    } check
+                                },
+                            Expr.Match { Pattern: Pattern.Variable result, Value: Expr.Call { Module: null, DynamicRemote: false } transform },
+                            Expr.List { Tail: null, Items: [Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable rows] } map, Expr.Literal tail] }]
+                            }
+                        }]
+                    }
+                }]
+                || !IsEmptyListPattern(nil) || !ReadBooleanBranches(check, out var yes, out var no)
+                || yes is not Expr.Variable keep || no is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Variable before, Value: Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Sublist,
+                            Arguments: [Expr.Variable original, Expr.Binary prefixCount]
+                        } prefix
+                    },
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Variable after, Value: Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Reverse,
+                            Arguments: [Expr.Call
+                            {
+                                Module: ListModuleNames.Module, Function: ListModuleNames.Sublist, Arguments: [
+                            Expr.Call { Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, Arguments: [Expr.Variable source] } reverse,
+                            Expr.Binary suffixCount]
+                            } slice]
+                        } restore
+                    },
+                    Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append, Left: Expr.Variable left,
+                        Right: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append, Left: Expr.List { Items: [var middle], Tail: null },
+                            Right: Expr.Variable right
+                        }
+                    } append]
+                }
+                || !DistinctBindings(
+                    data,
+                    state,
+                    start,
+                    from,
+                    end,
+                    to,
+                    amount,
+                    list,
+                    shortened,
+                    result,
+                    before,
+                    after
+                )
+                || data.Name != input.Name || context.Name != state.Name || x.Name != start.Name || y.Name != end.Name
+                || amount.Name != delta.Name || amount.Name != increment.Name || !owner.ResolvesErlangBif(length)
+                || !IsBound(threshold, amount) || !IsBound(prefixCount, amount) || !IsBound(suffixCount, amount)
+                || measured.Name != list.Name || original.Name != list.Name || source.Name != list.Name || keep.Name != list.Name
+                || left.Name != before.Name || right.Name != after.Name || !TryFoldSourceConstant(middle, out var separator)
+                || !MatchesVariables(
+                    transform.Arguments,
+                    shortened,
+                    start,
+                    from,
+                    end,
+                    to
+                ) || rows.Name != result.Name
+                || !entries.ContainsKey((transform.Function, 5)) || !entries.ContainsKey((map.Function, 1))
+                || !localFunctions.TryGetValue((collect.Function, 4), out var producer) || owner.IsDeclaredNative((producer.Name, 4))
+                || ReadRangeCollection(producer) is null)
+            {
+                return null;
+            }
+
+            long minimum = long.MaxValue;
+            long maximum = long.MinValue;
+            if (!HasOnlyLocalCalls(
+                function,
+                7,
+                (caller, call) =>
+            {
+                if (caller.Arity != 3 || ReadIntervalPlan(caller) is not { } plan || !ReferenceEquals(plan.Continue, call))
+                {
+                    return false;
+                }
+
+                minimum = Math.Min(minimum, Math.Min((long)plan.Same.Value, (long)plan.Different.Value));
+                maximum = Math.Max(maximum, Math.Max((long)plan.Same.Value, (long)plan.Different.Value));
+
+                return true;
+            }
+            ))
+            {
+                return null;
+            }
+
+            return new(
+                collect,
+                offset,
+                limit,
+                length,
+                threshold,
+                prefix,
+                prefixCount,
+                reverse,
+                slice,
+                suffixCount,
+                restore,
+                append,
+                separator,
+                transform,
+                map,
+                tail.Value,
+                minimum,
+                maximum
+            );
+
+            static bool IsBound(Expr.Binary operation, Pattern.Variable amount) =>
+                operation is { Operator: ErlangOperators.Plus, Left: Expr.Literal { Value: Integer value }, Right: Expr.Variable variable }
+                && variable.Name == amount.Name && value.Value >= int.MinValue && value.Value <= int.MaxValue;
+        }
+
+        private bool TryEmitRangeWindow(FunctionDefinition function)
+        {
+            if (ReadRangeWindow(function) is not { } plan)
+            {
+                return false;
+            }
+
+            int present = Label();
+            int shorten = Label();
+            int join = Label();
+            var at = location;
+            owner.EmitArithmeticLine(plan.Offset.SourceLine, ref at);
+            EmitCheckedArithmetic(plan.Offset.Operator, 7);
+            owner.EmitTypedRegister(2, NumberTypeBits);
+            Delta(6, XRegisterTag);
+            owner.Operand(XRegisterTag, 7);
+            owner.EmitArithmeticLine(plan.Limit.SourceLine, ref at);
+            EmitCheckedArithmetic(plan.Limit.Operator, 8);
+            owner.Operand(XRegisterTag, 4);
+            Delta(6, XRegisterTag);
+            owner.Operand(XRegisterTag, 8);
+            EmitFrameAllocation(9, 6);
+            EmitFrameInitialization(0, 1);
+            for (int slot = 1; slot <= 5; slot++)
+            {
+                SaveOutgoingX(7 - slot, slot);
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                8,
+                XRegisterTag,
+                3
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                7,
+                XRegisterTag,
+                2
+            );
+            at = EmitBranchCall(plan.Collect, at);
+            SaveOutgoingX(0, 0);
+            owner.Op(IsNil, LabelTag, present);
+            owner.EmitTypedRegister(0, ProperListTypeBits);
+            owner.EmitFrameReturn(6);
+            Mark(present);
+            owner.EmitCallLine(plan.Count, at);
+            at = CallLocation(plan.Count, at);
+            EmitUnaryGc(plan.Count.Function, 1);
+            owner.EmitTypedRegister(0, ConsTypeBits);
+            owner.Operand(XRegisterTag, 0);
+            Add(plan.Threshold, 1);
+            long threshold = (long)((Integer)((Expr.Literal)plan.Threshold.Left).Value).Value;
+            owner.Op(IsGreaterOrEqual, LabelTag, shorten);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                plan.Minimum + threshold,
+                plan.Maximum + threshold
+            );
+            owner.EmitTypedRegister(
+                0,
+                IntegerTypeBits,
+                1,
+                ListLengthTypeMaximum
+            );
+            ReloadOutgoingY(0, 0);
+            JumpTo(join);
+            Mark(shorten);
+            Add(plan.PrefixCount, 0);
+            ReloadOutgoingY(0, 0);
+            at = EmitBranchCall(plan.Prefix, at);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            at = EmitBranchCall(plan.Reverse, at);
+            Add(plan.SuffixCount, 1);
+            EmitFrameInitialization(1, 2);
+            at = EmitBranchCall(plan.Slice, at);
+            at = EmitBranchCall(plan.Restore, at);
+            EmitOwnedRecordHeap(2, 1);
+            EmitBranchCons(() => owner.LiteralOperand(plan.Separator), 0, 1);
+            ReloadOutgoingY(0, 0);
+            EmitFrameInitialization(0, 1);
+            owner.EmitArithmeticLine(plan.Append.SourceLine, ref at);
+            EmitAppend();
+            Mark(join);
+            for (int slot = 2; slot <= 5; slot++)
+            {
+                ReloadOutgoingY(slot, 6 - slot);
+            }
+
+            EmitRangeTrim(6, 0);
+            at = EmitBranchCall(plan.Transform, at);
+            at = EmitBranchCall(plan.Map, at);
+            EmitOwnedRecordHeap(2, 1);
+            owner.Op(PutList, XRegisterTag, 0);
+            owner.LiteralOperand(Term.List(plan.Tail));
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn();
+
+            return true;
+
+            void Delta(int index, int tag) =>
+                owner.EmitTypedRegister(
+                    index,
+                    IntegerTypeBits,
+                    plan.Minimum,
+                    plan.Maximum,
+                    tag
+                );
+
+            void Add(Expr.Binary operation, int live)
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                EmitCheckedArithmetic(operation.Operator, live);
+                Delta(1, YRegisterTag);
+                owner.LiteralOperand(((Expr.Literal)operation.Left).Value);
+                owner.Operand(XRegisterTag, 1);
+            }
+        }
+
         private bool TryEmitProjectedAppendChain(FunctionDefinition function)
         {
             if (function.Clauses is not [
