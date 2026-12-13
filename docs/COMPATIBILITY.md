@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2123 verified selected snmp_app skeleton and failure paths in Windows ERTS. No registered MFA changes. Five images still differ. [Validation](validation/part-2123-closed-list-domains/README.md).
+
 Part 2122 checked scheduler timing, paired samples and failure paths in Windows ERTS. Six images still differ. No registered MFA changes. [Validation](validation/part-2122-utilization-joins/README.md).
 
 Part 2121 verified log_mf_h on selected Windows ERTS file and failure paths. Seven images still differ. No registered MFA changes. [Validation](validation/part-2121-checked-call-results/README.md).

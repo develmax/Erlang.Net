@@ -6,6 +6,134 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCheckedPairContinuations(FunctionDefinition function, int failure)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [{ Guard: null } clause])
+            {
+                return false;
+            }
+
+            var body = SkipIgnoredLiterals(clause.Body);
+            if (clause.Patterns is [Pattern.Variable input, Pattern.Variable data]
+                && body is Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable left, Expr.Variable right] } call,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple
+                        {
+                            Items: [Pattern.Literal { Value: Atom tag },
+                            Pattern.Variable { Name: VariableScopeNames.Wildcard } or Erlang.Pattern.Any]
+                        }], Body: Expr.Literal result
+                    },
+                    { Guard: null, Patterns: [Pattern.Variable alternative], Body: Expr.Variable unchanged }
+                    ]
+                } && DistinctBindings(input, data, alternative) && input.Name == left.Name && data.Name == right.Name
+                && alternative.Name == unchanged.Name && TryResolveOrdinaryCallTarget(call, out var module))
+            {
+                int other = Label();
+                EmitFrameAllocation(2, 0);
+                owner.EmitCallLine(call, location);
+                Call(module, call.Function, 2);
+                owner.EmitRecordTest(
+                    other,
+                    XRegisterTag,
+                    0,
+                    tag,
+                    2
+                );
+                owner.EmitConstant(result.Value, 0);
+                owner.EmitFrameReturn();
+                Mark(other);
+                owner.EmitFrameReturn();
+
+                return true;
+            }
+
+            if (clause.Patterns is not [Pattern.Variable state, var nil] || !IsEmptyListPattern(nil)
+                || body is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom expected }, Pattern.Variable payload] } pair,
+                        Value: Expr.Call { Arguments.Count: 0 } produce
+                    },
+                    Expr.Match { Pattern: Pattern.Variable saved, Value: Expr.Call { Arguments.Count: 0 } prepare },
+                    Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable first, Expr.Variable second] } effect, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom success }], Body: Expr.Tuple response },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable error], Body: Expr.Sequence
+                            { Items: [Expr.Call { Arguments.Count: 0 } cleanup, Expr.Variable returned] }
+                        }
+                    ]
+                    }
+                ]
+                } || !DistinctBindings(
+                    state,
+                    payload,
+                    saved,
+                    error
+                )
+                || first.Name != state.Name || second.Name != saved.Name || returned.Name != error.Name || !ReturnsMatchedTuple(pair, response)
+                || !TryResolveOrdinaryCallTarget(produce, out var producer) || !TryResolveOrdinaryCallTarget(prepare, out var preparation)
+                || !TryResolveOrdinaryCallTarget(effect, out var action) || !TryResolveOrdinaryCallTarget(cleanup, out var release))
+            {
+                return false;
+            }
+
+            int failed = Label();
+            int badMatch = Label();
+            owner.Op(IsNil, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            EmitFrameAllocation(1, 2);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(0, 1);
+            owner.EmitCallLine(produce, location);
+            Call(producer, produce.Function, 0);
+            SaveOutgoingX(0, 0);
+            owner.EmitRecordTest(
+                badMatch,
+                XRegisterTag,
+                0,
+                expected,
+                2
+            );
+            owner.EmitCallLine(prepare, CallLocation(produce, location));
+            Call(preparation, prepare.Function, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.MoveToX0(YRegisterTag, 1);
+            EmitFrameInitialization(1, 2);
+            owner.EmitCallLine(effect, CallLocation(prepare, location));
+            Call(action, effect.Function, 2);
+            SaveOutgoingX(0, 1);
+            owner.EmitAtomTest(0, success.Name, failed);
+            owner.MoveToX0(YRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+            Mark(failed);
+            TrimConsumedInput(1);
+            owner.EmitLine(CallLocation(cleanup, location));
+            Call(release, cleanup.Function, 0);
+            owner.MoveToX0(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            EmitResultFailure(
+                badMatch,
+                CallLocation(produce, location),
+                BadMatch,
+                0
+            );
+
+            return true;
+        }
+
         private static Pattern UnwrapResultPattern(Pattern pattern, out Pattern.Variable? variable)
         {
             if (pattern is AliasPattern alias && TryReadPatternAlias(alias, out var name, out var shape))

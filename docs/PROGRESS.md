@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2123 reached 7/12 exact Windows release images. All 17 snmp_app entries and 5,548 bytes agree. [Validation](validation/part-2123-closed-list-domains/README.md).
+
 Part 2122 reached 6/12 exact Windows release images. All 20 scheduler entries and 9,424 bytes agree. [Validation](validation/part-2122-utilization-joins/README.md).
 
 Part 2121 reached 5/12 exact Windows release images. All 17 log_mf_h entries and 8,592 bytes agree. [Validation](validation/part-2121-checked-call-results/README.md).

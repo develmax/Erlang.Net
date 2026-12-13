@@ -53,7 +53,6 @@ internal sealed partial class BeamModuleCompiler(
         BeamModuleMetadata metadata
     )
     {
-        int declaredCount = functions.Count(function => !function.IsInlineFailure);
         var callbackInfo = ReadCallbackInfo();
         int callbackLabels = callbackInfo is { } callbacks
             ? BehaviourInfoLabels - (callbacks.Callbacks.Equals(callbacks.Optional) ? 1 : 0)
@@ -81,6 +80,8 @@ internal sealed partial class BeamModuleCompiler(
             }
         }
 
+        (functions, sourceLines) = RemoveCoveredPairFallbacks(functions, sourceLines);
+        int declaredCount = functions.Count(function => !function.IsInlineFailure);
         (functions, sourceLines) = ExtractClosedComprehensions(functions, sourceLines);
         IndexEntryMatchedMapUpdates(functions);
         using var code = instructions;

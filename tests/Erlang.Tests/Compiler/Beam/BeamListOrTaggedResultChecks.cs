@@ -112,8 +112,82 @@ internal static class BeamListOrTaggedResultChecks
             end.
         """;
 
+    private const string WrongDomain = "Only a closed set of pair tags may eliminate the last list arm and its helper.";
+
+    private static void VerifyPairDomains()
+    {
+        const string source = """
+            -module(pair_domain).
+            -export([open/2, begin_run/2, wrap/2]).
+            open(K,[]) ->
+                {ready,P}=probe:open(),
+                Items=items(),
+                case visit(K,Items) of
+                    done -> {ready,P};
+                    Other -> probe:close(), Other
+                end.
+            items() -> collect([east,west],[]).
+            collect([],[]) ->
+                case defaults() of
+                    [] -> [];
+                    L when is_list(L) -> V=probe:read(L), [{east,V}]
+                end;
+            collect([],A) -> lists:reverse(A);
+            collect([Key|Keys],A) ->
+                case probe:option(store,Key) of
+                    {found,V} -> collect(Keys,[{Key,V}|A]);
+                    _ -> collect(Keys,A)
+                end.
+            defaults() -> lists:dropwhile(fun(X) -> X =:= 1 end,probe:defaults()).
+            visit(_,[]) -> done;
+            visit(K,[{east,V}|Rest]) ->
+                case begin_run(K,V) of done -> visit(K,Rest); Error -> Error end;
+            visit(K,[{west,V}|Rest]) ->
+                case wrap(K,V) of done -> visit(K,Rest); Error -> Error end;
+            visit(K,[V|Rest]) -> report(V), visit(K,Rest).
+            report(V) -> probe:report(V).
+            begin_run(K,V) -> case probe:begin_run(K,V) of {started,_} -> done; Error -> Error end.
+            wrap(K,V) -> case probe:wrap(K,V) of {started,_} -> done; Error -> Error end.
+            """;
+        object code = Compile(source);
+        if (HasReport(code) || !HasReport(Compile(source.Replace("[east,west]", "[east,west,south]", StringComparison.Ordinal)))
+            || !HasReport(Compile(source.Replace("open/2,", "visit/2,open/2,", StringComparison.Ordinal)))
+            || !HasReport(Compile(source.Replace("visit(K,Items)", "visit(K,[unknown|Items])", StringComparison.Ordinal)))
+            || !HasReport(Compile(source.Replace("visit(K,[{east,V}|Rest]) ->", "visit(K,[{east,V}|Rest]) when is_atom(V) ->", StringComparison.Ordinal))))
+        {
+            throw new InvalidOperationException(WrongDomain);
+        }
+
+        var open = Body("open");
+        var collect = Body("collect");
+        var visit = Body("visit");
+        int check = Array.FindIndex(open, item => Opcode(item) == IsTaggedTuple);
+        if (check <= 0
+            || Opcode(open[check - 1]) != Move || !open.Any(item => Opcode(item) == TrimFrame)
+            || collect.Count(item => Opcode(item) == IsNil) != 2 || visit.Count(item => Opcode(item) == Allocate) != 2
+            || visit.Any(item => Opcode(item) is IsTuple or IsTaggedTuple)
+            || Body("wrap").Count(item => Opcode(item) == Return) != 2)
+        {
+            throw new InvalidOperationException(WrongDomain);
+        }
+
+        static object Compile(string text) => Code(CodeGeneration.CompileBeamModule(text, "pair_domain.erl"));
+
+        static bool HasReport(object module) => Items(module, "Functions").Any(item => (string)Property(item, "Name") == "report");
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
+        VerifyPairDomains();
         object code = Code(CodeGeneration.CompileBeamModule(Source, SourceName));
         object[] instructions = Items(code, "Instructions").ToArray();
         string[] atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
