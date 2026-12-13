@@ -74,31 +74,46 @@ internal sealed partial class BeamModuleCompiler
             int arity = function.Arity;
             bool preserveTuple = projected.Count != 0;
             int slots = captureNames.Length + (preserveTuple ? 1 : 0);
-            int skip = Label();
+            bool proven = function.HasProvenRecursiveTupleInput && preserveTuple && arity == 1;
+            int skip = proven ? 0 : Label();
             int empty = Label();
             owner.EmitNonemptyList(0, empty);
-            owner.EmitListParts(
-                0,
-                XRegisterTag,
-                arity,
-                XRegisterTag,
-                0
-            );
-            EmitTupleShapeTest(
-                XRegisterTag,
-                arity,
-                input.Items.Count,
-                skip
-            );
-            EmitFrameAllocation(arity + (preserveTuple ? 1 : 0), slots);
-            if (preserveTuple)
+            if (proven)
             {
-                owner.MoveRegister(
-                    XRegisterTag,
-                    arity,
+                EmitFrameAllocation(arity, slots);
+                owner.EmitListParts(
+                    0,
                     YRegisterTag,
+                    0,
+                    XRegisterTag,
                     0
                 );
+            }
+            else
+            {
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    arity,
+                    XRegisterTag,
+                    0
+                );
+                EmitTupleShapeTest(
+                    XRegisterTag,
+                    arity,
+                    input.Items.Count,
+                    skip
+                );
+                EmitFrameAllocation(arity + (preserveTuple ? 1 : 0), slots);
+                if (preserveTuple)
+                {
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        arity,
+                        YRegisterTag,
+                        0
+                    );
+                }
             }
 
             for (int register = arity - 1; register > 0; register--)
@@ -150,8 +165,12 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, 0);
             owner.Operand(XRegisterTag, 0);
             owner.EmitFrameReturn(slots);
-            Mark(skip);
-            EmitRecursiveListMappingRejection(function, entry, arity);
+            if (!proven)
+            {
+                Mark(skip);
+                EmitRecursiveListMappingRejection(function, entry, arity);
+            }
+
             EmitRecursiveListMappingEnd(function, empty);
 
             return true;

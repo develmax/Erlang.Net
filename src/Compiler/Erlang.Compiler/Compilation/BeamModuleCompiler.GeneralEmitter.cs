@@ -9480,7 +9480,8 @@ internal sealed partial class BeamModuleCompiler
             Expr? guard,
             int failure,
             Func<string, (long Lower, long Upper)?>? integerBounds = null,
-            int? integerGuardRegister = null
+            int? integerGuardRegister = null,
+            int? integerCapture = null
         )
         {
             if (guard is Expr.GuardAlternatives compoundAlternatives
@@ -9496,7 +9497,8 @@ internal sealed partial class BeamModuleCompiler
                     conjunction.Left,
                     failure,
                     integerBounds,
-                    integerGuardRegister
+                    integerGuardRegister,
+                    integerCapture
                 );
 
                 int? checkedInteger = ReadEntryTypeGuard(clause, conjunction.Left) is { Opcode: IsInteger } integerType
@@ -9508,7 +9510,8 @@ internal sealed partial class BeamModuleCompiler
                         conjunction.Right,
                         failure,
                         integerBounds,
-                        checkedInteger
+                        checkedInteger,
+                        integerCapture
                     )
                     : conjunction with { Left = left };
             }
@@ -9585,6 +9588,11 @@ internal sealed partial class BeamModuleCompiler
                             bounds.Lower,
                             bounds.Upper
                         );
+                    }
+                    else if (opcode is IsLess or IsGreaterOrEqual && integerCapture is int captured
+                        && operand is Expr.Variable parameter && ArgumentRegister(clause, parameter.Name) == captured)
+                    {
+                        owner.EmitTypedRegister(captured, IntegerTypeBits);
                     }
                     else if (opcode == IsGreaterOrEqual && comparesIntegerLiteral && integerGuardRegister is int checkedRegister
                         && operand is Expr.Variable checkedVariable && ArgumentRegister(clause, checkedVariable.Name) == checkedRegister)

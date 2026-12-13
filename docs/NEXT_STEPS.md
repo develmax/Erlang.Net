@@ -1,5 +1,7 @@
 # Next steps
 
+Resolve projection and argument order in the four remaining cprof functions. Use the updated list of 81 differing and two extra functions for the cohort. [Validation](validation/part-2116-mapped-field-proofs/README.md).
+
 Track proven tuple shapes and captured integer types through recursive helpers, then reconcile the remaining branch frames and operand order. [Validation](validation/part-2115-cons-element-proofs/README.md).
 
 Use the function difference table to prioritize checked projections, generator proofs and frame slot ordering. Retain both counter states in the cprof checks. [Validation](validation/part-2114-sibling-generators/README.md).

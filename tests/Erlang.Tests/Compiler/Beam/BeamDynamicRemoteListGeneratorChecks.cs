@@ -10,7 +10,7 @@ internal static class BeamDynamicRemoteListGeneratorChecks
     internal const string TestName = "compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer";
     private const string Source = """
         -module(beam_dynamic_remote_list_generator).
-        -export([run/3, protected/2, siblings/3, unknown/1]).
+        -export([run/3, protected/2, siblings/3, unknown/1, ordered/1, mismatch/1, guarded/2]).
 
         siblings(Module, Source, Limit) ->
             Cells = [begin
@@ -20,6 +20,18 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             Numbers = [Cell || [N|_] = Cell <- Cells, is_integer(N)],
             Selected = [Cell || Cell = [N|_] <- Numbers, N >= Limit],
             [{Pair, Key} || [Key|Pair] <- Selected].
+
+        ordered(Source) ->
+            Rows = [{Item, marker} || Item <- Source],
+            [{Y, X} || {X, Y} <- lists:reverse(lists:sort(Rows))].
+
+        mismatch(Source) ->
+            Rows = [{Item, marker, extra} || Item <- Source],
+            [{Y, X} || {X, Y} <- Rows].
+
+        guarded(Source, Limit) when is_integer(Limit) ->
+            Cells = [[N|item] || N <- Source],
+            [Row || [X|_] = Row <- Cells, X >= Limit].
 
         unknown(Source) ->
             Cells = [Value || Value <- Source],
@@ -64,14 +76,32 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             throw new InvalidOperationException("Only a producer of cons cells can discharge the inner list test.");
         }
 
-        byte[] Opcodes(string name)
+        byte[] ordered = Opcodes("-ordered/1-lc$^1/1-1-");
+        if (ordered.Contains(TestArity) || ordered.Contains(IsTuple)
+            || !Opcodes("-mismatch/1-lc$^1/1-1-").Contains(TestArity)
+            || !HasTypedLimit("-guarded/2-lc$^1/1-1-") || HasTypedLimit("-siblings/3-lc$^2/1-2-"))
+        {
+            throw new InvalidOperationException("Generator proofs require a matching tuple arity and a dominating integer guard.");
+        }
+
+        bool HasTypedLimit(string name)
+        {
+            object comparison = Body(name).Single(item => (byte)Property(Property(item, "Definition"), "Opcode") == IsGreaterOrEqual);
+            object limit = ((IEnumerable)Property(comparison, "Operands")).Cast<object>().Last();
+
+            return limit.GetType().GetProperty("TypeIndex")!.GetValue(limit) is int;
+        }
+
+        byte[] Opcodes(string name) => Body(name).Select(item => (byte)Property(Property(item, "Definition"), "Opcode")).ToArray();
+
+        object[] Body(string name)
         {
             object function = ((IEnumerable)Property(code, "Functions")).Cast<object>()
                 .Single(item => (string)Property(item, "Name") == name);
             int start = (int)Property(function, "FirstInstructionIndex");
             int end = (int)Property(function, "EndInstructionIndex");
 
-            return instructions[start..end].Select(item => (byte)Property(Property(item, "Definition"), "Opcode")).ToArray();
+            return instructions[start..end];
         }
 
         var module = BeamModule.Prepare(image, new BeamDependencySelection([ErlangModuleNames.Module]));
@@ -105,6 +135,13 @@ internal static class BeamDynamicRemoteListGeneratorChecks
             if (!Term.List(cell).Equals(await module.Invoke(context, "unknown", [Term.List(other, cell, Nil.Value)])))
             {
                 throw new InvalidOperationException("A list with unknown elements must still skip non-cons rows.");
+            }
+
+            if (!Nil.Value.Equals(await module.Invoke(context, "mismatch", [Term.List(first, second)]))
+                || !Term.List(new Cons(second, Term.A("item"))).Equals(
+                    await module.Invoke(context, "guarded", [Term.List(first, second), second])))
+            {
+                throw new InvalidOperationException("Mismatched tuple rows must be skipped and the captured threshold retained.");
             }
 
             Term rows = Term.List(Term.Tuple(ok, first), other, Term.Tuple(ok, second));

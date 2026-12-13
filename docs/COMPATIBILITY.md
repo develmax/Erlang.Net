@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2116 checks cprof reports at three thresholds and preserves the skip path on incompatible tuple arities. Six cprof sections still differ. [Validation](validation/part-2116-mapped-field-proofs/README.md).
+
 Part 2115 checks filter and pair construction with known cons cells and a mixed unknown input. Active and inactive cprof observations agree on Windows. [Validation](validation/part-2115-cons-element-proofs/README.md).
 
 Part 2114 verifies selected cprof reports with inactive and active counters. Seven sections of the generated file still differ. [Validation](validation/part-2114-sibling-generators/README.md).

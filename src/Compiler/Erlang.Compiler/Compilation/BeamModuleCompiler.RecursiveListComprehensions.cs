@@ -1170,10 +1170,36 @@ internal sealed partial class BeamModuleCompiler
                 localFunctions,
                 exclusion.Position
             );
+        // An already materialized list of tuples retains its element shape
+        // through unary sort and reverse. A different arity must still skip.
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
+            && appendTail is null && filter is null && orderedFilters is null && captures.Length == 0
+            && item is Pattern.Tuple row && row.Items.All(field => field is Pattern.Variable)
+            && mapped is Expr.Tuple && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple produced)
+        {
+            hasProvenTupleInput = row.Items.Count == produced.Items.Count;
+        }
+
         bool provenCells = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && !generator.Strict && !discarded && appendTail is null
             && (retainedCons || item is Pattern.List)
             && HasConsComprehensionInput(parentClause, comprehension, source);
+        int? integerCapture = null;
+        if (provenCells && retainedCons && parentClause.Guard is { } parentGuard)
+        {
+            // The recursive call forwards each captured argument unchanged.
+            for (int index = 0; index < captures.Length; index++)
+            {
+                string name = captures[index];
+                if (parentClause.Patterns.Any(pattern => pattern is Pattern.Variable variable && variable.Name == name)
+                    && ProvesIntegerArgument(parentGuard, name))
+                {
+                    integerCapture = index + 1;
+                    break;
+                }
+            }
+        }
+
         bool properSource = provenCells || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
@@ -1202,6 +1228,7 @@ internal sealed partial class BeamModuleCompiler
             // Here the result is constructed from a nil base, a recursive call, and optional cons cells.
             HasProperListResult = !discarded && !properSource && appendTail is null,
             HasProvenRecursiveConsInput = provenCells,
+            RecursiveIntegerCapture = integerCapture,
             HasProvenRecursiveTupleInput = hasProvenTupleInput,
             HasProvenRecursiveTupleFilterInput = hasProvenTupleFilterInput,
             IsStrictRecursiveListMapper = generator.Strict
@@ -1453,8 +1480,35 @@ internal sealed partial class BeamModuleCompiler
     } call && (call is { Module: "lists", Function: "reverse" or "sort" }
         || call is { Module: "maps", Function: "keys" or "values" or "to_list" });
 
-    private static bool HasConsComprehensionInput(Clause clause, Expr.ListComprehension consumer, Expr source)
+    private bool ProvesIntegerArgument(Expr guard, string name) => guard switch
     {
+        Expr.Call
+        {
+            Function: AutoImportNames.IsInteger, DynamicRemote: false, Arguments: [Expr.Variable variable]
+        } test => variable.Name == name && ResolvesErlangBif(test),
+        Expr.Binary { Operator: ErlangOperators.AndAlso } both =>
+            ProvesIntegerArgument(both.Left, name) || ProvesIntegerArgument(both.Right, name),
+        Expr.GuardAlternatives { Items.Count: > 0 } alternatives =>
+            alternatives.Items.All(item => ProvesIntegerArgument(item, name)),
+        _ => false
+    };
+
+    private static Expr? ReadListProducerElement(Clause clause, Expr.ListComprehension consumer, Expr source) =>
+        ReadListProducerElement(
+            clause,
+            consumer,
+            source,
+            out _
+        );
+
+    private static Expr? ReadListProducerElement(
+        Clause clause,
+        Expr.ListComprehension consumer,
+        Expr source,
+        out Pattern? singleGenerator
+    )
+    {
+        singleGenerator = null;
         // Only the unary list operations preserve the element set without
         // introducing a callback or another tail.
         while (source is Expr.Call
@@ -1471,19 +1525,33 @@ internal sealed partial class BeamModuleCompiler
                 Items: [var value], Qualifiers: [ComprehensionQualifier.Generator generator, ..]
             } producer)
         {
-            return false;
+            return null;
         }
 
-        // A successful iteration contributes either a constructed cons or
-        // an existing cell that passed this generator's alias pattern.
+        if (producer.Qualifiers.Skip(1).All(qualifier => qualifier is ComprehensionQualifier.Filter))
+        {
+            singleGenerator = generator.Pattern;
+        }
+
         while (value is Expr.Block or Expr.Sequence { Items.Count: > 0 })
         {
             value = value is Expr.Block block ? block.Body : ((Expr.Sequence)value).Items[^1];
         }
 
+        return value;
+    }
+
+    private static bool HasConsComprehensionInput(Clause clause, Expr.ListComprehension consumer, Expr source)
+    {
+        Expr? value = ReadListProducerElement(
+            clause,
+            consumer,
+            source,
+            out Pattern? generator
+        );
+
         return value is Expr.List { Items.Count: > 0 }
-            || value is Expr.Variable cell && generator.Pattern is AliasPattern alias
-                && producer.Qualifiers.Skip(1).All(qualifier => qualifier is ComprehensionQualifier.Filter)
+            || value is Expr.Variable cell && generator is AliasPattern alias
                 && IsRetainedConsAlias(alias, cell.Name);
     }
 

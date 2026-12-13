@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2116 reuses entry guard emission and comprehension dominance with pinned Apache-2.0 OTP beam_call_types and beam_ssa_type rules. No dependency was added. [Validation](validation/part-2116-mapped-field-proofs/README.md).
+
 Part 2115 reuses the C# dominance analysis and recursive cons emitter with pinned Apache-2.0 OTP beam_ssa_type and beam_types. No dependency was added. [Validation](validation/part-2115-cons-element-proofs/README.md).
 
 Part 2114 reuses C# recursive list planning, sibling numbering and lexical captures with pinned Apache-2.0 OTP v3_core lc_tq1. No dependency was added. [Validation](validation/part-2114-sibling-generators/README.md).

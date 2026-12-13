@@ -214,7 +214,12 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (CanEmitSeparateEntryGuard(guardClause, condition))
                 {
-                    _ = EmitEntryGuardPrefix(guardClause, condition, failure);
+                    _ = EmitEntryGuardPrefix(
+                        guardClause,
+                        condition,
+                        failure,
+                        integerCapture: function.RecursiveIntegerCapture
+                    );
                 }
                 else if (condition is Expr.Binary { Operator: ErlangOperators.AndAlso } conjunction)
                 {
