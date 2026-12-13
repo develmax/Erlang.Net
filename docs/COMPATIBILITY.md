@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2110 checks selected SNMP startup, cprof analysis and scheduler utilization behavior on Windows OTP. All three release images still differ. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).
+
 Part 2109 verifies selected frame liveness rules and Windows ERTS behavior for ASN.1 output and Diameter accept, message delivery and close notification. [Validation](validation/part-2109-owned-heap-trim/README.md).
 
 Part 2108 verifies local result types through tuple projections and rechecks the pinned xmerl DOM and error observations. [Validation](validation/part-2108-atom-through-projection/README.md).

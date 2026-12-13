@@ -274,7 +274,13 @@ internal sealed partial class BeamModuleCompiler
                             && body[index].Operands.Any(value => SameProjectionRegister(value, old)))
                         || Enumerable.Range(start, load - start + 1)
                             .Where(index => body[index].Definition.Opcode != InitYRegisters)
-                            .Sum(index => body[index].Operands.Count(value => SameProjectionRegister(value, old))) != 2)
+                            .Sum(index => body[index].Operands.Count(value => SameProjectionRegister(value, old))) != 2
+                        && !HasLocalResultDefinition(
+                            body,
+                            start,
+                            spill,
+                            old
+                        ))
                     {
                         continue;
                     }
@@ -374,6 +380,37 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return (output.ToArray(), entries);
+    }
+
+    private static bool HasLocalResultDefinition(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int spill,
+        BeamOperand slot
+    )
+    {
+        // Previous lifetimes of this physical slot do not interfere when
+        // its latest definition dominates the outgoing read in one block.
+        for (int index = spill - 1; index > start; index--)
+        {
+            BeamInstruction instruction = body[index];
+            if (instruction.Definition.Opcode is Label or Allocate or AllocateHeap or TrimFrame)
+            {
+                return false;
+            }
+
+            if (instruction.Definition.Opcode == Move && instruction.Operands[1] == slot)
+            {
+                return instruction.Operands[0] is { Kind: BeamOperandParameters.X, Value.IsZero: true };
+            }
+
+            if (instruction.Operands.Any(value => SameProjectionRegister(value, slot)))
+            {
+                return false;
+            }
+        }
+
+        return false;
     }
 
     private sealed partial class BeamProjectionFlow

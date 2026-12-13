@@ -1808,6 +1808,11 @@ internal sealed partial class BeamModuleCompiler(
         code = ForwardRetiredOutgoingProjections(code, labelCount) ?? code;
         code = ForwardGcBifCallArguments(code, labelCount) ?? code;
         code = ScheduleProjectedClosureCall(code, labelCount) ?? code;
+        if (SchedulePostCallClosureArguments(code, labelCount) is { } closureArguments)
+        {
+            code = ReuseRetiredInputForCallResult(closureArguments, labelCount) ?? closureArguments;
+        }
+
         code = ReusePreCallConstructorInputs(code, labelCount) ?? code;
         code = TrimIndependentCallFrames(code, labelCount) ?? code;
         code = SeparateCheckedWaitFrame(code, labelCount) ?? code;

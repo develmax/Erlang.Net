@@ -286,6 +286,14 @@ internal static class BeamCallResultExchangeChecks
             }
         }
 
+        if (Apply(Shape(true, redefine: true)) is not { } reused
+            || !reused.SequenceEqual(Shape(true, compacted: true, redefine: true))
+            || Apply(Shape(true, liveInput: true, redefine: true)) is not null
+            || Apply(Shape(true, bypass: true, redefine: true)) is not null)
+        {
+            throw new InvalidOperationException(UnsafeExchange);
+        }
+
         if (Apply(Shape(true, reserveHeap: true)) is not { } combined
             || !combined.SequenceEqual(Shape(true, compacted: true, reserveHeap: true))
             || Apply(Shape(true, liveInput: true, reserveHeap: true)) is not null)
@@ -307,7 +315,8 @@ internal static class BeamCallResultExchangeChecks
         bool liveInput = false,
         bool bypass = false,
         bool dependentCopy = false,
-        bool reserveHeap = false
+        bool reserveHeap = false,
+        bool redefine = false
     )
     {
         byte old = compacted ? Y(0) : Y(1);
@@ -323,6 +332,7 @@ internal static class BeamCallResultExchangeChecks
         byte[] keep = liveInput ? [Move, old, X(1)] : [];
         byte width = U(compacted ? 1 : 2);
         byte[] allocation = reserveHeap ? [AllocateHeap, width, U(2), U(1)] : [Allocate, width, U(1)];
+        byte[] definition = redefine ? [ExternalCall, U(1), U(0), Move, X(0), old] : [];
         byte[] construction = reserveHeap ? [PutList, X(0), A(0), X(0)] : [];
 
         return
@@ -333,7 +343,7 @@ internal static class BeamCallResultExchangeChecks
                 1,
                 1
             ),
-            .. allocation, .. initial, Move, X(0), old, .. construction, .. bypassed,
+            .. allocation, .. initial, Move, X(0), old, .. definition, .. construction, .. bypassed,
             ExternalCall, U(1), U(0), .. exchange, Move, A(1), dependentCopy ? argument : second,
             .. outgoing, Line, U(1), ExternalCall, U(2), U(1), Label, U(3), .. keep,
             Move, saved, X(0), Deallocate, U(compacted ? 1 : 2), Return, EndCode

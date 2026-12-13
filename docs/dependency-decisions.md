@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2110 reuses existing .NET frame ownership, argument cycles and slot liveness for post-call closures. The pinned Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen supply the reference. No dependency was added. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).
+
 Part 2109 reuses C# frame ownership and trim liveness and uses the pinned Apache-2.0 OTP beam_trim and the fixed send operands as reference. No dependency was added. [Validation](validation/part-2109-owned-heap-trim/README.md).
 
 Part 2108 reuses C# local call result inference and preserves that fact over nonclobbering tuple projections. The pinned Apache-2.0 OTP beam_ssa_type and beam_call_types describe the source type and its annotation. No dependency was added. [Validation](validation/part-2108-atom-through-projection/README.md).

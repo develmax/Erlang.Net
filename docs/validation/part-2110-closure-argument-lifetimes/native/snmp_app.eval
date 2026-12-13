@@ -1,0 +1,9 @@
+[Image] = init:get_plain_arguments(),
+{module,snmp_app} = code:load_abs(filename:rootname(Image)),
+ok = application:set_env(snmp,included_applications,[]),
+ok = application:set_env(snmp,test_inet_backends,[]),
+{ok,Pid} = snmp_app:start(normal,[]),
+true = is_pid(Pid),
+unlink(Pid),
+ok = gen_server:stop(Pid),
+io:format("~p~n",[{snmp_app,ok}]),halt().
