@@ -46,6 +46,29 @@ internal sealed partial class BeamModuleCompiler(
     private readonly Dictionary<int, int> deferredEntries = [];
     private IReadOnlySet<(string Name, int Arity)> exportedFunctions = new HashSet<(string, int)>();
 
+    // Route the inlined failure to the local definition list when the
+    // dispatch is inside a lifted callback. This is independent of whether
+    // the module also contains comprehension helpers.
+    private static bool HasLiftedInlineFailure(
+        IReadOnlyList<FunctionDefinition> functions,
+        int declaredCount
+    )
+    {
+        var failures = functions.Skip(declaredCount).Where(f => f.IsInlineFailure)
+            .Select(f => (f.Name, f.Arity)).ToHashSet();
+        if (failures.Count == 0)
+        {
+            return false;
+        }
+
+        return functions.Take(declaredCount)
+            .SelectMany(f => LocalFunctionEntries.ClauseExpressions(f.Clauses))
+            .SelectMany(LocalFunctionEntries.Walk).OfType<Expr.Fun>()
+            .SelectMany(fun => LocalFunctionEntries.ClauseExpressions(fun.Clauses))
+            .SelectMany(LocalFunctionEntries.Walk).OfType<Expr.Call>()
+            .Any(call => call.Module is null && !call.DynamicRemote && failures.Contains((call.Function, call.Arguments.Count)));
+    }
+
     internal byte[] Emit(
         IReadOnlyList<FunctionDefinition> functions,
         IReadOnlyList<BeamSourceLocation> sourceLines,
@@ -85,7 +108,7 @@ internal sealed partial class BeamModuleCompiler(
         (functions, sourceLines) = ExtractClosedComprehensions(functions, sourceLines);
         // Inlined failure stubs precede the lifted definitions in Core.
         // Reversed local emission therefore puts them after the closures.
-        if (hasMixedRecursiveDefinitions)
+        if (hasMixedRecursiveDefinitions || automaticCoreInlining && HasLiftedInlineFailure(functions, declaredCount))
         {
             foreach (var helper in functions.Skip(declaredCount).Where(item => item.IsInlineFailure))
             {
@@ -1497,6 +1520,7 @@ internal sealed partial class BeamModuleCompiler(
         code = RefineListFallbacksAfterNilTest(code, labelCount) ?? code;
         code = EliminateGuardedEntryInitializations(code, labelCount) ?? code;
         code = BypassRejectedConsRetry(code, labelCount) ?? code;
+        code = BypassNilForCheckedCons(code, labelCount) ?? code;
         if (RemoveFinalLiteralAndNilRetryProjections(code, labelCount) is { } sharedRetries)
         {
             code = KeepTupleCarrierAcrossTagTest(sharedRetries, labelCount) ?? sharedRetries;
@@ -1855,6 +1879,7 @@ internal sealed partial class BeamModuleCompiler(
         }
 
         code = ScheduleRetiredCallInputs(code, labelCount);
+        code = FoldPackedCallExchanges(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

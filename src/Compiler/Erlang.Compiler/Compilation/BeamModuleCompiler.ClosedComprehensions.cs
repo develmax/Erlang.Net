@@ -58,6 +58,20 @@ internal sealed partial class BeamModuleCompiler
                 declared,
                 localFunctions
             )
+                ?? GeneralEmitter.ExtractPairedMaps(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
+                ?? GeneralEmitter.ExtractCursorPairs(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
                 ?? ExtractNestedListGenerators(function, locations[index], declared)
                 ?? ExtractRecursiveListGenerators(
                     function,

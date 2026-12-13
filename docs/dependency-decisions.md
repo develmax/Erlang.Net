@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2148 reuses the direct emitter, existing frame trim planner, tuple read scheduling, guard and type writer, and SDK collections. Pinned Apache-2.0 OTP cerl_inline, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_types, beam_ssa_codegen, beam_clean and beam_trim guide definition order, type bounds and lifetimes. No new dependency. [Validation](validation/part-2148-callback-streams/README.md).
+
 Part 2147 reuses the direct compiler, lexical closure planning, local call graph and BEAM type writer. Pinned Apache-2.0 OTP v3_core, beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen guide definition order, map and tuple facts, callback safety and frame placement. No new dependency. [Validation](validation/part-2147-closure-rows/README.md).
 
 Part 2146 reuses C# capture analysis, call resolution, match commands and register allocation. Apache-2.0 OTP beam_ssa_throw, beam_ssa_type, beam_kernel_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide handler scopes, type proofs and allocation. No new dependency. [Validation](validation/part-2146-guarded-cursors/README.md).

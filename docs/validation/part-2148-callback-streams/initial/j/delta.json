@@ -1,0 +1,79 @@
+{
+  "dbg_istk": {
+    "total": 33,
+    "equal": 32,
+    "old": 14,
+    "gained": [
+      "'-backtrace/2-lc$^0/1-0-'/1",
+      "'-delayed_stacktrace/2-fun-1-'/2",
+      "backtrace/2",
+      "delayed_stacktrace/0",
+      "delayed_stacktrace/2",
+      "delayed_to_external/0",
+      "in_use_p/2",
+      "init/1",
+      "line/1",
+      "normalize/1",
+      "pop/0",
+      "pop/1",
+      "pop/2",
+      "push/3",
+      "stack_frame/2",
+      "stack_frame/3",
+      "stack_level/1",
+      "stacktrace/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-backtrace/2-lc$^0/1-0-'/1",
+      "'-delayed_stacktrace/2-fun-1-'/2",
+      "backtrace/2",
+      "delayed_stacktrace/0",
+      "delayed_stacktrace/2",
+      "delayed_to_external/0",
+      "in_use_p/2",
+      "init/1",
+      "line/1",
+      "normalize/1",
+      "pop/0",
+      "pop/1",
+      "pop/2",
+      "push/3",
+      "stack_frame/2",
+      "stack_frame/3",
+      "stack_level/1",
+      "stacktrace/3"
+    ]
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 23,
+    "old": 16,
+    "gained": [
+      "'-hooke_attraction/5-anonymous-0-'/5",
+      "'-inlined-composition/2-'/2",
+      "'-mapfoldl/3-anonymous-0-'/3",
+      "'-step/3-anonymous-0-'/4",
+      "point_attraction/4",
+      "step/2",
+      "step/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-coulomb_repulsion/4-anonymous-0-'/5",
+      "'-coulomb_repulsion/4-fun-0-'/5",
+      "'-hooke_attraction/5-anonymous-0-'/5",
+      "'-hooke_attraction/5-fun-0-'/5",
+      "'-inlined-composition/2-'/2",
+      "'-mapfoldl/3-anonymous-0-'/3",
+      "'-step/2-anonymous-0-'/3",
+      "'-step/3-anonymous-0-'/4",
+      "composition/2",
+      "coulomb_repulsion/4",
+      "hooke_attraction/5",
+      "point_attraction/4",
+      "step/2",
+      "step/3"
+    ]
+  }
+}

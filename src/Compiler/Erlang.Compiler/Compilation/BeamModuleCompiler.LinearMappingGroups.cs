@@ -15,7 +15,8 @@ internal sealed partial class BeamModuleCompiler
             return assigned;
 
         if (coreOrdinal != 0 || closure.SelfName is not null || closure.Clauses.Count < 2
-            || owner.Clauses is not [{ Guard: null } parent] || !HasTupleParameter(closure)
+            || owner.Clauses is not [var parent] || !HasTupleParameter(closure)
+            || parent.Guard is { } guard && LocalFunctionEntries.Walk(guard).Any(e => e is not (Expr.Binary or Expr.Variable or Expr.Call or Expr.Literal))
             || LocalFunctionEntries.Walk(parent.Body).Count(node => node is Expr.Fun or Expr.ListComprehension
                 or Expr.MapComprehension or Expr.BinaryComprehension or Expr.Receive) != 1)
             return null;
@@ -237,6 +238,42 @@ internal sealed partial class BeamModuleCompiler
                 || owner.receiveScratchRegisters is not null || function.IsInlineFailure
                 || owner.IsDeclaredNative((function.Name, function.Arity)))
                 return false;
+
+            if (function.Clauses is [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable parameter],
+                    Body: Expr.Call { Arguments: [Expr.Fun { SelfName: null, Clauses.Count: > 1 } callback, ..] } call
+                }] && !IsWildcard(parameter) && HasClosureInputs(callback, [parameter]) && TryResolveOrdinaryCallTarget(call, out _)
+                && callback.Clauses.Any(arm => arm.Patterns.Any(p => p is Erlang.Pattern.Tuple or AliasPattern)))
+            {
+                // No live value crosses a call. Reserve x1 for the input
+                // when making a unary callback or for a pending accumulator.
+                if (call.Arguments is [_, Expr.Variable list] && list.Name == parameter.Name)
+                {
+                    owner.EmitClosureAllocation(0, 1, 1);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        XRegisterTag,
+                        1
+                    );
+                    EmitGeneralClosure(callback, heapChecked: true);
+                    EmitPreparedTail(call, location);
+
+                    return true;
+                }
+
+                if (call.Arguments is [_, var seed, Expr.Variable input] && input.Name == parameter.Name
+                    && TryFoldSourceConstant(seed, out var value))
+                {
+                    owner.EmitClosureAllocation(0, 1, 1);
+                    EmitGeneralClosure(callback, heapChecked: true, destination: 1);
+                    EmitAccumulatorInputs(value);
+                    EmitPreparedTail(call, location);
+
+                    return true;
+                }
+            }
 
             if (ReadCallbackPipeline(function) is not { } flow)
                 return false;

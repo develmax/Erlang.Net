@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=safe_call_location,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+#{ref:=R,args:=[{ref,R},test]}=M:forward(test),true=is_reference(R),
+{X,ok}=M:keep({a,ok}),true=is_reference(X),{error,badarg}=Reason(fun()->M:keep(bad) end),
+io:format("ok ~p~n",[M]),halt().

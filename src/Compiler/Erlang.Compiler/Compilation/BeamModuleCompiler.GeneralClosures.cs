@@ -1523,33 +1523,62 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitForwardedClosureArgumentTail(FunctionDefinition function)
         {
-            if (!CanUseEntryTypeFacts() || function.Clauses is not
-                [
-                {
-                    Guard: null,
-                    Patterns: [Pattern.Variable { Name: not VariableScopeNames.Wildcard } incoming],
-                    Body: Expr.Call
-                    {
-                        Arguments: [Expr.Fun { SelfName: null } closure, Expr.Variable forwarded]
-                    } call
-                }
-                ]
-                || forwarded.Name != incoming.Name
-                || !TryResolveOrdinaryCall(call, out string? module, preparedArgument: 0)
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [{ Guard: null, Body: Expr.Call call } clause]
+                || function.Arity == 0 || call.Arguments.Count <= function.Arity
+                || call.Arguments.Count >= FirstReservedXRegister
+                || clause.Patterns.Any(pattern => pattern is not Erlang.Pattern.Variable))
+            {
+                return false;
+            }
+
+            var incoming = clause.Patterns.Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings(incoming))
+            {
+                return false;
+            }
+
+            // Retain every incoming argument in its original register through
+            // the heap check. The new closure can be placed immediately after
+            // the live prefix even if it precedes the final argument in source.
+            int slot = 0;
+            while (slot < incoming.Length && call.Arguments[slot] is Expr.Variable forwarded
+                && forwarded.Name == incoming[slot].Name)
+            {
+                slot++;
+            }
+
+            if (slot < incoming.Length - 1
+                || call.Arguments[slot] is not Expr.Fun { SelfName: null } closure
+                || slot < incoming.Length && (call.Arguments[slot + 1] is not Expr.Variable last
+                    || last.Name != incoming[^1].Name)
+                || !TryResolveOrdinaryCall(call, out string? module, preparedArgument: slot)
                 || module == ErlangModuleNames.Module)
             {
                 return false;
             }
 
-            var bindings = new Dictionary<string, Term>(StringComparer.Ordinal) { [incoming.Name] = Nil.Value };
+            var extra = new List<(int Destination, Term Value)>();
+            for (int i = incoming.Length + 1; i < call.Arguments.Count; i++)
+            {
+                if (!AttributeLiteral.TryNormalizeConstant(call.Arguments[i], out var value))
+                {
+                    return false;
+                }
+
+                extra.Add((i, value));
+            }
+
+            var bindings = incoming.ToDictionary(parameter => parameter.Name, _ => (Term)Nil.Value, StringComparer.Ordinal);
             if (ClosureCaptures.Capture(closure, bindings).Count != 0)
             {
                 return false;
             }
 
-            owner.EmitClosureAllocation(0, 1, 1);
-            EmitGeneralClosure(closure, heapChecked: true, destination: 1);
-            owner.EmitOrderedTailMoves([(0, 1), (1, 0)], []);
+            int destination = incoming.Length;
+            owner.EmitClosureAllocation(0, destination, 1);
+            EmitGeneralClosure(closure, heapChecked: true, destination: destination);
+            owner.EmitOrderedTailMoves(slot == destination ? [] : [(slot, destination), (destination, slot)], extra);
             EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count);
 
             return true;

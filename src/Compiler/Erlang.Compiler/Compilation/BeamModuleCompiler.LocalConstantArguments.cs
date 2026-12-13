@@ -112,6 +112,9 @@ internal sealed partial class BeamModuleCompiler
                             index,
                             names[index]
                         ))
+                        || SsaTypeInferenceEnabled && value is Nil
+                            && result is Expr.Call { Function: AutoImportNames.Put, Arguments: [Expr.Literal, Expr.Variable forwardedValue] } put
+                            && forwardedValue.Name == names[index] && ResolvesErlangBif(put)
                         || constructor && value is not Integer
                         || value is Nil && clause.Body is Expr.Case
                             && IsParameterLiveAcrossEntryCall(clause.Body, names[index])

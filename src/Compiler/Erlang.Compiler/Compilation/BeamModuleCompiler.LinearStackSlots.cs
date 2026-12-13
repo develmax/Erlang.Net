@@ -332,7 +332,12 @@ internal sealed partial class BeamModuleCompiler
         // The parameter of a lifted unary function is defined after its
         // environment. Keep the parameter-first frame when the last captured
         // value stays in X for the first call.
-        if (unary && live == count + 1 && body[allocation + 1] is
+        bool projectedEnvironment = closure && allocation + count + 1 < end && body[allocation + count + 1] is
+        {
+            Definition.Opcode: GetTupleElement, Operands: [{ Kind: BeamOperandParameters.X } captured, _, _]
+        } && captured.Value == count;
+
+        if ((unary || projectedEnvironment) && live == count + 1 && body[allocation + 1] is
             {
                 Definition.Opcode: Move, Operands: [
                 { Kind: BeamOperandParameters.X, Value.IsZero: true },

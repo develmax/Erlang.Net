@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2148 confirms all 135 selected Windows files, including all 72 from the second scout and 127 retained controls. A separate exploratory comparison found 96 further differences. [Validation](validation/part-2148-callback-streams/README.md).
+
 Part 2147 confirms 7 additional whole-file matches across 15 selected Windows paths. All 120 earlier controls remain equal. The combined sample is 127/135. [Validation](validation/part-2147-closure-rows/README.md).
 
 Part 2146 confirms 7 additional whole-file matches across 22 selected Windows paths. All 113 earlier controls remain equal. The combined sample is 120/135. [Validation](validation/part-2146-guarded-cursors/README.md).

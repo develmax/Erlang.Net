@@ -1,5 +1,7 @@
 # Next steps
 
+Start from the Part 2148 scout ranking of 96 paths. Group guard selection, failure labels and frame lifetimes. Keep the 135 matching paths as controls. Run the complete connected gate on the finished package and fresh release comparison for acceptance. [Validation](validation/part-2148-callback-streams/README.md).
+
 Use the Part 2147 ranking for the 8 residual paths, beginning with the remaining closure bodies, nested generators and guard matrices. Preserve 127 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2147-closure-rows/README.md).
 
 Use the Part 2146 ranking for the 15 residual paths, beginning with the remaining guard matrices, anonymous functions and frame allocation. Preserve 120 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2146-guarded-cursors/README.md).

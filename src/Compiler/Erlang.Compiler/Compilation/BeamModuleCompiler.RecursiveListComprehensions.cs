@@ -16,6 +16,11 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (ExtractCallbackGenerators(function, location, declared) is { } nestedCallbacks)
+        {
+            return nestedCallbacks;
+        }
+
         if (ExtractImmediateCatchMappings(function, location, declared) is { } immediate)
         {
             return immediate;

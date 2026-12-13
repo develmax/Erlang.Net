@@ -25,7 +25,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var standalone = new List<(FunctionDefinition Parent, FunctionDefinition Helper)>();
-        var positioned = hasMixedRecursiveDefinitions
+        var positioned = recursiveDefinitionOrder.Count != 0
             ? recursiveDefinitionOrder.Values.SelectMany(order => order)
                 .Where(definition => definition.Arity.HasValue)
                 .Select(definition => (definition.Name, definition.Arity!.Value))

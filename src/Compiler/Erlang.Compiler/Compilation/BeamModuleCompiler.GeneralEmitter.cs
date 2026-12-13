@@ -262,6 +262,7 @@ internal sealed partial class BeamModuleCompiler
                 && ReadTupleProjectionHelper(function) is null && ReadTupleFieldComprehensionHelper(function) is null
                 && !function.IsClosedListMapper && !emptyScan && nestedGenerator is null
                 && !callbackProducts.ContainsKey((function.Name, function.Arity))
+                && !pairLoops.ContainsKey((function.Name, function.Arity))
                 && ReadTaggedAccumulator(function) is null)
             {
                 if (!NeedsGeneralBody(function, sourceLines[index], placeholderEntries)
@@ -284,6 +285,12 @@ internal sealed partial class BeamModuleCompiler
             }
 
             planner.emptyComprehensionScans.UnionWith(emptyComprehensionScans);
+            planner.callbackPairSources.UnionWith(callbackPairSources);
+            if (pairLoops.TryGetValue((function.Name, function.Arity), out var pairLayout))
+            {
+                planner.pairLoops.Add((function.Name, function.Arity), pairLayout);
+            }
+
             if (callbackProducts.TryGetValue((function.Name, function.Arity), out var productLayout))
             {
                 planner.callbackProducts.Add((function.Name, function.Arity), productLayout);
@@ -488,6 +495,56 @@ internal sealed partial class BeamModuleCompiler
                 int failure = owner.nextLabel - 2;
                 if (TryEmitBoundCallbackLoop(function)
                     || TryEmitLinearCallback(function)
+                    || TryEmitPairedMap(function)
+                    || TryEmitCursorPairs(function)
+                    || TryEmitMergedOptions(function, failure)
+                    || TryEmitPairFoldMap(function)
+                    || TryEmitProjectedClosures(function)
+                    || TryEmitCaptureSelection(function)
+                    || TryEmitCallbackAppend(function)
+                    || TryEmitGuardedCallbackRows(function)
+                    || TryEmitCheckedStartup(function)
+                    || TryEmitKeyedMutation(function)
+                    || TryEmitRecordSearchRows(function, failure)
+                    || TryEmitCapturedRecordEdit(function, failure)
+                    || TryEmitLookupEdit(function)
+                    || TryEmitProjectedFoldRecord(function, failure)
+                    || TryEmitConditionalRowUpdate(function, failure)
+                    || TryEmitStrictMappedProjection(function)
+                    || TryEmitJoinedMapFold(function)
+                    || TryEmitReversedCaptureMap(function)
+                    || TryEmitRetainedListPair(function)
+                    || TryEmitRetiredMapInput(function)
+                    || TryEmitSharedListMap(function)
+                    || TryEmitReturnedProjectionChain(function)
+                    || TryEmitMarkerWalk(function)
+                    || TryEmitProtectedStateSeed(function)
+                    || TryEmitDictionaryContinuation(function)
+                    || TryEmitSequentialCallbackPair(function)
+                    || TryEmitDirectCallbackInputs(function)
+                    || TryEmitProjectedReceive(function)
+                    || TryEmitOwnedCommandRows(function, failure)
+                    || TryEmitSeparatedCounts(function)
+                    || TryEmitScaledCounts(function)
+                    || TryEmitComparedRows(function)
+                    || TryEmitProjectedFloatFold(function, failure)
+                    || TryEmitColumnSeed(function)
+                    || TryEmitGroupedColumns(function)
+                    || TryEmitScaledPair(function, failure)
+                    || TryEmitPackedRows(function, failure)
+                    || TryEmitModuloStep(function)
+                    || TryEmitProtectedRetry(function)
+                    || TryEmitCursorDispatch(function, failure)
+                    || TryEmitProjectedListTest(function, failure)
+                    || TryEmitDictionaryRoutes(function, failure)
+                    || TryEmitPairCallback(function)
+                    || TryEmitOrderedNeighbors(function, failure)
+                    || TryEmitMeasuredCursor(function)
+                    || TryEmitGuardedTuplePair(function, failure)
+                    || TryEmitOptionalTaggedPrefix(function)
+                    || TryEmitDistinctTupleStream(function)
+                    || TryEmitPairIntegrator(function)
+                    || TryEmitTupleLastMap(function, failure)
                     || TryEmitCallbackProductEntry(function)
                     || TryEmitCallbackProductLoop(function)
                     || TryEmitSavedCallbackInputs(function, failure)
@@ -554,6 +611,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitDecodedOptions(function, failure)
                     || TryEmitPreparedEffects(function, failure)
                     || TryEmitRecordPolicies(function)
+                    || TryEmitCollectedTupleHead(function)
+                    || TryEmitDelayedFieldGroup(function)
                     || TryEmitCollectedTupleMap(function)
                     || TryEmitProjectedListRows(function, failure)
                     || TryEmitNestedMapFold(function)

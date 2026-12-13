@@ -1106,6 +1106,23 @@ internal sealed partial class BeamModuleCompiler
     private static bool CallFollowsFrameTrim(IReadOnlyList<BeamInstruction> body, int call)
     {
         int previous = call - 1;
+        // A direct unary X0 pipeline preserves the same trimmed frame.
+        while (call >= 0 && body[call] is { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value.IsOne: true }, _] })
+        {
+            while (previous >= 0 && body[previous].Definition.Opcode == Line)
+            {
+                previous--;
+            }
+
+            if (previous < 0 || body[previous].Definition.Opcode is not (LocalCall or ExternalCall))
+            {
+                break;
+            }
+
+            call = previous;
+            previous--;
+        }
+
         while (previous >= 0 && body[previous].Definition.Opcode is (Line or Move or Swap))
         {
             previous--;

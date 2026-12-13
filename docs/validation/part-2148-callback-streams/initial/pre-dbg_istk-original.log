@@ -1,0 +1,17 @@
+Error! Failed to eval: [File|_]=init:get_plain_arguments(),M=dbg_istk,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+put(dbg_istk,[]),F=M:delayed_stacktrace(),[]=F(3),
+put(dbg_istk,[{e,1,{m,f,[a]},3,[],[],false}]),G=M:delayed_stacktrace(),[{m,f,1,_}]=G(2),[]=F(3),
+I={ieval,2,5,m,f,[x],[],undefined},
+H=M:delayed_stacktrace(include_args,I),[{m,f,[x],_}]=H(4),
+[{2,{m,f,[x]}},{1,{m,f,[a]}}]=M:backtrace(all,I),
+true=M:in_use_p(m,other),{1,{m,3},[]}=M:stack_frame(up,2),
+put(trace_stack,all),M:pop(1),[]=get(dbg_istk),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,[{m,f,[x],[{file,"m.erl"},{line,5}]},{m,f,1,[{file,"m.erl"},{line,3}]}]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/callback-streams-2148/pre-failure.dump...done

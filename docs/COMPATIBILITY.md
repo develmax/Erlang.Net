@@ -1,5 +1,7 @@
 # Compatibility overview
 
+All 164/164 normalized reference functions and 8/8 full images matched on the Part 2147 residual set. The 135-file confirmation excludes 1,231 paths. ERTS coverage is bounded and inline budget estimates remain approximate. [Validation](validation/part-2148-callback-streams/README.md).
+
 The 15-file residual sample has 212/308 normalized reference functions and 7/15 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2147-closure-rows/README.md).
 
 The 22-file residual sample has 288/475 normalized reference functions and 7/22 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2146-guarded-cursors/README.md).

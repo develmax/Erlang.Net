@@ -4,6 +4,76 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private byte[]? BypassNilForCheckedCons(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsNil)
+            || !code.Span.Contains(IsNonemptyList)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        BeamProjectionFlow? flow = null;
+        var edits = new List<CodeEdit>();
+        for (int first = 0; first + 2 < body.Count; first++)
+        {
+            if (!ReadEntryListKindTest(
+                body[first],
+                IsNonemptyList,
+                out int retry,
+                out var input
+            )
+                || body[first + 1] is not { Definition.Opcode: GetList, Operands: [var subject, _, _] }
+                || input is null || subject != input
+                || !(flow ??= new BeamProjectionFlow(body)).TryGetForwardLabel(first, retry, out int target)
+                || target + 1 >= body.Count
+                || !ReadEntryListKindTest(
+                    body[target + 1],
+                    IsNil,
+                    out int failed,
+                    out var checkedList
+                )
+                || checkedList != input || !flow.TryGetForwardLabel(target + 1, failed, out int next)
+                || !HasUnprotectedCheckedFailureRegion(body, first, next)
+                || !flow.ProvesConsOnRemainingRetryEdges(
+                    first,
+                    target,
+                    input,
+                    includeNumericTests: true
+                ))
+            {
+                continue;
+            }
+
+            // Only the failure of the original cons test can still reach the
+            // nil alternative with an empty input. Keep that edge intact.
+            for (int index = first + 2; index < target; index++)
+            {
+                if (body[index].Definition.Opcode is not (IsInteger or IsLess or IsGreaterOrEqual or ExactEqualTest)
+                    || body[index].Operands[0] is not { Kind: BeamOperandParameters.Label } edge
+                    || edge.Value != retry)
+                {
+                    continue;
+                }
+
+                int start = body[index].Offset + 1;
+                var operand = new BeamCursor(code[start..]);
+                _ = BeamCompactReader.Read(operand);
+                edits.Add(new(
+                    start,
+                    start + operand.Position,
+                    LabelTag,
+                    failed
+                ));
+            }
+
+            first = target;
+        }
+
+        return ApplyDuplicatedFrameReadEdits(code, edits);
+    }
+
+
     private byte[]? BypassRejectedConsRetry(ReadOnlyMemory<byte> code, int labelCount) =>
         !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(IsNonemptyList)
             && DecodeLateAtomicProjectionSlots(code, labelCount) is { } decoded
@@ -137,7 +207,12 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class BeamProjectionFlow
     {
-        internal bool ProvesConsOnRemainingRetryEdges(int guard, int retry, BeamOperand state)
+        internal bool ProvesConsOnRemainingRetryEdges(
+            int guard,
+            int retry,
+            BeamOperand state,
+            bool includeNumericTests = false
+        )
         {
             var incoming = predecessors[retry];
             if (incoming.Count < 2 || !incoming.Contains(guard)
@@ -160,6 +235,7 @@ internal sealed partial class BeamModuleCompiler
                     GetList => !instruction.Operands.Skip(1).Any(operand => SameProjectionRegister(operand, state)),
                     GetHead or GetTail or GetTupleElement => !SameProjectionRegister(instruction.Operands[^1], state),
                     IsNonemptyList or IsTuple or TestArity or IsTaggedTuple or IsNil or ExactEqualTest => true,
+                    IsInteger or IsLess or IsGreaterOrEqual when includeNumericTests => true,
                     _ => false
                 };
                 if (!stateUnchanged)

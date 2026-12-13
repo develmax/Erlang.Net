@@ -1,0 +1,13 @@
+[File|_]=init:get_plain_arguments(),M=cursor_site,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+7=M:scan([3,4,1,a]),1=M:scan([2,1,x]),2=M:scan([2,x,x]),1=M:scan([4]),
+{error,function_clause}=Reason(fun()->M:scan([1|bad]) end),
+2.5=M:open([x],1,1.5),{error,badarith}=Reason(fun()->M:open([x],1,bad) end),
+put(active,false),done=M:drop(),put(active,true),put(saved,[x,y]),[x,y]=M:drop(),[y]=get(saved),
+put(saved,broken),{error,{case_clause,broken}}=Reason(fun()->M:drop() end),
+[{key,"k!"},{size,2},a]=M:measure({k,2,[a]}),[a]=M:measure({bad,0,[a]}),
+[1,2]=M:peek([1,2]),{bad,[0]}=M:keep([0]),{a,[1]}=M:retry({a,[1]}),
+{error,function_clause}=Reason(fun()->M:retry(invalid) end),
+io:format("ok ~p~n",[M]),halt().

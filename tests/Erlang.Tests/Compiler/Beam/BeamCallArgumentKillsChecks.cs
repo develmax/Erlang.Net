@@ -2197,6 +2197,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCursorDispatch = "Only specialize closed integer cursors and tuple inputs with proven incoming edges.";
+
+    private static void VerifyCursorDispatch()
+    {
+        const string source = """
+            -module(cursor_site).
+            -export([scan/1,open/3,drop/0,measure/1,peek/1,keep/1,retry/1]).
+            scan(X) -> advance(X,1,0).
+            advance([1|T],N,C) -> advance(T,N+1,C);
+            advance([2,1|T],N,_C) -> advance(T,N+1,0);
+            advance([2|T],N,_C) -> advance(T,N+1,0);
+            advance([3|T],N,C) -> advance(T,N,bump(C));
+            advance([4,_|T],N,C) -> advance(T,N,C+2);
+            advance([_|T],N,C) -> advance(T,N,C+1);
+            advance([],_,C) -> C.
+            bump(C) -> C-(C rem 4)+4.
+            open([1|T],N,C) -> open(T,N+1,C);
+            open([2|T],N,_C) -> open(T,N+1,0);
+            open([_|T],N,C) -> open(T,N,C+1);
+            open([],_,C) -> C.
+            drop() ->
+                case get(active) of false -> done; _ ->
+                    case get(saved) of [_|T] -> put(saved,T); [] -> done end
+                end.
+            measure({Key,Value,Tail}) ->
+                if Value > 0 -> [{key,atom_to_list(Key)++"!"},{size,Value}|Tail];
+                   true -> Tail end;
+            measure(_) -> [].
+            peek([H|T]) when is_integer(H), H > 0 -> [H|peek(T)];
+            peek([]) -> [];
+            peek(X) -> erlang:display({bad,X}),exit(bad).
+            keep([H|T]) when is_integer(H), H > 0 -> [H|keep(T)];
+            keep([]) -> [];
+            keep(X) -> {bad,X}.
+            retry({A,B,C}) -> {A,B,keep(C)};
+            retry({A,B}) -> {A,keep(B)}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_site.erl"));
+        if (!Body("advance").Any(i => Opcode(i) == SelectValue)
+            || !Body("advance").Any(i => Opcode(i) == GetTail)
+            || Body("open").Any(i => Opcode(i) == SelectValue)
+            || !Body("retry").Any(i => Opcode(i) == IsTuple)
+            || !Body("drop").Any(i => Opcode(i) == GetTail)
+            || !Body("measure").Any(i => Opcode(i) == GetTupleElement)
+            || !Body("peek").Any(i => Opcode(i) == IsNil)
+            || !Body("keep").Any(i => Opcode(i) == IsNil))
+        {
+            throw new InvalidOperationException(WrongCursorDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2247,6 +2307,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTraversal();
         VerifyDefaultLocations();
         VerifyDeferredRead();
+        VerifyCursorDispatch();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

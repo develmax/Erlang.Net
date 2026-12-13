@@ -1,0 +1,312 @@
+{
+  "Partial": true,
+  "SelectedCount": 50,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/empty-string-float-unused-width",
+    "compiler/operators/iterator-custom-map-output",
+    "compiler/operators/lc-closure-capture",
+    "compiler/operators/lc-dependent-generator",
+    "compiler/operators/lc-map-input-key",
+    "compiler/operators/lc-no-generator",
+    "compiler/operators/lc-remote-arithmetic-guard-failure",
+    "compiler/operators/lc-shadow-earlier-generator",
+    "compiler/operators/map-badkey-before-base-merge",
+    "compiler/operators/map-base-export",
+    "compiler/operators/map-base-field-conflict",
+    "compiler/operators/map-base-field-equal",
+    "compiler/operators/map-exact-after-assoc",
+    "compiler/operators/map-field-conflict",
+    "compiler/operators/map-fields-before-badmap",
+    "compiler/operators/map-fields-effect-order",
+    "compiler/operators/map-fields-export",
+    "compiler/operators/map-signed-zero-and-numeric-keys",
+    "compiler/operators/maybe-else-captures-incoming",
+    "compiler/operators/maybe-map-pattern",
+    "compiler/operators/mc-closure-capture",
+    "compiler/operators/mc-generator-value-disables-prefix",
+    "compiler/operators/mc-no-generator",
+    "compiler/operators/mg-map-result",
+    "compiler/operators/shift-float-count-error",
+    "compiler/operators/shift-float-value-error",
+    "compiler/operators/sort-callback-error",
+    "compiler/operators/sort-callback-throw",
+    "compiler/operators/stack-captured-fun-guard",
+    "compiler/operators/try-negative-float-stack-pattern",
+    "compiler/operators/tuple-closure-export",
+    "compiler/operators/zip-incoming-map-key",
+    "compiler/operators/zip-invalid-map-before-source-error",
+    "compiler/operators/zip-map-binary",
+    "compiler/operators/zip-map-iterator",
+    "compiler/operators/zip-map-list",
+    "compiler/operators/zip-map-long",
+    "compiler/operators/zip-map-map",
+    "compiler/operators/zip-map-none",
+    "compiler/operators/zip-map-numeric-default",
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/operators/zip-map-short",
+    "compiler/operators/zip-map-strict",
+    "compiler/operators/zip-map-template",
+    "compiler/operators/zip-map-tuple-chain",
+    "compiler/operators/zip-shadow-map-key",
+    "compiler/proplists/from-map-own-context-routes",
+    "compiler/source/named-recursive-fun",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/tail-recursion-50000"
+  ],
+  "Passed": 50,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/tail-recursion-50000",
+      "Status": "Passed",
+      "Milliseconds": 2655
+    },
+    {
+      "Name": "compiler/operators/shift-float-count-error",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/shift-float-value-error",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/tuple-closure-export",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/operators/map-fields-export",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/operators/map-base-export",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/map-base-field-conflict",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/map-base-field-equal",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/map-field-conflict",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/map-exact-after-assoc",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/map-fields-before-badmap",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/map-badkey-before-base-merge",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/map-fields-effect-order",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/map-signed-zero-and-numeric-keys",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/empty-string-float-unused-width",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/try-negative-float-stack-pattern",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/stack-captured-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/maybe-map-pattern",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/maybe-else-captures-incoming",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/lc-no-generator",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/lc-dependent-generator",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/lc-shadow-earlier-generator",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/lc-map-input-key",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/lc-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/lc-remote-arithmetic-guard-failure",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/mc-no-generator",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/mg-map-result",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/mc-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/mc-generator-value-disables-prefix",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/sort-callback-error",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/sort-callback-throw",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-map-output",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-map-list",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/zip-map-map",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-iterator",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-map-tuple-chain",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-none",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-map-short",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/zip-map-long",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-map-strict",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/zip-invalid-map-before-source-error",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-template",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-incoming-map-key",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-shadow-map-key",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/source/named-recursive-fun",
+      "Status": "Passed",
+      "Milliseconds": 231
+    },
+    {
+      "Name": "compiler/proplists/from-map-own-context-routes",
+      "Status": "Passed",
+      "Milliseconds": 1308
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 499
+    }
+  ]
+}

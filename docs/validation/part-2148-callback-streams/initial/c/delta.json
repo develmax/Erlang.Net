@@ -1,0 +1,155 @@
+{
+  "dbg_istk": {
+    "total": 33,
+    "equal": 19,
+    "old": 14,
+    "gained": [
+      "delayed_stacktrace/0",
+      "delayed_to_external/0",
+      "init/1",
+      "pop/0",
+      "pop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "delayed_stacktrace/0",
+      "delayed_to_external/0",
+      "init/1",
+      "pop/0",
+      "pop/1"
+    ]
+  },
+  "dbg_wx_view": {
+    "total": 17,
+    "equal": 16,
+    "old": 7,
+    "gained": [
+      "'-gui_cmd/2-fun-0-'/2",
+      "'-gui_cmd/2-fun-1-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-start/2-fun-0-'/4",
+      "gui_load_module/2",
+      "init/4",
+      "int_cmd/2",
+      "loop/1",
+      "start/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-gui_cmd/2-fun-0-'/2",
+      "'-gui_cmd/2-fun-1-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-start/2-fun-0-'/4",
+      "gui_load_module/2",
+      "init/4",
+      "int_cmd/2",
+      "loop/1",
+      "start/2"
+    ]
+  },
+  "dialyzer_dot": {
+    "total": 22,
+    "equal": 17,
+    "old": 10,
+    "gained": [
+      "'-translate_list/5-lc$^0/1-0-'/3",
+      "'-translate_list/5-lc$^1/1-1-'/3",
+      "edge_format/4",
+      "translate_digraph/3",
+      "translate_list/3",
+      "translate_list/4",
+      "translate_list/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-translate_list/5-lc$^0/1-0-'/3",
+      "'-translate_list/5-lc$^1/1-1-'/3",
+      "edge_format/4",
+      "translate_digraph/3",
+      "translate_list/3",
+      "translate_list/4",
+      "translate_list/5"
+    ]
+  },
+  "dialyzer_typegraph": {
+    "total": 14,
+    "equal": 14,
+    "old": 4,
+    "gained": [
+      "'-collect_module_type_deps/4-lc$^0/1-0-'/1",
+      "'-collect_module_type_deps/4-lc$^1/1-1-'/2",
+      "'-collect_module_type_deps/4-lc$^2/1-2-'/1",
+      "'-collect_module_type_deps/4-lc$^3/1-3-'/1",
+      "'-module_type_deps/3-lc$^0/1-0-'/2",
+      "'-module_type_deps/3-lc$^1/1-1-'/2",
+      "collect_module_type_deps/4",
+      "get_behaviours_for_module/2",
+      "module_type_deps/3",
+      "module_type_deps_of_contract/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-collect_module_type_deps/4-lc$^0/1-0-'/1",
+      "'-collect_module_type_deps/4-lc$^1/1-1-'/2",
+      "'-collect_module_type_deps/4-lc$^2/1-2-'/1",
+      "'-collect_module_type_deps/4-lc$^3/1-3-'/1",
+      "'-module_type_deps/3-lc$^0/1-0-'/2",
+      "'-module_type_deps/3-lc$^1/1-1-'/2",
+      "collect_module_type_deps/4",
+      "get_behaviours_for_module/2",
+      "module_type_deps/3",
+      "module_type_deps_of_contract/1"
+    ]
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 17,
+    "old": 16,
+    "gained": [
+      "'-mapfoldl/3-anonymous-0-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-mapfoldl/3-anonymous-0-'/3",
+      "step/2",
+      "step/3"
+    ]
+  },
+  "sys_core_inline": {
+    "total": 21,
+    "equal": 19,
+    "old": 7,
+    "gained": [
+      "'-inline/2-anonymous-4-'/1",
+      "'-inline/2-lc$^4/1-3-'/1",
+      "'-inline_func/2-anonymous-0-'/3",
+      "'-inline_option/1-anonymous-1-'/2",
+      "'-kill_id_anns/1-anonymous-0-'/1",
+      "find_inl/3",
+      "inline_func/2",
+      "inline_inline/2",
+      "inline_option/1",
+      "is_inlineable/3",
+      "kill_id_anns/1",
+      "module/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-inline/2-anonymous-4-'/1",
+      "'-inline/2-anonymous-5-'/3",
+      "'-inline/2-lc$^4/1-3-'/1",
+      "'-inline_func/2-anonymous-0-'/3",
+      "'-inline_inline/2-anonymous-0-'/3",
+      "'-inline_option/1-anonymous-1-'/2",
+      "'-kill_id_anns/1-anonymous-0-'/1",
+      "compiler_generated/1",
+      "find_inl/3",
+      "inline_func/2",
+      "inline_inline/2",
+      "inline_option/1",
+      "is_inlineable/3",
+      "kill_id_anns/1",
+      "module/2"
+    ]
+  }
+}

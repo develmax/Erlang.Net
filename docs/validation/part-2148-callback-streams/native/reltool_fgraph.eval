@@ -1,0 +1,10 @@
+[File|_]=init:get_plain_arguments(),M=reltool_fgraph,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[]=M:step(M:new(),M:new()),[]=M:step([],[],{0,0}),
+V={fg_v,{1.0,2.0},{0.0,0.0},1.0,1.0,dynamic,0,0,0},
+W=setelement(2,V,{4.0,1.0}),Vs=M:add(a,V,M:add(b,W,[])),Es=M:add({a,b},{fg_e,1.0,2.0},[]),
+Vs=M:step(Vs,Es,{0.0,0.0}),io:format("~p~n",[{get(a),get(b)}]),
+{error,function_clause}=Reason(fun()->M:step(Vs,Es,{0,0}) end),
+io:format("ok ~p~n",[M]),halt().

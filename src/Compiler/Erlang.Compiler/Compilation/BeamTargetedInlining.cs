@@ -13,6 +13,124 @@ internal static class BeamTargetedInlining
     private const int CoreMapPatternWeight = 4;
     private const int CoreMapPairWeight = 3;
 
+    private static int GuardedPairDispatchCost(FunctionDefinition function, int budget)
+    {
+        if (function.Arity < 1 || function.Clauses is not [{ Guard: { } guard, Body: Expr.Sequence body } row]
+            || row.Patterns.Any(p => p is not Pattern.Tuple { Items: [Pattern.Variable, Pattern.Variable] })
+            || body.Items.Count <= 1 || body.Items[^1] is not Expr.Tuple || body.Items.SkipLast(1).Any(item =>
+                item is not Expr.Match { Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } }))
+            return 0;
+
+        var names = row.Patterns.Cast<Pattern.Tuple>().SelectMany(tuple => tuple.Items.Cast<Pattern.Variable>())
+            .Select(v => v.Name).ToArray();
+        var seen = names.ToHashSet(StringComparer.Ordinal);
+        if (seen.Count != names.Length || seen.Contains(VariableScopeNames.Wildcard))
+            return 0;
+
+        // Core charges for the entire constructor pattern and each
+        // projected element. Let bindings and variable reads cost zero.
+        long size = CoreClauseWeight + function.Arity * (CoreConstructorWeight + 2L * CoreElementWeight);
+        var tested = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var node in LocalFunctionEntries.Walk(guard))
+        {
+            switch (node)
+            {
+                case Expr.Binary { Operator: ErlangOperators.AndAlso }:
+                case Expr.Variable:
+                    break;
+                case Expr.Call
+                {
+                    Module: null or ErlangModuleNames.Module, DynamicRemote: false,
+                    Function: AutoImportNames.IsFloat, Arguments: [Expr.Variable value]
+                } when tested.Add(value.Name):
+                    size += CoreApplyWeight + CoreArgumentWeight;
+                    break;
+                default:
+                    return 0;
+            }
+        }
+
+        if (!tested.SetEquals(seen))
+            return 0;
+
+        foreach (var item in body.Items)
+        {
+            var value = item is Expr.Match assignment ? assignment.Value : item;
+            foreach (var node in LocalFunctionEntries.Walk(value))
+            {
+                switch (node)
+                {
+                    case Expr.Variable v when seen.Contains(v.Name):
+                        break;
+                    case Expr.Tuple tuple:
+                        size += CoreConstructorWeight + tuple.Items.Count * CoreElementWeight;
+                        break;
+                    case Expr.Literal { Value: FloatTerm or Integer }:
+                        size += CoreLiteralWeight;
+                        break;
+                    case Expr.Binary { Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply or ErlangOperators.Divide }:
+                        size += CoreApplyWeight + 2 * CoreArgumentWeight;
+                        break;
+                    case Expr.Call { Module: MathNativeNames.Module, DynamicRemote: false } call:
+                        size += CoreApplyWeight + call.Arguments.Count * CoreArgumentWeight;
+                        break;
+                    default:
+                        return 0;
+                }
+            }
+
+            if (item is Expr.Match { Pattern: Pattern.Variable local } && !seen.Add(local.Name))
+                return 0;
+        }
+
+        return size < budget + (long)CoreApplyWeight + function.Arity && size < AutomaticInlineEffort ? (int)size : 0;
+    }
+
+    // cerl_inline:i_fun/5 visits the body in value context. A captured
+    // closure is not free: opening it at each call site would copy every
+    // retained clause, including its pattern projections and arithmetic.
+    private static bool ExceedsCallbackBudget(Clause clause, int budget)
+    {
+        if (clause.Body is not Expr.Call { Arguments: [Expr.Fun { SelfName: null, Clauses.Count: > 1 }, ..] })
+            return false;
+
+        const int functionWeight = 6;
+        long limit = budget + (long)CoreApplyWeight + clause.Patterns.Count;
+        long size = 0;
+        foreach (var expression in LocalFunctionEntries.Walk(clause.Body))
+        {
+            size += expression switch
+            {
+                Expr.Fun closure => functionWeight + closure.Clauses.Sum(row =>
+                    CoreClauseWeight + row.Patterns.Sum(PatternCost)),
+                Expr.Call call => CoreApplyWeight + call.Arguments.Count * CoreArgumentWeight,
+                Expr.Apply apply => CoreApplyWeight + apply.Arguments.Count * CoreArgumentWeight,
+                Expr.Binary
+                {
+                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply
+                    or ErlangOperators.Divide
+                } => CoreApplyWeight + 2 * CoreArgumentWeight,
+                Expr.Tuple tuple => CoreConstructorWeight + tuple.Items.Count * CoreElementWeight,
+                Expr.Literal => CoreLiteralWeight,
+                _ => 0L
+            };
+            if (size >= limit || size >= AutomaticInlineEffort)
+                return true;
+        }
+
+        return false;
+
+        static long PatternCost(Pattern pattern) => pattern switch
+        {
+            Pattern.Tuple tuple => CoreConstructorWeight + tuple.Items.Count * CoreElementWeight + tuple.Items.Sum(PatternCost),
+            Pattern.List list => (CoreConstructorWeight + 2 * CoreElementWeight) * list.Items.Count
+                + list.Items.Sum(PatternCost) + (list.Tail is null ? CoreLiteralWeight : PatternCost(list.Tail)),
+            AliasPattern alias => PatternCost(alias.Left) + PatternCost(alias.Right),
+            Pattern.Literal => CoreLiteralWeight,
+            _ => 0L
+        };
+    }
+
     internal static (IReadOnlyList<FunctionDefinition>, IReadOnlyList<BeamSourceLocation>) Apply(
         ModuleDefinition module,
         IReadOnlyList<BeamSourceLocation> locations,
@@ -43,6 +161,74 @@ internal static class BeamTargetedInlining
                 {
                     continue;
                 }
+                if (sourceAutomatic && !exports.Contains(signature)
+                    && GuardedPairDispatchCost(function, module.AutomaticInlineSize ?? DefaultAutomaticInlineSize) is > 0 and var pairCost)
+                {
+                    dispatches.Add(signature, (function, locations[index]));
+                    automaticCosts.Add(signature, pairCost);
+                    continue;
+                }
+
+                static bool IsLeadingMarker(
+                    Pattern shape,
+                    Pattern binding,
+                    string name,
+                    Atom expected
+                ) =>
+                    shape is Pattern.List
+                    {
+                        Items: [Pattern.Literal { Value: Atom key }],
+                        Tail: Pattern.Variable { Name: VariableScopeNames.Wildcard }
+                    }
+                    && key.Equals(expected) && binding is Pattern.Variable variable && name == variable.Name;
+
+                // cerl_inline counts variable uses and case dispatch itself
+                // as zero. Do not duplicate the argument, even for a call
+                // nested in a closure. The dispatch rewriter binds it once.
+                if (function.Arity == 1 && !module.HasOtherCompileOptions && !exports.Contains(signature)
+                    && function.Clauses is [
+                    { Guard: null, Patterns: [AliasPattern alias], Body: Expr.Variable whole },
+                    {
+                        Guard: null, Patterns: [Pattern.Variable rest],
+                        Body: Expr.List
+                        {
+                            Items: [Expr.Literal { Value: Atom marker }], Tail: Expr.Binary
+                            {
+                                Operator: ErlangOperators.SubtractList, Left: Expr.Variable input, Right: var removal
+                            }
+                        }
+                    }]
+                    && rest.Name != VariableScopeNames.Wildcard && rest.Name == input.Name
+                    && whole.Name != VariableScopeNames.Wildcard
+                    && (IsLeadingMarker(
+                        alias.Left,
+                        alias.Right,
+                        whole.Name,
+                        marker
+                    )
+                        || IsLeadingMarker(
+                            alias.Right,
+                            alias.Left,
+                            whole.Name,
+                            marker
+                        ))
+                    && AttributeLiteral.TryNormalizeConstant(removal, out var removed)
+                    && removed.Equals(Term.List(marker)))
+                {
+                    const int cons = CoreConstructorWeight + 2 * CoreElementWeight;
+                    const int cost = 2 * CoreClauseWeight + 2 * cons + CoreApplyWeight
+                        + 2 * CoreArgumentWeight + 3 * CoreLiteralWeight;
+                    int budgetForRows = sourceAutomatic ? module.AutomaticInlineSize ?? DefaultAutomaticInlineSize
+                        : profileInlining.Size.GetValueOrDefault();
+                    if (cost < budgetForRows + (long)CoreApplyWeight + function.Arity && cost < AutomaticInlineEffort)
+                    {
+                        dispatches.Add(signature, (function, locations[index]));
+                        automaticCosts.Add(signature, cost);
+
+                        continue;
+                    }
+                }
+
                 if (!sourceAutomatic && profileInlining.Size is int budget && function.Arity == 1
                     && function.Clauses.Count > 1 && !exports.Contains(signature)
                     && IsSmallListDispatch(function, budget))
@@ -61,6 +247,11 @@ internal static class BeamTargetedInlining
                 if (sourceAutomatic)
                 {
                     int limit = module.AutomaticInlineSize ?? DefaultAutomaticInlineSize;
+                    if (ExceedsCallbackBudget(candidate, limit))
+                    {
+                        continue;
+                    }
+
                     int cost = 0;
                     foreach (Expr expression in LocalFunctionEntries.Walk(candidate.Body))
                     {

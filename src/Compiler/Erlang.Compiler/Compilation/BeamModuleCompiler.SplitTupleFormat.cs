@@ -201,14 +201,14 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, destination);
         }
 
-        private void EmitFloatHeap(int live, int additionalHeapWords)
+        private void EmitFloatHeap(int live, int additionalHeapWords, int floatCount = 1)
         {
             owner.Operand(ExtendedTag, AllocationList);
             owner.Operand(BeamWire.UnsignedTag, AllocationKinds);
             owner.Operand(BeamWire.UnsignedTag, AllocationWords);
             owner.Operand(BeamWire.UnsignedTag, additionalHeapWords);
             owner.Operand(BeamWire.UnsignedTag, AllocationFloats);
-            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, floatCount);
             owner.Operand(BeamWire.UnsignedTag, AllocationFuns);
             owner.Operand(BeamWire.UnsignedTag, 0);
             owner.Operand(BeamWire.UnsignedTag, live);
