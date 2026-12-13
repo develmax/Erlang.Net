@@ -1,5 +1,7 @@
 # Next steps
 
+Finish httpd_script_env and sys_messages with a fresh file check after each group. [Validation](validation/part-2126-message-dispatch/README.md).
+
 Continue with diameter_etcp message dispatch and delayed argument construction, then httpd_script_env and sys_messages. [Validation](validation/part-2125-guarded-service-calls/README.md).
 
 Continue with os_mon call lifetimes, guarded dispatch and list construction. [Validation](validation/part-2124-local-result-domains/README.md).

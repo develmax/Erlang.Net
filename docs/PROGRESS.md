@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2126 reached 10/12 whole files with diameter_etcp and retained three controls. [Validation](validation/part-2126-message-dispatch/README.md).
+
 Part 2125 reached 9/12 whole files with os_mon and retained all three controls. [Validation](validation/part-2125-guarded-service-calls/README.md).
 
 Part 2124 reached 8/12 whole files with net_adm and retained all three controls. [Validation](validation/part-2124-local-result-domains/README.md).

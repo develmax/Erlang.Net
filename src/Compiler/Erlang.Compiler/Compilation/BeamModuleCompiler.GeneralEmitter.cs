@@ -59,15 +59,15 @@ internal sealed partial class BeamModuleCompiler
                 or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
                 }];
             bool optionDispatch = function.Clauses is [
-            {
-                Body: Expr.Case
                 {
-                    Value: Expr.Call
+                    Body: Expr.Case
                     {
-                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                }
-            }];
+                        Value: Expr.Call
+                        {
+                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                    }
+                }];
             bool detailTab = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -142,43 +142,43 @@ internal sealed partial class BeamModuleCompiler
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
             bool configuredTable = function.Clauses is [
-            {
-                Body: Expr.Case
-                {
-                    Clauses: [
-                    { Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, Expr.Match, Expr.Call] } },
-                    { Body: Expr.Call }, { Body: Expr.Call }
-            ]
-                }
-            }];
-            bool taggedParser = function.Clauses is [
-            {
-                Body: Expr.Case
-                {
-                    Clauses: [
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
-            ]
-                }
-            }];
-            bool recordDetails = function.Clauses is [
                 {
                     Body: Expr.Case
                     {
                         Clauses: [
-                        {
-                            Body: Expr.Sequence
-                            {
-                                Items: [Expr.Match, Expr.Match
-                                {
-                                    Value: Expr.Call
-                                    { Arguments: [_, Expr.List { Items: [Expr.RecordAccess, _] }] }
-                                }, Expr.Tuple]
-                            }
-                        }, _
+                        { Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, Expr.Match, Expr.Call] } },
+                        { Body: Expr.Call }, { Body: Expr.Call }
             ]
                     }
                 }];
+            bool taggedParser = function.Clauses is [
+                {
+                    Body: Expr.Case
+                    {
+                        Clauses: [
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+            ]
+                    }
+                }];
+            bool recordDetails = function.Clauses is [
+            {
+                Body: Expr.Case
+                {
+                    Clauses: [
+                    {
+                        Body: Expr.Sequence
+                        {
+                            Items: [Expr.Match, Expr.Match
+                            {
+                                Value: Expr.Call
+                                { Arguments: [_, Expr.List { Items: [Expr.RecordAccess, _] }] }
+                            }, Expr.Tuple]
+                        }
+                    }, _
+            ]
+                }
+            }];
             bool collectionBody = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match { Pattern: Pattern.Tuple }, Expr.Call] } } tupleCall]
                 && ReadLocalBinding(tupleCall) is null
                 || function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.ListComprehension] } }]
@@ -468,6 +468,11 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
+            if (TryEmitMessagePaths(function, owner.nextLabel - 2))
+            {
+                return;
+            }
+
             if (recursiveClosure is null && MayRetainCallResultsAsList(function)
                 && TryEmitCallResultsRetainedAsList(function.Clauses[0]))
             {

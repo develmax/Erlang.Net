@@ -220,6 +220,93 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMessageLifetime = "Constructed sends and selective replies must preserve live references and drop consumed slots.";
+
+    private static void VerifyMessageLifetimes()
+    {
+        const string source = """
+            -module(message_lifetimes).
+            -export([post/2,close/1,accept/3,connect/3,locate/2,open/1,init/1,consume/2,restore/0,step/2]).
+            -record(holder,{items=[]}).
+            -record(link,{owner,peer}).
+            post(A,B) -> S=self(), probe:post({post,S,A,B}).
+            close(P) -> P ! done, watch(P), receive {notify,_,worker,P,_} -> yes end.
+            watch(P) -> erlang:monitor(process,P).
+            save(K,V) -> put({cache,K},V).
+            clear(K) -> erase({cache,K}).
+            restore() -> clear(idx).
+            fail(X) -> exit({bad,X}).
+            accept(P,R,O) ->
+                P ! {enter,self()}, save(idx,{result,R}), watch(O), watch(P), ready.
+            connect([],_,_) -> fail(no);
+            connect([{_,P}],R,O) ->
+                P ! {join,self()}, save(idx,{result,R}), watch(O), {pending,watch(P)}.
+            locate({N,A},B) -> probe:find(N,mod,fun_name,[{kind,type,A,B}]);
+            locate(A,B) -> locate({node(),A},B).
+            open(F) ->
+                R=make_ref(),
+                {yes,P}=T=probe:start({new,F,R,self()}),
+                M=watch(P),
+                receive
+                    {done,R} -> T;
+                    {notify,M,worker,_,E} -> {no,E}
+                end.
+            init({store,P,K,V}) ->
+                watch(P), {key,X}=lists:keyfind(key,1,V),
+                true=probe:install({a,b,X,K}), {yes,#holder{}};
+            init({call,F,R,P}) -> {yes,#link{owner=P,peer=F(R,P)}}.
+            consume({notify,_,worker,_,_}=T,_) -> fail(T);
+            consume({add,P},As) -> As++[P];
+            consume({take,P},[]=As) -> P ! {no,self()}, As;
+            consume({take,P},[A|Rest]) -> P ! {yes,A}, Rest.
+            step({notify,_,worker,_,_}=T,S) -> element(2,S) ! {broken,self(),T}, fail(T);
+            step({ready,Q},#link{owner=P,peer={wait,M}}) ->
+                watch(Q), erlang:demonitor(M,[flush]), Q ! {join,self()},
+                P ! {result,_}=clear(idx), #link{owner=P,peer=Q};
+            step({join,Q},#link{owner=P,peer=idle}) ->
+                watch(Q), P ! {result,_}=clear(idx), #link{owner=P,peer=Q};
+            step({data,B},#link{owner=P}=S) -> P ! {reply,self(),B}, S;
+            step({finish,Q}=T,#link{owner=P,peer=Q}) when is_pid(Q) ->
+                P ! {closed,self()}, fail(T);
+            step(done=T,#link{peer=Q}) when is_pid(Q) -> Q ! {finish,self()}, fail(T);
+            step(done=T,#link{}) -> fail(T).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "message_lifetimes.erl"));
+        if (Body("post").Any(item => Opcode(item) == Allocate)
+            || Body("save").Any(item => Opcode(item) == PutTuple)
+            || Body("clear").Any(item => Opcode(item) == PutTuple)
+            || Body("close").Count(item => Opcode(item) == GetTupleElement) != 2
+            || Body("accept").Count(item => Opcode(item) == TrimFrame) != 3
+            || Body("connect").Count(item => Opcode(item) == TrimFrame) != 3
+            || Body("locate").Any(item => Opcode(item) == Allocate)
+            || !Body("open").Any(item => Opcode(item) == SelectTupleArity)
+            || Body("init").Count(item => Opcode(item) == TrimFrame) != 2
+            || Body("consume").Count(item => Opcode(item) == AllocateHeap) != 2
+            || Body("step").Count(item => Opcode(item) == Swap) != 2
+            || Body("step").Count(item => Opcode(item) == TrimFrame) != 1)
+        {
+            throw new InvalidOperationException(WrongMessageLifetime);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("save(idx,{result,R}), watch(O), watch(P)", "save(other,{result,R}), watch(O), watch(P)", StringComparison.Ordinal),
+            "message_lifetimes.erl"
+        ));
+        if (!Body("save").Any(item => Opcode(item) == PutTuple))
+        {
+            throw new InvalidOperationException(WrongMessageLifetime);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -246,6 +333,7 @@ internal static class BeamCallArgumentKillsChecks
         CheckLiteralAfterListRootKill();
         VerifyResultLifetimes();
         VerifyBranchLifetimes();
+        VerifyMessageLifetimes();
 
         return Task.CompletedTask;
 

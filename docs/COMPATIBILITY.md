@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The Windows diameter_etcp image matches. Local process messaging does not establish multi-node compatibility. [Validation](validation/part-2126-message-dispatch/README.md).
+
 All os_mon bytes match this Windows build. Bounded configuration and failure probes do not cover live monitoring. [Validation](validation/part-2125-guarded-service-calls/README.md).
 
 net_adm matches all bytes in the bounded Windows build. Local host and failure checks do not establish distributed compatibility. [Validation](validation/part-2124-local-result-domains/README.md).

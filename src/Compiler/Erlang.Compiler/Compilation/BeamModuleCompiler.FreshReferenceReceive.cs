@@ -10,6 +10,270 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private void EmitTwoArities(
+            int shortWidth,
+            int shortLabel,
+            int longWidth,
+            int longLabel,
+            int failure
+        )
+        {
+            owner.instructions.WriteByte(SelectTupleArity);
+            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.Operand(LabelTag, failure);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 4);
+            owner.Operand(BeamWire.UnsignedTag, shortWidth);
+            owner.Operand(LabelTag, shortLabel);
+            owner.Operand(BeamWire.UnsignedTag, longWidth);
+            owner.Operand(LabelTag, longLabel);
+        }
+
+        private void EmitWaitEdges(int loop, int skip, int wait)
+        {
+            Mark(skip);
+            owner.Op(LoopReceiveEnd, LabelTag, loop);
+            Mark(wait);
+            owner.Op(Wait, LabelTag, loop);
+        }
+
+        private void EmitReceiveCompare(
+            int input,
+            int slot,
+            int next,
+            bool reference
+        )
+        {
+            owner.Op(ExactEqualTest, LabelTag, next);
+            owner.Operand(XRegisterTag, input);
+            if (reference)
+            {
+                owner.EmitTypedRegister(slot, ReferenceTypeBits, registerTag: YRegisterTag);
+            }
+            else
+            {
+                owner.Operand(YRegisterTag, slot);
+            }
+        }
+
+        private bool TryEmitCheckedWait(Clause clause)
+        {
+            if (clause is not
+                {
+                    Patterns: [Pattern.Variable recipient], Body: Expr.Sequence
+                    {
+                        Items: [
+                Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Variable target, Right: Expr.Literal message } send,
+                Expr.Call { Arguments: [Expr.Variable input] } call,
+                Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple
+                                    {
+                                        Items: [Pattern.Literal { Value: Atom tag }, var ignored,
+                        Pattern.Literal { Value: Atom kind }, Pattern.Variable matched, var reason]
+                                    }], Body: Expr.Literal answer
+                                }]
+                        }]
+                    }
+                }
+                || !IsWildcard(ignored) || !IsWildcard(reason) || recipient.Name == VariableScopeNames.Wildcard
+                || target.Name != recipient.Name || input.Name != recipient.Name || matched.Name != recipient.Name
+                || !TryResolveOrdinaryCallTarget(call, out _))
+            {
+                return false;
+            }
+
+            int loop = Label();
+            int next = Label();
+            int wait = Label();
+            EmitBranchFrame(1, 0);
+            owner.EmitConstant(message.Value, 1);
+            EmitMessageSource(send, location);
+            ReloadOutgoingY(0, 0);
+            EmitBranchCall(call, new BeamSourceLocation(location.File, send.SourceLine));
+            Mark(loop);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitRecordTest(
+                next,
+                XRegisterTag,
+                0,
+                tag,
+                5
+            );
+            owner.EmitTuplePart(0, 2, 1);
+            owner.EmitTuplePart(0, 3, 0);
+            owner.EmitAtomTest(1, kind.Name, next);
+            EmitReceiveCompare(
+                0,
+                0,
+                next,
+                false
+            );
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitConstant(answer.Value, 0);
+            owner.EmitFrameReturn(1);
+            EmitWaitEdges(loop, next, wait);
+
+            return true;
+        }
+
+        private bool ProvesMonitorReference(Expr.Call call)
+        {
+            if (call is not { DynamicRemote: false, Module: null }
+                || !localFunctions.TryGetValue((call.Function, 1), out var callee) || owner.IsDeclaredNative((call.Function, 1))
+                || callee.Clauses is not [{ Body: Expr.Call { DynamicRemote: false, Function: AutoImportNames.Monitor, Arguments.Count: 2 } monitor }])
+            {
+                return false;
+            }
+
+            return owner.ResolvesErlangBif(monitor);
+        }
+
+        private bool TryEmitCorrelatedWait(Clause clause)
+        {
+            if (clause is not
+                {
+                    Patterns: [Pattern.Variable arg], Body: Expr.Sequence
+                    {
+                        Items: [
+                Expr.Match { Pattern: Pattern.Variable reference, Value: Expr.Call { DynamicRemote: false, Function: AutoImportNames.MakeRef, Arguments: [] } fresh },
+                Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom expected }, Pattern.Variable value] },
+                            Value: Expr.Match
+                            {
+                                Pattern: Pattern.Variable saved, Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Tuple
+                                    {
+                                        Items: [
+                        Expr.Literal prefix, Expr.Variable input, Expr.Variable token, Expr.Call bif]
+                                    }]
+                                } start
+                            }
+                        } check,
+                Expr.Match { Pattern: Pattern.Variable marker, Value: Expr.Call { Arguments: [Expr.Variable selected] } monitor },
+                Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                            { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom success }, Pattern.Variable key] }], Body: Expr.Variable result },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [Pattern.Literal { Value: Atom failure }, Pattern.Variable id,
+                        Pattern.Literal { Value: Atom kind }, var ignored, Pattern.Variable detail]
+                                }],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom error }, Expr.Variable reason] }
+                            }]
+                        }]
+                    }
+                }
+                || !DistinctBindings(
+                    arg,
+                    reference,
+                    saved,
+                    value,
+                    marker,
+                    detail
+                ) || !IsWildcard(ignored)
+                || input.Name != arg.Name || token.Name != reference.Name || key.Name != reference.Name
+                || selected.Name != value.Name || result.Name != saved.Name || id.Name != marker.Name || reason.Name != detail.Name
+                || !owner.ResolvesErlangBif(fresh) || !IsImmediateBif(bif) || !TryResolveOrdinaryCallTarget(start, out _)
+                || !TryResolveOrdinaryCallTarget(monitor, out _))
+            {
+                return false;
+            }
+
+            int loop = Label();
+            int pending = Label();
+            int matched = Label();
+            int next = Label();
+            int wait = Label();
+            int bad = Label();
+            EmitBranchFrame(1, 2);
+            Call(fresh.Module, fresh.Function, 0);
+            EmitOwnedRecordHeap(5, 1);
+            EmitNullaryValue(bif, 1);
+            owner.EmitTupleHeader(XRegisterTag, 4, 1);
+            owner.LiteralOperand(prefix.Value);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            SaveOutgoingX(0, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            var at = EmitBranchCall(start, location);
+            SaveOutgoingX(0, 1);
+            owner.EmitRecordTest(
+                bad,
+                XRegisterTag,
+                0,
+                expected,
+                2
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitBranchCall(monitor, at);
+            SaveOutgoingX(0, 0);
+            Mark(loop);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTuple, LabelTag, next);
+            owner.Operand(XRegisterTag, 0);
+            EmitTwoArities(
+                2,
+                matched,
+                5,
+                pending,
+                next
+            );
+            Mark(pending);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitTuplePart(0, 2, 3);
+            owner.EmitAtomTest(1, failure.Name, next);
+            owner.EmitAtomTest(3, kind.Name, next);
+            EmitReceiveCompare(
+                2,
+                0,
+                next,
+                ProvesMonitorReference(monitor)
+            );
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTuplePart(0, 4, 0);
+            owner.instructions.WriteByte(RemoveMessage);
+            EmitResultWrapper(error, XRegisterTag, 0);
+            owner.EmitFrameReturn(3);
+            Mark(matched);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitAtomTest(1, success.Name, next);
+            EmitReceiveCompare(
+                0,
+                2,
+                next,
+                true
+            );
+            owner.instructions.WriteByte(RemoveMessage);
+            ReloadOutgoingY(1, 0);
+            owner.EmitFrameReturn(3);
+            EmitWaitEdges(loop, next, wait);
+            EmitResultFailure(
+                bad,
+                new BeamSourceLocation(location.File, check.SourceLine),
+                BadMatch,
+                0
+            );
+
+            return true;
+        }
+
         private bool TryEmitFreshReferenceReceive(
             Expr.Call producer,
             AstPattern.Variable reference,
