@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=core_lib,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+V=cerl:c_var(x),V=M:make_values([V]),true=M:is_var_used(x,M:make_values([cerl:c_int(1),V])),false=M:is_var_used(y,cerl:c_apply(V,[V])),true=M:is_var_used(x,cerl:c_tuple([V,cerl:c_atom(value)])),
+io:format("ok ~p~n",[M]),halt().

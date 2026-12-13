@@ -1667,6 +1667,123 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongObservedReplies = "Retain mailbox order, guard rejection and timeout edges across the saved call frame.";
+
+    private static void VerifyObservedReplies()
+    {
+        const string source = """
+            -module(reply_cases).
+            -export([observe/2,invoke/2,probe/1,send_to/2,track/2,find/2,open/2,cycle/4]).
+            observe(N,A)->
+             case probe(N) of
+              down->offline;
+              up->track(N,true), send_to({box,N},{ask,self(),A}),
+                  receive
+                   {lost,N}->gone;
+                   {ok,X}->track(N,false),X
+                  end
+             end.
+            probe(X)->X.
+            send_to(D,M)->put(address,{D,M}).
+            track(N,B)->put(N,B).
+            find([],_) -> empty;
+            find([H|T],K) -> case invoke(H,K) of miss -> find(T,K); R -> R end.
+            invoke(H,H)->hit;
+            invoke(_,_) -> miss.
+            open(N,A)->
+             case probe(N) of
+              down->offline;
+              up->track(N,true), send_to({box,N},{ask,self(),A}),
+                  receive
+                   {lost,N}->gone;
+                   {ok,X} when is_integer(X)->track(N,false),X
+                  after 0->timeout end
+             end.
+            cycle(N,Path,Meta,S)->
+             I=N+1,
+             case take(Path++[I],Path,S) of
+              {done,{fail,R},S1}->reject(unit,Path,Meta,R,S1);
+              {done,V,S1}->accept(unit,Path,Meta,V,S1);
+              S1->cycle(I,Path,Meta,S1)
+             end.
+            take(_,_,skip)->go;
+            take(X,_,S)->{done,S,X}.
+            reject(K,P,M,R,S)->{reject,K,P,M,R,S}.
+            accept(K,P,M,V,S)->{accept,K,P,M,V,S}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "reply_cases.erl"));
+        if (Body("observe").Count(item => Opcode(item) == RemoveMessage) != 2
+            || !Body("observe").Any(item => Opcode(item) == Swap)
+            || !Body("observe").Any(item => Opcode(item) == Wait)
+            || !Body("observe").Any(item => Opcode(item) == TrimFrame)
+            || Body("observe").Any(item => Opcode(item) == ReceiveTimeout)
+            || !Body("open").Any(item => Opcode(item) == ReceiveTimeout)
+            || !Body("find").Any(item => Opcode(item) == GetList)
+            || !Body("find").Any(item => Opcode(item) == TailLocalCallWithFrame)
+            || !Body("cycle").Any(item => Opcode(item) == AllocateHeap)
+            || Value(Items(Body("cycle").First(item => Opcode(item) == Move), "Operands").First()) != 0)
+        {
+            throw new InvalidOperationException(WrongObservedReplies);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPredicateClosures = "Only a proven boolean predicate can bypass the badarg path. Retain both rejecting selector edges.";
+
+    private static void VerifyPredicateClosures()
+    {
+        const string source = """
+            -module(predicate_cases).
+            -compile(inline).
+            -export([scan/2,check/2,choose/4,open/4,pick/2,run/2]).
+            scan(K,L) -> lists:any(fun({pair,A,B})->check(K,A) orelse check(K,B) end,L).
+            check(X,X)->true;
+            check(_,_) ->false.
+            run(K,L)->lists:any(fun({pair,A,B})->pick(K,A) orelse pick(K,B) end,L).
+            pick(_,X)->X.
+            choose(T,H,none,R)->
+             case proplists:get_value(mode,T,first) of
+              first->io_lib:format("~p ~p",[R,H]);
+              second->io_lib:format("~w ~w",[R,H])
+             end;
+            choose(T,H,U,R)->
+             case proplists:get_value(mode,T,first) of
+              first->io_lib:format("~p ~p ~p",[R,U,H]);
+              second->io_lib:format("~w ~w ~w",[R,U,H])
+             end.
+            open(T,H,U,R)->
+             case proplists:get_value(mode,T,first) of
+              first when U=:=H->io_lib:format("~p ~p",[R,H]);
+              second->io_lib:format("~w ~w",[R,H])
+             end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "predicate_cases.erl"));
+        if (!Body("-scan/2-anonymous-1-").Any(item => Opcode(item) == TailLocalCallWithFrame)
+            || Body("-run/2-anonymous-1-").Any(item => Opcode(item) == TailLocalCallWithFrame)
+            || Body("choose").Count(item => Opcode(item) == CaseEnd) != 2
+            || !Body("open").Any(item => Opcode(item) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongPredicateClosures);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1711,6 +1828,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMixedDefinitions();
         VerifySavedArguments();
         VerifyBranchProofs();
+        VerifyObservedReplies();
+        VerifyPredicateClosures();
         VerifyForwardedFlags();
 
         return Task.CompletedTask;

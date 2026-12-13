@@ -1223,7 +1223,9 @@ internal sealed partial class BeamModuleCompiler
                 && GeneralEmitter.IsMemberAccumulator(collector)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
-                || source is Expr.Variable provenList && HasProperListBinding(parentClause, comprehension, provenList.Name));
+                || source is Expr.Variable provenList && (HasProperListBinding(parentClause, comprehension, provenList.Name)
+                    || ReadDominatingComprehensionValue(parentClause, comprehension, provenList.Name) is
+                        Expr.Call { Function: AutoImportNames.TupleToList, Arguments.Count: 1 } unpack && ResolvesErlangBif(unpack)));
         var helper = BuildRecursiveMapping(
             helperName,
             item,
@@ -1819,7 +1821,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -1854,13 +1856,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle

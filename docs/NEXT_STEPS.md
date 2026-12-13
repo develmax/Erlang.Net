@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2143 ranking for the 37 residual paths, beginning with tuple folds, captured builders and protected effects. Preserve 98 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2143-predicate-closures/README.md).
+
 Use the Part 2142 ranking for the 47 residual paths, beginning with closure inlining and predicate projections in core_lib. Preserve 88 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2142-guard-branches/README.md).
 
 Use the Part 2141 ranking for the remaining 59 diagnostic files. Preserve the 76 confirmed controls and run the connected regression and uncached release comparison at the final gate. [Validation](validation/part-2141-core-guards/README.md).

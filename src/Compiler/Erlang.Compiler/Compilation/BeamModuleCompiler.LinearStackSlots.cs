@@ -353,6 +353,19 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // A GC BIF may have overwritten an argument just before frame
+        // allocation. Its result is a later SSA definition even when its X
+        // register sorts before the incoming arguments. Keep the emitter's
+        // reservation order for these mixed frames.
+        if (allocation > 0 && body[allocation - 1] is
+            {
+                Definition.Opcode: GcBifTwo,
+                Operands: [.., { Kind: BeamOperandParameters.X } output]
+            } && inputs.Contains((int)output.Value))
+        {
+            return null;
+        }
+
         // OTP reverses the reserved argument slots when numbering the frame.
         var slots = new int[count];
         int destination = 0;

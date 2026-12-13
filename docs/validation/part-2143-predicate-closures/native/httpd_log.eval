@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=httpd_log,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+T=ets:new(opts,[set]),I={mod,{init_data,{0,"host"},x,y},[],ip_comm,s,T,get,[],"url",v,"line",[],[],c},off=M:access_entry(log,off,I,foo,foo,d,200,"bad"),true=ets:insert(T,{log,f}),{f,"host id name [d] \"line\" 200 4\n"}=M:access_entry(log,off,I,"id","name","d",200,"4"),true=ets:insert(T,{log_format,combined}),{f,L}=M:access_entry(log,off,I,"id","name","d",200,"bad"),"host id name [d] \"line\" 200 3 - -\n"=lists:flatten(L),{f,_}=M:error_entry(log,off,I,"d",reason),true=ets:insert(T,{error_log_format,bad}),{error,{case_clause,bad}}=Reason(fun()->M:error_entry(log,off,setelement(9,I,undefined),"d",reason) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=predicate_cases,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:scan(1,[{pair,0,1}]),false=M:scan(1,[{pair,0,0}]),{error,function_clause}=Reason(fun()->M:scan(1,[bad]) end),{error,{badarg,no}}=Reason(fun()->M:run(k,[{pair,no,true}]) end),true=M:run(k,[{pair,true,no}]),"r h"=lists:flatten(M:choose([],h,none,r)),"r u h"=lists:flatten(M:choose([{mode,second}],h,u,r)),{error,{case_clause,first}}=Reason(fun()->M:open([],h,u,r) end),
+io:format("ok ~p~n",[M]),halt().

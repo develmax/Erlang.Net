@@ -16,9 +16,9 @@ internal sealed partial class BeamModuleCompiler
 
             return function.Arity switch
             {
-                2 => TryEmitRecordProducts(function) || TryEmitProjectedCallbackResult(function) || TryEmitEmptyListDefaults(function),
+                2 => TryEmitPredicateRecordList(function) || TryEmitDeferredPredicateFields(function) || TryEmitPredicateMatrix(function) || TryEmitRecordProducts(function) || TryEmitProjectedCallbackResult(function) || TryEmitEmptyListDefaults(function),
                 3 => TryEmitPairOutcomeBranches(function) || TryEmitOutcomeReduction(function) || TryEmitProjectedSelection(function) || TryEmitZippedPairResults(function),
-                1 => TryEmitWrappedFieldList(function) || TryEmitConvertedCounter(function) || TryEmitOutcomePredicate(function) || TryEmitProjectedListRecursion(function) || TryEmitGuardedProjectionPair(function) || TryEmitProjectionSwitch(function) || TryEmitNestedAtomResult(function) || TryEmitShortCircuitProjection(function),
+                1 => TryEmitSingletonOrWrappedList(function) || TryEmitWrappedFieldList(function) || TryEmitConvertedCounter(function) || TryEmitOutcomePredicate(function) || TryEmitProjectedListRecursion(function) || TryEmitGuardedProjectionPair(function) || TryEmitProjectionSwitch(function) || TryEmitNestedAtomResult(function) || TryEmitShortCircuitProjection(function),
                 _ => false
             };
         }

@@ -18321,7 +18321,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AutomaticClosureIdentity.cs",
       "HashMode": "Raw",
-      "Sha256": "E0C6E3DAAC96825297C22C84C10BF44CAD9E7991A124CC405B816AEB3784A4F7"
+      "Sha256": "321E252927E0E563D2782F07A01F30D0B502A9E2155777E636C472BD09E524C9"
     },
     {
       "Scope": "Repository",
@@ -20487,7 +20487,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
       "HashMode": "Raw",
-      "Sha256": "3AED7728EA9AB0316EB84F35CC65C1274E8ED724D7DB7A0E4AE1BC740C760E58"
+      "Sha256": "EFB49A96B03C6702526B9B1B6772A8AA4EC08935E9EF45314788524BBDD3A478"
     },
     {
       "Scope": "Repository",
@@ -20607,7 +20607,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GuardedClosureDefinitionOrder.cs",
       "HashMode": "Raw",
-      "Sha256": "1462346C43A28BB7E9A6543CF9EBE906C69465489D70C749112359AF2426A434"
+      "Sha256": "2320FCD5DF5723162633FAB1D80B54D22E9146B646F4D1AADFCAF736FC17260B"
     },
     {
       "Scope": "Repository",
@@ -21015,7 +21015,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.LinearStackSlots.cs",
       "HashMode": "Raw",
-      "Sha256": "56586272D7E7ACCC4C95EF0354E95BA1444FB19A36E97B429F358EC8C6C97CF5"
+      "Sha256": "6A6A5381EEAA2F933FF0C56EDD3256049AA93B9FD40FA2CC51DF81635FE60070"
     },
     {
       "Scope": "Repository",
@@ -22719,7 +22719,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs",
       "HashMode": "Raw",
-      "Sha256": "C9735E4A1BCC2F0A1BDE43279F3EE36B3264DCC7D6433B7DB5C317E1B7F2121D"
+      "Sha256": "CEC81CEA8D2B39D30A170F45E1A75E8FD2CB47C3212FABFF6C3BC5F3DFB17269"
     },
     {
       "Scope": "Repository",
@@ -22887,7 +22887,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectionDecisions.cs",
       "HashMode": "Raw",
-      "Sha256": "B62DAF264B1E81425291CC815C1B0C41955058C808BE3CC02E0FC28FEC2516F6"
+      "Sha256": "22E9733AFAF5588BB325B83E45556225CB789874AAC4DE4C2703B3F27D6C89AE"
     },
     {
       "Scope": "Repository",
@@ -23020,6 +23020,198 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProductRegions.cs",
       "HashMode": "Raw",
       "Sha256": "618E5F975C4ED299D9CF688B9F4F28841C6D42D72D8E0F39426CD9F709F3833E"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PredicateRecords.cs",
+      "HashMode": "Raw",
+      "Sha256": "99142148F7CD01B0076D65743C485FB68684EF5D1672187EDEE0344825AF43DA"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PredicateClosures.cs",
+      "HashMode": "Raw",
+      "Sha256": "BD1408F1F9F7516C418C9E1C9470EE91178DA81347D662274E406CB34B2CDE21"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PredicateMatrix.cs",
+      "HashMode": "Raw",
+      "Sha256": "0E549B36B1C72F670E0169F2AEA8BDF8143745B4D7B7AADB96217576F0680557"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SingletonConsumers.cs",
+      "HashMode": "Raw",
+      "Sha256": "A7E137A179CFADFD651B23BDD94D98B80D1E0DAEEDF68CC4F73485B77C837C0A"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EffectSelection.cs",
+      "HashMode": "Raw",
+      "Sha256": "A3D12F14500CEE292977B2FE0EEBDF2DCBE4F283C40C78CBF03DF21162B9AA10"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ListFormatEntries.cs",
+      "HashMode": "Raw",
+      "Sha256": "71DE3B6059D24B7A75612F547508DE39184239211344931B7EBF78D16DF006C9"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SingletonArguments.cs",
+      "HashMode": "Raw",
+      "Sha256": "AA6EAEC008ABADA5A943EA8390B84A937DC0A7040FCA2972CDAA0C22A3A360E2"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ObservedCalls.cs",
+      "HashMode": "Raw",
+      "Sha256": "93B9F3479662D648DC40AD1F30C62370F6754D9982F641EEDF85503F8A5751C4"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MapRecordApply.cs",
+      "HashMode": "Raw",
+      "Sha256": "B524313783DB88BFB72D3910DFEC885722A083969845133B64F72FEACC045532"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.NumericMapDispatch.cs",
+      "HashMode": "Raw",
+      "Sha256": "6BA7CBEECBAA6F03DE9AD2AF185C3DEC1D8CEE69FD815068F8B9151B052AA56A"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TaggedSequences.cs",
+      "HashMode": "Raw",
+      "Sha256": "F84BEA6C22503355149784C9FA957E95445FB3E542F5DC149ED604346D139227"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallbackResults.cs",
+      "HashMode": "Raw",
+      "Sha256": "3810B94E79EE1A5D3593837452A644BFAB4D70AD50A34D6F99037B844BD47CA8"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StructuredFormat.cs",
+      "HashMode": "Raw",
+      "Sha256": "2040D7881803D714A14442A802B03898FA1B6A71C6D9FB222F099B9910140418"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ReplyProducts.cs",
+      "HashMode": "Raw",
+      "Sha256": "A73A874B5D46975361299390E3F9CBC29EEEBC80B8053AE879ADB5DD458F0CF4"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FactoryMap.cs",
+      "HashMode": "Raw",
+      "Sha256": "9C11963F7E4ADD4724F8E1071F1D68B64ED378955CDE1FDFC32E3FFB9137E271"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EventRows.cs",
+      "HashMode": "Raw",
+      "Sha256": "FE237A2FA9E41CEDD8FA011D9FC0A652CF56BAD7DA4344CD0547240DEF1A6342"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MappedPrefix.cs",
+      "HashMode": "Raw",
+      "Sha256": "C8A67244AA36D363F020B6D6CDB6195D8E4CD11985493EAAC47698AA5DB8D942"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeferredPayload.cs",
+      "HashMode": "Raw",
+      "Sha256": "82476485E906BB2F1C95334BC4BEF41C87FDCFEE1D52C6708067CE130750E7B6"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CommandDecisions.cs",
+      "HashMode": "Raw",
+      "Sha256": "8BC8C3D5C58B2FAFCAC51DFADFA52F3389B9A3AEEC80E98079846C545E9CEDBC"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EventFormats.cs",
+      "HashMode": "Raw",
+      "Sha256": "7A051F1B8145B2818477D007E77E1E38C8C7E7B925C5EB553DC291629429C610"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EventRecordCounters.cs",
+      "HashMode": "Raw",
+      "Sha256": "08D0C86077532F9E9EB87E8855C7F7DFD5022F6F6B983DEA43F28F63F1EB9030"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallbackMatrix.cs",
+      "HashMode": "Raw",
+      "Sha256": "1816ADF675A5AE64B899022E44B58B24DE202BA479CE63102A526E075330ED09"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SelectedListCalls.cs",
+      "HashMode": "Raw",
+      "Sha256": "932BC01BB75456A9E1F1B7B7C4D286F0C77DDE9EE0B3AAA3961519406F87062C"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EventProcessing.cs",
+      "HashMode": "Raw",
+      "Sha256": "D329DD30898CF694706C437F664AE941B2E8A029278816D370C053BEC7CACA46"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TupleImports.cs",
+      "HashMode": "Raw",
+      "Sha256": "7958EDFAC9718EB70922108BE9E66AC7E15190F4FB8A49F4E66725D05425ED2F"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.NumberedOutcome.cs",
+      "HashMode": "Raw",
+      "Sha256": "18342B6C8023B59762F36BE6CEB3C40EBBAC61DBA99DD3675D662B50C2EE2BB5"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedRecordCallback.cs",
+      "HashMode": "Raw",
+      "Sha256": "6AD7FDA1DF2EA8511DDF5E8050530EDFBD4FF2EE86C9FF493088E310DE223D60"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StreamItems.cs",
+      "HashMode": "Raw",
+      "Sha256": "E59792E56D141D4D3E97254B5DAC03B97EDD13D416F8D58B36B5EFE55FC200F5"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AnnotatedRows.cs",
+      "HashMode": "Raw",
+      "Sha256": "6D8209283A8644CE91CAABD902454B3268C21B62C127FDF678B78D55C7C55B11"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.NestedStatus.cs",
+      "HashMode": "Raw",
+      "Sha256": "6D334DD5E4654BB4D4ED3D80076E6E05847671C3D0A468436BE59DD7A8419527"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.EventConstructors.cs",
+      "HashMode": "Raw",
+      "Sha256": "E0BF7F45F013C2C76AC1B5DDE1EACC170DD41F152F2A98A7D12548B1D85ED2A6"
+    },
+    {
+      "Scope": "Repository",
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedTupleFold.cs",
+      "HashMode": "Raw",
+      "Sha256": "2462247CF9EF952B9203F21BEB11210BC749CDC1E4D88E02C0430B467B4FDF84"
     },
     {
       "Scope": "Repository",
@@ -23763,7 +23955,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SortedMappedTupleInput.cs",
       "HashMode": "Raw",
-      "Sha256": "159A8D3FFBD0CAD5364233ABB0434F30078C74D9D14B2128079C4107076D2E4F"
+      "Sha256": "7B055B123072356534D8CD709238E2CC309C3DDF31027E4814915109E1C8C420"
     },
     {
       "Scope": "Repository",
@@ -24867,7 +25059,7 @@
       "Scope": "Repository",
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamTargetedInlining.cs",
       "HashMode": "Raw",
-      "Sha256": "E5988C1367728EF06B5E0339307B6524E4F78579D823F4CE387790F63ACD1A7E"
+      "Sha256": "9A1809EF71A9DE4A775FF7A37A95EB3A0AE6E75CF881B36A5B00F4917AD7C1A0"
     },
     {
       "Scope": "Repository",

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2143 confirms 10 additional whole-file matches across 47 selected Windows paths. All 88 earlier controls remain equal. The combined sample is 98/135. [Validation](validation/part-2143-predicate-closures/README.md).
+
 Part 2142 confirms 12 additional whole-file matches across 59 selected Windows paths. All 76 earlier controls remain equal. The combined sample is 88/135. [Validation](validation/part-2142-guard-branches/README.md).
 
 Part 2141 confirms 13 new whole-file matches on 72 selected Windows paths. All 63 earlier controls still match. The combined sample is 76/135. [Validation](validation/part-2141-core-guards/README.md).

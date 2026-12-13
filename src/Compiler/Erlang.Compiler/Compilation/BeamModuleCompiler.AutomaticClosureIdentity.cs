@@ -8,11 +8,21 @@ internal sealed partial class BeamModuleCompiler
     private readonly Dictionary<FunctionDefinition, IReadOnlyList<Expr.Fun>> predicateClosureOrder =
         new(ReferenceEqualityComparer.Instance);
 
+    private readonly Dictionary<string, int> coreDefinitionOrdinals = new(StringComparer.Ordinal);
+
     private string? ReadSsaClosureName(FunctionDefinition lexicalOwner, Expr.Fun closure, int coreOrdinal)
     {
         if (!automaticCoreInlining || sourceModule is null)
         {
             return null;
+        }
+
+        if (ReadListPredicateOrdinal(lexicalOwner, closure) is int predicate)
+        {
+            string name = FormattableString.Invariant($"-{lexicalOwner.Name}/{lexicalOwner.Arity}-anonymous-{predicate}-");
+            coreDefinitionOrdinals[name] = predicate;
+
+            return name;
         }
 
         int? ordinal = ReadPredicateValueClosureOrdinal(lexicalOwner, closure);
@@ -491,4 +501,66 @@ internal sealed partial class BeamModuleCompiler
 
     private static bool IsTotalAnonymousClosure(Expr.Fun closure) => closure.SelfName is null
         && closure.Clauses is [{ Guard: null } clause] && HasUnconditionalParameters(clause);
+
+    private int? ReadListPredicateOrdinal(FunctionDefinition lexicalOwner, Expr.Fun closure)
+    {
+        if (inlineListFunctions || lexicalOwner.Arity != 2)
+        {
+            return null;
+        }
+
+        var sites = new List<(int Width, int Clause, Expr.Fun Predicate, bool CanFail)>();
+        for (int index = 0; index < lexicalOwner.Clauses.Count; index++)
+        {
+            var clause = lexicalOwner.Clauses[index];
+            if (clause.Guard is not null || clause.Patterns is not [Pattern.Variable, var argument]
+                || argument is not (Pattern.Tuple or Pattern.Variable))
+            {
+                return null;
+            }
+
+            var expressions = LocalFunctionEntries.Walk(clause.Body).ToArray();
+            var functions = expressions.OfType<Expr.Fun>().ToArray();
+            if (functions.Length == 0)
+            {
+                continue;
+            }
+            if (functions is not [Expr.Fun
+                {
+                    SelfName: null, Clauses: [{ Guard: null, Patterns: [Pattern.Variable or Pattern.Tuple] } row]
+                } fun]
+                || !expressions.OfType<Expr.Call>().Any(call => call is
+                {
+                    DynamicRemote: false, Module: ListModuleNames.Module, Function: ListModuleNames.Any or ListModuleNames.All,
+                    Arguments: [Expr.Fun predicate, _]
+                } && ReferenceEquals(predicate, fun))
+                || expressions.Any(value => value is Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension))
+            {
+                return null;
+            }
+
+            int width = argument is Pattern.Tuple record ? record.Items.Count : 0;
+            sites.Add((width, index, fun, row.Patterns[0] is Pattern.Tuple));
+        }
+
+        // The failure function reserves its name before the anonymized lifted
+        // functions. Restrict to the case where there is no tie between failures.
+        int ordinal = sites.Count(site => site.CanFail);
+        if (ordinal > 1 || sites.Count > 1 && sites.Any(site => site.Width == 0))
+        {
+            return null;
+        }
+
+        foreach (var site in sites.OrderByDescending(site => site.Width).ThenByDescending(site => site.Clause))
+        {
+            if (ReferenceEquals(site.Predicate, closure))
+            {
+                return ordinal;
+            }
+
+            ordinal++;
+        }
+
+        return null;
+    }
 }

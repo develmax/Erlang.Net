@@ -27,6 +27,7 @@ internal static class BeamTargetedInlining
         var releaseTargets = new HashSet<(string, int)>();
         var closedListDispatches = new HashSet<(string, int)>();
         var recursiveListDispatches = new Dictionary<(string, int), (string, int)>();
+        var predicateAdapters = new Dictionary<(string, int), (string Name, int Arity)?>();
         var constructorTemplates = new HashSet<(string, int)>();
         var releaseMapCallbacks = new HashSet<(string, int)>();
         var substitutedReleaseTargets = new HashSet<(string, int)>();
@@ -87,7 +88,8 @@ internal static class BeamTargetedInlining
                     {
                         constructorTemplates.Add(signature);
                     }
-                    else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
+                    else if (!IsPredicateAdapter(function, candidate, size)
+                        && !IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
                         && !IsForwardingAdapter(function, candidate, size)
                         && !IsProjectedMembership(function, candidate, size)
                         && !IsFilterAdapter(function, candidate, size))
@@ -197,8 +199,15 @@ internal static class BeamTargetedInlining
                     bool dispatch = dispatches.TryGetValue(targetKey, out var branchTarget);
                     bool releaseLeaf = releaseTargets.Contains(targetKey);
                     bool constructor = constructorTemplates.Contains(targetKey);
+                    bool predicate = predicateAdapters.TryGetValue(targetKey, out var pendingCallback);
+                    if (predicate && (pendingCallback == signature || local.Arguments[0] is not Expr.Variable
+                        || !IsPredicateInput(local.Arguments[1])))
+                    {
+                        return expression;
+                    }
+
                     if ((!dispatch && !targets.ContainsKey(targetKey))
-                        || releaseLeaf && !local.Arguments.All(argument => IsInlineOperand(argument, constructor))
+                        || releaseLeaf && !predicate && !local.Arguments.All(argument => IsInlineOperand(argument, constructor))
                         || recursiveListDispatches.TryGetValue(targetKey, out var sibling)
                             && (sibling == signature || local.Arguments[0] is not Expr.Variable)
                         || closedListDispatches.Contains(targetKey) && local.Arguments[0] is not Expr.Variable
@@ -220,7 +229,7 @@ internal static class BeamTargetedInlining
                     for (int index = 0; index < operands.Length; index++)
                     {
                         Expr argument = local.Arguments[index];
-                        if (IsInlineOperand(argument, constructor))
+                        if (predicate || IsInlineOperand(argument, constructor))
                         {
                             operands[index] = argument;
                             continue;
@@ -483,6 +492,69 @@ internal static class BeamTargetedInlining
                 access
             );
         }
+
+        bool IsPredicateAdapter(FunctionDefinition target, Clause clause, int budget)
+        {
+            if (clause.Patterns is not [Pattern.Variable key, Pattern.Variable input]
+                || exports.Contains((target.Name, target.Arity))
+                || key.Name == VariableScopeNames.Wildcard || input.Name == VariableScopeNames.Wildcard
+                || clause.Body is not Expr.Call
+                {
+                    Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Any or ListModuleNames.All,
+                    Arguments: [Expr.Fun
+                    {
+                        SelfName: null, Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Variable parameter],
+                                Body: Expr.Call
+                                {
+                                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable outer, Expr.Variable item]
+                                } invoke
+                            }]
+                    }, Expr.Variable source]
+                } || source.Name != input.Name || outer.Name != key.Name || parameter.Name == key.Name
+                || item.Name != parameter.Name || item.Name == VariableScopeNames.Wildcard
+                || invoke.Function == target.Name || module.DeclaredNifs?.Contains((invoke.Function, invoke.Arguments.Count)) == true
+                || !module.DeclaredFunctions.Any(fn => fn.Name == invoke.Function && fn.Arity == invoke.Arguments.Count))
+            {
+                return false;
+            }
+
+            // Charge two applications plus the value closure, its clause and
+            // each parameter. Actual arguments are pure and used exactly once.
+            long cost = 2 * (CoreApplyWeight + 2 * CoreArgumentWeight) + CoreConstructorWeight
+                + CoreClauseWeight + CoreArgumentWeight;
+            if (cost >= (long)budget + CoreApplyWeight + target.Arity || cost >= AutomaticInlineEffort)
+            {
+                return false;
+            }
+
+            foreach (var caller in module.DeclaredFunctions)
+            {
+                foreach (var node in LocalFunctionEntries.ClauseExpressions(caller.Clauses).SelectMany(LocalFunctionEntries.Walk))
+                {
+                    if (node is not Expr.Call { Module: null, DynamicRemote: false } use
+                        || use.Function != target.Name || use.Arguments.Count != target.Arity)
+                    {
+                        continue;
+                    }
+
+                    // When the callback's body is reached while expanding the wrapper,
+                    // a recursive reference to the pending binding stays out of line.
+                    var callee = (invoke.Function, invoke.Arguments.Count);
+                    predicateAdapters.Add((target.Name, target.Arity),
+                        (caller.Name, caller.Arity) == callee ? null : callee);
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        static bool IsPredicateInput(Expr value) => value is Expr.Variable
+            || value is Expr.List { Items.Count: 1 or 2, Tail: null or Expr.Variable } list
+                && list.Items.All(item => item is Expr.Variable);
 
         bool IsRecordConstructorTemplate(FunctionDefinition target, Clause clause, int baseSize)
         {
