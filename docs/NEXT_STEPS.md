@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the 39 open paths with nested tuple selection, list construction and formatting calls. Keep 24 exact controls. [Validation](validation/part-2134-numeric-state/README.md).
+
 Continue the 41 open scout paths with chained float operations, tuple state and receive markers. Keep all 22 matching controls. [Validation](validation/part-2133-binary-ranges/README.md).
 
 Continue with arithmetic, call resolution and binary match ranges across the 42 remaining scout images. Keep 21 whole-file controls. [Validation](validation/part-2132-record-projections/README.md).

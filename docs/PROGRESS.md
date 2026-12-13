@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2134 adds random and dbg_debugged. Nine of the 48 selected Windows files and all 15 separate controls agree. [Validation](validation/part-2134-numeric-state/README.md).
+
 Part 2133 adds tls_bloom_filter. Seven of the 48 selected Windows files and all fifteen separate controls agree. [Validation](validation/part-2133-binary-ranges/README.md).
 
 Part 2132 adds ct_hooks_lock and httpd_logger. Six of the 48 selected Windows files now match and the previous fifteen controls are unchanged. [Validation](validation/part-2132-record-projections/README.md).

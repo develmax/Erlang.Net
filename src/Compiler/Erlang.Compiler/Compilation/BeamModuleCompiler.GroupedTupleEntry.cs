@@ -10,6 +10,95 @@ internal sealed partial class BeamModuleCompiler
         private const int TupleFallbackFrame = -2;
         internal IReadOnlyDictionary<int, int>? TupleFrames { get; private set; }
 
+        private bool TryEmitDeferredArityCall(Clause clause, int failure)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || clause is not { Guard: null, Patterns: [Pattern.Tuple tuple] }
+                || !HasTupleTag(tuple, out Atom tag) || tuple.Items.Count < 2
+                || tuple.Items.Count >= FirstReservedXRegister
+                || tuple.Items.Skip(1).Any(field => field is not Erlang.Pattern.Variable { Name: not VariableScopeNames.Wildcard }))
+            {
+                return false;
+            }
+
+            string[] fields = tuple.Items.Skip(1).Cast<Pattern.Variable>().Select(field => field.Name).ToArray();
+            if (fields.Distinct(StringComparer.Ordinal).Count() != fields.Length)
+            {
+                return false;
+            }
+
+            // The enclosing select_tuple_arity proves every field exists. Keep
+            // X0 untouched until the last possible function_clause failure.
+            if (clause.Body is Expr.Tuple { Items: [Expr.Literal { Value: Atom resultTag }, Expr.Call call] }
+                && call.Arguments.Count == fields.Length
+                && call.Arguments.OfType<Expr.Variable>().Select(argument => argument.Name).SequenceEqual(fields)
+                && ReadEntryCall(call, [fields[^1], .. fields.SkipLast(1)]) is { } direct)
+            {
+                owner.EmitTupleTagTest(tag, failure);
+                EmitFrameAllocation(1, 0);
+                for (int index = 1; index <= fields.Length; index++)
+                {
+                    owner.EmitTuplePart(0, index, index == fields.Length ? 0 : index);
+                }
+
+                EmitEntryCall(direct);
+                EmitTaggedRegisterResult(resultTag);
+                owner.EmitFrameReturn(0);
+
+                return true;
+            }
+
+            if (fields.Length < 2 || clause.Body is not Expr.Call tail
+                || tail.Arguments.Count != fields.Length || tail.Arguments[^1] is not Expr.Call nested
+                || !tail.Arguments.SkipLast(1).OfType<Expr.Variable>().Select(variable => variable.Name).SequenceEqual(fields.SkipLast(1))
+                || nested.Arguments is not [Expr.Variable input] || input.Name != fields[^1]
+                || ReadEntryCall(nested, [input.Name]) is not { } producer
+                || !TryResolveOrdinaryCallTarget(tail, out string? target)
+                || target is not null && IsTrappingTailBif(target, tail.Function, fields.Length))
+            {
+                return false;
+            }
+
+            // Only values crossing the inner call must be available before
+            // allocation. Project the last field directly into X0 afterwards.
+            int frame = fields.Length - 1;
+            owner.EmitTuplePart(0, 0, 1);
+            for (int index = 0; index < frame; index++)
+            {
+                owner.EmitTuplePart(0, index + 1, index + 2);
+            }
+
+            owner.EmitAtomTest(1, tag.Name, failure);
+            EmitFrameAllocation(frame + 2, frame);
+            var loads = new List<(int Destination, int Source)>();
+            for (int slot = 0; slot < frame; slot++)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    slot + 2,
+                    YRegisterTag,
+                    slot
+                );
+                loads.Add((slot, slot));
+            }
+
+            owner.EmitTuplePart(0, fields.Length, 0);
+            EmitEntryCall(producer);
+            owner.EmitOrderedTailMoves([(frame, 0)], [], loads);
+            EmitPreparedFrameTail(
+                new EntryCall(
+                    tail,
+                    target,
+                    [],
+                    []
+                ),
+                CallLocation(nested, location),
+                frame
+            );
+
+            return true;
+        }
+
         private bool TryEmitGroupedTupleEntry(FunctionDefinition function, int functionInfo)
         {
             if (function.Arity == 0 || function.Clauses.Count < 2)
@@ -118,7 +207,8 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 if (argumentBase == 0 && clauses is [var checkedArm]
-                    && TryEmitCheckedTaggedEntryEffect(checkedArm, input, noMatch))
+                    && (TryEmitDeferredArityCall(checkedArm, noMatch)
+                        || TryEmitCheckedTaggedEntryEffect(checkedArm, input, noMatch)))
                 {
                     frames.Add(group.Key, peakSlot);
                     functionPeak = Math.Max(functionPeak, peakSlot);

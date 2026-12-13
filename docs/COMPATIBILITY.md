@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Both complete Windows files random and dbg_debugged agree. The debugger probe used a controlled peer. The full Windows corpus remains open. [Validation](validation/part-2134-numeric-state/README.md).
+
 The Windows tls_bloom_filter image and its 13 normalized functions agree. Selected execution paths passed. The random module still differs. The full Windows corpus remains open. [Validation](validation/part-2133-binary-ranges/README.md).
 
 All 19 function bodies and the two complete Windows files ct_hooks_lock and httpd_logger agree. The native probes cover selected state and error routes. The 1,366-path acceptance remains open. [Validation](validation/part-2132-record-projections/README.md).

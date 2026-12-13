@@ -6,6 +6,121 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitStacktraceConstructor(FunctionDefinition function)
+        {
+            if (recursiveClosure is not null || !CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not
+                [
+                {
+                    Guard: null,
+                    Body: Expr.Try
+                    {
+                        Body: Expr.Call protectedCall, Clauses.Count: 0, After: null,
+                        Catches:
+                        [
+                            {
+                                Guard: null,
+                                Patterns: [Pattern.Tuple { Items: [Pattern.Variable kind, Pattern.Variable reason, Pattern.Variable trace] }],
+                                Body: Expr.Tuple result
+                            }
+                        ]
+                    }
+                } clause
+                ]
+                || !HasUnconditionalParameters(clause) || !DistinctBindings(kind, reason, trace))
+            {
+                return false;
+            }
+
+            string[] inputs = clause.Patterns.Cast<Pattern.Variable>().Select(variable => variable.Name).ToArray();
+            if (inputs.Contains(kind.Name) || inputs.Contains(reason.Name) || inputs.Contains(trace.Name)
+                || ReadEntryCall(protectedCall, inputs) is not { } invoke || invoke.Module == ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            // Only the raw trace is consumed by the handler call. The class and
+            // reason survive in Y, including the now-retired try token.
+            var saved = new Dictionary<string, int>(StringComparer.Ordinal)
+            {
+                [kind.Name] = 0,
+                [reason.Name] = 1
+            };
+            EntryCall? transform = null;
+            if (Rewrite(result) is not { } rewritten || transform is not { } convert
+                || ReadCallArgumentConstructions(
+                    [rewritten],
+                    -1,
+                    saved,
+                    inputs: new Dictionary<string, int>(StringComparer.Ordinal) { [trace.Name] = 0 }
+                ) is not { Live: 1 } arguments)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int token = saved.Count - 1;
+            EmitFrameAllocation(EntryCallLiveCount(invoke, inputs), saved.Count);
+            EmitFrameInitialization(0, token);
+            owner.Op(TryEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, handler);
+            EmitEntryCall(invoke);
+            owner.Op(TryEnd, YRegisterTag, token);
+            owner.EmitFrameReturn(saved.Count);
+
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, token);
+            for (int register = 0; register < saved.Count; register++)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    register,
+                    YRegisterTag,
+                    register
+                );
+            }
+
+            owner.MoveToX0(XRegisterTag, 2);
+            owner.instructions.WriteByte(BuildStacktrace);
+            EmitEntryCall(convert);
+            EmitCallArgumentConstructions(arguments, -1);
+            owner.EmitFrameReturn(saved.Count);
+
+            return true;
+
+            Expr? Rewrite(Expr expression)
+            {
+                if (expression is Expr.Tuple tuple)
+                {
+                    var items = new List<Expr>();
+                    foreach (Expr field in tuple.Items)
+                    {
+                        if (Rewrite(field) is not { } value)
+                        {
+                            return null;
+                        }
+
+                        items.Add(value);
+                    }
+
+                    return new Expr.Tuple(items);
+                }
+
+                if (expression is Expr.Call { Arguments: [Expr.Variable input] } call
+                    && transform is null && input.Name == trace.Name
+                    && ReadEntryCall(call, [trace.Name]) is { } target && target.Module != ErlangModuleNames.Module)
+                {
+                    transform = target;
+
+                    return input;
+                }
+
+                return expression is Expr.Variable variable && saved.ContainsKey(variable.Name)
+                    || AttributeLiteral.TryNormalizeConstant(expression, out _) ? expression : null;
+            }
+        }
+
         private bool TryEmitCaughtPreparedTupleCall(FunctionDefinition function)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled

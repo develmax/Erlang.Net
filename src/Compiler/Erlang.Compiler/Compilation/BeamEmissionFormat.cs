@@ -64,6 +64,8 @@ internal static class BeamEmissionFormat
     internal const byte TailExternalCall = 78;
     internal const byte FloatMove = 96;
     internal const byte FloatConvert = 97;
+    internal const byte FloatAdd = 98;
+    internal const byte FloatSubtract = 99;
     internal const byte FloatMultiply = 100;
     internal const byte FloatDivide = 101;
     internal const byte LegacyMakeFun = 103;

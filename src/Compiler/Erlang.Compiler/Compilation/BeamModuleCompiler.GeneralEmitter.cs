@@ -634,6 +634,8 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (recursiveClosure is null && (TryEmitCheckedTupleArithmeticClauses(function, owner.nextLabel - 2)
+                || TryEmitResidueFractions(function, owner.nextLabel - 2)
+                || TryEmitNumericTuplePaths(function, owner.nextLabel - 2)
                 || TryEmitRoundedMapResult(function, owner.nextLabel - 2)
                 || TryEmitIndexedByte(function) || TryEmitPairedRangeCalls(function) || TryEmitArithmeticConsRecursion(function)
                 || TryEmitKnownFloatConversionAppend(function)))
@@ -684,6 +686,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (TryEmitGuardedFloatRecursion(function, owner.nextLabel - 2)
+                || TryEmitCorrelatedDispatch(function)
                 || TryEmitTimedProcessMonitor(function)
                 || TryEmitSharedListChildEntry(function, owner.nextLabel - 2)
                 || function.Clauses is [var childSpec]
@@ -729,6 +732,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitDeferredTupleListClosure(function)
                 || TryEmitProtectedSingletonOptions(function)
                 || TryEmitProvenCatchArgumentPreparation(function)
+                || TryEmitStacktraceConstructor(function)
                 || TryEmitCaughtPreparedTupleCall(function) || TryEmitProtectedCallTuple(function) || TryEmitTerminalProtectedTuples(function)
                 || TryEmitProtectedTaggedResult(function)
                 || TryEmitCaughtTaggedSingleton(function) || TryEmitCaughtTaggedApply(function)

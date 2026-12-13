@@ -931,6 +931,91 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNumericState = "Numeric reductions, projected tuple calls and mixed mailbox scans must preserve their live roots.";
+
+    private static void VerifyNumericState()
+    {
+        const string source = """
+            -module(state_math).
+            -export([go/1,initial/0,step/1,bound/2,mix/2,unpack/1,record_pair/1,try_one/1,checked/1,
+                     join/2,clean/1,uncertain/2,split/1,process_item/1]).
+            initial()->{3,5}.
+            step({A,B})->
+                U=(A*7) rem 11,
+                V=(B*3) rem 17,
+                R=V/17 - U/11,
+                {R-trunc(R),{V,U}}.
+            bound(N,S) when is_integer(N),N>=2 ->
+                {F,T}=step(S),
+                {trunc(F*N)+3,T}.
+            mix(A,B)->record_pair({(abs(A) rem 31)+2,(abs(B) rem 17)+3}).
+            record_pair(T)->T.
+            unpack(X) when is_integer(X)->
+                Y=X band 31,
+                Z=(X bsr 5) bor (Y bsr 2),
+                mix(Y,Z);
+            unpack({Y,Z})->mix(Y,Z).
+            try_one(X)->try checked(X) catch C:R:T->{caught,{C,R,clean(T)}} end.
+            checked(error)->error(ouch);
+            checked(X)->X.
+            clean(T)->is_list(T).
+            join(A,B)->{A,B}.
+            uncertain(N,S) when is_integer(N),N>=1 ->
+                {V,P}=split(S),
+                {trunc(V*N)+2,P}.
+            split(a)->{1.25,a};
+            split(b)->{7,b}.
+            process_item({run,M,F,A})->{answer,erlang:apply(M,F,A)};
+            process_item({combine,X,L})->join(X,lists:sort(L)).
+            go(P)->Server=checked(P),Ref=erlang:monitor(process,Server),loop(Server,Ref).
+            loop(P,R)->
+                receive
+                    {msg,P,{done,V}}->
+                        erlang:demonitor(R,[flush]),
+                        case V of {pack,A,B}->join(A,B); _->V end;
+                    {msg,P,{request,Command}}->
+                        Value=try_one(Command),
+                        P!{response,self(),Value},
+                        loop(P,R);
+                    {'DOWN',R,_,_,Why}->{end_of_service,Why}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "state_math.erl"));
+        if (Body("step").Count(i => Opcode(i) == FloatSubtract) != 2
+            || Body("step").Count(i => Opcode(i) == FloatDivide) != 2
+            || Body("step").Count(i => Opcode(i) == TestHeap) != 2
+            || !Body("bound").Any(i => Opcode(i) == FloatMultiply)
+            || Body("uncertain").Any(i => Opcode(i) == FloatMultiply)
+            || Body("unpack").Count(i => Opcode(i) == Swap) != 2
+            || Body("mix").Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || !Body("try_one").Any(i => Opcode(i) == BuildStacktrace)
+            || !Body("try_one").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 2)
+            || !Body("process_item").Any(i => Opcode(i) == SelectTupleArity)
+            || !Body("go").Any(i => Opcode(i) == ReceiveMarkerBind)
+            || Body("loop").Any(i => Opcode(i) == ReceiveMarkerUse)
+            || Body("loop").Count(i => Opcode(i) == ReceiveMarkerClear) != 2)
+        {
+            throw new InvalidOperationException(WrongNumericState);
+        }
+
+        string escaped = source.Replace("-export([go/1", "-export([loop/2,go/1", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(escaped, "state_math.erl"));
+        if (Body("go").Any(i => Opcode(i) == ReceiveMarkerBind)
+            || Body("loop").Any(i => Opcode(i) == ReceiveMarkerUse))
+        {
+            throw new InvalidOperationException(WrongNumericState);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -964,6 +1049,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackFrames();
         VerifyRecordJoins();
         VerifyBinaryRanges();
+        VerifyNumericState();
 
         return Task.CompletedTask;
 
