@@ -1,5 +1,7 @@
 # Next steps
 
+Part 2119 leaves 68 differing functions and two extras. Continue with deferred field reads across nested record updates. [Validation](validation/part-2119-shared-tuple-branches/README.md).
+
 Part 2118 leaves handle_call/3, handle_cast/2, do_get_gen/3 and pull_in_deps/2 in asn1ct_func. Share nested tuple tests before assigning branch-local frames. [Validation](validation/part-2118-short-lived-operands/README.md).
 
 Part 2117 leaves 77 differing functions. Prioritize excess call frames and checked tuple projections. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).

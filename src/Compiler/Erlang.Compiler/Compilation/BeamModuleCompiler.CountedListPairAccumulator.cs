@@ -6,6 +6,365 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitNestedPairPartition(FunctionDefinition function, int failure)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || function.Clauses is not
+                [
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [AliasPattern retained], Tail: Pattern.Variable firstTail },
+                            Pattern.Variable oldLeft, Pattern.Variable oldRight],
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false, Arguments: [Expr.Variable next, Expr.Variable same,
+                            Expr.List { Items: [Expr.Variable original], Tail: Expr.Variable previous }]
+                    } keep
+                },
+                {
+                    Guard: null, Patterns: [Pattern.List
+                    {
+                        Items: [Pattern.Tuple { Items: [Pattern.Variable key, AliasPattern nested] }],
+                        Tail: Pattern.Variable secondTail
+                    }, Pattern.Variable left, Pattern.Variable right],
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false, Arguments: [Expr.Variable rest,
+                            Expr.List { Items: [Expr.Variable item], Tail: Expr.Variable leftTail },
+                            Expr.List
+                        {
+                            Items: [Expr.Tuple { Items: [Expr.Variable outer, Expr.Tuple { Items: [Expr.Variable inner, Expr.Literal replacement] }] }],
+                            Tail: Expr.Variable rightTail
+                        }]
+                    } replace
+                },
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [], Tail: null } or Pattern.Literal { Value: Nil },
+                        Pattern.Variable resultLeft, Pattern.Variable resultRight],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Call { Arguments: [Expr.Variable first] } finishLeft,
+                          Expr.Call { Arguments: [Expr.Variable second] } finishRight]
+                    }
+                }
+                ]
+                || !TryReadPatternAlias(retained, out var row, out var rowShape)
+                || rowShape is not Pattern.Tuple
+                {
+                    Items: [Pattern.Variable { Name: VariableScopeNames.Wildcard }, Pattern.Tuple
+                    { Items: [Pattern.Variable { Name: VariableScopeNames.Wildcard }, Pattern.Literal { Value: Atom tag }] }]
+                }
+                || !TryReadPatternAlias(nested, out var pair, out var pairShape)
+                || pairShape is not Pattern.Tuple { Items: [Pattern.Variable name, Pattern.Variable { Name: VariableScopeNames.Wildcard }] }
+                || !DistinctBindings(
+                    firstTail,
+                    oldLeft,
+                    oldRight,
+                    row
+                ) || !DistinctBindings(
+                    secondTail,
+                    left,
+                    right,
+                    key,
+                    name,
+                    pair
+                )
+                || !DistinctBindings(resultLeft, resultRight)
+                || next.Name != firstTail.Name || oldLeft.Name != same.Name || original.Name != row.Name || previous.Name != oldRight.Name
+                || rest.Name != secondTail.Name || item.Name != pair.Name || leftTail.Name != left.Name || rightTail.Name != right.Name
+                || outer.Name != key.Name || inner.Name != name.Name || replace.Function != function.Name || keep.Function != function.Name
+                || first.Name != resultLeft.Name || second.Name != resultRight.Name
+                || !TryResolveOrdinaryCallTarget(finishLeft, out var leftModule) || !TryResolveOrdinaryCallTarget(finishRight, out var rightModule)
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            // Both clauses demand the same nested product. A shape miss
+            // bypasses both. Only the tag test can enter the second arm.
+            int other = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                4
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                3,
+                2,
+                failure
+            );
+            owner.EmitTuplePart(3, 1, 5);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                5,
+                2,
+                failure
+            );
+            owner.EmitTuplePart(5, 1, 0);
+            owner.Op(ExactEqualTest, LabelTag, other);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(tag);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 5);
+            Link(3, 2);
+            Continue();
+            Mark(other);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, 2 * (ConsHeapWords + 2 + 1));
+            owner.Operand(BeamWire.UnsignedTag, 6);
+            owner.EmitTuplePart(5, 0, 0);
+            owner.EmitTuplePart(3, 0, 3);
+            Link(5, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(replacement.Value);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            Link(0, 2);
+            Continue();
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            EmitFrameAllocation(3, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                YRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitCallLine(finishLeft, location);
+            Call(leftModule, finishLeft.Function, 1);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitCallLine(finishRight, CallLocation(finishLeft, location));
+            Call(rightModule, finishRight.Function, 1);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, 3);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+
+            return true;
+
+            void Link(int head, int accumulator)
+            {
+                owner.Op(PutList, XRegisterTag, head);
+                owner.Operand(XRegisterTag, accumulator);
+                owner.Operand(XRegisterTag, accumulator);
+            }
+
+            void Continue()
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    4,
+                    XRegisterTag,
+                    0
+                );
+                owner.Op(TailLocalCall, BeamWire.UnsignedTag, function.Arity);
+                owner.Operand(LabelTag, entry);
+            }
+        }
+
+        private bool TryEmitPairWorklist(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || function.Clauses is not
+                [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable state],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable tested] } predicate,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Variable done },
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                    Expr.Match
+                                {
+                                    Pattern: Pattern.Tuple { Items: [Pattern.Variable head, Pattern.Variable rest] },
+                                    Value: Expr.Call { Arguments: [Expr.Variable source] } take
+                                } match,
+                                    Expr.Match
+                                {
+                                    Pattern: Pattern.Variable next,
+                                    Value: Expr.Call { Arguments: [Expr.Variable first, Expr.Variable seed] } step
+                                },
+                                    Expr.Match
+                                {
+                                    Pattern: Pattern.Variable values,
+                                    Value: Expr.Call { Arguments: [Expr.Variable item] } expand
+                                },
+                                    Expr.Match
+                                {
+                                    Pattern: Pattern.Variable pending,
+                                    Value: Expr.Call { Arguments: [Expr.Variable changes, Expr.Variable updated, Expr.Variable tail] } merge
+                                },
+                                    Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable rows, Expr.Variable accumulator] } recur
+                                ]
+                            }
+                        }
+                        ]
+                    } decision
+                }] || !DistinctBindings(
+                    input,
+                    state,
+                    head,
+                    rest,
+                    next,
+                    values,
+                    pending
+                )
+                || tested.Name != input.Name || done.Name != state.Name || source.Name != input.Name
+                || first.Name != head.Name || seed.Name != state.Name || item.Name != head.Name
+                || changes.Name != values.Name || updated.Name != next.Name || tail.Name != rest.Name
+                || rows.Name != pending.Name || accumulator.Name != next.Name || recur.Function != function.Name
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry)
+                || !TryResolveOrdinaryCallTarget(predicate, out var predicateModule)
+                || !TryResolveOrdinaryCallTarget(take, out var takeModule) || !TryResolveOrdinaryCallTarget(step, out var stepModule)
+                || !TryResolveOrdinaryCallTarget(expand, out var expandModule) || !TryResolveOrdinaryCallTarget(merge, out var mergeModule))
+            {
+                return false;
+            }
+
+            int finished = Label();
+            int more = Label();
+            int badPair = Label();
+            int badPredicate = Label();
+            EmitFrameAllocation(2, 3);
+            EmitFrameInitialization(0, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            owner.EmitCallLine(predicate, location);
+            Call(predicateModule, predicate.Function, 1);
+            owner.EmitAtomSelection(
+                0,
+                badPredicate,
+                ErlangBooleanAtoms.False,
+                more,
+                ErlangBooleanAtoms.True,
+                finished
+            );
+            Mark(finished);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitFrameReturn(3);
+            Mark(more);
+            owner.MoveRegister(
+                YRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            EmitFrameInitialization(2, 3);
+            var current = CallLocation(predicate, location);
+            Invoke(take, takeModule);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                badPair
+            );
+            // The input dies at take. Keep its first component in the
+            // vacated slot. The second replaces the consumed accumulator.
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+            owner.Operand(YRegisterTag, 2);
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            TrimConsumedInput(2);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            Invoke(step, stepModule);
+            owner.Op(Swap, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            Invoke(expand, expandModule);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                1
+            );
+            TrimConsumedInput(1);
+            Invoke(merge, mergeModule);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, function.Arity);
+            owner.Operand(LabelTag, entry);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            Mark(badPair);
+            owner.EmitLine(match.SourceLine == 0 ? CallLocation(take, location) : new BeamSourceLocation(match.PreprocessorFile, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+            EmitBooleanCaseFailure(badPredicate, CaseSourceLocation(decision));
+
+            return true;
+
+            void Invoke(Expr.Call operation, string? module)
+            {
+                owner.EmitCallLine(operation, current);
+                Call(module, operation.Function, operation.Arguments.Count);
+                current = CallLocation(operation, current);
+            }
+        }
+
+        private void TrimConsumedInput(int remaining)
+        {
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, remaining);
+        }
+
         private bool TryEmitCountedListPairAccumulator(FunctionDefinition function)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null

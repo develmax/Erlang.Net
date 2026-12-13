@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2119 verifies 21/21 asn1ct_func functions and the entire release file. Behavior was sampled with focused generator and dependency checks. [Validation](validation/part-2119-shared-tuple-branches/README.md).
+
 Part 2118 checks discarded callback order and generated output on Windows ERTS. Four asn1ct_func functions still differ. [Validation](validation/part-2118-short-lived-operands/README.md).
 
 Part 2117 verifies all bytes of cprof and its focused ERTS call-count probes. Wider behavior remains open. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
