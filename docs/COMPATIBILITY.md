@@ -1,5 +1,7 @@
 # Compatibility overview
 
+net_adm matches all bytes in the bounded Windows build. Local host and failure checks do not establish distributed compatibility. [Validation](validation/part-2124-local-result-domains/README.md).
+
 Part 2123 verified selected snmp_app skeleton and failure paths in Windows ERTS. No registered MFA changes. Five images still differ. [Validation](validation/part-2123-closed-list-domains/README.md).
 
 Part 2122 checked scheduler timing, paired samples and failure paths in Windows ERTS. Six images still differ. No registered MFA changes. [Validation](validation/part-2122-utilization-joins/README.md).

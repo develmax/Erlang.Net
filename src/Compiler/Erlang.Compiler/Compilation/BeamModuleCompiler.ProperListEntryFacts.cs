@@ -4,6 +4,30 @@ internal sealed partial class BeamModuleCompiler
 {
     private IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition>? properListSourceFunctions;
     private ProperListEntryFacts? pairListFacts;
+    private ProperListEntryFacts? resultAlternatives;
+
+    private ProperListEntryFacts? ReadResultAlternatives()
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.ReadResultAlternatives();
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 })
+        {
+            return null;
+        }
+
+        return resultAlternatives ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: true,
+            includeAtomDomains: true,
+            trackAlternatives: true
+        );
+    }
 
     private (IReadOnlyList<FunctionDefinition>, IReadOnlyList<BeamSourceLocation>) RemoveCoveredPairFallbacks(
         IReadOnlyList<FunctionDefinition> functions,
@@ -259,6 +283,8 @@ internal sealed partial class BeamModuleCompiler
         private readonly BeamModuleCompiler owner;
         private readonly bool includeListResults;
         private readonly bool includeAtomDomains;
+        private readonly bool trackAlternatives;
+        private const int MaximumAtomCharacter = 0x10ffff;
         private readonly IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions;
         private readonly HashSet<(string Name, int Arity)> exports;
         private readonly Dictionary<(string Name, int Arity), Fact[]> incoming = [];
@@ -273,12 +299,14 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions,
             IReadOnlySet<(string Name, int Arity)> exports,
             bool includeListResults,
-            bool includeAtomDomains = false
+            bool includeAtomDomains = false,
+            bool trackAlternatives = false
         )
         {
             this.owner = owner;
             this.includeListResults = includeListResults;
             this.includeAtomDomains = includeAtomDomains;
+            this.trackAlternatives = trackAlternatives;
             this.functions = functions;
             this.exports = exports.ToHashSet();
             var escaped = functions.Values.SelectMany(function => LocalFunctionEntries.ClauseExpressions(function.Clauses))
@@ -338,6 +366,19 @@ internal sealed partial class BeamModuleCompiler
         internal IReadOnlySet<Atom>? ReadPairListTags((string Name, int Arity) signature, int argument) =>
             Proves(signature, argument, nonempty: false)
                 ? ReadEntryArgument(signature, argument)?.ElementTags?.Values.ToHashSet() : null;
+
+        internal bool ReturnsOnly((string Name, int Arity) signature, Atom first, Atom second) =>
+            results.TryGetValue(signature, out var result) && result.Possible == Shape.NonList
+                && result.Atoms is { Values.Length: 2 } atoms && atoms.Values.Contains(first) && atoms.Values.Contains(second)
+                && !first.Equals(second);
+
+        internal bool ReturnsAtomOrList((string Name, int Arity) signature) =>
+            results.TryGetValue(signature, out var result) && result.Atoms is not null
+                && (result.Possible & Shape.NonList) != 0 && (result.Possible & Shape.ProperList) != 0
+                && (result.Possible & Shape.ImproperCons) == 0;
+
+        internal (long Lower, long Upper)? ReadListElements((string Name, int Arity) signature, int index) =>
+            Proves(signature, index, false) ? ReadEntryArgument(signature, index)?.Elements : null;
 
         internal bool ProvesListSpine((string Name, int Arity) signature) =>
             results.TryGetValue(signature, out var fact) && fact != Fact.Unreachable && (fact.Possible & Shape.NonList) == 0;
@@ -617,9 +658,22 @@ internal sealed partial class BeamModuleCompiler
                         ? Fact.Unknown with { Proof = (leftOperand.Proof | rightOperand.Proof) & ScalarProofs, ProvenNumber = true }
                         : Fact.Unknown with { ProvenNumber = true };
                 case Expr.Case decision:
+                    var selectedValue = Read(decision.Value, scope);
+                    if (trackAlternatives && decision.Value is Expr.Call && selectedValue.Atoms is { Values: [var only] }
+                        && decision.Clauses is [{ Guard: null, Patterns: [Pattern.Literal { Value: Atom key }] } matchArm, var rest]
+                        && key.Equals(only))
+                    {
+                        // With the only possible atom handled by the first
+                        // unguarded arm, the other edge carries just the list.
+                        return Join(
+                            ReadClauses([matchArm], [selectedValue.Intersect(Shape.NonList)], scope),
+                            ReadClauses([rest], [selectedValue.Intersect(Shape.EmptyList | Shape.Cons)], scope)
+                        );
+                    }
+
                     return ReadClauses(
                         decision.Clauses,
-                        [Read(decision.Value, scope)],
+                        [selectedValue],
                         scope,
                         decision.Value as Expr.Variable
                     );
@@ -737,6 +791,12 @@ internal sealed partial class BeamModuleCompiler
                 callers.Add(current);
 
                 return results.GetValueOrDefault(signature);
+            }
+
+            if (trackAlternatives && !call.DynamicRemote && signature is (AutoImportNames.AtomToList, 1)
+                && (call.Module ?? owner.ResolveExternalModule(call.Function, 1)) == ErlangModuleNames.Module)
+            {
+                return new Fact(Shape.ProperList, Elements: (0, MaximumAtomCharacter));
             }
 
             if (includeAtomDomains && includeListResults && !call.DynamicRemote && call.Module == ListModuleNames.Module)
@@ -1027,7 +1087,8 @@ internal sealed partial class BeamModuleCompiler
                 return possible == Shape.Unreachable ? Fact.Unreachable : new Fact(possible, Elements: elements);
             }
 
-            var atoms = tail.MayContainCons ? AtomDomain.Join(head.Atoms, tail.ElementAtoms) : head.Atoms;
+            var scalar = head.Possible == Shape.NonList ? head.Atoms : null;
+            var atoms = tail.MayContainCons ? AtomDomain.Join(scalar, tail.ElementAtoms) : scalar;
             var tags = tail.MayContainCons ? AtomDomain.Join(head.PairTags, tail.ElementTags) : head.PairTags;
 
             return possible == Shape.Unreachable ? Fact.Unreachable
@@ -1061,7 +1122,7 @@ internal sealed partial class BeamModuleCompiler
                 : list.ElementTags is { } tags ? new Fact(Shape.NonList, IsTuplePair: true, PairTags: tags) : Fact.Unknown
             : Fact.Unreachable;
 
-        private static Fact Join(Fact left, Fact right)
+        private Fact Join(Fact left, Fact right)
         {
             if (left == Fact.Unreachable)
             {
@@ -1099,7 +1160,9 @@ internal sealed partial class BeamModuleCompiler
                 left.IsTuplePair && right.IsTuplePair,
                 left.IsNumber && right.IsNumber,
                 left.IsMap && right.IsMap,
-                AtomDomain.Join(left.Atoms, right.Atoms),
+                trackAlternatives && (left.Possible & Shape.NonList) == 0 ? right.Atoms
+                    : trackAlternatives && (right.Possible & Shape.NonList) == 0 ? left.Atoms
+                    : AtomDomain.Join(left.Atoms, right.Atoms),
                 RecordAtomFields.Join(left.RecordAtoms, right.RecordAtoms),
                 AtomDomain.Join(left.PairTags, right.PairTags),
                 JoinElements(left.ElementAtoms, right.ElementAtoms),

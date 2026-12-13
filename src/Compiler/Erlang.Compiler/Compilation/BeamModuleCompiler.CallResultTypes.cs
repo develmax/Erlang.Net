@@ -191,6 +191,10 @@ internal sealed partial class BeamModuleCompiler
             if (!callResultTypes.TryGetValue(signature, out int type))
             {
                 type = ReadResultType(call, []);
+                if (type == 0 && owner.ReadResultAlternatives()?.ReturnsAtomOrList(signature) == true)
+                {
+                    type = AtomTypeBits | ProperListTypeBits;
+                }
                 callResultTypes.Add(signature, type);
             }
 

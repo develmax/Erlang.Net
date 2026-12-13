@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\net_adm.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\net_adm.erl",
+      "Detail": "Original length 9840, generated length 9856. AtU8 583-\u003E583, Code 1597-\u003E1614, ImpT 280-\u003E280, Attr 39-\u003E39, Type 30-\u003E32",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

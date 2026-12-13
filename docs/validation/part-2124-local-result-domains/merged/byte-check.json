@@ -1,0 +1,18 @@
+[
+  {
+    "beam": "lib/kernel-11.0.4/ebin/net_adm.beam",
+    "equal": false,
+    "actual": {
+      "size": 9840,
+      "sha256": "9c6956291430e6760c4c6760b1aaf89ecdd3f711b595233d3714f73130d60557"
+    },
+    "reference": {
+      "size": 9840,
+      "sha256": "9016893e45cc2ac4151b6727fb836250530ca9f9e2c82d260982b8662b12ca50"
+    },
+    "differentChunks": [
+      "Attr",
+      "Code"
+    ]
+  }
+]

@@ -4,6 +4,10 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // The equality replacing an exhausted two-key selection is emitted
+    // without a type operand. Do not re-annotate it as an open atom test.
+    private readonly HashSet<(int Caller, string Callee, int Arity)> exhaustedAtomSelections = [];
+
     private byte[]? AnnotateLocalAtomCallEquality(
         ReadOnlyMemory<byte> code,
         int labelCount
@@ -22,9 +26,17 @@ internal sealed partial class BeamModuleCompiler
         int trueAtom = MapEmittedAtom(atoms.GetValueOrDefault(ErlangBooleanAtoms.True));
         int falseAtom = MapEmittedAtom(atoms.GetValueOrDefault(ErlangBooleanAtoms.False));
         using var output = new MemoryStream(code.Length);
+        var closed = exhaustedAtomSelections.Select(site => (MapEmittedLabel(site.Caller), site.Callee, site.Arity)).ToHashSet();
+        int caller = 0;
         int copied = 0;
         for (int index = 0; index + 1 < body.Count; index++)
         {
+            if (body[index].Definition.Opcode == FunctionInfo
+                && body[index + 1] is { Definition.Opcode: Label, Operands: [var start] })
+            {
+                caller = (int)start.Value;
+            }
+
             if (body[index] is not { Definition.Opcode: LocalCall, Operands: [_, var target] })
             {
                 continue;
@@ -82,11 +94,20 @@ internal sealed partial class BeamModuleCompiler
                         frameSize: 0
                     );
                     resultType = emitter.ReadLocalAtomComparisonResultType(signature);
+                    if (resultType == 0 && ReadResultAlternatives()?.ReturnsAtomOrList(signature) == true)
+                    {
+                        resultType = AtomTypeBits | ProperListTypeBits;
+                    }
                 }
 
                 checkedResults.Add(label, resultType);
             }
 
+            if (closed.Count != 0 && signatures!.TryGetValue(label, out var callee)
+                && closed.Contains((caller, callee.Name, callee.Arity)))
+            {
+                continue;
+            }
             if (resultType != 0 && (test.Definition.Opcode == ExactEqualTest || resultType == AtomTypeBits))
             {
                 copied = AnnotateRegisterInput(

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2124 reused the in-tree C# entry facts and emitter against pinned Apache-2.0 beam_ssa_type, beam_call_types and beam_ssa_pre_codegen. No package added. [Validation](validation/part-2124-local-result-domains/README.md).
+
 Part 2123 extends in-tree C# ProperListEntryFacts and AtomDomain. Pinned Apache-2.0 beam_ssa_type and beam_call_types supply the argument join and list copy rules. No new package. [Validation](validation/part-2123-closed-list-domains/README.md).
 
 Part 2122 reused the in-tree C# closure emitter, guard and tuple checks, register moves and floating-point helpers. Pinned Apache-2.0 beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen supplied the ordering and proof rules. No additional library. [Validation](validation/part-2122-utilization-joins/README.md).

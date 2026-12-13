@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with os_mon call lifetimes, guarded dispatch and list construction. [Validation](validation/part-2124-local-result-domains/README.md).
+
 Propagate closed atom results and atom-or-list results through local selectors. Recheck net_adm and the same cohort. [Validation](validation/part-2123-closed-list-domains/README.md).
 
 Trace finite list element domains through local calls, check unreachable tag alternatives and recompare the same twelve files. [Validation](validation/part-2122-utilization-joins/README.md).

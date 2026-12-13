@@ -38,6 +38,93 @@ internal static class BeamCallArgumentKillsChecks
             end.
         """;
 
+    private const string WrongResult = "Closed results and branch-specific lifetimes must govern projections, tail calls, and checked receives.";
+
+    private static void VerifyResultLifetimes()
+    {
+        const string source = """
+            -module(local_result).
+            -export([lookup/0, extract/1, check/1, reduce/2, wait/2, request/1, from_list/1, paths/0, gather/2, inspect/3]).
+            lookup() ->
+                {yes,X}=probe:lookup(),
+                case probe:get(key) of "" -> X; D -> X++"/"++D end.
+            extract(Q) ->
+                case probe:query(Q) of
+                    {yes,{entry,_,Value,_}} -> {found,Value};
+                    _ -> {missing,Q}
+                end.
+            paths() ->
+                Extra=case probe:get(key) of {yes,[[H]]} -> [H]; _ -> [] end,
+                case probe:read(["p"]++Extra++[probe:base()],"data") of
+                    {yes,V,_} -> V; Err -> Err
+                end.
+            request(Arg) ->
+                case probe:input() of {fail,E} -> exit({fail,E}); X -> further(X,Arg) end.
+            further(X,A) -> {X,A}.
+            check(X) when is_atom(X) ->
+                case catch probe:run({key,X},message,{value,node()},limit) of
+                    {done,yes} -> up;
+                    _ -> probe:clear(X), down
+                end.
+            reduce([],_) -> [];
+            reduce([X|Xs],S) ->
+                case lists:member(X,S) of
+                    true -> [X|reduce(Xs,S)];
+                    false -> case check(X) of up -> [X]; down -> reduce(Xs,S) end
+                end.
+            wait(A,Seen) ->
+                receive
+                    {update,X} ->
+                        case lists:member(X,Seen) of true -> wait(A,Seen); false -> wait([X|A],Seen) end
+                after 15 -> done=probe:finish(no), A
+                end.
+            from_list(A) -> prefix(atom_to_list(A)).
+            prefix([58|_]) -> [];
+            prefix([]) -> [];
+            prefix([H|T]) -> [H|prefix(T)].
+            gather([],_) -> [];
+            gather([H|T],Arg) ->
+                case one(H,Arg) of missing -> gather(T,Arg); V -> [V|gather(T,Arg)] end.
+            one(H,A) -> case probe:one(H,A) of yes -> [H]; _ -> missing end.
+            inspect([],_,_) -> [];
+            inspect([{K,_}|Rest],S,A) ->
+                V=list_to_atom(K++"/"++probe:more(S)),
+                probe:log(A,first,[V]),
+                R=check(V),
+                probe:log(A,last,[R]),
+                case R of up -> [V|inspect(Rest,S,A)]; down -> inspect(Rest,S,A) end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "local_result.erl"));
+        if (!Body("lookup").Any(item => Opcode(item) == Swap)
+            || Body("extract").Any(item => Opcode(item) == GetTupleElement && (string)Property(Items(item, "Operands").Last(), "Kind") == "y")
+            || Body("paths").Count(item => Opcode(item) == Return) != 2
+            || Body("request").Any(item => Opcode(item) == PutTuple)
+            || !Body("check").Any(item => Opcode(item) == AllocateHeap)
+            || !Body("wait").Any(item => Opcode(item) == TrimFrame)
+            || Body("reduce").Any(item => Opcode(item) == CaseEnd)
+            || Body("inspect").Any(item => Opcode(item) == CaseEnd)
+            || !Body("gather").Any(item => Opcode(item) == TrimFrame)
+            || !Body("prefix").Any(item => Opcode(item) == GetList && Value(Items(item, "Operands").Last()) == 0))
+        {
+            throw new InvalidOperationException(WrongResult);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace("-> up;", "-> other;", StringComparison.Ordinal), "local_result.erl"));
+        if (!Body("reduce").Any(item => Opcode(item) == CaseEnd) || !Body("inspect").Any(item => Opcode(item) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongResult);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -62,6 +149,7 @@ internal static class BeamCallArgumentKillsChecks
         }
 
         CheckLiteralAfterListRootKill();
+        VerifyResultLifetimes();
 
         return Task.CompletedTask;
 
