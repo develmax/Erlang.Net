@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2122 reached 6/12 exact Windows release images. All 20 scheduler entries and 9,424 bytes agree. [Validation](validation/part-2122-utilization-joins/README.md).
+
 Part 2121 reached 5/12 exact Windows release images. All 17 log_mf_h entries and 8,592 bytes agree. [Validation](validation/part-2121-checked-call-results/README.md).
 
 Part 2120 confirms 4/12 complete BEAM files, including xmerl_sax_old_dom. Eight still differ. [Validation](validation/part-2120-delayed-record-fields/README.md).

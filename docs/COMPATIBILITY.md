@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2122 checked scheduler timing, paired samples and failure paths in Windows ERTS. Six images still differ. No registered MFA changes. [Validation](validation/part-2122-utilization-joins/README.md).
+
 Part 2121 verified log_mf_h on selected Windows ERTS file and failure paths. Seven images still differ. No registered MFA changes. [Validation](validation/part-2121-checked-call-results/README.md).
 
 Part 2120 verifies the full xmerl_sax_old_dom file and focused Windows ERTS event sequences. Other behavior remains open. [Validation](validation/part-2120-delayed-record-fields/README.md).

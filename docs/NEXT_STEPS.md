@@ -1,5 +1,7 @@
 # Next steps
 
+Trace finite list element domains through local calls, check unreachable tag alternatives and recompare the same twelve files. [Validation](validation/part-2122-utilization-joins/README.md).
+
 Reduce remaining scheduler utilization joins and closure frames. Recompare the twelve images and the three controls after emission changes. [Validation](validation/part-2121-checked-call-results/README.md).
 
 Part 2120 leaves 67 differing functions plus two extras. Continue with shared result types and list branches. [Validation](validation/part-2120-delayed-record-fields/README.md).
