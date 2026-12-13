@@ -300,6 +300,138 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record NumericListPrefix(
+            int[] Heads,
+            int Tail,
+            RegisterArithmeticPlan Arithmetic,
+            EntryCall Invoke
+        );
+
+        private NumericListPrefix? ReadNumericListPrefix(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not
+                [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.List { Items: var heads, Tail: Pattern.Variable tail }],
+                        Body: Expr.Sequence { Items: var body }
+                    }
+                ]
+                || heads.Count < 2 || heads.Count + 1 >= FirstReservedXRegister
+                || tail.Name == VariableScopeNames.Wildcard || body.Count != heads.Count + 1
+                || body[^1] is not Expr.Tuple { Items: [Expr.Call invoke, Expr.Variable residual] }
+                || residual.Name != tail.Name || invoke.Arguments.Count != heads.Count)
+            {
+                return null;
+            }
+
+            // X0 must retain the original argument through every rejecting
+            // is_nonempty_list. The final extraction can retire that input.
+            const int tailRegister = 2;
+            var registers = new int[heads.Count];
+            var sources = new Dictionary<string, int>(StringComparer.Ordinal) { [tail.Name] = tailRegister };
+            for (int index = 0; index < heads.Count; index++)
+            {
+                registers[index] = index == heads.Count - 1 ? 0 : index == 0 ? 1 : index + 2;
+                if (heads[index] is not Pattern.Variable { Name: not VariableScopeNames.Wildcard } head
+                    || !sources.TryAdd(head.Name, registers[index]))
+                {
+                    return null;
+                }
+            }
+
+            var expressions = new List<Expr>();
+            var names = new HashSet<string>(sources.Keys, StringComparer.Ordinal);
+            var outputs = new string[heads.Count];
+            for (int index = 0; index < heads.Count; index++)
+            {
+                if (body[index] is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } binding,
+                        Value: Expr.Binary { Left: Expr.Variable input, Right: Expr.Literal { Value: Integer } } arithmetic
+                    }
+                    || !names.Add(binding.Name) || !sources.TryGetValue(input.Name, out int register)
+                    || register != registers[index] || invoke.Arguments[index] is not Expr.Variable argument
+                    || argument.Name != binding.Name)
+                {
+                    return null;
+                }
+
+                expressions.Add(arithmetic);
+                outputs[index] = binding.Name;
+            }
+
+            // Include the returned tail in the live set of every GC BIF.
+            expressions.Add(residual);
+            if (PlanRegisterArithmetic(
+                expressions,
+                sources,
+                sources.Count,
+                tail: false
+            ) is not { } plan || plan.Steps.Count != heads.Count || plan.Outputs[^1].Register != tailRegister)
+            {
+                return null;
+            }
+
+            var arguments = Enumerable.Repeat(VariableScopeNames.Wildcard, sources.Count).ToArray();
+            for (int index = 0; index < outputs.Length; index++)
+            {
+                arguments[plan.Outputs[index].Register] = outputs[index];
+            }
+
+            if (ReadEntryCall(invoke, arguments) is not { } call || call.Module == ErlangModuleNames.Module)
+            {
+                return null;
+            }
+
+            return new NumericListPrefix(
+                registers,
+                tailRegister,
+                plan,
+                call
+            );
+        }
+
+        private bool TryEmitNumericListPrefix(FunctionDefinition function, int failure)
+        {
+            if (ReadNumericListPrefix(function) is not { } prefix)
+            {
+                return false;
+            }
+
+            int source = 0;
+            foreach (int head in prefix.Heads)
+            {
+                owner.EmitNonemptyList(source, failure);
+                owner.EmitListParts(
+                    source,
+                    XRegisterTag,
+                    head,
+                    XRegisterTag,
+                    prefix.Tail
+                );
+                source = prefix.Tail;
+            }
+
+            var previous = EmitRegisterArithmetic(prefix.Arithmetic, location);
+            int live = prefix.Arithmetic.Outputs.Max(output => output.Register) + 1;
+            EmitFrameAllocation(live, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                prefix.Tail,
+                YRegisterTag,
+                0
+            );
+            EmitEntryCall(prefix.Invoke, previous);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, 3);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTagMatchTuple(0, (XRegisterTag, 0), (YRegisterTag, 0));
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
         private bool TryEmitArithmeticListEntry(FunctionDefinition function, int functionInfo)
         {
             int input = ReadNilBeforeConsInput(function.Clauses, out var ordered);

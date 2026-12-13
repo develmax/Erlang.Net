@@ -1,0 +1,43 @@
+
+WARNING REPORT  owner                                                       day
+===============================================================================
+a                                                                           one
+
+
+ERROR REPORT  owner                                                         day
+===============================================================================
+item                                                                          1
+
+
+INFO REPORT  owner                                                          day
+===============================================================================
+
+
+INFO REPORT  owner                                                          day
+===============================================================================
+
+ok
+
+PROGRESS REPORT  owner                                                      day
+===============================================================================
+test                                                                         ok
+
+
+CRASH REPORT  owner                                                         day
+===============================================================================
+Crashing process                                                               
+   a                                                                          1
+
+
+SUPERVISOR REPORT  owner                                                    day
+===============================================================================
+Reporting supervisor                                                          s
+
+Child process                                                                  
+   errorContext                                                       undefined
+   reason                                                             undefined
+   start_function                                                      {m,f,[]}
+
+
+Info type <unexpected> day
+unknown{time,other}

@@ -473,7 +473,9 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            if (TryEmitSourceRanges(function, owner.nextLabel - 2) || TryEmitCheckedRecordPaths(function, owner.nextLabel - 2) || TryEmitMessagePaths(function, owner.nextLabel - 2))
+            if (TryEmitSourceRanges(function, owner.nextLabel - 2) || TryEmitSharedPatternResults(function, owner.nextLabel - 2)
+                || TryEmitNestedTagActions(function) || TryEmitDelayedListConstructors(function, owner.nextLabel - 2)
+                || TryEmitCheckedRecordPaths(function, owner.nextLabel - 2) || TryEmitMessagePaths(function, owner.nextLabel - 2))
             {
                 return;
             }
@@ -485,6 +487,9 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (recursiveClosure is null && (TryEmitMixedPairEntry(function, owner.nextLabel - 2)
+                || owner.receiveScratchRegisters is null && (TryEmitNumericListPrefix(function, owner.nextLabel - 2)
+                    || TryEmitNumericPrefixMatrix(function, owner.nextLabel - 2)
+                    || TryEmitTaggedAndLiteralReturns(function))
                 || TryEmitClosedIntegerPatternMatrix(function, owner.nextLabel - 2)))
             {
                 return;

@@ -1,0 +1,9 @@
+[File|_]=init:get_plain_arguments(), M=ftp_response,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+Results=[M:interpret(S)||S<-["200 hello","125 open","331 password","421 lost","530 login","550 missing","999 other","200"|[]]],
+function_clause=Reason(fun()->M:interpret([bad,foo]) end),
+badarith=Reason(fun()->M:interpret([bad,0,0]) end),
+More=[M:parse_lines(B,[],start)||B<-[<<"2">>,<<"200 OK\r\n">>,<<"200 OK\r\nextra">>,<<"211-more\r\nnext\r\n211 end\r\n">>]],
+io:format("~w~n",[{Results,More,[M:error_string(X)||X<-[{error,echunk},eclosed,epath]]}]),halt().

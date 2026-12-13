@@ -1,0 +1,39 @@
+-module(grouped_data).
+-export([dispatch/3,build/4,convert/1,emit/3,prefix/1,digits/1,pair/1,trail/1]).
+dispatch(C,P,D)->
+    K=23,
+    {_When,Item}=P,
+    case Item of
+        {alpha,_A,{X,one,Y}}->
+            H=build(K,first,X,C),
+            emit(D,K,[{title,H}|convert(Y)]),ok;
+        {alpha,_A,{X,_Op,Y}}->
+            H=build(K,second,X,C),
+            emit(D,K,[{title,H},{body,Y}]),done;
+        {beta,_A,{X,F,Y}}->
+            H=build(K,third,X,C),
+            emit(D,K,[{title,H}]),
+            emit(D,F,Y);
+        {T,_A,Body}->
+            R=convert(D),
+            emit(D,"ab"++R++"cd",[T,C]),
+            emit(D,"!"++R++"ef",[Body]);
+        _->
+            R=convert(D),
+            lists:append("abc",[C]),
+            emit(D,"!"++R++"ef",[P])
+    end.
+build(K,Tag,X,C)->{C,X,Tag,K}.
+convert(Y)->[Y].
+emit(D,K,L)->put(result,{D,K,L}).
+prefix([])->no;
+prefix([$z|Rest])->case Rest of "zab"++_S->yes; _->prefix(Rest) end;
+prefix([_|T])->prefix(T).
+digits([A,B,C|Rest])->
+    X=A-49,Y=B-49,Z=C-49,
+    {choose(X,Y,Z),Rest}.
+choose(1,2,3)->first;
+choose(1,_,_)->one;
+choose(2,_,_)->two.
+pair([X,Y])->[{keys,{label,X}},trail(Y)].
+trail(Y)->{end_key,Y}.

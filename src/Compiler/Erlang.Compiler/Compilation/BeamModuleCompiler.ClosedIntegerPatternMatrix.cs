@@ -6,6 +6,171 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed class NumericPrefixNode
+        {
+            internal SortedDictionary<Integer, NumericPrefixNode> Children { get; } =
+                new(Comparer<Integer>.Create((a, b) => a.Value.CompareTo(b.Value)));
+            internal Atom? Default { get; set; }
+            internal int Label { get; set; }
+            internal int Failure { get; set; }
+        }
+
+        private bool TryEmitNumericPrefixMatrix(FunctionDefinition function, int failure)
+        {
+            var signature = (function.Name, function.Arity);
+            if (!CanUseEntryTypeFacts() || function.Arity < 3 || function.Clauses.Count < 3
+                || owner.exportedFunctions.Contains(signature) || owner.IsDeclaredNative(signature))
+            {
+                return false;
+            }
+
+            // beam_core_to_ssa:match_varcon selects by column. Only prefixes
+            // with an unguarded wildcard suffix may provide a local default.
+            var root = new NumericPrefixNode();
+            var results = new HashSet<Atom>();
+            foreach (Clause clause in function.Clauses)
+            {
+                if (clause is not { Guard: null, Body: Expr.Literal { Value: Atom result } }
+                    || !results.Add(result))
+                {
+                    return false;
+                }
+
+                var node = root;
+                bool suffix = false;
+                foreach (Pattern pattern in clause.Patterns)
+                {
+                    if (pattern is Pattern.Variable { Name: VariableScopeNames.Wildcard })
+                    {
+                        suffix = true;
+                        continue;
+                    }
+
+                    if (suffix || node.Default is not null || pattern is not Pattern.Literal { Value: Integer key })
+                    {
+                        return false;
+                    }
+
+                    if (!node.Children.TryGetValue(key, out var next))
+                    {
+                        node.Children.Add(key, next = new NumericPrefixNode());
+                    }
+
+                    node = next;
+                }
+
+                if (node.Default is not null)
+                {
+                    return false;
+                }
+
+                node.Default = result;
+            }
+
+            if (root.Children.Count < 2 || !HasClosedNumericPrefixInputs(function))
+            {
+                return false;
+            }
+
+            Reserve(root, false);
+            Emit(root, 0, failure);
+
+            return true;
+
+            void Reserve(NumericPrefixNode node, bool label)
+            {
+                if (label)
+                {
+                    node.Label = Label();
+                }
+
+                foreach (var branch in node.Children.Values.Reverse())
+                {
+                    Reserve(branch, node.Children.Count > 1);
+                }
+
+                if (node.Children.Count != 0 && node.Default is not null)
+                {
+                    node.Failure = Label();
+                }
+            }
+
+            void Emit(NumericPrefixNode node, int column, int inherited)
+            {
+                if (node.Label != 0)
+                {
+                    Mark(node.Label);
+                }
+
+                int reject = node.Failure == 0 ? inherited : node.Failure;
+                if (node.Children.Count == 1)
+                {
+                    owner.Op(ExactEqualTest, LabelTag, reject);
+                    owner.EmitTypedRegister(column, NumberTypeBits);
+                    owner.LiteralOperand(node.Children.First().Key);
+                }
+                else if (node.Children.Count > 1)
+                {
+                    owner.EmitMembershipSelect(
+                        column,
+                        reject,
+                        node.Children.Select(pair => ((Term)pair.Key, pair.Value.Label)),
+                        NumberTypeBits
+                    );
+                }
+
+                foreach (var branch in node.Children.Values.Reverse())
+                {
+                    Emit(branch, column + 1, reject);
+                }
+
+                if (node.Failure != 0)
+                {
+                    Mark(node.Failure);
+                }
+
+                if (node.Default is { } literal)
+                {
+                    owner.EmitLiteralReturn(literal);
+                }
+            }
+        }
+
+        private bool HasClosedNumericPrefixInputs(FunctionDefinition function)
+        {
+            // The arithmetic producer proves a number only on success.
+            // Reject an escaped fun, native entry or any unproven call site.
+            var signature = (function.Name, function.Arity);
+            bool observed = false;
+            foreach (FunctionDefinition caller in localFunctions.Values)
+            {
+                foreach (Expr expression in LocalFunctionEntries.ClauseExpressions(caller.Clauses)
+                    .SelectMany(LocalFunctionEntries.Walk))
+                {
+                    if (expression is Expr.FunctionReference reference && (reference.Name, reference.Arity) == signature)
+                    {
+                        return false;
+                    }
+
+                    if (expression is not Expr.Call { Module: null, DynamicRemote: false } call
+                        || (call.Function, call.Arguments.Count) != signature)
+                    {
+                        continue;
+                    }
+
+                    if (ReadNumericListPrefix(caller) is not { } producer || !ReferenceEquals(producer.Invoke.Call, call)
+                        || producer.Arithmetic.Outputs.SkipLast(1).Any(output => output.Type != NumberTypeBits))
+                    {
+                        return false;
+                    }
+
+                    observed = true;
+                }
+            }
+
+            return observed;
+        }
+
         private sealed record IntegerMatrixRow(Integer? Key, Atom Value);
 
         private bool TryEmitClosedIntegerPatternMatrix(FunctionDefinition function, int failure)

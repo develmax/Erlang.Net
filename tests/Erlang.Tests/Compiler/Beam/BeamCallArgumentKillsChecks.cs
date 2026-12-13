@@ -1016,6 +1016,85 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedTags = "Nested selections must preserve tag fallback arguments, list tails and projection lifetimes.";
+
+    private static void VerifyNestedTags()
+    {
+        const string source = """
+            -module(grouped_data).
+            -export([dispatch/3,build/4,convert/1,emit/3,prefix/1,digits/1,pair/1,trail/1]).
+            dispatch(C,P,D)->
+                K=23,
+                {_When,Item}=P,
+                case Item of
+                    {alpha,_A,{X,one,Y}}->
+                        H=build(K,first,X,C),
+                        emit(D,K,[{title,H}|convert(Y)]),ok;
+                    {alpha,_A,{X,_Op,Y}}->
+                        H=build(K,second,X,C),
+                        emit(D,K,[{title,H},{body,Y}]),done;
+                    {beta,_A,{X,F,Y}}->
+                        H=build(K,third,X,C),
+                        emit(D,K,[{title,H}]),
+                        emit(D,F,Y);
+                    {T,_A,Body}->
+                        R=convert(D),
+                        emit(D,"ab"++R++"cd",[T,C]),
+                        emit(D,"!"++R++"ef",[Body]);
+                    _->
+                        R=convert(D),
+                        lists:append("abc",[C]),
+                        emit(D,"!"++R++"ef",[P])
+                end.
+            build(K,Tag,X,C)->{C,X,Tag,K}.
+            convert(Y)->[Y].
+            emit(D,K,L)->put(result,{D,K,L}).
+            prefix([])->no;
+            prefix([$z|Rest])->case Rest of "zab"++_S->yes; _->prefix(Rest) end;
+            prefix([_|T])->prefix(T).
+            digits([A,B,C|Rest])->
+                X=A-49,Y=B-49,Z=C-49,
+                {choose(X,Y,Z),Rest}.
+            choose(1,2,3)->first;
+            choose(1,_,_)->one;
+            choose(2,_,_)->two.
+            pair([X,Y])->[{keys,{label,X}},trail(Y)].
+            trail(Y)->{end_key,Y}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "grouped_data.erl"));
+        if (Body("dispatch").Count(i => Opcode(i) == TrimFrame) != 3
+            || !Body("dispatch").Any(i => Opcode(i) == SelectValue)
+            || Body("dispatch").Count(i => Opcode(i) == BadMatch) != 1
+            || !Body("choose").Any(i => Opcode(i) == SelectValue)
+            || Body("choose").Count(i => Opcode(i) == ExactEqualTest) != 2
+            || Body("digits").TakeWhile(i => Opcode(i) != Allocate).Count(i => Opcode(i) == GcBifTwo) != 3
+            || Body("prefix").Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || !Body("pair").Any(i => Opcode(i) == TestHeap && Value(Items(i, "Operands").First()) == 10))
+        {
+            throw new InvalidOperationException(WrongNestedTags);
+        }
+
+        string escaped = source.Replace("-export([dispatch/3", "-export([choose/3,dispatch/3", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(escaped, "grouped_data.erl"));
+        foreach (var select in Body("choose").Where(i => Opcode(i) == SelectValue))
+        {
+            object operand = Items(select, "Operands").First();
+            if (operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int)
+            {
+                throw new InvalidOperationException(WrongNestedTags);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1050,6 +1129,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRecordJoins();
         VerifyBinaryRanges();
         VerifyNumericState();
+        VerifyNestedTags();
 
         return Task.CompletedTask;
 

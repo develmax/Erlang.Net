@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Both complete Windows files rb_format_supp and xmerl_otpsgml agree. FTP behavior matched the split probes, with parse_lines/3 still different. Full release acceptance remains open. [Validation](validation/part-2135-nested-selection/README.md).
+
 Both complete Windows files random and dbg_debugged agree. The debugger probe used a controlled peer. The full Windows corpus remains open. [Validation](validation/part-2134-numeric-state/README.md).
 
 The Windows tls_bloom_filter image and its 13 normalized functions agree. Selected execution paths passed. The random module still differs. The full Windows corpus remains open. [Validation](validation/part-2133-binary-ranges/README.md).

@@ -1,0 +1,54 @@
+{
+  "ftp_response": {
+    "total": 6,
+    "equal": 5,
+    "old": 2,
+    "gained": [
+      "error_string/1",
+      "interpret/1",
+      "interpret_status/3"
+    ],
+    "lost": [],
+    "changed": [
+      "error_string/1",
+      "interpret/1",
+      "interpret_status/3"
+    ]
+  },
+  "rb_format_supp": {
+    "total": 11,
+    "equal": 11,
+    "old": 7,
+    "gained": [
+      "format_c/1",
+      "format_h/4",
+      "format_s/1",
+      "print/3"
+    ],
+    "lost": [],
+    "changed": [
+      "format_c/1",
+      "format_h/4",
+      "format_s/1",
+      "print/3"
+    ]
+  },
+  "xmerl_otpsgml": {
+    "total": 13,
+    "equal": 13,
+    "old": 9,
+    "gained": [
+      "'#element#'/5",
+      "convert_aref/1",
+      "convert_aref_attrs/2",
+      "html_content/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'#element#'/5",
+      "convert_aref/1",
+      "convert_aref_attrs/2",
+      "html_content/1"
+    ]
+  }
+}
