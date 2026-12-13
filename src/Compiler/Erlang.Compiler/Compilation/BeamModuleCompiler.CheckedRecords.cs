@@ -16,6 +16,688 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        // A caught predicate selects between a pass-through return and
+        // an update of the same carrier. The predicate dies at the call,
+        // the event at the converter, and the catch token at catch_end.
+        private bool TryEmitMeasuredRecordJoin(FunctionDefinition function)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.OnLoadFunction is not null
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable state], Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match { Pattern: Pattern.Tuple record, Value: Expr.Variable matched } match,
+                        Expr.Case
+                            {
+                                Value: Expr.Catch { Operand: Expr.Apply { Function: Expr.Variable predicate, Arguments: [Expr.Variable tested] } invoke },
+                                Clauses: [
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom accept }], Body: Expr.Sequence work },
+                                {
+                                    Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard } or Erlang.Pattern.Any],
+                                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom skipped }, Expr.Variable unchanged] }
+                                }
+                            ]
+                            }
+                    ]
+                        }
+                    }] || matched.Name != state.Name || tested.Name != input.Name || unchanged.Name != state.Name
+                || !DistinctBindings(input, state) || !HasTupleTag(record, out var tag))
+            {
+                return false;
+            }
+
+            var names = new HashSet<string>([input.Name, state.Name], StringComparer.Ordinal);
+            var indexes = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 1; i < record.Items.Count; i++)
+            {
+                if (record.Items[i] is not Erlang.Pattern.Variable variable)
+                {
+                    return false;
+                }
+
+                if (variable.Name != VariableScopeNames.Wildcard)
+                {
+                    if (!names.Add(variable.Name))
+                    {
+                        return false;
+                    }
+                    indexes.Add(variable.Name, i);
+                }
+            }
+
+            if (!indexes.TryGetValue(predicate.Name, out int predicateField)
+                || work.Items is not [
+                    Expr.Match
+                {
+                    Pattern: Pattern.Variable binary, Value: Expr.Call
+                    { Function: AutoImportNames.TermToBinary, Arguments: [Expr.Call { Arguments: [Expr.Variable transformed] } convert] } encode
+                },
+                    Expr.Match
+                {
+                    Pattern: Pattern.Variable count, Value: Expr.Call
+                    { Function: AutoImportNames.ByteSize, Arguments: [Expr.Variable buffer] } measure
+                },
+                    Expr.Match
+                {
+                    Pattern: Pattern.Variable joined, Value: Expr.If
+                    {
+                        Clauses: [
+                        {
+                            Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Less, Left: Expr.Binary
+                                { Operator: ErlangOperators.Plus, Left: Expr.Variable previous, Right: Expr.Variable extra }, Right: Expr.Variable limit
+                            },
+                            Body: Expr.Variable keep
+                        },
+                        { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: Expr.Sequence replace }
+                    ]
+                    }
+                },
+                    Expr.Match
+                {
+                    Pattern: Pattern.List { Tail: null, Items: [Pattern.Variable high, Pattern.Variable low] },
+                    Value: Expr.Call { Arguments: [Expr.Variable splitInput] } split
+                },
+                    Expr.Case send,
+                    Expr.Tuple
+                {
+                    Items: [Expr.Literal { Value: Atom result }, Expr.RecordUpdate
+                    {
+                        Value: Expr.Variable baseValue,
+                        Fields: [
+                            {
+                                Index: var resultIndex, Value: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Plus,
+                                    Left: Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.RecordAccess read, Right: Expr.Variable added } sum,
+                                    Right: Expr.Literal { Value: Integer offset }
+                                } addition
+                            }]
+                    } update]
+                }
+                ] || !BindOnce(
+                    names,
+                    binary,
+                    count,
+                    joined,
+                    high,
+                    low
+                )
+                || transformed.Name != input.Name || buffer.Name != binary.Name || extra.Name != count.Name || keep.Name != state.Name
+                || !indexes.TryGetValue(previous.Name, out int countField) || !indexes.TryGetValue(limit.Name, out int limitField)
+                || splitInput.Name != count.Name || added.Name != count.Name || baseValue.Name != joined.Name
+                || resultIndex != countField || read.Index != resultIndex || read.Name != tag.Name || read.Arity != record.Items.Count
+                || update.Name != tag.Name || update.Arity != read.Arity || read.Value is not Expr.Variable origin || origin.Name != joined.Name
+                || !TryResolveOrdinaryCallTarget(convert, out var module) || !Builtin(encode) || !Builtin(measure)
+                || !HasLocalListConstructor(split))
+            {
+                return false;
+            }
+
+            if (replace.Items is not [
+                    Expr.Match { Pattern: Pattern.Literal { Value: Atom expected }, Value: Expr.Call { Arguments: [Expr.Variable old] } release },
+                    Expr.Match { Pattern: Pattern.Variable next, Value: Expr.Call { Arguments: [Expr.Variable from, Expr.Variable to] } step },
+                    Expr.Match
+                {
+                    Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom success }, Pattern.Variable newValue] },
+                    Value: Expr.Call { Arguments: [Expr.Variable key, Expr.Variable number] } create
+                },
+                    Expr.RecordUpdate { Value: Expr.Variable initial } changed
+                ] || !BindOnce(names, next, newValue) || number.Name != next.Name || initial.Name != state.Name
+                || changed.Name != tag.Name || changed.Arity != read.Arity || changed.Fields.Count == 0
+                || changed.Fields.Select(field => field.Index).Distinct().Count() != changed.Fields.Count
+                || !indexes.TryGetValue(old.Name, out int oldField) || !indexes.TryGetValue(from.Name, out int first)
+                || !indexes.TryGetValue(to.Name, out int second) || !indexes.TryGetValue(key.Name, out int keyField)
+                || !TryResolveOrdinaryCallTarget(release, out var releaseModule) || !TryResolveOrdinaryCallTarget(step, out var stepModule)
+                || LocalPairAlternatives(create, success) != TupleTypeBits)
+            {
+                return false;
+            }
+
+            var changes = new List<(int Field, int Tag, int Register, int Type)>();
+            foreach (var field in changed.Fields.OrderBy(f => f.Index))
+            {
+                switch (field.Value)
+                {
+                    case Expr.Variable variable when variable.Name == next.Name:
+                        changes.Add((field.Index, YRegisterTag, 0, LocalNumericReturn(step) ? NumberTypeBits : 0));
+                        break;
+                    case Expr.Variable variable when variable.Name == newValue.Name:
+                        changes.Add((field.Index, XRegisterTag, 0, 0));
+                        break;
+                    case Expr.Literal { Value: Integer literal } when literal.Value >= int.MinValue && literal.Value <= int.MaxValue:
+                        changes.Add((field.Index, BeamWire.IntegerTag, (int)literal.Value, 0));
+                        break;
+                    default:
+                        return false;
+                }
+            }
+
+            if (send is not
+                {
+                    Value: Expr.Call
+                    {
+                        Arguments: [Expr.RecordAccess target, Expr.List
+                        {
+                            Tail: null,
+                            Items: [Expr.Variable a, Expr.Variable b, Expr.Variable data]
+                        }]
+                    } write,
+                    Clauses: [
+                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom done }], Body: Expr.Literal },
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom error }, Pattern.Variable reason] }],
+                        Body: Expr.Call
+                        {
+                            Function: AutoImportNames.Exit or AutoImportNames.Throw or AutoImportNames.Error,
+                            Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom exception }, Expr.Variable detail] }]
+                        } abort
+                    }
+                    ]
+                }
+                || !BindOnce(names, reason) || detail.Name != reason.Name || a.Name != high.Name || b.Name != low.Name
+                || data.Name != binary.Name || !SameRecord(target, read) || !TryResolveOrdinaryCallTarget(write, out var writeModule)
+                || !TryResolveOrdinaryCallTarget(abort, out var abortModule, allowControlTransfer: true) || abortModule != ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            int caught = Label();
+            int slow = Label();
+            int merged = Label();
+            int scalar = Label();
+            int skip = Label();
+            int badCase = Label();
+            int badList = Label();
+            int badCheck = Label();
+            int badInput = Label();
+            int width = record.Items.Count;
+            owner.EmitRecordTest(
+                badInput,
+                XRegisterTag,
+                1,
+                tag,
+                width
+            );
+            owner.EmitTuplePart(1, predicateField, 2);
+            EmitFrameAllocation(3, 4);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.Op(CatchEnter, YRegisterTag, 3);
+            owner.Operand(LabelTag, caught);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            owner.EmitLine(new BeamSourceLocation(location.File, invoke.SourceLine));
+            owner.Op(CallFun, BeamWire.UnsignedTag, 1);
+            Mark(caught);
+            owner.Op(CatchEnd, YRegisterTag, 3);
+            owner.EmitAtomTest(0, accept.Name, skip);
+            owner.MoveToX0(YRegisterTag, 2);
+            EmitFrameInitialization(2, 3);
+            owner.EmitLine(CallLocation(convert, location));
+            Call(module, convert.Function, 1);
+            owner.EmitCallLine(encode, CallLocation(convert, location));
+            Call(ErlangModuleNames.Module, encode.Function, 1);
+            owner.EmitCallLine(measure, CallLocation(encode, location));
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, measure.Function, 1));
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            owner.Operand(YRegisterTag, 3);
+            EmitSavedRecordField(1, countField, 1);
+            SaveOutgoingX(0, 2);
+            EmitSizeAddition(1, slow);
+            EmitSavedRecordField(1, limitField, 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, merged);
+            owner.EmitTypedRegister(0, NumberTypeBits);
+            owner.Operand(XRegisterTag, 1);
+
+            // A failed arithmetic guard falls through to the same arm as
+            // a false comparison. Match failures in the body still raise.
+            Mark(slow);
+            EmitSavedRecordField(1, oldField, 0);
+            owner.EmitLine(CallLocation(release, location));
+            Call(releaseModule, release.Function, 1);
+            owner.EmitAtomTest(0, expected.Name, badCheck);
+            EmitSavedRecordField(1, second, 1);
+            EmitSavedRecordField(1, first, 0);
+            owner.EmitCallLine(step, CallLocation(release, location));
+            Call(stepModule, step.Function, 2);
+            EmitSavedRecordField(1, keyField, 1);
+            SaveOutgoingX(0, 0);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitCallLine(create, CallLocation(step, location));
+            Call(null, create.Function, 2);
+            EmitOwnedRecordHeap(width + 1, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitStackRecordUpdate(
+                width,
+                1,
+                false,
+                changes.ToArray()
+            );
+            SaveOutgoingX(0, 1);
+            Mark(merged);
+            owner.MoveToX0(YRegisterTag, 3);
+            owner.EmitLine(CallLocation(split, location));
+            Call(null, split.Function, 1);
+            EmitCheckedPairList(badList, 2);
+            EmitSavedRecordField(1, target.Index, 0);
+            EmitFrameInitialization(2, 3);
+            owner.EmitCallLine(write, CallLocation(split, location));
+            Call(writeModule, write.Function, 2);
+            owner.Op(IsTuple, LabelTag, scalar);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTaggedTuple, LabelTag, badCase);
+            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(AtomTag, owner.Intern(error.Name));
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitResultWrapper(exception, XRegisterTag, 0);
+            owner.EmitLine(CallLocation(abort, location));
+            EmitCheckedDecoderExit(abort, 4);
+            Mark(scalar);
+            owner.EmitAtomTest(0, done.Name, badCase);
+            EmitSavedRecordField(1, countField, 0);
+            var at = CallLocation(write, location);
+            owner.EmitArithmeticLine(sum.SourceLine, ref at);
+            EmitSizeAddition(0, 0);
+            owner.EmitArithmeticLine(addition.SourceLine, ref at);
+            EmitCheckedArithmetic(addition.Operator, 1);
+            owner.EmitTypedRegister(0, NumberTypeBits);
+            owner.LiteralOperand(offset);
+            owner.Operand(XRegisterTag, 0);
+            EmitOwnedRecordHeap(width + 4, 1);
+            EmitStackRecordUpdate(
+                width,
+                1,
+                false,
+                (countField, XRegisterTag, 0, NumberTypeBits)
+            );
+            EmitResultWrapper(result, XRegisterTag, 0);
+            owner.EmitFrameReturn(4);
+            Mark(skip);
+            EmitOwnedRecordHeap(3, 0);
+            EmitResultWrapper(skipped, YRegisterTag, 1);
+            owner.EmitFrameReturn(4);
+            EmitResultFailure(
+                badCase,
+                CallLocation(write, location),
+                CaseEnd,
+                0
+            );
+            EmitResultFailure(
+                badList,
+                CallLocation(split, location),
+                BadMatch,
+                0
+            );
+            EmitResultFailure(
+                badCheck,
+                CallLocation(release, location),
+                BadMatch,
+                0
+            );
+            EmitResultFailure(
+                badInput,
+                new BeamSourceLocation(match.PreprocessorFile, match.SourceLine),
+                BadMatch,
+                1
+            );
+
+            return true;
+
+            bool Builtin(Expr.Call call) => !call.DynamicRemote && (call.Module == ErlangModuleNames.Module
+                || call.Module is null && !entries.ContainsKey((call.Function, 1)) && owner.ResolveExternalModule(call.Function, 1) == ErlangModuleNames.Module);
+
+            void EmitSizeAddition(int source, int failure)
+            {
+                EmitCheckedArithmetic(ErlangOperators.Plus, source + 1, failure);
+                owner.Operand(XRegisterTag, source);
+                owner.EmitTypedRegister(
+                    3,
+                    IntegerTypeBits,
+                    0,
+                    OtpSizeUpperBound,
+                    YRegisterTag
+                );
+                owner.Operand(XRegisterTag, 0);
+            }
+        }
+
+        private bool HasLocalListConstructor(Expr.Call call)
+        {
+            var key = (call.Function, call.Arguments.Count);
+
+            return !call.DynamicRemote && call.Module is null && !owner.IsDeclaredNative(key)
+                && localFunctions.TryGetValue(key, out var function)
+                && function.Clauses.All(c => c.Body is Expr.List { Items.Count: > 0, Tail: null });
+        }
+
+        private bool LocalNumericReturn(Expr.Call call)
+        {
+            var key = (call.Function, call.Arguments.Count);
+
+            return call.Module is null && !owner.IsDeclaredNative(key)
+                && localFunctions.TryGetValue(key, out var function) && function.Clauses.All(c => Numeric(c.Body));
+
+            static bool Numeric(Expr expression) => expression switch
+            {
+                Expr.If decision => decision.Clauses.All(c => Numeric(c.Body)),
+                Expr.Literal { Value: Integer } => true,
+                Expr.Binary { Operator: ErlangOperators.Plus or ErlangOperators.Minus } => true,
+                _ => false
+            };
+        }
+
+        private void EmitCheckedPairList(int failure, int tailSlot)
+        {
+            // Only the first cons is guaranteed. Preserve X0 unchanged for
+            // badmatch until both tests on the tail have succeeded.
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(IsNonemptyList, LabelTag, failure);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(GetList, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(IsNil, LabelTag, failure);
+            owner.EmitTypedRegister(2, ProperListTypeBits);
+            EmitOwnedRecordHeap(6, 4);
+            owner.Op(PutList, YRegisterTag, tailSlot);
+            owner.Operand(AtomTag, NilAtomIndex);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(PutList, XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitListCell(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+        }
+
+        // Return alternatives of a local definition, including the last
+        // value of a checked sequence. Unknown paths invalidate the proof.
+        private int? LocalPairAlternatives(Expr.Call call, Atom tag)
+        {
+            var key = (call.Function, call.Arguments.Count);
+            if (owner.OnLoadFunction is not null || call.Module is not null || call.DynamicRemote || owner.IsDeclaredNative(key)
+                || !localFunctions.TryGetValue(key, out var target))
+            {
+                return null;
+            }
+
+            return Alternatives(target.Clauses);
+
+            int? Alternatives(IReadOnlyList<Clause> clauses)
+            {
+                int? result = 0;
+                foreach (var clause in clauses)
+                {
+                    // Core aliasing can replace a rebuilt tuple with a
+                    // reference to the checked scrutinee after an effect.
+                    var tail = clause.Body is Expr.Sequence sequence ? sequence.Items[^1] : clause.Body;
+                    if (tail is Expr.Variable returned && clause.Patterns is [AliasPattern alias]
+                        && TryReadPatternAlias(alias, out var binding, out var shape) && returned.Name == binding.Name
+                        && shape is Pattern.Tuple { Items: [Pattern.Literal { Value: Atom actual }, _] } && actual.Equals(tag))
+                    {
+                        result |= TupleTypeBits;
+                    }
+                    else
+                    {
+                        result |= Returned(clause.Body);
+                    }
+                }
+
+                return result;
+            }
+
+            int? Returned(Expr expression)
+            {
+                switch (expression)
+                {
+                    case Expr.Case choice:
+                        return Alternatives(choice.Clauses);
+                    case Expr.If branches:
+                        return Alternatives(branches.Clauses);
+                    case Expr.Sequence sequence when sequence.Items[^1] is Expr.Variable value:
+                        var source = sequence.Items.OfType<Expr.Match>().LastOrDefault(item =>
+                            item.Pattern is Pattern.Variable variable && variable.Name == value.Name);
+
+                        return source is null ? null : Returned(source.Value);
+                    case Expr.Sequence sequence:
+                        return Returned(sequence.Items[^1]);
+                    case Expr.Match match:
+                        return Returned(match.Value);
+                    case Expr.Tuple { Items: [Expr.Literal { Value: Atom actual }, _] } when tag.Equals(actual):
+                        return TupleTypeBits;
+                    case Expr.Literal { Value: Atom }:
+                        return AtomTypeBits;
+                    case Expr.Call { Function: AutoImportNames.Exit or AutoImportNames.Error or AutoImportNames.Throw } abort
+                        when TryResolveOrdinaryCallTarget(abort, out var resolved, allowControlTransfer: true)
+                            && resolved == ErlangModuleNames.Module && IsControlTransfer(abort.Function, abort.Arguments.Count):
+                        return 0;
+                    default:
+                        return null;
+                }
+            }
+        }
+
+        private bool TryEmitBoundedTupleJoin(FunctionDefinition function, int failure)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Patterns: [Pattern.Tuple tuple], Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.AndAlso, Left: Expr.Binary
+                            {
+                                Operator: ErlangOperators.AndAlso, Left: Expr.Call
+                                {
+                                    DynamicRemote: false, Function: AutoImportNames.IsInteger,
+                                    Arguments: [Expr.Variable checkedValue]
+                                } check,
+                                Right: Expr.Binary { Operator: ErlangOperators.Greater, Left: Expr.Variable lower, Right: Expr.Literal { Value: Integer minimum } }
+                            },
+                            Right: Expr.Binary { Operator: ErlangOperators.Less, Left: Expr.Variable upper, Right: Expr.Literal { Value: Integer maximum } }
+                        }, Body: Expr.Sequence
+                        {
+                            Items: [
+                    Expr.Match
+                            {
+                                Pattern: Pattern.Variable joined, Value: Expr.Case
+                                {
+                                    Value: Expr.Call { Arguments: [Expr.Variable source] } lookup,
+                                    Clauses: [
+                                    {
+                                        Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom pair }, Pattern.Variable value] }],
+                                        Body: Expr.Call { Arguments: [Expr.Variable incoming, Expr.Variable bound] } adjust
+                                    },
+                                    { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard } or Erlang.Pattern.Any], Body: Expr.Literal otherwise }
+                        ]
+                                }
+                            },
+                    Expr.Case
+                            {
+                                Value: Expr.Catch { Operand: Expr.Call { Arguments: [Expr.Variable key, Expr.Variable argument] } acquire },
+                                Clauses: [
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom success }, Pattern.Variable payload] }],
+                                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom response }, Expr.RecordConstruction { Wildcard: null } record] }
+                                },
+                                { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable unchanged }
+                        ]
+                            }
+                ]
+                        }
+                    }]
+                || tuple.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || check.Module is not (null or ErlangModuleNames.Module) || !owner.ResolvesErlangBif(check) || lower.Name != checkedValue.Name || upper.Name != lower.Name
+                || minimum.Value < -OtpSizeUpperBound || maximum.Value > OtpSizeUpperBound || maximum.Value <= minimum.Value + 1
+                || incoming.Name != value.Name || bound.Name != checkedValue.Name || key.Name != source.Name || argument.Name != joined.Name
+                || source.Name == checkedValue.Name || other.Name != unchanged.Name
+                || LocalPairAlternatives(lookup, pair) != LocalAtomOrTupleType
+                || !TryResolveOrdinaryCallTarget(adjust, out var adjustModule) || !TryResolveOrdinaryCallTarget(acquire, out var acquireModule))
+            {
+                return false;
+            }
+
+            var parameters = tuple.Items.Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings([.. parameters, joined, value, payload, other]))
+            {
+                return false;
+            }
+
+            int selected = Array.FindIndex(parameters, p => p.Name == source.Name);
+            int tested = Array.FindIndex(parameters, p => p.Name == checkedValue.Name);
+            if (selected < 0 || tested < 0)
+            {
+                return false;
+            }
+
+            // Project only values demanded before the join. Other fields use
+            // the retained input and do not consume separate stack slots.
+            var operands = new Dictionary<string, (int Tag, int Register)>(StringComparer.Ordinal)
+            {
+                [source.Name] = (YRegisterTag, 1),
+                [checkedValue.Name] = (YRegisterTag, 2),
+                [joined.Name] = (YRegisterTag, 0),
+                [payload.Name] = (XRegisterTag, 0)
+            };
+            var late = new List<int>();
+            var fields = new List<Expr>();
+            foreach (var definition in record.Definition.Fields)
+            {
+                var field = record.Fields.FirstOrDefault(f => f.Name == definition.Name)?.Value ?? definition.Value;
+                if (field is Expr.Variable variable)
+                {
+                    if (!operands.ContainsKey(variable.Name))
+                    {
+                        int index = Array.FindIndex(parameters, p => p.Name == variable.Name);
+                        if (index < 0 || late.Count + 1 >= FirstReservedXRegister)
+                        {
+                            return false;
+                        }
+                        late.Add(index);
+                        operands.Add(variable.Name, (XRegisterTag, late.Count));
+                    }
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(field, out var constant))
+                {
+                    field = new Expr.Literal(constant);
+                }
+                else
+                {
+                    return false;
+                }
+                fields.Add(field);
+            }
+            if (late.Count == 0 || record.Fields.Select(field => field.Name).Distinct().Count() != record.Fields.Count)
+            {
+                return false;
+            }
+
+            int alternative = Label();
+            int join = Label();
+            int handler = Label();
+            int fallback = Label();
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                tuple.Items.Count,
+                failure
+            );
+            owner.EmitTuplePart(0, tested, 1);
+            owner.Op(IsInteger, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, failure);
+            owner.EmitTypedRegister(1, IntegerTypeBits);
+            owner.Operand(BeamWire.IntegerTag, minimum.Value + 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, failure);
+            owner.Operand(BeamWire.IntegerTag, maximum.Value - 1);
+            owner.EmitTypedRegister(1, IntegerTypeBits, lower: (long)minimum.Value + 1);
+            EmitFrameAllocation(2, 5);
+            EmitFrameInitialization(4, 5, 0);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            SaveRequestField(0, selected, 1);
+            owner.MoveToX0(YRegisterTag, 1);
+            owner.EmitCallLine(lookup, location);
+            Call(null, lookup.Function, 1);
+            owner.Op(IsTuple, LabelTag, alternative);
+            owner.EmitTypedRegister(0, LocalAtomOrTupleType);
+            owner.EmitTuplePart(0, 1, 0);
+            ReloadOutgoingY(2, 1);
+            owner.EmitCallLine(adjust, CallLocation(lookup, location));
+            Call(adjustModule, adjust.Function, 2);
+            SaveOutgoingX(0, 0);
+            JumpTo(join);
+            Mark(alternative);
+            owner.EmitConstant(otherwise.Value, 0, YRegisterTag);
+            Mark(join);
+            owner.Op(CatchEnter, YRegisterTag, 4);
+            owner.Operand(LabelTag, handler);
+            ReloadOutgoingY(0, 1);
+            owner.MoveToX0(YRegisterTag, 1);
+            owner.EmitLine(CallLocation(acquire, location));
+            Call(acquireModule, acquire.Function, 2);
+            Mark(handler);
+            owner.Op(CatchEnd, YRegisterTag, 4);
+            owner.EmitRecordTest(
+                fallback,
+                XRegisterTag,
+                0,
+                success,
+                2
+            );
+            EmitOwnedRecordHeap(fields.Count + 5, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            for (int register = 0; register < late.Count; register++)
+            {
+                EmitSavedRecordField(3, late[register], register + 1);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, fields.Count + 1);
+            owner.Operand(AtomTag, owner.Intern(record.Definition.Name));
+            foreach (var field in fields)
+            {
+                if (field is Expr.Variable variable)
+                {
+                    var operand = operands[variable.Name];
+                    owner.Operand(operand.Tag, operand.Register);
+                }
+                else
+                {
+                    owner.LiteralOperand(((Expr.Literal)field).Value);
+                }
+            }
+            EmitResultWrapper(response, XRegisterTag, 0);
+            owner.EmitFrameReturn(5);
+            Mark(fallback);
+            owner.EmitFrameReturn(5);
+
+            return true;
+        }
+
+        private void EmitResultWrapper(Atom tag, int registerTag, int register)
+        {
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(AtomTag, owner.Intern(tag.Name));
+            owner.Operand(registerTag, register);
+        }
+
         private bool TryEmitDirectGuardedRecordAccess(FunctionDefinition function)
         {
             if (function.Clauses is not [

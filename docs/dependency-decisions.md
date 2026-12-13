@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2121 reused the in-tree C# call resolver, tuple alias analysis, record emitter and operand type table. OTP 29.1.1 beam_ssa_pre_codegen, beam_trim, beam_ssa_type and beam_call_types under Apache-2.0 informed the implementation. No external dependency. [Validation](validation/part-2121-checked-call-results/README.md).
+
 Part 2120 reuses C# record and closure emission plus frame ownership analysis. Pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_trim guide projection placement and slot reuse. No new dependencies. [Validation](validation/part-2120-delayed-record-fields/README.md).
 
 Part 2119 reuses the C# tagged tests, tuple dispatch, record update and frame helpers. Pinned Apache-2.0 OTP v3_core, beam_ssa_pre_codegen and beam_trim guide matching and lifetimes. No new dependency. [Validation](validation/part-2119-shared-tuple-branches/README.md).

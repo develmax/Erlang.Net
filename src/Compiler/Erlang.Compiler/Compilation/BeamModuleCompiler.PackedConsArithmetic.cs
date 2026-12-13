@@ -6,6 +6,166 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // Keep the argument live in X0 until the last projection. As in
+        // beam_ssa_type, a bound on a local argument must hold at every call.
+        private bool HasOnlySizeInputs(FunctionDefinition target)
+        {
+            var key = (target.Name, target.Arity);
+            if (owner.OnLoadFunction is not null || owner.exportedFunctions.Contains(key) || owner.IsDeclaredNative(key))
+            {
+                return false;
+            }
+
+            var proven = new HashSet<Expr.Call>(ReferenceEqualityComparer.Instance);
+            var calls = new List<Expr.Call>();
+            bool reached = false;
+            foreach (var node in localFunctions.Values.SelectMany(f => LocalFunctionEntries.ClauseExpressions(f.Clauses))
+                .SelectMany(LocalFunctionEntries.Walk))
+            {
+                if (node is Expr.FunctionReference reference && (reference.Name, reference.Arity) == key)
+                {
+                    return false;
+                }
+
+                if (node is Expr.Call { Module: null, DynamicRemote: false, Arguments: [var argument] } call && call.Function == target.Name)
+                {
+                    reached = true;
+                    if (!IsSize(argument))
+                    {
+                        calls.Add(call);
+                    }
+                }
+
+                if (node is not Expr.Sequence sequence)
+                {
+                    continue;
+                }
+
+                var sizes = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var item in sequence.Items)
+                {
+                    var value = item is Expr.Match match ? match.Value : item;
+                    if (value is Expr.Call { Arguments: [Expr.Variable size] } use && sizes.Contains(size.Name))
+                    {
+                        proven.Add(use);
+                    }
+
+                    if (item is Expr.Match { Pattern: Pattern.Variable variable } && IsSize(value)
+                        && variable.Name != VariableScopeNames.Wildcard)
+                    {
+                        sizes.Add(variable.Name);
+                    }
+                }
+            }
+
+            return reached && calls.All(proven.Contains);
+
+            bool IsSize(Expr expression) => expression is Expr.Call
+            {
+                DynamicRemote: false, Function: AutoImportNames.ByteSize or AutoImportNames.BitSize, Arguments.Count: 1
+            } size && (size.Module == ErlangModuleNames.Module
+                || size.Module is null && owner.ResolvesErlangBif(size) && !entries.ContainsKey((size.Function, 1)));
+        }
+
+        private bool TryEmitMaskedList(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input], Body: Expr.List
+                    {
+                        Tail: null, Items: [
+                        Expr.Binary { Operator: ErlangOperators.ShiftRight, Left: Expr.Binary first, Right: Expr.Literal { Value: Integer shift } } shifted,
+                        Expr.Binary second]
+                    }
+                }] || input.Name == VariableScopeNames.Wildcard || !Mask(first, out long high) || !Mask(second, out long low)
+                || shift.Value < 0 || shift.Value > OtpSizeUpperBound)
+            {
+                return false;
+            }
+
+            bool bounded = HasOnlySizeInputs(function);
+            var previous = location;
+            Project(
+                first,
+                0,
+                high,
+                1,
+                1
+            );
+            Project(
+                shifted,
+                1,
+                (long)shift.Value,
+                1,
+                2
+            );
+            Project(
+                second,
+                0,
+                low,
+                0,
+                2
+            );
+            EmitOwnedRecordHeap(4, 2);
+            owner.Op(PutList, XRegisterTag, 0);
+            owner.Operand(AtomTag, NilAtomIndex);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            bool Mask(Expr.Binary op, out long value)
+            {
+                value = 0;
+                if (op is not { Operator: ErlangOperators.BitwiseAnd, Left: Expr.Variable variable, Right: Expr.Literal { Value: Integer mask } }
+                    || variable.Name != input.Name || mask.Value < 0 || mask.Value > OtpSizeUpperBound)
+                {
+                    return false;
+                }
+
+                value = (long)mask.Value;
+
+                return true;
+            }
+
+            void Project(
+                Expr.Binary op,
+                int source,
+                long literal,
+                int destination,
+                int live
+            )
+            {
+                owner.EmitArithmeticLine(op.SourceLine, ref previous);
+                EmitCheckedArithmetic(op.Operator, live);
+                if (source != 0 || bounded)
+                {
+                    owner.EmitTypedRegister(
+                        source,
+                        IntegerTypeBits,
+                        0,
+                        source == 0 ? OtpSizeUpperBound : high
+                    );
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, source);
+                }
+                owner.Operand(BeamWire.IntegerTag, literal);
+                owner.Operand(XRegisterTag, destination);
+            }
+        }
+
+        private void EmitCheckedArithmetic(string operation, int live, int failure = 0)
+        {
+            owner.Op(GcBifTwo, LabelTag, failure);
+            owner.Operand(BeamWire.UnsignedTag, live);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation, 2));
+        }
+
         private bool TryEmitPackedConsArithmetic(FunctionDefinition function)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null

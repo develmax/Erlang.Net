@@ -1,5 +1,7 @@
 # Next steps
 
+Reduce remaining scheduler utilization joins and closure frames. Recompare the twelve images and the three controls after emission changes. [Validation](validation/part-2121-checked-call-results/README.md).
+
 Part 2120 leaves 67 differing functions plus two extras. Continue with shared result types and list branches. [Validation](validation/part-2120-delayed-record-fields/README.md).
 
 Part 2119 leaves 68 differing functions and two extras. Continue with deferred field reads across nested record updates. [Validation](validation/part-2119-shared-tuple-branches/README.md).

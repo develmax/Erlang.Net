@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2121 reached 5/12 exact Windows release images. All 17 log_mf_h entries and 8,592 bytes agree. [Validation](validation/part-2121-checked-call-results/README.md).
+
 Part 2120 confirms 4/12 complete BEAM files, including xmerl_sax_old_dom. Eight still differ. [Validation](validation/part-2120-delayed-record-fields/README.md).
 
 Part 2119 matches asn1ct_func, cprof and eunit byte for byte. Nine of the twelve files still differ. [Validation](validation/part-2119-shared-tuple-branches/README.md).

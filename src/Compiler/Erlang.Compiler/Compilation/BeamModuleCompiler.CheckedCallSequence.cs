@@ -6,6 +6,351 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private static Pattern UnwrapResultPattern(Pattern pattern, out Pattern.Variable? variable)
+        {
+            if (pattern is AliasPattern alias && TryReadPatternAlias(alias, out var name, out var shape))
+            {
+                variable = name;
+
+                return shape;
+            }
+            variable = null;
+
+            return pattern;
+        }
+
+        private bool TryEmitCheckedResultPaths(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [{ Guard: null } clause])
+            {
+                return false;
+            }
+
+            if (TryEmitMaskedList(function))
+            {
+                return true;
+            }
+
+            if (clause.Patterns is not [Pattern.Variable first, Pattern.Variable second])
+            {
+                return false;
+            }
+
+            IReadOnlyList<Expr> items = clause.Body is Expr.Sequence body ? body.Items : [clause.Body];
+            if (items[^1] is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [var input, var options] } inspect,
+                    Clauses: [
+                    { Guard: null, Patterns: [var pattern], Body: Expr.Sequence success },
+                    {
+                        Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard } or Erlang.Pattern.Any],
+                        Body: Expr.Call { Function: AutoImportNames.Exit or AutoImportNames.Throw or AutoImportNames.Error, Arguments: [Expr reason] } exit
+                    }
+                    ]
+                }
+                || UnwrapResultPattern(pattern, out var alias) is not Pattern.Tuple
+                { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable field] } pair
+                || !DistinctBindings(first, second, field)
+                || alias is not null && !DistinctBindings(
+                    first,
+                    second,
+                    field,
+                    alias
+                )
+                || !TryResolveOrdinaryCallTarget(inspect, out var inspectModule)
+                || !TryResolveOrdinaryCallTarget(exit, out var terminating, allowControlTransfer: true) || terminating != ErlangModuleNames.Module
+                || !AttributeLiteral.TryNormalizeConstant(options, out var constant)
+                || !AttributeLiteral.TryNormalizeConstant(reason, out var error))
+            {
+                return false;
+            }
+
+            var at = location;
+            int failure;
+            if (items.Count == 1 && input is Expr.Binary
+                {
+                    Operator: ErlangOperators.Append, Left: Expr.Variable left,
+                    Right: Expr.List { Items: [Expr.Literal { Value: Integer or Atom } head], Tail: Expr.Call { Arguments: [Expr.Variable right] } convert }
+                } append
+                && left.Name == first.Name && right.Name == second.Name && TryResolveOrdinaryCallTarget(convert, out var module)
+                && success.Items is [Expr.Call { Arguments: [Expr.Variable a, Expr.Variable b] } effect, var result]
+                && a.Name == first.Name && b.Name == second.Name && (result is Expr.Tuple reconstructed && ReturnsMatchedTuple(pair, reconstructed)
+                    || result is Expr.Variable identity && identity.Name == alias?.Name)
+                && TryResolveOrdinaryCallTarget(effect, out var target))
+            {
+                // The pair already exists on entry to the success arm. Its
+                // lifetime starts at the call, before the tag test.
+                failure = Label();
+                EmitFrameAllocation(2, 3);
+                EmitFrameInitialization(0, 1);
+                SaveOutgoingX(1, 1);
+                SaveOutgoingX(0, 2);
+                owner.MoveToX0(XRegisterTag, 1);
+                Invoke(convert, module);
+                EmitOwnedRecordHeap(2, 1);
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(head.Value);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                owner.MoveToX0(YRegisterTag, 2);
+                Append(append);
+                Inspect();
+                SaveOutgoingX(0, 0);
+                TestPair();
+                ReloadOutgoingY(1, 1);
+                owner.MoveToX0(YRegisterTag, 2);
+                CompactCallSlots(new Dictionary<string, int> { [field.Name] = 0 }, 3);
+                Invoke(effect, target);
+                owner.MoveToX0(YRegisterTag, 0);
+                owner.EmitFrameReturn(1);
+                Fail(3);
+
+                return true;
+            }
+
+            // A chain of suffix appends feeds a checked call. Keep only
+            // definitions used after the call. All appends also leave X0 valid.
+            var names = new HashSet<string>([first.Name, second.Name, field.Name], StringComparer.Ordinal);
+            var prefixes = new List<(string Name, Expr.Binary Expression, Term Suffix)>();
+            string current = first.Name;
+            foreach (var item in items.SkipLast(1))
+            {
+                if (item is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable binding, Value: Expr.Binary
+                        { Operator: ErlangOperators.Append, Left: Expr.Variable prefix, Right: var suffix } expression
+                    }
+                    || prefix.Name != current || !BindOnce(names, binding)
+                    || !AttributeLiteral.TryNormalizeConstant(suffix, out var literal) || literal is not Cons)
+                {
+                    return false;
+                }
+
+                current = binding.Name;
+                prefixes.Add((current, expression, literal));
+            }
+
+            if (alias is not null || prefixes.Count == 0 || input is not Expr.Variable selector || selector.Name != current
+                || success.Items.Count < 3 || success.Items[^1] is not Expr.Literal { Value: Atom returned })
+            {
+                return false;
+            }
+
+            var actions = new List<(Expr.Call Call, string? Module, Atom Expected, string[] Arguments)>();
+            var last = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var item in success.Items.SkipLast(1))
+            {
+                if (item is not Expr.Match { Pattern: Pattern.Literal { Value: Atom expected }, Value: Expr.Call action }
+                    || !TryResolveOrdinaryCallTarget(action, out var targetModule))
+                {
+                    return false;
+                }
+
+                string[] args;
+                if (actions.Count == 0)
+                {
+                    if (action.Arguments is not [Expr.Variable projected, Expr.List { Items: [Expr.Variable value], Tail: null }]
+                        || projected.Name != field.Name || value.Name != second.Name)
+                    {
+                        return false;
+                    }
+
+                    args = [field.Name, second.Name];
+                }
+                else
+                {
+                    if (action.Arguments.Any(arg => arg is not Expr.Variable variable || !names.Contains(variable.Name)
+                        || variable.Name == first.Name || variable.Name == second.Name))
+                    {
+                        return false;
+                    }
+                    args = action.Arguments.Cast<Expr.Variable>().Select(arg => arg.Name).ToArray();
+                }
+
+                foreach (var arg in args)
+                {
+                    last[arg] = actions.Count;
+                }
+                actions.Add((action, targetModule, expected, args));
+            }
+
+            if (actions[^1].Expected.Name != returned.Name || last[field.Name] == 0)
+            {
+                return false;
+            }
+
+            failure = Label();
+            int[] failures = actions.Select(_ => Label()).Reverse().ToArray();
+            int frame = 1 + prefixes.Count(prefix => last.ContainsKey(prefix.Name));
+            int slot = frame - 1;
+            EmitFrameAllocation(2, frame);
+            EmitFrameInitialization(0, slot);
+            SaveOutgoingX(1, slot);
+            var saved = new Dictionary<string, int>(StringComparer.Ordinal) { [field.Name] = slot };
+            foreach (var prefix in prefixes)
+            {
+                owner.EmitConstant(prefix.Suffix, 1);
+                Append(prefix.Expression);
+                if (last.ContainsKey(prefix.Name))
+                {
+                    saved.Add(prefix.Name, --slot);
+                    SaveOutgoingX(0, slot);
+                }
+            }
+
+            Inspect();
+            TestPair();
+            int size = frame;
+            for (int i = 0; i < actions.Count; i++)
+            {
+                var action = actions[i];
+                if (i == 0)
+                {
+                    // Build the singleton before letting the tuple projection
+                    // take over the dead argument slot (beam_ssa_pre_codegen).
+                    EmitOwnedRecordHeap(2, 1);
+                    EmitListCell(
+                        YRegisterTag,
+                        frame - 1,
+                        AtomTag,
+                        NilAtomIndex
+                    );
+                    SaveRequestField(0, 1, frame - 1);
+                    owner.MoveToX0(YRegisterTag, frame - 1);
+                }
+                else
+                {
+                    for (int j = action.Arguments.Length - 1; j >= 0; j--)
+                    {
+                        ReloadOutgoingY(saved[action.Arguments[j]], j);
+                    }
+
+                    foreach (var arg in action.Arguments.Where(arg => last[arg] == i))
+                    {
+                        saved.Remove(arg);
+                    }
+                    size = CompactCallSlots(saved, size);
+                }
+
+                Invoke(action.Call, action.Module);
+                owner.EmitAtomTest(0, action.Expected.Name, failures[i]);
+            }
+
+            owner.EmitFrameReturn(size);
+            Fail(frame);
+            for (int index = failures.Length - 1; index >= 0; index--)
+            {
+                EmitResultFailure(
+                    failures[index],
+                    CallLocation(actions[index].Call, location),
+                    BadMatch,
+                    0
+                );
+            }
+
+            return true;
+
+            void Append(Expr.Binary operation)
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                Call(ErlangModuleNames.Module, operation.Operator, 2);
+            }
+
+            void Invoke(Expr.Call call, string? resolved)
+            {
+                owner.EmitCallLine(call, at);
+                at = CallLocation(call, at);
+                Call(resolved, call.Function, call.Arguments.Count);
+            }
+
+            void Inspect()
+            {
+                owner.EmitConstant(constant, 1);
+                Invoke(inspect, inspectModule);
+            }
+
+            void TestPair() => owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                0,
+                tag,
+                pair.Items.Count
+            );
+
+            void Fail(int originalSize)
+            {
+                Mark(failure);
+                owner.EmitConstant(error, 0);
+                owner.EmitLine(CallLocation(exit, location));
+                EmitCheckedDecoderExit(exit, originalSize);
+            }
+        }
+
+        private void EmitResultFailure(
+            int label,
+            BeamSourceLocation at,
+            byte opcode,
+            int register
+        )
+        {
+            Mark(label);
+            owner.EmitLine(at);
+            owner.Op(opcode, XRegisterTag, register);
+        }
+
+        private void SaveOutgoingX(int x, int y) => owner.MoveRegister(
+            XRegisterTag,
+            x,
+            YRegisterTag,
+            y
+        );
+
+        private void ReloadOutgoingY(int y, int x) => owner.MoveRegister(
+            YRegisterTag,
+            y,
+            XRegisterTag,
+            x
+        );
+
+        private int CompactCallSlots(Dictionary<string, int> live, int size)
+        {
+            int removed = size - live.Count;
+            if (removed == 0)
+            {
+                return size;
+            }
+
+            // The outgoing arguments have already been loaded. Move live
+            // values below the cut into holes above it, then rebase the map.
+            int hole = size;
+            var occupied = live.Values.ToHashSet();
+            foreach (var (key, source) in live.OrderBy(pair => pair.Value).ToArray())
+            {
+                int destination = source;
+                if (source < removed)
+                {
+                    do
+                    {
+                        hole--;
+                    } while (occupied.Contains(hole));
+                    destination = hole;
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        source,
+                        YRegisterTag,
+                        destination
+                    );
+                }
+                live[key] = destination - removed;
+            }
+
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, removed);
+            owner.Operand(BeamWire.UnsignedTag, live.Count);
+
+            return live.Count;
+        }
+
         private sealed record CallResultCheck(
             Expr.Match Match,
             Atom? Tag,

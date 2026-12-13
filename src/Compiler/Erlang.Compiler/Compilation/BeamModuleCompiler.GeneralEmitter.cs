@@ -572,7 +572,10 @@ internal sealed partial class BeamModuleCompiler
 
                 return;
             }
-            if (TryEmitRecordRequestBranches(function, owner.nextLabel - 2)
+            if (TryEmitBoundedTupleJoin(function, owner.nextLabel - 2)
+                || TryEmitMeasuredRecordJoin(function)
+                || TryEmitCheckedResultPaths(function)
+                || TryEmitRecordRequestBranches(function, owner.nextLabel - 2)
                 || TryEmitNestedPairPartition(function, owner.nextLabel - 2)
                 || TryEmitPairWorklist(function)
                 || TryEmitConditionalFieldUpdate(function, owner.nextLabel - 2)

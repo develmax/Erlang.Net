@@ -1,0 +1,17 @@
+[
+  {
+    "beam": "lib/stdlib-8.1/ebin/log_mf_h.beam",
+    "equal": false,
+    "actual": {
+      "size": 8592,
+      "sha256": "2e8207e76d6ada8e8143ef254da38fc4523c51bebd5d1c9487d26932279cbd89"
+    },
+    "reference": {
+      "size": 8592,
+      "sha256": "3e03be0b7869f188f8dcfb24f6eb3e254ba0b70dd71c396568fa1b2e2119a349"
+    },
+    "differentChunks": [
+      "Type"
+    ]
+  }
+]
