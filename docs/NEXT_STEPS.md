@@ -1,5 +1,7 @@
 # Next steps
 
+Prioritize the 48-file direct scout by common frame placement, projection and map-entry proofs. Keep the twelve exact images as controls. [Validation](validation/part-2129-connected-windows-gate/README.md).
+
 Run the local connected regression on the frozen compiler and prioritize the remaining release corpus by shared causes. [Validation](validation/part-2128-source-range-folds/README.md).
 
 Finish sys_messages, then run the connected local regression and refresh acceptance evidence. [Validation](validation/part-2127-checked-header-folds/README.md).

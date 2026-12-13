@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2129 reused the local C# emitter, BeamCorpus and pinned Apache-2.0 OTP diagnostics. No new library or production code. [Validation](validation/part-2129-connected-windows-gate/README.md).
+
 Part 2128 reused C# frame scheduling, call proofs and type encoding against pinned Apache-2.0 cerl_inline, beam_ssa_type, beam_ssa_pre_codegen and beam_trim. No dependency added. [Validation](validation/part-2128-source-range-folds/README.md).
 
 Part 2127 reused C# record proofs, closure capture ordering and list constructors with pinned Apache-2.0 beam_ssa_type, beam_ssa_pre_codegen and beam_trim. No dependency added. [Validation](validation/part-2127-checked-header-folds/README.md).

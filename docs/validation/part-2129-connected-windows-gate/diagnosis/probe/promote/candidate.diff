@@ -1,0 +1,20 @@
+--- a/src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TransientFrameSlots.cs
++++ b/src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TransientFrameSlots.cs
+@@ -258,6 +258,17 @@
+                 BeamOperand operand = instruction.Operands[position];
+                 if (operand.Kind == BeamOperandParameters.X)
+                 {
++                    // A constructor consumes its operands before writing the result.
++                    // Keep every input occupied, including a separate read of the
++                    // destination register. The caller proves it dead on failure.
++                    if (index == last && opcode is (PutTuple or PutList)
++                        && position == StackWriteOperand(instruction)
++                        && !beforeFirstCall && heaps.Count > 0
++                        && body[first].Definition.Opcode == GetTupleElement)
++                    {
++                        continue;
++                    }
++
+                     usedX.Add((int)operand.Value);
+                 }
+                 else if (index == first && operand.Kind == BeamOperandParameters.Y && operand.Value == slot

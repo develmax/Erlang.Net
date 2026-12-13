@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Twelve byte-identical images and selected native contracts are confirmed. A disjoint 48-image scout still differs. The complete release remains open. [Validation](validation/part-2129-connected-windows-gate/README.md).
+
 All 266 normalized functions and all twelve files match in this cohort. Other Windows release paths remain outside this measurement. [Validation](validation/part-2128-source-range-folds/README.md).
 
 The Windows httpd_script_env image matches. The local test covers loopback and two environment formats. TLS interoperability remains untested. [Validation](validation/part-2127-checked-header-folds/README.md).

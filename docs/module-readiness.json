@@ -34682,7 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part 2128 carries source range proofs through binary scans, strict pair traversal and dynamic formatting. Part 2071 remains the full managed baseline.",
+        "Part 2129 verifies all 12 selected whole Windows files and 12 native probes on Part 2128. The connected run passed 10,718 tests. The remaining release paths require separate evidence.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",

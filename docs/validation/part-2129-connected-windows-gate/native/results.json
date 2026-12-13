@@ -1,0 +1,78 @@
+{
+  "Seconds": 6.1469083,
+  "Checks": [
+    {
+      "Module": "snmp_app",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "os_mon",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "log_mf_h",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "asn1ct_func",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "scheduler",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "diameter_etcp",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "eunit",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "net_adm",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "cprof",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "xmerl_sax_old_dom",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "sys_messages",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    },
+    {
+      "Module": "httpd_script_env",
+      "ReferenceExit": 0,
+      "CandidateExit": 0,
+      "IdenticalOutput": true
+    }
+  ],
+  "Started": "2026-12-13T10:43:56.9366383+03:00"
+}
