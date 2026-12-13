@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2140 reuses the C# generator, label, frame and arithmetic planners. Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_block, beam_jump, beam_z and beam_dict guide helper order, Y loads and scoped locations. No dependency added. [Validation](validation/part-2140-list-cursors/README.md).
+
 Part 2139 reuses C# branch, range, capture, entry proof and list construction code. Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_trim and beam_asm guide reverse helper order, branch bounds, slot lifetimes and type entries. No package added. [Validation](validation/part-2139-typed-loops/README.md).
 
 Part 2138 reuses the C# inline planner, tuple, record, map and list facts. Pinned Apache-2.0 OTP cerl_inline, beam_call_types, beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and genop.tab guide call cost, result proofs, selection and raw_raise. No dependency added. [Validation](validation/part-2138-tuple-matrix/README.md).

@@ -1398,6 +1398,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCursorProof = "Only a proven tuple generator may omit shape tests. Rejected inputs must retain their failure edge.";
+
+    private static void VerifyCursorProof()
+    {
+        const string source = """
+            -module(cursor_cases).
+            -export([offset/1,adjust/1,rank/1,probe/1,pack/1,project/1,check/1,open/1]).
+            offset(N)->?MODULE:adjust(N+2)-1.
+            adjust(N)->N.
+            rank(N)->case ?MODULE:probe(4) of V when V=<2->{first,offset(N)};V when V=<5->{second,offset(N)};V when V=<7->third;_->unknown end.
+            probe(N)->N.
+            pack(L)->[ {probe(3),0} || _ <- L ].
+            project(L)->[V || {_,V} <- lists:sort(pairs(L))].
+            pairs([H|T])->[{H,H}|pairs(T)];
+            pairs([])->[].
+            check(N)->decode(offset(N)).
+            decode(I)->case binary_to_term(<<131,97,I:8>>) of stop->stop; A->case hd(atom_to_list(A)) of 36 when I>0->decode(I-1);36->stop;_->A end end.
+            open(L)->[V || {_,V} <- lists:sort(mixed(L))].
+            mixed([H|T])->[{H,H},H|mixed(T)];
+            mixed([])->[].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_cases.erl"));
+        if (Body("-project/1-lc$^0/1-0-").Any(item => Opcode(item) == TestArity)
+            || !Body("-open/1-lc$^0/1-0-").Any(item => Opcode(item) == TestArity)
+            || !Body("-pack/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || Body("rank").Count(item => Opcode(item) == TrimFrame) != 2
+            || Body("decode").TakeWhile(item => Opcode(item) != Allocate).All(item => Opcode(item) != CreateBinary)
+            || Body("offset").Count(item => Opcode(item) == GcBifTwo) != 2)
+        {
+            throw new InvalidOperationException(WrongCursorProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1437,6 +1479,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedClosures();
         VerifyTupleCaseOrder();
         VerifyGuardedJoin();
+        VerifyCursorProof();
 
         return Task.CompletedTask;
 

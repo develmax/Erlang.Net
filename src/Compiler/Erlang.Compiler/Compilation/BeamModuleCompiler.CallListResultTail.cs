@@ -6,6 +6,170 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+
+        private bool TryEmitBoundedCallResults(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.Arity != 1
+                || recursiveClosure is { SelfName: not null } or { GuardFailure: not null })
+            {
+                return false;
+            }
+
+            return TryEmitShiftedCall(function) || TryEmitThresholdResult(function);
+        }
+
+        // Lifetime of the input ends at the first arithmetic BIF. Allocate
+        // only on its normal edge and use the result directly as argument 0.
+        private bool TryEmitShiftedCall(FunctionDefinition function)
+        {
+            if (function.Clauses is not [{ Guard: null, Patterns: [Pattern.Variable input], Body: var body }])
+            {
+                return false;
+            }
+
+            var after = body as Expr.Binary;
+            var tail = body as Expr.Call;
+            if (after is not { Operator: ErlangOperators.Minus or ErlangOperators.Plus, Right: Expr.Literal { Value: Integer } }
+                && (tail is not { Arguments.Count: 1 } || !TryResolveOrdinaryCallTarget(tail, out _)))
+            {
+                return false;
+            }
+
+            if ((after?.Left ?? tail!.Arguments[0]) is not Expr.Call
+                {
+                    Arguments: [Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus,
+                        Left: Expr.Variable read, Right: Expr.Literal { Value: Integer amount }
+                    } offset]
+                } call
+                || read.Name != input.Name || IsWildcard(input) || !TryResolveOrdinaryCallTarget(call, out _))
+            {
+                return false;
+            }
+
+            var at = location;
+            owner.EmitArithmeticLine(offset.SourceLine, ref at);
+            EmitCheckedArithmetic(offset.Operator, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(amount);
+            owner.Operand(XRegisterTag, 0);
+            EmitFrameAllocation(1, 0);
+            at = EmitBranchCall(call, at);
+            if (tail is not null)
+            {
+                EmitBranchTail(tail, 0, at);
+
+                return true;
+            }
+
+            owner.EmitArithmeticLine(after!.SourceLine, ref at);
+            EmitCheckedArithmetic(after.Operator, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(((Expr.Literal)after.Right).Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(0);
+
+            return true;
+        }
+
+        private bool TryEmitThresholdResult(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Case { Value: Expr.Call { Arguments: [Expr.Literal seed] } call, Clauses: var rows }
+                }]
+                || IsWildcard(input) || rows.Count < 3 || !TryResolveOrdinaryCallTarget(call, out _)
+                || rows[^1] is not { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Literal last })
+            {
+                return false;
+            }
+
+            var tests = new List<(Integer Limit, Term Value, Expr.Call? Body)>();
+            foreach (var row in rows.SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Patterns: [Pattern.Variable key], Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.LessOrEqual,
+                            Left: Expr.Variable read, Right: Expr.Literal { Value: Integer limit }
+                        }
+                    }
+                    || !DistinctBindings(key, input) || read.Name != key.Name
+                    || tests.Count != 0 && limit.Value <= tests[^1].Limit.Value)
+                {
+                    return false;
+                }
+
+                if (row.Body is Expr.Literal literal)
+                {
+                    tests.Add((limit, literal.Value, null));
+                }
+                else if (row.Body is Expr.Tuple { Items: [Expr.Literal tag, Expr.Call { Arguments: [Expr.Variable arg] } mapped] }
+                    && arg.Name == input.Name && TryResolveOrdinaryCallTarget(mapped, out _))
+                {
+                    tests.Add((limit, tag.Value, mapped));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            if (tests.All(test => test.Body is null))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(1, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitConstant(seed.Value, 0);
+            var at = EmitBranchCall(call, location);
+            Integer? lower = null;
+            foreach (var (limit, value, mapped) in tests)
+            {
+                int next = Label();
+                owner.Op(IsGreaterOrEqual, LabelTag, next);
+                owner.LiteralOperand(limit);
+                if (lower is null)
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.EmitTypedRegister(0, AnyTypeBits, lower: TermOrderLowerBound(lower));
+                }
+
+                if (mapped is null)
+                {
+                    owner.EmitConstant(value, 0);
+                    owner.EmitFrameReturn(1);
+                }
+                else
+                {
+                    ReloadOutgoingY(0, 0);
+                    EmitRangeTrim(1, 0);
+                    EmitBranchCall(mapped, at);
+                    EmitOwnedRecordHeap(3, 1);
+                    owner.EmitTupleHeader(XRegisterTag, 2);
+                    owner.LiteralOperand(value);
+                    owner.Operand(XRegisterTag, 0);
+                    owner.EmitFrameReturn(0);
+                }
+
+                Mark(next);
+                lower = limit;
+            }
+
+            owner.EmitConstant(last.Value, 0);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
         private bool TryEmitPairedListResults(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
@@ -2052,23 +2216,23 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable input],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Case { Value: Expr.Variable subject } choice,
                         Expr.Match { Pattern: MapPattern pattern, Value: Expr.Variable source } match,
                         Expr.Binary
+                        {
+                            Operator: ErlangOperators.OrElse, Left: Expr.Call
                             {
-                                Operator: ErlangOperators.OrElse, Left: Expr.Call
-                                {
-                                    Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
-                                    Arguments: [Expr.Variable tested, var members]
-                                } predicate, Right: Expr.Call reject
-                            }, _, .., Expr.Variable returned]
-                        } body
-                    }]
+                                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
+                                Arguments: [Expr.Variable tested, var members]
+                            } predicate, Right: Expr.Call reject
+                        }, _, .., Expr.Variable returned]
+                    } body
+                }]
                 || input.Name != subject.Name || input.Name != source.Name || input.Name != returned.Name
                 || ReadAtomMapFields(pattern) is not { } fields || !DistinctBindings([input, .. fields.Select(f => f.Variable)])
                 || fields.Length != body.Items.Count - 3 || fields.All(f => f.Variable.Name != tested.Name)
@@ -2433,40 +2597,40 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable map],
-                    Body: Expr.Sequence
                     {
-                        Items: [
-                        Expr.Match
+                        Guard: null, Patterns: [Pattern.Variable map],
+                        Body: Expr.Sequence
                         {
-                            Pattern: Pattern.Variable alternatives, Value: Expr.Case
+                            Items: [
+                        Expr.Match
                             {
-                                Value: Expr.Call selector, Clauses: [
-                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
-                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
-                            } choice
-                        },
+                                Pattern: Pattern.Variable alternatives, Value: Expr.Case
+                                {
+                                    Value: Expr.Call selector, Clauses: [
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
+                                } choice
+                            },
                         Expr.Match { Pattern: Pattern.Variable option, Value: Expr.Call get },
                         Expr.Binary
-                        {
-                            Operator: ErlangOperators.Append,
-                            Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
-                            Right: Expr.ListComprehension
                             {
-                                Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
-                                Qualifiers: [ComprehensionQualifier.Filter
+                                Operator: ErlangOperators.Append,
+                                Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
+                                Right: Expr.ListComprehension
                                 {
-                                    Expression: Expr.Binary
+                                    Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
+                                    Qualifiers: [ComprehensionQualifier.Filter
                                     {
-                                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
-                                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
-                                    }
-                                }]
-                            }
-                        }]
-                    }
-                }]
+                                        Expression: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                                            Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
+                                        }
+                                    }]
+                                }
+                            }]
+                        }
+                    }]
                 || !DistinctBindings(map, alternatives, option) || a.Name == b.Name || tail.Name != alternatives.Name
                 || item.Name != option.Name || tested.Name != option.Name
                 || !IsBoundMapRead(selector, map.Name) || !IsBoundMapRead(get, map.Name) || !IsBoundMapRead(read, map.Name)

@@ -1,0 +1,49 @@
+{
+  "erts_literal_area_collector": {
+    "total": 12,
+    "equal": 12,
+    "old": 7,
+    "gained": [
+      "change_prio/3",
+      "check_send_copy_req/3",
+      "msg_loop/4",
+      "send_copy_reqs/4",
+      "switch_area/0"
+    ],
+    "lost": [],
+    "changed": [
+      "change_prio/3",
+      "check_send_copy_req/3",
+      "msg_loop/4",
+      "send_copy_reqs/4",
+      "switch_area/0"
+    ]
+  },
+  "snmp_shadow_table": {
+    "total": 13,
+    "equal": 12,
+    "old": 4,
+    "gained": [
+      "create_table/4",
+      "create_time_stamp_table/0",
+      "delete_all/2",
+      "delete_table/1",
+      "table_func/2",
+      "table_func/4",
+      "update/3",
+      "verify/4"
+    ],
+    "lost": [],
+    "changed": [
+      "create_table/4",
+      "create_time_stamp_table/0",
+      "delete_all/2",
+      "delete_table/1",
+      "delete_time_stamp_table/0",
+      "table_func/2",
+      "table_func/4",
+      "update/3",
+      "verify/4"
+    ]
+  }
+}

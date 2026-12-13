@@ -1,0 +1,114 @@
+{
+  "Partial": true,
+  "SelectedCount": 17,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/receive483/uninitialized-function-arity-refused",
+    "compiler/receive483/unsupported-function-arity-role-refused",
+    "compiler/receive484/original-megaco-image",
+    "compiler/selective-receive-clause-order",
+    "compiler/single-assignment-mismatch",
+    "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+    "compiler/source-bif-return-contract-protection-and-registry-override",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/spawn-fun-child-self",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+    "compiler/try/invalid-grammar/try ok end",
+    "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/zip/illegal-guard"
+  ],
+  "Passed": 17,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/receive484/original-megaco-image",
+      "Status": "Passed",
+      "Milliseconds": 335
+    },
+    {
+      "Name": "compiler/receive483/uninitialized-function-arity-refused",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/receive483/unsupported-function-arity-role-refused",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+      "Status": "Passed",
+      "Milliseconds": 147
+    },
+    {
+      "Name": "compiler/single-assignment-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/selective-receive-clause-order",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 1815
+    },
+    {
+      "Name": "compiler/source-bif-return-contract-protection-and-registry-override",
+      "Status": "Passed",
+      "Milliseconds": 567
+    }
+  ]
+}

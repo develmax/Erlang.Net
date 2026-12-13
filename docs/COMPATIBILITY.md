@@ -1,5 +1,7 @@
 # Compatibility overview
 
+The Part 2129 scout now matches 48/48 whole images. The collector check covers loading and metadata only. PropEr calls use a local test double. Release-wide compatibility remains open. [Validation](validation/part-2140-list-cursors/README.md).
+
 Eleven more Windows images agree as whole files. ERTS probes for etop and EDoc cover errors only. The selected 48 files do not measure the entire release. [Validation](validation/part-2139-typed-loops/README.md).
 
 Ten more complete images agree with bounded local ERTS probes. EDoc terminal calls use a test double. The XML comparison preserves failures observed on OTP. Full release acceptance remains open. [Validation](validation/part-2138-tuple-matrix/README.md).

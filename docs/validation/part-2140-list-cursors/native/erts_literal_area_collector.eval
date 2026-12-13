@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=erts_literal_area_collector,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=lists:member({release_area_switch,0},M:module_info(exports)),true=lists:member({send_copy_request,3},M:module_info(exports)),M=M:module_info(module),
+io:format("ok ~p~n",[M]),halt().

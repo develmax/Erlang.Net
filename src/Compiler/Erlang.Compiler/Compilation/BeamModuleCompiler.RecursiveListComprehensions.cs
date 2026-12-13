@@ -16,6 +16,16 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (ExtractDelayedGenerators(
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } delayed)
+        {
+            return delayed;
+        }
+
         var expressions = function.Clauses.SelectMany(clause => LocalFunctionEntries.Walk(clause.Body)).ToArray();
         var comprehensions = expressions.OfType<Expr.ListComprehension>().ToArray();
         var anonymous = expressions.OfType<Expr.Fun>().ToArray();
@@ -1288,7 +1298,7 @@ internal sealed partial class BeamModuleCompiler
         _ => false
     };
 
-    private static bool HasProvenTupleGenerator(
+    private bool HasProvenTupleGenerator(
         Expr source,
         Clause parent,
         Expr.ListComprehension comprehension,
@@ -1297,6 +1307,20 @@ internal sealed partial class BeamModuleCompiler
         Atom? tag
     )
     {
+        if (source is Expr.Call
+            {
+                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
+                Arguments: [Expr.Call { Module: null, DynamicRemote: false } producer]
+            } && HasRecursiveTupleListResult(
+                producer,
+                localFunctions,
+                arity,
+                tag
+            ))
+        {
+            return true;
+        }
+
         if (HasSortedMappedTupleInput(
             source,
             parent,
@@ -1626,6 +1650,524 @@ internal sealed partial class BeamModuleCompiler
         Pattern.List list => list.Items.All(IsRecursiveListPattern) && (list.Tail is null || IsRecursiveListPattern(list.Tail)),
         _ => false
     };
+
+    private sealed record DelayedGenerator(
+        FunctionDefinition LexicalOwner,
+        Pattern.Variable Captured,
+        Pattern.Variable Size,
+        Pattern.Variable Element,
+        Atom Tag,
+        Integer EmptyKey,
+        Term EmptyValue,
+        Integer SingleKey,
+        bool SingleTuple,
+        Expr.Fun Singleton,
+        Expr.Call WrapSingle,
+        Expr.Binary Adjust,
+        Expr.Call Produce,
+        Expr.Call Map,
+        Expr.Fun Nested,
+        Expr.Call WrapElement,
+        Expr.Call Finish
+    );
+
+    private sealed record DelayedChoices(
+        Integer Base,
+        Expr.Call[] Leaves,
+        Expr.Call Combine,
+        Expr.Call Choose,
+        Atom RecurKey,
+        Expr.Call Scalar,
+        Expr.Call WrapScalar,
+        DelayedGenerator[] Arms
+    );
+
+    private readonly Dictionary<(string Name, int Arity), DelayedChoices> delayedChoices = [];
+    private readonly Dictionary<(string Name, int Arity), DelayedGenerator> delayedGenerators = [];
+
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)? ExtractDelayedGenerators(
+        FunctionDefinition function,
+        BeamSourceLocation location,
+        HashSet<(string Name, int Arity)> declared,
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> definitions
+    )
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || OnLoadFunction is not null
+            || IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
+            || function.Clauses is not [
+            {
+                Guard: null, Patterns: [Pattern.Variable seed, Pattern.Literal { Value: Integer start }],
+                Body: Expr.Call { Arguments: [Expr.List { Tail: null, Items: [Expr.Call { Arguments: [Expr.Variable input] }, _, ..] } leaves] } combine
+            },
+            {
+                Guard: null, Patterns: [Pattern.Variable outer, Pattern.Variable size],
+                Body: Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable source] } choose,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom again }],
+                        Body: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable carried, Expr.Literal constant] } recur
+                    },
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom scalar }],
+                        Body: Expr.Call { Arguments: [Expr.Variable dimension, Expr.Call { Arguments: [] } value] } wrap
+                    }, _, _, _, _, _, _]
+                } decision
+            }]
+            || !DistinctBindings(seed) || seed.Name != input.Name || !DistinctBindings(outer, size)
+            || size.Name != source.Name || size.Name != dimension.Name || outer.Name != carried.Name
+            || !start.Equals(constant.Value) || recur.Function != function.Name || scalar.Equals(again)
+            || leaves.Items.Skip(1).Any(expr => expr is not Expr.Call { Arguments: [] })
+            || !Ordinary(combine) || !Ordinary(value) || !Ordinary(wrap)
+            || leaves.Items.Cast<Expr.Call>().Any(call => !Ordinary(call)) || choose.Module is not null || !Ordinary(choose))
+        {
+            return null;
+        }
+
+        // A generator reserves its letrec ordinal before Core visits closures
+        // in its expression. The selector arms below admit no other definitions.
+        var ordinals = new Dictionary<Expr, int>(ReferenceEqualityComparer.Instance);
+        foreach (var expression in OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Core))
+        {
+            if (!ordinals.TryAdd(expression, ordinals.Count))
+            {
+                return null;
+            }
+
+            if (expression is Expr.ListComprehension list)
+            {
+                foreach (var nested in list.Items.SelectMany(item => OrderedLocalDefinitions(item, ListComprehensionOrder.Core)))
+                {
+                    if (!ordinals.TryAdd(nested, ordinals.Count))
+                    {
+                        return null;
+                    }
+                }
+            }
+        }
+
+        var groups = decision.Clauses.Skip(2).Chunk(3).ToArray();
+        if (groups.Any(rows => rows[0].Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom }, _] }]))
+        {
+            return null;
+        }
+
+        var helpers = new List<(FunctionDefinition Function, BeamSourceLocation Location)>();
+        var arms = new List<DelayedGenerator>();
+        var replacements = new Dictionary<Expr, Expr>(ReferenceEqualityComparer.Instance);
+        foreach (var rows in groups.OrderBy(
+            group => ((Pattern.Literal)((Pattern.Tuple)group[0].Patterns[0]).Items[0]).Value,
+            Comparer<Term>.Create((a, b) => TermOrder.Compare(a, b, exact: true))
+        ))
+        {
+            if (rows is not [
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Literal { Value: Integer zero }] }],
+                    Body: var empty
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal first, Pattern.Literal { Value: Integer one }] }],
+                    Body: var single
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal second, Pattern.Variable count] }],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable values, Value: Expr.Call
+                            {
+                                Module: null, Arguments: [
+                            Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable initial, Right: Expr.Literal { Value: Integer } } adjust,
+                            Expr.Variable slots]
+                            } produce
+                        },
+                        Expr.Call
+                        {
+                            Arguments: [Expr.ListComprehension
+                            {
+                                Items: [Expr.Call
+                                {
+                                    Arguments: [Expr.Fun
+                                    {
+                                        SelfName: null, Clauses: [
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                            ]
+                                    } lazy]
+                                } wrapItem],
+                                Qualifiers: [ComprehensionQualifier.Generator
+                                {
+                                    Strict: false, Pattern: Pattern.Variable item, Source: Expr.Variable elements
+                                } generator]
+                            } comprehension]
+                        } finish]
+                    }
+                }]
+                || !tag.Equals(first.Value) || !tag.Equals(second.Value) || zero.Value >= one.Value
+                || !AttributeLiteral.TryNormalizeConstant(empty, out var emptyValue)
+                || !DistinctBindings([outer, size, count, values, item]) || values.Name != elements.Name || initial.Name != size.Name
+                || count.Name != slots.Name || arg.Name != outer.Name || current.Name != item.Name
+                || !Ordinary(produce) || !Ordinary(finish) || !Ordinary(wrapItem) || !Ordinary(deferred)
+                || !definitions.TryGetValue((produce.Function, 2), out var producer)
+                || producer.Clauses.Any(row => !IsProperListValue(row.Body, []))
+                || !ordinals.TryGetValue(comprehension, out int core) || !ordinals.TryGetValue(lazy, out int nestedOrdinal))
+            {
+                return null;
+            }
+
+            var singleValue = single switch
+            {
+                Expr.List { Tail: null, Items: [var element] } => element,
+                Expr.Tuple { Items: [var element] } => element,
+                _ => null
+            };
+            if (singleValue is not Expr.Call
+                {
+                    Arguments: [Expr.Fun
+                    {
+                        SelfName: null, Clauses: [
+                            {
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
+                    Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
+                                } action
+                            }
+            ]
+                    } singleton]
+                } wrapSingle
+                || outside.Name != outer.Name || bound.Name != size.Name || !Ordinary(action) || !Ordinary(wrapSingle)
+                || !ordinals.TryGetValue(singleton, out int singleOrdinal))
+            {
+                return null;
+            }
+
+            string name = MappingName(
+                function.Name,
+                function.Arity,
+                core,
+                arms.Count
+            );
+            if (declared.Contains((name, 2)))
+            {
+                return null;
+            }
+
+            int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
+                : comprehension.PreprocessorLine != 0 ? comprehension.PreprocessorLine : comprehension.Source?.Line ?? location.Line;
+            var helperLocation = new BeamSourceLocation(generator.GeneratorFile ?? comprehension.PreprocessorFile ?? location.File, line);
+            var call = new Expr.Call(null, name, [elements, new Expr.Variable(outer.Name)])
+            {
+                SourceLine = helperLocation.Line,
+                PreprocessorFile = helperLocation.File
+            };
+            var closure = lazy with { CoreOrdinal = nestedOrdinal };
+            var direct = singleton with { CoreOrdinal = singleOrdinal };
+            var mapped = wrapItem with { Arguments = [closure] };
+            var helper = BuildRecursiveMapping(
+                name,
+                item,
+                mapped,
+                [outer],
+                properInput: true
+            ) with
+            { HasProperListResult = true, IsRecursiveListMapper = true };
+            helpers.Add((helper, helperLocation));
+            replacements.Add(comprehension, call);
+            replacements.Add(singleton, direct);
+            arms.Add(new(
+                function,
+                outer,
+                size,
+                item,
+                tag,
+                zero,
+                emptyValue,
+                one,
+                single is Expr.Tuple,
+                direct,
+                wrapSingle,
+                adjust,
+                produce,
+                call,
+                closure,
+                mapped,
+                finish
+            ));
+        }
+
+        if (arms[0].Tag.Equals(arms[1].Tag) || !ClosedChoice(
+            choose,
+            again,
+            scalar,
+            arms
+        ))
+        {
+            return null;
+        }
+
+        var parent = function with
+        {
+            Clauses = function.Clauses.Select(row => row with
+            {
+                Body = BeamTargetedInlining.Rewrite(
+                    row.Body,
+                    expr => expr,
+                    rewriteScope: expr => replacements.GetValueOrDefault(expr)
+                )
+            }).ToArray()
+        };
+        var signature = (function.Name, function.Arity);
+        delayedChoices.Add(signature, new(
+            start,
+            leaves.Items.Cast<Expr.Call>().ToArray(),
+            combine,
+            choose,
+            again,
+            value,
+            wrap,
+            arms.ToArray()
+        ));
+        var order = new List<(string Name, int? Arity)>();
+        foreach (var arm in arms.AsEnumerable().Reverse())
+        {
+            var key = (arm.Map.Function, 2);
+            declared.Add(key);
+            delayedGenerators.Add(key, arm);
+            order.Add((AnonymousClosureName(function, arm.Singleton.CoreOrdinal!.Value), null));
+            order.Add(key);
+        }
+
+        recursiveDefinitionOrder.Add(signature, order.ToArray());
+        hasMixedRecursiveDefinitions = true;
+
+        return (parent, helpers);
+
+        bool Ordinary(Expr.Call call) => !call.DynamicRemote && (call.Module is not null && call.Module != ErlangModuleNames.Module
+            || call.Module is null && definitions.ContainsKey((call.Function, call.Arguments.Count))
+                && !IsDeclaredNative((call.Function, call.Arguments.Count)));
+
+        bool ClosedChoice(
+            Expr.Call selector,
+            Atom left,
+            Atom right,
+            List<DelayedGenerator> choices
+        )
+        {
+            var expected = new HashSet<Atom> { left, right };
+            var tags = choices.Select(arm => arm.Tag).ToHashSet();
+            if (definitions[(selector.Function, 1)].Clauses is not [{ Body: Expr.Case select }])
+            {
+                return false;
+            }
+
+            foreach (var row in select.Clauses)
+            {
+                if (row.Body is Expr.Literal { Value: Atom value } && expected.Contains(value))
+                {
+                    continue;
+                }
+
+                if (row.Body is not Expr.Tuple { Items: [Expr.Literal { Value: Atom type }, Expr.Call { Module: null } numeric] }
+                    || !tags.Contains(type) || !Ordinary(numeric)
+                    || definitions[(numeric.Function, numeric.Arguments.Count)].Clauses.Any(clause => clause.Body is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.Minus or ErlangOperators.Plus or ErlangOperators.Multiply
+                    }))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitDelayedGenerators(FunctionDefinition function)
+        {
+            if (recursiveClosure is not null)
+            {
+                return false;
+            }
+
+            var source = owner.layoutProbeSource ?? owner;
+            var signature = (function.Name, function.Arity);
+            if (source.delayedGenerators.TryGetValue(signature, out var helper))
+            {
+                EmitDelayedGenerator(helper);
+
+                return true;
+            }
+
+            if (!source.delayedChoices.TryGetValue(signature, out var plan))
+            {
+                return false;
+            }
+
+            int select = Label();
+            owner.Op(ExactEqualTest, LabelTag, select);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(plan.Base);
+            int slots = plan.Leaves.Length - 1;
+            EmitFrameAllocation(1, slots);
+            EmitFrameInitialization(0, slots);
+            var at = location;
+            for (int index = 0; index < plan.Leaves.Length; index++)
+            {
+                at = EmitBranchCall(plan.Leaves[index], at);
+                if (index < slots)
+                {
+                    SaveOutgoingX(0, slots - 1 - index);
+                }
+            }
+
+            EmitOwnedRecordHeap(plan.Leaves.Length * ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            for (int slot = 0; slot < slots; slot++)
+            {
+                EmitBranchCons(() => owner.Operand(YRegisterTag, slot), 0, 0);
+            }
+
+            EmitBranchTail(plan.Combine, slots, at);
+            Mark(select);
+            int other = Label();
+            int atom = Label();
+            int scalar = Label();
+            EmitBranchFrame(2, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            at = EmitBranchCall(plan.Choose, location);
+            owner.Op(IsTuple, LabelTag, atom);
+            owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitAtomTest(1, plan.Arms[1].Tag.Name, other);
+            EmitDelayedChoice(plan.Arms[1], at);
+            Mark(other);
+            EmitDelayedChoice(plan.Arms[0], at);
+            Mark(atom);
+            EmitConfigurationAtomTest(plan.RecurKey, scalar);
+            owner.EmitConstant(plan.Base, 1);
+            ReloadOutgoingY(1, 0);
+            EmitTailLocal(owner.LocalCallTarget(function.Name, 2, entries[signature]), 2, 2);
+            Mark(scalar);
+            CompactCallSlots(new Dictionary<string, int> { [plan.Arms[0].Size.Name] = 0 }, 2);
+            at = EmitBranchCall(plan.Scalar, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitBranchTail(plan.WrapScalar, 1, at);
+
+            return true;
+        }
+
+        private void EmitDelayedChoice(DelayedGenerator arm, BeamSourceLocation previous)
+        {
+            int one = Label();
+            int empty = Label();
+            int several = Label();
+            owner.instructions.WriteByte(SelectValue);
+            owner.EmitTypedRegister(0, NumberTypeBits);
+            owner.Operand(LabelTag, several);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 4);
+            owner.LiteralOperand(arm.EmptyKey);
+            owner.Operand(LabelTag, empty);
+            owner.LiteralOperand(arm.SingleKey);
+            owner.Operand(LabelTag, one);
+            Mark(one);
+            EmitDelayedClosure(arm, false);
+            EmitRangeTrim(2, 0);
+            EmitBranchCall(arm.WrapSingle, previous);
+            EmitOwnedRecordHeap(arm.SingleTuple ? 2 : ConsHeapWords, 1);
+            if (arm.SingleTuple)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 1, 0);
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            }
+
+            owner.EmitFrameReturn(0);
+            Mark(empty);
+            owner.EmitConstant(arm.EmptyValue, 0);
+            owner.EmitFrameReturn(2);
+            Mark(several);
+            owner.EmitArithmeticLine(arm.Adjust.SourceLine, ref previous);
+            EmitCheckedArithmetic(arm.Adjust.Operator, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.LiteralOperand(((Expr.Literal)arm.Adjust.Right).Value);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitRangeTrim(1, 1);
+            var at = EmitBranchCall(arm.Produce, previous);
+            ReloadOutgoingY(0, 1);
+            EmitRangeTrim(1, 0);
+            at = EmitBranchCall(arm.Map, at);
+            EmitBranchTail(arm.Finish, 0, at);
+        }
+
+        private void EmitDelayedClosure(DelayedGenerator plan, bool nested)
+        {
+            var previousOwner = parentFunction;
+            var previous = variables;
+            var order = entryCaptureOrder;
+            parentFunction = plan.LexicalOwner;
+            string second = nested ? plan.Element.Name : plan.Size.Name;
+            var positions = new Dictionary<string, int> { [plan.Captured.Name] = 1, [second] = 0 };
+            entryCaptureOrder = new Dictionary<string, int> { [plan.Captured.Name] = 0, [second] = 1 };
+            variables = nested ? new(StringComparer.Ordinal) : positions;
+            EmitGeneralClosure(
+                nested ? plan.Nested : plan.Singleton,
+                heapChecked: nested,
+                captureRegisters: nested ? positions : null
+            );
+            entryCaptureOrder = order;
+            variables = previous;
+            parentFunction = previousOwner;
+        }
+
+        private void EmitDelayedGenerator(DelayedGenerator plan)
+        {
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(2, 2, 1);
+            SaveOutgoingX(1, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            EmitDelayedClosure(plan, true);
+            var at = EmitBranchCall(plan.WrapElement, location);
+            ReloadOutgoingY(0, 2);
+            ReloadOutgoingY(1, 1);
+            SaveOutgoingX(0, 1);
+            EmitRangeTrim(1, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitBranchCall(plan.Map, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(empty);
+            // Every incoming producer result has been proved proper and each
+            // recursive step consumes exactly one cons cell.
+            owner.instructions.WriteByte(Return);
+        }
+    }
 
     private sealed partial class GeneralEmitter
     {

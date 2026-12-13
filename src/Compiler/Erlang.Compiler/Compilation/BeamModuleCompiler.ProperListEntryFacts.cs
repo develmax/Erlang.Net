@@ -286,7 +286,7 @@ internal sealed partial class BeamModuleCompiler
         private readonly bool includeListResults;
         private readonly bool includeAtomDomains;
         private readonly bool trackAlternatives;
-        private const int MaximumAtomCharacter = 0x10ffff;
+        internal const int MaximumAtomCharacter = 0x10ffff;
         private readonly IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions;
         private readonly HashSet<(string Name, int Arity)> exports;
         private readonly Dictionary<(string Name, int Arity), Fact[]> incoming = [];

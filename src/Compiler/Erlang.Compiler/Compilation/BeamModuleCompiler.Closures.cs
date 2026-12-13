@@ -629,6 +629,15 @@ internal sealed partial class BeamModuleCompiler
             if (work.Boundary is int boundary)
             {
                 emitAtBoundary?.Invoke(boundary);
+                // A generator created at this boundary defines its own nested
+                // callback. Finish that definition before visiting its sibling.
+                if (work.Index >= 0 && closures.Count > nested && closures[nested].LexicalOwner is { } lexical
+                    && delayedChoices.ContainsKey((lexical.Name, lexical.Arity)))
+                {
+                    pending.Push((work.Index, null));
+                    Schedule(nested, closures.Count, false);
+                    continue;
+                }
             }
             if (work.Index >= 0)
             {

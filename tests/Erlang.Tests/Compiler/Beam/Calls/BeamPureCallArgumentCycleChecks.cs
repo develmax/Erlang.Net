@@ -43,7 +43,34 @@ internal static class BeamPureCallArgumentCycleChecks
             throw new InvalidOperationException("Independent restores must follow OTP argument ordering and preserve the constructed argument.");
         }
 
+        byte[] sorted = TupleAndStackInputs(sorted: true);
+        if (Rewrite(TupleAndStackInputs(sorted: false)) is not { } loads || !loads.SequenceEqual(sorted)
+            || Rewrite(sorted) is not null)
+        {
+            throw new InvalidOperationException(WrongCycle);
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[] TupleAndStackInputs(bool sorted)
+    {
+        byte[] first = [Move, Y(0), X(2)];
+        byte[] second = [Move, Y(1), X(3)];
+
+        return [
+            .. Start(
+                1,
+                Entry,
+                2,
+                Arity
+            ),
+            Allocate, U(3), U(Arity),
+            Move, X(0), Y(2), Move, X(2), Y(0), Move, X(3), Y(1),
+            TestHeap, U(3), U(2), PutTuple, X(1), ExtendedListOperand, U(2), X(0), X(1),
+            .. (sorted ? first : second), .. (sorted ? second : first),
+            Move, Y(2), X(0), TailLocalCallWithFrame, U(Arity), F(Entry), U(3), EndCode
+        ];
     }
 
     private static byte[] ConstructedTailRestores(bool ordered = false, bool clobbersTuple = false)

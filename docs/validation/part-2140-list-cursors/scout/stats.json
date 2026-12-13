@@ -1,0 +1,1290 @@
+{
+  "asn1_db": {
+    "total": 22,
+    "equal": 17,
+    "diff": [
+      "dbstart/1",
+      "load_table/4",
+      "loop/1",
+      "path_find/3",
+      "req/1"
+    ]
+  },
+  "beam_a": {
+    "total": 9,
+    "equal": 6,
+    "diff": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ]
+  },
+  "beam_clean": {
+    "total": 23,
+    "equal": 5,
+    "diff": [
+      "'-inlined-move_out_funs_is/1-'/1",
+      "'-module/2-lc$^0/1-0-'/1",
+      "'-module/2-lc$^0/1-2-'/3",
+      "'-module/2-lc$^1/1-1-'/1",
+      "'-remove_unused/3-lc$^0/1-0-'/3",
+      "'-rootset/3-lc$^0/1-0-'/1",
+      "add_to_work_list/2",
+      "clean_labels/1",
+      "find_all_used/3",
+      "fold_functions/2",
+      "function_renumber/3",
+      "function_replace/3",
+      "make_block/1",
+      "maybe_remove_lines/2",
+      "module/2",
+      "move_out_funs/1",
+      "move_out_funs_block/3",
+      "remove_lines/1",
+      "remove_unused/3",
+      "renumber_labels/3",
+      "rootset/3",
+      "update_work_list/2"
+    ]
+  },
+  "beam_listing": {
+    "total": 12,
+    "equal": 3,
+    "diff": [
+      "'-module/2-anonymous-4-'/2",
+      "'-module/2-anonymous-5-'/2",
+      "'-module/2-anonymous-6-'/3",
+      "'-module/2-anonymous-7-'/2",
+      "'-module/2-fun-1-'/2",
+      "'-module/2-fun-2-'/2",
+      "'-module/2-fun-3-'/3",
+      "'-module/2-fun-4-'/2",
+      "'-module/2-inlined-1-'/1",
+      "'-module/2-inlined-2-'/1",
+      "'-module/2-lc$^0/1-3-'/1",
+      "format_asm/2",
+      "format_asm_call/4",
+      "module/2"
+    ]
+  },
+  "beam_utils": {
+    "total": 7,
+    "equal": 6,
+    "diff": [
+      "replace_labels_1/4"
+    ]
+  },
+  "cerl_clauses": {
+    "total": 16,
+    "equal": 8,
+    "diff": [
+      "all_vars/1",
+      "eval_guard/1",
+      "is_catchall/1",
+      "match/3",
+      "match_1/3",
+      "match_list/2",
+      "match_list/3",
+      "reduce/3"
+    ]
+  },
+  "core_lib": {
+    "total": 33,
+    "equal": 7,
+    "diff": [
+      "'-vu_clause/2-anonymous-0-'/2",
+      "'-vu_clauses/2-fun-0-'/2",
+      "'-vu_expr/2-anonymous-1-'/2",
+      "'-vu_expr/2-anonymous-10-'/2",
+      "'-vu_expr/2-anonymous-11-'/2",
+      "'-vu_expr/2-anonymous-2-'/2",
+      "'-vu_expr/2-anonymous-3-'/2",
+      "'-vu_expr/2-anonymous-4-'/2",
+      "'-vu_expr/2-anonymous-5-'/2",
+      "'-vu_expr/2-anonymous-6-'/2",
+      "'-vu_expr/2-anonymous-7-'/2",
+      "'-vu_expr/2-anonymous-8-'/2",
+      "'-vu_expr/2-anonymous-9-'/2",
+      "'-vu_expr/2-fun-0-'/2",
+      "'-vu_expr_list/2-fun-0-'/2",
+      "'-vu_pat_seg_list/2-anonymous-1-'/2",
+      "'-vu_pat_seg_list/2-fun-0-'/2",
+      "'-vu_pattern_list/2-anonymous-0-'/2",
+      "'-vu_pattern_list/2-fun-0-'/2",
+      "'-vu_seg_list/2-anonymous-1-'/2",
+      "'-vu_seg_list/2-fun-0-'/2",
+      "'-vu_var_list/2-anonymous-1-'/2",
+      "'-vu_var_list/2-fun-0-'/2",
+      "make_values/1",
+      "vu_clause/2",
+      "vu_clauses/2",
+      "vu_expr/2",
+      "vu_expr_list/2",
+      "vu_map_pairs/2",
+      "vu_pat_seg_list/2",
+      "vu_pattern/2",
+      "vu_pattern_list/2",
+      "vu_record_pairs/2",
+      "vu_seg_list/2",
+      "vu_var_list/2"
+    ]
+  },
+  "cth_conn_log": {
+    "total": 15,
+    "equal": 4,
+    "diff": [
+      "'-merge_log_info/2-lc$^0/1-0-'/1",
+      "'-post_end_per_testcase/5-fun-0-'/2",
+      "'-post_end_per_testcase/5-lc$^1/1-0-'/1",
+      "'-pre_init_per_testcase/4-fun-2-'/3",
+      "'-pre_init_per_testcase/4-fun-3-'/5",
+      "'-pre_init_per_testcase/4-lc$^0/1-1-'/5",
+      "'-pre_init_per_testcase/4-lc$^1/1-2-'/1",
+      "get_log_opts/2",
+      "merge_log_info/2",
+      "post_end_per_testcase/5",
+      "pre_init_per_testcase/4"
+    ]
+  },
+  "dbg_istk": {
+    "total": 33,
+    "equal": 9,
+    "diff": [
+      "'-backtrace/2-lc$^0/1-0-'/1",
+      "'-delayed_stacktrace/0-fun-1-'/2",
+      "'-delayed_stacktrace/0-lc$^0/1-0-'/1",
+      "'-delayed_stacktrace/2-fun-1-'/2",
+      "'-delayed_stacktrace/2-fun-3-'/2",
+      "'-delayed_stacktrace/2-lc$^0/1-0-'/1",
+      "'-delayed_stacktrace/2-lc$^2/1-1-'/1",
+      "backtrace/2",
+      "delayed_stacktrace/0",
+      "delayed_stacktrace/2",
+      "delayed_to_external/0",
+      "finalize/1",
+      "in_use_p/2",
+      "init/1",
+      "line/1",
+      "normalize/1",
+      "pop/0",
+      "pop/1",
+      "pop/2",
+      "push/3",
+      "stack_frame/2",
+      "stack_frame/3",
+      "stack_level/1",
+      "stacktrace/3"
+    ]
+  },
+  "dbg_wx_view": {
+    "total": 17,
+    "equal": 7,
+    "diff": [
+      "'-gui_cmd/2-fun-0-'/2",
+      "'-gui_cmd/2-fun-1-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-start/2-fun-0-'/4",
+      "gui_cmd/2",
+      "gui_load_module/2",
+      "init/4",
+      "int_cmd/2",
+      "loop/1",
+      "start/2"
+    ]
+  },
+  "dialyzer_clean_core": {
+    "total": 14,
+    "equal": 8,
+    "diff": [
+      "clean/1",
+      "clean_clause/1",
+      "clean_clauses/1",
+      "clean_letrec/1",
+      "clean_native_record_pairs/1",
+      "is_raising_body/1"
+    ]
+  },
+  "dialyzer_dot": {
+    "total": 22,
+    "equal": 10,
+    "diff": [
+      "'-translate_list/5-lc$^0/1-0-'/3",
+      "'-translate_list/5-lc$^1/1-1-'/3",
+      "calc_dim/4",
+      "edge_format/4",
+      "edgeoptions/4",
+      "node_format/3",
+      "nodeoptions/3",
+      "translate_digraph/3",
+      "translate_digraph/5",
+      "translate_list/3",
+      "translate_list/4",
+      "translate_list/5"
+    ]
+  },
+  "dialyzer_typegraph": {
+    "total": 14,
+    "equal": 4,
+    "diff": [
+      "'-collect_module_type_deps/4-lc$^0/1-0-'/1",
+      "'-collect_module_type_deps/4-lc$^1/1-1-'/2",
+      "'-collect_module_type_deps/4-lc$^2/1-2-'/1",
+      "'-collect_module_type_deps/4-lc$^3/1-3-'/1",
+      "'-module_type_deps/3-lc$^0/1-0-'/2",
+      "'-module_type_deps/3-lc$^1/1-1-'/2",
+      "collect_module_type_deps/4",
+      "get_behaviours_for_module/2",
+      "module_type_deps/3",
+      "module_type_deps_of_contract/1"
+    ]
+  },
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 4,
+    "diff": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "split/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ]
+  },
+  "diameter_lib": {
+    "total": 36,
+    "equal": 19,
+    "diff": [
+      "'-ip/1-fun-0-'/2",
+      "do_format_timestamp/3",
+      "down/1",
+      "eval/1",
+      "eval_name/1",
+      "fold_n/3",
+      "for_n/2",
+      "format_timestamp/2",
+      "info_report/2",
+      "ip/1",
+      "ipaddr/1",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ]
+  },
+  "diameter_peer": {
+    "total": 35,
+    "equal": 17,
+    "diff": [
+      "abort/1",
+      "close/1",
+      "def/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "match/2",
+      "match/3",
+      "match1/2",
+      "pair/3",
+      "start/1",
+      "start/4",
+      "start/7",
+      "strip/1",
+      "up/1",
+      "up/2",
+      "up/3"
+    ]
+  },
+  "diameter_stats": {
+    "total": 43,
+    "equal": 21,
+    "diff": [
+      "'-fold/2-fun-0-'/2",
+      "'-read/2-lc$^0/1-0-'/1",
+      "'-readr/1-lc$^0/1-0-'/1",
+      "'-sum/1-lc$^0/1-0-'/1",
+      "'-to_ctrdict/1-fun-0-'/2",
+      "append/2",
+      "delete/1",
+      "down/2",
+      "flush/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "read/1",
+      "read/2",
+      "reg/1",
+      "reg/2",
+      "sum/1",
+      "to_ctrdict/1",
+      "to_refdict/1",
+      "update_counter/1",
+      "update_counter/2"
+    ]
+  },
+  "edoc_refs": {
+    "total": 24,
+    "equal": 16,
+    "diff": [
+      "abs_uri/2",
+      "app_ref/2",
+      "get_docgen_link/1",
+      "get_uri/2",
+      "module_absref/2",
+      "module_ref/2",
+      "to_label/1",
+      "to_string/1"
+    ]
+  },
+  "erl_bits": {
+    "total": 15,
+    "equal": 7,
+    "diff": [
+      "apply_defaults/5",
+      "check_size_unit/3",
+      "check_size_unit_1/2",
+      "check_unit/1",
+      "merge_bittype/2",
+      "merge_field/3",
+      "set_bit_type/2",
+      "type_to_record/1"
+    ]
+  },
+  "erl_comment_scan": {
+    "total": 16,
+    "equal": 6,
+    "diff": [
+      "file/1",
+      "filename/1",
+      "join_lines/1",
+      "join_lines/5",
+      "scan_char/4",
+      "scan_comment/6",
+      "scan_lines/5",
+      "scan_string/5",
+      "seen_comment/6",
+      "tab/1"
+    ]
+  },
+  "error_logger_file_h": {
+    "total": 24,
+    "equal": 11,
+    "diff": [
+      "format/3",
+      "format_body/2",
+      "format_term_list/1",
+      "handle_call/2",
+      "handle_event/2",
+      "handle_info/2",
+      "header/3",
+      "init/1",
+      "init/2",
+      "limit_format/2",
+      "parse_event/1",
+      "t1/1",
+      "write_event/2"
+    ]
+  },
+  "error_logger_tty_h": {
+    "total": 30,
+    "equal": 15,
+    "diff": [
+      "do_write_event/2",
+      "format/3",
+      "format_body/2",
+      "format_term/2",
+      "format_term_list/2",
+      "handle_event/2",
+      "handle_info/2",
+      "header/4",
+      "init/1",
+      "limit_format/2",
+      "parse_event/2",
+      "set_group_leader/0",
+      "t1/1",
+      "terminate/2",
+      "write_event/2"
+    ]
+  },
+  "eunit_listener": {
+    "total": 17,
+    "equal": 9,
+    "diff": [
+      "'-init_fun/2-fun-0-'/2",
+      "call/3",
+      "expect/3",
+      "group_loop/4",
+      "handle_begin/4",
+      "handle_cancel/5",
+      "handle_end/5",
+      "wait_for/3"
+    ]
+  },
+  "ex1": {
+    "total": 22,
+    "equal": 6,
+    "diff": [
+      "add_one_to_cols/1",
+      "friends_table/3",
+      "get_cols/2",
+      "get_next_cols/2",
+      "get_next_row/1",
+      "get_row/1",
+      "is_row_status_col_changed/1",
+      "loop/2",
+      "make_row/2",
+      "merge_rows/2",
+      "my_name/1",
+      "my_name/2",
+      "table_add_row/2",
+      "table_delete_row/2",
+      "table_get_next_row/2",
+      "table_get_row/2"
+    ]
+  },
+  "file_server": {
+    "total": 19,
+    "equal": 10,
+    "diff": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1",
+      "handle_call/3",
+      "relay_loop/3",
+      "relay_start/4"
+    ]
+  },
+  "global_search": {
+    "total": 15,
+    "equal": 8,
+    "diff": [
+      "init_names/1",
+      "init_send/1",
+      "init_whereis/1",
+      "names_check_node/1",
+      "start/2",
+      "whereis_check_node/2",
+      "whereis_group_loop/2"
+    ]
+  },
+  "httpd_acceptor": {
+    "total": 14,
+    "equal": 5,
+    "diff": [
+      "accept_failed/3",
+      "acceptor_init/8",
+      "acceptor_init/9",
+      "acceptor_loop/8",
+      "do_socket_listen/4",
+      "do_socket_start/1",
+      "handle_error/3",
+      "start_link/7",
+      "start_link/8"
+    ]
+  },
+  "httpd_log": {
+    "total": 13,
+    "equal": 5,
+    "diff": [
+      "'-access_entry/8-fun-0-'/9",
+      "'-error_entry/5-fun-0-'/5",
+      "access_entry/8",
+      "do_access_entry/9",
+      "do_error_entry/5",
+      "error_entry/5",
+      "log_entry/4",
+      "security_entry/5"
+    ]
+  },
+  "httpd_sup": {
+    "total": 25,
+    "equal": 12,
+    "diff": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ]
+  },
+  "inets_trace": {
+    "total": 19,
+    "equal": 10,
+    "diff": [
+      "change_pattern/1",
+      "do_enable/3",
+      "do_print_trace/2",
+      "enable/3",
+      "enable2/3",
+      "error_to_exit/2",
+      "handle_trace/2",
+      "make_pattern/3",
+      "print_inets_trace/7"
+    ]
+  },
+  "instrument": {
+    "total": 20,
+    "equal": 5,
+    "diff": [
+      "'-dispatch_gather/4-lc$^0/1-0-'/7",
+      "'-dispatch_gather/4-lc$^1/1-1-'/9",
+      "alloc_hist_fold_result/2",
+      "alloc_hist_merge_hist/3",
+      "alloc_hist_receive/4",
+      "alloc_hist_receive_1/4",
+      "alloc_hist_registered/1",
+      "alloc_hist_registered_1/2",
+      "allocations/1",
+      "allocations_flags/1",
+      "carrier_info_receive/3",
+      "carrier_info_receive_1/3",
+      "carriers/1",
+      "carriers_flags/1",
+      "dispatch_gather/4"
+    ]
+  },
+  "logger_config": {
+    "total": 25,
+    "equal": 10,
+    "diff": [
+      "'-get_module_level/0-lc$^0/1-0-'/1",
+      "'-set/3-lc$^0/1-0-'/2",
+      "'-set_module_level/2-lc$^0/1-0-'/2",
+      "'-unset_module_level/1-lc$^0/1-1-'/2",
+      "'-unset_module_level/1-lc$^1/1-0-'/2",
+      "allow/2",
+      "create/3",
+      "get/2",
+      "get/3",
+      "get_module_level/0",
+      "int_to_level/1",
+      "less_or_equal_level/2",
+      "set/3",
+      "set_module_level/2",
+      "unset_module_level/1"
+    ]
+  },
+  "logger_disk_log_h": {
+    "total": 25,
+    "equal": 14,
+    "diff": [
+      "check_config/1",
+      "check_config/4",
+      "check_h_config/1",
+      "error_notify_new/4",
+      "handle_info/3",
+      "init/2",
+      "maybe_notify_error/5",
+      "maybe_notify_status/5",
+      "merge_default_logopts/2",
+      "open_disk_log/5",
+      "reset_state/2"
+    ]
+  },
+  "logger_proxy": {
+    "total": 13,
+    "equal": 4,
+    "diff": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ]
+  },
+  "megaco_binary_encoder_lib": {
+    "total": 14,
+    "equal": 2,
+    "diff": [
+      "decode_message/5",
+      "decode_message_dynamic/4",
+      "decode_mini_message/4",
+      "decode_mini_message_dynamic/4",
+      "do_encode_transaction/5",
+      "encode_action_reply/5",
+      "encode_action_request/5",
+      "encode_action_requests/5",
+      "encode_message/5",
+      "encode_transaction/5",
+      "version_of/3",
+      "version_of/4"
+    ]
+  },
+  "megaco_codec_transform": {
+    "total": 27,
+    "equal": 15,
+    "diff": [
+      "'-tms/3-lc$^0/1-0-'/3",
+      "'-transform_messages/3-lc$^0/1-0-'/3",
+      "decode_message/2",
+      "do_decode/3",
+      "do_encode/3",
+      "do_export_messages/2",
+      "em/5",
+      "ems/3",
+      "encode_message/2",
+      "export_messages/1",
+      "export_messages/2",
+      "load_messages/2"
+    ]
+  },
+  "megaco_erl_dist_encoder": {
+    "total": 22,
+    "equal": 8,
+    "diff": [
+      "'-dmt/4-lc$^0/1-0-'/3",
+      "'-dmt1/3-lc$^1/1-0-'/3",
+      "'-encode_action_requests/3-lc$^1/1-0-'/3",
+      "decode_message/3",
+      "dm/3",
+      "dmt/4",
+      "dmt1/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3",
+      "version_of/2"
+    ]
+  },
+  "megaco_flex_scanner": {
+    "total": 22,
+    "equal": 7,
+    "diff": [
+      "do_scan/2",
+      "do_start/1",
+      "guess_version/1",
+      "is_enabled/0",
+      "is_own_port/2",
+      "is_own_port/3",
+      "is_reentrant_enabled/0",
+      "lib_dir/0",
+      "load_driver/1",
+      "open_drv_port/0",
+      "open_drv_port/1",
+      "open_drv_ports/2",
+      "select_port/1",
+      "start/1",
+      "stop/1",
+      "version/1"
+    ]
+  },
+  "megaco_stats": {
+    "total": 22,
+    "equal": 11,
+    "diff": [
+      "'-get_handles_and_global_counters/1-lc$^0/1-0-'/1",
+      "do_get_stats/3",
+      "do_inc/3",
+      "do_reset_stats/3",
+      "get_handles_and_global_counters/1",
+      "get_stats/2",
+      "get_stats/3",
+      "inc/4",
+      "remove_duplicates/2",
+      "reset_stats/2",
+      "reset_stats/3"
+    ]
+  },
+  "megaco_tcp_connection": {
+    "total": 21,
+    "equal": 15,
+    "diff": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ]
+  },
+  "megaco_udp_server": {
+    "total": 21,
+    "equal": 15,
+    "diff": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ]
+  },
+  "mnesia_event": {
+    "total": 18,
+    "equal": 8,
+    "diff": [
+      "'-core_file/4-lc$^1/1-0-'/2",
+      "core_file/4",
+      "handle_call/2",
+      "handle_info/2",
+      "handle_system_event/2",
+      "handle_table_event/2",
+      "report_error/2",
+      "report_fatal/4",
+      "report_info/2",
+      "report_warning/2"
+    ]
+  },
+  "mnesia_snmp_hook": {
+    "total": 27,
+    "equal": 12,
+    "diff": [
+      "b_lookup/2",
+      "build_table/5",
+      "check_ustruct/1",
+      "create_table/3",
+      "get_mnesia_key/2",
+      "get_row/2",
+      "is_snmp_type/1",
+      "key_to_oid/3",
+      "key_to_oid_i/2",
+      "keys_to_oid/4",
+      "oid_to_key/2",
+      "oid_to_key_1/2",
+      "oid_to_key_2/4",
+      "update/1",
+      "update/4"
+    ]
+  },
+  "mnesia_text": {
+    "total": 24,
+    "equal": 8,
+    "diff": [
+      "'-dump_to_textfile/2-fun-0-'/1",
+      "'-load_data/1-fun-0-'/1",
+      "'-load_data/1-fun-1-'/1",
+      "collect/1",
+      "collect_data/2",
+      "del_data/3",
+      "dump_tab/2",
+      "dump_to_textfile/2",
+      "ensure_started/0",
+      "file/1",
+      "load_textfile/1",
+      "make_tabs/1",
+      "parse/1",
+      "read_term_from_stream/3",
+      "read_terms/4",
+      "validate_tab/1"
+    ]
+  },
+  "mod_auth_dets": {
+    "total": 19,
+    "equal": 6,
+    "diff": [
+      "'-list_groups/1-lc$^0/1-0-'/4",
+      "'-list_users/1-lc$^1/1-0-'/4",
+      "absolute_file_name/3",
+      "add_group_member/3",
+      "add_user/2",
+      "delete_group/2",
+      "delete_group_member/3",
+      "delete_user/2",
+      "get_user/2",
+      "list_group_members/2",
+      "list_groups/1",
+      "list_users/1",
+      "store_directory_data/3"
+    ]
+  },
+  "mod_auth_mnesia": {
+    "total": 41,
+    "equal": 7,
+    "diff": [
+      "'-delete_group/2-fun-0-'/4",
+      "'-delete_user/2-fun-0-'/4",
+      "'-get_user/2-fun-0-'/4",
+      "'-list_group_members/2-fun-0-'/4",
+      "'-list_group_members/2-lc$^1/1-0-'/5",
+      "'-list_groups/1-fun-0-'/3",
+      "'-list_groups/1-lc$^1/1-0-'/3",
+      "'-list_users/1-fun-0-'/3",
+      "'-list_users/1-fun-1-'/2",
+      "add_group_member/3",
+      "add_user/2",
+      "delete_group/2",
+      "delete_group_member/3",
+      "delete_user/2",
+      "get_user/2",
+      "list_group_members/2",
+      "list_group_members/3",
+      "list_group_members/4",
+      "list_groups/1",
+      "list_groups/2",
+      "list_groups/3",
+      "list_users/1",
+      "list_users/2",
+      "list_users/3",
+      "remove_group/4",
+      "remove_group/5",
+      "remove_group_member/5",
+      "remove_group_member/6",
+      "remove_user/4",
+      "remove_user/5",
+      "store_group_member/5",
+      "store_group_member/6",
+      "store_user/5",
+      "store_user/6"
+    ]
+  },
+  "mod_log": {
+    "total": 18,
+    "equal": 8,
+    "diff": [
+      "create_log/2",
+      "do/1",
+      "error_log/3",
+      "load/2",
+      "log_internal_info/3",
+      "remove/1",
+      "report_error/2",
+      "security_log/2",
+      "store/2",
+      "transfer_log/6"
+    ]
+  },
+  "mod_responsecontrol": {
+    "total": 15,
+    "equal": 4,
+    "diff": [
+      "control/3",
+      "control_Etag/3",
+      "control_if_range/4",
+      "control_match/4",
+      "control_modification/3",
+      "control_modification_data/3",
+      "control_range/3",
+      "do/1",
+      "do_responsecontrol/1",
+      "send_return_value/2",
+      "strip_date/1"
+    ]
+  },
+  "nteventlog": {
+    "total": 18,
+    "equal": 12,
+    "diff": [
+      "handle_info/2",
+      "holl_len/2",
+      "init/1",
+      "parse_log/1",
+      "splitlist/2",
+      "start_portprogram/1"
+    ]
+  },
+  "os_sup": {
+    "total": 23,
+    "equal": 16,
+    "diff": [
+      "cmd_str/3",
+      "handle_info/2",
+      "init2/0",
+      "init3/1",
+      "param_type/2",
+      "start_portprogram/0",
+      "terminate/2"
+    ]
+  },
+  "pool": {
+    "total": 25,
+    "equal": 14,
+    "diff": [
+      "do_spawn/4",
+      "get_elements/2",
+      "handle_call/3",
+      "handle_info/2",
+      "insert_node/2",
+      "pure_insert/2",
+      "start/2",
+      "start_nodes/3",
+      "stat_loop/2",
+      "statistic_collector/1",
+      "terminate/2"
+    ]
+  },
+  "raw_file_io_deflate": {
+    "total": 15,
+    "equal": 8,
+    "diff": [
+      "flush_deflate_state/1",
+      "init/1",
+      "opened/3",
+      "opening/3",
+      "position/2",
+      "position_1/2",
+      "write/2"
+    ]
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 16,
+    "diff": [
+      "'-coulomb_repulsion/4-anonymous-0-'/5",
+      "'-coulomb_repulsion/4-fun-0-'/5",
+      "'-hooke_attraction/5-anonymous-0-'/5",
+      "'-hooke_attraction/5-fun-0-'/5",
+      "'-inlined-composition/2-'/2",
+      "'-mapfoldl/3-anonymous-0-'/3",
+      "'-step/2-fun-0-'/3",
+      "'-step/3-anonymous-0-'/4",
+      "'-step/3-fun-0-'/4",
+      "composition/2",
+      "coulomb_repulsion/4",
+      "hooke_attraction/5",
+      "point_attraction/4",
+      "step/2",
+      "step/3"
+    ]
+  },
+  "sasl": {
+    "total": 19,
+    "equal": 5,
+    "diff": [
+      "add_error_logger_mf/1",
+      "add_sasl_logger/2",
+      "allow_progress/0",
+      "get_error_logger_mf/0",
+      "get_logger_dest/0",
+      "get_logger_level/0",
+      "get_mf/0",
+      "get_mf_dir/0",
+      "get_mf_maxb/0",
+      "get_mf_maxf/0",
+      "init/1",
+      "pred/1",
+      "start/2",
+      "stop/1"
+    ]
+  },
+  "sasl_report": {
+    "total": 24,
+    "equal": 13,
+    "diff": [
+      "format_key_val1/3",
+      "io_report/4",
+      "is_my_error_report/2",
+      "is_my_info_report/2",
+      "maybe_utc/1",
+      "p/2",
+      "supervisor_format/2",
+      "t1/1",
+      "write_head1/3",
+      "write_report2/5",
+      "write_report_action/4"
+    ]
+  },
+  "seq_trace": {
+    "total": 13,
+    "equal": 8,
+    "diff": [
+      "decode_flags/1",
+      "print/2",
+      "set_system_tracer/1",
+      "set_token/1",
+      "set_token2/1"
+    ]
+  },
+  "snmpa_get_lib": {
+    "total": 16,
+    "equal": 10,
+    "diff": [
+      "'-delete_prefixes/2-lc$^0/1-0-'/2",
+      "dbg_apply/3",
+      "split_vbs/3",
+      "split_vbs_gb/3",
+      "split_vbs_view/2",
+      "split_vbs_view/4"
+    ]
+  },
+  "snmpa_mib_storage_dets": {
+    "total": 21,
+    "equal": 15,
+    "diff": [
+      "backup/2",
+      "delete/1",
+      "dets_backup/4",
+      "dets_backup/5",
+      "open/5",
+      "tab2list/1"
+    ]
+  },
+  "snmpa_mib_storage_ets": {
+    "total": 18,
+    "equal": 12,
+    "diff": [
+      "backup/2",
+      "close/1",
+      "delete/1",
+      "do_write_ets_file/3",
+      "open/5",
+      "sync/1"
+    ]
+  },
+  "snmpa_mib_storage_mnesia": {
+    "total": 24,
+    "equal": 10,
+    "diff": [
+      "'-delete/2-fun-0-'/2",
+      "'-match_delete/2-fun-1-'/2",
+      "'-match_object/2-fun-0-'/2",
+      "'-write/2-fun-0-'/2",
+      "close/1",
+      "delete/2",
+      "get_nodes/1",
+      "info/1",
+      "match_delete/2",
+      "match_object/2",
+      "open/5",
+      "read/2",
+      "tab2list/1",
+      "write/2"
+    ]
+  },
+  "snmpa_set": {
+    "total": 16,
+    "equal": 7,
+    "diff": [
+      "do_set/2",
+      "do_subagent_set/1",
+      "set_phase_one/2",
+      "set_phase_one_my_variables/1",
+      "set_phase_one_subagents/2",
+      "set_phase_two/2",
+      "set_phase_two_subagents/1",
+      "set_phase_two_undo/2",
+      "set_phase_two_undo_subagents/1"
+    ]
+  },
+  "snmpa_svbl": {
+    "total": 17,
+    "equal": 6,
+    "diff": [
+      "col_to_orgindex/2",
+      "delete_org_index/1",
+      "doi/1",
+      "fix_bits/2",
+      "insert_key/3",
+      "pack/2",
+      "partition/5",
+      "sa_split/3",
+      "sort_varbindlist/2",
+      "unpack/1",
+      "unpack/3"
+    ]
+  },
+  "snmpc_misc": {
+    "total": 19,
+    "equal": 8,
+    "diff": [
+      "'-do_read_mib/1-fun-2-'/2",
+      "'-do_read_mib/1-fun-5-'/2",
+      "'-do_read_mib/1-lc$^0/1-0-'/1",
+      "'-do_read_mib/1-lc$^1/1-1-'/1",
+      "'-do_read_mib/1-lc$^3/1-2-'/1",
+      "'-do_read_mib/1-lc$^4/1-3-'/1",
+      "bits_to_int/3",
+      "do_read_mib/1",
+      "loop/5",
+      "read/3",
+      "read_noexit/2",
+      "strip_extension_from_filename/2",
+      "to_upper/1"
+    ]
+  },
+  "snmp_index": {
+    "total": 16,
+    "equal": 6,
+    "diff": [
+      "delete/2",
+      "do_new/3",
+      "get/2",
+      "get_last/1",
+      "get_next/2",
+      "insert/3",
+      "is_snmp_type/1",
+      "key_to_oid_i/2",
+      "keys_to_oid/4",
+      "new/2"
+    ]
+  },
+  "snmp_mini_mib": {
+    "total": 12,
+    "equal": 6,
+    "diff": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ]
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 8,
+    "diff": [
+      "'-setopts/1-fun-0-'/1",
+      "'-wrap_characters_to_binary/3-lc$^0/1-0-'/3",
+      "check_valid_opts/1",
+      "expand_encoding/1",
+      "get_fd_geometry/1",
+      "getopts/0",
+      "init/1",
+      "io_request/2",
+      "io_requests/3",
+      "put_chars/2",
+      "server_loop/1",
+      "setopts/1",
+      "terminate/2",
+      "wrap_characters_to_binary/3"
+    ]
+  },
+  "systools_lib": {
+    "total": 22,
+    "equal": 8,
+    "diff": [
+      "'-expand_names/1-fun-0-'/1",
+      "'-regexp_match/3-fun-0-'/4",
+      "add_dir/3",
+      "add_dirs/3",
+      "dir_p/1",
+      "file_term2binary/2",
+      "flat/2",
+      "get_dirs/1",
+      "get_dirs/3",
+      "get_path/1",
+      "read_term/1",
+      "read_term_from_stream/2",
+      "regexp_match/3",
+      "werror/2"
+    ]
+  },
+  "sys_core_inline": {
+    "total": 21,
+    "equal": 4,
+    "diff": [
+      "'-inline/2-anonymous-4-'/1",
+      "'-inline/2-anonymous-5-'/3",
+      "'-inline/2-fun-0-'/1",
+      "'-inline/2-fun-1-'/3",
+      "'-inline/2-lc$^2/1-1-'/2",
+      "'-inline/2-lc$^3/1-2-'/2",
+      "'-inline/2-lc$^4/1-3-'/1",
+      "'-inline_func/2-anonymous-0-'/3",
+      "'-inline_func/2-fun-0-'/3",
+      "'-inline_inline/2-anonymous-0-'/3",
+      "'-inline_inline/2-fun-0-'/3",
+      "'-inline_option/1-anonymous-1-'/2",
+      "'-inline_option/1-fun-0-'/2",
+      "'-kill_id_anns/1-anonymous-0-'/1",
+      "'-kill_id_anns/1-fun-0-'/1",
+      "compiler_generated/1",
+      "find_inl/3",
+      "inline/2",
+      "inline_func/2",
+      "inline_inline/2",
+      "inline_option/1",
+      "is_inlineable/3",
+      "kill_id_anns/1",
+      "module/2"
+    ]
+  },
+  "sys_core_prepare": {
+    "total": 6,
+    "equal": 2,
+    "diff": [
+      "module/2",
+      "new_func_varname/1",
+      "new_var/1",
+      "primop/1",
+      "primop/2",
+      "rewrite_cs/1",
+      "rewrite_recv/2"
+    ]
+  },
+  "tftp_binary": {
+    "total": 15,
+    "equal": 5,
+    "diff": [
+      "abort/3",
+      "do_handle_options/3",
+      "handle_integer/7",
+      "handle_mode/2",
+      "handle_options/5",
+      "is_native_ascii/1",
+      "open/6",
+      "prepare/6",
+      "read/1",
+      "write/2"
+    ]
+  },
+  "versions": {
+    "total": 25,
+    "equal": 8,
+    "diff": [
+      "branch/1",
+      "branch_base/1",
+      "bsplit2bl/3",
+      "check/1",
+      "chk_i/1",
+      "chk_vl/1",
+      "chk_vl_tail/1",
+      "cmp/3",
+      "compare/2",
+      "drop_zeros/1",
+      "il2vl/1",
+      "list_check/1",
+      "list_compare/2",
+      "list_to_string/1",
+      "str2int/1",
+      "vl2vs/2",
+      "vl2vs_tail/2"
+    ]
+  },
+  "wxe_master": {
+    "total": 17,
+    "equal": 9,
+    "diff": [
+      "'-handle_call/3-fun-1-'/2",
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "'-handle_info/2-fun-0-'/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "init_env/1",
+      "init_opengl/0"
+    ]
+  }
+}

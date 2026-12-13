@@ -112,9 +112,12 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        // Independent argument writes become singleton chains. OTP
-        // prepends those chains in destination order.
-        int[] ordered = restores.OrderByDescending(pair => pair.Key).Select(pair => pair.Value).ToArray();
+        // The constructor supplies one argument. Schedule the independent
+        // copies for the rest, then apply beam_block:sort_moves_1. The last
+        // move to X0 stays adjacent to the call for the loader.
+        int[] present = restores.OrderBy(pair => pair.Key).Select(pair => pair.Value).ToArray();
+        int[] ordered = IndependentCallMoveOrder(present.Length).Select(index => present[index]).ToArray();
+        SortOutgoingStackLoads(body, ordered, preserveReceiver: restores.ContainsKey(0));
 
         return ordered.Where((index, offset) => index != start + offset).Any() ? (end, ordered) : null;
     }

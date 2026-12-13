@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2140 completes the 48-path Windows scout with all 15 other controls intact. A separate sample of 72 additional paths found 72 differences. The combined 135 paths cover part of the release. [Validation](validation/part-2140-list-cursors/README.md).
+
 Part 2139 brings the 48-path Windows scout to 43 complete matches. All 15 separate controls agree. The direct corpus count remains open. [Validation](validation/part-2139-typed-loops/README.md).
 
 Part 2138 adds ten Windows files across compiler, EUnit, kernel, XML, HTTP and EDoc. 32 of 48 selected files and all 15 separate controls agree. [Validation](validation/part-2138-tuple-matrix/README.md).

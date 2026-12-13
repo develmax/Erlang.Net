@@ -951,13 +951,14 @@ internal sealed partial class BeamModuleCompiler
             && outgoing.Value == 3 - produced.Value && IsNonRegisterValue(constant) && constant.TypeIndex is null;
     }
 
-    private static void SortOutgoingStackLoads(IReadOnlyList<BeamInstruction> body, int[] order)
+    private static void SortOutgoingStackLoads(IReadOnlyList<BeamInstruction> body, int[] order, bool preserveReceiver = true)
     {
         // OTP beam_block sorts contiguous Y-to-X loads before the final X0 move.
-        for (int first = 0; first < order.Length - 1;)
+        int limit = preserveReceiver ? order.Length - 1 : order.Length;
+        for (int first = 0; first < limit;)
         {
             int last = first;
-            while (last < order.Length - 1 && body[order[last]].Operands[0] is
+            while (last < limit && body[order[last]].Operands[0] is
                 { Kind: BeamOperandParameters.Y, TypeIndex: null })
             {
                 last++;

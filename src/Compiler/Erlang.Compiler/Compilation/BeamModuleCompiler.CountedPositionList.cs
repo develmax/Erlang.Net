@@ -6,6 +6,820 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record TuplePrefix(
+            Clause Clause,
+            Pattern.Tuple[] Items,
+            Pattern.Variable? Whole,
+            Pattern.Variable Tail
+        )
+        {
+            internal Atom Tag(int position) => (Atom)((Pattern.Literal)Items[position].Items[0]).Value;
+        }
+
+        private sealed record PrefixCursor(
+            int Tail,
+            int? Backup,
+            int? Failure,
+            Dictionary<int, int> Ready,
+            List<(int Index, int Source, int Field)> Delayed
+        )
+        {
+            internal HashSet<int> Live(bool guard)
+            {
+                var occupied = new HashSet<int>(Ready.Values) { 3, Tail };
+                occupied.UnionWith(Delayed.Select(item => item.Source));
+                if (guard)
+                {
+                    occupied.Add(0);
+                    occupied.Add(1);
+                    if (Backup.HasValue)
+                    {
+                        occupied.Add(Backup.Value);
+                    }
+                }
+
+                return occupied;
+            }
+        }
+
+        private static int TakeFreePrefixRegister(HashSet<int> occupied)
+        {
+            int register = 0;
+            while (!occupied.Add(register))
+            {
+                register++;
+            }
+
+            return register;
+        }
+
+        private bool TryEmitTuplePrefixAlternatives(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, 1)) || function.Clauses.Count < 4
+                || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [var nil],
+                    Body: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal end, Expr.Call finish] }], Tail: null }
+                } || !IsEmptyListPattern(nil) || ReadEntryCall(finish, []) is not { } done || done.ConstructedArgument is not null
+                || function.Clauses[^2] is not
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Body: Expr.List { Items: [Expr.Variable saved], Tail: Expr.Call recur }
+                } || head.Name != saved.Name || !DistinctBindings(head, tail) || !Next(recur, tail))
+            {
+                return false;
+            }
+
+            var rows = new List<RewriteRow>();
+            var prefixes = new Dictionary<Clause, TuplePrefix>(ReferenceEqualityComparer.Instance);
+            foreach (var clause in function.Clauses.SkipLast(2))
+            {
+                if (clause is not
+                    {
+                        Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: Pattern.Variable rest } list]
+                    } || list.Items.Count + 8 >= FirstReservedXRegister)
+                {
+                    return false;
+                }
+                var names = new HashSet<string>(StringComparer.Ordinal);
+                if (!BindOnce(names, rest))
+                {
+                    return false;
+                }
+                var items = new List<Pattern.Tuple>();
+                Pattern.Variable? whole = null;
+                foreach (var item in list.Items)
+                {
+                    Pattern shape = item;
+                    if (shape is AliasPattern alias)
+                    {
+                        if (list.Items.Count != 1 || !TryReadPatternAlias(alias, out var binding, out shape) || !BindOnce(names, binding))
+                        {
+                            return false;
+                        }
+                        whole = binding;
+                    }
+                    if (shape is not Pattern.Tuple { Items.Count: 2 or 3 } tuple || !HasTupleTag(tuple, out _)
+                        || tuple.Items.Skip(1).Any(field => field is not Pattern.Variable variable
+                            || !IsWildcard(variable) && !BindOnce(names, variable)))
+                    {
+                        return false;
+                    }
+                    items.Add(tuple);
+                }
+                if (IsWildcard(items[0].Items[1]) || items[0].Items.Count == 3 && IsWildcard(items[0].Items[2]))
+                {
+                    return false;
+                }
+
+                var path = new TuplePrefix(
+                    clause,
+                    items.ToArray(),
+                    whole,
+                    rest
+                );
+                rows.Add(new(clause, items[0], path.Tag(0)));
+                prefixes.Add(clause, path);
+            }
+            if (!HasOnlyLocalCalls(
+                function,
+                1,
+                (caller, call) =>
+                caller.Name == function.Name && caller.Arity == 1
+                    ? ReferenceEquals(call, recur) || prefixes.Values.Any(row => Next(call, row.Tail)
+                        && HasUnshadowedInvocation(row.Clause, call))
+                    : ProvesProperListReturn(call.Arguments[0], [], includeCons: true)
+            ))
+            {
+                return false;
+            }
+
+            return EmitRewriteWidths(
+                rows,
+                1,
+                ReadWidth,
+                Fallback,
+                proper: true,
+                complete: Complete
+            );
+
+            bool Next(Expr.Call call, Pattern.Variable rest) =>
+                call is { Module: null, DynamicRemote: false, Arguments: [Expr.Variable arg] }
+                && call.Function == function.Name && arg.Name == rest.Name;
+
+            void Fallback()
+            {
+                EmitFrameAllocation(2, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    1,
+                    YRegisterTag,
+                    0
+                );
+                EmitEntryCall(new EntryCall(
+                    recur,
+                    null,
+                    [],
+                    []
+                ));
+                ReturnSavedHead();
+            }
+
+            void Complete()
+            {
+                EmitFrameAllocation(0, 0);
+                EmitEntryCall(done);
+                EmitOwnedRecordHeap(3 + ConsHeapWords, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(end.Value);
+                owner.Operand(XRegisterTag, 0);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                owner.Op(Deallocate, BeamWire.UnsignedTag, 0);
+            }
+
+            Action? ReadWidth(RewriteLabels labels, RewriteRow[] group)
+            {
+                int width = group[0].Tuple.Items.Count;
+                var cursor = new PrefixCursor(
+                    0,
+                    null,
+                    null,
+                    [],
+                    []
+                );
+                if (width == 3)
+                {
+                    cursor.Ready.Add(0, 4);
+                }
+                var dispatch = ReadRewriteKeys(
+                    labels,
+                    2,
+                    group.GroupBy(row => row.Tag),
+                    arms =>
+                {
+                    var paths = arms.Select(arm => prefixes[arm.Clause]).ToArray();
+                    if (paths is [var single] && single.Whole is not null)
+                    {
+                        return ReadAliasedPrefix(labels, single);
+                    }
+
+                    return paths.Any(row => row.Whole is not null || row.Items.Length == 1)
+                        ? null : ReadSuffix(
+                            labels,
+                            paths,
+                            1,
+                            cursor
+                        );
+                }
+                );
+                if (dispatch is null)
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    for (int i = 0; i < width; i++)
+                    {
+                        owner.EmitTuplePart(1, i, 2 + i);
+                    }
+                    dispatch();
+                };
+            }
+
+            Action? ReadAliasedPrefix(RewriteLabels labels, TuplePrefix row)
+            {
+                if (row.Items[0].Items is not [_, Pattern.Variable first, Pattern.Variable second]
+                    || row.Clause.Body is not Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable bound, Value: Expr.Case
+                            {
+                                Value: Expr.Call { Arguments: [Expr.Variable operand] } check,
+                                Clauses: [
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }], Body: Expr.Variable original },
+                                {
+                                    Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }],
+                                    Body: Expr.Tuple { Items: [Expr.Literal tag, Expr.Variable a, Expr.Variable b] }
+                                }
+                            ]
+                            }
+                        },
+                        Expr.List { Items: [Expr.Variable used], Tail: Expr.Call next }
+                    ]
+                    } || !DistinctBindings(
+                        first,
+                        second,
+                        bound,
+                        row.Whole!,
+                        row.Tail
+                    )
+                    || !Next(next, row.Tail) || original.Name != row.Whole!.Name || operand.Name != second.Name
+                    || a.Name != first.Name || b.Name != second.Name || used.Name != bound.Name
+                    || !TryResolveOrdinaryCallTarget(check, out var module) || !HasBooleanExit(check, []))
+                {
+                    return null;
+                }
+
+                int join = labels.Reserve();
+
+                return () =>
+                {
+                    EmitFrameAllocation(5, 4);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        3,
+                        YRegisterTag,
+                        0
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        4,
+                        YRegisterTag,
+                        1
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        1,
+                        YRegisterTag,
+                        2
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        YRegisterTag,
+                        3
+                    );
+                    owner.MoveToX0(XRegisterTag, 4);
+                    EmitEntryCall(new EntryCall(
+                        check,
+                        module,
+                        [],
+                        []
+                    ));
+                    owner.EmitAtomTest(0, ErlangBooleanAtoms.True, join);
+                    EmitOwnedRecordHeap(4, 0);
+                    owner.EmitTupleHeader(XRegisterTag, 3);
+                    owner.LiteralOperand(tag.Value);
+                    owner.Operand(YRegisterTag, 0);
+                    owner.Operand(YRegisterTag, 1);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        YRegisterTag,
+                        2
+                    );
+                    Mark(join);
+                    owner.MoveToX0(YRegisterTag, 3);
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        2,
+                        YRegisterTag,
+                        3
+                    );
+                    EmitRangeTrim(3, 1);
+                    EmitEntryCall(new EntryCall(
+                        next,
+                        null,
+                        [],
+                        []
+                    ), CallLocation(check, location));
+                    ReturnSavedHead();
+                };
+            }
+
+            Action? ReadSuffix(
+                RewriteLabels labels,
+                TuplePrefix[] group,
+                int depth,
+                PrefixCursor state
+            )
+            {
+                if (group.Any(path => path.Items.Length <= depth))
+                {
+                    return null;
+                }
+
+                var occupied = state.Live(true);
+                int headX = TakeFreePrefixRegister(occupied);
+                int tailX = state.Tail == 0 || state.Backup == state.Tail ? TakeFreePrefixRegister(occupied) : state.Tail;
+                var cursor = state with { Tail = tailX };
+                var widths = group.GroupBy(path => path.Items[depth].Items.Count).OrderByDescending(bucket => bucket.Key).ToArray();
+                var branches = new List<(int Width, int Label, Action Emit)>();
+                foreach (var width in widths)
+                {
+                    int target = widths.Length > 1 ? labels.Reserve() : -1;
+                    if (ReadTags(width.ToArray(), width.Key) is not { } emit)
+                    {
+                        return null;
+                    }
+                    branches.Add((width.Key, target, emit));
+                }
+
+                return () =>
+                {
+                    int failure = state.Failure ?? labels.Failure;
+                    owner.EmitNonemptyList(state.Tail, failure);
+                    owner.EmitListParts(
+                        state.Tail,
+                        XRegisterTag,
+                        headX,
+                        XRegisterTag,
+                        tailX
+                    );
+                    if (branches.Count == 1)
+                    {
+                        branches[0].Emit();
+
+                        return;
+                    }
+                    owner.EmitTupleArityDispatch(failure, branches.AsEnumerable().Reverse().Select(b => (b.Width, b.Label)).ToArray(), headX);
+                    foreach (var branch in branches)
+                    {
+                        Mark(branch.Label);
+                        branch.Emit();
+                    }
+                };
+
+                Action? ReadTags(TuplePrefix[] paths, int width)
+                {
+                    var tags = paths.GroupBy(path => path.Tag(depth)).ToArray();
+                    bool dispatch = tags.Length > 1;
+                    bool single = !dispatch && widths.Length == 1;
+                    if (dispatch && state.Failure.HasValue)
+                    {
+                        // A selector with a private retry target must retain its own incoming roots.
+                        return null;
+                    }
+
+                    int selector = paths.Any(row => row.Items[depth].Items.Skip(1).Any(field => !IsWildcard(field)))
+                        ? TakeFreePrefixRegister(new HashSet<int>(occupied)) : headX;
+                    var next = cursor;
+                    Action? commit = null;
+                    if (dispatch && cursor.Delayed.Count > 0)
+                    {
+                        // No further path needs the saved tuple after this decision. Keep its operand
+                        // register stable across every successor without overwriting the original list.
+                        var ready = new Dictionary<int, int>(cursor.Ready);
+                        foreach (var (index, register, _) in cursor.Delayed)
+                        {
+                            ready.Add(index, register);
+                        }
+                        next = cursor with { Ready = ready, Delayed = [] };
+                        commit = () =>
+                        {
+                            foreach (var (_, register, field) in cursor.Delayed.AsEnumerable().Reverse())
+                            {
+                                owner.EmitTuplePart(register, field, register);
+                            }
+                        };
+                    }
+                    var continuation = dispatch ? ReadRewriteKeys(
+                        labels,
+                        selector,
+                        tags,
+                        Continue
+                    ) : Continue(paths);
+                    if (continuation is null)
+                    {
+                        return null;
+                    }
+
+                    return () =>
+                    {
+                        int failure = state.Failure ?? labels.Failure;
+                        if (single)
+                        {
+                            owner.EmitRecordTest(
+                                failure,
+                                XRegisterTag,
+                                headX,
+                                tags[0].Key,
+                                width
+                            );
+                        }
+                        else
+                        {
+                            if (widths.Length == 1)
+                            {
+                                EmitTupleArityGuard(headX, width, failure);
+                            }
+                            commit?.Invoke();
+                            owner.EmitTuplePart(headX, 0, selector);
+                            if (!dispatch)
+                            {
+                                owner.EmitAtomTest(selector, tags[0].Key.Name, failure);
+                            }
+                        }
+                        continuation();
+                    };
+
+                    Action? Continue(TuplePrefix[] alternatives)
+                    {
+                        if (alternatives is [var conditional] && conditional.Clause.Body is Expr.Case)
+                        {
+                            return ReadConditionalPrefix(labels, conditional);
+                        }
+                        if (alternatives.Any(path => path.Items[depth].Items.Skip(1).SkipLast(1).Any(field => !IsWildcard(field))))
+                        {
+                            return null;
+                        }
+
+                        bool capture = !IsWildcard(alternatives[0].Items[depth].Items[^1]);
+                        if (alternatives.Any(path => IsWildcard(path.Items[depth].Items[^1]) == capture))
+                        {
+                            return null;
+                        }
+                        var advanced = capture
+                            ? next with { Delayed = [.. next.Delayed, (depth, headX, width - 1)] }
+                            : next;
+                        int length = depth + 1;
+                        int complete = Array.FindIndex(alternatives, path => path.Items.Length == length);
+                        if (complete < 0)
+                        {
+                            return ReadSuffix(
+                                labels,
+                                alternatives,
+                                length,
+                                advanced
+                            );
+                        }
+                        if (complete != alternatives.Length - 1)
+                        {
+                            return null;
+                        }
+                        if (complete == 0)
+                        {
+                            return ReadPrefixResult(alternatives[0], advanced);
+                        }
+
+                        // A shorter accepted prefix dominates all failures in the extended pattern.
+                        // Commit its projections before discarding the generic head/tail retry pair.
+                        if (advanced.Backup is not null)
+                        {
+                            return null;
+                        }
+                        var (accepted, materialize) = ProjectPrefix(advanced, savePosition: false);
+                        int retry = labels.Reserve();
+                        var longer = accepted with { Failure = retry, Backup = accepted.Tail };
+                        if (ReadSuffix(
+                            labels,
+                            alternatives[..complete],
+                            length,
+                            longer
+                        ) is not { } extend
+                            || ReadPrefixResult(alternatives[complete], accepted) is not { } shorter)
+                        {
+                            return null;
+                        }
+
+                        return () =>
+                        {
+                            materialize();
+                            extend();
+                            Mark(retry);
+                            shorter();
+                        };
+                    }
+                }
+            }
+
+            (PrefixCursor Cursor, Action Emit) ProjectPrefix(PrefixCursor state, bool savePosition)
+            {
+                var live = state.Live(false);
+                if (savePosition)
+                {
+                    live.Remove(3);
+                }
+                var reads = new List<(int Register, int Field, int Destination)>();
+                var ready = new Dictionary<int, int>(state.Ready);
+                foreach (var (index, register, field) in state.Delayed.AsEnumerable().Reverse())
+                {
+                    live.Remove(register);
+                    int destination = TakeFreePrefixRegister(live);
+                    ready.Add(index, destination);
+                    reads.Add((register, field, destination));
+                }
+
+                return (state with { Ready = ready, Delayed = [] }, () =>
+                {
+                    foreach (var (register, field, target) in reads)
+                    {
+                        owner.EmitTuplePart(register, field, target);
+                    }
+                }
+                );
+            }
+
+            Action? ReadConditionalPrefix(RewriteLabels labels, TuplePrefix row)
+            {
+                if (row.Items is not [
+                    { Items: [_, Pattern.Variable position] },
+                    { Items: [_, Pattern.Variable line, Pattern.Variable value] }
+                ] || IsWildcard(line) || IsWildcard(value) || row.Clause.Body is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable tested] } check,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                        Body: Expr.List { Items: [Expr.Tuple first, Expr.Tuple second], Tail: Expr.Call original }
+                    },
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }],
+                        Body: Expr.List
+                        {
+                            Items: [Expr.Tuple
+                            {
+                                Items: [
+                                Expr.Literal tag, Expr.Variable locationValue, Expr.Variable data
+                            ]
+                            }], Tail: Expr.Call replacement
+                        }
+                    }
+                    ]
+                } || tested.Name != value.Name || locationValue.Name != position.Name || data.Name != value.Name
+                    || !Next(original, row.Tail) || !Next(replacement, row.Tail) || !Rebuild(first, 0) || !Rebuild(second, 1)
+                    || !TryResolveOrdinaryCallTarget(check, out var module) || !HasBooleanExit(check, []))
+                {
+                    return null;
+                }
+
+                int unchanged = labels.Reserve();
+
+                return () =>
+                {
+                    EmitFrameAllocation(5, 5);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        2,
+                        YRegisterTag,
+                        1
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        4,
+                        YRegisterTag,
+                        2
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        3,
+                        YRegisterTag,
+                        3
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        1,
+                        YRegisterTag,
+                        4
+                    );
+                    EmitRangeProjection(2, 2, 0);
+                    owner.MoveToX0(YRegisterTag, 0);
+                    EmitEntryCall(new EntryCall(
+                        check,
+                        module,
+                        [],
+                        []
+                    ));
+                    owner.EmitAtomTest(0, ErlangBooleanAtoms.True, unchanged);
+                    owner.MoveToX0(YRegisterTag, 2);
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        0,
+                        YRegisterTag,
+                        4
+                    );
+                    EmitRangeTrim(3, 2);
+                    EmitEntryCall(new EntryCall(
+                        replacement,
+                        null,
+                        [],
+                        []
+                    ), CallLocation(check, location));
+                    EmitOwnedRecordHeap(4 + ConsHeapWords, 1);
+                    owner.EmitTupleHeader(XRegisterTag, 3, 1);
+                    owner.LiteralOperand(tag.Value);
+                    owner.Operand(YRegisterTag, 0);
+                    owner.Operand(YRegisterTag, 1);
+                    ReturnCons(() => owner.Operand(XRegisterTag, 1), 2);
+                    Mark(unchanged);
+                    owner.MoveToX0(YRegisterTag, 2);
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        1,
+                        YRegisterTag,
+                        3
+                    );
+                    EmitRangeTrim(3, 2);
+                    EmitEntryCall(new EntryCall(
+                        original,
+                        null,
+                        [],
+                        []
+                    ), CallLocation(check, location));
+                    EmitOwnedRecordHeap(2 * ConsHeapWords, 1);
+                    EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                    ReturnCons(() => owner.Operand(YRegisterTag, 1), 2);
+                };
+
+                bool Rebuild(Expr.Tuple tuple, int index) =>
+                    tuple.Items is [Expr.Literal { Value: Atom key }, ..] && row.Tag(index).Equals(key)
+                    && tuple.Items.Skip(1).SequenceEqual(row.Items[index].Items.Skip(1)
+                        .Cast<Pattern.Variable>().Select(variable => (Expr)new Expr.Variable(variable.Name)));
+            }
+
+
+            Action? ReadPrefixResult(TuplePrefix row, PrefixCursor cursor)
+            {
+                var position = (Pattern.Variable)row.Items[0].Items[1];
+                Expr body = row.Clause.Body;
+                Expr.Tuple? payload = null;
+                Pattern.Variable? local = null;
+                if (body is Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Variable bound, Value: Expr.Tuple tuple }, var result
+                ]
+                    })
+                {
+                    if (IsWildcard(bound) || bound.Name == row.Tail.Name
+                        || row.Items.SelectMany(item => item.Items).OfType<Pattern.Variable>().Any(field => field.Name == bound.Name))
+                    {
+                        return null;
+                    }
+                    payload = tuple;
+                    local = bound;
+                    body = result;
+                }
+                if (body is not Expr.List
+                    {
+                        Items: [Expr.Tuple
+                        {
+                            Items: [
+                    Expr.Literal tag, Expr.Variable key, ..
+                ]
+                        } output], Tail: Expr.Call next
+                    } || !Next(next, row.Tail) || key.Name != position.Name
+                    || (local is null ? output.Items.Count != 2
+                        : output.Items is not [_, _, Expr.Variable part] || part.Name != local.Name))
+                {
+                    return null;
+                }
+
+                int size = output.Items.Count - 1;
+                int roots = cursor.Live(false).Max() + 1;
+                var (projected, reads) = ProjectPrefix(cursor, savePosition: true);
+                var values = projected.Ready.ToDictionary(
+                    pair => ((Pattern.Variable)row.Items[pair.Key].Items[^1]).Name,
+                    pair => pair.Value, StringComparer.Ordinal);
+                var live = new HashSet<int>(values.Values) { cursor.Tail };
+                int words = 0;
+                var constructors = new List<Action>();
+                if (payload is not null && AllocateTuple(payload, true) < 0 || values.Count != 0)
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    EmitFrameAllocation(roots, size, words);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        3,
+                        YRegisterTag,
+                        size - 1
+                    );
+                    reads();
+                    foreach (var construct in constructors)
+                    {
+                        construct();
+                    }
+                    owner.MoveToX0(XRegisterTag, cursor.Tail);
+                    EmitEntryCall(new EntryCall(
+                        next,
+                        null,
+                        [],
+                        []
+                    ));
+                    EmitOwnedRecordHeap(output.Items.Count + 1 + ConsHeapWords, 1);
+                    owner.EmitTupleHeader(XRegisterTag, output.Items.Count, 1);
+                    owner.LiteralOperand(tag.Value);
+                    for (int slot = size - 1; slot >= 0; slot--)
+                    {
+                        owner.Operand(YRegisterTag, slot);
+                    }
+                    ReturnCons(() => owner.Operand(XRegisterTag, 1), size);
+                };
+
+                int AllocateTuple(Expr.Tuple current, bool saved)
+                {
+                    var fields = new List<(int Register, Term? Literal)>();
+                    foreach (var field in current.Items)
+                    {
+                        switch (field)
+                        {
+                            case Expr.Literal literal:
+                                fields.Add((-1, literal.Value));
+                                break;
+                            case Expr.Variable variable when values.Remove(variable.Name, out int register):
+                                fields.Add((register, null));
+                                break;
+                            case Expr.Tuple nested:
+                                int child = AllocateTuple(nested, false);
+                                if (child < 0)
+                                {
+                                    return -1;
+                                }
+                                fields.Add((child, null));
+                                break;
+                            default:
+                                return -1;
+                        }
+                    }
+                    if (fields.All(field => field.Literal is not null))
+                    {
+                        return -1;
+                    }
+
+                    // Simultaneous tuple construction reads every operand before writing its destination.
+                    // Each dynamic leaf is consumed once. Reuse its register at this boundary.
+                    foreach (var (register, literal) in fields)
+                    {
+                        if (literal is null)
+                        {
+                            live.Remove(register);
+                        }
+                    }
+                    int target = saved ? 0 : TakeFreePrefixRegister(live);
+                    if (target >= FirstReservedXRegister)
+                    {
+                        return -1;
+                    }
+                    words += fields.Count + 1;
+                    constructors.Add(() =>
+                    {
+                        owner.EmitTupleHeader(saved ? YRegisterTag : XRegisterTag, fields.Count, target);
+                        foreach (var (register, literal) in fields)
+                        {
+                            if (literal is null)
+                            {
+                                owner.Operand(XRegisterTag, register);
+                            }
+                            else
+                            {
+                                owner.LiteralOperand(literal);
+                            }
+                        }
+                    });
+
+                    return target;
+                }
+            }
+        }
+
         private bool TryEmitTaggedRewriteGroups(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
