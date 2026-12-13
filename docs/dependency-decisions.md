@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2112 reuses C# tuple proofs and the existing cycle writer following the pinned Apache-2.0 OTP beam_ssa_codegen order_moves and break_up_cycle. No new dependency was added. [Validation](validation/part-2112-projected-tail-frames/README.md).
+
 Part 2111 reuses the existing C# list emitter, literal normalization and call resolution. The pinned Apache-2.0 OTP v3_core safe_list and is_safe guide evaluation order. No dependency was added. [Validation](validation/part-2111-safe-list-heads/README.md).
 
 Part 2110 reuses existing .NET frame ownership, argument cycles and slot liveness for post-call closures. The pinned Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen supply the reference. No dependency was added. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).

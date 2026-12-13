@@ -40,6 +40,15 @@ internal static class BeamTransientOutgoingSlotChecks
             throw new InvalidOperationException(InvalidLayout);
         }
 
+        if (Rewrite(compiler, ProjectedTail()) is not { } projected
+            || !projected.SequenceEqual(ProjectedTail(compact: true))
+            || Rewrite(compiler, ProjectedTail(checkBothFields: false)) is not null
+            || Rewrite(compiler, ProjectedTail(duplicateInput: true)) is not null
+            || Rewrite(compiler, ProjectedTail(heapCheck: true)) is not null)
+        {
+            throw new InvalidOperationException(InvalidLayout);
+        }
+
         if (Rewrite(compiler, RotatingProjections()) is not { } rotated
             || !rotated.SequenceEqual(RotatingProjections(compact: true))
             || Rewrite(compiler, RotatingProjections(overwritesCarrier: true)) is not null)
@@ -63,6 +72,52 @@ internal static class BeamTransientOutgoingSlotChecks
         }
 
         return Task.CompletedTask;
+    }
+
+    private static byte[] ProjectedTail(
+        bool compact = false,
+        bool checkBothFields = true,
+        bool duplicateInput = false,
+        bool heapCheck = false
+    )
+    {
+        byte[] setup =
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                3
+            ),
+            IsTuple, F(3), X(0),
+            TestArity, F(3), X(0), U(checkBothFields ? 2 : 1)
+        ];
+        byte[] fallback = [Label, U(3), Return, EndCode];
+        if (compact)
+        {
+            return
+            [
+                .. setup,
+                GetTupleElement, X(0), U(0), X(3),
+                GetTupleElement, X(0), U(1), X(0),
+                Swap, X(3), X(1), Swap, X(2), X(3), Swap, X(0), X(2),
+                TailLocalCall, U(4), F(2), .. fallback
+            ];
+        }
+
+        byte[] barrier = heapCheck ? [TestHeap, U(2), U(4)] : [];
+
+        return
+        [
+            .. setup,
+            Allocate, U(3), U(3), InitYRegisters, ExtendedListOperand, U(1), Y(2),
+            Move, X(1), Y(0), Move, X(duplicateInput ? 1 : 2), X(3), Move, X(0), Y(2),
+            GetTupleElement, Y(2), U(0), Y(1),
+            GetTupleElement, Y(2), U(1), X(2),
+            .. barrier,
+            Move, Y(1), X(1), Move, Y(0), X(0),
+            TailLocalCallWithFrame, U(4), F(2), U(3), .. fallback
+        ];
     }
 
     private static byte[]? SeparateWait(BeamModuleCompiler compiler, byte[] instructions) =>

@@ -32,6 +32,7 @@ internal sealed partial class BeamModuleCompiler
         if (code.Span.Contains(GetTupleElement))
         {
             updated = Rewrite(updated is null ? code : updated, OutgoingSlotRewrite.Rotate) ?? updated;
+            updated = EliminateProjectedTailFrames(updated is null ? code : updated, labelCount) ?? updated;
         }
 
         if (code.Span.Contains(PutList) && code.Span.Contains(TestHeap))
@@ -55,6 +56,164 @@ internal sealed partial class BeamModuleCompiler
                     outgoingSlotRewrite: rewrite
                 )
                 : null;
+    }
+
+    // A straight-line frame containing only copies and checked projections
+    // has no call to survive. Assign virtual registers to the projected
+    // fields, reuse the tuple on its last read and order the parallel copy.
+    private byte[]? EliminateProjectedTailFrames(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (!SsaTypeInferenceEnabled || !code.Span.Contains(Allocate)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
+        {
+            return null;
+        }
+
+        var body = decoded.Body;
+        BeamProjectionFlow? flow = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 0; index + 1 < body.Count; index++)
+        {
+            if (body[index] is not { Definition.Opcode: Allocate, Operands: [var width, var roots] }
+                || roots.Value < 1 || roots.Value >= FirstReservedXRegister
+                || body[index + 1].Definition.Opcode is not (Move or InitYRegisters or GetTupleElement))
+            {
+                continue;
+            }
+
+            int live = (int)roots.Value;
+            var values = Enumerable.Range(0, live).ToDictionary(
+                register => new BeamOperand(BeamOperandParameters.X, register),
+                register => register
+            );
+            var fields = new List<BeamOperand>();
+            int carrier = -1;
+            int next = index + 1;
+            for (; next < body.Count; next++)
+            {
+                var op = body[next];
+                if (op.Definition.Opcode == InitYRegisters)
+                {
+                    foreach (var slot in op.Operands.Skip(1))
+                    {
+                        values.Remove(slot);
+                    }
+
+                    continue;
+                }
+
+                if (op.Definition.Opcode is not (Move or GetTupleElement)
+                    || !values.TryGetValue(op.Operands[0], out int source)
+                    || op.Operands[^1] is not { Kind: BeamOperandParameters.X or BeamOperandParameters.Y, TypeIndex: null } target)
+                {
+                    break;
+                }
+
+                if (op.Definition.Opcode == GetTupleElement)
+                {
+                    if (source >= live || carrier >= 0 && source != carrier
+                        || live + fields.Count >= FirstReservedXRegister)
+                    {
+                        break;
+                    }
+
+                    carrier = source;
+                    source = live + fields.Count;
+                    fields.Add(op.Operands[1]);
+                }
+
+                values[target] = source;
+            }
+
+            int call = next;
+            while (call < body.Count && body[call].Definition.Opcode == Line)
+            {
+                call++;
+            }
+
+            int arity = live + fields.Count - 1;
+            if (fields.Count < 2 || call + 1 >= body.Count || body[call] is not
+                {
+                    Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
+                    Operands: [var arguments, var callee, var release]
+                } || arguments.Value != arity || release.Value != width.Value)
+            {
+                continue;
+            }
+
+            var tuple = new BeamOperand(BeamOperandParameters.X, carrier);
+            flow ??= new BeamProjectionFlow(body);
+            if (!flow.HasCheckedTupleField(index, tuple, fields.MaxBy(field => field.Value)!))
+            {
+                continue;
+            }
+
+            int[] sources = new int[arity];
+            for (int destination = 0; destination < arity; destination++)
+            {
+                var argument = new BeamOperand(BeamOperandParameters.X, destination);
+                int source = values.GetValueOrDefault(argument, -1);
+                sources[destination] = source == carrier ? -1 : source == arity ? carrier : source;
+            }
+
+            if (sources.Contains(-1) || sources.Distinct().Count() != arity)
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..body[index].Offset]);
+            for (int field = 0; field < fields.Count; field++)
+            {
+                output.WriteByte(GetTupleElement);
+                WriteRegister(output, tuple);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, fields[field].Value);
+                BeamCompactWriter.Write(output, XRegisterTag, field == fields.Count - 1 ? carrier : live + field);
+            }
+
+            var cycles = new Stack<List<int>>();
+            for (int start = 0; start < arity; start++)
+            {
+                if (sources[start] == start)
+                {
+                    continue;
+                }
+
+                var cycle = new List<int>();
+                int current = start;
+                do
+                {
+                    cycle.Add(current);
+                    int following = sources[current];
+                    sources[current] = current;
+                    current = following;
+                } while (current != start);
+                cycles.Push(cycle);
+            }
+
+            foreach (var cycle in cycles)
+            {
+                WriteCallArgumentCycle(output, cycle);
+                highestOpcode = Math.Max(highestOpcode, Swap);
+            }
+
+            output.Write(code.Span[body[next].Offset..body[call].Offset]);
+            bool local = body[call].Definition.Opcode == TailLocalCallWithFrame;
+            output.WriteByte(local ? TailLocalCall : TailExternalCall);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, arity);
+            BeamCompactWriter.Write(output, local ? LabelTag : BeamWire.UnsignedTag, callee.Value);
+            copied = body[call + 1].Offset;
+            index = call;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
     }
 
     private static OutgoingFrameSlots? PlanTransientOutgoingSlots(
