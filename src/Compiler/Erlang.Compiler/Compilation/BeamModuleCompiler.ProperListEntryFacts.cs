@@ -392,6 +392,9 @@ internal sealed partial class BeamModuleCompiler
         internal bool ProvesMap((string Name, int Arity) signature, int argument) =>
             ReadEntryArgument(signature, argument) is { IsMap: true };
 
+        internal bool ProvesMapResult((string Name, int Arity) signature) =>
+            results.TryGetValue(signature, out var result) && result.IsMap;
+
         internal bool ProvesTuplePairResult((string Name, int Arity) signature) =>
             results.TryGetValue(signature, out Fact result) && result.IsTuplePair;
 
@@ -806,6 +809,14 @@ internal sealed partial class BeamModuleCompiler
                 callers.Add(current);
 
                 return results.GetValueOrDefault(signature);
+            }
+
+            // beam_call_types preserves the map shape on every normal
+            // return of with/2 and without/2. Invalid arguments still fail.
+            if (!call.DynamicRemote && call.Module == MapModuleNames.Module && arguments.Length == 2
+                && call.Function is MapModuleNames.With or MapModuleNames.Without)
+            {
+                return new Fact(Shape.NonList, IsMap: true);
             }
 
             if (trackAlternatives && !call.DynamicRemote && signature is (AutoImportNames.AtomToList, 1)

@@ -1,0 +1,381 @@
+{
+  "asn1ct_pretty_format": {
+    "total": 17,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "beam_flatten": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "function/1",
+      "norm/1",
+      "norm_allocate/2",
+      "norm_block/2",
+      "norm_debug_line/1"
+    ],
+    "lost": [],
+    "changed": [
+      "block/1",
+      "function/1",
+      "norm/1",
+      "norm_allocate/2",
+      "norm_block/2",
+      "norm_debug_line/1"
+    ]
+  },
+  "beam_z": {
+    "total": 10,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "function/1",
+      "remove_redundant_lines/1"
+    ]
+  },
+  "ct_proper_ext": {
+    "total": 28,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_wx_winman": {
+    "total": 23,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_timing": {
+    "total": 12,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_cli": {
+    "total": 11,
+    "equal": 11,
+    "old": 5,
+    "gained": [
+      "check_opts/1",
+      "edoc_opts/1",
+      "main/1",
+      "parse_args/1",
+      "parse_args/2",
+      "quit/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check_opts/1",
+      "edoc_opts/1",
+      "main/1",
+      "parse_args/1",
+      "parse_args/2",
+      "quit/2"
+    ]
+  },
+  "edoc_doclet_chunks": {
+    "total": 11,
+    "equal": 6,
+    "old": 5,
+    "gained": [
+      "run/2"
+    ],
+    "lost": [],
+    "changed": [
+      "run/2"
+    ]
+  },
+  "edoc_run": {
+    "total": 17,
+    "equal": 17,
+    "old": 10,
+    "gained": [
+      "'-application/1-fun-0-'/1",
+      "'-file/1-fun-0-'/1",
+      "'-files/1-fun-0-'/1",
+      "'-toc/1-fun-0-'/1",
+      "parse_arg/1",
+      "parse_args/1",
+      "run/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-application/1-fun-0-'/1",
+      "'-file/1-fun-0-'/1",
+      "'-files/1-fun-0-'/1",
+      "'-toc/1-fun-0-'/1",
+      "parse_arg/1",
+      "parse_args/1",
+      "run/1"
+    ]
+  },
+  "erts_literal_area_collector": {
+    "total": 12,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "etop_tr": {
+    "total": 14,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_serial": {
+    "total": 18,
+    "equal": 18,
+    "old": 7,
+    "gained": [
+      "'-serializer_fun/1-fun-0-'/1",
+      "cast/2",
+      "check_cancelled/2",
+      "expect/4",
+      "forget/2",
+      "group/3",
+      "recall/2",
+      "remember/3",
+      "set_cancelled/3",
+      "wait/5",
+      "wait_1/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-serializer_fun/1-fun-0-'/1",
+      "cast/2",
+      "check_cancelled/2",
+      "expect/4",
+      "forget/2",
+      "group/3",
+      "recall/2",
+      "remember/3",
+      "set_cancelled/3",
+      "wait/5",
+      "wait_1/5"
+    ]
+  },
+  "eunit_tests": {
+    "total": 14,
+    "equal": 14,
+    "old": 4,
+    "gained": [
+      "'-if_test_/0-fun-1-'/0",
+      "'-if_test_/0-fun-3-'/0",
+      "'-let_test/0-fun-0-'/1",
+      "'-matches_test_/0-fun-1-'/0",
+      "'-matches_test_/0-fun-3-'/0",
+      "get_output_test/0",
+      "if_test_/0",
+      "let_test/0",
+      "matches_test_/0",
+      "under_eunit_test/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_output_test/0-fun-0-'/0",
+      "'-get_output_test/0-fun-1-'/0",
+      "'-if_test_/0-fun-1-'/0",
+      "'-if_test_/0-fun-3-'/0",
+      "'-let_test/0-fun-0-'/1",
+      "'-let_test/0-fun-1-'/0",
+      "'-matches_test_/0-fun-1-'/0",
+      "'-matches_test_/0-fun-3-'/0",
+      "'-under_eunit_test/0-fun-0-'/0",
+      "get_output_test/0",
+      "if_test_/0",
+      "let_test/0",
+      "matches_test_/0",
+      "under_eunit_test/0"
+    ]
+  },
+  "format_lib_supp": {
+    "total": 15,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "inet_hosts": {
+    "total": 9,
+    "equal": 9,
+    "old": 3,
+    "gained": [
+      "gethostbyaddr/1",
+      "gethostbyaddr/3",
+      "gethostbyname/1",
+      "gethostbyname/2",
+      "gethostbyname/3",
+      "make_hostent/4"
+    ],
+    "lost": [],
+    "changed": [
+      "gethostbyaddr/1",
+      "gethostbyaddr/3",
+      "gethostbyname/1",
+      "gethostbyname/2",
+      "gethostbyname/3",
+      "make_hostent/4"
+    ]
+  },
+  "kernel_config": {
+    "total": 19,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "kernel_refc": {
+    "total": 16,
+    "equal": 16,
+    "old": 9,
+    "gained": [
+      "any/1",
+      "cleanup/3",
+      "do_start/3",
+      "do_stop/3",
+      "handle_call/3",
+      "handle_info/2",
+      "scheduler_wall_time/1"
+    ],
+    "lost": [],
+    "changed": [
+      "any/1",
+      "cleanup/3",
+      "do_start/3",
+      "do_stop/3",
+      "handle_call/3",
+      "handle_info/2",
+      "scheduler_wall_time/1"
+    ]
+  },
+  "logger_backend": {
+    "total": 8,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_filters": {
+    "total": 12,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_get": {
+    "total": 8,
+    "equal": 8,
+    "old": 4,
+    "gained": [
+      "do/1",
+      "do_get/1",
+      "get_modification_date/1",
+      "send_response/4"
+    ],
+    "lost": [],
+    "changed": [
+      "do/1",
+      "do_get/1",
+      "get_modification_date/1",
+      "send_response/4"
+    ]
+  },
+  "snmp_shadow_table": {
+    "total": 13,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ssh_app": {
+    "total": 13,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sys_core_bsm": {
+    "total": 10,
+    "equal": 10,
+    "old": 2,
+    "gained": [
+      "'-bsm_reorder_1/2-lc$^0/1-0-'/2",
+      "bsm_leftmost_1/2",
+      "bsm_leftmost_2/4",
+      "bsm_reorder/1",
+      "bsm_reorder_1/2",
+      "function/1",
+      "module/2",
+      "move_from_col/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-bsm_reorder_1/2-lc$^0/1-0-'/2",
+      "bsm_leftmost/1",
+      "bsm_leftmost_1/2",
+      "bsm_leftmost_2/4",
+      "bsm_reorder/1",
+      "bsm_reorder_1/2",
+      "function/1",
+      "module/2",
+      "move_from_col/2"
+    ]
+  },
+  "sys_pre_attributes": {
+    "total": 12,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "xmerl_simple": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "close/1",
+      "event/2",
+      "keyreplace/3",
+      "scanner_options/1",
+      "scanner_options/2"
+    ],
+    "lost": [],
+    "changed": [
+      "close/1",
+      "event/2",
+      "keyreplace/3",
+      "scanner_options/1",
+      "scanner_options/2"
+    ]
+  },
+  "xref_scanner": {
+    "total": 6,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

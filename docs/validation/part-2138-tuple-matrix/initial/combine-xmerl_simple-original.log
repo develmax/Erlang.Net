@@ -1,0 +1,12 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=xmerl_simple,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{[{doc,[{a,"v"}],[{tag,[],[]},"end"]}],[]}=M:string("<doc a='v'><tag/>end</doc>",[]),
+{[{test,[],[]}],[]}=M:string("<test/>",[{space,normalize},{space,preserve}]),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{state,["end",{tag,[],[]}],[{a,"v"}],[],[]}},[{xmerl_simple,event,2,[{file,"xmerl_simple.erl"},{line,98}]},{xmerl_scan,scan_element,12,[{file,"xmerl_scan.erl"},{line,2208}]},{xmerl_scan,scan_document,2,[{file,"xmerl_scan.erl"},{line,636}]},{xmerl_scan,string,2,[{file,"xmerl_scan.erl"},{line,350}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/tuple-matrix-2138/combine-failure.dump...done

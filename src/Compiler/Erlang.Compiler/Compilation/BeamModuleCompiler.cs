@@ -910,6 +910,7 @@ internal sealed partial class BeamModuleCompiler(
 
         void EmitHelpersAtBoundary(int boundary)
         {
+            EmitDirectLambdaBodies(boundary);
             if (!closureBoundaries.TryGetValue(boundary, out var group))
             {
                 return;

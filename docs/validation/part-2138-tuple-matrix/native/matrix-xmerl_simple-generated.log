@@ -1,0 +1,10 @@
+[{error,{badmatch,{state,["end",{tag,[],[]}],[{a,"v"}],[],[]}}},
+ {error,{badmatch,{state,[],[],[],[]}}},
+ {returned,{{xmlElement,a,a,[],
+                        {xmlNamespace,[],[]},
+                        [],1,[],[],[],
+                        "c:/Users/Maksim/.codex/worktrees/beam-release-parity/Erlang.Net",
+                        undeclared},
+            []}},
+ {error,{badmatch,{state,[{b,[],[]}],[],[],[]}}}]
+ok xmerl_simple

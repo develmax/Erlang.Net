@@ -1,0 +1,41 @@
+{
+  "edoc_cli": {
+    "total": 11,
+    "equal": 9,
+    "old": 5,
+    "gained": [
+      "check_opts/1",
+      "edoc_opts/1",
+      "main/1",
+      "quit/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check_opts/1",
+      "edoc_opts/1",
+      "main/1",
+      "parse_args/1",
+      "quit/2"
+    ]
+  },
+  "xmerl_simple": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "close/1",
+      "event/2",
+      "keyreplace/3",
+      "scanner_options/1",
+      "scanner_options/2"
+    ],
+    "lost": [],
+    "changed": [
+      "close/1",
+      "event/2",
+      "keyreplace/3",
+      "scanner_options/1",
+      "scanner_options/2"
+    ]
+  }
+}

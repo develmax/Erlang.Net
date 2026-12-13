@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=inet_hosts,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{error,formerr}=M:gethostbyname(42),{error,formerr}=M:gethostbyname(x,42),
+{error,formerr}=M:gethostbyaddr({a,0,0,1}),{error,formerr}=M:gethostbyaddr({0,256,0,1}),
+{error,formerr}=M:gethostbyaddr({0,0,0,0,0,0,0,65536}),
+{error,formerr}=M:gethostbyaddr('malformed ip'),
+ok=inet_db:add_host({127,0,0,23},["probe.test","second.test"]),
+{ok,{hostent,_,_,inet,4,_}}=M:gethostbyaddr({127,0,0,23}),
+{ok,{hostent,_,_,inet,4,_}}=M:gethostbyname('probe.test',inet),ok=inet_db:del_host({127,0,0,23}),
+io:format("ok ~p~n",[M]),halt().

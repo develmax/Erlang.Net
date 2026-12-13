@@ -1,0 +1,52 @@
+{
+  "eunit_serial": {
+    "total": 18,
+    "equal": 18,
+    "old": 7,
+    "gained": [
+      "'-serializer_fun/1-fun-0-'/1",
+      "cast/2",
+      "check_cancelled/2",
+      "expect/4",
+      "forget/2",
+      "group/3",
+      "recall/2",
+      "remember/3",
+      "set_cancelled/3",
+      "wait/5",
+      "wait_1/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-serializer_fun/1-fun-0-'/1",
+      "cast/2",
+      "check_cancelled/2",
+      "expect/4",
+      "forget/2",
+      "group/3",
+      "recall/2",
+      "remember/3",
+      "set_cancelled/3",
+      "wait/5",
+      "wait_1/5"
+    ]
+  },
+  "mod_get": {
+    "total": 8,
+    "equal": 8,
+    "old": 4,
+    "gained": [
+      "do/1",
+      "do_get/1",
+      "get_modification_date/1",
+      "send_response/4"
+    ],
+    "lost": [],
+    "changed": [
+      "do/1",
+      "do_get/1",
+      "get_modification_date/1",
+      "send_response/4"
+    ]
+  }
+}

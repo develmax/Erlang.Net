@@ -468,6 +468,32 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
+            if (TryEmitDominatingRecordReads(function))
+            {
+                return;
+            }
+
+            if (TryEmitThreadedRecordPaths(function) || TryEmitRecordAccumulatorPaths(function))
+            {
+                return;
+            }
+
+            if (TryEmitPrefixMapLoop(function, owner.nextLabel - 2) || TryEmitMapValidation(function) || TryEmitFiniteEffects(function) || TryEmitConditionalAppend(function) || TryEmitKeyedProjection(function))
+            {
+                return;
+            }
+
+            if (TryEmitCaughtCalls(function) || TryEmitGuardedLookupPaths(function) || TryEmitClosedMatchBody(function) || TryEmitClosedListCalls(function, owner.nextLabel - 2)
+                || TryEmitRecursiveTupleDecisions(function))
+            {
+                return;
+            }
+
+            if (TryEmitMapTransitionPaths(function) || TryEmitTupleDecisionRanges(function))
+            {
+                return;
+            }
+
             if (TryEmitCallWrapperPaths(function, owner.nextLabel - 2) || TryEmitMessageRecordPaths(function, owner.nextLabel - 2))
             {
                 return;

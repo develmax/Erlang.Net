@@ -99,6 +99,7 @@ internal static class BeamEmissionFormat
     internal const byte GetMapElements = 158;
     internal const byte IsTaggedTuple = 159;
     internal const byte BuildStacktrace = 160;
+    internal const byte RawRaise = 161;
     internal const byte GetHead = 162;
     internal const byte GetTail = 163;
     internal const byte PutTuple = 164;

@@ -1,0 +1,7 @@
+Running with opts:
+#{run => files,mode => default,code_paths => [],app => no_app,
+  files => ["a.erl","b.erl"],
+  out_dir => "out",
+  include_paths => ["inc"]}
+edoc files [{includes,["inc"]},{preprocess,true},{dir,"out"}]
+ok edoc_cli

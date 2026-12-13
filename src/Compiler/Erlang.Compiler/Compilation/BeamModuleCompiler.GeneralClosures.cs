@@ -4,8 +4,670 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // As with projection helpers, a non-escaping direct lambda has a local
+    // definition and an entry label, but no make_fun or FunT slot.
+    private readonly Dictionary<int, List<Action>> directLambdaBodies = [];
+
+    private void EmitDirectLambdaBodies(int boundary)
+    {
+        if (!directLambdaBodies.Remove(boundary, out var bodies))
+        {
+            return;
+        }
+
+        for (int index = bodies.Count - 1; index >= 0; index--)
+        {
+            bodies[index]();
+        }
+    }
+
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitClosedMatchBody(FunctionDefinition function)
+        {
+            if (function.Arity != 0 || !CanUseEntryTypeFacts() || recursiveClosure?.SelfName is not null
+                || owner.receiveScratchRegisters is not null || owner.IsDeclaredNative((function.Name, 0))
+                || function.IsInlineFailure || function.Clauses is not [{ Guard: null, Patterns: [], Body: var body }])
+            {
+                return false;
+            }
+
+            if (body is Expr.List { Tail: null } list && list.Items.Count is >= 2 and < FirstReservedXRegister)
+            {
+                var items = new List<(Term Key, Expr.Fun Lambda)>();
+                foreach (var item in list.Items)
+                {
+                    if (item is not Expr.Tuple
+                        {
+                            Items: [var key, Expr.Fun { SelfName: null, Clauses: [{ Patterns: [], Guard: null }] } lambda]
+                        }
+                        || !TryFoldSourceConstant(key, out var tag))
+                    {
+                        return false;
+                    }
+
+                    items.Add((tag, lambda));
+                }
+
+                // There are no parameters or earlier bindings to capture. All
+                // funs are constructed in source order, then packed backwards.
+                owner.EmitClosureAllocation(items.Count * (3 + ConsHeapWords), 0, items.Count);
+                for (int index = 0; index < items.Count; index++)
+                {
+                    EmitGeneralClosure(items[index].Lambda, heapChecked: true, destination: index);
+                }
+
+                for (int index = items.Count - 1; index >= 0; index--)
+                {
+                    owner.EmitTupleHeader(XRegisterTag, 2, index);
+                    owner.LiteralOperand(items[index].Key);
+                    owner.Operand(XRegisterTag, index);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, index), index + 1 == items.Count ? null : index + 1, index);
+                }
+                owner.instructions.WriteByte(Return);
+
+                return true;
+            }
+
+            if (ReadClosedMatch(body) is { } match)
+            {
+                return TryEmitSelectedConstant(match) || TryEmitBooleanMatch(match)
+                    || recursiveClosure is null && TryEmitDirectNumericMatch(match);
+            }
+
+            return body is Expr.Sequence sequence && TryEmitEffectMatches(sequence.Items);
+        }
+
+        private static Expr MatchOperand(Expr value)
+        {
+            while (value is Expr.Block or Expr.Sequence { Items.Count: 1 })
+            {
+                value = value is Expr.Block block ? block.Body : ((Expr.Sequence)value).Items[0];
+            }
+
+            return value;
+        }
+
+        private sealed record ClosedMatch(
+            Expr Expected,
+            string Binding,
+            Expr Actual,
+            Term Success,
+            string Variable,
+            Expr.Call Failure,
+            Term Tag,
+            Expr.List Details
+        );
+
+        private ClosedMatch? ReadClosedMatch(Expr expression)
+        {
+            Expr body = MatchOperand(expression);
+            if (body is Expr.Apply
+                {
+                    Arguments: [], Function: Expr.Fun { SelfName: null, Clauses: [{ Guard: null, Patterns: [], Body: var inner }] }
+                })
+            {
+                body = MatchOperand(inner);
+            }
+
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match { Pattern: Pattern.Variable expected, Value: var source },
+                        Expr.Case
+                    {
+                        Value: var actual, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Variable tested], Body: var success },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable variable],
+                            Body: Expr.Call
+                            {
+                                Function: AutoImportNames.Error,
+                                Arguments: [Expr.Tuple { Items: [var tag, Expr.List { Tail: null, Items.Count: > 0 } details] }]
+                            } error
+                        }]
+                    }]
+                }
+                || !DistinctBindings(expected, variable) || expected.Name != tested.Name
+                || !owner.ResolvesErlangBif(error) || !TryFoldSourceConstant(tag, out var label)
+                || !TryFoldSourceConstant(success, out var result))
+            {
+                return null;
+            }
+
+            return new(
+                MatchOperand(source),
+                expected.Name,
+                MatchOperand(actual),
+                result,
+                variable.Name,
+                error,
+                label,
+                details
+            );
+        }
+
+        private bool TryEmitSelectedConstant(ClosedMatch match)
+        {
+            if (match.Actual is not Expr.Case
+                {
+                    Value: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Greater or ErlangOperators.Less,
+                        Left: Expr.Call { Module: null, DynamicRemote: false, Arguments: [var argument] } call,
+                        Right: Expr.Literal { Value: Integer bound }
+                    } comparison
+                } decision
+                || !ReadBooleanBranches(decision, out var yes, out var no)
+                || !TryFoldSourceConstant(argument, out var value) || value is not Integer number
+                || !TryFoldSourceConstant(match.Expected, out var constant) || constant is not Integer expected
+                || !entries.ContainsKey((call.Function, 1)) || owner.IsDeclaredNative((call.Function, 1))
+                || !localFunctions.TryGetValue((call.Function, 1), out var local) || local.IsInlineFailure
+                || local.Clauses is not [{ Guard: null, Patterns: [Pattern.Variable input], Body: Expr.Variable returned }]
+                || returned.Name != input.Name || IsWildcard(input))
+            {
+                return false;
+            }
+
+            bool selected = comparison.Operator == ErlangOperators.Greater
+                ? number.Value > bound.Value : number.Value < bound.Value;
+            if (!TryFoldSourceConstant(selected ? yes : no, out var actual)
+                || actual is not Integer result || result.Value != expected.Value)
+            {
+                return false;
+            }
+
+            // A known result does not license deleting the call.
+            EmitFrameAllocation(0, 0);
+            owner.EmitConstant(number, 0);
+            EmitBranchCall(call, location);
+            owner.EmitConstant(match.Success, 0);
+            owner.EmitFrameReturn();
+
+            return true;
+        }
+
+        private sealed record ClosedFailure(
+            Term Tag,
+            IReadOnlyList<Term> Prefix,
+            Term ValueTag,
+            Expr.Call Error
+        );
+
+        private static ClosedFailure? ReadClosedFailure(ClosedMatch match, Term expected)
+        {
+            if (match.Details.Items[^1] is not Expr.Tuple { Items: [var key, Expr.Variable variable] }
+                || variable.Name != match.Variable || !TryFoldSourceConstant(key, out var tag))
+            {
+                return null;
+            }
+
+            var known = new Dictionary<string, Term>(StringComparer.Ordinal) { [match.Binding] = expected };
+            var prefix = new List<Term>();
+            foreach (var item in match.Details.Items.SkipLast(1))
+            {
+                if (!AttributeLiteral.TryNormalizeConstant(item, out var literal, known))
+                {
+                    return null;
+                }
+
+                prefix.Add(literal);
+            }
+
+            return new(
+                match.Tag,
+                prefix,
+                tag,
+                match.Failure
+            );
+        }
+
+        private void EmitClosedFailure(
+            ClosedFailure failure,
+            bool constructValue,
+            int slots,
+            BeamSourceLocation previous
+        )
+        {
+            EmitOwnedRecordHeap((constructValue ? 6 : 3) + ConsHeapWords * (failure.Prefix.Count + 1), 1);
+            if (constructValue)
+            {
+                EmitMatchPair(failure.ValueTag);
+            }
+
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            for (int index = failure.Prefix.Count - 1; index >= 0; index--)
+            {
+                EmitBranchCons(() => owner.LiteralOperand(failure.Prefix[index]), 0, 0);
+            }
+
+            EmitMatchPair(failure.Tag);
+            EmitBranchTail(failure.Error, slots, previous);
+        }
+
+        private void EmitMatchPair(Term marker)
+        {
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(marker);
+            owner.Operand(XRegisterTag, 0);
+        }
+
+        private bool TryEmitDirectNumericMatch(ClosedMatch match)
+        {
+            if (!TryFoldSourceConstant(match.Expected, out var expected)
+                || ReadClosedFailure(match, expected) is not { } failure
+                || match.Actual is not Expr.Apply
+                {
+                    Arguments: [var value],
+                    Function: Expr.Fun
+                    {
+                        SelfName: null, Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Variable input],
+                                Body: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                                    Left: Expr.Variable variable
+                                } operation
+                            }]
+                    } fun
+                } apply
+                || IsWildcard(input) || input.Name != variable.Name
+                || !TryFoldSourceConstant(value, out var argument)
+                || !TryFoldSourceConstant(operation.Right, out var step) || step is not Integer)
+            {
+                return false;
+            }
+
+            int ordinal = fun.CoreOrdinal ?? 0;
+            string name = owner.ReadSsaClosureName(parentFunction!, fun, ordinal) ?? AnonymousClosureName(parentFunction!, ordinal);
+            if (entries.ContainsKey((name, 1)))
+            {
+                return false;
+            }
+
+            int failed = Label();
+            EmitFrameAllocation(0, 0);
+            owner.EmitConstant(argument, 0);
+            var at = location;
+            owner.EmitArithmeticLine(apply.SourceLine, ref at);
+            owner.Op(LocalCall, BeamWire.UnsignedTag, 1);
+            int position = checked((int)owner.instructions.Position);
+            owner.Operand(LabelTag, 0);
+            int boundary = owner.closures.Count;
+            if (!owner.directLambdaBodies.TryGetValue(boundary, out var definitions))
+            {
+                definitions = [];
+                owner.directLambdaBodies.Add(boundary, definitions);
+            }
+
+            definitions.Add(() =>
+            {
+                BeamSourceLocation source = fun.DeclarationLine == 0 ? location : new(fun.DeclarationFile, fun.DeclarationLine);
+                owner.StartFunction(
+                    name,
+                    1,
+                    source,
+                    exported: false
+                );
+                owner.deferredLabelOperands.Add((position, owner.nextLabel - 1));
+                owner.EmitArithmeticLine(operation.SourceLine, ref source);
+                EmitCheckedArithmetic(operation.Operator, 1);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(step);
+                owner.Operand(XRegisterTag, 0);
+                owner.instructions.WriteByte(Return);
+            });
+
+            owner.Op(ExactEqualTest, LabelTag, failed);
+            owner.EmitTypedRegister(0, NumberTypeBits);
+            owner.LiteralOperand(expected);
+            owner.EmitConstant(match.Success, 0);
+            owner.EmitFrameReturn();
+            Mark(failed);
+            EmitClosedFailure(
+                failure,
+                true,
+                0,
+                at
+            );
+
+            return true;
+        }
+
+        private sealed record ClosedProjection(
+            Expr.Call Produce,
+            Expr.Call Query,
+            Term Option,
+            Atom Outer,
+            Atom Inner,
+            int Arity
+        );
+
+        private ClosedProjection? ReadClosedProjection(Expr expression)
+        {
+            if (MatchOperand(expression) is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Call { Arguments: [] } produce, var option] } query,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple
+                        {
+                            Items: [Pattern.Literal { Value: Atom outer }, Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom inner }, ..]
+                            } tuple]
+                        }],
+                        Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }
+                    },
+                    {
+                        Guard: null, Patterns: [var any],
+                        Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }
+                    }]
+                }
+                || !IsWildcard(any) || tuple.Items.Skip(1).Any(field => !IsWildcard(field))
+                || !TryFoldSourceConstant(option, out var literal)
+                || !TryResolveOrdinaryCallTarget(produce, out _)
+                    && !(produce.Function == AutoImportNames.GroupLeader && owner.ResolvesErlangBif(produce))
+                || !TryResolveOrdinaryCallTarget(query, out _)
+                    && !(query.Function == AutoImportNames.ProcessInfo && owner.ResolvesErlangBif(query)))
+            {
+                return null;
+            }
+
+            return new(
+                produce,
+                query,
+                literal,
+                outer,
+                inner,
+                tuple.Items.Count
+            );
+        }
+
+        private BeamSourceLocation EmitClosedProjection(ClosedProjection projection, int reject, BeamSourceLocation at)
+        {
+            // group_leader/0 cannot fail, so OTP suppresses its line.
+            if (projection.Produce.Function == AutoImportNames.GroupLeader && owner.ResolvesErlangBif(projection.Produce))
+            {
+                Call(projection.Produce.Module, projection.Produce.Function, 0);
+            }
+            else
+            {
+                at = EmitBranchCall(projection.Produce, at);
+            }
+
+            owner.EmitConstant(projection.Option, 1);
+            at = EmitBranchCall(projection.Query, at);
+            EmitDetailRecordTest(
+                0,
+                2,
+                projection.Outer,
+                reject
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitDetailRecordTest(
+                0,
+                projection.Arity,
+                projection.Inner,
+                reject
+            );
+
+            return at;
+        }
+
+        private static bool IsClosedPositiveMatch(Expr expression)
+        {
+            var input = expression is Expr.Unary { Operator: ErlangOperators.Not } negated ? MatchOperand(negated.Operand) : expression;
+            if (input is not Expr.Case
+                {
+                    Value: var literal, Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.List { Tail: var tail } pattern],
+                        Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }
+                    },
+                    {
+                        Guard: null, Patterns: [var other],
+                        Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }
+                    }]
+                }
+                || !IsWildcard(other) || tail is not null && !IsWildcard(tail)
+                || pattern.Items.Any(item => item is not Pattern.Literal { Value: Integer })
+                || !TryFoldSourceConstant(literal, out var rest))
+            {
+                return false;
+            }
+
+            bool matched = true;
+            foreach (var expected in pattern.Items.Cast<Pattern.Literal>())
+            {
+                if (rest is not Cons cell || cell.Head is not Integer actual || !actual.Equals(expected.Value))
+                {
+                    matched = false;
+                    break;
+                }
+
+                rest = cell.Tail;
+            }
+
+            matched &= tail is not null || rest is Nil;
+
+            return expression is Expr.Unary ? !matched : matched;
+        }
+
+        private bool TryEmitBooleanMatch(ClosedMatch match)
+        {
+            if (match.Expected is not Expr.Call
+                {
+                    Function: AutoImportNames.IsProcessAlive,
+                    Arguments: [Expr.Call { Function: AutoImportNames.Self, Arguments: [] } self]
+                } alive
+                || !owner.ResolvesErlangBif(alive) || !owner.ResolvesErlangBif(self)
+                || match.Details.Items[^1] is not Expr.Case
+                {
+                    Value: Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Variable inverted },
+                    Clauses: [
+                    { Guard: null, Patterns: [Pattern.Variable tested], Body: var negative },
+                    { Guard: null, Patterns: [var other], Body: Expr.Tuple { Items: [var marker, Expr.Variable result] } }]
+                }
+                || inverted.Name != match.Binding || tested.Name != match.Variable || result.Name != match.Variable
+                || !IsWildcard(other) || !TryFoldSourceConstant(negative, out var falseValue)
+                || !TryFoldSourceConstant(marker, out var unexpected))
+            {
+                return false;
+            }
+
+            var prefix = new List<Term>();
+            foreach (var detail in match.Details.Items.SkipLast(1))
+            {
+                if (!TryFoldSourceConstant(detail, out var value))
+                {
+                    return false;
+                }
+
+                prefix.Add(value);
+            }
+
+            var projection = ReadClosedProjection(match.Actual);
+            if (projection is null && !IsClosedPositiveMatch(match.Actual))
+            {
+                return false;
+            }
+
+            int slots = projection is null ? 0 : 1;
+            EmitFrameAllocation(0, slots);
+            EmitFrameInitialization(0, slots);
+            EmitReceiverSelf(0);
+            var at = EmitBranchCall(alive, location);
+            if (projection is not null)
+            {
+                int no = Label();
+                int join = Label();
+                SaveOutgoingX(0, 0);
+                at = EmitClosedProjection(projection, no, at);
+                owner.EmitConstant(Term.A(ErlangBooleanAtoms.True), 0);
+                JumpTo(join);
+                Mark(no);
+                owner.EmitConstant(Term.A(ErlangBooleanAtoms.False), 0);
+                Mark(join);
+            }
+
+            int mismatch = Label();
+            int alternate = Label();
+            int report = Label();
+            if (projection is null)
+            {
+                owner.EmitAtomTest(0, ErlangBooleanAtoms.True, mismatch);
+            }
+            else
+            {
+                owner.Op(ExactEqualTest, LabelTag, mismatch);
+                owner.EmitTypedRegister(0, AtomTypeBits);
+                owner.Operand(YRegisterTag, 0);
+            }
+
+            owner.EmitConstant(match.Success, 0);
+            owner.EmitFrameReturn(slots);
+            Mark(mismatch);
+            owner.Op(BifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Not, 1));
+            owner.Operand(projection is null ? XRegisterTag : YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            if (projection is null)
+            {
+                // The scrutinee is true and is_process_alive/1 returns a
+                // boolean. Match against its complement with inverted arms.
+                owner.EmitAtomTest(0, ErlangBooleanAtoms.True, alternate);
+                owner.EmitConstant(Term.Tuple(unexpected, Term.A(ErlangBooleanAtoms.True)), 0);
+                JumpTo(report);
+                Mark(alternate);
+                owner.EmitConstant(falseValue, 0);
+            }
+            else
+            {
+                owner.Op(ExactEqualTest, LabelTag, alternate);
+                owner.EmitTypedRegister(1, AtomTypeBits);
+                owner.EmitTypedRegister(0, AtomTypeBits);
+                owner.EmitConstant(falseValue, 0);
+                JumpTo(report);
+                Mark(alternate);
+                EmitOwnedRecordHeap(3, 1);
+                EmitMatchPair(unexpected);
+            }
+
+            Mark(report);
+            EmitClosedFailure(
+                new(
+                    match.Tag,
+                    prefix,
+                    unexpected,
+                    match.Failure
+                ),
+                false,
+                slots,
+                at
+            );
+
+            return true;
+        }
+
+        private sealed record EffectMatch(
+            Expr.Call Effect,
+            List<(int Destination, Term Value)> Arguments,
+            ClosedProjection Projection,
+            Expr.Call Positive,
+            Term Negative,
+            Term Expected,
+            ClosedFailure Failure,
+            Term Success
+        );
+
+        private bool TryEmitEffectMatches(IReadOnlyList<Expr> expressions)
+        {
+            if (expressions.Count < 2 || expressions.Count % 2 != 0)
+            {
+                return false;
+            }
+
+            var stages = new List<EffectMatch>();
+            for (int index = 0; index < expressions.Count; index += 2)
+            {
+                if (expressions[index] is not Expr.Call effect || !TryResolveOrdinaryCallTarget(effect, out _)
+                    || effect.Arguments.Count > FirstReservedXRegister
+                    || MatchOperand(expressions[index + 1]) is not Expr.Apply
+                    || ReadClosedMatch(expressions[index + 1]) is not { Actual: Expr.Case decision } match
+                    || !ReadBooleanBranches(decision, out var yes, out var no)
+                    || ReadClosedProjection(decision.Value) is not { } projection
+                    || yes is not Expr.Call { Arguments: [] } fetch || !TryResolveOrdinaryCallTarget(fetch, out _)
+                    || !TryFoldSourceConstant(no, out var empty)
+                    || !TryFoldSourceConstant(match.Expected, out var expected)
+                    || ReadClosedFailure(match, expected) is not { } failure)
+                {
+                    return false;
+                }
+
+                var arguments = new List<(int Destination, Term Value)>();
+                foreach (var argument in effect.Arguments)
+                {
+                    if (!TryFoldSourceConstant(argument, out var value))
+                    {
+                        return false;
+                    }
+
+                    arguments.Add((arguments.Count, value));
+                }
+
+                stages.Add(new(
+                    effect,
+                    arguments,
+                    projection,
+                    fetch,
+                    empty,
+                    expected,
+                    failure,
+                    match.Success
+                ));
+            }
+
+            var at = location;
+            var failures = new Stack<(int Label, ClosedFailure Failure)>();
+            EmitFrameAllocation(0, 0);
+            foreach (var stage in stages)
+            {
+                owner.EmitIndependentCallMoves(stage.Arguments);
+                at = EmitBranchCall(stage.Effect, at);
+                int missing = Label();
+                int join = Label();
+                int failed = Label();
+                at = EmitClosedProjection(stage.Projection, missing, at);
+                at = EmitBranchCall(stage.Positive, at);
+                JumpTo(join);
+                Mark(missing);
+                owner.EmitConstant(stage.Negative, 0);
+                Mark(join);
+                owner.Op(ExactEqualTest, LabelTag, failed);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(stage.Expected);
+                failures.Push((failed, stage.Failure));
+            }
+
+            owner.EmitConstant(stages[^1].Success, 0);
+            owner.EmitFrameReturn();
+            foreach (var (label, failure) in failures)
+            {
+                Mark(label);
+                EmitClosedFailure(
+                    failure,
+                    true,
+                    0,
+                    at
+                );
+                at = CallLocation(failure.Error, at);
+            }
+
+            return true;
+        }
+
 
         private bool TryEmitClosurePipelines(FunctionDefinition function)
         {

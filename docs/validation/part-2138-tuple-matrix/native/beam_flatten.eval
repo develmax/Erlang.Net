@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=beam_flatten,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Flat=fun(Is)->{ok,{m,[],[],[],[{function,f,0,1,Out}],3}}=M:module({m,[],[],[],[{function,f,0,1,[{block,Is}]}],3},[]),Out end,
+[{allocate,2,1},{move,a,b},{swap,b,c},{put_tuple2,t,{list,[a,b]}},remove_message]=Flat([{set,[],[],{alloc,1,{nozero,2,0,[]}}},{set,[b],[a],move},{set,[b,c],[b,c],swap},{set,[t],[a,b],put_tuple2},{set,[],[],remove_message}]),
+[{test_heap,3,2},{allocate_heap,2,3,1},{debug_line,{atom,entry},loc,42,0,_},{debug_line,{atom,line},loc,7,1,_}]=Flat([{set,[],[],{alloc,2,{nozero,nostack,3,[]}}},{set,[],[],{alloc,1,{nozero,2,3,[]}}},{set,[],[],{debug_line,loc,42,0,#{frame_size=>entry}}},{set,[],[],{debug_line,loc,7,1,#{}}}]),
+{error,function_clause}=Reason(fun()->Flat([{set,[a,b],[a,c],swap}]) end),
+io:format("ok ~p~n",[M]),halt().

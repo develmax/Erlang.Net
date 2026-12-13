@@ -1,5 +1,7 @@
 # Next steps
 
+Continue 16 scout files with fold results, tuple and list prefix decisions and conditional formatting calls. Preserve 47 matches. [Validation](validation/part-2138-tuple-matrix/README.md).
+
 Continue 26 scout files with release inlining, tuple decisions and closed map transitions. Keep 37 matches. [Validation](validation/part-2137-captured-callbacks/README.md).
 
 Continue 33 scout files with captured callback arguments, failure edges and nested call scheduling. Keep 30 matches. [Validation](validation/part-2136-byte-matrix/README.md).

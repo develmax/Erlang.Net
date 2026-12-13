@@ -1,0 +1,23 @@
+{
+  "edoc_cli": {
+    "total": 11,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "check_opts/1",
+      "edoc_opts/1",
+      "main/1",
+      "parse_args/2",
+      "quit/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check_opts/1",
+      "edoc_opts/1",
+      "main/1",
+      "parse_args/1",
+      "parse_args/2",
+      "quit/2"
+    ]
+  }
+}

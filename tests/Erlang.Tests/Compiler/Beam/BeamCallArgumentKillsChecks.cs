@@ -1239,6 +1239,112 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTupleCaseOrder = "Tuple decisions must preserve the original failure value, call order and exception class.";
+
+    private static void VerifyTupleCaseOrder()
+    {
+        const string source = """
+            -module(tuple_cases).
+            -export([fetch/1,retry/1,choose/1,shape/1,identity/1,wrap/1,rows/3,lookup/4,scan/1,leave/1,record/2,split/2,tag/2,update/1,raise_it/1]).
+            fetch({A,B}=X) when (A bor B) band bnot 15 =:= 0->tag(X,pair);
+            fetch({A,B,C}=X) when (A bor B bor C) band bnot 255 =:= 0->tag(X,triple);
+            fetch(X) when is_list(X)->case ?MODULE:retry(X) of {ok,I}->identity(I);_->bad end;
+            fetch(X) when is_atom(X)->fetch(atom_to_list(X));
+            fetch(_)->bad.
+            tag(D,{_,_})->D;
+            tag(X,K)->{K,X}.
+            retry(X)->{ok,X}.
+            choose({q,A,B,C})->
+                V=case C of #{key:=yes}->yes;_->no end,
+                {q,{kind,V},A,B,C}.
+            shape(X)->wrap(X).
+            wrap(X)->record(X,[]).
+            record(X,Y)->{X,Y}.
+            identity(X)->X.
+            rows(K,T,D)->?MODULE:leave([]),case ?MODULE:tag(D,{T,K}) of
+                []->false;
+                [{_,Value,[H|Rest]}]->lookup(H,Value,Rest,T)
+            end.
+            lookup(X,Y,Z,T)->{X,Y,Z,T}.
+            scan([{{mark,{A,B}}=K,V}|T])->
+                try lists:map(fun identity/1,V) of
+                    R->[{K,R}|scan(T)]
+                catch C:E:S->io:format("~w/~w~n",[A,B]),erlang:raise(C,E,S) end;
+            scan([])->[].
+            leave(V)->V.
+            split(I,L)->{Before,[H|After]}=lists:split(I-1,L),[H|Before]++After.
+            update(M)->?MODULE:identity(maps:without([x],M)).
+            raise_it(F)->try F() catch _:R:S->erlang:raise(error,R,S) end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tuple_cases.erl"));
+        if (!Body("fetch").Any(i => Opcode(i) == SelectTupleArity)
+            || Body("fetch").Count(i => Opcode(i) == GcBifTwo) != 5
+            || !Body("choose").Any(i => Opcode(i) == GetMapElements)
+            || !Body("scan").Any(i => Opcode(i) == RawRaise)
+            || Body("scan").Any(i => Opcode(i) == BuildStacktrace)
+            || Body("raise_it").Any(i => Opcode(i) == RawRaise)
+            || !Body("raise_it").Any(i => Opcode(i) == BuildStacktrace)
+            || !Body("split").Any(i => Opcode(i) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongTupleCaseOrder);
+        }
+
+        const string forwarding = """
+            -module(tuple_forward).
+            -export([run/1,again/1,third/1,exported/1]).
+            run(X)->wrap(X).
+            again(X)->shared(X).
+            third(X)->shared(X).
+            wrap(X)->loop(X,[]).
+            shared(X)->loop(X,[]).
+            exported(X)->loop(X,[]).
+            loop([A|R],Acc)->loop(R,[A|Acc]);
+            loop([],Acc)->lists:reverse(Acc).
+            """;
+        var directory = Directory.CreateTempSubdirectory("tuple_forward_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "tuple_forward.erl");
+            File.WriteAllText(path, forwarding);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
+            );
+            var selected = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+            var functions = Items(selected, "Functions").Select(item => (string)Property(item, "Name")).ToHashSet();
+            if (functions.Contains("wrap") || !functions.Contains("shared") || !functions.Contains("exported")
+                || !Items(Code(CodeGeneration.CompileBeamModule(forwarding, "tuple_forward.erl")), "Functions")
+                    .Any(item => (string)Property(item, "Name") == "wrap"))
+            {
+                throw new InvalidOperationException(WrongTupleCaseOrder);
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+
+        string changed = source.Replace("erlang:raise(C,E,S)", "erlang:raise(exit,{C,E},S)", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "tuple_cases.erl"));
+        if (Body("scan").Any(i => Opcode(i) == RawRaise) || !Body("scan").Any(i => Opcode(i) == BuildStacktrace))
+        {
+            throw new InvalidOperationException(WrongTupleCaseOrder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -1276,6 +1382,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedTags();
         VerifyByteAlternatives();
         VerifyNestedClosures();
+        VerifyTupleCaseOrder();
 
         return Task.CompletedTask;
 

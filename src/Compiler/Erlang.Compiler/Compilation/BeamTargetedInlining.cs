@@ -68,7 +68,8 @@ internal static class BeamTargetedInlining
                     {
                         releaseMapCallbacks.Add(signature);
                     }
-                    else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size))
+                    else if (!IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
+                        && !IsForwardingAdapter(function, candidate, size))
                     {
                         continue;
                     }
@@ -428,6 +429,54 @@ internal static class BeamTargetedInlining
             lines,
             IsInliningRoot
         );
+
+        bool IsForwardingAdapter(FunctionDefinition adapter, Clause clause, int baseSize)
+        {
+            if (adapter.Arity == 0 || exports.Contains((adapter.Name, adapter.Arity))
+                || clause.Body is not Expr.Call { Module: null, DynamicRemote: false } call
+                || call.Arguments.Count != adapter.Arity + 1
+                || !AttributeLiteral.TryNormalizeConstant(call.Arguments[^1], out _)
+                || !module.DeclaredFunctions.Any(target => target.Name == call.Function && target.Arity == call.Arguments.Count))
+            {
+                return false;
+            }
+
+            for (int index = 0; index < adapter.Arity; index++)
+            {
+                if (clause.Patterns[index] is not Pattern.Variable parameter
+                    || call.Arguments[index] is not Expr.Variable argument || argument.Name != parameter.Name
+                    || parameter.Name == VariableScopeNames.Wildcard)
+                {
+                    return false;
+                }
+            }
+
+            long cost = CoreApplyWeight + (long)call.Arguments.Count * (CoreArgumentWeight + CoreLiteralWeight);
+            if (cost >= (long)baseSize + CoreApplyWeight + adapter.Arity || cost >= AutomaticInlineEffort)
+            {
+                return false;
+            }
+
+            int sites = 0;
+            foreach (var caller in module.DeclaredFunctions)
+            {
+                foreach (Expr node in LocalFunctionEntries.ClauseExpressions(caller.Clauses).SelectMany(LocalFunctionEntries.Walk))
+                {
+                    if (node is Expr.FunctionReference reference && reference.Name == adapter.Name && reference.Arity == adapter.Arity)
+                    {
+                        return false;
+                    }
+                    if (node is Expr.Call { Module: null, DynamicRemote: false } use
+                        && use.Function == adapter.Name && use.Arguments.Count == adapter.Arity
+                        && (++sites > 1 || !use.Arguments.All(IsImmutableReleaseOperand)))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return sites == 1;
+        }
 
         bool IsInliningRoot(FunctionDefinition function)
         {

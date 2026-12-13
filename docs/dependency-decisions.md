@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2138 reuses the C# inline planner, tuple, record, map and list facts. Pinned Apache-2.0 OTP cerl_inline, beam_call_types, beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and genop.tab guide call cost, result proofs, selection and raw_raise. No dependency added. [Validation](validation/part-2138-tuple-matrix/README.md).
+
 Part 2137 reuses C# lifted bodies, entry proofs, match and receive emission. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim inform traversal, lifetimes and failure handling. No dependency added. [Validation](validation/part-2137-captured-callbacks/README.md).
 
 Part 2136 reuses existing C# bit matching, record and arithmetic emission. Reference algorithms come from Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2136-byte-matrix/README.md).
