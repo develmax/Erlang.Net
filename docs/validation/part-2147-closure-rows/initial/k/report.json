@@ -1,0 +1,24 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 1,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\inets_trace.beam",
+      "Status": "Equal",
+      "Source": "lib\\inets-9.8\\src\\inets_app\\inets_trace.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpc_misc.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\compiler\\snmpc_misc.erl",
+      "Detail": "Original length 10372, generated length 10368. Code 2176-\u003E2176, Attr 64-\u003E64, Type 66-\u003E64",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

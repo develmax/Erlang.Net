@@ -1,0 +1,17 @@
+{module, sample}.  %% version = 0
+
+{exports, []}.
+
+{attributes, []}.
+
+{x,[a]}.
+
+{labels, 3}.
+
+
+{function, f, 0, 2}.
+  {label,2}.
+    {call,0,{f,2}}. % f/0
+    return.
+hello.
+ok beam_listing

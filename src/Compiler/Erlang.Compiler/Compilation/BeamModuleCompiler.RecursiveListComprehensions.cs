@@ -16,6 +16,21 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (ExtractImmediateCatchMappings(function, location, declared) is { } immediate)
+        {
+            return immediate;
+        }
+
+        if (ExtractLinearMappingGroup(
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } linearGroup)
+        {
+            return linearGroup;
+        }
+
         if (ExtractTaggedReverseProjection(function, location, declared) is { } taggedProjection)
         {
             return taggedProjection;
@@ -76,6 +91,42 @@ internal sealed partial class BeamModuleCompiler
                 localFunctions
             )
             : null;
+        // v3_core assigns the letrec identity inside the fun before
+        // the enclosing closure. Keep each generator in its own clause
+        // environment when lifting the helper under the enclosing MFA.
+        var owners = new Dictionary<Expr.ListComprehension, Expr.Fun>(ReferenceEqualityComparer.Instance);
+        if (nestedClosureMapping is { } direct)
+        {
+            owners.Add(comprehensions[0], direct.Closure);
+        }
+        else if (anonymous.Length != 0 && anonymous.Length == comprehensions.Length && !ModuleOptimizationDisabled
+            && SsaTypeInferenceEnabled && !automaticCoreInlining && !UsesSourceInlining
+            && anonymous.All(IsTotalAnonymousClosure))
+        {
+            foreach (var closure in anonymous)
+            {
+                var generators = OrderedLocalDefinitions(closure.Clauses, ListComprehensionOrder.Core).ToArray();
+                if (generators is not [Expr.ListComprehension
+                    {
+                        Items: [Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable input] } map],
+                        Qualifiers: [ComprehensionQualifier.Generator
+                        {
+                            Strict: false,
+                            Pattern: Pattern.Tuple tuple,
+                            Source: Expr.Variable
+                        }]
+                    } query] || !IsRecursiveListPattern(tuple)
+                    || !tuple.Items.OfType<Pattern.Variable>().Any(field => field.Name == input.Name)
+                    || !localFunctions.ContainsKey((map.Function, 1)) || !owners.TryAdd(query, closure))
+                {
+                    // Sibling callbacks and comprehensions belong to the existing
+                    // outer plan. Never abandon it on a failed nested proof.
+                    owners.Clear();
+                    break;
+                }
+            }
+        }
+
         Expr[] core = comprehensions;
         var ssa = comprehensions;
         var helperOrdinals = Enumerable.Range(mapOrdinals?.Ssa ?? 0, comprehensions.Length).ToArray();
@@ -293,7 +344,7 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            var clause = nestedClosureMapping?.Clause ?? function.Clauses.First(candidate =>
+            var clause = owners.TryGetValue(comprehension, out var ownerClosure) ? ownerClosure.Clauses[0] : function.Clauses.First(candidate =>
                 LocalFunctionEntries.Walk(candidate.Body).Any(expression => ReferenceEquals(expression, comprehension)));
             if (!discarded && comprehension.Qualifiers is [ComprehensionQualifier.Zip]
                 && !expressions.OfType<Expr.Binary>().Any(binary =>
@@ -426,10 +477,15 @@ internal sealed partial class BeamModuleCompiler
                 };
             }
 
-            if (nestedClosureMapping is { } nestedOwner)
+            if (ownerClosure is not null)
             {
-                var rewrittenCallback = (Expr.Fun)replacements[nestedOwner.Closure];
-                replacements[nestedOwner.Closure] = rewrittenCallback with { Clauses = [nestedOwner.Clause with { Body = replacement }] };
+                var rewrittenCallback = (Expr.Fun)replacements[ownerClosure];
+                var rewrittenBody = BeamTargetedInlining.Rewrite(
+                    clause.Body,
+                    expression => expression,
+                    rewriteScope: expression => ReferenceEquals(expression, comprehension) ? replacement : null
+                );
+                replacements[ownerClosure] = rewrittenCallback with { Clauses = [clause with { Body = rewrittenBody }] };
             }
             else
             {
@@ -515,9 +571,12 @@ internal sealed partial class BeamModuleCompiler
             {
                 // Core traverses the callable body before assigning the fun
                 // identity. The lifted helper remains under the enclosing MFA.
-                if (nestedClosureMapping is { } nested && ReferenceEquals(definition, nested.Closure))
+                foreach (var (nested, closure) in owners)
                 {
-                    yield return comprehensions[0];
+                    if (ReferenceEquals(definition, closure))
+                    {
+                        yield return nested;
+                    }
                 }
 
                 yield return definition;
@@ -1222,6 +1281,23 @@ internal sealed partial class BeamModuleCompiler
             && mapped is Expr.Tuple && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple produced)
         {
             hasProvenTupleInput = row.Items.Count == produced.Items.Count;
+        }
+
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
+            && appendTail is null && comprehension.Qualifiers.Count == 1 && captures.Length == 0
+            && item is Pattern.Tuple fields && source is Expr.Variable inputList
+            && mapped is Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable fieldInput] }
+            && fields.Items.All(field => field is Pattern.Variable)
+            && fields.Items.OfType<Pattern.Variable>().Where(field => field.Name != VariableScopeNames.Wildcard)
+                .Select(field => field.Name).SequenceEqual([fieldInput.Name]))
+        {
+            hasProvenTupleInput = IsCollectedTupleStream(
+                parentClause,
+                comprehension,
+                inputList,
+                fields.Items.Count,
+                localFunctions
+            );
         }
 
         bool provenCells = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled

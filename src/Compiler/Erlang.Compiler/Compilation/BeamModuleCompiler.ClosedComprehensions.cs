@@ -51,7 +51,14 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            if ((ExtractNestedListGenerators(function, locations[index], declared)
+            if ((GeneralEmitter.ExtractMappedCallbackProduct(
+                this,
+                function,
+                locations[index],
+                declared,
+                localFunctions
+            )
+                ?? ExtractNestedListGenerators(function, locations[index], declared)
                 ?? ExtractRecursiveListGenerators(
                     function,
                     locations[index],

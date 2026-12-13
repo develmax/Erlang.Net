@@ -802,17 +802,7 @@ internal static class BeamCallArgumentKillsChecks
             transition({notice,Ref,kind,P,_},#s{ref={active,P,Ref},pending=[]}=S)->
                 {updated,S#s{ref=idle}}.
             """;
-        var options = new EtfDecodeOptions
-        {
-            ExternalFunctionFactory = (identity, _) => new FunctionTerm(identity, (_, arguments) => ValueTask.FromResult(arguments[0]))
-        };
-        var structure = BeamBinaryHostAccess.Call(
-            BeamBinaryHostAccess.Type("BeamStructureReader"),
-            "Read",
-            new ReadOnlyMemory<byte>(CodeGeneration.CompileBeamModule(source, "record_flow.erl")),
-            options
-        );
-        object code = BeamBinaryHostAccess.Call(BeamBinaryHostAccess.Type("BeamLinkedCodeReader"), "Read", structure);
+        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "record_flow.erl"));
         if (!Body("transition").Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
             || Body("transition").Count(i => Opcode(i) == UpdateRecord) != 2
             || !Body("convert").Any(i => Opcode(i) == SelectValue)
@@ -2064,6 +2054,149 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongClosureGenerator = "Keep tuple tests for unknown elements and lower each closed generator in its own fun scope.";
+
+    private static void VerifyClosureStreams()
+    {
+        const string source = """
+            -module(closure_site).
+            -export([delayed/1, loose/1, bad/1, merge/2, walk/2, report/3, lower/2]).
+            delayed(B) -> fun(N) -> Rows=collect(N,B,[]), [take(K) || {K,_} <- Rows] end.
+            collect(0,_,A) -> lists:reverse(A);
+            collect(N,B,A) -> collect(N-1,B,[pair(B,N)|A]).
+            pair(B,N) -> {N,B}.
+            take(N) -> N+1.
+            loose(B) -> fun(N) -> Rows=untyped(N,B,[]), [take(K) || {K,_} <- Rows] end.
+            untyped(0,_,A) -> lists:reverse(A);
+            untyped(N,B,A) -> untyped(N-1,B,[B|A]).
+            bad(B) -> fun(_) -> [take(K) || {K,_} <- B] end.
+            merge({P,K},[]) -> [{P,K}];
+            merge({P,K},[{Q,V}|T]) when P < Q -> [{P,K},{Q,V}|T];
+            merge(E,[H|T]) -> [H|merge(E,T)].
+            walk(_,[]) -> done;
+            walk(C,[{K,V}|T]) -> notify(C,K,V), walk(C,T).
+            notify(C,K,V) -> put(C,{K,V}).
+            report(A,B,L) -> [{K,combine(V,A,B)} || {K,V} <- L].
+            combine(V,A,B) -> {V,A,B}.
+            lower(one,A) -> C=10, pair(C,A);
+            lower(two,A) -> C=20, pair(C,A).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "closure_site.erl"));
+        if (Body("-delayed/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
+            || !Body("-delayed/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
+            || !Body("-loose/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
+            || !Body("-bad/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
+            || !Body("-report/3-lc$^0/1-0-").Any(item => Opcode(item) == TrimFrame)
+            || !Body("walk").Any(item => Opcode(item) == GetList)
+            || !Body("merge").Any(item => Opcode(item) == GetList))
+        {
+            throw new InvalidOperationException(WrongClosureGenerator);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private static object ReadExportReferences(byte[] image)
+    {
+        var options = new EtfDecodeOptions
+        {
+            ExternalFunctionFactory = (identity, _) => new FunctionTerm(identity, (_, arguments) => ValueTask.FromResult(arguments[0]))
+        };
+        var structure = BeamBinaryHostAccess.Call(
+            BeamBinaryHostAccess.Type("BeamStructureReader"),
+            "Read",
+            new ReadOnlyMemory<byte>(image),
+            options
+        );
+
+        return BeamBinaryHostAccess.Call(BeamBinaryHostAccess.Type("BeamLinkedCodeReader"), "Read", structure);
+    }
+
+    private const string WrongProductProof = "Use typed fun calls only when every incoming callback has the expected arity.";
+
+    private static void VerifyProductCallers()
+    {
+        const string source = """
+            -module(product_site).
+            -export([closed/1,open/2]).
+            closed(X) ->
+                Options=maps:merge(#{rows=>[a,b],zcols=>[c,d],lo=>2,hi=>4},X),
+                Token=make_ref(),
+                run(Options,3,Token,fun erlang:tuple_size/1).
+            run(#{rows:=R,zcols:=C,lo:=Lo,hi:=Hi},P,T,F)
+                  when is_list(R),is_list(C), Lo>=1,Lo=<(1 bsl 8),Hi>=1,Hi=<20 ->
+                Count=lists:sum([F({A,B,Hi,Lo,P,T}) || B <- C, A <- R]),
+                {Lo,Count};
+            run(_,_,_,_) -> error(badarg).
+            open(X,F) ->
+                Options=maps:merge(#{rows=>[a,b],zcols=>[c,d],lo=>2,hi=>4},X),
+                Token=make_ref(),
+                unknown(Options,3,Token,F).
+            unknown(#{rows:=R,zcols:=C,lo:=Lo,hi:=Hi},P,T,F)
+                  when is_list(R),is_list(C), Lo>=1,Lo=<(1 bsl 8),Hi>=1,Hi=<20 ->
+                Count=lists:sum([F({A,B,Hi,Lo,P,T}) || B <- C, A <- R]),
+                {Lo,Count};
+            unknown(_,_,_,_) -> error(badarg).
+            """;
+        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "product_site.erl"));
+        if (!Body("-run/4-lc$^1/1-1-").Any(item => Opcode(item) == CallFunTyped)
+            || !Body("unknown").Any(item => Opcode(item) == CallFun)
+            || Body("unknown").Any(item => Opcode(item) == CallFunTyped)
+            || Body("run").Any(item => Opcode(item) == IsMap))
+        {
+            throw new InvalidOperationException(WrongProductProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFoldProjection = "Preserve both uses of the accumulator after a map fold.";
+
+    private static void VerifyFoldProjection()
+    {
+        const string source = """
+            -module(fold_site).
+            -compile(inline).
+            -export([pass/2]).
+            pass(Items,Tag) ->
+                Wrapped=lists:map(fun({A,B}) -> {A,B} end,Items),
+                {Rows,Acc}=lists:mapfoldl(fun({K,V},Prev) -> {{K,V},[{Tag,K}|Prev]} end,[],Wrapped),
+                Once=[tag(X,Acc) || X <- Acc],
+                Twice=[tag(X,Once) || X <- Rows],
+                [K || {K,_} <:- Twice].
+            tag(X,L) -> {X,L}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "fold_site.erl"));
+        if (!Body("pass").Any(item => Opcode(item) == TrimFrame)
+            || Body("pass").Count(item => Opcode(item) == GetTupleElement) != 2)
+        {
+            throw new InvalidOperationException(WrongFoldProjection);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2114,6 +2247,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTraversal();
         VerifyDefaultLocations();
         VerifyDeferredRead();
+        VerifyClosureStreams();
+        VerifyProductCallers();
+        VerifyFoldProjection();
         VerifyCursorProofs();
         VerifyForwardedFlags();
 

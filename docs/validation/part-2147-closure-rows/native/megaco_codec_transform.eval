@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=megaco_codec_transform,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[_|_]=M:codecs(),{error,enoent}=M:messages(missing_closure_site_2147),
+{error,function_clause}=Reason(fun()->M:messages(42) end),
+io:format("ok ~p~n",[M]),halt().

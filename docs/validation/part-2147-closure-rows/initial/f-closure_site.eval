@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=closure_site,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[4,3,2]=(M:delayed(x))(3), []=(M:loose(x))(2), [3]=(M:loose({2,q}))(1),
+{error,{bad_generator,x}}=Reason(fun()->(M:bad(x))(1) end),
+[{1,a},{2,b},{3,c}]=M:merge({2,b},[{1,a},{3,c}]),
+done=M:walk(probe,[{x,1},{y,2}]),{y,2}=erase(probe),
+{error,function_clause}=Reason(fun()->M:walk(probe,[bad]) end),
+[{k,{v,1,2}}]=M:report(1,2,[x,{k,v}]),{10,x}=M:lower(one,x),{20,y}=M:lower(two,y),
+io:format("ok ~p~n",[M]),halt().

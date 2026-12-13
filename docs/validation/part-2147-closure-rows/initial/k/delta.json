@@ -1,0 +1,61 @@
+{
+  "inets_trace": {
+    "total": 19,
+    "equal": 19,
+    "old": 10,
+    "gained": [
+      "change_pattern/1",
+      "do_enable/3",
+      "do_print_trace/2",
+      "enable/3",
+      "enable2/3",
+      "error_to_exit/2",
+      "handle_trace/2",
+      "make_pattern/3",
+      "print_inets_trace/7"
+    ],
+    "lost": [],
+    "changed": [
+      "change_pattern/1",
+      "do_enable/3",
+      "do_print_trace/2",
+      "enable/3",
+      "enable2/3",
+      "error_to_exit/2",
+      "handle_trace/2",
+      "make_pattern/3",
+      "print_inets_trace/7"
+    ]
+  },
+  "snmpc_misc": {
+    "total": 19,
+    "equal": 17,
+    "old": 8,
+    "gained": [
+      "'-do_read_mib/1-lc$^0/1-0-'/1",
+      "'-do_read_mib/1-lc$^1/1-1-'/1",
+      "'-do_read_mib/1-lc$^3/1-2-'/1",
+      "'-do_read_mib/1-lc$^4/1-3-'/1",
+      "bits_to_int/3",
+      "do_read_mib/1",
+      "loop/5",
+      "strip_extension_from_filename/2",
+      "to_upper/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_read_mib/1-fun-2-'/2",
+      "'-do_read_mib/1-fun-5-'/2",
+      "'-do_read_mib/1-lc$^0/1-0-'/1",
+      "'-do_read_mib/1-lc$^1/1-1-'/1",
+      "'-do_read_mib/1-lc$^3/1-2-'/1",
+      "'-do_read_mib/1-lc$^4/1-3-'/1",
+      "bits_to_int/3",
+      "do_read_mib/1",
+      "loop/5",
+      "read/3",
+      "strip_extension_from_filename/2",
+      "to_upper/1"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2147 ranking for the 8 residual paths, beginning with the remaining closure bodies, nested generators and guard matrices. Preserve 127 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2147-closure-rows/README.md).
+
 Use the Part 2146 ranking for the 15 residual paths, beginning with the remaining guard matrices, anonymous functions and frame allocation. Preserve 120 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2146-guarded-cursors/README.md).
 
 Use the Part 2145 ranking for the 22 residual paths, beginning with the remaining list cursors, guard matrices and callback lifetimes. Preserve 113 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2145-protected-inputs/README.md).

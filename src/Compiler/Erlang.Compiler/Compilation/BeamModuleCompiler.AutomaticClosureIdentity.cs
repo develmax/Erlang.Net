@@ -17,6 +17,11 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        if (ReadLinearClosureIdentity(lexicalOwner, closure, coreOrdinal) is { } linear)
+        {
+            return linear;
+        }
+
         if (ReadListPredicateOrdinal(lexicalOwner, closure) is int predicate)
         {
             string name = FormattableString.Invariant($"-{lexicalOwner.Name}/{lexicalOwner.Arity}-anonymous-{predicate}-");

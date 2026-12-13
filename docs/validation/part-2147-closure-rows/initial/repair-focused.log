@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/orders-guarded-constructor-and-closure-helpers
+PASS compiler/beam/calls-proven-closed-list-mapper-directly
+PASS compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+4/4 passed
