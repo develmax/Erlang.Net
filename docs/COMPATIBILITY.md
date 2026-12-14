@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2178 matches 774/1649 normalized functions on 48 candidates and 802/802 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2178-record-closures/README.md).
+
 Part 2177 matches 746/1649 normalized functions on 48 candidates and 802/802 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2177-length-fields/README.md).
 
 Part 2176 matches 733/1649 reference functions on 48 candidates. Windows ERTS probes cover 14 pairs. The 802 controls preceded the final binary-unit correction. Source forms and inlining budgets remain bounded. [Validation](validation/part-2176-map-mailbox/README.md).

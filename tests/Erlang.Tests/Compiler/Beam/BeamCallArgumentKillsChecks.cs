@@ -7571,6 +7571,212 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrdinalProductFields = "Reserve identities in tuple order and reuse the captured register only at its final read.";
+
+    private static void VerifyOrdinalProductFields()
+    {
+        const string source = """
+            -module(closure_products).
+            -export([run/1, open/1]).
+            -record(task,{level,produce,check}).
+            run(X) ->
+                Rows=[#task{level=1,produce=fun() -> {first,X} end,check=fun(V) -> put(first,V) end},
+                      #task{level=2,produce=fun() -> {second,X} end,check=fun(V) -> put(second,V) end}],
+                done=fold(Rows),
+                ?MODULE:open(end_of_work).
+            fold([]) -> done;
+            fold([#task{produce=Make,check=Check}|Tail]) ->
+                Check(Make()),
+                fold(Tail).
+            open(X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "closure_products.erl"));
+        var builds = Body("run").Where(op => Opcode(op) == MakeFun).ToArray();
+        if (!Body("run").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 0)
+            || !builds.Select(op => (int)Value(Items(op, "Operands").ElementAt(1))).SequenceEqual(new[] { 1, 2, 0, 3 })
+            || Body("-run/1-fun-3-").Any(op => Opcode(op) == TailExternalCall)
+            || !Body("-run/1-fun-2-").Any(op => Opcode(op) == TailExternalCall))
+        {
+            throw new InvalidOperationException(WrongOrdinalProductFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongClosureArityGroups = "Select callback arms by tuple arity without discarding the original term on failure.";
+
+    private static void VerifyClosureArityGroups()
+    {
+        const string source = """
+            -module(payload_alternatives).
+            -export([receiver/0, dispatch_item/0, different_keys/0]).
+            receiver() ->
+                fun({item,V,_}) -> pass_value(V,[{keep,all}]);
+                   ({denied,R}) -> {bad,{reason,R}};
+                   (Any) -> {bad,{whole,Any}}
+                end.
+            pass_value(V,K) -> {V,K}.
+
+            dispatch_item() ->
+                fun({item,{data,8,[X]},_}) ->
+                        case X of
+                            {row,[3,5],_,left} -> {done,lists:flatten(io_lib:format("left",[]))};
+                            {row,[3,5],_,right} -> {done,lists:flatten(io_lib:format("right",[]))};
+                            _ -> {bad,{part,X}}
+                        end;
+                   ({denied,R}) -> {bad,{reason,R}};
+                   (Any) -> {bad,{whole,Any}}
+                end.
+
+            different_keys() ->
+                fun({item,{data,8,[X]},_}) ->
+                        case X of
+                            {row,[3],_,left} -> {done,lists:reverse([x])};
+                            {row,[4],_,right} -> {done,lists:reverse([y])};
+                            _ -> {bad,{part,X}}
+                        end;
+                   ({denied,R}) -> {bad,{reason,R}};
+                   (Any) -> {bad,{whole,Any}}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "payload_alternatives.erl"));
+        if (!Body("-receiver/0-fun-0-").Any(op => Opcode(op) == SelectTupleArity)
+            || !Body("-dispatch_item/0-fun-0-").Any(op => Opcode(op) == SelectValue)
+            || Body("-dispatch_item/0-fun-0-").Count(op => Opcode(op) == Allocate) != 2)
+        {
+            throw new InvalidOperationException(WrongClosureArityGroups);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedCallbackRows = "Trim dead inputs after the checked producer and keep distinct action and verification lifetimes.";
+
+    private static void VerifyCheckedCallbackRows()
+    {
+        const string source = """
+            -module(row_callbacks).
+            -export([begin_batch/3, prepare/1, observe/2, complete/0, dispatch/2]).
+            begin_batch(X,A,B) ->
+                Options = [{input,X}],
+                {ready,_Unused} = ?MODULE:prepare(Options),
+                ?MODULE:observe(A,B),
+                revisit(A),
+                ?MODULE:complete().
+            prepare([{input,V}]) -> put(prepared,V), V.
+            observe(K,V) -> put(K,V).
+            revisit(K) -> put(seen,get(K)).
+            complete() -> get(seen).
+
+            dispatch(A,B) ->
+                Jobs = [
+                    {task,red,fun() -> throw(A) end,1,fun(X) -> {caught,X} end},
+                    {task,blue,fun() -> B end,2,fun(Y) -> Y end}
+                ],
+                walk_jobs(Jobs).
+            walk_jobs([]) -> finished;
+            walk_jobs([{task,Kind,Action,Seq,Inspect}|Rest]) ->
+                ?MODULE:observe(enter,[Seq,Kind]),
+                case Inspect((catch Action())) of
+                    {normal,V} -> ?MODULE:observe(result,[V]), ignored;
+                    {caught,Why} -> ?MODULE:observe(recovered,[Why])
+                end,
+                walk_jobs(Rest).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "row_callbacks.erl"));
+        if (!Body("begin_batch").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 2)
+            || Body("begin_batch").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("walk_jobs").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 3))
+        {
+            throw new InvalidOperationException(WrongCheckedCallbackRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedSpineInputs = "Require a nonempty head proof before strengthening a list guard and keep checked key equality.";
+
+    private static void VerifyCheckedSpineInputs()
+    {
+        const string source = """
+            -module(spine_inputs).
+            -export([group/1, edge_group/1, take_group/2, checked/2, unwrap/2, identify/1]).
+            -record(row,{path,kind,value}).
+
+            group(C) -> collect(C,[a,b]).
+            collect(C,[H|_]=L) when is_list(H) -> ?MODULE:take_group(C,L);
+            collect(C,X) -> collect(C,[X]).
+            edge_group(C) -> collect_edge(C,[[]]).
+            collect_edge(C,[H|_]=L) when is_list(H) -> ?MODULE:take_group(C,L);
+            collect_edge(C,X) -> collect_edge(C,[X]).
+            take_group(C,L) -> {C,L}.
+
+            checked({answer,1,Items},C) -> catch use_rows(Items,C,[]);
+            checked(Other,_) -> {invalid,{reply,Other}}.
+            use_rows(fail,C,_) -> throw({caught,C});
+            use_rows(Items,C,Acc) -> {Items,C,Acc}.
+
+            unwrap(#row{path=Path}=R,Table) ->
+                case lists:reverse(Path) of
+                    [end_tag|Rest] -> resolve(lists:reverse(Rest),R,Table);
+                    _ -> resolve(Path,R,Table)
+                end.
+            resolve(Path,#row{kind=Expected,value=Value}=R,Table) ->
+                case ?MODULE:identify(Path) of
+                    {yes,Key} ->
+                        case lists:keysearch(Key,1,Table) of
+                            {value,{Key,Expected}} -> Value;
+                            {value,{Key,Actual}} -> reject({wrong,{Actual,R}});
+                            false -> reject({missing,{Key,R}})
+                        end;
+                    {no,Why} -> reject({invalid,{Why,R}})
+                end.
+            identify([K]) -> {yes,K};
+            identify([]) -> {no,empty};
+            identify(_) -> malformed.
+            reject(V) -> {error,V}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "spine_inputs.erl"));
+        if (!Body("resolve").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("checked").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("unwrap").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("collect").Any(op => Opcode(op) == IsNonemptyList)
+            || !Body("unwrap").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongCheckedSpineInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -7720,6 +7926,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOrderedRequestFields();
         VerifyMeasuredFieldPairs();
         VerifyLengthDrivenCursor();
+        VerifyOrdinalProductFields();
+        VerifyClosureArityGroups();
+        VerifyCheckedCallbackRows();
+        VerifyCheckedSpineInputs();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

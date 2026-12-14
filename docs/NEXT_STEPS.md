@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 44 residual candidates, starting with checked call and tuple arguments. Keep the 806 whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2178-record-closures/README.md).
+
 Continue on the 45 residual candidates, starting with anonymous functions inside record lists. Keep the 805 whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2177-length-fields/README.md).
 
 Continue from the 46 remaining members of the 48-path selection. Use the ranked instruction groups and check the 516 paths outside this package. Complete the connected gate and uncached 1,366-file comparison before acceptance. [Validation](validation/part-2176-map-mailbox/README.md).

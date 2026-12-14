@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=snmp_ex2_simple_standard_test,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,Manager,Code}=compile:file("D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/record-closures-2178/runtime-stub.erl",[binary]),
+{module,Manager}=code:load_binary(Manager,"test",Code),
+{done,10}=M:start([],test,[]),
+io:format("ok ~p~n",[M]),halt().

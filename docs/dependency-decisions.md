@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2178 reuses C# capture analysis, record expansion, checked tuple calls and SDK collections. Apache-2.0 OTP erl_expand_records, v3_core, beam_ssa_codegen, beam_ssa_type and beam_trim guide fun identity, result checking, type proofs and frame assignment. No new dependency. [Validation](validation/part-2178-record-closures/README.md).
+
 Part 2177 reuses C# ordered call moves, record projections, bit match commands and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_codegen, beam_ssa_bsm, beam_call_types and beam_block guide projection lifetimes, cursor reuse, typed operands and move scheduling. No new dependency. [Validation](validation/part-2177-length-fields/README.md).
 
 Part 2176 reuses direct C# lifetime plans, ordered moves, record analyses, typed operands and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_recv, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types and beam_trim guide selective receive, frame assignment, type encoding and trimming. No new dependency. [Validation](validation/part-2176-map-mailbox/README.md).

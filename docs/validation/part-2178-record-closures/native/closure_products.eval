@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=closure_products,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+end_of_work=M:run(value),
+{first,value}=erase(first),
+{second,value}=erase(second),
+{error,undef}=Reason(fun()->M:missing() end),
+io:format("ok ~p~n",[M]),halt().
