@@ -14708,6 +14708,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNumberedFrames = "Split the singleton and recursive frame after extracting the head and tail. Keep the index increment after the call.";
+
+    private static void VerifyNumberedListFrames()
+    {
+        const string source = """
+            -module(numbered_map).
+            -export([run/3,open/3]).
+            run(A,B,L) when is_list(L) -> walk(A,B,L,2,[]).
+            walk(A,B,[H],I,S) ->
+                R=combine(A,B,H,I,last),
+                {ready,lists:reverse([{I,R}|S])};
+            walk(A,B,[H|T],I,S) ->
+                R=combine(A,B,H,I,more),
+                walk(A,B,T,I+2,[{I,R}|S]).
+            open(A,B,L) -> step(A,B,L,0,[]).
+            step(A,B,[H],I,S) ->
+                R=combine(A,B,H,I,last),
+                {ready,lists:reverse([{I,R}|S])};
+            step(A,B,[H|T],I,S) ->
+                R=combine(A,B,H,I,more),
+                step(A,B,T,I+2,[{I,R}|S]).
+            combine(A,B,H,I,F) -> {A,B,H,I,F}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "numbered_map.erl"));
+        var walk = Body("walk");
+        var widths = walk.Where(op => Opcode(op) == Allocate).Select(op => (int)Value(Items(op, "Operands").First())).ToArray();
+        int split = Array.FindIndex(walk, op => Opcode(op) == IsNil);
+        int increment = Array.FindIndex(walk, op => Opcode(op) == GcBifTwo);
+        if (widths is not [2, 5] || split <= 0 || Opcode(walk[split - 1]) != GetList
+            || split >= Array.FindIndex(walk, op => Opcode(op) == Allocate)
+            || increment <= Array.FindLastIndex(walk, op => Opcode(op) == LocalCall)
+            || !walk.Any(op => Opcode(op) == TrimFrame)
+            || !Body("step").Any(op => Opcode(op) == IsNonemptyList))
+        {
+            throw new InvalidOperationException(WrongNumberedFrames);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCaughtPair = "A caught result and its payload need distinct live slots through guarded dispatch.";
 
     private static void VerifyCaughtPairSlots()
@@ -15553,6 +15600,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedFieldPlans();
         VerifyTaggedTransfers();
         VerifyCaughtPairSlots();
+        VerifyNumberedListFrames();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

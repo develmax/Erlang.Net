@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2233 checks index order and separate lifetimes in nonempty recursive list traversal. megaco_messenger_misc still differs as a file. [Validation](validation/part-2233-numbered-list-branches/README.md).
+
 Part 2232 checks protected dynamic calls with guarded pair returns and local error effects. The complete megaco_messenger_misc image still differs. [Validation](validation/part-2232-caught-pairs/README.md).
 
 Part 2231 checks the local result tag set and preserves a third-tag failure. The complete megaco_messenger_misc image still differs. [Validation](validation/part-2231-tagged-transfers/README.md).

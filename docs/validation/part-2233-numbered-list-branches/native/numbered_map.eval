@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=numbered_map,
+{module,M}=code:load_abs(filename:rootname(File)),
+{ready,[{2,{a,b,c,2,last}}]}=M:run(a,b,[c]),
+{ready,[{2,{a,b,c,2,more}},{4,{a,b,d,4,last}}]}=M:run(a,b,[c,d]),
+{'EXIT',{function_clause,_}}=(catch M:run(a,b,[])),
+{'EXIT',{function_clause,_}}=(catch M:open(a,b,[c|bad])),
+{ready,[{0,{a,b,c,0,last}}]}=M:open(a,b,[c]),
+io:format("ok~n"),halt().

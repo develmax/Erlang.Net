@@ -2464,6 +2464,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (TryEmitIncreasingConsLoop(function) || TryEmitPairedListAccumulator(function)
+                || TryEmitNumberedListBranches(function, owner.nextLabel - 2)
                 || TryEmitCounteredTupleConsAccumulator(function, owner.nextLabel - 2)
                 || TryEmitDeferredTupleAccumulator(function, owner.nextLabel - 2)
                 || TryEmitClosedMaskFold(function) || TryEmitCountedMaskAccumulator(function) || TryEmitGuardedMaskAccumulatorEntry(function)

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with record proofs through recursive forwarding and checked field replacement. [Validation](validation/part-2233-numbered-list-branches/README.md).
+
 Extend the catch result lifetime analysis to recursive list consumption with checked record inputs and nonreturning alternatives. [Validation](validation/part-2232-caught-pairs/README.md).
 
 Continue on 21 candidates with common guarded case continuations across protected calls. [Validation](validation/part-2231-tagged-transfers/README.md).
