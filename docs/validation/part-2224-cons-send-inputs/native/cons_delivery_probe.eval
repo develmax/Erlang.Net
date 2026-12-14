@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=cons_delivery_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+P=self(), I=[P|tail], K={a,b},
+[[I]]=M:run(left,[[I,K]]),[data]=get(K),
+receive {tail,add,data} -> ok after 1000 -> error(missing) end,
+[[I]]=M:run(right,[[I]]),receive {tail,remove,data}->ok after 1000 -> error(missing) end,
+try M:run(right,[[K]]) of _ -> error(accepted) catch error:function_clause->ok end,
+true=M:keep(I,x),receive {I,tail,x}->ok after 1000 -> error(alias) end,
+{a,[I]}=M:shadow(a,[{I,42}]),receive {tail,42,item}->ok after 1000 -> error(shadow) end,
+io:format("ok~n"),halt().

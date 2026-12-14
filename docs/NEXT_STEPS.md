@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 22 candidates with nested tuple construction, guarded callbacks and exception paths. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
 Continue on 22 candidates, starting with cons extraction, captured atom types and guarded tuple dispatch. [Validation](validation/part-2223-comparison-effects/README.md).
 
 Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2222-record-transfers/README.md).

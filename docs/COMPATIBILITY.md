@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2224 preserves the list head across message construction. The containing release file still differs. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
 Part 2223 preserves a proven boolean across an optional call. The containing release file still differs. [Validation](validation/part-2223-comparison-effects/README.md).
 
 Part 2222 allows in-place record updates after proving ownership at all private call sites. The release file still differs. [Validation](validation/part-2222-record-transfers/README.md).

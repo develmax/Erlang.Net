@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2224 reuses ProperListEntryFacts, decoded instructions and compact register writing against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
 Part 2223 reuses NumericComparisonBif, stack allocation and call lowering against pinned Apache-2.0 OTP beam_ssa_bool, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2223-comparison-effects/README.md).
 
 Part 2222 reuses HasOnlyLocalCalls, HasProvenRecordInput, closure capture analysis and compact instruction decoding against pinned Apache-2.0 OTP beam_ssa_alias, beam_ssa_destructive_update and beam_ssa_codegen. No new dependency. [Validation](validation/part-2222-record-transfers/README.md).

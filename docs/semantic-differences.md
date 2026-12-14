@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2224 keeps unproven exports untyped and drops outer facts for shadowed generator names. The private probe still differs in constant argument propagation. [Validation](validation/part-2224-cons-send-inputs/README.md).
+
 Part 2223 preserves the badarg path for unknown predicates and numeric equality for numeric literals. [Validation](validation/part-2223-comparison-effects/README.md).
 
 Part 2222 keeps ordinary updates for public, escaped or shared arguments. Record aliases captured by callbacks do not qualify. [Validation](validation/part-2222-record-transfers/README.md).

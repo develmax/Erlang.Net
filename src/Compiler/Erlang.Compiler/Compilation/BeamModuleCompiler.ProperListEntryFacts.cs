@@ -237,6 +237,34 @@ internal sealed partial class BeamModuleCompiler
         (listResultFactSource ?? this).ReadPrivateEntryFacts(includeListResults: true)
             ?.Proves(signature, argument, nonempty: false) == true;
 
+    private ProperListEntryFacts? capturedEntryAtoms;
+
+    private bool HasCapturedAtomInput((string Name, int Arity) signature, int index)
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasCapturedAtomInput(signature, index);
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 }
+            || exportedFunctions.Contains(signature) || !properListSourceFunctions.ContainsKey(signature))
+        {
+            return false;
+        }
+
+        capturedEntryAtoms ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: false,
+            includeAtomDomains: true,
+            trackCapturedAtoms: true
+        );
+
+        return capturedEntryAtoms.ReadAtoms(signature, index) is { Count: > 0 };
+    }
+
     private IReadOnlySet<Atom>? ReadStructuralEntryAtoms((string Name, int Arity) signature, int argument) =>
         (layoutProbeSource ?? this).ReadPrivateEntryFacts(includeAtomDomains: true)?.ReadAtoms(signature, argument);
 
@@ -384,6 +412,7 @@ internal sealed partial class BeamModuleCompiler
         private readonly BeamModuleCompiler owner;
         private readonly bool includeListResults;
         private readonly bool includeAtomDomains;
+        private readonly bool trackCapturedAtoms;
         private readonly bool trackAlternatives;
         private readonly bool trackPairSpines;
         private readonly bool trackProjectionTypes;
@@ -406,7 +435,8 @@ internal sealed partial class BeamModuleCompiler
             bool trackAlternatives = false,
             bool trackPairSpines = false,
             bool trackProjectionTypes = false,
-            bool trackOutcomeRows = false
+            bool trackOutcomeRows = false,
+            bool trackCapturedAtoms = false
         )
         {
             this.owner = owner;
@@ -416,6 +446,7 @@ internal sealed partial class BeamModuleCompiler
             this.trackPairSpines = trackPairSpines;
             this.trackProjectionTypes = trackProjectionTypes;
             this.trackOutcomeRows = trackOutcomeRows;
+            this.trackCapturedAtoms = trackCapturedAtoms;
             this.functions = functions;
             this.exports = exports.ToHashSet();
             var escaped = functions.Values.SelectMany(function => LocalFunctionEntries.ClauseExpressions(function.Clauses))
@@ -665,7 +696,28 @@ internal sealed partial class BeamModuleCompiler
 
                     return suffix;
                 case Expr.ListComprehension comprehension:
-                    ObserveUnknownCalls(comprehension);
+                    if (trackCapturedAtoms && comprehension is
+                        {
+                            Items: [Expr.Variable item],
+                            Qualifiers: [
+                                ComprehensionQualifier.Generator { Pattern: Pattern.Variable fresh, Source: Expr.Variable },
+                                ComprehensionQualifier.Filter { Expression: Expr.Call filter }]
+                        }
+                        && item.Name == fresh.Name
+                        && filter.Arguments.All(argument => argument is Expr.Variable or Expr.Literal))
+                    {
+                        // The generator shadows outer variables of the same
+                        // name. The remaining variables are free in the loop.
+                        var loop = new Dictionary<string, Fact>(scope, StringComparer.Ordinal)
+                        {
+                            [fresh.Name] = Fact.Unknown
+                        };
+                        ReadCall(filter, loop);
+                    }
+                    else
+                    {
+                        ObserveUnknownCalls(comprehension);
+                    }
 
                     // Every normal comprehension result is a nil-terminated list.
                     return new Fact(Shape.ProperList);
@@ -888,17 +940,21 @@ internal sealed partial class BeamModuleCompiler
         {
             // beam_ssa_type:sig_make_fun supplies any for the formal
             // arguments and the creation-site types for free variables.
-            // Pass only the pair property tracked by this entry proof.
-            var pairs = new Dictionary<string, Fact>(StringComparer.Ordinal);
+            // Keep only the properties requested by the entry analysis.
+            var captures = new Dictionary<string, Fact>(StringComparer.Ordinal);
             foreach (var (name, fact) in scope)
             {
-                if (fact.IsTuplePair && name != closure.SelfName)
+                if ((fact.IsTuplePair || trackCapturedAtoms && fact.Atoms is not null) && name != closure.SelfName)
                 {
-                    pairs.Add(name, Fact.Unknown with { IsTuplePair = true });
+                    captures.Add(name, Fact.Unknown with
+                    {
+                        IsTuplePair = fact.IsTuplePair,
+                        Atoms = trackCapturedAtoms ? fact.Atoms : null
+                    });
                 }
             }
 
-            if (pairs.Count != 0)
+            if (captures.Count != 0)
             {
                 // Each head can introduce a different binding. Discard
                 // the outer fact for all arms if any head shadows it.
@@ -908,13 +964,13 @@ internal sealed partial class BeamModuleCompiler
                     {
                         foreach (string name in Semantics.Variables(pattern))
                         {
-                            pairs.Remove(name);
+                            captures.Remove(name);
                         }
                     }
                 }
             }
 
-            ReadClauses(closure.Clauses, [], pairs);
+            ReadClauses(closure.Clauses, [], captures);
         }
 
         private Fact ReadSequence(Expr.Sequence sequence, Dictionary<string, Fact> scope)

@@ -1722,7 +1722,16 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitNilTest(XRegisterTag, emptyPrefix.Input, functionInfo);
                 }
 
-                foreach (var (index, literal) in selectedLiteral || selectedAtom ? [] : literals)
+                // A tuple head in an earlier argument is checked before a
+                // later literal. Both tests must have the same failure edge,
+                // with no intervening field extraction or shared dispatch.
+                bool afterTuple = !selectedLiteral && !selectedAtom && !arityBranch && !checkedHead
+                    && !partitionTupleAndAtom && tupleSelection is null && tupleCheckFailure == failure
+                    && cons.Count == 0 && fieldTests.Count == 0 && equalities.Count == 0
+                    && tuples is [{ Tag: null, Fields.Count: 0 }] && literals is [{ Value: Atom }]
+                    && tuples[0].Input < literals[0].Index && reorderedListInput < 0
+                    && CanUseEntryTypeFacts();
+                foreach (var (index, literal) in selectedLiteral || selectedAtom || afterTuple ? [] : literals)
                 {
                     if (literal is Nil)
                     {
@@ -1926,6 +1935,22 @@ internal sealed partial class BeamModuleCompiler
                     {
                         EmitTuple(tuple, shapeChecked: checkAllTupleShapes);
                     }
+                }
+
+                if (afterTuple)
+                {
+                    var (input, atom) = literals[0];
+                    owner.Op(ExactEqualTest, LabelTag, failure);
+                    if (owner.HasCapturedAtomInput((sourceFunction.Name, sourceFunction.Arity), input))
+                    {
+                        owner.EmitTypedRegister(input, AtomTypeBits);
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, input);
+                    }
+
+                    owner.LiteralOperand(atom);
                 }
 
                 bool EmitCheckedRepeatedFieldComparison()

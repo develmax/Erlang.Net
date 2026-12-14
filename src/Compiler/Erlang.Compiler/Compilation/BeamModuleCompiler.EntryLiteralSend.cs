@@ -4,6 +4,95 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // Place the allocation at the last point before splitting the
+    // list. The incoming list dies at get_list, so its register is
+    // available for the tail. The head survives until the final move.
+    private byte[]? CompactConsSendInputs(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(Send)
+            || !code.Span.Contains(GetList) || !code.Span.Contains(AllocateHeap)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 0; index + 4 < body.Count; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: GetList, Operands: [
+                    { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true } input,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } head,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } tail]
+                }
+                || head.Value <= 1 || tail.Value != head.Value + 1
+                || body[index + 1] is not
+                {
+                    Definition.Opcode: AllocateHeap,
+                    Operands: [{ Value.IsZero: true }, { Kind: BeamOperandParameters.Unsigned } words, var live]
+                }
+                || live.Value != tail.Value + 1
+                || body[index + 2] is not
+                {
+                    Definition.Opcode: PutTuple,
+                    Operands: [{ Kind: BeamOperandParameters.X, Value.IsOne: true }, _, ..]
+                } tuple
+                || !IsMove(body[index + 3], head, input))
+            {
+                continue;
+            }
+
+            int send = index + 4;
+            while (send < body.Count && body[send].Definition.Opcode == Line)
+            {
+                send++;
+            }
+
+            // No other input may depend on the old X0 or on a register
+            // that the narrower allocation would discard.
+            var fields = tuple.Operands.Skip(2).ToArray();
+            if (send == body.Count || body[send].Definition.Opcode != Send
+                || !fields.Contains(tail)
+                || fields.Any(field => field.Kind != BeamOperandParameters.X || field.TypeIndex is not null
+                    || field.Value.IsZero || field.Value > tail.Value))
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..body[index].Offset]);
+            output.WriteByte(AllocateHeap);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, words.Value);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, head.Value);
+            output.WriteByte(GetList);
+            WriteRegister(output, input);
+            WriteRegister(output, head);
+            WriteRegister(output, input);
+            output.WriteByte(PutTuple);
+            WriteRegister(output, tuple.Operands[0]);
+            output.WriteByte(ExtendedListOperand);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, fields.Length);
+            foreach (var field in fields)
+            {
+                WriteRegister(output, field == tail ? input : field);
+            }
+
+            copied = body[index + 3].Offset;
+            index = send;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     private sealed partial class GeneralEmitter
     {
         // Specialize only the nil branch at the head. The alternative

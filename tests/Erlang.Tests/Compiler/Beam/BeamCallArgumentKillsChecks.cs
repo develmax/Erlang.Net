@@ -14328,6 +14328,67 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongConsDelivery = "Allocate before splitting a dying cons and only annotate an atom proven on every incoming edge.";
+
+    private static void VerifyConsDelivery()
+    {
+        const string source = """
+            -module(cons_delivery_probe).
+            -export([run/2,open/3,keep/2,shadow/2]).
+            run(left,Rows) -> collect(add,Rows);
+            run(right,Rows) -> collect(remove,Rows).
+            collect(Op,Rows) ->
+                lists:map(fun(Items) -> accepted(Items,Op) end,Rows).
+            accepted(Items,Op) -> [Item || Item <- Items, deliver(Item,Op,data)].
+            deliver([Pid|Rest],Op,Data) ->
+                Pid ! {Rest,Op,Data},
+                true;
+            deliver({_,_}=Pair,add,Data) ->
+                erlang:put(Pair,[Data]),
+                false.
+            open([Pid|Rest],Op,Data) ->
+                Pid ! {Rest,Op,Data},
+                true;
+            open({_,_}=Pair,add,Data) ->
+                erlang:put(Pair,[Data]),
+                false.
+            keep([Pid|Rest]=All,Msg) -> Pid ! {All,Rest,Msg}, true.
+            shadow(Op,Items) -> {Op,[K || {K,Op} <- Items, open(K,Op,item)]}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cons_delivery_probe.erl"));
+        if (!Check("deliver", typed: true) || !Check("open", typed: false))
+        {
+            throw new InvalidOperationException(WrongConsDelivery);
+        }
+
+        bool Check(string name, bool typed)
+        {
+            var ops = Body(name);
+            int split = Array.FindIndex(ops, item => Opcode(item) == GetList);
+            int tuple = Array.FindIndex(ops, item => Opcode(item) == TestArity);
+            if (split <= 0 || Opcode(ops[split - 1]) != AllocateHeap
+                || Value(Items(ops[split - 1], "Operands").Last()) != 3
+                || Value(Items(ops[split], "Operands").Last()) != 0
+                || tuple < 0 || Opcode(ops[tuple + 1]) != ExactEqualTest)
+            {
+                return false;
+            }
+
+            var operand = Items(ops[tuple + 1], "Operands").ElementAt(1);
+
+            return (operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int) == typed;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15040,6 +15101,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPreTrimOrder();
         VerifyRecordTransfers();
         VerifyComparisonEffects();
+        VerifyConsDelivery();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();
