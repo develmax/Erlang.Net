@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2169 adds 4 whole-file matches and retains 769 controls. On 783 checked Windows paths, 773 match and 10 differ. [Validation](validation/part-2169-parser-stacks/README.md).
+
 Part 2168 adds 2 whole-file matches and retains 767 controls. On 797 checked Windows paths, 769 match and 28 differ. [Validation](validation/part-2168-partition-folds/README.md).
 
 Part 2167 adds 4 whole-file matches and retains 763 controls. On 797 checked Windows paths, 767 match and 30 differ. [Validation](validation/part-2167-state-columns/README.md).

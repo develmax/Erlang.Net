@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=transfer_probe,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{keep,0,[z]} = M:closed(z),
+{other,1,[]} = M:closed(a),
+{keep,3,[]} = M:closed(c),
+{error,{unexpected,{state,2}}} = Reason(fun() -> M:closed(b) end),
+{error,{unexpected,{state,0.0}}} = Reason(fun() -> M:exported(0.0,[]) end),
+{error,{unexpected,{state,other}}} = Reason(fun() -> M:exported(other,[]) end),
+{same,0,tag} = M:uneven(tag),
+io:format("ok ~p~n",[M]),halt().

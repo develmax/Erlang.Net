@@ -931,12 +931,23 @@ internal sealed partial class BeamModuleCompiler
                 owner.LiteralOperand(prefix);
             }
 
-            owner.EmitTupleArityDispatch(
-                noMatch,
-                cases,
-                input,
-                typeFailure: nonTuple
-            );
+            int projectedBits = function.Arity == 1 && CanEmitClosedTryTuple(function) && fallback is null && atomArms.Length == 0
+                && function.Clauses.All(row => row is { Guard: null, Patterns: [Erlang.Pattern.Tuple], Body: Expr.Variable })
+                ? owner.ReadProjectedArgumentType((function.Name, function.Arity), input) : 0;
+            if (projectedBits == TupleTypeBits)
+            {
+                owner.EmitKnownTupleArities(noMatch, cases, input);
+            }
+            else
+            {
+                owner.EmitTupleArityDispatch(
+                    noMatch,
+                    cases,
+                    input,
+                    typeFailure: nonTuple,
+                    selectorType: (projectedBits & TupleTypeBits) != 0 ? projectedBits : 0
+                );
+            }
 
             int argumentBase = nextSlot;
             int[] arguments = Enumerable.Range(0, function.Arity).Select(_ => Slot()).ToArray();

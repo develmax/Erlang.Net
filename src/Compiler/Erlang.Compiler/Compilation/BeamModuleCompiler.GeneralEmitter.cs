@@ -500,7 +500,9 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (owner.receiveScratchRegisters is null && (TryEmitProtectedInputFallback(function) || TryEmitProtectedConversion(function)
+            if (owner.receiveScratchRegisters is null && (TryEmitProjectedTagActions(function)
+                    || TryEmitClosedElementProjection(function)
+                    || TryEmitProtectedInputFallback(function) || TryEmitProtectedConversion(function)
                 || TryEmitOptionalListPair(function, owner.nextLabel - 2) || TryEmitMappedFieldHelper(function)))
             {
                 return;
@@ -690,6 +692,14 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitClosedIdentityAlternatives(function)
                     || TryEmitGroupedPairCursor(function, failure)
                     || TryEmitPairedListChoice(function)
+                    || TryEmitSizedReferencePair(function, failure)
+                    || TryEmitProtectedExceptionProjection(function)
+                    || TryEmitAtomPrefixProjection(function, failure)
+                    || TryEmitPairedStackCursor(function, failure)
+                    || TryEmitStackFinish(function)
+                    || TryEmitStackPush(function)
+                    || TryEmitStackReduction(function)
+                    || TryEmitAliasedTransferTable(function)
                     || TryEmitMembershipFoldFailure(function)
                     || TryEmitMonitorReplies(function)
                     || TryEmitCountedScanRetry(function)

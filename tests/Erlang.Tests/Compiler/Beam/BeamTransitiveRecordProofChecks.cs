@@ -78,7 +78,15 @@ internal static class BeamTransitiveRecordProofChecks
         Check(Cycle, 2);
         BeamModule interior = Check(Interior, 1);
         BeamModule overwritten = Check(Overwritten, 2);
-        Check(WithoutCallers, 1);
+        // Preserve the caller-free proof check before dead function elimination.
+        Check(WithoutCallers.Replace("-export", "-compile(no_module_opt).\n-export", StringComparison.Ordinal), 1);
+        byte[] optimized = CodeGeneration.CompileBeamModule(WithoutCallers, File);
+        var names = ((IEnumerable)Property(Code(optimized), "Functions")).Cast<object>()
+            .Select(function => (string)Property(function, "Name")).ToArray();
+        if (!names.SequenceEqual(["identity", "module_info", "module_info"]))
+        {
+            throw new InvalidOperationException(BeamTransitiveRecordProofDiagnostics.UnexpectedReachableFunctions);
+        }
 
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);

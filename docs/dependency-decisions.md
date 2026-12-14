@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2169 reuses the C# emitter, register allocator, reachability graph and SDK collections. Pinned Apache-2.0 OTP yecc, sys_core_fold, beam_clean, beam_ssa_type and beam_ssa_pre_codegen guide reductions, entry facts and frame planning. No new library. [Validation](validation/part-2169-parser-stacks/README.md).
+
 Part 2168 reuses the C# emitter, register allocator, cursor graph and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_type and beam_jump guide guard order, argument slots, projected list facts and literal moves. No new library. [Validation](validation/part-2168-partition-folds/README.md).
 
 Part 2167 reuses the C# emitter, register allocator, cursor graph and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_destructive_update and beam_ssa_codegen guide guard order, frame layout, alias checks and local continuations. No new library. [Validation](validation/part-2167-state-columns/README.md).

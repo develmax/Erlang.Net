@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\yeccparser.beam",
+      "Status": "Different",
+      "Source": "lib\\parsetools-2.8\\src\\yeccparser.erl",
+      "Detail": "Original length 30420, generated length 30500. AtU8 1333-\u003E1346, Code 5406-\u003E5445, ImpT 268-\u003E280, ExpT 64-\u003E64, LocT 724-\u003E736, Attr 4157-\u003E4157, Line 403-\u003E407",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_b64Bin.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_b64Bin.erl",
+      "Detail": "Original length 18908, generated length 18988. AtU8 955-\u003E968, Code 3571-\u003E3612, ImpT 244-\u003E256, ExpT 64-\u003E64, LocT 412-\u003E424, Attr 2090-\u003E2090, Line 284-\u003E288",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

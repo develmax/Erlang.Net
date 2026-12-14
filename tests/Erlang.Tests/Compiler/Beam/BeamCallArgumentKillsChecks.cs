@@ -5077,6 +5077,99 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedTransfer = "Merge equal destinations without removing the integer gap or the unknown and repeated argument checks.";
+
+    private static void VerifySharedTransfer()
+    {
+        const string source = """
+            -module(transfer_probe).
+            -export([closed/1, exported/2, uneven/1]).
+
+            closed(A) -> loop([A], 0).
+            loop([a|R], _) -> loop(R, 1);
+            loop([b|R], _) -> loop(R, 2);
+            loop([c|R], _) -> loop(R, 3);
+            loop(L, S) -> route(S, L).
+
+            route(0=S, L) -> keep(S,L);
+            route(1=S, L) -> other(S,L);
+            route(3=S, L) -> keep(S,L);
+            route(S, _) -> erlang:error({unexpected,{state,S}}).
+
+            exported(0=S, L) -> keep(S,L);
+            exported(1=S, L) -> other(S,L);
+            exported(3=S, L) -> keep(S,L);
+            exported(S, _) -> erlang:error({unexpected,{state,S}}).
+
+            uneven(L) -> duplicate(0, L, L).
+            duplicate(0=S, L, L) -> same(S,L,L);
+            duplicate(0=S, A, B) -> same(S,A,B);
+            duplicate(_, _, _) -> none.
+            same(S,L,L) -> {same,S,L};
+            same(_,_,_) -> different.
+
+            keep(S,L) -> {keep,S,L}.
+            other(S,L) -> {other,S,L}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "transfer_probe.erl"));
+        if (!Body("route").Any(op => Opcode(op) == SelectValue)
+            || Body("duplicate").Count(op => Opcode(op) == ExactEqualTest) < 2
+            || !Body("exported").Any(op => Opcode(op) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongSharedTransfer);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongReachableStack = "Preserve local fun references, remove unreferenced private calls, and retain both rejection edges for open stacks.";
+
+    private static void VerifyReachableStack()
+    {
+        const string source = """
+            -module(beam_reachable_stack).
+            -export([keep/0, walk/1, try_value/1, entry/2]).
+            keep() -> fun reached/1.
+            reached(X) -> {ok,X}.
+            dropped() -> unused(42).
+            unused(X) -> erlang:error({absent,X}).
+            walk(X) -> read(element(1,X),X).
+            read(_,Tuple) -> element(2,Tuple).
+            try_value(Tuple) -> try element(2,Tuple) catch _:_ -> none end.
+            entry(State,Values) -> step(any,action,State,Values,first,second,last).
+            step(_,Tag,States,Stack,T,Ts,Extra) ->
+                [_|Rest]=States,
+                New=begin [A,B|Tail]=Stack, [begin [B|A] end|Tail] end,
+                resume(hd(Rest),Tag,Rest,New,T,Ts,Extra).
+            resume(S,Tag,Rest,Stack,T,Ts,Extra) -> {S,Tag,Rest,Stack,T,Ts,Extra}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_reachable_stack.erl"));
+        var functions = Items(code, "Functions").Select(item => (string)Property(item, "Name")).ToHashSet();
+
+        if (!functions.Contains("reached") || functions.Contains("dropped") || functions.Contains("unused")
+            || Body("step").Count(op => Opcode(op) == BadMatch) != 2
+            || Body("step").Count(op => Opcode(op) == BifOne) < 1)
+        {
+            throw new InvalidOperationException(WrongReachableStack);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5187,6 +5280,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTransferredProducts();
         VerifyPartitionRows();
         VerifyGroupedCursor();
+        VerifySharedTransfer();
+        VerifyReachableStack();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

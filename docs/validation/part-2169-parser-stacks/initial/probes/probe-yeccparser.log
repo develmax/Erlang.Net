@@ -1,0 +1,12 @@
+[{returned,{ok,{{symbol,1,'Nonterminals'},[{symbol,1,expr}]}}},
+ {returned,{error,{999999,yeccparser,["syntax error before: ",[]]}}},
+ {returned,{error,{2,yeccparser,["syntax error before: ","unknown_symbol"]}}},
+ {error,function_clause},
+ {error,badarg}]
+[{returned,{ok,{{symbol,1,'Nonterminals'},[{symbol,1,expr}]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,yeccparser,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok yeccparser

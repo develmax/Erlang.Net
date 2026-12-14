@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=stack_columns,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{q,k,[q],[[b,a]],1,2,3}=M:closed(),
+{q,k,[q],[[b,a]],1,2,3}=M:entry([p,q],[[a],b]),
+{p,k,[p],[{word,7,[]}],1,2,3}=M:column([p],[{key,7}]),
+{error,{badmatch,bad}}=Reason(fun()->M:column([p],[bad]) end),
+{error,{badmatch,[]}}=Reason(fun()->M:entry([],[]) end),
+{error,badarg}=Reason(fun()->M:entry([p],[[a],b]) end),
+io:format("ok ~p~n",[M]),halt().

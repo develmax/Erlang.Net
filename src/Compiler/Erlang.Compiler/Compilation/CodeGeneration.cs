@@ -270,17 +270,21 @@ public static partial class CodeGeneration
         {
             functions = BeamImmediateEffectClosures.Inline(functions);
         }
-        if (module.HasResolvedDiameterRecordTransform)
+        // As in sys_core_fold and beam_clean, start at public entries and
+        // keep edges through both direct calls and local fun references.
+        // A dynamic remote dispatch cannot reach a private local definition.
+        // Keep the conservative opaque-dispatch check for transformed code.
+        if (module.HasResolvedDiameterRecordTransform || coreMapCallsEnabled && !module.DisableModuleOptimization)
         {
             (functions, lines) = BeamSourceReachability.Retain(
                 functions,
                 lines,
-                IsTransformedRoot,
-                module.Name
+                IsEmissionRoot,
+                module.HasResolvedDiameterRecordTransform ? module.Name : null
             );
         }
 
-        bool IsTransformedRoot(FunctionDefinition function)
+        bool IsEmissionRoot(FunctionDefinition function)
         {
             var signature = (function.Name, function.Arity);
 

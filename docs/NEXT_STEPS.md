@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with nested inline targets and constructor projections in the 10 parser residuals. Retain the 773 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2169-parser-stacks/README.md).
+
 Continue with shared generator and reduction logic in parser modules and the 28 local residuals. Retain the 769 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2168-partition-folds/README.md).
 
 Continue with shared list and option folds in make and ct_make and the 30 local residuals. Retain the 767 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2167-state-columns/README.md).

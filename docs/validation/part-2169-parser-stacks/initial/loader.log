@@ -1,0 +1,23 @@
+{error,beam_disasm,
+    {internal,
+        {function_clause,
+            [{gb_trees,get_1,[306,nil],[{file,"gb_trees.erl"},{line,261}]},
+             {beam_disasm,resolve_inst,4,
+                 [{file,"beam_disasm.erl"},{line,1522}]},
+             {beam_disasm,'-resolve_names/8-lc$^0/1-0-',8,
+                 [{file,"beam_disasm.erl"},{line,822}]},
+             {beam_disasm,'-resolve_names/8-lc$^0/1-0-',8,
+                 [{file,"beam_disasm.erl"},{line,822}]},
+             {beam_disasm,'-beam_disasm_code/9-lc$^0/1-0-',8,
+                 [{file,"beam_disasm.erl"},{line,357}]},
+             {beam_disasm,'-beam_disasm_code/9-lc$^0/1-0-',8,
+                 [{file,"beam_disasm.erl"},{line,359}]},
+             {beam_disasm,process_chunks,1,
+                 [{file,"beam_disasm.erl"},{line,225}]},
+             {beam_disasm,file,1,[{file,"beam_disasm.erl"},{line,181}]}]}}}
+{error,badfile}
+=ERROR REPORT==== 14-Dec-2026::10:06:14.008000 ===
+beam\beam_load.c(436): Error loading function yeccparser:yeccpars2_20/7: op bif1: I:
+  invalid opcode
+
+

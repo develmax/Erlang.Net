@@ -212,6 +212,21 @@ internal sealed partial class BeamModuleCompiler
         }
 
         project?.Invoke();
+        EmitKnownTupleArities(
+            fallback,
+            cases,
+            register,
+            registerTag
+        );
+    }
+
+    private void EmitKnownTupleArities(
+        int fallback,
+        IReadOnlyList<(int Arity, int Label)> cases,
+        int register = 0,
+        int registerTag = XRegisterTag
+    )
+    {
         instructions.WriteByte(SelectTupleArity);
         EmitTypedRegister(register, TupleTypeBits, registerTag: registerTag);
         Operand(LabelTag, fallback);

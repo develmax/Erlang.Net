@@ -1,0 +1,12 @@
+[{returned,{error,{999999,xref_parser,["syntax error before: ",[]]}}},
+ {returned,{error,{999999,xref_parser,["syntax error before: ",[]]}}},
+ {returned,{error,{2,xref_parser,["syntax error before: ","unknown_symbol"]}}},
+ {error,function_clause},
+ {error,badarg}]
+[{returned,{error,{2,xref_parser,["syntax error before: ",[]]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,xref_parser,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok xref_parser
