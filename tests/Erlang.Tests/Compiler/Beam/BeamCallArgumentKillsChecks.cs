@@ -13947,6 +13947,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFoldBranches = "Allocate after both record checks and release the projected value before replacing the field.";
+
+    private static void VerifyRecordFoldAlternatives()
+    {
+        const string source = """
+            -module(fold_branch_probe).
+            -export([update/3,check/2]).
+            -record(state, {id, entries, seen}).
+            update(_,false,S) -> S;
+            update(Op,{_,_}=Pair,#state{entries=D}=S) ->
+                S#state{entries=maps:fold(fun(K,V,A) -> action(Op,Pair,K,V,A) end,D,D)}.
+            action(Op,Pair,K,V,A) -> maps:put(K,{Op,Pair,V},A).
+            check(K,#state{seen=Set}=S) ->
+                case sets:is_element(K,Set) of
+                    false ->
+                        erlang:put(observed,K),
+                        S#state{seen=sets:add_element(K,Set)};
+                    true -> S
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "fold_branch_probe.erl"));
+        var update = Body("update");
+        var check = Body("check");
+        int make = Array.FindIndex(update, op => Opcode(op) == MakeFun);
+        int test = Array.FindIndex(update, op => Opcode(op) == IsTaggedTuple);
+        int allocation = Array.FindIndex(update, op => Opcode(op) == AllocateHeap);
+        if (test < 0 || allocation <= test || make <= allocation
+            || Value(Items(update[allocation], "Operands").First()) != 1
+            || Items(update[make], "Operands").Skip(3).Any(op => (string)Property(op, "Kind") != "x")
+            || !check.Any(op => Opcode(op) == CaseEnd)
+            || !check.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 2))
+        {
+            throw new InvalidOperationException(WrongFoldBranches);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14651,6 +14696,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedRowLoops();
         VerifyCapturedFilterFrames();
         VerifyTailCopyCycles();
+        VerifyRecordFoldAlternatives();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2217 reuses ReadSelectedRecordAlias, EmitGeneralClosure and EmitStackRecordUpdate against pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2217-record-fold-branches/README.md).
+
 Part 2216 reuses WriteCallArgumentCycle, tuple dominance checks and register encoding against pinned Apache-2.0 OTP beam_ssa_codegen:break_up_cycle. No new dependency. [Validation](validation/part-2216-tail-copy-cycles/README.md).
 
 Part 2215 reuses IsExhaustiveLocalBooleanSelector and EmitClosedListFilter against pinned Apache-2.0 OTP beam_ssa_type and beam_trim. No new dependency. [Validation](validation/part-2215-captured-filter-frames/README.md).

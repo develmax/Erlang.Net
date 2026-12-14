@@ -616,6 +616,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitConditionalProjectionIdentity(function)
                     || TryEmitNestedMapCursor(function, failure)
                     || TryEmitProjectedPairCursor(function, failure)
+                    || TryEmitConditionalRecordUpdate(function, failure)
+                    || TryEmitRecordFoldAlternative(function, failure)
                     || TryEmitCallbackProjectionUpdate(function)
                     || TryEmitInsertedProductArgument(function)
                     || TryEmitRetainedProductEffects(function)

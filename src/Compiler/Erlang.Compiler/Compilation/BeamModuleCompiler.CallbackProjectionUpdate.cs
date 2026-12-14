@@ -6,6 +6,196 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitConditionalRecordUpdate(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input, var alias],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable key, Expr.Variable field] } predicate,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                    Expr.Call { Arguments: [Expr.Literal { Value: Atom kind }, Expr.Variable argument] } effect,
+                                    Expr.RecordUpdate
+                                {
+                                    Value: Expr.Variable original,
+                                    Fields: [{ Value: Expr.Call { Arguments: [Expr.Variable next, Expr.Variable prior] } replace } changed]
+                                } update]
+                            }
+                        },
+                        { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Variable keep }]
+                    } decision
+                }]
+                || ReadSelectedRecordAlias(alias, update.Name, update.Arity) is not { Item: Erlang.Pattern.Variable value } record
+                || record.Field != changed.Index || !DistinctBindings(input, record.State, value)
+                || original.Name != record.State.Name || keep.Name != original.Name
+                || key.Name != input.Name || next.Name != input.Name || argument.Name != input.Name
+                || field.Name != value.Name || prior.Name != value.Name
+                || !BindColumnCall(ref predicate) || !BindColumnCall(ref effect) || !BindColumnCall(ref replace))
+            {
+                return false;
+            }
+
+            // Read the selected field while the original argument is still
+            // in X1. All three roots survive the predicate, while only the
+            // record survives the replacement call on the false branch.
+            int positive = Label();
+            int negative = Label();
+            int invalid = Label();
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                Term.A(update.Name),
+                update.Arity
+            );
+            EmitFrameAllocation(2, 3);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.Op(GetTupleElement, XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, record.Field);
+            owner.Operand(YRegisterTag, 0);
+            ReloadOutgoingY(0, 1);
+            var at = EmitBranchCall(predicate, location);
+            EmitBooleanSelector(positive, negative, invalid);
+            ReloadOutgoingY(1, 0);
+            owner.EmitFrameReturn(3);
+            Mark(negative);
+            ReloadOutgoingY(2, 1);
+            owner.EmitConstant(kind, 0);
+            var after = EmitBranchCall(effect, at);
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(2, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(2, 1);
+            EmitBranchCall(replace, after);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitStackRecordUpdate(
+                update.Arity,
+                0,
+                update.Arity < RecordUpdateArityLimit,
+                (record.Field, XRegisterTag, 0, 0)
+            );
+            owner.EmitFrameReturn(1);
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(decision) ?? at);
+
+            return true;
+        }
+
+        private bool TryEmitRecordFoldAlternative(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var ignored, Erlang.Pattern.Literal { Value: Atom absent }, Erlang.Pattern.Variable passthrough],
+                    Body: Expr.Variable unchanged
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable argument, AliasPattern branch, var carrier],
+                    Body: Expr.RecordUpdate
+                    {
+                        Value: Expr.Variable original, Fields: [
+                        {
+                            Value: Expr.Call
+                            {
+                                Arguments: [Expr.Fun { SelfName: null } callback, Expr.Variable initial, Expr.Variable values]
+                            } fold
+                        } changed]
+                    } update
+                }] || !IsEffectWildcard(ignored) || unchanged.Name != passthrough.Name
+                || !TryReadPatternAlias(branch, out var pair, out var shape)
+                || shape is not Erlang.Pattern.Tuple tuple || !tuple.Items.All(IsEffectWildcard)
+                || ReadSelectedRecordAlias(carrier, update.Name, update.Arity) is not { Item: Erlang.Pattern.Variable field } record
+                || !DistinctBindings(
+                    argument,
+                    pair,
+                    record.State,
+                    field
+                )
+                || original.Name != record.State.Name || record.Field != changed.Index
+                || initial.Name != field.Name || values.Name != field.Name
+                || !BindColumnCall(ref fold) || HasNestedDefinitions(callback))
+            {
+                return false;
+            }
+
+            var bindings = new Dictionary<string, Term>(StringComparer.Ordinal)
+            {
+                [argument.Name] = Nil.Value,
+                [pair.Name] = Nil.Value,
+                [record.State.Name] = Nil.Value,
+                [field.Name] = Nil.Value
+            };
+            var captures = ClosureCaptures.Capture(callback, bindings);
+            if (captures.Count != 2 || !captures.ContainsKey(argument.Name) || !captures.ContainsKey(pair.Name))
+            {
+                return false;
+            }
+
+            // Tuple and atom alternatives are disjoint. Delay the frame
+            // until the tuple and record checks have both succeeded.
+            int fallback = Label();
+            EmitProjectionTest(IsTuple, 1, fallback);
+            owner.Op(TestArity, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, tuple.Items.Count);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                2,
+                Term.A(update.Name),
+                update.Arity
+            );
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
+            owner.EmitClosureHeap(captures.Count, function.Arity, 1);
+            SaveOutgoingX(2, 0);
+            EmitGeneralClosure(
+                callback,
+                heapChecked: true,
+                captureRegisters: new Dictionary<string, int>(StringComparer.Ordinal)
+                {
+                    [argument.Name] = 0,
+                    [pair.Name] = 1
+                }
+            );
+            owner.EmitTuplePart(2, record.Field, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            EmitBranchCall(fold, location);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitStackRecordUpdate(
+                update.Arity,
+                0,
+                update.Arity < RecordUpdateArityLimit,
+                (record.Field, XRegisterTag, 0, 0)
+            );
+            owner.EmitFrameReturn(1);
+            Mark(fallback);
+            owner.EmitAtomTest(1, absent.Name, failure);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         // A closed callback does not clobber X1 at make_fun3. Keep the
         // producer's X0 through the record check and exchange it with the
         // projection only after the access succeeds. The effect may throw,
