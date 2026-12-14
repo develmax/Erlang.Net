@@ -4080,6 +4080,94 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDimensionColumns = "Check the receiver and tuple arity once, keeping the forwarded default distinct from an open entry.";
+
+    private static void VerifyDimensionColumns()
+    {
+        const string source = """
+            -module(window_fields).
+            -export([measure/2,put/2]).
+            -record(wx_ref,{ref,type,state=[]}).
+            -define(env(),(case erlang:get(wx_env) of {wx_env,E,_,_} -> E; _ -> erlang:error({wx,unknown_env}) end)).
+            -define(check(T),((T) =:= item orelse (T):parent_class(item))).
+            measure(#wx_ref{type=T}=R,{A,B}=D) when is_integer(A),is_integer(B) ->
+                ?check(T), wxe_util:queue_cmd(R,D,?env(),45);
+            measure(#wx_ref{type=T}=R,{A,B,C,D}=S) when is_integer(A),is_integer(B),is_integer(C),is_integer(D) ->
+                ?check(T), wxe_util:queue_cmd(R,S,?env(),46).
+            put(R,{A,B,C,D}=S) when is_record(R,wx_ref),is_integer(A),is_integer(B),is_integer(C),is_integer(D) ->
+                put(R,S,[]);
+            put(#wx_ref{type=T}=R,{A,B}=S) when is_integer(A),is_integer(B) ->
+                ?check(T), wxe_util:queue_cmd(R,S,?env(),47).
+            put(_,_,[]) -> forwarded.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "window_fields.erl"));
+        var ops = Body("measure");
+        if (ops.Count(op => Opcode(op) == SelectTupleArity) != 1
+            || ops.Count(op => Opcode(op) == IsInteger) != 6
+            || !Body("put", 2).Any(op => Opcode(op) == TailLocalCall)
+            || Body("put", 3).Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongDimensionColumns);
+        }
+
+        object[] Body(string name, int arity = 2)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && Convert.ToInt32(Property(item, "Arity")) == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCommandIndex = "Only forward through independent class fields and keep an open nil match fallible.";
+
+    private static void VerifyCommandIndex()
+    {
+        const string source = """
+            -module(command_index).
+            -export([append/3,fresh/0,bound/1,guarded/1]).
+            -record(wx_ref,{ref,type,state=[]}).
+            -define(env(),(case erlang:get(wx_env) of {wx_env,E,_,_} -> E; _ -> erlang:error({wx,unknown_env}) end)).
+            -define(check(T),((T) =:= item orelse (T):parent_class(item))).
+            append(#wx_ref{type=T}=R,N,V) when is_integer(N),is_integer(V) ->
+                ?check(T), wxe_util:queue_cmd(R,N,V,?env(),65),
+                wxe_util:rec(65);
+            append(#wx_ref{type=T}=R,N,Text) when is_integer(N),is_list(Text) orelse is_binary(Text) ->
+                ?check(T), V=unicode:characters_to_binary(Text),
+                wxe_util:queue_cmd(R,N,V,?env(),66),
+                wxe_util:rec(66).
+            fresh() ->
+                Op=411,
+                wxe_util:queue_cmd(?env(),Op),
+                wxe_util:rec(Op).
+            bound(E) ->
+                Op=560,
+                wxe_util:queue_cmd(E,?env(),Op),
+                wxe_util:rec(Op).
+            guarded([]) -> forwarded.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "command_index.erl"));
+        var ops = Body("append");
+        if (ops.Count(op => Opcode(op) == IsInteger) != 2
+            || !ops.Any(op => Opcode(op) == IsBinary)
+            || !ops.Any(op => Opcode(op) == IsList)
+            || !Body("fresh").Any(op => Opcode(op) == TailExternalCallWithFrame)
+            || !Body("guarded").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongCommandIndex);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -4172,6 +4260,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifySingletonFields();
         VerifyMixedByteDispatch();
         VerifyLateModuleTail();
+        VerifyDimensionColumns();
+        VerifyCommandIndex();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

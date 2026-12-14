@@ -170,6 +170,363 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        private bool TryEmitWxLinkedClassUnions(FunctionDefinition function)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || function.Clauses is not
+                [
+                {
+                    Patterns: [var head, var left, var right, Pattern.Variable options],
+                    Guard: Expr.Call { Function: "is_list", DynamicRemote: false, Arguments: [Expr.Variable guarded] } guard,
+                    Body: Expr.Sequence { Items: var body }
+                }] || !owner.ResolvesErlangBif(guard) || guarded.Name != options.Name
+                || ReadWxClassUnionObject(head) is not { } receiver
+                || ReadWxClassUnionObject(left) is not { } first
+                || ReadWxClassUnionObject(right) is not { } second
+                || body.Count < 9 || (body.Count - 7) % 2 != 0
+                || ReadWxClassTest(body[0], receiver.Type) is not { } receiverCheck
+                || body[^4] is not Expr.Match { Pattern: Pattern.Variable mapper, Value: Expr.Fun { SelfName: null } lambda }
+                || body[^3] is not Expr.Match
+                {
+                    Pattern: Pattern.Variable mapped,
+                    Value: Expr.Call
+                    {
+                        Module: "lists", Function: "map", DynamicRemote: false,
+                        Arguments: [Expr.Variable fn, Expr.Variable source]
+                    } map
+                } || fn.Name != mapper.Name || source.Name != options.Name || !ReadWxOptions(lambda.Clauses, out _, out _)
+                || body[^2] is not Expr.Call
+                {
+                    Module: "wxe_util", Function: "queue_cmd", DynamicRemote: false,
+                    Arguments: [
+                        Expr.Variable target, Expr.Call firstCast, Expr.Call secondCast, Expr.Variable result,
+                        Expr.Case environment, Expr.Literal { Value: Integer command }
+                    ]
+                } queue || target.Name != receiver.Object || result.Name != mapped.Name
+                || body[^1] is not Expr.Call
+                {
+                    Module: "wxe_util", Function: "rec", DynamicRemote: false, Arguments: [Expr.Literal { Value: Integer received }]
+                } receive || !command.Equals(received))
+            {
+                return false;
+            }
+
+            int count = (body.Count - 7) / 2;
+            if (ReadSelection(body[count + 1], firstCast, first) is not { } a
+                || ReadSelection(body[^5], secondCast, second) is not { } b)
+            {
+                return false;
+            }
+
+            // A second binding of a probe is an exact match, including caught
+            // false and any non-boolean parent_class result. It cannot be
+            // replaced by a second, independent dispatch.
+            var probes = new (Atom Class, Expr.Call Test, Expr.Call Check, Expr.Call Retest, Expr.Match Match)[count];
+            var bindings = new List<string>
+            {
+                receiver.Object, receiver.Type, first.Object, first.Type, second.Object, second.Type,
+                options.Name, mapper.Name, mapped.Name, a.Name, b.Name
+            };
+            for (int index = 0; index < count; index++)
+            {
+                if (ReadProtectedWxClassTest(body[index + 1], first.Type) is not { } probe
+                    || body[count + index + 2] is not Expr.Match match
+                    || ReadProtectedWxClassTest(match, second.Type) is not { } repeat
+                    || repeat.Result != probe.Result || !repeat.Class.Equals(probe.Class)
+                    || ReadWxClassedChoice(
+                        a.Arms[index],
+                        probe.Result,
+                        probe.Class,
+                        second.Type
+                    ) is not { } check
+                    || !check.Class.Equals(probe.Class)
+                    || b.Arms[index] is not
+                    {
+                        Patterns: [], Guard: Expr.Variable condition, Body: Expr.Literal { Value: Atom selected }
+                    } || condition.Name != probe.Result || !selected.Equals(probe.Class))
+                {
+                    return false;
+                }
+
+                bindings.Add(probe.Result);
+                probes[index] = (probe.Class, probe.Call, check.Call, repeat.Call, match);
+            }
+
+            if (bindings.Contains(VariableScopeNames.Wildcard) || bindings.Distinct(StringComparer.Ordinal).Count() != bindings.Count
+                || !UsesFreshWxEnvironment(environment, bindings)
+                || ClosureCaptures.Capture(lambda, bindings.ToDictionary(name => name, _ => (Term)Nil.Value)).Count != 0)
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int failure = owner.nextLabel - 2;
+            for (int register = 0; register < arity - 1; register++)
+            {
+                EmitDetailRecordTest(
+                    register,
+                    4,
+                    Term.A("wx_ref"),
+                    failure
+                );
+            }
+
+            EmitForwardGuard(new ForwardGuard.Test(IsList, arity - 1), failure);
+            const int secondType = 0;
+            int firstType = count + 1;
+            int optionSlot = firstType + 1;
+            int token = optionSlot + arity;
+            int frame = token + 1;
+            EmitFrameAllocation(arity, frame);
+            owner.EmitSlotKills([.. Enumerable.Range(0, optionSlot), token]);
+            for (int register = arity - 1; register >= 0; register--)
+            {
+                SaveOutgoingX(register, token - 1 - register);
+            }
+
+            BeamSourceLocation previous = location;
+            owner.EmitTuplePart(0, 2, 0);
+            CheckClass(
+                XRegisterTag,
+                0,
+                receiverCheck.Class,
+                receiverCheck.Call
+            );
+            ReadType(1, firstType);
+            for (int index = 0; index < count; index++)
+            {
+                EmitProtectedWxClass(
+                    token,
+                    YRegisterTag,
+                    firstType,
+                    count - index,
+                    probes[index].Class,
+                    probes[index].Test,
+                    ref previous
+                );
+            }
+
+            ReadType(2, secondType);
+            // The first selection contains a checked class join in each arm.
+            // Every repeated protected call consumes four labels.
+            int firstJoin = owner.nextLabel + 2 * count - 1;
+            int secondJoin = firstJoin + 4 * count + count;
+            int missing = secondJoin + 1;
+            int invalidSecond = missing + 1;
+            int invalidFirst = invalidSecond + 1;
+            SelectClass(
+                firstJoin,
+                firstType,
+                invalidFirst,
+                validate: true
+            );
+            for (int index = 0; index < count; index++)
+            {
+                EmitProtectedWxClass(
+                    token,
+                    YRegisterTag,
+                    secondType,
+                    -1,
+                    probes[index].Class,
+                    probes[index].Retest,
+                    ref previous
+                );
+                owner.Op(ExactEqualTest, LabelTag, invalidFirst + count - index);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(YRegisterTag, count - index);
+            }
+
+            SelectClass(
+                secondJoin,
+                token,
+                invalidSecond,
+                validate: false
+            );
+            // Move the first class into the dead options slot. Each cast
+            // consumes one pair and keeps the result in a released Y slot.
+            owner.EmitClosureAllocation(0, 0, 1);
+            EmitWxOptionMapper(lambda, 0);
+            ReloadOutgoingY(optionSlot, 1);
+            owner.MoveRegister(
+                YRegisterTag,
+                firstType,
+                YRegisterTag,
+                optionSlot
+            );
+            EmitRangeTrim(optionSlot, arity + 1);
+            previous = EmitBranchCall(map, previous);
+            owner.Op(Swap, YRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            ReloadOutgoingY(0, 1);
+            EmitRangeTrim(1, arity);
+            previous = EmitBranchCall(firstCast, previous);
+            ReloadOutgoingY(0, 2);
+            ReloadOutgoingY(arity - 1, 1);
+            SaveOutgoingX(0, arity - 1);
+            EmitRangeTrim(1, arity - 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            previous = EmitBranchCall(secondCast, previous);
+            EmitWxEnvironmentCheck(1, missing);
+            owner.EmitTuplePart(1, 1, arity);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 3);
+            ReloadOutgoingY(2, 1);
+            owner.EmitConstant(command, arity + 1);
+            ReloadOutgoingY(1, 0);
+            EmitRangeTrim(arity - 1, 0);
+            previous = EmitBranchCall(queue, previous);
+            owner.EmitConstant(command, 0);
+            EmitRetiredBranch(receive, 0, previous);
+
+            Mark(Label());
+            owner.EmitConstant(Term.Tuple(Term.A("wx"), Term.A("unknown_env")), 0);
+            owner.EmitCallLine((Expr.Call)environment.Clauses[1].Body, CallLocation(receive, previous));
+            Fail();
+            Reject(secondType, b.Error);
+            Reject(firstType, a.Error);
+            for (int index = probes.Length - 1; index >= 0; index--)
+            {
+                Mark(Label());
+                var match = probes[index].Match;
+                owner.EmitLine(match.SourceLine == 0 ? CallLocation(probes[index].Retest, previous)
+                    : new BeamSourceLocation(match.PreprocessorFile ?? location.File, match.SourceLine));
+                owner.Op(BadMatch, XRegisterTag, 0);
+            }
+
+            return true;
+
+            (string Name, IReadOnlyList<Clause> Arms, Expr.Call Error)? ReadSelection(
+                Expr selection,
+                Expr.Call cast,
+                (string Object, string Type) input
+            )
+            {
+                if (selection is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable name, Value: Expr.If { Clauses: var arms }
+                    } || arms.Count != count + 1
+                    || arms[^1] is not
+                    {
+                        Patterns: [], Guard: Expr.Literal { Value: Atom { Name: "true" } },
+                        Body: Expr.Call
+                        {
+                            Function: "error", DynamicRemote: false,
+                            Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom { Name: "badarg" } }, Expr.Variable type] }]
+                        } error
+                    } || type.Name != input.Type || !owner.ResolvesErlangBif(error)
+                    || cast is not
+                    {
+                        Module: "wx", Function: "typeCast", DynamicRemote: false,
+                        Arguments: [Expr.Variable value, Expr.Variable selectedType]
+                    } || value.Name != input.Object || selectedType.Name != name.Name)
+                {
+                    return null;
+                }
+
+                return (name.Name, arms, error);
+            }
+
+            void ReadType(int register, int slot)
+            {
+                owner.Op(GetTupleElement, YRegisterTag, token - 1 - register);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+                owner.Operand(YRegisterTag, slot);
+            }
+
+            void CheckClass(
+                int tag,
+                int register,
+                Atom expected,
+                Expr.Call call
+            )
+            {
+                int valid = Label();
+                owner.Op(ExactNotEqualTest, LabelTag, valid);
+                owner.Operand(tag, register);
+                owner.LiteralOperand(expected);
+                owner.MoveRegister(
+                    tag,
+                    register,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(Term.A("parent_class"), 2);
+                if (tag == YRegisterTag)
+                {
+                    owner.EmitSlotKills([firstType]);
+                }
+
+                owner.EmitConstant(expected, 0);
+                owner.EmitCallLine(call, previous);
+                previous = CallLocation(call, previous);
+                owner.Op(DynamicApply, BeamWire.UnsignedTag, 1);
+                Mark(valid);
+            }
+
+            void SelectClass(
+                int join,
+                int destination,
+                int invalid,
+                bool validate
+            )
+            {
+                for (int index = 0; index < probes.Length; index++)
+                {
+                    bool last = index + 1 == probes.Length;
+                    var probe = probes[index];
+                    owner.Op(ExactEqualTest, LabelTag, last ? invalid : owner.nextLabel + (validate ? 1 : 0));
+                    owner.Operand(YRegisterTag, count - index);
+                    owner.LiteralOperand(Term.A("true"));
+                    if (validate)
+                    {
+                        CheckClass(
+                            YRegisterTag,
+                            secondType,
+                            probe.Class,
+                            probe.Check
+                        );
+                    }
+
+                    owner.EmitConstant(probe.Class, destination, YRegisterTag);
+                    if (!last)
+                    {
+                        JumpTo(join);
+                    }
+
+                    Mark(Label());
+                }
+            }
+
+            void Reject(int slot, Expr.Call error)
+            {
+                Mark(Label());
+                EmitOwnedRecordHeap(3, 0);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(Term.A("badarg"));
+                owner.Operand(YRegisterTag, slot);
+                owner.EmitCallLine(error, previous);
+                previous = CallLocation(error, previous);
+                Fail();
+            }
+
+            void Fail()
+            {
+                owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, "error", 1));
+                owner.Operand(BeamWire.UnsignedTag, frame);
+            }
+        }
+
         private bool TryEmitWxClassUnionCommand(
             FunctionDefinition function,
             bool validateOnly = false,

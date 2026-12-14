@@ -6,6 +6,44 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // A default argument propagated from every entry site makes
+        // a sole [] pattern irrefutable. Keep the test on open entries.
+        private bool TryEmitClosedNilResult(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function)
+                || function.Clauses is not [{ Guard: null, Body: Expr.Literal result } clause])
+            {
+                return false;
+            }
+
+            int input = -1;
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            for (int index = 0; index < clause.Patterns.Count; index++)
+            {
+                var pattern = clause.Patterns[index];
+                if (pattern is Erlang.Pattern.Variable variable && (IsWildcard(variable) || names.Add(variable.Name)))
+                {
+                    continue;
+                }
+
+                if (input >= 0 || !IsEmptyListPattern(pattern))
+                {
+                    return false;
+                }
+
+                input = index;
+            }
+
+            if (input < 0 || !HasOnlyLocalCalls(function, function.Arity, (_, call) => IsNilExpression(call.Arguments[input])))
+            {
+                return false;
+            }
+
+            owner.EmitLiteralReturn(result.Value);
+
+            return true;
+        }
+
         private bool TryEmitCommonLiteralColumn(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.Arity != 2
@@ -63,7 +101,7 @@ internal sealed partial class BeamModuleCompiler
                             Expr.Map
                             {
                                 Base: Expr.Variable original, Fields: [
-                                    { Key: Expr.Literal key, Exact: true, Value: Expr.Variable value }]
+                                { Key: Expr.Literal key, Exact: true, Value: Expr.Variable value }]
                             } map]
                         } args]
                     } dynamicCall

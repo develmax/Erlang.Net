@@ -176,11 +176,15 @@ internal sealed partial class BeamModuleCompiler
                 Right: ForwardGuard.Test { Opcode: IsBinary } binary
             } && list.Register == register && binary.Register == register;
 
-        private void EmitWxTextCommand(WxTextCommand plan, int failure)
+        private void EmitWxTextCommand(WxTextCommand plan, int failure, bool preparedGuards = false)
         {
             int arity = plan.Queue.Arguments.Count - 2;
             int frame = arity - 1;
-            EmitForwardGuard(plan.Guard, failure);
+            if (!preparedGuards)
+            {
+                EmitForwardGuard(plan.Guard, failure);
+            }
+
             EmitFrameAllocation(arity, frame);
             for (int input = arity - 1; input > 0; input--)
             {

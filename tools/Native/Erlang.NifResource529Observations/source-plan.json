@@ -24633,7 +24633,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
       "HashMode": "Raw",
-      "Sha256": "69FC416CD5E1EC96B63015F11DE5FB813987617340FA95595384D5A40A47E9AE"
+      "Sha256": "FD34A86253C341C07AE75ED0339AC0E3A0D83E30BD43753ADE589207F331E69C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GroundListCallChoice.cs",
@@ -29598,12 +29598,32 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SingletonColumns.cs",
       "HashMode": "Raw",
-      "Sha256": "BD823F4AA27322B58A312734BA00E242441B2B87DEC15E0F75ECDA81A712A461"
+      "Sha256": "4C501222E591F75C9FF5C1190ADC71DFD6308AF569B5A3ABA5E051BFF1114A0A"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MixedByteColumn.cs",
       "HashMode": "Raw",
       "Sha256": "2572957A4FDEF82018E479CE22FFB81F68FF3A047FC6DB2961982F2876DB8CCA"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxDimensionColumns.cs",
+      "HashMode": "Raw",
+      "Sha256": "0349F83FF3991AFE1375049D1AE05C46EE5087BF796F1F2A26740A980FE3B2F7"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxCommandColumns.cs",
+      "HashMode": "Raw",
+      "Sha256": "0B3EC748ECC9490DBCF41F7C9CB904814FC77BAD3289B1E2C66AFC31746F7D4C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BoundCommand.cs",
+      "HashMode": "Raw",
+      "Sha256": "FB5EEBD783994A5D1BE559BB3CD1592374016B70C6D77B7C4935ED555C24436F"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.IndexedCommands.cs",
+      "HashMode": "Raw",
+      "Sha256": "4971ED3C737AF0E1C91137E1B089E6C6D0C895AA0CF1B95310C5C98ECD5029EF"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ReportedRecordCalls.cs",
@@ -31018,12 +31038,12 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxClassUnion.cs",
       "HashMode": "Raw",
-      "Sha256": "9C8AA957A605A9D4C9F1C652A24CD573BB91FD8D3E029C69190642FFEE460A59"
+      "Sha256": "96D22B570EB177E9A14703F90E78C0483E399ECB9AA815557DB1C4E70E339A23"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxClassedConstructors.cs",
       "HashMode": "Raw",
-      "Sha256": "1A10E1E9ADEBC3A48F9A70BC11AB5B7BFD27098FF325E09493BDA0097885E690"
+      "Sha256": "FE7EA3905F314CE64DE5FCD4E30656DCB425BC7C809A04F7B0DF483AC6B8E85C"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxConstructorDispatch.cs",
@@ -31038,17 +31058,17 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxObjectCommands.cs",
       "HashMode": "Raw",
-      "Sha256": "AE9FD8B167EFC9CFF3A9F7A7469D18CFC071D034524DDBBAF51BEFB0D36170C0"
+      "Sha256": "D5606C53A3EC8A760C39FCC860AA5821DAEF9741FF5F4C6CA46974635BBD84C6"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxOptions.cs",
       "HashMode": "Raw",
-      "Sha256": "8646203A3D58A8C71B900EF1A84EEEF149A092BD82A2C888E48DCF53A1FCF76E"
+      "Sha256": "99F4E437EB5D92B02DCE1B32B8034531446ED7DE77B21356D6AB7F102043FB7D"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxTextCommand.cs",
       "HashMode": "Raw",
-      "Sha256": "518815A1ADDFC11EE409E818F7E69C723CF00380D5D12DC0A685E6FFC11B437C"
+      "Sha256": "3D548816D34D83B87F397046EB3F6474274604EE40AFEA00B5390845FE7CA97F"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxTupleArityForward.cs",
@@ -31058,7 +31078,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxTupleOverloads.cs",
       "HashMode": "Raw",
-      "Sha256": "456B79C21865E4A97A8A370A06C33CB18E67D3E541A1CFBD60484E78E3850867"
+      "Sha256": "31BE5DA241D3F9124D7E1F00D21038C4D6C34CBA88D704B70B13039659D43C19"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WxTupleRepack.cs",

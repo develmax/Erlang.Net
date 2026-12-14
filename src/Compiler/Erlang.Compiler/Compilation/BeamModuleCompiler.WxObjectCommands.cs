@@ -271,7 +271,7 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitWxScalarOptionRecordPair(FunctionDefinition function)
         {
-            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity != 4
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity < 3
                 || function.Clauses is not [var options, var other] || options.Guard is null || other.Guard is null
                 || options.Patterns[^1] is not Pattern.Variable { } || other.Patterns[^1] is not AliasPattern)
             {
@@ -280,7 +280,7 @@ internal sealed partial class BeamModuleCompiler
 
             var optionCommand = function with { Clauses = [options] };
             var objectCommand = function with { Clauses = [other] };
-            const int receiverType = 4;
+            int receiverType = function.Arity;
             if (!TryEmitWxObjectCommand(
                 optionCommand,
                 receiverType,
@@ -305,7 +305,7 @@ internal sealed partial class BeamModuleCompiler
                 Term.A("wx_ref"),
                 failure
             );
-            for (int register = 1; register <= 2; register++)
+            for (int register = 1; register < function.Arity - 1; register++)
             {
                 EmitForwardGuard(new ForwardGuard.Test(IsInteger, register), failure);
             }
@@ -330,6 +330,75 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitWxRecordForwardChain(FunctionDefinition function, int failure)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity < 2
+                || function.Clauses.Count < 2 || function.Clauses[^1] is not { Body: Expr.Sequence } last
+                || ReadWxClassUnionObject(last.Patterns[0]) is null
+                || last.Patterns.Any(pattern => pattern is not Erlang.Pattern.Variable && ReadWxClassUnionObject(pattern) is null))
+            {
+                return false;
+            }
+
+            // A failed record test can go straight to func_info only if every
+            // remaining path requires that exact record in the same register.
+            var required = Enumerable.Range(0, function.Arity)
+                .Where(index => ReadWxClassUnionObject(last.Patterns[index]) is not null).ToHashSet();
+            var rows = new Stack<(GuardedLocalForward Plan, ForwardGuard.Test[] Tests, HashSet<int> Required)>();
+            foreach (var clause in function.Clauses.SkipLast(1).Reverse())
+            {
+                if (ReadGuardedLocalForward(clause) is not { AddsEmptyList: true, Shapes.Count: 0 } plan
+                    || FlattenForwardConjunction(plan.Tests).ToArray() is not
+                    [
+                        ForwardGuard.Test { Opcode: IsTaggedTuple, Register: 0, Arity: 4, Tag.Name: "wx_ref" },
+                        .. var rest
+                    ] || rest.Length == 0 || rest.Any(test => test is not
+                        (ForwardGuard.Test { Opcode: IsTaggedTuple, Arity: 4, Tag.Name: "wx_ref" }
+                            or ForwardGuard.Test { Opcode: IsInteger })))
+                {
+                    return false;
+                }
+
+                var tests = rest.Cast<ForwardGuard.Test>().ToArray();
+                if (tests.All(test => test.Opcode == IsTaggedTuple && required.Contains(test.Register)))
+                {
+                    return false;
+                }
+
+                rows.Push((plan, tests, required));
+                required = tests.Where(test => test.Opcode == IsTaggedTuple && required.Contains(test.Register))
+                    .Select(test => test.Register).ToHashSet();
+            }
+
+            var command = function with { Clauses = [last] };
+            if (!TryEmitWxObjectCommand(command, validateOnly: true, provenWxReceiver: true))
+            {
+                return false;
+            }
+
+            EmitDetailRecordTest(
+                0,
+                4,
+                Term.A("wx_ref"),
+                failure
+            );
+            foreach (var row in rows)
+            {
+                int next = Label();
+                foreach (var test in row.Tests)
+                {
+                    EmitForwardGuard(test, test.Opcode == IsTaggedTuple && row.Required.Contains(test.Register) ? failure : next);
+                }
+
+                owner.EmitConstant(Nil.Value, row.Plan.Arity);
+                owner.Op(TailLocalCall, BeamWire.UnsignedTag, row.Plan.Arity + 1);
+                owner.Operand(LabelTag, row.Plan.Entry);
+                Mark(next);
+            }
+
+            return TryEmitWxObjectCommand(command, functionFailure: failure, provenWxReceiver: true);
+        }
+
         private bool TryEmitWxGuardedForwardOverload(FunctionDefinition function)
         {
             if (function.Clauses.Count < 2 || ReadGuardedLocalForward(function.Clauses[0]) is not { } forward)
@@ -344,7 +413,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitWxTupleConstructorForward(function, forward, failure)
                 || TryEmitWxClassedConstructorOverload(function, forward, failure)
                 || TryEmitWxSharedReceiverForward(forward, continuation, failure)
-                || TryEmitWxGuardedScalarOptionForward(forward, continuation, failure))
+                || TryEmitWxGuardedScalarOptionForward(forward, continuation, failure)
+                || TryEmitWxRecordForwardChain(function, failure))
             {
                 return true;
             }
@@ -749,9 +819,12 @@ internal sealed partial class BeamModuleCompiler
             SparseWxTextForward? sparseForward = null,
             bool sharedReceiverForward = false,
             bool scalarOptionPair = false,
+            bool provenWxReceiver = false,
             bool tupleConstructorArm = false,
             bool preparedTupleSetter = false,
-            bool scalarAfterUnion = false
+            bool scalarAfterUnion = false,
+            bool preparedReceiverGuards = false,
+            int? preparedDimension = null
         )
         {
             if (function.Clauses is not [var clause] || clause.Body is not Expr.Sequence sequence)
@@ -833,6 +906,12 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call? convert = null;
             string? convertedName = null;
             int convertedRegister = -1;
+            var callbackGuard = arity == 2 && classCount == 1 && objectTypes.ContainsValue(0)
+                && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                ? ReadEntryFunctionArityGuard(clause, clause.Guard) : null;
+            bool registersCallback = callbackGuard is { Register: 1 }
+                && sequence.Items[conversionIndex] is Expr.Match { Value: Expr.Call registration }
+                && IsWxCallbackRegistration(registration, arguments[1]);
             if (sequence.Items[conversionIndex] is Expr.Match
                 {
                     Pattern: Pattern.Variable converted,
@@ -841,7 +920,7 @@ internal sealed partial class BeamModuleCompiler
                         DynamicRemote: false, Arguments: [Expr.Variable input]
                     } conversion
                 } && !variables.Contains(converted.Name) && converted.Name != VariableScopeNames.Wildcard
-                && (conversion is { Module: "unicode", Function: "characters_to_binary" }
+                && (registersCallback || conversion is { Module: "unicode", Function: "characters_to_binary" }
                     || conversion.Module is null && conversion.Function == MappingName(function.Name, arity)
                     && localFunctions.TryGetValue((conversion.Function, 1), out var helper)
                     && ReadClosedLocalMapping(helper) is { Mapped.Module: "unicode" }))
@@ -910,7 +989,19 @@ internal sealed partial class BeamModuleCompiler
                 && preliminaryConversions.All(item => item.Name != mapper.Name && item.Name != mapped.Name)
                 && !variables.Contains(mapper.Name) && !variables.Contains(mapped.Name)
                 && mapper.Name != VariableScopeNames.Wildcard && mapped.Name != VariableScopeNames.Wildcard
-                && lambda.SelfName is null && ReadWxOptions(lambda.Clauses, out _, out _))
+                && lambda.SelfName is null && (ReadWxOptions(lambda.Clauses, out _, out _)
+                    || ReadWxOptions(
+                        lambda.Clauses,
+                        out _,
+                        out _,
+                        allowCallback: true
+                    )
+                && ClosureCaptures.Capture(
+                    lambda,
+                    variables.Concat(preliminaryConversions.Select(item => item.Name))
+                    .Concat(convertedName is null ? Array.Empty<string>() : new[] { convertedName }).Distinct(StringComparer.Ordinal)
+                    .ToDictionary(name => name, _ => (Term)Nil.Value)
+                ).Count == 0))
             {
                 optionMapper = lambda;
                 optionMap = map;
@@ -1116,7 +1207,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            if (firstColourRegister >= 0 || colourAfterOptions)
+            if (registersCallback)
+            {
+                if (convert is null || convertedName is null || optionMapper is not null || sharedType is not null
+                    || convertedRegister != 1 || !UsesFreshWxEnvironment(environment, variables.Append(convertedName)))
+                    return false;
+
+                guard = null;
+            }
+            else if (firstColourRegister >= 0 || colourAfterOptions)
             {
                 int[] colourInputs = firstColourRegister >= 0 ? [firstColourRegister, convertedRegister] : [convertedRegister];
                 if (guard is null || ReadForwardGuard(
@@ -1217,13 +1316,17 @@ internal sealed partial class BeamModuleCompiler
                 || (textThenObject || listThenObject || numericThenObject) && guardFailure is null;
             if (scalarOptionPair)
             {
-                var expected = scalarObjectFallback
-                    ? new[] { (IsInteger, 1), (IsInteger, 2) }
-                    : new[] { (IsInteger, 1), (IsInteger, 2), (IsList, 3) };
+                var expected = Enumerable.Range(1, arity - 2).Select(register => (IsInteger, register)).ToList();
+                if (!scalarObjectFallback)
+                {
+                    expected.Add((IsList, arity - 1));
+                }
+
                 if (receive is not { DynamicRemote: false } || queue.DynamicRemote || convert is not null
+                    || optionMap is { DynamicRemote: true } || tupleArities.Any(width => width.HasValue)
                     || combinedGuard is not null || (optionMapper is null) != scalarObjectFallback
                     || classChecks.Count != (scalarObjectFallback ? 2 : 1)
-                    || classChecks[0].Register != 0 || scalarObjectFallback && classChecks[1].Register != 3
+                    || classChecks[0].Register != 0 || scalarObjectFallback && classChecks[1].Register != arity - 1
                     || !guards.Select(test => (test.Opcode, guardSources[test.Register]))
                         .SequenceEqual(expected.Select(test => (test.Item1, (test.Item2, (int?)null))))
                     || optionMapper is not null && ClosureCaptures.Capture(
@@ -1313,13 +1416,29 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (!scalarAfterUnion && !scalarOptionPair && !sharedObjectPair && !preparedTupleOverload && !textThenObject && !listThenObject
+            if (preparedDimension is int receiver
+                && (classChecks.Count != 1 || classChecks[0].Register != receiver
+                    || convert is not null || combinedGuard is not null || preliminaryConversions.Count != 0 || queue.DynamicRemote
+                    || optionMapper is null && guards.Count != 0
+                    || optionMapper is not null && (guards.Count != 1 || guards[0].Opcode != IsList
+                        || ClosureCaptures.Capture(optionMapper, variables.ToDictionary(name => name, _ => (Term)Nil.Value)).Count != 0)))
+            {
+                return false;
+            }
+
+            if (preparedDimension is null && !preparedReceiverGuards && !scalarAfterUnion && !scalarOptionPair && !sharedObjectPair && !preparedTupleOverload && !textThenObject && !listThenObject
                 && !numericThenObject && sharedType is not null && (classChecks.Count != 1 || classChecks[0].Register != 0
                 || optionMapper is not null || result is not null || convertedRegister == 0
                 || (convert is null
                     ? guardFailure is null || guards.Count != 1 || guards[0].Opcode != IsInteger
                     : guards.Count != 0 || (inlineColour ? guardFailure is not null
                         : convert is not { Module: "unicode", Function: "characters_to_binary" }))))
+            {
+                return false;
+            }
+
+            if (provenWxReceiver && (!checkedObjects.Contains(0) || queue.DynamicRemote || receive is { DynamicRemote: true }
+                || convert is not null || optionMapper is not null || combinedGuard is not null))
             {
                 return false;
             }
@@ -1391,8 +1510,13 @@ internal sealed partial class BeamModuleCompiler
                 );
             }
 
-            for (int register = 0; sharedType is null && register < arity; register++)
+            for (int register = 0; preparedDimension is null && sharedType is null && register < arity; register++)
             {
+                if (provenWxReceiver && register == 0)
+                {
+                    continue;
+                }
+
                 if (checkedObjects.Contains(register) && register >= (sharedReceiverForward ? 1 : checkedRecordPrefix)
                     && (sparseForward is null || !sparseForward.Records.Any(record => record.Register == register)))
                 {
@@ -1412,38 +1536,47 @@ internal sealed partial class BeamModuleCompiler
                     owner.Operand(BeamWire.UnsignedTag, tupleArity);
                 }
             }
-            foreach (var (opcode, guardIndex) in guards.Skip(scalarOptionPair ? 2 : sharedReceiverForward || scalarAfterUnion ? guards.Count : 0))
+            if (!preparedReceiverGuards)
             {
-                var (register, field) = guardSources[guardIndex];
-                if (field is int tupleField)
+                foreach (var (opcode, guardIndex) in guards.Skip(scalarOptionPair ? arity - 2 : sharedReceiverForward || scalarAfterUnion ? guards.Count : 0))
                 {
-                    owner.EmitTuplePart(register, tupleField, arity);
-                    register = arity;
+                    var (register, field) = guardSources[guardIndex];
+                    if (field is int tupleField)
+                    {
+                        owner.EmitTuplePart(register, tupleField, arity);
+                        register = arity;
+                    }
+                    owner.Op(opcode, LabelTag, guardFailure ?? failureLabel);
+                    owner.Operand(XRegisterTag, register);
                 }
-                owner.Op(opcode, LabelTag, guardFailure ?? failureLabel);
-                owner.Operand(XRegisterTag, register);
-            }
 
-            if (combinedGuard is not null)
-            {
-                EmitForwardGuard(combinedGuard, guardFailure ?? failureLabel);
-            }
-            else if (inlineColour)
-            {
-                int scratch = sharedObjectPair ? sharedType!.Value + 1 : sharedType is null ? arity : arity + 1;
-                EmitWxColourGuard(arity - 1, scratch, failureLabel);
-            }
-            else if (convert is { Module: not null } && !convertsMiddleArgument)
-            {
-                int binary = Label();
-                int valid = Label();
-                owner.Op(IsList, LabelTag, binary);
-                owner.Operand(XRegisterTag, arity - 1);
-                owner.Op(Jump, LabelTag, valid);
-                Mark(binary);
-                owner.Op(IsBinary, LabelTag, guardFailure ?? failureLabel);
-                owner.Operand(XRegisterTag, arity - 1);
-                Mark(valid);
+                if (combinedGuard is not null)
+                {
+                    EmitForwardGuard(combinedGuard, guardFailure ?? failureLabel);
+                }
+                else if (inlineColour)
+                {
+                    int scratch = sharedObjectPair ? sharedType!.Value + 1 : sharedType is null ? arity : arity + 1;
+                    EmitWxColourGuard(arity - 1, scratch, failureLabel);
+                }
+                else if (registersCallback)
+                {
+                    owner.Op(IsFunctionWithArity, LabelTag, guardFailure ?? failureLabel);
+                    owner.Operand(XRegisterTag, callbackGuard!.Value.Register);
+                    owner.LiteralOperand(callbackGuard!.Value.Arity);
+                }
+                else if (convert is { Module: not null } && !convertsMiddleArgument)
+                {
+                    int binary = Label();
+                    int valid = Label();
+                    owner.Op(IsList, LabelTag, binary);
+                    owner.Operand(XRegisterTag, arity - 1);
+                    owner.Op(Jump, LabelTag, valid);
+                    Mark(binary);
+                    owner.Op(IsBinary, LabelTag, guardFailure ?? failureLabel);
+                    owner.Operand(XRegisterTag, arity - 1);
+                    Mark(valid);
+                }
             }
 
             bool preservesSecondClass = preparedSecondClass is not null || listThenObject && arity == 3;
@@ -1560,6 +1693,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int missingEnvironment = Label();
+            bool preparedQueueArguments = false;
             int matchFailure = mappedOptionsCheck is null ? 0 : Label();
             if (optionMapper is not null)
             {
@@ -1808,7 +1942,18 @@ internal sealed partial class BeamModuleCompiler
                 }
                 EmitWxEnvironmentCheck(1, missingEnvironment);
                 owner.EmitTuplePart(1, 1, arity);
-                if (convertsMiddleArgument)
+                if (convertedSlot == 1 && droppedSlots == 1 && convert.Module == "unicode")
+                {
+                    // Compaction of one adjacent slot preserves the order
+                    // of Y sources. Include the command literal when the
+                    // move scheduler builds chains and sorts stack loads.
+                    var stack = Enumerable.Range(0, arity)
+                        .Where(index => index != convertedRegister)
+                        .Select(index => (index, index == arity - 1 ? 0 : arity - index - 2)).ToList();
+                    owner.EmitOrderedTailMoves([(convertedRegister, 0)], [(arity + 1, command)], stack);
+                    preparedQueueArguments = true;
+                }
+                else if (convertsMiddleArgument)
                 {
                     bool convertsTextBeforeScalarPair = convert.Module == "unicode"
                         && convertedRegister == arity - 3 && arity is 5 or 6
@@ -1926,16 +2071,14 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
             }
-            owner.EmitConstant(command, arity + 1);
             int frame = mappedOptionsCheck is not null || (convert is null || interleavesTextConversion) && optionMapper is null
                 ? initialFrame
                 : arity - 1;
-            owner.MoveRegister(
-                YRegisterTag,
-                frame - 1,
-                XRegisterTag,
-                0
-            );
+            if (!preparedQueueArguments)
+            {
+                owner.EmitConstant(command, arity + 1);
+                ReloadOutgoingY(frame - 1, 0);
+            }
             if (result is not null)
             {
                 owner.Op(TrimFrame, BeamWire.UnsignedTag, frame);

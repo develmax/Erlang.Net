@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2163 reuses the C# emitter, class tests, option mappers and SDK collections. Pinned Apache-2.0 OTP wxe.hrl, beam_core_to_ssa, beam_ssa_codegen, beam_jump and beam_block guide guard factoring and register movement. No new library. [Validation](validation/part-2163-overload-guards/README.md).
+
 Part 2162 reuses the C# emitter, register, range, binary and tuple helpers and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_codegen and beam_jump guide literal grouping, packed keys, live inputs and exit order. No new library. [Validation](validation/part-2162-singleton-columns/README.md).
 
 Part 2161 reuses the C# emitter, register, range, binary and tuple helpers and SDK collections. Pinned Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_codegen, beam_ssa_pre_codegen and beam_trim guide literal key propagation, byte units, live slots and failure order. No new library. [Validation](validation/part-2161-guarded-scans/README.md).

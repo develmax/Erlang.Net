@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with terminal calls and retained projections and the 30 local residuals. Retain the 747 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2163-overload-guards/README.md).
+
 Continue with generated wx overloads and the 30 local residuals. Retain the 743 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2162-singleton-columns/README.md).
 
 Use the Part 2161 residuals for the 30 different files. Extend singleton record columns, common selectors and dynamic map tails from the separate compiler census. Retain the 739 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2161-guarded-scans/README.md).
