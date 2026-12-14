@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2186 matches 882/1649 normalized functions on 48 candidates and 802/802 control files by bytes. ERTS checks cover four pairs with eight more module metadata probes. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2186-independent-call-inputs/README.md).
+
 Part 2185 matches 878/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover four pairs with eight more module metadata probes. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2185-redundant-branches/README.md).
 
 Part 2184 matches 874/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2184-tagged-call-columns/README.md).

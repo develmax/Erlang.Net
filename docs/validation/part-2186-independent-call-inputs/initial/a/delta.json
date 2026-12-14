@@ -1,0 +1,67 @@
+{
+  "cover": {
+    "total": 278,
+    "equal": 125,
+    "old": 124,
+    "gained": [
+      "'-get_compiled_still_loaded/2-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_start_nodes/2-fun-0-'/3",
+      "'-get_compiled_still_loaded/2-fun-0-'/1"
+    ]
+  },
+  "pubkey_ocsp": {
+    "total": 34,
+    "equal": 14,
+    "old": 13,
+    "gained": [
+      "get_subject_name/1"
+    ],
+    "lost": [],
+    "changed": [
+      "get_subject_name/1"
+    ]
+  },
+  "ram_file": {
+    "total": 33,
+    "equal": 10,
+    "old": 9,
+    "gained": [
+      "pwrite/2"
+    ],
+    "lost": [],
+    "changed": [
+      "pwrite/2"
+    ]
+  },
+  "slave": {
+    "total": 36,
+    "equal": 17,
+    "old": 15,
+    "gained": [
+      "start_pseudo/3",
+      "stop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "start_pseudo/3",
+      "stop/1"
+    ]
+  },
+  "test_server": {
+    "total": 212,
+    "equal": 83,
+    "old": 81,
+    "gained": [
+      "'-stick_all_sticky/2-fun-0-'/2",
+      "is_commercial/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-stick_all_sticky/2-fun-0-'/2",
+      "is_commercial/0"
+    ]
+  }
+}

@@ -2650,6 +2650,24 @@ internal sealed partial class BeamModuleCompiler
             bool exactTupleTest = false
         )
         {
+            // A prepared result has the same redundant boolean edges as
+            // an ordinary case, provided no other branch owns either exit.
+            if (preparedFailure is null && sharedReturn is null && !exactTupleTest
+                && selectorType == 0 && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                && plan.Opcode == ExactEqualTest && plan.Key is { } key
+                && plan == new RegisterCase(
+                    ExactEqualTest,
+                    key,
+                    new RegisterCaseResult(null, Term.A(ErlangBooleanAtoms.True)),
+                    new RegisterCaseResult(null, Term.A(ErlangBooleanAtoms.False))
+                ))
+            {
+                EmitExactPredicate(key);
+                owner.EmitFrameReturn(frame);
+
+                return;
+            }
+
             // The two-key select became a single equality test. Only the edge
             // directly testing its literal can reuse the selector as the result.
             if (plan.ExhaustedChoice is { } source && plan.Key is Atom)

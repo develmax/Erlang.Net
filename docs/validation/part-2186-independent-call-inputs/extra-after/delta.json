@@ -1,0 +1,80 @@
+{
+  "cover": {
+    "total": 278,
+    "equal": 125,
+    "old": 124,
+    "gained": [
+      "'-get_compiled_still_loaded/2-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_start_nodes/2-fun-0-'/3",
+      "'-get_compiled_still_loaded/2-fun-0-'/1"
+    ]
+  },
+  "ct_logs": {
+    "total": 244,
+    "equal": 101,
+    "old": 101,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-make_all_runs_from_cache/4-fun-0-'/2",
+      "'-make_all_runs_index/2-fun-0-'/2"
+    ]
+  },
+  "ct_master_logs": {
+    "total": 76,
+    "equal": 46,
+    "old": 46,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_layout": {
+    "total": 164,
+    "equal": 71,
+    "old": 71,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_lint": {
+    "total": 612,
+    "equal": 123,
+    "old": 123,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_formatter": {
+    "total": 45,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_framework_mib": {
+    "total": 64,
+    "equal": 39,
+    "old": 39,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "test_server": {
+    "total": 212,
+    "equal": 83,
+    "old": 81,
+    "gained": [
+      "'-stick_all_sticky/2-fun-0-'/2",
+      "is_commercial/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-stick_all_sticky/2-fun-0-'/2",
+      "is_commercial/0"
+    ]
+  }
+}

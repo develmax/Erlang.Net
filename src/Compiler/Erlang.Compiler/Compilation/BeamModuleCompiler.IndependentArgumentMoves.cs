@@ -507,6 +507,19 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            if (count >= 2 && count < arity && extraArguments == 0 && start > 0
+                && body[start - 1].Definition.Opcode is GetTupleElement or Allocate or PutList or PutTuple
+                && ReadPartialCallCopies(
+                    body,
+                    start,
+                    end,
+                    arity
+                ) is { } copies)
+            {
+                WriteMoves(start, end, copies);
+                continue;
+            }
+
             if (count >= 2 && count < arity && start >= 2
                 && body[call].Definition.Opcode is (TailLocalCall or TailExternalCall)
                 && body[start - 1].Definition.Opcode == Label
@@ -753,6 +766,62 @@ internal sealed partial class BeamModuleCompiler
 
             copied = body[end].Offset;
         }
+    }
+
+    // A projection, constructor or incoming argument has already supplied
+    // part of the call. Only reschedule the remaining simultaneous copies.
+    // A move reading an earlier destination is sequential, not a copy of
+    // the value at block entry. A repeated source can also cross a chain.
+    private static int[]? ReadPartialCallCopies(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int end,
+        int arity
+    )
+    {
+        var moves = new List<(int Destination, int? Source, int Tag, int Value)>();
+        var written = new HashSet<int>();
+        var read = new HashSet<int>();
+        for (int index = start; index < end; index++)
+        {
+            var source = body[index].Operands[0];
+            var destination = body[index].Operands[1];
+            if (destination.TypeIndex is not null || destination.Value >= arity
+                || source.TypeIndex is not null || !written.Add((int)destination.Value))
+            {
+                return null;
+            }
+
+            int? register = null;
+            if (source.Kind == BeamOperandParameters.X)
+            {
+                int input = (int)source.Value;
+                if (written.Contains(input) || !read.Add(input))
+                {
+                    return null;
+                }
+
+                register = input;
+            }
+            else if (source.Kind is not (BeamOperandParameters.LiteralValue or BeamOperandParameters.Integer
+                or BeamOperandParameters.Atom or BeamOperandParameters.Nil))
+            {
+                return null;
+            }
+
+            moves.Add(((int)destination.Value, register, XRegisterTag, index));
+        }
+
+        if (read.Count == moves.Count)
+        {
+            return null;
+        }
+
+        moves.Sort((left, right) => left.Destination.CompareTo(right.Destination));
+        var chains = CollectMoveChains(moves);
+        chains.Reverse();
+
+        return chains.SelectMany(chain => chain).Select(copy => copy.Value).ToArray();
     }
 
     private static bool TryReadLiteralTailMoveOrder(

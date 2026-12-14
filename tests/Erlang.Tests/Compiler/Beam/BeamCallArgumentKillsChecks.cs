@@ -9349,6 +9349,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPartialCallCopies = "Retain the original X input until its last read, then order literals and return atom predicates directly.";
+
+    private static void VerifyPartialCallCopies()
+    {
+        const string source = """
+            -module(call_placements).
+            -export([report/1,run/2,emit/4,single/1,forward/3,wrapped/1,scan/1,mark/1,read/2,unpack/3]).
+            report(X) -> ?MODULE:emit(X,job,complete,[]), ok.
+            run({cell,one,V},T) when is_list(T) -> ?MODULE:emit(V,T,0,[]).
+            single({rec,_,V}) -> ?MODULE:forward(kind,V,default).
+            forward(A,B,C) -> {A,B,C}.
+            emit(A,B,C,D) -> put(held,{A,B,C,D}).
+            wrapped(X) -> case ?MODULE:read(?MODULE:mark(X), "term") of
+                               none -> true;
+                               _ -> false
+                           end.
+            mark(X) -> put(seen,X),X.
+            read(X,_) -> X.
+            scan(L) -> lists:filter(fun(K) ->
+                                           case ?MODULE:mark(K) of
+                                               keep -> true;
+                                               _ -> false
+                                           end
+                                    end,L).
+            unpack(Head,none,Owner) ->
+                ?MODULE:emit(Owner,owner,notify,[Head]), Head;
+            unpack(_,_,_) -> ignored.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "call_placements.erl"));
+
+        int[] Targets(string name, int count) =>
+            Body(name).Where(op => Opcode(op) == Move).Take(count).Select(op => (int)Value(Items(op, "Operands").Last())).ToArray();
+
+        if (!Targets("report", 3).SequenceEqual(new[] { 2, 3, 1 })
+            || !Targets("run", 2).SequenceEqual(new[] { 3, 2 })
+            || !Targets("single", 2).SequenceEqual(new[] { 2, 0 })
+            || !Targets("unpack", 4).Skip(1).SequenceEqual(new[] { 1, 0, 2 })
+            || !Body("wrapped").Any(op => Opcode(op) == BifTwo)
+            || !Body("-scan/1-fun-0-").Any(op => Opcode(op) == BifTwo))
+        {
+            throw new InvalidOperationException(WrongPartialCallCopies);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -9526,6 +9579,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPreparedArgumentPairs();
         VerifyProtectedPrefixCalls();
         VerifyClosedPredicateReturns();
+        VerifyPartialCallCopies();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();
