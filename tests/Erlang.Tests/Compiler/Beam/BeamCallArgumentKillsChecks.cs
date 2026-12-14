@@ -3469,6 +3469,169 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSiblingBindings = "Only a fresh catch pattern can ignore the original stack when another branch binds the same name.";
+
+    private static void VerifySiblingBindings()
+    {
+        const string source = """
+            -module(throw_scope).
+            -export([pick/1,same/1]).
+            pick(X) ->
+                case X of
+                    {early,Reason} -> Reason;
+                    {later,Value} ->
+                        try fail(Value)
+                        catch throw:{bad,Reason} -> {error,Reason} end
+                end.
+            fail(Value) -> throw({bad,Value}).
+            same(X) ->
+                case X of
+                    {early,Reason} -> Reason;
+                    {later,Reason} ->
+                        try bound(Reason)
+                        catch throw:{bad,Reason} -> {error,Reason} end
+                end.
+            bound(Value) -> throw({bad,{wrapped,Value}}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "throw_scope.erl"));
+        if (Value(Items(Body("fail").Single(op => Opcode(op) == TailExternalCall), "Operands").First()) != 3
+            || Value(Items(Body("bound").Single(op => Opcode(op) == TailExternalCall), "Operands").First()) != 1)
+        {
+            throw new InvalidOperationException(WrongSiblingBindings);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPairStream = "Only proven two-element producers may bypass a match in a recursive stream.";
+
+    private static void VerifyPairStream()
+    {
+        const string source = """
+            -module(pair_stream).
+            -export([walk/1,unproven/1]).
+            walk(stop) -> [];
+            walk(P) ->
+                {Head,Rest}=next(P),
+                [Head|walk(Rest)].
+            next({K,V}) -> {K,V};
+            next(Key) -> {Key,stop}.
+            unproven(stop) -> [];
+            unproven(P) ->
+                {Head,Rest}=get(P),
+                [Head|unproven(Rest)].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "pair_stream.erl"));
+        var known = Body("walk");
+        var unknown = Body("unproven");
+        if (known.Any(op => Opcode(op) is IsTuple or TestArity or BadMatch)
+            || known.Count(op => Opcode(op) == GetTupleElement) != 2
+            || !unknown.Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongPairStream);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPairContext = "Protect the producer call and retain the original tuple for rejected case branches.";
+
+    private static void VerifyPairContext()
+    {
+        const string source = """
+            -module(pair_context).
+            -export([run/1,collect/2,receive_one/1]).
+            run(P) ->
+                case catch lookup(P) of
+                    {bad,Detail} -> {error,Detail,get(error_key)};
+                    Output -> {ok,Output,get(ok_key)}
+                end.
+            lookup(P) -> get(P).
+            collect(stop,Acc) -> lists:reverse(Acc);
+            collect(P,Acc) ->
+                case catch lookup(P) of
+                    {bad,Info} -> {bad,Info};
+                    {Item,Rest} when is_tuple(Item) -> collect(Rest,[Item|Acc])
+                end.
+            receive_one(stop) -> {{last,get(ok_key)},stop};
+            receive_one(P) when is_list(P) ->
+                case catch lookup(P) of
+                    {bad,Info} -> {{failed,Info,get(error_key)},none};
+                    {Token,Rest} when is_tuple(Token) -> {{ok,[Token],get(ok_key)},Rest}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "pair_context.erl"));
+        var collect = Body("collect");
+        var run = Body("run");
+        if (Array.FindIndex(collect, op => Opcode(op) == CatchEnd) >= Array.FindIndex(collect, op => Opcode(op) == TestArity)
+            || !collect.Any(op => Opcode(op) == CatchEnd)
+            || !collect.Any(op => Opcode(op) == TailLocalCallWithFrame)
+            || !Body("receive_one").Any(op => Opcode(op) == IsList)
+            || run.Count(op => Opcode(op) == IsTaggedTuple) != 1)
+        {
+            throw new InvalidOperationException(WrongPairContext);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRangeFilter = "Keep the nil checks for open filter inputs while sharing the head selection.";
+
+    private static void VerifyRangeFilter()
+    {
+        const string source = """
+            -module(range_filter).
+            -export([digits/2,sub/2]).
+            digits([C|T],A) when 10 =< C, C =< 19 -> digits(T,[C|A]);
+            digits([C|T],A) when 31 =< C, C =< 34 -> digits(T,[C|A]);
+            digits([5|T],A) -> digits(T,A);
+            digits([_|_],_) -> false;
+            digits([],A) -> {ok,A}.
+            sub([C|T],A) when C =:= 4; C =:= 6 -> sub(T,[C|A]);
+            sub([5|T],A) -> sub(T,A);
+            sub([_|_],_) -> false;
+            sub([],A) -> {ok,A}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "range_filter.erl"));
+        if (!Body("sub").Any(op => Opcode(op) == SelectValue)
+            || !Body("sub").Any(op => Opcode(op) == IsNil)
+            || !Body("digits").Any(op => Opcode(op) == IsNil)
+            || Body("digits").Count(op => Opcode(op) == GetList) != 1)
+        {
+            throw new InvalidOperationException(WrongRangeFilter);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3546,6 +3709,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOrderedIntervals();
         VerifyMappedExit();
         VerifyMaskedAlternatives();
+        VerifySiblingBindings();
+        VerifyPairStream();
+        VerifyPairContext();
+        VerifyRangeFilter();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

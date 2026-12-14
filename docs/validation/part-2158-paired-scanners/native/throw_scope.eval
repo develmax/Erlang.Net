@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=throw_scope,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+saved=M:pick({early,saved}),{error,42}=M:pick({later,42}),
+try M:same({later,4}) of _ -> error(unexpected) catch throw:{bad,{wrapped,4}}:St -> [{M,bound,1,_}|_]=St end,
+io:format("ok ~p~n",[M]),halt().

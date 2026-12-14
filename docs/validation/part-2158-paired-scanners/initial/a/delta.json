@@ -1,0 +1,56 @@
+{
+  "asn1ct_tok": {
+    "total": 21,
+    "equal": 12,
+    "old": 9,
+    "gained": [
+      "isalnum/1",
+      "isdigit/1",
+      "skip_comment/1"
+    ],
+    "lost": [],
+    "changed": [
+      "isalnum/1",
+      "isdigit/1",
+      "skip_comment/1"
+    ]
+  },
+  "snmpc_tok": {
+    "total": 29,
+    "equal": 27,
+    "old": 13,
+    "gained": [
+      "getLine/0",
+      "get_all_tokens/2",
+      "get_name/3",
+      "handle_call/3",
+      "init/1",
+      "isalnum/1",
+      "isdigit/1",
+      "reserved_word/1",
+      "safe_tokenise/1",
+      "safe_tokenize_whole_string/1",
+      "skip_comment/1",
+      "start_link/2",
+      "tokenise/1",
+      "tokenize_whole_string/1"
+    ],
+    "lost": [],
+    "changed": [
+      "getLine/0",
+      "get_all_tokens/2",
+      "get_name/3",
+      "handle_call/3",
+      "init/1",
+      "isalnum/1",
+      "isdigit/1",
+      "reserved_word/1",
+      "safe_tokenise/1",
+      "safe_tokenize_whole_string/1",
+      "skip_comment/1",
+      "start_link/2",
+      "tokenise/1",
+      "tokenize_whole_string/1"
+    ]
+  }
+}

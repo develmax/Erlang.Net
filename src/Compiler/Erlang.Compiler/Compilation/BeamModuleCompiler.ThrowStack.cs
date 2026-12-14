@@ -636,6 +636,23 @@ internal sealed partial class BeamModuleCompiler
 
                         return;
                     case Expr.Case decision:
+                        if (excluded is not null)
+                        {
+                            // A handler in one arm cannot see names bound in sibling arms.
+                            // Keep both the scrutinee and its own enclosing pattern in scope.
+                            var containing = decision.Clauses.Where(row =>
+                                LocalFunctionEntries.ClauseExpressions([row]).SelectMany(value => LocalFunctionEntries.Walk(value))
+                                    .OfType<Expr.Try>().Any(region => region.Catches.Any(handler => ReferenceEquals(handler, excluded))))
+                                .ToArray();
+                            if (containing.Length == 1)
+                            {
+                                Visit(decision.Value);
+                                VisitClauses(containing);
+
+                                return;
+                            }
+                        }
+
                         AddPatterns(decision.Clauses);
                         break;
                     case Expr.If decision:

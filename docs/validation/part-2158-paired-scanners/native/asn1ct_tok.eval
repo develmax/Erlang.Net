@@ -1,0 +1,13 @@
+[File|Rest]=init:get_plain_arguments(),M=asn1ct_tok,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[Dir]=Rest,
+FileOf=fun(S) -> filename:join(Dir,S) end,
+L=M:file(FileOf("scan.asn1")),true=is_list(L),{'$end',_}=lists:last(L),io:format("~p~n",[L]),
+{error,[{structured_error,{"bad.asn1",1},M,{invalid_hex_number,_}}]}=M:file(FileOf("bad.asn1")),
+{error,[{structured_error,{"badbin.asn1",1},M,{invalid_binary_number,_}}]}=M:file(FileOf("badbin.asn1")),
+{error,[{structured_error,{"comment.asn1",_},M,eof_in_comment}]}=M:file(FileOf("comment.asn1")),
+{error,{_,_}}=M:file(FileOf("missing.asn1")),
+true=is_list(M:format_error({invalid_binary_number,"1x"})),
+io:format("ok ~p~n",[M]),halt().

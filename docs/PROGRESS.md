@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2158 adds 2 whole-file matches and retains 190 controls. On 231 checked Windows paths, 192 match and 39 differ. [Validation](validation/part-2158-paired-scanners/README.md).
+
 Part 2157 adds 3 whole-file matches and retains 187 controls. On 231 checked Windows paths, 190 match and 41 differ. [Validation](validation/part-2157-guarded-map-folds/README.md).
 
 Part 2156 adds 3 whole-file matches and retains 184 controls. On 231 checked Windows paths, 187 match and 44 differ. [Validation](validation/part-2156-map-continuations/README.md).
