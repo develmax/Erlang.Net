@@ -90,6 +90,12 @@ internal sealed partial class BeamModuleCompiler
                     declared,
                     localFunctions
                 )
+                ?? GeneralEmitter.ExtractSegmentLoops(
+                    this,
+                    function,
+                    locations[index],
+                    declared
+                )
                 ?? GeneralEmitter.ExtractProjectedSpines(
                     this,
                     function,

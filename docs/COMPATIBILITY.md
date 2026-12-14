@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2206 matches the complete diameter_types BEAM. Two native probe pairs cover selected successful conversions and failures. [Validation](validation/part-2206-dynamic-segments/README.md).
+
 Part 2205 matches 20/25 functions of diameter_types. Its full BEAM still differs. [Validation](validation/part-2205-closed-scalar-domains/README.md).
 
 Part 2204 compares selected binary, callback and local message behavior. All four affected release files still differ. [Validation](validation/part-2204-fixed-codec-positions/README.md).

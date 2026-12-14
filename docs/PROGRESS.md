@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2206 adds diameter_types. Whole files match on 25/48 candidates and 287/287 controls. Normalized reference functions match on 1163/1649. [Validation](validation/part-2206-dynamic-segments/README.md).
+
 Part 2205 raises normalized function matches to 1158/1649. Whole files remain at 24/48 and 287/287 controls. [Validation](validation/part-2205-closed-scalar-domains/README.md).
 
 Part 2204 raises normalized function matches to 1147/1649. Whole files remain at 24/48 with 287/287 controls after the correction. [Validation](validation/part-2204-fixed-codec-positions/README.md).

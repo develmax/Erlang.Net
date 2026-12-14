@@ -1,0 +1,33 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=diameter_types,
+{module,M}=code:load_abs(filename:rootname(File)),
+I=fun(Name,N)->Bin=apply(M,Name,[encode,N,#{}]), N=apply(M,Name,[decode,Bin,#{}]),Bin end,
+V=[I(Name,42)||Name<-['Integer32','Integer64','Unsigned32','Unsigned64']],
+W=[I(Name,0.25)||Name<-['Float32','Float64']],
+infinity=M:'Float32'(decode,<<0:1,255:8,1:23>>,#{}),
+'-infinity'=M:'Float64'(decode,<<1:1,2047:11,0:52>>,#{}),
+{'EXIT',{{'DIAMETER',5014,<<1:1>>},_}}=(catch M:'Integer32'(decode,<<1:1>>,#{})),
+{'EXIT',{function_clause,[{M,'Float32',[encode,<<1:32>>,#{}],_}|_]}}=(catch M:'Float32'(encode,<<1:32>>,#{})),
+33=byte_size(M:'IPFilterRule'(encode,zero,#{})),33=byte_size(M:'QoSFilterRule'(encode,zero,#{})),
+"abc"=M:'OctetString'(decode,<<"abc">>,#{string_decode=>true}),
+<<"abc">>=M:'DiameterIdentity'(encode,"abc",#{}),
+{'EXIT',{{badmatch,<<>>},_}}=(catch M:'DiameterIdentity'(encode,[],#{})),
+[229]=M:'UTF8String'(decode,<<195,165>>,#{string_decode=>true}),
+{'EXIT',{{badmatch,_},_}}=(catch M:'UTF8String'(decode,<<255>>,#{string_decode=>true})),
+U=M:'DiameterURI'(decode,<<"aaa://example.org">>,#{rfc=>3588}),
+T=M:'Time'(decode,<<0:32>>,#{}),<<0:32>>=M:'Time'(encode,T,#{}),
+IP={127,0,0,1}, IP6={0,1,2,3,4,5,6,65535},
+lists:foreach(fun(P) -> E=M:'Address'(encode,P,#{}),P=M:'Address'(decode,E,#{}) end,[IP,IP6,{5,<<"other">>}]),
+{'EXIT',{{'DIAMETER',5014,<<1,1,1>>},_}}=(catch M:'Address'(decode,<<1,1,1>>,#{})),
+{'EXIT',{{'DIAMETER',5014,<<0:16>>},_}}=(catch M:'Address'(decode,<<0:16>>,#{})),
+{'EXIT',{function_clause,[{M,'Time',[other,<<1:32>>,x],_}|_]}}=(catch M:'Time'(other,<<1:32>>,x)),
+lists:foreach(fun(S)->D=M:'Time'(decode,<<S:32>>,#{}),<<S:32>>=M:'Time'(encode,D,#{}) end,[2147483647,2147483648,4294967295]),
+<<"aaa://host:1;transport=tcp;protocol=diameter">>=M:'DiameterURI'(encode,{diameter_uri,aaa,"host",1,tcp,diameter},#{}),
+{'EXIT',{badarg,_}}=(catch M:'DiameterURI'(encode,{diameter_uri,aaa,"host",1,udp,diameter},#{})),
+<<"aaa://host">>=M:'DiameterURI'(encode,"aaa://host",#{rfc=>3588}),
+io:format("~p~n",[{U,T}]),
+io:format("~p~n",[{V,W}]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{257,<<1>>}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/dynamic-segments-2206/b-diameter_types-original.log.dump...done

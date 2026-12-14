@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with private input intervals and shared failure edges on 23 candidates. Retain the 802 controls for the connected check. [Validation](validation/part-2206-dynamic-segments/README.md).
+
 Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2205-closed-scalar-domains/README.md).
 
 Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2204-fixed-codec-positions/README.md).

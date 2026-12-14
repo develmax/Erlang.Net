@@ -26838,7 +26838,7 @@
     {
       "Path": "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
       "Bytes": 39736,
-      "Sha256": "FBA42457F16050916CCCF45C0550E4548A5A131B82988F7350822C7027292851",
+      "Sha256": "E54DB3EC1796ABEA6058B8820A53BB9EF9CF1BA3AB74BF59A4F205982288AFF1",
       "HashMode": "TextLF"
     },
     {
@@ -29219,8 +29219,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifResource529Observations/source-plan.json",
-      "Bytes": 1476869,
-      "Sha256": "24F30FF485BDE7D1FA4B9B76971CE33A4A08827A8CEB76C6B33409627FC4B110",
+      "Bytes": 1477526,
+      "Sha256": "3A470512C5B7CF1403B177DFDA26DA7E07E3BCA3BCC7FB81AB6B4B479561347A",
       "HashMode": "TextLF"
     },
     {
@@ -29820,7 +29820,7 @@
     {
       "Path": "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
       "Bytes": 257613,
-      "Sha256": "C1F10EF843283C2B586FF5A1646869E05C2CE894C06A6FAA6EB696059F1AB6C4",
+      "Sha256": "DAEAA991B062AD2D747B3689695C16CD7D24295521A1E17FCB712906A5F4049E",
       "HashMode": "TextLF"
     },
     {
@@ -32111,8 +32111,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AppendChainFrame.cs",
-      "Bytes": 33109,
-      "Sha256": "654AE79767B049A4B94D1946F7677CC1135980ABBD7D246BC930AFFA8D703419",
+      "Bytes": 33116,
+      "Sha256": "B3D562E8E8750E9D170A9BFB0E05BF430807A8D292AF45383FF9B97D9255E37E",
       "HashMode": "TextLF"
     },
     {
@@ -33149,8 +33149,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedComprehensions.cs",
-      "Bytes": 25972,
-      "Sha256": "AF7391994273F856C0E621A3D005000194CF9E7473ED802E8B8F8D76E6FEFE30",
+      "Bytes": 26168,
+      "Sha256": "C711D86C46D0C7B217A4E6C75AD29E9ADCEC90EF3937957BC158553F3593475E",
       "HashMode": "TextLF"
     },
     {
@@ -34385,8 +34385,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
-      "Bytes": 842190,
-      "Sha256": "8474B1B1CA71B9D0CB33157BAF9F84F31AA1C002120555EE5472396AA212FDE2",
+      "Bytes": 842673,
+      "Sha256": "FA7BE77D9C82C0736F54A04A815CD3E068329DF27BA6E96BC1CD3E72DB8C3D31",
       "HashMode": "TextLF"
     },
     {
@@ -41513,8 +41513,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedBoundChecks.cs",
-      "Bytes": 9103,
-      "Sha256": "2131065798226F11E2824ADCD3296E809C7E8587E4658AAF54E0773478DD0E5B",
+      "Bytes": 9192,
+      "Sha256": "8216787755ACBF5816786F41070F1A8ADA6AE0657B74C56714350B65B47B8714",
       "HashMode": "TextLF"
     },
     {
@@ -43145,8 +43145,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PositionedScalar.cs",
-      "Bytes": 13632,
-      "Sha256": "FDD1F14D4EEAFA57E38BDF3BA3F4D86593676ED3C92E890E88B90E19CBAE6512",
+      "Bytes": 14417,
+      "Sha256": "D2F41658202AB9AC2CBED8797ABCEC5020A015C368C036477A4B7A331AD6766F",
       "HashMode": "TextLF"
     },
     {
@@ -43177,6 +43177,24 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TaggedListProducts.cs",
       "Bytes": 7055,
       "Sha256": "83637C0845BF7C97D6AB6E0DB4646436FF194B00D9F75486DF2FA7A32AE30723",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ShiftedScalars.cs",
+      "Bytes": 15271,
+      "Sha256": "0A0C0C85E48521718417C31A13BF1866CF88524B73A7784E1BC49FB8FE5C61E7",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GuardedFormatting.cs",
+      "Bytes": 13384,
+      "Sha256": "214D24E0FE7B329EC451A4E018995327778DAA2D8A7DC02D3D21F5C1036988FE",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CapturedSegmentLoops.cs",
+      "Bytes": 31327,
+      "Sha256": "DD5B5A546CA7E6501E0EC79D3AB35B9E830B14CE7BFED158F4E43B237EC459D6",
       "HashMode": "TextLF"
     },
     {
@@ -44855,8 +44873,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.WritableBinaryListHelpers.cs",
-      "Bytes": 14439,
-      "Sha256": "767C01EB3534CD2EB2530C9BE6ECBDEE974D196ED5EE20C05326FBA921D72308",
+      "Bytes": 14456,
+      "Sha256": "27E81CB43E24129D19B11DF055D1B12ED506ACF7377877D39DEECAE3E5EF4C5E",
       "HashMode": "TextLF"
     },
     {

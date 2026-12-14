@@ -125,92 +125,28 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     owner.Op(IsLess, LabelTag, failure);
-                    owner.EmitTypedRegister(1, AnyTypeBits);
+                    // Even while the first comparison still admits non-numeric
+                    // terms, the numeric branch carries a lower bound.
+                    owner.EmitTypedRegister(1, AnyTypeBits, lower: lower);
                     owner.LiteralOperand(last);
                 };
             }
 
-            int alternative = Label();
-            int malformed = Label();
-            int restore = Label();
-            int encode = Label();
+            EmitPositionedRead(
+                read,
+                source,
+                size,
+                special,
+                raise,
+                prefix,
+                () =>
+            {
+                owner.MoveToX0(XRegisterTag, 4);
+                owner.instructions.WriteByte(Return);
+            },
+                failure
+            );
             int numeric = Label();
-            owner.Op(StartBinaryMatch, LabelTag, alternative);
-            owner.Operand(XRegisterTag, 1);
-            owner.Operand(BeamWire.UnsignedTag, 3);
-            owner.Operand(XRegisterTag, 3);
-            EmitCursorPosition(3, 1, 4);
-            if (special != null)
-            {
-                special(restore);
-                EmitCursorSeek(3, 1);
-                owner.Op(GetBinaryFloat, LabelTag, malformed);
-                owner.EmitTypedRegister(3, MatchableTypeBits);
-                owner.Operand(BeamWire.UnsignedTag, 4);
-                owner.LiteralOperand(count);
-                owner.Operand(BeamWire.UnsignedTag, source.Unit);
-                owner.Operand(BeamWire.UnsignedTag, 0);
-                owner.Operand(XRegisterTag, 4);
-                EmitBitMatchHeader(
-                    3,
-                    malformed,
-                    2,
-                    0,
-                    null
-                );
-            }
-            else
-            {
-                EmitBitMatchHeader(
-                    3,
-                    malformed,
-                    8,
-                    size,
-                    null
-                );
-                EmitBitSegment(
-                    source,
-                    size,
-                    4,
-                    XRegisterTag,
-                    4
-                );
-            }
-
-            owner.EmitAtomTest(0, read.Name, restore);
-            owner.MoveToX0(XRegisterTag, 4);
-            owner.instructions.WriteByte(Return);
-            Mark(malformed);
-            owner.EmitAtomTest(0, read.Name, restore);
-            EmitCursorRestore(
-                3,
-                1,
-                0,
-                4
-            );
-            EmitScalarError(
-                raise,
-                prefix,
-                0,
-                true
-            );
-            Mark(restore);
-            EmitCursorRestore(
-                3,
-                1,
-                1,
-                4
-            );
-            JumpTo(failure);
-            Mark(alternative);
-            owner.EmitAtomTest(0, read.Name, encode);
-            EmitScalarError(
-                raise,
-                prefix,
-                1,
-                false
-            );
-            Mark(encode);
             var blocks = literals.Reverse().Select(pair => (pair.Key, pair.Value, Entry: literals.Count == 1 ? 0 : Label())).ToArray();
             if (blocks.Length == 1)
             {
@@ -272,6 +208,99 @@ internal sealed partial class BeamModuleCompiler
 
                 return limit.Value >= -ExclusiveSmallLimit && limit.Value < ExclusiveSmallLimit ? (long)limit.Value : null;
             }
+        }
+
+        private void EmitPositionedRead(
+            Atom read,
+            BitSegment source,
+            int size,
+            Action<int>? special,
+            Expr.Call raise,
+            Term[] prefix,
+            Action result,
+            int failure
+        )
+        {
+            var count = Term.I(size);
+            int alternative = Label();
+            int malformed = Label();
+            int restore = Label();
+            int encode = Label();
+            owner.Op(StartBinaryMatch, LabelTag, alternative);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.Operand(XRegisterTag, 3);
+            EmitCursorPosition(3, 1, 4);
+            if (special != null)
+            {
+                special(restore);
+                EmitCursorSeek(3, 1);
+                owner.Op(GetBinaryFloat, LabelTag, malformed);
+                owner.EmitTypedRegister(3, MatchableTypeBits);
+                owner.Operand(BeamWire.UnsignedTag, 4);
+                owner.LiteralOperand(count);
+                owner.Operand(BeamWire.UnsignedTag, source.Unit);
+                owner.Operand(BeamWire.UnsignedTag, 0);
+                owner.Operand(XRegisterTag, 4);
+                EmitBitMatchHeader(
+                    3,
+                    malformed,
+                    2,
+                    0,
+                    null
+                );
+            }
+            else
+            {
+                EmitBitMatchHeader(
+                    3,
+                    malformed,
+                    8,
+                    size,
+                    null
+                );
+                EmitBitSegment(
+                    source,
+                    size,
+                    4,
+                    XRegisterTag,
+                    4
+                );
+            }
+
+            owner.EmitAtomTest(0, read.Name, restore);
+            result();
+            Mark(malformed);
+            owner.EmitAtomTest(0, read.Name, restore);
+            EmitCursorRestore(
+                3,
+                1,
+                0,
+                4
+            );
+            EmitScalarError(
+                raise,
+                prefix,
+                0,
+                true
+            );
+            Mark(restore);
+            EmitCursorRestore(
+                3,
+                1,
+                1,
+                4
+            );
+            JumpTo(failure);
+            Mark(alternative);
+            owner.EmitAtomTest(0, read.Name, encode);
+            EmitScalarError(
+                raise,
+                prefix,
+                1,
+                false
+            );
+            Mark(encode);
         }
 
         private void EmitScalarError(

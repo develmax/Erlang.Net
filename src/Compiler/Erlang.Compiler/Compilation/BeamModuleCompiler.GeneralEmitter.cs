@@ -263,6 +263,7 @@ internal sealed partial class BeamModuleCompiler
                 && !function.IsClosedListMapper && !emptyScan && nestedGenerator is null
                 && !callbackProducts.ContainsKey((function.Name, function.Arity))
                 && !mappedEffects.ContainsKey((function.Name, function.Arity))
+                && !segmentLoops.ContainsKey((function.Name, function.Arity))
                 && !projectedSpines.ContainsKey((function.Name, function.Arity))
                 && !pairLoops.ContainsKey((function.Name, function.Arity))
                 && ReadTaggedAccumulator(function) is null)
@@ -288,6 +289,11 @@ internal sealed partial class BeamModuleCompiler
 
             planner.emptyComprehensionScans.UnionWith(emptyComprehensionScans);
             planner.callbackPairSources.UnionWith(callbackPairSources);
+            if (segmentLoops.TryGetValue((function.Name, function.Arity), out var segmentLayout))
+            {
+                planner.segmentLoops.Add((function.Name, function.Arity), segmentLayout);
+            }
+
             if (projectedSpines.TryGetValue((function.Name, function.Arity), out var projectedLayout))
             {
                 planner.projectedSpines.Add((function.Name, function.Arity), projectedLayout);
@@ -377,20 +383,20 @@ internal sealed partial class BeamModuleCompiler
                 }];
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
-                { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
+            { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
         bool nestedResult = function.Arity == 2 && function.Clauses is [
-        {
-            Guard: null, Body: Expr.Case
             {
-                Value: Expr.Call, Clauses: [
-                { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
-            }
-        }];
+                Guard: null, Body: Expr.Case
+                {
+                    Value: Expr.Call, Clauses: [
+                    { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
+                }
+            }];
 
         bool intactList = function.Clauses is [
             { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
         bool nullaryRelay = function.Arity == 1 && !function.IsInlineFailure && function.Clauses is [
-            { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
+        { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
         if (!intactList && !nullaryRelay && !nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
@@ -549,13 +555,16 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitBinaryAliasForward(function, failure)
+                if (TryEmitSegmentLoops(function, failure)
+                    || TryEmitBinaryAliasForward(function, failure)
                     || TryEmitTaggedListProducts(function)
                     || TryEmitSparseBinaryReturn(function)
                     || TryEmitGuardedBinaryColumn(function, failure)
                     || TryEmitBitChoice(function)
                     || TryEmitEmptyBinaryColumn(function)
+                    || TryEmitFormattedDispatch(function, failure)
                     || TryEmitPositionedScalar(function, failure)
+                    || TryEmitShiftedScalar(function, failure)
                     || TryEmitSkippedBinaryPrefix(function)
                     || TryEmitNullaryTupleTail(function)
                     || TryEmitProjectedMapDispatch(function, failure)
@@ -3427,18 +3436,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence

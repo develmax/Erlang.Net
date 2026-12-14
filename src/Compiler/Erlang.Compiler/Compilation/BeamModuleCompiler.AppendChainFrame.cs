@@ -7,7 +7,7 @@ internal sealed partial class BeamModuleCompiler
     private sealed partial class GeneralEmitter
     {
 
-        private Term[]? ReadConstantArguments(IEnumerable<Expr> expressions)
+        private static Term[]? ReadConstantArguments(IEnumerable<Expr> expressions)
         {
             var items = new List<Term>();
             foreach (var expression in expressions)
