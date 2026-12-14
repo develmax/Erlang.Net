@@ -14197,6 +14197,65 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordTransfers = "Copy the incoming update only for private, unaliased record transfers and keep the original alive on shared edges.";
+
+    private static void VerifyRecordTransfers()
+    {
+        const string source = """
+            -module(record_transfer_probe).
+            -export([run/3,open/2,mixed/3,escape/0,alias/2,fresh/3]).
+            -record(row,{data,count}).
+            run(K,C,S) ->
+                R = reduce(K,S#row{count=abs(C)}),
+                {S,R}.
+            reduce(K,#row{data=D}=S) ->
+                S#row{data=maps:fold(fun(Key,V,A) -> maps:put(Key,{K,V},A) end,D,D)}.
+            fresh(K,C,#row{}=S) ->
+                consume(K,S#row{count=abs(C)}).
+            consume(K,#row{data=D}=S) ->
+                S#row{data=maps:fold(fun(Key,V,A) -> maps:put(Key,{K,V},A) end,D,D)}.
+            open(K,#row{data=D}=S) ->
+                S#row{data=maps:fold(fun(Key,V,A) -> maps:put(Key,{K,V},A) end,D,D)}.
+            mixed(true,K,S) -> shared(K,S#row{count=abs(K)});
+            mixed(false,K,S) -> {S,shared(K,S)}.
+            shared(K,#row{data=D}=S) ->
+                S#row{data=maps:fold(fun(Key,V,A) -> maps:put(Key,{K,V},A) end,D,D)}.
+            escape() -> fun indirect/2.
+            indirect(K,#row{data=D}=S) ->
+                S#row{data=maps:fold(fun(Key,V,A) -> maps:put(Key,{K,V},A) end,D,D)}.
+            alias(K,#row{data=D}=S) ->
+                S#row{data=maps:fold(fun(Key,V,A) -> maps:put(Key,{K,V,S},A) end,D,D)}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "record_transfer_probe.erl"));
+        var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+
+        string Hint(string name)
+        {
+            var update = Body(name).Single(item => Opcode(item) == UpdateRecord);
+
+            return atoms[(int)Value(Items(update, "Operands").First())];
+        }
+
+        if (Hint("consume") != "inplace" || Hint("fresh") != "copy"
+            || Hint("reduce") != "reuse" || Hint("run") != "reuse"
+            || Hint("shared") == "inplace" || Hint("open") == "inplace"
+            || Hint("alias") == "inplace" || Hint("indirect") == "inplace"
+            || !Body("consume").Any(item => Opcode(item) == AllocateHeap && Value(Items(item, "Operands").First()) == 1)
+            || !Body("open").Any(item => Opcode(item) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongRecordTransfers);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14907,6 +14966,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPairCapture();
         VerifyShortResults();
         VerifyPreTrimOrder();
+        VerifyRecordTransfers();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -2958,7 +2958,6 @@ internal sealed partial class BeamModuleCompiler
             int Arity,
             Term Tag
         );
-        private const string UniqueRecordUpdateHint = "inplace";
 
         private Dictionary<Clause, RecordConsStep>? ReadConsBuilder(
             FunctionDefinition function,

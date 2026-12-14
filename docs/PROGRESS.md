@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2222 raises normalized function matches to 1228/1649. Whole files remain at 26/48 with 40/40 selected controls. [Validation](validation/part-2222-record-transfers/README.md).
+
 Part 2221 raises normalized function matches to 1227/1649. Whole files remain at 26/48 with 4/4 selected controls. [Validation](validation/part-2221-short-lived-call-results/README.md).
 
 Part 2220 raises normalized function matches to 1222/1649. Whole files remain at 26/48 with 123/123 selected controls. [Validation](validation/part-2220-captured-pair-facts/README.md).

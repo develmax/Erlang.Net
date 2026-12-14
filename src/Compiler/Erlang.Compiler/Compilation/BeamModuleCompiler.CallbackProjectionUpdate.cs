@@ -4,6 +4,153 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private readonly HashSet<(string Name, int Arity)> transferredRecordFolds = [];
+
+    // beam_ssa_destructive_update requires a unique, dying source. Even
+    // when all source calls supply an update, lowering can eliminate one
+    // or retain its input. Verify every emitted edge before changing hints.
+    private byte[]? TransferUpdatedRecords(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (transferredRecordFolds.Count == 0
+            || !atoms.TryGetValue(ReuseRecordUpdateHint, out int reuse)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        var patches = new SortedDictionary<int, string>();
+        foreach (var (name, arity) in transferredRecordFolds)
+        {
+            if (!atoms.TryGetValue(name, out int atom))
+            {
+                continue;
+            }
+
+            for (int info = 0; info + 2 < body.Count; info++)
+            {
+                if (body[info] is not { Definition.Opcode: FunctionInfo, Operands: [_, var function, var count] }
+                    || function.Value != atom || count.Value != arity
+                    || body[info + 1] is not { Definition.Opcode: Label, Operands: [var entry] })
+                {
+                    continue;
+                }
+
+                int update = info + 2;
+                while (update < body.Count && body[update].Definition.Opcode is not (UpdateRecord or FunctionInfo))
+                {
+                    update++;
+                }
+
+                if (update + 2 >= body.Count || body[update] is not
+                    {
+                        Definition.Opcode: UpdateRecord,
+                        Operands: [var hint, var width, { Kind: BeamOperandParameters.Y, Value.IsZero: true }, _, ..]
+                    } || hint.Value != reuse || body[update + 1].Definition.Opcode != Deallocate
+                    || body[update + 2].Definition.Opcode != Return)
+                {
+                    continue;
+                }
+
+                var sources = new List<int>();
+                for (int call = 0; call < body.Count; call++)
+                {
+                    if (body[call] is not
+                        {
+                            Definition.Opcode: LocalCall or TailLocalCall or TailLocalCallWithFrame,
+                            Operands: [_, var target, ..]
+                        } || target.Value != entry.Value)
+                    {
+                        continue;
+                    }
+
+                    int producer = FindTransferredUpdate(body, call, arity - 1);
+                    if (producer < 0 || body[producer].Operands[1].Value != width.Value
+                        || body[producer].Operands[0].Value != reuse)
+                    {
+                        sources.Clear();
+                        break;
+                    }
+
+                    sources.Add(body[producer].Offset);
+                }
+
+                if (sources.Count != 0)
+                {
+                    foreach (int offset in sources)
+                    {
+                        patches[offset] = CopyFreshRecordUpdateHint;
+                    }
+
+                    patches[body[update].Offset] = UniqueRecordUpdateHint;
+                }
+            }
+        }
+
+        if (patches.Count == 0)
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream(code.Length);
+        int copied = 0;
+        foreach (var (offset, hint) in patches)
+        {
+            int start = offset + 1;
+            output.Write(code.Span[copied..start]);
+            var cursor = new BeamCursor(code[start..]);
+            _ = BeamCompactReader.Read(cursor);
+            BeamCompactWriter.Write(output, AtomTag, Intern(hint));
+            copied = start + cursor.Position;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
+    private static int FindTransferredUpdate(IReadOnlyList<BeamInstruction> body, int call, int argument)
+    {
+        // Backtrack through parallel moves only. A second read, a stack
+        // store, or an intervening branch invalidates the transfer proof.
+        int register = argument;
+        var reads = Enumerable.Range(0, argument).ToHashSet();
+        for (int index = call - 1; index >= 0; index--)
+        {
+            if (body[index].Definition.Opcode is Line or InitYRegisters)
+            {
+                continue;
+            }
+
+            if (body[index] is { Definition.Opcode: UpdateRecord, Operands: [_, _, _, var result, ..] })
+            {
+                return result.Kind == BeamOperandParameters.X && result.Value == register && !reads.Contains(register)
+                    ? index
+                    : -1;
+            }
+
+            if (body[index] is not { Definition.Opcode: Move, Operands: [var from, { Kind: BeamOperandParameters.X } to] })
+            {
+                break;
+            }
+
+            if (to.Value == register)
+            {
+                if (from.Kind != BeamOperandParameters.X || reads.Contains(register))
+                {
+                    break;
+                }
+
+                register = (int)from.Value;
+            }
+            else if (reads.Remove((int)to.Value) && from.Kind == BeamOperandParameters.X)
+            {
+                reads.Add((int)from.Value);
+            }
+        }
+
+        return -1;
+    }
+
     private sealed partial class GeneralEmitter
     {
         private bool TryEmitSelectedCallbackResult(FunctionDefinition function)
@@ -181,6 +328,125 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitProjectedRecordFold(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable argument, var carrier],
+                        Body: Expr.RecordUpdate
+                        {
+                            Value: Expr.Variable original,
+                            Fields: [
+                            {
+                                Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Fun { SelfName: null } callback, Expr.Variable initial, Expr.Variable values]
+                                } fold
+                            } changed]
+                        } update
+                    }]
+                || ReadSelectedRecordAlias(carrier, update.Name, update.Arity) is not { Item: Erlang.Pattern.Variable field } record
+                || !DistinctBindings(argument, record.State, field)
+                || original.Name != record.State.Name || record.Field != changed.Index
+                || initial.Name != field.Name || values.Name != field.Name
+                || !BindColumnCall(ref fold) || HasNestedDefinitions(callback))
+            {
+                return false;
+            }
+
+            var bindings = new Dictionary<string, Term>(StringComparer.Ordinal)
+            {
+                [argument.Name] = Nil.Value,
+                [record.State.Name] = Nil.Value,
+                [field.Name] = Nil.Value
+            };
+            var captures = ClosureCaptures.Capture(callback, bindings);
+            if (captures.Count != 1 || !captures.ContainsKey(argument.Name))
+            {
+                return false;
+            }
+
+            // Only the projected field and the independent capture escape.
+            // The checked record itself dies at its terminal update.
+            if (!HasProvenRecordInput(
+                function,
+                1,
+                update.Name,
+                update.Arity
+            ))
+            {
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    1,
+                    Term.A(update.Name),
+                    update.Arity
+                );
+            }
+            else if (HasOnlyLocalCalls(function, function.Arity, (caller, call) =>
+                TransfersDyingRecord(caller, call, update)))
+            {
+                owner.transferredRecordFolds.Add((function.Name, function.Arity));
+            }
+
+            EmitProjectedRecordFold(
+                function,
+                fold,
+                callback,
+                update,
+                record.Field,
+                new Dictionary<string, int>(StringComparer.Ordinal) { [argument.Name] = 0 }
+            );
+
+            return true;
+        }
+
+        private static bool TransfersDyingRecord(FunctionDefinition caller, Expr.Call call, Expr.RecordUpdate target)
+        {
+            if (call.Arguments[^1] is not Expr.RecordUpdate { Value: Expr.Variable source } producer
+                || producer.Name != target.Name || producer.Arity != target.Arity
+                || caller.Clauses.FirstOrDefault(row => HasUnshadowedInvocation(row, call)) is not { } clause
+                || !clause.Patterns.SelectMany(Semantics.Variables).Contains(source.Name))
+            {
+                return false;
+            }
+
+            return LocalFunctionEntries.Walk(clause.Body).OfType<Expr.Variable>().Count(v => v.Name == source.Name) == 1;
+        }
+
+        private void EmitProjectedRecordFold(
+            FunctionDefinition function,
+            Expr.Call fold,
+            Expr.Fun callback,
+            Expr.RecordUpdate update,
+            int field,
+            Dictionary<string, int> registers
+        )
+        {
+            int source = function.Arity - 1;
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
+            owner.EmitClosureHeap(registers.Count, function.Arity, 1);
+            SaveOutgoingX(source, 0);
+            EmitGeneralClosure(callback, heapChecked: true, captureRegisters: registers);
+            owner.EmitTuplePart(source, field, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            EmitBranchCall(fold, location);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitStackRecordUpdate(
+                update.Arity,
+                0,
+                update.Arity < RecordUpdateArityLimit,
+                (field, XRegisterTag, 0, 0)
+            );
+            owner.EmitFrameReturn(1);
+        }
+
         private bool TryEmitRecordFoldAlternative(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
@@ -244,34 +510,18 @@ internal sealed partial class BeamModuleCompiler
                 Term.A(update.Name),
                 update.Arity
             );
-            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
-            owner.EmitClosureHeap(captures.Count, function.Arity, 1);
-            SaveOutgoingX(2, 0);
-            EmitGeneralClosure(
+            EmitProjectedRecordFold(
+                function,
+                fold,
                 callback,
-                heapChecked: true,
-                captureRegisters: new Dictionary<string, int>(StringComparer.Ordinal)
+                update,
+                record.Field,
+                new Dictionary<string, int>(StringComparer.Ordinal)
                 {
                     [argument.Name] = 0,
                     [pair.Name] = 1
                 }
             );
-            owner.EmitTuplePart(2, record.Field, 2);
-            owner.MoveRegister(
-                XRegisterTag,
-                2,
-                XRegisterTag,
-                1
-            );
-            EmitBranchCall(fold, location);
-            EmitOwnedRecordHeap(update.Arity + 1, 1);
-            EmitStackRecordUpdate(
-                update.Arity,
-                0,
-                update.Arity < RecordUpdateArityLimit,
-                (record.Field, XRegisterTag, 0, 0)
-            );
-            owner.EmitFrameReturn(1);
             Mark(fallback);
             owner.EmitAtomTest(1, absent.Name, failure);
             owner.MoveRegister(
