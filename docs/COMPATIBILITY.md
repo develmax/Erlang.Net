@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2211 matches 31/31 functions of xmerl_uri. Its full Windows release BEAM matches. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
 Part 2210 matches 26/31 functions of xmerl_uri. Its full BEAM still differs. [Validation](validation/part-2210-private-state-scans/README.md).
 
 Part 2209 matches 22/31 functions of xmerl_uri. Its full BEAM still differs. [Validation](validation/part-2209-projected-tail-calls/README.md).

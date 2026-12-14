@@ -202,9 +202,7 @@ internal sealed partial class BeamModuleCompiler
             SaveOutgoingX(1, 1);
             owner.EmitConstant(initial, 1);
             var at = EmitBranchCall(select, location);
-            owner.Op(GetTupleElement, XRegisterTag, 0);
-            owner.Operand(BeamWire.UnsignedTag, 0);
-            owner.Operand(YRegisterTag, 0);
+            ProjectResultSlot(0, 0);
             owner.EmitTuplePart(0, 1, 0);
             owner.Op(IsNonemptyList, LabelTag, done);
             owner.Operand(YRegisterTag, 0);

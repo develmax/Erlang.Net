@@ -56,9 +56,7 @@ internal sealed partial class BeamModuleCompiler
             EmitFrameInitialization(0, 1);
             owner.EmitIndependentCallMoves(constants);
             var at = EmitBranchCall(select, location);
-            owner.Op(GetTupleElement, XRegisterTag, 0);
-            owner.Operand(BeamWire.UnsignedTag, 0);
-            owner.Operand(YRegisterTag, 0);
+            ProjectResultSlot(0, 0);
             owner.EmitTuplePart(0, 1, 1);
             owner.EmitTuplePart(0, 2, 0);
             owner.EmitListParts(

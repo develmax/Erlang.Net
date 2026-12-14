@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2211 limits projection to proven terminal tuple shapes. Prefix slots used only on sibling paths no longer trigger a synthetic trim. Other modules still differ. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
 Part 2210 tracks private mask updates and preserves the public fallback. Scheme selection and nested query and error returns still differ. [Validation](validation/part-2210-private-state-scans/README.md).
 
 Part 2209 retains checks for unknown return shapes and falls back on prefix overlaps. Nested host and credential branches still differ. [Validation](validation/part-2209-projected-tail-calls/README.md).

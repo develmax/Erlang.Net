@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2211 reuses C# return graph traversal, frame ownership, predecessor edges and call emitters. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_trim guide projection sinking and the distinction between kills and dead slots. No new dependency. [Validation](validation/part-2211-pair-case-continuations/README.md).
+
 Part 2210 reuses the C# call proof, guard interval reader, projection and heap emitters. Apache-2.0 OTP beam_ssa_type, beam_ssa_opt and beam_ssa_pre_codegen guide entry domains and frame lifetimes. No new dependency. [Validation](validation/part-2210-private-state-scans/README.md).
 
 Part 2209 reuses the C# return graph, column binder and stack emitter. Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt and beam_ssa_pre_codegen guide prefix grouping, projection sinking and frame placement. No new dependency. [Validation](validation/part-2209-projected-tail-calls/README.md).
