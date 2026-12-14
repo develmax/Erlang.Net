@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2215 requires a full local boolean proof to remove bad_filter for direct predicate calls. Comparisons preserve numeric equality. [Validation](validation/part-2215-captured-filter-frames/README.md).
+
 Part 2214 only removes outer pair and nil tests for a direct maps:to_list/1 result. Arbitrary outer sources retain the original checks. [Validation](validation/part-2214-nested-map-generators/README.md).
 
 Part 2213 orders saved inputs and closures in two-root straight-line frames. Partial trims, branch joins and sequential argument copies are excluded. [Validation](validation/part-2213-entry-closure-arguments/README.md).

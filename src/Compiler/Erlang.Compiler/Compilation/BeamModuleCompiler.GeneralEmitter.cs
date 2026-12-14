@@ -735,6 +735,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProjectedReductions(function, failure)
                     || TryEmitTotalSpineMapper(function)
                     || TryEmitMatchedMappedLists(function)
+                    || TryEmitCapturedFilterCall(function)
                     || TryEmitCapturedEqualityFilter(function)
                     || TryEmitSingletonFilterComparison(function)
                     || TryEmitTupleEffectWalk(function, failure)

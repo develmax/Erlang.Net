@@ -13862,6 +13862,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFilterFrame = "Save only the captured inputs and the list cell, and preserve the failure edge for a non-boolean predicate.";
+
+    private static void VerifyCapturedFilterFrames()
+    {
+        const string source = """
+            -module(captured_filter_probe).
+            -export([pairs/3,without/2,dead/1,unknown/2]).
+            pairs(Xs,A,B) ->
+                [X || X <- Xs, between(X,A,B)].
+            between(X,A,B) when X > A, X < B -> true;
+            between(_,_,_) -> false.
+            without(Xs,K) ->
+                [X || X <- Xs, K /= key(X)].
+            key({H,_}) -> H.
+            dead(Xs) ->
+                [X || X <- Xs,
+                      not is_process_alive(X)].
+            unknown(Xs,A) ->
+                [X || X <- Xs, maybe_keep(X,A)].
+            maybe_keep(a,A) -> A;
+            maybe_keep(_,_) -> true.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "captured_filter_probe.erl"));
+        var pairs = Body("-pairs/3-lc$^0/1-0-");
+        var without = Body("-without/2-lc$^0/1-0-");
+        var dead = Body("-dead/1-lc$^0/1-0-");
+        if (Width(pairs) != 4 || !pairs.Any(op => Opcode(op) == ExactEqualTest)
+            || Width(without) != 3 || !without.Any(op => Opcode(op) == NumericEqualTest)
+            || !pairs.Any(op => Opcode(op) == TrimFrame) || !without.Any(op => Opcode(op) == TrimFrame)
+            || Width(dead) != 2 || !dead.Any(op => Opcode(op) == SelectValue)
+            || !Body("-unknown/2-lc$^0/1-0-").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongFilterFrame);
+        }
+
+        static int Width(object[] body) => (int)Value(Items(body.First(op => Opcode(op) == Allocate), "Operands").First());
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14564,6 +14611,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetiredStackArgument();
         VerifyEntryClosureArguments();
         VerifyNestedRowLoops();
+        VerifyCapturedFilterFrames();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

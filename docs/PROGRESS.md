@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2215 raises normalized function matches to 1208/1649. Whole files remain at 26/48 with 49/49 selected controls. [Validation](validation/part-2215-captured-filter-frames/README.md).
+
 Part 2214 raises normalized function matches to 1205/1649. Whole files remain at 26/48 with 49/49 selected controls. [Validation](validation/part-2214-nested-map-generators/README.md).
 
 Part 2213 raises normalized function matches to 1199/1649. Whole files remain at 26/48 with 164/164 selected controls. [Validation](validation/part-2213-entry-closure-arguments/README.md).
