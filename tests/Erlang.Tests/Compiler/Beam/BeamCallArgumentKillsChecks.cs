@@ -3047,6 +3047,150 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedKeys = "A previously bound tuple field must reject mismatches inside the try expression.";
+
+    private static void VerifyProtectedKeys()
+    {
+        const string source = """
+            -module(protected_keys).
+            -export([lookup/1,retire/2,verify/2]).
+            lookup(Key) ->
+                try ets:lookup(local_keys, Key) of
+                    [{Key,V}] -> V;
+                    [] -> missing
+                catch _:_ -> missing end.
+            retire(Key,Expected) ->
+                case try ets:lookup(local_keys, Key) of
+                         [{Key,V}] -> V;
+                         [] -> missing
+                     catch _:_ -> missing end of
+                    missing -> ok;
+                    Expected ->
+                        true = ets:delete(local_keys, Key),
+                        true = ets:delete(local_keys, Expected)
+                end,
+                erase(Expected).
+            verify(Key,Expected) ->
+                case try ets:lookup(local_keys, Key) of
+                         [{Key,Expected}] -> Expected;
+                         [] -> missing
+                     catch _:_ -> missing end of
+                    missing -> ok;
+                    Expected ->
+                        true = ets:delete(local_keys, Key),
+                        true = ets:delete(local_keys, Expected)
+                end,
+                erase(Expected).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_keys.erl"));
+        var bound = Body("verify");
+        var fresh = Body("retire");
+        if (bound.TakeWhile(op => Opcode(op) != TryCaseEnd).Count(op => Opcode(op) == ExactEqualTest) != 2
+            || !bound.Any(op => Opcode(op) == TryCaseEnd)
+            || !fresh.Any(op => Opcode(op) == ExactNotEqualTest)
+            || Array.FindIndex(fresh, op => Opcode(op) == InitYRegisters)
+                <= Array.FindIndex(fresh, op => Opcode(op) == ExactNotEqualTest)
+            || Body("lookup").Count(op => Opcode(op) == TryCaseEnd) != 1)
+        {
+            throw new InvalidOperationException(WrongProtectedKeys);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongIntegerBounds = "Each integer projection requires its own type and lower bound before the fallback.";
+
+    private static void VerifyIntegerBounds()
+    {
+        const string source = """
+            -module(interval_entry).
+            -export([verify/1, bounded/1, counter/3, skip/2, pick/2]).
+            verify(X) when is_integer(X), X >= 4 -> ok;
+            verify({A,B}) when is_integer(A), A >= 1, is_integer(B), B >= -2 -> ok;
+            verify(X) -> other(X,no).
+            other(_,V) -> V.
+            bounded(X) when is_integer(X), X >= 0 -> valid;
+            bounded({A,B}) when is_integer(A), A >= 2, is_integer(B), B >= 3 -> valid;
+            bounded(X) -> other(X,false).
+            counter([],X,Y) -> {X,Y};
+            counter([33|Xs],X,_) -> counter(Xs,X+1,2);
+            counter([_|Xs],X,Y) -> counter(Xs,X,Y+2).
+            skip([],X) -> X;
+            skip([33|Xs],X) -> skip(Xs,X+2);
+            skip([_|Xs],X) -> skip(Xs,X).
+            pick(X,_Z) ->
+                case sample(X) of
+                    {error,{exists,V}} -> {ok,V};
+                    Other -> Other
+                end.
+            sample(X) -> get(X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "interval_entry.erl"));
+        var bounded = Body("bounded");
+        var pick = Body("pick");
+        if (bounded.Count(op => Opcode(op) == IsInteger) != 3
+            || bounded.Count(op => Opcode(op) == IsGreaterOrEqual) != 3
+            || Body("counter").Count(op => Opcode(op) == GetList) != 1
+            || !Body("skip").Any(op => Opcode(op) == IsNil)
+            || pick.Count(op => Opcode(op) == IsTaggedTuple) != 2
+            || Array.FindLastIndex(pick, op => Opcode(op) == GetTupleElement) <= Array.FindIndex(pick, op => Opcode(op) == TestHeap))
+        {
+            throw new InvalidOperationException(WrongIntegerBounds);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPredicateFallback = "A short circuit predicate returns the last test result and preserves both tagged alternatives.";
+
+    private static void VerifyPredicateFallback()
+    {
+        const string source = """
+            -module(tagged_choice).
+            -export([choose/2,helper/1,take/1]).
+            choose(a,X) when is_integer(X), X >= 0 -> true;
+            choose(a,{A,B}) when is_integer(A), A >= 1, is_integer(B), B >= 1 -> true;
+            choose(b,true) -> true;
+            choose(c,X) -> helper(X);
+            choose(d,X) -> take(X);
+            choose(e,true) -> true;
+            choose(_,_) -> false.
+            helper(X) -> is_list(X) orelse is_binary(X).
+            take(X) -> is_list(X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_choice.erl"));
+        var helper = Body("helper");
+        if (helper.Count(op => Opcode(op) == IsList) != 1
+            || helper.Count(op => Opcode(op) == BifOne) != 1
+            || Body("choose").Count(op => Opcode(op) == IsInteger) != 3)
+        {
+            throw new InvalidOperationException(WrongPredicateFallback);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3114,6 +3258,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPayloadOrder();
         VerifyTupleSources();
         VerifyMeasuredSegment();
+        VerifyProtectedKeys();
+        VerifyIntegerBounds();
+        VerifyPredicateFallback();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

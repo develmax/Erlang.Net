@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=disk_log_server,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+undefined=M:get_log_pid(no_key),
+{ok,State}=M:init([]),undefined=M:get_log_pid(no_key),{reply,ok,State}=M:handle_call({close,self()},none,State),
+{noreply,State}=M:handle_info({'EXIT',self(),normal},State),{noreply,State}=M:handle_info(skip,State),
+io:format("ok ~p~n",[M]),halt().

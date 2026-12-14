@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\disk_log_server.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\disk_log_server.erl",
+      "Detail": "Original length 13340, generated length 13340. AtU8 733-\u003E733, Code 2270-\u003E2269, ImpT 340-\u003E340, FunT 28-\u003E28, Attr 70-\u003E70",
+      "FirstDifferentByte": 236
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_anno.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_anno.erl",
+      "Detail": "Original length 14740, generated length 14916. Code 2791-\u003E2966, ImpT 172-\u003E184, ExpT 256-\u003E256, LocT 196-\u003E196, Attr 261-\u003E261, Type 28-\u003E14",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

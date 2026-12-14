@@ -1,0 +1,10 @@
+[File|Rest]=init:get_plain_arguments(),M=tags,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[Dir,Side]=Rest,Input=filename:join(Dir,"scan.erl"),Missing=filename:join(Dir,"absent.erl"),
+Out=filename:join(Dir,Side++".tags"),
+ok=M:files([Input,Missing],[{outfile,Out}]),{ok,Txt}=file:read_file(Out),
+true=(byte_size(Txt)>0),io:format("~p~n",[Txt]),
+error=M:files([],[{outfile,filename:join(Missing,"absent")}]),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=protected_keys,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+missing=M:lookup(k),local_keys=ets:new(local_keys,[named_table,set]),true=ets:insert(local_keys,{k,a}),
+a=M:lookup(k),{error,{try_clause,[{k,a}]}}=Reason(fun()->M:verify(k,b) end),
+{error,{case_clause,a}}=Reason(fun()->M:retire(k,b) end),
+a=M:lookup(k),put(a,seen),seen=M:verify(k,a),missing=M:lookup(k),true=ets:delete(local_keys),
+io:format("ok ~p~n",[M]),halt().

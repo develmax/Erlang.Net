@@ -153,21 +153,7 @@ internal sealed partial class BeamModuleCompiler
                 0
             );
             EmitProtectedCacheInvocation(call, caught, 1);
-            owner.EmitNonemptyList(0, empty);
-            owner.EmitListParts(
-                0,
-                XRegisterTag,
-                1,
-                XRegisterTag,
-                2
-            );
-            owner.EmitTupleCheck(1, 2, unmatched);
-            owner.EmitNilTest(XRegisterTag, 2, unmatched);
-            owner.EmitTuplePart(1, 0, 2);
-            owner.Op(ExactEqualTest, LabelTag, unmatched);
-            owner.Operand(XRegisterTag, 2);
-            owner.Operand(YRegisterTag, 0);
-            owner.EmitTuplePart(1, 1, 0);
+            EmitSingletonKeyProjection(empty, unmatched, 0);
             owner.EmitFrameReturn(2);
             Mark(empty);
             owner.EmitNilTest(XRegisterTag, 0, unmatched);

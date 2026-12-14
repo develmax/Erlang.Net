@@ -40,6 +40,18 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            // Nested tuple selection introduces another failure edge.
+            // In SSA these tests have separate continuations. A later jump
+            // pass can make the labels equal, after record optimization.
+            if (test + 5 < body.Count
+                && body[test + 4] is { Definition.Opcode: GetTupleElement, Operands: [var outer, { Value.Sign: > 0 }, var inner] }
+                && SameProjectionRegister(input, outer)
+                && body[test + 5] is { Definition.Opcode: IsTaggedTuple, Operands: [var retry, var child, ..] }
+                && retry == fail && SameProjectionRegister(inner, child))
+            {
+                continue;
+            }
+
             // The type, arity and tag reject to the same label. The projected
             // tag must be dead on both successors of the original comparison.
             output.Write(code.Span[copied..body[test].Offset]);

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2155 reuses the direct C# emitter, tuple match, projection and stack helpers, exact tests and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types, beam_trim and beam_ssa_opt guide guard placement, protected regions, shared exits and tuple projections. No new library. [Validation](validation/part-2155-guarded-projections/README.md).
+
 Part 2154 reuses the direct C# emitter, match, projection and stack helpers, closure ordering and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types, beam_trim and beam_ssa_opt guide closure placement, generator facts, binary contexts and tuple projections. No new library. [Validation](validation/part-2154-closure-generators/README.md).
 
 Part 2153 reuses the direct C# emitter, match, projection and stack helpers, closure ordering and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types, beam_trim and diameter_exprecs guide record dispatch, generated locations, live ranges and tuple projections. No new library. [Validation](validation/part-2153-record-matrices/README.md).

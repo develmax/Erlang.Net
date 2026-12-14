@@ -1009,6 +1009,36 @@ internal sealed partial class BeamModuleCompiler
                 element = block.Body;
             }
 
+            if (function.Clauses.Count == 3 && !function.IsStrictRecursiveListMapper
+                && head is Pattern.Variable projectedHead && DistinctBindings(projectedHead, tail)
+                && (IsDirectStateBif(element, AutoImportNames.Hd, projectedHead.Name)
+                    || IsDirectStateBif(element, AutoImportNames.Tl, projectedHead.Name)
+                    || IsDirectStateBif(element, AutoImportNames.Get, projectedHead.Name)))
+            {
+                int finished = Label();
+                owner.EmitNonemptyList(0, finished);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    0
+                );
+                owner.Op(BifOne, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ((Expr.Call)element).Function, 1));
+                owner.Operand(XRegisterTag, 1);
+                owner.Operand(XRegisterTag, 1);
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(1, 0);
+                owner.EmitFieldCall(1, owner.LocalCallTarget(function.Name, 1, entry));
+                EmitOwnedRecordHeap(2, 1);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                owner.EmitFrameReturn(1);
+                EmitEnd(finished, Label());
+
+                return true;
+            }
+
             if (function.Clauses.Count == 4
                 && function.Clauses[1] is
                 {

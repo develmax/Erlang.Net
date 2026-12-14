@@ -1,0 +1,131 @@
+{
+  "disk_log_server": {
+    "total": 26,
+    "equal": 19,
+    "old": 11,
+    "gained": [
+      "'-do_all/0-lc$^0/1-0-'/1",
+      "do_close/1",
+      "do_open/3",
+      "ensure_started/0",
+      "erase_log/2",
+      "get_log_pid/1",
+      "open/1",
+      "start_log/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_all/0-lc$^0/1-0-'/1",
+      "do_close/1",
+      "do_open/3",
+      "ensure_child_started/2",
+      "ensure_started/0",
+      "erase_log/2",
+      "get_log_pid/1",
+      "open/1",
+      "start_log/4"
+    ]
+  },
+  "erl_anno": {
+    "total": 37,
+    "equal": 21,
+    "old": 15,
+    "gained": [
+      "file/1",
+      "generated/1",
+      "location/1",
+      "new/1",
+      "record/1",
+      "text/1"
+    ],
+    "lost": [],
+    "changed": [
+      "file/1",
+      "generated/1",
+      "location/1",
+      "new/1",
+      "record/1",
+      "text/1"
+    ]
+  },
+  "snmpa_app": {
+    "total": 34,
+    "equal": 34,
+    "old": 20,
+    "gained": [
+      "'-get_versions/1-fun-0-'/2",
+      "convert_config/1",
+      "get_audit_trail_log/1",
+      "get_audit_trail_log_dir/1",
+      "get_audit_trail_log_opts/1",
+      "get_audit_trail_log_size/1",
+      "get_config_dir/1",
+      "get_db_dir/1",
+      "get_force_config_load/1",
+      "get_multi_threaded/1",
+      "get_opt/3",
+      "get_opts/3",
+      "get_priority/1",
+      "get_versions/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_versions/1-fun-0-'/2",
+      "convert_config/1",
+      "get_audit_trail_log/1",
+      "get_audit_trail_log_dir/1",
+      "get_audit_trail_log_opts/1",
+      "get_audit_trail_log_size/1",
+      "get_config_dir/1",
+      "get_db_dir/1",
+      "get_force_config_load/1",
+      "get_multi_threaded/1",
+      "get_opt/3",
+      "get_opts/3",
+      "get_priority/1",
+      "get_versions/1"
+    ]
+  },
+  "tags": {
+    "total": 38,
+    "equal": 38,
+    "old": 22,
+    "gained": [
+      "attribute/2",
+      "collect_dirs/3",
+      "collect_files/4",
+      "filename/2",
+      "files/2",
+      "files_loop/2",
+      "func/3",
+      "line/4",
+      "module/4",
+      "open_out/1",
+      "pfnote/2",
+      "quoted/2",
+      "reclength/1",
+      "unquoted/2",
+      "white/2",
+      "word_char/1"
+    ],
+    "lost": [],
+    "changed": [
+      "attribute/2",
+      "collect_dirs/3",
+      "collect_files/4",
+      "filename/2",
+      "files/2",
+      "files_loop/2",
+      "func/3",
+      "line/4",
+      "module/4",
+      "open_out/1",
+      "pfnote/2",
+      "quoted/2",
+      "reclength/1",
+      "unquoted/2",
+      "white/2",
+      "word_char/1"
+    ]
+  }
+}
