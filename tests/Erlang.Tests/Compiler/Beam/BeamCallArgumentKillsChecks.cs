@@ -4615,6 +4615,204 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCursorResume = "Only a closed continuation can resume the binary match. Preserve the two measured fallback edges.";
+
+    private static void VerifyCursorResume()
+    {
+        const string source = """
+            -module(prefix_cursor).
+            -export([read/1,open/3]).
+            read(<<C:2,F:1,K:5,0:1,N:7,D:N/binary,R/binary>>) when K < 31 -> {F,C bsl 16 bor K,D,R};
+            read(<<C:2,1:1,K:5,1:1,0:7,R/binary>>) when K < 31 -> {2,C bsl 16 + K,R,<<>>};
+            read(<<C:2,F:1,K:5,1:1,L:7,N:L/unit:8,D:N/binary,R/binary>>) when K < 31 -> {F,C bsl 16 bor K,D,R};
+            read(<<C:2,F:1,31:5,0:1,K:7,0:1,N:7,D:N/binary,R/binary>>) -> {F,C bsl 16 bor K,D,R};
+            read(<<C:2,1:1,31:5,0:1,K:7,1:1,0:7,R/binary>>) -> {2,C bsl 16 bor K,R,<<>>};
+            read(<<C:2,F:1,31:5,0:1,K:7,1:1,L:7,N:L/unit:8,D:N/binary,R/binary>>) -> {F,C bsl 16 bor K,D,R};
+            read(<<C:2,F:1,31:5,1:1,A:7,0:1,B:7,X/binary>>) ->
+                K=A bsl 7 bor B,
+                {N,T}=size_of(X),
+                <<D:N/binary,R/binary>>=T,
+                {F,C bsl 16 bor K,D,R};
+            read(<<C:2,F:1,31:5,X/binary>>) ->
+                {K,Y}=key(X),
+                {N,T}=size_of(Y),
+                <<D:N/binary,R/binary>>=T,
+                {F,C bsl 16 bor K,D,R}.
+            size_of(<<1:1,0:7,T/binary>>) -> {unknown,T};
+            size_of(<<0:1,L:7,T/binary>>) -> {L,T};
+            size_of(<<1:1,S:7,L:S/unit:8,T/binary>>) -> {L,T}.
+            key(X) -> step(X,0,0).
+            step(<<0:1,B:7,T/binary>>,N,A) when N<12 ->
+                K=A bsl 7 bor B,
+                {K,T};
+            step(<<_:1,B:7,T/binary>>,N,A) when N<12 ->
+                K=A bsl 7 bor B,
+                step(T,N+1,K).
+            open(<<0:1,B:7,T/binary>>,N,A) when N<12 ->
+                K=A bsl 7 bor B,
+                {K,T};
+            open(<<_:1,B:7,T/binary>>,N,A) when N<12 ->
+                K=A bsl 7 bor B,
+                open(T,N+1,K).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "prefix_cursor.erl"));
+        if (Body("step").Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
+            || Body("open").Any(op => Opcode(op) == StartBinaryMatchKnown)
+            || Body("read").Count(op => Opcode(op) == BadMatch) != 2
+            || Body("read").Count(op => Opcode(op) == GetBinaryInteger) != 2)
+        {
+            throw new InvalidOperationException(WrongCursorResume);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedMembers = "Preserve each missing member and the shared argument test on a rejected selector.";
+
+    private static void VerifyCheckedMembers()
+    {
+        const string source = """
+            -module(beam_checked_members).
+            -export([raw/2, filtered/2, selected/3, shared/3]).
+
+            raw(Items, Flags) ->
+                S0 = unwrap(Items, Flags),
+                [H|S1] = S0,
+                A = {kept,H},
+                [I|S2] = S1,
+                B = convert(I, [2]),
+                [J|S3] = S2,
+                C = convert(J, [3]),
+                case S3 of [] -> true; _ -> exit({trailing,S3}) end,
+                Result = {row,A,B,C},
+                Result.
+
+            filtered(Items, Flags) ->
+                S0 = unwrap(Items, Flags),
+                {Version,S1} = case S0 of
+                    [{5,Head}|Tail] -> {begin V = convert(Head,[]), name(V,[{named,7}]) end,Tail};
+                    _ -> {absent,S0}
+                end,
+                [I|S2] = S1,
+                A = convert(I, []),
+                [J|S3] = S2,
+                B = convert(J, []),
+                {C,S4} = case S3 of
+                    [K = {6,_}|Rest] -> {convert(K,[]),Rest};
+                    [K = {8,_}|Rest] -> {convert(K,[]),Rest};
+                    _ -> {absent,S3}
+                end,
+                {D,S5} = case S4 of
+                    [{9,L}|Rest2] -> {convert(L,[]),Rest2};
+                    _ -> {absent,S4}
+                end,
+                Clean = skip(S5,[]),
+                case Clean of [] -> true; _ -> exit({trailing,Clean}) end,
+                Result = {row,Version,A,B,C,D},
+                Result.
+
+            skip([], _) -> [];
+            skip([{Key,_}|Tail]=All, Tags) ->
+                case [X || X = Y <- Tags, Y =:= Key] of
+                    [] -> skip(Tail, Tags);
+                    _ -> All
+                end.
+
+            selected(data, Value, _) ->
+                Prepared = input(Value),
+                begin
+                    Bin = bytes(Prepared, []),
+                    Size = byte_size(Bin),
+                    if 1 =< Size, Size =< 3 -> binary_to_list(Bin);
+                       true -> exit(invalid_size)
+                    end
+                end;
+            selected(other, _, _) -> exit(invalid_key).
+
+            shared(data, Value, _) ->
+                Prepared = input(Value),
+                begin
+                    Bin = bytes(Prepared, []),
+                    Size = byte_size(Bin),
+                    if Size =:= 2 -> binary_to_list(Bin);
+                       true -> exit(invalid_size)
+                    end
+                end;
+            shared(other, X, X) -> exit(invalid_key).
+
+            input(X) -> X.
+            bytes(X, _) -> list_to_binary(X).
+            unwrap(X, _) -> X.
+            name(7, _) -> named;
+            name(X, _) -> X.
+            convert(stop, _) -> exit(early);
+            convert(X, _) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_checked_members.erl"));
+        if (Body("raw").Count(op => Opcode(op) == BadMatch) != 3
+            || Body("filtered").Count(op => Opcode(op) == BadMatch) != 2
+            || !Body("filtered").Any(op => Opcode(op) == SelectValue)
+            || !Body("selected").Any(op => Opcode(op) == SelectValue)
+            || Body("shared").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCheckedMembers);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongOptionalLengths = "Numeric alternatives preserve the type of both length operands across a missing field.";
+
+    private static void VerifyOptionalLengths()
+    {
+        const string source = """
+            -module(optional_lengths).
+            -export([encode/2]).
+            encode(Row,Tags) ->
+                {_,I,J,K,L}=Row,
+                {X,A}=case I of none -> {<<>>,0}; _ -> enum(I,[{a,1},{b,2}],[1]) end,
+                {Y,B}=encode_one(J,[]),
+                {Z,C}=case K of none -> {<<>>,0}; _ -> encode_one(K,[2]) end,
+                {W,D}=case L of none -> {<<>>,0}; _ -> encode_one(L,[]) end,
+                Data=[X,Y,Z,W],
+                Len=A+B+C+D,
+                finish(Tags,Data,Len).
+            enum(V,Names,_) -> {V,length(Names)}.
+            encode_one(V,_) -> {V,byte_size(V)}.
+            finish(Tags,Data,Len) -> {Tags,Data,Len}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "optional_lengths.erl"));
+        var additions = Body("encode").Where(op => Opcode(op) == GcBifTwo).ToArray();
+        if (additions.Length != 3 || additions.SelectMany(op => Items(op, "Operands").Skip(3).Take(2))
+            .Any(input => input.GetType().GetProperty("TypeIndex")!.GetValue(input) is not int))
+        {
+            throw new InvalidOperationException(WrongOptionalLengths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -4718,6 +4916,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBufferOwnership();
         VerifyClosureSlots();
         VerifyReceiverSlots();
+        VerifyCursorResume();
+        VerifyCheckedMembers();
+        VerifyOptionalLengths();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

@@ -9,7 +9,7 @@ internal sealed partial class BeamModuleCompiler
         private bool TryEmitProvenTerminalRange(FunctionDefinition function)
         {
             if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
-                || function.Clauses is not [{ Guard: null } clause])
+                || function.Clauses is not [{ Guard: null } clause, ..])
             {
                 return false;
             }
@@ -55,8 +55,57 @@ internal sealed partial class BeamModuleCompiler
                     Convert: { } conversion
                 } measurement)
             {
+                int failure = owner.nextLabel - 2;
+                if (function.Clauses.Count == 1)
+                {
+                    owner.EmitAtomTest(0, selector.Name, failure);
+                }
+                else
+                {
+                    // The remaining literal arms exit before constructing a frame.
+                    // Validate every key and reason before reserving any labels.
+                    var keys = new HashSet<Atom> { selector };
+                    var exits = new List<(Atom Key, Expr.Call Call, Term Reason)>();
+                    foreach (var alternative in function.Clauses.Skip(1))
+                    {
+                        if (alternative is not
+                            {
+                                Guard: null, Patterns: [Pattern.Literal { Value: Atom atom }, var a, var b],
+                                Body: Expr.Call
+                                {
+                                    Function: AutoImportNames.Exit, Arguments: [var reason]
+                                } stop
+                            } || !IndependentVariables([a, b]) || !keys.Add(atom)
+                            || !owner.ResolvesErlangBif(stop) || !TryFoldSourceConstant(reason, out var error))
+                        {
+                            return false;
+                        }
+
+                        exits.Add((atom, stop with { Module = ErlangModuleNames.Module }, error));
+                    }
+
+                    var targets = exits.OrderByDescending(item => item.Key, AtomDispatchOrder)
+                        .Select(item => (Branch: item, Label: Label())).ToArray();
+                    int decode = Label();
+                    owner.EmitMembershipSelect(
+                        0,
+                        failure,
+                        targets.Select(target => (Key: target.Branch.Key, target.Label))
+                            .Append((Key: selector, Label: decode))
+                            .OrderBy(pair => pair.Key, AtomDispatchOrder)
+                            .Select(pair => ((Term)pair.Key, pair.Label))
+                    );
+                    foreach (var (branch, label) in targets)
+                    {
+                        Mark(label);
+                        owner.EmitConstant(branch.Reason, 0);
+                        EmitPreparedTail(branch.Call, location);
+                    }
+
+                    Mark(decode);
+                }
+
                 EmitPreparedMeasurementTail(
-                    selector,
                     prepare,
                     preparation,
                     measurement,
@@ -66,7 +115,7 @@ internal sealed partial class BeamModuleCompiler
                 return true;
             }
 
-            if (expression is not Expr.Block
+            if (function.Clauses.Count != 1 || expression is not Expr.Block
                 {
                     Body: Expr.Sequence
                     {

@@ -62,10 +62,11 @@ internal sealed partial class BeamModuleCompiler
 
             var bound = new HashSet<string>(StringComparer.Ordinal) { first.Name, second.Name, list.Name, result.Name };
             var fields = new List<CheckedSequenceDecode>();
+            var wrapped = new List<(Expr.Match Split, Atom Tag)>();
             string current = list.Name;
             foreach (Expr member in tuple.Items.Skip(1).Take(requiredCount))
             {
-                int index = 1 + fields.Count * 2;
+                int index = 1 + (wrapped.Count + fields.Count) * 2;
                 if (items[index] is not Expr.Match
                     {
                         Pattern: Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest },
@@ -81,6 +82,17 @@ internal sealed partial class BeamModuleCompiler
                     || !bound.Add(value.Name))
                 {
                     return false;
+                }
+
+                // Leading undecoded members construct a tagged pair without
+                // calling out. The cursor stays in X0 until the first decoder.
+                if (canSpecialize && !hasOptionalField && fields.Count == 0 && requiredCount - wrapped.Count > 2
+                    && body is Expr.Tuple { Items: [Expr.Literal { Value: Atom wrapper }, Expr.Variable raw] }
+                    && raw.Name == head.Name)
+                {
+                    wrapped.Add((split, wrapper));
+                    current = rest.Name;
+                    continue;
                 }
 
                 var size = ReadCheckedFieldSize(body, bound, out Expr decoderBody);
@@ -215,7 +227,7 @@ internal sealed partial class BeamModuleCompiler
             int caseFailure = caseSchedule is null ? 0 : Label();
             int checkCount = sizeCheckCount + fields.Count(field => field.Range is not null);
             int nextSizeFailure = owner.nextLabel + checkCount - 1;
-            int firstFailure = owner.nextLabel + fields.Count - 1 + checkCount;
+            int firstFailure = owner.nextLabel + fields.Count + wrapped.Count - 1 + checkCount;
             owner.nextLabel = firstFailure + 1;
             var failures = new List<(int Label, int? Slot, Expr.Match Match)>();
             var results = new List<int>();
@@ -224,11 +236,32 @@ internal sealed partial class BeamModuleCompiler
             Call(read.Module, read.Function, 2);
 
             var previous = CallLocation(read, location);
+            int available = frame;
+            foreach (var raw in wrapped)
+            {
+                int failureLabel = firstFailure--;
+                failures.Add((failureLabel, null, raw.Split));
+                owner.EmitNonemptyList(0, failureLabel);
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    0
+                );
+                int destination = --available;
+                owner.EmitTupleHeader(YRegisterTag, 2, destination);
+                owner.LiteralOperand(raw.Tag);
+                owner.Operand(XRegisterTag, 1);
+                results.Add(destination);
+            }
+
             int? sourceSlot = null;
             for (int index = 0; index < fields.Count; index++)
             {
                 var (split, decoder, size, range, rename, enumeration) = fields[index];
-                int nextTail = index == 0 ? frame - 1 : frame - index - 2;
+                int nextTail = index == 0 ? available - 1 : available - index - 2;
                 int failureLabel = firstFailure - index;
                 int sourceTag = sourceSlot.HasValue ? YRegisterTag : XRegisterTag;
                 int sourceRegister = sourceSlot.GetValueOrDefault();
@@ -262,7 +295,7 @@ internal sealed partial class BeamModuleCompiler
                 {
                     // The first split reserves two Y homes. Each later decoder
                     // can reuse the preceding tail slot once its list is split.
-                    int resultSlot = sourceSlot ?? frame - 2;
+                    int resultSlot = sourceSlot ?? available - 2;
                     if (enumeration is not null)
                     {
                         EmitIntegerSelect(caseSchedule!, caseFailure);

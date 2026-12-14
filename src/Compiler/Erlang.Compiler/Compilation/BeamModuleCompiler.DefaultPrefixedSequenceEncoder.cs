@@ -262,7 +262,14 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            int[] lengths = first is null ? new int[count] : fields.Select(field => ReadNumericPairLengthType(field.Call)).ToArray();
+            // A literal omission contributes its own length. Join with
+            // the computed pair only when the fallback is numeric too.
+            bool namedOptional = fields[0] is { Omits: Atom, Constants: [var namedTable, _] }
+                && IsClosedNamedNumberList(namedTable) && retainedPredicates?.All(test => test is null) == true;
+            int[] lengths = first is not null || namedOptional
+                ? fields.Select(field => first is not null || field.Omits is null || field.Omitted is TupleTerm { Items: [_, Integer or FloatTerm] }
+                    ? ReadNumericPairLengthType(field.Call) : 0).ToArray()
+                : new int[count];
             bool naturalLengths = first is null && requiredEnumeration is null
                 && retainedPredicates?.Any(predicate => predicate is not null) != true
                 && HasDirectOptionalLengthProof(fields);

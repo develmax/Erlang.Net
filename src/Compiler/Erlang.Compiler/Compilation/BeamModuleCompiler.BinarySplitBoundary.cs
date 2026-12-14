@@ -33,7 +33,7 @@ internal sealed partial class BeamModuleCompiler
                 int nonempty = failure;
                 failure = Label();
                 owner.Op(ExactEqualTest, LabelTag, nonempty);
-                owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+                owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
                 owner.LiteralOperand(empty);
                 owner.EmitConstant(Nil.Value, 0);
                 owner.instructions.WriteByte(Return);
@@ -68,7 +68,7 @@ internal sealed partial class BeamModuleCompiler
                     source,
                     MatchableTypeBits,
                     registerTag: YRegisterTag,
-                    unit: BitSyntaxDefaults.BitStringUnit
+                    unit: BitSyntaxDefaults.BinaryUnit
                 );
             }
             else
@@ -81,7 +81,7 @@ internal sealed partial class BeamModuleCompiler
             previous = CallLocation(plan.OriginalSize, previous);
             owner.EmitCallLine(plan.RemainingSize, previous);
             EmitSizeInstruction(plan.RemainingSize.Function, failure: 0, live: 2);
-            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
             owner.Operand(XRegisterTag, 0);
             previous = CallLocation(plan.RemainingSize, previous);
             owner.EmitArithmeticLine(plan.Difference.SourceLine, ref previous);

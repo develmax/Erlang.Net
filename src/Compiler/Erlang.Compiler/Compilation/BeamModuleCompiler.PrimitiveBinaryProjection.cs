@@ -339,7 +339,7 @@ internal sealed partial class BeamModuleCompiler
 
             int nonempty = Label();
             EmitSizeInstruction(size.Function, failure: 0, live: 1);
-            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
             owner.Operand(XRegisterTag, 1);
             owner.Op(ExactEqualTest, LabelTag, nonempty);
             owner.EmitTypedRegister(

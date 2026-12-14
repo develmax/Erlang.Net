@@ -33,7 +33,7 @@ internal sealed partial class BeamModuleCompiler
                     Value: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, ..] } tuple
                 },
                     Expr.Variable returned]
-                || tuple.Items.Count < 6 || items.Count != tuple.Items.Count * 2 + 1
+                || tuple.Items.Count is < 4 or >= FirstReservedXRegister || items.Count < tuple.Items.Count + 6
                 || returned.Name != output.Name
                 || !DistinctBindings(
                     first,
@@ -56,7 +56,30 @@ internal sealed partial class BeamModuleCompiler
             string current = list.Name;
             int member = 1;
             int item = 1;
-            while (member < tuple.Items.Count - 2)
+            // A named default consumes one statement and supplies one result.
+            // A mandatory split consumes two statements, a trailing option one.
+            (DefaultSequenceField Decoder, SequenceRead Convert)? leading = null;
+            if (items[item] is Expr.Match
+                {
+                    Pattern: Pattern.Tuple { Items: [Pattern.Variable initial, Pattern.Variable continuation] },
+                    Value: Expr.Case decision
+                })
+            {
+                if (tuple.Items[member] is not Expr.Variable name || name.Name != initial.Name
+                    || !DistinctBindings(initial, continuation) || !reserved.Add(initial.Name) || !reserved.Add(continuation.Name)
+                    || ReadNamedDefault(decision, current, reserved) is not { } prefix)
+                {
+                    return false;
+                }
+
+                leading = prefix;
+                current = continuation.Name;
+                item++;
+                member++;
+            }
+
+            while (item + 1 < items.Count - 4 && member < tuple.Items.Count
+                && items[item] is Expr.Match { Pattern: Erlang.Pattern.List })
             {
                 if (ReadRequiredPart(
                     items[item],
@@ -69,41 +92,45 @@ internal sealed partial class BeamModuleCompiler
                     return false;
                 }
 
-                SequenceRead? rename = null;
-                SequenceRead? decoder;
-                if (member == 1)
+                if (ReadDecodeCall(field.Read, field.Payload.Name, allowRemote: true) is { Convert: null } decoded)
                 {
-                    if (ReadSequenceNamedValue(field.Read, field.Payload.Name, reserved) is not { } named)
-                    {
-                        return false;
-                    }
-
-                    decoder = named.Decode;
-                    rename = named.Rename;
+                    required.Add(new(
+                        field,
+                        decoded.Decode with { Module = decoded.Module },
+                        decoded.Entry,
+                        decoded.Tags
+                    ));
+                }
+                else if (ReadSequenceNamedValue(field.Read, field.Payload.Name, reserved) is { } named)
+                {
+                    required.Add(new(
+                        field,
+                        named.Decode.Call,
+                        named.Decode.Entry,
+                        named.Decode.Options,
+                        named.Rename
+                    ));
                 }
                 else
-                {
-                    decoder = ReadSequenceCall(field.Read, field.Payload.Name);
-                }
-
-                if (decoder is null)
                 {
                     return false;
                 }
 
-                required.Add(new(
-                    field,
-                    decoder.Call,
-                    decoder.Entry,
-                    decoder.Options,
-                    rename
-                ));
                 current = field.Rest.Name;
                 member++;
                 item += 2;
             }
 
-            var suffix = new DefaultSequenceField[2];
+            // With two or more mandatory splits, the cursor always occupies
+            // the slot immediately above the next tail. A single split has
+            // a different interval ordering and is handled elsewhere.
+            int count = tuple.Items.Count - member;
+            if (required.Count < 2 || count < 1 || items.Count - 4 - item != count)
+            {
+                return false;
+            }
+
+            var suffix = new (DefaultSequenceField? Field, OptionalDecode? Choice)[count];
             for (int index = 0; index < suffix.Length; index++)
             {
                 if (items[item++] is not Expr.Match
@@ -112,13 +139,30 @@ internal sealed partial class BeamModuleCompiler
                         Value: Expr.Case test
                     }
                     || tuple.Items[member++] is not Expr.Variable result || result.Name != value.Name
-                    || !DistinctBindings(value, remaining) || !reserved.Add(value.Name) || !reserved.Add(remaining.Name)
-                    || ReadDefaultSequenceField(test, current, reserved) is not { } optional)
+                    || !DistinctBindings(value, remaining) || !reserved.Add(value.Name) || !reserved.Add(remaining.Name))
                 {
                     return false;
                 }
 
-                suffix[index] = optional;
+                if (ReadDefaultSequenceField(
+                    test,
+                    current,
+                    reserved,
+                    allowRemote: true
+                ) is { } optional)
+                {
+                    suffix[index] = (optional, null);
+                }
+                else if (index + 1 < count && ReadWholeOptionalChoice(test, current, reserved) is { Choices: { } alternatives } choice
+                    && alternatives.All(arm => arm.Call.Convert is null))
+                {
+                    suffix[index] = (null, choice);
+                }
+                else
+                {
+                    return false;
+                }
+
                 current = remaining.Name;
             }
 
@@ -128,8 +172,12 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int frame = tuple.Items.Count;
-            var firstLabels = (Missing: Label(), Joined: Label());
-            var lastLabels = (Missing: Label(), Joined: Label());
+            var prefixLabels = leading is null ? default : (Missing: Label(), Joined: Label());
+            var branches = suffix.Select(part => (
+                Arms: part.Choice?.Choices?.Select(arm => (Choice: arm, Label: Label())).ToArray(),
+                Missing: Label(),
+                Joined: Label()
+            )).ToArray();
             int firstFailure = owner.nextLabel + required.Count - 1;
             owner.nextLabel = firstFailure + 1;
             EmitGeneralFrame(2, slots: frame);
@@ -137,39 +185,72 @@ internal sealed partial class BeamModuleCompiler
             Call(read.Module, read.Function, 2);
             var results = new List<int>();
             var failures = new List<(int Label, int? Slot, Expr.Match Match)>();
+            int firstSlot = frame - 1;
+            var previous = CallLocation(read, location);
+            if (leading is { } start)
+            {
+                results.Add(firstSlot);
+                SaveOutgoingX(0, firstSlot);
+                previous = EmitTaggedOptionalDecoder(
+                    start.Decoder,
+                    start.Convert,
+                    firstSlot,
+                    firstSlot - 1,
+                    prefixLabels,
+                    previous,
+                    sourceInX0: true,
+                    leaveInRegisters: true
+                );
+                firstSlot--;
+            }
+
             var tail = EmitRequiredSequencePrefix(
                 required,
-                frame - 1,
+                firstSlot,
                 firstFailure,
-                CallLocation(read, location),
+                previous,
                 results,
                 failures
             );
 
             int slot = tail.Tail;
-            int middle = slot - 1;
-            results.Add(slot);
-            results.Add(middle);
-            BeamSourceLocation previous = EmitTaggedOptionalDecoder(
-                suffix[0],
-                null,
-                slot,
-                middle,
-                firstLabels,
-                tail.Location,
-                sourceInX0: false,
-                leaveInRegisters: false
-            );
-            previous = EmitTaggedOptionalDecoder(
-                suffix[1],
-                null,
-                middle,
-                0,
-                lastLabels,
-                previous,
-                sourceInX0: false,
-                leaveInRegisters: true
-            );
+            previous = tail.Location;
+            for (int index = 0; index < suffix.Length; index++)
+            {
+                int cursor = slot - index;
+                results.Add(cursor);
+                var (arms, missing, joined) = branches[index];
+                if (arms is not null)
+                {
+                    EmitTaggedOptionalChoices(
+                        suffix[index].Choice!,
+                        cursor,
+                        cursor - 1,
+                        false,
+                        missing,
+                        joined,
+                        arms,
+                        previous
+                    );
+                    previous = CallLocation(arms[^1].Choice.Call.Decode, previous);
+                }
+                else
+                {
+                    previous = EmitTaggedOptionalDecoder(
+                        suffix[index].Field!,
+                        null,
+                        cursor,
+                        cursor - 1,
+                        (missing, joined),
+                        previous,
+                        sourceInX0: false,
+                        leaveInRegisters: index + 1 == count
+                    );
+                }
+            }
+
+            // The closed empty scan still runs and can fail on malformed
+            // input. Its only normal result is nil, so the exit is dead.
             owner.EmitConstant(Nil.Value, 1);
             owner.EmitCallLine(filter, previous);
             owner.EmitFieldCall(2, scanner);

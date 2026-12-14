@@ -1476,9 +1476,14 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            if (TryEmitMeasuredBinaryContextDecode(function) || TryEmitResumedBitListDecode(function)
+            if (TryEmitCountedCursorFold(function)
+                    || TryEmitMeasuredPrefixDispatch(function)
+                    || TryEmitProjectedListInputs(function)
+                    || TryEmitMeasuredBinaryContextDecode(function) || TryEmitResumedBitListDecode(function)
                 || TryEmitResumedBinaryPrefix(function) || TryEmitBinaryLengthPrefix(function)
-                || TryEmitBinaryLengthConsumer(function) || TryEmitIndefiniteBinaryContinuation(function) || TryEmitBinarySplitBoundary(function)
+                || TryEmitFiniteDirectiveFlow(function)
+                    || TryEmitTerminatedBinaryFold(function, owner.nextLabel - 2)
+                    || TryEmitBinaryLengthConsumer(function) || TryEmitIndefiniteBinaryContinuation(function) || TryEmitBinarySplitBoundary(function)
                 || TryEmitPrimitiveBinaryProjection(function) || TryEmitDefiniteBinaryList(function)
                 || TryEmitGuardedBinaryTailCase(function)
                 || TryEmitOrderedByteMatrix(function)

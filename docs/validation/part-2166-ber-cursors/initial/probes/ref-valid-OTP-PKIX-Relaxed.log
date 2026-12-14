@@ -1,0 +1,18 @@
+[{returned,
+     {ok,{'OTPCertificate',
+             {'OTPCertificate_tbsCertificate',<<48,0>>},
+             {'OTPCertificate_signatureAlgorithm',{1,2},asn1_NOVALUE},
+             <<>>}}},
+ {error,function_clause},
+ {error,function_clause},
+ {error,function_clause},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{wrong_tag,{{expected,16},{got,5,{5,<<>>}}}}},
+ {rejected,{wrong_tag,{{expected,16},{got,16513,{16513,<<>>}}}}},
+ {error,{badmatch,<<>>}}]
+ok 'OTP-PKIX-Relaxed'

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2166 reuses the C# emitter, register allocator, cursor graph and SDK collections. Pinned Apache-2.0 OTP beam_ssa, beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_bsm and beam_types guide failure order, cursor restoration and unit annotations. No new library. [Validation](validation/part-2166-ber-cursors/README.md).
+
 Part 2165 reuses the C# emitter, register allocator, cursor graph and SDK collections. Pinned Apache-2.0 OTP beam_ssa, beam_core_to_ssa, beam_ssa_pre_codegen, beam_trim and beam_jump guide failure order, slot reuse and early trimming. No new library. [Validation](validation/part-2165-guard-prefixes/README.md).
 
 Part 2164 reuses the C# emitter, register allocator, cursor graph and SDK collections. Pinned Apache-2.0 OTP beam_ssa, beam_core_to_ssa, beam_ssa_pre_codegen, beam_trim and beam_jump guide failure order, slot reuse and early trimming. No new library. [Validation](validation/part-2164-terminal-projections/README.md).

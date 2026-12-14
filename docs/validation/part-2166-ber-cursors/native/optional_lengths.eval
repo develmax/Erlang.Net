@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=optional_lengths,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,[a,<<1>>,<<>>,<<2>>],4}=M:encode({r,a,<<1>>,none,<<2>>},ok),
+{ok,[<<>>,<<>>,<<>>,<<>>],0}=M:encode({r,none,<<>>,none,none},ok),
+{error,{badmatch,bad}}=Reason(fun()->M:encode(bad,ok) end),
+{error,badarg}=Reason(fun()->M:encode({r,none,bad,none,none},ok) end),
+io:format("ok ~p~n",[M]),halt().

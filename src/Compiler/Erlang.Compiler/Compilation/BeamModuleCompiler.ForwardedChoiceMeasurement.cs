@@ -159,14 +159,12 @@ internal sealed partial class BeamModuleCompiler
         }
 
         private void EmitPreparedMeasurementTail(
-            Atom selector,
             Expr.Call prepare,
             int preparation,
             ForwardedChoiceMeasurement measurement,
             Expr.Call conversion
         )
         {
-            owner.EmitAtomTest(0, selector.Name, owner.nextLabel - 2);
             EmitFrameAllocation(2, 0);
             owner.MoveToX0(XRegisterTag, 1);
             owner.EmitCallLine(prepare, location);
