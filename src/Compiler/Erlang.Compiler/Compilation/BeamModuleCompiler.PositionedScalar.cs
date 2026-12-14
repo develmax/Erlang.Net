@@ -188,7 +188,12 @@ internal sealed partial class BeamModuleCompiler
                 0,
                 4
             );
-            Raise(0, true);
+            EmitScalarError(
+                raise,
+                prefix,
+                0,
+                true
+            );
             Mark(restore);
             EmitCursorRestore(
                 3,
@@ -199,7 +204,12 @@ internal sealed partial class BeamModuleCompiler
             JumpTo(failure);
             Mark(alternative);
             owner.EmitAtomTest(0, read.Name, encode);
-            Raise(1, false);
+            EmitScalarError(
+                raise,
+                prefix,
+                1,
+                false
+            );
             Mark(encode);
             var blocks = literals.Reverse().Select(pair => (pair.Key, pair.Value, Entry: literals.Count == 1 ? 0 : Label())).ToArray();
             if (blocks.Length == 1)
@@ -262,25 +272,30 @@ internal sealed partial class BeamModuleCompiler
 
                 return limit.Value >= -ExclusiveSmallLimit && limit.Value < ExclusiveSmallLimit ? (long)limit.Value : null;
             }
+        }
 
-            void Raise(int input, bool emitLine)
+        private void EmitScalarError(
+            Expr.Call raise,
+            Term[] prefix,
+            int input,
+            bool emitLine
+        )
+        {
+            EmitOwnedRecordHeap(prefix.Length + 2, input + 1);
+            owner.EmitTupleHeader(XRegisterTag, prefix.Length + 1);
+            foreach (var item in prefix)
             {
-                EmitOwnedRecordHeap(prefix.Length + 2, input + 1);
-                owner.EmitTupleHeader(XRegisterTag, prefix.Length + 1);
-                foreach (var item in prefix)
-                {
-                    owner.LiteralOperand(item);
-                }
-
-                owner.Operand(XRegisterTag, input);
-                if (emitLine)
-                {
-                    owner.EmitCallLine(raise, location);
-                }
-
-                owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
-                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
+                owner.LiteralOperand(item);
             }
+
+            owner.Operand(XRegisterTag, input);
+            if (emitLine)
+            {
+                owner.EmitCallLine(raise, location);
+            }
+
+            owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
         }
 
         private Action<int>? PlanMaskedScalar(Clause row, Atom read, int size)

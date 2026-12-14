@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
 Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2204-fixed-codec-positions/README.md).
 
 Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2203-checked-product-dispatch/README.md).

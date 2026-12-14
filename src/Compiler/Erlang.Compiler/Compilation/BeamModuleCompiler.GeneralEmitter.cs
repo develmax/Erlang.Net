@@ -549,7 +549,13 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitPositionedScalar(function, failure)
+                if (TryEmitBinaryAliasForward(function, failure)
+                    || TryEmitTaggedListProducts(function)
+                    || TryEmitSparseBinaryReturn(function)
+                    || TryEmitGuardedBinaryColumn(function, failure)
+                    || TryEmitBitChoice(function)
+                    || TryEmitEmptyBinaryColumn(function)
+                    || TryEmitPositionedScalar(function, failure)
                     || TryEmitSkippedBinaryPrefix(function)
                     || TryEmitNullaryTupleTail(function)
                     || TryEmitProjectedMapDispatch(function, failure)
@@ -4963,7 +4969,7 @@ internal sealed partial class BeamModuleCompiler
             accepts
         );
 
-        private static bool HasOnlyLocalCalls(
+        internal static bool HasOnlyLocalCalls(
             FunctionDefinition function,
             int arity,
             IReadOnlySet<(string Name, int Arity)> exports,

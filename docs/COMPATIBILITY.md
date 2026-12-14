@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2205 matches 20/25 functions of diameter_types. Its full BEAM still differs. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
 Part 2204 compares selected binary, callback and local message behavior. All four affected release files still differ. [Validation](validation/part-2204-fixed-codec-positions/README.md).
 
 Part 2203 matches erl_kernel_errors byte for byte and verifies selected diagnostics and a separate source program on Windows ERTS. [Validation](validation/part-2203-checked-product-dispatch/README.md).

@@ -34682,7 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part 2204 checks binary match positions and terminal arguments on 48 candidates and 802 controls, then retries 48 candidates and 287 controls after fixing append ordering. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
+        "Part 2205 checks scalar domains, binary assertions and list projections on 48 candidates and 287 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",

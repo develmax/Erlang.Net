@@ -9,6 +9,24 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction == null
+            && function.Clauses is [
+            { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Literal },
+            { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }], Body: Expr.Literal }]
+            && !exportedFunctions.Contains((function.Name, 1)) && !IsDeclaredNative((function.Name, 1)))
+        {
+            if (GeneralEmitter.HasOnlyLocalCalls(
+                function,
+                1,
+                exportedFunctions,
+                localFunctions,
+                (_, call) => HasBooleanOperatorResult(call.Arguments[0])
+            ))
+            {
+                return true;
+            }
+        }
+
         if (function.Clauses is not [
             { Guard: null, Patterns: [Pattern.Literal { Value: Atom first }], Body: Expr.Literal { Value: Atom } },
             { Guard: null, Patterns: [Pattern.Literal { Value: Atom second }], Body: Expr.Literal { Value: Atom } }

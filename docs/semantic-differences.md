@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2205 limits omitted tests to proven local inputs. Address comprehension helpers are still missing in the direct output. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
 Part 2204 restores binary arguments on error. Other binary patterns still materialize a frame and preserve more values than OTP. [Validation](validation/part-2204-fixed-codec-positions/README.md).
 
 Part 2203 limits tuple tag elimination to proven local producers. Unknown inputs keep the tag and map checks. General SSA allocation is incomplete. [Validation](validation/part-2203-checked-product-dispatch/README.md).

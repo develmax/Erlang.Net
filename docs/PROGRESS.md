@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2205 raises normalized function matches to 1158/1649. Whole files remain at 24/48 and 287/287 controls. [Validation](validation/part-2205-closed-scalar-domains/README.md).
+
 Part 2204 raises normalized function matches to 1147/1649. Whole files remain at 24/48 with 287/287 controls after the correction. [Validation](validation/part-2204-fixed-codec-positions/README.md).
 
 Part 2203 raises normalized function matches to 1136/1649. Whole files reached 24/48 and 286/286 controls. [Validation](validation/part-2203-checked-product-dispatch/README.md).
