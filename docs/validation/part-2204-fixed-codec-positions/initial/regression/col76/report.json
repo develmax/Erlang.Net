@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_sup.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\engine\\megaco_sup.erl",
+      "Detail": "Original length 3956, generated length 3956. Code 529->529, Attr 128->128",
+      "FirstDifferentByte": 779
+    }
+  ]
+}

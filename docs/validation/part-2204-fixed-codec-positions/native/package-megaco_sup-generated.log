@@ -1,0 +1,13 @@
+{{one_for_one,0,1},
+ [{megaco_misc_sup,{megaco_misc_sup,start,[]},
+                   permanent,2000,supervisor,
+                   [megaco_misc_sup,supervisor]},
+  {megaco_trans_sup,{megaco_trans_sup,start,[]},
+                    permanent,2000,supervisor,
+                    [megaco_trans_sup,supervisor]},
+  {megaco_config,{megaco_config,start_link,[]},
+                 permanent,2000,worker,
+                 [megaco_config,gen_server]},
+  {megaco_monitor,{megaco_monitor,start_link,[]},
+                  permanent,2000,worker,
+                  [megaco_monitor,gen_server]}]}

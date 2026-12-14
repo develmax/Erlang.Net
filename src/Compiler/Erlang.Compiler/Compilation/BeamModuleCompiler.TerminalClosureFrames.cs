@@ -65,7 +65,24 @@ internal sealed partial class BeamModuleCompiler
             BeamOperand original = closure.Operands[1];
             BeamOperand destination = original;
             int next = closureIndex + 1;
-            if (frame.Value.IsOne)
+            bool swap = false;
+            int nextArgument = (int)live.Value + 1;
+            // A saved argument consumed in the first free X register can
+            // trade places with the closure. Literal arguments emitted in
+            // between cannot read either register or trigger collection.
+            if (frame.Value.IsOne && preserved == original && SsaTypeInferenceEnabled
+                && body[next] is
+                {
+                    Definition.Opcode: Move, Operands: [
+                    { Kind: BeamOperandParameters.Y, Value.IsZero: true, TypeIndex: null },
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } saved]
+                } && saved.Value == live.Value)
+            {
+                swap = true;
+                destination = saved;
+                next++;
+            }
+            else if (frame.Value.IsOne)
             {
                 if ((preserved is null && original is not
                     { Kind: BeamOperandParameters.Y, Value.IsZero: true, TypeIndex: null })
@@ -98,7 +115,22 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            int callIndex = next;
+            int lines = next;
+            while (swap && lines < body.Count && body[lines] is
+                {
+                    Definition.Opcode: Move, Operands: [
+                    {
+                        Kind: BeamOperandParameters.Integer or BeamOperandParameters.Atom
+                            or BeamOperandParameters.LiteralValue or BeamOperandParameters.Nil
+                    },
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } constant]
+                } && constant.Value == nextArgument)
+            {
+                nextArgument++;
+                lines++;
+            }
+
+            int callIndex = lines;
             while (callIndex < body.Count && body[callIndex].Definition.Opcode == Line)
             {
                 callIndex++;
@@ -113,7 +145,7 @@ internal sealed partial class BeamModuleCompiler
                 || released.Value != frame.Value
                 || destination is not { Kind: BeamOperandParameters.X, TypeIndex: null }
                 || destination.Value >= outgoing.Value || destination.Value > live.Value
-                || outgoing.Value > BigInteger.Max(live.Value, destination.Value + 1)
+                || (swap ? outgoing.Value != nextArgument : outgoing.Value > BigInteger.Max(live.Value, destination.Value + 1))
                 || !EndOfTerminalClosure(body, callIndex + 1)
                 || (body[callIndex].Definition.Opcode == TailExternalCallWithFrame
                     && !AllowsUnframedTerminalClosureCall((int)target.Value)))
@@ -139,7 +171,16 @@ internal sealed partial class BeamModuleCompiler
             output.Write(code.Span[closure.Offset..destinationStart]);
             BeamCompactWriter.Write(output, XRegisterTag, destination.Value);
             output.Write(code.Span[(closure.Offset + 1 + closureOperands.Position)..body[closureIndex + 1].Offset]);
-            output.Write(code.Span[body[next].Offset..call.Offset]);
+            output.Write(code.Span[body[next].Offset..body[lines].Offset]);
+            if (swap)
+            {
+                highestOpcode = Math.Max(highestOpcode, Swap);
+                output.WriteByte(Swap);
+                WriteRegister(output, original);
+                WriteRegister(output, destination);
+            }
+
+            output.Write(code.Span[body[lines].Offset..call.Offset]);
             output.WriteByte(call.Definition.Opcode == TailLocalCallWithFrame ? TailLocalCall : TailExternalCall);
             output.Write(code.Span[(call.Offset + 1)..(call.Offset + 1 + arguments.Position)]);
             copied = body[callIndex + 1].Offset;

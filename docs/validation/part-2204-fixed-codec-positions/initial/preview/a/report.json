@@ -1,0 +1,37 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 4,
+  "Counts": {
+    "Different": 4
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_gen_conn.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_gen_conn.erl",
+      "Detail": "Original length 16244, generated length 16488. AtU8 872->876, Code 3591->3820, ImpT 292->304, ExpT 256->256, FunT 76->76, LocT 208->208, Attr 70->70, Line 190->194, Type 18->14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_capx.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_capx.erl",
+      "Detail": "Original length 15836, generated length 16232. AtU8 1093->1103, Code 3361->3743, ImpT 388->400, ExpT 88->88, FunT 244->244, LocT 400->400, Attr 67->67, Line 233->237, Type 26->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_dist.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_dist.erl",
+      "Detail": "Original length 14656, generated length 15064. AtU8 891->887, Code 3123->3615, ImpT 436->448, ExpT 208->208, FunT 28->28, LocT 244->244, Attr 98->98, Line 203->211, Type 134->36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_types.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_types.erl",
+      "Detail": "Original length 14884, generated length 15144. AtU8 855->829, Code 3775->4144, ImpT 328->352, ExpT 196->196, LitT 455->498, LocT 112->88, Attr 67->67, Line 194->188, Type 239->120",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -133,13 +133,37 @@ internal sealed partial class BeamModuleCompiler
             ProductValue[]? Fields(Expr.Tuple tuple)
             {
                 var uses = new ProductValue[tuple.Items.Count];
+                // A tuple field built from already available values may
+                // stay in the parent constructor until an append operand
+                // has been materialized. Preserve source order for all
+                // nested work and delay only the allocation itself.
+                var deferred = new List<(int Index, ProductValue[] Fields)>();
+                bool append = ReferenceEquals(tuple, body) && calls.Count == 0
+                    && tuple.Items.Any(field => field is Expr.Binary { Operator: ErlangOperators.Append });
                 for (int i = 0; i < uses.Length; i++)
                 {
-                    if (Read(tuple.Items[i]) is not { } item)
+                    if (append && tuple.Items[i] is Expr.Tuple nested && !TryFoldSourceConstant(nested, out _))
+                    {
+                        if (Fields(nested) is not { } fields)
+                        {
+                            return null;
+                        }
+
+                        deferred.Add((i, fields));
+                    }
+                    else if (Read(tuple.Items[i]) is { } item)
+                    {
+                        uses[i] = item;
+                    }
+                    else
                     {
                         return null;
                     }
-                    uses[i] = item;
+                }
+
+                foreach (var (index, fields) in deferred)
+                {
+                    uses[index] = Add(false, fields);
                 }
 
                 return uses;

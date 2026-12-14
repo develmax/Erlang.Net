@@ -549,7 +549,10 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitProjectedMapDispatch(function, failure)
+                if (TryEmitPositionedScalar(function, failure)
+                    || TryEmitSkippedBinaryPrefix(function)
+                    || TryEmitNullaryTupleTail(function)
+                    || TryEmitProjectedMapDispatch(function, failure)
                     || TryEmitIndexedMapFold(function)
                     || TryEmitSplitListSelection(function)
                     || TryEmitListResultColumns(function)
