@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 32 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2194-checked-list-producers/README.md).
+
 Continue on the 33 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2193-protected-receive-edges/README.md).
 
 Continue on the 34 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2192-keyed-list-guards/README.md).

@@ -263,6 +263,7 @@ internal sealed partial class BeamModuleCompiler
                 && !function.IsClosedListMapper && !emptyScan && nestedGenerator is null
                 && !callbackProducts.ContainsKey((function.Name, function.Arity))
                 && !mappedEffects.ContainsKey((function.Name, function.Arity))
+                && !projectedSpines.ContainsKey((function.Name, function.Arity))
                 && !pairLoops.ContainsKey((function.Name, function.Arity))
                 && ReadTaggedAccumulator(function) is null)
             {
@@ -287,6 +288,11 @@ internal sealed partial class BeamModuleCompiler
 
             planner.emptyComprehensionScans.UnionWith(emptyComprehensionScans);
             planner.callbackPairSources.UnionWith(callbackPairSources);
+            if (projectedSpines.TryGetValue((function.Name, function.Arity), out var projectedLayout))
+            {
+                planner.projectedSpines.Add((function.Name, function.Arity), projectedLayout);
+            }
+
             if (pairLoops.TryGetValue((function.Name, function.Arity), out var pairLayout))
             {
                 planner.pairLoops.Add((function.Name, function.Arity), pairLayout);
@@ -371,7 +377,7 @@ internal sealed partial class BeamModuleCompiler
                 }];
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
-            { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
+                { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
         bool nestedResult = function.Arity == 2 && function.Clauses is [
         {
             Guard: null, Body: Expr.Case
@@ -640,6 +646,14 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSingletonFieldRetry(function)
                     || TryEmitSingletonPairMapAlternative(function)
                     || TryEmitSwitchedRecordRows(function, failure)
+                    || TryEmitCheckedListProjection(function)
+                    || TryEmitConstructedListQuery(function)
+                    || TryEmitGuardedAliasForward(function, failure)
+                    || TryEmitCheckedFieldEffects(function, failure)
+                    || TryEmitSiblingFieldCalls(function, failure)
+                    || TryEmitProjectedReductions(function, failure)
+                    || TryEmitTotalSpineMapper(function)
+                    || TryEmitMatchedMappedLists(function)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
@@ -659,6 +673,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitNamedTupleRequest(function, failure)
                     || TryEmitKeyedMapFold(function, failure) || TryEmitBoundCallbackLoop(function)
                     || TryEmitLinearCallback(function)
+                    || TryEmitProjectedSpine(function, failure)
                     || TryEmitPairedMap(function)
                     || TryEmitCursorPairs(function)
                     || TryEmitMergedOptions(function, failure)
@@ -3311,18 +3326,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence

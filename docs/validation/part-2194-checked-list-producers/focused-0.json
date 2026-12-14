@@ -1,0 +1,90 @@
+{
+  "Partial": true,
+  "SelectedCount": 13,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/emits-singleton-call-result-with-unframed-empty-default",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+    "compiler/beam/narrows-private-entry-and-singleton-call-dispatch",
+    "compiler/beam/places-singleton-check-before-frame",
+    "compiler/beam/rematerializes-private-singletons-after-call-effects",
+    "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+    "compiler/beam/separates-singleton-generator-head-and-source-failure",
+    "compiler/beam/shares-protected-singleton-options-and-catch-class",
+    "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+    "compiler/beam/singleton-return-tuple-keeps-calls",
+    "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers"
+  ],
+  "Passed": 13,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/singleton-return-tuple-keeps-calls",
+      "Status": "Passed",
+      "Milliseconds": 3156
+    },
+    {
+      "Name": "compiler/beam/narrows-private-entry-and-singleton-call-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 465
+    },
+    {
+      "Name": "compiler/beam/emits-singleton-call-result-with-unframed-empty-default",
+      "Status": "Passed",
+      "Milliseconds": 197
+    },
+    {
+      "Name": "compiler/beam/separates-singleton-generator-head-and-source-failure",
+      "Status": "Passed",
+      "Milliseconds": 239
+    },
+    {
+      "Name": "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+      "Status": "Passed",
+      "Milliseconds": 927
+    },
+    {
+      "Name": "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/rematerializes-private-singletons-after-call-effects",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "compiler/beam/places-singleton-check-before-frame",
+      "Status": "Passed",
+      "Milliseconds": 181
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 11300
+    },
+    {
+      "Name": "compiler/beam/shares-protected-singleton-options-and-catch-class",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 48
+    }
+  ]
+}

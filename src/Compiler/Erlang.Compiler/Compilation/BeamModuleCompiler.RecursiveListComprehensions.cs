@@ -1169,7 +1169,10 @@ internal sealed partial class BeamModuleCompiler
             [
                 ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: var tupleSource }
             ]
-            && (tupleSource is Expr.Variable || dynamicRemoteSource) && IsRecursiveListPattern(tuple);
+            && (tupleSource is Expr.Variable || dynamicRemoteSource
+                || tupleSource is Expr.Call { DynamicRemote: false }
+                    && comprehension.Items is [Expr.Block { Body: Expr.Sequence { Items: [Expr.Match { Pattern: Pattern.Tuple }, ..] } }])
+            && IsRecursiveListPattern(tuple);
         bool tupleElement = !discarded && !guardedElement && tupleGenerator;
         bool lexicalOutput = !discarded || IsDiscardedLexicalListEffect(comprehension);
         bool sequentialElement = lexicalOutput && comprehension.Items is [Expr.Block or Expr.Sequence or Expr.Match]
@@ -2266,7 +2269,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],

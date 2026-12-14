@@ -11012,6 +11012,233 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProducerBodyMatch = "Separate rejected generator rows, failed body matches and non-list tails.";
+
+    private static void VerifyProducerBodyMatch()
+    {
+        const string source = """
+            -module(source_probe).
+            -export([read/2,kind/1,value/2,check/1]).
+            read(T,K) ->
+                S = [{allowed,[{is,K}],other}],
+                L = [begin {A,B}=V, {Name,A,B} end || {Name,V} <- ?MODULE:value(T,S)],
+                case L =:= [] of true -> missing; false -> {found,L} end.
+            value(T,[{allowed,[{is,key}],other}]) -> T.
+            kind(X) ->
+                case ?MODULE:check(X) of
+                    true ->
+                        case ?MODULE:check(a) of
+                            true -> alpha;
+                            false -> case ?MODULE:check(b) of true -> beta; false -> gamma end
+                        end;
+                    false -> absent
+                end.
+            check(a) -> false;
+            check(b) -> get(flag);
+            check(X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "source_probe.erl"));
+        if (!Body("-read/2-lc$^0/1-0-").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("read").Any(op => Opcode(op) == AllocateHeap)
+            || !Body("-read/2-lc$^0/1-0-").Any(op => Opcode(op) == BadMatch)
+            || Body("kind").Count(op => Opcode(op) == SelectValue) != 3)
+        {
+            throw new InvalidOperationException(WrongProducerBodyMatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedFieldEffects = "Preserve equality guards, short-circuit exits and field checks across successive calls.";
+
+    private static void VerifyCheckedFieldEffects()
+    {
+        const string source = """
+            -module(field_checks).
+            -export([guarded/2, plain/2, clear/1, use/2, revise/2, either/2, both/2, repeated/2]).
+            -record(row,{one,two,three,four}).
+            guarded(#row{two=S},{A,B,_}=Key) when is_atom(A),is_atom(B) -> pair(S,Key).
+            plain(S,{A,B,_}=Key) when is_atom(A),is_atom(B) -> pair(S,Key);
+            plain(S,I) when is_integer(I) -> pair(S,I).
+            repeated(#row{one=S},{A,A,_}=Key) when is_atom(A),is_atom(A) -> pair(S,Key).
+            clear(#row{one=A,two=B,three=C,four=D}) ->
+                true=check(C),
+                true=check(A),
+                true=check(B),
+                true=check(D),
+                complete.
+            use(Row,Expect) ->
+                same=compare(Expect,Row#row.two),
+                Row.
+            revise(#row{one=A,three=B}=R,K) ->
+                R#row{one=pair(A,K),three=pair(B,K)}.
+            either(#row{one=A,three=B},K) -> flag(A,K) orelse flag(B,K).
+            both(#row{one=A,three=B},K) -> flag(A,K) andalso flag(B,K).
+            pair(X,Y) -> {X,Y}.
+            flag(fail,X) -> erlang:error(X);
+            flag(X,_) -> X.
+            compare(X,X) -> same;
+            compare(A,B) -> {A,B}.
+            check(X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "field_checks.erl"));
+        if (!Body("clear").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("use").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("either").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("both").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("clear").Count(op => Opcode(op) == ExactEqualTest) != 4
+            || !Body("repeated").Any(op => Opcode(op) == ExactEqualTest)
+            || !Body("both").Any(op => Opcode(op) == SelectValue)
+            || !Body("either").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCheckedFieldEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectionAcrossReductions = "Retain the aggregate across calls and require proof before dropping the nil test.";
+
+    private static void VerifyProjectionAcrossReductions()
+    {
+        const string source = """
+            -module(list_reductions).
+            -export([reduce/1, pair/1, unchecked/1, pages/2, scan/3]).
+            -record(columns,{x,y,z}).
+            reduce(Rows) ->
+                {Xs,Zs,Ys} = columns(Rows),
+                #columns{x=first(Xs),z=first(Zs),y=first(Ys)}.
+            columns(Rows) ->
+                Xs = [X || {X,_,_} <- Rows],
+                Zs = [Z || {_,_,Z} <- Rows],
+                Ys = [Y || {_,Y,_} <- Rows],
+                {Xs,Zs,Ys}.
+            first([H|T]) -> loop(T,H).
+            loop([],A) -> A;
+            loop([H|T],A) ->
+                N = combine(H,A),
+                loop(T,N).
+            unchecked([H|T]) -> other(T,H).
+            other([],A) -> A;
+            other([H|T],A) ->
+                N = combine(H,A),
+                other(T,N).
+            combine(X,A) -> A-X.
+            pair(#columns{x=A,z=C}) -> combine(twice(A),twice(C)).
+            twice(A) -> A*2.
+
+            pages(stop,S) -> S;
+            pages({L,Cont},S) ->
+                N = lists:foldl(fun(X,A) -> X+A end,S,L),
+                pages(resume(Cont),N).
+            resume(C) -> C.
+
+            scan(done,S,A) ->
+                case probe(S) of
+                    done -> closed = finish(S), A;
+                    K -> scan(K,S,A)
+                end;
+            scan(K,S,A) ->
+                Next = advance(S,K),
+                Item = read_key(S,K),
+                written = write_key(A,Item),
+                scan(Next,S,A).
+            probe(reopen) -> again;
+            probe(_) -> done.
+            finish(bad_close) -> denied;
+            finish(_) -> closed.
+            advance(reopen,again) -> throw(retried);
+            advance(early,_) -> throw(first);
+            advance(_,_) -> done.
+            read_key(early,_) -> exit(second);
+            read_key(_,K) -> K.
+            write_key(bad_write,_) -> missing;
+            write_key(_,_) -> written.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "list_reductions.erl"));
+        if (!Body("reduce").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("pair").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("scan").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("scan").Count(op => Opcode(op) == TrimFrame) != 2
+            || Body("loop").Any(op => Opcode(op) == IsNil)
+            || !Body("other").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongProjectionAcrossReductions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongNestedGeneratorKeys = "Keep generator continuation captures live and preserve exact key comparisons.";
+
+    private static void VerifyNestedGeneratorKeys()
+    {
+        const string source = """
+            -module(spine_probe).
+            -export([make_slots/0, too_few_slots/0, flatten_rows/1, collect_rows/2]).
+            attach_slot(X,Y) -> {Y,X}.
+            make_slots() ->
+                [A,B] = [attach_slot(X,red) || X <- [one,two]],
+                [C,D] = [attach_slot(X,blue) || X <- [three,four]],
+                {slots,D,A,B,C}.
+            too_few_slots() ->
+                [A,B] = [attach_slot(X,red) || X <- [one]],
+                [C,D] = [attach_slot(X,blue) || X <- [three,four]],
+                {slots,D,A,B,C}.
+            read_rows({rows,R}) -> R.
+            flatten_rows({container,Input,_}) ->
+                #{K => V || {Cells,_} <- read_rows(Input), {K,V} <- Cells}.
+            check_rows(exact,[{K,[{_,{_,K}}]}]) -> true;
+            check_rows(Goal,Rows) -> Goal =:= Rows.
+            collect_rows({container,Goal,_} = Original,Source) ->
+                Input = read_rows(Source),
+                Groups = [{Key,[Cell || {_,{_,K}} = Cell <- Input, K =:= Key]} ||
+                          Key <- lists:usort([Key || {_,{_,Key}} <- Input])],
+                true = check_rows(Goal,Groups),
+                Original.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "spine_probe.erl"));
+        if (!Body("make_slots").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("flatten_rows").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("collect_rows").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("-collect_rows/2-lc$^1/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-collect_rows/2-lc$^2/1-1-").Any(op => Opcode(op) == ExactEqualTest)
+            || !Body("-flatten_rows/1-lc$^1/1-1-").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongNestedGeneratorKeys);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -11213,6 +11440,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedLookupExits();
         VerifySingletonMapBranches();
         VerifyRecordFilterProjections();
+        VerifyProducerBodyMatch();
+        VerifyCheckedFieldEffects();
+        VerifyProjectionAcrossReductions();
+        VerifyNestedGeneratorKeys();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

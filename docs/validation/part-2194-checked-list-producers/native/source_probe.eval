@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=source_probe,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{found,[{hi,a,b},{bye,c,d}]}=M:read([skip,{hi,{a,b}},{bye,{c,d}}],key),
+missing=M:read([skip],key),
+{error,{badmatch,wrong}}=Reason(fun()->M:read([{hi,wrong}],key) end),
+{error,{bad_generator,tail}}=Reason(fun()->M:read([skip|tail],key) end),
+absent=M:kind(false),put(flag,true),beta=M:kind(true),
+put(flag,unknown),{error,{case_clause,unknown}}=Reason(fun()->M:kind(true) end),
+io:format("ok ~p~n",[M]),halt().

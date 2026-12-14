@@ -90,6 +90,13 @@ internal sealed partial class BeamModuleCompiler
                     declared,
                     localFunctions
                 )
+                ?? GeneralEmitter.ExtractProjectedSpines(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
                 ?? ExtractNestedListGenerators(function, locations[index], declared)
                 ?? ExtractRecursiveListGenerators(
                     function,

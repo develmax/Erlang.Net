@@ -1,0 +1,13 @@
+compiler/beam/emits-singleton-call-result-with-unframed-empty-default
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-singleton-tuple-list-returns-unframed
+compiler/beam/narrows-private-entry-and-singleton-call-dispatch
+compiler/beam/places-singleton-check-before-frame
+compiler/beam/rematerializes-private-singletons-after-call-effects
+compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry
+compiler/beam/separates-singleton-generator-head-and-source-failure
+compiler/beam/shares-protected-singleton-options-and-catch-class
+compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers
+compiler/beam/singleton-return-tuple-keeps-calls
+compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call
+compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers
