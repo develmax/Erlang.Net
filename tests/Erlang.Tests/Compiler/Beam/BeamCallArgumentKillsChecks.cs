@@ -2311,6 +2311,113 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongResultCopies = "Forward the joined argument and keep the next result in X0 across independent copies.";
+
+    private static void VerifyResultCopies()
+    {
+        const string source = """
+            -module(result_edges).
+            -export([resolve/2]).
+            resolve(Key, Flag) ->
+                {yes, Path} = dep:lookup(a),
+                Base = case dep:test(Path) of
+                    true ->
+                        Part = dep:combine([first,second]),
+                        dep:combine(strip(Path,Part),suffix);
+                    false -> dep:base(root)
+                end,
+                Name = case dep:kind() of
+                    {local,_} -> Key ++ "a";
+                    _ -> Key ++ "b"
+                end,
+                case dep:probe(dep:combine(Base,Name)) of
+                    {ok,_} -> {Base,Base};
+                    {error,_} ->
+                        Part2 = case dep:kind() of
+                            {local,_} -> local;
+                            _ -> dep:platform(other)
+                        end,
+                        Alt = dep:combine(Base,Part2),
+                        case dep:probe(dep:combine(Alt,Name)) of
+                            {ok,_} -> {Base,Alt};
+                            {error,_} ->
+                                dep:log(Flag,failed,[Name,Base]),
+                                erlang:error(missing)
+                        end
+                end.
+            strip(S,S) -> [];
+            strip([H|T],S) -> [H|strip(T,S)].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "result_edges.erl"));
+        var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "resolve");
+        int first = (int)Property(fn, "FirstInstructionIndex");
+        int end = (int)Property(fn, "EndInstructionIndex");
+        var body = Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        if (body.Count(item => Opcode(item) == Move) != 28
+            || body.Count(item => Opcode(item) == InitYRegisters) != 5)
+        {
+            throw new InvalidOperationException(WrongResultCopies);
+        }
+    }
+
+    private const string WrongReceiverSetup = "Retain live binary inputs, reserve closure heap and guard an unproved list tail.";
+
+    private static void VerifyReceiverSetup()
+    {
+        const string source = """
+            -module(receiver_site).
+            -export([second/1,third/1,unsafe/1,twice/1,combine/5, fold/1, open/3]).
+            second([A,B,C,D,E,F]) -> combine(B,<<A/binary,C/binary>>,D,E,F).
+            third([A,B,C,D,E,F]) -> combine(B,C,<<D/binary,A/binary>>,E,F).
+            unsafe([A,B,C,D,E,F]) -> combine(B,C,D,<<E/binary,A/binary>>,F).
+            twice([A,B,C,D,E,F]) -> combine(B,<<A/binary,A/binary>>,D,E,{C,F}).
+            combine(A,B,C,D,E) -> {A,B,C,D,E}.
+            fold(Map) -> loop(Map,[foo,bar],initial()).
+            initial() -> #{foo => #{},bar => #{}}.
+            loop(_,[],S) -> S;
+            loop(Input,[K|Ks],Acc) ->
+                P=maps:filtermap(fun(A,B) -> {true,{A,B}} end,maps:get(K,Input,#{})),
+                Next=Acc#{K=>maps:merge(maps:get(K,Acc),P)},
+                loop(Input,Ks,Next).
+            open(_,[],S) -> S;
+            open(Input,[K|Ks],Acc) ->
+                P=maps:filtermap(fun(A,B) -> {true,{A,B}} end,maps:get(K,Input,#{})),
+                Next=Acc#{K=>maps:merge(maps:get(K,Acc),P)},
+                open(Input,Ks,Next).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "receiver_site.erl"));
+        if (!Body("second").Any(item => Opcode(item) == CreateBinary)
+            || !Body("third").Any(item => Opcode(item) == CreateBinary)
+            || Body("second").Any(item => Opcode(item) == Allocate)
+            || Body("third").Any(item => Opcode(item) == Allocate)
+            || !Body("unsafe").Any(item => Opcode(item) == Swap)
+            || Body("twice").Any(item => Opcode(item) == Allocate || Opcode(item) == TestHeap)
+            || !Body("twice").Any(item => Opcode(item) == CreateBinary && Value(Items(item, "Operands").ElementAt(1)) == 3)
+            || !HasClosureHeap("loop") || !HasClosureHeap("open")
+            || Body("loop").Any(item => Opcode(item) == IsNil)
+            || !Body("open").Any(item => Opcode(item) == IsNil))
+        {
+            throw new InvalidOperationException(WrongReceiverSetup);
+        }
+
+        bool HasClosureHeap(string name)
+        {
+            var body = Body(name);
+            int index = Array.FindIndex(body, item => Opcode(item) == MakeFun);
+
+            return index >= 2 && Opcode(body[index - 1]) == GetList && Opcode(body[index - 2]) == TestHeap;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2363,6 +2470,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeferredRead();
         VerifyCursorDispatch();
         VerifyNativeEntries();
+        VerifyReceiverSetup();
+        VerifyResultCopies();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

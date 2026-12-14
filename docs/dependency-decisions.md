@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2150 reuses the direct C# emitter, projection flow, frame initialization, register shuffle, list, record and closure facilities and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types and beam_trim guide guard placement, argument copies and slot reuse. No new library. [Validation](validation/part-2150-checked-receivers/README.md).
+
 Part 2149 reuses the existing direct C# emitter, entry facts, typed register encoding, closure extraction, list dispatch, frame and trim facilities, and SDK collections. Pinned Apache-2.0 OTP v3_core, beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types and beam_trim guide native entry flags, failure labels, projected field liveness and binary units. No new library. [Validation](validation/part-2149-prefix-guards/README.md).
 
 Part 2148 reuses the direct emitter, existing frame trim planner, tuple read scheduling, guard and type writer, and SDK collections. Pinned Apache-2.0 OTP cerl_inline, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_types, beam_ssa_codegen, beam_clean and beam_trim guide definition order, type bounds and lifetimes. No new dependency. [Validation](validation/part-2148-callback-streams/README.md).

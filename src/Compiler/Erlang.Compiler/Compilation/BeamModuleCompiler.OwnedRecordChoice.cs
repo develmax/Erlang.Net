@@ -4023,7 +4023,8 @@ internal sealed partial class BeamModuleCompiler
             int target,
             (int Index, int Tag, int Source, Term? Literal)[] fields,
             int targetTag = XRegisterTag,
-            bool unique = false
+            bool unique = false,
+            int operandType = 0
         )
         {
             owner.Op(UpdateRecord, AtomTag, owner.Intern(unique ? UniqueRecordUpdateHint : fields.Length == 1 ? "reuse" : "copy"));
@@ -4038,6 +4039,10 @@ internal sealed partial class BeamModuleCompiler
                 if (field.Literal is { } literal)
                 {
                     owner.LiteralOperand(literal);
+                }
+                else if (operandType != 0)
+                {
+                    owner.EmitTypedRegister(field.Source, operandType, registerTag: field.Tag);
                 }
                 else
                 {

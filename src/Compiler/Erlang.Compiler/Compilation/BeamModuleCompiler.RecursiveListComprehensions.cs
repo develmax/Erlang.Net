@@ -109,6 +109,39 @@ internal sealed partial class BeamModuleCompiler
         {
             owners.Add(comprehensions[0], direct.Closure);
         }
+        else if (anonymous is [var mapper] && comprehensions.Length > 1 && !ModuleOptimizationDisabled
+            && SsaTypeInferenceEnabled && !automaticCoreInlining && !UsesSourceInlining
+            && function.Clauses is [{ Guard: null, Body: Expr.Sequence sequence } entry]
+            && HasUnconditionalParameters(entry)
+            && sequence.Items.Any(statement => statement is Expr.Match { Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard }, Value: var rhs }
+                && ReferenceEquals(rhs, mapper))
+            && mapper is
+            {
+                SelfName: null, Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable source],
+                        Body: Expr.Call
+                        {
+                            DynamicRemote: false, Arguments: [Expr.ListComprehension
+                            {
+                                Items: [Expr.Tuple output],
+                                Qualifiers: [ComprehensionQualifier.Generator
+                                {
+                                    Strict: false,
+                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                                }]
+                            } nested]
+                        }
+                    }]
+            }
+            && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
+            && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
+            && output.Items.All(item => item is Expr.Variable read && fields.Items.OfType<Pattern.Variable>()
+                .Any(field => field.Name == read.Name && read.Name != VariableScopeNames.Wildcard)))
+        {
+            owners.Add(nested, mapper);
+        }
+
         else if (anonymous.Length != 0 && anonymous.Length == comprehensions.Length && !ModuleOptimizationDisabled
             && SsaTypeInferenceEnabled && !automaticCoreInlining && !UsesSourceInlining
             && anonymous.All(IsTotalAnonymousClosure))
@@ -313,6 +346,8 @@ internal sealed partial class BeamModuleCompiler
 
         var helpers = new Dictionary<Expr, (FunctionDefinition Function, BeamSourceLocation Location)[]>(ReferenceEqualityComparer.Instance);
         var replacements = new Dictionary<Expr, Expr>(ReferenceEqualityComparer.Instance);
+        var filteredClosures = new Dictionary<Expr.ListComprehension, string>(ReferenceEqualityComparer.Instance);
+
         var staticMappers = new Dictionary<Expr.ListComprehension, string>(ReferenceEqualityComparer.Instance);
         if (anonymous.Length != 0)
         {
@@ -342,6 +377,7 @@ internal sealed partial class BeamModuleCompiler
                     } && ReferenceEquals(assigned, comprehension)));
             var keyedRow = ReadKeyedTraversal(comprehension, discarded);
             if (discarded && !IsDiscardedListEffect(comprehension) && keyedRow is null
+                && !(nestedSiblings && function.Clauses is [var linear] && IsProjectedTupleEffect(linear, comprehension))
                 || !discarded && expressions.OfType<Expr.Match>().Any(match =>
                     match.Pattern is Pattern.Variable { Name: VariableScopeNames.Wildcard }
                     && ReferenceEquals(match.Value, comprehension)))
@@ -487,6 +523,21 @@ internal sealed partial class BeamModuleCompiler
                 };
             }
 
+            if (owners.Count != 0 && anonymous.Length == 1 && !discarded && append is null
+                && mapping.Helper.Arity == 2 && comprehension is
+                {
+                    Items: [Expr.Tuple { Items: [Expr.Variable key, Expr.Apply { Function: Expr.Variable fn, Arguments: [Expr.Variable arg] }] }],
+                    Qualifiers: [ComprehensionQualifier.Generator
+                    {
+                        Strict: false,
+                        Pattern: Pattern.Tuple { Items: [Pattern.Variable left, Pattern.Variable right] }
+                    }, ..]
+                }
+                && key.Name == left.Name && arg.Name == right.Name && fn.Name != left.Name && fn.Name != right.Name
+                && ReadClosedListClosure(clause, comprehension, fn.Name) is { } bound && owners.Values.Any(value => ReferenceEquals(bound, value))
+                && names.TryGetValue(bound, out int boundOrdinal))
+                filteredClosures.Add(comprehension, AnonymousClosureName(function, boundOrdinal));
+
             if (ownerClosure is not null)
             {
                 var rewrittenCallback = (Expr.Fun)replacements[ownerClosure];
@@ -535,6 +586,12 @@ internal sealed partial class BeamModuleCompiler
             helpers.Add(mapSibling, [(mapHelper.Helper, mapHelper.Location)]);
             replacements.Add(mapSibling, mapHelper.Call);
             definitions = OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Definition).ToArray();
+        }
+
+        foreach (var (query, boundName) in filteredClosures)
+        {
+            var lifted = helpers[query][0].Function;
+            filteredTupleClosureTargets.Add((lifted.Name, lifted.Arity), DeferListClosureTarget(boundName));
         }
 
         foreach (var (comprehension, closure) in staticMappers)
@@ -662,6 +719,8 @@ internal sealed partial class BeamModuleCompiler
         return (closure, clause);
     }
 
+    private readonly Dictionary<(string Name, int Arity), int> filteredTupleClosureTargets = [];
+
     private static bool HasSequentialNestedListGenerators(
         FunctionDefinition function,
         IReadOnlyList<Expr.ListComprehension> comprehensions
@@ -673,10 +732,13 @@ internal sealed partial class BeamModuleCompiler
             return false;
         }
 
-        var bindings = sequence.Items.OfType<Expr.Match>()
-            .Where(match => match.Pattern is Pattern.Variable { Name: not VariableScopeNames.Wildcard })
-            .Select(match => match.Value is Expr.Call { DynamicRemote: false, Arguments: [var only] } ? only : match.Value)
-            .OfType<Expr.ListComprehension>().ToArray();
+        var bindings = sequence.Items.Select((statement, index) => statement switch
+        {
+            Expr.Match { Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard }, Value: var rhs } =>
+                rhs is Expr.Call { DynamicRemote: false, Arguments: [var sole] } ? sole : rhs,
+            Expr.ListComprehension discarded when index < sequence.Items.Count - 1 && IsProjectedTupleEffect(clause, discarded) => discarded,
+            _ => null
+        }).OfType<Expr.ListComprehension>().ToArray();
         if (bindings.Length != comprehensions.Count || !bindings.SequenceEqual(comprehensions, ReferenceEqualityComparer.Instance))
         {
             return false;

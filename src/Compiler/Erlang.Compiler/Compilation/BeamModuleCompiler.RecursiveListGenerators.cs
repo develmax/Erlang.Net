@@ -168,7 +168,8 @@ internal sealed partial class BeamModuleCompiler
         // Only reads in the mapped value keep outer fields live in the inner loop.
         // The outer tail precedes these fields in Core's local-function captures.
         var keptFields = outerBindings.Where(valueNames.Remove).Select(name => new Pattern.Variable(name)).ToArray();
-        if (tupleOuter && keptFields.Length > 1)
+        bool projectedEffect = IsProjectedTupleEffect(clause, comprehension);
+        if (tupleOuter && keptFields.Length > 1 && !projectedEffect)
         {
             return null;
         }
@@ -186,6 +187,16 @@ internal sealed partial class BeamModuleCompiler
         const string outerTail = "@BeamOuterListRemainder";
         var remainder = new Pattern.Variable(outerTail);
         Pattern.Variable[] innerCaptures = [.. captures, remainder, .. keptFields];
+        if (projectedEffect)
+        {
+            var parameterNames = clause.Patterns.OfType<Pattern.Variable>().Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+            innerCaptures = [
+                .. captures.Where(capture => parameterNames.Contains(capture.Name)),
+                remainder,
+                .. captures.Where(capture => !parameterNames.Contains(capture.Name)).Concat(keptFields)
+                    .OrderBy(field => field.Name, StringComparer.Ordinal)
+            ];
+        }
         int outerWidth = captures.Length + 1;
         int innerWidth = innerCaptures.Length + 1;
         if (innerWidth >= FirstReservedXRegister || declared.Contains((outerName, outerWidth))
@@ -258,12 +269,15 @@ internal sealed partial class BeamModuleCompiler
             inner,
             innerValue,
             innerCaptures,
+            discardResult: projectedEffect,
             invalidSourceLocation: innerFailure
         );
         var innerClauses = innerLoop.Clauses.ToArray();
         var empty = innerClauses[^2];
         Pattern[] finishPatterns = [empty.Patterns[0], .. captures, remainder,
             .. empty.Patterns.Skip(captures.Length + 2)];
+        if (projectedEffect)
+            finishPatterns = [empty.Patterns[0], .. innerCaptures];
         innerClauses[^2] = empty with
         {
             Patterns = finishPatterns,
@@ -294,6 +308,9 @@ internal sealed partial class BeamModuleCompiler
                 mapped
             );
         }
+
+        if (projectedEffect)
+            outerLoop = outerLoop with { HasProvenRecursiveTupleInput = true };
 
         return (parentCall, (outerLoop, outerLocation), (innerLoop, innerLocation));
 
@@ -361,4 +378,16 @@ internal sealed partial class BeamModuleCompiler
 
         return ReadDominatingHelperConstants(clause, entry);
     }
+
+    private static bool IsProjectedTupleEffect(Clause clause, Expr.ListComprehension query) =>
+        clause.Body is Expr.Sequence sequence && sequence.Items.SkipLast(1).Any(item => ReferenceEquals(query, item))
+        && query is
+        {
+            Items: [Expr.Call { DynamicRemote: false }], Qualifiers: [
+            ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: Expr.Variable input },
+            ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Variable, Source: Expr.Call { DynamicRemote: false } }]
+        }
+        && tuple.Items.All(field => field is Pattern.Variable { Name: not VariableScopeNames.Wildcard })
+        && tuple.Items.SelectMany(field => Semantics.Variables(field)).Distinct(StringComparer.Ordinal).Count() == tuple.Items.Count
+        && ReadListProducerElement(clause, query, input) is Expr.Tuple producer && producer.Items.Count == tuple.Items.Count;
 }

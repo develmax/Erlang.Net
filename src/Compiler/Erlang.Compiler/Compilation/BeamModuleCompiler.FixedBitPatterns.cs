@@ -908,11 +908,11 @@ internal sealed partial class BeamModuleCompiler
             EmitByteTailOperands(live, destination);
         }
 
-        private void EmitByteTailOperands(int live, int destination)
+        private void EmitByteTailOperands(int live, int destination, int unit = ByteMatrixWidth)
         {
             owner.Operand(AtomTag, owner.Intern(ReadBinaryTail));
             owner.Operand(BeamWire.UnsignedTag, live);
-            owner.Operand(BeamWire.UnsignedTag, ByteMatrixWidth);
+            owner.Operand(BeamWire.UnsignedTag, unit);
             owner.Operand(XRegisterTag, destination);
         }
 

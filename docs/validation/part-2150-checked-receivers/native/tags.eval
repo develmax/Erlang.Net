@@ -1,0 +1,6 @@
+[File|Extras]=init:get_plain_arguments(),M=tags,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[Source,Output]=Extras,ok=M:file(Source,[{outfile,Output}]),{ok,Content}=file:read_file(Output),true=byte_size(Content)>20,io:format("~p~n",[erlang:md5(Content)]),
+io:format("ok ~p~n",[M]),halt().

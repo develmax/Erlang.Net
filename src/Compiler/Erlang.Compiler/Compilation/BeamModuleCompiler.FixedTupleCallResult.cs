@@ -10,7 +10,10 @@ internal sealed partial class BeamModuleCompiler
             !owner.IsDeclaredNative((definition.Name, definition.Arity))
             && HasFixedTupleResult(definition.Clauses.Select(clause => clause.Body), arity);
 
-        private bool HasFixedTupleResult(IEnumerable<Expr> roots, int arity)
+        private bool HasFixedTupleResult(IEnumerable<Expr> roots, int arity) => HasTupleResult(roots, arity);
+
+        // A tagged test can use the tuple type even when return arities differ.
+        private bool HasTupleResult(IEnumerable<Expr> roots, int? arity)
         {
             var visited = new HashSet<(string Name, int Arity)>();
             var pending = new Stack<Expr>(roots);
@@ -19,8 +22,8 @@ internal sealed partial class BeamModuleCompiler
             {
                 switch (expression)
                 {
-                    case Expr.Tuple tuple when tuple.Items.Count == arity:
-                    case Expr.Literal { Value: TupleTerm tupleValue } when tupleValue.Items.Count == arity:
+                    case Expr.Tuple tuple when arity is null || tuple.Items.Count == arity:
+                    case Expr.Literal { Value: TupleTerm tupleValue } when arity is null || tupleValue.Items.Count == arity:
                         hasTuple = true;
                         break;
                     case Expr.Sequence { Items.Count: > 0 } sequence:

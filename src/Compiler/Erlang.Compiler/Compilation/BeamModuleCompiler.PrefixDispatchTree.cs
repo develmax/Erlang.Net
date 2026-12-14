@@ -70,30 +70,53 @@ internal sealed partial class BeamModuleCompiler
             int head,
             Func<int> fallback,
             bool root,
-            int? tail = null
+            int? tail = null,
+            bool typedList = false
         )
         {
+            void Test(int input, Term key, int miss)
+            {
+                owner.Op(key is Nil ? IsNil : ExactEqualTest, LabelTag, miss);
+                if (typedList)
+                {
+                    owner.EmitTypedRegister(input, ProperListTypeBits);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, input);
+                }
+                if (key is not Nil)
+                {
+                    owner.LiteralOperand(key);
+                }
+            }
+
+            if (!root && values.Count == 2 && values.TryGetValue(Nil.Value, out var empty))
+            {
+                var longer = values.Single(pair => pair.Key is not Nil);
+
+                return new(
+                    longer.Value.Labels + empty.Labels + 1,
+                    register =>
+                {
+                    int check = owner.nextLabel + longer.Value.Labels;
+                    Test(register, longer.Key, check);
+                    longer.Value.Emit(register);
+                    Mark(Label());
+                    Test(register, Nil.Value, fallback());
+                    empty.Emit(register);
+                }
+                );
+            }
             if (values.Count == 1)
             {
                 var leaf = values.Single();
 
-                return new(
-                    leaf.Value.Labels,
-                    register =>
+                return new(leaf.Value.Labels, register =>
                 {
-                    if (leaf.Key is Nil)
-                    {
-                        owner.EmitNilTest(XRegisterTag, register, fallback());
-                    }
-                    else
-                    {
-                        owner.Op(ExactEqualTest, LabelTag, fallback());
-                        owner.Operand(XRegisterTag, register);
-                        owner.LiteralOperand(leaf.Key);
-                    }
+                    Test(register, leaf.Key, fallback());
                     leaf.Value.Emit(register);
-                }
-                );
+                });
             }
             if (!System.Runtime.CompilerServices.RuntimeHelpers.TryEnsureSufficientExecutionStack() || values.Keys.Any(item => item is not Cons { Head: Integer }))
             {
@@ -109,7 +132,8 @@ internal sealed partial class BeamModuleCompiler
                     head,
                     fallback,
                     false,
-                    tail
+                    tail,
+                    typedList
                 ) is not { } child)
                 {
                     return null;
@@ -174,10 +198,10 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable current, Fields: [
-                            {
-                                Index: var index,
-                                Value: Expr.List { Items: [Expr.Tuple pair], Tail: Expr.RecordAccess { Value: Expr.Variable old } field }
-                            }]
+                        {
+                            Index: var index,
+                            Value: Expr.List { Items: [Expr.Tuple pair], Tail: Expr.RecordAccess { Value: Expr.Variable old } field }
+                        }]
                     } fallback
                 }
                 || !DistinctBindings(key, value, state) || !MatchesVariables(pair.Items, key, value)

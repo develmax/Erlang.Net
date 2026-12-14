@@ -202,6 +202,7 @@ internal sealed partial class BeamModuleCompiler
             owner.exportedFunctions.Contains((function.Name, function.Arity))
                 || owner.IsDeclaredNative((function.Name, function.Arity))
                 || (ReadJoinedNumericArgument(function, index) & PairFacts.Atom) == 0
+                    && !(index == 0 && HasProjectedAtomArgument(function))
                 ? 0 : AtomTypeBits;
 
         private int ReadAtomOrTupleEntryType(FunctionDefinition function, int index)

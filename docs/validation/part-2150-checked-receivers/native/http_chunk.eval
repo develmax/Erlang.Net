@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=http_chunk,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+<<"3\r\nabc\r\n">>=M:encode(<<"abc">>),[]=M:encode([<<>>]),{ok,{_,<<"abc">>}}=M:decode(<<"3\r\nabc\r\n0\r\n\r\n">>,100,100),
+{M,F,A}=M:decode(<<"3\r\na">>,100,100),{ok,{_,<<"abc">>}}=apply(M,F,[[<<"bc\r\n0\r\n\r\n">>|A]]),
+All= <<"3\r\nabc\r\n0\r\n\r\n">>,
+lists:foreach(fun(N)-> <<P:N/binary,Q/binary>>=All,{M,Step,Args}=M:decode(P,100,100),{ok,{_,<<"abc">>}}=apply(M,Step,[[Q|Args]]) end,lists:seq(0,byte_size(All)-1)),
+io:format("ok ~p~n",[M]),halt().

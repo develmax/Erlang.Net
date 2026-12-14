@@ -900,12 +900,12 @@ internal sealed partial class BeamModuleCompiler
                     var check = checks[index];
                     var producer = index == 0 ? first : steps[index - 1].Call;
                     if (check is { Tag: null, Arity: int arity, Bindings: not null } && producer.Module is null
-                        && ReturnsTuple(
+                        && (ReturnsTuple(
                             producer.Call,
                             arity,
                             [],
                             exact: true
-                        ))
+                        ) || !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled && HasFixedTupleCallResult(producer.Call, arity)))
                     {
                         checks[index] = check with { ShapeKnown = true };
                     }
