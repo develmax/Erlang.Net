@@ -14088,6 +14088,58 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPairCapture = "Propagate a proven captured pair without narrowing shadowed, exported or mixed inputs.";
+
+    private static void VerifyPairCapture()
+    {
+        const string source = """
+            -module(pair_capture_probe).
+            -export([fold/3,open/5,shadow/2,mixed/2,direct/1]).
+            -record(bucket,{data}).
+            fold(_,none,S) -> S;
+            fold(Op,{_,_}=Pair,#bucket{data=D}=S) ->
+                S#bucket{data=maps:fold(fun(K,Vs,A) -> check(Op,Pair,K,Vs,A) end,D,D)}.
+            check(Op,{_,Pid}=Pair,K,Vs,A) ->
+                case lists:member(Pair,lookup(K,Pid)) of
+                    true -> store(K,A,[V || V <- Vs, keep(V,Op,Pair)]);
+                    false -> A
+                end.
+            lookup(K,Pid) -> [{K,Pid}].
+            keep(V,Op,Pair) -> {V,Op}=:=Pair.
+            store(K,A,Vs) -> maps:put(K,Vs,A).
+            open(Op,{_,Pid}=Pair,K,Vs,A) -> {Op,Pair,lookup(K,Pid),Vs,A}.
+            shadow({_,_}=Pair,Rows) -> lists:map(fun(Pair) -> read(Pair) end,Rows).
+            read({X,Y}=Pair) -> {Pair,Y,X}.
+            mixed({_,_}=Pair,Rows) -> lists:map(fun(_) -> both(Pair) end,Rows).
+            direct(V) -> both(V).
+            both({X,Y}=Pair) -> {Y,Pair,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "pair_capture_probe.erl"));
+        var check = Body("check");
+        int field = Array.FindIndex(check, op => Opcode(op) == GetTupleElement);
+        int trim = Array.FindIndex(check, op => Opcode(op) == TrimFrame);
+        if (check.Any(op => Opcode(op) is IsTuple or TestArity)
+            || field < 0 || (string)Property(Items(check[field], "Operands").First(), "Kind") != "x"
+            || (string)Property(Items(check[field + 1], "Operands").First(), "Kind") != "x"
+            || trim < 5 || !check.Skip(trim - 5).Take(3).Select(op => (int)Value(Items(op, "Operands").First()))
+                .SequenceEqual(new[] { 3, 4, 1 })
+            || !Body("open").Any(op => Opcode(op) == IsTuple)
+            || !Body("read").Any(op => Opcode(op) == IsTuple)
+            || !Body("both").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongPairCapture);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14795,6 +14847,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRecordFoldAlternatives();
         VerifyRecordMapFold();
         VerifyStackCallOrder();
+        VerifyPairCapture();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

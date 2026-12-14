@@ -865,7 +865,7 @@ internal sealed partial class BeamModuleCompiler
 
                     return Fact.Unknown;
                 case Expr.Fun closure:
-                    ReadClauses(closure.Clauses, [], new(StringComparer.Ordinal));
+                    ReadClosureCalls(closure, scope);
 
                     return Fact.Unknown;
                 case Expr.Receive receive:
@@ -882,6 +882,39 @@ internal sealed partial class BeamModuleCompiler
 
                     return Fact.Unknown;
             }
+        }
+
+        private void ReadClosureCalls(Expr.Fun closure, Dictionary<string, Fact> scope)
+        {
+            // beam_ssa_type:sig_make_fun supplies any for the formal
+            // arguments and the creation-site types for free variables.
+            // Pass only the pair property tracked by this entry proof.
+            var pairs = new Dictionary<string, Fact>(StringComparer.Ordinal);
+            foreach (var (name, fact) in scope)
+            {
+                if (fact.IsTuplePair && name != closure.SelfName)
+                {
+                    pairs.Add(name, Fact.Unknown with { IsTuplePair = true });
+                }
+            }
+
+            if (pairs.Count != 0)
+            {
+                // Each head can introduce a different binding. Discard
+                // the outer fact for all arms if any head shadows it.
+                foreach (var row in closure.Clauses)
+                {
+                    foreach (var pattern in row.Patterns)
+                    {
+                        foreach (string name in Semantics.Variables(pattern))
+                        {
+                            pairs.Remove(name);
+                        }
+                    }
+                }
+            }
+
+            ReadClauses(closure.Clauses, [], pairs);
         }
 
         private Fact ReadSequence(Expr.Sequence sequence, Dictionary<string, Fact> scope)

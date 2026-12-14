@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2220 retains pair information across closure creation and keeps the original registers live into the first projection. Both affected whole files still differ. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
 Part 2219 orders stack arguments at framed calls. Whole-file totals remain unchanged. [Validation](validation/part-2219-stack-call-scheduling/README.md).
 
 Part 2218 lowers map defaults and delays frame allocation past literal selection. The affected whole file still differs. [Validation](validation/part-2218-record-map-folds/README.md).

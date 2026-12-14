@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
 Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2219-stack-call-scheduling/README.md).
 
 Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2218-record-map-folds/README.md).

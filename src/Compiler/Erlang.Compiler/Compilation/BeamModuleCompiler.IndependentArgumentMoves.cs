@@ -380,6 +380,34 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            // The Y-to-Y moves are relocations inserted by beam_trim.
+            // Preceding Y-to-X argument loads still use the original frame.
+            if (completeTrimsOnly && extraArguments == 0 && arity >= 3 && end > arity
+                && body[call].Definition.Opcode is (LocalCall or ExternalCall)
+                && body[end - 1] is { Definition.Opcode: TrimFrame, Operands: [_, var survivingSlots] }
+                && survivingSlots.Value > 0)
+            {
+                int boundary = end - 1;
+                while (boundary > 0 && body[boundary - 1] is
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [{ Kind: BeamOperandParameters.Y }, { Kind: BeamOperandParameters.Y }]
+                    })
+                {
+                    boundary--;
+                }
+
+                int first = boundary - arity;
+                if (boundary < end - 1 && first >= 0 && IsCompleteStackSetup(body, first, boundary))
+                {
+                    int[] stackOrder = Enumerable.Range(first, arity).ToArray();
+                    SortOutgoingStackLoads(body, stackOrder);
+                    WriteMoves(first, boundary, stackOrder);
+                }
+
+                continue;
+            }
+
             int discardedSlots = 0;
             if (completeTrimsOnly && extraArguments == 0 && end > 0
                 && body[call].Definition.Opcode is (LocalCall or ExternalCall)
@@ -857,6 +885,29 @@ internal sealed partial class BeamModuleCompiler
 
             copied = body[end].Offset;
         }
+    }
+
+    private static bool IsCompleteStackSetup(IReadOnlyList<BeamInstruction> body, int first, int end)
+    {
+        var destinations = new HashSet<int>();
+        var loads = new HashSet<int>();
+        for (int index = first; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } source,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+                }
+                || target.Value >= end - first || !destinations.Add((int)target.Value)
+                || !loads.Add((int)source.Value))
+            {
+                return false;
+            }
+        }
+
+        return IsBareX0(body[end - 1].Operands[1]);
     }
 
     private static bool HasSingleStackInput(IReadOnlyList<BeamInstruction> body, int start, int end)

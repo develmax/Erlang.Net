@@ -51,6 +51,43 @@ internal sealed partial class BeamModuleCompiler
                 index++;
             }
 
+            // Before the first call, a saved X value remains available
+            // through a projection unless the projection overwrites it.
+            if (index + 2 < body.Count && body[index] is
+                {
+                    Definition.Opcode: GetTupleElement,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } tuple,
+                        var field,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } destination]
+                }
+                && body[index + 1] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } input,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } argumentRegister]
+                }
+                && copies.TryGetValue((int)tuple.Value, out var originalTuple)
+                && copies.TryGetValue((int)input.Value, out var originalInput)
+                && originalInput != destination)
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                output.WriteByte(GetTupleElement);
+                WriteRegister(output, originalTuple);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, field.Value);
+                WriteRegister(output, destination);
+                if (originalInput != argumentRegister)
+                {
+                    output.WriteByte(Move);
+                    WriteRegister(output, originalInput);
+                    WriteRegister(output, argumentRegister);
+                }
+
+                copied = body[index + 2].Offset;
+                continue;
+            }
+
             if (copies.Count == 0 || index >= body.Count || body[index] is not
                 {
                     Definition.Opcode: TryEnter or CatchEnter,

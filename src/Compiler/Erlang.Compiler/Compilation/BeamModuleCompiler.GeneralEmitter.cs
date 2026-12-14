@@ -11707,7 +11707,9 @@ internal sealed partial class BeamModuleCompiler
                         failure
                     );
                 }
-                else
+                else if (tuple.Items.Count != 2 || clause.Patterns[index] is not AliasPattern
+                    || !CanEmitClosedTryTuple(function)
+                    || !owner.HasTuplePairEntryFact((function.Name, function.Arity), index))
                 {
                     EmitTupleShapeTest(
                         XRegisterTag,

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2220 preserves entry checks on shadowed or unknown arguments and orders loads before stack relocation. [Validation](validation/part-2220-captured-pair-facts/README.md).
+
 Part 2219 keeps X0 live until the result has been copied, then sorts contiguous stack loads. Projected arguments can reuse unmodified incoming values. [Validation](validation/part-2219-stack-call-scheduling/README.md).
 
 Part 2218 keeps badmap separate from a missing key and retains the record guard on open inputs. [Validation](validation/part-2218-record-map-folds/README.md).
