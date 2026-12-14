@@ -14,7 +14,19 @@ internal sealed partial class BeamModuleCompiler
         for (int index = 0; index < functions.Count; index++)
         {
             var function = functions[index];
-            if ((ExtractMapIteratorPairs(function, locations[index], declared)
+            if ((GeneralEmitter.ExtractDiscardedCursorEffect(
+                this,
+                function,
+                locations[index],
+                declared
+            )
+                ?? GeneralEmitter.ExtractGuardedProjectionLoop(
+                    this,
+                    function,
+                    locations[index],
+                    declared
+                )
+                ?? ExtractMapIteratorPairs(function, locations[index], declared)
                 ?? ExtractMapIteratorListProjection(function, locations[index], declared)) is { } iterator)
             {
                 rewritten[index] = iterator.Parent;

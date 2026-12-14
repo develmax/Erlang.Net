@@ -833,12 +833,26 @@ internal sealed partial class BeamModuleCompiler
             int slot,
             bool reuse,
             params (int Field, int Tag, int Register, int Type)[] changes
+        ) => EmitStackRecordUpdateTo(
+            width,
+            slot,
+            0,
+            reuse,
+            changes
+        );
+
+        private void EmitStackRecordUpdateTo(
+            int width,
+            int slot,
+            int destination,
+            bool reuse,
+            params (int Field, int Tag, int Register, int Type)[] changes
         )
         {
             owner.Op(UpdateRecord, AtomTag, owner.Intern(reuse ? "reuse" : "copy"));
             owner.Operand(BeamWire.UnsignedTag, width);
             owner.EmitTypedRegister(slot, TupleTypeBits, registerTag: YRegisterTag);
-            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, destination);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, changes.Length * 2);
             foreach (var (field, tag, register, type) in changes)

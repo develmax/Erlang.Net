@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Equal": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\erl2html2.beam",
+      "Status": "Equal",
+      "Source": "lib\\common_test-1.31.2\\src\\erl2html2.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\data_publisher.beam",
+      "Status": "Equal",
+      "Source": "lib\\kernel-11.0.4\\src\\data_publisher.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\etop_txt.beam",
+      "Status": "Equal",
+      "Source": "lib\\observer-2.19\\src\\etop_txt.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

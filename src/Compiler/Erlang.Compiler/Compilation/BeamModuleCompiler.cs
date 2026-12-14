@@ -1888,6 +1888,7 @@ internal sealed partial class BeamModuleCompiler(
 
         code = ScheduleRetiredCallInputs(code, labelCount);
         code = FoldPackedCallExchanges(code, labelCount) ?? code;
+        code = OrderIndependentListJoins(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

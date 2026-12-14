@@ -3747,6 +3747,118 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedListSaves = "Reserve list head and tail slots after the surviving recursive arguments.";
+
+    private static void VerifyProjectedListSaves()
+    {
+        const string source = """
+            -module(list_slots).
+            -export([filter/2, walk/3, open/3]).
+            filter(Input,Ex) -> scan(Input,Ex,[]).
+            scan([],_,Out) -> Out;
+            scan([{K,V}|Next],Ex,Out) ->
+                case lists:member(K,Ex) of
+                    true -> scan(Next,Ex,Out);
+                    false -> scan(Next,Ex,[{K,V}|Out])
+                end.
+            walk([],_,_) -> done;
+            walk([{K,_}|Next],Op,Data) ->
+                case choose(K,Op,Data) of
+                    {halt,_}=Result -> Result;
+                    _ -> walk(Next,Op,Data)
+                end.
+            choose(stop,_,Value) -> {halt,Value};
+            choose(_,_,_) -> go.
+            open([],_,V) -> V;
+            open([{K,V}|Next],F,Acc) ->
+                case F(K) of true -> open(Next,F,[V|Acc]); false -> open(Next,F,Acc) end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "list_slots.erl"));
+        var scan = Body("scan");
+        var walk = Body("walk");
+        var dynamicCall = Body("open");
+        if (!HasSaves(scan, [3, 4, 2, 1])
+            || !HasSaves(walk, [4, 2, 1])
+            || !HasSaves(dynamicCall, [6, 4, 2, 1])
+            || !dynamicCall.Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongProjectedListSaves);
+        }
+
+        static bool HasSaves(object[] ops, int[] expected)
+        {
+            int start = Array.FindIndex(ops, op => Opcode(op) == Allocate);
+            if (start < 0 || start + expected.Length >= ops.Length)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < expected.Length; i++)
+            {
+                object move = ops[start + 1 + i];
+                if (Opcode(move) != Move || Value(Items(move, "Operands").First()) != expected[i]
+                    || Value(Items(move, "Operands").Last()) != i)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        if (!scan.Any(op => Opcode(op) == PutList))
+        {
+            throw new InvalidOperationException(WrongProjectedListSaves);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongDelayedListSelector = "Keep X0 alive while reading a checked list selector and preserve the rejected value.";
+
+    private static void VerifyDelayedListSelector()
+    {
+        const string source = """
+            -module(list_pair).
+            -export([update/2]).
+            -record(row,{key=[],counter=[],data=[]}).
+            update({enter,Name,V},#row{key=K,counter=C,data=D}=S) ->
+                Result=lists:reverse(V),
+                {N,T}=case C of [] -> {1,[1]}; [H|R] -> {H,[1,H+1|R]} end,
+                S#row{key=[{Name,N}|K],counter=T,data=[Result|D]};
+            update({drop,_},#row{key=[_|Rest]}=S) -> S#row{key=Rest};
+            update({reset},S) -> S#row{counter=[]};
+            update(clear,S) -> S#row{data=[]};
+            update(_,S) -> S.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "list_pair.erl"));
+        var ops = Body("update");
+        int call = Array.FindIndex(ops, op => Opcode(op) == ExternalCall);
+        if (call < 0 || Opcode(ops[call + 1]) != GetTupleElement
+            || Value(Items(ops[call + 1], "Operands").Last()) != 1
+            || Opcode(ops[call + 2]) != Move
+            || !ops.Any(op => Opcode(op) == CaseEnd && Value(Items(op, "Operands").First()) == 1))
+        {
+            throw new InvalidOperationException(WrongDelayedListSelector);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3831,6 +3943,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedMapTransition();
         VerifyProjectedGenerator();
         VerifyGuardedQuotient();
+        VerifyProjectedListSaves();
+        VerifyDelayedListSelector();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();
