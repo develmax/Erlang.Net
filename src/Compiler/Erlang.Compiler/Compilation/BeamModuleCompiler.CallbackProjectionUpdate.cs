@@ -153,6 +153,153 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitProjectedCallbackPipeline(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [
+                        Erlang.Pattern.Literal { Value: Atom active },
+                        Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable left, Erlang.Pattern.Variable right] },
+                        Erlang.Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match { Pattern: Erlang.Pattern.Variable binding, Value: var build },
+                            Expr.Call
+                        {
+                            Arguments: [Expr.FunctionReference callback, Expr.Variable initial,
+                                    Expr.Call { Arguments: [Expr.Call producer] } transform]
+                        } invoke]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom idle }, var ignored, Erlang.Pattern.Variable passthrough],
+                    Body: Expr.Variable same
+                }]
+                || active.Equals(idle) || !IsEffectWildcard(ignored) || passthrough.Name != same.Name
+                || initial.Name != state.Name || !DistinctBindings(
+                    left,
+                    right,
+                    state,
+                    binding
+                )
+                || !entries.TryGetValue((callback.Name, callback.Arity), out int entry)
+                || !BindColumnCall(ref invoke) || !BindColumnCall(ref producer) || !BindColumnCall(ref transform)
+                || producer.Arguments.OfType<Expr.Variable>().Count(v => v.Name == binding.Name) != 1
+                || producer.Arguments.Any(arg => arg is not Expr.Literal && arg is not Expr.Variable)
+                || producer.Arguments.OfType<Expr.Variable>().Any(v => v.Name != binding.Name))
+            {
+                return false;
+            }
+
+            // Plan the constructor independently of the outgoing arguments.
+            // A field register is available once its last operand has been
+            // read. No variable may refer to the saved accumulator here.
+            var fields = new Dictionary<string, int>(StringComparer.Ordinal)
+            {
+                [left.Name] = 0,
+                [right.Name] = 1
+            };
+            if (ReadCallArgumentConstructions(
+                [build],
+                result: -1,
+                saved: new Dictionary<string, int>(),
+                inputs: fields
+            ) is not { Moves.Count: 0, Loads.Count: 0, Constants.Count: 0 } plan)
+            {
+                return false;
+            }
+
+            // beam_ssa_codegen emits atom alternatives in reverse key order.
+            bool activeFirst = TermOrder.Compare(active, idle, exact: true) > 0;
+            int first = Label();
+            int last = Label();
+            owner.EmitMembershipSelect(
+                0,
+                failure,
+                [(activeFirst ? idle : active, last), (activeFirst ? active : idle, first)]
+            );
+            Mark(first);
+            if (!activeFirst)
+            {
+                EmitPassthrough();
+                Mark(last);
+            }
+
+            if (!owner.HasTuplePairEntryFact((function.Name, function.Arity), 1))
+            {
+                EmitTupleShapeTest(
+                    XRegisterTag,
+                    1,
+                    2,
+                    failure
+                );
+            }
+
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(plan.Constructions.Sum(item => item.HeapWords), function.Arity, 1);
+            SaveOutgoingX(2, 1);
+            owner.EmitTuplePart(1, 0, 0);
+            owner.EmitTuplePart(1, 1, 1);
+            EmitCallArgumentConstructions(plan, -1, heapChecked: true);
+            owner.EmitDeclaredFunctionReference(
+                callback,
+                entry,
+                0,
+                YRegisterTag
+            );
+
+            int destination = producer.Arguments.TakeWhile(arg => arg is Expr.Literal).Count();
+            if (destination != 0)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    destination
+                );
+            }
+
+            foreach (int register in IndependentCallMoveOrder(producer.Arguments.Count))
+            {
+                if (producer.Arguments[register] is Expr.Literal value)
+                {
+                    owner.EmitConstant(value.Value, register);
+                }
+            }
+
+            var at = EmitBranchCall(producer, location);
+            at = EmitBranchCall(transform, at);
+            ReloadOutgoingY(1, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 0);
+            EmitProtectedProjectionTail(invoke, 2, at);
+            if (activeFirst)
+            {
+                Mark(last);
+                EmitPassthrough();
+            }
+
+            return true;
+
+            void EmitPassthrough()
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    0
+                );
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
         private bool TryEmitSelectedCallbackResult(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null || function.IsInlineFailure

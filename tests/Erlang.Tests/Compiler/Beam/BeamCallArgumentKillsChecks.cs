@@ -14389,6 +14389,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackPipeline = "Keep the callback and accumulator across both calls, and test the pair on open entries.";
+
+    private static void VerifyCallbackPipeline()
+    {
+        const string source = """
+            -module(fold_inputs_probe).
+            -export([run/3,open/3]).
+            run(Op,{K,V},A) -> closed(Op,{K,V},A).
+            closed(go,{K,V},A) ->
+                Input = [{a,{b,K},{c,V}}],
+                lists:foldl(fun combine/2,A,[T || T <- lists:reverse(Input), is_tuple(T)]);
+            closed(stop,_,A) -> A.
+            open(go,{K,V},A) ->
+                Input = [{a,{b,K},{c,V}}],
+                lists:foldl(fun combine/2,A,[T || T <- lists:reverse(Input), is_tuple(T)]);
+            open(stop,_,A) -> A.
+            combine(T,A) -> [T|A].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "fold_inputs_probe.erl"));
+        if (!Check("closed", checkPair: false) || !Check("open", checkPair: true))
+        {
+            throw new InvalidOperationException(WrongCallbackPipeline);
+        }
+
+        bool Check(string name, bool checkPair)
+        {
+            var ops = Body(name);
+            int allocation = Array.FindIndex(ops, op => Opcode(op) == AllocateHeap);
+            int make = Array.FindIndex(ops, op => Opcode(op) == MakeFun);
+            int select = Array.FindIndex(ops, op => Opcode(op) == SelectValue);
+            int test = Array.FindIndex(ops, op => Opcode(op) == TestArity);
+
+            return select >= 0 && allocation > select && make > allocation
+                && Value(Items(ops[allocation], "Operands").First()) == 2
+                && Value(Items(ops[allocation], "Operands").Last()) == 3
+                && !ops.Any(op => Opcode(op) == TestHeap)
+                && (checkPair ? test > select && test < allocation : test < 0);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15102,6 +15151,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRecordTransfers();
         VerifyComparisonEffects();
         VerifyConsDelivery();
+        VerifyCallbackPipeline();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

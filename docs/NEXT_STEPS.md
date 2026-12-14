@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 22 candidates with try-after cleanup and shared guarded dispatch. [Validation](validation/part-2225-projected-callbacks/README.md).
+
 Continue on 22 candidates with nested tuple construction, guarded callbacks and exception paths. [Validation](validation/part-2224-cons-send-inputs/README.md).
 
 Continue on 22 candidates, starting with cons extraction, captured atom types and guarded tuple dispatch. [Validation](validation/part-2223-comparison-effects/README.md).

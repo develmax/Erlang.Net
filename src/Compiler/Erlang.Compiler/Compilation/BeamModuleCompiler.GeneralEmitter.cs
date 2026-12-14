@@ -714,6 +714,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitCarriedPairRows(function)
                     || TryEmitExpandedPairFold(function)
                     || TryEmitRecordConsMapUpdate(function, failure)
+                    || TryEmitProjectedCallbackPipeline(function, failure)
                     || TryEmitSelectedCallbackResult(function)
                     || TryEmitMappedConsUpdate(function)
                     || TryEmitCapturedKeyMapper(function)
