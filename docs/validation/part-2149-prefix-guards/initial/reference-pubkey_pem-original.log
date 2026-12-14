@@ -1,0 +1,11 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=pubkey_pem,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[]=M:decode(<<>>),[]=M:decode(<<"other\n">>),P=[{'Certificate',<<1,2,3,4>>,not_encrypted}],P=M:decode(M:encode(P)),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({badarg,[{binary,split,[[[<<"-----BEGIN CERTIFICATE-----">>,"\n",[<<"AQIDBA==">>],"\n",<<"-----END CERTIFICATE-----">>,"\n\n"]],[<<13,10>>,<<13>>,<<10>>],[global]],[{error_info,#{module=>erl_stdlib_errors}}]},{pubkey_pem,decode,1,[{file,"pubkey_pem.erl"},{line,64}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/prefix-guards-2149/reference-failure.dump...done

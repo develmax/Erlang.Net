@@ -1900,7 +1900,10 @@ internal sealed partial class BeamModuleCompiler
                     && selectorCall is { Module: null }
                     && IsExhaustiveLocalBooleanSelector(selectorCall.Call)
                     && firstResult.Tail is { Module: null }
-                    && secondResult.Tail is { Module: null })
+                    && secondResult.Tail is { Module: null }
+                    || first.Name == ErlangBooleanAtoms.False
+                    && selectorCall is { Module: ListModuleNames.Module, Call.Function: ListModuleNames.KeyMember, Call.Arguments.Count: 3 }
+                    && firstResult.Constant is not null && secondResult.Tail is not null)
                 {
                     (first, second) = (second, first);
                     (firstResult, secondResult) = (secondResult, firstResult);

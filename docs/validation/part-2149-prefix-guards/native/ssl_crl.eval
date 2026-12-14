@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=ssl_crl,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{error,function_clause}=Reason(fun()->M:trusted_cert_and_path(bad,invalid,[],{none,none}) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2149 residuals to extend shared guard dispatch, frame placement and lifetime analysis on the 84 different files. Retain the 147 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2149-prefix-guards/README.md).
+
 Start from the Part 2148 scout ranking of 96 paths. Group guard selection, failure labels and frame lifetimes. Keep the 135 matching paths as controls. Run the complete connected gate on the finished package and fresh release comparison for acceptance. [Validation](validation/part-2148-callback-streams/README.md).
 
 Use the Part 2147 ranking for the 8 residual paths, beginning with the remaining closure bodies, nested generators and guard matrices. Preserve 127 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2147-closure-rows/README.md).

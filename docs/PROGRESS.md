@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2149 adds 12 matches from the 96-path sample and retains 135 controls. Of 231 checked Windows paths, 147 match and 84 differ. [Validation](validation/part-2149-prefix-guards/README.md).
+
 Part 2148 confirms all 135 selected Windows files, including all 72 from the second scout and 127 retained controls. A separate exploratory comparison found 96 further differences. [Validation](validation/part-2148-callback-streams/README.md).
 
 Part 2147 confirms 7 additional whole-file matches across 15 selected Windows paths. All 120 earlier controls remain equal. The combined sample is 127/135. [Validation](validation/part-2147-closure-rows/README.md).

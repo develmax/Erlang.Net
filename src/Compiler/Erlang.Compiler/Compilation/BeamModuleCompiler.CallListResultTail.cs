@@ -450,6 +450,11 @@ internal sealed partial class BeamModuleCompiler
 
         private bool HasBooleanExit(Expr expression, HashSet<(string, int)> active)
         {
+            if (expression is Expr.Sequence { Items.Count: > 0 } sequence)
+            {
+                return HasBooleanExit(sequence.Items[^1], active);
+            }
+
             if (IsBooleanResult(expression) || HasProvenBooleanResult(expression))
             {
                 return true;

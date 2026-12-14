@@ -1,0 +1,86 @@
+{
+  "dbg_wx_interpret": {
+    "total": 7,
+    "equal": 7,
+    "old": 2,
+    "gained": [
+      "'-interpret_all/5-lc$^0/1-0-'/2",
+      "filter_files/2",
+      "format_error/1",
+      "interpret_all/5",
+      "start/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-interpret_all/5-lc$^0/1-0-'/2",
+      "filter_files/2",
+      "format_error/1",
+      "interpret_all/5",
+      "start/4"
+    ]
+  },
+  "http_util": {
+    "total": 19,
+    "equal": 18,
+    "old": 12,
+    "gained": [
+      "convert_day/1",
+      "convert_month/1",
+      "is_ipv6_address/1",
+      "maybe_add_brackets/2",
+      "timeout/2",
+      "timestamp/0"
+    ],
+    "lost": [],
+    "changed": [
+      "convert_day/1",
+      "convert_month/1",
+      "is_ipv6_address/1",
+      "maybe_add_brackets/2",
+      "timeout/2",
+      "timestamp/0"
+    ]
+  },
+  "pubkey_pem": {
+    "total": 27,
+    "equal": 25,
+    "old": 19,
+    "gained": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "decode_pem_entries/2",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "decode_pem_entries/2",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ]
+  },
+  "ssl_crl": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "'-trusted_cert_and_path/4-fun-0-'/4",
+      "find_issuer/3",
+      "search_certpath/4",
+      "trusted_cert_and_path/4",
+      "verify_crl_issuer/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-trusted_cert_and_path/4-fun-0-'/4",
+      "find_issuer/3",
+      "search_certpath/4",
+      "trusted_cert_and_path/4",
+      "verify_crl_issuer/4"
+    ]
+  }
+}

@@ -290,7 +290,7 @@
     {
       "Path": ".github/workflows/nif-pending-native.yml",
       "Bytes": 6273,
-      "Sha256": "80134D74AE93029644B821A677A77B3C23229F1605E292DC5CFB8E00B7B11457",
+      "Sha256": "D84B11EBA15873D84E0A87BC8278A5CFC3D81CAACB439DB6C2DD22E5FB4FDB49",
       "HashMode": "TextLF"
     },
     {
@@ -409,8 +409,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/CodeGeneration.cs",
-      "Bytes": 31738,
-      "Sha256": "AF44DCC7DB4B837B78DCE7544CC145C0A928CFAA920CC38F02D4B640A7597EB5",
+      "Bytes": 32556,
+      "Sha256": "9C64A26C2282BCA67CE6DF3C31078E93AD4A262BAFF8F51D4A94D0C8AA36C6CC",
       "HashMode": "TextLF"
     },
     {
@@ -19441,8 +19441,8 @@
     },
     {
       "Path": "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
-      "Bytes": 1584974,
-      "Sha256": "FE70D9CA44EA33FF9CCAB2B92471EA5A431A281CFBF96818401A11920469C47B",
+      "Bytes": 1593260,
+      "Sha256": "3717FEA0E6E21AF094464F56A623CEFDAF63331BF408017001D9E171A181CD1F",
       "HashMode": "TextLF"
     },
     {
@@ -21451,8 +21451,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallListResultTail.cs",
-      "Bytes": 151104,
-      "Sha256": "61E455126D388357CE5FD6A4029607058754DDA87D3DFC038279851C92B27CB0",
+      "Bytes": 151275,
+      "Sha256": "3DAC91581AB2EB3DE84C4E6CED7BE18EC70147719BEF2C8B1AF92A9EBBEDE4CE",
       "HashMode": "TextLF"
     },
     {
@@ -22687,8 +22687,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DeclaredNativeFrameEntry.cs",
-      "Bytes": 2047,
-      "Sha256": "045D72E648071F7316ADB8C75D67B74D9ADC287B791723BC12FB3AD192122E42",
+      "Bytes": 2131,
+      "Sha256": "CD27D94839B0084573727FC8BA181E135288E68440441B5AFB1E19708FB7CE9D",
       "HashMode": "TextLF"
     },
     {
@@ -23383,8 +23383,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralCatch.cs",
-      "Bytes": 136909,
-      "Sha256": "B5EBF4756ADE4BC0C00239FAC8DE9EFA453F409FD36C7F2B13997FC18306CA9C",
+      "Bytes": 137201,
+      "Sha256": "9FA777D823A655A85D8FD6BF63F7E1C26FF535027C98914CD5545EFFDFDAE602",
       "HashMode": "TextLF"
     },
     {
@@ -23395,8 +23395,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
-      "Bytes": 756768,
-      "Sha256": "920A5FD34D797A1B8E29F4BE8CDA3412EE7C45ADCD68AB53693FEA3BBEB85583",
+      "Bytes": 759765,
+      "Sha256": "1971B4B665A95A44418F9BFE4EA251E9F8BB240A9CD4364942DD878E58FAB7C1",
       "HashMode": "TextLF"
     },
     {
@@ -25627,8 +25627,8 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs",
-      "Bytes": 158478,
-      "Sha256": "B888A309ABF43F1C9B9071775C56CFB3AEA59B868CDEA8BCC9AD314FC186E851",
+      "Bytes": 158612,
+      "Sha256": "F11A4A4A6BEF0CE94AC8E580BFABC89076A1087061D4D61D1C4F4E1D35BDCE21",
       "HashMode": "TextLF"
     },
     {
@@ -27165,6 +27165,210 @@
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TupleLastMap.cs",
       "Bytes": 7675,
       "Sha256": "4317B151AF493235C17BB7EC8D22BF7654250D6FB8FF4045DAA52E7B18F41F00",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PrefixDispatchTree.cs",
+      "Bytes": 13131,
+      "Sha256": "5339401EC3BB71FBEC2F987AAFB9EAC9927D8E70293A8B480BEC8BCE5F858E59",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedReduction.cs",
+      "Bytes": 7785,
+      "Sha256": "096FDE62FBA8CB2932A59FB353FEF2B00034C1D65CF95E8CE3FF752F62954D0C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GuardedProjectionScan.cs",
+      "Bytes": 13071,
+      "Sha256": "549AE0C273C1B04F9EC523F6A039CFD59B134D5DE94D69E7ADA7D8EACD1D5F68",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectionRetry.cs",
+      "Bytes": 7599,
+      "Sha256": "2DF280FE3E92D1E4D7BD229EC8981943950200DC0F53DD5153ACBC0EDF6587FF",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RetainedFieldEffect.cs",
+      "Bytes": 5104,
+      "Sha256": "D5F77A7211FD15DA538C0E17CAB8A24BD6B4C199A8A2DE9EC02EF10984186176",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedBatch.cs",
+      "Bytes": 12979,
+      "Sha256": "B429075EFC38136628CF5D3A4A9FDA09298938A55F594FA603342DE26D6B8F67",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CheckedReply.cs",
+      "Bytes": 8528,
+      "Sha256": "AFC2526AA4F8F735E24F9E1A3872119DE0A0F9CEB0A57ED0355B6E3C78B5CA9A",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SplitRows.cs",
+      "Bytes": 14914,
+      "Sha256": "E630286665862C1BF23299FA8865B5C6030E761A96B85C9550E9A23C36050C13",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.NestedEventSelection.cs",
+      "Bytes": 8709,
+      "Sha256": "6DB6B478F58BD63BDA6F5335936AD5EF60D90DCFDF45F07BA318C57C84F01010",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PairProvider.cs",
+      "Bytes": 9706,
+      "Sha256": "45ACD4A285B4FE7EEC0CE22DA5295BC2BC324D6FB725635E5F13E6EB267F6798",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.OpenSegments.cs",
+      "Bytes": 9686,
+      "Sha256": "57EAE214CD68D27ED3BA8EDDBBF134B7AE949520C790347099505D5AD63AA7B2",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MappedFieldIterator.cs",
+      "Bytes": 15557,
+      "Sha256": "16E46CD800C7FA2BC2633D02C8493D1D4354156FC51F0F8278E0E5633BDC8F34",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CountedMapLoop.cs",
+      "Bytes": 16683,
+      "Sha256": "3232B5A4662A5486FA3DCA84BE884CF3071B52AD9A91E5A671D68935692E3D2C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProviderFolds.cs",
+      "Bytes": 15946,
+      "Sha256": "4151ADFFA128E51EDD31C7B77AFED3B0120B530DAE329619E45ACC252D3BE790",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DecoratedDelivery.cs",
+      "Bytes": 15397,
+      "Sha256": "3A33E570B0E365F52AAB8C6849715CFF97D2F3E118E13929F0068155B285C548",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.IndexedProjectionLoop.cs",
+      "Bytes": 5818,
+      "Sha256": "2B0D45128B2D802B0286A22E4A8B720179409A28E52C71791032B2DC1F80DE4F",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MapLoopSelection.cs",
+      "Bytes": 14359,
+      "Sha256": "325A59C9572F7AB91B8D3916DCDD956FE9CB7088F72DF67D66276BAFE81F8F22",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ResultSpine.cs",
+      "Bytes": 15720,
+      "Sha256": "3DC7E074BE17BA8661555C23EECD5973284687E203225C3CB1AF52CCA1A71976",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectionSelections.cs",
+      "Bytes": 7955,
+      "Sha256": "DC7259D96EB519DC49CA03ED5B327A5E43FA6D209D627748B2669D432DB53F9D",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedChoiceResults.cs",
+      "Bytes": 11316,
+      "Sha256": "BF39CC1F2CDD6EC8AED07F1CF053F7B24593A1E3FD01376AFC88750C72D96AB0",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ConvertedOptions.cs",
+      "Bytes": 9066,
+      "Sha256": "2550B1521376F68F92E6A1BE39F43A58F36B1919FA2750DB0AE1D04AFCB6E6CD",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CapturedProjectionResults.cs",
+      "Bytes": 17400,
+      "Sha256": "B5CDF288CECFB2FA7C264CC74B23B1A271C3672C39DA7811DBC661F831A2887C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GuardedWrappers.cs",
+      "Bytes": 10336,
+      "Sha256": "2FCDEDB41B245EE57C2FC24272A602B6F79780F29ADB8147DC02322DDF03E78E",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CollectedDiagnostics.cs",
+      "Bytes": 18408,
+      "Sha256": "14A2CA0ED3A4180F31EA1EDDEC9EEC7C654D97FBF013E0EADDAA1AEE5C849162",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GuardedRecordRecovery.cs",
+      "Bytes": 10118,
+      "Sha256": "C44FE75C1472197EA1C6EF4E0CE311CE9663101BC690CEE4830BB5F886C5DE79",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.OptionCallbackSelection.cs",
+      "Bytes": 9655,
+      "Sha256": "ED13893C5156CC6302B59955EBE4349816333EE3F7D2A966A3864F52457428AD",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.BinaryRowAccumulator.cs",
+      "Bytes": 9557,
+      "Sha256": "60C5263BCED335D96D2FB047674D1FBEF0BD581FC9196464BEF3E1A34612875C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedBinaryRows.cs",
+      "Bytes": 11360,
+      "Sha256": "9F9CB13C69ED6C40EAAB193EFC3808EC3927CD6959CA67971E6BD567F0BFAB40",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedColumns.cs",
+      "Bytes": 23366,
+      "Sha256": "CCF2A637D3025D471028D933312BC86FB693BFBDF1FA861062CDC3BA6C6E523C",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RetainedTupleRows.cs",
+      "Bytes": 10071,
+      "Sha256": "E3645E7A1AA62C14DCE12F539ACAEABA4C685F1BDDD347EBCFE7D6BA50247C17",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.AliasedProjectionRows.cs",
+      "Bytes": 12904,
+      "Sha256": "B6F992302B8C367CEB05901BCA53510A2E7B5C61C3B86CB0A4D9A79A702D7EC5",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RetainedListMap.cs",
+      "Bytes": 9955,
+      "Sha256": "7A9F93637B6D53DA2970F3A56E2ADDBB08F906D81D45A9125298076CBB985ABC",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallValueAlternatives.cs",
+      "Bytes": 6026,
+      "Sha256": "22C1F5388A5E756234E8A7123C3570681869F9D7D3860A63C43FAC49DCCDCC1D",
+      "HashMode": "TextLF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ReportRows.cs",
+      "Bytes": 13993,
+      "Sha256": "14374EF34C223E02C14F802FA147397043CFE02CD003B9917F0F32E13A2C5D50",
       "HashMode": "TextLF"
     },
     {

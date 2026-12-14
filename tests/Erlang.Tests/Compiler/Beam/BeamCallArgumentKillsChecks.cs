@@ -2257,6 +2257,60 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNativeEntry = "Implicit NIF entries must cover only top-level definitions after their frame setup.";
+
+    private static void VerifyNativeEntries()
+    {
+        const string source = """
+            -module(native_entries).
+            -export([init/1, transform/1, apply/1, empty/0, trap/1, spawn_fun/0]).
+            init(Arg) -> erlang:load_nif("not-a-library",Arg).
+            transform(A) -> {m,A}.
+            apply(A) -> X=probe:foo(A),probe:bar(X).
+            empty() -> ok.
+            trap(A) -> try probe:foo(A) catch _:_->A end.
+            spawn_fun() -> fun(X)->X end.
+            """;
+        const string local = """
+            -module(local_entries).
+            -export([test/1,load_nif/2]).
+            load_nif(X,Y) -> {X,Y}.
+            test(Arg) -> load_nif(local,Arg).
+            """;
+        const string fileName = "native_entries.erl";
+        object code = Code(CodeGeneration.CompileBeamModule(source, fileName));
+        string explicitEmpty = source.Replace("-export", "-nifs([]).\n-export", StringComparison.Ordinal);
+        if (CountEntries(code) != 8
+            || Body("-spawn_fun/0-fun-0-").Any(i => Opcode(i) == NifStart)
+            || !AfterSetup("transform", TestHeap)
+            || !AfterSetup("apply", Allocate)
+            || !AfterSetup("trap", Move)
+            || CountEntries(Code(CodeGeneration.CompileBeamModule(explicitEmpty, fileName))) != 0
+            || CountEntries(Code(CodeGeneration.CompileBeamModule(local, "local_entries.erl"))) != 0)
+        {
+            throw new InvalidOperationException(WrongNativeEntry);
+        }
+
+        static int CountEntries(object image) => Items(image, "Instructions").Count(i => Opcode(i) == NifStart);
+
+        bool AfterSetup(string name, int previous)
+        {
+            var body = Body(name);
+            int index = Array.FindIndex(body, item => Opcode(item) == NifStart);
+
+            return index > 0 && Opcode(body[index - 1]) == previous;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2308,6 +2362,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDefaultLocations();
         VerifyDeferredRead();
         VerifyCursorDispatch();
+        VerifyNativeEntries();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

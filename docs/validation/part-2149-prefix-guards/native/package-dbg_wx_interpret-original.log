@@ -1,0 +1,30 @@
+=CRASH REPORT==== 14-Dec-2026::03:14:33.269000 ===
+  crasher:
+    initial call: dbg_wx_filedialog_win:init/1
+    pid: <0.83.0>
+    registered_name: []
+    exception exit: {function_clause,
+                        [{wxDialog,new,
+                             [bad,-1,"Interpret Modules",
+                              [{size,{-1,-1}},{pos,{0,0}},{style,536877120}]],
+                             [{file,"gen/wxDialog.erl"},{line,243}]},
+                         {dbg_wx_filedialog_win,init,1,
+                             [{file,"dbg_wx_filedialog_win.erl"},{line,97}]},
+                         {wx_object,init_it,6,
+                             [{file,"wx_object.erl"},{line,444}]},
+                         {proc_lib,init_p_do_apply,3,
+                             [{file,"proc_lib.erl"},{line,333}]}]}
+      in function  wx_object:init_it/6 (wx_object.erl:454)
+    ancestors: [<0.10.0>]
+    message_queue_len: 0
+    messages: []
+    links: [<0.10.0>]
+    dictionary: [{'_wx_object_',{dbg_wx_filedialog_win,'_wx_init_'}}]
+    trap_exit: false
+    status: running
+    heap_size: 233
+    stack_size: 29
+    reductions: 372
+  neighbours:
+
+ok dbg_wx_interpret
