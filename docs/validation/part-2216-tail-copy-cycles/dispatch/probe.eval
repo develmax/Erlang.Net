@@ -1,0 +1,6 @@
+[File,Stub]=init:get_plain_arguments(), M=ct_gen_conn,
+{module,ct_util}=code:load_abs(Stub),
+{module,M}=code:load_abs(filename:rootname(File)),
+{observed,label,addr,callback}=(catch M:start(label,addr,data,callback)),
+{observed,label,addr,callback}=(catch M:start(addr,data,callback,[{name,label}])),
+io:format("ok~n"),halt().

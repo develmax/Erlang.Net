@@ -13909,6 +13909,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTailCopies = "Order tuple projections and argument cycles after protecting all displaced values.";
+
+    private static void VerifyTailCopyCycles()
+    {
+        const string source = """
+            -module(copy_cycle_probe).
+            -export([rotate/4, unpack/1, pass/4, identity/3, pair/2]).
+            rotate(A,B,C,D) when is_list(D) -> join(A,B,C,D);
+            rotate(A,B,C,D) -> join(B,C,D,[{tag,A},{old,true}]).
+            join(A,B,C,D) -> {A,B,C,D}.
+            unpack(Ps) -> dict:to_list(lists:foldl(fun({K,V},D) -> dict:append(K,V,D) end,dict:new(),Ps)).
+            pass(A,B,C,D) -> pack(node(), A,B,C,D).
+            pack(N,A,B,C,D) -> {N,A,B,C,D}.
+            identity(A,B,C) -> join(self(),A,B,C).
+            pair(A,B) -> join(node(),A,B,A).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "copy_cycle_probe.erl"));
+        var rotate = Body("rotate").Where(op => Opcode(op) == Swap)
+            .SelectMany(op => Items(op, "Operands")).Select(operand => (int)Value(operand));
+        if (!rotate.SequenceEqual(new[] { 2, 1, 3, 2, 0, 3 })
+            || Body("-unpack/1-fun-0-").Count(op => Opcode(op) == Swap) != 2
+            || Body("pass").Count(op => Opcode(op) == Move) != 4
+            || Body("identity").Count(op => Opcode(op) == Move) != 3
+            || Body("pair").Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongTailCopies);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14612,6 +14650,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyEntryClosureArguments();
         VerifyNestedRowLoops();
         VerifyCapturedFilterFrames();
+        VerifyTailCopyCycles();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

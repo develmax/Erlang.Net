@@ -5,7 +5,7 @@ namespace Erlang.Compiler;
 internal sealed partial class BeamModuleCompiler
 {
     private byte[]? FoldPureCallArgumentCycles(ReadOnlyMemory<byte> code, int labelCount) =>
-        !ModuleOptimizationDisabled && code.Span.Contains(Move)
+        !ModuleOptimizationDisabled && (code.Span.Contains(Move) || code.Span.Contains(BifZero))
             && DecodeLateAtomicProjectionSlots(code, labelCount) is { } decoded
             ? RewritePureCallArgumentCycles(code, decoded.Body)
             : null;
@@ -20,7 +20,24 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 0; index < body.Count; index++)
         {
-            if (ReadProjectedTailArgumentCycle(body, index, ref flow) is { } projected)
+            int call = ReadPrependedBifRotation(body, index);
+            if (call >= 0)
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                for (int register = (int)body[index].Operands[1].Value; register > 0; register--)
+                {
+                    output.WriteByte(Move);
+                    BeamCompactWriter.Write(output, XRegisterTag, register - 1);
+                    BeamCompactWriter.Write(output, XRegisterTag, register);
+                }
+
+                output.WriteByte(BifZero);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, body[index].Operands[0].Value);
+                BeamCompactWriter.Write(output, XRegisterTag, 0);
+                index = call - 1;
+                copied = body[call].Offset;
+            }
+            else if (ReadProjectedTailArgumentCycle(body, index, ref flow) is { } projected)
             {
                 output.Write(code.Span[copied..body[index].Offset]);
                 WriteProjection(index + 1, projected.FieldRegister);
@@ -170,6 +187,48 @@ internal sealed partial class BeamModuleCompiler
         return ordered.Where((index, offset) => index != start + offset).Any() ? (end, ordered) : null;
     }
 
+    private static int ReadPrependedBifRotation(IReadOnlyList<BeamInstruction> body, int start)
+    {
+        // A no-argument BIF does not read X. Verify the complete
+        // permutation before assigning its result straight to X0.
+        if (body[start] is not
+            {
+                Definition.Opcode: BifZero,
+                Operands: [_, { Kind: BeamOperandParameters.X, TypeIndex: null } result]
+            } || result.Value < 2 || result.Value >= FirstReservedXRegister)
+        {
+            return -1;
+        }
+
+        int arity = (int)result.Value + 1;
+        int end = start + arity;
+        if (end >= body.Count || body[end].Definition.Opcode is not (TailLocalCall or TailExternalCall)
+            || body[end].Operands[0].Value != arity)
+        {
+            return -1;
+        }
+
+        var values = Enumerable.Range(0, arity).ToArray();
+        for (int index = start + 1; index < end; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Swap,
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } left,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } right]
+                } || left.Value >= arity || right.Value >= arity)
+            {
+                return -1;
+            }
+
+            int x = (int)left.Value;
+            int y = (int)right.Value;
+            (values[x], values[y]) = (values[y], values[x]);
+        }
+
+        return values[0] == arity - 1 && Enumerable.Range(1, arity - 1).All(x => values[x] == x - 1) ? end : -1;
+    }
+
     private static void WriteCallArgumentCycle(Stream output, List<int> registers)
     {
         int first = registers.IndexOf(registers.Min());
@@ -253,6 +312,18 @@ internal sealed partial class BeamModuleCompiler
             && saved == initialDestination && backup == temporary && saved != tuple && saved.Value < arity)
         {
             return (after, [carrier, (int)saved.Value, result], tuple, output, false);
+        }
+
+        // A displaced argument can remain in its original register.
+        // Project into its backup and consume the tuple on the final
+        // read, then rotate the three outgoing values simultaneously.
+        if (initialDestination == temporary && body[start] is
+            {
+                Definition.Opcode: Move,
+                Operands: [var displaced, { Kind: BeamOperandParameters.X, TypeIndex: null } target]
+            } && displaced == output && target != tuple && target != output && target.Value < arity)
+        {
+            return (after, [carrier, (int)target.Value, result], tuple, target, false);
         }
 
         if (initialDestination == temporary && body[start] is

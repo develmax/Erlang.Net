@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=diameter_reg,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+M=ets:new(M,[named_table,bag]),P=self(),true=ets:insert(M,[{a,P},{b,P}]),
+[{P,Ks}]=M:pids(),[a,b]=lists:sort(Ks),io:format("ok~n"),halt().

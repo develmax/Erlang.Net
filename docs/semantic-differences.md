@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2216 moves a zero-argument BIF result to X0 only when the complete rotation is proven and the next instruction is a tail call. [Validation](validation/part-2216-tail-copy-cycles/README.md).
+
 Part 2215 requires a full local boolean proof to remove bad_filter for direct predicate calls. Comparisons preserve numeric equality. [Validation](validation/part-2215-captured-filter-frames/README.md).
 
 Part 2214 only removes outer pair and nil tests for a direct maps:to_list/1 result. Arbitrary outer sources retain the original checks. [Validation](validation/part-2214-nested-map-generators/README.md).

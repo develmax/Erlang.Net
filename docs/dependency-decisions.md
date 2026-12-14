@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2216 reuses WriteCallArgumentCycle, tuple dominance checks and register encoding against pinned Apache-2.0 OTP beam_ssa_codegen:break_up_cycle. No new dependency. [Validation](validation/part-2216-tail-copy-cycles/README.md).
+
 Part 2215 reuses IsExhaustiveLocalBooleanSelector and EmitClosedListFilter against pinned Apache-2.0 OTP beam_ssa_type and beam_trim. No new dependency. [Validation](validation/part-2215-captured-filter-frames/README.md).
 
 Part 2214 reuses BuildRecursiveMapping and EmitMappingEnd with pinned Apache-2.0 OTP v3_core:lc_tq and beam_call_types:types for maps:to_list/1. No new dependency. [Validation](validation/part-2214-nested-map-generators/README.md).

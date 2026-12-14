@@ -1113,20 +1113,12 @@ internal sealed partial class BeamModuleCompiler
             }
             while (current != first);
 
-            int pivot = cycle[^1];
-            for (int index = cycle.Count - 2; index >= 0; index--)
+            // Use the same break_up_cycle order as SSA call copies for
+            // every cycle length, including a constructed argument in X0.
+            if (cycle.Count > 1)
             {
-                int register = cycle[index];
-                if (cycle.Count == 3)
-                {
-                    Op(Swap, XRegisterTag, index == 0 ? register : pivot);
-                    Operand(XRegisterTag, index == 0 ? pivot : register);
-                }
-                else
-                {
-                    Op(Swap, XRegisterTag, Math.Min(register, pivot));
-                    Operand(XRegisterTag, Math.Max(register, pivot));
-                }
+                highestOpcode = Math.Max(highestOpcode, Swap);
+                WriteCallArgumentCycle(instructions, cycle);
             }
         }
     }
