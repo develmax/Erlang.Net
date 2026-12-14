@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2213 raises normalized function matches to 1199/1649. Whole files remain at 26/48 with 164/164 selected controls. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
 Part 2212 raises normalized function matches to 1197/1649. Whole files remain at 26/48 with 202/202 selected controls. [Validation](validation/part-2212-last-stack-argument/README.md).
 
 Part 2211 raises normalized function matches to 1194/1649. Whole files rise to 26/48 with 802/802 controls. [Validation](validation/part-2211-pair-case-continuations/README.md).

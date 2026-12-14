@@ -776,7 +776,8 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         int start,
         int end,
-        int arity
+        int arity,
+        bool includeStack = false
     )
     {
         var moves = new List<(int Destination, int? Source, int Tag, int Value)>();
@@ -803,7 +804,8 @@ internal sealed partial class BeamModuleCompiler
 
                 register = input;
             }
-            else if (source.Kind is not (BeamOperandParameters.LiteralValue or BeamOperandParameters.Integer
+            else if (!(includeStack && source.Kind == BeamOperandParameters.Y)
+                && source.Kind is not (BeamOperandParameters.LiteralValue or BeamOperandParameters.Integer
                 or BeamOperandParameters.Atom or BeamOperandParameters.Nil))
             {
                 return null;

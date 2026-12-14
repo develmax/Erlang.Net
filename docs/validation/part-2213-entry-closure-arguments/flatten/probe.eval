@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=diameter_make,
+{module,M}=code:load_abs(filename:rootname(File)),
+Keys=[inherits,avp_vendor_id,custom_types,codecs,avp_types,import_avps,grouped,import_groups,enum,import_enums],
+Dict=[1|orddict:from_list([{K,[]} || K<-Keys])],
+Dict=M:flatten(Dict),io:format("ok~n"),halt().

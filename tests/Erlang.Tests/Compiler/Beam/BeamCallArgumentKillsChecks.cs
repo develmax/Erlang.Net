@@ -13764,6 +13764,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongEntryClosureArguments = "Reserve the input before the closure and keep the captured input in its original X register until the first call.";
+
+    private static void VerifyEntryClosureArguments()
+    {
+        const string source = """
+            -module(entry_capture_probe).
+            -export([walk/1, group/1, live/1]).
+            walk(Key) ->
+                F=fun(V,A) -> {V,A,Key} end,
+                visit(Key, left, right, F, dict:new()).
+            visit(Key,L,R,F,D) -> {Key,F(L,R),dict:size(D)}.
+            group(Pairs) ->
+                dict:to_list(lists:foldl(fun({K,V},A) -> dict:append(K,V,A) end,
+                                         dict:new(),Pairs)).
+            live(Key) ->
+                D=dict:new(),
+                F=fun(V) -> {Key,D,V} end,
+                F(ok).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "entry_capture_probe.erl"));
+        foreach (string name in new[] { "walk", "group" })
+        {
+            var body = Body(name);
+            int make = Array.FindIndex(body, op => Opcode(op) == MakeFun);
+            var closure = Items(body[make], "Operands").ToArray();
+            if (Value(Items(body[make - 1], "Operands").Last()) != 1 || Value(closure[1]) != 0
+                || name == "walk" && (string)Property(closure.Last(), "Kind") != "x")
+            {
+                throw new InvalidOperationException(WrongEntryClosureArguments);
+            }
+        }
+
+        var walk = Body("walk");
+        int producer = Array.FindIndex(walk, op => Opcode(op) == ExternalCall);
+        var order = walk.Skip(producer + 1).TakeWhile(op => Opcode(op) == Move)
+            .Select(op => (int)Value(Items(op, "Operands").Last()));
+        var live = Body("live").Single(op => Opcode(op) == MakeFun);
+        if (!order.SequenceEqual(new[] { 2, 3, 1, 4, 0 })
+            || Items(live, "Operands").Skip(3).Any(item => (string)Property(item, "Kind") != "y"))
+        {
+            throw new InvalidOperationException(WrongEntryClosureArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14464,6 +14517,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClosedScanState();
         VerifyProjectedProductCases();
         VerifyRetiredStackArgument();
+        VerifyEntryClosureArguments();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

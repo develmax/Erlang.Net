@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2213 reuses C# CollectMoveChains and stack operand decoding. Apache-2.0 OTP beam_ssa_pre_codegen:turn_yregs and beam_ssa_codegen:order_moves guide slot numbering and copy order. No new dependency. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
 Part 2212 reuses C# return graph traversal, frame ownership, predecessor edges and call emitters. Apache-2.0 OTP beam_ssa_codegen and beam_trim guide projection sinking and the distinction between kills and dead slots. No new dependency. [Validation](validation/part-2212-last-stack-argument/README.md).
 
 Part 2211 reuses C# return graph traversal, frame ownership, predecessor edges and call emitters. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_trim guide projection sinking and the distinction between kills and dead slots. No new dependency. [Validation](validation/part-2211-pair-case-continuations/README.md).

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2213 orders saved inputs and closures in two-root straight-line frames. Partial trims, branch joins and sequential argument copies are excluded. [Validation](validation/part-2213-entry-closure-arguments/README.md).
+
 Part 2212 removes a slot after its last outgoing load only if the continuation has no more Y accesses. Chains with joins or later reads retain the old path. [Validation](validation/part-2212-last-stack-argument/README.md).
 
 Part 2211 limits projection to proven terminal tuple shapes. Prefix slots used only on sibling paths no longer trigger a synthetic trim. Other modules still differ. [Validation](validation/part-2211-pair-case-continuations/README.md).
