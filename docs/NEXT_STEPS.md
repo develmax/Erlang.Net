@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 36 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2188-guarded-application-calls/README.md).
+
 Continue on the 37 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2187-checked-pair-projections/README.md).
 
 Continue on the 38 residual candidates, starting with register assignment, tuple proofs and shared branch continuations. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2186-independent-call-inputs/README.md).

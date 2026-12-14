@@ -69,14 +69,14 @@ internal sealed partial class BeamModuleCompiler
                 }
             }];
             bool detailTab = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: null } },
                 Expr.Match { Pattern: Pattern.Literal, Value: Expr.Call { Module: not null } }, Expr.Variable]
-                    }
-                }]
+                }
+            }]
                 || function.Clauses is [
                     {
                         Body: Expr.Sequence
@@ -103,22 +103,22 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }];
             bool detailPage = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match, Expr.Call { Module: not null, Arguments: [Expr.Variable, Expr.Literal, Expr.Variable] }
             ]
-                }
-            }] || function.Clauses is [
-            {
-                Body: Expr.Sequence
+                    }
+                }] || function.Clauses is [
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match, Expr.Match, Expr.Match { Value: Expr.Call { Arguments: [_, _, _, Expr.Call] } }, Expr.Call
             ]
-                }
-            }];
+                    }
+                }];
             bool interleavedCalls = function.Clauses is [
                 {
                     Patterns: [], Body: Expr.Sequence
@@ -127,58 +127,58 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
+                {
+                    Body: Expr.Sequence
                     {
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                        }
-                    }];
+                    }
+                }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
             bool configuredTable = function.Clauses is [
-                {
-                    Body: Expr.Case
-                    {
-                        Clauses: [
-                        { Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, Expr.Match, Expr.Call] } },
-                        { Body: Expr.Call }, { Body: Expr.Call }
-            ]
-                    }
-                }];
-            bool taggedParser = function.Clauses is [
             {
                 Body: Expr.Case
                 {
                     Clauses: [
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+                    { Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, Expr.Match, Expr.Call] } },
+                    { Body: Expr.Call }, { Body: Expr.Call }
             ]
                 }
             }];
-            bool recordDetails = function.Clauses is [
+            bool taggedParser = function.Clauses is [
                 {
                     Body: Expr.Case
                     {
                         Clauses: [
-                        {
-                            Body: Expr.Sequence
-                            {
-                                Items: [Expr.Match, Expr.Match
-                                {
-                                    Value: Expr.Call
-                                    { Arguments: [_, Expr.List { Items: [Expr.RecordAccess, _] }] }
-                                }, Expr.Tuple]
-                            }
-                        }, _
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
             ]
                     }
                 }];
+            bool recordDetails = function.Clauses is [
+            {
+                Body: Expr.Case
+                {
+                    Clauses: [
+                    {
+                        Body: Expr.Sequence
+                        {
+                            Items: [Expr.Match, Expr.Match
+                            {
+                                Value: Expr.Call
+                                { Arguments: [_, Expr.List { Items: [Expr.RecordAccess, _] }] }
+                            }, Expr.Tuple]
+                        }
+                    }, _
+            ]
+                }
+            }];
             bool collectionBody = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match { Pattern: Pattern.Tuple }, Expr.Call] } } tupleCall]
                 && ReadLocalBinding(tupleCall) is null
                 || function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.ListComprehension] } }]
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-            {
-                Patterns: [Pattern.Variable key],
-                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+                {
+                    Patterns: [Pattern.Variable key],
+                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -371,8 +371,17 @@ internal sealed partial class BeamModuleCompiler
                 }];
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
-                { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
-        if (!checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
+            { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
+        bool nestedResult = function.Arity == 2 && function.Clauses is [
+        {
+            Guard: null, Body: Expr.Case
+            {
+                Value: Expr.Call, Clauses: [
+                { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
+            }
+        }];
+
+        if (!nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
             return false;
@@ -389,7 +398,8 @@ internal sealed partial class BeamModuleCompiler
             0
         );
 
-        return checkedRange && emitter.TryEmitCheckedInputRange(function)
+        return nestedResult && emitter.TryEmitCompensatingPairCall(function)
+            || checkedRange && emitter.TryEmitCheckedInputRange(function)
             || closedSelector && emitter.TryEmitFiniteSelectorUse(function)
             || adjacent && emitter.TryEmitAdjacentListCalls(function)
             || retainedList && emitter.TryEmitCallResultsRetainedAsList(function.Clauses[0])
@@ -523,7 +533,8 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitAcquiredCallbackArguments(function, failure)
+                if (TryEmitCompensatingPairCall(function)
+                    || TryEmitAcquiredCallbackArguments(function, failure)
                     || TryEmitAcquiredSequence(function)
                     || TryEmitGuardedIntegerRanges(function)
                     || TryEmitSingletonSplice(function)
@@ -584,6 +595,18 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProjectedCallbackColumns(function, failure)
                     || TryEmitMeasuredPairUpdate(function)
                     || TryEmitMeasuredRecordColumns(function)
+                    || TryEmitNestedResponse(function)
+                    || TryEmitContinuedResponse(function, failure)
+                    || TryEmitGuardedResponseTail(function, failure)
+                    || TryEmitRetainedErrorArguments(function, failure)
+                    || TryEmitBooleanResponseChoice(function)
+                    || TryEmitPendingPairLoop(function)
+                    || TryEmitPairCycle(function)
+                    || TryEmitOutcomeListEffect(function)
+                    || TryEmitOutcomeRetry(function)
+                    || TryEmitNestedReplyColumns(function)
+                    || TryEmitGuardedOutcomeMap(function, failure)
+                    || TryEmitThreadedMapCalls(function, failure)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)

@@ -9722,6 +9722,333 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDisjointResponses = "Keep the call result until all failing tuple projections are checked and allocate only on the accepted branch.";
+
+    private static void VerifyDisjointResponses()
+    {
+        const string source = """
+            -module(response_paths).
+            -export([recover/1,accept/2,select/1,inspect/1,allow/2,apply_pair/2,read/1,read/2,wrap/1,relay/2,consume/1]).
+            read(X) -> X.
+            read(A,B) when is_boolean(B) -> A;
+            read(_, [X]) -> X;
+            read(_,X) -> X.
+            wrap(X) -> {wrapped,X}.
+            consume(X) -> X.
+            relay(X,Y) -> {X,Y}.
+            recover(X) ->
+                case read(X) of
+                    yes -> {done,wrap(X)};
+                    {bad,{exists,V}} -> {done,V};
+                    Other -> Other
+                end.
+            accept(X,Y) ->
+                case read(X,Y) of
+                    yes -> yes;
+                    {bad,{duplicate,X}} -> yes;
+                    Other -> Other
+                end.
+            inspect(X) when is_atom(X) ->
+                case ?MODULE:read(X) of
+                    absent -> absent;
+                    V -> case ?MODULE:wrap(V) of
+                             {Root,_} -> {done,Root};
+                             no -> absent
+                         end
+                end.
+            select(P) when is_pid(P) ->
+                case process_info(P,group_leader) of
+                    {group_leader,G} -> ?MODULE:consume(G);
+                    undefined -> undefined
+                end;
+            select(A) when is_atom(A) -> ?MODULE:consume(A).
+            allow(A,B) ->
+                case B of
+                    true -> ok;
+                    false -> ok;
+                    Bad -> exit({wrong,{?MODULE,allow,[A,Bad]}})
+                end,
+                case ?MODULE:read(A,B) of
+                    remote -> ?MODULE:relay(A,B);
+                    {remote,only} -> ?MODULE:relay(A,B);
+                    Local -> Local
+                end.
+            apply_pair(X,Y) when is_list(X),is_list(Y) ->
+                case ?MODULE:read(X,Y) of
+                    ok -> ok;
+                    {bad,V} -> erlang:error({invalid,V},[X,Y])
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "response_paths.erl"));
+        if (!Body("inspect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("accept").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("allow").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("allow").Any(op => Opcode(op) == IsBoolean)
+            || !Body("select").Any(op => Opcode(op) == IsTuple)
+            || !Body("apply_pair").Any(op => Opcode(op) == IsTuple)
+            || !Body("recover").Any(op => Opcode(op) == TrimFrame)
+            || !Body("accept").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongDisjointResponses);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongQueuedPairInputs = "Retain the original response across compensation and require closed pair inputs before omitting shape tests.";
+
+    private static void VerifyQueuedPairInputs()
+    {
+        const string source = """
+            -module(queue_rows).
+            -export([run/2, stage/2]).
+            run(M,K) -> cycle(maps:to_list(M),[],[],[],K).
+
+            cycle([],Q,_Seen,Out,_K) -> finish(Q,Out,false);
+            cycle(L,Q,S,O,K) ->
+                {More,Queue} = drain(L,Q,[],S,K),
+                case inspect(Queue,O) of
+                    {ready,V,New,Acc} -> cycle(More,New,[V],Acc,K);
+                    {rejected,R,New} -> finish(New,O,R)
+                end.
+
+            drain([{V,Needs}|T],Q,A,S,K) ->
+                case Needs -- S of
+                    [] ->
+                        Id = request(V,K),
+                        Next = store_id(Id,V,Q),
+                        drain(T,Next,A,S,K);
+                    Rest ->
+                        Updated = [{V,Rest}|A],
+                        drain(T,Q,Updated,S,K)
+                end;
+            drain([],Q,A,_S,_K) -> {A,Q}.
+
+            request(V,K) -> {V,K}.
+            store_id(Id,V,Q) -> [{V,Id}|Q].
+            inspect([],_) -> exit(stalled);
+            inspect([{V,{V,pass}}|Q],O) -> {ready,V,Q,[V|O]};
+            inspect([{V,_}|Q],_) -> {rejected,{failed,V},Q}.
+            finish(Q,O,R) -> {Q,O,R}.
+
+            stage(A,Mode) ->
+                case initial(A) of
+                    proceed when Mode =/= [] ->
+                        K = project(A),
+                        case attempt(K,Mode) of
+                            completed -> completed;
+                            {failed,R} ->
+                                compensate(K),
+                                {failed,R}
+                        end;
+                    Else -> Else
+                end.
+            initial(skip) -> skipped;
+            initial(_) -> proceed.
+            project(fail) -> error(projection);
+            project(A) -> {key,A}.
+            attempt(_,pass) -> completed;
+            attempt(_,reject) -> {failed,detail};
+            attempt(_,invalid) -> {alien,detail};
+            attempt(_,bad) -> broken.
+            compensate({key,crash}) -> error(cleanup);
+            compensate(_) -> ignored.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "queue_rows.erl"));
+        if (!Body("cycle").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("drain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
+            || !Body("stage").Any(op => Opcode(op) == IsTuple)
+            || Body("drain").Any(op => Opcode(op) == TestArity)
+            || Body("cycle").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongQueuedPairInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongOutcomeRowFields = "Join response fields by arity and keep the improper generator check when a list escapes.";
+
+    private static void VerifyOutcomeRowFields()
+    {
+        const string source = """
+            -module(outcome_paths).
+            -export([act/3, unchecked/1]).
+            act(Key,Data,Mode) when is_atom(Key) -> act([Key],Data,Mode);
+            act(Keys,Data,Mode) when is_list(Keys) ->
+                Options = #{data => Data, mode => Mode},
+                case gather(Keys,[],#{},[],[],Options) of
+                    {ready,Map,_Flags,Values} when Mode =:= async ->
+                        Id = fresh(),
+                        launch(maps:to_list(Map),Id,[],Values,Data);
+                    {ready,Map,_Flags,Values} when Mode =:= sync ->
+                        0 = map_size(Map),
+                        {done,lists:reverse(Values)};
+                    {failed,Problem,Values} ->
+                        _ = [release(V) || V <- Values],
+                        {failed,Problem}
+                end.
+            gather([],_,M,_,Values,_) -> {ready,M,[],Values};
+            gather([fail|_],_,_,_,Values,_) -> {failed,refused,Values};
+            gather([full|_],_,M,_,Values,_) -> {ready,M#{busy => true},[],Values};
+            gather([H|T],A,M,B,Values,O) -> gather(T,A,M,B,[H|Values],O).
+            fresh() -> initial.
+            launch(_,_,_,Values,Data) -> drain(Data,Values,false).
+            release(explode) -> erlang:error(release_failure);
+            release(_) -> done.
+            unchecked(Values) -> _ = [release(V) || V <- Values], done.
+            size_of(Q) -> length(Q).
+            get_response([V],_,_) -> V;
+            get_response(_,_,_) -> none.
+            turn(Q,Items) ->
+                case get_response(Q,infinity,true) of
+                    {{reply,ok},Key,Next} -> {ready,Key,Next,[Key|Items]};
+                    {{reply,{error,{seen,Key}}},Key,Next} -> {ready,Key,Next,Items};
+                    {{reply,{error,Why}},Key,Next} -> {failed,{Key,Why},Next};
+                    {{error,{Reason,_Ref}},_Key,_Next} -> exit(Reason);
+                    none -> exit(no_response)
+                end.
+            drain(Q,Items,Problem) ->
+                case size_of(Q) of
+                    0 when Problem =:= false -> {done,lists:reverse(Items)};
+                    0 ->
+                        _ = [release(V) || V <- Items],
+                        {failed,Problem};
+                    _ ->
+                        case turn(Q,Items) of
+                            {ready,_Item,Next,New} -> drain(Next,New,Problem);
+                            {failed,Why,Next} -> drain(Next,Items,Why)
+                        end
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "outcome_paths.erl"));
+        if (!Body("act").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("turn").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("drain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("act").Any(op => Opcode(op) == SelectTupleArity)
+            || !Body("turn").Any(op => Opcode(op) == SelectValue)
+            || !Body("drain").Any(op => Opcode(op) == Swap)
+            || Body("-act/3-lc$^0/1-0-").Any(op => Opcode(op) == TailExternalCall)
+            || !Body("-unchecked/1-lc$^0/1-0-").Any(op => Opcode(op) == TailExternalCall))
+        {
+            throw new InvalidOperationException(WrongOutcomeRowFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRecursiveMapInputs = "Require closed map inputs and keep aliases and repeated variables across nested recursive calls.";
+
+    private static void VerifyRecursiveMapInputs()
+    {
+        const string source = """
+            -module(threaded_rows).
+            -export([dispatch/3]).
+            dispatch(Tasks,unset,_) -> step(Tasks,[],#{},[],[],#{});
+            dispatch(Tasks,Mode,Setting) ->
+                Params = #{settings => Setting, gate => Mode},
+                step(Tasks,[],#{},[],[],Params).
+
+            step([K | T],Opt,Map,Queue,Done,P) when is_map_key(K,Map) ->
+                step(T,Opt,Map,[K | Queue],Done,P);
+            step([K | T],Opt,Map,Queue,Done,P) when is_atom(K) ->
+                case active(K) of
+                    false ->
+                        case lookup_task(K) of
+                            {found,Id} ->
+                                case schedule(Id,K,Map,Queue,Done,P) of
+                                    {next,M,Q,D} -> step(T,Opt,M,Q,D,P);
+                                    Other -> Other
+                                end;
+                            {miss,{absent,_} = Why} ->
+                                case lists:member(K,Opt) of
+                                    true -> step(T,Opt,Map,Queue,Done,P);
+                                    false -> {stop,{K,Why},Done}
+                                end;
+                            {miss,Why} -> {stop,{K,Why},Done}
+                        end;
+                    true -> step(T,Opt,Map,Queue,Done,P)
+                end;
+            step([],_Opt,M,Q,D,_P) -> {next,M,Q,D}.
+
+            schedule(Id,K,M,Q,D,P) ->
+                #{settings := Setting,gate := Mode} = P,
+                {field,Tasks} = attr(Id,tasks),
+                {field,Optional} = attr(Id,optional),
+                {field,Delay} = attr(Id,delay),
+                case step(Tasks,Optional,M,[],D,P) of
+                    {next,M1,Q1,D1} when Q1 =:= [], Mode =:= now orelse Delay =:= [] ->
+                        case perform(K,Setting) of
+                            done -> {next,M1,Q,[K | D1]};
+                            {reject,{duplicate,K}} -> {next,M1,Q,D1};
+                            {reject,Cause} -> {stop,{K,Cause},D1}
+                        end;
+                    {next,M1,Q1,D1} -> {next,M1#{K => Q1},[K | Q],D1};
+                    Other -> Other
+                end.
+
+            active(badtest) -> unknown;
+            active(skip) -> true;
+            active(_) -> false.
+
+            lookup_task(badlookup) -> broken;
+            lookup_task(optional) -> {miss,{absent,42}};
+            lookup_task(denied) -> {miss,forbidden};
+            lookup_task(K) -> {found,K}.
+
+            attr(root,tasks) -> {field,[optional,leaf]};
+            attr(root,optional) -> {field,[optional]};
+            attr(failed,tasks) -> {field,[denied]};
+            attr(badfield,optional) -> broken;
+            attr(leaf,delay) -> {field,later};
+            attr(_,_) -> {field,[]}.
+
+            perform(K,duplicate) -> {reject,{duplicate,K}};
+            perform(_,different) -> {reject,{duplicate,other}};
+            perform(_,invalid) -> {bad,shape};
+            perform(_,_) -> done.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "threaded_rows.erl"));
+        if (!Body("step").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 8)
+            || !Body("schedule").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 10)
+            || !Body("schedule").Any(op => Opcode(op) == GetMapElements)
+            || Body("step").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("step").Count(op => Opcode(op) == CaseEnd) != 2)
+        {
+            throw new InvalidOperationException(WrongRecursiveMapInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -9904,6 +10231,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedEntryUpdates();
         VerifyRelayedIndexProofs();
         VerifyConsumedListRoots();
+        VerifyDisjointResponses();
+        VerifyQueuedPairInputs();
+        VerifyOutcomeRowFields();
+        VerifyRecursiveMapInputs();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

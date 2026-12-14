@@ -328,7 +328,8 @@ internal sealed partial class BeamModuleCompiler
             ListMembers ProperFields = ListMembers.None,
             ListMembers ElementFields = ListMembers.None,
             int ProjectedType = 0,
-            int ElementType = 0
+            int ElementType = 0,
+            OutcomeRows? Rows = null
         )
         {
             internal static readonly Fact Unreachable = new(Shape.Unreachable);
@@ -404,7 +405,8 @@ internal sealed partial class BeamModuleCompiler
             bool includeAtomDomains = false,
             bool trackAlternatives = false,
             bool trackPairSpines = false,
-            bool trackProjectionTypes = false
+            bool trackProjectionTypes = false,
+            bool trackOutcomeRows = false
         )
         {
             this.owner = owner;
@@ -413,6 +415,7 @@ internal sealed partial class BeamModuleCompiler
             this.trackAlternatives = trackAlternatives;
             this.trackPairSpines = trackPairSpines;
             this.trackProjectionTypes = trackProjectionTypes;
+            this.trackOutcomeRows = trackOutcomeRows;
             this.functions = functions;
             this.exports = exports.ToHashSet();
             var escaped = functions.Values.SelectMany(function => LocalFunctionEntries.ClauseExpressions(function.Clauses))
@@ -568,6 +571,12 @@ internal sealed partial class BeamModuleCompiler
             Fact result = Fact.Unreachable;
             foreach (var clause in clauses)
             {
+                if (trackOutcomeRows && arguments is [{ Rows: { } rows }] &&
+                    clause.Patterns is [Pattern.Tuple patternRow] && !rows.Admits(patternRow))
+                {
+                    continue;
+                }
+
                 var scope = new Dictionary<string, Fact>(outer, StringComparer.Ordinal);
                 for (int index = 0; index < clause.Patterns.Count; index++)
                 {
@@ -669,7 +678,11 @@ internal sealed partial class BeamModuleCompiler
 
                     if (trackProjectionTypes)
                     {
-                        return new Fact(Shape.NonList, ProjectedType: TupleTypeBits);
+                        return new Fact(
+                            Shape.NonList,
+                            ProjectedType: TupleTypeBits,
+                            Rows: trackOutcomeRows ? new OutcomeRows(tuple, fields) : null
+                        );
                     }
                     if (fields is [var first, var second])
                     {
@@ -967,6 +980,14 @@ internal sealed partial class BeamModuleCompiler
                 return new Fact(Shape.ProperList, Elements: (0, MaximumAtomCharacter));
             }
 
+            if (trackOutcomeRows && call is
+                {
+                    DynamicRemote: false, Module: MapModuleNames.Module, Function: MapModuleNames.ToList, Arguments.Count: 1
+                })
+            {
+                return new Fact(Shape.ProperList);
+            }
+
             if (trackProjectionTypes && !call.DynamicRemote && call.Module == ListModuleNames.Module
                 && call.Function == ListModuleNames.Reverse && arguments is [var reversed])
             {
@@ -1113,6 +1134,13 @@ internal sealed partial class BeamModuleCompiler
                     if (list.Tail is { } tail)
                     {
                         Bind(tail, list.Items.Count == 0 ? fact : ReadTail(fact), scope);
+                    }
+
+                    break;
+                case Pattern.Tuple tuple when fact.Rows is { } results:
+                    for (int i = 0; i < tuple.Items.Count; i++)
+                    {
+                        Bind(tuple.Items[i], results.Field(tuple.Items.Count, i), scope);
                     }
 
                     break;
@@ -1380,7 +1408,8 @@ internal sealed partial class BeamModuleCompiler
                     : !right.MayContainCons ? left.ElementFields : left.ElementFields & right.ElementFields,
                 trackProjectionTypes ? JoinProjectionTypes(left.ProjectionType, right.ProjectionType) : 0,
                 !left.MayContainCons ? right.ElementType
-                    : !right.MayContainCons ? left.ElementType : JoinProjectionTypes(left.ElementType, right.ElementType)
+                    : !right.MayContainCons ? left.ElementType : JoinProjectionTypes(left.ElementType, right.ElementType),
+                trackOutcomeRows ? OutcomeRows.Join(left.Rows, right.Rows) : null
             );
         }
 
