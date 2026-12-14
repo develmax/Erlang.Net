@@ -669,7 +669,7 @@ internal sealed partial class BeamModuleCompiler
                 Module: null or ErlangModuleNames.Module, DynamicRemote: false, Function: "is_list",
                 Arguments: [Expr.Variable tested]
             } && tested.Name == variable
-            && (guard.Module is not null || !entries.ContainsKey(("is_list", 1)));
+            && owner.ResolvesErlangBif(guard);
 
         private static bool IsNilFallback(Clause clause) =>
             clause is { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }] }

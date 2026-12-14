@@ -14,7 +14,7 @@ internal sealed partial class BeamModuleCompiler
             Clause Otherwise
         );
 
-        private PairInspection? ReadPairInspection(Expr expression, HashSet<string> bound)
+        private PairInspection? ReadPairInspection(Expr expression, HashSet<string> bound, bool allowGuardedAlternative = false)
         {
             if (expression is not Expr.Case
                 {
@@ -24,9 +24,10 @@ internal sealed partial class BeamModuleCompiler
                         Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable field] }],
                         Body: var success
                     },
-                    { Guard: null } other
+                    var other
                     ]
                 }
+                || !allowGuardedAlternative && other.Guard is not null
                 || !TryResolveOrdinaryCallTarget(read, out var module) || !BindOnce(bound, field))
             {
                 return null;

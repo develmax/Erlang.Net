@@ -131,7 +131,7 @@ internal sealed partial class BeamModuleCompiler
         private sealed record GroundBranch(int[] Key, Func<int, Action> Prepare);
         private sealed record AppendedFailure(
             Expr.Call Reject,
-            Term Outer,
+            Term? Outer,
             Term Inner,
             Expr.Binary Append,
             Term Prefix
@@ -139,6 +139,27 @@ internal sealed partial class BeamModuleCompiler
 
         private AppendedFailure? ReadAppendedFailure(Expr expression)
         {
+            if (expression is Expr.Call
+                {
+                    Function: AutoImportNames.Throw or AutoImportNames.Error or AutoImportNames.Exit,
+                    DynamicRemote: false, Arguments: [Expr.Tuple
+                    {
+                        Items: [
+                        Expr.Literal tag, Expr.Binary { Operator: ErlangOperators.Append } concat
+                    ]
+                    }]
+                } direct
+                && owner.ResolvesErlangBif(direct) && AttributeLiteral.TryNormalizeConstant(concat.Left, out var first))
+            {
+                return new(
+                    direct,
+                    null,
+                    tag.Value,
+                    concat,
+                    first
+                );
+            }
+
             return expression is Expr.Call
             {
                 Function: AutoImportNames.Throw or AutoImportNames.Error or AutoImportNames.Exit,
@@ -168,6 +189,28 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitConstant(failure.Prefix, 0);
             owner.EmitArithmeticLine(failure.Append.SourceLine, ref previous);
             Call(ErlangModuleNames.Module, ErlangOperators.Append, 2);
+            if (failure.Outer is null)
+            {
+                var raise = ReadStackFreeThrow(failure.Reject);
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2, raise is null ? 0 : 1);
+                owner.LiteralOperand(failure.Inner);
+                owner.Operand(XRegisterTag, 0);
+                if (raise is not null)
+                {
+                    owner.EmitConstant(Nil.Value, 2);
+                    owner.EmitConstant(Term.A(ErlangExceptionClasses.Throw), 0);
+                }
+                EmitPreparedFrameTail(new EntryCall(
+                    raise ?? failure.Reject,
+                    ErlangModuleNames.Module,
+                    [],
+                    []
+                ), previous, 0);
+
+                return;
+            }
+
             EmitOwnedRecordHeap(6, 1);
             owner.EmitTupleHeader(XRegisterTag, 2);
             owner.LiteralOperand(failure.Inner);
@@ -191,7 +234,8 @@ internal sealed partial class BeamModuleCompiler
             int input,
             int head,
             Func<int> fallback,
-            Action? afterTest = null
+            Action? afterTest = null,
+            int inputTag = XRegisterTag
         )
         {
             int tail = head + 1;
@@ -202,7 +246,7 @@ internal sealed partial class BeamModuleCompiler
                 return () =>
                 {
                     owner.Op(leaf.Key.Length == 0 ? IsNil : ExactEqualTest, LabelTag, fallback());
-                    owner.Operand(XRegisterTag, input);
+                    owner.Operand(inputTag, input);
                     if (leaf.Key.Length != 0)
                     {
                         owner.LiteralOperand(Term.List(leaf.Key.Select(value => (Term)Term.I(value)).ToArray()));
@@ -227,15 +271,12 @@ internal sealed partial class BeamModuleCompiler
 
             return () =>
             {
-                owner.EmitNonemptyList(input, fallback());
+                owner.Op(IsNonemptyList, LabelTag, fallback());
+                owner.Operand(inputTag, input);
                 afterTest?.Invoke();
-                owner.EmitListParts(
-                    input,
-                    XRegisterTag,
-                    head,
-                    XRegisterTag,
-                    tail
-                );
+                owner.Op(GetList, inputTag, input);
+                owner.Operand(XRegisterTag, head);
+                owner.Operand(XRegisterTag, tail);
                 if (groups.Length == 1)
                 {
                     owner.Op(ExactEqualTest, LabelTag, fallback());
@@ -341,8 +382,173 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call Size,
             Expr.Call Format,
             string? Formatter,
-            Expr.Call Recur
+            Expr.Call Recur,
+            PairMeasurementSource? Source = null
         );
+
+        private sealed record PairMeasurementSource(
+            Expr.Case Choice,
+            Expr.RecordAccess Projection,
+            Atom Success,
+            Atom Failure,
+            Expr.Call Skip
+        );
+
+        private MeasuredPair? ReadGroundRecordMeasurement(
+            FunctionDefinition function,
+            Expr.Case nested,
+            Erlang.Pattern.Variable mode,
+            Erlang.Pattern.Variable input,
+            Erlang.Pattern.Variable key,
+            Erlang.Pattern.Variable value,
+            Erlang.Pattern.Variable rest
+        )
+        {
+            var scope = new HashSet<string>(StringComparer.Ordinal) { mode.Name, input.Name, key.Name, value.Name, rest.Name };
+            if (nested is not
+                {
+                    Value: Expr.Variable selector, Clauses: [
+                    {
+                        Patterns: [Erlang.Pattern.Literal { Value: Atom kind }],
+                        Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.ExactEqual, Left: Expr.Variable requested, Right: var expected
+                        },
+                        Body: Expr.Case choice
+                    },
+                    { Guard: null, Patterns: [var fallback] }
+                    ]
+                }
+                || !IsEffectWildcard(fallback) || selector.Name != mode.Name || requested.Name != value.Name
+                || !AttributeLiteral.TryNormalizeConstant(expected, out var literal)
+                || ReadPairInspection(choice, scope) is not
+                {
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable formatted,
+                            Value: Expr.Call { Arguments: [Expr.RecordAccess { Value: Expr.Variable record } field] } convert
+                        },
+                            Expr.List
+                        {
+                            Items: [Expr.Tuple { Items: [Expr.Variable name, Expr.Variable payload] }],
+                            Tail: Expr.Call recur
+                        }
+                        ]
+                    },
+                    Otherwise:
+                    {
+                        Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom failed }, var ignored] }],
+                        Body: Expr.Call skip
+                    }
+                } pair
+                || !MatchesVariables(pair.Read.Arguments, input) || !BindOnce(scope, formatted)
+                || field.Index <= 0 || field.Index >= field.Arity || record.Name != pair.Value.Name
+                || !TryResolveOrdinaryCallTarget(convert, out var target)
+                || name.Name != key.Name || payload.Name != formatted.Name || !IsEffectWildcard(ignored)
+                || failed.Equals(pair.Tag) || !Repeats(recur) || !Repeats(skip))
+            {
+                return null;
+            }
+
+            return new(
+                kind,
+                literal,
+                pair.Read,
+                convert,
+                target,
+                recur,
+                new(
+                    choice,
+                    field,
+                    pair.Tag,
+                    failed,
+                    skip
+                )
+            );
+
+            bool Repeats(Expr.Call call) => call.Function == function.Name && HasOrdinaryClosedTryTarget(call)
+                && MatchesVariables(
+                    call.Arguments,
+                    mode,
+                    input,
+                    rest
+                );
+        }
+
+        private void EmitGroundMeasurement(
+            MeasuredPair special,
+            PairMeasurementSource source,
+            int normal,
+            List<Action> errors
+        )
+        {
+            int success = Label();
+            int failed = Label();
+            int invalid = Label();
+            int malformed = Label();
+            EmitFrameAllocation(5, 3);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(4, 1);
+            SaveOutgoingX(1, 2);
+            owner.MoveToX0(XRegisterTag, 1);
+            var at = EmitBranchCall(special.Size, location);
+            EmitTupleArityGuard(0, 2, invalid);
+            owner.EmitTuplePart(0, 0, 1);
+            EmitAtomMatrixSelection(1, invalid,
+                new[] { (source.Success, success), (source.Failure, failed) }.OrderBy(item => item.Item1, AtomDispatchOrder));
+            Mark(success);
+            owner.EmitTuplePart(0, 1, 0);
+            var field = source.Projection;
+            owner.EmitRecordTest(
+                malformed,
+                XRegisterTag,
+                0,
+                Term.A(field.Name),
+                field.Arity
+            );
+            owner.EmitTuplePart(0, field.Index, 0);
+            var converted = EmitBranchCall(special.Format with { Module = special.Formatter }, at);
+            EmitMeasuredContinuation(special, converted);
+
+            Mark(failed);
+            ReloadOutgoingY(1, 2);
+            ReloadOutgoingY(2, 1);
+            owner.EmitConstant(special.Kind, 0);
+            EmitPreparedFrameTail(new EntryCall(
+                source.Skip,
+                null,
+                [],
+                []
+            ), at, 3);
+            Mark(normal);
+
+            errors.Add(() => EmitProjectionRecordError(field, 0, malformed));
+            errors.Add(() =>
+            {
+                Mark(invalid);
+                EmitCaseEnd(CaseSourceLocation(source.Choice));
+            });
+        }
+
+        private void EmitMeasuredContinuation(MeasuredPair special, BeamSourceLocation previous)
+        {
+            ReloadOutgoingY(2, 1);
+            SaveOutgoingX(0, 2);
+            ReloadOutgoingY(1, 2);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            EmitRangeTrim(1, 2);
+            owner.EmitConstant(special.Kind, 0);
+            EmitBranchCall(special.Recur, previous);
+            EmitDelayedPairCons();
+        }
 
         private sealed record GroundPairColumn(
             int[] Text,
@@ -402,7 +608,21 @@ internal sealed partial class BeamModuleCompiler
 
                 MeasuredPair? special = null;
                 Expr simple = row.Body;
-                if (simple is Expr.Case nested)
+                if (simple is Expr.Case measurement
+                    && ReadGroundRecordMeasurement(
+                        function,
+                        measurement,
+                        mode,
+                        input,
+                        key,
+                        value,
+                        rest
+                    ) is { } projection)
+                {
+                    special = projection;
+                    simple = measurement.Clauses[1].Body;
+                }
+                else if (simple is Expr.Case nested)
                 {
                     if (nested is not
                         {
@@ -516,6 +736,7 @@ internal sealed partial class BeamModuleCompiler
 
             int info = owner.nextLabel - 2;
             int skip = 0;
+            var errors = new List<Action>();
             var branches = columns.Select(column => new GroundBranch(
                 column.Text,
                 _ =>
@@ -530,33 +751,33 @@ internal sealed partial class BeamModuleCompiler
                         owner.Op(ExactEqualTest, LabelTag, normal);
                         owner.Operand(XRegisterTag, 3);
                         owner.LiteralOperand(special.Expected);
-                        owner.Op(IsBinary, LabelTag, normal);
-                        owner.Operand(XRegisterTag, 1);
-                        EmitFrameAllocation(5, 3);
-                        SaveOutgoingX(2, 0);
-                        SaveOutgoingX(4, 1);
-                        SaveOutgoingX(1, 2);
-                        EmitStateByteSize(
-                            special.Size,
-                            1,
-                            2,
-                            0
-                        );
-                        var previous = EmitBranchCall(special.Format with { Module = special.Formatter }, CallLocation(special.Size, location));
-                        ReloadOutgoingY(2, 1);
-                        SaveOutgoingX(0, 2);
-                        ReloadOutgoingY(1, 2);
-                        owner.MoveRegister(
-                            YRegisterTag,
-                            0,
-                            YRegisterTag,
-                            1
-                        );
-                        EmitRangeTrim(1, 2);
-                        owner.EmitConstant(special.Kind, 0);
-                        EmitBranchCall(special.Recur, previous);
-                        EmitDelayedPairCons();
-                        Mark(normal);
+                        if (special.Source is { } source)
+                        {
+                            EmitGroundMeasurement(
+                                special,
+                                source,
+                                normal,
+                                errors
+                            );
+                        }
+                        else
+                        {
+                            owner.Op(IsBinary, LabelTag, normal);
+                            owner.Operand(XRegisterTag, 1);
+                            EmitFrameAllocation(5, 3);
+                            SaveOutgoingX(2, 0);
+                            SaveOutgoingX(4, 1);
+                            SaveOutgoingX(1, 2);
+                            EmitStateByteSize(
+                                special.Size,
+                                1,
+                                2,
+                                0
+                            );
+                            var previous = EmitBranchCall(special.Format with { Module = special.Formatter }, CallLocation(special.Size, location));
+                            EmitMeasuredContinuation(special, previous);
+                            Mark(normal);
+                        }
                     }
 
                     owner.EmitConstant(column.Maximum, 6);
@@ -599,6 +820,11 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitNilTest(XRegisterTag, 2, info);
             owner.EmitConstant(Nil.Value, 0);
             owner.instructions.WriteByte(Return);
+
+            foreach (var error in errors)
+            {
+                error();
+            }
 
             return true;
         }

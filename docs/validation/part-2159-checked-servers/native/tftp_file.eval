@@ -1,0 +1,33 @@
+[File]=init:get_plain_arguments(),M=tftp_file,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,[],_}=M:prepare(local,read,"example","octet",[],[]),
+{ok,[],_}=M:prepare(local,write,"example","netascii",[],[{native_ascii,true}]),
+{error,{badop,_}}=M:prepare(local,read,"example","netascii",[],[{native_ascii,false}]),
+{error,{badop,_}}=M:prepare(local,read,"example","octet",[],[{root_dir,"relative"}]),
+{error,{badop,_}}=M:prepare(local,read,"example","octet",[],[{root_dir,"r"},{root_dir,"s"}]),
+{ok,[{"blksize","128"}],_}=M:prepare(local,read,"example","octet",[{"blksize","128"},{"unknown","3"}],[]),
+{error,{badopt,_}}=M:prepare(local,read,"example","octet",[{"blksize","7"}],[]),
+{ok,[],_}=M:prepare(local,read,"example","octet",[{"timeout","invalid"}],[]),
+{error,{case_clause,{native_ascii,bad}}}=Reason(fun()->M:prepare(local,read,"example","octet",[],[{native_ascii,bad}]) end),
+{ok,[],R0}=M:prepare(local,read,"example","octet",[],[]),
+{ok,[],W0}=M:prepare(local,write,"example","octet",[],[]),
+{ok,RF}=ram_file:open(<<1,2,3>>,[read,binary]),
+{ok,WF}=ram_file:open(<<>>,[write,binary]),
+{ok,EF}=ram_file:open(<<>>,[read,binary]),
+try
+    R1=setelement(9,setelement(8,R0,2),RF),
+    {more,<<1,2>>,R2}=M:read(R1),
+    2=element(10,R2),
+    {last,<<3>>,3}=M:read(R2),
+    {last,<<>>,0}=M:read(setelement(9,R0,EF)),
+    W1=setelement(9,setelement(8,W0,2),WF),
+    {more,W2}=M:write(<<1,2>>,W1),
+    2=element(10,W2),
+    {last,3}=M:write(<<3>>,W2)
+after
+    [(catch file:close(H)) || H <- [RF,WF,EF]]
+end,
+
+io:format("ok ~p~n",[M]),halt().

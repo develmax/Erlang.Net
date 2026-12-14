@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2159 residuals to extend deferred list construction, subscription maps and projected formatting on the 36 different files. Also address the three historical register differences and measure the remaining 597 release paths. Retain the 195 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2159-checked-servers/README.md).
+
 Use the Part 2158 residuals to extend protected server calls, state projections and option handling on the 39 different files. Retain the 192 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2158-paired-scanners/README.md).
 
 Use the Part 2157 residuals to extend protected parser loops and shared list dispatch on the 41 different files. Retain the 190 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2157-guarded-map-folds/README.md).

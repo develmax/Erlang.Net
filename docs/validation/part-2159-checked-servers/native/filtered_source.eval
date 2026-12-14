@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=filtered_source,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[{ok,ok},{7,ok}]=M:pick([none,ok,7]),
+[[1,":",2,"."]]=M:keep([broken,{1,2}]),
+[{a,1}]=M:open([{a,1},broken,{none,2}]),
+{error,{bad_generator,improper}}=Reason(fun()->M:open([{a,1}|improper]) end),
+io:format("ok ~p~n",[M]),halt().

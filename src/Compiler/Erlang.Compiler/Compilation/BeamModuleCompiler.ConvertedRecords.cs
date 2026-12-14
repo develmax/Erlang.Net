@@ -185,7 +185,8 @@ internal sealed partial class BeamModuleCompiler
             int source,
             int live,
             int output,
-            int tag = XRegisterTag
+            int tag = XRegisterTag,
+            int destinationTag = XRegisterTag
         )
         {
             owner.EmitCallLine(size, location);
@@ -198,7 +199,7 @@ internal sealed partial class BeamModuleCompiler
                 registerTag: tag,
                 unit: BitSyntaxDefaults.BinaryUnit
             );
-            owner.Operand(XRegisterTag, output);
+            owner.Operand(destinationTag, output);
         }
 
         private void EmitStateSizeTest(

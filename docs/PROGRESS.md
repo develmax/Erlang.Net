@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2159 adds 3 whole-file matches and retains 192 controls. On 231 checked Windows paths, 195 match and 36 differ. The separate 538-path comparison adds 535 equal and 3 different, bringing the total to 730/769. [Validation](validation/part-2159-checked-servers/README.md).
+
 Part 2158 adds 2 whole-file matches and retains 190 controls. On 231 checked Windows paths, 192 match and 39 differ. [Validation](validation/part-2158-paired-scanners/README.md).
 
 Part 2157 adds 3 whole-file matches and retains 187 controls. On 231 checked Windows paths, 190 match and 41 differ. [Validation](validation/part-2157-guarded-map-folds/README.md).

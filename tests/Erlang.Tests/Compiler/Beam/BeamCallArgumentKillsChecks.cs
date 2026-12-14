@@ -3632,6 +3632,121 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedMapTransition = "Only a closed map and record transition can share a lookup and postpone its frame.";
+
+    private static void VerifyCheckedMapTransition()
+    {
+        const string source = """
+            -module(state_step).
+            -export([apply_step/2,unchecked/2,check/1]).
+            -record(cell,{x,data}).
+            check(fail) -> bad;
+            check(_) -> ok.
+            apply_step(#{check:=_}=Args,#cell{}=State) -> step(Args,State).
+            step(#{x:=X},#cell{x=X}=S) -> {changed,S};
+            step(#{x:=N},#cell{data=D}=S) when map_size(D) =:= 0 ->
+                ok = state_step:check(N),
+                {changed,S#cell{x=N}};
+            step(#{},#cell{}) -> rejected.
+            unchecked(#{x:=X},#cell{x=X}=S) -> {changed,S};
+            unchecked(#{x:=N},#cell{data=D}=S) when map_size(D) =:= 0 ->
+                ok = state_step:check(N),
+                {changed,S#cell{x=N}};
+            unchecked(#{},#cell{}) -> rejected.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "state_step.erl"));
+        var step = Body("step");
+        var open = Body("unchecked");
+        if (step.Count(op => Opcode(op) == GetMapElements) != 1
+            || step.Any(op => Opcode(op) is IsMap or IsTaggedTuple)
+            || !step.Any(op => Opcode(op) == BadMatch)
+            || !open.Any(op => Opcode(op) == IsTaggedTuple)
+            || !open.Any(op => Opcode(op) == IsMap))
+        {
+            throw new InvalidOperationException(WrongCheckedMapTransition);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedGenerator = "Only a dominating list producer with the same tuple width can elide a generator shape test.";
+
+    private static void VerifyProjectedGenerator()
+    {
+        const string source = """
+            -module(filtered_source).
+            -export([pick/1,keep/1,open/1]).
+            pick(L) ->
+                Rows=[{X,ok} || X <- L],
+                [R || {A,_}=R <- Rows, A =/= none].
+            keep(L) ->
+                Rows=lists:sort(L),
+                [[A,":",B,"."] || {A,B} <- Rows].
+            open(L) -> [R || {A,_}=R <- L, A =/= none].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "filtered_source.erl"));
+        var known = Body("-pick/1-lc$^1/1-1-");
+        var open = Body("-open/1-lc$^0/1-0-");
+        if (!known.Any(op => Opcode(op) == GetTupleElement)
+            || known.Any(op => Opcode(op) is TestArity or IsTuple)
+            || !open.Any(op => Opcode(op) == TestArity)
+            || !open.Any(op => Opcode(op) == IsNil)
+            || !Body("-keep/1-lc$^0/1-0-").Any(op => Opcode(op) == TestArity))
+        {
+            throw new InvalidOperationException(WrongProjectedGenerator);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongGuardedQuotient = "Check the threshold before the effect and divide only after it returns.";
+
+    private static void VerifyGuardedQuotient()
+    {
+        const string source = """
+            -module(guarded_quotient).
+            -export([show/2,indent/1]).
+            show(Key,N) ->
+                if N > 3 -> note(Key), io_lib:format("~w",[N/4]); true -> none end.
+            note(Key) -> erase(Key).
+            indent(N) when is_integer(N), N >= 2 -> lists:reverse(lists:duplicate(N*2,x));
+            indent(_) -> [].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_quotient.erl"));
+        var show = Body("show");
+        int compare = Array.FindIndex(show, op => Opcode(op) == IsLess);
+        int call = Array.FindIndex(show, op => Opcode(op) == LocalCall);
+        int divide = Array.FindIndex(show, op => Opcode(op) == FloatDivide);
+        if (compare < 0 || compare >= call || call >= divide
+            || !Body("indent").Any(op => Opcode(op) == IsInteger))
+        {
+            throw new InvalidOperationException(WrongGuardedQuotient);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3713,6 +3828,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPairStream();
         VerifyPairContext();
         VerifyRangeFilter();
+        VerifyCheckedMapTransition();
+        VerifyProjectedGenerator();
+        VerifyGuardedQuotient();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

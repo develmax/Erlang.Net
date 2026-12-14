@@ -1176,7 +1176,10 @@ internal sealed partial class BeamModuleCompiler
                     && (retainedCons || orderedFilters is not null && IsRecursiveTupleGeneratorAlias(alias)
                         || comprehension.Qualifiers.Count == 1 && ReadTupleListProjection(alias, mapped) is not null
                         || (!independent || generator.Strict || independentTupleAlias
-                            || allowGuardedAliasSibling && IsOwnedTupleAliasFilter(alias, mapped, filter))
+                            || IsOwnedTupleAliasFilter(alias, mapped, filter)
+                                && (allowGuardedAliasSibling || !generator.Strict && appendTail is null
+                                    && source is Expr.Variable && !ModuleOptimizationDisabled
+                                    && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple))
                             && IsRecursiveTupleGeneratorAlias(alias)
                             && source is Expr.Variable or Expr.Call { DynamicRemote: false }
                             && (comprehension.Qualifiers.Count == 1
@@ -1348,6 +1351,17 @@ internal sealed partial class BeamModuleCompiler
                 localFunctions,
                 exclusion.Position
             );
+
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
+            && appendTail is null && captures.Length == 0 && item is AliasPattern owned
+            && IsOwnedTupleAliasFilter(owned, mapped, filter)
+            && (owned.Left as Pattern.Tuple ?? owned.Right as Pattern.Tuple) is { } ownedShape
+            && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple generatedRow
+            && ownedShape.Items.Count == generatedRow.Items.Count)
+        {
+            hasProvenTupleInput = true;
+        }
+
         // An already materialized list of tuples retains its element shape
         // through unary sort and reverse. A different arity must still skip.
         if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
@@ -1404,6 +1418,13 @@ internal sealed partial class BeamModuleCompiler
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
                 || source is Expr.Variable provenList && (HasProperListBinding(parentClause, comprehension, provenList.Name)
+                    || HasDominatingListBinding(
+                        parentClause,
+                        comprehension,
+                        provenList.Name,
+                        (value, _) => IsProperListGeneratorCall(value),
+                        walkAppendConsumer: true
+                    )
                     || ReadDominatingComprehensionValue(parentClause, comprehension, provenList.Name) is
                         Expr.Call { Function: AutoImportNames.TupleToList, Arguments.Count: 1 } unpack && ResolvesErlangBif(unpack)));
         var helper = BuildRecursiveMapping(
