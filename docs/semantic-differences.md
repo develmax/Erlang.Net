@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2223 preserves the badarg path for unknown predicates and numeric equality for numeric literals. [Validation](validation/part-2223-comparison-effects/README.md).
+
 Part 2222 keeps ordinary updates for public, escaped or shared arguments. Record aliases captured by callbacks do not qualify. [Validation](validation/part-2222-record-transfers/README.md).
 
 Part 2221 preserves the length error edge for improper lists and the original stack save across a register exchange. [Validation](validation/part-2221-short-lived-call-results/README.md).

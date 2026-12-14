@@ -1319,6 +1319,11 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
+            if (reuseCallSlots && TryEmitComparisonEffect(clause.Body, used))
+            {
+                return;
+            }
+
             int live = used.Length == 0 ? 0 : used.Max(binding => binding.Register) + 1;
             EmitFrameAllocation(live, frameSize);
             EmitFrameInitialization(used.Length, frameSize);

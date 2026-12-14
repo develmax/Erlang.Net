@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2223 preserves a proven boolean across an optional call. The containing release file still differs. [Validation](validation/part-2223-comparison-effects/README.md).
+
 Part 2222 allows in-place record updates after proving ownership at all private call sites. The release file still differs. [Validation](validation/part-2222-record-transfers/README.md).
 
 Part 2221 reduces temporary X registers in call and list setup. The affected whole files still differ. [Validation](validation/part-2221-short-lived-call-results/README.md).

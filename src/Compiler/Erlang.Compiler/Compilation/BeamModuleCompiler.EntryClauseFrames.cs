@@ -2921,7 +2921,7 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            if (entryGuard is null && TryEmitTerminalNegatedBooleanCase(sequence.Continuation))
+            if (entryGuard is null && (TryEmitComparisonEffect(sequence.Continuation) || TryEmitTerminalNegatedBooleanCase(sequence.Continuation)))
             {
                 return;
             }

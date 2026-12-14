@@ -14256,6 +14256,78 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongComparisonEffects = "Eliminate the invalid boolean path only after a comparison and preserve the predicate over a conditional call.";
+
+    private static void VerifyComparisonEffects()
+    {
+        const string source = """
+            -module(comparison_effect_probe).
+            -export([different/1,same/1,unknown/1,again/1,lookup/2,numeric/1]).
+            lookup(find,X) ->
+                Rows = [{key,X}],
+                Flag = false /= lists:keyfind(key,1,Rows),
+                Flag orelse erlang:put(X,missing),
+                {X,not Flag};
+            lookup(_,X) -> {X,skipped}.
+            numeric(X) ->
+                Flag = 1 == erlang:get(X),
+                Flag andalso erlang:put(X,number),
+                {Flag,not Flag}.
+            different(X) ->
+                Flag = absent /= erlang:get(X),
+                Flag orelse erlang:put(X,changed),
+                {true,not Flag}.
+            same(X) ->
+                Flag = erlang:get(X) =:= 1,
+                Flag andalso erlang:put(X,hit),
+                {result,not Flag}.
+            unknown(X) ->
+                Flag = erlang:get(X),
+                Flag orelse erlang:put(X,changed),
+                {true,not Flag}.
+            again(X) ->
+                Flag = absent /= erlang:get(X),
+                Flag orelse erlang:put(X,changed),
+                {Flag,not Flag}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "comparison_effect_probe.erl"));
+        if (!BranchesOnSavedPredicate("different", ExactNotEqualTest)
+            || !BranchesOnSavedPredicate("same", ExactEqualTest)
+            || !BranchesOnSavedPredicate("again", ExactNotEqualTest)
+            || !BranchesOnSavedPredicate("numeric", ExactEqualTest)
+            || !BranchesOnSavedPredicate("lookup", ExactNotEqualTest, checksEntry: true)
+            || Body("unknown").Count(item => Opcode(item) == ExactEqualTest || Opcode(item) == ExactNotEqualTest) < 2)
+        {
+            throw new InvalidOperationException(WrongComparisonEffects);
+        }
+
+        bool BranchesOnSavedPredicate(string name, int opcode, bool checksEntry = false)
+        {
+            var body = Body(name);
+            var tests = body.Where(item => Opcode(item) == ExactEqualTest || Opcode(item) == ExactNotEqualTest).ToArray();
+
+            if (checksEntry && (tests.Length != 2 || Opcode(tests[0]) != ExactEqualTest
+                || (string)Property(Items(tests[0], "Operands").ElementAt(1), "Kind") != "x"
+                || Value(Items(tests[0], "Operands").ElementAt(1)) != 0))
+            {
+                return false;
+            }
+
+            return tests.Length == (checksEntry ? 2 : 1) && Opcode(tests[^1]) == opcode
+                && (string)Property(Items(tests[^1], "Operands").ElementAt(1), "Kind") == "y"
+                && body.Count(item => Opcode(item) == BifTwo) == 2;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14967,6 +15039,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyShortResults();
         VerifyPreTrimOrder();
         VerifyRecordTransfers();
+        VerifyComparisonEffects();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

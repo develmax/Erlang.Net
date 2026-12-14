@@ -4113,7 +4113,7 @@ internal sealed partial class BeamModuleCompiler
 
                         return;
                     }
-                    else if (TryEmitTerminalSingletonListCase(body) || TryEmitTerminalNegatedBooleanCase(body))
+                    else if (TryEmitComparisonEffect(body) || TryEmitTerminalSingletonListCase(body) || TryEmitTerminalNegatedBooleanCase(body))
                     {
                         returnFrame = null;
                     }
@@ -5713,7 +5713,7 @@ internal sealed partial class BeamModuleCompiler
             bool reuseCallSlots = false
         )
         {
-            if (start == 0 && reuseCallSlots && TryEmitOrderedReceiveSequence(sequence))
+            if (start == 0 && reuseCallSlots && (TryEmitComparisonEffect(sequence) || TryEmitOrderedReceiveSequence(sequence)))
             {
                 return null;
             }
