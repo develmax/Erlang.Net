@@ -9,7 +9,7 @@ internal sealed partial class BeamModuleCompiler
     {
         if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
             || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 }
-            || !code.Span.Contains(ExactEqualTest) && !code.Span.Contains(SelectValue))
+            || !code.Span.Contains(ExactEqualTest) && !code.Span.Contains(SelectValue) && !code.Span.Contains(IsNil))
         {
             return null;
         }
@@ -58,12 +58,33 @@ internal sealed partial class BeamModuleCompiler
 
             if (comparison < body.Count && body[comparison] is
                 {
+                    Definition.Opcode: IsNil,
+                    Operands: [_, { Kind: BeamOperandParameters.X, TypeIndex: null } list]
+                }
+                && list.Value < patterns.Count && IsEmptyListPattern(patterns[(int)list.Value])
+                && (HasListEntryFactWithCallResults(signature, (int)list.Value)
+                    || HasOnlyNilTerminatedInputs(definition, (int)list.Value)))
+            {
+                copied = AnnotateRegisterInput(
+                    code,
+                    output,
+                    copied,
+                    body[comparison],
+                    1,
+                    ProperListTypeBits
+                );
+                continue;
+            }
+
+            if (comparison < body.Count && body[comparison] is
+                {
                     Definition.Opcode: SelectValue,
                     Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } selector, _, _, ..]
                 }
                 && selector.Value < patterns.Count
-                && ReadIntegerEntryRange(signature, (int)selector.Value) is { Lower: 0, Upper: byte.MaxValue }
-                && HasOnlyOctetKeys(body[comparison].Operands))
+                && ReadIntegerEntryRange(signature, (int)selector.Value) is { Lower: 0, Upper: > 0 } interval
+                && interval.Upper <= BeamBinaryExtractRangeLimits.MaximumEncodedInteger
+                && HasOnlyBoundedKeys(body[comparison].Operands, interval.Upper))
             {
                 copied = AnnotateRegisterInput(
                     code,
@@ -73,7 +94,7 @@ internal sealed partial class BeamModuleCompiler
                     0,
                     IntegerTypeBits,
                     0,
-                    byte.MaxValue
+                    interval.Upper
                 );
                 continue;
             }
@@ -125,11 +146,27 @@ internal sealed partial class BeamModuleCompiler
         return output.ToArray();
     }
 
-    private static bool HasOnlyOctetKeys(IReadOnlyList<BeamOperand> operands)
+    private bool HasOnlyNilTerminatedInputs(FunctionDefinition function, int argument)
+    {
+        // Lifted comprehensions still end in nil. The annotation is
+        // absent for a mapper with an appended tail or discarded result.
+        return properListSourceFunctions is { } functions && GeneralEmitter.HasOnlyLocalCalls(
+            function,
+            function.Arity,
+            exportedFunctions,
+            functions,
+            (_, edge) => edge.Arguments[argument] is Expr.Call { Module: null, DynamicRemote: false } source
+                && functions.TryGetValue((source.Function, source.Arguments.Count), out var mapper)
+                && mapper.HasNilTerminatedMapperResult
+                && !IsDeclaredNative((source.Function, source.Arguments.Count))
+        );
+    }
+
+    private static bool HasOnlyBoundedKeys(IReadOnlyList<BeamOperand> operands, long maximum)
     {
         for (int index = 3; index < operands.Count; index += 2)
         {
-            if (operands[index] is not { Kind: BeamOperandParameters.Integer, Value: var key } || key < 0 || key > byte.MaxValue)
+            if (operands[index] is not { Kind: BeamOperandParameters.Integer, Value: var key } || key < 0 || key > maximum)
             {
                 return false;
             }

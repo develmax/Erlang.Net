@@ -6,6 +6,36 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitProjectedTypePredicate(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Tuple tuple],
+                    Body: Expr.Call { Arguments: [Expr.Variable input] } predicate
+                },
+                { Guard: null, Patterns: [Erlang.Pattern.Variable], Body: Expr.Literal fallback }]
+                || !IndependentVariables(tuple.Items) || input.Name == VariableScopeNames.Wildcard
+                || !IsTotalTypeGuard(predicate))
+            {
+                return false;
+            }
+
+            int index = tuple.Items.ToList().FindIndex(item => item is Erlang.Pattern.Variable variable && variable.Name == input.Name);
+            if (index < 0)
+            {
+                return false;
+            }
+
+            int reject = Label();
+            EmitTupleArityGuard(0, tuple.Items.Count, reject);
+            owner.EmitTuplePart(0, index, 0);
+            EmitUnaryPredicate(predicate.Function);
+            Mark(reject);
+            owner.EmitLiteralReturn(fallback.Value);
+
+            return true;
+        }
+
         private bool TryEmitProjectionPredicateResult(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || function.IsInlineFailure || owner.receiveScratchRegisters is not null

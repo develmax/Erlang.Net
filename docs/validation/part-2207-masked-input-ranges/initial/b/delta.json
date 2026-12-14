@@ -1,0 +1,126 @@
+{
+  "application_master": {
+    "total": 31,
+    "equal": 9,
+    "old": 8,
+    "gained": [
+      "'-kill_children/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-kill_children/1-fun-0-'/1"
+    ]
+  },
+  "ct_conn_log_h": {
+    "total": 36,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_capx": {
+    "total": 40,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_make": {
+    "total": 34,
+    "equal": 10,
+    "old": 9,
+    "gained": [
+      "def/2"
+    ],
+    "lost": [],
+    "changed": [
+      "def/2"
+    ]
+  },
+  "diameter_reg": {
+    "total": 47,
+    "equal": 25,
+    "old": 24,
+    "gained": [
+      "reset/3"
+    ],
+    "lost": [],
+    "changed": [
+      "reset/3"
+    ]
+  },
+  "diameter_sync": {
+    "total": 61,
+    "equal": 30,
+    "old": 27,
+    "gained": [
+      "call/5",
+      "carp/2",
+      "cast/5"
+    ],
+    "lost": [],
+    "changed": [
+      "call/5",
+      "carp/2",
+      "cast/5"
+    ]
+  },
+  "edoc_macros": {
+    "total": 25,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erts_code_purger": {
+    "total": 29,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_simple_h": {
+    "total": 24,
+    "equal": 5,
+    "old": 4,
+    "gained": [
+      "'-display_report/1-fun-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-display_report/1-fun-0-'/1"
+    ]
+  },
+  "megaco_binary_term_id_gen": {
+    "total": 37,
+    "equal": 17,
+    "old": 14,
+    "gained": [
+      "decode_id_level1/1",
+      "decode_wildcard_l/1",
+      "decode_wildcard_t/1"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_id_level1/1",
+      "decode_wildcard_l/1",
+      "decode_wildcard_t/1"
+    ]
+  },
+  "tls_record_1_3": {
+    "total": 21,
+    "equal": 6,
+    "old": 5,
+    "gained": [
+      "additional_data/1"
+    ],
+    "lost": [],
+    "changed": [
+      "additional_data/1"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2207 retains 25/48 whole candidate files and all 802 controls. Six additional modules still differ. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
 Part 2206 matches the complete diameter_types BEAM. Two native probe pairs cover selected successful conversions and failures. [Validation](validation/part-2206-dynamic-segments/README.md).
 
 Part 2205 matches 20/25 functions of diameter_types. Its full BEAM still differs. [Validation](validation/part-2205-closed-scalar-domains/README.md).

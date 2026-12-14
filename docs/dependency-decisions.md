@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2207 reuses C# entry analysis, field emission, tuple projection and late frame compaction. Pinned Apache-2.0 OTP beam_bounds, beam_call_types, beam_ssa_pre_codegen and beam_ssa_codegen guide range and liveness proofs. No dependency added. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
 Part 2206 reuses the C# closed comprehension planner, type table, guard partition and stack management. Apache-2.0 OTP v3_core, beam_ssa_bc_size, beam_ssa_bsm, beam_ssa_type and beam_types guide the two lifted loops, cursor ownership and serialized ranges. No new dependency. [Validation](validation/part-2206-dynamic-segments/README.md).
 
 Part 2205 reuses the C# constant bits reader, local call proof, binary matcher and stack emitter. Apache-2.0 OTP v3_core, sys_core_fold, beam_ssa_type and beam_ssa_pre_codegen guide constant admission and input facts. No new dependency. [Validation](validation/part-2205-closed-scalar-domains/README.md).

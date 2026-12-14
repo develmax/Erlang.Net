@@ -16,6 +16,12 @@ internal sealed partial class BeamModuleCompiler
 
             if (recursiveClosure is not null)
             {
+                if (recursiveClosure is { SelfName: null, CaptureCount: 0, GuardFailure: null, EntryPatternFailure: false }
+                    && (TryEmitProjectedTypePredicate(function) || TryEmitImmediateTupleTail(function)))
+                {
+                    return true;
+                }
+
                 return TryEmitClosureTupleTransfer(function);
             }
 

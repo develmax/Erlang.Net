@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2207 retains untyped operands for exported and mixed callers. The FTP reader still differs in control flow. [Validation](validation/part-2207-masked-input-ranges/README.md).
+
 Part 2206 proves the captured integer width and byte alignment for unfiltered generators on a known proper list. Open inputs keep generator validation. [Validation](validation/part-2206-dynamic-segments/README.md).
 
 Part 2205 limits omitted tests to proven local inputs. Address comprehension helpers are still missing in the direct output. [Validation](validation/part-2205-closed-scalar-domains/README.md).

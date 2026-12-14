@@ -13304,6 +13304,71 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongEntryRange = "Use only proved entry facts and preserve live tuple arguments.";
+
+    private static void VerifyPrivateEntryBounds()
+    {
+        const string source = """
+            -module(entry_probe).
+            -export([bits/1,public/1,mixed/2,check/1,send/1,build/3,share/2,cross/2,keep/1,make/1,pass/2,known/1,unknown/2]).
+            bits(X) -> select(X band 32).
+            select(0) -> a; select(32) -> b.
+            public(0) -> a; public(32) -> b.
+            mixed(1,X) -> loose(X band 32);
+            mixed(_,X) -> loose(X).
+            loose(0) -> a; loose(32) -> b.
+            check(L) -> lists:all(fun({_,X}) -> is_integer(X); (_) -> false end,L).
+            send(L) -> lists:foreach(fun(P) -> exit(P,normal) end,L).
+            build(A,B,C) -> pair({left,A},{right,B,C}).
+            share(A,B) -> pair({left,A},{right,A,B}).
+            cross(A,B) -> pair({left,B},{right,A}).
+            pair(A,B) -> {B,A}.
+            keep(X) -> lists:filter(fun erlang:is_atom/1,X).
+            make(X) -> pick(keep(X),X).
+            pick([],X) -> [all|X]; pick(_,X) -> X.
+            pass(T,V) -> store(T,V).
+            store(X,[]) -> {empty,X}; store(_,V) -> V.
+            known(X) -> field(X+2).
+            field(N) -> <<3,4,N:16>>.
+            unknown(K,V) -> case K of a -> open(V+2); b -> open(V) end.
+            open(N) -> <<3,4,N:16>>.
+            """;
+        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "entry_probe.erl"));
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        var moves = Body("-send/1-fun-0-").Where(op => Opcode(op) is Move or Allocate).Select(Opcode);
+        if (Index("select", SelectValue, 0) is not int mask
+            || (long)Property(types[mask], "Minimum") != 0 || (long)Property(types[mask], "Maximum") != 32
+            || Index("public", SelectValue, 0) != null || Index("loose", SelectValue, 0) != null
+            || Index("pick", IsNil, 1) == null || Index("store", IsNil, 1) != null
+            || !TypedField("field") || TypedField("open")
+            || Body("build").Any(op => Opcode(op) == Move)
+            || !Body("-check/1-fun-0-").Any(op => Opcode(op) == BifOne)
+            || !moves.SequenceEqual([Allocate, Move]))
+        {
+            throw new InvalidOperationException(WrongEntryRange);
+        }
+
+        int? Index(string name, byte opcode, int position)
+        {
+            var operand = Items(Body(name).Single(op => Opcode(op) == opcode), "Operands").ElementAt(position);
+
+            return operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) as int?;
+        }
+
+        bool TypedField(string name) => Items(Body(name).Single(op => Opcode(op) == CreateBinary), "Operands")
+            .Any(item => item.GetType().GetProperty("TypeIndex")!.GetValue(item) is int);
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -13998,6 +14063,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPositionedScalars();
         VerifyClosedScalarDomains();
         VerifyCapturedWidths();
+        VerifyPrivateEntryBounds();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

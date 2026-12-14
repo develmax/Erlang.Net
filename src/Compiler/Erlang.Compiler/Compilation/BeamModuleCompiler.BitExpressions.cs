@@ -298,7 +298,21 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (!EmitBinaryConstructionSegment(segment))
                 {
-                    EmitDirectOperand(clause, segment.Value);
+                    // Keep the numeric union when arithmetic and integer-only
+                    // producers meet. A float can still fail the integer store.
+                    if (segment is { Kind: BitSegmentTypes.Integer, Value: Expr.Variable value }
+                        && ArgumentRegister(clause, value.Name) is int input && input >= 0
+                        && (owner.layoutProbeSource ?? owner) is { } facts
+                        && facts.HasNumericEntryFact((function.Name, function.Arity), input)
+                        && !facts.HasIntegerEntryFact((function.Name, function.Arity), input))
+                    {
+                        owner.EmitTypedRegister(input, NumberTypeBits);
+                    }
+                    else
+                    {
+                        EmitDirectOperand(clause, segment.Value);
+                    }
+
                     EmitDirectOperand(clause, segment.Size);
                 }
             }

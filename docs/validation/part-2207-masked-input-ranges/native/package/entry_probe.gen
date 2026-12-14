@@ -1,0 +1,228 @@
+~ '-check/1-fun-0-'/1
+{label,1}
+{line,[{location,[],9}]}
+{func_info,{atom,entry_probe},{atom,'-check/1-fun-0-'},1}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},1,{x,0}}
+{bif,is_integer,{f,0},[{x,0}],{x,0}}
+return
+{label,3}
+{move,{atom,false},{x,0}}
+return
+~ '-send/1-fun-0-'/1
+{label,1}
+{line,[{location,[],10}]}
+{func_info,{atom,entry_probe},{atom,'-send/1-fun-0-'},1}
+{label,2}
+{allocate,0,1}
+{move,{atom,normal},{x,1}}
+{call_ext_last,2,{extfunc,erlang,exit,2},0}
+~ bits/1
+{label,1}
+{line,[{location,[],3}]}
+{func_info,{atom,entry_probe},{atom,bits},1}
+{label,2}
+{gc_bif,'band',{f,0},1,[{x,0},{integer,32}],{x,0}}
+{call_only,1,{entry_probe,select,1}}
+~ build/3
+{label,1}
+{line,[{location,[],11}]}
+{func_info,{atom,entry_probe},{atom,build},3}
+{label,2}
+{test_heap,7,3}
+{put_tuple2,{x,0},{list,[{atom,left},{x,0}]}}
+{put_tuple2,{x,1},{list,[{atom,right},{x,1},{x,2}]}}
+{call_only,2,{entry_probe,pair,2}}
+~ check/1
+{label,1}
+{line,[{location,[],9}]}
+{func_info,{atom,entry_probe},{atom,check},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{entry_probe,'-check/1-fun-0-',1},0,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,all,2}}
+~ cross/2
+{label,1}
+{line,[{location,[],13}]}
+{func_info,{atom,entry_probe},{atom,cross},2}
+{label,2}
+{test_heap,6,2}
+{move,{x,0},{x,2}}
+{put_tuple2,{x,0},{list,[{atom,left},{x,1}]}}
+{put_tuple2,{x,1},{list,[{atom,right},{x,2}]}}
+{call_only,2,{entry_probe,pair,2}}
+~ field/1
+{label,1}
+{line,[{location,[],21}]}
+{func_info,{atom,entry_probe},{atom,field},1}
+{label,2}
+{bs_create_bin,{f,0},0,1,32,{x,0},{list,[{atom,string},0,8,nil,{string,<<3,4>>},{integer,2},{atom,integer},3,1,nil,{tr,{x,0},{t_number,any}},{integer,16}]}}
+return
+~ keep/1
+{label,1}
+{line,[{location,[],15}]}
+{func_info,{atom,entry_probe},{atom,keep},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{literal,fun erlang:is_atom/1},{x,0}}
+{call_ext_only,2,{extfunc,lists,filter,2}}
+~ known/1
+{label,1}
+{line,[{location,[],20}]}
+{func_info,{atom,entry_probe},{atom,known},1}
+{label,2}
+{gc_bif,'+',{f,0},1,[{x,0},{integer,2}],{x,0}}
+{call_only,1,{entry_probe,field,1}}
+~ loose/1
+{label,1}
+{line,[{location,[],8}]}
+{func_info,{atom,entry_probe},{atom,loose},1}
+{label,2}
+{select_val,{x,0},{f,1},{list,[{integer,0},{f,4},{integer,32},{f,3}]}}
+{label,3}
+{move,{atom,b},{x,0}}
+return
+{label,4}
+{move,{atom,a},{x,0}}
+return
+~ make/1
+{label,1}
+{line,[{location,[],16}]}
+{func_info,{atom,entry_probe},{atom,make},1}
+{label,2}
+{allocate,1,1}
+{move,{x,0},{y,0}}
+{call,1,{entry_probe,keep,1}}
+{move,{y,0},{x,1}}
+{call_last,2,{entry_probe,pick,2},1}
+~ mixed/2
+{label,1}
+{line,[{location,[],6}]}
+{func_info,{atom,entry_probe},{atom,mixed},2}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,0},{integer,1}]}
+{gc_bif,'band',{f,0},2,[{x,1},{integer,32}],{x,0}}
+{call_only,1,{entry_probe,loose,1}}
+{label,3}
+{move,{x,1},{x,0}}
+{call_only,1,{entry_probe,loose,1}}
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,entry_probe},{atom,module_info},0}
+{label,2}
+{move,{atom,entry_probe},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,entry_probe},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,entry_probe},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
+~ open/1
+{label,1}
+{line,[{location,[],23}]}
+{func_info,{atom,entry_probe},{atom,open},1}
+{label,2}
+{bs_create_bin,{f,0},0,1,32,{x,0},{list,[{atom,string},0,8,nil,{string,<<3,4>>},{integer,2},{atom,integer},3,1,nil,{x,0},{integer,16}]}}
+return
+~ pair/2
+{label,1}
+{line,[{location,[],14}]}
+{func_info,{atom,entry_probe},{atom,pair},2}
+{label,2}
+{test_heap,3,2}
+{put_tuple2,{x,0},{list,[{x,1},{x,0}]}}
+return
+~ pass/2
+{label,1}
+{line,[{location,[],18}]}
+{func_info,{atom,entry_probe},{atom,pass},2}
+{label,2}
+{call_only,2,{entry_probe,store,2}}
+~ pick/2
+{label,1}
+{line,[{location,[],17}]}
+{func_info,{atom,entry_probe},{atom,pick},2}
+{label,2}
+{test,is_nil,{f,3},[{tr,{x,0},{t_list,any,any}}]}
+{test_heap,2,2}
+{put_list,{atom,all},{x,1},{x,0}}
+return
+{label,3}
+{move,{x,1},{x,0}}
+return
+~ public/1
+{label,1}
+{line,[{location,[],5}]}
+{func_info,{atom,entry_probe},{atom,public},1}
+{label,2}
+{select_val,{x,0},{f,1},{list,[{integer,0},{f,4},{integer,32},{f,3}]}}
+{label,3}
+{move,{atom,b},{x,0}}
+return
+{label,4}
+{move,{atom,a},{x,0}}
+return
+~ select/1
+{label,1}
+{line,[{location,[],4}]}
+{func_info,{atom,entry_probe},{atom,select},1}
+{label,2}
+{select_val,{tr,{x,0},{t_integer,{0,32}}},{f,1},{list,[{integer,0},{f,4},{integer,32},{f,3}]}}
+{label,3}
+{move,{atom,b},{x,0}}
+return
+{label,4}
+{move,{atom,a},{x,0}}
+return
+~ send/1
+{label,1}
+{line,[{location,[],10}]}
+{func_info,{atom,entry_probe},{atom,send},1}
+{label,2}
+{test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1}
+{make_fun3,{entry_probe,'-send/1-fun-0-',1},1,uniq,{x,1},{list,[]}}
+{swap,{x,0},{x,1}}
+{call_ext_only,2,{extfunc,lists,foreach,2}}
+~ share/2
+{label,1}
+{line,[{location,[],12}]}
+{func_info,{atom,entry_probe},{atom,share},2}
+{label,2}
+{test_heap,7,2}
+{move,{x,0},{x,2}}
+{put_tuple2,{x,0},{list,[{atom,left},{x,2}]}}
+{put_tuple2,{x,1},{list,[{atom,right},{x,2},{x,1}]}}
+{call_only,2,{entry_probe,pair,2}}
+~ store/2
+{label,1}
+{line,[{location,[],19}]}
+{func_info,{atom,entry_probe},{atom,store},2}
+{label,2}
+{test,is_nil,{f,3},[{x,1}]}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,empty},{x,0}]}}
+return
+{label,3}
+{move,{x,1},{x,0}}
+return
+~ unknown/2
+{label,1}
+{line,[{location,[],22}]}
+{func_info,{atom,entry_probe},{atom,unknown},2}
+{label,2}
+{select_val,{x,0},{f,5},{list,[{atom,a},{f,4},{atom,b},{f,3}]}}
+{label,3}
+{move,{x,1},{x,0}}
+{call_only,1,{entry_probe,open,1}}
+{label,4}
+{gc_bif,'+',{f,0},2,[{x,1},{integer,2}],{x,0}}
+{call_only,1,{entry_probe,open,1}}
+{label,5}
+{case_end,{x,0}}

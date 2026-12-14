@@ -31,13 +31,77 @@ internal sealed partial class BeamModuleCompiler
             start = end + 1;
         }
 
-        return entries.Count == 0 ? null : RewriteDisjointFrames(
+        var compacted = entries.Count == 0 ? null : RewriteDisjointFrames(
             code,
             body,
             stackOperands,
             atomicOnly: false,
             entriesToCompact: entries
         );
+        if (compacted is null)
+        {
+            return RemoveTerminalTupleSaves(code, body);
+        }
+
+        return DecodeLateAtomicProjectionSlots(compacted, labelCount) is { Body: var updated }
+            ? RemoveTerminalTupleSaves(compacted, updated) ?? compacted
+            : compacted;
+    }
+
+    // A lifted temporary can become a save/restore pair when stack
+    // compaction assigns the intervening constructor its final register.
+    // The constructor must neither read nor write the temporary, and its
+    // destination must leave the original argument live. The tail call
+    // kills every X register beyond its argument list.
+    private static byte[]? RemoveTerminalTupleSaves(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
+    {
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int i = 0; i + 3 < body.Count; i++)
+        {
+            if (body[i] is not
+                {
+                    Definition.Opcode: Move, Operands: [
+                    { Kind: BeamOperandParameters.X } source, { Kind: BeamOperandParameters.X } temporary]
+                }
+                || body[i + 1] is not { Definition.Opcode: PutTuple, Operands: [var destination, ..] fields }
+                || body[i + 2] is not { Definition.Opcode: Move, Operands: [var reload, var restored] }
+                || !SameProjectionRegister(temporary, reload) || !SameProjectionRegister(source, restored)
+                || SameProjectionRegister(destination, source) || fields.Any(field => SameProjectionRegister(field, temporary)))
+            {
+                continue;
+            }
+
+            int next = i + 3;
+            while (next < body.Count && body[next].Definition.Opcode == Line)
+            {
+                next++;
+            }
+
+            if (next >= body.Count || body[next] is not
+                {
+                    Definition.Opcode: TailLocalCall or TailExternalCall or TailLocalCallWithFrame or TailExternalCallWithFrame,
+                    Operands: [var arity, ..]
+                }
+                || temporary.Value < arity.Value || source.Value >= arity.Value)
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..body[i].Offset]);
+            output.Write(code.Span[body[i + 1].Offset..body[i + 2].Offset]);
+            copied = body[i + 3].Offset;
+            i += 2;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
     }
 
     private static bool HasUnusedInteriorSlot(IReadOnlyList<BeamInstruction> body, int start, int end)

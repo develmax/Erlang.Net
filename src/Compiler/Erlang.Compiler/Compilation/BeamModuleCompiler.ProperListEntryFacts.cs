@@ -789,6 +789,19 @@ internal sealed partial class BeamModuleCompiler
                         return BooleanSuccess;
                     }
 
+                    // beam_bounds:bounds/3. On the success edge of band a
+                    // nonnegative mask bounds every possible integer input,
+                    // including negative integers with infinite sign extension.
+                    if (binary.Operator == ErlangOperators.BitwiseAnd)
+                    {
+                        var mask = rightOperand.Integer is { Lower: >= 0 } rightRange ? rightRange
+                            : leftOperand.Integer is { Lower: >= 0 } leftRange ? leftRange : ((long Lower, long Upper)?)null;
+                        if (mask is { } bound)
+                        {
+                            return new Fact(Shape.NonList, (0, bound.Upper), ProvenInteger: true);
+                        }
+                    }
+
                     // Successful integer-only operators do not require integer input
                     // proofs. Their failure edges never produce a value for a caller.
                     if (trackAlternatives && binary.Operator is ErlangOperators.Remainder or ErlangOperators.IntegerDivide
@@ -966,6 +979,13 @@ internal sealed partial class BeamModuleCompiler
                 return results.GetValueOrDefault(signature);
             }
 
+            if (signature is (AutoImportNames.IolistSize, 1) && owner.ResolvesErlangBif(call))
+            {
+                // Repeated sublists can make the result larger than a
+                // machine word. Only the integer kind is needed here.
+                return Fact.UnboundedInteger;
+            }
+
             // beam_call_types preserves the map shape on every normal
             // return of with/2 and without/2. Invalid arguments still fail.
             if (!call.DynamicRemote && call.Module == MapModuleNames.Module && arguments.Length == 2
@@ -1030,7 +1050,7 @@ internal sealed partial class BeamModuleCompiler
                 && (arguments.Length == 1 && (call.Function == ListModuleNames.Flatten
                         || includeListResults && call.Function == ListModuleNames.Reverse)
                     || arguments.Length == 2 && (call.Function == ListModuleNames.Subtract
-                        || includeListResults && call.Function == ListModuleNames.Map)))
+                        || includeListResults && call.Function is ListModuleNames.Map or ListModuleNames.Filter)))
             {
                 // These list producers return a proper list on success. Errors
                 // at their original call cannot enter a subsequent callee.
