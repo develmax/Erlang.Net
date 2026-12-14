@@ -607,6 +607,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitNestedReplyColumns(function)
                     || TryEmitGuardedOutcomeMap(function, failure)
                     || TryEmitThreadedMapCalls(function, failure)
+                    || TryEmitProtectedEntryValues(function)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
@@ -8757,14 +8758,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
+                                {
+                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Value: Pattern.Variable number, Specification:
-                                        {
-                                            Type: BitSegmentTypes.Integer,
-                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                            Size: Expr.Variable width
-                                        }
-                                    }]
+                                        Type: BitSegmentTypes.Integer,
+                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                        Size: Expr.Variable width
+                                    }
+                                }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result
@@ -10197,7 +10198,8 @@ internal sealed partial class BeamModuleCompiler
             bool allowConstructedArgument = false,
             bool allowFunctionArgument = false,
             bool allowControlTransfer = false,
-            int preparedOperand = -1
+            int preparedOperand = -1,
+            bool allowProtectedClockConversion = false
         )
         {
             string? module;
@@ -10233,7 +10235,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            if (allowTermToBinary && IsTermToBinaryCall(call) && HasSimpleDecodeArguments(call))
+            if (allowProtectedClockConversion && call is
+                {
+                    Module: ErlangModuleNames.Module, Function: ConvertClockUnitFunction,
+                    DynamicRemote: false, Arguments.Count: 3
+                } && call.Arguments.All(arg => arg is Expr.Variable || AttributeLiteral.TryNormalizeConstant(arg, out _)))
+            {
+                module = ErlangModuleNames.Module;
+            }
+            else if (allowTermToBinary && IsTermToBinaryCall(call) && HasSimpleDecodeArguments(call))
             {
                 module = ErlangModuleNames.Module;
             }

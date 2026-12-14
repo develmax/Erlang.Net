@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2189 reuses the C# entry call planner, constant binding checks and ordered register moves. Pinned Apache-2.0 OTP beam_ssa_opt shrink_try and beam_ssa_codegen cg_try guide lifetime and landing register choices. No new dependency. [Validation](validation/part-2189-protected-entry-values/README.md).
+
 Part 2188 reuses C# local call worklist, terminal carrier reuse, entry guards and frame trimmer and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_core_to_ssa and beam_trim guide disjoint tests, product types and continuation frames. No new dependency. [Validation](validation/part-2188-guarded-application-calls/README.md).
 
 Part 2187 reuses C# register classification, tuple-shape analysis, call chains and the existing frame trimmer and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_core_to_ssa and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2187-checked-pair-projections/README.md).

@@ -10049,6 +10049,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedEntryValues = "Retire incoming values only when both success and exception handlers are independent of them.";
+
+    private static void VerifyProtectedEntryValues()
+    {
+        const string source = """
+            -module(protected_values).
+            -export([send/1,lookup/2,unwrap/2,safe/2,relay/1,keep/2,collision/2,convert/2,consume/1,clock/1,seed/0]).
+            send(X) -> try ?MODULE:convert(task,X) catch exit:Why -> {down,Why} end.
+            lookup(A,B) -> try ?MODULE:convert(A,B) of V -> {value,V} catch _:_ -> none end.
+            unwrap(A,B) -> try ?MODULE:convert(A,B) catch throw:T -> T end.
+            safe(A,B) -> try ?MODULE:convert(A,B) catch error:badarg -> [] end.
+            relay(X) -> try consume(X) of V -> V catch _:_ -> {error,refused} end.
+            keep(A,B) -> try ?MODULE:convert(A,B) catch exit:_ -> B end.
+            collision(A,B) -> try ?MODULE:convert(A,B) catch exit:B -> yes end.
+            convert(task,X) -> consume(X);
+            convert(throw,X) -> throw(X);
+            convert(leave,X) -> exit(X);
+            convert(fixed,_) -> exit(fixed);
+            convert(bad,X) -> error(X);
+            convert(_,X) -> X.
+            consume(stop) -> exit(stopped);
+            consume(no) -> error(no);
+            consume(X) -> X.
+            clock(Unit) ->
+                try erlang:convert_time_unit(1,native,Unit) of _ -> [] catch error:_ -> invalid end.
+            seed() ->
+                A = task,
+                B = {fixed,1},
+                try ?MODULE:convert(A,B) catch error:_ -> [] end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_values.erl"));
+        if (!Body("send").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("lookup").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("safe").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("unwrap").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("relay").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("clock").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("seed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("keep").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("collision").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("send").Any(op => Opcode(op) == Raise)
+            || !Body("safe").Any(op => Opcode(op) == Raise)
+            || Body("lookup").Any(op => Opcode(op) == Raise))
+        {
+            throw new InvalidOperationException(WrongProtectedEntryValues);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -10235,6 +10292,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyQueuedPairInputs();
         VerifyOutcomeRowFields();
         VerifyRecursiveMapInputs();
+        VerifyProtectedEntryValues();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

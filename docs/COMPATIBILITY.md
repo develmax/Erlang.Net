@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2189 matches 920/1649 normalized functions on 48 candidates and 384/1185 on the 12 related paths. ERTS checks include one protected-call fixture and 15 release probes. Inlining budgets remain approximate. [Validation](validation/part-2189-protected-entry-values/README.md).
+
 Part 2188 matches 916/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. Recursive field inference tracks a single tuple level. Inlining budgets remain approximate. [Validation](validation/part-2188-guarded-application-calls/README.md).
 
 Part 2187 matches 900/1649 normalized functions on 48 candidates and 331/331 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2187-checked-pair-projections/README.md).

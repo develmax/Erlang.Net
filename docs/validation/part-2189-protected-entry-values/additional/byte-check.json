@@ -1,0 +1,98 @@
+[
+  {
+    "beam": "lib\\debugger-7.0\\ebin\\dbg_ieval.beam",
+    "equal": false,
+    "referenceBytes": 121828,
+    "generatedBytes": 131832,
+    "referenceSha256": "db2485fdd05cd3f595ffc118450d9704760873291aa0c67ab81dab0950f4dcd5",
+    "generatedSha256": "69404fa6e126931a9965b09443cc8d0379f4f223de24ab4e06c7804bed2b2147"
+  },
+  {
+    "beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_dataflow.beam",
+    "equal": false,
+    "referenceBytes": 175448,
+    "generatedBytes": 181448,
+    "referenceSha256": "176cc8b01f5debfdac3f185fff78ec8753da49560144a23f65f969e9025ff8ce",
+    "generatedSha256": "9c2abc38eacf43f537b413bc642bc5c47e85a5bba0a338689d44f1cbf081c869"
+  },
+  {
+    "beam": "lib\\inets-9.8\\ebin\\httpc_handler.beam",
+    "equal": false,
+    "referenceBytes": 65648,
+    "generatedBytes": 68860,
+    "referenceSha256": "75fcaeba4daf30619d84a2ba5b5e3612ceb09af75b4d0937017a6411f72dcd0f",
+    "generatedSha256": "c59265f83aa67792669b9ce3bdbec32733f1556067ce56e1a8ed49913b3a7dbf"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\erl_erts_errors.beam",
+    "equal": false,
+    "referenceBytes": 65416,
+    "generatedBytes": 69816,
+    "referenceSha256": "37324777782671916072fd6f00ce2fd3148608e9d9e7b3aa9a1954af1c3ca639",
+    "generatedSha256": "e8057721cc87b10291fd734e9009a49202d1321ab8b674c9487f515d07d89034"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\gen_tcp_socket.beam",
+    "equal": false,
+    "referenceBytes": 102280,
+    "generatedBytes": 110500,
+    "referenceSha256": "26aa6598b47f9331cf7a7f2f561ba3b23d6fd3c97d21cb5e2b77185ecae96541",
+    "generatedSha256": "b7ca2bd834b5bd1d829dacd20d3559bc972c1a837a3ec0794633473ca94758b8"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\pg.beam",
+    "equal": false,
+    "referenceBytes": 21500,
+    "generatedBytes": 21548,
+    "referenceSha256": "40644fc82e95a80ee84a75de43f4735e59b204f01d1d9ec4f8767c35f6d84060",
+    "generatedSha256": "5ba1b483896f49150eec2f4d20ffb040e06b6991515020147239f499fa7f79a6"
+  },
+  {
+    "beam": "lib\\mnesia-4.27\\ebin\\mnesia_recover.beam",
+    "equal": false,
+    "referenceBytes": 45340,
+    "generatedBytes": 46916,
+    "referenceSha256": "5bdc8fdfacd79a7903c62ca8b08da175f76518c139ce4417e51748016a3edad3",
+    "generatedSha256": "773612ad25dfe1fb28afe5782b30215e6bebba7bc95702ef8a30c6e94cf48357"
+  },
+  {
+    "beam": "lib\\ssl-11.7.7\\ebin\\tls_gen_connection_1_3.beam",
+    "equal": false,
+    "referenceBytes": 37808,
+    "generatedBytes": 38772,
+    "referenceSha256": "8b05af2678d38e559c0b025d0d8ded4d7a23404aef14e08223ab94be71c8dc82",
+    "generatedSha256": "d00d36cd1528effbcc8a20c107fc30db052f74f9d7d0acb54a2fa1c980d8e638"
+  },
+  {
+    "beam": "lib\\ssl-11.7.7\\ebin\\tls_sender.beam",
+    "equal": false,
+    "referenceBytes": 51196,
+    "generatedBytes": 52912,
+    "referenceSha256": "c550a83607ec7b923aa7278cfe24473d149499f83dea33596f3232dcdb01260a",
+    "generatedSha256": "ef8e264e6ea77cf9351a86f6866f47c6ed74fc9ccc8dacb31fc9929664ff2b7c"
+  },
+  {
+    "beam": "lib\\stdlib-8.1\\ebin\\beam_lib.beam",
+    "equal": false,
+    "referenceBytes": 62780,
+    "generatedBytes": 64324,
+    "referenceSha256": "07cb8742ce7016360914ddaafca4cd5ccccd97badd16c093e483318011531e14",
+    "generatedSha256": "43aee2ff9285efd70085254477990d224f967d23885278a18df4f471e9f55ad0"
+  },
+  {
+    "beam": "lib\\stdlib-8.1\\ebin\\edlin_context.beam",
+    "equal": false,
+    "referenceBytes": 32116,
+    "generatedBytes": 34692,
+    "referenceSha256": "12d32980ed06b4f1fed139cc45e98fc94e1c37b518dca95e10ac6e372e8878f0",
+    "generatedSha256": "2e1a0ae5f75bd9ad4b4c05011b53406ae658485c3b264faa5a8df637797aefae"
+  },
+  {
+    "beam": "lib\\stdlib-8.1\\ebin\\erl_stdlib_errors.beam",
+    "equal": false,
+    "referenceBytes": 51964,
+    "generatedBytes": 54932,
+    "referenceSha256": "714fafd9dbbb12177e928d87c84d9e5e79a0ee148c15bd285747ea8bdd16dc14",
+    "generatedSha256": "5069732379ced343da9a57e9c6eb2ce41292a8954272d8a38c450ae6a0bf0bd8"
+  }
+]

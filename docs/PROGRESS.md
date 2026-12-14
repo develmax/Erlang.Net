@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2189 matches 297 of 345 Windows files with no file changes and 22 more matching functions. Another 1,021 paths remain outside the sample. [Validation](validation/part-2189-protected-entry-values/README.md).
+
 Part 2188 adds application. The same build matches 297 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2188-guarded-application-calls/README.md).
 
 Part 2187 adds snmp_generic_mnesia. The same build matches 342 of 379 checked Windows images with no loss. Another 987 paths remain outside the sample. [Validation](validation/part-2187-checked-pair-projections/README.md).

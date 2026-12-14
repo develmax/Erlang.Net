@@ -1,0 +1,28 @@
+{
+  "erl_erts_errors": {
+    "total": 63,
+    "equal": 28,
+    "old": 26,
+    "gained": [
+      "must_be_iodata/1",
+      "must_be_time_unit/1"
+    ],
+    "lost": [],
+    "changed": [
+      "must_be_iodata/1",
+      "must_be_time_unit/1"
+    ]
+  },
+  "mnesia_recover": {
+    "total": 93,
+    "equal": 42,
+    "old": 41,
+    "gained": [
+      "get_master_node_info/0"
+    ],
+    "lost": [],
+    "changed": [
+      "get_master_node_info/0"
+    ]
+  }
+}
