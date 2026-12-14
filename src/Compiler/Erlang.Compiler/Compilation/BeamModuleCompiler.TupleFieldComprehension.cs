@@ -53,6 +53,74 @@ internal sealed partial class BeamModuleCompiler
         );
     }
 
+    private sealed record CaughtListProjection(
+        Expr.Variable Source,
+        ComprehensionQualifier.Generator Generator,
+        Expr.Call Read,
+        Expr.Call Member,
+        Term Key,
+        bool Negate
+    );
+
+    private CaughtListProjection? ReadCaughtListProjection(Expr expression)
+    {
+        // A singleton expression generator evaluates the expression exactly
+        // once per outer row. Its result cannot produce a bad_generator.
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || expression is not Expr.ListComprehension
+            {
+                Items: [Expr.Tuple { Items: [Expr.Variable original, Expr.Variable result] }],
+                Qualifiers: [
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Variable item, Source: Expr.Variable source
+                } generator,
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Variable value,
+                    Source: Expr.List
+                    {
+                        Tail: null, Items: [Expr.Catch
+                        {
+                            Operand: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable argument] } read
+                        }]
+                    }
+                },
+                    ComprehensionQualifier.Filter
+                {
+                    Expression: Expr.Call
+                    {
+                        Function: "is_list", DynamicRemote: false, Arguments: [Expr.Variable guarded]
+                    } test
+                },
+                    ComprehensionQualifier.Filter { Expression: var predicate }
+                ]
+            } || !ResolvesErlangBif(test) || guarded.Name != value.Name
+            || item.Name == VariableScopeNames.Wildcard || value.Name == VariableScopeNames.Wildcard
+            || item.Name == value.Name || source.Name == item.Name || source.Name == value.Name
+            || original.Name != item.Name || result.Name != value.Name || argument.Name != item.Name)
+        {
+            return null;
+        }
+
+        bool negate = predicate is Expr.Unary { Operator: ErlangOperators.Not };
+        if ((negate ? ((Expr.Unary)predicate).Operand : predicate) is not Expr.Call
+            {
+                Module: "lists", Function: "member", DynamicRemote: false, Arguments: [var key, Expr.Variable input]
+            } member || input.Name != value.Name || !AttributeLiteral.TryNormalizeConstant(key, out Term literal))
+        {
+            return null;
+        }
+
+        return new(
+            source,
+            generator,
+            read,
+            member,
+            literal,
+            negate
+        );
+    }
+
     private (Expr Body, FunctionDefinition Helper, BeamSourceLocation Location)? ExtractListComprehensionHelper(
         FunctionDefinition function,
         Clause clause,
@@ -92,7 +160,13 @@ internal sealed partial class BeamModuleCompiler
             {
                 var projection = ReadTupleFieldComprehension(expression);
                 var mapper = projection is null ? ReadClosedListMapper(expression) : null;
-                if (projection is null
+                var caught = mapper is null && projection is null ? ReadCaughtListProjection(expression) : null;
+                if (caught is not null && !declared.Contains((caught.Read.Function, 1)))
+                {
+                    return expression;
+                }
+
+                if (projection is null && caught is null
                     && (mapper is null || !CanExtractClosedListMapper(
                         expression,
                         mapper,
@@ -103,15 +177,15 @@ internal sealed partial class BeamModuleCompiler
                     return expression;
                 }
 
-                var generator = projection?.Generator ?? mapper!.Generator;
-                var source = projection?.Source ?? mapper!.Source;
+                var generator = projection?.Generator ?? caught?.Generator ?? mapper!.Generator;
+                var source = projection?.Source ?? caught?.Source ?? mapper!.Source;
                 int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
                     : comprehension.PreprocessorLine != 0 ? comprehension.PreprocessorLine
                     : comprehension.Source?.Line ?? location.Line;
                 helperLocation = new(generator.GeneratorFile ?? comprehension.PreprocessorFile ?? location.File, line);
                 helper = new(name, 1, [new([new Pattern.Variable(source.Name)], null, expression)])
                 {
-                    IsClosedListMapper = mapper is not null,
+                    IsClosedListMapper = mapper is not null || caught is not null,
                     HasNilTerminatedMapperResult = true
                 };
 

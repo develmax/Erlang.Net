@@ -74,6 +74,13 @@ internal static class BeamCheckedRecordPairFrameChecks
             throw new InvalidOperationException(WrongSchedule);
         }
 
+        byte[] unmarkedCall = [Line, Two, ExternalCall, Two, Zero, TestHeap, Four, One];
+        byte[] unmarked = [.. entry, .. beforeCall, .. checks, .. unmarkedCall, .. hotReturn, .. coldReturn, .. tail];
+        if (Rewrite(unmarked) is not { } compact || !compact.SequenceEqual(expected))
+        {
+            throw new InvalidOperationException(WrongSchedule);
+        }
+
         byte[] extraRoot = [.. hotReturn];
         extraRoot[5] = Y0;
         byte[] incoming =
@@ -82,6 +89,7 @@ internal static class BeamCheckedRecordPairFrameChecks
             Allocate, Three, Four, InitYRegisters, ExtendedListOperand, Three, Y0, Y1, Y2, Jump, Alternate, EndCode
         ];
         if (Rewrite([.. entry, .. beforeCall, .. checks, .. hotPrefix, .. extraRoot, .. coldReturn, .. tail]) is not null
+            || Rewrite([.. entry, .. beforeCall, .. checks, .. unmarkedCall, .. extraRoot, .. coldReturn, .. tail]) is not null
             || Rewrite([.. entry, .. beforeCall, .. checks, .. hotPrefix, .. hotReturn, .. coldReturn, .. incoming]) is not null)
         {
             throw new InvalidOperationException(RewroteControl);

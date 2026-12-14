@@ -183,7 +183,8 @@ internal sealed partial class BeamModuleCompiler
         int start,
         int end,
         Dictionary<int, int> labels,
-        int? functionFailure = null
+        int? functionFailure = null,
+        bool mapDispatch = false
     )
     {
         var pending = new Stack<(int Index, bool Visited)>();
@@ -235,7 +236,8 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                if (!(IsEntryFramePredicate(opcode) || opcode is SelectValue or SelectTupleArity or Jump)
+                if (!(IsEntryFramePredicate(opcode) || opcode is SelectValue or SelectTupleArity or Jump
+                    || mapDispatch && opcode is GetMapElements or HasMapFields)
                     || !labels.TryGetValue((int)operand.Value, out int target) || target <= step.Index)
                 {
                     return null;

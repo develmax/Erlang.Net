@@ -1,0 +1,22 @@
+# Part 2164 — Terminal projections and cleanup lifetimes
+
+Base 7400d202a417fcdfc585ff027d5765f9d53e9354. Windows OTP 29.1.1 ad05823719d77c8faee87348ea39513d4e2f99c5. Compiler SHA-256 360F84040FF5A7B2FBC81708C31C8382B65613E073D7E4F43AF58008A6D8E0BD, SDK 10.0.400, runtime 10.0.11, 2026-12-14.
+
+| Fresh Erlang.BeamCorpus --modules-file --jobs 1 | Equal | Different | Unsupported | SourceRejected | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [36-path sample](package/byte-check.json) | 6 | 30 | 0 | 0 | 15.575 |
+| [Earlier matches](controls/byte-check.json) | 747 | 0 | 0 | 0 | 166.541 |
+
+New whole-file matches are erl_ddll, ssh_fsm_userauth_client, ex_aui, ex_button, ex_dialogs, ex_listCtrl. No losses among the controls, including the initial 12, the next 48, the following 72, three additional paths, the gains from Parts 2149 to 2163, and 535 additional paths from Part 2159. prim_eval uses the assembly input. Total 753 equal and 30 different on 783 distinct paths. These measurements exclude 583 paths. Each invocation used a fresh output directory without compilation result reuse. An independent byte comparison verified every reported outcome and captured both hashes and sizes.
+
+A [complete diagnostic snapshot](../part-2161-guarded-scans/census/README.md) now covers the 1,366 paths on the earlier Part 2159 compiler. It is recorded separately from this measurement.
+
+## Instructions and behavior
+
+[Normalized functions](delta.json) increased from 408 to 434 of 1103 on a mixed baseline of 30 residuals from [Part 2163](../part-2163-overload-guards/README.md) and six paths from the Part 2159 diagnostic group 0, with 0 losses. The rank-opcode-differences.eval reader reused reference decoding. [Residuals](differences.tsv) include extra definitions. [Groups](groups.json) assign the first differing instruction to a candidate pass for investigation.
+
+[Native checks](native/results.json) loaded and exercised both images in separate one-scheduler Windows VMs for 10 pairs. The release probes exercise code changes, malformed events, driver metadata and callback mode. No GUI, key exchange or native driver modification was attempted. Four independent fixtures check receive order, ignored messages, malformed inputs, case failures, exception cleanup, signed remainders and duplicate pattern variables. All ten output pairs agree. Normalized fixture matches total 19/36 (receive_columns 9/11, paired_exits 0/5, cleanup_paths 2/8, remainder_effects 8/12). These differences include allocation, helper instructions and labels. See [diagnostics](initial/package/). No library-wide behavioral claim follows from these checks.
+
+## Local validation and failures
+
+[Iterations a to c](initial/) matched one, three and three complete files. Iteration d confirmed the remaining trim on ex_button alone. A [separate probe](initial/prior/) exposed a stale Y read while building a list containing the previous result. check_args received [] instead of yes. [Iteration e](initial/e/report.json) consumed X0 before spilling and corrected a separate exchange between overlapping constructor values. The [parent compiler](initial/parent-focused.log) failed regression assertions. The [concurrent test run](initial/e-focused.log) copied the previous d DLL (7ACC7B18) before e completed and reproduced the cleanup error. The [recheck](initial/fixed-focused.log) on e passed 3/3. The final build also rejects unstored constructor returns and adds guard failure coverage. The [explicit selection](selected-tests.txt) initially passed 1,620/1621. [One test](focused-775.log) invoked TrimLinearStackFrames by reflection using the previous argument count. Updated the test adapter and added positive and negative checks for earlier trimming. An [isolated test build](trim-test-build.log) initially lacked Erlang.Runtime.dll with project references disabled. Seeded a separate test directory with the same dependencies and [rebuilt](trim-ready-build.log). The [single affected test](trim-recheck.log) passed on the same compiler build. SDK layout, [source checks](source-admission.json), [resource plan](source-resource.json), [MFA bindings](mfa.json) and [readiness](readiness-result.json) passed. Only checksum values changed in the three workflows. Part 2129 remains the full regression baseline. Final connected regression and uncached 1,366-path comparison remain pending. Automatic inlining budgets remain approximate.

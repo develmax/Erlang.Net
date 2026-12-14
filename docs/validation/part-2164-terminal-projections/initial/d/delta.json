@@ -1,0 +1,23 @@
+{
+  "ex_button": {
+    "total": 20,
+    "equal": 20,
+    "old": 15,
+    "gained": [
+      "'-do_init/1-lc$^0/1-0-'/2",
+      "'-do_init/1-lc$^4/1-4-'/2",
+      "'-do_init/1-lc$^5/1-5-'/2",
+      "do_init/1",
+      "handle_event/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_init/1-lc$^0/1-0-'/2",
+      "'-do_init/1-lc$^4/1-4-'/2",
+      "'-do_init/1-lc$^4/1-4-'/3",
+      "'-do_init/1-lc$^5/1-5-'/2",
+      "do_init/1",
+      "handle_event/2"
+    ]
+  }
+}

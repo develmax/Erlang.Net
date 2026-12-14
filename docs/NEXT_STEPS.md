@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared guard prefixes and protected calls and the 30 local residuals. Retain the 753 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2164-terminal-projections/README.md).
+
 Continue with terminal calls and retained projections and the 30 local residuals. Retain the 747 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2163-overload-guards/README.md).
 
 Continue with generated wx overloads and the 30 local residuals. Retain the 743 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2162-singleton-columns/README.md).

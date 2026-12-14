@@ -16,8 +16,34 @@ internal sealed partial class BeamModuleCompiler
             };
             var (clause, empty) = entry;
             if (clause is not { Guard: null, Body: Expr.List { Tail: null } list }
-                || !HasUnconditionalParameters(clause) || list.Items.Count < 2
-                || list.Items[0] is not Expr.Call first)
+                || !HasUnconditionalParameters(clause) || list.Items.Count < 2)
+            {
+                return false;
+            }
+
+            // A literal tag has no effects. Evaluate the calls in source order
+            // and build the tagged pairs with the list in one heap check.
+            Term[]? tags = null;
+            if (list.Items[0] is Expr.Tuple)
+            {
+                tags = new Term[list.Items.Count];
+                var calls = new Expr[list.Items.Count];
+                for (int index = 0; index < calls.Length; index++)
+                {
+                    if (list.Items[index] is not Expr.Tuple { Items: [var tag, Expr.Call read] }
+                        || !TryFoldSourceConstant(tag, out var key))
+                    {
+                        return false;
+                    }
+
+                    tags[index] = key;
+                    calls[index] = read;
+                }
+
+                list = list with { Items = calls };
+            }
+
+            if (list.Items[0] is not Expr.Call first)
             {
                 return false;
             }
@@ -137,10 +163,35 @@ internal sealed partial class BeamModuleCompiler
                     );
                 }
                 var loads = swap ? plan.SavedInputs!.Skip(1).ToList() : plan.SavedInputs;
+                if (tags is not null && plan.Moves.Count == 0 && loads is [{ Destination: 0, Source: var source }])
+                {
+                    ReloadOutgoingY(source, 0);
+                    loads = null;
+                }
+
                 owner.EmitOrderedTailMoves(plan.Moves, plan.Constants, loads);
                 owner.EmitCallLine(plan.Call, previous);
                 Call(plan.Module, plan.Call.Function, plan.Call.Arguments.Count);
                 previous = CallLocation(plan.Call, previous);
+            }
+
+            if (tags is not null)
+            {
+                const int pairWords = 3;
+                EmitOwnedRecordHeap(tags.Length * (pairWords + ConsHeapWords), 1);
+                for (int index = tags.Length - 1; index >= 0; index--)
+                {
+                    bool last = index == tags.Length - 1;
+                    int pair = last ? 0 : 1;
+                    owner.EmitTupleHeader(XRegisterTag, 2, pair);
+                    owner.LiteralOperand(tags[index]);
+                    owner.Operand(last ? XRegisterTag : YRegisterTag, last ? 0 : steps[index].Slot);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, pair), last ? null : 0, 0);
+                }
+
+                owner.EmitFrameReturn(frame);
+
+                return true;
             }
 
             owner.Op(TestHeap, BeamWire.UnsignedTag, list.Items.Count * ConsHeapWords);

@@ -64,15 +64,48 @@ internal static class BeamTerminalEffectCallTrimChecks
             throw new InvalidOperationException("A dead slot that is written later blocks the highest candidate relocation.");
         }
 
+        byte[] prefix =
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                3
+            ),
+            Allocate, U(3), U(3), Move, X(0), Y(0), Move, X(1), Y(1), Move, X(2), Y(2),
+            PutList, Y(0), X(1), X(0)
+        ];
+        byte[] invoke = [Line, U(1), LocalCall, U(1), F(2)];
+        byte[] finish = [Move, Y(0), X(0), Deallocate, U(1), Return, EndCode];
+        byte[] earlier =
+        [
+            .. prefix, InitYRegisters, ExtendedListOperand, U(1), Y(0), .. invoke,
+            TrimFrame, U(2), U(1), .. finish
+        ];
+        byte[] expected =
+        [
+            .. prefix, TrimFrame, U(1), U(2), .. invoke, TrimFrame, U(1), U(1), .. finish
+        ];
+        if (RewriteLinear(earlier, beforeListRelease: true) is not { } actual || !actual.SequenceEqual(expected)
+            || RewriteLinear(expected, beforeListRelease: true) is not null
+            || RewriteLinear([
+                .. prefix, InitYRegisters, ExtendedListOperand, U(1), Y(1), .. invoke,
+                TrimFrame, U(2), U(1), .. finish
+            ], beforeListRelease: true) is not null)
+        {
+            throw new InvalidOperationException(Mismatch);
+        }
+
         return Task.CompletedTask;
 
-        byte[]? RewriteLinear(byte[] bytes) => (byte[]?)Call(
+        byte[]? RewriteLinear(byte[] bytes, bool beforeListRelease = false) => (byte[]?)Call(
             compiler,
             "TrimLinearStackFrames",
             new ReadOnlyMemory<byte>(bytes),
             3,
             null,
-            null
+            null,
+            beforeListRelease
         );
 
         byte[]? Rewrite(byte[] bytes) => (byte[]?)Call(

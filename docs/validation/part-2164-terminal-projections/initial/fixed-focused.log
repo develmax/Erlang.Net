@@ -1,0 +1,5 @@
+{"Partial":true,"SelectedCount":3,"TotalCount":10718}
+PASS compiler/beam/forwards-checked-call-pair-across-record-update
+PASS compiler/beam/compacts-locally-owned-checked-record-pair-frame
+PASS compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+3/3 passed

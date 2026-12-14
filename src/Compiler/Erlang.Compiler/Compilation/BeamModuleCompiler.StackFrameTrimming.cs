@@ -8,7 +8,8 @@ internal sealed partial class BeamModuleCompiler
         ReadOnlyMemory<byte> code,
         int labelCount,
         IReadOnlySet<int>? eligibleInitializations = null,
-        IReadOnlySet<(string Name, int Arity)>? selected = null
+        IReadOnlySet<(string Name, int Arity)>? selected = null,
+        bool beforeListRelease = false
     )
     {
         var stackOperands = new List<(int Start, int End, int Slot)>();
@@ -38,7 +39,7 @@ internal sealed partial class BeamModuleCompiler
         string[] atomNames = atoms.OrderBy(entry => entry.Value).Select(entry => entry.Key).ToArray();
 
         var safeFailures = new HashSet<int>();
-        for (int index = body.Count - 2; index >= 0; index--)
+        for (int index = body.Count - 2; !beforeListRelease && index >= 0; index--)
         {
             if (body[index].Definition.Opcode != Label)
             {
@@ -92,6 +93,15 @@ internal sealed partial class BeamModuleCompiler
                 TailDynamicApply => 1,
                 _ => -1
             };
+            if (beforeListRelease)
+            {
+                // A later trim fixes all retained slots. Search for relocations
+                // only inside its discarded prefix. Renumber the whole interval,
+                // then reduce the existing trim by exactly the same amount.
+                frameOperand = currentOpcode == TrimFrame
+                    && body[end].Operands is [{ Value.Sign: > 0 }, { Value.Sign: > 0 }] ? 0 : -1;
+            }
+
             if (skip || hasExceptionHandler || frameOperand < 0)
             {
                 continue;
@@ -113,6 +123,11 @@ internal sealed partial class BeamModuleCompiler
             {
                 BeamInstruction instruction = body[start];
                 byte opcode = instruction.Definition.Opcode;
+                if (beforeListRelease && opcode is not (LocalCall or Line or InitYRegisters or Move or PutList or TestHeap))
+                {
+                    break;
+                }
+
                 if (opcode is LocalCall or ExternalCall or DynamicApply or CallFun or CallFunTyped)
                 {
                     hasCall = true;
@@ -131,6 +146,7 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 if (opcode == InitYRegisters && hasCall
+                    && (!beforeListRelease || IsConsumedConstructorList(body, start, end))
                     && (eligibleInitializations is null || eligibleInitializations.Contains(instruction.Offset)))
                 {
                     var killed = instruction.Operands.Skip(1).Select(operand => (int)operand.Value).ToHashSet();
@@ -164,7 +180,9 @@ internal sealed partial class BeamModuleCompiler
                             cost += relocations.Count == 0 ? 1 : 2;
                         }
 
-                        if (cost <= killed.Count)
+                        if (cost <= killed.Count
+                            && (!beforeListRelease || trim < frame.Value && trim == killed.Count
+                                && remainingKills == 0 && relocations.All(move => move.Copy)))
                         {
                             candidate = start;
                             drop = trim;
@@ -213,6 +231,23 @@ internal sealed partial class BeamModuleCompiler
                 BeamCompactWriter.Write(output, BeamWire.UnsignedTag, frame.Value - drop);
                 output.Write(code.Span[(firstOperand + cursor.Position)..body[candidate].Offset]);
             }
+            else if (beforeListRelease && candidate >= 4
+                && body[candidate - 2].Offset >= copied
+                && HasDeferredListCapture(body, candidate, out var capture))
+            {
+                // X0 held the just-spilled result and X1 holds the list.
+                // Stage the capture in the first register beyond the arguments
+                // while both are still occupied, then order the two transfers.
+                output.Write(code.Span[copied..body[candidate - 2].Offset]);
+                var temporary = new BeamOperand(BeamOperandParameters.X, 2);
+                output.WriteByte(Move);
+                WriteRegister(output, capture);
+                WriteRegister(output, temporary);
+                output.Write(code.Span[body[candidate - 2].Offset..body[candidate - 1].Offset]);
+                output.WriteByte(Move);
+                WriteRegister(output, temporary);
+                WriteRegister(output, body[candidate - 1].Operands[1]);
+            }
             else
             {
                 output.Write(code.Span[copied..body[candidate].Offset]);
@@ -247,7 +282,13 @@ internal sealed partial class BeamModuleCompiler
             {
                 output.WriteByte(TrimFrame);
                 BeamCompactWriter.Write(output, BeamWire.UnsignedTag, drop);
-                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, frame.Value - drop);
+                var remaining = frame.Value - drop;
+                if (beforeListRelease)
+                {
+                    remaining += body[end].Operands[1].Value;
+                }
+
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, remaining);
             }
 
             copied = body[candidate + 1].Offset;
@@ -274,6 +315,11 @@ internal sealed partial class BeamModuleCompiler
 
             output.Write(code.Span[copied..(operandStart + exitOperands.Position)]);
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, frame.Value - drop);
+            if (beforeListRelease)
+            {
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, body[end].Operands[1].Value);
+            }
+
             copied = body[end + 1].Offset;
         }
 
@@ -295,6 +341,71 @@ internal sealed partial class BeamModuleCompiler
 
             return BeamTrimBifs.IsPure(atomNames[import.Module - 1], atomNames[import.Function - 1], import.Arity);
         }
+    }
+
+    private static bool IsConsumedConstructorList(IReadOnlyList<BeamInstruction> body, int clear, int end)
+    {
+        int call = clear + 1;
+        while (call < end && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        if (call >= end || body[call].Definition.Opcode != LocalCall)
+        {
+            return false;
+        }
+
+        var consumed = body[clear].Operands.Skip(1).ToHashSet();
+        int before = clear - 1;
+        while (before >= 0 && body[before] is { Definition.Opcode: Move, Operands: [_, var destination] })
+        {
+            if (consumed.Contains(destination))
+            {
+                return false;
+            }
+
+            before--;
+        }
+
+        if (before < 0 || body[before].Definition.Opcode != PutList || consumed.Count == 0)
+        {
+            return false;
+        }
+
+        while (before >= 0 && body[before] is
+            { Definition.Opcode: PutList, Operands: [var head, _, { Kind: BeamOperandParameters.X }] })
+        {
+            consumed.Remove(head);
+            before--;
+        }
+
+        return consumed.Count == 0;
+    }
+
+    private static bool HasDeferredListCapture(IReadOnlyList<BeamInstruction> body, int clear, out BeamOperand capture)
+    {
+        // IsConsumedConstructorList proved this call is immediately after
+        // the clear, with at most intervening lines. X2 dies at a binary call.
+        int call = clear + 1;
+        while (call < body.Count && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        var result = new BeamOperand(BeamOperandParameters.X, 0);
+        var list = new BeamOperand(BeamOperandParameters.X, 1);
+        capture = body[clear - 1].Operands[0];
+
+        return call < body.Count && body[call].Definition.Opcode == LocalCall && body[call].Operands[0].Value == 2
+            && capture is { Kind: BeamOperandParameters.Y, TypeIndex: null }
+            && body[clear - 1] is { Definition.Opcode: Move, Operands: [_, var target] }
+            && target == list && body[clear - 2] is { Definition.Opcode: Move, Operands: [var source, var first] }
+            && source == list && first == result
+            && body[clear - 3] is { Definition.Opcode: Move, Operands: [var spill, { Kind: BeamOperandParameters.Y } saved] }
+            && spill == result && saved != capture
+            && body[clear - 4] is { Definition.Opcode: PutList, Operands: [var head, _, var built] }
+            && head == saved && built == list;
     }
 
     private static void TrackTrimLiveness(BeamInstruction instruction, HashSet<int> live)

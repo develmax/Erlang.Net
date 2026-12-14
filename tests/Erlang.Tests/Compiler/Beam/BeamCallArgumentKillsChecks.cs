@@ -4168,6 +4168,168 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReplyColumns = "Preserve the bound reference before removing a message and share identical direct replies.";
+
+    private static void VerifyReplyColumns()
+    {
+        const string source = """
+            -module(receive_columns).
+            -export([rows/1, pairs/0, source/0, element_info/2, pending/2, direct/2, request/2]).
+            rows(Input) ->
+                [{a, ?MODULE:element_info(Input,a)},
+                 {b, ?MODULE:element_info(Input,b)},
+                 {c, ?MODULE:element_info(Input,c)}].
+            element_info(X, K) -> {X,K}.
+            source() -> {ok,[one,missing,skip,two]}.
+            pairs() ->
+                {ok,List} = ?MODULE:source(),
+                [{X,Y} || X <- List, Y <- [catch read(X)], is_list(Y), not lists:member(omit,Y)].
+            read(missing) -> error(missing);
+            read(skip) -> [omit];
+            read(X) -> [X].
+            request(R, [_|_]) -> R;
+            request(R, []) -> R.
+            pending(Result,Flags) ->
+                case ?MODULE:request(Result,[trace] ++ Flags) of
+                    {no,old} -> {no,changed};
+                    {no,X} -> {no,X};
+                    {yes,open} -> ok;
+                    {yes,ready} -> ok;
+                    {yes,pending,Ref} ->
+                        receive
+                            {done,Ref,event,_,ready} -> ok;
+                            {done,Ref,event,_,duplicate} -> {no,duplicate};
+                            {aborted,Ref,event,_,stopped} -> {no,stopped};
+                            {aborted,Ref,event,_,{failed,E}} -> {no,E}
+                        end
+                end.
+            direct(Result,Flags) ->
+                case ?MODULE:request(Result,Flags) of
+                    {no,X} -> {no,X};
+                    {yes,open} -> ok;
+                    {yes,ready} -> ok;
+                    {yes,pending,Ref} ->
+                        receive
+                            {done,Ref,event,_,ready} -> ok;
+                            {done,Ref,event,_,duplicate} -> {no,duplicate};
+                            {aborted,Ref,event,_,stopped} -> ok
+                        end
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "receive_columns.erl"));
+        var scan = Body("pending");
+        if (scan.Count(op => Opcode(op) == RemoveMessage) != 4
+            || scan.Count(op => Opcode(op) == LoopReceive) != 1
+            || Body("direct").Count(op => Opcode(op) == RemoveMessage) != 2
+            || !Body("rows").Any(op => Opcode(op) == Swap)
+            || !Body("pairs").Any(op => Opcode(op) == TailLocalCallWithFrame))
+        {
+            throw new InvalidOperationException(WrongReplyColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCleanupValues = "Build the list with the current result before spilling it and keep cleanup inputs through the raise.";
+
+    private static void VerifyCleanupValues()
+    {
+        const string source = """
+            -module(cleanup_paths).
+            -export([make/1,copy/1,check_args/2,apply_step/1,report/2,release/1]).
+            make(X) ->
+                A=?MODULE:copy(X),
+                B=?MODULE:copy(b),
+                try
+                    C=?MODULE:copy(X),
+                    ?MODULE:check_args(A,[{value,C}]),
+                    ?MODULE:apply_step(A),
+                    {B,{state,A,B,C,X}}
+                catch
+                    Kind:Reason:Trace ->
+                        ?MODULE:report(caught,[Reason,Trace]),
+                        ?MODULE:release(B),
+                        ?MODULE:release(A),
+                        erlang:raise(Kind,Reason,Trace)
+                end.
+            copy(X) -> X.
+            check_args(X,[{value,X}]) -> ok.
+            apply_step(fail) -> error(broken);
+            apply_step(_) -> ok.
+            report(Tag,[Reason,Trace]) -> put(log,[Tag,Reason,is_list(Trace)]).
+            release(Item) -> put(log,[Item|get(log)]).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cleanup_paths.erl"));
+        var build = Body("make");
+        var firstTuple = build.First(op => Opcode(op) == PutTuple);
+        var field = Items(firstTuple, "Operands").Last();
+        if ((string)Property(field, "Kind") != "x" || Value(field) != 0
+            || build.Count(op => Opcode(op) == TrimFrame) != 2
+            || build.Count(op => Opcode(op) == BuildStacktrace) != 1
+            || !build.Any(op => Opcode(op) == TryCase))
+        {
+            throw new InvalidOperationException(WrongCleanupValues);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRemainderEffects = "A failed remainder guard falls through while an expression keeps its exception and effect order.";
+
+    private static void VerifyRemainderEffects()
+    {
+        const string source = """
+            -module(remainder_effects).
+            -export([effect/2,write_item/3,guarded/2,bad/1,repeat/2,project/2]).
+            effect(A,B) ->
+                case A rem 4 of
+                    1 -> ?MODULE:write_item(B,A,1);
+                    2 -> ?MODULE:write_item(B,A,2), ?MODULE:write_item(B,A,after_call);
+                    _ -> ?MODULE:write_item(B,A,other)
+                end.
+            write_item(B,A,Tag) -> put(list,[{B,A,Tag}|get(list)]),Tag.
+            guarded(A,B) when A rem 4 =:= 2 -> B;
+            guarded(_,_) -> no.
+            bad(B) -> [?MODULE:write_item(B,A,A) || A <- improper()].
+            improper() -> [1|bad].
+            repeat(B,L) -> [?MODULE:write_item(B,A,A) || {A,A} <- L],ok.
+            project(B,L) -> [?MODULE:write_item(B,A,C) || {A,C} <- L],ok.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "remainder_effects.erl"));
+        var arms = Body("effect");
+        var guard = Body("guarded").Single(op => Opcode(op) == GcBifTwo);
+        if (arms.Count(op => Opcode(op) == Swap) != 3
+            || Value(Items(arms.Single(op => Opcode(op) == GcBifTwo), "Operands").First()) != 0
+            || Value(Items(guard, "Operands").First()) == 0
+            || !Body("-repeat/2-lc$^0/1-0-").Any(op => Opcode(op) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongRemainderEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -4262,6 +4424,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLateModuleTail();
         VerifyDimensionColumns();
         VerifyCommandIndex();
+        VerifyReplyColumns();
+        VerifyCleanupValues();
+        VerifyRemainderEffects();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

@@ -1601,6 +1601,7 @@ internal sealed partial class BeamModuleCompiler(
 
         code = ProjectAliasedTupleGuardElements(code, labelCount) ?? code;
         code = OrderDisjointNilAndIntegerEntries(code, labelCount) ?? code;
+        code = MoveColdBooleanCaseFailures(code, labelCount, mixedExitsOnly: true) ?? code;
         code = ReorderFinalLineLocations(code, labelCount) ?? code;
         code = ReuseCheckedTupleAfterFieldEffect(code, labelCount) ?? code;
         code = ForwardNestedRecordUpdateRelay(code, labelCount) ?? code;
@@ -1889,6 +1890,15 @@ internal sealed partial class BeamModuleCompiler(
         code = ScheduleRetiredCallInputs(code, labelCount);
         code = FoldPackedCallExchanges(code, labelCount) ?? code;
         code = OrderIndependentListJoins(code, labelCount) ?? code;
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(PutList)
+            && code.Span.Contains(InitYRegisters) && code.Span.Contains(TrimFrame))
+        {
+            while (TrimLinearStackFrames(code, labelCount, beforeListRelease: true) is { } earlier)
+            {
+                code = earlier;
+            }
+        }
+
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

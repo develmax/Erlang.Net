@@ -1253,7 +1253,11 @@ internal sealed partial class BeamModuleCompiler
             var constants = ReadDominatingHelperConstants(
                 parentClause,
                 comprehension,
-                allowListComprehensionPrefix: discarded && IsComputedDiscardedListSource(source),
+                allowListComprehensionPrefix: discarded && (IsComputedDiscardedListSource(source)
+                    || SsaTypeInferenceEnabled && comprehension.Qualifiers.Count == 1 && source is Expr.Variable prior
+                        && HasProperListBinding(parentClause, comprehension, prior.Name)
+                        && mapped is Expr.Call { DynamicRemote: false } direct
+                        && direct.Arguments.All(argument => argument is Expr.Variable or Expr.Literal)),
                 allowFixedListComprehensionPrefix: independent && !lexicalElement && SsaTypeInferenceEnabled
                     && IsFixedListComprehensionBinding(parentClause, comprehension)
             );
@@ -1344,6 +1348,20 @@ internal sealed partial class BeamModuleCompiler
                 projection?.Arity ?? 2,
                 projection?.Tag
             );
+        if (discarded && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !generator.Strict
+            && appendTail is null && comprehension.Qualifiers.Count == 1 && item is Pattern.Tuple elements
+            && source is Expr.List { Tail: null } && elements.Items.All(field => field is Pattern.Variable))
+        {
+            hasProvenTupleInput = HasProvenTupleGenerator(
+                source,
+                parentClause,
+                comprehension,
+                localFunctions,
+                elements.Items.Count,
+                null
+            );
+        }
+
         bool hasProvenTupleFilterInput = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && !generator.Strict && !discarded && appendTail is null && captures.Length == 0
             && item is Pattern.Variable filteredItem && mapped is Expr.Variable retained && retained.Name == filteredItem.Name
@@ -1414,7 +1432,27 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        bool properSource = provenCells || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
+        // A closed nullary call with a proper list as its only result
+        // cannot reach bad_generator. Keep the call and its failure edge.
+        static bool IsProperProducerBody(Expr expression)
+        {
+            if (expression is not Expr.Literal literal)
+                return expression is Expr.List { Tail: null or Expr.Literal { Value: Nil } };
+
+            Term rest = literal.Value;
+            while (rest is Cons cell)
+                rest = cell.Tail;
+
+            return rest is Nil;
+        }
+
+        bool closedListSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
+            && source is Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 0 } factory
+            && !IsDeclaredNative((factory.Function, 0))
+            && localFunctions.TryGetValue((factory.Function, 0), out var producerDefinition)
+            && producerDefinition.Clauses is [{ Guard: null, Patterns: [], Body: var literalList }]
+            && IsProperProducerBody(literalList);
+        bool properSource = provenCells || closedListSource || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
                 && source is Expr.Call { Module: null, DynamicRemote: false, Arguments: [_, var seedList] } fold
                 && IsNilExpression(seedList) && !IsDeclaredNative((fold.Function, 2))
@@ -2086,13 +2124,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle

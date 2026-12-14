@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=erl_ddll,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+"Loading was cancelled from other process"=M:format_error(load_cancelled),
+{ok,Drivers}=M:loaded_drivers(),
+true=is_list(Drivers),
+true=is_list(M:info()),
+{error,badarg}=Reason(fun()->M:info(nonexistent_entry) end),
+io:format("ok ~p~n",[M]),halt().

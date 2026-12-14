@@ -1,0 +1,100 @@
+{
+  "erl_ddll": {
+    "total": 23,
+    "equal": 23,
+    "old": 18,
+    "gained": [
+      "'-info/0-lc$^0/1-0-'/1",
+      "do_load_driver/3",
+      "do_unload_driver/2",
+      "info/0",
+      "info/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-info/0-lc$^0/1-0-'/1",
+      "do_load_driver/3",
+      "do_unload_driver/2",
+      "info/0",
+      "info/1"
+    ]
+  },
+  "ex_aui": {
+    "total": 14,
+    "equal": 13,
+    "old": 10,
+    "gained": [
+      "create_notebook/3",
+      "create_pane/3",
+      "handle_event/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_notebook/3",
+      "create_pane/3",
+      "handle_event/2"
+    ]
+  },
+  "ex_button": {
+    "total": 20,
+    "equal": 19,
+    "old": 15,
+    "gained": [
+      "'-do_init/1-lc$^0/1-0-'/2",
+      "'-do_init/1-lc$^4/1-4-'/2",
+      "'-do_init/1-lc$^5/1-5-'/2",
+      "handle_event/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_init/1-lc$^0/1-0-'/2",
+      "'-do_init/1-lc$^4/1-4-'/2",
+      "'-do_init/1-lc$^4/1-4-'/3",
+      "'-do_init/1-lc$^5/1-5-'/2",
+      "do_init/1",
+      "handle_event/2"
+    ]
+  },
+  "ex_dialogs": {
+    "total": 15,
+    "equal": 13,
+    "old": 11,
+    "gained": [
+      "'-do_init/1-fun-0-'/2",
+      "'-handle_event/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_init/1-fun-0-'/2",
+      "'-handle_event/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "ex_listCtrl": {
+    "total": 19,
+    "equal": 17,
+    "old": 12,
+    "gained": [
+      "'-create_list_ctrl/2-fun-0-'/2",
+      "'-do_init/1-fun-1-'/2",
+      "'-do_init/1-fun-2-'/3",
+      "'-do_init/1-fun-3-'/3",
+      "'-do_init/1-fun-4-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-create_list_ctrl/2-fun-0-'/2",
+      "'-do_init/1-fun-1-'/2",
+      "'-do_init/1-fun-2-'/3",
+      "'-do_init/1-fun-3-'/3",
+      "'-do_init/1-fun-4-'/3"
+    ]
+  },
+  "ssh_fsm_userauth_client": {
+    "total": 8,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}
