@@ -301,6 +301,44 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        private EntryCall? ReadSavedLeadingEffect(Expr expression, Erlang.Pattern.Variable item)
+        {
+            if (expression is not Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable input, ..] } call
+                || input.Name != item.Name)
+            {
+                return null;
+            }
+
+            if (!TryResolveOrdinaryCallTarget(call, out var target))
+            {
+                if (call.Function != AutoImportNames.MonitorNode || call.Arguments.Count != 2 || !owner.ResolvesErlangBif(call))
+                {
+                    return null;
+                }
+
+                target = ErlangModuleNames.Module;
+            }
+
+            var constants = new List<(int Destination, Term Value)>();
+            foreach (var argument in call.Arguments.Skip(1))
+            {
+                if (!AttributeLiteral.TryNormalizeConstant(argument, out var constant))
+                {
+                    return null;
+                }
+
+                constants.Add((constants.Count + 1, constant));
+            }
+
+            return new EntryCall(
+                call,
+                target,
+                [],
+                constants,
+                [(0, 0)]
+            );
+        }
+
         private Action? ReadGuardedStateAppend(Expr.Case choice, Erlang.Pattern.Variable item, Erlang.Pattern.Variable state)
         {
             if (choice.Value is not Expr.Call
@@ -332,40 +370,12 @@ internal sealed partial class BeamModuleCompiler
             var effects = new List<EntryCall>();
             foreach (var expression in sequence.Items.SkipLast(1))
             {
-                if (expression is not Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable input, ..] } call
-                    || input.Name != item.Name)
+                if (ReadSavedLeadingEffect(expression, item) is not { } effect)
                 {
                     return null;
                 }
 
-                if (!TryResolveOrdinaryCallTarget(call, out var target))
-                {
-                    if (call.Function != AutoImportNames.MonitorNode || call.Arguments.Count != 2 || !owner.ResolvesErlangBif(call))
-                    {
-                        return null;
-                    }
-
-                    target = ErlangModuleNames.Module;
-                }
-
-                var constants = new List<(int Destination, Term Value)>();
-                foreach (var argument in call.Arguments.Skip(1))
-                {
-                    if (!AttributeLiteral.TryNormalizeConstant(argument, out var constant))
-                    {
-                        return null;
-                    }
-
-                    constants.Add((constants.Count + 1, constant));
-                }
-
-                effects.Add(new EntryCall(
-                    call,
-                    target,
-                    [],
-                    constants,
-                    [(0, 0)]
-                ));
+                effects.Add(effect);
             }
 
             return () =>

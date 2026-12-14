@@ -1,0 +1,175 @@
+{"Partial":true,"SelectedCount":155,"TotalCount":10718}
+PASS compiler/beam/map-allocation-keeps-call-result-root
+PASS compiler/beam/map-root-preserves-earlier-frame-compaction
+PASS compiler/beam/orders-literal-and-preceding-result-arguments
+PASS compiler/beam/local-success-atom-or-tuple-result
+PASS compiler/beam/ordinary-entry-call-composes-scratch-copy
+PASS compiler/beam/keeps-single-key-map-leaf-projections-frameless
+PASS compiler/beam/orders-ordinary-lines-by-final-instruction-use
+PASS compiler/beam/keeps-guarded-float-base-arm-frameless
+PASS compiler/beam/keeps-protected-list-construction-result-in-x0
+PASS compiler/beam/keeps-the-original-map-register-across-constructor-joins
+PASS compiler/beam/orders-independent-arguments-around-a-retained-call-result
+PASS compiler/beam/keeps-safe-call-line-analysis-through-safe-bif0
+PASS compiler/beam/list-conversion-types-its-successful-bif-consumer
+PASS compiler/beam/lifts-comprehensions-with-bound-append-tails
+PASS compiler/beam/lifts-list-generators-with-adjacent-guard-filters
+PASS compiler/beam/joins-private-atom-and-tuple-selector-entry-types
+PASS compiler/beam/localizes-a-checked-record-frame-to-its-call
+PASS compiler/beam/localizes-the-call-frame-before-a-record-join
+PASS compiler/beam/localizes-a-checked-list-guard-frame
+PASS compiler/beam/narrows-private-entry-and-singleton-call-dispatch
+PASS compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers
+PASS compiler/beam/orders-shared-record-roots-by-ssa-field-identity
+PASS compiler/beam/keeps-terminal-closure-captures-in-call-result-register
+PASS compiler/beam/lifts-flat-tuple-record-list-results
+PASS compiler/beam/lifts-list-helpers-through-grouped-atom-columns
+PASS compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures
+PASS compiler/beam/lifts-list-siblings-in-tuple-record-field-order
+PASS compiler/beam/lifts-list-siblings-through-literal-tuple-choices
+PASS compiler/beam/loads-checked-single-use-fields-into-call-registers
+PASS compiler/beam/lifts-strict-list-generators-with-ordered-siblings
+PASS compiler/beam/lifts-relaxed-tuple-generator-aliases
+PASS compiler/beam/keeps-a-release-zip-call-boundary
+PASS compiler/beam/orders-nonempty-list-before-empty-at-entry
+PASS compiler/beam/local-success-integer-result
+PASS compiler/beam/local-try-fallbacks-use-tail-calls
+PASS compiler/beam/keyfind-result-typed-tuple-test
+PASS compiler/beam/keeps-a-dead-guarded-call-payload-in-x
+PASS compiler/beam/outgoing-call-removes-dead-roundtrip
+PASS compiler/beam/nonnegative-call-result-keeps-otp-range
+PASS compiler/beam/list-result-keeps-proper-list-type
+PASS compiler/beam/orders-closed-nested-record-case-failures
+PASS compiler/beam/orders-overlapping-record-call-frame-slots
+PASS compiler/beam/orders-clause-separated-list-helpers-and-closures
+PASS compiler/beam/keeps-private-record-choice-unframed-until-the-checked-branch
+PASS compiler/beam/keeps-source-order-for-guarded-closure-definitions
+PASS compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper
+PASS compiler/beam/keeps-owned-writable-roots-across-an-element-call
+PASS compiler/beam/orders-guarded-constructor-and-closure-helpers
+PASS compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction
+PASS compiler/beam/keeps-source-owned-supervisor-arguments-and-protected-results
+PASS compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch
+PASS compiler/beam/keeps-supervisor-call-results-and-badmatch-frames
+PASS compiler/beam/keeps-tagged-tuples-live-until-the-selected-field-is-needed
+PASS compiler/beam/keeps-checked-cons-projections-and-owned-call-results
+PASS compiler/beam/orders-local-remote-and-return-atom-branches
+PASS compiler/beam/keeps-a-closed-list-callback-in-registers
+PASS compiler/beam/keeps-typed-float-rounding-operands-and-captures
+PASS compiler/beam/keeps-callback-fold-state-in-two-constructor-slots
+PASS compiler/beam/keeps-a-closed-mappers-input-in-an-outgoing-register
+PASS compiler/beam/keeps-short-protected-projections-in-call-registers
+PASS compiler/beam/keeps-private-singleton-nested-capture-arity
+PASS compiler/beam/orders-late-argument-zero-after-independent-frame-kills
+PASS compiler/beam/orders-checked-entry-frame-roots-and-delays-call-result-copies
+PASS compiler/beam/orders-nested-list-generator-siblings
+PASS compiler/beam/matches-tuple-outer-list-generators
+PASS compiler/beam/orders-existing-retired-y-roots-at-ordinary-calls
+PASS compiler/beam/keeps-guarded-record-boolean-effects-in-registers
+PASS compiler/beam/keeps-repeated-tagged-state-retries-in-source-order
+PASS compiler/beam/orders-constant-arguments-after-dictionary-list-producers
+PASS compiler/beam/keeps-outer-handler-through-caught-atom-selection
+PASS compiler/beam/keeps-gc-bif-in-final-call-argument
+PASS compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters
+PASS compiler/beam/orders-named-call-captures-in-lifted-callback
+PASS compiler/beam/names-opaque-inline-callback-after-core
+PASS compiler/beam/orders-independent-literal-copies-by-the-join-peer
+PASS compiler/beam/orders-checked-projections-before-tail-argument-cycles
+PASS compiler/beam/outlines-owned-projection-badmatches-in-otp-order
+PASS compiler/beam/keeps-saved-call-result-in-x0-through-literal-arguments
+PASS compiler/beam/lifts-list-mappers-with-closed-bitstring-operands
+PASS compiler/beam/keeps-closure-and-fused-append-helper-ordinals
+PASS compiler/beam/lifts-map-generators-that-project-list-values
+PASS compiler/beam/moves-positional-arithmetic-before-checked-call-frame
+PASS compiler/beam/lifts-nested-tuple-alias-list-generators
+PASS compiler/beam/orders-checked-payload-stack-loads-before-the-clear
+PASS compiler/beam/lowers-prepared-map-defaults-in-value-positions
+PASS compiler/beam/keeps-call-result-in-x-for-closed-boolean-list-return
+PASS compiler/beam/orders-disjoint-caught-tuple-and-atom-results
+PASS compiler/beam/orders-registers-in-exclusive-arity-selection-arms
+PASS compiler/beam/lowers-prepared-terminal-map-default-lookups
+PASS compiler/beam/lowers-static-map-aliases
+PASS compiler/beam/orders-retained-checked-entry-frame-slots
+PASS compiler/beam/joins-two-protected-tuple-guard-values-in-source-order
+PASS compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless
+PASS compiler/beam/joins-protected-record-guard-alternatives-before-tail
+PASS compiler/beam/omits-unused-fields-from-aliased-tuple-entry
+PASS compiler/beam/keeps-checked-payload-carrier-rooted-at-call-entry
+PASS compiler/beam/orders-straight-call-closure-captures-by-core-name
+PASS compiler/beam/keeps-received-message-across-one-owned-try
+PASS compiler/beam/keeps-literal-map-entry-and-tail-call-frameless
+PASS compiler/beam/keeps-singleton-tuple-list-returns-unframed
+PASS compiler/beam/keeps-ordered-take-pair-in-its-accumulator
+PASS compiler/beam/keeps-checked-pair-callback-roots-per-list-result
+PASS compiler/beam/keeps-a-checked-tuple-guard-fold-in-x
+PASS compiler/beam/keeps-the-original-tuple-root-through-entry-allocation
+PASS compiler/beam/keeps-a-projected-call-argument-in-its-original-register
+PASS compiler/beam/orders-an-inner-checked-return-before-outer-exits
+PASS compiler/beam/keeps-tagged-guard-payload-inside-its-owning-tail
+PASS compiler/beam/keeps-a-selected-saved-value-in-its-frame-slot
+PASS compiler/beam/keeps-a-computed-comprehension-tail-on-its-branch
+PASS compiler/beam/lifts-dependent-variable-pairs-from-a-map-zip
+PASS compiler/beam/lifts-lexically-owned-map-iterator-pairs
+PASS compiler/beam/orders-trimmed-call-result-arguments
+PASS compiler/beam/keeps-call-only-grouped-tuple-fields-in-x
+PASS compiler/beam/keeps-nonfailing-tuple-construction-outside-protected-calls
+PASS compiler/beam/orders-relocated-line-entries-by-first-use
+PASS compiler/beam/keeps-only-values-used-after-checked-entry-effects
+PASS compiler/beam/keeps-closed-tuple-match-outside-protected-dispatch
+PASS compiler/beam/nested-branch-copy-schedule
+PASS compiler/beam/omits-unused-tuple-projections-in-mixed-entry-patterns
+PASS compiler/beam/owned-atom-entry-retains-lifted-capture-order
+PASS compiler/beam/keeps-range-checked-forwarded-choice-in-registers
+PASS compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic
+PASS compiler/beam/orders-closed-selector-arms-with-a-literal-exit
+PASS compiler/beam/orders-an-exact-call-comparison-before-its-literal
+PASS compiler/beam/nested-record-effect-dispatch
+PASS compiler/beam/keeps-checked-handler-tuples-until-field-use
+PASS compiler/beam/keeps-checked-record-callback-protection
+PASS compiler/beam/lifts-strict-tuple-aliases-and-independent-list-siblings
+PASS compiler/beam/keeps-exact-catch-registers-with-literal-call-arguments
+PASS compiler/beam/lifts-computed-sources-for-discarded-list-effects
+PASS compiler/beam/known-local-boolean-dispatch-enters-true-tail-first
+PASS compiler/beam/orders-one-register-and-constant-tail-arguments
+PASS compiler/beam/keeps-literal-arguments-in-optional-record-calls
+PASS compiler/beam/keeps-bounded-optional-record-results-in-the-field-join
+PASS compiler/beam/keeps-call-results-in-terminal-argument-registers
+PASS compiler/beam/keeps-guarded-comprehension-failure-frames
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.IO.InvalidDataException: Invalid external term in literal table
+ ---> Erlang.ErlangException: badarg
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 789
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 730
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 745
+   at Erlang.ExternalTermFormat.Reader.Read(Int32 depth) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 778
+   at Erlang.ExternalTermFormat.ReadMeasured(ReadOnlySpan`1 data, EtfDecodeOptions options, Int32 maxBytes, Boolean strict) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 194
+   at Erlang.ExternalTermFormat.DecodePacket(ReadOnlySpan`1 data, EtfDecodeOptions options, Int32 maxBytes, Boolean strict) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 159
+   at Erlang.ExternalTermFormat.DecodeOne(ReadOnlySpan`1 data, EtfDecodeOptions options, Int32 maxBytes) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Serialization\ExternalTermFormat\ExternalTermFormat.cs:line 106
+   at Erlang.BeamLiteralReader.Read(ReadOnlyMemory`1 payload, EtfDecodeOptions decoding) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamLiteralReader.cs:line 31
+   --- End of inner exception stack trace ---
+   at Erlang.BeamLiteralReader.Read(ReadOnlyMemory`1 payload, EtfDecodeOptions decoding) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamLiteralReader.cs:line 35
+   at Erlang.BeamStructureReader.Read(ReadOnlyMemory`1 input, EtfDecodeOptions decoding) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamStructureReader.cs:line 29
+   at Erlang.BeamModule.Prepare(ReadOnlyMemory`1 bytes, BeamDependencySelection dependencies) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamModule.cs:line 47
+   at Erlang.BeamModule.Prepare(ReadOnlyMemory`1 bytes) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamModule.cs:line 41
+   at Erlang.Tests.BeamBinaryHostAccess.Code(Byte[] image) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\Binary\BeamBinaryHostAccess.cs:line 61
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyCheckedMapCallbacks() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 6857
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 7489
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+PASS compiler/beam/orders-independent-tuple-projections
+PASS compiler/beam/keeps-a-checked-cons-tail-in-the-call-frame
+PASS compiler/beam/keeps-inline-table-callbacks-framed-and-protected
+PASS compiler/beam/orders-guarded-closure-definitions-across-declared-references
+PASS compiler/beam/keeps-named-and-bounded-record-fields-live-until-optional-encoding
+PASS compiler/beam/orders-appended-literal-tail-arguments
+PASS compiler/beam/localizes-guarded-receive-recurrence-frames
+PASS compiler/beam/orders-saved-call-results-and-list-construction
+PASS compiler/beam/keeps-raw-checked-call-payload-before-destructive-projections
+PASS compiler/beam/keeps-reverse-fold-length-types-proven-across-callers
+PASS compiler/beam/keeps-a-bounded-record-remainder-and-forwarded-choice-in-live-registers
+PASS compiler/beam/keeps-mixed-defaults-and-integer-bounds-in-compact-sequence-frames
+PASS compiler/beam/numbers-final-labels-in-physical-order
+PASS compiler/beam/orders-tables-from-final-physical-instructions
+PASS compiler/beam/lays-out-independent-field-selector-arms-in-reverse-postorder
+PASS compiler/beam/keeps-protected-wx-class-selection-across-index-and-map-arms
+PASS compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test
+PASS compiler/beam/nested-guard-tests-before-other-projections
+154/155 passed

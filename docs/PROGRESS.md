@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2176 adds whole-file matches for error_logger, heart. The final sample has 2 equal and 46 different. The preceding build retained 802 controls. [Validation](validation/part-2176-map-mailbox/README.md).
+
 Part 2175 adds 3 whole-file matches across the Megaco binary transformers and retains 799 controls. All 802 checked Windows paths match. [Validation](validation/part-2175-record-transformations/README.md).
 
 Part 2174 adds 3 whole-file matches across the Megaco BER codecs and retains 796 controls. All 799 checked Windows paths match. [Validation](validation/part-2174-ber-record-columns/README.md).

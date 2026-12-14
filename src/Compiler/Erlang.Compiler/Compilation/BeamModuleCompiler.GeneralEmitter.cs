@@ -731,6 +731,33 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitTransformedRecordFields(function, failure)
                     || TryEmitProjectedPairFold(function, failure)
                     || TryEmitPositiveLengthTail(function, failure)
+                    || TryEmitRetainedMapCall(function)
+                    || TryEmitNestedMapAlternatives(function)
+                    || TryEmitBoundedAtomResult(function)
+                    || TryEmitSharedPairSelector(function)
+                    || TryEmitClosedProbeBranches(function, failure)
+                    || TryEmitLiteralMapEntry(function, failure)
+                    || TryEmitMapColumnFallback(function)
+                    || TryEmitMatchedMapBypass(function)
+                    || TryEmitProjectedPairEnvelope(function, failure)
+                    || TryEmitSelectedPairMaps(function)
+                    || TryEmitProbedPairAlternatives(function, failure)
+                    || TryEmitProtectedMapAlternatives(function)
+                    || TryEmitGuardedMapEffects(function, failure)
+                    || TryEmitNestedMapRelays(function)
+                    || TryEmitConstructedSendBranches(function)
+                    || TryEmitRetainedMailboxEffect(function)
+                    || TryEmitProjectedMailboxReplies(function)
+                    || TryEmitCheckedProjectionSend(function, failure)
+                    || TryEmitLiteralSpineFold(function)
+                    || TryEmitInvariantSpineEffects(function)
+                    || TryEmitInvariantApplyPair(function)
+                    || TryEmitCaughtRecordDispatch(function)
+                    || TryEmitLookupArgumentList(function)
+                    || TryEmitNestedListAlternative(function)
+                    || TryEmitStateMailbox(function)
+                    || TryEmitProtectedPairHandshake(function)
+                    || TryEmitRetainedArgumentSend(function, failure)
                     || TryEmitProjectedPrefixTree(function)
                     || TryEmitExcludedInterval(function)
                     || TryEmitFreshPrefixUpdates(function, failure)
@@ -2817,8 +2844,13 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
+            if (recursiveClosure is null && function.Clauses.Count == 1 && TryEmitEntryRegisterSend(clauses[0]))
+            {
+                return;
+            }
+
             if (recursiveClosure is null && function.Arity > 0 && function.Clauses.Count == 1
-                && (TryEmitEntryRegisterSend(clauses[0]) || TryEmitEntryConstructedSend(clauses[0], functionInfo)
+                && (TryEmitEntryConstructedSend(clauses[0], functionInfo)
                     || TryEmitDeferredRecordList(clauses[0], functionInfo)
                     || TryEmitTupleEntryWithRegisterFields(
                         clauses[0],

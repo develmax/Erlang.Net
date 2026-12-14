@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2176 matches 733/1649 reference functions on 48 candidates. Windows ERTS probes cover 14 pairs. The 802 controls preceded the final binary-unit correction. Source forms and inlining budgets remain bounded. [Validation](validation/part-2176-map-mailbox/README.md).
+
 Part 2175 matches 689/689 normalized reference functions on three binary transformers. All 799 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. A separate 48-path diagnostic found 48 different files. Another 516 are unmeasured. Automatic inlining budgets remain approximate. [Validation](validation/part-2175-record-transformations/README.md).
 
 Part 2174 matches 2193/2193 normalized reference functions on three BER codecs. All 796 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. The combined measurements exclude 567 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2174-ber-record-columns/README.md).

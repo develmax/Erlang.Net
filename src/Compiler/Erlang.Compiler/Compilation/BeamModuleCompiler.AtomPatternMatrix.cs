@@ -595,8 +595,21 @@ internal sealed partial class BeamModuleCompiler
         {
             if (function.Arity != 2 || function.Clauses is not [_, _, .., { Guard: null } fallback]
                 || fallback.Patterns is not [Pattern.Variable firstDefault, Pattern.Variable secondDefault]
-                || firstDefault.Name == secondDefault.Name && firstDefault.Name != VariableScopeNames.Wildcard
-                || fallback.Body is not Expr.Literal { Value: Atom defaultAtom })
+                || firstDefault.Name == secondDefault.Name && firstDefault.Name != VariableScopeNames.Wildcard)
+            {
+                return false;
+            }
+
+            // The default arm can forward an untouched input. Both selector columns
+            // are pure tests, so the value is still live on every rejection edge.
+            AtomMatrixResult? defaultResult = fallback.Body switch
+            {
+                Expr.Literal { Value: Atom atom } => new(atom, -1),
+                Expr.Variable read when read.Name == secondDefault.Name && !IsWildcard(secondDefault) => new(null, 1),
+                Expr.Variable read when read.Name == firstDefault.Name && !IsWildcard(firstDefault) => new(null, 0),
+                _ => null
+            };
+            if (defaultResult is null)
             {
                 return false;
             }
@@ -639,7 +652,6 @@ internal sealed partial class BeamModuleCompiler
 
             var atomOrder = Comparer<Atom>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
             var arms = groups.OrderBy(entry => entry.Key, atomOrder).ToArray();
-            var defaultResult = new AtomMatrixResult(defaultAtom, -1);
             foreach (var (_, rows) in arms)
             {
                 if (rows.Count > 1)
@@ -691,7 +703,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         owner.EmitConstant(value, 0);
                     }
-                    else
+                    else if (result.Register != 0)
                     {
                         owner.MoveRegister(
                             XRegisterTag,

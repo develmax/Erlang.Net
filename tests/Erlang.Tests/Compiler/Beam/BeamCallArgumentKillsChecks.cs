@@ -6651,6 +6651,707 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMapValueIntervals = "Keep a completed map across a nested call and require closed inputs before skipping checks.";
+
+    private static void VerifyMapValueIntervals()
+    {
+        const string source = """
+            -module(map_intervals).
+            -export([format/2, report/2, open/3, nested/2, keep/2, before/2, fail/2]).
+            format(F,A) -> deliver(event,#{kind=>{a,b},format=>F,args=>A},meta(info)).
+            report(T,R) -> deliver(urgent,#{kind=>{x,y},report=>R},meta(urgent,T)).
+            nested(T,K) -> meta(T,K).
+            meta(T) -> meta(T,none).
+            meta(T,K) -> enter(T,K,#{callback=>fun callback/1}).
+            enter(T,none,M) -> M#{key=>#{tag=>T}};
+            enter(T,K,M) -> done(T,K,M#{key=>#{tag=>T,type=>K}}).
+            open(T,none,M) -> M#{key=>#{tag=>T}};
+            open(T,K,M) -> done(T,K,M#{key=>#{tag=>T,type=>K}}).
+            done(_,_,M) -> M.
+            deliver(A,B,C) -> {A,B,C}.
+            callback(A) -> {ok,A}.
+            keep(X,Y) -> deliver(X,#{data=>X},meta(Y)).
+            before(X,Y) -> deliver(event,meta(X),#{data=>Y}).
+            fail(X,Y) -> deliver(event,#{data=>check(X)},check(Y)).
+            check({bad,E}) -> error(E);
+            check(V) -> V.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "map_intervals.erl"));
+        if (!Body("format").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("report").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Body("enter").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !Body("open").Any(op => Opcode(op) == IsMap))
+        {
+            throw new InvalidOperationException(WrongMapValueIntervals);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMapResultPaths = "Share tested tags while retaining the map on the paths that need it.";
+
+    private static void VerifyMapResultPaths()
+    {
+        const string source = """
+            -module(warning_rows).
+            -export([route/2, dispatch/3, choose/0, cap/0, apply_cap/1, fetch/3, cutoff/2, metadata/1, accept/4, rebound/1]).
+            route(red,push) -> red;
+            route(red,pull) -> erase_red;
+            route(blue,push) -> blue_push;
+            route(blue,pull) -> blue_pull;
+            route(_,Tag) -> Tag.
+
+            dispatch(active,K,V) ->
+                case ?MODULE:choose() of
+                    skip -> {K,V};
+                    T -> {route(T,K),combine(T,V)}
+                end;
+            dispatch(_,K,V) -> {K,V}.
+            choose() -> get(dispatch_mode).
+            combine(T,V) -> {T,V}.
+
+            fetch(_,_,_) -> get(depth_setting).
+            cap() ->
+                case ?MODULE:fetch(group,cap,none) of
+                    N when is_integer(N) -> max(4,N);
+                    none -> none
+                end.
+            apply_cap(V) ->
+                case cap() of
+                    none -> V;
+                    N -> ?MODULE:cutoff(V,N)
+                end.
+            cutoff(V,N) -> {V,N}.
+
+            kind(broken) -> invalid;
+            kind(V) -> is_list(V).
+            metadata(X) ->
+                {L,R} = case kind(X) of
+                    true -> {X,[]};
+                    false -> {default,[X]}
+                end,
+                Info = #{value=>X,source=>recorded},
+                ?MODULE:accept(event,L,R,#{payload=>Info,context=>[X]}).
+            accept(T,L,R,Map) -> {T,L,R,Map}.
+            rebound(X) ->
+                {L,L} = case kind(X) of
+                    true -> {X,[]};
+                    false -> {default,[X]}
+                end,
+                Info = #{value=>X,source=>recorded},
+                ?MODULE:accept(event,L,L,#{payload=>Info,context=>[X]}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "warning_rows.erl"));
+        if (!Body("cap").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("metadata").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Body("route").Count(op => Opcode(op) == SelectValue) != 3
+            || !Body("metadata").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongMapResultPaths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedMapCallbacks = "The unchecked callback must retain its frame and exception continuation.";
+
+    private static void VerifyCheckedMapCallbacks()
+    {
+        const string source = """
+            -module(probe_rows).
+            -export([add_row/1, drop_row/1, drop_raw/1, init_row/0, take_row/1, inspect_row/1, flip_row/1, fetch/1, remember/2, forward/3, check/2]).
+            fetch(K) -> get(K).
+            remember(K,V) -> put(K,V).
+            forward(K,Name,Tag) -> put(phase,{Name,Tag}), get(K).
+            check(K,X) -> put(K,X), get(confirm).
+
+            add_row(#{key:=blue}=Conf) ->
+                case init_row() of ready -> {ready,Conf}; Other -> Other end.
+            drop_row(#{key:=blue}) -> finish(), ready.
+            finish() ->
+                case get(running) of absent -> ready; _ -> erase(running), ready end.
+            drop_raw(#{key:=blue}) -> unverified(), ready.
+            unverified() -> get(confirm).
+
+            init_row() ->
+                case ?MODULE:fetch(running) of
+                    absent ->
+                        C = #{key=>blue,args=>{blue,go,[]}},
+                        case ?MODULE:check(definition,C) of
+                            {found,X} -> ready = ?MODULE:remember(recorded,X);
+                            Other -> Other
+                        end;
+                    _ -> ready
+                end.
+            take_row(Key) when is_atom(Key) ->
+                case ?MODULE:fetch(running) of
+                    P when is_pid(P) ->
+                        Old = ?MODULE:forward(reply,Key,[]),
+                        case ?MODULE:fetch(pending) of
+                            [] -> _ = ?MODULE:remember(finished,yes), done;
+                            _ -> done
+                        end,
+                        Old;
+                    _ -> idle
+                end.
+
+            keys() -> get(keys).
+            insert_row(Key,Value) -> {Key,Value}.
+            inspect_row({add,Value}) ->
+                case lists:member(named,keys()) of
+                    true -> {error,present};
+                    _ -> insert_row(named,Value)
+                end;
+            inspect_row(remove) ->
+                case ?MODULE:fetch(running) of
+                    P when is_pid(P) ->
+                        case ?MODULE:forward(reply,x,remove) of
+                            {fail,Why} -> {fail,Why};
+                            _ -> removed
+                        end;
+                    _ -> missing
+                end;
+            inspect_row(query) ->
+                case ?MODULE:fetch(running) of
+                    P when is_pid(P) ->
+                        case ?MODULE:forward(reply,x,query) of
+                            {fail,_} -> missing;
+                            X -> X
+                        end;
+                    _ -> missing
+                end.
+
+            flip_row(on) ->
+                _ = case lists:member(named,keys()) of
+                        false ->
+                            case ?MODULE:fetch(shape) of
+                                {ok,#{kind:=file,config:=#{mode:=read}}} -> ?MODULE:remember(edge,hit);
+                                _ -> ?MODULE:remember(edge,#{callbacks=>[{reverse,fun lists:reverse/1}]})
+                            end;
+                        true -> idle
+                    end,
+                done;
+            flip_row(off) ->
+                _ = ?MODULE:remember(edge,idle),
+                _ = case ?MODULE:fetch(shape) of
+                        {ok,#{kind:=file,config:=#{mode:=read}}} ->
+                            ?MODULE:remember(edge,{fun(_,_) -> skip end,on});
+                        _ -> idle
+                    end,
+                done.
+            """;
+        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "probe_rows.erl"));
+        if (Body("drop_row").Any(op => Opcode(op) == Allocate)
+            || !Body("drop_raw").Any(op => Opcode(op) == Allocate)
+            || !Body("inspect_row").Any(op => Opcode(op) == SelectValue)
+            || !Body("flip_row").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCheckedMapCallbacks);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSendOperands = "Build send operands together and preserve cycles in receiver and payload moves.";
+
+    private static void VerifySendOperands()
+    {
+        const string source = """
+            -module(message_intervals).
+            -export([named/0, nested/2, echo/2, reverse/2, retained/2, swap/2, const/1]).
+            named() -> interval_receiver ! {self(),read}, result().
+            nested(K,V) -> interval_receiver ! {self(),store,{K,V}}, result().
+            echo(P,V) -> P ! {self(),V}.
+            reverse(V,P) -> P ! {value,V}, ok.
+            retained(P,V) -> P ! {value,V}, after_send(V).
+            swap(P,V) -> P ! {P,V}, result().
+            const(P) -> P ! {self(),{command,[3]}}.
+            result() -> done.
+            after_send(V) -> {after_send,V}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "message_intervals.erl"));
+        if (!Body("reverse").Any(op => Opcode(op) == Swap)
+            || !Body("nested").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 0))
+        {
+            throw new InvalidOperationException(WrongSendOperands);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedReplies = "Project reply fields before calls and protect the live input across nested dispatch.";
+
+    private static void VerifyProjectedReplies()
+    {
+        const string source = """
+            -module(relay_columns).
+            -export([run/2, inspect/1, accept/2, choose/1, decorate/3]).
+            run(Msg,Meta) -> relay(incoming,Msg,Meta).
+            relay(L,{event,V},#{data:=#{kind:=K,mode:=T}}=M) ->
+                P = case V of #{id:=_,payload:=R} -> R; _ -> V end,
+                push(L,K,T,P,M);
+            relay(L,{event,V},#{data:=#{kind:=K}}=M) ->
+                {A,B} = case V of
+                    #{id:=_,left:=X,right:=Y} -> {X,Y};
+                    _ ->
+                        case select(M) of
+                            F when is_function(F,1) ->
+                                try F(V) of
+                                    {X,Y} when is_list(X), is_list(Y) -> {X,Y};
+                                    Other -> {invalid,[V,Other]}
+                                catch C:R:S -> {raised,[V,{C,R,S}]} end;
+                            F when is_function(F,2) ->
+                                try F(V,#{size=>size_limit(),flag=>on}) of
+                                    Text when is_list(Text) orelse is_binary(Text) -> {text,[Text]};
+                                    Other -> {invalid,[V,Other]}
+                                catch C:R -> {failed,[V,{C,R}]} end
+                        end
+                end,
+                push(L,K,A,B,M);
+            relay(L,{A,B},#{data:=#{kind:=K}}=M) when is_list(A), is_list(B) ->
+                push(L,K,A,B,M);
+            relay(_,_,_) -> skipped.
+
+            select(#{data:=#{handler:=F}}) -> F;
+            select(#{handler:=F}) -> F;
+            select(_) -> fun erlang:hd/1.
+
+            size_limit() -> get(test_limit).
+            inspect(V) -> push(test,tag,mode,item,#{owner=>p,group=>g,data=>V}).
+            push(L,K,T,P,#{owner:=From,group:=Group,data:=Params}) ->
+                {A,B} = split(L,K,T),
+                Origin = case maps:get(active,Params,false) of true -> enabled; _ -> From end,
+                ?MODULE:accept(message,{A,Group,{Origin,B,P}}).
+            split(error,K,T) -> {{error,K},T};
+            split(_,K,T) -> {K,T}.
+            accept(Tag,Value) -> {Tag,Value}.
+
+            choose(#{header:={note,_},info:=R}) when is_map(R) -> {map,[R]};
+            choose(#{header:={note,_},left:=X,right:=Y}) ->
+                try verify(X,Y) of _ -> {X,Y}
+                catch _:_ -> {failed,[X,Y]} end;
+            choose(V) -> other(V).
+            verify(throw,_) -> throw(denied);
+            verify(_,_) -> ok.
+            other(V) -> {unknown,V}.
+
+            decorate(red,T,M) -> mark(red,T,M#{color=>red});
+            decorate(blue,T,M) -> mark(blue,T,M#{color=>blue}).
+            mark(red,warm,M) -> M;
+            mark(blue,cold,M) -> M;
+            mark(_,T,M) -> M#{extra=>[T]}.
+            """;
+        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "relay_columns.erl"));
+        if (!Body("push").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("relay").Count(op => Opcode(op) == Swap) != 3
+            || Body("mark").Any(op => Opcode(op) is Allocate or AllocateHeap))
+        {
+            throw new InvalidOperationException(WrongProjectedReplies);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMailboxStateUpdates = "Retain the binary unit after a caught conversion and consume only the selected message.";
+
+    private static void VerifyMailboxStateUpdates()
+    {
+        const string source = """
+            -module(state_inbox).
+            -export([run/1]).
+            -record(st,{key,value,attribute,choices=[]}).
+            run(Sender) -> handle(Sender,#st{key=tag}).
+            handle(Owner,#st{key=K}=S) ->
+                _=touch(S),
+                receive
+                    {Client,write,Raw} ->
+                        Opt=identity(),
+                        case catch convert(Raw,Opt,Opt) of
+                            V when is_binary(V), byte_size(V) < 6 ->
+                                _=store(K,V), _=finish(K), Client ! written,
+                                handle(Owner,S#st{value=V});
+                            _ ->
+                                Client ! {invalid,{value,Raw}},
+                                handle(Owner,S)
+                        end;
+                    {Client,choose,Pair} ->
+                        case Pair of
+                            {A,B} when is_atom(A),is_atom(B) ->
+                                Client ! chosen, handle(Owner,S#st{attribute=Pair});
+                            _ ->
+                                Client ! {invalid,{pair,Pair}}, handle(Owner,S)
+                        end;
+                    {Client,names,Values} ->
+                        case collect(Values) of
+                            List when is_list(List) -> Client ! accepted, handle(Owner,S#st{choices=List});
+                            _ -> Client ! {invalid,Values}, handle(Owner,S)
+                        end;
+                    {Client,read} -> Client ! {value,load(K)}, handle(Owner,S);
+                    {Client,query} ->
+                        R=case S#st.attribute of undefined -> empty; X -> {pair,X} end,
+                        Client ! {current,R},handle(Owner,S);
+                    {Client,discard} ->
+                        Client ! discarded,handle(Owner,S#st{attribute=undefined});
+                    {Client,stop} -> complete(Client,Owner,S);
+                    _ -> handle(Owner,S)
+                after 100 -> handle(Owner,S)
+                end.
+            touch(V) -> put(latest,V).
+            store(K,V) -> put(K,V).
+            finish(K) -> put(finished,K).
+            load(K) -> get(K).
+            collect(bad) -> no;
+            collect(V) -> V.
+            identity() -> get(name).
+            convert(broken,_,_) -> error(invalid);
+            convert(Value,_,_) -> Value.
+            complete(Client,Owner,S) -> Client ! {done,Owner,S}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "state_inbox.erl"));
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var entries = Items(table, "Entries").ToArray();
+        var binary = entries.FirstOrDefault(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit);
+        if (binary is null
+            || entries.Count(entry => (int)Property(entry, "TypeUnion") == (int)Property(binary, "TypeUnion")) != 1
+            || !Body("handle").Any(op => Opcode(op) == SelectTupleArity)
+            || Body("handle").Count(op => Opcode(op) == SelectValue) != 2
+            || !Body("handle").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongMailboxStateUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedMailboxEffects = "Keep message identity through dispatch, timeout and record replacement.";
+
+    private static void VerifyProjectedMailboxEffects()
+    {
+        const string source = """
+            -module(mailbox_events).
+            -export([ticket/1, wait_ticket/1, run/1, change/2, noop/0]).
+            -record(slot,{handle,cmd = [],flags = [],hook}).
+            noop() -> ok.
+            ticket(Tag) ->
+                P = spawn(?MODULE,noop,[]),
+                self() ! {Tag,P},
+                reply_ticket(P).
+            reply_ticket(Peer) ->
+                receive
+                    {yes,Peer}=Whole -> Whole;
+                    {none,Peer} -> missing;
+                    {Why,Peer} -> {unknown,Why}
+                end.
+            wait_ticket(Key) ->
+                receive
+                    {Key,{ack,[8]}} -> ready;
+                    {done,Key,again} -> wait_ticket(Key);
+                    {done,Key,Reason} -> {failed,Reason}
+                end.
+            setup() -> put(log,[]).
+            acquire() -> get(choice).
+            finish(Parent,S) -> {Parent,S}.
+            run(Caller) -> begin_slot(Caller,ctx).
+            begin_slot(To,Parent) ->
+                setup(),
+                case catch acquire() of
+                    {found,Ref} ->
+                        To ! {created,self()},
+                        finish(Parent,#slot{handle=Ref});
+                    absent -> To ! {absent,self()};
+                    denied -> To ! {denied,self()}
+                end.
+            change(To,Handle) -> replace(To,ctx,#slot{handle=Handle,cmd=sync}).
+            retire(K) -> put(log,[K]).
+            send_step(K,Command) -> put(log,[{K,Command}|get(log)]).
+            replace(To,Parent,#slot{handle=Old}=S) ->
+                setup(),
+                case catch acquire() of
+                    {found,New} ->
+                        _ = retire(Old),
+                        receive
+                            {ready,Old,_Info} ->
+                                _ = send_step(New,S#slot.cmd),
+                                To ! {swapped,ok},
+                                finish(Parent,S#slot{handle=New})
+                        after 2 ->
+                            _ = send_step(New,S#slot.cmd),
+                            To ! {swapped,late},
+                            finish(Parent,S#slot{handle=New})
+                        end;
+                    absent -> To ! {swapped,absent}, finish(Parent,S);
+                    denied -> To ! {swapped,denied}, finish(Parent,S)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_events.erl"));
+        if (!Body("reply_ticket").Any(op => Opcode(op) == SelectValue)
+            || !Body("begin_slot").Any(op => Opcode(op) == TrimFrame)
+            || !Body("replace").Any(op => Opcode(op) == SelectValue)
+            || !Body("replace").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongProjectedMailboxEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedSends = "Validate projections before sending and preserve arbitrary list tails.";
+
+    private static void VerifyCheckedSends()
+    {
+        const string source = """
+            -module(mailbox_send).
+            -export([relay/1, stop/1, beat/1, route/2, arbitrary/2]).
+            -record(flow,{port,value,steps,check}).
+            relay(P) ->
+                P ! {self(),{query,[1]}},
+                receive {P,{reply,[2|Rest]}} -> {value,Rest} end.
+            stop(P) ->
+                _ = ping(P),
+                receive {closed,P,R} when R =/= skip -> exit(done) end.
+            ping(P) -> P ! stopping.
+            beat(#flow{port=P,steps=Steps,check=X}) ->
+                good = visit(Steps),
+                good = check(X),
+                P ! {self(),{beat,[3]}}.
+            visit([]) -> good;
+            visit([go|T]) -> put(progress,go), visit(T).
+            check(bad) -> wrong;
+            check(_) -> good.
+            route(P,none) -> encode(P,[]);
+            route(P,V) ->
+                case V of
+                    B when is_binary(B), byte_size(B) < 100 -> encode(P,B);
+                    _ -> ignore
+                end.
+            encode(P,[]) -> P ! {self(),{item,[1]}};
+            encode(P,T) -> P ! {self(),{item,[2|T]}}.
+            arbitrary(P,[]) -> P ! {self(),{test,[1]}};
+            arbitrary(P,T) -> P ! {self(),{test,[2|T]}}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_send.erl"));
+        if (!Body("beat").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("relay").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || Body("encode").Count(op => Opcode(op) == AllocateHeap) != 2
+            || Body("arbitrary").Count(op => Opcode(op) == AllocateHeap) != 2)
+        {
+            throw new InvalidOperationException(WrongCheckedSends);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedSetup = "Keep the protected call separate from the success continuation and narrow only proven field reads.";
+
+    private static void VerifyProtectedSetup()
+    {
+        const string source = """
+            -module(handshake_rows).
+            -export([fold_options/2, run_fields/2, via_unchecked/1, launched/0, probe_key/1, assemble/3, read_setting/0, handshake/0, staged/2, announce/2, ping/0]).
+            -record(sample,{options=[],callback=none}).
+
+            fold_options([],Acc) -> Acc;
+            fold_options([ping=O|Os],Acc) -> fold_options(Os,[O|Acc]);
+            fold_options(_,_) -> rejected.
+
+            verified(Os) -> fold_options(Os,[]).
+            run_fields(Os,Cb) -> update_options(Os,Cb,#sample{}).
+            update_options(Os,Cb,S) ->
+                case verified(Os) of
+                    L when is_list(L) -> update_callback(Cb,S#sample{options=L});
+                    _ -> not_options
+                end.
+            update_callback(Cb,S) ->
+                case Cb of
+                    {X,Y} when is_atom(X),is_atom(Y) -> fire(S#sample{callback=Cb});
+                    none -> fire(S);
+                    _ -> not_callback
+                end.
+            fire(#sample{options=Os,callback=Cb}) -> process_options(Os), invoke(Cb).
+            process_options([]) -> done;
+            process_options([ping|Rest]) ->
+                ok = ?MODULE:ping(),
+                process_options(Rest).
+            ping() -> put(sample_ping,true), ok.
+            invoke(Cb) ->
+                case Cb of
+                    none -> skipped;
+                    {X,Y} -> erlang:apply(X,Y,[])
+                end.
+            via_unchecked(X) -> fire_unchecked(#sample{callback=X}).
+            fire_unchecked(#sample{callback=Cb}) -> invoke_unchecked(Cb).
+            invoke_unchecked(Cb) ->
+                case Cb of
+                    none -> skipped;
+                    {X,Y} -> erlang:apply(X,Y,[])
+                end.
+
+            launched() ->
+                case ?MODULE:probe_key(sample_process) of
+                    undefined ->
+                        V = ?MODULE:assemble(group,entry,[self(),?MODULE:probe_key(sample_argument)]),
+                        finish_launch(V);
+                    V -> {existing,V}
+                end.
+            probe_key(K) -> get(K).
+            assemble(G,K,L) -> {G,K,L}.
+            finish_launch(V) -> {created,V}.
+
+            record_problem(I) -> put(sample_problem,I).
+            read_setting() ->
+                case ?MODULE:probe_key(sample_setting) of
+                    {present,[[]]} -> empty;
+                    absent -> throw(missing);
+                    {present,[[X|_]|_]} ->
+                        record_problem({{invalid,list_to_atom(X)},{config,entry,[]}}),
+                        throw(invalid)
+                end.
+
+            init_stage() -> ok.
+            segment() -> "a".
+            suffix_text() -> "b".
+            staged({input,"root:a/b"},[setting]) ->
+                case get(sample_mode) of
+                    throw_now -> throw(inside);
+                    Other -> Other
+                end.
+            announce(issued,V) -> put(sample_announced,V).
+            await_stage(V) ->
+                receive
+                    {V,go} -> ready;
+                    {V,more} -> await_stage(V);
+                    {V,stop,R} -> {failed,R}
+                end.
+            handshake() ->
+                init_stage(),
+                Input = "root:" ++ segment() ++ "/" ++ suffix_text(),
+                try ?MODULE:staged({input,Input},[setting]) of
+                    V when is_atom(V) ->
+                        case await_stage(V) of
+                            ready -> ?MODULE:announce(issued,V), {accepted,V};
+                            {failed,R} -> record_problem({{failure,R},context}), rejected
+                        end
+                catch
+                    _:R -> record_problem({{exception,R},context}), recovered
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "handshake_rows.erl"));
+        if (!Body("read_setting").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("invoke").Any(op => Opcode(op) == Swap)
+            || !Body("launched").Any(op => Opcode(op) == TrimFrame)
+            || !Body("handshake").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongProtectedSetup);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRetainedSendInputs = "Save the live continuation before sending and keep the selective receive after its leading effects.";
+
+    private static void VerifyRetainedSendInputs()
+    {
+        const string source = """
+            -module(leading_calls).
+            -export([post/2, dispatch/2, observe/1]).
+            post(P,Item) when is_pid(P) ->
+                P ! {posted,self(),Item},
+                continue(P,25,idle).
+            continue(P,N,State) -> {P,N,State}.
+            dispatch(Key,P) ->
+                P ! {self(),sent},
+                complete(Key).
+            complete(Key) -> {done,Key}.
+            observe(Source) ->
+                open(),
+                subscribe(Source,true),
+                receive {offline,Source} -> accepted() end.
+            open() -> put(active,opening).
+            subscribe(Source,Flag) -> put(active,{Source,Flag}).
+            accepted() -> erase(active).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "leading_calls.erl"));
+        if (!Body("observe").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("dispatch").Any(op => Opcode(op) == Swap)
+            || !Body("post").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1))
+        {
+            throw new InvalidOperationException(WrongRetainedSendInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -6786,6 +7487,16 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMappedInputColumns();
         VerifyOptionalProducts();
         VerifyProjectedPairFold();
+        VerifyMapValueIntervals();
+        VerifyMapResultPaths();
+        VerifyCheckedMapCallbacks();
+        VerifySendOperands();
+        VerifyProjectedReplies();
+        VerifyMailboxStateUpdates();
+        VerifyProjectedMailboxEffects();
+        VerifyCheckedSends();
+        VerifyProtectedSetup();
+        VerifyRetainedSendInputs();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

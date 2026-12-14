@@ -6,30 +6,235 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // Specialize only the nil branch at the head. The alternative
+        // retains the tail as-is, including improper list tails.
+        private bool TryEmitConstructedSendBranches(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not
+                [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable receiver, var empty],
+                    Body: Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Variable first } shortSend
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable peer, Erlang.Pattern.Variable data],
+                    Body: Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Variable second } longSend
+                }
+                ]
+                || !IsEmptyListPattern(empty) || IsWildcard(receiver) || !DistinctBindings(peer, data)
+                || first.Name != receiver.Name || second.Name != peer.Name
+                || ReadPreparedRegisterSend(shortSend, new Dictionary<string, int> { [receiver.Name] = 0 }) is not { } shortPlan
+                || ReadPreparedRegisterSend(longSend, new Dictionary<string, int> { [peer.Name] = 0, [data.Name] = 1 }) is not { } longPlan)
+            {
+                return false;
+            }
+
+            int other = Label();
+            if (HasEmptyOrBinaryColumn(function, 1))
+            {
+                int nil = ProperListTypeBits & ~ConsTypeBits;
+                owner.Op(IsNil, LabelTag, other);
+                owner.EmitTypedRegister(1, nil | MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            }
+            else
+            {
+                owner.EmitNilTest(XRegisterTag, 1, other);
+            }
+
+            Finish(shortPlan, shortSend);
+            Mark(other);
+            Finish(longPlan, longSend);
+
+            return true;
+
+            void Finish(CallArgumentConstructions plan, Expr.Binary send)
+            {
+                EmitPreparedRegisterSend(plan);
+                var at = location;
+                owner.EmitArithmeticLine(send.SourceLine, ref at);
+                owner.instructions.WriteByte(Send);
+                owner.EmitFrameReturn();
+            }
+        }
+
+        private CallArgumentConstructions? ReadPreparedRegisterSend(Expr.Binary send, Dictionary<string, int> inputs, bool preserve = true) =>
+            ReadCallArgumentConstructions(
+                [send.Left, send.Right],
+                result: -1,
+                saved: new Dictionary<string, int>(),
+                inputs: inputs,
+                preserveX0: preserve,
+                isSelf: IsReceiverSelf
+            );
+
+        private void EmitPreparedRegisterSend(CallArgumentConstructions plan)
+        {
+            EmitFrameAllocation(plan.Live, 0, plan.Constructions.Sum(construction => construction.HeapWords));
+            EmitCallArgumentConstructions(plan, -1, heapChecked: true);
+        }
+
+        // Follow the selected field rather than joining unrelated fields
+        // of the same record. An update of another field is a transparent
+        // edge. The seed and every replacement must agree with the union.
+        private bool HasEmptyOrBinaryColumn(FunctionDefinition entry, int argument)
+        {
+            if (!CanUseEntryTypeFacts() || owner.SourceModule?.DeclaredNifs is { Count: > 0 })
+            {
+                return false;
+            }
+
+            var sites = owner.atomCallSites ??= IndexAtomCallSites();
+            var work = new Stack<(FunctionDefinition Target, int Slot, (string Name, int Arity, int Index)? Field)>();
+            var visited = new HashSet<(string, int, int, (string, int, int)?)>();
+            bool binary = false;
+            bool nil = false;
+            work.Push((entry, argument, null));
+            while (work.TryPop(out var node))
+            {
+                var signature = (node.Target.Name, node.Target.Arity);
+                if (!visited.Add((signature.Name, signature.Arity, node.Slot, node.Field)))
+                {
+                    continue;
+                }
+
+                if (owner.IsDeclaredNative(signature) || owner.exportedFunctions.Contains(signature)
+                    || sites.Indirect.Contains(signature) || !sites.Direct.TryGetValue(signature, out var callers))
+                {
+                    return false;
+                }
+
+                foreach (var site in callers)
+                {
+                    if (site.InNestedScope || !Prove(site, site.Call.Arguments[node.Slot], node.Field))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return binary && nil;
+
+            bool Prove(AtomCallSites.Site site, Expr value, (string Name, int Arity, int Index)? field)
+            {
+                if (field is { } selected)
+                {
+                    if (selected.Index <= 0 || selected.Index >= selected.Arity)
+                    {
+                        return false;
+                    }
+
+                    if (value is Expr.RecordConstruction record)
+                    {
+                        value = RecordExpressions.Create(record);
+                    }
+
+                    if (value is Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, ..] } tuple)
+                    {
+                        return selected.Name == tag.Name && selected.Arity == tuple.Items.Count
+                            && Prove(site, tuple.Items[selected.Index], null);
+                    }
+
+                    if (value is Expr.RecordUpdate update && update.Name == selected.Name && update.Arity == selected.Arity)
+                    {
+                        var replacements = update.Fields.Where(item => item.Index == selected.Index).ToArray();
+
+                        return replacements.Length == 0 ? Prove(site, update.Value, field)
+                            : replacements.Length == 1 && Prove(site, replacements[0].Value, null);
+                    }
+                }
+                else if (value is Expr.RecordAccess access)
+                {
+                    return Prove(site, access.Value, (access.Name, access.Arity, access.Index));
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(value, out Term literal))
+                {
+                    if (literal is Nil)
+                    {
+                        nil = true;
+
+                        return true;
+                    }
+
+                    if (literal is BitString { IsBinary: true })
+                    {
+                        binary = true;
+
+                        return true;
+                    }
+
+                    return false;
+                }
+
+                if (value is not Expr.Variable variable || variable.Name == VariableScopeNames.Wildcard)
+                {
+                    return false;
+                }
+
+                if (field is null && LocalFunctionEntries.Walk(site.Clause.Body).Count(expr => ReferenceEquals(expr, site.Call)) == 1
+                    && (Guarded(site.Clause.Guard)
+                    || LocalFunctionEntries.Walk(site.Clause.Body).OfType<Expr.Case>().Any(choice =>
+                        choice.Clauses.Any(branch => Guarded(branch.Guard)
+                            && LocalFunctionEntries.Walk(branch.Body).Any(expr => ReferenceEquals(expr, site.Call))))))
+                {
+                    binary = true;
+
+                    return true;
+                }
+
+                for (int i = 0; i < site.Clause.Patterns.Count; i++)
+                {
+                    var pattern = site.Clause.Patterns[i];
+                    if (pattern is Erlang.Pattern.Variable forwarded && forwarded.Name == variable.Name
+                        || pattern is AliasPattern alias && TryReadPatternAlias(alias, out var bound, out _)
+                            && bound.Name == variable.Name)
+                    {
+                        work.Push((site.Caller, i, field));
+
+                        return true;
+                    }
+                }
+
+                return false;
+
+                bool Guarded(Expr? guard) => guard is not null && PredicateConjuncts(guard)
+                    .Any(test => IsDirectStateBif(test, AutoImportNames.IsBinary, variable.Name));
+            }
+        }
+
         private bool TryEmitEntryRegisterSend(Clause clause)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
-                || clause is not { Guard: null, Patterns: [Pattern.Variable receiver, ..] }
-                || receiver.Name == VariableScopeNames.Wildcard || !HasUnconditionalParameters(clause))
+                || clause.Guard is not null || !HasUnconditionalParameters(clause)
+                || clause.Patterns.Any(pattern => pattern is not Erlang.Pattern.Variable))
             {
                 return false;
             }
 
             Expr operation = clause.Body;
             Term? returnValue = null;
+            EntryCall? afterSend = null;
             if (operation is Expr.Sequence { Items: [var first, var continuation] })
             {
-                if (!AttributeLiteral.TryNormalizeConstant(continuation, out Term constant))
+                if (AttributeLiteral.TryNormalizeConstant(continuation, out Term constant))
+                {
+                    returnValue = constant;
+                }
+                else if (continuation is Expr.Call call && ReadEntryCall(call, []) is { } terminal)
+                {
+                    // No incoming value may be required after the send
+                    // clobbers the argument registers.
+                    afterSend = terminal;
+                }
+                else
                 {
                     return false;
                 }
 
                 operation = first;
-                returnValue = constant;
             }
 
-            if (operation is not Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Variable destination } send
-                || receiver.Name != destination.Name)
+            if (operation is not Expr.Binary { Operator: ErlangOperators.Send } send
+                || send.Left is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(send.Left, out _))
             {
                 return false;
             }
@@ -45,12 +250,14 @@ internal sealed partial class BeamModuleCompiler
             }
 
             const int messageRegister = 1;
-            if (AttributeLiteral.TryNormalizeConstant(send.Right, out Term message))
+            bool inPlace = send.Left is Expr.Variable destination && inputs.TryGetValue(destination.Name, out int original)
+                && original == 0;
+            if (inPlace && AttributeLiteral.TryNormalizeConstant(send.Right, out Term message))
             {
                 EmitFrameAllocation(1, 0);
                 owner.EmitConstant(message, messageRegister);
             }
-            else if (send.Right is Expr.Variable payload && inputs.TryGetValue(payload.Name, out int source))
+            else if (inPlace && send.Right is Expr.Variable payload && inputs.TryGetValue(payload.Name, out int source))
             {
                 EmitFrameAllocation(source + 1, 0);
                 owner.MoveRegister(
@@ -60,16 +267,9 @@ internal sealed partial class BeamModuleCompiler
                     messageRegister
                 );
             }
-            else if (ReadCallArgumentConstructions(
-                [destination, send.Right],
-                result: -1,
-                saved: new Dictionary<string, int>(),
-                inputs: inputs,
-                preserveX0: true
-            ) is { } plan)
+            else if (ReadPreparedRegisterSend(send, inputs, inPlace) is { } plan)
             {
-                EmitFrameAllocation(plan.Live, 0, plan.Constructions.Sum(construction => construction.HeapWords));
-                EmitCallArgumentConstructions(plan, -1, heapChecked: true);
+                EmitPreparedRegisterSend(plan);
             }
             else
             {
@@ -80,6 +280,14 @@ internal sealed partial class BeamModuleCompiler
             var previous = location;
             owner.EmitArithmeticLine(send.SourceLine, ref previous);
             owner.instructions.WriteByte(Send);
+            if (afterSend is not null)
+            {
+                EmitEntryCallArguments(afterSend);
+                EmitPreparedFrameTail(afterSend, previous, 0);
+
+                return true;
+            }
+
             if (returnValue is not null)
             {
                 owner.EmitConstant(returnValue, 0);

@@ -1,0 +1,25 @@
+Error! Failed to eval: [D,L]=init:get_plain_arguments(),{ok,Lines}=file:read_file(L),Paths=string:lexemes(binary_to_list(Lines),"\r\n"),Run=fun(P)->{beam_file,M,_,_,_,F}=beam_disasm:file(filename:join(D,P)),[io:format("~s ~p ~p ~p~n",[P,M,K,A])||{function,K,A,_,Body}<-F,A=:=2,lists:any(fun({allocate,6,2})->true;(_)->false end,Body),lists:any(fun({select_tuple_arity,_,_,_})->true;(_)->false end,Body),lists:member(remove_message,Body)] end,lists:foreach(Run,Paths),io:format("checked ~p~n",[length(Paths)]),halt().
+
+Runtime terminating during boot ({{badmatch,{error,beam_lib,{file_error,"d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/residual-inputs-2176/controls/report.json.generated/lib/snmp-5.20.5/ebin/snmp_app.beam
+\nlib/os_mon-2.12/ebin/os_mon.beam
+\nlib/stdlib-8.1/ebin/log_mf_h.beam
+\nlib/asn1-5.5.2/ebin/asn1ct_func.beam
+\nlib/runtime_tools-2.5/ebin/scheduler.beam
+\nlib/diameter-2.7.2/ebin/diameter_etcp.beam
+\nlib/eunit-2.11/ebin/eunit.beam
+\nlib/kernel-11.0.4/ebin/net_adm.beam
+\nlib/tools-4.2.3/ebin/cprof.beam
+\nlib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam
+\nlib/compiler-10.0.6/ebin/sys_messages.beam
+\nlib/inets-9.8/ebin/httpd_script_env.beam
+\nlib/erts-17.1/ebin/prim_eval.beam
+\nlib/kernel-11.0.4/ebin/disk_log_sup.beam
+\nlib/mnesia-4.27/ebin/mnesia_registry.beam
+\nlib/tftp-1.3/ebin/tftp_sup.beam
+\nlib/asn1-5.5.2/ebin/asn1ct_name.beam
+\nlib/kernel-11.0.4/ebin/raw_file_io.beam
+\nlib/erts-17.1/ebin/atomics.beam
+\nlib/common_test-1.31.2/ebin/ct_hooks_lock.beam
+\nlib/inets-9.8/ebin/httpd_logg
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/residual-inputs-2176/control-scan.dump...done
