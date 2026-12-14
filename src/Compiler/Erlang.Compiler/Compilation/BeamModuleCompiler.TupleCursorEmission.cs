@@ -13,7 +13,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
 
             if (function.HasProvenRecursiveTupleInput && !function.IsRecursiveListMapper)
-                return TryEmitTupleCursorSource(function);
+                return TryEmitProvenTupleContinuation(function) || TryEmitTupleCursorSource(function);
 
             if (!function.IsRecursiveListMapper)
                 return TryEmitTupleCursorEffect(function);

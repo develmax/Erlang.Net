@@ -2904,6 +2904,149 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPayloadOrder = "A request using its projected value cannot be scheduled before the projection.";
+
+    private static void VerifyPayloadOrder()
+    {
+        const string source = """
+            -module(payload_order).
+            -export([forward/2, using/2, wrong/2, continuation/3, wrap/2]).
+            forward(X,Y) ->
+                case lookup(X) of
+                    {ok,P} -> call(P,{arg,Y});
+                    Error -> Error
+                end.
+            using(X,Y) ->
+                case lookup(X) of
+                    {ok,P} -> call(P,{P,Y});
+                    Error -> Error
+                end.
+            wrong(X,Y) ->
+                case lookup(X) of
+                    {ok,P} when is_atom(P) -> call(P,{arg,Y});
+                    Error -> Error
+                end.
+            lookup(Key) -> erlang:get(Key).
+            call(A,B) -> {A,B}.
+            continuation(A,B,C) ->
+                later(fun Next() -> later(Next,A,B,C) end,A,B,C).
+            later(F,A,B,C) -> {F,A,B,C}.
+            wrap(A,B) -> later(fun() -> B end,A,B,b).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "payload_order.erl"));
+        var forward = Body("forward");
+        int tuple = Array.FindIndex(forward, op => Opcode(op) == PutTuple);
+        var dependent = Body("using");
+        if (tuple < 0 || Opcode(forward[tuple + 1]) != GetTupleElement || forward.Any(op => Opcode(op) == Swap)
+            || Array.FindIndex(dependent, op => Opcode(op) == GetTupleElement) is not (>= 0)
+            || Array.FindIndex(dependent, op => Opcode(op) == GetTupleElement) >= Array.FindIndex(dependent, op => Opcode(op) == PutTuple)
+            || Body("-continuation/3-Next/0-0-").Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongPayloadOrder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongTupleSources = "Only consume untested tuples from a generator with a dominating exact-width producer.";
+
+    private static void VerifyTupleSources()
+    {
+        const string source = """
+            -module(tuple_sources).
+            -export([group/1, unknown/1, prefix/1]).
+            group(Input) ->
+                Pairs = [{X,N} || {X,N} <- Input, is_list(X), is_integer(N), N > 0],
+                First = [Xs || {Xs,_} <- Pairs],
+                Flat = [{X,N} || {Xs,N} <- Pairs, X <- Xs],
+                {First,Flat}.
+            unknown(Input) ->
+                Mixed = [X || X <- Input, is_tuple(X)],
+                [Y || {_,Y} <- Mixed].
+            prefix("a") -> e;
+            prefix("ab") -> b;
+            prefix("ac") -> c;
+            prefix(_) -> no.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tuple_sources.erl"));
+        var known = Body("-group/1-lc$^2/1-2-");
+        var unknown = Body("-unknown/1-lc$^1/1-1-");
+        if (known.Count(op => Opcode(op) == GetTupleElement) != 2
+            || known.Any(op => Opcode(op) is IsTuple or TestArity)
+            || !unknown.Any(op => Opcode(op) == TestArity)
+            || !Body("-group/1-lc$^0/1-0-").Any(op => Opcode(op) == TestArity))
+        {
+            throw new InvalidOperationException(WrongTupleSources);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMeasuredSegment = "Dynamic binary segment extraction needs a match context without serialized binary size metadata.";
+
+    private static void VerifyMeasuredSegment()
+    {
+        const string source = """
+            -module(measured_segment).
+            -export([scan/2]).
+            scan(Input,Mode) ->
+                maybe
+                    {yes, <<"AB",Tag:2/bytes,N:16/little>>} ?= read(Input,6),
+                    {yes, <<Body:N/bytes>>} ?= read(Input,N),
+                    try check(Body,Mode) of
+                        <<X:2/bytes,_/bits>> -> {result,X,Tag};
+                        <<_/bits>> -> short
+                    catch
+                        error:_ -> caught
+                    end
+                else
+                    {yes, <<_/bits>>} -> invalid;
+                    done -> short;
+                    {fail,_}=E -> E
+                end.
+            read({H,_},6) -> H;
+            read({_,B},_) -> B.
+            check(_,raise_it) -> erlang:error(badarg);
+            check(B,pass) -> B.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "measured_segment.erl"));
+        var scan = Body("scan");
+        var get = scan.Single(op => Opcode(op) == GetBinarySegment);
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        var operands = Items(get, "Operands").ToArray();
+        if (Property(operands[1], "TypeIndex") is not int context
+            || (int)Property(types[context], "MetadataFlags") != 0
+            || Property(operands[3], "TypeIndex") is not int width
+            || (long)Property(types[width], "Minimum") != 0 || (long)Property(types[width], "Maximum") != ushort.MaxValue)
+        {
+            throw new InvalidOperationException(WrongMeasuredSegment);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2968,6 +3111,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyAtomSchedule();
         VerifyRecordSelect();
         VerifyMailProjection();
+        VerifyPayloadOrder();
+        VerifyTupleSources();
+        VerifyMeasuredSegment();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

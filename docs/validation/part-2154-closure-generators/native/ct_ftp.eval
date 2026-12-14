@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=ct_ftp,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+P=spawn(fun Echo()->receive {'$gen_call',From,Req}->gen_server:reply(From,Req), Echo() end end),
+{send,src,dest}=M:send(P,src,dest),{recv,remote,local}=M:recv(P,remote,local),
+{cd,path}=M:cd(P,path),{ls,dir}=M:ls(P,dir),{type,binary}=M:type(P,binary),
+{delete,name}=M:delete(P,name),exit(P,shutdown),
+io:format("ok ~p~n",[M]),halt().

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2154 adds 4 whole-file matches and retains 176 controls. On 231 checked Windows paths, 180 match and 51 differ. [Validation](validation/part-2154-closure-generators/README.md).
+
 Part 2153 adds 6 whole-file matches and retains 170 controls. On 231 checked Windows paths, 176 match and 55 differ. [Validation](validation/part-2153-record-matrices/README.md).
 
 Part 2152 adds 7 whole-file matches and retains 163 controls. On 231 checked Windows paths, 170 match and 61 differ. [Validation](validation/part-2152-ordered-projections/README.md).

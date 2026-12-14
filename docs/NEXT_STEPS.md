@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2154 residuals to extend branch joins, closed result projections and list recursion on the 51 different files. Retain the 180 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2154-closure-generators/README.md).
+
 Use the Part 2153 residuals to extend closure argument ordering, tuple generators and branch joins on the 55 different files. Retain the 176 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2153-record-matrices/README.md).
 
 Use the Part 2152 residuals to extend record dispatch, joined cases and projection liveness on the 61 different files. Retain the 170 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2152-ordered-projections/README.md).

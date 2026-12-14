@@ -309,8 +309,18 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
-        if (projectedEffect)
+        if (projectedEffect || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && outer is Pattern.Tuple { Items.Count: 2 } projectedPair && projectedPair.Items.All(p => p is Pattern.Variable)
+            && captures.Length == 0 && HasPrecedingTupleProjection(
+                source,
+                clause,
+                comprehension,
+                2,
+                null
+            ))
+        {
             outerLoop = outerLoop with { HasProvenRecursiveTupleInput = true };
+        }
 
         return (parentCall, (outerLoop, outerLocation), (innerLoop, innerLocation));
 

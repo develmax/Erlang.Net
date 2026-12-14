@@ -45,6 +45,29 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 0; index + 6 < body.Count; index++)
         {
+            // A successful projection is pure. Build the independent
+            // payload directly in X1 while the source tuple is still in X0.
+            // Reading X1 in the payload would require the projected value.
+            if (index > 0 && body[index - 1].Definition.Opcode == TestHeap
+                && body[index] is { Definition.Opcode: GetTupleElement, Operands: [var payloadSource, _, var payloadField] }
+                && payloadSource == x0 && payloadField == x1
+                && body[index + 1] is { Definition.Opcode: PutTuple, Operands: [var payloadDest, _, ..] } tupleOp
+                && payloadDest == x0 && !tupleOp.Operands.Skip(2).Any(op => SameProjectionRegister(op, x1))
+                && body[index + 2] is { Definition.Opcode: Swap, Operands: [var payloadFirst, var payloadSecond] }
+                && (payloadFirst == x0 && payloadSecond == x1 || payloadFirst == x1 && payloadSecond == x0)
+                && body[index + 3].Definition.Opcode is TailLocalCallWithFrame or TailExternalCallWithFrame)
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                output.WriteByte(PutTuple);
+                WriteRegister(output, x1);
+                // The original untyped X0 operand occupies one compact byte.
+                output.Write(code.Span[(tupleOp.Offset + 2)..body[index + 2].Offset]);
+                EmitReassignedProjection(index, x0);
+                copied = body[index + 3].Offset;
+                index += 2;
+                continue;
+            }
+
             if (ReadGuardedProjectedCallArguments(body, index, ref flow) is { } guarded)
             {
                 output.Write(code.Span[copied..body[index].Offset]);

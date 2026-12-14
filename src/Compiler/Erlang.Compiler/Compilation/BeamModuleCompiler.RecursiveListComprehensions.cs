@@ -495,7 +495,10 @@ internal sealed partial class BeamModuleCompiler
                 allowStrict,
                 appendTail,
                 allowGuardedAliasSibling: orderedTupleDefinitions,
-                allowOrderedFilters: anonymous.Length == 0 && mapSibling is null && !nestedSiblings
+                allowOrderedFilters: anonymous.Length == 0 && mapSibling is null
+                    && (!nestedSiblings || !nestedCaseSiblings && comprehension.Qualifiers is [
+                        ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple, Source: Expr.Variable },
+                        ComprehensionQualifier.Filter, ..])
             );
             if (plan is not { } mapping || declared.Contains((name, mapping.Helper.Arity)))
             {
@@ -1503,6 +1506,19 @@ internal sealed partial class BeamModuleCompiler
         _ => false
     };
 
+    // A completed comprehension always returns a proper list. Its mapped
+    // value fixes each cell independently of how many filters rejected rows.
+    private static bool HasPrecedingTupleProjection(
+        Expr source,
+        Clause parent,
+        Expr.ListComprehension consumer,
+        int width,
+        Atom? tag
+    ) => source is Expr.Variable input && ReadDominatingComprehensionValue(parent, consumer, input.Name)
+            is Expr.ListComprehension { Items: [Expr.Tuple tuple] }
+        && tuple.Items.Count == width
+        && (tag is null || width > 0 && tuple.Items[0] is Expr.Literal marker && tag.Equals(marker.Value));
+
     private bool HasProvenTupleGenerator(
         Expr source,
         Clause parent,
@@ -1512,6 +1528,17 @@ internal sealed partial class BeamModuleCompiler
         Atom? tag
     )
     {
+        if (HasPrecedingTupleProjection(
+            source,
+            parent,
+            comprehension,
+            arity,
+            tag
+        ))
+        {
+            return true;
+        }
+
         if (source is Expr.Call
             {
                 Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
@@ -2033,13 +2060,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle

@@ -91,6 +91,35 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
+            if (!root && values.Count > 2 && values.TryGetValue(Nil.Value, out var onNil))
+            {
+                var present = new Dictionary<Term, PrefixDispatch>(values);
+                present.Remove(Nil.Value);
+                if (PlanPrefixDispatch(
+                    present,
+                    head,
+                    fallback,
+                    true,
+                    tail,
+                    typedList
+                ) is not { } onCons)
+                {
+                    return null;
+                }
+
+                return new(
+                    onCons.Labels + onNil.Labels + 1,
+                    register =>
+                {
+                    owner.EmitNonemptyList(register, owner.nextLabel + onCons.Labels);
+                    onCons.Emit(register);
+                    Mark(Label());
+                    Test(register, Nil.Value, fallback());
+                    onNil.Emit(register);
+                }
+                );
+            }
+
             if (!root && values.Count == 2 && values.TryGetValue(Nil.Value, out var empty))
             {
                 var longer = values.Single(pair => pair.Key is not Nil);
@@ -198,10 +227,10 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable current, Fields: [
-                        {
-                            Index: var index,
-                            Value: Expr.List { Items: [Expr.Tuple pair], Tail: Expr.RecordAccess { Value: Expr.Variable old } field }
-                        }]
+                            {
+                                Index: var index,
+                                Value: Expr.List { Items: [Expr.Tuple pair], Tail: Expr.RecordAccess { Value: Expr.Variable old } field }
+                            }]
                     } fallback
                 }
                 || !DistinctBindings(key, value, state) || !MatchesVariables(pair.Items, key, value)

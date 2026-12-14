@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=payload_order,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+put(flag,{ok,p}),{p,{arg,11}}=M:forward(flag,11),{p,{p,11}}=M:using(flag,11),
+put(flag,{ok,4}),{ok,4}=M:wrong(flag,22),undefined=M:forward(missing,5),
+{F,10,20,30}=M:continuation(10,20,30),{F,10,20,30}=F(),{W,3,8,b}=M:wrap(3,8),8=W(),
+io:format("ok ~p~n",[M]),halt().
