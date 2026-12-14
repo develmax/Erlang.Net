@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2221 preserves the length error edge for improper lists and the original stack save across a register exchange. [Validation](validation/part-2221-short-lived-call-results/README.md).
+
 Part 2220 preserves entry checks on shadowed or unknown arguments and orders loads before stack relocation. [Validation](validation/part-2220-captured-pair-facts/README.md).
 
 Part 2219 keeps X0 live until the result has been copied, then sorts contiguous stack loads. Projected arguments can reuse unmodified incoming values. [Validation](validation/part-2219-stack-call-scheduling/README.md).

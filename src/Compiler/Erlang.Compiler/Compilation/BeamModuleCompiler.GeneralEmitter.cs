@@ -556,7 +556,8 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitProductPipeline(function)
+                if (TryEmitBoundClosureArgumentTail(function)
+                    || TryEmitProductPipeline(function)
                     || TryEmitNestedProductSwitch(function, failure)
                     || TryEmitProjectedModeSwitch(function)
                     || TryEmitPairPrefixCase(function)

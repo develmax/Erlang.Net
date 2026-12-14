@@ -14140,6 +14140,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongShortResults = "Reuse only dying inputs and keep guarded length and unary call results in X0.";
+
+    private static void VerifyShortResults()
+    {
+        const string source = """
+            -module(short_results_probe).
+            -export([swap/2,measure/1,convert/1,cells/2,filter/1,carry/2,preserve/3]).
+            swap({_,_}=K,T) -> ets:insert(T,K),T.
+            measure(L) when is_list(L) -> length(L);
+            measure(I) when is_integer(I) -> I.
+            convert(X) -> pack(3,integer_to_list(X div 1000)).
+            pack(N,L) -> {N,L}.
+            cells(A,B) -> fun(V) -> [A,V,B] end.
+            filter(Xs) -> F=fun(skip)->false;(_)->true end, lists:filter(F,Xs).
+            carry(Xs,K) -> F=fun(X)-> X=/=K end, lists:filter(F,Xs).
+            preserve(A,B,C) -> [B,A,C,C].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "short_results_probe.erl"));
+        var length = Body("measure").Single(op => Opcode(op) == GcBifOne);
+        var list = Items(length, "Operands").ElementAt(3);
+        var conversion = Body("convert");
+        if (Value(Items(length, "Operands").Last()) != 0
+            || list.GetType().GetProperty("TypeIndex")!.GetValue(list) is not int
+            || !conversion.Any(op => Opcode(op) == GcBifTwo && Value(Items(op, "Operands").Last()) == 0)
+            || !conversion.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").Last()) == 1)
+            || !Body("filter").Any(op => Opcode(op) == Swap)
+            || !Body("swap").Any(op => Opcode(op) == Swap)
+            || Body("-cells/2-fun-0-").Any(op => Opcode(op) == Move))
+        {
+            throw new InvalidOperationException(WrongShortResults);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPreTrimOrder = "Sort loads on the Y slots before compaction and preserve the order of chained relocations.";
+
+    private static void VerifyPreTrimOrder()
+    {
+        var slots = BeamModuleCompiler.StackSlotsBeforeTrim(3, 4, [(2, 4)]);
+        var forwarded = BeamModuleCompiler.StackSlotsBeforeTrim(2, 3, [(0, 1), (1, 4)]);
+        var unchanged = BeamModuleCompiler.StackSlotsBeforeTrim(1, 3, []);
+        if (!slots.SequenceEqual(new[] { 3, 2, 5, 6 })
+            || !forwarded.SequenceEqual(new[] { 2, 3, 0 })
+            || !unchanged.SequenceEqual(new[] { 1, 2, 3 }))
+        {
+            throw new InvalidOperationException(WrongPreTrimOrder);
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14848,6 +14905,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRecordMapFold();
         VerifyStackCallOrder();
         VerifyPairCapture();
+        VerifyShortResults();
+        VerifyPreTrimOrder();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

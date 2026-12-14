@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=short_results_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+T=ets:new(tmp,[set]),T=M:swap({k,v},T),[{k,v}]=ets:lookup(T,k),
+3=M:measure([a,b,c]),5=M:measure(5),
+try M:measure([a|b]) of _->error(accepted) catch error:badarg -> ok end,
+try M:measure(foo) of _->error(accepted) catch error:function_clause -> ok end,
+{3,"-10"}=M:convert(-10200),
+try M:convert(bad) of _ -> error(accepted) catch error:badarith -> ok end,
+F=M:cells(a,b),[a,c,b]=F(c),[a,b]=M:filter([a,skip,b]),[b]=M:carry([a,b],a),
+[b,a,c,c]=M:preserve(a,b,c),io:format("ok~n"),halt().

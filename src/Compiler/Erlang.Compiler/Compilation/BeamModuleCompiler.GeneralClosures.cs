@@ -827,14 +827,14 @@ internal sealed partial class BeamModuleCompiler
                     Function: Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Variable input],
+                            Body: Expr.Binary
                             {
-                                Guard: null, Patterns: [Pattern.Variable input],
-                                Body: Expr.Binary
-                                {
-                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
-                                    Left: Expr.Variable variable
-                                } operation
-                            }]
+                                Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                                Left: Expr.Variable variable
+                            } operation
+                        }]
                     } fun
                 } apply
                 || IsWildcard(input) || input.Name != variable.Name
@@ -1519,6 +1519,39 @@ internal sealed partial class BeamModuleCompiler
             EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count);
 
             return true;
+        }
+
+        private bool TryEmitBoundClosureArgumentTail(FunctionDefinition function)
+        {
+            // Propagate a single-use binding before assigning registers.
+            // The original fun remains visible to the result type decision
+            // below. At the instruction level the annotation is already lost.
+            if (function.Clauses is [
+                {
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [Expr.Match
+                        {
+                            Pattern: Pattern.Variable binding,
+                            Value: Expr.Fun { SelfName: null } bound
+                        }, Expr.Call { DynamicRemote: false } use]
+                    }
+                } single] && !IsWildcard(binding)
+                && single.Patterns.All(pattern => pattern is Pattern.Variable variable && variable.Name != binding.Name))
+            {
+                var positions = use.Arguments.Select((argument, index) => (argument, index))
+                    .Where(pair => pair.argument is Expr.Variable name && name.Name == binding.Name)
+                    .Select(pair => pair.index).ToArray();
+                if (positions is [int position])
+                {
+                    var arguments = use.Arguments.ToArray();
+                    arguments[position] = bound;
+
+                    return TryEmitForwardedClosureArgumentTail(function with { Clauses = [single with { Body = use with { Arguments = arguments } }] });
+                }
+            }
+
+            return false;
         }
 
         private bool TryEmitForwardedClosureArgumentTail(FunctionDefinition function, int? failure = null)

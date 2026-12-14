@@ -1260,7 +1260,78 @@ internal sealed partial class BeamModuleCompiler
             && outgoing.Value == 3 - produced.Value && IsNonRegisterValue(constant) && constant.TypeIndex is null;
     }
 
-    private static void SortOutgoingStackLoads(IReadOnlyList<BeamInstruction> body, int[] order, bool preserveReceiver = true)
+    internal static int[] StackSlotsBeforeTrim(
+        int removed,
+        int remaining,
+        IReadOnlyList<(int Source, int Destination)> relocations
+    )
+    {
+        var original = Enumerable.Range(0, removed + remaining).ToArray();
+        foreach (var (source, destination) in relocations)
+        {
+            original[destination] = original[source];
+        }
+
+        return original[removed..];
+    }
+
+    private static int[]? ReadStackOrderBeforeCall(IReadOnlyList<BeamInstruction> body, int producer)
+    {
+        // beam_block sorted the argument loads before beam_trim compacted
+        // the frame. Replay the immediately preceding relocations as a map
+        // to the original Y numbers. Only order keys change, never operands.
+        int trim = producer - 1;
+        while (trim >= 0 && body[trim].Definition.Opcode == Line)
+        {
+            trim--;
+        }
+
+        if (trim < 1 || body[trim] is not
+            { Definition.Opcode: TrimFrame, Operands: [var removed, var remaining] }
+            || removed.Value <= 0 || remaining.Value <= 0
+            || removed.Value + remaining.Value > BeamOperandParameters.MaximumRegister)
+        {
+            return null;
+        }
+
+        var relocations = new List<(int Source, int Destination)>();
+        for (int index = trim - 1; index >= 0; index--)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } from,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } to]
+                })
+            {
+                break;
+            }
+
+            if (from.Value >= removed.Value + remaining.Value || to.Value >= removed.Value + remaining.Value)
+            {
+                return null;
+            }
+
+            relocations.Add(((int)from.Value, (int)to.Value));
+        }
+
+        if (relocations.Count == 0)
+        {
+            return null;
+        }
+
+        relocations.Reverse();
+
+        return StackSlotsBeforeTrim((int)removed.Value, (int)remaining.Value, relocations);
+    }
+
+    private static void SortOutgoingStackLoads(
+        IReadOnlyList<BeamInstruction> body,
+        int[] order,
+        bool preserveReceiver = true,
+        int[]? originalSlots = null
+    )
     {
         // OTP beam_block sorts contiguous Y-to-X loads before the final X0 move.
         int limit = preserveReceiver ? order.Length - 1 : order.Length;
@@ -1276,7 +1347,12 @@ internal sealed partial class BeamModuleCompiler
             if (last - first > 1)
             {
                 int[] sorted = order[first..last].Reverse()
-                    .OrderBy(index => body[index].Operands[0].Value)
+                    .OrderBy(index =>
+                    {
+                        int slot = (int)body[index].Operands[0].Value;
+
+                        return originalSlots is not null && slot < originalSlots.Length ? originalSlots[slot] : slot;
+                    })
                     .ToArray();
                 sorted.CopyTo(order, first);
             }
@@ -1398,7 +1474,10 @@ internal sealed partial class BeamModuleCompiler
 
         if (discardedSlots > 0 || stackInputs)
         {
-            SortOutgoingStackLoads(body, order);
+            // At least two non-result, non-receiver arguments are
+            // required for a contiguous group to change its order.
+            var originalSlots = stackInputs && arity > 3 ? ReadStackOrderBeforeCall(body, start - 1) : null;
+            SortOutgoingStackLoads(body, order, originalSlots: originalSlots);
         }
 
         return order;
