@@ -501,6 +501,9 @@ internal sealed partial class BeamModuleCompiler
                 int failure = owner.nextLabel - 2;
                 if (TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
+                    || TryEmitCommonLiteralColumn(function)
+                    || TryEmitClosedModuleMapTail(function)
+                    || TryEmitMixedByteColumn(function)
                     || TryEmitHeadOrAtomColumn(function)
                     || TryEmitMixedLiteralColumn(function)
                     || TryEmitBufferedReceive(function)

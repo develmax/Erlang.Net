@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=wire_matrix,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+2=M:lookup(unpack,a,<<11,12,2>>),5=M:lookup(unpack,b,<<11,12,5>>),
+<<11,12,2>>=M:lookup(pack,b,2),<<11,12,5>>=M:lookup(pack,b,5),
+lists:foreach(fun({A,B,C})->{error,missing}=Reason(fun()->M:lookup(A,B,C) end) end,
+[{unpack,a,<<11,12,5>>},{unpack,a,<<11,12,2,0:1>>},{unpack,a,<<11,2>>},{pack,b,2.0},{unpack,b,5},{pack,c,2}]),
+io:format("ok ~p~n",[M]),halt().

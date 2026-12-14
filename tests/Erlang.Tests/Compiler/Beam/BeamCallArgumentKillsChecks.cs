@@ -3968,6 +3968,118 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSingletonFields = "Keep the original record input for failed edits and share the literal size and index exits.";
+
+    private static void VerifySingletonFields()
+    {
+        const string source = """
+            -module(literal_fields).
+            -export([edit/2,props/1,msg/2,send/1]).
+            -record(box,{item}).
+            edit(L,R) when is_list(L) -> lists:foldl(fun edit/2,R,L);
+            edit({item,V},R) -> R#box{item=V}.
+            props(fields) -> [item];
+            props(size) -> 2;
+            props({index,item}) -> 2.
+            msg(13,turn) -> left;
+            msg(13,stop) -> right;
+            msg(_,_) -> wait.
+            send(aa) -> io_lib:write(aa);
+            send(bb) -> io_lib:write(bb);
+            send(cc) -> io_lib:write(cc);
+            send(_) -> erlang:error(no_key).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "literal_fields.erl"));
+        if (Body("edit").Count(op => Opcode(op) == IsTaggedTuple) != 2
+            || Body("edit").Any(op => Opcode(op) == Allocate)
+            || !Body("edit").Any(op => Opcode(op) == UpdateRecord)
+            || Body("props").Count(op => Opcode(op) == Return) != 2
+            || !Body("props").Any(op => Opcode(op) == ExactNotEqualTest)
+            || !Body("msg").Any(op => Opcode(op) == SelectValue)
+            || Body("msg").Count(op => Opcode(op) == ExactEqualTest) != 1
+            || Body("send").Count(op => Opcode(op) == TailExternalCall) != 4
+            || !Body("send").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongSingletonFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMixedByteDispatch = "Select a small binary group by its squeezed key, with an exact end test before each atom column.";
+
+    private static void VerifyMixedByteDispatch()
+    {
+        const string source = """
+            -module(wire_matrix).
+            -export([lookup/3]).
+            lookup(unpack,a,<<11,12,2>>) -> 2;
+            lookup(unpack,b,<<11,12,2>>) -> 2;
+            lookup(unpack,b,<<11,12,5>>) -> 5;
+            lookup(pack,a,2) -> <<11,12,2>>;
+            lookup(pack,b,2) -> <<11,12,2>>;
+            lookup(pack,b,5) -> <<11,12,5>>;
+            lookup(_,_,_) -> erlang:error(missing).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "wire_matrix.erl"));
+        var ops = Body("lookup");
+        if (ops.Count(op => Opcode(op) == BinaryMatch) != 3
+            || !ops.Any(op => Opcode(op) == SelectValue && Items(op, "Operands").Any(item => Value(item) == 0x0b0c02))
+            || ops.Count(op => Opcode(op) == SelectValue) != 4)
+        {
+            throw new InvalidOperationException(WrongMixedByteDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongLateModuleTail = "Preserve the dynamic target until the exact map update succeeds, and specialize only a proven singleton.";
+
+    private static void VerifyLateModuleTail()
+    {
+        const string source = """
+            -module(module_tail).
+            -export([run/2, open/3]).
+            run(K,Opts) -> closed(K,Opts,maps).
+            closed(K,Opts,Mod) -> Mod:get(K,Opts#{alias:=Mod}).
+            open(K,Opts,Mod) -> Mod:get(K,Opts#{alias:=Mod}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "module_tail.erl"));
+        var closed = Body("closed");
+        var open = Body("open");
+        if (closed.Any(op => Opcode(op) is Allocate or TailDynamicApply)
+            || !closed.Any(op => Opcode(op) == PutMapExact)
+            || !open.Any(op => Opcode(op) == TailDynamicApply)
+            || Array.FindIndex(open, op => Opcode(op) == PutMapExact) >= Array.FindIndex(open, op => Opcode(op) == Allocate)
+            || !open.Any(op => Opcode(op) == PutMapExact))
+        {
+            throw new InvalidOperationException(WrongLateModuleTail);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -4057,6 +4169,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyConstrainedKeyPairs();
         VerifyMeasuredPrefix();
         VerifyCursorNumbers();
+        VerifySingletonFields();
+        VerifyMixedByteDispatch();
+        VerifyLateModuleTail();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

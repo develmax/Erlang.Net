@@ -10,7 +10,7 @@ internal sealed partial class BeamModuleCompiler
         // was selected, writing it back to its own X slot is redundant.
         private bool TryEmitSharedAtomTails(FunctionDefinition function)
         {
-            if (!CanEmitClosedTryTuple(function) || function.Arity < 2
+            if (!CanEmitClosedTryTuple(function) || function.Arity < 1
                 || function.Clauses is not [var first, _, _, .., var final]
                 || final.Guard is not null || !HasUnconditionalParameters(final)
                 || Read(final) is not { } fallback)
@@ -24,6 +24,9 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            // An unchanged selector in a remote call is still live in X0.
+            // Separate remote calls retain their distinct source locations.
+            bool forward = function.Arity == 1;
             var groups = new List<(EntryCall? Call, Term? Value)>();
             var keys = new SortedDictionary<Atom, int>(AtomDispatchOrder);
             foreach (var row in function.Clauses.SkipLast(1))
@@ -45,7 +48,13 @@ internal sealed partial class BeamModuleCompiler
                 if (Read(ordinary) is { } plan)
                 {
                     plan.Constants.RemoveAll(pair => pair.Destination == column && pair.Value is Atom value && value.Name == key.Name);
-                    index = groups.FindIndex(group => group.Call is { } call && call.Module == plan.Module
+                    if (forward && (plan.Module is null || plan.Call.Arguments is not [Expr.Literal { Value: Atom passed }]
+                        || !passed.Equals(key)))
+                    {
+                        return false;
+                    }
+
+                    index = forward ? -1 : groups.FindIndex(group => group.Call is { } call && call.Module == plan.Module
                         && call.Call.Function == plan.Call.Function && call.Call.Arguments.Count == plan.Call.Arguments.Count
                         && call.Moves.SequenceEqual(plan.Moves) && call.Constants.SequenceEqual(plan.Constants));
                     if (index < 0)
@@ -54,7 +63,7 @@ internal sealed partial class BeamModuleCompiler
                         groups.Add((plan, null));
                     }
                 }
-                else if (TryFoldSourceConstant(row.Body, out var result))
+                else if (!forward && TryFoldSourceConstant(row.Body, out var result))
                 {
                     index = groups.FindIndex(group => group.Value is { } value && TermOrder.Compare(value, result, exact: true) == 0);
                     if (index < 0)
@@ -74,7 +83,7 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            if (groups.Count >= keys.Count || groups.Count < 2)
+            if (!forward && groups.Count >= keys.Count || groups.Count < 2)
             {
                 return false;
             }

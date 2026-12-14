@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2162 adds 4 whole-file matches and retains 739 controls. On 773 checked Windows paths, 743 match and 30 differ. [Validation](validation/part-2162-singleton-columns/README.md).
+
 Part 2161 adds 3 whole-file matches and retains 736 controls. On 769 checked Windows paths, 739 match and 30 differ. [Validation](validation/part-2161-guarded-scans/README.md).
 
 Part 2160 adds 6 whole-file matches and retains 730 controls. On 769 checked Windows paths, 736 match and 33 differ. [Validation](validation/part-2160-projected-lists/README.md).

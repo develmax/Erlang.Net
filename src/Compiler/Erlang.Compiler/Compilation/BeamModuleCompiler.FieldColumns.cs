@@ -12,7 +12,7 @@ internal sealed partial class BeamModuleCompiler
         private bool TryEmitFieldColumn(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
-                { Patterns: [Erlang.Pattern.Variable list, Erlang.Pattern.Variable record], Body: Expr.Call call } first, _, _, ..]
+                { Patterns: [Erlang.Pattern.Variable list, Erlang.Pattern.Variable record], Body: Expr.Call call } first, _, ..]
                 || !DistinctBindings(list, record) || !IsUnaryEntryTest(first.Guard, AutoImportNames.IsList, list)
                 || !TryResolveOrdinaryCallTarget(call, out var target))
             {
@@ -33,7 +33,7 @@ internal sealed partial class BeamModuleCompiler
 
                 reference = fun;
             }
-            else if (!MatchesVariables(call.Arguments, list, record))
+            else if (function.Clauses.Count < 3 || !MatchesVariables(call.Arguments, list, record))
             {
                 return false;
             }
@@ -108,19 +108,39 @@ internal sealed partial class BeamModuleCompiler
 
             EmitPreparedTail(call with { Module = target }, location);
             Mark(scalar);
-            if (update)
+            // One tag needs no selector register. Delay extracting the
+            // replacement until the record check has succeeded.
+            bool singleton = rows.Count == 1;
+            if (singleton)
+            {
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    0,
+                    rows.First().Key,
+                    2
+                );
+            }
+            else if (update)
             {
                 owner.EmitTupleCheck(0, 2, failure);
                 owner.EmitTuplePart(0, 0, 2);
                 owner.EmitTuplePart(0, 1, 3);
             }
 
-            var branches = rows.Reverse().Select(pair => (pair.Key, pair.Value, Entry: Label())).ToArray();
+            var branches = rows.Reverse().Select(pair => (pair.Key, pair.Value, Entry: singleton ? 0 : Label())).ToArray();
             int invalid = Label();
-            EmitAtomMatrixSelection(update ? 2 : 0, failure, branches.Reverse().Select(row => (row.Key, row.Entry)));
+            if (!singleton)
+            {
+                EmitAtomMatrixSelection(update ? 2 : 0, failure, branches.Reverse().Select(row => (row.Key, row.Entry)));
+            }
+
             foreach (var branch in branches)
             {
-                Mark(branch.Entry);
+                if (!singleton)
+                {
+                    Mark(branch.Entry);
+                }
                 owner.EmitRecordTest(
                     invalid,
                     XRegisterTag,
@@ -130,7 +150,12 @@ internal sealed partial class BeamModuleCompiler
                 );
                 if (update)
                 {
-                    EmitOwnedRecordHeap(shape.Size + 1, 4);
+                    EmitOwnedRecordHeap(shape.Size + 1, singleton ? 2 : 4);
+                    if (singleton)
+                    {
+                        owner.EmitTuplePart(0, 1, 0);
+                    }
+
                     owner.Op(UpdateRecord, AtomTag, owner.Intern(ReuseRecordUpdateHint));
                     owner.Operand(BeamWire.UnsignedTag, shape.Size);
                     owner.EmitTypedRegister(1, TupleTypeBits);
@@ -138,7 +163,7 @@ internal sealed partial class BeamModuleCompiler
                     owner.instructions.WriteByte(ExtendedListOperand);
                     owner.Operand(BeamWire.UnsignedTag, 2);
                     owner.Operand(BeamWire.UnsignedTag, branch.Value + 1);
-                    owner.Operand(XRegisterTag, 3);
+                    owner.Operand(XRegisterTag, singleton ? 0 : 3);
                 }
                 else
                 {
@@ -190,9 +215,39 @@ internal sealed partial class BeamModuleCompiler
                 tag = name;
             }
 
-            if (tag is null || tagged.Count < 2 || plain.Count < 2)
+            if (tag is null || plain.Count < 2)
             {
                 return false;
+            }
+
+            if (tagged.Count == 1)
+            {
+                var pair = tagged.Single();
+                if (!plain.Values.Any(value => TermOrder.Compare(value, pair.Value, exact: true) == 0))
+                {
+                    return false;
+                }
+
+                var targets = new Dictionary<Term, int>();
+                foreach (var value in plain.Values.Reverse())
+                {
+                    if (!targets.ContainsKey(value))
+                    {
+                        targets.Add(value, Label());
+                    }
+                }
+
+                owner.Op(ExactNotEqualTest, LabelTag, targets[pair.Value]);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(new TupleTerm([tag, pair.Key]));
+                EmitAtomMatrixSelection(0, failure, plain.Select(item => (item.Key, targets[item.Value])));
+                foreach (var (value, target) in targets)
+                {
+                    Mark(target);
+                    owner.EmitLiteralReturn(value);
+                }
+
+                return true;
             }
 
             // Shared literal exits belong to the later selection. An early

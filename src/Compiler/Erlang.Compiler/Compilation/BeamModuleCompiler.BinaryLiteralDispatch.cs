@@ -252,6 +252,21 @@ internal sealed partial class BeamModuleCompiler
                 label += branch.Labels;
             }
 
+            EmitBinaryKeyTable(
+                table,
+                bytes,
+                register,
+                failure
+            );
+        }
+
+        private void EmitBinaryKeyTable(
+            IReadOnlyList<(int Key, int Label)> table,
+            int bytes,
+            int register,
+            int failure
+        )
+        {
             owner.instructions.WriteByte(SelectValue);
             owner.EmitTypedRegister(
                 register,

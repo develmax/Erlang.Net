@@ -112,7 +112,7 @@ internal sealed partial class BeamModuleCompiler
             while (offset < limit)
             {
                 int remaining = limit - offset;
-                int width = remaining > MaxSqueezedByteCount ? 2 : remaining;
+                int width = SqueezedByteCount(remaining);
                 int key = ReadUnaryBinaryKey(first, offset, width);
                 var groups = alternatives.GroupBy(alternative => ReadUnaryBinaryKey(alternative.Bytes, offset, width))
                     .OrderByDescending(group => group.Key)
@@ -144,6 +144,9 @@ internal sealed partial class BeamModuleCompiler
             // Equal patterns and ending-vs-continuing alternatives have their own clause order.
             return null;
         }
+
+        private static int SqueezedByteCount(int remaining) =>
+            remaining > MaxSqueezedByteCount ? 2 : remaining;
 
         private static int ReadUnaryBinaryKey(byte[] bytes, int offset, int width)
         {
