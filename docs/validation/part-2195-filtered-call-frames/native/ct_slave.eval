@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=ct_slave,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+false=erlang:is_alive(),{error,not_alive,nonode@nohost}=M:start(localhost,trial,[]),
+ok=M:slave_started(trial,self()),receive {node_started,trial}->ok after 0->error(missing) end,
+io:format("ok ~p~n",[M]),halt().

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2195 adds ct_slave. The same build matches 302 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2195-filtered-call-frames/README.md).
+
 Part 2194 adds dialyzer_plt. The same build matches 301 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2194-checked-list-producers/README.md).
 
 Part 2193 adds ssh_system_sup. The same build matches 300 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2193-protected-receive-edges/README.md).

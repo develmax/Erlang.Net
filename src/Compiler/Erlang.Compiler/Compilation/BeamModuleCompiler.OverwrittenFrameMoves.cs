@@ -58,6 +58,8 @@ internal sealed partial class BeamModuleCompiler
     private static byte[]? RewriteOverwrittenFrameMoves(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
     {
         var overwritten = new HashSet<BeamOperand>();
+        var acrossCalls = new HashSet<BeamOperand>();
+        BeamProjectionFlow? flow = null;
         var removed = new List<int>();
         for (int index = body.Count - 1; index >= 0; index--)
         {
@@ -68,17 +70,31 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            // Stop at branches, frame operations and anything that might
-            // collect or report a failure. The constructors consume the
-            // space reserved by the earlier allocation or heap test.
-            if (opcode is not (Move or GetTupleElement or GetList or GetHead or GetTail or PutList or PutTuple))
+            // A call consumes X arguments. Its GC boundary still needs a
+            // valid frame. Retain a separate demand for slots overwritten
+            // on the normal continuation and require proof of a cleared
+            // root on every predecessor, with no handler observing it.
+            if (opcode is LocalCall or ExternalCall)
             {
+                acrossCalls.UnionWith(overwritten);
                 overwritten.Clear();
                 continue;
             }
 
+            // Stop at branches, frame operations and other collecting
+            // instructions. Constructors use the earlier reservation.
+            if (opcode is not (Move or GetTupleElement or GetList or GetHead or GetTail or PutList or PutTuple))
+            {
+                overwritten.Clear();
+                acrossCalls.Clear();
+                continue;
+            }
+
             if (instruction is { Definition.Opcode: Move, Operands: [_, { Kind: BeamOperandParameters.Y } saved] }
-                && overwritten.Contains(saved))
+                && (overwritten.Contains(saved)
+                    || acrossCalls.Contains(saved) && instruction.Operands[0].Kind == BeamOperandParameters.X
+                        && (flow ??= new BeamProjectionFlow(body)).IsInitialized(index, saved, requireClearedSlot: true)
+                        && flow.IsDead(index + 1, saved)))
             {
                 removed.Add(index);
                 continue;
@@ -100,6 +116,7 @@ internal sealed partial class BeamModuleCompiler
                     && position != destination && !(opcode == GetList && position == 2))
                 {
                     overwritten.Remove(operand with { TypeIndex = null });
+                    acrossCalls.Remove(operand with { TypeIndex = null });
                 }
             }
         }

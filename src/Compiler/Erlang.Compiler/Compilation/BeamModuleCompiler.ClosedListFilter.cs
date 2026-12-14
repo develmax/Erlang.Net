@@ -234,7 +234,8 @@ internal sealed partial class BeamModuleCompiler
 
             return localFunctions.TryGetValue(target, out var function)
                 && !owner.IsDeclaredNative(target)
-                && function.Clauses.All(clause => IsBooleanResult(clause.Body, allowNegation));
+                && function.Clauses.All(clause => IsBooleanResult(clause.Body, allowNegation)
+                    || HasBooleanOperatorResult(clause.Body));
         }
 
         private bool IsExhaustiveBoundLocalBooleanSelector(Expr.Case decision)

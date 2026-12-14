@@ -11239,6 +11239,324 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCapturedFilterTail = "Consume the list tail once and keep numeric guards distinct from exact matches.";
+
+    private static void VerifyCapturedFilterTail()
+    {
+        const string source = """
+            -module(filter_flow).
+            -export([matches/1,verify/1,source/0,consume/2,notify/4,probe/1,opaque/1]).
+            matches(K) -> [X || X <- ?MODULE:source(), X == K] == [K].
+            source() -> get(rows).
+            verify(K) ->
+                case matches(K) of
+                    true -> {ok,one};
+                    false ->
+                        case ?MODULE:probe(K) of
+                            none -> absent;
+                            many -> put(result,K), {ok,repeated}
+                        end
+                end.
+            opaque(K) ->
+                case ?MODULE:probe(K) of
+                    true -> found;
+                    false -> missing
+                end.
+            probe(_) -> get(mode).
+            consume(_,[]) -> ok;
+            consume(S,[{X,Y,Z}|Rest]) ->
+                ?MODULE:notify(S,X,Y,Z),
+                consume(S,Rest).
+            notify(S,X,Y,Z) -> put(S,[{X,Y,Z}|get(S)]).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "filter_flow.erl"));
+        if (!Body("matches").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("consume").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("-matches/1-lc$^0/1-0-").Any(op => Opcode(op) == NumericEqualTest)
+            || Body("verify").Count(op => Opcode(op) == SelectValue) != 1
+            || !Body("opaque").Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongCapturedFilterTail);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongThreadedCallArguments = "Keep the option fields and tail live through checked calls without retaining overwritten roots.";
+
+    private static void VerifyThreadedCallArguments()
+    {
+        const string source = """
+            -module(threaded_columns).
+            -export([walk/3, run/4, describe/2, checked/1]).
+            -record(bundle,{first,second,bits,items,limit,tail}).
+            walk(X,Y,[{K,V}|R]) when is_list(K),is_list(V) ->
+                pass = visit(X,Y,K,V,stage),
+                walk(X,Y,R);
+            walk(_X,_Y,[]) -> done.
+            visit(_,_,[],_,stage) -> empty;
+            visit(_,_,_,_,stage) -> pass.
+            run(A,B,{U,V,L,T},R) ->
+                P = #bundle{first=U,second=V,bits=bit,items=R,limit=L,tail=T},
+                {simple(B,P),chain(A,B,P)}.
+            simple(B,P) ->
+                #bundle{items=I,bits=F} = P,
+                Product = pair(B,F),
+                pair({result,Product},[seen,{items,I}]).
+            checked(P) ->
+                #bundle{items=I,bits=F} = P,
+                Product = pair(value,F),
+                pair({result,Product},[seen,{items,I}]).
+            chain(A,B,P) ->
+                #bundle{first=U,second=V,bits=F,items=I,limit=L,tail=T} = P,
+                Limit = case L of [] -> 3; N -> N end,
+                Settings = case {U,V} of
+                    {[],[]} -> [];
+                    {_,[]} -> [{left,U}];
+                    {_,_} -> [{left,U},{right,V}]
+                end ++ [extra] ++ T,
+                {ready,_} = initialize(start),
+                {built,Outer} = combine(convert(A),Limit,Settings),
+                {done,Inner} = wrap(Outer,label),
+                walk(Outer,Inner,I),
+                result(Outer,Inner,pair(B,F),stop).
+            initialize(X) -> {ready,X}.
+            convert(A) -> {converted,A}.
+            combine(_,reject,_) -> rejected;
+            combine(A,L,S) -> {built,{A,L,S}}.
+            wrap({_,bad,_},_) -> failed;
+            wrap(_,Label) -> {done,Label}.
+            result(A,B,C,D) -> {A,B,C,D}.
+            pair(A,B) -> {A,B}.
+            describe(Item,Extra) ->
+                Head = seed(),
+                "p:" ++ atom_to_list(Head) ++ separator() ++ atom_to_list(Item) ++ ":" ++ Extra.
+            seed() -> key.
+            separator() -> "-".
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "threaded_columns.erl"));
+        if (!Body("simple").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("checked").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("chain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("walk").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("checked").Any(op => Opcode(op) == IsTaggedTuple)
+            || Body("chain").Count(op => Opcode(op) == IsNil) != 4
+            || !Body("walk").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongThreadedCallArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongNestedTimedArguments = "Remove each matched message before evaluating a dependent timeout.";
+
+    private static void VerifyNestedTimedArguments()
+    {
+        const string source = """
+            -module(timed_flow).
+            -export([stage_route/4, stage_end/2]).
+            -record(stage_settings,{extras=[],extend,start,first,next,clean=true}).
+            settings(Extend,{Start,First,Next}) ->
+                #stage_settings{extend=Extend,start=Start,first=First,next=Next}.
+            stage_route(Left,Right,Extend,Timing) ->
+                stage_inner(Left,Right,settings(Extend,Timing)).
+            stage_end(Key,Delay) ->
+                stage_finish(Key,settings(false,{Delay,0,0})).
+            stage_key(_,Key) -> Key.
+            stage_host() -> list_to_atom("near").
+            stage_short(_,_) -> put(stage_branch,short).
+            stage_long(_,_,_) -> put(stage_branch,long).
+            stage_select() -> get(stage_selection).
+            stage_open() -> ticket.
+            stage_action(X,Y,Z,K) -> put(stage_action,{X,Y,Z,K}).
+            stage_check(_,none) -> denied;
+            stage_check(_,_) -> accepted.
+            stage_probe(_,missing) -> {failure,missing,other};
+            stage_probe(_,skip) -> {done,another};
+            stage_probe(K,_) -> {done,K}.
+            stage_emit(K,L) -> put(stage_args,{K,L}).
+            stage_cancel(K) -> put(stage_cancel,K).
+            stage_inner(Host,Arg,Opts) ->
+                Key = stage_key(Host,Arg),
+                Entries = lists:append([[{l,[Key,self()]}],Opts#stage_settings.extras,[{r,[Key,self()]}]]),
+                All = if Opts#stage_settings.extend -> [{p,[node()]}|Entries]; true -> Entries end,
+                Choice = stage_host(),
+                _ = if Choice == Host -> stage_short(Arg,Opts); true -> stage_long(Host,Arg,Opts) end,
+                Initial = Opts#stage_settings.start,
+                Wait = Opts#stage_settings.first,
+                More = Opts#stage_settings.next,
+                Result = case stage_check(Key,Initial) of
+                    accepted ->
+                        case stage_select() of
+                            true -> Token = stage_open(), stage_action(Token,first,act,[Key]);
+                            false -> quiet
+                        end,
+                        stage_emit(Key,All),
+                        receive
+                            {begin_stage,Key} ->
+                                receive {finish_stage,Key} -> {done,Key}
+                                after More * 4 -> {failed,late,Key}
+                                end
+                        after Wait * 2 -> {failed,early,Key}
+                        end;
+                    denied -> {failed,absent,Key}
+                end,
+                _ = case Result of
+                    {done,Key} -> quiet;
+                    {failed,Why,Key} when Why == early orelse Why == late, Opts#stage_settings.clean ->
+                        stage_cancel(Key);
+                    _ -> quiet
+                end,
+                Result.
+            stage_finish(Key,Opts) ->
+                {Enabled,Token} = case stage_select() of
+                    true ->
+                        Id = stage_open(),
+                        stage_action(Id,second,pre,[Key]),
+                        {true,Id};
+                    false -> {false,empty}
+                end,
+                stage_action(Key,second,effect,[]),
+                Limit = Opts#stage_settings.start,
+                case stage_probe(Key,Limit) of
+                    {done,Key} ->
+                        if Enabled -> stage_action(Token,second,post,[Key]); true -> quiet end,
+                        {done,Key};
+                    Error -> Error
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "timed_flow.erl"));
+        if (!Body("stage_inner").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("stage_finish").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("stage_inner").Count(op => Opcode(op) == RemoveMessage) != 2
+            || Body("stage_inner").Count(op => Opcode(op) == WaitTimeout) != 2
+            || Body("stage_inner").TakeWhile(op => Opcode(op) != WaitTimeout).Count(op => Opcode(op) == RemoveMessage) != 2)
+        {
+            throw new InvalidOperationException(WrongNestedTimedArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFiniteCallAlternatives = "Use closed return facts for exhaustive arms and preserve checks on unknown keys and open alternatives.";
+
+    private static void VerifyFiniteCallAlternatives()
+    {
+        const string source = """
+            -module(finite_replies).
+            -export([enter/2, enter/3, leave/3, name/2, option/1, numeric/1, dynamic_key/3, uncertain/3]).
+            enter(_First = B, _Second = C) when is_list(C) ->
+                enter(default(), B, C);
+            enter(A, B) ->
+                enter(A, B, []).
+            default() -> auto.
+            enter(A,B,C) ->
+                K = make_key(A,B),
+                case enabled() of
+                    false -> {fail,offline,self()};
+                    true ->
+                        case classify(K) of
+                            vacant -> V = read_value(C), store(A,B,V);
+                            {taken,temporary} -> {fail,busy,K};
+                            {taken,fixed} -> {fail,locked,K}
+                        end
+                end.
+            enabled() -> true.
+            make_key(A,B) -> {A,B}.
+            classify({_,B}) ->
+                case B of
+                    short -> {taken,temporary};
+                    full -> {taken,fixed};
+                    _ -> vacant
+                end.
+            read_value(raise) -> throw(read);
+            read_value(C) -> {ok,C}.
+            store(A,B,V) -> {A,B,V}.
+            leave(A,B,C) ->
+                K = make_key(A,B),
+                case classify(K) of
+                    {taken,fixed} -> V = read_value(C), erase_key(K,V);
+                    {taken,temporary} -> {fail,busy,K};
+                    vacant -> {fail,missing,K}
+                end.
+            erase_key(K,V) -> {K,V}.
+
+            uncertain(A,B,C) ->
+                K = make_key(A,B),
+                case unknown(K) of
+                    {taken,fixed} -> V = read_value(C), erase_key(K,V);
+                    {taken,temporary} -> {fail,busy,K};
+                    vacant -> {fail,missing,K}
+                end.
+            unknown({unexpected,_}) -> {taken,other};
+            unknown(X) -> classify(X).
+
+            name(H,N) ->
+                case lists:member($-,atom_to_list(N)) of
+                    true -> N;
+                    false -> list_to_atom(atom_to_list(N) ++ "-" ++ atom_to_list(H))
+                end.
+            option(L) -> lookup(color,L,missing).
+            lookup(K,L,D) ->
+                case lists:keyfind(K,1,L) of
+                    false -> D;
+                    {K,V} -> V
+                end.
+            numeric(L) -> lookup_num(1,L,missing).
+            lookup_num(K,L,D) ->
+                case lists:keyfind(K,1,L) of
+                    false -> D;
+                    {K,V} -> V
+                end.
+            dynamic_key(K,L,D) ->
+                case lists:keyfind(K,1,L) of
+                    false -> D;
+                    {K,V} -> V
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "finite_replies.erl"));
+        if (!Body("leave").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("dynamic_key").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("leave").Any(op => Opcode(op) == CaseEnd)
+            || !Body("uncertain").Any(op => Opcode(op) == CaseEnd)
+            || Body("lookup_num").Any(op => Opcode(op) == ExactEqualTest)
+            || !Body("dynamic_key").Any(op => Opcode(op) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongFiniteCallAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -11444,6 +11762,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedFieldEffects();
         VerifyProjectionAcrossReductions();
         VerifyNestedGeneratorKeys();
+        VerifyCapturedFilterTail();
+        VerifyThreadedCallArguments();
+        VerifyNestedTimedArguments();
+        VerifyFiniteCallAlternatives();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

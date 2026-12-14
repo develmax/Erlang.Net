@@ -269,6 +269,18 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
+                (int Field, int Input)? lookupKey = null;
+                if (CanUseEntryTypeFacts() && selector.Call.Module == ListModuleNames.Module && producer is
+                    {
+                        DynamicRemote: false, Function: ListModuleNames.KeyFind, Arguments:
+                        [Expr.Variable keyArgument, Expr.Literal { Value: Integer position }, _]
+                    }
+                    && position.Value > 0 && position.Value <= MaximumTrackedTupleElements && position.Value <= root.Arity
+                    && Array.IndexOf(parameters, keyArgument.Name) is >= 0 and var keyIndex)
+                {
+                    lookupKey = ((int)position.Value - 1, keyIndex);
+                }
+
                 int register = fallback is not null && fallbackAtom is null ? 0 : 1;
                 EmitTupleProjection(
                     paths[0],
@@ -283,7 +295,8 @@ internal sealed partial class BeamModuleCompiler
                     typeSavedChecks: fallbackInput >= 0 || savedTail is not null,
                     tail: projectedCall,
                     previous: previous,
-                    projectedFields: projectedFields
+                    projectedFields: projectedFields,
+                    lookupKey: lookupKey
                 );
                 if (fallbackAtom is not null)
                 {
@@ -537,7 +550,8 @@ internal sealed partial class BeamModuleCompiler
             bool typeSavedChecks = false,
             EntryCall? tail = null,
             BeamSourceLocation? previous = null,
-            (int Field, int Register)[]? projectedFields = null
+            (int Field, int Register)[]? projectedFields = null,
+            (int Field, int Input)? lookupKey = null
         )
         {
             TupleProjectionStep[] steps = path.ToArray();
@@ -582,7 +596,8 @@ internal sealed partial class BeamModuleCompiler
                     input,
                     failure,
                     inputs,
-                    typed: result is not null || typeSavedChecks
+                    typed: result is not null || typeSavedChecks,
+                    lookupKey: index == 0 ? lookupKey : null
                 );
                 if (result is not null && index == steps.Length - 1)
                 {
@@ -622,7 +637,8 @@ internal sealed partial class BeamModuleCompiler
             int input,
             int failure,
             int[] inputs,
-            bool typed = false
+            bool typed = false,
+            (int Field, int Input)? lookupKey = null
         )
         {
             int scratch = input == 1 ? 2 : 1;
@@ -630,10 +646,21 @@ internal sealed partial class BeamModuleCompiler
             {
                 owner.EmitTuplePart(input, check.Field, scratch);
                 owner.Op(ExactEqualTest, LabelTag, failure);
-                owner.Operand(XRegisterTag, scratch);
                 int slot = Array.IndexOf(inputs, check.Input);
                 int type = typed && recursiveClosure is null && parentFunction is { } function
                     ? ReadSavedComparisonEntryType(function, check.Input) : 0;
+                // lists:keyfind/3 compares numerically. An atom search key
+                // proves the matched field is an atom as well, but integer
+                // keys can match floats. Keep the exact pattern test.
+                if (type == AtomTypeBits && lookupKey is { } key && check == key)
+                {
+                    owner.EmitTypedRegister(scratch, type);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, scratch);
+                }
+
                 if (type != 0)
                 {
                     owner.EmitTypedRegister(slot, type, registerTag: YRegisterTag);

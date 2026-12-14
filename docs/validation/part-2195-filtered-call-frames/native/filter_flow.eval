@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=filter_flow,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+put(rows,[1.0,2]),true=M:matches(1),{ok,one}=M:verify(1),
+put(rows,[1,1.0]),false=M:matches(1),put(mode,many),{ok,repeated}=M:verify(1),1=get(result),
+{error,{case_clause,many}}=Reason(fun()->M:opaque(1) end),
+put(mode,none),absent=M:verify(1),
+put(rows,[1|bad]),{error,{bad_generator,bad}}=Reason(fun()->M:matches(1) end),
+put(events,[]),ok=M:consume(events,[{1,2,3},{4,5,6}]),
+[{4,5,6},{1,2,3}]=get(events),
+{error,function_clause}=Reason(fun()->M:consume(events,[{a,b}]) end),
+io:format("ok ~p~n",[M]),halt().

@@ -2,10 +2,11 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // OTP beam_types.hrl, TUPLE_ELEMENT_LIMIT.
+    private const int MaximumTrackedTupleElements = 12;
+
     private static bool HasNonnumericLiteralType(Term literal)
     {
-        // OTP beam_types only keeps the first twelve concrete tuple element types.
-        const int maximumTrackedTupleElements = 12;
         if (literal is Atom or Nil or BitString)
         {
             return true;
@@ -24,7 +25,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 case Atom or Nil or BitString or MapTerm { Entries.Count: 0 }:
                     break;
-                case TupleTerm tuple when tuple.Items.Count <= maximumTrackedTupleElements:
+                case TupleTerm tuple when tuple.Items.Count <= MaximumTrackedTupleElements:
                     foreach (Term element in tuple.Items)
                     {
                         pending.Push(element);

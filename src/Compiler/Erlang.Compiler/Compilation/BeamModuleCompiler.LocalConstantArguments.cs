@@ -89,6 +89,14 @@ internal sealed partial class BeamModuleCompiler
             }
 
             string[] names = parameters[signature];
+            if (SsaTypeInferenceEnabled && SourceModule?.DeclaredNifs is not { Count: > 0 }
+                && FoldSingletonLookupField(clause.Body, names, arguments) is { } lookup)
+            {
+                // The entry registers already contain the key and the
+                // alternative. Let liveness drop only the redundant check.
+                return function with { Clauses = [clause with { Body = lookup }] };
+            }
+
             bool reorderedRelay = IsReorderedRemoteRelay(clause.Body, names);
             // Like beam_ssa_type's singleton substitution, this keeps the local entry and call arity.
             Expr result = clause.Body is Expr.Sequence { Items.Count: > 0 } sequence
@@ -176,6 +184,47 @@ internal sealed partial class BeamModuleCompiler
 
         Term? ReadEntrySingleton(Expr expression) => ReadLocalSingletonArgument(expression)
             ?? (SsaTypeInferenceEnabled && expression is Expr.Literal { Value: Integer integer } ? integer : null);
+    }
+
+    // beam_call_types:types(lists,keyfind,...) installs KeyType at the
+    // requested coordinate. For a singleton, OTP's type pass folds the
+    // comparison against the same SSA value, even for an integer key.
+    // A non-singleton numeric key must retain its exact comparison.
+    private static Expr.Case? FoldSingletonLookupField(Expr body, string[] names, Term?[] arguments)
+    {
+        if (body is not Expr.Case
+            {
+                Value: Expr.Call
+                {
+                    Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.KeyFind,
+                    Arguments: [Expr.Variable key, Expr.Literal { Value: Integer position }, _]
+                }
+            } choice || key.Name == VariableScopeNames.Wildcard
+            || position.Value <= 0 || position.Value > MaximumTrackedTupleElements
+            || Array.IndexOf(names, key.Name) is not (>= 0 and var input)
+            || arguments[input] is not (Atom or Integer or Nil))
+        {
+            return null;
+        }
+
+        int field = (int)position.Value - 1;
+        Clause[]? rewritten = null;
+        for (int index = 0; index < choice.Clauses.Count; index++)
+        {
+            Clause branch = choice.Clauses[index];
+            if (branch.Patterns is not [Pattern.Tuple tuple] || field >= tuple.Items.Count
+                || tuple.Items[field] is not Pattern.Variable repeated || repeated.Name != key.Name)
+            {
+                continue;
+            }
+
+            var fields = tuple.Items.ToArray();
+            fields[field] = new Pattern.Variable(VariableScopeNames.Wildcard);
+            rewritten ??= choice.Clauses.ToArray();
+            rewritten[index] = branch with { Patterns = [tuple with { Items = fields }] };
+        }
+
+        return rewritten is null ? null : choice with { Clauses = rewritten };
     }
 
     private static Expr.ListComprehension? ReadSingleNestedListMapper(Expr body)

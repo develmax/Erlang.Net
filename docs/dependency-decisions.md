@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2195 reuses C# entry facts, recursive list tails, move scheduling and frame liveness. Pinned Apache-2.0 OTP beam_types, beam_call_types, beam_ssa_type, beam_ssa_codegen and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2195-filtered-call-frames/README.md).
+
 Part 2194 reuses C# constructor folding, alias guards, list mappers and source-located match failures. Pinned Apache-2.0 OTP v3_core, beam_ssa_type, beam_call_types, beam_ssa_opt, beam_ssa_pre_codegen and beam_jump guide the implementation. No new dependency. [Validation](validation/part-2194-checked-list-producers/README.md).
 
 Part 2193 reuses C# receive markers, constructed maps, try handlers and recursive producer proofs. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_codegen, beam_ssa_recv, erl_expand_records, beam_call_types, beam_ssa_pre_codegen, beam_jump and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2193-protected-receive-edges/README.md).

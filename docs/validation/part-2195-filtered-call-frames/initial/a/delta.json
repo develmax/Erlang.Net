@@ -1,0 +1,43 @@
+{
+  "ct_slave": {
+    "total": 31,
+    "equal": 30,
+    "old": 15,
+    "gained": [
+      "'-is_connected/1-lc$^0/1-0-'/2",
+      "call_functions/2",
+      "do_stop/2",
+      "enodename/2",
+      "get_cmd/2",
+      "get_option_value/3",
+      "is_connected/1",
+      "is_started/1",
+      "spawn_local_node/2",
+      "spawn_remote_node/3",
+      "ssh_setenv/3",
+      "start/2",
+      "start/3",
+      "stop/2",
+      "stop/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-is_connected/1-lc$^0/1-0-'/2",
+      "call_functions/2",
+      "do_start/3",
+      "do_stop/2",
+      "enodename/2",
+      "get_cmd/2",
+      "get_option_value/3",
+      "is_connected/1",
+      "is_started/1",
+      "spawn_local_node/2",
+      "spawn_remote_node/3",
+      "ssh_setenv/3",
+      "start/2",
+      "start/3",
+      "stop/2",
+      "stop/3"
+    ]
+  }
+}
