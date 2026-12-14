@@ -772,7 +772,7 @@ internal sealed partial class BeamModuleCompiler(
                         line,
                         frameSize: 0
                     )
-                        .TryEmitSingletonResultTailWrapper(function))
+                        .TryEmitClosedTailWrapper(function))
                     {
                         continue;
                     }

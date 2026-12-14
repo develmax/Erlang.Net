@@ -2618,6 +2618,163 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrderedInputs = "Only closed tuple inputs may be replaced with constants. Preserve the order of guarded calls.";
+
+    private static void VerifyOrderedInputs()
+    {
+        const string source = """
+            -module(ordered_inputs).
+            -export([send/3,open/4,choice/2,twice/2,read/2,items/0,first/1,second/1]).
+            send(A,B,C) -> closed(A,B,green,C).
+            closed(A,B,K,C) ->
+                Name = identity(A,B,K),
+                Message = {push,A,B,K,C},
+                reply(Name,Message).
+            open(A,B,K,C) ->
+                Name = identity(A,B,K),
+                Message = {push,A,B,K,C},
+                reply(Name,Message).
+            identity(A,B,K) -> {K,A,B}.
+            reply(Name,Message) -> {Name,Message}.
+            choice(A,B) when is_atom(B) -> reply(first(A),second(B));
+            choice(A,B) when is_list(B) -> reply(first(A),B).
+            twice(A,B) when is_list(B) -> reply(first(A),second(B));
+            twice(A,B) when is_atom(B) -> reply(first(A),B).
+            first(A) -> self() ! {first,A}.
+            second(B) -> self() ! {second,B}.
+            items() -> get(items).
+            read(M,Acc) ->
+                case M:items() of
+                    [] -> [M|Acc];
+                    More -> reply(More,[M|Acc])
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "ordered_inputs.erl"));
+
+        BigInteger Slots(string name) => Value(Items(Body(name).First(item => Opcode(item) == Allocate), "Operands").First());
+
+        if (Slots("closed") != 3 || Slots("open") != 4 || Slots("read") != 2
+            || Body("choice").Count(item => Opcode(item) == Swap) != 1
+            || Body("twice").Count(item => Opcode(item) == Swap) != 1)
+        {
+            throw new InvalidOperationException(WrongOrderedInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRoutePairs = "Preserve each failed case location when option prefixes share successful continuations.";
+
+    private static void VerifyRoutePairs()
+    {
+        const string source = """
+            -module(route_pairs).
+            -export([go/3]).
+            go([],_,Bin) when is_binary(Bin) ->
+                case get_value(Bin) of
+                    {found,V,4,_} -> use(left,V,Bin);
+                    {found,V,6,_} -> use(other,V,Bin);
+                    {found,_,N,_} -> {error,{number,N}};
+                    {missing,K,R} -> use(K,R,Bin)
+                end;
+            go([{mode,a}],_,Bin) when is_binary(Bin) ->
+                case get_value(Bin) of
+                    {found,V,4,_} -> use(right,V,Bin);
+                    {found,V,6,_} -> use(other,V,Bin);
+                    {found,_,N,_} -> {error,{number,N}};
+                    {missing,K,R} -> use(K,R,Bin)
+                end;
+            go([{run,X}],_,Bin) when is_binary(Bin) ->
+                case get_value(Bin,X) of
+                    {found,V,4,_} -> use(right,V,Bin);
+                    {found,V,6,_} -> use(other,V,Bin);
+                    {found,_,N,_} -> {error,{number,N}};
+                    {missing,K,R} -> use(K,R,Bin)
+                end;
+            go([{mode,a},{run,X}],_,Bin) when is_binary(Bin) ->
+                case get_value(Bin,X) of
+                    {found,V,4,_} -> use(right,V,Bin);
+                    {found,V,6,_} -> use(other,V,Bin);
+                    {found,_,N,_} -> {error,{number,N}};
+                    {missing,K,R} -> use(K,R,Bin);
+                    {lost,K,B,C} -> fail(K,C,B,Bin)
+                end;
+            go(Options,_,B) when is_binary(B) -> {error,{configuration,Options}};
+            go(_,_,_) -> invalid.
+            get_value(Bin) -> get(Bin).
+            get_value(Bin,X) -> get({Bin,X}).
+            use(X,Y,B) -> {X,Y,B}.
+            fail(X,Y,Z,B) -> {Z,Y,X,B}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "route_pairs.erl"));
+        if (Body("go").Count(item => Opcode(item) == SelectTupleArity) != 4
+            || Body("go").Count(item => Opcode(item) == CaseEnd) != 4
+            || Body("go").Count(item => Opcode(item) == IsBinary) != 5)
+        {
+            throw new InvalidOperationException(WrongRoutePairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongClosedBounds = "Use constant steps and nonempty list types only on proven closed inputs.";
+
+    private static void VerifyClosedBounds()
+    {
+        const string source = """
+            -module(selected_bounds).
+            -export([fixed/2,open/3,feed/2,free/2]).
+            fixed(Start,End) -> bound(Start,End,6*7).
+            bound(Start,End,S) when Start+S =< End -> S;
+            bound(Start,End,_) -> End-Start+1.
+            open(Start,End,S) when Start+S =< End -> S;
+            open(Start,End,_) -> End-Start+1.
+            feed(K,V) -> size_of(K,[V]).
+            size_of(K,Values) -> finish(K,Values,length(Values)).
+            free(K,Values) -> finish(K,Values,length(Values)).
+            finish(K,V,N) -> {K,V,N}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "selected_bounds.erl"));
+
+        bool TypedLength(string name)
+        {
+            object input = Items(Body(name).First(i => Opcode(i) == GcBifOne), "Operands").ElementAt(3);
+
+            return input.GetType().GetProperty("TypeIndex")!.GetValue(input) is int;
+        }
+
+        BigInteger Step(string name) =>
+            Value(Items(Body(name).First(item => Opcode(item) == GcBifTwo), "Operands").ElementAt(4));
+
+        if (Step("bound") != 42 || Step("open") != 2 || !TypedLength("size_of") || TypedLength("free"))
+        {
+            throw new InvalidOperationException(WrongClosedBounds);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2676,6 +2833,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifySelectedCandidate();
         VerifyFilteredInputs();
         VerifyCheckedArguments();
+        VerifyOrderedInputs();
+        VerifyRoutePairs();
+        VerifyClosedBounds();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

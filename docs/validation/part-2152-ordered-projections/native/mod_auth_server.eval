@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=mod_auth_server,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Name=httpd_util:make_name("mod_auth_server",any,34891,default),
+Worker=spawn(fun Loop()->receive {'$gen_call',From,Request}->gen_server:reply(From,Request),Loop() end end),
+true=register(Name,Worker),
+{list_users,any,34891,default,dir,sample}=M:list_users(any,34891,dir,sample),
+{add_user,any,34891,default,dir,usr,sample}=M:add_user(any,34891,dir,usr,sample),
+{delete_group_member,any,34891,default,dir,grp,usr,sample}=M:delete_group_member(any,34891,dir,grp,usr,sample),
+{error,function_clause}=Reason(fun()->M:update_password(any,34891,dir,old,123) end),
+io:format("ok ~p~n",[M]),halt().

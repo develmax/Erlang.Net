@@ -1,0 +1,57 @@
+{
+  "mod_cgi": {
+    "total": 20,
+    "equal": 20,
+    "old": 9,
+    "gained": [
+      "deliver_webpage/2",
+      "exec_script/5",
+      "generate_response/1",
+      "handle_body/6",
+      "reason/1",
+      "receive_headers/5",
+      "script_elements/2",
+      "send_headers/3",
+      "send_request_body_to_script/2",
+      "store/2",
+      "strip_extention/2"
+    ],
+    "lost": [],
+    "changed": [
+      "deliver_webpage/2",
+      "exec_script/5",
+      "generate_response/1",
+      "handle_body/6",
+      "reason/1",
+      "receive_headers/5",
+      "script_elements/2",
+      "send_headers/3",
+      "send_request_body_to_script/2",
+      "store/2",
+      "strip_extention/2"
+    ]
+  },
+  "mod_range": {
+    "total": 26,
+    "equal": 13,
+    "old": 7,
+    "gained": [
+      "do/1",
+      "do_get_range/2",
+      "format_range/1",
+      "get_modification_date/1",
+      "split_range/3",
+      "valid_ranges/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-valid_ranges/3-fun-0-'/3",
+      "do/1",
+      "do_get_range/2",
+      "format_range/1",
+      "get_modification_date/1",
+      "split_range/3",
+      "valid_ranges/3"
+    ]
+  }
+}

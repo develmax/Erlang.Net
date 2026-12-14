@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2152 adds 7 whole-file matches and retains 163 controls. On 231 checked Windows paths, 170 match and 61 differ. [Validation](validation/part-2152-ordered-projections/README.md).
+
 Part 2151 adds 8 whole-file matches and retains 155 controls. On 231 checked Windows paths, 163 match and 68 differ. [Validation](validation/part-2151-checked-dispatch/README.md).
 
 Part 2150 adds eight whole-file matches and retains 147 controls. On 231 checked Windows paths, 155 match and 76 differ. [Validation](validation/part-2150-checked-receivers/README.md).

@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=cte_track,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,ok,state}=M:handle_call(get,state),
+{ok,#{test_stats:=value}}=M:handle_event({event,test_stats,node(),value},#{}),
+{error,{badmap,invalid}}=Reason(fun()->M:handle_event({event,test_stats,node(),value},invalid) end),
+io:format("ok ~p~n",[M]),halt().

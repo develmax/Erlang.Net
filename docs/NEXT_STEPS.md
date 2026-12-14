@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2152 residuals to extend record dispatch, joined cases and projection liveness on the 61 different files. Retain the 170 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2152-ordered-projections/README.md).
+
 Use the Part 2151 residuals to extend record dispatch, joined cases and projection liveness on the 68 different files. Retain the 163 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2151-checked-dispatch/README.md).
 
 Use the Part 2150 residuals to extend guard dispatch, frame placement and lifetime analysis on the 76 different files. Retain the 155 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2150-checked-receivers/README.md).

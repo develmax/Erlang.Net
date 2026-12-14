@@ -59,15 +59,15 @@ internal sealed partial class BeamModuleCompiler
                 or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
                 }];
             bool optionDispatch = function.Clauses is [
-            {
-                Body: Expr.Case
                 {
-                    Value: Expr.Call
+                    Body: Expr.Case
                     {
-                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                }
-            }];
+                        Value: Expr.Call
+                        {
+                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                    }
+                }];
             bool detailTab = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -78,30 +78,30 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }]
                 || function.Clauses is [
+                {
+                    Body: Expr.Sequence
                     {
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                     Expr.Match, Expr.Call, Expr.Call, Expr.Match,
                     Expr.Match { Value: Expr.Call { Function: AutoImportNames.Apply } }, Expr.Call, Expr.Call, Expr.Variable]
-                        }
-                    }];
+                    }
+                }];
             bool pageRecord = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                }
-            }];
+                    }
+                }];
             bool mapDefaultCase = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                }
-            }];
+                    }
+                }];
             bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -499,7 +499,8 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitKeyedMapFold(function, failure) || TryEmitBoundCallbackLoop(function)
+                if (TryEmitNamedTupleRequest(function, failure)
+                    || TryEmitKeyedMapFold(function, failure) || TryEmitBoundCallbackLoop(function)
                     || TryEmitLinearCallback(function)
                     || TryEmitPairedMap(function)
                     || TryEmitCursorPairs(function)
@@ -574,6 +575,65 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRankedPairSearch(function, failure)
                     || TryEmitEnvelopeCounter(function)
                     || TryEmitOptionalFieldResponse(function)
+                    || TryEmitStrictOptionFold(function, failure)
+                    || TryEmitNestedComparisons(function, failure)
+                    || TryEmitFlagProjection(function, failure)
+                    || TryEmitWrappedTailChoice(function, failure)
+                    || TryEmitJoinedProvider(function, failure)
+                    || TryEmitPrefixedConversions(function)
+                    || TryEmitGroupedReplies(function, failure)
+                    || TryEmitProtectedProjectionReports(function)
+                    || TryEmitCheckedBinaryLookup(function)
+                    || TryEmitDeferredReceiverLookup(function)
+                    || TryEmitPreservedProbeInputs(function)
+                    || TryEmitAliasedTailColumn(function)
+                    || TryEmitCheckedColumnPrefix(function)
+                    || TryEmitDelimitedColumnList(function)
+                    || TryEmitProjectedRequestReplies(function, failure)
+                    || TryEmitGuardedSelections(function, failure)
+                    || TryEmitCheckedSingletonApply(function)
+                    || TryEmitDelimitedInputs(function)
+                    || TryEmitDelimitedAccumulator(function)
+                    || TryEmitOptionResultTree(function)
+                    || TryEmitClassifiedCons(function)
+                    || TryEmitGuardedTransformPairs(function, failure)
+                    || TryEmitDynamicConsCase(function)
+                    || TryEmitStateEvents(function, failure)
+                    || TryEmitUnchangedCursor(function)
+                    || TryEmitDelayedTupleAppend(function)
+                    || TryEmitNestedAtomResults(function)
+                    || TryEmitCheckedFieldChoice(function)
+                    || TryEmitProjectedLookupChain(function)
+                    || TryEmitSingletonKeyLookup(function, failure)
+                    || TryEmitClosedListPayloadLoop(function)
+                    || TryEmitPairedResourceEdits(function)
+                    || TryEmitGuardedConstantResults(function)
+                    || TryEmitGuardedListColumn(function)
+                    || TryEmitThresholdListColumn(function, failure)
+                    || TryEmitProjectedExitMap(function, failure)
+                    || TryEmitVariantListColumns(function)
+                    || TryEmitRetainedReports(function, failure)
+                    || TryEmitFilteredMapProvider(function)
+                    || TryEmitRecordKeyColumns(function)
+                    || TryEmitReceivingApply(function)
+                    || TryEmitRecordQueryGates(function)
+                    || TryEmitProjectedTupleRelay(function)
+                    || TryEmitOptionalCaughtField(function)
+                    || TryEmitMappedEntryFold(function, failure)
+                    || TryEmitPortStream(function)
+                    || TryEmitProjectedMailbox(function)
+                    || TryEmitClampedDifference(function)
+                    || TryEmitTransposedListFold(function, failure)
+                    || TryEmitPairEndpointChoice(function)
+                    || TryEmitAppendedLength(function)
+                    || TryEmitProtectedAcquisition(function)
+                    || TryEmitCapturedSeedTransfer(function)
+                    || TryEmitCarriedTupleProjection(function)
+                    || TryEmitAcquiredAction(function)
+                    || TryEmitEventMapDispatch(function, failure)
+                    || TryEmitIndexedEffects(function)
+                    || TryEmitBoundedReadLoop(function)
+                    || TryEmitProjectedThresholds(function)
                     || TryEmitModuleReceiverSelection(function)
                     || TryEmitBoundModulePairs(function)
                     || TryEmitModuleProjectionChain(function)
@@ -2468,18 +2528,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -11904,10 +11964,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable result],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                        }],
+                            {
+                                Guard: null, Patterns: [Pattern.Variable result],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                            }],
                         Catches: [var handler]
                     }
                 }
@@ -14565,11 +14625,20 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (fields.Count == 1 && registers.Count == 1 && value is not Expr.Call)
+            // After the tuple tests the last extraction can destroy the
+            // selector if all fields feed the nested result in extraction order.
+            bool finalNestedPayload = fields.Count > 1 && fields.Count == registers.Count
+                && savedSelector is null && guardBinding is null && clause.Guard is null
+                && pattern is Erlang.Pattern.Tuple && arityKnown
+                && value is Expr.Tuple { Items: [Expr.Literal, Expr.Tuple { Items: [Expr.Literal, ..] } nested] }
+                && nested.Items.Count == fields.Count + 1
+                && fields.Select((item, i) => nested.Items[i + 1] is Expr.Variable variable
+                    && tuple.Items[item.Field] is Erlang.Pattern.Variable bound && variable.Name == bound.Name).All(match => match);
+            if (fields.Count == 1 && registers.Count == 1 && value is not Expr.Call || finalNestedPayload)
             {
-                var (field, _) = fields[0];
-                registers[((Pattern.Variable)tuple.Items[field]).Name] = 0;
-                fields[0] = (field, 0);
+                var (field, _) = fields[^1];
+                registers[((Erlang.Pattern.Variable)tuple.Items[field]).Name] = 0;
+                fields[^1] = (field, 0);
             }
 
             int? result = returnSelector ? 0 : null;
