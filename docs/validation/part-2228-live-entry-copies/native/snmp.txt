@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=snmp_verbosity,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),ok=M:printc(info,info,"~p ~p ~p",[one,{vapply,{erlang,length,[[a,b]]}},{vapply,{erlang,exit,[failure]}}]),halt().

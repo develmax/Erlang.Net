@@ -1,5 +1,7 @@
 # Next steps
 
+Check nested tuple construction in outgoing argument registers on the 21 remaining candidates. [Validation](validation/part-2228-live-entry-copies/README.md).
+
 Continue on 21 candidates with entry register copies and call continuations. [Validation](validation/part-2227-partitioned-replies/README.md).
 
 Continue on 22 candidates with guarded dispatch and shared reply continuations. [Validation](validation/part-2226-protected-record-folds/README.md).

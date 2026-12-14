@@ -4,6 +4,102 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // beam_ssa_codegen:prefer_xregs tracks copies until the source is
+    // overwritten. These are already scheduled moves, so only forward
+    // the source at its actual use. Do not change the parallel copy order.
+    private static byte[]? PreferEntryArgumentRegisters(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body
+    )
+    {
+        using var output = new MemoryStream();
+        var copies = new Dictionary<int, BeamOperand>();
+        int copied = 0;
+        for (int frame = 0; frame < body.Count; frame++)
+        {
+            if (body[frame].Definition.Opcode is not (Allocate or AllocateHeap))
+            {
+                continue;
+            }
+
+            copies.Clear();
+            for (int index = frame + 1; index + 1 < body.Count; index++)
+            {
+                var op = body[index];
+                if (op.Definition.Opcode == Line)
+                {
+                    continue;
+                }
+
+                if (op.Definition.Opcode is InitYRegisters or TryEnter or CatchEnter)
+                {
+                    foreach (var slot in op.Operands)
+                    {
+                        if (slot.Kind == BeamOperandParameters.Y)
+                        {
+                            copies.Remove((int)slot.Value);
+                        }
+                    }
+
+                    continue;
+                }
+
+                // Stop at joins, calls, heap checks and unmodelled writes.
+                if (op is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.X or BeamOperandParameters.Y, TypeIndex: null } source,
+                        { Kind: BeamOperandParameters.X or BeamOperandParameters.Y, TypeIndex: null } destination]
+                    })
+                {
+                    break;
+                }
+
+                if (destination.Kind == BeamOperandParameters.Y)
+                {
+                    if (source.Kind == BeamOperandParameters.X)
+                    {
+                        copies[(int)destination.Value] = source;
+                    }
+                    else
+                    {
+                        copies.Remove((int)destination.Value);
+                    }
+
+                    continue;
+                }
+
+                if (source.Kind == BeamOperandParameters.Y
+                    && copies.TryGetValue((int)source.Value, out var original)
+                    && !SameProjectionRegister(original, destination))
+                {
+                    output.Write(code.Span[copied..op.Offset]);
+                    output.WriteByte(Move);
+                    WriteRegister(output, original);
+                    WriteRegister(output, destination);
+                    copied = body[index + 1].Offset;
+                }
+
+                foreach (var (slot, value) in copies)
+                {
+                    if (SameProjectionRegister(value, destination))
+                    {
+                        copies.Remove(slot);
+                    }
+                }
+            }
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     private static byte[]? RemoveProtectedEntryArgumentReloads(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body

@@ -14552,6 +14552,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSavedInput = "Prefer a live argument copy until overwritten and keep a closed catch separate from a shared tail.";
+
+    private static void VerifySavedInputs()
+    {
+        const string source = """
+            -module(saved_inputs_probe).
+            -export([put_count/1,feed/5,route/2,mutate/2,measure/1,collect/4]).
+            put_count(Key) ->
+                case catch ets:update_counter(saved_counts, Key, 1) of
+                    {'EXIT', {badarg, _}} -> ets:insert(saved_counts, {Key, 1});
+                    Old -> Old
+                end.
+            feed(A,B,C,D,E) ->
+                N=measure(erlang:iolist_size(B)+E),
+                V=route(C,D),
+                collect(A,V,B,N).
+            measure(X) -> X+1.
+            route(X,Y) -> {X,Y}.
+            collect(A,B,C,D) -> {A,B,C,D}.
+            mutate(A,B) ->
+                V=route(B,A),
+                collect(V,A,B,A).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "saved_inputs_probe.erl"));
+        var count = Body("put_count");
+        var feed = Body("feed");
+        int close = Array.FindIndex(count, op => Opcode(op) == CatchEnd);
+        if (close < 0 || !count.Take(close).Any(op => Copy(op, 0, 1))
+            || !count.Take(close).Any(op => Opcode(op) == ExternalCall)
+            || !count.Skip(close).Any(op => Opcode(op) == TailExternalCallWithFrame)
+            || !count.Skip(close).Any(op => Opcode(op) == Deallocate)
+            || !feed.TakeWhile(op => Opcode(op) != ExternalCall).Any(op => Copy(op, 1, 0)))
+        {
+            throw new InvalidOperationException(WrongSavedInput);
+        }
+
+        static bool Copy(object op, int from, int to) => Opcode(op) == Move
+            && Items(op, "Operands").All(arg => (string)Property(arg, "Kind") == "x")
+            && Value(Items(op, "Operands").First()) == from
+            && Value(Items(op, "Operands").Last()) == to;
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15268,6 +15319,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackPipeline();
         VerifyFoldCleanup();
         VerifyPartitionedReplies();
+        VerifySavedInputs();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

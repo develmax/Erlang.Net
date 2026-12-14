@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=megaco_messenger_misc,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{'TransactionReply',42,no,ok}=M:transform_transaction_reply(undefined,{megaco_transaction_reply,42,no,ok,a,b}),
+try M:transform_transaction_reply(undefined,bad) of _ -> error(missing) catch error:{badmatch,bad} -> ok end,
+io:format("ok~n"),halt().

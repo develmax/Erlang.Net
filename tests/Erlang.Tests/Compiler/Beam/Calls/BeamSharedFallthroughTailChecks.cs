@@ -23,6 +23,28 @@ internal static class BeamSharedFallthroughTailChecks
             throw new InvalidOperationException(IncorrectCode);
         }
 
+        // The Y copy survives, but its original X register is
+        // overwritten before the second argument is installed.
+        byte[] rotate =
+        [
+            .. Start(
+                1,
+                2,
+                2,
+                2
+            ),
+            Allocate, U(1), U(2),
+            Move, X(0), Y(0),
+            Move, X(1), X(0),
+            Move, Y(0), X(1),
+            ExternalCall, U(2), U(0),
+            Deallocate, U(1), Return, EndCode
+        ];
+        if (Rewrite(rotate, "PreferEntryArgumentRegisters") is not null)
+        {
+            throw new InvalidOperationException(IncorrectCode);
+        }
+
         return Task.CompletedTask;
     }
 
@@ -47,7 +69,7 @@ internal static class BeamSharedFallthroughTailChecks
         ];
     }
 
-    private static byte[]? Rewrite(byte[] code)
+    private static byte[]? Rewrite(byte[] code, string pass = "FoldTerminalCalls")
     {
         object header = New(
             "BeamCodeHeader",
@@ -69,7 +91,7 @@ internal static class BeamSharedFallthroughTailChecks
 
         return (byte[]?)Call(
             typeof(BeamModuleCompiler),
-            "FoldTerminalCalls",
+            pass,
             (ReadOnlyMemory<byte>)code,
             instructions
         );

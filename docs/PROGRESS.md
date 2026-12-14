@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2228 reached 1235/1649 matching normalized functions, 27/48 whole candidates and 46/46 selected controls. [Validation](validation/part-2228-live-entry-copies/README.md).
+
 Part 2227 added diameter_reg.beam. 1233/1649 matching normalized functions, 27/48 whole candidates and 159/159 selected controls. [Validation](validation/part-2227-partitioned-replies/README.md).
 
 Part 2226 reached 1232/1649 matching normalized functions, 26/48 whole candidates and 101/101 selected controls. [Validation](validation/part-2226-protected-record-folds/README.md).

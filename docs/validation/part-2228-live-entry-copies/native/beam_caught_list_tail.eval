@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=beam_caught_list_tail,
+{module,M}=code:load_abs(filename:rootname(File)),
+[one,{completed,two},{'EXIT',failure},three]=M:items([one,{invoke,{M,complete,[two]}},{invoke,{erlang,exit,[failure]}},three]),
+io:format("ok~n"),halt().

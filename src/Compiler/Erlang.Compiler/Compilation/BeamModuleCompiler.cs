@@ -1486,6 +1486,15 @@ internal sealed partial class BeamModuleCompiler(
 
         code = TrimRecursiveAppendFrames(code, labelCount, functions) ?? code;
 
+        // Frame compaction needs to see the original stores and reloads
+        // to prove which roots survive each call. Forward only after the
+        // handler slots, projections and physical copies have settled.
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(Move)
+            && DecodeLateAtomicProjectionSlots(code, labelCount) is { } scheduled)
+        {
+            code = PreferEntryArgumentRegisters(code, scheduled.Body) ?? code;
+        }
+
         var tupleFilterResults = ReadLocalResultEntries(
             functions,
             localEntries,
