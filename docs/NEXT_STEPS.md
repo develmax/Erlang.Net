@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 41 residual candidates, starting with callback-driven stream iteration. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2181-checked-continuations/README.md).
+
 Continue on the 42 residual candidates, starting with nested handlers and record projections. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2180-cleanup-intervals/README.md).
 
 Continue on the 43 residual candidates, starting with the two independent operand differences, exception cleanup and chunk iteration. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2179-guarded-arguments/README.md).

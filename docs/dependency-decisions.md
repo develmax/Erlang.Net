@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2181 reuses C# handler lowering, constant folding, entry proofs and callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, sys_core_fold and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2181-checked-continuations/README.md).
+
 Part 2180 reuses C# cleanup and call emission, entry proofs, callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2180-cleanup-intervals/README.md).
 
 Part 2179 reuses C# argument construction, entry proofs, callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2179-guarded-arguments/README.md).

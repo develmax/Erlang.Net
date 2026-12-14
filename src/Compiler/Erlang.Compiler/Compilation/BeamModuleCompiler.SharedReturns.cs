@@ -286,6 +286,7 @@ internal sealed partial class BeamModuleCompiler
                     code,
                     body,
                     stackOperands,
+                    dictionaryLookupImport,
                     instruction => IsLeafArithmeticGcBif(instruction, atomNames, importsByIndex)
                 )
                 ?? KeepCallResultForArithmeticFanout(

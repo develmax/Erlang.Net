@@ -8254,6 +8254,262 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrderedBranchInputs = "Evaluate both alternatives in order and free the shared source before applying the selected module.";
+
+    private static void VerifyOrderedBranchInputs()
+    {
+        const string source = """
+            -module(selected_inputs).
+            -export([run/0,seed/0,project/1,join/1,target/0,decide/1,accept/1,finish/0]).
+            seed() -> put(events,[]), get(seed).
+            project(X) -> put(events,[project|get(events)]), X.
+            join(L) -> put(events,[join|get(events)]), L.
+            target() -> put(events,[target|get(events)]), get(target).
+            decide(L) -> put(events,[{test,L}|get(events)]), get(decision).
+            accept(Value) -> put(selected,Value), get(answer).
+            finish() -> put(done,true), abcd.
+            run() ->
+                V = ?MODULE:seed(),
+                First = ?MODULE:join([?MODULE:project(V),a]),
+                Second = ?MODULE:join([?MODULE:project(V),b,c]),
+                Target = ?MODULE:target(),
+                Value = case ?MODULE:decide(First) of
+                    true -> First;
+                    false -> Second
+                end,
+                case ?MODULE:accept(Value) of
+                    pass ->
+                        apply(Target, finish, []),
+                        sent;
+                    _ -> {reject,input}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "selected_inputs.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("run").Any(op => Opcode(op) == Swap)
+            || !Body("run").Any(op => Opcode(op) == DynamicApply)
+            || !Body("run").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongOrderedBranchInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedHandlerCleanup = "Preserve all three exception classes and run cleanup on either exit.";
+
+    private static void VerifyCheckedHandlerCleanup()
+    {
+        const string source = """
+            -module(protected_batch).
+            -export([run/1, walk/3, recover/1, touch/1]).
+            touch(K) ->
+                put(events,[K|get(events)]),
+                case get(K) of fail -> error(cleanup); Result -> Result end.
+            run(F) ->
+                ready = ?MODULE:touch(enter),
+                try F()
+                catch
+                    error:R:T -> exit({R,T});
+                    throw:R -> throw(R);
+                    exit:R -> exit(R)
+                after
+                    closed = ?MODULE:touch(leave)
+                end.
+            walk(Items,F,Acc) ->
+                ready = ?MODULE:touch(enter),
+                try lists:foldl(F,Acc,Items)
+                catch
+                    exit:E -> exit(E);
+                    throw:E -> throw(E);
+                    error:E:S -> exit({E,S})
+                after
+                    closed = ?MODULE:touch(leave)
+                end.
+            recover(F) ->
+                ready = ?MODULE:touch(enter),
+                try F()
+                catch
+                    error:R:T -> exit({R,T});
+                    throw:R -> R;
+                    exit:R -> exit(R)
+                after
+                    closed = ?MODULE:touch(leave)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_batch.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("walk").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || Body("run").Count(op => Opcode(op) == TryCase) != 2
+            || !Body("walk").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCheckedHandlerCleanup);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongGuardedOptionEffects = "Test the input before proplist access and order threshold changes before notification.";
+
+    private static void VerifyGuardedOptionEffects()
+    {
+        const string source = """
+            -module(threshold_options).
+            -export([open_mode/1, lookup_slot/0, change_mode/1, mode/1]).
+            -record(slot,{peer,code}).
+
+            mode(quiet) -> 0;
+            mode(small) -> 0;
+            mode(wide) -> 12;
+            mode([]) -> 0;
+            mode(L) when is_list(L) ->
+                case lists:member(wide,L) of
+                    true -> 12;
+                    false -> 0
+                end;
+            mode(I) when is_integer(I) -> I.
+
+            lookup_slot() ->
+                case get(slot_key) of
+                    undefined -> erlang:error({missing,slot});
+                    S = #slot{} -> S
+                end.
+
+            change_mode(M) ->
+                Value = mode(M),
+                apply_mode(Value).
+
+            apply_mode(V) when is_integer(V) ->
+                case lookup_slot() of
+                    #slot{code=Prev} when Prev =:= V -> steady;
+                    Origin = #slot{peer=P,code=Prev} ->
+                        if
+                            Prev >= 12, V >= 12 -> ok;
+                            Prev < 12, V < 12 -> ok;
+                            true -> edge(V bsr 2)
+                        end,
+                        put(slot_key,Origin#slot{code=V}),
+                        notify(P,V),
+                        changed
+                end.
+            edge(N) -> put(crossed,N).
+            notify(P,V) -> put(notified,{P,V,get(slot_key)}).
+
+            open_mode(Opts) when is_list(Opts) ->
+                M = proplists:get_value(mode,Opts,0),
+                Flag = proplists:get_value(enabled,Opts,false),
+                V = mode(M),
+                #slot{} = prepare(Flag andalso V =:= 0),
+                apply_mode(V),
+                finish().
+            prepare(Condition) ->
+                put(prepared,Condition),
+                get(preparation).
+            finish() -> ready.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "threshold_options.erl"));
+        if (!Body("open_mode").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("apply_mode").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("mode").Any(op => Opcode(op) == SelectValue)
+            || !Body("open_mode").Any(op => Opcode(op) == IsList)
+            || Body("open_mode").Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongGuardedOptionEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRecordProbeFrames = "Place the frame before a dictionary lookup that would expand the live root set.";
+
+    private static void VerifyRecordProbeFrames()
+    {
+        const string source = """
+            -module(binary_rows).
+            -export([compare/2, change/2, padded/1, sparse/1, unpack/1, add_ref/1, drop_ref/1]).
+            -record(cell,{id,role,notes}).
+            -record(packet,{data,length}).
+
+            compare(#cell{id=A},#cell{id=B}) -> A =:= B.
+            change(C=#cell{},K) when is_atom(K) -> C#cell{role=K}.
+
+            padded(N) when N > 10 -> #packet{data= <<0:(N*8)>>,length=N};
+            padded(N) -> #packet{data= <<0:((10+1)*8)>>,length=N}.
+            unpack(#packet{data=B,length=N}) when N > 10 -> B;
+            unpack(#packet{data=B,length=N}) ->
+                <<Part:N/binary,_/binary>> = B,
+                Part.
+
+            add_ref(#packet{}=P) ->
+                case get(P) of
+                    I when is_integer(I) -> put(P,I+2);
+                    undefined -> put(P,2)
+                end,
+                done;
+            add_ref(B) when is_binary(B) ->
+                case byte_size(B) > 3 of
+                    true -> ok;
+                    false -> erlang:error(undersized)
+                end,
+                add_ref(#packet{data=B,length=byte_size(B)}).
+
+            drop_ref(#packet{}=P) ->
+                case erase(P) of
+                    undefined -> done;
+                    2 -> done;
+                    I -> put(P,I-2),done
+                end;
+            drop_ref(B) when is_binary(B) ->
+                drop_ref(#packet{data=B,length=byte_size(B)}).
+
+            sparse(N) when N > 70 -> #packet{data= <<0:(N*8)>>,length=N};
+            sparse(N) -> #packet{data= <<0:((70+1)*8)>>,length=N}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "binary_rows.erl"));
+        if (!Body("add_ref").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("drop_ref").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Array.FindIndex(Body("add_ref"), op => Opcode(op) == Allocate)
+                >= Array.FindIndex(Body("add_ref"), op => Opcode(op) == BifOne)
+            || Body("padded").Count(op => Opcode(op) == CreateBinary) != 1
+            || Body("sparse").Count(op => Opcode(op) == CreateBinary) != 2
+            || Body("padded").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || Body("unpack").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || Body("compare").Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongRecordProbeFrames);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -8414,6 +8670,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyAcquisitionLifetimes();
         VerifyDisjointGuardRanges();
         VerifyValidatedCallSeries();
+        VerifyOrderedBranchInputs();
+        VerifyCheckedHandlerCleanup();
+        VerifyGuardedOptionEffects();
+        VerifyRecordProbeFrames();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();
