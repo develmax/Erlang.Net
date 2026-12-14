@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2199 matches 1084/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. The release probe covers local paths only. Inlining budgets remain approximate. [Validation](validation/part-2199-protected-callback-selection/README.md).
+
 Part 2198 matches 1077/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. The release probe covers local paths only. Inlining budgets remain approximate. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
 
 Part 2197 matches 1067/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. The release probe covers local paths only. Inlining budgets remain approximate. [Validation](validation/part-2197-guarded-effect-ranges/README.md).

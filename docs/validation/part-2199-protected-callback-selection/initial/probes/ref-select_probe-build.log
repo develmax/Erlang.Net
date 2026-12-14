@@ -1,0 +1,12 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/protected-callback-selection-2199/select_probe.erl:14:22: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   14|         {arity,2} -> catch F(A,Payload);
+%     |                      ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/protected-callback-selection-2199/select_probe.erl:15:22: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   15|         {arity,3} -> catch F(A,Item,Payload);
+%     |                      ^
+

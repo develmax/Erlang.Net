@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2199 reuses C# record proofs, event projections, ordered moves and guarded tuple checks. Pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2199-protected-callback-selection/README.md).
+
 Part 2198 reuses C# linear stages, typed returns, ordered moves and tuple checks. Pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
 
 Part 2197 reuses C# entry facts, protected dispatch, tuple checks and range propagation. Pinned Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2197-guarded-effect-ranges/README.md).

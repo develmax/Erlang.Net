@@ -12488,6 +12488,274 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDeferredNestedUpdates = "Only checked call edges justify removing the outer and inner guards. Preserve the map check and keep callbacks protected.";
+
+    private static void VerifyDeferredNestedUpdates()
+    {
+        const string source = """
+            -module(record_probe).
+            -export([run/5, send/2, unchecked/1]).
+            -record(frame,{id,inner}).
+            -record(box,{peer,opts,seen=false,ready=false}).
+            -record(packet,{text,lang}).
+
+            run(Event,Inner,User,Method,S) ->
+                _ = S#frame.inner,
+                D = stage(Event,Inner,User,Method,S),
+                {D,interval(D),idle(D)}.
+
+            stage(Event,Inner,User,Method,S) ->
+                D = #frame{inner=Child} = submit(Event,S#frame{inner=Inner}),
+                observe(mark,D),
+                callback(User,Method,D),
+                D#frame{id=User,inner=Child#box{ready=true}}.
+            submit(reject,_) -> other;
+            submit(interrupt,D) -> D#frame{id=stop,inner=wrong};
+            submit(_,D) -> D.
+            observe(mark,#frame{id=stop}) -> throw(early);
+            observe(_,_) -> ok.
+
+            callback(A,B,#frame{inner=#box{peer={_,Peer}}}=D) ->
+                catch (query(scope,hook,(D#frame.inner)#box.opts,context,7))(A,Peer,B).
+
+            interval(#frame{inner=#box{opts=Options}}) ->
+                {_Count,I} = begin
+                    #{count:=X,tick:=Y} = query(scope,active,Options,context,8),
+                    {X,Y}
+                end,
+                {{clock,tick},I,none}.
+            idle(#frame{inner=#box{opts=Options}}) ->
+                {{clock,idle},query(scope,idle,Options,context,9),none}.
+            unchecked(#frame{inner=#box{opts=Options}}) ->
+                {{clock,idle},query(scope,idle,Options,context,9),none}.
+
+            query(scope,active,V,context,_) -> V;
+            query(scope,idle,_,context,_) -> 42;
+            query(scope,hook,_,context,_) -> fun hook/3;
+            query(scope,format,_,context,_) -> fun echo/1.
+            hook(_,_,_) -> throw(ignored).
+            echo(V) -> V.
+
+            send(Outer=#frame{inner=#box{seen=false}=Child},Value) ->
+                F = query(scope,format,Child#box.opts,context,10),
+                case F(Value) of
+                    Text when is_binary(Text), byte_size(Text)>0 ->
+                        Msg = #packet{text=Text,lang= <<>>},
+                        D = Outer#frame{inner=Child#box{seen=true}},
+                        deliver(Msg,D);
+                    _ -> Outer
+                end;
+            send(D,_) -> D.
+            deliver(Msg,D) -> {Msg,D}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "record_probe.erl"));
+        if (!Body("interval").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("callback").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("send").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("stage").Any(op => Opcode(op) == TrimFrame)
+            || Body("idle").Any(op => Opcode(op) == IsTaggedTuple)
+            || Body("unchecked").Count(op => Opcode(op) == IsTaggedTuple) != 2
+            || !Body("interval").Any(op => Opcode(op) == IsMap))
+        {
+            throw new InvalidOperationException(WrongDeferredNestedUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProductDispatch = "Select tuple widths before allocating, retain a fallback and isolate guarded record actions.";
+
+    private static void VerifyProductDispatch()
+    {
+        const string source = """
+            -module(product_probe).
+            -export([qp_route/4]).
+            -record(qp_msg,{who,name,kind}).
+            -record(qp_info,{label,value,available}).
+            -record(qp_env,{info}).
+            qp_prepare(B,_) -> B.
+            qp_pick(_,V,_) -> V.
+            qp_set(X,Y,U,K,B) -> {X,Y,U,K,B}.
+            qp_first({X,_,_,_,_}) -> {first,X}.
+            qp_second({_,Y,_,_,_}) -> {second,Y}.
+            qp_pair(X,Y) -> {X,Y}.
+            qp_note(_,throw_note,_) -> throw(qp_note_failed);
+            qp_note(_,_,_) -> ok.
+            qp_error(_,X,_,_,_,B) -> {X,B}.
+            qp_answer(_,Y) -> Y.
+            qp_route(run, M = #qp_msg{who=U,name=N,kind=K}, State = {base,one}, B) ->
+                E = qp_prepare(B,U),
+                #qp_env{info=I} = E,
+                case {N,I#qp_info.label,K} of
+                    {"xy","z",fast} ->
+                        case qp_pick(M,I#qp_info.value,I) of
+                            {drop,_,{A,V}} ->
+                                R = qp_pair(A,E#qp_env{info=V}),
+                                {keep,R};
+                            {add,U,{A,V}} ->
+                                R = qp_set(A,V,U,K,E),
+                                {done,R,[qp_first(R),qp_second(R),fixed]}
+                        end;
+                    {"xy","z",K} ->
+                        case lists:member(K,I#qp_info.available) of
+                            true ->
+                                case qp_pick(M,I#qp_info.value,I) of
+                                    {add,U,{A,V}} ->
+                                        R = qp_set(A,V,U,K,E),
+                                        {done,R,[qp_first(R),qp_second(R),fixed]};
+                                    {drop,{U,Why},{A,V}} when K == 1 ->
+                                        qp_note(U,Why,E),
+                                        R = qp_pair(A,E#qp_env{info=V}),
+                                        {changed,later,R};
+                                    {drop,{U,Why},{A,V}} ->
+                                        qp_note(U,Why,E),
+                                        R = qp_pair(A,E#qp_env{info=V}),
+                                        {keep,R}
+                                end;
+                            false ->
+                                {again,[{run,M#qp_msg{kind=fast}}]}
+                        end;
+                    {N,_,_} when N =/= "xy" ->
+                        {Msg,R} = qp_error(5,qp_pair(why,[N]),code,2,State,E),
+                        {stop,Msg,R}
+                end;
+            qp_route(run,{envelope,_} = M,{a,one},E) ->
+                case qp_answer(M,E#qp_env.info) of
+                    {add,U,{A,V}} ->
+                        R = qp_set(A,V,U,slow,E),
+                        {done,R,[qp_first(R),qp_second(R),fixed]};
+                    {drop,{U,Why},{A,V}} ->
+                        qp_note(U,Why,E),
+                        R = qp_pair(A,E#qp_env{info=V}),
+                        {keep,R};
+                    {memo,_,{A,V}} ->
+                        R = qp_pair(A,E#qp_env{info=V}),
+                        {saved,R}
+                end;
+            qp_route(run,{envelope,_} = M,{b,one},E) ->
+                {add,U,{A,V}} = qp_answer({wrapped,M},E#qp_env.info),
+                R = qp_set(A,V,U,slow,E),
+                {done,R,[qp_first(R),qp_second(R),fixed]};
+            qp_route(T,M,S,E) -> qp_fallback(T,M,S,E).
+            qp_fallback(T,M,S,E) -> {fallback,T,M,S,E}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "product_probe.erl"));
+        if (!Body("qp_route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("qp_route").TakeWhile(op => Opcode(op) != Allocate).Any(op => Opcode(op) == IsTuple)
+            || Body("qp_route").Count(op => Opcode(op) == SelectValue) < 3
+            || Body("qp_route").Count(op => Opcode(op) == CaseEnd) < 2)
+        {
+            throw new InvalidOperationException(WrongProductDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedAritySelection = "Keep one callback frame and release the probe handler before entering either catch.";
+
+    private static void VerifyProtectedAritySelection()
+    {
+        const string source = """
+            -module(select_probe).
+            -export([run/3,lookup/5]).
+            -record(values,{setting,extra}).
+            -record(box,{items}).
+            run(A,B,#box{}=R) -> invoke(A,B,R).
+            invoke(_,none,_) -> unused;
+            invoke(A,B,#box{items=#values{extra={Item,_},setting=Setting}}) ->
+                {Key,Payload}=case B of
+                    {failed,Reason} -> {notify,Reason};
+                    _ -> {check,B}
+                end,
+                F=?MODULE:lookup(fast,Key,Setting,alt,1),
+                try erlang:fun_info(F,arity) of
+                    {arity,2} -> catch F(A,Payload);
+                    {arity,3} -> catch F(A,Item,Payload);
+                    _ -> skipped
+                catch
+                    _:_ -> rejected
+                end.
+            lookup(_,Key,F,_,_) -> put(key,Key), F.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "select_probe.erl"));
+        if (!Body("invoke").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || Body("invoke").TakeWhile(op => Opcode(op) != Allocate).Count(op => Opcode(op) == IsTaggedTuple) != 1
+            || Body("invoke").Count(op => Opcode(op) == CatchEnter) != 2
+            || !Body("invoke").TakeWhile(op => Opcode(op) != CatchEnter).Any(op => Opcode(op) == TryEnd)
+            || !Body("invoke").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongProtectedAritySelection);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCaughtRecordAccess = "An access under catch cannot prove a record for the following call.";
+
+    private static void VerifyCaughtRecordAccess()
+    {
+        const string source = """
+            -module(unproven_probe).
+            -export([run/3,lookup/5]).
+            -record(values,{setting,extra}).
+            -record(box,{items}).
+            run(A,B,R) ->
+                _ = catch R#box.items,
+                invoke(A,B,R).
+            invoke(_,none,_) -> unused;
+            invoke(A,B,#box{items=#values{extra={Item,_},setting=Setting}}) ->
+                {Key,Payload}=case B of
+                    {failed,Reason} -> {notify,Reason};
+                    _ -> {check,B}
+                end,
+                F=?MODULE:lookup(fast,Key,Setting,alt,1),
+                try erlang:fun_info(F,arity) of
+                    {arity,2} -> catch F(A,Payload);
+                    {arity,3} -> catch F(A,Item,Payload);
+                    _ -> skipped
+                catch
+                    _:_ -> rejected
+                end.
+            lookup(_,Key,F,_,_) -> put(key,Key), F.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "unproven_probe.erl"));
+        if (!Body("invoke").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || Body("invoke").TakeWhile(op => Opcode(op) != Allocate).Count(op => Opcode(op) == IsTaggedTuple) != 2)
+        {
+            throw new InvalidOperationException(WrongCaughtRecordAccess);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -12709,6 +12977,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyIntersectingColumns();
         VerifyCapturedPairEffects();
         VerifySelectedLinearRows();
+        VerifyDeferredNestedUpdates();
+        VerifyProductDispatch();
+        VerifyProtectedAritySelection();
+        VerifyCaughtRecordAccess();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

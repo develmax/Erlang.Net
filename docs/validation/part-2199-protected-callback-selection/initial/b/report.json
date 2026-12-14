@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_fsm_userauth_server.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_fsm_userauth_server.erl",
+      "Detail": "Original length 21076, generated length 21120. Code 2703-\u003E2748, Attr 39-\u003E39, Line 136-\u003E136",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

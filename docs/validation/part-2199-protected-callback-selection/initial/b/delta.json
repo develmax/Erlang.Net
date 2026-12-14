@@ -1,0 +1,24 @@
+{
+  "ssh_fsm_userauth_server": {
+    "total": 13,
+    "equal": 12,
+    "old": 6,
+    "gained": [
+      "connected_fun/3",
+      "connected_state/5",
+      "handle_event/4",
+      "maybe_send_banner/2",
+      "set_alive_timeout/1",
+      "set_max_initial_idle_timeout/1"
+    ],
+    "lost": [],
+    "changed": [
+      "connected_fun/3",
+      "connected_state/5",
+      "handle_event/4",
+      "maybe_send_banner/2",
+      "set_alive_timeout/1",
+      "set_max_initial_idle_timeout/1"
+    ]
+  }
+}
