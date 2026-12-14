@@ -1,0 +1,174 @@
+{
+  "Partial": true,
+  "SelectedCount": 27,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+    "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+    "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+    "compiler/beam/short-circuits-proven-list-predicate-results",
+    "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+    "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+    "compiler/beam/skips-a-projection-slot-initialized-before-the-first-root-scan",
+    "compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection",
+    "compiler/beam/stages-pure-cons-heads-after-tail-call",
+    "compiler/beam/stages-pure-cons-heads-in-general-branches",
+    "compiler/beam/structured-cons-equality-comprehension",
+    "compiler/beam/swaps-checked-projection-into-two-call-arguments",
+    "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+    "compiler/beam/tagged-tail-projection-carrier",
+    "compiler/beam/threads-two-list-generators-through-owned-recursive-helpers",
+    "compiler/beam/tuple-list-generator-checks-before-recursing",
+    "compiler/beam/types-a-private-product-of-a-captured-list-length",
+    "compiler/beam/types-both-operands-after-list-guards",
+    "compiler/beam/types-compacted-list-helper-record-operand",
+    "compiler/beam/types-nil-tests-on-proven-list-operands",
+    "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+    "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+    "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+    "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+    "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+    "compiler/beam/uses-map-presence-for-unused-checked-key"
+  ],
+  "Passed": 27,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/uses-map-presence-for-unused-checked-key",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+      "Status": "Passed",
+      "Milliseconds": 6264
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 3199
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 688
+    },
+    {
+      "Name": "compiler/beam/swaps-checked-projection-into-two-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+      "Status": "Passed",
+      "Milliseconds": 1328
+    },
+    {
+      "Name": "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+      "Status": "Passed",
+      "Milliseconds": 318
+    },
+    {
+      "Name": "compiler/beam/threads-two-list-generators-through-owned-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 556
+    },
+    {
+      "Name": "compiler/beam/structured-cons-equality-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 575
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-after-tail-call",
+      "Status": "Passed",
+      "Milliseconds": 431
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-in-general-branches",
+      "Status": "Passed",
+      "Milliseconds": 962
+    },
+    {
+      "Name": "compiler/beam/types-compacted-list-helper-record-operand",
+      "Status": "Passed",
+      "Milliseconds": 344
+    },
+    {
+      "Name": "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/tagged-tail-projection-carrier",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/short-circuits-proven-list-predicate-results",
+      "Status": "Passed",
+      "Milliseconds": 1285
+    },
+    {
+      "Name": "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "compiler/beam/skips-a-projection-slot-initialized-before-the-first-root-scan",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 165
+    },
+    {
+      "Name": "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 210
+    },
+    {
+      "Name": "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/types-nil-tests-on-proven-list-operands",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/types-both-operands-after-list-guards",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 53
+    }
+  ]
+}

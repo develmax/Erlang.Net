@@ -546,7 +546,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProjectedTagActions(function)
                     || TryEmitClosedElementProjection(function)
                     || TryEmitProtectedInputFallback(function) || TryEmitProtectedConversion(function)
-                || TryEmitOptionalListPair(function, owner.nextLabel - 2) || TryEmitMappedFieldHelper(function)))
+                || TryEmitOptionalListPair(function, owner.nextLabel - 2) || TryEmitMappedFieldHelper(function)
+                || TryEmitNestedRowLoop(function)))
             {
                 return;
             }

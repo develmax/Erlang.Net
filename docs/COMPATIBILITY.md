@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2214 extracts recursive helpers for nested map traversals. The affected whole file still differs. [Validation](validation/part-2214-nested-map-generators/README.md).
+
 Part 2213 matches two additional closure sequences. The three affected whole files still differ. [Validation](validation/part-2213-entry-closure-arguments/README.md).
 
 Part 2212 matches three additional final stack argument sequences. All three whole files still differ. [Validation](validation/part-2212-last-stack-argument/README.md).

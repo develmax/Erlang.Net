@@ -124,6 +124,11 @@ internal sealed partial class BeamModuleCompiler
             return mappedEffect;
         }
 
+        if (ExtractNestedMapRows(function, location, declared) is { } nestedRows)
+        {
+            return nestedRows;
+        }
+
         if (ExtractMappedField(function, location, declared) is { } mappedField)
         {
             return mappedField;

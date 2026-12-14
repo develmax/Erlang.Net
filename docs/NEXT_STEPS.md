@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2214-nested-map-generators/README.md).
+
 Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2213-entry-closure-arguments/README.md).
 
 Continue on 22 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2212-last-stack-argument/README.md).

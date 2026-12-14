@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2214 only removes outer pair and nil tests for a direct maps:to_list/1 result. Arbitrary outer sources retain the original checks. [Validation](validation/part-2214-nested-map-generators/README.md).
+
 Part 2213 orders saved inputs and closures in two-root straight-line frames. Partial trims, branch joins and sequential argument copies are excluded. [Validation](validation/part-2213-entry-closure-arguments/README.md).
 
 Part 2212 removes a slot after its last outgoing load only if the continuation has no more Y accesses. Chains with joins or later reads retain the old path. [Validation](validation/part-2212-last-stack-argument/README.md).

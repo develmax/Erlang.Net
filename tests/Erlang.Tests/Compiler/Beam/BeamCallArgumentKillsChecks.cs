@@ -13817,6 +13817,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedRows = "Lift nested row projections separately and keep the bad-generator edge on unproven inputs.";
+
+    private static void VerifyNestedRowLoops()
+    {
+        const string source = """
+            -module(row_projection_probe).
+            -export([split/1,keep/1,unchecked/1]).
+            split(Dict) ->
+                [{K, R} || {K,Vs} <- maps:to_list(Dict),
+                           R <- [[{H,T} || [H|T] <- Vs]]].
+            keep(Dict) ->
+                [{K,R} || {K,Vs} <- maps:to_list(Dict),
+                          R <- [[V || {_,_} = V <- Vs]]].
+            unchecked(Pairs) ->
+                [{K,R} || {K,Vs} <- Pairs,
+                          R <- [[V || {_,_} = V <- Vs]]].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "row_projection_probe.erl"));
+        var functions = Items(code, "Functions").Where(item => Convert.ToInt32(Property(item, "Arity")) == 1)
+            .ToDictionary(item => (string)Property(item, "Name"));
+        foreach (string owner in new[] { "keep", "split" })
+        {
+            if (!functions.TryGetValue($"-{owner}/1-lc$^0/1-1-", out var inner)
+                || !functions.TryGetValue($"-{owner}/1-lc$^1/1-0-", out var outer)
+                || !Has(inner, IsNil) || Has(outer, IsNil) || !Has(outer, Swap)
+                || !Has(inner, owner == "keep" ? TestArity : GetList))
+            {
+                throw new InvalidOperationException(WrongNestedRows);
+            }
+        }
+
+        if (!Has(functions["unchecked"], IsNil))
+        {
+            throw new InvalidOperationException(WrongNestedRows);
+        }
+
+        bool Has(object function, byte opcode)
+        {
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).Any(op => Opcode(op) == opcode);
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14518,6 +14563,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedProductCases();
         VerifyRetiredStackArgument();
         VerifyEntryClosureArguments();
+        VerifyNestedRowLoops();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

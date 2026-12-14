@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2214 reuses BuildRecursiveMapping and EmitMappingEnd with pinned Apache-2.0 OTP v3_core:lc_tq and beam_call_types:types for maps:to_list/1. No new dependency. [Validation](validation/part-2214-nested-map-generators/README.md).
+
 Part 2213 reuses C# CollectMoveChains and stack operand decoding. Apache-2.0 OTP beam_ssa_pre_codegen:turn_yregs and beam_ssa_codegen:order_moves guide slot numbering and copy order. No new dependency. [Validation](validation/part-2213-entry-closure-arguments/README.md).
 
 Part 2212 reuses C# return graph traversal, frame ownership, predecessor edges and call emitters. Apache-2.0 OTP beam_ssa_codegen and beam_trim guide projection sinking and the distinction between kills and dead slots. No new dependency. [Validation](validation/part-2212-last-stack-argument/README.md).

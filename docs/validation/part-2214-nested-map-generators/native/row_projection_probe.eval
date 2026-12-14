@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=row_projection_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+D=#{k=>[a,[x|y],{u,v},[]]},
+[{k,[{x,y}]}]=M:split(D),[{k,[{u,v}]}]=M:keep(D),[]=M:split(#{}),
+[{k,[{u,v}]}]=M:unchecked([skip,{k,[{u,v}]}]),
+try M:keep(#{k=>[{}|bad]}) of _->error(accepted) catch error:{bad_generator,bad}->ok end,
+try M:split(bad) of _->error(accepted) catch error:{badmap,bad}->ok end,io:format("ok~n"),halt().
