@@ -60,6 +60,8 @@ public abstract record Expr
     public sealed record Bits(IReadOnlyList<BitSegment> Segments) : Expr
     {
         public int SourceLine { get; init; }
+        internal int PreprocessorLine { get; init; }
+        internal string? PreprocessorFile { get; init; }
     }
     public sealed record Call(string? Module, string Function, IReadOnlyList<Expr> Arguments) : Expr
     {
@@ -98,6 +100,8 @@ public abstract record Expr
     public sealed record Binary(string Operator, Expr Left, Expr Right) : Expr
     {
         public int SourceLine { get; init; }
+        internal int PreprocessorLine { get; init; }
+        internal string? PreprocessorFile { get; init; }
     }
     public sealed record Match(Pattern Pattern, Expr Value) : Expr
     {

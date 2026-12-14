@@ -131,6 +131,130 @@ internal static class BeamTargetedInlining
         };
     }
 
+    // sys_core_inline measures the original v3_core body, before folding.
+    // Count the entry case, its argument values and generated failure arm.
+    // An unknown shape cannot establish a strictly smaller nested target.
+    private static int? OriginalBodyWeight(FunctionDefinition function)
+    {
+        const int node = 1;
+        const int functionFailure = 6;
+        const int zeroArityFailure = 5;
+        const int matchFailure = 8;
+        const int bindTemporary = 3;
+        const int callAndTarget = 2;
+        const int remoteAndTarget = 3;
+        int arity = function.Arity;
+        int inputs = arity == 1 ? node : node + arity;
+        int failure = arity == 0 ? zeroArityFailure : functionFailure + 2 * arity;
+
+        return node + inputs + failure + Clauses(function.Clauses);
+
+        static int? Clauses(IReadOnlyList<Clause> rows)
+        {
+            int? size = 0;
+            foreach (var row in rows)
+            {
+                if (row.Guard is not null)
+                {
+                    return null;
+                }
+
+                size += node + node + Expression(row.Body);
+                foreach (Pattern pattern in row.Patterns)
+                {
+                    size += PatternWeight(pattern);
+                }
+            }
+
+            return size;
+        }
+
+        static int? PatternWeight(Pattern pattern)
+        {
+            int? weight;
+            switch (pattern)
+            {
+                case Pattern.Variable or Pattern.Literal:
+                    return node;
+                case Pattern.Tuple tuple:
+                    weight = node;
+                    foreach (Pattern item in tuple.Items)
+                    {
+                        weight += PatternWeight(item);
+                    }
+
+                    return weight;
+                case Pattern.List list:
+                    weight = list.Tail is null ? node : PatternWeight(list.Tail);
+                    foreach (Pattern item in list.Items)
+                    {
+                        weight += node + PatternWeight(item);
+                    }
+
+                    return weight;
+                default:
+                    return null;
+            }
+        }
+
+        static int? Operand(Expr expression) => expression switch
+        {
+            Expr.Block block => Operand(block.Body),
+            Expr.Variable or Expr.Literal or Expr.List or Expr.Tuple or Expr.RecordConstruction => Expression(expression),
+            _ => bindTemporary + Expression(expression)
+        };
+
+        static int? Arguments(IReadOnlyList<Expr> arguments)
+        {
+            int? total = 0;
+            foreach (Expr argument in arguments)
+            {
+                total += Operand(argument);
+            }
+
+            return total;
+        }
+
+        static int? Expression(Expr expression)
+        {
+            switch (expression)
+            {
+                case Expr.Literal or Expr.Variable:
+                    return node;
+                case Expr.Block block:
+                    return Expression(block.Body);
+                case Expr.Call { DynamicRemote: false } call:
+                    return (call.Module is null ? callAndTarget : remoteAndTarget) + Arguments(call.Arguments);
+                case Expr.Binary binary when binary.Operator is not (ErlangOperators.AndAlso or ErlangOperators.OrElse):
+                    return remoteAndTarget + Operand(binary.Left) + Operand(binary.Right);
+                case Expr.RecordConstruction { Wildcard: null } record:
+                    return Expression(RecordExpressions.Create(record));
+                case Expr.Tuple tuple:
+                    return node + Arguments(tuple.Items);
+                case Expr.List list:
+                    return AttributeLiteral.TryNormalizeConstant(list, out _) ? node
+                        : list.Items.Count + Arguments(list.Items) + (list.Tail is null ? node : Operand(list.Tail));
+                case Expr.Sequence { Items.Count: > 1 } sequence when sequence.Items.SkipLast(1).All(step =>
+                    step is Expr.Match { Pattern: Pattern.Variable }):
+                    int? total = Expression(sequence.Items[^1]);
+                    foreach (Expr.Match assignment in sequence.Items.SkipLast(1).Cast<Expr.Match>())
+                    {
+                        // A plain binding contributes c_let and its c_var.
+                        total += node + node + Expression(assignment.Value);
+                    }
+
+                    return total;
+                case Expr.Sequence { Items: [Expr.Match match, Expr result] }:
+                    return node + Expression(match.Value) + matchFailure + node + PatternWeight(match.Pattern)
+                        + node + Expression(result);
+                case Expr.Case selection:
+                    return node + Expression(selection.Value) + matchFailure + Clauses(selection.Clauses);
+                default:
+                    return null;
+            }
+        }
+    }
+
     internal static (IReadOnlyList<FunctionDefinition>, IReadOnlyList<BeamSourceLocation>) Apply(
         ModuleDefinition module,
         IReadOnlyList<BeamSourceLocation> locations,
@@ -343,6 +467,9 @@ internal static class BeamTargetedInlining
 
         var functions = new List<FunctionDefinition>();
         var lines = new List<BeamSourceLocation>();
+        var originalWeights = module.DeclaredFunctions
+            .Where(item => module.InlineTargets.Contains((item.Name, item.Arity)))
+            .ToDictionary(item => (item.Name, item.Arity), OriginalBodyWeight);
         int freshBinding = 0;
         for (int index = 0; index < module.DeclaredFunctions.Count; index++)
         {
@@ -373,6 +500,8 @@ internal static class BeamTargetedInlining
 
                 var active = new HashSet<(string, int)> { signature };
                 int remainingEffort = AutomaticInlineEffort;
+                int explicitDepth = 0;
+                int? enclosingWeight = null;
                 rewritten = rewritten with
                 {
                     Body = Rewrite(rewritten.Body, Inline),
@@ -387,6 +516,16 @@ internal static class BeamTargetedInlining
                     }
 
                     var targetKey = (local.Function, local.Arguments.Count);
+                    // inline_inline substitutes smaller original bodies once.
+                    // inline_func then uses these prepared copies without
+                    // revisiting calls inserted by that substitution.
+                    bool explicitTarget = originalWeights.TryGetValue(targetKey, out var weight);
+                    if (explicitTarget && (explicitDepth > 1
+                        || explicitDepth == 1 && !(weight < enclosingWeight)))
+                    {
+                        return expression;
+                    }
+
                     bool dispatch = dispatches.TryGetValue(targetKey, out var branchTarget);
                     bool releaseLeaf = releaseTargets.Contains(targetKey);
                     bool constructor = constructorTemplates.Contains(targetKey);
@@ -407,6 +546,13 @@ internal static class BeamTargetedInlining
                         || !active.Add(targetKey))
                     {
                         return expression;
+                    }
+
+                    int? outerWeight = enclosingWeight;
+                    if (explicitTarget)
+                    {
+                        enclosingWeight = weight;
+                        explicitDepth++;
                     }
 
                     remainingEffort -= cost;
@@ -632,6 +778,12 @@ internal static class BeamTargetedInlining
                                 throw Unsupported(targetKey);
                         }
                     }
+                    if (explicitTarget)
+                    {
+                        explicitDepth--;
+                        enclosingWeight = outerWeight;
+                    }
+
                     active.Remove(targetKey);
 
                     return evaluation.Count == 0 ? body : new Expr.Sequence([.. evaluation, body]);

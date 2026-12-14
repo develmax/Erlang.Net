@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=explicit_depth,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{kept,x}=M:run(x),
+{result,{kept,3}}=M:wide(3),
+{nested,two,{one,{inner,l}}}=M:deep(l),
+{kept,42}=(M:keep())(42),
+io:format("ok ~p~n",[M]),halt().

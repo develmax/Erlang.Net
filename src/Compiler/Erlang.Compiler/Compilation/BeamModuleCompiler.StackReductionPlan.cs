@@ -136,6 +136,11 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitStackReduction(FunctionDefinition function)
         {
+            if (TryEmitMixedStackTable(function))
+            {
+                return true;
+            }
+
             if (function.Arity != ReductionArgumentCount || !CanUseEntryTypeFacts() || recursiveClosure is not null
                 || function.Clauses.Count == 0 || ReadStackReduction(function.Clauses[^1]) is not { Key: null } last)
             {
@@ -157,6 +162,16 @@ internal sealed partial class BeamModuleCompiler
             if (function.Clauses.Count > 1)
             {
                 shifts = ReadForwardedShiftPrefix(function);
+                if (shifts is null && function.Clauses.Count > 2)
+                {
+                    return TryEmitStackAlternatives(
+                        function,
+                        last,
+                        states,
+                        values
+                    );
+                }
+
                 if (shifts is null)
                 {
                     if (function.Clauses.Count != 2 || ReadStackReduction(function.Clauses[0]) is not { Key: not null } first

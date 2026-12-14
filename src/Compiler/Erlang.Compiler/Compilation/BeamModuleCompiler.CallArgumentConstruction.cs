@@ -1562,7 +1562,8 @@ internal sealed partial class BeamModuleCompiler
             bool preserveX0 = false,
             bool stageConsOperands = false,
             Func<Expr.Call, bool>? isSelf = null,
-            Expr.Map? savedMapUpdate = null
+            Expr.Map? savedMapUpdate = null,
+            IReadOnlyCollection<int>? reservedRegisters = null
         )
         {
             var namedReads = inputs is null ? null : (bindings?.Select(binding => binding.Value) ?? []).Concat(arguments)
@@ -1574,6 +1575,19 @@ internal sealed partial class BeamModuleCompiler
             {
                 // Keep the previous result live through the heap check and every constructor.
                 inputReads[0] = inputReads.GetValueOrDefault(0) + 1;
+            }
+
+            if (reservedRegisters is not null)
+            {
+                if (inputReads is null)
+                {
+                    return null;
+                }
+
+                foreach (int register in reservedRegisters)
+                {
+                    inputReads[register] = inputReads.GetValueOrDefault(register) + 1;
+                }
             }
 
             var locals = bindings is null ? null : new Dictionary<string, ConstructionOperand>(StringComparer.Ordinal);

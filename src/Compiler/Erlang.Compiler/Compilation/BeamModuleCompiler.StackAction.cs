@@ -13,14 +13,36 @@ internal sealed partial class BeamModuleCompiler
                 return PlanReturnedStackValue(plan, states, values);
             }
 
+            if (PlanStackFieldProjection(plan, states, values) is { } projection)
+            {
+                return projection;
+            }
+
+            if (PlanStackArguments(plan, states, values) is { } invocation)
+            {
+                return invocation;
+            }
+
+            if (PlanCheckedStackAction(plan, values) is { } check)
+            {
+                return check;
+            }
+
             if (plan.Result is Expr.Sequence)
             {
                 return PlanProjectedStackPair(plan, states, values);
             }
 
+            plan = plan with { Result = ExpandStackRecords(plan.Result) };
+
             if (PlanStackCallGroup(plan, states, values) is { } group)
             {
                 return group;
+            }
+
+            if (PlanStackPipeline(plan, states, values) is { } pipeline)
+            {
+                return pipeline;
             }
 
             int count = plan.Values.Length;

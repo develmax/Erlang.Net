@@ -5170,6 +5170,153 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongInlineDepth = "Retain equal-weight and second-level calls and expand only the smaller first-level target.";
+
+    private static void VerifyInlineDepth()
+    {
+        const string source = """
+            -module(explicit_depth).
+            -export([run/1, wide/1, deep/1, keep/0]).
+            -compile({inline,[{relay,1},{leaf,1},{bigger,1},{outer,1},{middle,1},{inner,1}]}).
+            run(X) -> relay(X).
+            relay(X) -> leaf(X).
+            leaf(X) -> {kept,X}.
+            wide(X) -> bigger(X).
+            bigger(X) -> {result,leaf(X)}.
+            deep(X) -> outer(X).
+            outer(X) -> {nested,two,middle(X)}.
+            middle(X) -> {one,inner(X)}.
+            inner(X) -> {inner,X}.
+            keep() -> fun leaf/1.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "explicit_depth.erl"));
+        if (!Body("run").Any(op => Opcode(op) == TailLocalCall)
+            || Body("wide").Count(op => Opcode(op) == PutTuple) != 2
+            || Body("wide").Any(op => Opcode(op) == LocalCall)
+            || Body("deep").Count(op => Opcode(op) == LocalCall) != 1
+            || Body("inner").Count(op => Opcode(op) == Return) != 1)
+        {
+            throw new InvalidOperationException(WrongInlineDepth);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedAppend = "Initialize a writable seed only for a private accumulator and keep the empty return after the nil test.";
+
+    private static void VerifyProtectedAppend()
+    {
+        const string source = """
+            -module(checked_append).
+            -export([pack/1]).
+            pack(Items) ->
+                try fill(<<>>,Items) of
+                    Output when is_bitstring(Output) -> {done,Output}
+                catch
+                    throw:skip -> {saved,Items}
+                end.
+            fill(B,[{chunk,V,S,U,K}|T]) ->
+                Val = read(V),
+                Size = read(S),
+                Unit = read(U),
+                Kind = read(K),
+                if is_integer(Val), Unit =:= 1, Kind =:= byte -> ok;
+                   true -> throw(skip)
+                end,
+                if 0 =< Size, Size =< 8, T =:= [] -> <<B/binary,Val:Size>>;
+                   Size =:= 8 -> fill(<<B/binary,Val:8>>,T);
+                   true -> throw(skip)
+                end;
+            fill(B,[]) -> B.
+            read({value,X}) -> X;
+            read(explode) -> error(broken);
+            read(_) -> throw(skip).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_append.erl"));
+        var body = Body("fill");
+        var publicInput = source.Replace("-export([pack/1]).", "-export([pack/1,fill/2]).", StringComparison.Ordinal);
+
+        if (Body("pack").Count(op => Opcode(op) == InitializeWritableBinary) != 1
+            || body.Count(op => Opcode(op) == CreateBinary) != 2
+            || body.Count(op => Opcode(op) == Return) != 2
+            || body.Count(op => Opcode(op) == IsNil) != 2)
+        {
+            throw new InvalidOperationException(WrongProtectedAppend);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(publicInput, "checked_append.erl"));
+        if (Body("pack").Any(op => Opcode(op) == InitializeWritableBinary))
+        {
+            throw new InvalidOperationException(WrongProtectedAppend);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMovedInputTail = "Keep the final input and the prior result live across the two list trims.";
+
+    private static void VerifyMovedInputTail()
+    {
+        const string source = """
+            -module(mapped_tail).
+            -export([parts/1, alias/1]).
+            parts({K,Line,Data}) ->
+                case string:tokens(Data, ",") of
+                    [A,B,C,D] ->
+                        P = tagged({K,Line,A},1,9),
+                        Q = tagged({K,Line,B},2,8),
+                        R = tagged({K,Line,C},3,7),
+                        S = tagged({K,Line,D},4,6),
+                        [P,Q,R,S];
+                    _ -> fail(Line,{malformed,Data})
+                end.
+            alias({K,Line,Data}=Whole) ->
+                case string:tokens(Data, ",") of
+                    [A,B,C,D] ->
+                        P = tagged({K,Line,A},1,9),
+                        Q = tagged({K,Line,B},2,8),
+                        R = tagged({K,Line,C},3,7),
+                        S = tagged({K,Line,D},4,6),
+                        [P,Q,R,S];
+                    _ -> retain(Whole)
+                end.
+            tagged({K,Line,Part},Min,Max) -> {Part,K,Line,Min,Max}.
+            fail(Line,What) -> {Line,What}.
+            retain(X) -> {other,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mapped_tail.erl"));
+        var body = Body("parts");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 2
+            || body.Count(op => Opcode(op) == PutList) != 4
+            || Body("alias").Count(op => Opcode(op) == PutList) != 4)
+        {
+            throw new InvalidOperationException(WrongMovedInputTail);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5282,6 +5429,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGroupedCursor();
         VerifySharedTransfer();
         VerifyReachableStack();
+        VerifyInlineDepth();
+        VerifyProtectedAppend();
+        VerifyMovedInputTail();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

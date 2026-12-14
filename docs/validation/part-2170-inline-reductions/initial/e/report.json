@@ -1,0 +1,52 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 6,
+  "Counts": {
+    "Different": 5,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\core_parse.beam",
+      "Status": "Equal",
+      "Source": "lib\\compiler-10.0.6\\src\\core_parse.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_parser.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_parser.erl",
+      "Detail": "Original length 120236, generated length 120332. AtU8 3947-\u003E3953, Code 22137-\u003E22224, ImpT 472-\u003E472, ExpT 136-\u003E136, LitT 550-\u003E550, LocT 2572-\u003E2572, Attr 17112-\u003E17112, Line 1359-\u003E1361, Type 92-\u003E90",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_mini_parser.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_mini_parser.erl",
+      "Detail": "Original length 102652, generated length 102948. AtU8 4266-\u003E4275, Code 16841-\u003E17213, ImpT 376-\u003E376, ExpT 64-\u003E64, LitT 203-\u003E186, LocT 1936-\u003E1936, Attr 13036-\u003E13036, Line 1214-\u003E1230, Type 298-\u003E216",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v1.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v1.erl",
+      "Detail": "Original length 578224, generated length 585260. AtU8 21715-\u003E21725, Code 99683-\u003E105816, ImpT 412-\u003E424, ExpT 64-\u003E64, LitT 945-\u003E1778, LocT 11680-\u003E11680, Attr 84252-\u003E84252, Line 6228-\u003E6395, Type 336-\u003E214",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\xref_parser.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\xref_parser.erl",
+      "Detail": "Original length 79336, generated length 79524. AtU8 2465-\u003E2465, Code 13938-\u003E14145, ImpT 316-\u003E316, ExpT 76-\u003E76, LitT 352-\u003E352, LocT 1468-\u003E1468, Attr 11016-\u003E11016, Line 759-\u003E759, Type 118-\u003E100",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xsd_re_parse.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_xsd_re_parse.erl",
+      "Detail": "Original length 81840, generated length 80588. AtU8 2505-\u003E2532, Code 15798-\u003E14066, ImpT 292-\u003E304, ExpT 64-\u003E64, LitT 3731-\u003E4282, LocT 1684-\u003E1684, Attr 11135-\u003E11135, Line 832-\u003E832, Type 164-\u003E54",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

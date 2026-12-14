@@ -18,48 +18,63 @@ internal sealed partial class BeamModuleCompiler
 
             int width = plan.Target.Arguments.Count;
             var references = new Dictionary<string, int>(StringComparer.Ordinal);
-            int words = ConsHeapWords;
+            (Expr.Call Call, string Source)? element = null;
+            bool valid = true;
 
-            bool Scan(Expr value)
+            Expr Scan(Expr value)
             {
                 if (value is Expr.Variable variable)
                 {
                     references[variable.Name] = references.GetValueOrDefault(variable.Name) + 1;
 
-                    return true;
+                    return value;
                 }
 
-                if (TryFoldSourceConstant(value, out _))
+                if (TryFoldSourceConstant(value, out var constant))
                 {
-                    return true;
+                    return new Expr.Literal(constant);
                 }
 
                 if (value is Expr.Tuple tuple)
                 {
-                    words += tuple.Items.Count + 1;
-
-                    return tuple.Items.All(Scan);
+                    return tuple with { Items = tuple.Items.Select(Scan).ToArray() };
                 }
 
                 if (value is Expr.List list)
                 {
-                    words += list.Items.Count * ConsHeapWords;
-
-                    return list.Items.All(Scan) && (list.Tail is null || Scan(list.Tail));
+                    return list with
+                    {
+                        Items = list.Items.Select(Scan).ToArray(),
+                        Tail = list.Tail is null ? null : Scan(list.Tail)
+                    };
                 }
 
-                return false;
+                if (element is null && value is Expr.Call
+                    {
+                        Function: AutoImportNames.Element,
+                        Arguments: [Expr.Literal { Value: Integer }, Expr.Variable source]
+                    } call && owner.ResolvesErlangBif(call))
+                {
+                    element = (call, source.Name);
+
+                    return Scan(source);
+                }
+
+                valid = false;
+
+                return value;
             }
 
-            if (!Scan(plan.Result) || references.Count == 0 || references.Count + width >= FirstReservedXRegister
-                || references.Keys.Except(plan.Values.Select(item => item.Name)).Any())
+            var action = Scan(plan.Result);
+            if (!valid || references.Count == 0 || references.Count + width >= FirstReservedXRegister
+                || references.Keys.Except(plan.Values.Select(item => item.Name)).Any()
+                || element is { } fieldRead && references[fieldRead.Source] != 1)
             {
                 return null;
             }
 
             int size = plan.Values.Length;
-            int tail = size == 1 ? 3 : references.ContainsKey(plan.Values[0].Name) ? width : 2;
-            int output = tail == 2 ? 3 : size == 1 ? 0 : 2;
+            int tail = size == 1 ? plan.Key is null ? 3 : 1 : references.ContainsKey(plan.Values[0].Name) ? width : 2;
             var inputs = new Dictionary<string, int>(StringComparer.Ordinal);
             var reads = new List<(int From, int? Head, int Tail)>();
             int live = width;
@@ -87,102 +102,25 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var root = from;
-            // Each constructor in a linear chain has at most one dynamic
-            // child constructor. Do not clobber a value still needed outside it.
-            var builders = new List<Action>();
-
-            Action? Operand(Expr expression)
-            {
-                if (expression is Expr.Variable variable)
-                {
-                    int register = inputs[variable.Name];
-                    references[variable.Name]--;
-
-                    return () => owner.Operand(XRegisterTag, register);
-                }
-
-                return TryFoldSourceConstant(expression, out var term) ? () => owner.LiteralOperand(term) : null;
-            }
-
-            bool CanWrite() => inputs.All(pair => pair.Value != output || references[pair.Key] == 0);
-
-            bool Construct(Expr expression)
-            {
-                if (expression is Expr.Tuple tuple)
-                {
-                    var args = new List<Action>();
-                    bool nested = false;
-                    foreach (var field in tuple.Items)
-                    {
-                        if (field is Expr.Variable variable && inputs[variable.Name] == output
-                            && tuple.Items.Any(x => x is Expr.List or Expr.Tuple && !TryFoldSourceConstant(x, out _)))
-                        {
-                            return false;
-                        }
-
-                        if (Operand(field) is { } argument)
-                        {
-                            args.Add(argument);
-                        }
-                        else if (!nested && Construct(field))
-                        {
-                            nested = true;
-                            args.Add(() => owner.Operand(XRegisterTag, output));
-                        }
-                        else
-                        {
-                            return false;
-                        }
-                    }
-
-                    builders.Add(() =>
-                    {
-                        owner.EmitTupleHeader(XRegisterTag, args.Count, output);
-                        foreach (var emit in args)
-                        {
-                            emit();
-                        }
-                    });
-
-                    return CanWrite();
-                }
-
-                if (expression is not Expr.List { Items.Count: > 0 } list)
-                {
-                    return false;
-                }
-
-                Action? suffix = list.Tail is null ? () => owner.LiteralOperand(Nil.Value) : Operand(list.Tail);
-                if (suffix is null)
-                {
-                    return false;
-                }
-
-                foreach (var x in list.Items.Reverse())
-                {
-                    var rest = suffix;
-                    if (Operand(x) is not { } value || !CanWrite())
-                    {
-                        return false;
-                    }
-
-                    builders.Add(() =>
-                    {
-                        owner.instructions.WriteByte(PutList);
-                        value();
-                        rest();
-                        owner.Operand(XRegisterTag, output);
-                    });
-                    suffix = () => owner.Operand(XRegisterTag, output);
-                }
-
-                return true;
-            }
-
-            if (!Construct(plan.Result))
+            // The next state, tag, remaining stack and unread input
+            // stay live while nested constructors consume the matched
+            // values. Their freed registers can be reused at the last use.
+            var reserved = new List<int> { root, 1, size == 1 ? 2 : 0 };
+            reserved.AddRange(Enumerable.Range(4, width - 4));
+            var build = ReadCallArgumentConstructions(
+                [action],
+                -1,
+                new Dictionary<string, int>(),
+                inputs: inputs,
+                reservedRegisters: reserved
+            );
+            if (build is not { Loads.Count: 0, Constants.Count: 0, Constructions.Count: > 0 })
             {
                 return null;
             }
+
+            int output = build.Constructions[^1].Register;
+            int words = build.Constructions.Sum(item => item.HeapWords) + ConsHeapWords;
 
             return failure =>
             {
@@ -194,7 +132,7 @@ internal sealed partial class BeamModuleCompiler
                         owner.EmitNonemptyList(read.From, failure);
                     }
 
-                    if (i == size - 1)
+                    if (element is null && i == size - 1)
                     {
                         EmitOwnedRecordHeap(words, live);
                     }
@@ -216,10 +154,20 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                foreach (var build in builders)
+                if (element is { } project)
                 {
-                    build();
+                    int register = inputs[project.Source];
+                    EmitStackElement(
+                        project.Call,
+                        XRegisterTag,
+                        register,
+                        register,
+                        location
+                    );
+                    EmitOwnedRecordHeap(words, live);
                 }
+
+                EmitCallArgumentConstructions(build with { Moves = [] }, -1, heapChecked: true);
 
                 owner.Op(PutList, XRegisterTag, output);
                 owner.Operand(XRegisterTag, root);

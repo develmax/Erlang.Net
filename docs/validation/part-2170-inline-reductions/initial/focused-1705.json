@@ -1,0 +1,192 @@
+{
+  "Partial": true,
+  "SelectedCount": 30,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/receive483/unsupported-function-arity-role-refused",
+    "compiler/receive484/original-megaco-image",
+    "compiler/reserved-keywords-rejected",
+    "compiler/selective-receive-clause-order",
+    "compiler/signed-zero-pattern",
+    "compiler/single-assignment-mismatch",
+    "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+    "compiler/source-bif-return-contract-protection-and-registry-override",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/source/dynamic-remote-call",
+    "compiler/source/named-recursive-fun",
+    "compiler/source/otp-documentation-forms",
+    "compiler/source/otp-preprocessor-conditional-errors",
+    "compiler/source/otp-type-forms",
+    "compiler/spawn-fun-child-self",
+    "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/tail-recursion-50000",
+    "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+    "compiler/try/invalid-grammar/try ok end",
+    "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/unbound-diagnostic",
+    "compiler/unsafe-variable-diagnostic",
+    "compiler/unsafe-variable-rebinding-diagnostic",
+    "compiler/unsupported-escape-diagnostic",
+    "compiler/zip/illegal-guard",
+    "compiler/zip/no-progress-local-policy"
+  ],
+  "Passed": 30,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/receive484/original-megaco-image",
+      "Status": "Passed",
+      "Milliseconds": 591
+    },
+    {
+      "Name": "compiler/receive483/unsupported-function-arity-role-refused",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+      "Status": "Passed",
+      "Milliseconds": 225
+    },
+    {
+      "Name": "compiler/single-assignment-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/unbound-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/unsafe-variable-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/selective-receive-clause-order",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "compiler/tail-recursion-50000",
+      "Status": "Passed",
+      "Milliseconds": 4465
+    },
+    {
+      "Name": "compiler/unsafe-variable-rebinding-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/signed-zero-pattern",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/reserved-keywords-rejected",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/unsupported-escape-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/zip/no-progress-local-policy",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/source/named-recursive-fun",
+      "Status": "Passed",
+      "Milliseconds": 407
+    },
+    {
+      "Name": "compiler/source/otp-documentation-forms",
+      "Status": "Passed",
+      "Milliseconds": 1146
+    },
+    {
+      "Name": "compiler/source/dynamic-remote-call",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/source/otp-type-forms",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/source/otp-preprocessor-conditional-errors",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 2704
+    },
+    {
+      "Name": "compiler/source-bif-return-contract-protection-and-registry-override",
+      "Status": "Passed",
+      "Milliseconds": 594
+    }
+  ]
+}

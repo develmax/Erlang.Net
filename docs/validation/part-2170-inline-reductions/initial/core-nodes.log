@@ -1,0 +1,25 @@
+{run,1} 16 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,apply,var,var,literal,var,var]
+{mid,1} 16 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,apply,var,var,literal,var,var]
+{leaf,1} 16 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,tuple,var,literal,literal,var,var]
+{other,2} 21 ['case',clause,primop,tuple,var,var,literal,literal,literal,var,var,clause,tuple,var,var,literal,var,var,values,var,var]
+{unary,1} 14 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,var,literal,var,var]
+{go,0} 11 ['case',clause,primop,literal,literal,literal,literal,clause,literal,literal,values]
+{repeat,1} 18 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,tuple,var,var,literal,cons,var,var,var]
+{choose,1} 31 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,'case',clause,primop,tuple,var,literal,literal,literal,var,clause,literal,literal,var,clause,literal,literal,literal,var,literal,var,var]
+{construct,1} 21 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,'let',tuple,var,literal,apply,var,var,var,literal,var,var]
+{add,1} 18 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,call,literal,var,literal,literal,literal,var,var]
+{complex,1} 40 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,'case',clause,primop,tuple,var,literal,literal,literal,var,clause,'let',cons,cons,var,var,var,apply,var,var,var,literal,cons,cons,var,var,var,var,literal,var,var]
+{module_info,0} 14 ['case',clause,primop,literal,literal,literal,literal,clause,call,literal,literal,literal,literal,values]
+{module_info,1} 18 ['case',clause,primop,tuple,var,literal,literal,literal,var,clause,call,var,literal,literal,literal,literal,var,var]
+[{run,1},
+ {leaf,1},
+ {other,2},
+ {unary,1},
+ {go,0},
+ {repeat,1},
+ {choose,1},
+ {construct,1},
+ {add,1},
+ {complex,1},
+ {module_info,0},
+ {module_info,1}]

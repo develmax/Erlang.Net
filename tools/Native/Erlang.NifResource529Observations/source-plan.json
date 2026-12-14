@@ -868,7 +868,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/Expr.cs",
       "HashMode": "Raw",
-      "Sha256": "7B14FBDD2012775A76016ABC8AD7A5044EB4C7FBB2417E27D03A608A5FCAFC82"
+      "Sha256": "1A813DECD6B008B2B73F756112138B22C153AAB4F790CE21CACF6D09CBCA742B"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs",
@@ -1168,7 +1168,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
       "HashMode": "Raw",
-      "Sha256": "247D7F013693D717B9175DE92E6B3A9B9ED5C295C9E6C676FB6FFDE9F43C20EA"
+      "Sha256": "38C4620A81F30A0A1C6C791CD4A31B93A9A5E194E2DC9B936CA265BB50916D34"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/ParserDiagnostics.cs",
@@ -22983,7 +22983,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallArgumentConstruction.cs",
       "HashMode": "Raw",
-      "Sha256": "77855509A9F2FB6A973C7A815B8E1145E9747895E314F9484660B6323ED21370"
+      "Sha256": "50530942F0F581D3D4BAC1A750C3D45BD8A5FC867BEE2E27E0A05648D6999BC4"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CallArgumentKills.cs",
@@ -24633,7 +24633,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
       "HashMode": "Raw",
-      "Sha256": "0BBA8D8176620D37735BC66FB5FD70D8C61F4B1DA2E37C4B2A82C50F80CBB91C"
+      "Sha256": "FED8668214B57B919BFBA0F116A04EDCBB842DB7FFCDDE9646D61901E933887D"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GroundListCallChoice.cs",
@@ -30098,12 +30098,12 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackReductionPlan.cs",
       "HashMode": "Raw",
-      "Sha256": "D6ADC78B4E9CB8B0FD2E30B45E7FE690F49CD65D382001A14DAE24E423DC4864"
+      "Sha256": "CD5A06F5C9D7D5F210796230CE25933D856A86FAA886FA9DD29F9FCFDEDA2E5E"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackAction.cs",
       "HashMode": "Raw",
-      "Sha256": "1D26DF94E8ABCE8B5A25A70BD7DF5555714BB70B8E93F6CFA98422CC017B266B"
+      "Sha256": "E93F67D13E076203697AD1CE1DF13CD72AA0DF7ADE75492475BD0A38A14F0651"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackCalls.cs",
@@ -30113,12 +30113,12 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackTerminals.cs",
       "HashMode": "Raw",
-      "Sha256": "FBB5F0FF031292D43D7F444A20AA22970EC827FE980833A075E1832C4436DC21"
+      "Sha256": "964997C945513767636061888CE8B71E89A26B8B586D1878303A6C00439B4CA1"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackCallGroups.cs",
       "HashMode": "Raw",
-      "Sha256": "D9FFAE044B08C3EB5C98F6D10825AFBB21C9CEA8E8A8F6B199D1EB2B1C223957"
+      "Sha256": "C6B07434294E8BC00333008FC387253146274DBCC4ECBF3C41B12F210402EEA3"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ReturnedStackValue.cs",
@@ -30128,12 +30128,152 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackConstruction.cs",
       "HashMode": "Raw",
-      "Sha256": "8CDC49AE78B8F685CFECED93CD86A06B7CCFD442B0B0A2A29A29D3087FCAF70F"
+      "Sha256": "8FF4C9C5B6387AD4CDAA708E8788D45F604AA69FBFB321A84395CF5F0C79153D"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedStackPair.cs",
       "HashMode": "Raw",
       "Sha256": "2FB9B0BCF705266E1F6BF1FBEE11F7CD4AF89B140F92DA6D28C7FEC494331BBA"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackArguments.cs",
+      "HashMode": "Raw",
+      "Sha256": "6AA79D169F4F2FC237725632D12991542083021505196A8B6D236A2AB46A7A7A"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackFieldProjection.cs",
+      "HashMode": "Raw",
+      "Sha256": "622CF956A5B269336DC3EF972F495297277F268520194A7B772B7F03F399C47C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackPipeline.cs",
+      "HashMode": "Raw",
+      "Sha256": "C41B2239BF2CDDA5DF7DA36CB130639F64ECF9662122C3E239FC0768B9471FAA"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackAlternatives.cs",
+      "HashMode": "Raw",
+      "Sha256": "E1203541CCC911773702FB28A25F21A1F8E0796586761E61E60376758C2FA768"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CheckedReduction.cs",
+      "HashMode": "Raw",
+      "Sha256": "2CB34F57CCFD09A6A44501420747946446E80F62DD7A8A242774C23E0CFE0A45"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackArgumentStages.cs",
+      "HashMode": "Raw",
+      "Sha256": "409194814068D51EF6E3D6D3BD1CD2372E537AC8E29630F0B496690F740E18B1"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.StackLengthAlternatives.cs",
+      "HashMode": "Raw",
+      "Sha256": "FE4C821EA7189580D905767E17BCAF5583F3C690E0184B13E6EBCA1464FA96B7"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RecursiveFormatting.cs",
+      "HashMode": "Raw",
+      "Sha256": "3B2B400332314C67206EBAD3EF83EB3250E401B0610C1AB904DDE218105AC565"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.IntervalOffsets.cs",
+      "HashMode": "Raw",
+      "Sha256": "FCF94E68BFD9FE5E730399B79EF3696EA9862CEF4128EF896851CC718F579E67"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedAccumulator.cs",
+      "HashMode": "Raw",
+      "Sha256": "F7A65EFC5C78A44EE89CFA1732B302EC114E9BCD1786B5374DEC96E1ACCF7DA6"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.JoinedTagReaders.cs",
+      "HashMode": "Raw",
+      "Sha256": "C5AAAF8C1FF1F95E04CB8E2952C8F24BBFBF078239878DEF985B3379CB469F0C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SplitTupleConsumers.cs",
+      "HashMode": "Raw",
+      "Sha256": "49AE633187831ED65B0CBF8AFE8B05D246F791419CFFD95F77F2AE9E8F90258A"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PrefixValidation.cs",
+      "HashMode": "Raw",
+      "Sha256": "DAA2DB12A4EC5F462A4321FADCDDEDE7070C22C3E310EF25F80A1FD96F2EDFC0"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ListTagConsumers.cs",
+      "HashMode": "Raw",
+      "Sha256": "4B5B5F838EEADBFF1B73D6B485B1135129FF878800CE3B4964EACCA10BF897BB"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CheckedAliasCalls.cs",
+      "HashMode": "Raw",
+      "Sha256": "21D18B87CB23F8DDFA2209473F9B48F6DFDC4BF9BB4712899650EB262CDCD08A"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedPairReports.cs",
+      "HashMode": "Raw",
+      "Sha256": "28226704A8BE580E245D0852D6A83EF04B8831D5AE8ECC8FFE2BE0BB69521600"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FixedListResults.cs",
+      "HashMode": "Raw",
+      "Sha256": "7C7923B50D9D5809EF955EEC3725AB2CEB6F90A08CDC9C4EC322DA6F7B79D41F"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.TaggedSelections.cs",
+      "HashMode": "Raw",
+      "Sha256": "CDE91D24C46D7943739D815326CE38F9FD2EB381C7A21454D5E38B251D329DFF"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CountedPrefixTail.cs",
+      "HashMode": "Raw",
+      "Sha256": "3B4E42B3DBC2925A5AB97AB7C8CF2EE0426A443AD2C37A0F2607E53EEC3B1D72"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ListKeyTrees.cs",
+      "HashMode": "Raw",
+      "Sha256": "8DE094ACCDFFFB0FE4F81A7DFF459CA595077EE38BA640DFDF9E8B45C1E41F65"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GuardedPrefixes.cs",
+      "HashMode": "Raw",
+      "Sha256": "7F77925B4872A80600FA7D6700B74B13CD674E7F087B0C3FB11868020EA1D0CC"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.DelimiterFold.cs",
+      "HashMode": "Raw",
+      "Sha256": "D8D386673E689BD8DB98B04440A165B02B8C49D3D77433F445CDB194271B990F"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MarkedListFold.cs",
+      "HashMode": "Raw",
+      "Sha256": "242CE922317754DAAE044D78DF85215F97964B3C6349E221D59BABBCDCBB8AF5"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MarkedListConsumer.cs",
+      "HashMode": "Raw",
+      "Sha256": "37F5873B292EEA731E238C6094FF7FCB4DBB5118F37C95308908AAA5CEBB184C"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PairedListResults.cs",
+      "HashMode": "Raw",
+      "Sha256": "5BA1E77E3ED8266C2BDAEEBA15BE651E4A461F354E0CA7FAE96C77003ECEC118"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedBounds.cs",
+      "HashMode": "Raw",
+      "Sha256": "DC65A73D05C8F398983D4B5D3B8CE0D80C1050DE08BBA4B031EBE516683CF733"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProjectedRange.cs",
+      "HashMode": "Raw",
+      "Sha256": "7BF1AB946C1E0E347A50C194BC2DF7C88D06AC6E3FF76253401867346D3D6942"
+    },
+    {
+      "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PairedScalars.cs",
+      "HashMode": "Raw",
+      "Sha256": "F02EC973CCEDE1B38CA9A6C6937E75E48206CD08BDC5B4A428F742F47B0F0747"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ReportedRecordCalls.cs",
@@ -31673,7 +31813,7 @@
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamTargetedInlining.cs",
       "HashMode": "Raw",
-      "Sha256": "10133E857555DFF4D7DB197CDC1E0E8AF2FFA224F4715396EB9AF6CE576DD70F"
+      "Sha256": "9C212148674A8D8D5FAF3E9642D4994F8CE3F7AE757B5DE215FB363DC891672F"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Compilation/BeamTrimBifs.cs",

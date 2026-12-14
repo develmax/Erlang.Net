@@ -1,0 +1,82 @@
+[
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\core_parse.beam",
+    "equal": true,
+    "referenceBytes": 340904,
+    "generatedBytes": 340904,
+    "referenceSha256": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37",
+    "generatedSha256": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37"
+  },
+  {
+    "beam": "lib\\edoc-1.5\\ebin\\edoc_parser.beam",
+    "equal": true,
+    "referenceBytes": 120236,
+    "generatedBytes": 120236,
+    "referenceSha256": "a50d345408f950ec54cf3040854c1f77733b16f23328647b389abd78a405714e",
+    "generatedSha256": "a50d345408f950ec54cf3040854c1f77733b16f23328647b389abd78a405714e"
+  },
+  {
+    "beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_mini_parser.beam",
+    "equal": true,
+    "referenceBytes": 102652,
+    "generatedBytes": 102652,
+    "referenceSha256": "01521cd79d946dd3922e536ea05fdecede5987365dd1d2739e7fc39b486500c8",
+    "generatedSha256": "01521cd79d946dd3922e536ea05fdecede5987365dd1d2739e7fc39b486500c8"
+  },
+  {
+    "beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v1.beam",
+    "equal": false,
+    "referenceBytes": 578224,
+    "generatedBytes": 585008,
+    "referenceSha256": "b81b11b3c95a2cc1db8e8d9400ee04365ca566405fcc7eaad33fb0ed4b2b0e87",
+    "generatedSha256": "e7a7c2e5d77c5e6d89195eeaf8aeee1d47e62b44d56fbbd60fd7b5fbdd4ea0a9"
+  },
+  {
+    "beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v2.beam",
+    "equal": false,
+    "referenceBytes": 596600,
+    "generatedBytes": 604000,
+    "referenceSha256": "a0d965332ed97531291e4b2af1f3651d3b2d265837bf017b2736102e281523b1",
+    "generatedSha256": "0ce4633b5d1056add59bc5c8c26ef585b6bdfe91c87a035ab8595b909a608b8c"
+  },
+  {
+    "beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v3.beam",
+    "equal": false,
+    "referenceBytes": 646872,
+    "generatedBytes": 656672,
+    "referenceSha256": "6fc61859e724277e8dd8b59e8c6292c7f8b04cc107c1f62469c143b9acccc732",
+    "generatedSha256": "b6d7c6e5bace8faaf2afd6d10f3ef498ad7ddb8aa87bb7d8c4d1984c27b61876"
+  },
+  {
+    "beam": "lib\\snmp-5.20.5\\ebin\\snmpc_mib_gram.beam",
+    "equal": false,
+    "referenceBytes": 257464,
+    "generatedBytes": 259816,
+    "referenceSha256": "653036185127af8e171bd9ff09cbcf6a161bf8fc617e86d960901f0161319f26",
+    "generatedSha256": "f67a0024886071a73913071839682e15383681168e03fe3ccdb94f006c316f1e"
+  },
+  {
+    "beam": "lib\\stdlib-8.1\\ebin\\erl_parse.beam",
+    "equal": false,
+    "referenceBytes": 707288,
+    "generatedBytes": 721536,
+    "referenceSha256": "1f3c698ed7ffcc9d816548385fa5a2c518e1329364bc52f418660235def13da1",
+    "generatedSha256": "8ef255533c8b6ebaf71de8448c0ac0ade17ca019c04368963d2be948d591e3aa"
+  },
+  {
+    "beam": "lib\\tools-4.2.3\\ebin\\xref_parser.beam",
+    "equal": true,
+    "referenceBytes": 79336,
+    "generatedBytes": 79336,
+    "referenceSha256": "331cdc5bff9fe00e73e752d2e766e36b688b0b29ca5edea2d9f11a964cd62f05",
+    "generatedSha256": "331cdc5bff9fe00e73e752d2e766e36b688b0b29ca5edea2d9f11a964cd62f05"
+  },
+  {
+    "beam": "lib\\xmerl-2.2\\ebin\\xmerl_xsd_re_parse.beam",
+    "equal": true,
+    "referenceBytes": 81840,
+    "generatedBytes": 81840,
+    "referenceSha256": "8e272424190c0dd728068615a39cbb3a86f1ad17ea280c40fb43bc9c2f2eb854",
+    "generatedSha256": "8e272424190c0dd728068615a39cbb3a86f1ad17ea280c40fb43bc9c2f2eb854"
+  }
+]
