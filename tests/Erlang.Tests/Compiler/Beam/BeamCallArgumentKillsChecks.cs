@@ -10417,6 +10417,307 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKeyedListGuards = "Exact guard comparisons must retain the default, tuple fallback and the first unconsumed list element.";
+
+    private static void VerifyKeyedListGuards()
+    {
+        const string source = """
+            -module(entry_scans).
+            -export([test/2,read/3,keep/2,all/2,flag/2,drop/2,flat/2,values/2,loose/2]).
+            test(K,[E|T]) ->
+                if is_atom(E), E =:= K -> found;
+                   tuple_size(E) >= 1, element(1,E) =:= K -> found;
+                   true -> test(K,T)
+                end;
+            test(_,[]) -> missing.
+            read(K,[E|T],D) ->
+                if is_atom(E), E =:= K -> enabled;
+                   1 =< tuple_size(E), element(1,E) =:= K ->
+                       case E of {_,V}->V; _->D end;
+                   true -> read(K,T,D)
+                end;
+            read(_,[],D) -> D.
+            keep(K,[E|T]) ->
+                if is_atom(E), E =:= K -> {K,default};
+                   tuple_size(E) >= 1, element(1,E) =:= K -> E;
+                   true -> keep(K,T)
+                end;
+            keep(_,[]) -> missing.
+            all(K,[E|T]) ->
+                if is_atom(E), E =:= K -> [{K,default}|all(K,T)];
+                   tuple_size(E) >= 1, element(1,E) =:= K -> [E|all(K,T)];
+                   true -> all(K,T)
+                end;
+            all(_,[]) -> [].
+            flag(K,[E|T]) ->
+                if is_atom(E), E =:= K -> true;
+                   tuple_size(E) >= 1, element(1,E) =:= K ->
+                       case E of {_,enabled}->true; _->false end;
+                   true -> flag(K,T)
+                end;
+            flag(_,[]) -> false.
+            drop(K,[E|T]) ->
+                if is_atom(E), E =:= K -> drop(K,T);
+                   tuple_size(E) >= 1, element(1,E) =:= K -> drop(K,T);
+                   true -> [E|drop(K,T)]
+                end;
+            drop(_,[]) -> [].
+            flat(K,[E|T]) ->
+                if is_atom(E), E =:= K -> [default|flat(K,T)];
+                   tuple_size(E) >= 1, element(1,E) =:= K ->
+                       case E of
+                           {_,V} when is_list(V) -> V ++ flat(K,T);
+                           {_,V} -> [V|flat(K,T)];
+                           _ -> flat(K,T)
+                       end;
+                   true -> flat(K,T)
+                end;
+            flat(_,[]) -> [].
+            values(K,[E|T]) ->
+                if is_atom(E), E =:= K -> [default|values(K,T)];
+                   tuple_size(E) >= 1, element(1,E) =:= K ->
+                       case E of {_,V} -> [V|values(K,T)]; _ -> values(K,T) end;
+                   true -> values(K,T)
+                end;
+            values(_,[]) -> [].
+            loose(K,[E|T]) ->
+                if is_atom(E), E =:= K -> found;
+                   tuple_size(E) >= 1, element(1,E) == K -> found;
+                   true -> loose(K,T)
+                end;
+            loose(_,[]) -> missing.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "entry_scans.erl"));
+        if (!Body("values").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("all").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("flat").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("drop").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || new[] { "test", "read", "flag", "keep" }.Any(name => Body(name).Any(op => Opcode(op) == Allocate))
+            || !Body("test").Any(op => Opcode(op) == ExactNotEqualTest)
+            || !Body("read").Any(op => Opcode(op) == TestArity)
+            || !Body("loose").Any(op => Opcode(op) == NumericEqualTest))
+        {
+            throw new InvalidOperationException(WrongKeyedListGuards);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongConsHeadPaths = "Share only equivalent continuations and keep tuple replacement after both guards.";
+
+    private static void VerifyConsHeadPaths()
+    {
+        const string source = """
+            -module(cons_heads).
+            -export([route/2, swap/2, mark/2, splice/1]).
+            route(A,[{times,N}|T]) -> route(times(N,A),T);
+            route(A,[{add,N}|T]) -> route(add(N,A),T);
+            route(A,[{drop,N}|T]) -> route(drop(N,A),T);
+            route(A,[]) -> A.
+            add(N,A) -> A+N.
+            times(N,A) -> A*N.
+            drop(N,A) -> A-N.
+
+            splice([H|T]) when is_list(H) -> H ++ splice(T);
+            splice([H|T]) -> [H|splice(T)];
+            splice([]) -> [].
+
+            swap([{K,V}|T],X) ->
+                if is_atom(X), X =:= K -> emit(V,ready);
+                   tuple_size(X) >= 1, element(1,X) =:= K -> pack(setelement(1,X,V));
+                   true -> swap(T,X)
+                end;
+            swap([],X) -> X.
+
+            mark([{K,V}|T],X) ->
+                if is_atom(X), X =:= K -> emit(V,held);
+                   tuple_size(X) >= 1, element(1,X) =:= K ->
+                       case X of
+                           {_,locked} -> emit(V,held);
+                           {_,open} -> emit(V,free);
+                           _ -> emit(V,free)
+                       end;
+                   true -> mark(T,X)
+                end;
+            mark([],X) -> X.
+            emit(A,B) -> {tag,A,B}.
+            pack(T) -> {tuple,T}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cons_heads.erl"));
+        if (!Body("swap").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("splice").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("route").Any(op => Opcode(op) == SelectValue)
+            || Body("mark").Any(op => Opcode(op) == Allocate)
+            || !Body("mark").Any(op => Opcode(op) == ExactNotEqualTest))
+        {
+            throw new InvalidOperationException(WrongConsHeadPaths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongForwardedKeyColumns = "Infer pair elements through closed list producers only and keep unchecked entry failures.";
+
+    private static void VerifyForwardedKeyColumns()
+    {
+        const string source = """
+            -module(pair_cursors).
+            -export([rewrite/2, unchecked/1]).
+            rewrite(Entries,Items) ->
+                Pairs = [{reduce(P),V} || {P,V} <- Entries],
+                drive(compact(Pairs),Items).
+
+            reduce({K,on}) -> K;
+            reduce(invalid) -> erlang:error(invalid_rule);
+            reduce(Value) -> Value.
+
+            compact([{K,V}|T]) -> [{K,V}|runs(K,T)];
+            compact([]) -> [].
+
+            runs(Prev,[{K,V}|T]) ->
+                if Prev =:= K -> runs(Prev,T);
+                   true -> [{K,V}|runs(K,T)]
+                end;
+            runs(_,[]) -> [].
+
+            unchecked([{K,V}|T]) -> [{K,V}|runs_unchecked(K,T)];
+            unchecked([]) -> [].
+            runs_unchecked(Prev,[{K,V}|T]) ->
+                if Prev =:= K -> runs_unchecked(Prev,T);
+                   true -> [{K,V}|runs_unchecked(K,T)]
+                end;
+            runs_unchecked(_,[]) -> [].
+
+            drive([{Rule,Value}|T],Xs) -> drive(T,choose(Rule,Value,Xs));
+            drive([],Xs) -> Xs.
+
+            choose(Rule,Value,Xs) ->
+                if is_atom(Rule) -> scan(Rule,Rule,Value,Xs);
+                   tuple_size(Rule) >= 1 -> scan(element(1,Rule),Rule,Value,Xs);
+                   true -> Xs
+                end.
+
+            scan(Key,Rule,Value,[H|T]) ->
+                if is_atom(H), H =:= Key -> finish(Key,Rule,H,Value,T);
+                   tuple_size(H) >= 1, element(1,H) =:= Key -> finish(Key,Rule,reduce(H),Value,T);
+                   true -> [H|scan(Key,Rule,Value,T)]
+                end;
+            scan(_,_,_,[]) -> [].
+
+            finish(Key,Rule,Found,Value,T) ->
+                if Rule =:= Found -> [Value|remove_one(Key,T)];
+                   true -> [Found|T]
+                end.
+
+            remove_one(Key,T) -> lists:delete(Key,T).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "pair_cursors.erl"));
+        if (!Body("scan").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("drive").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("compact").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("finish").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Body("scan").Count(op => Opcode(op) == Swap) != 2
+            || Body("compact").Any(op => Opcode(op) == IsTuple)
+            || !Body("unchecked").Any(op => Opcode(op) == IsTuple)
+            || !Body("runs_unchecked").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongForwardedKeyColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongStructuralMapProof = "Test open map arguments before each update and reserve only live fields on closed collection paths.";
+
+    private static void VerifyStructuralMapProof()
+    {
+        const string source = """
+            -module(map_inputs).
+            -export([partition/2, collect/2, reduce/1, step/2, unsafe/3]).
+            partition(Source,Choices) ->
+                {Buckets,Outside} = walk(Source,#{C => [] || C <- Choices},[]),
+                {[lists:reverse(map_get(C,Buckets)) || C <- Choices],lists:reverse(Outside)}.
+            walk([X|Xs],S,Other) ->
+                if is_atom(X) ->
+                    case is_map_key(X,S) of
+                        true -> walk(Xs,put_value(X,X,S),Other);
+                        false -> walk(Xs,S,[X|Other])
+                    end;
+                   tuple_size(X) >= 1 ->
+                    K = element(1,X),
+                    case is_map_key(K,S) of
+                        true -> walk(Xs,put_value(K,X,S),Other);
+                        false -> walk(Xs,S,[X|Other])
+                    end;
+                   true -> walk(Xs,S,[X|Other])
+                end;
+            walk([],S,Other) -> {S,Other}.
+            put_value(K,V,M) -> M#{K := [V|map_get(K,M)]}.
+            unsafe(K,V,M) -> M#{K := [V|map_get(K,M)]}.
+            collect([X|Xs],A) ->
+                if is_atom(X) -> collect(Xs,remember(X,A));
+                   tuple_size(X) >= 1 -> collect(Xs,remember(element(1,X),A));
+                   true -> collect(Xs,A)
+                end;
+            collect([],A) -> A.
+            remember(K,A) -> [K|A].
+            reduce(Items) ->
+                lists:foldr(fun({K,V},A) -> A#{K=>V};
+                               (E,A) when 1 =< tuple_size(E) -> maps:remove(element(1,E),A);
+                               (K,A) when is_atom(K) -> A#{K=>present};
+                               (_,A) -> A
+                            end, #{}, Items).
+            step({K,V},A) -> A#{K=>V};
+            step(E,A) when 1 =< tuple_size(E) -> maps:remove(element(1,E),A);
+            step(K,A) when is_atom(K) -> A#{K=>present};
+            step(_,A) -> A.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "map_inputs.erl"));
+        if (!Body("walk").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("collect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Body("put_value").Any(op => Opcode(op) == IsMap)
+            || !Body("put_value").Any(op => Opcode(op) == PutMapExact)
+            || !Body("unsafe").Any(op => Opcode(op) == IsMap)
+            || Body("-reduce/1-fun-0-").Any(op => Opcode(op) == Allocate)
+            || Body("reduce").Any(op => Opcode(op) == AllocateHeap)
+            || Body("-reduce/1-fun-0-").Count(op => Opcode(op) == IsMap) != 2
+            || Body("step").Count(op => Opcode(op) == IsMap) != 2)
+        {
+            throw new InvalidOperationException(WrongStructuralMapProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -10610,6 +10911,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyParallelListArguments();
         VerifyScaledCallInputs();
         VerifyCheckedMapAlternatives();
+        VerifyKeyedListGuards();
+        VerifyConsHeadPaths();
+        VerifyForwardedKeyColumns();
+        VerifyStructuralMapProof();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

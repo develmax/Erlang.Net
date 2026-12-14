@@ -1,0 +1,371 @@
+using static Erlang.Compiler.BeamEmissionFormat;
+
+namespace Erlang.Compiler;
+
+internal sealed partial class BeamModuleCompiler
+{
+    private sealed partial class GeneralEmitter
+    {
+        // Finish the head dispatch before placing a stack frame. Neither a
+        // failed structural test nor an alternate guard needs a saved slot.
+        private bool TryEmitConsHeadPaths(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure)
+            {
+                return false;
+            }
+
+            return function.Arity switch
+            {
+                1 => TryEmitRecursiveSplice(function, failure),
+                2 => TryEmitTaggedListFold(function, failure) || TryEmitKeyReplacement(function, failure),
+                _ => false
+            };
+        }
+
+        private bool TryEmitRecursiveSplice(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable first], Tail: Erlang.Pattern.Variable rest }],
+                    Guard: Expr.Call guard, Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append, Left: Expr.Variable prefix, Right: Expr.Call append
+                    } concat
+                },
+                {
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable item], Tail: Erlang.Pattern.Variable tail }],
+                    Guard: null, Body: Expr.List { Items: [Expr.Variable head], Tail: Expr.Call cons }
+                },
+                { Patterns: [var empty], Guard: null, Body: var result }]
+                || !DistinctBindings(first, rest) || !DistinctBindings(item, tail)
+                || !IsListGuard(guard, first.Name) || prefix.Name != first.Name || head.Name != item.Name
+                || !IsEmptyListPattern(empty) || !TryFoldSourceConstant(result, out var nil) || nil is not Nil
+                || !Recurs(append, rest) || !Recurs(cons, tail))
+            {
+                return false;
+            }
+
+            int single = Label();
+            int end = Label();
+            owner.EmitNonemptyList(0, end);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.Op(IsList, LabelTag, single);
+            owner.Operand(XRegisterTag, 1);
+            var at = Recurse(append);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            owner.EmitArithmeticLine(concat.SourceLine, ref at);
+            EmitAppendTail(1);
+            Mark(single);
+            Recurse(cons);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitFormatCons(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                0,
+                0
+            );
+            owner.EmitFrameReturn(1);
+            Mark(end);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            bool Recurs(Expr.Call call, Erlang.Pattern.Variable input) =>
+                call.Function == function.Name && MatchesVariables(call.Arguments, input) && HasOrdinaryClosedTryTarget(call);
+
+            BeamSourceLocation Recurse(Expr.Call call)
+            {
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(1, 0);
+
+                return EmitBranchCall(call, location);
+            }
+        }
+
+        private bool TryEmitTaggedListFold(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses.Count < 3 || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable last, var end], Body: Expr.Variable result
+                } || IsWildcard(last) || last.Name != result.Name || !IsEmptyListPattern(end))
+            {
+                return false;
+            }
+
+            // Reordering is legal only for distinct literal tags. X2 holds
+            // the validated pair until the last projection replaces it.
+            var arms = new Dictionary<Atom, Action>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (ReadDirectConsHead(row, 1) is not
+                    {
+                        Items: [Erlang.Pattern.Literal { Value: Atom key }, Erlang.Pattern.Variable argument]
+                    }
+                    || row.Patterns is not [Erlang.Pattern.Variable acc, Erlang.Pattern.List { Tail: Erlang.Pattern.Variable tail }]
+                    || row.Body is not Expr.Call { Arguments: [Expr.Call transform, Expr.Variable next] } recur
+                    || !DistinctBindings(acc, argument, tail)
+                    || !MatchesVariables(transform.Arguments, argument, acc) || !BindColumnCall(ref transform)
+                    || next.Name != tail.Name || recur.Function != function.Name || !HasOrdinaryClosedTryTarget(recur)
+                    || arms.ContainsKey(key))
+                {
+                    return false;
+                }
+
+                arms.Add(
+                    key,
+                    () =>
+                {
+                    EmitFrameAllocation(4, 1);
+                    SaveOutgoingX(3, 0);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        XRegisterTag,
+                        1
+                    );
+                    owner.MoveToX0(XRegisterTag, 2);
+                    var at = EmitBranchCall(transform, location);
+                    ReloadOutgoingY(0, 1);
+                    EmitProtectedProjectionTail(recur, 1, at);
+                }
+                );
+            }
+
+            int empty = Label();
+            owner.EmitNonemptyList(1, empty);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                3
+            );
+            owner.EmitTupleCheck(2, 2, failure);
+            owner.EmitTuplePart(2, 0, 4);
+            owner.EmitTuplePart(2, 1, 2);
+            EmitAtomContinuations(4, failure, arms);
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 1, failure);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private sealed record ProjectedKeyTail(Expr.Call Call, Term Value);
+
+        private ProjectedKeyTail? ReadProjectedKeyTail(Expr body, string field)
+        {
+            if (body is not Expr.Call { Arguments: [Expr.Variable input, var constant] } call || input.Name != field
+                || !HasOrdinaryClosedTryTarget(call) || !TryFoldSourceConstant(constant, out var value))
+            {
+                return null;
+            }
+
+            return new(call, value);
+        }
+
+        private void EmitProjectedKeyTail(ProjectedKeyTail tail)
+        {
+            owner.EmitConstant(tail.Value, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitPreparedTail(tail.Call, location);
+        }
+
+        // Merge equal local tails only if they forward the same field and
+        // their other argument is the same exact literal. A case over the
+        // original input can reuse the tuple proof from the successful BIF.
+        private (bool Shared, Action<int> Emit)? ReadKeyReplacementArm(
+            Expr body,
+            string input,
+            string field,
+            ProjectedKeyTail scalar
+        )
+        {
+            if (body is Expr.Call
+                {
+                    Arguments: [Expr.Call
+                    {
+                        Arguments: [var index, Expr.Variable source, Expr.Variable replacement]
+                    } update]
+                } finish && source.Name == input && replacement.Name == field && TryFoldSourceConstant(index, out var position)
+                && BindColumnCall(ref finish))
+            {
+                if (update.Function == AutoImportNames.Setelement && owner.ResolvesErlangBif(update))
+                {
+                    update = update with
+                    {
+                        Module = ErlangModuleNames.Module
+                    };
+                }
+                else if (!BindColumnCall(ref update))
+                {
+                    return null;
+                }
+
+                return (false, _ =>
+                {
+                    EmitFrameAllocation(3, 0);
+                    owner.EmitConstant(position, 0);
+                    var at = EmitBranchCall(update, location);
+                    EmitProtectedProjectionTail(finish, 0, at);
+                }
+                );
+            }
+
+            if (body is not Expr.Case
+                {
+                    Value: Expr.Variable value, Clauses: [
+                    {
+                        Patterns: [Erlang.Pattern.Tuple { Items: [var skip, Erlang.Pattern.Literal expected] }],
+                        Guard: null, Body: var hit
+                    }, .., { Patterns: [var other], Guard: null, Body: var fallback }]
+                } decision || value.Name != input || !IsWildcard(skip) || !IsWildcard(other)
+                || !SameTail(hit, scalar) || ReadProjectedKeyTail(fallback, field) is not { } alternate)
+            {
+                return null;
+            }
+
+            foreach (var row in decision.Clauses.Skip(1).SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Patterns: [Erlang.Pattern.Tuple { Items: [var ignored, Erlang.Pattern.Literal] }], Guard: null
+                    } || !IsWildcard(ignored) || !SameTail(row.Body, alternate))
+                {
+                    return null;
+                }
+            }
+
+            return (true, shared =>
+            {
+                int miss = Label();
+                owner.Op(TestArity, LabelTag, miss);
+                owner.Operand(XRegisterTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+                owner.EmitTuplePart(1, 1, 0);
+                EmitColumnComparison(0, expected.Value, miss);
+                Mark(shared);
+                EmitProjectedKeyTail(scalar);
+                Mark(miss);
+                EmitProjectedKeyTail(alternate);
+            }
+            );
+
+            bool SameTail(Expr candidate, ProjectedKeyTail tail) =>
+                ReadProjectedKeyTail(candidate, field) is { } arm && arm.Call.Function == tail.Call.Function
+                && TermOrder.Compare(arm.Value, tail.Value, exact: true) == 0;
+        }
+
+        private bool TryEmitKeyReplacement(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [
+                        Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable field] }],
+                        Tail: Erlang.Pattern.Variable tail
+                    }, Erlang.Pattern.Variable input],
+                    Body: Expr.If
+                    {
+                        Clauses: [
+                        { Patterns: [], Guard: var atomCheck, Body: var atomPath },
+                        { Patterns: [], Guard: var tupleCheck, Body: var tuplePath },
+                        {
+                            Patterns: [], Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                            Body: Expr.Call retry
+                        }]
+                    }
+                },
+                { Patterns: [var nil, Erlang.Pattern.Variable last], Guard: null, Body: Expr.Variable result }]
+                || !DistinctBindings(
+                    key,
+                    field,
+                    tail,
+                    input
+                ) || !IsEmptyListPattern(nil)
+                || IsWildcard(last) || result.Name != last.Name
+                || !IsKeyComparison(
+                    atomCheck,
+                    input.Name,
+                    key.Name,
+                    false
+                )
+                || !IsKeyComparison(
+                    tupleCheck,
+                    input.Name,
+                    key.Name,
+                    true
+                )
+                || retry.Function != function.Name || !MatchesVariables(retry.Arguments, tail, input)
+                || !HasOrdinaryClosedTryTarget(retry)
+                || ReadProjectedKeyTail(atomPath, field.Name) is not { } scalar
+                || ReadKeyReplacementArm(
+                    tuplePath,
+                    input.Name,
+                    field.Name,
+                    scalar
+                ) is not { } tuple)
+            {
+                return false;
+            }
+
+            int inspect = Label();
+            int shared = tuple.Shared ? Label() : 0;
+            int next = Label();
+            int end = Label();
+            owner.EmitNonemptyList(0, end);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                3
+            );
+            owner.EmitTupleCheck(2, 2, failure);
+            owner.EmitTuplePart(2, 0, 0);
+            owner.EmitTuplePart(2, 1, 2);
+            owner.Op(IsAtom, LabelTag, inspect);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(tuple.Shared ? ExactNotEqualTest : ExactEqualTest, LabelTag, tuple.Shared ? shared : inspect);
+            owner.EmitTypedRegister(1, AtomTypeBits);
+            owner.Operand(XRegisterTag, 0);
+            if (!tuple.Shared)
+            {
+                EmitProjectedKeyTail(scalar);
+            }
+
+            Mark(inspect);
+            EmitTupleKeySize(1, 4, next);
+            EmitFirstTupleKey(1, 4, next);
+            owner.Op(ExactEqualTest, LabelTag, next);
+            owner.Operand(XRegisterTag, 4);
+            owner.Operand(XRegisterTag, 0);
+            tuple.Emit(shared);
+            Mark(next);
+            owner.MoveToX0(XRegisterTag, 3);
+            EmitPreparedTail(retry, location);
+            Mark(end);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+    }
+}

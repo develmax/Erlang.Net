@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\proplists.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\proplists.erl",
+      "Detail": "Original length 18708, generated length 18724. Code 3466-\u003E3487, FunT 28-\u003E28, Attr 39-\u003E39, Line 182-\u003E178",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

@@ -40,6 +40,8 @@ internal sealed partial class BeamModuleCompiler
 
         private sealed record RequiredMap(ShapeDemand Value) : ShapeDemand;
 
+        private sealed record MapShape : ShapeDemand;
+
         private bool ProvesStructuralValue(FunctionDefinition root, int argument, ShapeDemand demand)
         {
             var proved = new HashSet<(string Name, int Arity, int Argument, ShapeDemand Demand)>();
@@ -121,6 +123,27 @@ internal sealed partial class BeamModuleCompiler
                 if (need is AnyProjection)
                 {
                     return Witness();
+                }
+
+                // A successful update establishes map shape without saying
+                // anything about the keys or their associated value types.
+                if (need is MapShape && value is Expr.Map or Expr.MapComprehension
+                    or Expr.Literal { Value: MapTerm }
+                    or Expr.Call { Module: MapModuleNames.Module, DynamicRemote: false, Function: MapModuleNames.FromKeys, Arguments.Count: 2 }
+                    or Expr.Call { Module: MapModuleNames.Module, DynamicRemote: false, Function: MapModuleNames.FromList, Arguments.Count: 1 })
+                {
+                    return Witness();
+                }
+
+                if (need is MapShape or RequiredTuple { Nested: MapShape } && value is Expr.If branch)
+                {
+                    return branch.Clauses.Count != 0 && branch.Clauses.All(arm => Check(
+                        current,
+                        clause,
+                        arm.Body,
+                        need,
+                        depth
+                    ));
                 }
                 if (value is Expr.Sequence { Items: [.., var final] })
                 {

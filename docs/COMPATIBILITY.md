@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2192 matches 971/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. The map fold keeps open entry checks. Inlining budgets remain approximate. [Validation](validation/part-2192-keyed-list-guards/README.md).
+
 Part 2191 matches 946/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. The recursive map update requires closed callers. Inlining budgets remain approximate. [Validation](validation/part-2191-cons-arity-dispatch/README.md).
 
 Part 2190 matches 924/1649 normalized functions on 48 candidates and 124/709 on the 12 related paths. ERTS checks include four fixtures and 13 release probes. Inlining budgets remain approximate. [Validation](validation/part-2190-residual-closure-names/README.md).
