@@ -1,0 +1,31 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 1,
+    "Equal": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\observer_sys_wx.beam",
+      "Status": "Equal",
+      "Source": "lib\\observer-2.19\\src\\observer_sys_wx.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_pem_cache.beam",
+      "Status": "Equal",
+      "Source": "lib\\ssl-11.7.7\\src\\ssl_pem_cache.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_canvas.beam",
+      "Status": "Different",
+      "Source": "lib\\wx-2.7\\doc\\examples\\demo\\ex_canvas.erl",
+      "Detail": "Original length 20840, generated length 20788. AtU8 1061-\u003E1061, Code 2789-\u003E2760, ImpT 796-\u003E796, FunT 124-\u003E124, LocT 124-\u003E124, Attr 69-\u003E69, Type 36-\u003E16",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

@@ -350,11 +350,21 @@ internal sealed partial class BeamModuleCompiler
         bool adjacent = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Arity == 3 && function.Clauses is [
+            {
+                Guard: null, Body: Expr.Sequence
+                { Items: [Expr.Match { Value: Expr.Call }, Expr.Match { Value: Expr.Call }, Expr.Call, Expr.Call] }
+            }];
+        bool closedSelector = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
+            && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
+            && function.Clauses is [
                 {
                     Guard: null, Body: Expr.Sequence
-                    { Items: [Expr.Match { Value: Expr.Call }, Expr.Match { Value: Expr.Call }, Expr.Call, Expr.Call] }
+                    {
+                        Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
+                    }
                 }];
-        if (!retainedList && !adjacent && !GeneralEmitter.MayPlanOrderedAtoms(function) && !GeneralEmitter.MayPlanLiteralJoin(function))
+        if (!retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
+            && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
             return false;
         }
@@ -370,7 +380,8 @@ internal sealed partial class BeamModuleCompiler
             0
         );
 
-        return adjacent && emitter.TryEmitAdjacentListCalls(function)
+        return closedSelector && emitter.TryEmitFiniteSelectorUse(function)
+            || adjacent && emitter.TryEmitAdjacentListCalls(function)
             || retainedList && emitter.TryEmitCallResultsRetainedAsList(function.Clauses[0])
             || emitter.TryEmitPlannedOrderedAtoms(function) || emitter.TryEmitPlannedLiteralJoin(function);
     }
@@ -914,6 +925,44 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProtectedConstruction(function)
                     || TryEmitConstructorStages(function)
                     || TryEmitSelectedReceiverEffects(function, failure)
+                    || TryEmitEmptyEventClosure(function)
+                    || TryEmitProjectedResourceExit(function, failure)
+                    || TryEmitProtectedStateRows(function)
+                    || TryEmitKeyedResourcePair(function)
+                    || TryEmitConditionalResourcePair(function, failure)
+                    || TryEmitMappedFieldReplacement(function, failure)
+                    || TryEmitMappedInitializer(function, failure)
+                    || TryEmitProjectedResourceScope(function, failure)
+                    || TryEmitPairedReceiverCalls(function)
+                    || TryEmitCaughtPairInputs(function)
+                    || TryEmitCapturedReceiverScope(function)
+                    || TryEmitCapturedProjectionChain(function)
+                    || TryEmitOffsetProjections(function)
+                    || TryEmitFiniteSelectorUse(function)
+                    || TryEmitBooleanLookupBranches(function)
+                    || TryEmitDictionaryConstructors(function)
+                    || TryEmitDiscardedThreshold(function)
+                    || TryEmitRetainedDispatchRows(function)
+                    || TryEmitDelayedRecordRefresh(function)
+                    || TryEmitDelayedRecordStartup(function)
+                    || TryEmitAliasCallRows(function)
+                    || TryEmitClosedCallbackArgument(function)
+                    || TryEmitPairedIntegerFields(function)
+                    || TryEmitComparedRecordExits(function)
+                    || TryEmitWrappedCallIdentity(function)
+                    || TryEmitDeferredProductTable(function)
+                    || TryEmitProjectedAppendRows(function, failure)
+                    || TryEmitDecreasingGuardTails(function, failure)
+                    || TryEmitProtectedInsertedArgument(function)
+                    || TryEmitMapStateStartup(function)
+                    || TryEmitPairedProjectionRatio(function)
+                    || TryEmitProjectedEventVariants(function, failure)
+                    || TryEmitSplitPairProducer(function)
+                    || TryEmitLookupRecovery(function)
+                    || TryEmitCheckedRetry(function)
+                    || TryEmitGroupedProjectedProducts(function, failure)
+                    || TryEmitOrderedRecordReplacement(function)
+                    || TryEmitRemainderReceiverArms(function)
                     || TryEmitClosedPayloadCase(function)
                     || TryEmitBoundLambdaAppend(function)
                     || TryEmitBranchPairPipelines(function)
@@ -1643,6 +1692,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitAppendChainFrame(function) || TryEmitNifErrorStub(function) || TryEmitRetainedTupleConstruction(function)
                 || TryEmitRetainedCallResultConstruction(function)
                 || TryEmitCallResultConstruction(function)
+                || TryEmitProjectedConstructorReturn(function)
                 || TryEmitCallWithRetainedArgument(function) || TryEmitSizedRecordIolistDelivery(function) || TryEmitRetainedTupleFieldTail(function) || TryEmitCapturedFoldRecordAppend(function)
                 || TryEmitWxTextCommand(function) || TryEmitWxCallbackFoldCommand(function)
                 || TryEmitConstantRemoteCall(function) || TryEmitWxMappedTextOverload(function)
@@ -2841,18 +2891,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -12279,10 +12329,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Variable result],
-                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                            }],
+                        {
+                            Guard: null, Patterns: [Pattern.Variable result],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                        }],
                         Catches: [var handler]
                     }
                 }

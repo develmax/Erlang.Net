@@ -1,0 +1,254 @@
+atom false
+[{label,15},
+ {line,10},
+ {func_info,{atom,argument_slots},{atom,atom},1},
+ {label,16},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {make_fun3,{argument_slots,'-atom/1-fun-0-',1},7,115292589,{x,1},{list,[]}},
+ {swap,{x,0},{x,1}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+module_info true
+[{label,27},
+ {line,[]},
+ {func_info,{atom,argument_slots},{atom,module_info},1},
+ {label,28},
+ {move,{x,0},{x,1}},
+ {move,{atom,argument_slots},{x,0}},
+ {call_ext_only,2,{extfunc,erlang,get_module_info,2}}]
+single false
+[{label,1},
+ {line,3},
+ {func_info,{atom,argument_slots},{atom,single},1},
+ {label,2},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {make_fun3,{argument_slots,'-single/1-fun-0-',1},0,115292589,{x,1},{list,[]}},
+ {swap,{x,0},{x,1}},
+ {call_ext_only,2,{extfunc,lists,filter,2}}]
+choose false
+[{label,19},
+ {line,12},
+ {func_info,{atom,argument_slots},{atom,choose},1},
+ {label,20},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-choose/1-fun-0-',2},9,115292589,{x,0},{list,[]}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+tuple false
+[{label,13},
+ {line,9},
+ {func_info,{atom,argument_slots},{atom,tuple},1},
+ {label,14},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-tuple/1-fun-0-',1},6,115292589,{x,0},{list,[]}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+relay false
+[{label,9},
+ {line,7},
+ {func_info,{atom,argument_slots},{atom,relay},1},
+ {label,10},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-relay/1-fun-0-',1},4,115292589,{x,0},{list,[]}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+pair false
+[{label,3},
+ {line,4},
+ {func_info,{atom,argument_slots},{atom,pair},1},
+ {label,4},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-pair/1-fun-0-',2},1,115292589,{x,0},{list,[]}},
+ {call_ext_only,2,{extfunc,maps,map,2}}]
+receiver false
+[{label,5},
+ {line,5},
+ {func_info,{atom,argument_slots},{atom,receiver},1},
+ {label,6},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-receiver/1-fun-0-',2},
+            2,115292589,
+            {x,0},
+            {list,[]}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+forward false
+[{label,7},
+ {line,6},
+ {func_info,{atom,argument_slots},{atom,forward},1},
+ {label,8},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {make_fun3,{argument_slots,'-forward/1-fun-0-',1},
+            3,115292589,
+            {x,1},
+            {list,[]}},
+ {swap,{x,0},{x,1}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+rewrite false
+[{label,11},
+ {line,8},
+ {func_info,{atom,argument_slots},{atom,rewrite},1},
+ {label,12},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-rewrite/1-fun-0-',2},
+            5,115292589,
+            {x,0},
+            {list,[]}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+point false
+[{label,17},
+ {line,11},
+ {func_info,{atom,argument_slots},{atom,point},1},
+ {label,18},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {make_fun3,{argument_slots,'-point/1-fun-0-',2},8,115292589,{x,1},{list,[]}},
+ {swap,{x,0},{x,1}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+constant false
+[{label,21},
+ {line,13},
+ {func_info,{atom,argument_slots},{atom,constant},1},
+ {label,22},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {make_fun3,{argument_slots,'-constant/1-fun-0-',1},
+            10,115292589,
+            {x,1},
+            {list,[]}},
+ {swap,{x,0},{x,1}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+field false
+[{label,23},
+ {line,14},
+ {func_info,{atom,argument_slots},{atom,field},1},
+ {label,24},
+ {test_heap,{alloc,[{words,0},{floats,0},{funs,1}]},1},
+ {move,{x,0},{x,1}},
+ {make_fun3,{argument_slots,'-field/1-fun-0-',1},11,115292589,{x,0},{list,[]}},
+ {call_ext_only,2,{extfunc,proxy,send,2}}]
+'-single/1-fun-0-' true
+[{label,61},
+ {line,3},
+ {func_info,{atom,argument_slots},{atom,'-single/1-fun-0-'},1},
+ {label,62},
+ {test,is_tagged_tuple,{f,63},[{x,0},2,{atom,hidden}]},
+ {move,{atom,false},{x,0}},
+ return,
+ {label,63},
+ {move,{atom,true},{x,0}},
+ return]
+'-pair/1-fun-0-' true
+[{label,58},
+ {line,4},
+ {func_info,{atom,argument_slots},{atom,'-pair/1-fun-0-'},2},
+ {label,59},
+ {test,is_eq_exact,{f,60},[{x,0},{atom,first}]},
+ {move,{atom,zero},{x,0}},
+ return,
+ {label,60},
+ {move,{x,1},{x,0}},
+ return]
+'-receiver/1-fun-0-' true
+[{label,55},
+ {line,5},
+ {func_info,{atom,argument_slots},{atom,'-receiver/1-fun-0-'},2},
+ {label,56},
+ {test,is_eq_exact,{f,57},[{x,0},{atom,first}]},
+ {move,{atom,zero},{x,0}},
+ return,
+ {label,57},
+ {move,{x,1},{x,0}},
+ return]
+'-forward/1-fun-0-' true
+[{label,52},
+ {line,6},
+ {func_info,{atom,argument_slots},{atom,'-forward/1-fun-0-'},1},
+ {label,53},
+ {test,is_tagged_tuple,{f,54},[{x,0},2,{atom,hidden}]},
+ {move,{atom,false},{x,0}},
+ return,
+ {label,54},
+ {move,{atom,true},{x,0}},
+ return]
+'-relay/1-fun-0-' true
+[{label,49},
+ {line,7},
+ {func_info,{atom,argument_slots},{atom,'-relay/1-fun-0-'},1},
+ {label,50},
+ {test,is_eq_exact,{f,51},[{x,0},{atom,first}]},
+ {move,{atom,zero},{x,0}},
+ return,
+ {label,51},
+ return]
+'-rewrite/1-fun-0-' false
+[{label,46},
+ {line,8},
+ {func_info,{atom,argument_slots},{atom,'-rewrite/1-fun-0-'},2},
+ {label,47},
+ {test,is_eq_exact,{f,48},[{x,0},{atom,first}]},
+ {move,{atom,zero},{x,2}},
+ {move,{integer,2},{x,0}},
+ {call_ext_only,3,{extfunc,erlang,setelement,3}},
+ {label,48},
+ {move,{x,1},{x,0}},
+ return]
+'-tuple/1-fun-0-' true
+[{label,43},
+ {line,9},
+ {func_info,{atom,argument_slots},{atom,'-tuple/1-fun-0-'},1},
+ {label,44},
+ {test,is_tagged_tuple,{f,45},[{x,0},2,{atom,a}]},
+ {move,{atom,zero},{x,0}},
+ return,
+ {label,45},
+ return]
+'-atom/1-fun-0-' true
+[{label,40},
+ {line,10},
+ {func_info,{atom,argument_slots},{atom,'-atom/1-fun-0-'},1},
+ {label,41},
+ {test,is_eq_exact,{f,42},[{x,0},{atom,first}]},
+ {move,{atom,false},{x,0}},
+ return,
+ {label,42},
+ {move,{atom,true},{x,0}},
+ return]
+'-point/1-fun-0-' true
+[{label,37},
+ {line,11},
+ {func_info,{atom,argument_slots},{atom,'-point/1-fun-0-'},2},
+ {label,38},
+ {test,is_eq_exact,{f,39},[{x,0},{atom,first}]},
+ {move,{atom,false},{x,0}},
+ return,
+ {label,39},
+ {move,{atom,true},{x,0}},
+ return]
+'-choose/1-fun-0-' true
+[{label,34},
+ {line,12},
+ {func_info,{atom,argument_slots},{atom,'-choose/1-fun-0-'},2},
+ {label,35},
+ {test,is_tagged_tuple,{f,36},[{x,0},2,{atom,a}]},
+ {move,{atom,zero},{x,0}},
+ return,
+ {label,36},
+ {move,{x,1},{x,0}},
+ return]
+'-constant/1-fun-0-' true
+[{label,32},
+ {line,13},
+ {func_info,{atom,argument_slots},{atom,'-constant/1-fun-0-'},1},
+ {label,33},
+ {move,{atom,true},{x,0}},
+ return]
+'-field/1-fun-0-' true
+[{label,29},
+ {line,14},
+ {func_info,{atom,argument_slots},{atom,'-field/1-fun-0-'},1},
+ {label,30},
+ {test,is_eq_exact,{f,31},[{x,0},{literal,"x"}]},
+ {move,{atom,zero},{x,0}},
+ return,
+ {label,31},
+ return]

@@ -1,0 +1,81 @@
+{
+  "ex_canvas": {
+    "total": 21,
+    "equal": 20,
+    "old": 15,
+    "gained": [
+      "'-handle_event/2-fun-0-'/3",
+      "do_init/1",
+      "draw/3",
+      "handle_event/2",
+      "handle_sync_event/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-handle_event/2-fun-0-'/3",
+      "'-handle_event/2-fun-1-'/5",
+      "do_init/1",
+      "draw/3",
+      "handle_event/2",
+      "handle_sync_event/3"
+    ]
+  },
+  "observer_sys_wx": {
+    "total": 18,
+    "equal": 18,
+    "old": 12,
+    "gained": [
+      "'-get_limit_count_info/2-fun-0-'/3",
+      "handle_event/2",
+      "handle_info/2",
+      "info_fields/0",
+      "init/1",
+      "update_syspage/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_limit_count_info/2-fun-0-'/3",
+      "handle_event/2",
+      "handle_info/2",
+      "info_fields/0",
+      "init/1",
+      "update_syspage/1"
+    ]
+  },
+  "ssl_pem_cache": {
+    "total": 24,
+    "equal": 24,
+    "old": 11,
+    "gained": [
+      "bypass_cache/0",
+      "call/1",
+      "clear/0",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "insert/2",
+      "insert/3",
+      "name/1",
+      "pem_cache_validate/2",
+      "start_link/1",
+      "start_link_dist/1",
+      "start_pem_cache_validator/2"
+    ],
+    "lost": [],
+    "changed": [
+      "bypass_cache/0",
+      "call/1",
+      "clear/0",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "insert/2",
+      "insert/3",
+      "name/1",
+      "pem_cache_validate/2",
+      "start_link/1",
+      "start_link_dist/1",
+      "start_pem_cache_validator/2"
+    ]
+  }
+}

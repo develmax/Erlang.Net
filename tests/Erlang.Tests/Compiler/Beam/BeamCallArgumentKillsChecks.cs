@@ -4330,6 +4330,291 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPrefixTails = "A guard failure selects the longest valid prefix and the inserted argument dies on the protected call.";
+
+    private static void VerifyPrefixTails()
+    {
+        const string source = """
+            -module(prefix_tails).
+            -export([send/3,strict/3,stage/2,apply/3]).
+            send(A,B,C) when is_integer(A),is_integer(B),is_integer(C) -> pack(A,B,C,nil);
+            send(A,B,C) when is_integer(A),is_integer(B) -> pack(A,B,nil,C);
+            send(A,B,C) when is_integer(A) -> pack(A,nil,B,C);
+            send(A,B,C) -> pack(nil,A,B,C).
+            strict(A,B,C) when is_integer(A),is_binary(C) -> pack(A,B,C,nil);
+            strict(A,B,C) when is_integer(A) -> pack(A,nil,B,C).
+            pack(A,B,C,D) -> {A,B,C,D}.
+            stage(X,Y) ->
+                V=token(),
+                try ?MODULE:apply(X,V,Y)
+                catch error:closed -> ignored
+                end.
+            token() -> ticket.
+            apply(closed,_,_) -> error(closed);
+            apply(no,_,_) -> error(no);
+            apply(A,B,C) -> {A,B,C}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "prefix_tails.erl"));
+        if (Body("send").Count(op => Opcode(op) == IsInteger) != 3
+            || Body("strict").Count(op => Opcode(op) == IsInteger) != 1
+            || Body("strict").Count(op => Opcode(op) == IsBinary) != 1
+            || !Body("stage").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("stage").Any(op => Opcode(op) == Raise))
+        {
+            throw new InvalidOperationException(WrongPrefixTails);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRetryResult = "Keep a failure alive through lookup and preserve the shared success and rejection paths.";
+
+    private static void VerifyRetryResult()
+    {
+        const string source = """
+            -module(checked_retry).
+            -export([run/0,load/2,select/0,query/1,candidates/2,report/2]).
+            run() ->
+                Root=?MODULE:query(root),
+                File="test",
+                Path=filename:join([Root,"bin",File]),
+                Status=case ?MODULE:load(Path,initial) of
+                    ready -> ready;
+                    {failed,{missing,_}}=Previous ->
+                        Type=case ?MODULE:select() of
+                            {selected,_} -> "chosen";
+                            _ -> ?MODULE:query(default)
+                        end,
+                        Dir=filename:join([Root,"bin",Type]),
+                        Matches=?MODULE:candidates(filename:join([Dir,File ++ "*"]),flag),
+                        case Matches of
+                            [] -> Previous;
+                            _ ->
+                                Other=filename:join([Dir,File]),
+                                ?MODULE:load(Other,retry)
+                        end;
+                    Rest -> Rest
+                end,
+                case Status of
+                    ready -> success;
+                    {failed,{Code,Detail}} ->
+                        case ?MODULE:query(mode) of
+                            silent -> success;
+                            _ -> ?MODULE:report(issue,[Code,Detail]),Status
+                        end
+                end.
+            load(Path,Key) -> put(Key,Path), get({reply,Key}).
+            select() -> get(selection).
+            query(Key) -> get(Key).
+            candidates(Path,_) -> put(pattern,Path), get(files).
+            report(Tag,Args) -> put(report,{Tag,Args}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_retry.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || body.Count(op => Opcode(op) == ExactNotEqualTest) != 3
+            || !body.Any(op => Opcode(op) == CaseEnd && (string)Property(Items(op, "Operands").First(), "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongRetryResult);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSavedResource = "Save only the second field and retain the selector call before substituting a constant result.";
+
+    private static void VerifySavedResource()
+    {
+        const string source = """
+            -module(resource_fields).
+            -export([run/3,create/1,consume/2,close/1,name/1,dispatch/0,accept/2]).
+            -record(state,{unused,input,extra,second}).
+            run({message,_,{paint,_}},_,#state{input=I,second=J}) ->
+                R=?MODULE:create(I),
+                ?MODULE:consume(R,J),
+                ?MODULE:close(R),
+                done.
+            create(I) -> {resource,I}.
+            consume(R,J) -> put(seen,{R,J}).
+            close(R) -> put(closed,R).
+            name(main) -> base;
+            name(secondary) -> list_to_atom(atom_to_list(base)++"_copy").
+            dispatch() ->
+                V=name(secondary),
+                ?MODULE:accept({target,V},[V]).
+            accept(K,List) -> {K,List}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "resource_fields.erl"));
+        var run = Body("run");
+        var dispatch = Body("dispatch");
+        if (!run.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !run.Any(op => Opcode(op) == TrimFrame)
+            || !dispatch.Any(op => Opcode(op) == LocalCall)
+            || dispatch.Any(op => Opcode(op) == PutTuple || Opcode(op) == PutList))
+        {
+            throw new InvalidOperationException(WrongSavedResource);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongBufferOwnership = "A key projected from the first record stays live before the second test and the copy must precede updates.";
+
+    private static void VerifyBufferOwnership()
+    {
+        const string source = """
+            -module(ordered_buffer).
+            -export([push/2,count/2,drop/3,add/4,read/3,valid/2]).
+            -record(item,{key,stamp,id}).
+            -record(buf,{callback,data,limit,check,order}).
+            push({append,#item{key=K,stamp=T}=Old},#buf{callback=C,data=D,limit=M,check=P,order=Q}=S) ->
+                Id={T,erlang:unique_integer([monotonic])},
+                New=Old#item{id=Id},
+                Next=case count(C,D) of
+                    M ->
+                        {_,Prev,Q1}=gb_trees:take_smallest(Q),
+                        D1=drop(C,D,Prev),
+                        Q2=gb_trees:insert(Id,K,Q1),
+                        D2=add(C,D1,K,New),
+                        S#buf{data=D2,order=Q2};
+                    N when N>0 ->
+                        {_,Prev,Q1}=gb_trees:take_smallest(Q),
+                        V=read(C,D,Prev),
+                        case valid(V,P) of
+                            true ->
+                                D2=add(C,D,K,New#item{stamp=T}),
+                                S#buf{data=D2,order=gb_trees:insert(Id,K,Q)};
+                            false ->
+                                D1=drop(C,D,Prev),
+                                D2=add(C,D1,K,New#item{stamp=T}),
+                                S#buf{data=D2,order=gb_trees:insert(Id,K,Q1)}
+                        end;
+                    0 ->
+                        D2=add(C,D,K,New#item{stamp=T}),
+                        S#buf{data=D2,order=gb_trees:insert(Id,K,Q)}
+                end,
+                {done,Next}.
+            count(_,D) -> length(D).
+            drop(_,D,K) -> lists:keydelete(K,1,D).
+            add(_,D,K,V) -> [{K,V}|D].
+            read(_,D,K) -> lists:keyfind(K,1,D).
+            valid(_,P) -> P.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "ordered_buffer.erl"));
+        var body = Body("push");
+        int allocate = Array.FindIndex(body, op => Opcode(op) == Allocate);
+        if (allocate < 2 || Opcode(body[allocate - 1]) != IsTaggedTuple || Opcode(body[allocate - 2]) != GetTupleElement
+            || body.Count(op => Opcode(op) == UpdateRecord) != 8
+            || body.Count(op => Opcode(op) == CaseEnd) != 2)
+        {
+            throw new InvalidOperationException(WrongBufferOwnership);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongClosureSlots = "Preserve the callback destination and the input in the presence of a constrained result.";
+
+    private static void VerifyClosureSlots()
+    {
+        const string source = """
+            -module(argument_slots).
+            -export([single/1,pair/1,receiver/1,forward/1,relay/1,rewrite/1,tuple/1,atom/1,point/1,choose/1,constant/1,field/1]).
+            single(L) -> lists:filter(fun({hidden,_})->false;(_)->true end,L).
+            pair(M) -> maps:map(fun(first,_)->zero;(_,V)->V end,M).
+            receiver(M) -> proxy:send(fun(first,_)->zero;(_,V)->V end,M).
+            forward(L) -> proxy:send(fun({hidden,_})->false;(_)->true end,L).
+            relay(M) -> proxy:send(fun(first)->zero;(V)->V end,M).
+            rewrite(M) -> proxy:send(fun(first,V)->setelement(2,V,zero);(_,V)->V end,M).
+            tuple(L) -> proxy:send(fun({a,_})->zero;(V)->V end,L).
+            atom(L) -> proxy:send(fun(first)->false;(_)->true end,L).
+            point(L) -> proxy:send(fun(first,_)->false;(_,_)->true end,L).
+            choose(L) -> proxy:send(fun({a,_},_)->zero;(_,V)->V end,L).
+            constant(L) -> proxy:send(fun(_)->true end,L).
+            field(L) -> proxy:send(fun("x")->zero;(V)->V end,L).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "argument_slots.erl"));
+
+        BigInteger Destination(string name) => Value(Items(Body(name).Single(op => Opcode(op) == MakeFun), "Operands").Skip(1).First());
+
+        if (Destination("single") != 1 || Destination("forward") != 1 || Destination("point") != 1
+            || Destination("pair") != 0 || Destination("relay") != 0 || Destination("tuple") != 0)
+        {
+            throw new InvalidOperationException(WrongClosureSlots);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongReceiverSlots = "Reload the dying second argument before assigning its slot to a local result.";
+
+    private static void VerifyReceiverSlots()
+    {
+        const string source = """
+            -module(receiver_slots).
+            -export([build/1]).
+            -record(state,{original,root,child}).
+            build(Config) ->
+                Tag = proplists:get_value(name, Config),
+                Root = lists:duplicate(2,Tag),
+                Child = lists:duplicate(3,Tag),
+                A = lists:duplicate(2,proplists:get_value(key,Config)),
+                B = lists:duplicate(1,Tag),
+                lists:append(B,A),
+                lists:append(Child,B),
+                {Root,#state{original=Config,root=Root,child=Child}}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "receiver_slots.erl"));
+        if (Value(Items(Body("build").Single(op => Opcode(op) == Allocate), "Operands").First()) != 4)
+        {
+            throw new InvalidOperationException(WrongReceiverSlots);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -4427,6 +4712,12 @@ internal static class BeamCallArgumentKillsChecks
         VerifyReplyColumns();
         VerifyCleanupValues();
         VerifyRemainderEffects();
+        VerifyPrefixTails();
+        VerifyRetryResult();
+        VerifySavedResource();
+        VerifyBufferOwnership();
+        VerifyClosureSlots();
+        VerifyReceiverSlots();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

@@ -200,7 +200,8 @@ internal static class BeamDeferredTupleListArgumentChecks
                 "SinkTupleReadsAcrossCalls",
                 code,
                 body,
-                slots
+                slots,
+                new Func<object, bool>(_ => false)
             );
         }
     }

@@ -1575,6 +1575,27 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            // An identity exit from a closed callback leaves the value
+            // unconstrained. Move the live input once before constructing
+            // the callback in the first argument register.
+            if (slot == 0 && incoming.Length == 1 && extra.Count == 0
+                && closure.Clauses is [_, .., { Guard: null, Body: Expr.Variable result } fallback]
+                && HasUnconditionalParameters(fallback)
+                && fallback.Patterns.OfType<Pattern.Variable>().Any(parameter => parameter.Name == result.Name))
+            {
+                owner.EmitClosureAllocation(0, 1, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                EmitGeneralClosure(closure, heapChecked: true);
+                EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count);
+
+                return true;
+            }
+
             int destination = incoming.Length;
             owner.EmitClosureAllocation(0, destination, 1);
             EmitGeneralClosure(closure, heapChecked: true, destination: destination);

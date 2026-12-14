@@ -15,7 +15,8 @@ internal sealed partial class BeamModuleCompiler
     private static byte[]? SinkTupleReadsAcrossCalls(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,
-        IReadOnlyList<(int Start, int End, int Slot)> stackOperands
+        IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
+        Func<BeamInstruction, bool> nonRecursive
     )
     {
         using var output = new MemoryStream();
@@ -33,6 +34,7 @@ internal sealed partial class BeamModuleCompiler
                 body,
                 entry,
                 end,
+                nonRecursive,
                 ref flow
             ) is { } plan)
             {
@@ -107,6 +109,7 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         int entry,
         int end,
+        Func<BeamInstruction, bool> nonRecursive,
         ref BeamProjectionFlow? flow
     )
     {
@@ -216,6 +219,23 @@ internal sealed partial class BeamModuleCompiler
                 bool capture = source.Kind == BeamOperandParameters.X;
                 if (capture && (reads[^1].Definition - reads[0].Definition != reads.Count - 1
                     || reads.Count == 1 && !ReusesDeferredSlotForResult(body, reads[0], end)))
+                {
+                    continue;
+                }
+
+                // beam_ssa_opt:filter_gc_deflocs/5. Retain a single field
+                // rather than extending the lifetime of an entry tuple across
+                // a potentially recursive call when its last other use was
+                // the adjacent projection feeding that call.
+                if (capture && reads.Count == 1 && !nonRecursive(body[call])
+                    && reads[0].Definition > entry
+                    && body[reads[0].Definition - 1] is
+                    {
+                        Definition.Opcode: GetTupleElement,
+                        Operands: [var carrier, _, { Kind: BeamOperandParameters.X } supplied]
+                    }
+                    && SameProjectionRegister(carrier, source)
+                    && supplied.Value < body[call].Operands[0].Value)
                 {
                     continue;
                 }

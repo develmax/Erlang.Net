@@ -1,0 +1,204 @@
+{
+  "Partial": true,
+  "SelectedCount": 32,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/frame481/context-forgery-overwrite-position-and-cycle-refused",
+    "compiler/frame481/finite-swap-before-caught-exit",
+    "compiler/frame481/nil-atom-context-forwarding-resume-and-nofail",
+    "compiler/frame481/original-ssl-and-leex-publication",
+    "compiler/frame481/swap-return-uninitialized-and-unknown-tail-refused",
+    "compiler/fun-bit-clause-fallback-capture",
+    "compiler/fun-clause-local-shadow-capture",
+    "compiler/fun-guard-fallback-capture",
+    "compiler/if/closure-capture",
+    "compiler/list-fun-map",
+    "compiler/map-closure-captured-key",
+    "compiler/map-closure-key-value-shadow",
+    "compiler/map-sibling-binding-key-diagnostic",
+    "compiler/operators/alias-fun-argument",
+    "compiler/operators/alias-fun-shadow",
+    "compiler/operators/begin-closure",
+    "compiler/operators/catch-logical-stack-frame",
+    "compiler/operators/lc-closure-capture",
+    "compiler/operators/lc-ordinary-fun-filter",
+    "compiler/operators/match-list-sibling-structure",
+    "compiler/operators/match-tuple-sibling-structure",
+    "compiler/operators/mc-closure-capture",
+    "compiler/operators/sort-badfun-empty",
+    "compiler/operators/sort-badfun-two",
+    "compiler/operators/sort-callback-error",
+    "compiler/operators/sort-callback-throw",
+    "compiler/operators/stack-captured-fun-guard",
+    "compiler/operators/stack-shadowed-fun-guard",
+    "compiler/operators/tuple-closure-export",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/spawn-fun-child-self",
+    "compiler/static-apply-three-resolution-effects-and-source-frames"
+  ],
+  "Passed": 32,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/frame481/original-ssl-and-leex-publication",
+      "Status": "Passed",
+      "Milliseconds": 921
+    },
+    {
+      "Name": "compiler/frame481/nil-atom-context-forwarding-resume-and-nofail",
+      "Status": "Passed",
+      "Milliseconds": 623
+    },
+    {
+      "Name": "compiler/frame481/context-forgery-overwrite-position-and-cycle-refused",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/frame481/finite-swap-before-caught-exit",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/frame481/swap-return-uninitialized-and-unknown-tail-refused",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/list-fun-map",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/map-sibling-binding-key-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/map-closure-captured-key",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/map-closure-key-value-shadow",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/fun-clause-local-shadow-capture",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/fun-guard-fallback-capture",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/fun-bit-clause-fallback-capture",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/begin-closure",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/tuple-closure-export",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/match-tuple-sibling-structure",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/match-list-sibling-structure",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/stack-captured-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/stack-shadowed-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/alias-fun-argument",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/alias-fun-shadow",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/lc-ordinary-fun-filter",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/lc-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/mc-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/sort-callback-error",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/sort-callback-throw",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/sort-badfun-empty",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/sort-badfun-two",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/catch-logical-stack-frame",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/if/closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 1852
+    }
+  ]
+}

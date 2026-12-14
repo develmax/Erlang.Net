@@ -312,7 +312,13 @@ internal sealed partial class BeamModuleCompiler
                 ?? ConstructSendTupleInArgument(code, body)
                 ?? StoreConstructionResultsDirectly(code, body)
                 ?? ReuseReturningTupleRegister(code, body)
-                ?? SinkTupleReadsAcrossCalls(code, body, stackOperands)
+                ?? SinkTupleReadsAcrossCalls(
+                    code,
+                    body,
+                    stackOperands,
+                    call => call.Definition.Opcode == ExternalCall
+                        && atomNames[importsByIndex[(int)call.Operands[1].Value].Module - 1] == ErlangModuleNames.Module
+                )
                 ?? RemoveRepeatedFailureProjections(
                     code,
                     body,

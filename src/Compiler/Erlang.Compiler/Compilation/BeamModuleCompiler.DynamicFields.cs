@@ -13,7 +13,7 @@ internal sealed partial class BeamModuleCompiler
                     Guard: null, Patterns: var args, Body: Expr.Try
                     {
                         Body: Expr.Call call, After: null,
-                        Clauses: [{ Guard: null, Patterns: [Erlang.Pattern.Variable item], Body: Expr.Variable returned }],
+                        Clauses: var success,
                         Catches: [
                             {
                                 Guard: null, Patterns: [Erlang.Pattern.Tuple
@@ -26,19 +26,33 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }]
                 || args.Any(arg => arg is not Erlang.Pattern.Variable) || !IsWildcard(ignored)
-                || !DistinctBindings([.. args.Cast<Erlang.Pattern.Variable>(), item]) || item.Name != returned.Name
+                || success.Count != 0 && (success is not
+                    [{ Guard: null, Patterns: [Erlang.Pattern.Variable item], Body: Expr.Variable returned }]
+                    || !DistinctBindings([.. args.Cast<Erlang.Pattern.Variable>(), item]) || item.Name != returned.Name)
                 || !DistinctBindings([.. args.Cast<Erlang.Pattern.Variable>(), reason]) || reason.Name != value.Name
-                || !MatchesVariables(call.Arguments, args.Cast<Erlang.Pattern.Variable>().ToArray())
-                || !TryResolveOrdinaryCallTarget(call, out _))
+                || !MatchesVariables(call.Arguments.Take(args.Count).ToArray(), args.Cast<Erlang.Pattern.Variable>().ToArray())
+                || !TryResolveOrdinaryCallTarget(call, out var module))
             {
                 return false;
             }
+            var extras = new List<(int Destination, Term Value)>();
+            foreach (var argument in call.Arguments.Skip(args.Count))
+            {
+                if (!TryFoldSourceConstant(argument, out var literal))
+                {
+                    return false;
+                }
+
+                extras.Add((args.Count + extras.Count, literal));
+            }
+
             int handler = Label();
             int propagate = Label();
             EmitFrameAllocation(args.Count, 1);
             owner.Op(TryEnter, YRegisterTag, 0);
             owner.Operand(LabelTag, handler);
-            EmitBranchCall(call, location);
+            owner.EmitOrderedTailMoves([], extras);
+            EmitBranchCall(call with { Module = module }, location);
             owner.Op(TryEnd, YRegisterTag, 0);
             owner.EmitFrameReturn(1);
             Mark(handler);

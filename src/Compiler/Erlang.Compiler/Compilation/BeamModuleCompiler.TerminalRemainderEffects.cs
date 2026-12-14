@@ -253,7 +253,7 @@ internal sealed partial class BeamModuleCompiler
             return CallLocation(primary.Call, previous);
         }
 
-        private void TrimRemainderFrame(List<int> slots, HashSet<int> live)
+        private void TrimRemainderFrame(List<int> slots, HashSet<int> live, bool highestFirst = false)
         {
             int remove = slots.Count(slot => !live.Contains(slot));
             if (remove == 0)
@@ -261,7 +261,8 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            var free = new Queue<int>(Enumerable.Range(remove, slots.Count - remove).Where(index => !live.Contains(slots[index])));
+            var holes = Enumerable.Range(remove, slots.Count - remove).Where(index => !live.Contains(slots[index]));
+            var free = new Queue<int>(highestFirst ? holes.Reverse() : holes);
             for (int source = 0; source < remove; source++)
             {
                 if (live.Contains(slots[source]))

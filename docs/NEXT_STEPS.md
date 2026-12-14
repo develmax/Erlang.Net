@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared binary cursor loops in generated ASN.1 code and the 30 local residuals. Retain the 760 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2165-guard-prefixes/README.md).
+
 Continue with shared guard prefixes and protected calls and the 30 local residuals. Retain the 753 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2164-terminal-projections/README.md).
 
 Continue with terminal calls and retained projections and the 30 local residuals. Retain the 747 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2163-overload-guards/README.md).

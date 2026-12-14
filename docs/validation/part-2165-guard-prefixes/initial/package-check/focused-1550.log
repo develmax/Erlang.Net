@@ -1,0 +1,75 @@
+{"Partial":true,"SelectedCount":73,"TotalCount":10718}
+PASS compiler/receive484/original-megaco-image
+PASS compiler/receive483/uninitialized-binary-subject-refused
+PASS compiler/receive483/uninitialized-function-arity-refused
+PASS compiler/receive483/unsupported-function-arity-role-refused
+PASS compiler/receive483/foreign-receive-branch-refused
+PASS compiler/receive483/original-image/ct_ssh
+PASS compiler/receive483/original-image/test_server_node
+PASS compiler/receive483/original-image/mod_cgi
+PASS compiler/receive483/original-image/mod_esi
+PASS compiler/receive483/original-image/mnesia_loader
+PASS compiler/receive483/original-image/snmpm_server
+PASS compiler/receive483/original-image/tftp_engine
+PASS compiler/standalone-auto-imports-qualified-and-dynamic-calls
+PASS compiler/source-attributes-literal-only-and-code-fingerprint-isolation
+PASS compiler/quoted-unicode-valid-codepoint-order
+PASS compiler/quoted-unicode-illegal-character
+PASS compiler/receive-after-zero
+PASS compiler/single-assignment-mismatch
+PASS compiler/unbound-diagnostic
+PASS compiler/unsafe-variable-diagnostic
+PASS compiler/quoted-keyword-atom
+PASS compiler/spawn-fun-child-self
+PASS compiler/selective-receive-clause-order
+PASS compiler/tail-recursion-50000
+PASS compiler/unsafe-variable-rebinding-diagnostic
+PASS compiler/signed-zero-pattern
+PASS compiler/reserved-keywords-rejected
+PASS compiler/unsupported-escape-diagnostic
+PASS compiler/quoted-operator-atom
+PASS compiler/zip/illegal-guard
+PASS compiler/zip/no-progress-local-policy
+PASS compiler/operators/zip-lists
+PASS compiler/operators/zip-relaxed-pattern
+PASS compiler/operators/zip-skip-strict-tag
+PASS compiler/operators/zip-length-left
+PASS compiler/operators/zip-length-right
+PASS compiler/operators/zip-invalid-list
+PASS compiler/operators/zip-source-error-before-validation
+PASS compiler/operators/zip-source-binding-dependency
+PASS compiler/operators/zip-source-private
+PASS compiler/operators/zip-strict-partial-list-first
+PASS compiler/operators/zip-zero-binary-finite-list
+PASS compiler/operators/zip-map-list
+PASS compiler/operators/zip-map-map
+PASS compiler/operators/zip-map-binary
+PASS compiler/operators/zip-map-numeric-default
+PASS compiler/operators/zip-map-numeric-default-tail
+PASS compiler/operators/zip-map-iterator
+PASS compiler/operators/zip-map-tuple-chain
+PASS compiler/operators/zip-map-none
+PASS compiler/operators/zip-map-short
+PASS compiler/operators/zip-map-long
+PASS compiler/operators/zip-map-strict
+PASS compiler/operators/zip-invalid-map-before-source-error
+PASS compiler/operators/zip-map-template
+PASS compiler/operators/zip-incoming-map-key
+PASS compiler/operators/zip-shadow-map-key
+PASS compiler/try/invalid-grammar/try ok end
+PASS compiler/try/invalid-grammar/try ok of catch _ -> no end
+PASS compiler/try/invalid-grammar/try error(reason) catch error:R:[] -> R end
+PASS compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -> R end end
+PASS compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -> C end
+PASS compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -> R end
+PASS compiler/source/named-recursive-fun
+PASS compiler/source/otp-documentation-forms
+PASS compiler/source/dynamic-remote-call
+PASS compiler/source/otp-type-forms
+PASS compiler/source/otp-preprocessor-conditional-errors
+PASS compiler/proplists-family-compiled-contracts
+PASS compiler/source-fun-continuation-binding-safety
+PASS compiler/proplists/from-map-own-context-routes
+PASS compiler/static-apply-three-resolution-effects-and-source-frames
+PASS compiler/source-bif-return-contract-protection-and-registry-override
+73/73 passed
