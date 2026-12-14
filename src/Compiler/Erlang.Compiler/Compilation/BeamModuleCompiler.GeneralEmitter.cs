@@ -59,15 +59,15 @@ internal sealed partial class BeamModuleCompiler
                 or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
                 }];
             bool optionDispatch = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
+                    Value: Expr.Call
                     {
-                        Value: Expr.Call
-                        {
-                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                    }
-                }];
+                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                }
+            }];
             bool detailTab = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -78,30 +78,30 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }]
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match, Expr.Call, Expr.Call, Expr.Match,
                     Expr.Match { Value: Expr.Call { Function: AutoImportNames.Apply } }, Expr.Call, Expr.Call, Expr.Variable]
-                    }
-                }];
+                        }
+                    }];
             bool pageRecord = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                    }
-                }];
+                }
+            }];
             bool mapDefaultCase = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                    }
-                }];
+                }
+            }];
             bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -363,12 +363,12 @@ internal sealed partial class BeamModuleCompiler
         bool closedSelector = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Clauses is [
+            {
+                Guard: null, Body: Expr.Sequence
                 {
-                    Guard: null, Body: Expr.Sequence
-                    {
-                        Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
-                    }
-                }];
+                    Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
+                }
+            }];
         if (!retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
@@ -702,6 +702,17 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProjectedKeyColumns(function, failure)
                     || TryEmitTaggedProjectionExit(function)
                     || TryEmitGuardedPrefixDispatch(function, failure)
+                    || TryEmitShiftedNaturalCons(function, failure)
+                    || TryEmitSelectedCountedTriple(function)
+                    || TryEmitScaledPairBounds(function)
+                    || TryEmitPairedListBounds(function)
+                    || TryEmitInterleavedLiteralTail(function)
+                    || TryEmitRetainedTupleArguments(function)
+                    || TryEmitMappedSingletonArms(function)
+                    || TryEmitNestedLengthSelection(function)
+                    || TryEmitOpenDirectiveRows(function)
+                    || TryEmitMeasuredBinarySuffix(function)
+                    || TryEmitPaddedValueDispatch(function, failure)
                     || TryEmitProjectedPrefixTree(function)
                     || TryEmitExcludedInterval(function)
                     || TryEmitFreshPrefixUpdates(function, failure)
@@ -2115,7 +2126,11 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitClosedMaskFold(function) || TryEmitCountedMaskAccumulator(function) || TryEmitGuardedMaskAccumulatorEntry(function)
                 || TryEmitPositionedBinaryAccumulator(function) || TryEmitDecodedIntegerPrefix(function)
                 || TryEmitCountedTermFold(function)
-                || TryEmitNestedListAccumulator(function) || TryEmitTupleHeadListAccumulator(function) || TryEmitBoundedNameTableBitList(function) || TryEmitCountedPositionList(function) || TryEmitCountedListPairAccumulator(function))
+                || TryEmitNestedListAccumulator(function) || TryEmitTupleHeadListAccumulator(function) || TryEmitBoundedNameTableBitList(function)
+                // A closed set of numeric seeds supplies stronger facts than the general indexed walk.
+                || TryEmitCountedPositionList(function)
+                || TryEmitIndexedConsSteps(function)
+                || TryEmitCountedListPairAccumulator(function))
             {
                 return;
             }
@@ -2224,7 +2239,11 @@ internal sealed partial class BeamModuleCompiler
 
             if (TryEmitSignedDecode(function) || TryEmitFixedDecode(function) || TryEmitIntegerCaseDispatch(function)
                 || TryEmitClosedIntegerListCase(function)
-                || TryEmitLiteralEncoder(function) || TryEmitPackedConsArithmetic(function) || TryEmitPositiveTuplePayloadForwarding(function) || TryEmitMeasuredEncoder(function) || TryEmitListConvertedMeasuredTail(function)
+                || TryEmitLiteralEncoder(function)
+                // Prove the digit interval before lowering unrestricted shift and mask expressions.
+                || TryEmitPackedConsArithmetic(function)
+                || TryEmitPackedListReduction(function)
+                || TryEmitPositiveTuplePayloadForwarding(function) || TryEmitMeasuredEncoder(function) || TryEmitListConvertedMeasuredTail(function)
                 || owner.TryEmitSingletonListConstructor(function, location, entries) || TryEmitNestedListRegistration(function)
                 || TryEmitListPrefixTailCall(function) || TryEmitSingletonListTailCall(function)
                 || TryEmitListCallAndConstant(function) || TryEmitTerminalCallList(function) || TryEmitAppendFormatTail(function)
@@ -5864,9 +5883,10 @@ internal sealed partial class BeamModuleCompiler
                 || source.Name != input.Name || selector.Name != field.Name || item.Name != bytes.Name
                 || count.Name != size.Name || finalTag.Name != tag.Name || finalList.Name != list.Name
                 || finalLength.Name != length.Name || !entries.TryGetValue((finish.Function, 3), out int entry)
-                || ReadDeferredOptional(decision) is not { Call: { Module: null, DynamicRemote: false } } optional
-                || !entries.ContainsKey((optional.Call.Function, 2))
-                || !AttributeLiteral.TryNormalizeConstant(optional.Call.Arguments[1], out _)
+                || ReadDeferredOptional(decision, allowTable: true) is not { Call: { Module: null, DynamicRemote: false } } optional
+                || !entries.ContainsKey((optional.Call.Function, optional.Call.Arguments.Count))
+                || optional.Call.Arguments.Count == 2 && !AttributeLiteral.TryNormalizeConstant(optional.Call.Arguments[1], out _)
+                || optional.Call.Arguments.Count == 4 && (!CanEmitClosedTryTuple(function) || !HasOrdinaryClosedTryTarget(optional.Call))
                 || !ReturnsTuple(
                     decision,
                     2,
@@ -5957,7 +5977,7 @@ internal sealed partial class BeamModuleCompiler
 
             var projections = new List<int>();
             var optionalFields = new List<DeferredOptional?>();
-            OptionalPairEnumeration? nestedEnum = null;
+            var nestedEnums = new Dictionary<int, OptionalPairEnumeration>();
             var bound = new HashSet<string>(StringComparer.Ordinal) { input.Name, tag.Name };
             foreach (Expr item in rest)
             {
@@ -5978,16 +5998,28 @@ internal sealed partial class BeamModuleCompiler
                 {
                     break;
                 }
-                var optional = ReadDeferredOptional(value);
-                var optionalEnum = projections.Count == 1 && rest.Length == 5
-                    ? ReadOptionalPairEnumeration(value) : null;
-                if (DeferredField(optional?.Call ?? optionalEnum?.Decision ?? value, fields, bound) is not int fieldIndex)
+                var optional = ReadDeferredOptional(value, allowTable: CanEmitClosedTryTuple(function));
+                var optionalEnum = ReadOptionalPairEnumeration(value);
+                if (optionalEnum is not null && (!(projections.Count == 1 && rest.Length == 5)
+                        && (!CanEmitClosedTryTuple(function)
+                            || ReadPairEnumerationArms(optionalEnum.Decision, bound) is not { } arms
+                            || arms.Branches.Any(arm => !HasOrdinaryClosedTryTarget(arm.Call)))))
+                {
+                    return false;
+                }
+                int? projected = optional?.Call.Arguments is [_, Expr.Variable member, _, _]
+                    ? HasOrdinaryClosedTryTarget(optional.Call) && fields.TryGetValue(member.Name, out int position) ? position : null
+                    : DeferredField(optional?.Call ?? optionalEnum?.Decision ?? value, fields, bound);
+                if (projected is not int fieldIndex)
                 {
                     break;
                 }
                 projections.Add(fieldIndex);
                 optionalFields.Add(optional);
-                nestedEnum ??= optionalEnum;
+                if (optionalEnum is not null)
+                {
+                    nestedEnums.Add(projections.Count - 1, optionalEnum);
+                }
             }
             int count = projections.Count;
             if (count < 2 || count == rest.Length)
@@ -6021,13 +6053,19 @@ internal sealed partial class BeamModuleCompiler
                 bound,
                 pairNames
             );
+            if (nestedEnums.Count > 0 && (inputNeeded || registerTail is null || count + 3 >= FirstReservedXRegister))
+            {
+                return false;
+            }
+
+            var nestedEnum = nestedEnums.GetValueOrDefault(1);
             bool reuseForFinalOptional = count >= 3 && registerTail is not null && !inputNeeded
                 && ((Expr.Match)rest[count - 2]).Value is Expr.Call
                 && optionalFields[^1] is { Second: null };
             bool reuseInput = registerTail is not null && !inputNeeded
                 && ((Expr.Match)rest[count - 1]).Value is Expr.Call
                 && ((Expr.Match)rest[count - 2]).Value is Expr.Call;
-            if (!inputNeeded && count == 2 && registerTail is { } twoFields
+            if (!inputNeeded && count == 2 && !nestedEnums.ContainsKey(0) && registerTail is { } twoFields
                 && (reuseInput || optionalFields[0] is { Second: null } && ((Expr.Match)rest[1]).Value is Expr.Call
                     || optionalFields[1] is { Second: null }
                     && (((Expr.Match)rest[0]).Value is Expr.Call || optionalFields[0] is { Second: null }
@@ -6060,14 +6098,15 @@ internal sealed partial class BeamModuleCompiler
                 return true;
             }
 
-            if (nestedEnum is not null)
+            if (count == 2 && nestedEnums.Count > 0)
             {
                 return false;
             }
 
             reuseInput |= reuseForFinalOptional;
             bool reverseOptionalSlots = registerTail is not null && !inputNeeded && !reuseInput
-                && optionalFields.Any(optional => optional is not null);
+                && (optionalFields.Any(optional => optional is not null) || nestedEnums.Count > 0
+                    || count >= 3 && ((Expr.Match)rest[count - 1]).Value is Expr.Case);
 
             int AssignPairSlot()
             {
@@ -6076,15 +6115,21 @@ internal sealed partial class BeamModuleCompiler
                 return reverseOptionalSlots ? count - slot : reuseInput ? count - 1 - slot : slot;
             }
 
-            var decisions = rest.Take(count).Cast<Expr.Match>().Where((_, index) => optionalFields[index] is null)
-                .Select(match => match.Value).OfType<Expr.Case>().ToArray();
-            // Each enum emits one label per literal branch plus its join. The
-            // error blocks follow those joins in reverse order, then badmatch.
-            bool trimLastInput = reverseOptionalSlots && count >= 4 && decisions.Length == 0
-                && optionalFields[^3] is { Second: null }
+            var decisions = rest.Take(count).Cast<Expr.Match>()
+                .Select((match, index) => nestedEnums.GetValueOrDefault(index)?.Decision
+                    ?? (optionalFields[index] is null ? match.Value as Expr.Case : null))
+                .OfType<Expr.Case>().ToArray();
+
+            // Only a completed join can release the input. The slot occupied by
+            // the penultimate result moves into the root's hole before the trim.
+            bool trimLastInput = reverseOptionalSlots && count >= 3
+                && (count == 3 && ((Expr.Match)rest[0]).Value is Expr.Call
+                    || count >= 4 && optionalFields[^3] is { Second: null })
                 && optionalFields[^2] is { Second: null }
                 && ((Expr.Match)rest[count - 1]).Value is Expr.Call;
+            // Each nested enum merges its omitted value into the selection.
             int failure = owner.nextLabel + decisions.Sum(decision => decision.Clauses.Count) + decisions.Length
+                + nestedEnums.Count
                 + optionalFields.Sum(optional => optional is null ? 0 : optional.Second is null ? 2 : 3);
             int enumFailure = failure - 1;
             owner.EmitTupleCheck(0, tuple.Items.Count, failure);
@@ -6192,9 +6237,25 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
                 }
+                else if (nestedEnums.TryGetValue(index, out var nested))
+                {
+                    enumErrors.Add(EmitOptionalPairEnumeration(
+                        nested,
+                        0,
+                        enumFailure--,
+                        sourceTag: XRegisterTag,
+                        result: result,
+                        deadTupleSlot: last ? tupleSlot : null
+                    ));
+                }
                 else
                 {
-                    enumErrors.Add(EmitDeferredEnum((Expr.Case)match.Value, enumFailure--, result));
+                    enumErrors.Add(EmitDeferredEnum(
+                        (Expr.Case)match.Value,
+                        enumFailure--,
+                        result,
+                        deadTupleSlot: last && reverseOptionalSlots ? tupleSlot : null
+                    ));
                 }
                 deferredPairMembers.Add(((Pattern.Variable)pair.Items[0]).Name, (result, 0));
                 deferredPairMembers.Add(((Pattern.Variable)pair.Items[1]).Name, (result, 1));
@@ -7377,7 +7438,9 @@ internal sealed partial class BeamModuleCompiler
             Expr.Case decision,
             int failure,
             int result,
-            int inputRegister = 0
+            int inputRegister = 0,
+            int? continuation = null,
+            int? deadTupleSlot = null
         )
         {
             var branches = decision.Clauses.SkipLast(1)
@@ -7385,7 +7448,7 @@ internal sealed partial class BeamModuleCompiler
                 .OrderByDescending(branch => branch.Key, Comparer<Term>.Create(
                     (left, right) => TermOrder.Compare(left, right, exact: true)))
                 .Select(branch => (branch.Key, branch.Call, Label: Label())).ToArray();
-            int done = Label();
+            int done = continuation ?? Label();
             owner.Op(SelectValue, XRegisterTag, inputRegister);
             owner.Operand(LabelTag, failure);
             owner.instructions.WriteByte(ExtendedListOperand);
@@ -7409,7 +7472,15 @@ internal sealed partial class BeamModuleCompiler
                     }
                     constants.Add((argument, value));
                 }
-                owner.EmitIndependentCallMoves(constants);
+                if (deadTupleSlot is int expired)
+                {
+                    owner.EmitOrderedTailMoves([], constants, expiredSlots: [expired]);
+                }
+                else
+                {
+                    owner.EmitIndependentCallMoves(constants);
+                }
+
                 owner.EmitCallLine(branch.Call, location);
                 Call(branch.Call.Module, branch.Call.Function, branch.Call.Arguments.Count);
                 if (result >= 0)
@@ -7421,12 +7492,17 @@ internal sealed partial class BeamModuleCompiler
                         result
                     );
                 }
-                if (index + 1 < branches.Length)
+                if (continuation.HasValue || index + 1 < branches.Length)
                 {
                     JumpTo(done);
                 }
             }
-            Mark(done);
+
+            if (!continuation.HasValue)
+            {
+                Mark(done);
+            }
+
             Clause fallback = decision.Clauses[^1];
             var error = ReadTaggedExit(fallback.Body, ((Pattern.Variable)fallback.Patterns[0]).Name)
                 ?? throw new NotSupportedException(Unsupported);
@@ -7441,7 +7517,7 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call Call
         );
 
-        private static DeferredOptional? ReadDeferredOptional(Expr value)
+        private static DeferredOptional? ReadDeferredOptional(Expr value, bool allowTable = false)
         {
             if (value is not Expr.Case { Value: Expr.Variable selector, Clauses: var clauses }
                 || clauses.Count is not (2 or 3)
@@ -7449,9 +7525,13 @@ internal sealed partial class BeamModuleCompiler
                 || clauses[^1] is not
                 {
                     Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }],
-                    Body: Expr.Call { Arguments: [Expr.Variable field, _] } call
+                    Body: Expr.Call call
                 }
-                || field.Name != selector.Name
+                || !(call.Arguments is [Expr.Variable field, _] && field.Name == selector.Name
+                    || allowTable && call.Arguments is [var initial, Expr.Variable data, var names, var tags]
+                    && data.Name == selector.Name && AttributeLiteral.TryNormalizeConstant(initial, out _)
+                    && AttributeLiteral.TryNormalizeConstant(names, out Term table) && IsClosedNamedNumberList(table)
+                    && AttributeLiteral.TryNormalizeConstant(tags, out _))
                 || !AttributeLiteral.TryNormalizeConstant(clauses[0].Body, out Term defaultPair))
             {
                 return null;
@@ -7522,26 +7602,46 @@ internal sealed partial class BeamModuleCompiler
 
             Mark(encode);
             var call = optional.Call;
-            if (inputRegister != 0)
+            if (call.Arguments is [var first, _, var names, var tags])
             {
-                owner.MoveRegister(
-                    XRegisterTag,
-                    inputRegister,
-                    XRegisterTag,
-                    0
+                if (!AttributeLiteral.TryNormalizeConstant(first, out Term seed)
+                    || !AttributeLiteral.TryNormalizeConstant(names, out Term table)
+                    || !AttributeLiteral.TryNormalizeConstant(tags, out Term suffix))
+                {
+                    throw new NotSupportedException(Unsupported);
+                }
+
+                owner.EmitOrderedTailMoves(
+                    inputSlot.HasValue || inputRegister == 1 ? [] : [(1, inputRegister)],
+                    [(0, seed), (2, table), (3, suffix)],
+                    inputSlot is int saved ? [(1, saved)] : [],
+                    deadTupleSlot is int expired ? [expired] : null
                 );
             }
-            owner.EmitConstant(call.Arguments[1], 1);
-            if (inputSlot is int input)
+            else
             {
-                Load(input, 0);
+                if (inputRegister != 0)
+                {
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        inputRegister,
+                        XRegisterTag,
+                        0
+                    );
+                }
+                owner.EmitConstant(call.Arguments[1], 1);
+                if (inputSlot is int input)
+                {
+                    Load(input, 0);
+                }
+                if (deadTupleSlot is int slot)
+                {
+                    owner.InitStackSlot(slot);
+                }
             }
-            if (deadTupleSlot is int slot)
-            {
-                owner.InitStackSlot(slot);
-            }
+
             owner.EmitCallLine(call, location);
-            Call(call.Module, call.Function, 2);
+            Call(call.Module, call.Function, call.Arguments.Count);
             if (result >= 0)
             {
                 owner.MoveRegister(
@@ -7752,9 +7852,32 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var branches = new List<(Atom Key, Expr.Call Call, Term[] Constants, int Entry, string? Module, bool KnownPair)>();
+            var enumerations = new Dictionary<Atom, Expr.Case>();
             var keys = new HashSet<string>(StringComparer.Ordinal);
             foreach (Clause branch in decision.Clauses.SkipLast(1))
             {
+                if (branch is
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom option }],
+                        Body: Expr.Case { Value: Expr.Call member } nested
+                    })
+                {
+                    if (decision.Clauses.Count < 3 || !CanEmitClosedTryTuple(function)
+                        || !keys.Add(option.Name) || !IsElementOf(member, 2, input.Name)
+                        || !owner.ResolvesErlangBif(member) || !owner.ResolvesErlangBif((Expr.Call)decision.Value)
+                        || !IsDecoderIntrinsic(error.Call)
+                        || ReadPairEnumerationArms(nested, new HashSet<string>(StringComparer.Ordinal)
+                            { input.Name, saved.Name }) is not { } enumeration
+                        || enumeration.Branches.Any(arm => !HasOrdinaryClosedTryTarget(arm.Call)))
+                    {
+                        return false;
+                    }
+
+                    enumerations.Add(option, nested);
+                    branches.Add((option, member, [], 0, null, true));
+                    continue;
+                }
+
                 if (branch is not
                     {
                         Guard: null, Patterns: [Pattern.Literal { Value: Atom atom }],
@@ -7795,6 +7918,12 @@ internal sealed partial class BeamModuleCompiler
                     exact: true
                 );
                 branches.Add((atom, call, constants, entry, module, knownPair));
+            }
+
+            if (enumerations.Count > 0 && branches.Any(branch => !enumerations.ContainsKey(branch.Key)
+                && !owner.ResolvesErlangBif((Expr.Call)branch.Call.Arguments[0])))
+            {
+                return false;
             }
 
             if (branches is [var single])
@@ -7847,8 +7976,31 @@ internal sealed partial class BeamModuleCompiler
             {
                 var item = ordered[index];
                 Mark(item.Label);
-                owner.EmitCallLine(item.Branch.Call, location);
+                // element/2 can still raise on a one-tuple. Its source position
+                // precedes the call site and may refer to a different line.
+                var projectionCall = enumerations.ContainsKey(item.Branch.Key)
+                    ? item.Branch.Call : (Expr.Call)item.Branch.Call.Arguments[0];
+                owner.EmitCallLine(projectionCall, location);
                 EmitChoiceElement(element, 2, 0);
+                if (enumerations.TryGetValue(item.Branch.Key, out var enumeration))
+                {
+                    var rejected = EmitDeferredEnum(
+                        enumeration,
+                        Label(),
+                        -1,
+                        continuation: done
+                    );
+                    Mark(rejected.Label);
+                    EmitTaggedExit(
+                        rejected.Call,
+                        rejected.Tags,
+                        location,
+                        framed: true,
+                        frameSlots: frameSlots
+                    );
+                    continue;
+                }
+
                 var constants = item.Branch.Constants;
                 for (int option = constants.Length - 1; option >= 0; option--)
                 {
@@ -7858,6 +8010,7 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
+                owner.EmitCallLine(item.Branch.Call, CallLocation(projectionCall, location));
                 int arity = item.Branch.Call.Arguments.Count;
                 if (item.Branch.Module is { } module)
                 {
@@ -12535,10 +12688,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable result],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                        }],
+                            {
+                                Guard: null, Patterns: [Pattern.Variable result],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                            }],
                         Catches: [var handler]
                     }
                 }
@@ -12811,6 +12964,13 @@ internal sealed partial class BeamModuleCompiler
                 case Expr.Call { Module: null, DynamicRemote: false } call
                     when localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var function):
                     var key = (function.Name, function.Arity);
+                    // A native replacement can return a different shape from
+                    // its Erlang stub, including through a local wrapper.
+                    if (owner.IsDeclaredNative(key))
+                    {
+                        return false;
+                    }
+
                     if (!active.Add(key))
                     {
                         // A recursive edge can only return a result from another checked clause.
@@ -16089,6 +16249,18 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
+            return ReadDecodedAlternatives(decision) is { } alternatives
+                ? new(
+                    call,
+                    tag,
+                    fallback.Name,
+                    alternatives
+                )
+                : null;
+        }
+
+        private static SortedDictionary<int, Atom>? ReadDecodedAlternatives(Expr.Case decision)
+        {
             var alternatives = new SortedDictionary<int, Atom>();
             foreach (Clause clause in decision.Clauses.SkipLast(1))
             {
@@ -16103,12 +16275,7 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            return new(
-                call,
-                tag,
-                fallback.Name,
-                alternatives
-            );
+            return alternatives;
         }
 
         private bool TryBindDecodedEnum(
@@ -16138,11 +16305,18 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private void EmitDecodedEnum(DecodedEnum decoded, int result)
+        private void EmitDecodedEnum(
+            DecodedEnum decoded,
+            int result,
+            int destination = YRegisterTag,
+            int? join = null,
+            int? tail = null,
+            Atom? outerTag = null
+        )
         {
             var labels = decoded.Alternatives.Reverse().Select(branch => (branch.Key, branch.Value, Label: Label())).ToArray();
             int otherwise = Label();
-            int done = Label();
+            int done = outerTag is not null ? 0 : join ?? Label();
             owner.instructions.WriteByte(SelectValue);
             EmitRangeResultOperand((InferPairFacts(decoded.Call) & PairFacts.Integer) != 0);
             owner.Operand(LabelTag, otherwise);
@@ -16156,18 +16330,65 @@ internal sealed partial class BeamModuleCompiler
             foreach (var branch in labels)
             {
                 Mark(branch.Label);
-                owner.EmitConstant(branch.Value, result, YRegisterTag);
+                if (outerTag is not null)
+                {
+                    owner.EmitConstant(Term.Tuple(outerTag, branch.Value), 0);
+                    owner.EmitFrameReturn(0);
+                    continue;
+                }
+
+                if (tail.HasValue)
+                {
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        tail.Value,
+                        XRegisterTag,
+                        0
+                    );
+                }
+
+                owner.EmitConstant(branch.Value, result, destination);
                 JumpTo(done);
             }
             Mark(otherwise);
+            if (outerTag is not null)
+            {
+                EmitTaggedRegisterResult(decoded.Tag, additionalHeapWords: 3);
+                EmitTaggedValue(outerTag, 0, 0);
+                owner.EmitFrameReturn(0);
+
+                return;
+            }
+
             EmitTaggedRegisterResult(decoded.Tag);
-            owner.MoveRegister(
-                XRegisterTag,
-                0,
-                YRegisterTag,
-                result
-            );
-            Mark(done);
+            if (destination == YRegisterTag)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    result
+                );
+            }
+
+            if (tail.HasValue)
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    tail.Value,
+                    XRegisterTag,
+                    0
+                );
+            }
+
+            if (join.HasValue)
+            {
+                JumpTo(done);
+            }
+            else
+            {
+                Mark(done);
+            }
         }
 
         private bool TryEmitTerminalDecodedRange(FunctionDefinition function)
@@ -17070,7 +17291,8 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call call,
             TaggedBranchRange range,
             int failure,
-            bool provenInteger = false
+            bool provenInteger = false,
+            int? upperSuccess = null
         )
         {
             bool integerResult = provenInteger || (InferPairFacts(call) & PairFacts.Integer) != 0;
@@ -17079,11 +17301,20 @@ internal sealed partial class BeamModuleCompiler
             owner.LiteralOperand(range.Lower);
             if (range.Upper is { } upper)
             {
-                owner.Op(IsGreaterOrEqual, LabelTag, failure);
-                owner.LiteralOperand(upper);
                 long? lower = range.Lower.Value >= long.MinValue && range.Lower.Value <= long.MaxValue
                     ? (long)range.Lower.Value : null;
-                EmitRangeResultOperand(integerResult, lower);
+                if (integerResult && upperSuccess is int success)
+                {
+                    owner.Op(IsGreaterOrEqual, LabelTag, success);
+                    EmitRangeResultOperand(integerResult, lower);
+                    owner.LiteralOperand(new Integer(upper.Value + 1));
+                }
+                else
+                {
+                    owner.Op(IsGreaterOrEqual, LabelTag, failure);
+                    owner.LiteralOperand(upper);
+                    EmitRangeResultOperand(integerResult, lower);
+                }
             }
         }
 
@@ -17357,24 +17588,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
                         {
-                            Guard: null,
-                            Patterns: [Pattern.Tuple
-                            {
-                                Items:
+                            Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                            }],
-                            Body: Expr.Call
-                            {
-                                Module: null,
-                                DynamicRemote: false,
-                                Arguments: [Expr.Variable caughtInput]
-                            } caught
-                        }
+                        }],
+                        Body: Expr.Call
+                        {
+                            Module: null,
+                            DynamicRemote: false,
+                            Arguments: [Expr.Variable caughtInput]
+                        } caught
+                    }
                     ]
                 }
                 || input.Name != caughtInput.Name
@@ -17647,15 +17878,15 @@ internal sealed partial class BeamModuleCompiler
                     { Guard: null, Patterns: [Pattern.Variable fallbackBinding], Body: var fallback }
                     ],
                     Catches: [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
                         {
-                            Guard: null,
-                            Patterns: [Pattern.Tuple
-                            {
-                                Items: [Pattern.Literal { Value: Atom exceptionClass },
+                            Items: [Pattern.Literal { Value: Atom exceptionClass },
                             Pattern.Variable reason, Pattern.Variable { Name: VariableScopeNames.Wildcard }]
-                            }],
-                            Body: var caught
-                        }]
+                        }],
+                        Body: var caught
+                    }]
                 }
                 || ReadSingleTupleField(pattern) is not { Field: Pattern.Variable field } access
                 || !AttributeLiteral.TryNormalizeConstant(fallback, out Term defaultValue)

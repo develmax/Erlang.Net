@@ -1,0 +1,19 @@
+[File]=init:get_plain_arguments(),M=megaco_ber_media_gateway_control_v2,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ber=M:encoding_rule(),
+lists:foreach(fun({Tag,T}) ->
+    {ok,B}=M:encode(Tag,T),
+    true=is_binary(B),
+    {ok,T}=M:decode(Tag,B)
+end,[{'TransactionPending',{'TransactionPending',4294967295}},
+     {'TransactionAck',{'TransactionAck',1,asn1_NOVALUE}},
+     {'TransactionAck',{'TransactionAck',0,1234}},
+     {'IP4Address',{'IP4Address',[127,0,0,1],443}},
+     {'PackagesItem',{'PackagesItem',"ok",99}}]),
+{error,{asn1,{bad_range,_}}}=M:decode('TransactionPending',<<48,3,128,1,255>>),
+{error,{asn1,{bad_range,_}}}=M:decode('IP4Address',<<48,4,128,2,0,1>>),
+{error,{asn1,{_,_}}}=M:decode('TransactionPending',<<48,0>>),
+{error,{asn1,{_,_}}}=M:encode('TransactionAck',broken),
+io:format("ok ~p~n",[M]),halt().

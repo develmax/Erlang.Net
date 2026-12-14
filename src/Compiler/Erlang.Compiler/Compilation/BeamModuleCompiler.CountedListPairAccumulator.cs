@@ -409,9 +409,7 @@ internal sealed partial class BeamModuleCompiler
                 || body[^2] is not Expr.Match
                 {
                     Pattern: Pattern.Tuple { Items: [Pattern.Variable encoded, Pattern.Variable encodedCount] },
-                    Value: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable input, var options] } encode
                 } pairMatch
-                || !TryResolveOrdinaryCallTarget(encode, out string? encodeModule)
                 || body[^1] is not Expr.Call { Module: null, DynamicRemote: false } recur
                 || recur.Function != function.Name || recur.Arguments.Count != function.Arity
                 || recur.Arguments[0] is not Expr.Variable tail || tail.Name != rest.Name
@@ -429,7 +427,6 @@ internal sealed partial class BeamModuleCompiler
                     encoded,
                     encodedCount
                 )
-                || !AttributeLiteral.TryNormalizeConstant(options, out Term optionValue)
                 || !HasOnlyLocalCalls(
                     function,
                     function.Arity,
@@ -441,20 +438,48 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int encodeEntry = 0;
-            if (encodeModule is null)
+            string? encodeModule = null;
+            Expr.Call? encode = null;
+            Expr.Case? enumeration = null;
+            Term optionValue = Nil.Value;
+            string source;
+            if (pairMatch.Value is Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable input, var options] } direct)
             {
-                if (!entries.TryGetValue((encode.Function, 2), out encodeEntry)
-                    || !ProducesNumericPair(encode) && (withCallback || !ReturnsTuple(
-                        encode,
-                        2,
-                        [],
-                        exact: true
-                    )))
+                if (!AttributeLiteral.TryNormalizeConstant(options, out optionValue)
+                    || !TryResolveOrdinaryCallTarget(direct, out encodeModule))
+                {
+                    return false;
+                }
+
+                encode = direct;
+                source = input.Name;
+                if (encodeModule is null)
+                {
+                    if (!entries.TryGetValue((encode.Function, 2), out encodeEntry)
+                        || !ProducesNumericPair(encode) && (withCallback || !ReturnsTuple(
+                            encode,
+                            2,
+                            [],
+                            exact: true
+                        )))
+                    {
+                        return false;
+                    }
+                }
+                else if (withCallback || finishModule != ListModuleNames.Module || finish.Function != ListModuleNames.Reverse)
                 {
                     return false;
                 }
             }
-            else if (withCallback || finishModule != ListModuleNames.Module || finish.Function != ListModuleNames.Reverse)
+            else if (!withCallback && CanEmitClosedTryTuple(function) && pairMatch.Value is Expr.Case choice
+                && ReadRequiredPairEnumeration(choice, head.Name, new HashSet<string>(StringComparer.Ordinal)
+                    { head.Name, rest.Name, items.Name, count.Name }) is { } producer
+                && producer.Branches.All(branch => HasOrdinaryClosedTryTarget(branch.Call)))
+            {
+                enumeration = choice;
+                source = head.Name;
+            }
+            else
             {
                 return false;
             }
@@ -484,7 +509,7 @@ internal sealed partial class BeamModuleCompiler
                         callback,
                         payload
                     )
-                    || usedCallback.Name != callback.Name || selected.Name != head.Name || input.Name != payload.Name)
+                    || usedCallback.Name != callback.Name || selected.Name != head.Name || source != payload.Name)
                 {
                     return false;
                 }
@@ -492,13 +517,13 @@ internal sealed partial class BeamModuleCompiler
                 apply = applyCall;
                 selector = field;
             }
-            else if (input.Name != head.Name)
+            else if (source != head.Name)
             {
                 return false;
             }
 
             // The closed loop starts with literal nonnegative counts and adds only proven lengths.
-            bool naturalCounts = !withCallback && encodeModule is null
+            bool naturalCounts = !withCallback && encodeModule is null && encode is not null
                 && (InferPairFacts(encode) & PairFacts.Length) != 0
                 && HasOnlyLocalCalls(
                     function,
@@ -541,25 +566,33 @@ internal sealed partial class BeamModuleCompiler
                 owner.EmitTuplePart(0, 0, 0);
             }
 
-            owner.EmitConstant(optionValue, 1);
-            owner.EmitCallLine(encode, previous);
-            if (encodeModule is null)
+            (int Label, Expr.Call Call, List<Atom> Tags)? rejected = null;
+            if (encode is not null)
             {
-                owner.EmitFieldCall(2, encodeEntry);
+                owner.EmitConstant(optionValue, 1);
+                owner.EmitCallLine(encode, previous);
+                if (encodeModule is null)
+                {
+                    owner.EmitFieldCall(2, encodeEntry);
+                }
+                else
+                {
+                    Call(encodeModule, encode.Function, 2);
+                    EmitTupleShapeTest(
+                        XRegisterTag,
+                        0,
+                        2,
+                        badMatch
+                    );
+                }
+                previous = CallLocation(encode, previous);
             }
             else
             {
-                Call(encodeModule, encode.Function, 2);
-                EmitTupleShapeTest(
-                    XRegisterTag,
-                    0,
-                    2,
-                    badMatch
-                );
+                rejected = EmitDeferredEnum(enumeration!, Label(), -1);
             }
 
             owner.EmitTuplePart(0, 1, 1);
-            previous = CallLocation(encode, previous);
             owner.EmitArithmeticLine(sum.SourceLine, ref previous);
             owner.Op(GcBifTwo, LabelTag, 0);
             owner.Operand(BeamWire.UnsignedTag, 2);
@@ -577,7 +610,11 @@ internal sealed partial class BeamModuleCompiler
             else
             {
                 owner.EmitTypedRegister(1, NumberTypeBits, registerTag: YRegisterTag);
-                if (encodeModule is null)
+                if (encode is null)
+                {
+                    owner.EmitTypedRegister(1, NumberTypeBits);
+                }
+                else if (encodeModule is null)
                 {
                     EmitNumericPairLength(1, encode);
                 }
@@ -618,6 +655,18 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, arity);
             owner.Operand(LabelTag, entry);
             owner.Operand(BeamWire.UnsignedTag, arity);
+
+            if (rejected is { } error)
+            {
+                Mark(error.Label);
+                EmitTaggedExit(
+                    error.Call,
+                    error.Tags,
+                    location,
+                    framed: true,
+                    frameSlots: arity
+                );
+            }
 
             Mark(empty);
             owner.EmitNilTest(XRegisterTag, 0, failure);

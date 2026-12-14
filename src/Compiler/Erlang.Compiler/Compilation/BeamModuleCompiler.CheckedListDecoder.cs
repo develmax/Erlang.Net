@@ -472,13 +472,15 @@ internal sealed partial class BeamModuleCompiler
                         Items: [Expr.Match { Pattern: Pattern.Variable value, Value: var read }, var rename]
                     }
                 }
-                || !DistinctBindings(value) || value.Name == input || !reserved.Add(value.Name)
+                || !DistinctBindings(value) || value.Name == input || reserved.Contains(value.Name)
                 || ReadSequenceCall(read, input) is not { } decoder
                 || ReadSequenceCall(rename, value.Name) is not { } conversion
                 || !IsClosedNamedNumberList(conversion.Options))
             {
                 return null;
             }
+
+            reserved.Add(value.Name);
 
             return (decoder, conversion);
         }

@@ -637,7 +637,8 @@ internal sealed partial class BeamModuleCompiler
             int firstResult,
             bool tail,
             IReadOnlyDictionary<int, PairFacts>? inputFacts = null,
-            IReadOnlyDictionary<int, int>? stackInputs = null
+            IReadOnlyDictionary<int, int>? stackInputs = null,
+            bool reuseLowestAvailable = false
         )
         {
             var operations = new List<(Expr.Binary Expression, RegisterArithmeticOperand Left,
@@ -681,7 +682,7 @@ internal sealed partial class BeamModuleCompiler
                 Consume(right);
                 int destination = preferred >= 0 && preferred <= live && IsAvailable(preferred)
                     ? preferred
-                    : new[] { lhs, rhs }.Where(value => value.RegisterTag == XRegisterTag && value.Register >= 0)
+                    : reuseLowestAvailable ? -1 : new[] { lhs, rhs }.Where(value => value.RegisterTag == XRegisterTag && value.Register >= 0)
                         .Select(value => value.Register).Where(IsAvailable)
                         .DefaultIfEmpty(-1).Min();
                 if (destination < 0)

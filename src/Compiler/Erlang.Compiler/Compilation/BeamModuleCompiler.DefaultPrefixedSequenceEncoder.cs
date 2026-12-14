@@ -273,6 +273,20 @@ internal sealed partial class BeamModuleCompiler
             bool naturalLengths = first is null && requiredEnumeration is null
                 && retainedPredicates?.Any(predicate => predicate is not null) != true
                 && HasDirectOptionalLengthProof(fields);
+            if (naturalLengths)
+            {
+                // A known common numeric return can lose the more precise
+                // bounds at a recursive join. In the absence of a common
+                // numeric type the direct proof remains valid for this site.
+                var joined = fields.Select(field => ReadJoinedNumericPairFacts(field.Call)).ToArray();
+                if (joined.All(facts => (facts & (PairFacts.Length | PairFacts.NumericLength)) != 0)
+                    && joined.All(facts => (facts & PairFacts.Length) == 0))
+                {
+                    naturalLengths = false;
+                    Array.Fill(lengths, NumberTypeBits);
+                }
+            }
+
             int[]? pairSlots = null;
             if (reuseRecordSlot || trimFinal || reverseLeadingSlots)
             {

@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v1.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_ber_media_gateway_control_v1.erl",
+      "Detail": "Original length 242360, generated length 242372. AtU8 14766-\u003E14766, Code 73131-\u003E73137, FunT 100-\u003E100, Attr 456-\u003E456, Type 530-\u003E533",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v2.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_ber_media_gateway_control_v2.erl",
+      "Detail": "Original length 276424, generated length 276508. AtU8 17308-\u003E17308, Code 83976-\u003E84056, ExpT 3136-\u003E3136, FunT 100-\u003E100, LocT 5836-\u003E5836, Attr 456-\u003E456, Line 7161-\u003E7164, Type 530-\u003E533",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v3.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_ber_media_gateway_control_v3.erl",
+      "Detail": "Original length 303788, generated length 303928. AtU8 18398-\u003E18398, Code 93092-\u003E93222, ExpT 3304-\u003E3304, FunT 100-\u003E100, LocT 6148-\u003E6148, Attr 456-\u003E456, Line 7754-\u003E7760, Type 530-\u003E533",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

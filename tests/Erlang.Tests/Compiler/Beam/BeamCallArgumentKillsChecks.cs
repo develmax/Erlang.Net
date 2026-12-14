@@ -5729,6 +5729,527 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedStreamRows = "Carry only live row fields and retain the bound fallback comparison.";
+
+    private static void VerifyCheckedStreamRows()
+    {
+        const string source = """
+            -module(stream_rows).
+            -export([row/2, enums/2, choice/2, sizes/2, strict/2, shared/2, suffix/2]).
+            row(Input,Opts) ->
+                Items = read(Input,Opts),
+                [H|T] = Items,
+                First = begin
+                    N = size_of(H,[]),
+                    if 1 =< N, N =< 4 -> N; true -> exit({too,large}) end
+                end,
+                {Value,More} = case T of
+                    [{9,V}|Tail] -> {read(V,[]),Tail};
+                    _ -> {missing,T}
+                end,
+                [Last|Rest] = More,
+                End = read(Last,[]),
+                case Rest of [] -> true; _ -> exit({extra,Rest}) end,
+                Result = {line,First,Value,End},
+                Result.
+            enums(Input,Opts) ->
+                Items = read(Input,Opts),
+                {Field,After} = case Items of
+                    [{7,V}|Tail] ->
+                        {case size_of(V,[]) of 0 -> empty; 1 -> one; Other -> {size,Other} end,Tail};
+                    _ -> {absent,Items}
+                end,
+                [H|T] = After,
+                Last = read(H,[]),
+                case T of [] -> true; _ -> true end,
+                Out = {fields,Field,Last},
+                Out.
+            choice(Input,Opts) ->
+                Items = read(Input,Opts),
+                case (case Items of [X] -> X; _ -> Items end) of
+                    {1,V} -> {count,case size_of(V,[]) of 0 -> empty; 1 -> one; K -> {size,K} end};
+                    {3,V} -> {raw,read(V,[])};
+                    Key -> {unknown,keep(Key)}
+                end.
+            sizes(Input,Opts) ->
+                Items = read(Input,Opts),
+                [H|T] = Items,
+                First = read(H,[]),
+                [V|Rest] = T,
+                Last = begin
+                    N = size_of(V,[]),
+                    if 0 =< N, N =< 2 -> N; true -> exit({bad,size}) end
+                end,
+                case Rest of [] -> true; _ -> true end,
+                Out = {sizes,First,Last},
+                Out.
+            strict(Input,Opts) ->
+                Items = read(Input,Opts),
+                [H|T] = Items,
+                Value = case size_of(H,[]) of 0 -> empty; 1 -> single; X -> exit({size,X}) end,
+                case T of [] -> true; _ -> exit({extra,T}) end,
+                Out = {value,Value},
+                Out.
+            shared(Input,Opts) ->
+                Items = read(Input,Opts),
+                [H|T] = Items,
+                Value = case size_of(H,[]) of 0 -> empty; 1 -> single; Opts -> {size,Opts} end,
+                case T of [] -> true; _ -> true end,
+                Out = {value,Value},
+                Out.
+            read(V,_) -> V.
+            size_of(V,_) -> byte_size(V).
+            keep(V) -> V.
+
+            suffix(Input,Opts) ->
+                Items = read(Input,Opts),
+                [H|T] = Items,
+                Code = case size_of(H,[]) of 0 -> empty; 1 -> one; K -> exit({bad,K}) end,
+                {Value,Rest} = case T of
+                    [{7,V}|Tail] ->
+                        {begin N = size_of(V,[]), if 1 =< N, N =< 3 -> N; true -> exit({bad,width}) end end,Tail};
+                    _ -> {missing,T}
+                end,
+                case Rest of [] -> true; _ -> true end,
+                Out = {value,Code,Value},
+                Out.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "stream_rows.erl"));
+        if (!Body("row").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("enums").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("choice").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("strict").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("suffix").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("sizes").Any(op => Opcode(op) == TrimFrame)
+            || Body("choice").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("shared").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCheckedStreamRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongNestedPairFields = "Keep the cursor and previously encoded fields across nested pair calls.";
+
+    private static void VerifyNestedPairFields()
+    {
+        const string source = """
+            -module(pair_fields).
+            -export([pick/2, fields/2, counted/1, masked/2, later/1, front/2, plain/2, kept/2, nested/2, choices/2, guarded/2, final_code/2]).
+            pick(V,T) ->
+                {B,N} = case element(1,V) of
+                    raw -> leaf(element(2,V), []);
+                    mapped -> case element(2,V) of
+                        a -> pack([],a,1);
+                        b -> pack([],b,2);
+                        E -> exit({bad,{enum,E}})
+                    end;
+                    K -> exit({bad,{key,K}})
+                end,
+                pack(T,B,N).
+            pack(T,B,N) -> {{T,B},N}.
+            leaf(X,_) -> {X,1}.
+            table(S,X,M,T) -> {{S,X,M,T},1}.
+            fields(V,T) ->
+                {_,X,Y,Z} = V,
+                {B1,N1} = case X of
+                    none -> {[],0};
+                    _ -> case X of
+                        a -> pack([],a,1);
+                        b -> pack([],b,2);
+                        E -> exit({bad,{enum,E}})
+                    end
+                end,
+                {B2,N2} = case Y of
+                    none -> {[],0};
+                    _ -> table([],Y,[{key,1}],[t])
+                end,
+                {B3,N3} = leaf(Z,[]),
+                Bytes = [B1,B2,B3],
+                Len = N1+N2+N3,
+                pack(T,Bytes,Len).
+            counted(Xs) -> fold_codes(Xs,[],0).
+            fold_codes([],A,N) -> {lists:reverse(A),N};
+            fold_codes([H|R],A,N) ->
+                {B,L} = case H of
+                    a -> pack([],a,1);
+                    b -> pack([],b,2);
+                    E -> exit({bad,{enum,E}})
+                end,
+                fold_codes(R,[B|A],N+L).
+            masked(V,T) -> table([],V,[{key,1}],T).
+            later(A) ->
+                _ = table(element(1,A),element(2,A),element(3,A),element(4,A)),
+                _ = leaf([last],element(6,A)),
+                ok.
+            pass(X,_) -> X.
+            width(X,_) -> byte_size(X).
+            front(V,T) ->
+                S = pass(V,T),
+                {A,U} = case S of
+                    [H|R] when is_binary(H) -> {{header,H},R};
+                    _ -> {none,S}
+                end,
+                [P|L] = U, B = pass(P,[]),
+                case L of [] -> true; _ -> exit({bad,{extra,L}}) end,
+                Out = {msg,A,B}, Out.
+            choices(V,T) ->
+                S = pass(V,T),
+                case (case S of [H] -> H; _ -> S end) of
+                    {1,A} -> {one,pass(A,[])};
+                    {2,A} -> {two,{chunk,pass(A,[])}};
+                    E -> exit({bad,{key,E}})
+                end.
+            guarded(V,T) ->
+                {_,X,Y} = V,
+                {A,NA} = case X of
+                    none -> {[],0};
+                    _ -> table([],Y,[{key,1}],[])
+                end,
+                {B,NB} = leaf(Y,[]),
+                Bytes = [A,B],
+                Len = NA+NB,
+                pack(T,Bytes,Len).
+            plain(V,T) ->
+                S = pass(V,T),
+                [X|R] = S, A = begin N = width(X,[]), if 0 =< N, N =< 3 -> N; true -> exit({bad,{range,large}}) end end,
+                [P|U] = R, B = {box,P},
+                [Q|L] = U, C = {payload,Q},
+                case L of [] -> true; _ -> true end,
+                Out = {row,A,B,C}, Out.
+            kept(V,T) ->
+                S = pass(V,T),
+                [X|R] = S, A = begin N = width(X,[]), if 0 =< N, N =< 3 -> N; true -> exit({bad,{range,large}}) end end,
+                [P|U] = R, B = pass(P,[]),
+                [Q|L] = U, C = {payload,Q},
+                case L of [] -> true; _ -> true end,
+                Out = {row,A,B,C}, Out.
+            nested(V,T) ->
+                S = pass(V,T),
+                [X|R] = S, A = begin N = width(X,[]), if 0 =< N, N =< 3 -> N; true -> exit({bad,{range,large}}) end end,
+                [P|L] = R, B = {box,pass(P,[])},
+                case L of [] -> true; _ -> true end,
+                Out = {row,A,B}, Out.
+            final_code(V,T) ->
+                {_,X,Y,Z} = V,
+                {B1,N1} = leaf(X,[]),
+                {B2,N2} = leaf(Y,[]),
+                {B3,N3} = case Z of
+                    a -> pack([],a,1);
+                    b -> pack([],b,2);
+                    E -> exit({bad,{enum,E}})
+                end,
+                Bytes = [B1,B2,B3],
+                Len = N1+N2+N3,
+                pack(T,Bytes,Len).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "pair_fields.erl"));
+        if (!Body("fields").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("pick").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("fold_codes").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("front").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("choices").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("plain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("nested").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("nested").Any(op => Opcode(op) == TrimFrame)
+            || !Body("later").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongNestedPairFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongColumnDispatch = "Keep the protected call frame and dispatch closures outside the map frame.";
+
+    private static void VerifyColumnDispatch()
+    {
+        const string source = """
+            -module(directive_rows).
+            -export([column_a/1, column_b/1, column_c/1, column_map/2, column_codes/1, column_capture/2]).
+            column_a(Data) -> column_unpack(a,Data,read).
+            column_b(Data) -> column_unpack(b,Data,read).
+            column_c(Data) -> column_unpack(c,Data,read).
+            column_unpack(Kind,Data,Option) ->
+                {Item,_Tail} = column_read(Option,Data),
+                try {ok,column_apply(Kind,Item)}
+                catch
+                    Class:Exception:Stack when Class =:= error; Class =:= exit ->
+                        case Exception of
+                            {bad,{input,Reason}} -> {bad,{input,{Reason,Stack}}};
+                            Reason -> {bad,{input,{Reason,Stack}}}
+                        end
+                end.
+            column_read(read,[H|T]) -> {H,T};
+            column_read(read,[]) -> missing.
+            column_apply(a,V) -> column_tag(V);
+            column_apply(b,V) -> column_exit(V);
+            column_apply(c,V) -> column_throw(V).
+            column_tag(V) -> {found,V}.
+            column_exit(V) -> exit({bad,{input,V}}).
+            column_throw(V) -> throw(V).
+            column_map(wrap,Data) ->
+                case Data of
+                    L when is_list(L) -> column_rows(lists:map(fun(X) -> {item,X} end,L),[]);
+                    _ -> [One] = column_rows([Data],[]), One
+                end;
+            column_map(zip,Data) ->
+                case Data of
+                    L when is_list(L) -> column_rows(lists:map(fun(X) -> {zip,X} end,L),[]);
+                    _ -> [One] = column_rows([Data],[]), One
+                end;
+            column_map(box,Data) ->
+                case Data of
+                    L when is_list(L) -> column_rows(lists:map(fun(X) -> {box,X} end,L),[]);
+                    _ -> [One] = column_rows([Data],[]), One
+                end;
+            column_map(raw,D) -> column_rows(D,[]);
+            column_map(repeat,D) -> column_rows(D,twice).
+            column_rows([double],[]) -> [first,second];
+            column_rows(L,[]) -> L;
+            column_rows(L,twice) -> [L,L].
+            column_capture(wrap,Data) ->
+                case Data of
+                    L when is_list(L) -> column_rows(lists:map(fun(X) -> {Data,X} end,L),[]);
+                    _ -> [One] = column_rows([Data],[]), One
+                end;
+            column_capture(raw,D) -> column_rows(D,[]);
+            column_capture(repeat,D) -> column_rows(D,twice).
+            column_codes(Data) ->
+                [case column_code(V,[]) of 1 -> first; 3 -> third; 9 -> last; N -> {other,N} end || V <- Data].
+            column_code(<<N:8>>,[]) -> N.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "directive_rows.erl"));
+        if (!Body("column_unpack").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("column_unpack").Any(op => Opcode(op) == TestArity)
+            || Body("column_map").Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongColumnDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPackedListSteps = "Preserve only live bit packing, counting and padding operands across calls.";
+
+    private static void VerifyPackedListSteps()
+    {
+        const string source = """
+            -module(bit_groups).
+            -export([packet/4, nibble/1, loose/1]).
+            packet(C,B,D,T) when is_bitstring(B) ->
+                K = (8 - (bit_size(B) band 7)) band 7,
+                P = {K,<<B/bitstring,0:K>>},
+                bounded(C,P,D,T);
+            packet(C,P={K,B},D,T) when is_integer(K), is_binary(B) -> bounded(C,P,D,T);
+            packet(C,[H|R],D,T) when is_atom(H) -> indexed(C,[H|R],D,T);
+            packet(C,[{at,N}|R],D,T) -> indexed(C,[{at,N}|R],D,T);
+            packet(C,[H|R],D,T) when is_integer(H) -> raw(C,[H|R],D,T);
+            packet(_,0,_,T) -> stamp(T,<<42>>,1);
+            packet(_,[],_,T) -> stamp(T,<<42>>,1);
+            packet(C,N,D,T) when is_integer(N) ->
+                V = digits(N),
+                raw(C,V,D,T).
+            digits(0) -> [];
+            digits(N) when is_integer(N), N >= 0 -> [N band 3 | digits(N bsr 2)].
+            loose(0) -> [];
+            loose(N) when is_integer(N), N >= 0 -> [N band 3 | loose(N bsr 2)].
+            raw(C,V,D,T) -> {C,V,D,T}.
+            stamp(T,V,N) -> {T,V,N}.
+            bounded(C,{K,B},_,T) ->
+                case C of
+                    [] -> scrub(T,K,B);
+                    {_,Max} ->
+                        W = byte_size(B)*8-K,
+                        if W > Max -> exit({size,{{actual,W},{max,Max}}});
+                           true -> scrub(T,K,B)
+                        end;
+                    Fixed ->
+                        case byte_size(B)*8-K of
+                            L when L =< Fixed -> scrub(T,K,B);
+                            L -> exit({size,{{actual,L},{limit,Fixed}}})
+                        end
+                end.
+            scrub(T,K,B) ->
+                case K of
+                    0 when byte_size(B) =:= 0 -> stamp(T,<<42>>,1);
+                    0 -> Out = <<K,B/binary>>, stamp(T,Out,byte_size(Out));
+                    Shift ->
+                        N = byte_size(B)-1,
+                        <<Prefix:N/binary,Last>> = B,
+                        stamp(T,[K,binary_to_list(Prefix)++[(Last bsr Shift) bsl Shift]],1+byte_size(B))
+                end.
+            marked(0,[],_) -> [];
+            marked(0,_,_) -> exit(outside);
+            marked(N,[I|Ps],I) -> [1|marked(N-1,Ps,I+1)];
+            marked(N,[H|Ps],I) -> [0|marked(N-1,[H|Ps],I+1)];
+            marked(N,[],I) -> [0|marked(N-1,[],I+1)].
+            indexed(C,[H|R],D,T) ->
+                Ps = offsets([H|R],D,[]),
+                N = case C of [] -> lists:max(Ps)+1; {_,Upper} -> Upper; Size -> Size end,
+                Ds = marked(N,Ps,0),
+                {L,Unused,Payload} = nibble(Ds),
+                stamp(T,[Unused|Payload],L+1).
+            offsets([],_,A) -> lists:sort(A);
+            offsets([{at,I}|R],D,A) -> offsets(R,D,[I|A]);
+            offsets([H|R],D,A) -> offsets(R,D,[maps:get(H,D)|A]).
+            nibble([A,B,C,D|R]) ->
+                V = (A bsl 3) bor (B bsl 2) bor (C bsl 1) bor D,
+                batch(R,[V],1);
+            nibble(R) ->
+                {Unused,V} = partial(R,3,0),
+                {1,Unused,[V]}.
+            batch([A,B,C,D|R],Acc,N) ->
+                V = (A bsl 3) bor (B bsl 2) bor (C bsl 1) bor D,
+                batch(R,[Acc,V],N+1);
+            batch([],Acc,N) -> {N,0,Acc};
+            batch(R,Acc,N) ->
+                {Unused,V} = partial(R,3,0),
+                {N+1,Unused,[Acc,V]}.
+            partial([],N,A) -> {N+1,A};
+            partial([H|R],N,A) -> partial(R,N-1,(H bsl N) bor A).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "bit_groups.erl"));
+        if (!Body("packet").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("digits").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("scrub").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("indexed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("batch").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("marked").Count(op => Opcode(op) == Allocate) != 3
+            || Body("bounded").Any(op => Opcode(op) == Allocate)
+            || !Body("scrub").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongPackedListSteps);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongOpenColumnShapes = "Keep separate dispatch and fallback edges for column tags, widths and improper tails.";
+
+    private static void VerifyOpenColumnShapes()
+    {
+        const string source = """
+            -module(open_columns).
+            -export([chunk/2]).
+            chunk(Options,B) -> chunk_read(Options,B).
+            chunk_header(<<0:1,F:1,K:6,N:8,V:N/binary,T/binary>>) -> {F,K,V,T};
+            chunk_header(<<1:1,K:7,V/binary>>) -> {2,K,V,<<>>}.
+            chunk_plain(B) ->
+                {F,K,V,T} = chunk_header(B),
+                case F of
+                    1 -> {{K,chunk_parts(V)},T};
+                    0 -> {{K,V},T};
+                    2 -> {L,R} = chunk_more(V,[]), {{K,L},R}
+                end.
+            chunk_parts(V) -> [V].
+            chunk_more(<<0,0,T/binary>>,A) -> {lists:reverse(A),T};
+            chunk_more(B,A) -> {H,T} = chunk_plain(B), chunk_more(T,[H|A]).
+            chunk_read([{one,K}],B) ->
+                case chunk_header(B) of {F,K,V,T} -> chunk_form(F,K,V,[],T); _ -> missing end;
+            chunk_read([{one,K,D}],B) ->
+                case chunk_header(B) of {F,K,V,T} -> chunk_form(F,K,V,D,T); _ -> missing end;
+            chunk_read([{two,K,D}],B) ->
+                case chunk_header(B) of {F,K,V,T} -> chunk_form(F,K,V,D,T); _ -> missing end;
+            chunk_read([{choose,K}],B) ->
+                case chunk_header(B) of {_F,K,V,T} -> {{K,V},T}; _ -> missing end;
+            chunk_read([{choose,K}|R],B) ->
+                case chunk_header(B) of {_F,K,V,T} -> {{K,chunk_parts(V)},T}; _ -> chunk_read(R,B) end;
+            chunk_read([{req,D}],B) -> {F,K,V,T} = chunk_header(B), chunk_form(F,K,V,D,T);
+            chunk_read([req|R],B) -> {F,K,V,T} = chunk_header(B), chunk_form(F,K,V,R,T);
+            chunk_read([],B) -> chunk_plain(B).
+            chunk_form(_F=2,K,V,D,_) -> {L,T} = chunk_indef(D,V,[]), {{K,L},T};
+            chunk_form(1,K,V,[D],T) when is_list(D) -> {{K,chunk_items(D,V)},T};
+            chunk_form(1,K,V,D,T) -> {{K,chunk_items(D,V)},T};
+            chunk_form(0,K,V,_D,T) -> {{K,V},T}.
+            chunk_indef(_D,<<0,0,T/binary>>,A) -> {lists:reverse(A),T};
+            chunk_indef([H|D],B,A) ->
+                case chunk_read([H],B) of
+                    {V,T} -> chunk_indef(D,T,[V|A]);
+                    missing -> chunk_indef(D,B,A)
+                end.
+            chunk_items([D=[L]],B) when is_list(L) -> chunk_items(D,B);
+            chunk_items(_D,<<>>) -> [];
+            chunk_items([req|R],B) -> {H,T} = chunk_plain(B), [H|chunk_items(R,T)];
+            chunk_items([{A,_}|_]=D,B) when A =:= raw; A =:= sub; A =:= parts ->
+                {_F,K,V,T} = chunk_header(B),
+                case chunk_find(K,D) of
+                    {raw,_} -> N = byte_size(B) - byte_size(T), <<X:N/binary,T/binary>> = B, X;
+                    {sub,R} -> {X,T} = chunk_read(R,V), {K,X};
+                    {parts,_} -> [{K,chunk_parts(V)}];
+                    absent -> {X,_} = chunk_plain(B), X
+                end;
+            chunk_items([H|R],B) ->
+                case chunk_read([H],B) of
+                    {X,T} -> [X|chunk_items(R,T)];
+                    missing -> chunk_items(R,B)
+                end;
+            chunk_items([],B) -> {X,T} = chunk_plain(B), [X|chunk_items([],T)].
+            chunk_find(K,[{A,K}|R]) -> {A,R};
+            chunk_find(K,[D]) when is_list(D) -> chunk_find(K,D);
+            chunk_find(K,[_H|R]) -> chunk_find(K,R);
+            chunk_find(_,[]) -> absent.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "open_columns.erl"));
+        if (!Body("chunk_indef").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("chunk_items").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("chunk_form").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("chunk_read").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("chunk_form").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongOpenColumnShapes);
+        }
+
+        // The fourth projection is no longer a binary on every successful return.
+        const string aligned = "{2,K,V,<<>>}";
+        const string unaligned = "{2,K,V,<<1:1>>}";
+        string changed = source.Replace(aligned, unaligned, StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "open_columns.erl"));
+        if (Body("chunk_read").Count(op => Opcode(op) == SelectValue) == 2
+            && Body("chunk_read").Count(op => Opcode(op) == TrimFrame) == 1)
+        {
+            throw new InvalidOperationException(WrongOpenColumnShapes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5854,6 +6375,11 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKeyEffectArgument();
         VerifyTypedPrefixColumns();
         VerifyKeyColumns();
+        VerifyCheckedStreamRows();
+        VerifyNestedPairFields();
+        VerifyColumnDispatch();
+        VerifyPackedListSteps();
+        VerifyOpenColumnShapes();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

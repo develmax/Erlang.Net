@@ -8,6 +8,77 @@ internal sealed partial class BeamModuleCompiler
     {
         private bool TryEmitProjectedGeneratorRows(FunctionDefinition function)
         {
+            if (function.IsRecursiveListMapper && !function.IsStrictRecursiveListMapper && function.Arity == 1
+                && CanEmitClosedTryTuple(function) && !function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && function.Clauses is [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Variable mappedItem], Tail: Erlang.Pattern.Variable mappedTail
+                    }],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Case mapping],
+                        Tail: Expr.Call { Module: null, DynamicRemote: false } recur
+                    }
+                },
+                { Guard: null, Patterns: [var endPattern], Body: var stop },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable rejected],
+                    Body: Expr.Call
+                    {
+                        Module: ErlangModuleNames.Module, Function: AutoImportNames.Error, DynamicRemote: false,
+                        Arguments: [Expr.Tuple
+                        {
+                            Items: [Expr.Literal { Value: Atom { Name: ComprehensionErrorReasons.BadGenerator } }, Expr.Variable invalidInput]
+                        }]
+                    } badGenerator
+                }
+                ] && DistinctBindings(mappedItem, mappedTail)
+                && IsEmptyListPattern(endPattern) && IsNilExpression(stop)
+                && !IsWildcard(rejected) && rejected.Name == invalidInput.Name
+                && recur.Function == function.Name && MatchesVariables(recur.Arguments, mappedTail)
+                && entries.TryGetValue((function.Name, 1), out int self)
+                && ReadDecodedEnum(mapping) is { } decoded
+                && decoded.Fallback != mappedItem.Name && decoded.Fallback != mappedTail.Name
+                && ReadSequenceCall(decoded.Call, mappedItem.Name) is { } decoder
+                && HasOrdinaryClosedTryTarget(decoder.Call))
+            {
+                // Keep only the unconsumed tail across the decoder. The result
+                // of each arm can flow directly to the slot used after recursion.
+                int enumDone = Label();
+                owner.EmitNonemptyList(0, enumDone);
+                EmitFrameAllocation(1, 2);
+                EmitFrameInitialization(0, 1);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                owner.EmitConstant(decoder.Options, 1);
+                var readAt = EmitBranchCall(decoder.Call, location);
+                EmitDecodedEnum(decoded, 0);
+                ReloadOutgoingY(1, 0);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                EmitRangeTrim(1, 1);
+                if (readAt != location)
+                {
+                    owner.EmitLine(location);
+                }
+                owner.EmitRecursiveCons(self, 1);
+                var invalidAt = CallLocation(badGenerator, location);
+                owner.EmitMappingEnd(enumDone, Label(), invalidAt == location ? null : invalidAt);
+
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null || function.IsInlineFailure
                 || !function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper || function.Arity != 1
                 || function.RecursiveGenerator is not

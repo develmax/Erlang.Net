@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2174 adds 3 whole-file matches across the Megaco BER codecs and retains 796 controls. All 799 checked Windows paths match. [Validation](validation/part-2174-ber-record-columns/README.md).
+
 Part 2173 adds 3 whole-file matches across the Megaco binary name resolvers and retains 793 controls. All 796 checked Windows paths match. [Validation](validation/part-2173-typed-literal-cases/README.md).
 
 Part 2172 adds 12 Windows OTP whole-file matches and retains 781 controls. All 793 checked Windows paths match. [Validation](validation/part-2172-forwarded-columns/README.md).

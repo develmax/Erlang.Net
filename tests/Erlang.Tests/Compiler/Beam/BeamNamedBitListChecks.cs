@@ -179,9 +179,58 @@ internal static class BeamNamedBitListChecks
         }
     }
 
+    private const string MissingDigitProof = "The unrestricted shift or index walk discarded the proven digit and count types.";
+
+    private static void CheckPackedInputTypes(byte[] image)
+    {
+        foreach (int arity in new[] { 1, 3 })
+        {
+            object shift = Body(
+                image,
+                PackHelper,
+                arity,
+                PackLayout
+            ).First(op => Opcode(op) == GcBifTwo);
+            if (!Typed(shift, 3))
+            {
+                throw new InvalidOperationException(MissingDigitProof);
+            }
+        }
+
+        const string positions = """
+            -module(position_steps).
+            -export([start/1]).
+            start(N) -> mark(N + 1, [1,3], 0).
+            mark(0, [], _) -> [];
+            mark(0, _, _) -> exit({bad,positions});
+            mark(N, [I|T], I) -> [1 | mark(N - 1, T, I + 1)];
+            mark(N, [P|T], I) -> [0 | mark(N - 1, [P|T], I + 1)];
+            mark(N, [], I) -> [0 | mark(N - 1, [], I + 1)].
+            """;
+        byte[] indexed = CodeGeneration.CompileBeamModule(positions, "position_steps.erl");
+        object zero = Body(
+            indexed,
+            "mark",
+            3,
+            MissingDigitProof
+        ).First(op => Opcode(op) == ExactEqualTest);
+        if (!Typed(zero, 1))
+        {
+            throw new InvalidOperationException(MissingDigitProof);
+        }
+
+        static bool Typed(object instruction, int index)
+        {
+            object operand = Items(instruction, "Operands").ElementAt(index);
+
+            return operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int;
+        }
+    }
+
     internal static async Task RunContinuation()
     {
         byte[] closedImage = CompileFixture();
+        CheckPackedInputTypes(closedImage);
         const string closedExports = "-export([encode/1, positions/1]).";
         const string openExports = "-export([encode/1, positions/1, pack/3]).";
         byte[] openImage = CodeGeneration.CompileBeamModule(Source.Replace(closedExports, openExports), Fixture);

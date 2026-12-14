@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the remaining 567 unmeasured paths from the earlier census, starting with the Megaco binary transformers. Keep all 799 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2174-ber-record-columns/README.md).
+
 Continue on the remaining 570 unmeasured paths from the earlier census, starting with the Megaco BER codecs. Keep all 796 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2173-typed-literal-cases/README.md).
 
 Continue with typed dispatch and nested selections in the three binary name resolvers, then work through the remaining families in the earlier census. Keep the 793 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2172-forwarded-columns/README.md).

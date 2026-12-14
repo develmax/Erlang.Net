@@ -77,6 +77,20 @@ internal sealed partial class BeamModuleCompiler
             int fields = result.Items.Count - 1;
             int requiredCount = sequence.Items.Count - fields - 4;
             int count = fields - requiredCount;
+            if (fields > 0 && requiredCount == fields)
+            {
+                return TryEmitTaggedSequenceSuffix(
+                    matcher,
+                    matcherEntry,
+                    sequence,
+                    extra,
+                    result,
+                    tag,
+                    parsed.Name,
+                    [input.Name, tags.Name, parsed.Name, output.Name]
+                );
+            }
+
             bool singleRequired = requiredCount == 1;
             if (requiredCount < 1 || count < 1 || fields + 1 >= FirstReservedXRegister)
             {

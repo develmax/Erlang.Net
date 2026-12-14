@@ -16,7 +16,10 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call? Convert = null,
             string? Module = null,
             TaggedBranchRange? Bounds = null,
-            Term? MiddleArgument = null
+            Term? MiddleArgument = null,
+            DecodedEnum? Enumeration = null,
+            ForwardedChoiceMeasurement? Measurement = null,
+            bool Untagged = false
         );
 
         private sealed record OptionalAliasField(Term Default, IReadOnlyList<(Integer Tag, DecodeCall Decode)> Arms);
@@ -454,7 +457,8 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlySet<string> defined,
             bool allowConversion = false,
             bool allowRemote = false,
-            bool allowLiteralMiddleArgument = false
+            bool allowLiteralMiddleArgument = false,
+            bool allowChecks = false
         )
         {
             if (choice is not
@@ -493,6 +497,48 @@ internal sealed partial class BeamModuleCompiler
                 || !AttributeLiteral.TryNormalizeConstant(defaultValue, out Term fallback))
             {
                 return null;
+            }
+
+            if (allowChecks)
+            {
+                if (ReadDecodedEnum(body) is { } enumeration
+                    && enumeration.Fallback != payload.Name && enumeration.Fallback != tail.Name
+                    && !defined.Contains(enumeration.Fallback)
+                    && ReadSequenceCall(enumeration.Call, payload.Name) is { } invocation)
+                {
+                    return new(
+                        tag,
+                        invocation.Call,
+                        invocation.Entry,
+                        invocation.Options,
+                        fallback,
+                        Enumeration: enumeration
+                    );
+                }
+
+                if (ReadForwardedChoiceMeasurement(body, payload.Name, tail.Name) is { } measured
+                    && body is Expr.Block
+                    {
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match { Pattern: Pattern.Variable value },
+                        Expr.Match { Pattern: Pattern.Variable size }, _
+                    ]
+                        }
+                    } && !defined.Contains(value.Name) && !defined.Contains(size.Name))
+                {
+                    var call = measured.Decoder;
+
+                    return new(
+                        tag,
+                        call.Decode,
+                        call.Entry,
+                        call.Tags,
+                        fallback,
+                        Measurement: measured
+                    );
+                }
             }
 
             if (allowLiteralMiddleArgument && body is Expr.Call

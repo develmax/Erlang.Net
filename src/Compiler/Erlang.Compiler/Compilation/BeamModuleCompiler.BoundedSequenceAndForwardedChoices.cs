@@ -15,7 +15,21 @@ internal sealed partial class BeamModuleCompiler
         {
             if (decision.Clauses.Count < 3
                 || decision.Clauses[^1] is not { Guard: null, Patterns: [Pattern.Variable fallback] } rejected
-                || ReadTaggedExit(rejected.Body, fallback.Name) is not { } error)
+                || fallback.Name == VariableScopeNames.Wildcard || fallback.Name == prepared
+                || prepare.Arguments.OfType<Expr.Variable>().Any(arg => arg.Name == fallback.Name))
+            {
+                return false;
+            }
+
+            var rejectedExit = ReadTaggedExit(rejected.Body, fallback.Name);
+            int extensionEntry = 0;
+            if (rejectedExit is null && (rejected.Body is not Expr.Tuple
+                {
+                    Items: [
+                        Expr.Literal { Value: Atom },
+                        Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable passed] } convert
+                    ]
+                } || passed.Name != fallback.Name || !entries.TryGetValue((convert.Function, 1), out extensionEntry)))
             {
                 return false;
             }
@@ -23,7 +37,7 @@ internal sealed partial class BeamModuleCompiler
             var order = Comparer<Term>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
             var branches = new SortedDictionary<Term, (
                 Atom Tag, DecodeCall Decode, SequenceRead? Rename, bool Whole,
-                ForwardedChoiceMeasurement? Measurement, TaggedBranchRange? Range
+                ForwardedChoiceMeasurement? Measurement, TaggedBranchRange? Range, Atom? Wrapper, DecodedEnum? Enumeration
             )>(order);
             foreach (var clause in decision.Clauses.SkipLast(1))
             {
@@ -41,6 +55,8 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
                     || ReadForwardedChoicePattern(pattern) is not { } selected
+                    || selected.Binding == prepared
+                    || prepare.Arguments.OfType<Expr.Variable>().Any(arg => arg.Name == selected.Binding)
                 )
                 {
                     return false;
@@ -50,6 +66,24 @@ internal sealed partial class BeamModuleCompiler
                 ForwardedChoiceMeasurement? measurement = null;
                 TaggedBranchRange? range = null;
                 var decoder = ReadDecodeCall(named?.Decode.Call ?? body, selected.Binding, allowRemote: true);
+                DecodedEnum? enumeration = null;
+                if (decoder is null && ReadDecodedEnum(body) is { } decoded
+                    && decoded.Fallback != selected.Binding && decoded.Fallback != prepared
+                    && !prepare.Arguments.OfType<Expr.Variable>().Any(arg => arg.Name == decoded.Fallback)
+                    && ReadDecodeCall(decoded.Call, selected.Binding) is { } invoked)
+                {
+                    enumeration = decoded;
+                    decoder = invoked;
+                }
+
+                Atom? wrapper = null;
+                if (decoder is null && body is Expr.Tuple { Items: [Expr.Literal { Value: Atom inner }, Expr.Call payload] }
+                    && ReadDecodeCall(payload, selected.Binding, allowRemote: true) is { Convert: null } wrapped)
+                {
+                    decoder = wrapped;
+                    wrapper = inner;
+                }
+
                 if (decoder is null && !selected.Whole && selected.Binding != prepared && fallback.Name != prepared)
                 {
                     measurement = ReadForwardedChoiceMeasurement(body, selected.Binding, prepared);
@@ -71,21 +105,28 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                if (decoder is null || !branches.TryAdd(selected.Key, (tag, decoder, named?.Rename, selected.Whole, measurement, range)))
+                if (decoder is null || !branches.TryAdd(selected.Key, (tag, decoder, named?.Rename, selected.Whole, measurement, range, wrapper, enumeration)))
                 {
                     return false;
                 }
             }
 
+            if (branches.Values.Any(branch => branch.Wrapper is not null)
+                && (rejectedExit is { } error && !IsDecoderIntrinsic(error.Call) || fallback.Name == prepared
+                    || decision.Clauses.SkipLast(1).Any(clause => ReadForwardedChoicePattern(clause.Patterns[0])?.Binding == prepared)))
+            {
+                return false;
+            }
+
             if (branches.Values.Any(branch => branch.Range is not null)
-                && (!IsDecoderIntrinsic(error.Call) || branches.Values.Count(branch => branch.Range is not null) != 1
-                    || branches.Values.Any(branch => branch.Whole || branch.Measurement is not null || branch.Rename is not null)))
+                && (rejectedExit is { } rangeExit && !IsDecoderIntrinsic(rangeExit.Call)
+                    || branches.Values.Any(branch => branch.Whole || branch.Rename is not null)))
             {
                 return false;
             }
 
             if (branches.Values.Any(branch => branch.Measurement is not null)
-                && (!IsDecoderIntrinsic(error.Call) || branches.Values.Any(branch => branch.Whole)
+                && (rejectedExit is { } lengthExit && !IsDecoderIntrinsic(lengthExit.Call) || branches.Values.Any(branch => branch.Whole)
                     || decision.Clauses.SkipLast(1).Any(clause => ReadForwardedChoicePattern(clause.Patterns[0])?.Binding == prepared)))
             {
                 return false;
@@ -130,6 +171,12 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 EmitDecodeInvocation(branch.Decode, previous);
+                if (branch.Enumeration is { } enumeration)
+                {
+                    EmitDecodedEnum(enumeration, 0, outerTag: branch.Tag);
+                    continue;
+                }
+
                 if (branch.Measurement is { } measured)
                 {
                     EmitForwardedChoiceMeasurement(
@@ -168,18 +215,37 @@ internal sealed partial class BeamModuleCompiler
                     returned = rename.Call;
                 }
 
-                EmitTaggedCallResult(branch.Tag, returned);
+                if (branch.Wrapper is { } wrapper)
+                {
+                    EmitTaggedRegisterResult(wrapper, additionalHeapWords: 3);
+                    EmitTaggedValue(branch.Tag, 0, 0);
+                }
+                else
+                {
+                    EmitTaggedCallResult(branch.Tag, returned);
+                }
+
                 owner.EmitFrameReturn(0);
             }
 
             Mark(failure);
-            EmitTaggedExit(
-                error.Call,
-                error.Tags,
-                previous,
-                framed: true,
-                frameSlots: 0
-            );
+            if (rejectedExit is { } invalid)
+            {
+                EmitTaggedExit(
+                    invalid.Call,
+                    invalid.Tags,
+                    previous,
+                    framed: true,
+                    frameSlots: 0
+                );
+            }
+            else if (rejected.Body is Expr.Tuple { Items: [Expr.Literal { Value: Atom extension }, Expr.Call invoke] })
+            {
+                owner.EmitCallLine(invoke, previous);
+                owner.EmitFieldCall(1, extensionEntry);
+                EmitTaggedCallResult(extension, invoke);
+                owner.EmitFrameReturn(0);
+            }
 
             return true;
         }

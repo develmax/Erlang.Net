@@ -33,6 +33,7 @@ internal sealed partial class BeamModuleCompiler
 
             int context = function.Arity - 2;
             Expr.Call read;
+            bool open = false;
             if (context == 0)
             {
                 if (step.Body is not Expr.Sequence
@@ -109,23 +110,43 @@ internal sealed partial class BeamModuleCompiler
                     || !Advances(next, head, tail)
                     || skip.Function != function.Name || remaining.Name != rest.Name
                     || original.Name != input.Name || previous.Name != saved.Name
-                    || !HasBinaryDirectiveInput(function, 1) || !HasBinaryOrMissingResult(take, missing))
+                    || !HasBinaryOrMissingResult(take, missing))
                 {
                     return false;
                 }
 
                 read = take;
+                open = !HasBinaryDirectiveInput(function, 1);
             }
 
             int arity = function.Arity;
             int advance = Label();
-            owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern("no_fail"));
-            owner.Operand(BeamWire.UnsignedTag, arity);
-            owner.Operand(XRegisterTag, context);
-            owner.Operand(XRegisterTag, context);
+            int source = context;
+            int position = arity;
+            int live = arity;
+            int nonBinary = 0;
+            if (open)
+            {
+                context = arity;
+                position = source;
+                live++;
+                nonBinary = Label();
+                owner.Op(StartBinaryMatch, LabelTag, nonBinary);
+                owner.Operand(XRegisterTag, source);
+                owner.Operand(BeamWire.UnsignedTag, arity);
+                owner.Operand(XRegisterTag, context);
+            }
+            else
+            {
+                owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern("no_fail"));
+                owner.Operand(BeamWire.UnsignedTag, arity);
+                owner.Operand(XRegisterTag, context);
+                owner.Operand(XRegisterTag, context);
+            }
+
             owner.Op(GetBinaryPosition, XRegisterTag, context);
-            owner.Operand(XRegisterTag, arity);
-            owner.Operand(BeamWire.UnsignedTag, arity);
+            owner.Operand(XRegisterTag, position);
+            owner.Operand(BeamWire.UnsignedTag, live);
             EmitBitMatchHeader(
                 context,
                 advance,
@@ -134,9 +155,9 @@ internal sealed partial class BeamModuleCompiler
                 BitSyntaxDefaults.BitStringUnit
             );
             EmitFixedBitEquality(ending.Width, ending.Value);
-            EmitFrameAllocation(arity, 1);
+            EmitFrameAllocation(live, 1);
             EmitFrameInitialization(0, 1);
-            EmitSuffix(YRegisterTag, 0, arity);
+            EmitSuffix(YRegisterTag, 0, live);
             owner.MoveRegister(
                 XRegisterTag,
                 arity - 1,
@@ -163,7 +184,7 @@ internal sealed partial class BeamModuleCompiler
                 empty = Label();
                 owner.EmitNonemptyList(0, empty);
                 EmitFrameAllocation(4, 3, ConsHeapWords);
-                SaveOutgoingX(1, 1);
+                SaveOutgoingX(context, 1);
                 SaveOutgoingX(2, 2);
                 owner.EmitListParts(
                     0,
@@ -174,41 +195,40 @@ internal sealed partial class BeamModuleCompiler
                 );
                 EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
                 Restore();
-                EmitSuffix(XRegisterTag, 1, 2);
+                EmitSuffix(XRegisterTag, source, open ? live : 2);
             }
 
-            EmitBranchCall(read, location);
-            if (context != 0)
-            {
-                owner.Op(IsTuple, LabelTag, absent);
-                owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
-            }
-
-            EmitOwnedRecordHeap(ConsHeapWords, 1);
-            owner.EmitTuplePart(0, 0, 1);
-            owner.Op(PutList, XRegisterTag, 1);
-            owner.Operand(YRegisterTag, context == 0 ? 0 : 2);
-            owner.Operand(XRegisterTag, arity - 1);
-            owner.EmitTuplePart(0, 1, context);
+            EmitStep(true);
             if (context == 0)
             {
-                EmitTailLocal(loop, arity: 2, frame: 1);
+                return true;
+            }
+
+            Mark(empty);
+            Restore();
+            if (open)
+            {
+                EmitSuffix(XRegisterTag, source, live);
+                JumpTo(failure);
+                Mark(nonBinary);
+                absent = Label();
+                owner.EmitNonemptyList(0, failure);
+                EmitFrameAllocation(arity, 3, ConsHeapWords);
+                SaveOutgoingX(2, 1);
+                SaveOutgoingX(1, 2);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    0
+                );
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                EmitStep(false);
 
                 return true;
             }
 
-            ReloadOutgoingY(0, 0);
-            EmitTailLocal(loop, arity: 3, frame: 3);
-            Mark(absent);
-            ReloadOutgoingY(1, 1);
-            ReloadOutgoingY(2, 2);
-            ReloadOutgoingY(0, 0);
-            EmitTailLocal(loop, arity: 3, frame: 3);
-
-            // Only the empty list can reach this edge. Reconstitute
-            // the original arguments for function_clause.
-            Mark(empty);
-            Restore();
             EmitSuffix(XRegisterTag, 0, 3);
             owner.MoveRegister(
                 XRegisterTag,
@@ -217,9 +237,47 @@ internal sealed partial class BeamModuleCompiler
                 1
             );
             owner.EmitConstant(Nil.Value, 0);
-            owner.Op(Jump, LabelTag, failure);
+            JumpTo(failure);
 
             return true;
+
+            void EmitStep(bool matched)
+            {
+                if (matched)
+                {
+                    EmitBranchCall(read, location);
+                }
+                else
+                {
+                    Call(read.Module, read.Function, read.Arguments.Count);
+                }
+                if (context != 0)
+                {
+                    owner.Op(IsTuple, LabelTag, absent);
+                    owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+                }
+
+                EmitOwnedRecordHeap(ConsHeapWords, 1);
+                owner.EmitTuplePart(0, 0, 1);
+                owner.Op(PutList, XRegisterTag, 1);
+                owner.Operand(YRegisterTag, context == 0 ? 0 : matched ? 2 : 1);
+                owner.Operand(XRegisterTag, arity - 1);
+                owner.EmitTuplePart(0, 1, source);
+                if (context == 0)
+                {
+                    EmitTailLocal(loop, arity: 2, frame: 1);
+
+                    return;
+                }
+
+                ReloadOutgoingY(0, 0);
+                EmitTailLocal(loop, arity: 3, frame: 3);
+                Mark(absent);
+                ReloadOutgoingY(1, matched ? 1 : 2);
+                ReloadOutgoingY(2, matched ? 2 : 1);
+                ReloadOutgoingY(0, 0);
+                EmitTailLocal(loop, arity: 3, frame: 3);
+            }
 
             bool Advances(Expr.Call call, Erlang.Pattern.Variable element, Erlang.Pattern.Variable remainder) =>
                 call is { Module: null, DynamicRemote: false } && call.Function == function.Name
@@ -231,7 +289,7 @@ internal sealed partial class BeamModuleCompiler
             void Restore()
             {
                 owner.Op(SetBinaryPosition, XRegisterTag, context);
-                owner.Operand(XRegisterTag, arity);
+                owner.Operand(XRegisterTag, position);
             }
 
             void EmitSuffix(byte kind, int register, int live)

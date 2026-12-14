@@ -435,10 +435,10 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Body: Expr.Call invoke,
                         Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Variable rows],
-                                Body: Expr.Call { Module: null, DynamicRemote: false } process
-                            }]
+                        {
+                            Guard: null, Patterns: [Pattern.Variable rows],
+                            Body: Expr.Call { Module: null, DynamicRemote: false } process
+                        }]
                     } region
                 }]
                 || !DistinctBindings(receiver, rows) || !entries.ContainsKey((direct.Function, 0))
@@ -849,6 +849,46 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitClosedAtomForwarder(FunctionDefinition function)
         {
+            if (CanEmitClosedTryTuple(function) && function.Arity == 2 && function.Clauses.Count >= 3
+                && function.Clauses[0].Patterns[0] is Pattern.Literal { Value: Atom }
+                && function.Clauses[0].Body is Expr.Call { Arguments.Count: 1 }
+                && ReadForwardedAtomDomain(function, 0) is { } incoming && incoming.Count == function.Clauses.Count)
+            {
+                var arms = new Dictionary<Atom, int>();
+                foreach (var row in function.Clauses)
+                {
+                    if (row is not
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom key }, Pattern.Variable data],
+                            Body: Expr.Call target
+                        } || !DistinctBindings(data) || !MatchesVariables(target.Arguments, data)
+                        || !HasOrdinaryClosedTryTarget(target) || !incoming.Contains(key)
+                        || !arms.TryAdd(key, entries[(target.Function, 1)]))
+                    {
+                        return false;
+                    }
+                }
+
+                // Every caller passes one of these atoms. The last emitted
+                // branch replaces the unreachable function_clause edge.
+                var keys = arms.OrderByDescending(p => p.Key, MapKeyOrder)
+                    .Select(p => (p.Key, Entry: p.Value, Target: Label())).ToArray();
+                owner.EmitMembershipSelect(
+                    0,
+                    keys[^1].Target,
+                    keys.SkipLast(1).Reverse().Select(p => ((Term)p.Key, p.Target)),
+                    AtomTypeBits
+                );
+                foreach (var arm in keys)
+                {
+                    Mark(arm.Target);
+                    owner.MoveToX0(XRegisterTag, 1);
+                    EmitTailLocal(arm.Entry, arity: 1, frame: null);
+                }
+
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not
                 [
                 {
@@ -917,7 +957,7 @@ internal sealed partial class BeamModuleCompiler
                 || input.Name != data.Name || option.Name != chosen.Name
                 || selector.Name != kind.Name || projected.Name != value.Name
                 || !HasOrdinaryClosedTryTarget(producer) || !HasOrdinaryClosedTryTarget(dispatch)
-                || ReadClosedForwardedAtom(function, 0) is not Atom knownSelector
+                || ReadForwardedAtomDomain(function, 0) is not { Count: > 0 } selectors
                 || ReadClosedTupleOrAtomFailure(producer) is not Atom matchFailure
                 || !ReadClosedTryCatch(caught, [selector, input, option, projected, discarded], out var tags))
             {
@@ -927,23 +967,36 @@ internal sealed partial class BeamModuleCompiler
             var continuation = ReserveTaggedTryContinuation();
             int badmatch = Label();
 
-            EmitFrameAllocation(3, 1);
-            EmitFrameInitialization(0, 1);
+            int token = selectors.Count == 1 ? 0 : 1;
+            EmitFrameAllocation(3, token + 1);
+            EmitFrameInitialization(token, token + 1);
+            if (token != 0)
+            {
+                SaveOutgoingX(0, 0);
+            }
             owner.MoveToX0(XRegisterTag, 2);
             owner.EmitCallLine(producer, location);
             owner.EmitFieldCall(2, entries[(producer.Function, 2)]);
             owner.Op(IsTuple, LabelTag, badmatch);
             owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
             owner.EmitTupleElement(0, 1);
-            owner.Op(TryEnter, YRegisterTag, 0);
+            owner.Op(TryEnter, YRegisterTag, token);
             owner.Operand(LabelTag, continuation.Handler);
-            owner.EmitConstant(knownSelector, 0);
+            if (token == 0)
+            {
+                owner.EmitConstant(selectors.Single(), 0);
+            }
+            else
+            {
+                ReloadOutgoingY(0, 0);
+                owner.EmitSlotKills([0]);
+            }
             owner.EmitCallLine(dispatch, CallLocation(producer, location));
             owner.EmitFieldCall(2, entries[(dispatch.Function, 2)]);
             EmitTaggedTryContinuation(
                 success,
                 tags,
-                1,
+                token + 1,
                 continuation
             );
 

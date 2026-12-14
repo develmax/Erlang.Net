@@ -20,13 +20,14 @@ internal sealed partial class BeamModuleCompiler
             Atom Missing,
             Atom Scalar,
             Atom Selected,
-            HashSet<Term> Inputs
+            HashSet<Term> Inputs,
+            bool Open = false
         );
 
         private FunctionDefinition? DirectiveTarget(Expr.Call call) =>
             HasOrdinaryClosedTryTarget(call) ? localFunctions[(call.Function, call.Arguments.Count)] : null;
 
-        private DirectiveFamily? ReadDirectiveFamily(FunctionDefinition dispatch)
+        private DirectiveFamily? ReadDirectiveFamily(FunctionDefinition dispatch, bool open = false)
         {
             if (!CanEmitClosedTryTuple(dispatch) || dispatch.Arity != 5
                 || dispatch.Clauses is not [
@@ -74,6 +75,29 @@ internal sealed partial class BeamModuleCompiler
                 || !ReadDirectiveHeader(parse) || !HasFixedTupleResult(baseCase, 2))
             {
                 return null;
+            }
+
+            if (open)
+            {
+                var unbounded = new DirectiveFamily(
+                    dispatch,
+                    loop,
+                    constructed,
+                    worker,
+                    lookup,
+                    parse,
+                    baseCase,
+                    stream,
+                    indefinite,
+                    primitive,
+                    missing,
+                    scalar,
+                    scalar,
+                    [],
+                    Open: true
+                );
+
+                return HasOpenDirectiveEdges(unbounded) ? unbounded : null;
             }
 
             var seeds = new HashSet<Term>();
@@ -312,7 +336,7 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 bool BinaryResult(Expr expression) =>
-                    expression is Expr.Bits { Segments.Count: 0 } or Expr.Literal { Value: BitString }
+                    expression is Expr.Bits { Segments.Count: 0 } or Expr.Literal { Value: BitString { IsBinary: true } }
                     || expression is Expr.Variable name && sources.SelectMany(source => source.Segments).Any(segment =>
                         segment.Specification is { Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit }
                         && IsBoundField(segment, name.Name));
@@ -346,7 +370,7 @@ internal sealed partial class BeamModuleCompiler
                     5,
                     (caller, call) =>
                 Same(caller, plan.Primitive) && (established.Contains(call)
-                    || caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)
+                    || !plan.Open && caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)
                         && IsDirectivePattern(row.Patterns[0]) && plan.Inputs.All(term => !row.Patterns[0].Match(term, new()))))
                 );
 
@@ -379,7 +403,7 @@ internal sealed partial class BeamModuleCompiler
                 bool indefinite = Same(definition, plan.Indefinite);
                 foreach (var row in definition.Clauses)
                 {
-                    if (primitive && (!IsDirectivePattern(row.Patterns[0])
+                    if (primitive && !plan.Open && (!IsDirectivePattern(row.Patterns[0])
                         || plan.Inputs.All(term => !row.Patterns[0].Match(term, new()))))
                     {
                         if (!IsDirectivePattern(row.Patterns[0]))
@@ -448,6 +472,10 @@ internal sealed partial class BeamModuleCompiler
                             }
                         }
 
+                        return true;
+                    }
+                    if (plan.Open && primitive && body is Expr.Tuple { Items: [_, Expr.Tuple] })
+                    {
                         return true;
                     }
                     if (body is Expr.Tuple { Items: [_, Expr.Variable tail] })
@@ -542,7 +570,7 @@ internal sealed partial class BeamModuleCompiler
                 finiteDirectiveAnalyzed = true;
                 foreach (var candidate in localFunctions.Values.Where(f => f.Arity == 5 && f.Clauses.Count == 4))
                 {
-                    if (ReadDirectiveFamily(candidate) is { } family)
+                    if ((ReadDirectiveFamily(candidate) ?? ReadDirectiveFamily(candidate, true)) is { } family)
                     {
                         finiteDirectiveFamily = family;
                         break;
@@ -559,8 +587,35 @@ internal sealed partial class BeamModuleCompiler
                     && f.Clauses.SequenceEqual(function.Clauses)) ? found : null;
         }
 
+        // An open directive column can still have a closed result domain.
+        // Keep the singleton-list clauses and all failure edges in this case.
+        private bool HasOpenDirectiveEdges(DirectiveFamily plan)
+        {
+            if (!ReadDirectiveDispatch(plan, false) || !ReadDirectiveSelection(plan, false)
+                || !ProveDirectiveResults(plan)
+                || !ProvesPrimitiveHeaderShape(plan.Header)
+                || ReadPrimitiveBinaryProjection(plan.Plain) is not { } basic
+                || basic.Header.Function != plan.Header.Name
+                || plan.Stream.Clauses[3].Body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match { Pattern: Erlang.Pattern.Tuple { Items: [_, Erlang.Pattern.Variable id, _, _] } },
+                        Expr.Case { Value: Expr.Call { Arguments: [Expr.Variable passed, _] } select }
+                    ]
+                } || id.Name != passed.Name || IsWildcard(id)
+                || plan.Select.Clauses[1].Body is not Expr.Call unwrap
+                || plan.Select.Clauses[2].Body is not Expr.Call next
+                || !HasOnlyLocalCalls(plan.Select, 2, (_, call) =>
+                    ReferenceEquals(call, select) || ReferenceEquals(call, unwrap) || ReferenceEquals(call, next)))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
         private bool HasFiniteDirectiveInput(FunctionDefinition function, int column) =>
-            ReadFiniteFamily(function) is { } family && (function.Name, function.Arity) == (family.Indefinite.Name, 3)
+            ReadFiniteFamily(function) is { Open: false } family && (function.Name, function.Arity) == (family.Indefinite.Name, 3)
             && column == 0;
 
         private bool HasBinaryDirectiveInput(FunctionDefinition function, int column) =>
