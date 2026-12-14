@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=stack_call_probe,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+D=dict:new(),V=[{a,1},bad,{b,2}],
+[1,2]=dict:fetch(k,M:mid({k,V},D)),
+{k,d,[2,1]}=M:last(k,d,[1,2]), {k,d,[2,1],v}=M:many(k,d,[1,2],v),
+{k,[2,1],k}=M:same(k,[1,2]),{[2,1],k,d}=M:first(k,[1,2],d),
+{{a,1},{a,b},V}=M:project({a,b},V), {false,{z,b},V}=M:project({z,b},V),
+"[][]"=M:render([]),undefined=M:partial(k,v),put(k,{item,7}),{ok,{7,v,[]}}=M:partial(k,v),
+io:format("ok~n"),halt().

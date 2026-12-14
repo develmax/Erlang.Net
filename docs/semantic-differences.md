@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2219 keeps X0 live until the result has been copied, then sorts contiguous stack loads. Projected arguments can reuse unmodified incoming values. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
 Part 2218 keeps badmap separate from a missing key and retains the record guard on open inputs. [Validation](validation/part-2218-record-map-folds/README.md).
 
 Part 2217 keeps a case failure for an unknown predicate result and separates disjoint atom and tuple branches before allocation. [Validation](validation/part-2217-record-fold-branches/README.md).

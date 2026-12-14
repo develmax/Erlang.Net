@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=diameter_make,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+D=orddict:from_list([{K,[]} || K <- [avp_vendor_id,custom_types,codecs,avp_types,import_avps,grouped,import_groups,enum,import_enums,inherits]]),
+[1|D]=M:flatten([1|D]),
+io:format("ok~n"),halt().

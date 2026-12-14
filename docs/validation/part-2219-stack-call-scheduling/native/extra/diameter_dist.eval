@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=diameter_dist,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+try M:route_session(invalid,[]) of _ -> error(unexpected) catch error:Reason -> io:format("~p~n",[Reason]) end,halt().

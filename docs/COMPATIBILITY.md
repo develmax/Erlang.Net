@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2219 orders stack arguments at framed calls. Whole-file totals remain unchanged. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
 Part 2218 lowers map defaults and delays frame allocation past literal selection. The affected whole file still differs. [Validation](validation/part-2218-record-map-folds/README.md).
 
 Part 2217 schedules record projections and conditional updates. The affected whole file still differs. [Validation](validation/part-2217-record-fold-branches/README.md).

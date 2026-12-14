@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2219 raises normalized function matches to 1221/1649. Whole files remain at 26/48 with 242/242 selected controls. [Validation](validation/part-2219-stack-call-scheduling/README.md).
+
 Part 2218 raises normalized function matches to 1217/1649. Whole files remain at 26/48 with 37/37 selected controls. [Validation](validation/part-2218-record-map-folds/README.md).
 
 Part 2217 raises normalized function matches to 1215/1649. Whole files remain at 26/48 with 32/32 selected controls. [Validation](validation/part-2217-record-fold-branches/README.md).

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=megaco_binary_term_id_gen,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+io:format("~p~n",[M:decode_with_wildcards([],[1,2],[8,8])]),halt().
