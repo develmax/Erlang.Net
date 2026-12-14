@@ -1666,6 +1666,7 @@ internal sealed partial class BeamModuleCompiler(
         code = SinkOwnedTupleArgumentFields(code, labelCount) ?? code;
         code = ForwardTerminalConsRecordUpdates(code, labelCount) ?? code;
         code = TrimConsumedTerminalConstructorArgument(code, labelCount) ?? code;
+        code = CloseTerminalFrameJoins(code, labelCount) ?? code;
         code = EndFramedEmptyStackThrow(code, labelCount) ?? code;
         code = RemoveProvenLocalPayloadTupleChecks(code, labelCount) ?? code;
         code = MoveColdBooleanCaseFailures(code, labelCount, unannotatedOnly: true) ?? code;

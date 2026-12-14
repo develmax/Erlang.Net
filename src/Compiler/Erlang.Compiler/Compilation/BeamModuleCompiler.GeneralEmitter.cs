@@ -387,7 +387,11 @@ internal sealed partial class BeamModuleCompiler
             }
         }];
 
-        if (!nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
+        bool intactList = function.Clauses is [
+            { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
+        bool nullaryRelay = function.Arity == 1 && !function.IsInlineFailure && function.Clauses is [
+            { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
+        if (!intactList && !nullaryRelay && !nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
             return false;
@@ -404,7 +408,9 @@ internal sealed partial class BeamModuleCompiler
             0
         );
 
-        return nestedResult && emitter.TryEmitCompensatingPairCall(function)
+        return intactList && emitter.TryEmitIntactListForward(function, probe.nextLabel - 2)
+            || nullaryRelay && emitter.TryEmitNullaryResultRelay(function)
+            || nestedResult && emitter.TryEmitCompensatingPairCall(function)
             || checkedRange && emitter.TryEmitCheckedInputRange(function)
             || closedSelector && emitter.TryEmitFiniteSelectorUse(function)
             || adjacent && emitter.TryEmitAdjacentListCalls(function)
@@ -665,6 +671,20 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitFiniteReplyPaths(function)
                     || TryEmitConditionalEcho(function)
                     || TryEmitTimedProductChain(function)
+                    || TryEmitBoundedDelimiterWalk(function)
+                    || TryEmitIntactListForward(function, failure)
+                    || TryEmitCountedCaughtCall(function)
+                    || TryEmitGuardedNodeEnvelopes(function, failure)
+                    || TryEmitNestedSingletonChoice(function)
+                    || TryEmitLiteralStoppedPrefix(function, failure)
+                    || TryEmitReportedDispatch(function, failure)
+                    || TryEmitAddressedProduct(function)
+                    || TryEmitRetainedAppendScan(function, failure)
+                    || TryEmitListArgumentReply(function)
+                    || TryEmitNullaryResultRelay(function)
+                    || TryEmitRetainedCursor(function)
+                    || TryEmitTimedTransfer(function)
+                    || TryEmitRetainedListChoice(function)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
@@ -3337,18 +3357,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -18050,15 +18070,15 @@ internal sealed partial class BeamModuleCompiler
                     After: null, Body: Expr.Call call,
                     Clauses: [{ Guard: null, Patterns: [Pattern.Variable success], Body: Expr.Tuple successful }],
                     Catches: [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
                         {
-                            Guard: null,
-                            Patterns: [Pattern.Tuple
-                            {
-                                Items: [Pattern.Literal { Value: Atom exceptionClass },
+                            Items: [Pattern.Literal { Value: Atom exceptionClass },
                             Pattern.Variable reason, Pattern.Variable { Name: VariableScopeNames.Wildcard }]
-                            }],
-                            Body: Expr.Tuple caught
-                        }]
+                        }],
+                        Body: Expr.Tuple caught
+                    }]
                 })
             {
                 return false;
@@ -18162,15 +18182,15 @@ internal sealed partial class BeamModuleCompiler
                     { Guard: null, Patterns: [Pattern.Variable fallbackBinding], Body: var fallback }
                     ],
                     Catches: [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items: [Pattern.Literal { Value: Atom exceptionClass },
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom exceptionClass },
                             Pattern.Variable reason, Pattern.Variable { Name: VariableScopeNames.Wildcard }]
-                        }],
-                        Body: var caught
-                    }]
+                            }],
+                            Body: var caught
+                        }]
                 }
                 || ReadSingleTupleField(pattern) is not { Field: Pattern.Variable field } access
                 || !AttributeLiteral.TryNormalizeConstant(fallback, out Term defaultValue)

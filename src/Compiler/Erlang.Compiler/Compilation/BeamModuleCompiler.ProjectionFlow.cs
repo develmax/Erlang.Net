@@ -56,6 +56,8 @@ internal sealed partial class BeamModuleCompiler
 
         internal IReadOnlyList<int> SuccessorsOf(int instruction) => successors[instruction];
 
+        internal IReadOnlyList<int> PredecessorsOf(int instruction) => predecessors[instruction];
+
         internal bool HasOnlyPredecessors(int target, IReadOnlyCollection<int> expected) =>
             predecessors[target].Count == expected.Count && expected.All(predecessors[target].Contains);
 

@@ -11557,6 +11557,304 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTerminalFrameEdges = "Exclude nonreturning calls from a join and retain the nil check on unproven list inputs.";
+
+    private static void VerifyTerminalFrameEdges()
+    {
+        const string source = """
+            -module(entry_spans).
+            -export([split/1,loose/2,run/4,choose/0,work/1]).
+            split(A) ->
+                L = atom_to_list(A),
+                {prefix(45,L),suffix(45,L)}.
+            prefix(_,[]) -> [];
+            prefix(X,[X|_]) -> [];
+            prefix(X,[Y|T]) -> [Y|prefix(X,T)].
+            suffix(_,[]) -> [];
+            suffix(X,[X|T]) -> T;
+            suffix(X,[_|T]) -> suffix(X,T).
+            loose(_,[]) -> [];
+            loose(X,[X|T]) -> T;
+            loose(X,[_|T]) -> loose(X,T).
+            run(Initial,B,C,D) ->
+                X = case ?MODULE:choose() of
+                    a -> first(Initial);
+                    b -> first(second(Initial));
+                    c -> exit(denied)
+                end,
+                Value = list_to_atom(lists:concat([B,"-",X])),
+                case ?MODULE:work(Value) of
+                    go -> finish(X,B,Value,C,D);
+                    stop -> {missing,{key,Value}}
+                end.
+            choose() -> get(choice).
+            first(S) -> S.
+            second(S) -> S++"x".
+            work(_) -> get(status).
+            finish(X,B,V,C,D) -> {X,B,V,C,D}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "entry_spans.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("prefix").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("run").Any(op => Opcode(op) == TailExternalCallWithFrame)
+            || Body("prefix").Any(op => Opcode(op) == IsNil)
+            || Body("suffix").Any(op => Opcode(op) == IsNil)
+            || !Body("loose").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongTerminalFrameEdges);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRetainedReplyArguments = "Keep the retained list and monitor arguments in their proven registers.";
+
+    private static void VerifyRetainedReplyArguments()
+    {
+        const string source = """
+            -module(reply_entry).
+            -export([relay/1, exact/1, reordered/1, request/2, notify/3, retry/0, reject/0]).
+            relay(Input) ->
+                Text = atom_to_list(node()),
+                Pair = combine(marker,Text),
+                finish(Input,Pair,[],self()).
+            combine(A,B) -> {A,B}.
+            finish(A,B,C,P) -> {A,B,C,P}.
+
+            exact([A,B,C]) ->
+                true,
+                package(first,last,[A,B,C]).
+            reordered([A,B,C]) -> package(first,last,[B,A,C]).
+            package(K,T,L) -> {K,T,L}.
+
+            request(A,B) ->
+                deliver(answer,value,[self(),A,B]),
+                receive {answer,Result} -> Result end.
+            deliver(_,_,[_,fail,_]) -> throw(no_reply);
+            deliver(Tag,Key,[P,A,B]) when P =:= self() -> P ! {Tag,{Key,A,B}}.
+
+            notify(To,plain,P) when is_pid(P) ->
+                To ! {done,{local,node(P)}};
+            notify(To,Q,P) when is_pid(Q), is_pid(P) ->
+                prepare(check,ok),
+                inspect(Q),
+                inspect(P),
+                To ! {sent,{via,node(P)}},
+                combine(Q,P).
+            prepare(X,Y) -> {X,Y}.
+            inspect(P) -> is_pid(P).
+
+            retry() -> attempt(0).
+            reject() -> attempt(9).
+            attempt(I) ->
+                K = unwrap(package_key([index,I])),
+                case catch submit(K,self()) of
+                    accepted -> K;
+                    {'EXIT',{busy,_}} -> attempt(I+1)
+                end.
+            package_key([index,N]) -> {entry,N}.
+            unwrap({entry,N}) -> N.
+            submit(0,_) -> erlang:error(busy);
+            submit(1,_) -> accepted;
+            submit(_,_) -> throw(unexpected).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "reply_entry.erl"));
+        if (!Body("relay").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("notify").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("request").Any(op => Opcode(op) == AllocateHeap)
+            || !Body("notify").Any(op => Opcode(op) == TrimFrame)
+            || !Body("attempt").Any(op => Opcode(op) == AllocateHeap)
+            || Body("exact").Count(op => Opcode(op) == IsNonemptyList) != 3)
+        {
+            throw new InvalidOperationException(WrongRetainedReplyArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRetainedMailboxFields = "Preserve message removal and selective receive edges while compacting the active frame.";
+
+    private static void VerifyRetainedMailboxFields()
+    {
+        const string source = """
+            -module(mailbox_transfer).
+            -export([report_to/1, forward/1, choose_peer/2, wait_id/1, announce/2, exchange/7]).
+            note(A,B) -> {A,B}.
+            reject(X) -> {rejected,X}.
+            report_to({bad,X}) ->
+                note(detail,[self(),X]),
+                reject(X);
+            report_to(empty) ->
+                note(none,[self()]),
+                reject(empty);
+            report_to(P) when is_pid(P) -> forward(P).
+            forward(P) ->
+                receive X -> P ! X end,
+                forward(P).
+            choose_peer(P,Q) when is_pid(P), is_pid(Q) -> choose_loop(P,Q).
+            choose_loop(P,Q) ->
+                receive
+                    {peer,P,_} ->
+                        reject(Q),
+                        Q ! {ready,node()};
+                    {peer,Q,_} -> reject(P);
+                    _ -> choose_loop(P,Q)
+                end.
+            wait_id(Id) ->
+                receive
+                    {ready,Id} -> complete();
+                    _ -> wait_id(Id)
+                end.
+            complete() -> finished.
+            announce(Destination,Address) ->
+                note(enabled,true),
+                note(Destination,true),
+                {Address,Destination} ! {self(),ready},
+                wait_id(Destination).
+            seed(N) -> {token,N}.
+            source_mode(missing) -> {err,empty};
+            source_mode(Mode) -> {valid,Mode}.
+            request(Host,Name,Args,Token,Mode) ->
+                case source_mode(Mode) of
+                    {valid,X} -> {valid,{Host,Name,Args,Token,X}};
+                    Other -> Other
+                end.
+            acknowledge(P,Extra,Id) -> {received,P,Extra,Id}.
+            exchange(P,Host,Name,Id,Args,Extra,Mode) ->
+                Token = seed(2),
+                case request(Host,Name,Args,Token,Mode) of
+                    {valid,Data} ->
+                        note({started,Data},[only]),
+                        receive
+                            {Ref,arrived} ->
+                                reject(Token),
+                                acknowledge(P,Extra,Ref)
+                        after 1 ->
+                            Id = list_to_atom(lists:concat([Name,"_",Host])),
+                            case reject(Id) of
+                                confirm -> note(Id,left), ok;
+                                _ -> ok
+                            end,
+                            P ! {out,{err,expired}}
+                        end;
+                    Other -> P ! {out,Other}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_transfer.erl"));
+        if (!Body("exchange").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 7)
+            || !Body("choose_loop").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("announce").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("forward").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("exchange").Any(op => Opcode(op) == WaitTimeout)
+            || !Body("exchange").Any(op => Opcode(op) == RemoveMessage)
+            || !Body("choose_loop").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongRetainedMailboxFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongNestedListLifetimes = "Keep singleton tails checked and release constructor inputs after their last use.";
+
+    private static void VerifyNestedListLifetimes()
+    {
+        const string source = """
+            -module(retained_lists).
+            -export([take/1, flat/0, missing/0, choose/0, wrap/1, bundle/3]).
+            take([]) -> [];
+            take([stop|_]) -> [];
+            take([H|T]) -> [H|take(T)].
+            read_key(valid) -> {found,[[alpha]]};
+            read_key(extra) -> {found,[[alpha,beta]]}.
+            flat() ->
+                case read_key(valid) of
+                    {found,[[X]]} -> X;
+                    _Else -> fallback
+                end.
+            missing() ->
+                case read_key(extra) of
+                    {found,[[X]]} -> X;
+                    _ -> fallback
+                end.
+            choose() ->
+                A = case read_key(valid) of {found,[[X]]} -> X; _ -> fallback end,
+                case test_choice(A) of
+                    absent -> {fail,absent};
+                    B -> {success,B}
+                end.
+            test_choice(alpha) -> beta;
+            test_choice(_) -> absent.
+            probe("a") -> join;
+            probe(_) -> keep.
+            wrap([V]) -> "[" ++ V ++ "]";
+            wrap([V,H|T]) ->
+                case probe(V) of
+                    join -> wrap([V ++ "-" ++ H|T]);
+                    _ -> "[" ++ V ++ "]" ++
+                         lists:flatten(lists:map(fun(X) -> [":",X] end, [H|T]))
+                end.
+            bundle(Key,A,B) ->
+                First = mark(B),
+                Result = pieces([First,self(),middle(),A,self(),Key]),
+                case suffix($:,symbol(self())) of
+                    Key -> {same,Result};
+                    _ -> case choose() of
+                        {success,Field} -> {different,keep([Field,Key,Result])};
+                        Other -> Other
+                    end
+                end.
+            symbol(P) when is_pid(P) -> "x:y".
+            pieces([First,P,M,A,Q,K]) when is_pid(P), P =:= Q -> {First,M,A,K}.
+            mark(B) -> {initial,B}.
+            middle() -> center.
+            keep(V) -> V.
+            suffix(_,[]) -> [];
+            suffix(C,[C|R]) -> R;
+            suffix(C,[_|R]) -> suffix(C,R).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "retained_lists.erl"));
+        if (!Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("bundle").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("wrap").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("wrap").Count(op => Opcode(op) == TrimFrame) != 3
+            || Body("missing").Count(op => Opcode(op) == IsNil) != 2
+            || !Body("take").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongNestedListLifetimes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -11766,6 +12064,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyThreadedCallArguments();
         VerifyNestedTimedArguments();
         VerifyFiniteCallAlternatives();
+        VerifyTerminalFrameEdges();
+        VerifyRetainedReplyArguments();
+        VerifyRetainedMailboxFields();
+        VerifyNestedListLifetimes();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

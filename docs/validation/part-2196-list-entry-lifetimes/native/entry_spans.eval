@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=entry_spans,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{"hi","bye"}=M:split('hi-bye'),{[],[]}=M:split(''),{[16#1F64A],[]}=M:split(list_to_atom([16#1F64A])),
+tail=M:loose(1,[2,1|tail]),{error,function_clause}=Reason(fun()->M:loose(1,[1.0|tail]) end),
+put(status,go),put(choice,a),{"s",p,'p-s',x,y}=M:run("s",p,x,y),
+put(choice,b),{"sx",p,'p-sx',x,y}=M:run("s",p,x,y),
+put(status,stop),{missing,{key,'p-sx'}}=M:run("s",p,x,y),
+put(choice,c),{exit,denied}=Reason(fun()->M:run("s",p,x,y) end),
+put(choice,unknown),{error,{case_clause,unknown}}=Reason(fun()->M:run("s",p,x,y) end),
+io:format("ok ~p~n",[M]),halt().

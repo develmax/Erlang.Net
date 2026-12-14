@@ -31,7 +31,7 @@ internal sealed partial class BeamModuleCompiler
 
         // Follow normal exits only. Repeated edges are not witnesses of a
         // successful return, and a direct native implementation is opaque.
-        private List<Expr>? ReadClosedLocalExits(Expr.Call call)
+        private List<Expr>? ReadClosedLocalExits(Expr.Call call, bool forwardIdentity = false)
         {
             if (!CanUseEntryTypeFacts() || owner.SourceModule?.DeclaredNifs is { Count: > 0 }
                 || !HasOrdinaryClosedTryTarget(call))
@@ -54,7 +54,17 @@ internal sealed partial class BeamModuleCompiler
                         pending.Push(block.Body);
                         break;
                     case Expr.Case choice:
-                        Push(choice.Clauses);
+                        foreach (var branch in choice.Clauses)
+                        {
+                            // An identity arm returns the scrutinee. Using the
+                            // full domain of the input is a conservative union.
+                            bool identity = forwardIdentity && branch is
+                            {
+                                Patterns: [Erlang.Pattern.Variable bound], Body: Expr.Variable result
+                            } && !IsWildcard(bound) && bound.Name == result.Name;
+                            pending.Push(identity ? choice.Value : branch.Body);
+                        }
+
                         break;
                     case Expr.If conditional:
                         Push(conditional.Clauses);

@@ -4,6 +4,150 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // A nonreturning edge contributes no value to a phi. Place the
+    // destination copy on the remaining incoming edges, before the join.
+    // Only accept a single entry frame with no intervening handler or trim.
+    private byte[]? CloseTerminalFrameJoins(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            || !atoms.TryGetValue(ErlangModuleNames.Module, out int erlang)
+            || !atoms.TryGetValue(AutoImportNames.Exit, out int exit)
+            || !imports.TryGetValue((erlang, exit, 1), out int imported)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        int terminate = emittedImports?[imported] ?? imported;
+        BeamProjectionFlow? flow = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        int entry = 0;
+        int frame = 0;
+        for (int i = 0; i + 2 < body.Count; i++)
+        {
+            byte opcode = body[i].Definition.Opcode;
+            if (opcode == FunctionInfo)
+            {
+                entry = i + 2;
+                frame = 0;
+                continue;
+            }
+            if (opcode is Allocate or AllocateHeap or Deallocate or TrimFrame or CatchEnter or TryEnter)
+            {
+                frame = i == entry && opcode is (Allocate or AllocateHeap) ? (int)body[i].Operands[0].Value : 0;
+                continue;
+            }
+            if (frame == 0 || opcode != Label || body[i - 1].Definition.Opcode is not (LocalCall or ExternalCall)
+                || body[i + 1] is not
+                {
+                    Definition.Opcode: Move, Operands: [
+                    { Kind: BeamOperandParameters.X, Value.IsZero: true },
+                    { Kind: BeamOperandParameters.Y } saved]
+                } || saved.Value >= frame)
+            {
+                continue;
+            }
+
+            int join = i;
+            var incoming = (flow ??= new BeamProjectionFlow(body)).PredecessorsOf(join);
+            if (incoming.Count < 2 || incoming[^1] != join - 1 || incoming[0] <= entry
+                || incoming.Any(edge => edge >= join || edge != join - 1 &&
+                    (body[edge].Definition.Opcode != Jump
+                        || body[edge - 1].Definition.Opcode is not (LocalCall or ExternalCall))))
+            {
+                continue;
+            }
+
+            // The exit may occur anywhere in the selection. No arm has
+            // a local handler, and every returning edge produces its X0
+            // immediately before either the jump or the join label.
+            bool IsExit(int call) =>
+                body[call].Definition.Opcode == ExternalCall && body[call].Operands[1].Value == terminate;
+
+            var calls = incoming.Select(edge => edge == join - 1 ? edge : edge - 1).ToArray();
+            if (!calls.Any(IsExit) || calls.All(IsExit))
+            {
+                continue;
+            }
+
+            foreach (int call in calls)
+            {
+                if (IsExit(call))
+                {
+                    CopyUntil(call);
+                    output.WriteByte(TailExternalCallWithFrame);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, terminate);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, frame);
+                    copied = body[call == join - 1 ? join : call + 2].Offset;
+                }
+                else
+                {
+                    CopyUntil(call + 1);
+                    CopyInstruction(join + 1);
+                }
+            }
+            CopyUntil(join);
+            CopyInstruction(join);
+            copied = body[join + 2].Offset;
+
+            // The saved arguments now form a complete frame. Independent
+            // reloads into distinct X registers can follow stack slot order.
+            int end = join + 2;
+            for (; end < body.Count && body[end].Definition.Opcode is not (EndCode or FunctionInfo); end++)
+            {
+                if (body[end] is not
+                    {
+                        Definition.Opcode: TailLocalCallWithFrame,
+                        Operands: [var arity, _, var popped]
+                    }
+                    || arity.Value != frame || popped.Value != frame || end - frame < join + 2)
+                {
+                    continue;
+                }
+
+                var moves = Enumerable.Range(end - frame, frame).ToArray();
+                if (moves.All(index => body[index] is
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y }, { Kind: BeamOperandParameters.X }]
+                    })
+                    && moves.Select(index => body[index].Operands[0].Value).Distinct().Count() == frame
+                    && moves.Select(index => body[index].Operands[1].Value).Distinct().Count() == frame)
+                {
+                    CopyUntil(end - frame);
+                    foreach (int move in moves.OrderBy(index => body[index].Operands[0].Value))
+                    {
+                        CopyInstruction(move);
+                    }
+
+                    copied = body[end].Offset;
+                }
+            }
+
+            i = end - 1;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        void CopyUntil(int index)
+        {
+            output.Write(code.Span[copied..body[index].Offset]);
+            copied = body[index].Offset;
+        }
+
+        void CopyInstruction(int index) =>
+            output.Write(code.Span[body[index].Offset..body[index + 1].Offset]);
+    }
+
     private byte[]? EndFramedEmptyStackThrow(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(ExternalCall)
