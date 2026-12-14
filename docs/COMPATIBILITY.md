@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2218 lowers map defaults and delays frame allocation past literal selection. The affected whole file still differs. [Validation](validation/part-2218-record-map-folds/README.md).
+
 Part 2217 schedules record projections and conditional updates. The affected whole file still differs. [Validation](validation/part-2217-record-fold-branches/README.md).
 
 Part 2216 schedules argument cycles from their lowest destination. Affected whole files still differ. [Validation](validation/part-2216-tail-copy-cycles/README.md).

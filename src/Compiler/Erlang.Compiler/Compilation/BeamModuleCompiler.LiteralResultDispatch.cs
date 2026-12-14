@@ -1049,6 +1049,20 @@ internal sealed partial class BeamModuleCompiler
             int destination,
             Term key,
             Term fallback
+        ) => EmitKnownMapDefault(
+            tag,
+            register,
+            destination,
+            () => owner.LiteralOperand(key),
+            fallback
+        );
+
+        private void EmitKnownMapDefault(
+            int tag,
+            int register,
+            int destination,
+            Action emitKey,
+            Term fallback
         )
         {
             int missing = Label();
@@ -1057,7 +1071,7 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitTypedRegister(register, MapTypeBits, registerTag: tag);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, 2);
-            owner.LiteralOperand(key);
+            emitKey();
             owner.Operand(XRegisterTag, destination);
             owner.Op(Jump, LabelTag, done);
             Mark(missing);

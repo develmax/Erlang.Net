@@ -13992,6 +13992,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordMapFold = "Keep default lookup failure distinct from a bad map and postpone the closure frame until the selected branch.";
+
+    private static void VerifyRecordMapFold()
+    {
+        const string source = """
+            -module(record_map_probe).
+            -export([start/3,open/3,other/3,select/3]).
+            -record(row,{id,entries}).
+            start(K,V,S) -> push(K,V,ensure(S)).
+            ensure(#row{}=S) -> S.
+            push(K,V,#row{entries=D}=S) -> S#row{entries=maps:put(K,[V|maps:get(K,D,[])],D)}.
+            open(K,V,#row{entries=D}=S) -> S#row{entries=maps:put(K,[V|maps:get(K,D,[])],D)}.
+            other(K,V,#row{entries=D}=S) -> S#row{entries=maps:put(K,[V|maps:get(V,D,[])],D)}.
+            select(_,Acc,"go") -> {value,lists:foldl(fun keep/2,Acc,lists:seq(1,3))};
+            select(_A,Acc,_B) -> {value,Acc}.
+            keep(X,A) -> [X|A].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "record_map_probe.erl"));
+        var push = Body("push");
+        var open = Body("open");
+        var select = Body("select");
+        if (push.Any(op => Opcode(op) is Allocate or AllocateHeap or IsTaggedTuple)
+            || !open.Any(op => Opcode(op) == IsTaggedTuple)
+            || !open.Any(op => Opcode(op) == IsMap)
+            || !open.Any(op => Opcode(op) == GetMapElements)
+            || !push.Any(op => Opcode(op) == PutMapAssoc)
+            || !select.Any(op => Opcode(op) == AllocateHeap)
+            || !select.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 2))
+        {
+            throw new InvalidOperationException(WrongRecordMapFold);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14697,6 +14739,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCapturedFilterFrames();
         VerifyTailCopyCycles();
         VerifyRecordFoldAlternatives();
+        VerifyRecordMapFold();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

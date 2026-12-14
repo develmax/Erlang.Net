@@ -6,6 +6,95 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitSelectedCallbackResult(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var ignored, Erlang.Pattern.Variable value, var selector],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal tag, Expr.Call
+                        {
+                            Arguments: [Expr.FunctionReference callback, Expr.Variable initial, Expr.Call producer]
+                        } invoke]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [var first, Erlang.Pattern.Variable other, var last],
+                    Body: Expr.Tuple { Items: [Expr.Literal alternate, Expr.Variable keep] }
+                }]
+                || !Unconstrained(ignored, value) || !Unconstrained(first, other, last)
+                || initial.Name != value.Name || keep.Name != other.Name
+                || ReadClosedListTree(selector) is not { } choice
+                || !entries.TryGetValue((callback.Name, callback.Arity), out int entry)
+                || !BindColumnCall(ref invoke) || !BindColumnCall(ref producer))
+            {
+                return false;
+            }
+
+            var constants = new List<Term>();
+            foreach (var argument in producer.Arguments)
+            {
+                if (!TryFoldSourceConstant(argument, out var constant))
+                {
+                    return false;
+                }
+
+                constants.Add(constant);
+            }
+
+            // Only the successful edge needs a frame. The callback and
+            // accumulator both die as the next call consumes its inputs.
+            int fallback = Label();
+            owner.Op(ExactEqualTest, LabelTag, fallback);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(choice);
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(0, 2, 1);
+            SaveOutgoingX(1, 1);
+            owner.EmitDeclaredFunctionReference(
+                callback,
+                entry,
+                0,
+                YRegisterTag
+            );
+            for (int register = constants.Count - 1; register >= 0; register--)
+            {
+                owner.EmitConstant(constants[register], register);
+            }
+
+            var at = EmitBranchCall(producer, location);
+            ReloadOutgoingY(1, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(2, 0);
+            EmitBranchCall(invoke, at);
+            EmitResult(tag.Value, 0);
+            owner.EmitFrameReturn(0);
+            Mark(fallback);
+            EmitResult(alternate.Value, 1);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitResult(Term marker, int register)
+            {
+                EmitOwnedRecordHeap(3, register + 1);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(marker);
+                owner.Operand(XRegisterTag, register);
+            }
+
+            static bool Unconstrained(params Pattern[] patterns) =>
+                IndependentVariables(patterns.Where(p => !IsEffectWildcard(p)));
+        }
+
         private bool TryEmitConditionalRecordUpdate(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [

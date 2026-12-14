@@ -19,6 +19,105 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, destination);
         }
 
+        private bool TryEmitRecordConsMapUpdate(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || !owner.CoreMapCallsEnabled || owner.receiveScratchRegisters is not null
+                || function.IsInlineFailure || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable head, var alias],
+                        Body: Expr.RecordUpdate
+                        {
+                            Value: Expr.Variable original, Fields: [
+                            {
+                                Value: Expr.Call
+                                {
+                                    Module: MapModuleNames.Module, Function: MapModuleNames.Put, DynamicRemote: false,
+                                    Arguments: [Expr.Variable index, Expr.List
+                                    {
+                                        Items: [Expr.Variable item], Tail: Expr.Call
+                                        {
+                                            DynamicRemote: false, IsCoreMapDefault: true,
+                                            Arguments: [Expr.Variable lookup, Expr.Variable input, var fallback]
+                                        }
+                                    }, Expr.Variable table]
+                                }
+                            } changed]
+                        } update
+                    }]
+                || ReadSelectedRecordAlias(alias, update.Name, update.Arity) is not { Item: Erlang.Pattern.Variable field } record
+                || !DistinctBindings(
+                    key,
+                    head,
+                    record.State,
+                    field
+                ) || record.Field != changed.Index
+                || original.Name != record.State.Name || index.Name != key.Name || item.Name != head.Name
+                || table.Name != field.Name || input.Name != field.Name || lookup.Name != key.Name
+                || !TryFoldSourceConstant(fallback, out var missing))
+            {
+                return false;
+            }
+
+            // A checked record does not establish the type of its field.
+            // A missing key selects the default, a non-map raises badmap.
+            if (!HasProvenRecordInput(
+                function,
+                2,
+                update.Name,
+                update.Arity
+            ))
+            {
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    2,
+                    Term.A(update.Name),
+                    update.Arity
+                );
+            }
+
+            int invalid = Label();
+            owner.EmitTuplePart(2, record.Field, 3);
+            EmitProjectionTest(IsMap, 3, invalid);
+            EmitKnownMapDefault(
+                XRegisterTag,
+                3,
+                4,
+                () => owner.Operand(XRegisterTag, 0),
+                missing
+            );
+            EmitOwnedRecordHeap(ConsHeapWords, 5);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 4, 1);
+            EmitMapInstruction(
+                false,
+                0,
+                3,
+                4,
+                1
+            );
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+
+            // The exact key is either new or holds a cons with its former
+            // value as tail. The map has changed even for improper tails.
+            EmitOwnedRecordHeap(update.Arity + 1, 3);
+            EmitSingleRecordWrite(
+                update.Arity,
+                record.Field,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0,
+                RecordCopyHint,
+                () => owner.EmitTypedRegister(0, MapTypeBits)
+            );
+            owner.instructions.WriteByte(Return);
+            Mark(invalid);
+            EmitDefaultMapError(XRegisterTag, 3, null);
+
+            return true;
+        }
+
         private bool TryEmitMappedConsUpdate(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || !owner.CoreMapCallsEnabled || owner.receiveScratchRegisters is not null
@@ -28,10 +127,10 @@ internal sealed partial class BeamModuleCompiler
                         Body: Expr.Map
                         {
                             Base: Expr.Variable basis, Fields: [
-                            {
-                                Exact: var exact, Key: Expr.Variable field,
-                                Value: Expr.List { Items: [Expr.Variable item], Tail: Expr.Call { DynamicRemote: false } lookup }
-                            }]
+                                {
+                                    Exact: var exact, Key: Expr.Variable field,
+                                    Value: Expr.List { Items: [Expr.Variable item], Tail: Expr.Call { DynamicRemote: false } lookup }
+                                }]
                         }
                     }]
                 || !DistinctBindings(key, head, table) || basis.Name != table.Name || field.Name != key.Name
