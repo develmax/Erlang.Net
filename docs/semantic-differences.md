@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2230 can retire the carrier at its final projection on guarded and unguarded exits. A repeated binding keeps the exact test. [Validation](validation/part-2230-record-carriers/README.md).
+
 Part 2229 preserves an independent field read when the old outgoing register is still live. [Validation](validation/part-2229-outgoing-tuples/README.md).
 
 Part 2228 forwards copies only while the original register is live after frame scheduling. The producer and consumer may still differ in other functions. [Validation](validation/part-2228-live-entry-copies/README.md).

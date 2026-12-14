@@ -14642,6 +14642,72 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFieldPlan = "Test carriers before destructive projection and retain the original operand for each failure.";
+
+    private static void VerifyProjectedFieldPlans()
+    {
+        const string source = """
+            -module(field_plans_probe).
+            -export([send/2,pack/3,convert/2]).
+            -record(cfg,{addr,spare,cb,params,version,auth}).
+            -record(addr,{id,remote}).
+            -record(data,{version,id,body}).
+            -record(packet,{auth,data}).
+            -record(result,{key,flags,body,tail,extra}).
+            send(#cfg{version=V,cb=M,params=Args},Msg) ->
+                catch M:sublist(Args,V,Msg).
+            pack(#cfg{addr=A,auth=H},V,B) ->
+                I=A#addr.id,
+                D=#data{version=V,id=I,body=B},
+                #packet{auth=H,data=D}.
+            convert(#cfg{version=V},T) when is_integer(V), V>=4 ->
+                #result{key=K,flags=F,body=B,tail=L,extra=E}=T,
+                {value,K,F,B,L,E};
+            convert(_,T) ->
+                #result{key=K,flags=F,body=B}=T,
+                {value,K,F,B}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "field_plans_probe.erl"));
+        var call = Body("send");
+        int frame = Array.FindIndex(call, op => Opcode(op) == Allocate);
+        var pack = Body("pack");
+        var convert = Body("convert");
+        if (frame < 0 || Value(Items(call[frame], "Operands").First()) != 1
+            || call.Take(frame).Count(op => Opcode(op) == GetTupleElement) != 3
+            || call.Count(op => Opcode(op) == Swap) != 3
+            || !pack.Any(op => Opcode(op) == BadRecord && Value(Items(op, "Operands").First()) == 3)
+            || pack.Any(op => Opcode(op) == Move)
+            || convert.Count(op => Opcode(op) == BadMatch && Value(Items(op, "Operands").First()) == 1) != 2
+            || convert.Any(op => Opcode(op) == Jump))
+        {
+            throw new InvalidOperationException(WrongFieldPlan);
+        }
+
+        const string result = "#packet{auth=H,data=D}.";
+        string named = source.Replace(result, "Out=#packet{auth=H,data=D}, Out.", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(named, "field_plans_probe.erl"));
+        if (Body("pack").Any(op => Opcode(op) == Move))
+        {
+            throw new InvalidOperationException(WrongFieldPlan);
+        }
+
+        string rebound = source.Replace(result, "B=#packet{auth=H,data=D}, B.", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(rebound, "field_plans_probe.erl"));
+        if (!Body("pack").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongFieldPlan);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15360,6 +15426,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPartitionedReplies();
         VerifySavedInputs();
         VerifyOutgoingTuples();
+        VerifyProjectedFieldPlans();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

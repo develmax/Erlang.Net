@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2230 checks record carriers before reuse in protected calls and preserves the badrecord and badmatch operands. [Validation](validation/part-2230-record-carriers/README.md).
+
 Part 2229 projects nested results into outgoing registers where prior inputs are dead. Three release modules still differ in other functions. [Validation](validation/part-2229-outgoing-tuples/README.md).
 
 Part 2228 restored the SNMP list frame and kept the handler tag separate from call arguments. [Validation](validation/part-2228-live-entry-copies/README.md).

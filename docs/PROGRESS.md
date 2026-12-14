@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2230 reached 1242/1649 matching normalized functions, 27/48 whole candidates and 341/341 selected controls. [Validation](validation/part-2230-record-carriers/README.md).
+
 Part 2229 reached 1239/1649 matching normalized functions, 27/48 whole candidates and 51/51 controls. [Validation](validation/part-2229-outgoing-tuples/README.md).
 
 Part 2228 reached 1235/1649 matching normalized functions, 27/48 whole candidates and 46/46 selected controls. [Validation](validation/part-2228-live-entry-copies/README.md).

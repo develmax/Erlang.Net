@@ -603,6 +603,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitDelayedMapperProducts(function)
                     || TryEmitBoundFieldTransfer(function)
                     || TryEmitRecordArityCalls(function, failure)
+                    || TryEmitProjectedRecordBody(function, failure)
                     || TryEmitCapturedApplyPermutation(function)
                     || TryEmitSunkProjectionEffects(function)
                     || TryEmitConvertedRecordCapture(function)

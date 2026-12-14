@@ -231,6 +231,304 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitProjectedRecordBody(FunctionDefinition function, int failure)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [{ Patterns: [var first, ..] } entry, ..]
+                || ReadEventRecord(first) is not { Alias: null, Fields.Count: > 0 } record)
+            {
+                return false;
+            }
+
+            if (function.Clauses.Count == 1 && entry.Guard is null)
+            {
+                return TryEmitCaughtRecordApply(entry, record, failure)
+                    || TryEmitNestedRecordResult(entry, record, failure);
+            }
+
+            if (function.Clauses is not [_, { Guard: null } fallback]
+                || entry.Guard is not Expr.Binary
+                {
+                    Operator: ErlangOperators.AndAlso,
+                    Left: Expr.Call { Function: AutoImportNames.IsInteger, Arguments: [Expr.Variable tested] } type,
+                    Right: Expr.Binary
+                    {
+                        Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable compared,
+                        Right: Expr.Literal { Value: Integer limit }
+                    }
+                }
+                || !owner.ResolvesErlangBif(type) || tested.Name != compared.Name
+                || record.Fields.Count != 1 || !record.Fields.TryGetValue(tested.Name, out int field)
+                || entry.Patterns is not [_, Erlang.Pattern.Variable input]
+                || input.Name == tested.Name || !IndependentVariables(fallback.Patterns)
+                || ReadFieldResult(entry, [tested.Name]) is not { } selected
+                || ReadFieldResult(fallback, []) is not { } other)
+            {
+                return false;
+            }
+
+            // The default consumes only the second argument. Reusing X0 is
+            // safe even when the type or lower-bound check takes that edge.
+            int alternative = Label();
+            int badSelected = Label();
+            int badOther = Label();
+            owner.EmitRecordTest(
+                alternative,
+                XRegisterTag,
+                0,
+                record.Tag,
+                record.Count
+            );
+            owner.EmitTuplePart(0, field, 0);
+            owner.Op(IsInteger, LabelTag, alternative);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsGreaterOrEqual, LabelTag, alternative);
+            owner.EmitTypedRegister(0, IntegerTypeBits);
+            owner.LiteralOperand(limit);
+            selected.Emit(badSelected);
+            Mark(alternative);
+            other.Emit(badOther);
+            EmitColumnMatchFailure(
+                badSelected,
+                selected.Match,
+                XRegisterTag,
+                1
+            );
+            EmitColumnMatchFailure(
+                badOther,
+                other.Match,
+                XRegisterTag,
+                1
+            );
+
+            return true;
+        }
+
+        private (Expr.Match Match, Action<int> Emit)? ReadFieldResult(Clause clause, string[] reserved)
+        {
+            if (clause is not
+                {
+                    Patterns: [var selector, Erlang.Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Value: Expr.Variable value } match,
+                    Expr.Tuple { Items: [Expr.Literal tag, ..] } output]
+                    }
+                }
+                || IsWildcard(input) || value.Name != input.Name
+                || ReadEventRecord(match.Pattern) is not { Alias: null, Fields.Count: > 0 } shape
+                || shape.Fields.Count + 1 != output.Items.Count || output.Items.Count >= FirstReservedXRegister
+                || shape.Fields.Keys.Any(name => name == input.Name || reserved.Contains(name)
+                    || selector is Erlang.Pattern.Variable binding && binding.Name == name))
+            {
+                return null;
+            }
+
+            var fields = shape.Fields.OrderBy(pair => pair.Value).ToArray();
+            if (!output.Items.Skip(1).Select(item => (item as Expr.Variable)?.Name).SequenceEqual(fields.Select(pair => pair.Key)))
+            {
+                return null;
+            }
+
+            return (match, bad =>
+            {
+                owner.EmitRecordTest(
+                    bad,
+                    XRegisterTag,
+                    1,
+                    shape.Tag,
+                    shape.Count
+                );
+                EmitOwnedRecordHeap(output.Items.Count + 1, 2);
+                for (int index = 0; index < fields.Length; index++)
+                {
+                    owner.EmitTuplePart(1, fields[index].Value, Register(index));
+                }
+
+                owner.EmitTupleHeader(XRegisterTag, output.Items.Count);
+                owner.LiteralOperand(tag.Value);
+                for (int index = 0; index < fields.Length; index++)
+                {
+                    owner.Operand(XRegisterTag, Register(index));
+                }
+
+                owner.instructions.WriteByte(Return);
+            }
+            );
+
+            int Register(int index) => index == fields.Length - 1 ? 1 : index == 0 ? 0 : index + 1;
+        }
+
+        private bool TryEmitCaughtRecordApply(Clause entry, EventRecord record, int failure)
+        {
+            if (entry.Body is not Expr.Catch { Operand: Expr.Call call }
+                || ReadFixedApply(call) is not { Module: Expr.Variable module, Function: Expr.Literal { Value: Atom method } } apply
+                || !record.Fields.ContainsKey(module.Name)
+                || !IndependentVariables(entry.Patterns.Skip(1))
+                || apply.Arguments.Count + 2 != entry.Patterns.Count + record.Fields.Count)
+            {
+                return false;
+            }
+
+            // All call operands are a permutation of checked fields and
+            // incoming arguments. None of them survives the catch landing.
+            var inputs = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 1; i < entry.Patterns.Count; i++)
+            {
+                var variable = (Erlang.Pattern.Variable)entry.Patterns[i];
+                if (IsWildcard(variable) || !inputs.TryAdd(variable.Name, i))
+                {
+                    return false;
+                }
+            }
+
+            int next = entry.Patterns.Count;
+            foreach (var (name, _) in record.Fields.OrderBy(pair => pair.Value))
+            {
+                if (!inputs.TryAdd(name, next == apply.Arguments.Count + 1 ? 0 : next++))
+                {
+                    return false;
+                }
+            }
+
+            var moves = new List<(int Destination, int Source)>();
+            foreach (var argument in apply.Arguments.Append(module).Select((arg, i) => (Value: arg, Index: i)))
+            {
+                if (argument.Value is not Expr.Variable variable || !inputs.Remove(variable.Name, out int source))
+                {
+                    return false;
+                }
+
+                if (argument.Index != source)
+                {
+                    moves.Add((argument.Index, source));
+                }
+            }
+
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                0,
+                record.Tag,
+                record.Count
+            );
+            next = entry.Patterns.Count;
+            foreach (int field in record.Fields.Values.Order())
+            {
+                owner.EmitTuplePart(0, field, next == apply.Arguments.Count + 1 ? 0 : next++);
+            }
+
+            int handler = Label();
+            EmitFrameAllocation(apply.Arguments.Count + 1, 1);
+            owner.Op(CatchEnter, YRegisterTag, 0);
+            owner.Operand(LabelTag, handler);
+            owner.EmitOrderedTailMoves(moves, [(apply.Arguments.Count + 1, method)]);
+            owner.EmitCallLine(call, location);
+            owner.Op(DynamicApply, BeamWire.UnsignedTag, apply.Arguments.Count);
+            EndCatch(0, handler);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
+        private bool TryEmitNestedRecordResult(Clause entry, EventRecord record, int failure)
+        {
+            // A final assignment followed by its result is transparent
+            // only for a fresh name. A repeated binding is an exact test.
+            if (entry.Body is Expr.Sequence
+                {
+                    Items: [var read, var construct,
+                Expr.Match { Pattern: Erlang.Pattern.Variable alias, Value: var expression },
+                Expr.Variable returned]
+                } sequence
+                && alias.Name == returned.Name && !IsWildcard(alias)
+                && !record.Fields.ContainsKey(alias.Name)
+                && !entry.Patterns.OfType<Erlang.Pattern.Variable>().Any(input => input.Name == alias.Name)
+                && read is Expr.Match { Pattern: Erlang.Pattern.Variable head } && head.Name != alias.Name
+                && construct is Expr.Match { Pattern: Erlang.Pattern.Variable innerName } && innerName.Name != alias.Name)
+            {
+                entry = entry with { Body = sequence with { Items = [read, construct, expression] } };
+            }
+
+            if (entry is not
+                {
+                    Patterns: [_, Erlang.Pattern.Variable first, Erlang.Pattern.Variable last],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable field,
+                            Value: Expr.RecordAccess { Value: Expr.Variable source } access
+                        },
+                    Expr.Match { Pattern: Erlang.Pattern.Variable product, Value: var nested },
+                    var result]
+                    }
+                }
+                || record.Fields.Count != 2 || !record.Fields.TryGetValue(source.Name, out int checkedField)
+                || !DistinctBindings(
+                    first,
+                    last,
+                    field,
+                    product
+                )
+                || new[] { first, last, field, product }.Any(variable => record.Fields.ContainsKey(variable.Name))
+                || ReadFoldTuple(nested) is not { Items: [Expr.Literal innerTag, ..] } inner
+                || !MatchesVariables(
+                    inner.Items.Skip(1).ToArray(),
+                    first,
+                    field,
+                    last
+                )
+                || ReadFoldTuple(result) is not { Items: [Expr.Literal outerTag, Expr.Variable sibling, Expr.Variable value] } outer
+                || value.Name != product.Name || source.Name == sibling.Name
+                || !record.Fields.TryGetValue(sibling.Name, out int remaining))
+            {
+                return false;
+            }
+
+            // Keep the failing carrier intact until the nested access has
+            // succeeded. The two last projections can each reuse their input.
+            int bad = Label();
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                0,
+                record.Tag,
+                record.Count
+            );
+            owner.EmitTuplePart(0, checkedField, 3);
+            owner.EmitRecordTest(
+                bad,
+                XRegisterTag,
+                3,
+                Term.A(access.Name),
+                access.Arity
+            );
+            EmitOwnedRecordHeap(inner.Items.Count + outer.Items.Count + 2, 4);
+            owner.EmitTuplePart(3, access.Index, 3);
+            owner.EmitTuplePart(0, remaining, 0);
+            owner.EmitTupleHeader(XRegisterTag, inner.Items.Count, 1);
+            owner.LiteralOperand(innerTag.Value);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitTupleHeader(XRegisterTag, outer.Items.Count);
+            owner.LiteralOperand(outerTag.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            EmitColumnRecordFailure(
+                bad,
+                access,
+                XRegisterTag,
+                3
+            );
+
+            return true;
+        }
+
         private bool TryEmitCapturedApplyPermutation(FunctionDefinition function)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 21 candidates with live fields across protected dispatch and shared tuple-result tests. [Validation](validation/part-2230-record-carriers/README.md).
+
 Continue on 21 candidates with projected fields before protected calls and record reconstruction. [Validation](validation/part-2229-outgoing-tuples/README.md).
 
 Check nested tuple construction in outgoing argument registers on the 21 remaining candidates. [Validation](validation/part-2228-live-entry-copies/README.md).

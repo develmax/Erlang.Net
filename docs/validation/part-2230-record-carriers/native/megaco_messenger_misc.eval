@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=megaco_messenger_misc,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+CD0=erlang:make_tuple(43,unused,[{1,conn_data},{2,{megaco_conn_handle,local,remote}},{23,missing_provider},{24,[]},{25,3},{26,auth}]),
+{'MegacoMessage',auth,{'Message',v,local,body}}=M:compose_message(CD0,v,body),
+try M:compose_message(setelement(2,CD0,invalid),v,body) of _ -> error(missing) catch error:{badrecord,invalid} -> ok end,
+{'EXIT',{undef,[{missing_provider,encode_message,[[],3,body],_}|_]}}=M:encode_message(CD0,body),
+T={megaco_transaction_reply,42,no,ok,seq,done},
+{'TransactionReply',42,no,ok,seq,done}=M:transform_transaction_reply(CD0,T),
+{'TransactionReply',42,no,ok}=M:transform_transaction_reply(setelement(25,CD0,3.0),T),
+try M:transform_transaction_reply(CD0,bad) of _ -> error(missing) catch error:{badmatch,bad} -> ok end,
+try M:transform_transaction_reply(undefined,bad) of _ -> error(missing) catch error:{badmatch,bad} -> ok end,
+io:format("ok~n"),halt().
