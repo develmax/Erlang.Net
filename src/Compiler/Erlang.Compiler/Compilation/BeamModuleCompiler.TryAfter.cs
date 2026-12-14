@@ -153,26 +153,50 @@ internal sealed partial class BeamModuleCompiler
             BeamSourceLocation previous
         )
         {
+            owner.instructions.WriteByte(TestHeap);
+            owner.EmitClosureHeap(0, 1, 1);
+            EmitGeneralClosure(callback, heapChecked: true, destination: 1);
+            EmitProtectedCallCleanup(
+                fold,
+                cleanup,
+                target,
+                previous,
+                () =>
+            {
+                ReloadOutgoingY(0, 2);
+                owner.Op(Swap, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                owner.InitStackSlot(0);
+            },
+                tag,
+                () => ReloadOutgoingY(0, 0)
+            );
+        }
+
+        private void EmitProtectedCallCleanup(
+            Expr.Call invoke,
+            Expr.Call cleanup,
+            Term target,
+            BeamSourceLocation previous,
+            Action emitArguments,
+            Term? tag,
+            Action emitResult
+        )
+        {
             const int result = 0;
             const int survivor = 1;
             const int token = 2;
             int handler = Label();
-            owner.instructions.WriteByte(TestHeap);
-            owner.EmitClosureHeap(0, 1, 1);
-            EmitGeneralClosure(callback, heapChecked: true, destination: 1);
             owner.Op(TryEnter, YRegisterTag, token);
             owner.Operand(LabelTag, handler);
-            ReloadOutgoingY(result, 2);
-            owner.Op(Swap, XRegisterTag, 0);
-            owner.Operand(XRegisterTag, 1);
-            owner.InitStackSlot(result);
-            var at = EmitBranchCall(fold, previous);
+            emitArguments();
+            var at = EmitBranchCall(invoke, previous);
             SaveOutgoingX(0, result);
             owner.Op(TryEnd, YRegisterTag, token);
 
             // The last use of the cleanup argument releases its slot.
             // Move the result to the dead token before shrinking the frame.
-            EmitOwnedRecordHeap(3, 0);
+            ReserveArgument(0);
             EmitArgument();
             owner.MoveRegister(
                 YRegisterTag,
@@ -183,12 +207,12 @@ internal sealed partial class BeamModuleCompiler
             EmitRangeTrim(2, 1);
             owner.EmitConstant(target, 0);
             EmitBranchCall(cleanup, at);
-            ReloadOutgoingY(0, 0);
+            emitResult();
             owner.EmitFrameReturn(1);
 
             Mark(handler);
             owner.Op(TryCase, YRegisterTag, token);
-            EmitOwnedRecordHeap(3, 3);
+            ReserveArgument(3);
             SaveOutgoingX(1, result);
             SaveOutgoingX(2, token);
             EmitArgument();
@@ -200,12 +224,27 @@ internal sealed partial class BeamModuleCompiler
             );
             EmitRangeTrim(1, 2);
             owner.EmitConstant(target, 0);
-            EmitBranchCall(cleanup, at);
+            EmitBranchCall(cleanup, tag is null ? CallLocation(cleanup, at) : at);
             owner.Op(Raise, YRegisterTag, 1);
             owner.Operand(YRegisterTag, 0);
 
+            void ReserveArgument(int live)
+            {
+                if (tag is not null)
+                {
+                    EmitOwnedRecordHeap(3, live);
+                }
+            }
+
             void EmitArgument()
             {
+                if (tag is null)
+                {
+                    ReloadOutgoingY(survivor, 1);
+
+                    return;
+                }
+
                 owner.EmitTupleHeader(XRegisterTag, 2, 1);
                 owner.LiteralOperand(tag);
                 owner.Operand(YRegisterTag, survivor);

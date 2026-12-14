@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2227 partitions disjoint request heads before frame allocation and checks the short-circuit input independently of the pair proof. [Validation](validation/part-2227-partitioned-replies/README.md).
+
 Part 2226 keeps failing preparation outside the handler and preserves the original reason and trace after successful cleanup. [Validation](validation/part-2226-protected-record-folds/README.md).
 
 Part 2225 retains tuple checks on open inputs and releases projected fields only after their last read. [Validation](validation/part-2225-projected-callbacks/README.md).

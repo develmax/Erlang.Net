@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 21 candidates with entry register copies and call continuations. [Validation](validation/part-2227-partitioned-replies/README.md).
+
 Continue on 22 candidates with guarded dispatch and shared reply continuations. [Validation](validation/part-2226-protected-record-folds/README.md).
 
 Continue on 22 candidates with try-after cleanup and shared guarded dispatch. [Validation](validation/part-2225-projected-callbacks/README.md).

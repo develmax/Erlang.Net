@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2227 matches the complete diameter_reg release image. Registration, notifications and process death were exercised on Windows OTP. [Validation](validation/part-2227-partitioned-replies/README.md).
+
 Part 2226 reuses consumed stack slots on normal and exceptional cleanup paths. The containing release file still differs. [Validation](validation/part-2226-protected-record-folds/README.md).
 
 Part 2225 reserves heap space for tuple and list construction together with a local callback. The containing release file still differs. [Validation](validation/part-2225-projected-callbacks/README.md).

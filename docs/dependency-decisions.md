@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2227 reuses fixed tuple analysis, record projection, branch calls and protected cleanup against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2227-partitioned-replies/README.md).
+
 Part 2226 reuses record proofs, closure capture, call lowering and trim emission against pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2226-protected-record-folds/README.md).
 
 Part 2225 reuses ReadCallArgumentConstructions, entry facts and callback emission against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2225-projected-callbacks/README.md).

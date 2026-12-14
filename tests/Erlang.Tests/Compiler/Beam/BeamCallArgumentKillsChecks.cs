@@ -14489,6 +14489,69 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReplyFrame = "Check the request before allocating each reply frame and preserve failures for unproven results.";
+
+    private static void VerifyPartitionedReplies()
+    {
+        const string source = """
+            -module(request_rows_probe).
+            -export([process/3,transition/2,inspect/1,dispatch/3,prepare/3,pair/2]).
+            -record(box,{id,tag}).
+            process({take,Key},{Id,_},S) ->
+                R={Key,Id},
+                {ok,done,try dispatch(take,R,S) after erlang:put(cleaned,R) end};
+            process({peek,Key},{Id,_}=Who,S) ->
+                Next=transition(Id,S),
+                case inspect(Key) of
+                    [_|_]=Values -> {ok,Values,Next};
+                    [] -> {later,dispatch(Key,Who,Next)}
+                end;
+            process({listen,Key,Rest},{Id,_},S) ->
+                {ok,inspect(Key),dispatch(Key,[Id|Rest],transition(Id,S))};
+            process({store,Flag,Key},{Id,_},S) ->
+                R={Key,Id},
+                Next=prepare(Flag,R,S),
+                {Result,New}=pair(Flag,R),
+                {ok,Result,dispatch(store,New andalso R,if New -> transition(Id,Next); true -> Next end)};
+            process(read,_,S) -> {ok,S,S};
+            process(size,_,#box{id=I}=S) -> {ok,inspect(I),S};
+            process(_,_,S) -> {ok,unknown,S}.
+            transition(Id,S) -> {Id,S}.
+            inspect(X) -> X.
+            dispatch(take,_,fail) -> error(failed);
+            dispatch(Tag,Arg,S) -> {Tag,Arg,S}.
+            prepare(Flag,R,S) -> {Flag,R,S}.
+            pair(Flag,R) -> {R,Flag}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "request_rows_probe.erl"));
+        var ops = Body("process");
+        int select = Array.FindIndex(ops, op => Opcode(op) == SelectTupleArity);
+        int frame = Array.FindIndex(ops, op => Opcode(op) is Allocate or AllocateHeap);
+        if (select < 0 || frame <= select || ops.Count(op => Opcode(op) == SelectValue) != 4
+            || !ops.Where(op => Opcode(op) is Allocate or AllocateHeap)
+                .Select(op => Value(Items(op, "Operands").First())).SequenceEqual([4, 4, 3, 3, 1])
+            || ops.Count(op => Opcode(op) == CaseEnd) != 1 || ops.Count(op => Opcode(op) == TryCase) != 1)
+        {
+            throw new InvalidOperationException(WrongReplyFrame);
+        }
+
+        string uncertain = source.Replace("pair(Flag,R) -> {R,Flag}.", "pair(Flag,R) -> external:pair(Flag,R).", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(uncertain, "request_rows_probe.erl"));
+        if (!Body("process").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongReplyFrame);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15204,6 +15267,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyConsDelivery();
         VerifyCallbackPipeline();
         VerifyFoldCleanup();
+        VerifyPartitionedReplies();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();
