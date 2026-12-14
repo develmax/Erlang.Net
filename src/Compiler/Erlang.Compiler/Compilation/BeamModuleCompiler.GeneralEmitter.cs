@@ -532,7 +532,8 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (owner.receiveScratchRegisters is null && (TryEmitPreparedRecordCall(function)
+            if (owner.receiveScratchRegisters is null && (TryEmitFoldedTailTest(function)
+                    || TryEmitPreparedRecordCall(function)
                     || TryEmitCapturedPairEffectRow(function)
                     || TryEmitCapturedConsPair(function)
                     || TryEmitClosureTupleProjection(function)
@@ -548,7 +549,12 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitProtectedLengthGuard(function)
+                if (TryEmitProjectedMapDispatch(function, failure)
+                    || TryEmitIndexedMapFold(function)
+                    || TryEmitSplitListSelection(function)
+                    || TryEmitListResultColumns(function)
+                    || TryEmitListCallbackDispatch(function)
+                    || TryEmitProtectedLengthGuard(function)
                     || TryEmitCheckedNilSubstitution(function)
                     || TryEmitConditionalCallArgument(function)
                     || TryEmitCheckedListProduct(function)

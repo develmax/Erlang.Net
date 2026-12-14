@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 24 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
 Continue on 25 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2202-guarded-type-proofs/README.md).
 
 Continue with the remaining 25 candidates, especially guard selection and frame placement. Keep the 802 prior matches as controls. Run the connected regression and a fresh 1,366-file comparison before acceptance. [Validation](validation/part-2201-checked-list-producers/README.md).

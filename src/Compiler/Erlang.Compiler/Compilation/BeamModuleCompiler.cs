@@ -1898,6 +1898,7 @@ internal sealed partial class BeamModuleCompiler(
             code = TrimRemainingConstructorInputs(code, labelCount) ?? code;
         }
 
+        code = ScheduleClosedCallProjections(code, ref labelCount);
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2203 matches erl_kernel_errors byte for byte and verifies selected diagnostics and a separate source program on Windows ERTS. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
 Part 2202 verifies selected diagnostics, pending lambda calls and a synthetic program. Both affected release images remain different. [Validation](validation/part-2202-guarded-type-proofs/README.md).
 
 Part 2201 matches 1120/1649 normalized functions on 48 candidates. Six Windows ERTS pairs pass selected behavior checks. [Validation](validation/part-2201-checked-list-producers/README.md).

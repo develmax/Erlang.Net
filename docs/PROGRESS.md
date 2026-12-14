@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2203 raises normalized function matches to 1136/1649. Whole files reached 24/48 and 286/286 controls. [Validation](validation/part-2203-checked-product-dispatch/README.md).
+
 Part 2202 raises normalized function matches to 1124/1649. Whole files remain at 23/48 and 286/286 controls. [Validation](validation/part-2202-guarded-type-proofs/README.md).
 
 Part 2201 adds edoc_doclet, bringing the same candidates to 23/48. All 286 selected controls remain identical. A further 1,032 paths are outside this run. [Validation](validation/part-2201-checked-list-producers/README.md).
