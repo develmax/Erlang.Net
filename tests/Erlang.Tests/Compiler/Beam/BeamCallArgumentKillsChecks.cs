@@ -3358,6 +3358,117 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrderedIntervals = "Only disjoint intervals can bypass earlier tests and return the final upper comparison.";
+
+    private static void VerifyOrderedIntervals()
+    {
+        const string source = """
+            -module(interval_order).
+            -export([one/1,pick/1,overlap/1]).
+            one(V) when 3 =< V andalso V =< 9 -> true;
+            one(_) -> false.
+            pick(V) when 10 =< V andalso V =< 20 -> true;
+            pick(V) when V >= 30 andalso 40 >= V -> true;
+            pick(V) when 1 =< V andalso V =< 5 -> true;
+            pick(_) -> false.
+            overlap(V) when 10 =< V andalso V =< 20 -> true;
+            overlap(V) when V >= 30 andalso 40 >= V -> true;
+            overlap(V) when 1 =< V andalso V =< 50 -> true;
+            overlap(_) -> false.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "interval_order.erl"));
+        if (Body("pick").Count(op => Opcode(op) == BifTwo) != 2
+            || Body("one").Count(op => Opcode(op) == BifTwo) != 1
+            || Body("overlap").Count(op => Opcode(op) == IsGreaterOrEqual) != 6)
+        {
+            throw new InvalidOperationException(WrongOrderedIntervals);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMappedExit = "A previously bound value in an exception pattern must be compared after a protected apply.";
+
+    private static void VerifyMappedExit()
+    {
+        const string source = """
+            -module(service_relay).
+            -export([invoke/3,checked/3,wrap/0]).
+            invoke(Service,Method,Arg) ->
+                try Service:Method(Arg) of Value -> Value
+                catch exit:{absent,_} -> unavailable end.
+            checked(Service,Method,Arg) ->
+                try Service:Method(Arg) of Value -> Value
+                catch exit:{absent,Arg} -> unavailable end.
+            wrap() ->
+                try lists:flatten(lists:map(fun(X) -> X:module_info() end, source())) of Value -> Value
+                catch exit:{absent,_} -> unavailable end.
+            source() -> exit({absent,test}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "service_relay.erl"));
+        var wrap = Body("wrap");
+        int closure = Array.FindIndex(wrap, op => Opcode(op) == MakeFun);
+        if (closure < 1 || Opcode(wrap[closure - 1]) != InitYRegisters || Opcode(wrap[closure + 1]) != TryEnter
+            || Body("invoke").Count(op => Opcode(op) == Swap) != 2
+            || Body("invoke").Any(op => Opcode(op) == GetTupleElement)
+            || !Body("checked").Any(op => Opcode(op) == GetTupleElement))
+        {
+            throw new InvalidOperationException(WrongMappedExit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMaskedAlternatives = "A masked comparison can skip a row only when the two list heads are independent.";
+
+    private static void VerifyMaskedAlternatives()
+    {
+        const string source = """
+            -module(masked_rows).
+            -export([check/3,unequal/3]).
+            check(_,[],_) -> yes;
+            check([X|Xs],[X|Ys],[use|Ms]) -> check(Xs,Ys,Ms);
+            check([X|Xs],[X|Ys],[]) -> check(Xs,Ys,[]);
+            check([_|Xs],[_|Ys],[skip|Ms]) -> check(Xs,Ys,Ms);
+            check(_,_,_) -> no.
+            unequal(_,[],_) -> yes;
+            unequal([X|Xs],[X|Ys],[use|Ms]) -> unequal(Xs,Ys,Ms);
+            unequal([X|Xs],[X|Ys],[]) -> unequal(Xs,Ys,[]);
+            unequal([A|Xs],[A|Ys],[skip|Ms]) -> unequal(Xs,Ys,Ms);
+            unequal(_,_,_) -> no.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "masked_rows.erl"));
+        if (Body("check").Count(op => Opcode(op) == GetList) != 3
+            || !Body("check").Any(op => Opcode(op) == SelectValue)
+            || Body("unequal").Count(op => Opcode(op) == ExactEqualTest) < 3)
+        {
+            throw new InvalidOperationException(WrongMaskedAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3432,6 +3543,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLengthCounter();
         VerifySizedAlternatives();
         VerifyReturningClosure();
+        VerifyOrderedIntervals();
+        VerifyMappedExit();
+        VerifyMaskedAlternatives();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

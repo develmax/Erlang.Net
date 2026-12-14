@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2157 reuses the direct C# emitter, entry type facts, callback frames and protected lookup helpers and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types, beam_trim and beam_ssa_opt guide register initialization, relational inference, protected mapping and list traversals. No new library. [Validation](validation/part-2157-guarded-map-folds/README.md).
+
 Part 2156 reuses the direct C# emitter, entry type facts, callback frames and record ownership helpers and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types, beam_trim and beam_ssa_opt guide call arguments, list length ranges, shared exits and record updates. No new library. [Validation](validation/part-2156-map-continuations/README.md).
 
 Part 2155 reuses the direct C# emitter, tuple match, projection and stack helpers, exact tests and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_types, beam_trim and beam_ssa_opt guide guard placement, protected regions, shared exits and tuple projections. No new library. [Validation](validation/part-2155-guarded-projections/README.md).

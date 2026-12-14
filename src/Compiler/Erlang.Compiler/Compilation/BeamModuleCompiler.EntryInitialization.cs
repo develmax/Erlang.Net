@@ -106,6 +106,13 @@ internal sealed partial class BeamModuleCompiler
         while (end + 1 < body.Count)
         {
             byte opcode = body[end].Definition.Opcode;
+            // A closure entering a protected region is outside the copy and
+            // non-failing BIF definitions recognized by opt_allocate_defs.
+            if (opcode == MakeFun && body[end + 1].Definition.Opcode is (CatchEnter or TryEnter))
+            {
+                break;
+            }
+
             if (includeNonAllocatingDefinitions && opcode is (CatchEnter or TryEnter))
             {
                 // The instruction defines the protected handler slot. Leave the

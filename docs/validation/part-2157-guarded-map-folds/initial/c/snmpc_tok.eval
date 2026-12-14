@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=snmpc_tok,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,[]}=M:init({[],[],{M,null_get_line,[]}}),
+{reply,{ok,Items,_},[]}=M:handle_call({tokenizeString,"abc1 X9 -11 99"},ignored,[]),
+[{atom,_,abc1},{variable,_,'X9'},{integer,_,-11},{integer,_,99}]=Items,
+{reply,{error,_,_},[]}=M:handle_call({tokenizeString,"03"},ignored,[]),
+io:format("ok ~p~n",[M]),halt().

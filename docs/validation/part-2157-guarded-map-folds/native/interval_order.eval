@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=interval_order,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:one(3.0),true=M:one(9),false=M:one(9.01),false=M:one(other),
+true=M:pick(2.5),true=M:pick(10),false=M:pick(9),false=M:pick(29),
+true=M:pick(40.0),false=M:pick([]),false=M:pick(41),true=M:overlap(41),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=service_relay,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+unavailable=M:wrap(),3=M:invoke(erlang,length,[a,b,c]),unavailable=M:invoke(erlang,exit,{absent,other}),
+{exit,other}=Reason(fun()->M:invoke(erlang,exit,other) end),
+{exit,{absent,other}}=Reason(fun()->M:checked(erlang,exit,{absent,other}) end),
+{throw,{absent,x}}=Reason(fun()->M:invoke(erlang,throw,{absent,x}) end),
+io:format("ok ~p~n",[M]),halt().

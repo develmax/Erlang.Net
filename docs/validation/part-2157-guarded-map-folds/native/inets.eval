@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=inets,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[httpc,httpd]=M:service_names(),
+{error,inets_not_started}=M:services(),{error,inets_not_started}=M:services_info(),
+not_found=M:print_version_info([]),
+ok=M:print_version_info([{sys_info,[]},{os_info,[{fam,test},{name,"name"},{ver,{1,2,3}}]},{mod_info,[{unknown,[]}]}]),
+io:format("ok ~p~n",[M]),halt().

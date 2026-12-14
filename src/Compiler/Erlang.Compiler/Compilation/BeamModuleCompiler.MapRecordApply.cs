@@ -6,9 +6,9 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private bool HasClosedMapSource(FunctionDefinition function)
+        private bool HasClosedMapSource(FunctionDefinition function, int index = 0)
         {
-            if (owner.HasMapEntryFact((function.Name, function.Arity), 0))
+            if (owner.HasMapEntryFact((function.Name, function.Arity), index))
             {
                 return true;
             }
@@ -20,7 +20,7 @@ internal sealed partial class BeamModuleCompiler
                 function.Arity,
                 (caller, call) =>
             {
-                if (call.Arguments[0] is not Expr.Variable value)
+                if (call.Arguments[index] is not Expr.Variable value)
                 {
                     return false;
                 }
@@ -40,7 +40,7 @@ internal sealed partial class BeamModuleCompiler
                         return true;
                     }
 
-                    return caller == function && clause.Patterns[0] is Erlang.Pattern.Variable parameter
+                    return caller == function && clause.Patterns[index] is Erlang.Pattern.Variable parameter
                         && value.Name == parameter.Name;
                 }
 

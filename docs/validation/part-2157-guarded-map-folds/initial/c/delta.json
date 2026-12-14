@@ -1,0 +1,101 @@
+{
+  "inets": {
+    "total": 36,
+    "equal": 33,
+    "old": 22,
+    "gained": [
+      "call_service/3",
+      "lversion/1",
+      "os_info/0",
+      "print_mod_info/1",
+      "print_os_info/1",
+      "print_sys_info/1",
+      "services_info/0",
+      "start_service/3",
+      "sys_info/0",
+      "version_info/1",
+      "versions/0"
+    ],
+    "lost": [],
+    "changed": [
+      "call_service/3",
+      "lversion/1",
+      "os_info/0",
+      "print_mod_info/1",
+      "print_os_info/1",
+      "print_sys_info/1",
+      "services/0",
+      "services_info/0",
+      "start_service/3",
+      "sys_info/0",
+      "version_info/1",
+      "versions/0"
+    ]
+  },
+  "raw_file_io_inflate": {
+    "total": 23,
+    "equal": 21,
+    "old": 10,
+    "gained": [
+      "'-init_zlib/3-fun-0-'/1",
+      "init/1",
+      "init_zlib/3",
+      "init_zstd/3",
+      "internal_close/2",
+      "opened_active/3",
+      "opened_passthrough/3",
+      "opening/3",
+      "read/2",
+      "read_1/4",
+      "read_line/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init_zlib/3-fun-0-'/1",
+      "init/1",
+      "init_zlib/3",
+      "init_zstd/3",
+      "internal_close/2",
+      "opened_active/3",
+      "opened_passthrough/3",
+      "opening/3",
+      "read/2",
+      "read_1/4",
+      "read_line/1"
+    ]
+  },
+  "snmpa_acm": {
+    "total": 18,
+    "equal": 17,
+    "old": 5,
+    "gained": [
+      "add_res/4",
+      "check_ca_cache/1",
+      "check_ca_cache/2",
+      "check_mask/3",
+      "check_maybe_mask/3",
+      "get_largest_family/3",
+      "handle_authentication_failure/0",
+      "init_check_access/2",
+      "is_definitely_not_in_mib_view/2",
+      "upd_ca_cache/1",
+      "validate_all_mib_view/2",
+      "validate_mib_view/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_res/4",
+      "check_ca_cache/1",
+      "check_ca_cache/2",
+      "check_mask/3",
+      "check_maybe_mask/3",
+      "get_largest_family/3",
+      "handle_authentication_failure/0",
+      "init_check_access/2",
+      "is_definitely_not_in_mib_view/2",
+      "upd_ca_cache/1",
+      "validate_all_mib_view/2",
+      "validate_mib_view/2"
+    ]
+  }
+}
