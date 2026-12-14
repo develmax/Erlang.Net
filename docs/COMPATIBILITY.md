@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2151 matches 981/2169 normalized reference functions in the 76-path sample. All 155 controls remain byte-identical. ERTS coverage is bounded to 15 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2151-checked-dispatch/README.md).
+
 Part 2150 matches 1028/2309 normalized reference functions in the 84-path sample. All 147 controls remain byte-identical. ERTS coverage is bounded to 13 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2150-checked-receivers/README.md).
 
 Part 2149 matches 1198/2558 normalized reference functions in the 96-path sample. All 135 controls remain byte-identical. ERTS coverage is bounded to 15 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2149-prefix-guards/README.md).

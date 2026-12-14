@@ -59,15 +59,15 @@ internal sealed partial class BeamModuleCompiler
                 or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
                 }];
             bool optionDispatch = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
+                    Value: Expr.Call
                     {
-                        Value: Expr.Call
-                        {
-                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                    }
-                }];
+                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                }
+            }];
             bool detailTab = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -78,30 +78,30 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }]
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match, Expr.Call, Expr.Call, Expr.Match,
                     Expr.Match { Value: Expr.Call { Function: AutoImportNames.Apply } }, Expr.Call, Expr.Call, Expr.Variable]
-                    }
-                }];
+                        }
+                    }];
             bool pageRecord = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                    }
-                }];
+                }
+            }];
             bool mapDefaultCase = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                    }
-                }];
+                }
+            }];
             bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
@@ -120,10 +120,10 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }];
             bool interleavedCalls = function.Clauses is [
-            {
-                Patterns: [], Body: Expr.Sequence
-                { Items: [Expr.Call, Expr.Match, .., Expr.Call, Expr.List or Expr.Binary { Operator: ErlangOperators.Append }] }
-            }];
+                {
+                    Patterns: [], Body: Expr.Sequence
+                    { Items: [Expr.Call, Expr.Match, .., Expr.Call, Expr.List or Expr.Binary { Operator: ErlangOperators.Append }] }
+                }];
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
@@ -214,10 +214,10 @@ internal sealed partial class BeamModuleCompiler
             bool recordPredicate = function.Clauses is [{ Body: var recordBody }] && ReadRecordTest(recordBody) is not null;
             bool numericComparison = function.Clauses is [{ Body: Expr.Binary binary }] && IsNumericEquality(binary);
             bool subtraction = function.Clauses is [
-            {
-                Body: Expr.Binary { Operator: ErlangOperators.Minus }
+                {
+                    Body: Expr.Binary { Operator: ErlangOperators.Minus }
                 or Expr.Unary { Operator: ErlangOperators.Minus, Operand: not Expr.Literal }
-            }];
+                }];
             bool functionReference = function.Clauses is [{ Body: Expr.Call or Expr.Tuple or Expr.List } referenceClause]
                 && LocalFunctionEntries.Walk(referenceClause.Body).Any(expression => expression is Expr.FunctionReference);
             bool conditional = function.Clauses is [{ Body: Expr.If or Expr.Block }]
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-            {
-                Patterns: [Pattern.Variable key],
-                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+                {
+                    Patterns: [Pattern.Variable key],
+                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -512,6 +512,68 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProjectedReduction(function)
                     || TryEmitCheckedEnvironmentQueue(function, failure)
                     || TryEmitCheckedReceiver(function, failure)
+                    || TryEmitBoundOptionTail(function)
+                    || TryEmitNestedOptionRetry(function)
+                    || TryEmitCheckedListFields(function)
+                    || TryEmitNestedAssociation(function, failure)
+                    || TryEmitCheckedEffectPrefix(function, failure)
+                    || TryEmitMatchedTupleEffects(function)
+                    || TryEmitCheckedMapSelection(function)
+                    || TryEmitInsertedClosure(function)
+                    || TryEmitTerminalCheckedPipeline(function)
+                    || TryEmitPairStateFold(function)
+                    || TryEmitDelimitedCollection(function)
+                    || TryEmitPreparedPairResponse(function, failure)
+                    || TryEmitProjectedCallRows(function)
+                    || TryEmitTaggedSettingDispatch(function, failure)
+                    || TryEmitMapDefaultAfterCall(function)
+                    || TryEmitTaggedStateRows(function)
+                    || TryEmitNestedPrefixRows(function)
+                    || TryEmitMapColumnAlternatives(function)
+                    || TryEmitSearchColumns(function)
+                    || TryEmitSearchColumnDecision(function)
+                    || TryEmitCheckedProjectionBranch(function)
+                    || TryEmitCheckedForwardedEffects(function)
+                    || TryEmitClassifiedPairCall(function)
+                    || TryEmitStateReplyRows(function, failure)
+                    || TryEmitBoundAppendResult(function)
+                    || TryEmitSharedPairPrefix(function)
+                    || TryEmitPairedCursorRows(function)
+                    || TryEmitRetainedLookupEffects(function)
+                    || TryEmitPartitionedAppendRows(function)
+                    || TryEmitOptionalMapProjection(function)
+                    || TryEmitNestedOptionLookup(function)
+                    || TryEmitBoundedDelta(function)
+                    || TryEmitScaledEffect(function)
+                    || TryEmitSelectedClosures(function, failure)
+                    || TryEmitCaughtReply(function)
+                    || TryEmitProjectionPredicateResult(function)
+                    || TryEmitProjectedSingletonFilter(function)
+                    || TryEmitConditionalPairTransfer(function)
+                    || TryEmitRetainedPairTransfer(function)
+                    || TryEmitProtectedSearches(function)
+                    || TryEmitRankedCandidateLoop(function, failure)
+                    || TryEmitCheckedLinearFrame(function)
+                    || TryEmitDelimitedRangeCursor(function)
+                    || TryEmitDelimitedSearchCursor(function)
+                    || TryEmitSharedTupleTagSet(function)
+                    || TryEmitTrailingCaptures(function)
+                    || TryEmitSiblingArgumentLists(function)
+                    || TryEmitRepeatedGatherCalls(function)
+                    || TryEmitCheckedFieldGatherTail(function)
+                    || TryEmitScaledPairColumns(function, failure)
+                    || TryEmitForwardedProjectionAppend(function)
+                    || TryEmitCollectedSettingChoice(function, failure)
+                    || TryEmitListColumnDispatch(function)
+                    || TryEmitFilteredUnaryMap(function)
+                    || TryEmitLengthLimitedCatch(function)
+                    || TryEmitProtectedListRetry(function)
+                    || TryEmitRecoveredFieldGather(function)
+                    || TryEmitSearchSelection(function, failure)
+                    || TryEmitPairSearchRewrite(function, failure)
+                    || TryEmitRankedPairSearch(function, failure)
+                    || TryEmitEnvelopeCounter(function)
+                    || TryEmitOptionalFieldResponse(function)
                     || TryEmitModuleReceiverSelection(function)
                     || TryEmitBoundModulePairs(function)
                     || TryEmitModuleProjectionChain(function)
@@ -1579,7 +1641,7 @@ internal sealed partial class BeamModuleCompiler
                 || function.Clauses is [var constructionContinuation] && TryEmitConstructedCallContinuation(constructionContinuation)
                 || TryEmitIntegerTaggedAliasResult(function)
                 || TryEmitEmbeddedConstructorTail(function) || TryEmitReusedTupleCaseTail(function)
-                || TryEmitSingletonCallTupleReturns(function) || TryEmitLiteralEntryCallCase(function) || TryEmitEffectfulTupleOrAtomCase(function))
+                || TryEmitSingletonCallTupleReturns(function) || TryEmitLiteralEntryCallCase(function) || TryEmitEffectfulTupleOrAtomCase(function) || TryEmitPairLookupRoutes(function, owner.nextLabel - 2))
             {
                 return;
             }
@@ -2406,18 +2468,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -11842,10 +11904,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Variable result],
-                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                            }],
+                        {
+                            Guard: null, Patterns: [Pattern.Variable result],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                        }],
                         Catches: [var handler]
                     }
                 }
@@ -14120,7 +14182,8 @@ internal sealed partial class BeamModuleCompiler
         private bool TryEmitTerminalTaggedCase(
             Expr.Case decision,
             bool requireNestedPayload = false,
-            bool allowPreparedCallContinuation = false
+            bool allowPreparedCallContinuation = false,
+            bool requireSharedTail = false
         )
         {
             if (decision.Clauses.Count < 2)
@@ -14174,10 +14237,77 @@ internal sealed partial class BeamModuleCompiler
             }
 
             branches.Sort((left, right) => TermOrder.Compare(left.Tag, right.Tag, exact: true));
+            // Identical local tails have no call-site line instruction. Their
+            // payload bindings can differ in name but must refer to the same
+            // field, with the same saved inputs in every other position.
+            int[] representatives = Enumerable.Range(0, branches.Count).ToArray();
+            if (requireSharedTail)
+            {
+                if (payloadRegister.HasValue || !CanUseEntryTypeFacts() || recursiveClosure is not null)
+                    return false;
+
+                for (int index = branches.Count - 2; index >= 0; index--)
+                {
+                    var row = branches[index].Clause;
+                    if (row is not
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Variable input] }],
+                            Body: Expr.Call { DynamicRemote: false, Module: null } tail
+                        }
+                        || !entries.ContainsKey((tail.Function, tail.Arguments.Count))
+                        || !tail.Arguments.All(arg => arg is Expr.Variable))
+                        continue;
+
+                    for (int candidate = index + 1; candidate < branches.Count; candidate++)
+                    {
+                        if (branches[candidate].Clause is
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Variable other] }],
+                                Body: Expr.Call { DynamicRemote: false, Module: null } test
+                            }
+                            && test.Function == tail.Function && test.Arguments.Count == tail.Arguments.Count
+                            && test.Arguments.Zip(tail.Arguments).All(pair => pair.First is Expr.Variable a
+                                && pair.Second is Expr.Variable b && (a.Name == other.Name
+                                    ? b.Name == input.Name : b.Name != input.Name && a.Name == b.Name)))
+                        {
+                            representatives[index] = representatives[candidate];
+                            break;
+                        }
+                    }
+                }
+                // Sink a field used by only one distinct successor. Multiple
+                // consuming successors share a single extraction before select.
+                var consumers = branches.Where((row, index) => representatives[index] == index
+                    && !ReturnsMatchedTaggedTuple(row.Clause)).ToArray();
+                if (consumers.Length > 1 && consumers.All(row =>
+                    row.Clause.Body is Expr.Call { Module: null, DynamicRemote: false } call
+                    && entries.ContainsKey((call.Function, call.Arguments.Count))
+                    && call.Arguments.All(item => item is Expr.Variable)))
+                {
+                    payloadRegister = 2;
+                    foreach (var branch in branches)
+                    {
+                        if (!TryEmitRegisterTupleCaseArm(
+                            branch.Clause,
+                            0,
+                            branch.Clause.Body is Expr.Call,
+                            true,
+                            true,
+                            out _,
+                            payloadRegister: payloadRegister,
+                            validateOnly: true
+                        ))
+                            return false;
+                    }
+                }
+                else if (representatives.Select((representative, index) => representative == index).All(same => same))
+                    return false;
+            }
             var table = new (Atom Tag, int Label)[branches.Count];
             for (int index = table.Length - 1; index >= 0; index--)
             {
-                table[index] = (branches[index].Tag, Label());
+                int representative = representatives[index];
+                table[index] = (branches[index].Tag, representative == index ? Label() : table[representative].Label);
             }
 
             int failure = Label();
@@ -14185,6 +14315,9 @@ internal sealed partial class BeamModuleCompiler
             EmitRegisterCaseTagSelection(table, failure, payloadRegister);
             for (int index = table.Length - 1; index >= 0; index--)
             {
+                if (representatives[index] != index)
+                    continue;
+
                 Clause clause = branches[index].Clause;
                 bool tailCall = clause.Body is Expr.Call;
                 Mark(table[index].Label);
@@ -17081,10 +17214,10 @@ internal sealed partial class BeamModuleCompiler
                     JumpTo(done);
                 }
                 else if (expression.Clauses is [
-                {
-                    Guard: null, Patterns: [Pattern.Variable success],
-                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                }]
+                    {
+                        Guard: null, Patterns: [Pattern.Variable success],
+                        Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                    }]
                     && success.Name != VariableScopeNames.Wildcard && success.Name == value.Name
                     && !variables.ContainsKey(success.Name))
                 {

@@ -7,7 +7,8 @@ internal sealed partial class BeamModuleCompiler
     private byte[]? TrimLinearStackFrames(
         ReadOnlyMemory<byte> code,
         int labelCount,
-        IReadOnlySet<int>? eligibleInitializations = null
+        IReadOnlySet<int>? eligibleInitializations = null,
+        IReadOnlySet<(string Name, int Arity)>? selected = null
     )
     {
         var stackOperands = new List<(int Start, int End, int Slot)>();
@@ -69,12 +70,15 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         int stackIndex = 0;
         bool hasExceptionHandler = false;
+        bool skip = selected is not null;
         for (int end = 0; end + 1 < body.Count; end++)
         {
             byte currentOpcode = body[end].Definition.Opcode;
             if (currentOpcode == FunctionInfo)
             {
                 hasExceptionHandler = false;
+                skip = selected is not null && !selected.Contains(
+                    (atomNames[(int)body[end].Operands[1].Value - 1], (int)body[end].Operands[2].Value));
             }
             else if (currentOpcode is CatchEnter or TryEnter)
             {
@@ -88,7 +92,7 @@ internal sealed partial class BeamModuleCompiler
                 TailDynamicApply => 1,
                 _ => -1
             };
-            if (hasExceptionHandler || frameOperand < 0)
+            if (skip || hasExceptionHandler || frameOperand < 0)
             {
                 continue;
             }

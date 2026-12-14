@@ -1237,6 +1237,13 @@ internal sealed partial class BeamModuleCompiler(
         if (TrimLinearStackFrames(code, nextLabel) is { } trimmed)
         {
             code = trimmed;
+            // Each relocation strictly shrinks the frame at its exit.
+            // Recompute liveness after renumbering before trimming a later call.
+            while (checkedLinearPlans.Count != 0
+                && TrimLinearStackFrames(code, nextLabel, selected: checkedLinearPlans) is { } nextTrim)
+            {
+                code = nextTrim;
+            }
         }
 
         if (RemoveProvenRegisterMoves(code, ReadSingletonCallResults(functions, localEntries)) is { } simplified)

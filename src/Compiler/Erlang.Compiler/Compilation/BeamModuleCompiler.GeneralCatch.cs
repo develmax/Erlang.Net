@@ -801,7 +801,7 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(DynamicApply, BeamWire.UnsignedTag, plan.Arity);
             EndCatch(token, handler);
             nextSlot = token;
-            if (!TryEmitCaughtLiteralBranches(plan.Decision))
+            if (!TryEmitCaughtLiteralBranches(plan.Decision) && !TryEmitTerminalTaggedCase(plan.Decision, requireSharedTail: true))
             {
                 EmitCase(
                     plan.Decision,

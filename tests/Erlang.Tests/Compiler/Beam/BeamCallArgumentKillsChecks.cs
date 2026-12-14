@@ -2418,6 +2418,206 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPairedCursorRows = "Keep different retries distinct and merge only identical projected tail arguments.";
+
+    private static void VerifyPairedCursorRows()
+    {
+        const string source = """
+            -module(paired_routes).
+            -export([pick/3, retry/3, invoke/3, split/3, run/1, merge/3]).
+            pick([{flag,_}|T], a, V) when is_list(V) -> merge(T,V);
+            pick(T,a,V) when is_list(V) -> merge(T,V);
+            pick([{opt,on}|T], b, V) -> merge(T,V);
+            pick(T,b,V) -> merge(T,V);
+            pick(_,K,_) -> {error,{missing,K}}.
+            retry([{flag,_}|T],a,V) when is_list(V) -> merge(T,V);
+            retry(T,a,V) -> merge(T,V);
+            retry(_,K,_) -> {error,{missing,K}}.
+            merge(A,B) -> {A,B}.
+            invoke(M,A,B) ->
+                case catch M:run(A) of
+                    {ok,V} -> {ok,V};
+                    {error,V} -> merge(V,A,B);
+                    {'EXIT',Other} -> merge(Other,A,B)
+                end.
+            split(M,A,B) ->
+                case catch M:run(A) of
+                    {ok,V} -> {ok,V};
+                    {error,V} -> merge(V,A,B);
+                    {'EXIT',Other} -> merge(Other,B,A)
+                end.
+            merge(A,B,C) -> {A,B,C}.
+            run(Value) -> Value.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "paired_routes.erl"));
+        if (Body("pick").Any(item => Opcode(item) == GetTupleElement)
+            || Body("pick").Count(item => Opcode(item) == IsTaggedTuple) != 1
+            || Body("retry").Count(item => Opcode(item) == IsList) != 1
+            || Body("invoke").Count(item => Opcode(item) == TailLocalCallWithFrame) != 1
+            || Body("split").Count(item => Opcode(item) == TailLocalCallWithFrame) != 2
+            || Body("split").Count(item => Opcode(item) == GetTupleElement) != 2)
+        {
+            throw new InvalidOperationException(WrongPairedCursorRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSelectedCandidate = "Keep the selected nested list item live above the tail through allocation.";
+
+    private static void VerifySelectedCandidate()
+    {
+        const string source = """
+            -module(candidate_scan).
+            -export([choose/3]).
+            choose(_, [], none) -> missing;
+            choose(_, [], Best) -> {chosen,Best};
+            choose(S,[[Name]|Rest],Best) ->
+                case re:run(S,Name,[{capture,first}]) of
+                    {match,_} when Best =:= none -> choose(S,Rest,Name);
+                    {match,[{_,N}]} when N > length(Best) -> choose(S,Rest,Name);
+                    {match,_} -> choose(S,Rest,Best);
+                    nomatch -> choose(S,Rest,Best)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "candidate_scan.erl"));
+        var allocation = Body("choose").First(item => Opcode(item) == Allocate);
+        if (Value(Items(allocation, "Operands").First()) != 4
+            || Value(Items(allocation, "Operands").Last()) != 6)
+        {
+            throw new InvalidOperationException(WrongSelectedCandidate);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFilteredInputs = "Filter before conversion and keep the open input check and the protected retry.";
+
+    private static void VerifyFilteredInputs()
+    {
+        const string source = """
+            -module(filtered_rows).
+            -export([walk/1,open/1,format/1]).
+            walk(Xs) -> [read(X) || X <- Xs, is_list(X)].
+            read(L) when is_list(L), length(L) =< 5 ->
+                case catch list_to_integer(L) of
+                    I when is_integer(I) -> I;
+                    _ -> L
+                end;
+            read(L) when is_list(L) -> L.
+            open(L) when is_list(L), length(L) =< 5 ->
+                case catch list_to_integer(L) of
+                    I when is_integer(I) -> I;
+                    _ -> L
+                end;
+            open(L) when is_list(L) -> L.
+            format(T) ->
+                case catch io_lib:format("~s",[T]) of
+                    {'EXIT',_} -> lists:flatten(io_lib:format("~p",[T]));
+                    Good -> lists:flatten(Good)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "filtered_rows.erl"));
+        if (Body("read").Any(item => Opcode(item) == IsList)
+            || !Body("read").Any(item => Opcode(item) == GcBifOne)
+            || !Body("open").Any(item => Opcode(item) == IsList)
+            || !Body("format").Any(item => Opcode(item) == AllocateHeap)
+            || !Body("format").Any(item => Opcode(item) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongFilteredInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedArguments = "Keep derived call arguments and reuse only slots consumed before the result spill.";
+
+    private static void VerifyCheckedArguments()
+    {
+        const string source = """
+            -module(checked_values).
+            -export([run/2,project/2,spill/2,retain/2]).
+            run(P,Q) ->
+                A = {P,Q},
+                check(P,Q,A),
+                {ok,X} = read(Q),
+                [H,_|_] = parts(X),
+                finish(P,H).
+            project(R,B) ->
+                {tag,A} = R,
+                observe(R,B,A),
+                take(A),
+                [X,_|_] = parts(B),
+                finish(B,X).
+            check(P,Q,{P,Q}) -> ok.
+            observe({tag,A},_,A) -> ok.
+            take(A) -> {used,A}.
+            read({yes,X}) -> {ok,X};
+            read(Other) -> Other.
+            parts(X) -> X.
+            finish(A,B) -> {A,B}.
+            pack(X) -> {ok,[X]}.
+            spill(A,B) ->
+                {ok,[R]} = pack(B),
+                finish(parts(R),parts([A])).
+            both(L,A) -> {L,A}.
+            retain(A,B) ->
+                {ok,[R]} = pack(B),
+                finish(parts(R),both([A],A)).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_values.erl"));
+
+        bool OverwritesSource(string name)
+        {
+            object[] body = Body(name);
+            int cons = Array.FindIndex(body, item => Opcode(item) == PutList);
+            object spill = body[cons + 1];
+
+            return Opcode(spill) == Move
+                && (string)Property(Items(spill, "Operands").Last(), "Kind") == "y"
+                && Value(Items(body[cons], "Operands").First()) == Value(Items(spill, "Operands").Last());
+        }
+
+        if (!OverwritesSource("spill") || OverwritesSource("retain")
+            || new[] { "run", "project" }.Any(name => !Body(name).Any(item => Opcode(item) == Move
+                && (string)Property(Items(item, "Operands").First(), "Kind") == "y"
+                && (string)Property(Items(item, "Operands").Last(), "Kind") == "x"
+                && Value(Items(item, "Operands").Last()) == 2)))
+        {
+            throw new InvalidOperationException(WrongCheckedArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2472,6 +2672,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNativeEntries();
         VerifyReceiverSetup();
         VerifyResultCopies();
+        VerifyPairedCursorRows();
+        VerifySelectedCandidate();
+        VerifyFilteredInputs();
+        VerifyCheckedArguments();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

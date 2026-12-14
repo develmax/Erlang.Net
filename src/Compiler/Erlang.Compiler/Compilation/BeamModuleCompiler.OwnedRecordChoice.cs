@@ -36,8 +36,11 @@ internal sealed partial class BeamModuleCompiler
                 // Each ordinary operand has finished before entering the function. In a case, the
                 // selector must have succeeded before any branch runs. Do not propagate across binders.
                 return call.Arguments.OfType<Expr.RecordAccess>().Any(Checked)
-                    || caller.Clauses.Any(clause => clause.Body is Expr.Case { Value: Expr.RecordAccess selector } choice
-                        && Checked(selector) && choice.Clauses.Any(branch => HasUnshadowedInvocation(branch, call)));
+                    || caller.Clauses.Any(clause => clause.Body is Expr.Case choice
+                        && (choice.Value is Expr.RecordAccess selector && Checked(selector)
+                            || choice.Value is Expr.Call { DynamicRemote: false } probe
+                                && probe.Arguments.OfType<Expr.RecordAccess>().Any(Checked))
+                        && choice.Clauses.Any(branch => HasUnshadowedInvocation(branch, call)));
 
                 bool Checked(Expr.RecordAccess access) =>
                     access.Value is Expr.Variable input && input.Name == record.Name
