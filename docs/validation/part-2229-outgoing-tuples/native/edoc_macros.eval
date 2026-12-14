@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=edoc_macros,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Env={env,[],[],undefined,undefined,undefined,undefined,[],[]},
+[{tag,doc,4,comment,"a@b",undefined}]=M:expand_tags([{tag,doc,4,comment,"a@@b",undefined}],Env,probe),
+io:format("ok~n"),halt().

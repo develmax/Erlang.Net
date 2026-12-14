@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2229 reuses compact operand writers, tuple analysis and late scheduling against Apache-2.0 OTP beam_ssa_pre_codegen reserve_xregs and beam_ssa_codegen. No dependency change. [Validation](validation/part-2229-outgoing-tuples/README.md).
+
 Part 2228 reuses decoded compact operands, shared returns and late frame scheduling against Apache-2.0 OTP beam_ssa_codegen prefer_xregs and beam_jump. No dependency change. [Validation](validation/part-2228-live-entry-copies/README.md).
 
 Part 2227 reuses fixed tuple analysis, record projection, branch calls and protected cleanup against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2227-partitioned-replies/README.md).

@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=eunit_server,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Loop=fun Again() -> receive {command,From,Cmd}->From!{self(),Cmd},Again();stop->ok end end,
+P=spawn(Loop),
+{start,{job,super,spec,[opt]}}=M:start_test(P,super,spec,[opt]),
+{watch,{module,topic},[one]}=M:watch(P,topic,[one]),
+try M:watch(P,42,[]) of _ -> error(missing) catch error:function_clause -> ok end,P!stop,
+io:format("ok~n"),halt().

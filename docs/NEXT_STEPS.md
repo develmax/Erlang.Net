@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 21 candidates with projected fields before protected calls and record reconstruction. [Validation](validation/part-2229-outgoing-tuples/README.md).
+
 Check nested tuple construction in outgoing argument registers on the 21 remaining candidates. [Validation](validation/part-2228-live-entry-copies/README.md).
 
 Continue on 21 candidates with entry register copies and call continuations. [Validation](validation/part-2227-partitioned-replies/README.md).

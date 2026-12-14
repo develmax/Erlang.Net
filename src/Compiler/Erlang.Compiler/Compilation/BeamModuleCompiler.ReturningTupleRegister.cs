@@ -4,6 +4,176 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // The argument's fixed X register is available at the constructor
+    // only when no remaining field or argument still needs its old value.
+    private static byte[]? PlaceOutgoingTuples(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body
+    )
+    {
+        var result = new BeamOperand(BeamOperandParameters.X, 0);
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 1; index + 3 < body.Count; index++)
+        {
+            var inner = body[index];
+            if (inner.Offset < copied || inner.Definition.Opcode != PutTuple || inner.Operands[0] != result)
+            {
+                continue;
+            }
+
+            if (body[index - 1] is { Definition.Opcode: Move, Operands: [var first, var saved] } save
+                && first == result && saved is { Kind: BeamOperandParameters.X, TypeIndex: null } && saved != first
+                && body[index + 1] is { Definition.Opcode: PutTuple, Operands: [var argument, _, ..] } outer
+                && argument is { Kind: BeamOperandParameters.X, TypeIndex: null } && argument != result && argument != saved
+                && body[index + 2] is { Definition.Opcode: Move, Operands: [var restored, var target] }
+                && restored == saved && target == result && save.Offset >= copied
+                && TailArity(index + 3) is int arity && saved.Value >= arity && argument.Value < arity
+                && !inner.Operands.Skip(2).Any(op => SameProjectionRegister(op, saved))
+                && outer.Operands.Skip(2).Contains(result)
+                && outer.Operands.Skip(2).All(field => field.TypeIndex is null && field != argument && field != saved
+                    && field.Kind is BeamOperandParameters.X or BeamOperandParameters.Y or BeamOperandParameters.Atom
+                        or BeamOperandParameters.Nil or BeamOperandParameters.Integer or BeamOperandParameters.LiteralValue))
+            {
+                // The nested product now consumes its final input in place.
+                // X0 stays untouched and the scratch copy disappears.
+                output.Write(code.Span[copied..save.Offset]);
+                WriteDestination(index, argument);
+                output.WriteByte(PutTuple);
+                WriteRegister(output, argument);
+                output.WriteByte(ExtendedListOperand);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, outer.Operands[1].Value);
+                foreach (var field in outer.Operands.Skip(2))
+                {
+                    if (IsSwapRegister(field))
+                    {
+                        WriteRegister(output, field == result ? argument : field);
+                    }
+                    else
+                    {
+                        WriteTupleJoinOperand(output, field);
+                    }
+                }
+
+                copied = body[index + 3].Offset;
+                index += 2;
+                continue;
+            }
+
+            // Follow copies through independent outgoing moves, including a
+            // dead stack temporary when it is also a field of this tuple.
+            int use = index + 1;
+            while (use < body.Count && body[use] is { Definition.Opcode: Move, Operands: [var input, var dest] }
+                && !SameProjectionRegister(input, result) && !SameProjectionRegister(dest, result))
+            {
+                use++;
+            }
+
+            if (use >= body.Count || body[use] is not { Definition.Opcode: Move, Operands: [var value, var home] }
+                || value != result || !IsSwapRegister(home))
+            {
+                continue;
+            }
+
+            int last = use;
+            var outgoing = home;
+            if (home.Kind == BeamOperandParameters.Y)
+            {
+                if (!inner.Operands.Skip(2).Contains(home) || use != index + 1 || use + 1 >= body.Count
+                    || body[use + 1] is not { Definition.Opcode: Move, Operands: [var slot, var reload] } || slot != home)
+                {
+                    continue;
+                }
+
+                outgoing = reload;
+                last++;
+            }
+
+            if (outgoing is not { Kind: BeamOperandParameters.X, TypeIndex: null } || outgoing == result
+                || !CanPlace(
+                    index,
+                    use,
+                    last,
+                    home,
+                    outgoing
+                ))
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..inner.Offset]);
+            WriteDestination(index, outgoing);
+            output.Write(code.Span[body[index + 1].Offset..body[use].Offset]);
+            copied = body[last + 1].Offset;
+            index = last;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        int? TailArity(int index)
+        {
+            while (index < body.Count && body[index].Definition.Opcode == Line)
+            {
+                index++;
+            }
+
+            return index < body.Count && body[index].Definition.Opcode is
+                TailLocalCall or TailExternalCall or TailLocalCallWithFrame or TailExternalCallWithFrame
+                ? (int)body[index].Operands[0].Value : null;
+        }
+
+        bool CanPlace(
+            int tuple,
+            int use,
+            int last,
+            BeamOperand home,
+            BeamOperand outgoing
+        )
+        {
+            for (int i = tuple + 1; i < use; i++)
+            {
+                if (body[i].Operands.Any(op => SameProjectionRegister(op, outgoing)))
+                {
+                    return false;
+                }
+            }
+
+            bool replaced = false;
+            int next = last + 1;
+            while (next < body.Count && body[next] is { Definition.Opcode: Move, Operands: [var source, var dest] })
+            {
+                if (!replaced && SameProjectionRegister(source, result)
+                    || SameProjectionRegister(dest, outgoing)
+                    || home.Kind == BeamOperandParameters.Y && SameProjectionRegister(source, home))
+                {
+                    return false;
+                }
+
+                replaced |= SameProjectionRegister(dest, result);
+                next++;
+            }
+
+            return replaced && TailArity(next) is int arity && outgoing.Value < arity;
+        }
+
+        void WriteDestination(int index, BeamOperand argument)
+        {
+            int start = body[index].Offset + 1;
+            var cursor = new BeamCursor(code[start..]);
+            _ = BeamCompactReader.Read(cursor);
+            output.WriteByte(PutTuple);
+            WriteRegister(output, argument);
+            output.Write(code.Span[(start + cursor.Position)..body[index + 1].Offset]);
+        }
+    }
+
     private static byte[]? ReuseReturningTupleRegister(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body

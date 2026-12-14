@@ -1495,6 +1495,12 @@ internal sealed partial class BeamModuleCompiler(
             code = PreferEntryArgumentRegisters(code, scheduled.Body) ?? code;
         }
 
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(PutTuple)
+            && DecodeLateAtomicProjectionSlots(code, labelCount) is { } constructors)
+        {
+            code = PlaceOutgoingTuples(code, constructors.Body) ?? code;
+        }
+
         var tupleFilterResults = ReadLocalResultEntries(
             functions,
             localEntries,
