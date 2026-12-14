@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared list and option folds in make and ct_make and the 30 local residuals. Retain the 767 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2167-state-columns/README.md).
+
 Continue with shared state callbacks in TLS and DTLS and the 30 local residuals. Retain the 763 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2166-ber-cursors/README.md).
 
 Continue with shared binary cursor loops in generated ASN.1 code and the 30 local residuals. Retain the 760 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2165-guard-prefixes/README.md).

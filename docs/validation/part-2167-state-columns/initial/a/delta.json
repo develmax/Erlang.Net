@@ -1,0 +1,64 @@
+{
+  "dtls_client_connection": {
+    "total": 19,
+    "equal": 10,
+    "old": 7,
+    "gained": [
+      "downgrade/3",
+      "handle_trace/3",
+      "user_hello/3"
+    ],
+    "lost": [],
+    "changed": [
+      "downgrade/3",
+      "handle_trace/3",
+      "user_hello/3"
+    ]
+  },
+  "dtls_server_connection": {
+    "total": 21,
+    "equal": 11,
+    "old": 8,
+    "gained": [
+      "downgrade/3",
+      "handle_trace/3",
+      "user_hello/3"
+    ],
+    "lost": [],
+    "changed": [
+      "downgrade/3",
+      "handle_trace/3",
+      "user_hello/3"
+    ]
+  },
+  "tls_client_connection": {
+    "total": 21,
+    "equal": 12,
+    "old": 9,
+    "gained": [
+      "handle_trace/3",
+      "maybe_unlock_tickets/1",
+      "next_statem_state/1"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_trace/3",
+      "maybe_unlock_tickets/1",
+      "next_statem_state/1"
+    ]
+  },
+  "tls_server_connection": {
+    "total": 22,
+    "equal": 11,
+    "old": 9,
+    "gained": [
+      "choose_tls_fsm/2",
+      "handle_trace/3"
+    ],
+    "lost": [],
+    "changed": [
+      "choose_tls_fsm/2",
+      "handle_trace/3"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "dtls_client_connection": {
+    "total": 19,
+    "equal": 19,
+    "old": 7,
+    "gained": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "connection/3",
+      "downgrade/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "hello/3",
+      "init/1",
+      "initial_hello/3",
+      "user_hello/3",
+      "wait_stapling/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "connection/3",
+      "downgrade/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "hello/3",
+      "init/1",
+      "initial_hello/3",
+      "user_hello/3",
+      "wait_stapling/3"
+    ]
+  }
+}

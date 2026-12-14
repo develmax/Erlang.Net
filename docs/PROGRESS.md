@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2167 adds 4 whole-file matches and retains 763 controls. On 797 checked Windows paths, 767 match and 30 differ. [Validation](validation/part-2167-state-columns/README.md).
+
 Part 2166 adds 3 whole-file matches and retains 760 controls. On 793 checked Windows paths, 763 match and 30 differ. [Validation](validation/part-2166-ber-cursors/README.md).
 
 Part 2165 adds 7 whole-file matches and retains 753 controls. On 790 checked Windows paths, 760 match and 30 differ. [Validation](validation/part-2165-guard-prefixes/README.md).

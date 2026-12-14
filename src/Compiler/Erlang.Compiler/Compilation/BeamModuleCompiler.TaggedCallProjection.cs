@@ -343,12 +343,7 @@ internal sealed partial class BeamModuleCompiler
         private void EmitPreparedFrameTail(EntryCall tailPlan, BeamSourceLocation previous, int slots)
         {
             var tail = tailPlan.Call;
-            if (tailPlan.Module is null)
-            {
-                owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, tail.Arguments.Count);
-                owner.Operand(LabelTag, entries[(tail.Function, tail.Arguments.Count)]);
-            }
-            else
+            if (tailPlan.Module is not null)
             {
                 if (tailPlan.Module == MapModuleNames.Module)
                 {
@@ -356,11 +351,14 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 owner.EmitCallLine(tail, previous);
-                owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, tail.Arguments.Count);
-                owner.Operand(BeamWire.UnsignedTag, owner.Import(tailPlan.Module, tail.Function, tail.Arguments.Count));
             }
 
-            owner.Operand(BeamWire.UnsignedTag, slots);
+            EmitTerminalCallTail(
+                tail,
+                tailPlan.Module,
+                true,
+                slots
+            );
         }
 
         private bool TryEmitEntryTaggedCallTuple(Clause clause)

@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=dtls_client_connection,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[state_functions,state_enter]=M:callback_mode(),
+{keep_state,st}=M:user_hello(enter,old,st),
+{keep_state,st}=M:downgrade(enter,old,st),
+{error,function_clause}=Reason(fun()->M:init([]) end),
+{error,function_clause}=Reason(fun()->M:handle_trace(hbn,{call,{M,connection,[info,a]}},st) end),
+{Text,st}=M:handle_trace(hbn,{call,{M,connection,[info,{sample,7},st]}},st),
+true=is_list(Text),
+io:format("~s~n",[Text]),
+io:format("ok ~p~n",[M]),halt().

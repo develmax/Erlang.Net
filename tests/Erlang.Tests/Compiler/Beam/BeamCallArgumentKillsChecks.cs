@@ -4813,6 +4813,133 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedEventFields = "Event selection must preserve the open record check and avoid allocating for a direct tail.";
+
+    private static void VerifyNestedEventFields()
+    {
+        const string source = """
+            -module(beam_event_columns).
+            -record(box,{payload}).
+            -export([relay/3, transition/3, version/1, unchecked/1, trusted/1, untrusted/1]).
+
+            relay(arrive,_,State) -> {keep,State};
+            relay(info,Event,State) -> pass(Event,relay,State);
+            relay(Kind,Event,State) -> forward(relay,Kind,Event,State).
+
+            transition(arrive,_,State) -> {keep,State};
+            transition(info,Event,State) -> pass(Event,transition,State);
+            transition({request,From},{replace,Payload},#box{payload=Map}=State) ->
+                {next,active,State#box{payload = Map#{field=>Payload}},[{later,{request,From},repeat}]};
+            transition(Kind,Event,State) -> forward(transition,Kind,Event,State).
+
+            version(#{items := [_|_] = List}) -> singleton(List).
+            singleton([Item]) -> case inspect(Item) of {7,8} -> accepted; _ -> ignored end;
+            singleton(_) -> ignored.
+
+            unchecked([Item]) -> case inspect(Item) of {7,8} -> accepted; _ -> ignored end;
+            unchecked(_) -> ignored.
+
+            trusted(#box{}=State) -> inner(State).
+            inner(#box{payload=#{kind:=enabled,value:=Value}}) -> pair(self(),Value);
+            inner(_) -> ignored.
+
+            untrusted(#box{payload=#{kind:=enabled,value:=Value}}) -> pair(self(),Value);
+            untrusted(_) -> ignored.
+
+            pair(A,B) -> {A,B}.
+            inspect(Item) -> Item.
+            pass(Event,Action,State) -> {Event,Action,State}.
+            forward(Action,Kind,Event,State) -> {Action,Kind,Event,State}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_event_columns.erl"));
+        if (!Body("relay").Any(op => Opcode(op) == SelectValue)
+            || Body("relay").Any(op => Opcode(op) == Allocate)
+            || Body("inner").Any(op => Opcode(op) == IsTaggedTuple)
+            || !Body("untrusted").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongNestedEventFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongTransferredProducts = "Only fresh outer and inner records may be updated in place. Both tails must resolve to the emitted entry.";
+
+    private static void VerifyTransferredProducts()
+    {
+        const string source = """
+            -module(transferred_products).
+            -export([step/3,open/2]).
+            -record(pair,{a,b}).
+            -record(cfg,{fmt}).
+            -record(cache,{version,stamp}).
+            -record(row,{pair,cfg,cache,table}).
+            step(arrive,_,State) -> {keep,State};
+            step(info,Msg,State) -> pass(Msg,step,State);
+            step(cast,{update,V},#row{cache=Old,table=T}=State) ->
+                close(State#row{cache=Old#cache{version=next},table=T#{field=>V}},[]);
+            step({request,From},{replace,V},#row{table=T}=State) ->
+                {next,active,State#row{table=T#{field=>V}},[{later,{request,From},repeat}]};
+            step(Kind,Msg,State) -> forward(step,Kind,Msg,State).
+            close(#row{pair=#pair{a=A,b=B},cfg=#cfg{fmt=Fmt},cache=Old,table=T}=S,Extra) ->
+                Start=initial(),
+                Enc=pack(Start,Fmt),
+                Clock=reset(),
+                {Out,Changes}=combine(Enc,Fmt,T),
+                send(A,B,Out),
+                New=S#row{table=Changes,cache=Old#cache{stamp=Clock}},
+                forward(done,ok,New,Extra).
+            open(#row{pair=#pair{a=A,b=B},cfg=#cfg{fmt=Fmt},cache=Old,table=T}=S,Extra) ->
+                Start=initial(),
+                Enc=pack(Start,Fmt),
+                Clock=reset(),
+                {Out,Changes}=combine(Enc,Fmt,T),
+                send(A,B,Out),
+                New=S#row{table=Changes,cache=Old#cache{stamp=Clock}},
+                forward(done,ok,New,Extra).
+            pass(Event,Action,State) -> {Event,Action,State}.
+            forward(Action,Kind,Event,State) -> {Action,Kind,Event,State}.
+            initial() -> start.
+            pack(X,F) -> {X,F}.
+            reset() -> seen.
+            combine(_,bad,_) -> error_result;
+            combine(Enc,_,Table) -> {Enc,Table}.
+            send(A,B,X) -> {A,B,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "transferred_products.erl"));
+        var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+        var target = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "forward");
+        int entry = (int)Property(target, "EntryLabel");
+
+        bool UpdatesInPlace(object instruction) => Opcode(instruction) == UpdateRecord
+            && atoms[(int)Value(Items(instruction, "Operands").First())] == "inplace";
+
+        bool Forwards(object instruction) => Opcode(instruction) == TailLocalCallWithFrame
+            && Value(Items(instruction, "Operands").ElementAt(1)) == entry;
+
+        if (Body("close").Count(UpdatesInPlace) != 2 || Body("open").Any(UpdatesInPlace)
+            || !Body("close").Any(Forwards) || !Body("open").Any(Forwards))
+        {
+            throw new InvalidOperationException(WrongTransferredProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -4919,6 +5046,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCursorResume();
         VerifyCheckedMembers();
         VerifyOptionalLengths();
+        VerifyNestedEventFields();
+        VerifyTransferredProducts();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

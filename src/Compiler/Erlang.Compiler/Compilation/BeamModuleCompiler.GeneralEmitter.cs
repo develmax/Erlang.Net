@@ -938,6 +938,10 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitCapturedReceiverScope(function)
                     || TryEmitCapturedProjectionChain(function)
                     || TryEmitOffsetProjections(function)
+                    || TryEmitTransferredProduct(function, failure)
+                    || TryEmitPairedEventRows(function)
+                    || TryEmitNestedResultColumns(function)
+                    || TryEmitPairedColumnSelection(function)
                     || TryEmitFiniteSelectorUse(function)
                     || TryEmitBooleanLookupBranches(function)
                     || TryEmitDictionaryConstructors(function)
@@ -963,6 +967,14 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitGroupedProjectedProducts(function, failure)
                     || TryEmitOrderedRecordReplacement(function)
                     || TryEmitRemainderReceiverArms(function)
+                    || TryEmitLocalPatternSelection(function)
+                    || TryEmitSimpleEventColumns(function)
+                    || TryEmitNestedArgumentRows(function, failure)
+                    || TryEmitNestedTailColumns(function)
+                    || TryEmitProtectedDispatch(function)
+                    || TryEmitGroupedActionEvents(function)
+                    || TryEmitProtectedInitialization(function, failure)
+                    || TryEmitRequestArities(function)
                     || TryEmitClosedPayloadCase(function)
                     || TryEmitBoundLambdaAppend(function)
                     || TryEmitBranchPairPipelines(function)
@@ -8682,17 +8694,16 @@ internal sealed partial class BeamModuleCompiler
             {
                 LoadCallArguments(call.Arguments, null, orderSimpleOperands: true);
             }
-            EmitFramedLocalTail(call.Arguments.Count, entry);
+            EmitFramedLocalTail(call, entry);
 
             return true;
         }
 
-        private void EmitFramedLocalTail(int arity, int entry)
+        private void EmitFramedLocalTail(Expr.Call call, int entry)
         {
-            // OTP does not emit a call-site line for a local tail call.
-            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, arity);
-            owner.Operand(LabelTag, entry);
-            owner.Operand(BeamWire.UnsignedTag, frameSize);
+            // A preceding function can change size between the layout probe and emission.
+            int arity = call.Arguments.Count;
+            EmitTailLocal(owner.LocalCallTarget(call.Function, arity, entry), arity, frameSize);
         }
 
         private void EmitAppend(Expr.Binary append, bool tail)
@@ -9453,9 +9464,7 @@ internal sealed partial class BeamModuleCompiler
             EmitEntryCall(plan);
             EmitTupleWithX0(operands, destination);
             owner.EmitOrderedTailMoves([], constants, stackMoves);
-            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, tail.Arguments.Count);
-            owner.Operand(LabelTag, entry);
-            owner.Operand(BeamWire.UnsignedTag, copies.Count);
+            EmitTailLocal(owner.LocalCallTarget(tail.Function, tail.Arguments.Count, entry), tail.Arguments.Count, copies.Count);
 
             return true;
 
@@ -10173,8 +10182,9 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (plan.Module is null)
                 {
-                    owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, arity);
-                    owner.Operand(LabelTag, entries[(plan.Call.Function, arity)]);
+                    EmitFramedLocalTail(plan.Call, entries[(plan.Call.Function, arity)]);
+
+                    return true;
                 }
                 else
                 {
@@ -17205,7 +17215,7 @@ internal sealed partial class BeamModuleCompiler
                 valueTag: XRegisterTag
             );
             Load(saved);
-            EmitFramedLocalTail(fallback.Arguments.Count, entry);
+            EmitFramedLocalTail(fallback, entry);
 
             Mark(identity);
             owner.EmitFrameReturn(frameSize);
@@ -17213,7 +17223,7 @@ internal sealed partial class BeamModuleCompiler
             Mark(handler);
             owner.Op(TryCase, YRegisterTag, token);
             Load(saved);
-            EmitFramedLocalTail(fallback.Arguments.Count, entry);
+            EmitFramedLocalTail(fallback, entry);
 
             return true;
         }

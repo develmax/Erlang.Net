@@ -103,7 +103,7 @@ internal sealed partial class BeamModuleCompiler
                 argument is Expr.Variable variable && variable.Name == low.Variable
                     ? new Expr.Literal(low.Key) : argument).ToArray();
             LoadCallArguments(arguments, null, orderSimpleOperands: true);
-            EmitFramedLocalTail(second.Arguments.Count, secondEntry);
+            EmitFramedLocalTail(second, secondEntry);
 
             Mark(fallbackArm);
             if (fallback.Name != VariableScopeNames.Wildcard)
