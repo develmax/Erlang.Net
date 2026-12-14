@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=ssh_system_sup,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[connections]=M:ssh_dbg_trace_points(),
+[c]=M:ssh_dbg_flags(connections),
+{error,function_clause}=Reason(fun()->M:stop_listener(invalid) end),
+{error,function_clause}=Reason(fun()->M:start_connection(unknown_role,none,none,#{}) end),
+{error,not_found}=M:get_daemon_listen_address(no_such_test_pid),
+{error,bad_daemon_ref}=M:get_acceptor_options(no_such_test_pid),
+io:format("ok ~p~n",[M]),halt().

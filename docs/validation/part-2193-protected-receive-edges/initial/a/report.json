@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_system_sup.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_system_sup.erl",
+      "Detail": "Original length 20268, generated length 20240. AtU8 1158-\u003E1145, Code 2854-\u003E2845, ImpT 328-\u003E316, FunT 52-\u003E52, Attr 98-\u003E98, Line 164-\u003E166",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

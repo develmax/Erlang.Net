@@ -10718,6 +10718,300 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedReferenceWait = "Keep the fresh receive reference live until a matching message, timeout or skipped wait.";
+
+    private static void VerifyProtectedReferenceWait()
+    {
+        const string source = """
+            -module(ticket_flow).
+            -export([submit/5,prepare/5,start/2,finish/4,clean/2]).
+            submit(Owner,Manager,Flag,Payload,Mode) ->
+                Ticket = make_ref(),
+                Params = ?MODULE:prepare(options,[{caller,self()}],Mode,test,5),
+                case ?MODULE:start(Manager,#{token=>Ticket,task=>{run,[Owner,Ticket,Payload,Params]},flag=>Flag}) of
+                    {started,_} ->
+                        try
+                            receive
+                                {ready,Ticket,Client} -> ?MODULE:finish(Client,Owner,Payload,Params)
+                            after 50 -> error(expired)
+                            end
+                        catch
+                            error:{badmatch,{failed,Reason}} -> {failed,Reason};
+                            error:expired ->
+                                ?MODULE:clean(Manager,Ticket),
+                                {failed,late}
+                        end;
+                    Other -> Other
+                end.
+            prepare(options,[{caller,P}],X,test,5) when P =:= self() -> X.
+            start(reject,_) -> denied;
+            start(slow,_) -> {started,slow};
+            start(P,#{token:=T,task:={run,[owner,T,msg,_]},flag:=true}) ->
+                self() ! {ready,T,P},
+                {started,P}.
+            finish(_,_,_,fail) -> error({badmatch,{failed,no}});
+            finish(_,_,_,panic) -> error(unexpected);
+            finish(_,_,_,cancel) -> throw(stop);
+            finish(Client,O,V,M) -> {Client,O,V,M}.
+            clean(M,T) when is_reference(T) -> put(cleaned,M).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "ticket_flow.erl"));
+        if (!Body("submit").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
+            || Body("submit").Count(op => Opcode(op) == ReceiveMarkerReserve) != 1
+            || Body("submit").Count(op => Opcode(op) == ReceiveMarkerBind) != 1
+            || Body("submit").Count(op => Opcode(op) == ReceiveMarkerUse) != 1
+            || Body("submit").Count(op => Opcode(op) == ReceiveMarkerClear) != 3
+            || !Body("submit").Any(op => Opcode(op) == TryCase)
+            || !Body("submit").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongProtectedReferenceWait);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedLookupExits = "Keep mismatch and exception exits distinct and limit the protected region to the lookup.";
+
+    private static void VerifyProtectedLookupExits()
+    {
+        const string source = """
+            -module(protected_choices).
+            -export([lookup/1, operate/1, fields/2, acquire/1, resume/2]).
+            seek(K,L) -> lists:keyfind(K,2,L).
+            lookup(L) ->
+                try seek(root,L) of
+                    {{item,A},_,_} -> {found,A};
+                    _ -> {miss,absent}
+                catch _:_ -> {miss,absent}
+                end.
+            operate(L) when is_list(L) ->
+                {Id,_,_} = seek(root,L),
+                check(L,Id),
+                done(L,Id).
+            check(_,forbidden) -> throw(blocked);
+            check(_,_) -> pass.
+            done(_,Id) -> {done,Id}.
+
+            fields(S,A={edge,_}) ->
+                try
+                    {row,#{payload:={spec,read,[_,X]}}} = source(S,{box,A}),
+                    {field,X}
+                catch _:_ -> invalid
+                end.
+            source(fail,_) -> exit(failed);
+            source(S,{box,{edge,V}}) -> {row,#{payload=>{spec,S,V}}}.
+            acquire(L) ->
+                case lookup(L) of
+                    {found,A} -> fields(read,A);
+                    {miss,absent} -> unknown
+                end.
+
+            resume(L,N) ->
+                case lookup(L) of
+                    {found,A} ->
+                        try stop(L) of
+                            yes ->
+                                C = step(N),
+                                send_result(L,A,C)
+                        catch
+                            error:_Reason ->
+                                C = step(N),
+                                send_result(L,A,C)
+                        end;
+                    {miss,R} -> {miss,R}
+                end.
+            stop([{_,_,throw_it}|_]) -> throw(failed);
+            stop([{_,_,exit_it}|_]) -> exit(stopped);
+            stop([{_,_,crash}|_]) -> error(problem);
+            stop([{_,_,unexpected}|_]) -> no;
+            stop(_) -> yes.
+            step(N) -> N+2.
+            send_result(_,A,C) -> {A,C}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_choices.erl"));
+        if (!Body("lookup").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("operate").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("resume").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("fields").Any(op => Opcode(op) == TryEnd)
+            || !Body("acquire").Any(op => Opcode(op) == SelectValue)
+            || Body("resume").Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongProtectedLookupExits);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSingletonMapBranches = "Retain the selector through the last failing comparison and allocate both sibling values before constructing the map.";
+
+    private static void VerifySingletonMapBranches()
+    {
+        const string source = """
+            -module(optional_routes).
+            -export([enabled/1, change/1, prepare/1, join/3, route/2]).
+            read(_,_,unset,F,_,_) -> F();
+            read(_,_,V,_,_,_) -> V.
+            enabled(X) -> missing =/= read(k,flag,X,fun() -> missing end,source,4).
+            change(X) ->
+                {_Unused,A,B,_Other} = read(k,value,X,fun() -> none end,source,5),
+                case select(A,B,X) of
+                    {found,{U,V}} ->
+                        {_First,_Second,Out} = finish(V,U,X),
+                        Out;
+                    Error={failed,_} -> Error
+                end.
+            select(bad,B,_) -> {found,B};
+            select(fail,B,_) -> {failed,B};
+            select(A,B,_) -> {found,{A,B}}.
+            finish(invalid,_,_) -> wrong;
+            finish(V,U,X) -> {one,two,{V,U,X}}.
+            prepare([A,B]) ->
+                effect(stage,start),
+                Meta = #{color=>blue,mode=>some},
+                Row = case enabled(B) of
+                    false -> [make(_Who=self(),A,B)];
+                    _ -> []
+                end,
+                {ready,{Meta,Row}}.
+            effect(X,Y) -> {X,Y}.
+            make(Who,A,B) -> {Who,A,B}.
+            lookup(K,L) -> lists:keyfind(K,1,L).
+            join(L,X,Y) ->
+                case lookup(slot,L) of
+                    {_,_,busy,_} -> {no,again};
+                    false ->
+                        Entry = make(L,X,Y),
+                        case install(L,Entry) of
+                            {done,_Status} -> {ready,L};
+                            {failed,Why} -> {failed,Why}
+                        end
+                end.
+            install(_,{_,_,R}) -> R.
+            route(L,C) ->
+                case unique(L) of
+                    {one,{A,B}} -> make(A,B,C);
+                    {other,empty} ->
+                        effect(token,#{id=>{marker,L},leaves=>{scope,kind,[L,C]},fixed=>yes})
+                end.
+            unique(L) ->
+                case rows(L) of
+                    [{A,B}] -> {one,{A,B}};
+                    [] -> {other,empty};
+                    [_,_|_] -> {other,many}
+                end.
+            rows([]) -> [];
+            rows([A|R]) -> [{A,idx}|rows(R)].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "optional_routes.erl"));
+        if (!Body("prepare").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("join").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("unique").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("change").Any(op => Opcode(op) == TrimFrame)
+            || !Body("route").Any(op => Opcode(op) == PutMapAssoc)
+            || !Body("route").Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongSingletonMapBranches);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRecordFilterProjections = "Keep both sibling projections ahead of the nested tag check and preserve wildcard guard exits.";
+
+    private static void VerifyRecordFilterProjections()
+    {
+        const string source = """
+            -module(filtered_pairs).
+            -export([select/1, single/1, route/4, malformed/1]).
+            -record(cell,{label,amount}).
+            -record(query,{label,amount}).
+
+            rows(normal) ->
+                [malformed,{{link,{cell,blue,2}},one,live,a},
+                 {{link,{cell,blue,3}},two,live,b},{{link,{other,blue,2}},wrong,live,c},
+                 {{link,short},tiny,live,d},{{link,{cell,blue,2}},hidden,dead,e}];
+            rows(bad) -> [ignored|broken].
+
+            select(#query{label=L,amount=N}) ->
+                [{Id,C} || {{link,C},Id,live,_} <- rows(normal),
+                           L == all orelse C#cell.label == L,
+                           N == all orelse C#cell.amount == N].
+
+            malformed(#query{label=L,amount=N}) ->
+                [{Id,C} || {{link,C},Id,live,_} <- rows(bad),
+                           L == all orelse C#cell.label == L,
+                           N == all orelse C#cell.amount == N].
+
+            single(Q) ->
+                case select(Q) of
+                    [{Id,Cell}] -> {hit,{Id,Cell}};
+                    [] -> {miss,empty};
+                    [_,_|_] -> {miss,several}
+                end.
+
+            resolve(Q,Default) ->
+                case single(Q) of
+                    {hit,{Id,_Cell}} -> {hit,Id};
+                    {miss,empty} -> use_default(Q,Default);
+                    {miss,Reason} -> {miss,Reason}
+                end.
+
+            use_default(_,unavailable) -> absent;
+            use_default(_,Default) -> {hit,Default}.
+
+            route(Mode=direct,_,Arg,Opt) ->
+                finish(Mode,base,raw,Arg,Opt);
+            route(Mode=lookup,Q=#query{},Arg,Opt) ->
+                case resolve(Q,Opt) of
+                    {hit,Id} -> finish(Mode,Id,found,Arg,Opt);
+                    Other -> Other
+                end.
+
+            finish(M,Id,K,A,O) -> {M,Id,K,A,O}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "filtered_pairs.erl"));
+        if (!Body("select").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("single").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("resolve").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("-select/1-lc$^0/1-0-").TakeWhile(op => Opcode(op) != IsTaggedTuple).Count(op => Opcode(op) == GetTupleElement) != 2
+            || Body("-select/1-lc$^0/1-0-").Count(op => Opcode(op) == ExactNotEqualTest) != 2)
+        {
+            throw new InvalidOperationException(WrongRecordFilterProjections);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -10915,6 +11209,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyConsHeadPaths();
         VerifyForwardedKeyColumns();
         VerifyStructuralMapProof();
+        VerifyProtectedReferenceWait();
+        VerifyProtectedLookupExits();
+        VerifySingletonMapBranches();
+        VerifyRecordFilterProjections();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

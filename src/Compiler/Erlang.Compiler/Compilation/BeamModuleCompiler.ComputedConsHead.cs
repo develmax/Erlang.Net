@@ -8,7 +8,8 @@ internal sealed partial class BeamModuleCompiler
         Expr.Call root,
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions,
         int arity,
-        Atom? tag
+        Atom? tag,
+        bool allowNonReturning = false
     )
     {
         if (OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 })
@@ -27,6 +28,8 @@ internal sealed partial class BeamModuleCompiler
         {
             switch (value)
             {
+                case Expr.Call exit when allowNonReturning && IsKnownNonreturningLocalResult(exit):
+                    break;
                 case Expr.Call { Module: null, DynamicRemote: false } call:
                     var key = (call.Function, call.Arguments.Count);
                     if (!functions.TryGetValue(key, out var producer) || IsDeclaredNative(key)

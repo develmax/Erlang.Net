@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2193 adds ssh_system_sup. The same build matches 300 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2193-protected-receive-edges/README.md).
+
 Part 2192 adds proplists. The same build matches 299 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2192-keyed-list-guards/README.md).
 
 Part 2191 adds rec_env. The same build matches 298 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2191-cons-arity-dispatch/README.md).

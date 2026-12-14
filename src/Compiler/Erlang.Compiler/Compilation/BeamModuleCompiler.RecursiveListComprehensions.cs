@@ -231,21 +231,21 @@ internal sealed partial class BeamModuleCompiler
             && mapper is
             {
                 SelfName: null, Clauses: [
-                {
-                    Guard: null, Patterns: [Pattern.Variable source],
-                    Body: Expr.Call
                     {
-                        DynamicRemote: false, Arguments: [Expr.ListComprehension
+                        Guard: null, Patterns: [Pattern.Variable source],
+                        Body: Expr.Call
                         {
-                            Items: [Expr.Tuple output],
-                            Qualifiers: [ComprehensionQualifier.Generator
+                            DynamicRemote: false, Arguments: [Expr.ListComprehension
                             {
-                                Strict: false,
-                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
-                            }]
-                        } nested]
-                    }
-                }]
+                                Items: [Expr.Tuple output],
+                                Qualifiers: [ComprehensionQualifier.Generator
+                                {
+                                    Strict: false,
+                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                                }]
+                            } nested]
+                        }
+                    }]
             }
             && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
             && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
@@ -1430,6 +1430,24 @@ internal sealed partial class BeamModuleCompiler
             .Where(free.Remove)
             .Concat(free.Order(StringComparer.Ordinal))
             .ToArray();
+        // Match the capture order of record fields bound in the head when
+        // the entire environment consists of these projected filter keys.
+        // Change both the entry and the recursive call at the same point.
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && captures.Length > 1
+            && parentClause is { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom }, ..] columns }] }
+            && columns.Count == captures.Length + 1 && ReferenceEquals(parentClause.Body, comprehension)
+            && comprehension.Qualifiers.Count == captures.Length + 1
+            && comprehension.Qualifiers.Skip(1).All(qualifier => qualifier is ComprehensionQualifier.Filter
+            {
+                Expression: Expr.Binary { Operator: ErlangOperators.OrElse, Right: Expr.Binary { Left: Expr.RecordAccess } }
+            }))
+        {
+            var projected = columns.Skip(1).OfType<Pattern.Variable>().Select(field => field.Name).Reverse().ToArray();
+            if (projected.Length == captures.Length && captures.ToHashSet(StringComparer.Ordinal).SetEquals(projected))
+            {
+                captures = projected;
+            }
+        }
         if (captures.Length + 1 >= FirstReservedXRegister)
         {
             return null;
@@ -2248,7 +2266,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -2283,13 +2301,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle

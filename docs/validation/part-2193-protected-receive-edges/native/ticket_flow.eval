@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=ticket_flow,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+self() ! {ready,make_ref(),old},
+{client,owner,msg,ok}=M:submit(owner,client,true,msg,ok),
+receive {ready,_,old}->ok after 0->error(missing) end,
+denied=M:submit(owner,reject,true,msg,ok),
+{failed,no}=M:submit(owner,client,true,msg,fail),
+{error,unexpected}=Reason(fun()->M:submit(owner,client,true,msg,panic) end),
+{throw,stop}=Reason(fun()->M:submit(owner,client,true,msg,cancel) end),
+undefined=get(cleaned),{failed,late}=M:submit(owner,slow,true,msg,ok),slow=get(cleaned),
+io:format("ok ~p~n",[M]),halt().

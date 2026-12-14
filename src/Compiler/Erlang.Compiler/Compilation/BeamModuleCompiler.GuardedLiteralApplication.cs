@@ -145,13 +145,24 @@ internal sealed partial class BeamModuleCompiler
             Expr.Map map,
             int slots,
             Dictionary<string, (int Tag, int Register)> values,
-            Dictionary<string, Term> bindings
+            Dictionary<string, Term> bindings,
+            int outputRegister = 2,
+            bool allowSiblings = false,
+            int retainedPrefix = 0
         )
         {
-            var fields = new SortedDictionary<Atom, Term?>(MapKeyOrder);
+            int scratch = retainedPrefix;
+            var fields = new SortedDictionary<Atom, Action>(MapKeyOrder);
             var live = values.Values.Where(value => value.Tag == XRegisterTag).Select(value => value.Register).ToHashSet();
             var steps = new List<Action>();
             int words = 0;
+            // Keep completed constructors below the next scratch register.
+            // Extra siblings may only read immutable stack inputs.
+            if (allowSiblings && live.Count != 0)
+            {
+                return null;
+            }
+
             bool built = false;
             foreach (var field in map.Fields)
             {
@@ -159,10 +170,18 @@ internal sealed partial class BeamModuleCompiler
                     return null;
 
                 if (AttributeLiteral.TryNormalizeConstant(field.Value, out var literal, bindings))
-                    fields.Add(key, literal);
-                else if (!built && Build(field.Value, 0))
                 {
-                    fields.Add(key, null);
+                    fields.Add(key, () => owner.LiteralOperand(literal));
+                }
+                else if (retainedPrefix != 0 && field.Value is Expr.Variable variable
+                    && values.TryGetValue(variable.Name, out var saved) && saved.Tag == YRegisterTag)
+                {
+                    fields.Add(key, () => owner.Operand(YRegisterTag, slots - 1 - saved.Register));
+                }
+                else if ((!built || allowSiblings) && Build(field.Value, scratch))
+                {
+                    int completed = scratch++;
+                    fields.Add(key, () => owner.Operand(XRegisterTag, completed));
                     built = true;
                 }
                 else
@@ -181,17 +200,14 @@ internal sealed partial class BeamModuleCompiler
                     false,
                     0,
                     null,
-                    1,
+                    scratch,
                     fields.Count,
-                    destination: 2
+                    destination: outputRegister
                 );
-                foreach (var (key, term) in fields)
+                foreach (var (key, emitField) in fields)
                 {
                     owner.LiteralOperand(key);
-                    if (term is null)
-                        owner.Operand(XRegisterTag, 0);
-                    else
-                        owner.LiteralOperand(term);
+                    emitField();
                 }
             }
             );
