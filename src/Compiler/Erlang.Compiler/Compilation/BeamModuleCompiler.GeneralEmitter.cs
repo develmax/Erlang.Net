@@ -87,38 +87,38 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }];
             bool pageRecord = function.Clauses is [
-            {
-                Body: Expr.Sequence
-                {
-                    Items: [
-                Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
-                }
-            }];
-            bool mapDefaultCase = function.Clauses is [
-            {
-                Body: Expr.Sequence
-                {
-                    Items: [
-                Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                }
-            }];
-            bool detailPage = function.Clauses is [
                 {
                     Body: Expr.Sequence
                     {
                         Items: [
+                Expr.Call, Expr.Call, Expr.Match, Expr.Call, Expr.Call, Expr.Tuple { Items: [Expr.Variable, Expr.RecordConstruction] }]
+                    }
+                }];
+            bool mapDefaultCase = function.Clauses is [
+                {
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
+                    }
+                }];
+            bool detailPage = function.Clauses is [
+            {
+                Body: Expr.Sequence
+                {
+                    Items: [
                 Expr.Match, Expr.Call { Module: not null, Arguments: [Expr.Variable, Expr.Literal, Expr.Variable] }
             ]
-                    }
-                }] || function.Clauses is [
-                    {
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                }
+            }] || function.Clauses is [
+            {
+                Body: Expr.Sequence
+                {
+                    Items: [
                 Expr.Match, Expr.Match, Expr.Match { Value: Expr.Call { Arguments: [_, _, _, Expr.Call] } }, Expr.Call
             ]
-                        }
-                    }];
+                }
+            }];
             bool interleavedCalls = function.Clauses is [
                 {
                     Patterns: [], Body: Expr.Sequence
@@ -546,6 +546,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitBoundedBinaryRecord(function)
                     || TryEmitCheckedBinaryPrefix(function, failure)
                     || TryEmitListCallbackContinuation(function, failure)
+                    || TryEmitEntryPredicate(function)
                     || TryEmitTaggedCallColumns(function, failure)
                     || TryEmitProtectedListCursor(function, failure)
                     || TryEmitRepeatedPairProjection(function, failure)
@@ -8720,14 +8721,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
-                                {
-                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Type: BitSegmentTypes.Integer,
-                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                        Size: Expr.Variable width
-                                    }
-                                }]
+                                        Value: Pattern.Variable number, Specification:
+                                        {
+                                            Type: BitSegmentTypes.Integer,
+                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                            Size: Expr.Variable width
+                                        }
+                                    }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result
@@ -12810,10 +12811,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable result],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                        }],
+                            {
+                                Guard: null, Patterns: [Pattern.Variable result],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                            }],
                         Catches: [var handler]
                     }
                 }
@@ -16848,6 +16849,45 @@ internal sealed partial class BeamModuleCompiler
                 _ => false
             };
 
+        private static Term? ReadExactPredicate(Expr.Case expression)
+        {
+            return expression.Clauses is [
+            {
+                Guard: null, Patterns: [var pattern],
+                Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }
+            },
+            {
+                Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }],
+                Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }
+            }
+            ] ? ReadClosedPattern(pattern) : null;
+        }
+
+        // A direct call can be planned before the selector enters the general
+        // case emitter. Feed its comparison through the same entry-call logic.
+        private bool TryEmitEntryPredicate(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [{ Guard: null, Body: Expr.Case { Value: Expr.Call producer } choice } clause]
+                || ReadExactPredicate(choice) is not { } constant)
+            {
+                return false;
+            }
+
+            var predicate = new Expr.Binary(ErlangOperators.ExactEqual, producer, new Expr.Literal(constant));
+
+            return TryEmitEntryCallComparison(clause with { Body = predicate });
+        }
+
+        private void EmitExactPredicate(Term key)
+        {
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.ExactEqual, 2));
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(key);
+            owner.Operand(XRegisterTag, 0);
+        }
+
         private bool TryCaseSelection(
             Expr.Case expression,
             int? input,
@@ -16861,6 +16901,23 @@ internal sealed partial class BeamModuleCompiler
             List<(int Position, int? Source)>? ownedResult = null
         )
         {
+            // beam_ssa_opt:redundant_br. The selector is already evaluated.
+            // Exact comparison is total and produces the value on both
+            // edges. A guard, effect, binding or continuation needs its edge.
+            if (input is null && branchContinuation is null && ownedResult is null
+                && reservedBooleanLabels is null && deferredBooleanFailures is null
+                && !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && ReadExactPredicate(expression) is { } matchedConstant)
+            {
+                EmitExactPredicate(matchedConstant);
+                if (returnResult)
+                {
+                    owner.EmitFrameReturn(frameSize);
+                }
+
+                return true;
+            }
+
             bool booleanPair = IsBooleanCase(expression);
             var fallback = expression.Clauses[^1].Patterns is [Pattern.Variable final] ? final : null;
             bool directAtomCall = !preparedInput && !booleanPair && !owner.ModuleOptimizationDisabled
@@ -17710,24 +17767,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items:
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                        }],
-                        Body: Expr.Call
-                        {
-                            Module: null,
-                            DynamicRemote: false,
-                            Arguments: [Expr.Variable caughtInput]
-                        } caught
-                    }
+                            }],
+                            Body: Expr.Call
+                            {
+                                Module: null,
+                                DynamicRemote: false,
+                                Arguments: [Expr.Variable caughtInput]
+                            } caught
+                        }
                     ]
                 }
                 || input.Name != caughtInput.Name

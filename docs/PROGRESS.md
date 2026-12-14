@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2185 improves exact predicates in the direct emitter. The same build matches 295 of 341 checked Windows images with no loss. Another 1,025 paths remain outside the sample. [Validation](validation/part-2185-redundant-branches/README.md).
+
 Part 2184 adds http_transport. The same build matches 295 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2184-tagged-call-columns/README.md).
 
 Part 2183 adds httpd. The same build matches 294 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2183-guarded-service-calls/README.md).

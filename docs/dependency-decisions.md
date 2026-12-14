@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2185 reuses C# closed-pattern extraction, entry call planning and exact term comparisons and SDK collections. Apache-2.0 OTP beam_ssa_opt redundant_br and beam_core_to_ssa guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2185-redundant-branches/README.md).
+
 Part 2184 reuses C# tagged call groups, constant folding, frame assignment and tuple arity proofs and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_core_to_ssa, sys_core_fold and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2184-tagged-call-columns/README.md).
 
 Part 2183 reuses C# guard lowering, receive markers, argument ordering and tuple construction and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2183-guarded-service-calls/README.md).

@@ -1,0 +1,145 @@
+{
+  "beam_ssa_bc_size": [
+    [
+      "divisible_by_eight/1",
+      false,
+      false
+    ]
+  ],
+  "ct_master_logs": [
+    [
+      "basic_html/0",
+      true,
+      false
+    ]
+  ],
+  "logger_formatter": [
+    [
+      "offset_to_utc/1",
+      true,
+      false
+    ]
+  ],
+  "snmp_framework_mib": [
+    [
+      "check_status/3",
+      true,
+      false
+    ]
+  ],
+  "beam_ssa_alias": [
+    [
+      "comp_bif_can_avoid_aliasing/2",
+      false,
+      false
+    ]
+  ],
+  "code": [
+    [
+      "has_ext/3",
+      false,
+      false
+    ]
+  ],
+  "edoc_layout": [
+    [
+      "is_exported/1",
+      true,
+      false
+    ]
+  ],
+  "beam_ssa_codegen": [
+    [
+      "will_bif_succeed/3",
+      false,
+      false
+    ]
+  ],
+  "cover": [
+    [
+      "'-get_compiled_still_loaded/2-fun-0-'/1",
+      true,
+      false
+    ]
+  ],
+  "ct_logs": [
+    [
+      "basic_html/0",
+      true,
+      false
+    ],
+    [
+      "is_correct_cache_vsn/1",
+      false,
+      false
+    ]
+  ],
+  "erl_lint": [
+    [
+      "is_imported_from_erlang/2",
+      true,
+      false
+    ]
+  ],
+  "gen_tcp_socket": [
+    [
+      "ignore_optname/1",
+      false,
+      false
+    ]
+  ],
+  "inet": [
+    [
+      "'-port_list/1-fun-0-'/2",
+      false,
+      false
+    ]
+  ],
+  "prim_inet": [
+    [
+      "type_value_2/2",
+      false,
+      false
+    ]
+  ],
+  "ssl_handshake": [
+    [
+      "verify_signature/5",
+      false,
+      false
+    ]
+  ],
+  "test_server": [
+    [
+      "is_commercial/0",
+      true,
+      false
+    ]
+  ],
+  "edoc_doclet": [
+    [
+      "is_hidden/1",
+      true,
+      false
+    ],
+    [
+      "is_private/1",
+      true,
+      false
+    ]
+  ],
+  "group_history": [
+    [
+      "is_user/0",
+      true,
+      false
+    ]
+  ],
+  "snmp_generic_mnesia": [
+    [
+      "table_set_elements/3",
+      true,
+      false
+    ]
+  ]
+}
