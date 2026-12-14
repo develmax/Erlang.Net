@@ -71,6 +71,7 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         int stackIndex = 0;
         bool hasExceptionHandler = false;
+        bool singleCatch = false;
         bool skip = selected is not null;
         for (int end = 0; end + 1 < body.Count; end++)
         {
@@ -78,12 +79,19 @@ internal sealed partial class BeamModuleCompiler
             if (currentOpcode == FunctionInfo)
             {
                 hasExceptionHandler = false;
-                skip = selected is not null && !selected.Contains(
-                    (atomNames[(int)body[end].Operands[1].Value - 1], (int)body[end].Operands[2].Value));
+                var signature = (atomNames[(int)body[end].Operands[1].Value - 1], (int)body[end].Operands[2].Value);
+                skip = selected is not null && !selected.Contains(signature);
+                singleCatch = closedCatchFrames.Contains(signature);
             }
             else if (currentOpcode is CatchEnter or TryEnter)
             {
                 hasExceptionHandler = true;
+            }
+            else if (singleCatch && currentOpcode == CatchEnd)
+            {
+                // The protected call and exception edge share this landing pad.
+                // Backwards liveness stops at CatchEnd, before the reserved tag.
+                hasExceptionHandler = false;
             }
 
             int frameOperand = currentOpcode switch

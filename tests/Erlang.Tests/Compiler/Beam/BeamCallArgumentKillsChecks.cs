@@ -14708,6 +14708,78 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaughtPair = "A caught result and its payload need distinct live slots through guarded dispatch.";
+
+    private static void VerifyCaughtPairSlots()
+    {
+        const string source = """
+            -module(caught_reply).
+            -export([run/2,guarded/3,other/3,invoke/3,notify/4]).
+            -record(ctx,{id,mod,opts,ver}).
+            run(#ctx{mod=M,opts=O,ver=V}=C,X) ->
+                case catch M:invoke(O,V,X) of
+                    {done,R} -> {done,R};
+                    {'EXIT',{undef,_}} -> {failure,missing};
+                    {failure,missing}=Special -> Special;
+                    {failure,E} -> note(C#ctx.id), {failure,{M,invoke,[O,V,X],E}};
+                    Else -> note(C#ctx.id), {failure,{M,invoke,[O,V,X],Else}}
+                end.
+            guarded(#ctx{ver=V}=C,T,X) ->
+                caught_reply:notify(10,check,T,[marker,C,X]),
+                M=C#ctx.mod,
+                O=C#ctx.opts,
+                case catch M:invoke(O,V,X) of
+                    {done,R} when is_binary(R) -> {done,R};
+                    {'EXIT',{undef,_}} -> note(C#ctx.id), Why=missing, {failure,{M,invoke,[O,X],Why}};
+                    {failure,E} -> note(C#ctx.id), {failure,{M,invoke,[O,X],E}};
+                    Else -> note(C#ctx.id), {failure,{M,invoke,[O,X],Else}}
+                end.
+            other(#ctx{ver=V}=C,T,X) ->
+                Y=prepare(C,V,X),
+                caught_reply:notify(10,check,T,[marker,C,Y]),
+                M=C#ctx.mod,
+                O=C#ctx.opts,
+                case catch M:invoke(O,V,Y) of
+                    {done,R} when is_atom(R) -> {done,R};
+                    {failure,E} -> note(C#ctx.id), {failure,{M,[O,Y],E}};
+                    Else -> note(C#ctx.id), {failure,{M,[O,Y],Else}}
+                end.
+            prepare(_,_,X) -> X.
+            invoke(_,_,X) -> X.
+            notify(_,_,_,_) -> ok.
+            note(Id) -> put(event,Id).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "caught_reply.erl"));
+        foreach (var name in new[] { "run", "guarded" })
+        {
+            var ops = Body(name);
+            int close = Array.FindIndex(ops, op => Opcode(op) == CatchEnd);
+            int select = Array.FindIndex(ops, op => Opcode(op) == SelectValue);
+            if (close < 0 || select != close + 6 || Opcode(ops[close + 1]) != Move
+                || Value(Items(ops[close + 1], "Operands").Last()) != Value(Items(ops[close], "Operands").First())
+                || Opcode(ops[select - 1]) != GetTupleElement || Value(Items(ops[select - 1], "Operands").Last()) != 0
+                || !ops.Any(op => Opcode(op) == TrimFrame)
+                || name == "guarded" && !ops.Any(op => Opcode(op) == IsBinary))
+            {
+                throw new InvalidOperationException(WrongCaughtPair);
+            }
+        }
+
+        if (!Body("other").Any(op => Opcode(op) == IsAtom))
+        {
+            throw new InvalidOperationException(WrongCaughtPair);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTagTransfer = "Check the complete local return set before removing a pair failure and schedule literal columns in term order.";
 
     private static void VerifyTaggedTransfers()
@@ -15480,6 +15552,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOutgoingTuples();
         VerifyProjectedFieldPlans();
         VerifyTaggedTransfers();
+        VerifyCaughtPairSlots();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2232 reuses the direct emitter and existing TrimLinearStackFrames with Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No new dependency. [Validation](validation/part-2232-caught-pairs/README.md).
+
 Part 2231 extends fixed tuple proofs and record alias emission against Apache-2.0 OTP beam_ssa_type, beam_core_to_ssa and beam_ssa_codegen. No dependency change. [Validation](validation/part-2231-tagged-transfers/README.md).
 
 Part 2230 reuses EventRecord, parallel moves and match failure emitters against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_core_to_ssa. No new dependency. [Validation](validation/part-2230-record-carriers/README.md).

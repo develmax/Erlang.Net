@@ -1,5 +1,7 @@
 # Next steps
 
+Extend the catch result lifetime analysis to recursive list consumption with checked record inputs and nonreturning alternatives. [Validation](validation/part-2232-caught-pairs/README.md).
+
 Continue on 21 candidates with common guarded case continuations across protected calls. [Validation](validation/part-2231-tagged-transfers/README.md).
 
 Continue on 21 candidates with live fields across protected dispatch and shared tuple-result tests. [Validation](validation/part-2230-record-carriers/README.md).

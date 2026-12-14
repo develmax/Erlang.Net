@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2232 reached 1247/1649 normalized functions, 27/48 whole candidates and 229/229 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2232-caught-pairs/README.md).
+
 Part 2231 reached 1244/1649 normalized functions, 27/48 whole candidates and 199/199 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2231-tagged-transfers/README.md).
 
 Part 2230 reached 1242/1649 matching normalized functions, 27/48 whole candidates and 341/341 selected controls. [Validation](validation/part-2230-record-carriers/README.md).

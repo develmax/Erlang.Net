@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2232 reuses a released handler slot for the whole caught value and preserves it on failed guards. Nested handlers remain outside this trim proof. [Validation](validation/part-2232-caught-pairs/README.md).
+
 Part 2231 elides the final tag comparison only when all successful local returns are covered by the two tags. [Validation](validation/part-2231-tagged-transfers/README.md).
 
 Part 2230 can retire the carrier at its final projection on guarded and unguarded exits. A repeated binding keeps the exact test. [Validation](validation/part-2230-record-carriers/README.md).
