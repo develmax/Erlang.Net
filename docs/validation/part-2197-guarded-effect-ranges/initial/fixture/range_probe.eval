@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=range_probe,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+put(total,35),{12,2}=M:bounds(),put(total,36),{12,3}=M:bounds(),
+put(total,39),{13,3}=M:bounds(),put(total,-7),{12,2}=M:bounds(),
+put(total,wrong),{error,badarith}=Reason(fun()->M:bounds() end),
+put(flag,true),ok=M:print(a),{format,[test,9,a]}=get(seen),ok=M:print(b),{format,[test,9,a]}=get(seen),
+put(flag,false),ok=M:dynamic({k,1},z),{format,[test,9,a]}=get(seen),
+put(flag,bad),{error,{case_clause,bad}}=Reason(fun()->M:record(fresh,f,[]) end),undefined=get(fresh),
+put(fresh,opaque),{error,{case_clause,opaque}}=Reason(fun()->M:record(fresh,f,[]) end),
+io:format("ok ~p~n",[M]),halt().

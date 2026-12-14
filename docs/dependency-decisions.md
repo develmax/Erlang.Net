@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2197 reuses C# entry facts, protected dispatch, tuple checks and range propagation. Pinned Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2197-guarded-effect-ranges/README.md).
+
 Part 2196 reuses C# entry ranges, closed exit analysis, projection liveness, frame emission and mailbox code. Pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen, beam_trim, beam_jump and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2196-list-entry-lifetimes/README.md).
 
 Part 2195 reuses C# entry facts, recursive list tails, move scheduling and frame liveness. Pinned Apache-2.0 OTP beam_types, beam_call_types, beam_ssa_type, beam_ssa_codegen and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2195-filtered-call-frames/README.md).

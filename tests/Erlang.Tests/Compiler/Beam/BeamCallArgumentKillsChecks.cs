@@ -11855,6 +11855,369 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongClampedRangeEffects = "Keep division failures ordered and delay the guarded action frame until its first consumer.";
+
+    private static void VerifyClampedRangeEffects()
+    {
+        const string source = """
+            -module(range_probe).
+            -export([bounds/0,input/3,print/1,record/3,enabled/2,emit/4,dynamic/2]).
+            bounds() ->
+                Total = ?MODULE:input(a,b,4*7),
+                Width = max(3*4, Total div 3),
+                Count = if Width > 3*4 -> 3; Width =< 3*4 -> max(2, Total div Width) end,
+                {Width,Count}.
+            input(_,_,_) -> get(total).
+            print(A) -> list({test,9},A).
+            list({X,Y},A) -> record(id,format,[X,Y,A]).
+            dynamic({X,Y},A) -> record(other,fmt,[X,Y,A]).
+            record(Key,Fmt,Args) ->
+                case get(Key) of
+                    undefined ->
+                        case ?MODULE:enabled(test,log) of
+                            true -> erlang:apply(?MODULE,emit,[#{origin=>sample},event|[Fmt,Args]]);
+                            false -> ok
+                        end,
+                        put(Key,true),
+                        ok;
+                    true -> ok
+                end.
+            enabled(_,_) -> get(flag).
+            emit(_,_,F,A) -> put(seen,{F,A}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "range_probe.erl"));
+        if (!Body("bounds").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("record").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("bounds").Count(op => Opcode(op) == GcBifTwo) != 2
+            || !Body("bounds").Any(op => Opcode(op) == IsGreaterOrEqual)
+            || Body("record").TakeWhile(op => Opcode(op) != Allocate).Count(op => Opcode(op) == SelectValue) != 1
+            || Body("record").Count(op => Opcode(op) == CaseEnd) != 2
+            || Body("list").Any(op => Opcode(op) == GetTupleElement)
+            || !Body("dynamic").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongClampedRangeEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRelayedCleanupCalls = "Keep unknown entry fields checked and preserve exact comparison and cleanup order.";
+
+    private static void VerifyRelayedCleanupCalls()
+    {
+        const string source = """
+            -module(join_probe).
+            -export([compare/0, change/1, repair/0, open/0, variable/1]).
+            compare() -> compare_entry(fixed).
+            compare_entry(K) ->
+                case {lookup(size),current()} of
+                    {X,X} -> equal(K);
+                    {A,B} ->
+                        observe(A,B),
+                        change_entry(K,A,B),
+                        finish()
+                end.
+            lookup(size) -> get({?MODULE,size}).
+            current() -> {4,2}.
+            equal(K) -> {same,K}.
+            observe(throw,_) -> throw(observed);
+            observe(_,_) -> ignored.
+
+            change(Value) -> change_entry(fixed,ignored,Value).
+            change_entry(K,_,V) ->
+                record_event(start,"checking",[V]),
+                _ = case probe() of
+                    {retry,{pending,_}} ->
+                        _ = repair_entry(K),
+                        _ = probe();
+                    _ -> ok
+                end,
+                case decide(K,V) of
+                    pass -> record_event(done,"success",[]);
+                    {problem,{small,_,_}} ->
+                        record_event(done,"specific",[]),
+                        disable();
+                    {problem,Reason} ->
+                        record_event(done,"other",[Reason]),
+                        disable()
+                end,
+                _ = cleanup(fixed),
+                complete.
+            decide(fixed,{4,2}) -> pass;
+            decide(fixed,V) -> V.
+            record_event(start,_,[stop]) -> throw(early);
+            record_event(done,"other",[R]) -> throw({reported,R});
+            record_event(_,_,_) -> ignored.
+            disable() -> throw(disabled).
+            probe() -> get({?MODULE,probe}).
+
+            repair() -> repair_entry(fixed).
+            repair_entry(K) ->
+                case probe() of
+                    {changed,fixed,{good,G},{bad,B}} -> report(fixed,G,B);
+                    _ -> ignored
+                end,
+                _ = cleanup(K),
+                finish().
+            report(fixed,G,B) -> throw({fields,G,B}).
+            cleanup(fixed) -> ok;
+            cleanup(other) -> throw(other).
+            finish() -> ended.
+
+            open() -> open_entry(fixed).
+            open_entry(K) ->
+                case probe() of
+                    {failed,R} -> handle(R), ignore(), [];
+                    _ -> _ = cleanup(K), finish()
+                end.
+            handle(stop) -> throw(stopped);
+            handle(_) -> ok.
+            ignore() -> ok.
+            variable(K) ->
+                case probe() of
+                    {failed,R} -> handle(R), ignore(), [];
+                    _ -> _ = cleanup(K), finish()
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "join_probe.erl"));
+        if (!Body("repair_entry").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("open_entry").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("variable").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("compare_entry").Any(op => Opcode(op) == ExactEqualTest)
+            || !Body("change_entry").Any(op => Opcode(op) == IsTaggedTuple)
+            || !Body("variable").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongRelayedCleanupCalls);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongStreamProducerDispatch = "Use the retained key only after proving it and preserve provider failure handling.";
+
+    private static void VerifyStreamProducerDispatch()
+    {
+        const string source = """
+            -module(stream_probe).
+            -export([classify/1, route/2, verify/1, collect/0, collect_from/1, lookup/0, check_key/1, malformed/0]).
+            classify(X) ->
+                case lists:member(X,known_values()) of
+                    false -> route(X,mode());
+                    true -> ignored
+                end.
+            known_values() -> [seen].
+            mode() -> active.
+            route(X,active) ->
+                case operation(first,X) of
+                    done -> done;
+                    {bad,again} -> _ = reset(), operation(second,X);
+                    {bad,_Reason} -> stopped
+                end;
+            route(_X,skip) -> skipped;
+            route(X,Handler) ->
+                try Handler:verify(X) of
+                    done -> done;
+                    Other -> rejected(Handler,Other), rejected
+                catch C:R:ST ->
+                    failed(Handler,C,R,ST), reset(), caught
+                end.
+            operation(first,retry) -> {bad,again};
+            operation(first,stop) -> {bad,other};
+            operation(first,broken) -> {other,1};
+            operation(first,unexpected) -> unexpected;
+            operation(first,_) -> done;
+            operation(second,X) -> {second,X}.
+            verify(invalid) -> invalid;
+            verify(raise) -> erlang:error(oops);
+            verify(_) -> done.
+            rejected(_,_) -> rejected.
+            failed(_,error,oops,[_|_]) -> reported.
+            reset() -> ready.
+            collect() -> collect(token).
+            collect_from(N) -> collect(token,N).
+            collect(K) ->
+                case chunk(K,start) of
+                    {bad,closed} -> reset(), [];
+                    {bad,R} -> note(K,R), [];
+                    end_of_data -> [];
+                    {More,Items} -> lists:reverse(clean(Items) ++ collect(K,More))
+                end.
+            collect(K,N) ->
+                case chunk(K,N) of
+                    {bad,closed} -> reset(), [];
+                    {bad,R} -> note(K,R), [];
+                    end_of_data -> [];
+                    {More,Items} -> clean(Items) ++ collect(K,More)
+                end.
+            chunk(token,start) -> {more,[a,b]};
+            chunk(token,more) -> {stop,[c]};
+            chunk(token,stop) -> end_of_data;
+            chunk(token,invalid) -> {unexpected,a,b};
+            chunk(token,other) -> unexpected;
+            chunk(token,broken) -> {bad,broken};
+            chunk(token,closed) -> {bad,closed}.
+            note(token,broken) -> noted.
+            clean([_|_]=L) -> L.
+            lookup() -> read_item(needle).
+            read_item(Tag) ->
+                {Tag,V} = lists:keyfind(needle,1,rows(valid)),
+                V.
+            check_key(Tag) ->
+                {Tag,V} = lists:keyfind(needle,1,rows(valid)),
+                V.
+            malformed() -> read_invalid(needle).
+            read_invalid(Tag) ->
+                {Tag,V} = lists:keyfind(needle,1,rows(invalid)),
+                V.
+            rows(valid) -> [{needle,value}];
+            rows(invalid) -> [{needle,value,extra}].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "stream_probe.erl"));
+        if (!Body("read_item").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("check_key").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("check_key").Any(op => Opcode(op) == ExactEqualTest)
+            || !Body("read_item").Any(op => Opcode(op) == BadMatch)
+            || !Body("route").Any(op => Opcode(op) == BuildStacktrace)
+            || !Body("route").Any(op => Opcode(op) == DynamicApply))
+        {
+            throw new InvalidOperationException(WrongStreamProducerDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRecoverableProducerDispatch = "Finish the inner try before handling the provider result and preserve exception class and stack.";
+
+    private static void VerifyRecoverableProducerDispatch()
+    {
+        const string source = """
+            -module(provider_probe).
+            -export([choose_value/0, collect_values/0, status_value/0, dispatch_value/0, fetch_value/0]).
+            probe_field(K) -> get(K).
+            default_field(A,B) -> {A,B}.
+            store_field(K,V) -> put(K,V).
+            choose_value() ->
+                case probe_field(option_slot) of
+                    missing -> default_field(default,entry);
+                    {set,X} -> X
+                end.
+            collect_values() ->
+                case probe_field(option_slot) of
+                    missing -> store_field(option_slot,[]), [];
+                    {set,List} when is_list(List) -> [Entry ++ [mark] || Entry <- List];
+                    {set,_} -> []
+                end.
+            blocked_flag() ->
+                case get(blocked_slot) of true -> true; _ -> false end.
+            running_flag() ->
+                put(running_read,true),
+                case get(running_slot) of false -> false; _ -> true end.
+            status_value() ->
+                Skip = blocked_flag() orelse not running_flag(),
+                case probe_field(status_slot) of
+                    {set,Key} when not Skip, is_atom(Key) -> Key;
+                    missing when not Skip -> off;
+                    _ -> off
+                end.
+            fetch_value() ->
+                case get(data_slot) of
+                    fail -> error(probe_failure);
+                    finish -> exit(stopped);
+                    Other -> Other
+                end.
+            probe_setup() -> ok.
+            probe_notify(Key,A,B) -> put(probe_report,{Key,A,B}).
+            probe_next(Key) -> {next,Key}.
+            probe_reset(Key) -> {reset,Key}.
+            probe_version(Key,V) -> {Key,V}.
+            probe_retry() -> retried.
+            probe_reopen(_) ->
+                case get(reopen_slot) of
+                    finish -> exit(stopped);
+                    fail -> throw(again);
+                    _ -> retry_ok
+                end.
+            probe_failure(X) -> put(probe_report,{failure,X}).
+            probe_missing(P,V) -> put(probe_report,{missing,P,V}).
+            probe_crash(P,C,R,S) -> put(probe_report,{crash,P,C,R,is_list(S)}).
+            probe_end() -> put(probe_done,true).
+            dispatch_value() ->
+                probe_setup(),
+                case status_value() of
+                    on ->
+                        try fetch_value() of
+                            {accept,id} -> probe_next(id);
+                            {changed,id,{first,A},{second,B}} ->
+                                probe_notify(id,A,B),
+                                probe_next(changed);
+                            {issue,{reset,_}} -> probe_reset(id);
+                            {issue,{invalid,new,format}} -> probe_reset(id);
+                            {issue,{again,_}} ->
+                                probe_setup(),
+                                probe_next(again);
+                            {issue,{upgrade,{version,V}}} ->
+                                probe_version(id,V),
+                                probe_retry();
+                            {issue,{retry,yes}} ->
+                                try probe_reopen(id) catch exit:_ -> [] end;
+                            {issue,Reason} ->
+                                probe_failure(Reason),
+                                probe_end(),
+                                []
+                        catch exit:_ -> []
+                        end;
+                    off -> [];
+                    Provider ->
+                        try Provider:fetch_value() of
+                            L when is_list(L) -> L;
+                            Bad -> probe_missing(Provider,Bad), probe_end(), []
+                        catch C:R:S -> probe_crash(Provider,C,R,S), probe_end(), []
+                        end
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "provider_probe.erl"));
+        if (!Body("status_value").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("dispatch_value").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("dispatch_value").Count(op => Opcode(op) == TryEnd) != 3
+            || Body("dispatch_value").Count(op => Opcode(op) == TryCase) != 3
+            || Body("dispatch_value").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("collect_values").Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongRecoverableProducerDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -12068,6 +12431,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetainedReplyArguments();
         VerifyRetainedMailboxFields();
         VerifyNestedListLifetimes();
+        VerifyClampedRangeEffects();
+        VerifyRelayedCleanupCalls();
+        VerifyStreamProducerDispatch();
+        VerifyRecoverableProducerDispatch();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();
