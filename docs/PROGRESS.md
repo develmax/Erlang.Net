@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2210 raises normalized function matches to 1189/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2210-private-state-scans/README.md).
+
 Part 2209 raises normalized function matches to 1185/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2209-projected-tail-calls/README.md).
 
 Part 2208 raises normalized function matches to 1180/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2208-ordered-scan-guards/README.md).

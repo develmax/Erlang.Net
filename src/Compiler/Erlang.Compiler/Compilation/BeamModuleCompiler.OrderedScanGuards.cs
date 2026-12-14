@@ -49,21 +49,31 @@ internal sealed partial class BeamModuleCompiler
                         continue;
                     }
 
-                    if (singles.Count != 0 || ReadConjuncts(alternative) is not [var start, var end]
-                        || ReadInclusiveListIntegerBound(start, head.Name, true) is not long low
-                        || ReadInclusiveListIntegerBound(end, head.Name, false) is not long high
-                        || low < BeamBinaryExtractRangeLimits.MinimumEncodedInteger
-                        || high > BeamBinaryExtractRangeLimits.MaximumEncodedInteger || low >= high
-                        || ranges.Count != 0 && ranges[^1].Low <= high)
+                    if (singles.Count != 0 || !ReadDescendingInterval(alternative, head.Name, ranges))
                     {
                         return null;
                     }
-
-                    ranges.Add((low, high));
                 }
             }
 
             return next == null || ranges.Count < 2 ? null : new OrderedScan(next, ranges, singles);
+        }
+
+        private static bool ReadDescendingInterval(Expr alternative, string input, List<(long Low, long High)> ranges)
+        {
+            if (ReadConjuncts(alternative) is not [var start, var end]
+                || ReadInclusiveListIntegerBound(start, input, true) is not long low
+                || ReadInclusiveListIntegerBound(end, input, false) is not long high
+                || low < BeamBinaryExtractRangeLimits.MinimumEncodedInteger
+                || high > BeamBinaryExtractRangeLimits.MaximumEncodedInteger || low >= high
+                || ranges.Count != 0 && ranges[^1].Low <= high)
+            {
+                return false;
+            }
+
+            ranges.Add((low, high));
+
+            return true;
         }
 
         private void EmitOrderedScan(OrderedScan plan, int register, int fail)

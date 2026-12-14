@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=cursor_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+{[2,3,5,0],aside}=M:read([3,5,0],[2]),
+{[2,3],none}=M:read([2,3],[]),
+{[],{[3,6],missing}}=M:read([3,6,8],[]),
+{[9],{[3,6],[7,1]}}=M:read([3,6,1,7,1,8,9],[]),
+{[],bad}=M:read([1,8],[]),
+{'EXIT',{function_clause,_}}=(catch M:open([],3,[],[])),
+{'EXIT',{function_clause,_}}=(catch M:open(improper,4,[],[])),
+{'EXIT',{function_clause,_}}=(catch M:read([2|improper],[])),
+io:format("~p~n",[[M:read([X,8],[])||X<-lists:seq(0,9)]]),halt().
