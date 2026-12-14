@@ -13,6 +13,75 @@ internal static class BeamTargetedInlining
     private const int CoreMapPatternWeight = 4;
     private const int CoreMapPairWeight = 3;
 
+    // A constructor dispatch with a catch-all needs no function_clause
+    // stub. Account for the whole tree before any caller-specific pruning.
+    // cerl_inline charges construction and pattern extraction alike.
+    private static int ConstructorDispatchCost(FunctionDefinition function, int budget)
+    {
+        if (function.Arity < 2 || function.Clauses.Count < 2
+            || !BeamModuleCompiler.HasUnconditionalParameters(function.Clauses[^1])
+            || !function.Clauses.Any(row => row.Patterns.Any(pattern => pattern is Pattern.List)))
+        {
+            return 0;
+        }
+
+        long size = 0;
+        foreach (Clause row in function.Clauses)
+        {
+            if (row.Guard is not null || row.Body is not Expr.List)
+            {
+                return 0;
+            }
+
+            size += CoreClauseWeight;
+            foreach (var pattern in row.Patterns)
+            {
+                if (Weight(pattern) is not long weight)
+                {
+                    return 0;
+                }
+
+                size += weight;
+            }
+
+            foreach (var node in LocalFunctionEntries.Walk(row.Body))
+            {
+                size += node switch
+                {
+                    Expr.Variable => 0L,
+                    Expr.Literal => CoreLiteralWeight,
+                    Expr.Tuple tuple => CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count,
+                    Expr.List list => (CoreConstructorWeight + 2L * CoreElementWeight) * list.Items.Count
+                        + (list.Tail is null ? CoreLiteralWeight : 0),
+                    Expr.Call { Module: not null, DynamicRemote: false } call =>
+                        CoreApplyWeight + 2L * CoreLiteralWeight + (long)CoreArgumentWeight * call.Arguments.Count,
+                    _ => AutomaticInlineEffort
+                };
+                if (size >= AutomaticInlineEffort || size >= (long)budget + CoreApplyWeight + function.Arity)
+                {
+                    return 0;
+                }
+            }
+        }
+
+        return (int)size;
+
+        static long? Weight(Pattern pattern) => pattern switch
+        {
+            Pattern.Variable => 0L,
+            Pattern.Literal => CoreLiteralWeight,
+            Pattern.Tuple tuple => tuple.Items.Aggregate(
+                (long?)(CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count),
+                (size, part) => size + Weight(part)),
+            Pattern.List list => list.Items.Aggregate(
+                (CoreConstructorWeight + 2L * CoreElementWeight) * list.Items.Count
+                    + (list.Tail is null ? CoreLiteralWeight : Weight(list.Tail)),
+                (size, part) => size + Weight(part)
+            ),
+            _ => null
+        };
+    }
+
     private static int GuardedPairDispatchCost(FunctionDefinition function, int budget)
     {
         if (function.Arity < 1 || function.Clauses is not [{ Guard: { } guard, Body: Expr.Sequence body } row]
@@ -315,6 +384,20 @@ internal static class BeamTargetedInlining
                 {
                     continue;
                 }
+                if (!exports.Contains(signature)
+                    && ConstructorDispatchCost(
+                        function,
+                        sourceAutomatic
+                        ? module.AutomaticInlineSize ?? DefaultAutomaticInlineSize
+                        : profileInlining.Size.GetValueOrDefault()
+                    ) is > 0 and var dispatchCost)
+                {
+                    dispatches.Add(signature, (function, locations[index]));
+                    automaticCosts.Add(signature, dispatchCost);
+
+                    continue;
+                }
+
                 if (sourceAutomatic && !exports.Contains(signature)
                     && GuardedPairDispatchCost(function, module.AutomaticInlineSize ?? DefaultAutomaticInlineSize) is > 0 and var pairCost)
                 {
@@ -439,6 +522,7 @@ internal static class BeamTargetedInlining
                     }
                     else if (!IsPredicateAdapter(function, candidate, size)
                         && !IsBoundedReleaseLeaf(candidate, size) && !IsBoundedReleaseDispatch(candidate, size)
+                        && (exports.Contains(signature) || !IsBoundedScalarAdapter(candidate, size))
                         && !IsForwardingAdapter(function, candidate, size)
                         && !IsProjectedMembership(function, candidate, size)
                         && !IsFilterAdapter(function, candidate, size))
@@ -1364,6 +1448,61 @@ internal static class BeamTargetedInlining
                 || releaseTargets.Contains(signature) && !substitutedReleaseTargets.Contains(signature)
                 || exports.Contains(signature) || function.Arity == 0 && function.Name == module.OnLoadFunction;
         }
+    }
+
+    // cerl_inline counts retained clauses, calls, argument transfers and
+    // literals. Bound substitutions as literals. The release rewriter
+    // accepts only variables and immutable operands, never dropped calls.
+    private static bool IsBoundedScalarAdapter(Clause clause, int baseSize)
+    {
+        long cost;
+        if (clause.Body is Expr.Call
+            {
+                DynamicRemote: false, Module: ErlangModuleNames.Module,
+                Function: AutoImportNames.Max or AutoImportNames.Min,
+                Arguments: [Expr.Binary
+                {
+                    Operator: ErlangOperators.Multiply or ErlangOperators.Plus,
+                    Left: Expr.Call { DynamicRemote: false, Module: null, Arguments: [Expr.Variable] },
+                    Right: Expr.Literal { Value: Integer }
+                }, Expr.Literal { Value: Integer }]
+            })
+        {
+            cost = 3 * CoreApplyWeight + 5 * CoreArgumentWeight + 3 * CoreLiteralWeight;
+        }
+        else if (clause.Body is Expr.Sequence
+        {
+            Items: [
+                    Expr.Case
+            {
+                Value: Expr.Call { Module: not null, DynamicRemote: false, Arguments: [] },
+                Clauses: [
+                {
+                    Guard: null, Patterns: [Pattern.Literal],
+                    Body: Expr.Sequence
+                    {
+                        Items: [Expr.Match
+                        {
+                            Pattern: Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                            Value: Expr.Call { Module: not null, DynamicRemote: false } effect
+                        }, Expr.Literal]
+                    }
+                },
+                { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Literal }
+                        ]
+            },
+                    Expr.Call { Module: not null, DynamicRemote: false, Arguments: [Expr.Variable] }]
+        } && effect.Arguments.All(a => AttributeLiteral.TryNormalizeConstant(a, out _)))
+        {
+            cost = 3 * CoreApplyWeight + (1L + effect.Arguments.Count) * CoreArgumentWeight
+                + 2 * CoreClauseWeight + (4L + effect.Arguments.Count) * CoreLiteralWeight;
+        }
+        else
+        {
+            return false;
+        }
+
+        return cost < (long)baseSize + CoreApplyWeight + clause.Patterns.Count && cost < AutomaticInlineEffort;
     }
 
     private static bool IsBoundedReleaseDispatch(Clause clause, int baseSize)

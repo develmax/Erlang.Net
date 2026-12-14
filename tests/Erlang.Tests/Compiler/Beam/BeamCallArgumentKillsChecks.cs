@@ -10182,6 +10182,241 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongConsArityFolds = "Keep arity dispatch, live tails and the exact result alternatives of the recursive lookup.";
+
+    private static void VerifyConsArityFolds()
+    {
+        const string source = """
+            -module(tagged_folds).
+            -export([count/1,names/2,empty/1,present/2,seek/2,fetch/2]).
+            count([{a,M}]) -> map_size(M);
+            count([{a,M}|T]) -> map_size(M) + count(T);
+            count([{b,M,_}|T]) -> map_size(M) + count(T).
+            names([{a,M}], A) -> maps:keys(M) ++ A;
+            names([{a,M}|T], A) -> names(T,maps:keys(M) ++ A);
+            names([{b,M,_}|T], A) -> names(T,maps:keys(M) ++ A).
+            empty([{a,M}|T]) ->
+                S = map_size(M),
+                if S =/= 0 -> false; T =:= [] -> true; true -> empty(T) end;
+            empty([{b,M,_}|T]) ->
+                S = map_size(M),
+                if S =/= 0 -> false; T =:= [] -> true; true -> empty(T) end.
+            present(K,[{a,M}|T]) ->
+                case maps:is_key(K,M) of
+                    true -> true; false when T =:= [] -> false; false -> present(K,T)
+                end;
+            present(K,[{b,M,_}|T]) ->
+                maps:is_key(K,M) orelse present(K,T).
+            seek(K,[{a,M}|T]) ->
+                case maps:find(K,M) of
+                    {ok,_}=R -> R; error when T =:= [] -> error; error -> seek(K,T)
+                end;
+            seek(K,[{b,M,A}|T]) ->
+                case maps:find(K,M) of
+                    {ok,F} -> {ok,F(A)}; error -> seek(K,T)
+                end.
+            fetch(K,T) ->
+                case seek(K,T) of
+                    {ok,V} -> V; error -> throw({missing,K})
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_folds.erl"));
+        if (!Body("count").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("names").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("seek").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("fetch").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || new[] { "count", "names", "empty", "present", "seek" }.Any(name => Body(name).Count(op => Opcode(op) == SelectTupleArity) != 1)
+            || !Body("seek").Any(op => Opcode(op) == TrimFrame)
+            || Body("fetch").Any(op => Opcode(op) == CaseEnd)
+            || Body("present").Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongConsArityFolds);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongParallelListArguments = "Save only checked list tails and require a closed incoming lambda before using a typed call.";
+
+    private static void VerifyParallelListArguments()
+    {
+        const string source = """
+            -module(parallel_lists).
+            -export([build/4, attach/3, unchecked/4]).
+            build([],[],_,Rest) -> Rest;
+            build(Ids,Terms,Render,Rest) ->
+                Adapter = fun(Term) ->
+                    fun(Table) -> Render(Term,[{layer,Table,Table}|Rest]) end
+                end,
+                Cells = collect(Ids,Terms,Adapter,#{}),
+                [{layer,Cells,Cells}|Rest].
+
+            collect([Id|Ids],[Item|Terms],G,Acc) ->
+                collect(Ids,Terms,G,maps:put(Id,G(Item),Acc));
+            collect([],[],_,Acc) -> Acc.
+
+            attach([Id|Ids],[Item|Terms],Acc) ->
+                attach(Ids,Terms,maps:put(Id,Item,Acc));
+            attach([],_,Acc) -> Acc.
+
+            unchecked([Id|Ids],[Item|Terms],G,Acc) ->
+                unchecked(Ids,Terms,G,maps:put(Id,G(Item),Acc));
+            unchecked([],[],_,Acc) -> Acc.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "parallel_lists.erl"));
+        if (!Body("collect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("attach").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("collect").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("collect").Any(op => Opcode(op) == PutMapAssoc)
+            || Body("unchecked").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("-build/4-fun-0-").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongParallelListArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongScaledCallInputs = "Preserve integer proofs and evaluate each retry input on the selected path only.";
+
+    private static void VerifyScaledCallInputs()
+    {
+        const string source = """
+            -module(scaled_counts).
+            -export([one/2, batch/3]).
+            -compile({inline,[floor_for/1,produce/2]}).
+            one(F,S) ->
+                R = floor_for(S),
+                begin_retry(R,F,S).
+            batch(N,F,S) when is_integer(N) ->
+                R = floor_for(S),
+                collect(N,[],R,F,S).
+            floor_for(S) -> erlang:max(width(S)*4,5).
+            width(S) -> map_size(S).
+            produce(_Old,R) ->
+                case probe() of
+                    ready -> _ = effect(check,{1,2}), done;
+                    _ -> done
+                end,
+                result(R).
+            probe() -> ready.
+            effect(check,{1,2}) -> accepted.
+            result(R) -> R.
+            begin_retry(R,F,S) -> retry(produce(R,R),R,0,F,S).
+            retry(X,R,T,F,S) when T < 3 ->
+                K = F(X),
+                case present(K,S) of
+                    true -> retry(produce(X,R),R,T+1,F,S);
+                    false -> K
+                end;
+            retry(X,R,_,F,S) ->
+                W = trunc(R*3),
+                retry(produce(X,W),W,0,F,S).
+            present(K,S) -> is_map_key(K,S).
+            collect(N,A,R,F,S) when N > 0 ->
+                K = begin_retry(R,F,S),
+                T = save(K,occupied,S),
+                collect(N-1,[K|A],R,F,T);
+            collect(0,A,_,_,_) -> A.
+            save(K,V,S) -> maps:put(K,V,S).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "scaled_counts.erl"));
+        if (!Body("one").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("batch").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("collect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("retry").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("collect").Any(op => Opcode(op) == GcBifTwo)
+            || !Body("one").Any(op => Opcode(op) == BifTwo)
+            || !Body("retry").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongScaledCallInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedMapAlternatives = "Keep the default rejection on an open boolean result and delay the merge until both tags have matched.";
+
+    private static void VerifyCheckedMapAlternatives()
+    {
+        const string source = """
+            -module(layer_ops).
+            -export([push/3, maybe_cut/2, cut/2, uncertain/2, probe/2]).
+            -compile(inline).
+            push(K,V,[{slot,M}]) -> [{slot,maps:put(K,V,M)}];
+            push(K,V,[{slot,M}|R]) -> [{slot,maps:put(K,V,M)}|maybe_cut(K,R)];
+            push(K,V,R) -> [{slot,maps:put(K,V,#{})}|maybe_cut(K,R)].
+            maybe_cut(K,R) ->
+                case has(K,R) of true -> cut(K,R); false -> R end.
+            has(K,[{slot,M}|R]) -> maps:is_key(K,M) orelse has(K,R);
+            has(K,[{more,M,_}|R]) -> maps:is_key(K,M) orelse has(K,R);
+            has(_,[]) -> false.
+            uncertain(K,R) ->
+                case probe(K,R) of true -> cut(K,R); false -> R end.
+            probe(K,R) -> K orelse R.
+            cut(K,[{slot,M}=A|R]) ->
+                case maps:take(K,M) of
+                    {_,N} -> [{slot,N}|R];
+                    error -> cut_next(K,R,A)
+                end;
+            cut(K,[{more,M,X}=A|R]) ->
+                case maps:take(K,M) of
+                    {_,N} when map_size(N) =:= 0 -> R;
+                    {_,N} -> [{more,N,X}|R];
+                    error -> [A|cut(K,R)]
+                end.
+            cut_next(K,[{more,M,X}=A|R],Prev) ->
+                case maps:take(K,M) of
+                    {_,N} when map_size(N) =:= 0 -> combine(Prev,R);
+                    {_,N} -> [Prev,{more,N,X}|R];
+                    error -> [Prev,A|cut(K,R)]
+                end.
+            combine({slot,P},[{slot,Q}|R]) -> [maps:merge(Q,P)|R];
+            combine(P,R) -> [P|R].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "layer_ops.erl"));
+        if (!Body("cut").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("cut_next").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("maybe_cut").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("cut").Any(op => Opcode(op) == SelectTupleArity)
+            || !Body("cut_next").Any(op => Opcode(op) == TrimFrame)
+            || Body("maybe_cut").Any(op => Opcode(op) == CaseEnd)
+            || !Body("uncertain").Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongCheckedMapAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -10371,6 +10606,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedEntryValues();
         VerifyResidualClosureNames();
         VerifyCombinedInlineOptions();
+        VerifyConsArityFolds();
+        VerifyParallelListArguments();
+        VerifyScaledCallInputs();
+        VerifyCheckedMapAlternatives();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

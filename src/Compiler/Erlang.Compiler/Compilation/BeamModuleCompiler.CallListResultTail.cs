@@ -455,6 +455,13 @@ internal sealed partial class BeamModuleCompiler
                 return HasBooleanExit(sequence.Items[^1], active);
             }
 
+            // Short circuiting returns a boolean only on the skipped
+            // path. Every evaluated right hand side must prove its exits.
+            if (expression is Expr.Binary { Operator: ErlangOperators.AndAlso or ErlangOperators.OrElse } logical)
+            {
+                return HasBooleanExit(logical.Right, active);
+            }
+
             if (IsBooleanResult(expression) || HasProvenBooleanResult(expression))
             {
                 return true;
@@ -2221,23 +2228,23 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable input],
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Guard: null, Patterns: [Pattern.Variable input],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                         Expr.Case { Value: Expr.Variable subject } choice,
                         Expr.Match { Pattern: MapPattern pattern, Value: Expr.Variable source } match,
                         Expr.Binary
-                        {
-                            Operator: ErlangOperators.OrElse, Left: Expr.Call
                             {
-                                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
-                                Arguments: [Expr.Variable tested, var members]
-                            } predicate, Right: Expr.Call reject
-                        }, _, .., Expr.Variable returned]
-                    } body
-                }]
+                                Operator: ErlangOperators.OrElse, Left: Expr.Call
+                                {
+                                    Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
+                                    Arguments: [Expr.Variable tested, var members]
+                                } predicate, Right: Expr.Call reject
+                            }, _, .., Expr.Variable returned]
+                        } body
+                    }]
                 || input.Name != subject.Name || input.Name != source.Name || input.Name != returned.Name
                 || ReadAtomMapFields(pattern) is not { } fields || !DistinctBindings([input, .. fields.Select(f => f.Variable)])
                 || fields.Length != body.Items.Count - 3 || fields.All(f => f.Variable.Name != tested.Name)
@@ -2602,40 +2609,40 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable map],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable map],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Match
+                        {
+                            Pattern: Pattern.Variable alternatives, Value: Expr.Case
                             {
-                                Pattern: Pattern.Variable alternatives, Value: Expr.Case
-                                {
-                                    Value: Expr.Call selector, Clauses: [
-                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
-                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
-                                } choice
-                            },
+                                Value: Expr.Call selector, Clauses: [
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
+                            } choice
+                        },
                         Expr.Match { Pattern: Pattern.Variable option, Value: Expr.Call get },
                         Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append,
+                            Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
+                            Right: Expr.ListComprehension
                             {
-                                Operator: ErlangOperators.Append,
-                                Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
-                                Right: Expr.ListComprehension
+                                Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
+                                Qualifiers: [ComprehensionQualifier.Filter
                                 {
-                                    Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
-                                    Qualifiers: [ComprehensionQualifier.Filter
+                                    Expression: Expr.Binary
                                     {
-                                        Expression: Expr.Binary
-                                        {
-                                            Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
-                                            Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
-                                        }
-                                    }]
-                                }
-                            }]
-                        }
-                    }]
+                                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
+                                    }
+                                }]
+                            }
+                        }]
+                    }
+                }]
                 || !DistinctBindings(map, alternatives, option) || a.Name == b.Name || tail.Name != alternatives.Name
                 || item.Name != option.Name || tested.Name != option.Name
                 || !IsBoundMapRead(selector, map.Name) || !IsBoundMapRead(get, map.Name) || !IsBoundMapRead(read, map.Name)

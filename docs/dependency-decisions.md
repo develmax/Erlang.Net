@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2191 reuses C# closure analysis, call edges, map checks and the two-arity selector. Pinned Apache-2.0 OTP cerl_inline, beam_core_to_ssa, beam_ssa_codegen, beam_call_types, beam_ssa_pre_codegen, beam_jump and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2191-cons-arity-dispatch/README.md).
+
 Part 2190 reuses the C# closure capture analysis, existing ordinal assignment and type guards. Pinned Apache-2.0 OTP compile, cerl_inline kill_id_anns and beam_core_to_ssa uexpr guide residual identities. No new dependency. [Validation](validation/part-2190-residual-closure-names/README.md).
 
 Part 2189 reuses the C# entry call planner, constant binding checks and ordered register moves. Pinned Apache-2.0 OTP beam_ssa_opt shrink_try and beam_ssa_codegen cg_try guide lifetime and landing register choices. No new dependency. [Validation](validation/part-2189-protected-entry-values/README.md).

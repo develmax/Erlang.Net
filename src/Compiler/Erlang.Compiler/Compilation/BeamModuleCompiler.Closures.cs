@@ -24,6 +24,7 @@ internal sealed partial class BeamModuleCompiler
     {
         internal int Entry { get; set; }
         internal bool ForwardDefinitionOrder { get; init; }
+        internal Expr.Fun? SourceLambda { get; init; }
         internal int Arity => General?.Arity ?? Body?.Patterns.Count ?? DeclaredArity;
     }
 

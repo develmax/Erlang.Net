@@ -1693,7 +1693,24 @@ internal sealed partial class BeamModuleCompiler
                 .Select((parameter, register) => (parameter.Name, Register: register))
                 .Where(parameter => parameter.Name != VariableScopeNames.Wildcard)
                 .ToDictionary(parameter => parameter.Name, parameter => parameter.Register, StringComparer.Ordinal);
+            // beam_core_to_ssa builds the free set before the lifted
+            // parameter suffix exists. Captured entry arguments retain their
+            // original identifiers and precede this lambda's local arguments.
+            var previous = entryCaptureOrder;
+            if (previous is null && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                && recursiveClosure is { SourceLambda: { SelfName: null } source, LexicalOwner: { } lexical, CaptureCount: > 0 } lifted)
+            {
+                int local = function.Arity - lifted.CaptureCount;
+                var outer = registers.Where(pair => pair.Value >= local).ToArray();
+                if (outer.Length == lifted.CaptureCount && lexical.Clauses.Any(row => HasUnconditionalParameters(row)
+                    && LocalFunctionEntries.Walk(row.Body).Any(value => ReferenceEquals(value, source))
+                    && outer.All(pair => row.Patterns.OfType<Erlang.Pattern.Variable>().Any(arg => arg.Name == pair.Key))))
+                {
+                    entryCaptureOrder = outer.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+                }
+            }
             EmitGeneralClosure(closure, captureRegisters: registers);
+            entryCaptureOrder = previous;
             owner.instructions.WriteByte(Return);
 
             return true;
@@ -1840,7 +1857,8 @@ internal sealed partial class BeamModuleCompiler
                 SelfName: function.SelfName,
                 EntryPatternFailure: entryPatternFailure,
                 RequiresSelfValue: ClosureCaptures.RequiresSelfValue(function)
-            ));
+            )
+            { SourceLambda = function });
         }
 
         private bool UsesCoreNamedCallCaptureOrder(Expr.Fun closure, IReadOnlyList<string> captures)

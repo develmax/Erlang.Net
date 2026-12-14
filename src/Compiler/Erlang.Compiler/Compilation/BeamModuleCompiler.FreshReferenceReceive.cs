@@ -15,11 +15,12 @@ internal sealed partial class BeamModuleCompiler
             int shortLabel,
             int longWidth,
             int longLabel,
-            int failure
+            int failure,
+            int source = 0
         )
         {
             owner.instructions.WriteByte(SelectTupleArity);
-            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.EmitTypedRegister(source, TupleTypeBits);
             owner.Operand(LabelTag, failure);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, 4);
