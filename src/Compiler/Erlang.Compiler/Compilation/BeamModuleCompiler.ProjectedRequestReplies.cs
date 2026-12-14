@@ -10,14 +10,10 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null || function.IsInlineFailure
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.Arity != 3
-                || function.Clauses is not [_, ..,
-                {
-                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom atom },
-                    Erlang.Pattern.Variable sender, Erlang.Pattern.Variable kept],
-                    Body: Expr.Tuple { Items: [Expr.Literal status, var literal, Expr.Variable forwarded] }
-                }]
-                || IsWildcard(kept) || sender.Name == kept.Name || kept.Name != forwarded.Name || !TryFoldSourceConstant(literal, out var result))
+                || function.Clauses.Count < 2 || ReadProjectedReplyDefault(function.Clauses[^1], failure) is not { } fallback)
+            {
                 return false;
+            }
 
             var groups = new SortedDictionary<int, SortedDictionary<Atom, CallbackArm>>();
             foreach (var group in function.Clauses.SkipLast(1).GroupBy(row =>
@@ -73,14 +69,15 @@ internal sealed partial class BeamModuleCompiler
 
             var labels = groups.Keys.Reverse().ToDictionary(width => width, _ => Label());
             int other = Label();
-            owner.EmitTupleArityDispatch(failure, groups.Keys.Select(w => (w, labels[w])).ToArray(), typeFailure: other);
+            int reject = fallback.Universal ? other : failure;
+            owner.EmitTupleArityDispatch(reject, groups.Keys.Select(w => (w, labels[w])).ToArray(), typeFailure: other);
             foreach (var (width, tags) in groups.Reverse())
             {
                 Mark(labels[width]);
                 owner.EmitTuplePart(0, 0, function.Arity);
                 if (tags.Count == 1)
                 {
-                    owner.EmitAtomTest(function.Arity, tags.First().Key.Name, failure);
+                    owner.EmitAtomTest(function.Arity, tags.First().Key.Name, reject);
                     tags.First().Value.Emit(0, failure);
                     continue;
                 }
@@ -89,7 +86,7 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitTuplePart(0, i, function.Arity + i);
 
                 var starts = tags.Keys.Reverse().ToDictionary(tag => tag, _ => Label());
-                EmitAtomMatrixSelection(function.Arity, failure, tags.Keys.Select(tag => (tag, starts[tag])));
+                EmitAtomMatrixSelection(function.Arity, reject, tags.Keys.Select(tag => (tag, starts[tag])));
                 foreach (var (tag, arm) in tags.Reverse())
                 {
                     Mark(starts[tag]);
@@ -98,15 +95,150 @@ internal sealed partial class BeamModuleCompiler
             }
 
             Mark(other);
-            owner.EmitAtomTest(0, atom.Name, failure);
-            EmitOwnedRecordHeap(4, 3);
-            owner.EmitTupleHeader(XRegisterTag, 3);
-            owner.LiteralOperand(status.Value);
-            owner.LiteralOperand(result);
-            owner.Operand(XRegisterTag, 2);
-            owner.instructions.WriteByte(Return);
+            fallback.Emit();
 
             return true;
+        }
+
+        private (bool Universal, Action Emit)? ReadProjectedReplyDefault(Clause row, int failure)
+        {
+            if (row is
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom atom },
+                        Erlang.Pattern.Variable sender, Erlang.Pattern.Variable kept],
+                    Body: Expr.Tuple { Items: [Expr.Literal status, var literal, Expr.Variable forwarded] }
+                }
+                && !IsWildcard(kept) && sender.Name != kept.Name && kept.Name == forwarded.Name
+                && TryFoldSourceConstant(literal, out var result))
+            {
+                return (false, () =>
+                {
+                    owner.EmitAtomTest(0, atom.Name, failure);
+                    EmitOwnedRecordHeap(4, 3);
+                    owner.EmitTupleHeader(XRegisterTag, 3);
+                    owner.LiteralOperand(status.Value);
+                    owner.LiteralOperand(result);
+                    owner.Operand(XRegisterTag, 2);
+                    owner.instructions.WriteByte(Return);
+                }
+                );
+            }
+
+            if (row is not
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.Variable request, Erlang.Pattern.Variable origin, Erlang.Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Call { Arguments: [var message, Expr.List { Tail: null } args] } report,
+                            Expr.Tuple { Items: [Expr.Literal tag, var body, Expr.Variable retained] }
+                        ]
+                    }
+                }
+                || !DistinctBindings(request, origin, state) || retained.Name != state.Name
+                || !MatchesVariables(args.Items, request, origin) || !TryFoldSourceConstant(message, out var prefix)
+                || !TryResolveOrdinaryCallTarget(report, out var target) || ReadNestedTagResult(body, request) is not { } error)
+            {
+                return null;
+            }
+
+            return (true, () =>
+            {
+                EmitFrameAllocation(3, 2, 2 * ConsHeapWords);
+                SaveOutgoingX(2, 0);
+                SaveOutgoingX(0, 1);
+                EmitWindowSingleton(XRegisterTag, 1, 0);
+                EmitFormatCons(
+                    YRegisterTag,
+                    1,
+                    XRegisterTag,
+                    0,
+                    1
+                );
+                owner.EmitConstant(prefix, 0);
+                EmitBranchCall(report with { Module = target }, location);
+                EmitOwnedRecordHeap(10, 0);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(error.Inner);
+                owner.Operand(YRegisterTag, 1);
+                EmitWrappingPair(error.Outer, 0);
+                EmitStateReply(
+                    tag.Value,
+                    2,
+                    0,
+                    updated: false
+                );
+            }
+            );
+        }
+
+        // A catch has two exits but both put their value in X0. Only
+        // the state crosses the call. Project shared fields without
+        // overwriting the original arguments needed on tag mismatch.
+        private CallbackArm? ReadProjectedCatch(
+            Expr.Call call,
+            Erlang.Pattern.Variable[] fields,
+            Term status,
+            bool shared
+        )
+        {
+            int offset = call.Arguments.Count - fields.Length;
+            if (offset < 0 || call.Arguments.Count >= FirstReservedXRegister
+                || !TryResolveOrdinaryCallTarget(call, out var target)
+                || !MatchesVariables(call.Arguments.Skip(offset).ToArray(), fields)
+                || ReadConstantArguments(call.Arguments.Take(offset)) is not { } prefix)
+            {
+                return null;
+            }
+
+            return new(
+                0,
+                0,
+                (_, _) =>
+            {
+                int live = 3;
+                var moves = new List<(int Destination, int Source)>();
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    int source;
+                    if (shared)
+                    {
+                        source = 4 + i;
+                    }
+                    else
+                    {
+                        // The state still occupies X2. Reuse the tuple
+                        // register for its last field once the tag matched.
+                        source = i + 1 == fields.Length ? 0 : i == 0 ? 1 : i + 2;
+                        owner.EmitTuplePart(0, i + 1, source);
+                    }
+
+                    live = Math.Max(live, source + 1);
+                    if (source != offset + i)
+                    {
+                        moves.Add((offset + i, source));
+                    }
+                }
+
+                int done = Label();
+                EmitFrameAllocation(live, 2);
+                SaveOutgoingX(2, 0);
+                owner.Op(CatchEnter, YRegisterTag, 1);
+                owner.Operand(LabelTag, done);
+                owner.EmitOrderedTailMoves(moves, prefix.Select((term, n) => (n, term)).ToList());
+                EmitBranchCall(call with { Module = target }, location);
+                Mark(done);
+                owner.Op(CatchEnd, YRegisterTag, 1);
+                EmitProjectedReply(
+                    status,
+                    XRegisterTag,
+                    0,
+                    0,
+                    2
+                );
+            }
+            );
         }
 
         private CallbackArm? ReadDeferredReply(
@@ -118,6 +250,16 @@ internal sealed partial class BeamModuleCompiler
             Erlang.Pattern.Variable from
         )
         {
+            if (expression is Expr.Catch { Operand: Expr.Call caught })
+            {
+                return ReadProjectedCatch(
+                    caught,
+                    fields,
+                    status,
+                    shared
+                );
+            }
+
             if (!shared)
             {
                 if (fields is [var a, var b] && expression is Expr.Call pair && MatchesVariables(

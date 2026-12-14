@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 43 residual candidates, starting with the two independent operand differences, exception cleanup and chunk iteration. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2179-guarded-arguments/README.md).
+
 Continue on the 44 residual candidates, starting with checked call and tuple arguments. Keep the 806 whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2178-record-closures/README.md).
 
 Continue on the 45 residual candidates, starting with anonymous functions inside record lists. Keep the 805 whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2177-length-fields/README.md).

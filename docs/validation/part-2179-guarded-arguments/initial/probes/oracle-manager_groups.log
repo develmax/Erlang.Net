@@ -1,0 +1,6 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/manager_groups.erl:9:11: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    9|     case (catch response(Arg)) of
+%     |           ^
+

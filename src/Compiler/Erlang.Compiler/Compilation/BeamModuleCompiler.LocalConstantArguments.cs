@@ -323,7 +323,7 @@ internal sealed partial class BeamModuleCompiler
     private static bool IsReorderedRemoteRelay(Expr body, string[] parameters)
     {
         if (body is not Expr.Call { Module: { }, DynamicRemote: false } call
-            || call.Arguments.Count != parameters.Length || parameters.Length < 2
+            || call.Arguments.Count < parameters.Length || parameters.Length == 0
             || parameters.Contains(VariableScopeNames.Wildcard))
         {
             return false;
@@ -333,15 +333,20 @@ internal sealed partial class BeamModuleCompiler
         bool reordered = false;
         for (int index = 0; index < call.Arguments.Count; index++)
         {
+            if (call.Arguments[index] is Expr.Literal)
+            {
+                continue;
+            }
+
             if (call.Arguments[index] is not Expr.Variable argument || !available.Remove(argument.Name))
             {
                 return false;
             }
 
-            reordered |= argument.Name != parameters[index];
+            reordered |= index >= parameters.Length || argument.Name != parameters[index];
         }
 
-        return reordered;
+        return reordered && available.Count == 0;
     }
 
     private static bool IsParameterLiveAcrossEntryCall(Expr body, string parameter)

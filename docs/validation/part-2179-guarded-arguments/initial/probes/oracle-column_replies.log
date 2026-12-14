@@ -1,0 +1,18 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/column_replies.erl:4:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    4|     R = (catch ?MODULE:action(item,A,B)),
+%     |          ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/column_replies.erl:7:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    7|     R = (catch ?MODULE:action(raise,A,B)),
+%     |          ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/column_replies.erl:10:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   10|     R = (catch ?MODULE:action(A)),
+%     |          ^
+

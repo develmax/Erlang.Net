@@ -7777,6 +7777,227 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedCallInputs = "Read constructor fields before swapping the forwarded parameter and keep self/0 live until the list is built.";
+
+    private static void VerifyGuardedCallInputs()
+    {
+        const string source = """
+            -module(guarded_inputs).
+            -export([relay/3, forward/1, split/3, report/3, keep/4]).
+            relay(A,B,P) when is_pid(P) ->
+                report(P,reply,{A,B}), accepted.
+            split(A,B,P) when is_pid(P) ->
+                report(P,reply,{A,P}), sent.
+            report(P,Tag,Item) -> P ! {Tag,Item}.
+            forward(L) when is_list(L) ->
+                ?MODULE:keep({selector,x},tag,[self(),L],[]).
+            keep(A,B,C,D) -> {A,B,C,D}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_inputs.erl"));
+        if (!Body("relay").Any(op => Opcode(op) == Swap)
+            || !Body("split").Any(op => Opcode(op) == Swap)
+            || Body("forward").Any(op => Opcode(op) is Allocate or AllocateHeap))
+        {
+            throw new InvalidOperationException(WrongGuardedCallInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCallbackAlternatives = "Keep the fallback when projections differ and prepare tagged fields in call order.";
+
+    private static void VerifyCallbackAlternatives()
+    {
+        const string source = """
+            -module(callback_choices).
+            -export([notify/2, inform/2, adjust/3, choose/3, relay/0, varying/1, dispatch/2, cleanup/0, output/2, dynamic_note/2]).
+            notify(halt,S) ->
+                (catch ?MODULE:cleanup()),
+                {done,normal,S};
+            notify(M,S) ->
+                note("unknown",[M]),
+                {again,S}.
+
+            inform({event,X,Y},S) ->
+                capture(X,Y),
+                {again,S};
+            inform(M,S) ->
+                note("other",[M]),
+                {again,S}.
+
+            cleanup() -> put(saved_event,cleanup),throw(ignored).
+            capture(X,Y) -> put(saved_event,{X,Y}).
+            note(F,A) -> catch ?MODULE:output("Prefix: " ++ F ++ "!",A).
+            output(F,A) -> put(saved_event,{F,A}),throw(caught).
+            dynamic_note(F,A) -> catch ?MODULE:output("Prefix: " ++ F ++ "!",A).
+
+            adjust({old,_},S,_) -> {ok,S};
+            adjust(_,S,_) -> {ok,S}.
+            choose({old,_},S,_) -> {ok,S};
+            choose(_,_,Extra) -> {ok,Extra}.
+
+            relay() -> send_one(fixed).
+            send_one(Arg) -> ?MODULE:dispatch(single,Arg).
+            varying(true) -> send_mixed(left);
+            varying(false) -> send_mixed(right).
+            send_mixed(Arg) -> ?MODULE:dispatch(mixed,Arg).
+            dispatch(K,V) -> {K,V}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_choices.erl"));
+        if (!Body("inform").Any(op => Opcode(op) == Swap)
+            || Body("adjust").Count(op => Opcode(op) == Return) != 1
+            || Body("choose").Count(op => Opcode(op) == Return) != 2)
+        {
+            throw new InvalidOperationException(WrongCallbackAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongGroupedReads = "Release the option input at its last read and the record fields after each checked call.";
+
+    private static void VerifyGroupedReads()
+    {
+        const string source = """
+            -module(manager_groups).
+            -export([boot/1, accept/2, identify/0, pipeline/1, query/1, remember/2, audit/3]).
+            -record(entry,{owner}).
+            remember(K,V) -> put(K,V).
+            response({raise,X}) -> throw(X);
+            response(X) -> X.
+            boot([Who,Arg]) ->
+                ?MODULE:remember(phase,starting),
+                case (catch response(Arg)) of
+                    {ready,R} -> {done,R#entry{owner=Who}};
+                    {failed,Reason} -> {retry,Reason};
+                    Else -> {miss,Else}
+                end.
+
+            audit(A,B,C) -> put(audit,{A,B,C}), get(answer).
+            accept(A,B) ->
+                case ?MODULE:audit(A,mid,B) of
+                    fine -> fine;
+                    Other -> reject({denied,Other})
+                end.
+            identify() ->
+                case ?MODULE:audit(a,b,self()) of
+                    fine -> fine;
+                    Other -> reject({refused,Other})
+                end.
+            reject(X) -> throw({trace,X}).
+
+            pick(Key,Opts,Default) -> maps:get(Key,Opts,Default).
+            fallback() -> get(fallback).
+            query(Opts) ->
+                X = pick(x,Opts,1),
+                Y = pick(y,Opts,2),
+                Z = pick(z,Opts,3),
+                Parts = [{x,X},{y,Y},{z,Z}],
+                A = pick(a,Opts,four),
+                B = pick(b,Opts,five),
+                {found,C} = fallback(),
+                D = pick(d,Opts,C),
+                Rest = [{a,A},{b,B},{more,[{one,D},{two,D}]}],
+                {D,Parts,Rest}.
+            pipeline(Opts) ->
+                {K,Parts,Rest} = query(Opts),
+                ?MODULE:remember(K,Parts),
+                store_rest(Rest),
+                finish(),
+                {done,#entry{}}.
+            store_rest(Rest) -> put(rest,Rest).
+            finish() -> put(phase,finished).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "manager_groups.erl"));
+        if (!Body("boot").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("query").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("pipeline").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("query").Any(op => Opcode(op) == TrimFrame)
+            || Body("pipeline").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongGroupedReads);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFallbackReplyColumns = "Keep the original term available on tag and arity rejection and share the reply continuation.";
+
+    private static void VerifyFallbackReplyColumns()
+    {
+        const string source = """
+            -module(column_replies).
+            -export([deliver/3, action/3, action/1, list_effect/2, record_effect/2]).
+            deliver({normal,A,B},_From,S) ->
+                R = (catch ?MODULE:action(item,A,B)),
+                {accepted,R,S};
+            deliver({raised,A,B},_From,S) ->
+                R = (catch ?MODULE:action(raise,A,B)),
+                {accepted,R,S};
+            deliver({single,A},_From,S) ->
+                R = (catch ?MODULE:action(A)),
+                {accepted,R,S};
+            deliver(Q,From,S) ->
+                ?MODULE:record_effect(unknown,[Q,From]),
+                {accepted,{error,{original,Q}},S}.
+            action(raise,A,B) -> throw({thrown,B,A});
+            action(Tag,A,B) -> {Tag,A,B}.
+            action(A) -> {seen,A}.
+
+            list_effect(simple,{A,B}) ->
+                ?MODULE:record_effect(single,[A,B]), sent;
+            list_effect(parts,{Id,Data}) ->
+                {A,B} = Data,
+                ?MODULE:record_effect(split,[Id,B,A]), sent;
+            list_effect(group,{Id,Data}) ->
+                Z = case Data of
+                        {A,B,C} -> ?MODULE:record_effect(long,[B,A,C]);
+                        {A,B} -> ?MODULE:record_effect(short,[A,B])
+                    end,
+                ?MODULE:record_effect(joined,[Id,lists:reverse(Z)]), sent;
+            list_effect(Tag,Payload) ->
+                ?MODULE:record_effect(other,[Tag,Payload]), skipped.
+            record_effect(Tag,L) -> put(effect_row,{Tag,L}), L.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "column_replies.erl"));
+        if (Body("deliver").Count(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2) != 3
+            || !Body("list_effect").Any(op => Opcode(op) == SelectValue)
+            || !Body("list_effect").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongFallbackReplyColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -7930,6 +8151,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClosureArityGroups();
         VerifyCheckedCallbackRows();
         VerifyCheckedSpineInputs();
+        VerifyGuardedCallInputs();
+        VerifyCallbackAlternatives();
+        VerifyGroupedReads();
+        VerifyFallbackReplyColumns();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

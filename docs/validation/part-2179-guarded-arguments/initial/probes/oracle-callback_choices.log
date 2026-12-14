@@ -1,0 +1,18 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/callback_choices.erl:4:6: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    4|     (catch ?MODULE:cleanup()),
+%     |      ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/callback_choices.erl:19:14: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   19| note(F,A) -> catch ?MODULE:output("Prefix: " ++ F ++ "!",A).
+%     |              ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guarded-arguments-2179/callback_choices.erl:21:22: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   21| dynamic_note(F,A) -> catch ?MODULE:output("Prefix: " ++ F ++ "!",A).
+%     |                      ^
+

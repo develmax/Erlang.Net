@@ -1828,16 +1828,25 @@ internal sealed partial class BeamModuleCompiler
                     return Read(list.Tail ?? new Expr.Literal(Nil.Value), destination);
                 }
 
-                // Core evaluates tuple fields before the suffix, then materializes
-                // the cons operands in reverse. Only tuple heads are admitted here.
-                if (list.Items[index] is not Expr.Tuple head)
+                // Core evaluates head expressions before the suffix, then
+                // materializes the cons cells in reverse order. A staged
+                // self/0 must stay live until its own cons is constructed.
+                ConstructionOperand[]? fields = null;
+                ConstructionOperand? operand = null;
+                if (isSelf is not null && list.Items[index] is Expr.Variable or Expr.Call)
+                {
+                    if (Read(list.Items[index], -1) is not { } headValue)
+                    {
+                        return null;
+                    }
+
+                    operand = headValue;
+                }
+                else if (list.Items[index] is not Expr.Tuple head)
                 {
                     return null;
                 }
-
-                ConstructionOperand[]? fields = null;
-                ConstructionOperand? operand = null;
-                if (AttributeLiteral.TryNormalizeConstant(head, out Term literal))
+                else if (AttributeLiteral.TryNormalizeConstant(head, out Term literal))
                 {
                     operand = new ConstructionOperand(0, 0, literal);
                 }
