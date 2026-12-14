@@ -13,7 +13,7 @@ internal sealed partial class BeamModuleCompiler
         private bool HasFixedTupleResult(IEnumerable<Expr> roots, int arity) => HasTupleResult(roots, arity);
 
         // A tagged test can use the tuple type even when return arities differ.
-        private bool HasTupleResult(IEnumerable<Expr> roots, int? arity)
+        private bool HasTupleResult(IEnumerable<Expr> roots, int? arity, bool requireAtomTag = false)
         {
             var visited = new HashSet<(string Name, int Arity)>();
             var pending = new Stack<Expr>(roots);
@@ -23,7 +23,19 @@ internal sealed partial class BeamModuleCompiler
                 switch (expression)
                 {
                     case Expr.Tuple tuple when arity is null || tuple.Items.Count == arity:
+                        if (requireAtomTag && (tuple.Items.Count == 0 || !IsAtomTag(tuple.Items[0])))
+                        {
+                            return false;
+                        }
+
+                        hasTuple = true;
+                        break;
                     case Expr.Literal { Value: TupleTerm tupleValue } when arity is null || tupleValue.Items.Count == arity:
+                        if (requireAtomTag && tupleValue.Items is not [Atom, ..])
+                        {
+                            return false;
+                        }
+
                         hasTuple = true;
                         break;
                     case Expr.Sequence { Items.Count: > 0 } sequence:
@@ -60,7 +72,7 @@ internal sealed partial class BeamModuleCompiler
                         PushClauses(conditional.Clauses);
                         break;
                     case Expr.Call { Function: AutoImportNames.ListToTuple, Arguments.Count: 1 } conversion
-                        when arity is null && owner.ResolvesErlangBif(conversion):
+                        when arity is null && !requireAtomTag && owner.ResolvesErlangBif(conversion):
                         // Failure does not return. No particular arity follows from successful conversion.
                         hasTuple = true;
                         break;
@@ -88,6 +100,10 @@ internal sealed partial class BeamModuleCompiler
             }
 
             return hasTuple;
+
+            bool IsAtomTag(Expr field) => field is Expr.Literal { Value: Atom }
+                || field is Expr.Call { Function: AutoImportNames.ListToAtom, Arguments.Count: 1 } convert
+                && owner.ResolvesErlangBif(convert);
 
             void PushClauses(IReadOnlyList<Clause> clauses)
             {

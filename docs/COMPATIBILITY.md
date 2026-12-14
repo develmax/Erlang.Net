@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2209 matches 22/31 functions of xmerl_uri. Its full BEAM still differs. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
 Part 2208 matches 17/31 functions of xmerl_uri. Its full BEAM still differs. [Validation](validation/part-2208-ordered-scan-guards/README.md).
 
 Part 2207 retains 25/48 whole candidate files and all 802 controls. Six additional modules still differ. [Validation](validation/part-2207-masked-input-ranges/README.md).

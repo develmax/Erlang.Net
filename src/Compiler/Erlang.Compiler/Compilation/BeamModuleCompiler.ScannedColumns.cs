@@ -22,6 +22,22 @@ internal sealed partial class BeamModuleCompiler
             return BindActionCall(ref call) && (call.Module is not null || HasOrdinaryClosedTryTarget(call));
         }
 
+        private bool ReadSplitConstants(Expr.Call split, out List<(int, Term)> constants)
+        {
+            constants = [];
+            foreach (var arg in split.Arguments.Skip(1))
+            {
+                if (!TryFoldSourceConstant(arg, out var literal))
+                {
+                    return false;
+                }
+
+                constants.Add((constants.Count + 1, literal));
+            }
+
+            return true;
+        }
+
         // A second cons rules out the singleton alternative even when
         // the remaining tail is improper. Keep the original selector in
         // X0 until the length tests have succeeded.
@@ -84,15 +100,9 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            var constants = new List<(int, Term)>();
-            foreach (var arg in split.Arguments.Skip(1))
+            if (!ReadSplitConstants(split, out var constants))
             {
-                if (!TryFoldSourceConstant(arg, out var literal))
-                {
-                    return false;
-                }
-
-                constants.Add((constants.Count + 1, literal));
+                return false;
             }
 
             int one = Label();

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 23 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
 Continue on 23 candidates with guarded dispatch, failure continuations and captured arguments. Retain previous controls for the connected regression and full release comparison. [Validation](validation/part-2208-ordered-scan-guards/README.md).
 
 Continue on the remaining 23 candidates with shared branches and recursive cursors, then revisit the wider census. [Validation](validation/part-2207-masked-input-ranges/README.md).

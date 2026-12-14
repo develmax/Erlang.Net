@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2209 raises normalized function matches to 1185/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
 Part 2208 raises normalized function matches to 1180/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2208-ordered-scan-guards/README.md).
 
 Part 2207 matches 827 of 856 whole files. Normalized function matches rose by 11 on 48 candidates and 14 on six additional modules. [Validation](validation/part-2207-masked-input-ranges/README.md).

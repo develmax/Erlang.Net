@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2209 retains checks for unknown return shapes and falls back on prefix overlaps. Nested host and credential branches still differ. [Validation](validation/part-2209-projected-tail-calls/README.md).
+
 Part 2208 limits omitted tests to proven local inputs. The original cursor stays available on unmatched scan input. Nested pair dispatch and prefix sharing still differ. [Validation](validation/part-2208-ordered-scan-guards/README.md).
 
 Part 2207 retains untyped operands for exported and mixed callers. The FTP reader still differs in control flow. [Validation](validation/part-2207-masked-input-ranges/README.md).
