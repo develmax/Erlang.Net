@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=atom_schedule,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{a,b}=M:choose({a},b,first),{b,a}=M:choose({a},b,other),{a,b}=M:choose({a},b,third),
+{alpha,3}=M:pick(alpha,3),{gamma,42}=M:pick(gamma,42),{1,unknown}=M:pick(unknown,1),
+<<0,0,0,0>>=M:pick(beta,ignore),{5,a}=M:guard(a,5),{a,yes}=M:guard(a,yes),
+0=M:decode(read,f,<<0:32>>),1=M:decode(read,f,<<1:32>>),<<1:32>>=M:decode(write,f,1),
+[{error,badarg}=Reason(fun()->M:decode(A,B,C) end)||{A,B,C}<-[{read,f,<<>>},{read,f,<<1:40>>},{read,f,<<2:32>>},{read,x,<<1:32>>},{write,f,<<0:32>>},{read,f,1}]],
+ok=M:bind(first,{ok,ok}),2=M:bind(second,{1,2}),{error,function_clause}=Reason(fun()->M:bind(first,{ok,no}) end),
+io:format("ok ~p~n",[M]),halt().

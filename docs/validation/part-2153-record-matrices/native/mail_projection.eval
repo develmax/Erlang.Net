@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=mail_projection,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+a=M:select(point,{a,b}),ok=M:select(mid,ok),
+{error,function_clause}=Reason(fun()->M:select(point,invalid) end),
+S=self(),C={S,S,none},S!unrelated,S!{answer,34},34=M:query(1,C),
+receive unrelated->ok end,receive {ask,1,S}->ok end,ok=M:notify(two,3,C),
+receive ready->ok end,receive {result,two,3}->ok end,
+[{x,1},{y,1}]=M:project([x,y],1),{error,{bad_generator,bad}}=Reason(fun()->M:project(bad,x) end),
+io:format("ok ~p~n",[M]),halt().

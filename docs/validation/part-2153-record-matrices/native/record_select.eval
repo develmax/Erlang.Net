@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=record_select,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+P=M:zero(),P=M:'#new-'(point),[x,y,z]=M:'#info-'(point,fields),
+Q=M:'#set-'([{x,4},{z,7},{x,10}],P),[7,10,7]=M:'#get-'([z,x,z],Q),
+10=M:'#get-'(x,Q),1=M:'#get-'(y,Q),
+{error,badarg}=Reason(fun()->M:'#new-'(unknown) end),
+{error,function_clause}=Reason(fun()->M:'#get-'(missing,Q) end),
+{error,{badrecord,invalid}}=Reason(fun()->M:'#get-point'(x,invalid) end),
+io:format("ok ~p~n",[M]),halt().

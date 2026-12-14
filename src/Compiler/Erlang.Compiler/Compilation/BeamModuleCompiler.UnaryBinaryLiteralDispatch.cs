@@ -11,13 +11,14 @@ internal sealed partial class BeamModuleCompiler
         private const int MaxSqueezedByteCount = 3;
         private const int MaxEnsuredStringBits = 64;
 
-        private sealed record UnaryBinaryLeaf(byte[] Bytes, Term Result);
+        private sealed record UnaryBinaryLeaf(byte[] Bytes, Term Result, Term[]? Tests = null);
 
         private sealed record UnaryBinaryNode(
             byte[] Prefix,
             int KeyWidth,
             Term? Result,
-            (int Key, UnaryBinaryNode Node)[] Children
+            (int Key, UnaryBinaryNode Node)[] Children,
+            Term[]? Tests = null
         )
         {
             internal int LabelCount => Children.Sum(child => 1 + child.Node.LabelCount);
@@ -100,7 +101,8 @@ internal sealed partial class BeamModuleCompiler
                     first[start..],
                     0,
                     alternatives[0].Result,
-                    []
+                    [],
+                    alternatives[0].Tests
                 );
             }
 
@@ -154,7 +156,12 @@ internal sealed partial class BeamModuleCompiler
             return key;
         }
 
-        private void EmitUnaryBinaryNode(UnaryBinaryNode node, int context, int failure)
+        private void EmitUnaryBinaryNode(
+            UnaryBinaryNode node,
+            int context,
+            int failure,
+            int? selector = null
+        )
         {
             ReadOnlySpan<byte> prefix = node.Prefix;
             int prefixBits = prefix.Length * BitSyntaxDefaults.BinaryUnit;
@@ -181,15 +188,18 @@ internal sealed partial class BeamModuleCompiler
             }
             if (node.Result is { } value)
             {
+                if (selector is int key && node.Tests is { } tests)
+                    EmitRemainingLiteralTests(tests, key, failure);
+
                 owner.EmitConstant(value, 0);
                 owner.instructions.WriteByte(Return);
 
                 return;
             }
 
-            int register = context + 1;
+            int register = selector ?? context + 1;
             owner.Operand(AtomTag, owner.Intern("integer"));
-            owner.Operand(BeamWire.UnsignedTag, register);
+            owner.Operand(BeamWire.UnsignedTag, context + 1);
             owner.Operand(AtomTag, NilAtomIndex);
             owner.Operand(BeamWire.UnsignedTag, keyBits);
             owner.Operand(BeamWire.UnsignedTag, 1);
@@ -203,9 +213,108 @@ internal sealed partial class BeamModuleCompiler
             foreach (var child in node.Children)
             {
                 Mark(Label());
-                EmitUnaryBinaryNode(child.Node, context, failure);
+                EmitUnaryBinaryNode(
+                    child.Node,
+                    context,
+                    failure,
+                    selector
+                );
             }
         }
 
+
+        // Constructor discrimination can move ahead of the other columns
+        // when keys are disjoint and the default does not use the selector.
+        // Only bs_start_match3 failure enters scalar selection. A malformed
+        // binary is already known to be outside the scalar domain.
+        private bool TryEmitMixedLiteralColumn(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.Arity < 2 || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [_, _, _, _, .., { Guard: null, Patterns: var defaults, Body: Expr.Call { Arguments: [var arg] } fallback }]
+                || !IndependentVariables(defaults) || !TryResolveOrdinaryCallTarget(fallback, out var target, allowControlTransfer: true)
+                || target is not null && IsTrappingTailBif(target, fallback.Function, fallback.Arguments.Count)
+                || !TryFoldSourceConstant(arg, out var reason))
+                return false;
+
+            int selector = -1;
+            var binary = new List<UnaryBinaryLeaf>();
+            var scalar = new Dictionary<Term, (Term Result, Term[] Tests)>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row.Guard is not null)
+                    return false;
+
+                for (int i = 0; i < row.Patterns.Count; i++)
+                {
+                    if (row.Patterns[i] is Erlang.Pattern.Literal { Value: Atom or Integer })
+                        continue;
+
+                    if (selector >= 0 && selector != i || ReadBinaryLiteral(row.Patterns[i]) is not { Length: > 0 })
+                        return false;
+
+                    selector = i;
+                }
+            }
+
+            if (selector < 0)
+                return false;
+
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (!TryFoldSourceConstant(row.Body, out var result))
+                    return false;
+
+                var tests = row.Patterns.Where((_, i) => i != selector).Cast<Erlang.Pattern.Literal>().Select(literal => literal.Value).ToArray();
+                if (ReadBinaryLiteral(row.Patterns[selector]) is { } bytes)
+                    binary.Add(new(bytes, result, tests));
+                else if (row.Patterns[selector] is not Erlang.Pattern.Literal { Value: Integer key } || !scalar.TryAdd(key, (result, tests)))
+                    return false;
+            }
+
+            if (binary.Count < 2 || binary.Count >= FirstUnsqueezedClauseCount || scalar.Count < 2
+                || ReadUnaryBinaryNode(binary.ToArray(), 0) is not { } root)
+                return false;
+
+            int context = function.Arity;
+            int other = owner.nextLabel + root.LabelCount;
+            int failure = other + 1 + scalar.Count;
+            owner.Op(StartBinaryMatch, LabelTag, other);
+            owner.Operand(XRegisterTag, selector);
+            owner.Operand(BeamWire.UnsignedTag, context);
+            owner.Operand(XRegisterTag, context);
+            EmitUnaryBinaryNode(
+                root,
+                context,
+                failure,
+                selector
+            );
+            Mark(Label());
+            var ordered = scalar.OrderByDescending(pair => ((Integer)pair.Key).Value).Select(pair =>
+                (pair.Key, pair.Value, Destination: Label())).ToArray();
+            EmitLiteralBranches(selector, failure, ordered.Select(row => (row.Key, row.Destination)).ToArray());
+            foreach (var row in ordered)
+            {
+                Mark(row.Destination);
+                EmitRemainingLiteralTests(row.Value.Tests, selector, failure);
+                owner.EmitLiteralReturn(row.Value.Result);
+            }
+
+            Mark(Label());
+            owner.EmitConstant(reason, 0);
+            EmitPreparedTail(fallback with { Module = target }, location);
+
+            return true;
+        }
+
+        private void EmitRemainingLiteralTests(Term[] tests, int selector, int failure)
+        {
+            for (int i = 0; i < tests.Length; i++)
+            {
+                owner.Op(ExactEqualTest, LabelTag, failure);
+                owner.Operand(XRegisterTag, i < selector ? i : i + 1);
+                owner.LiteralOperand(tests[i]);
+            }
+        }
     }
 }

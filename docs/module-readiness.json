@@ -359,7 +359,7 @@
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
-      "Sha256": "206C26E063A8A6187A407A8159EE9A8AE4A060ECD454622A142549D7766152BC"
+      "Sha256": "247D7F013693D717B9175DE92E6B3A9B9ED5C295C9E6C676FB6FFDE9F43C20EA"
     },
     {
       "Path": "src/Compiler/Erlang.Compiler/Syntax/Records/NativeRecordPattern.cs",
@@ -34682,7 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part 2152 checks ordered projections, guarded dispatch, closed calls and option matching on 68 Windows files plus 163 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
+        "Part 2153 checks record dispatch, generators, shared calls and receive loops on 61 Windows files plus 170 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",

@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=dialyzer_coordinator,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+a=M:get_job_label(typesig,{a,b}),b=M:get_job_input(typesig,{a,b}),ok=M:get_job_input(compile,ok),
+{error,function_clause}=Reason(fun()->M:get_job_input(typesig,invalid) end),
+S=self(),C={S,S,none},S!unrelated,S!{next_label_reply,34},34=M:get_next_label(1,C),
+receive unrelated->ok end,receive {next_label_request,1,S}->ok end,ok=M:job_done(two,3,C),
+receive done->ok end,receive {done,two,3}->ok end,
+io:format("ok ~p~n",[M]),halt().

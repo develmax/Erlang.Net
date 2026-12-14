@@ -3086,7 +3086,15 @@ internal sealed partial class BeamModuleCompiler
                         } mapped]
                     }
                 }, ..]
-                || environment.Name != capture.Name || element.Name != item.Name
+                || !DistinctBindings(item, capture)
+                || !(environment.Name == capture.Name && element.Name == item.Name
+                    || environment.Name == item.Name && element.Name == capture.Name
+                        && function.IsRecursiveListMapper && !function.IsStrictRecursiveListMapper
+                        && function.RecursiveGenerator is { Qualifiers: [ComprehensionQualifier.Generator] }
+                        && function.Clauses[0].Body is Expr.List { Tail: Expr.Call loop }
+                        && loop.Function == function.Name && loop.Module is null
+                        && loop.Arguments is [Expr.Variable { Name: "@BeamComprehensionTail" }, Expr.Variable forwarded]
+                        && forwarded.Name == capture.Name)
                 || !entries.TryGetValue((mapped.Function, 2), out int mapper)
                 || !entries.TryGetValue((function.Name, 2), out int recurse))
             {
@@ -3102,14 +3110,19 @@ internal sealed partial class BeamModuleCompiler
                 YRegisterTag,
                 1
             );
+            bool itemFirst = environment.Name == item.Name;
             owner.EmitListParts(
                 0,
                 XRegisterTag,
-                1,
+                itemFirst ? 0 : 1,
                 YRegisterTag,
                 0
             );
-            Load(1, 0);
+            if (!itemFirst)
+            {
+                Load(1, 0);
+            }
+
             owner.EmitCallLine(mapped, location);
             owner.EmitFieldCall(2, mapper);
 
@@ -3134,7 +3147,17 @@ internal sealed partial class BeamModuleCompiler
                 owner.EmitLine(location);
             }
             owner.EmitRecursiveCons(recurse, 2);
-            EmitRecursiveListMappingEnd(function, empty);
+            // Both the recursive call and a rejected generator refer to
+            // the generator line. Only a distinct failure site needs a line.
+            if (itemFirst && function.Clauses[^1].Body is Expr.Call failure
+                && CallLocation(failure, location) == location)
+            {
+                owner.EmitMappingEnd(empty, Label());
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, empty);
+            }
 
             return true;
         }

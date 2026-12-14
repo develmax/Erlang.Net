@@ -1,0 +1,46 @@
+{
+  "Passed": false,
+  "Scope": "EARLY_CURRENT_MFA_AND_NATIVE_RAW_BINDINGS_ONLY",
+  "Mfa": {
+    "Passed": false,
+    "Scope": "EARLY_RAW_SOURCE_AND_EVIDENCE_BINDINGS_ONLY",
+    "VerifiedSourceFiles": 2269,
+    "AllSourceEvidenceRows": 5058,
+    "UniqueRawFiles": 2457,
+    "Failures": [
+      {
+        "Label": "VerifiedSourceFiles[88]",
+        "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
+        "Expected": "206C26E063A8A6187A407A8159EE9A8AE4A060ECD454622A142549D7766152BC",
+        "Actual": "247D7F013693D717B9175DE92E6B3A9B9ED5C295C9E6C676FB6FFDE9F43C20EA"
+      }
+    ],
+    "RawBytesOnly": true,
+    "TextNormalizationPerformed": false,
+    "ClassificationOrRegistryValidationPerformed": false,
+    "FullReadinessReplaced": false,
+    "BuildSdkOrProductVmExecuted": false
+  },
+  "Native": {
+    "Passed": true,
+    "AllSourceEvidenceRows": 342,
+    "UniqueRawFiles": 313,
+    "CurrentBoundSourceFiles": 295,
+    "Failures": [],
+    "HistoricalSourceEquivalenceValidatedAsCurrent": false
+  },
+  "AllSourceEvidenceRows": 5400,
+  "Failures": [
+    {
+      "Label": "VerifiedSourceFiles[88]",
+      "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
+      "Expected": "206C26E063A8A6187A407A8159EE9A8AE4A060ECD454622A142549D7766152BC",
+      "Actual": "247D7F013693D717B9175DE92E6B3A9B9ED5C295C9E6C676FB6FFDE9F43C20EA"
+    }
+  ],
+  "RawBytesOnly": true,
+  "TextNormalizationPerformed": false,
+  "ClassificationOrRegistryValidationPerformed": false,
+  "FullReadinessReplaced": false,
+  "BuildSdkOrProductVmExecuted": false
+}

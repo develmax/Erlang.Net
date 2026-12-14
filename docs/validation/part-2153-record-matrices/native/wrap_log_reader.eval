@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=wrap_log_reader,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+F=File++".missing",{error,{index_file_not_found,F}}=M:open(F),
+{error,{index_file_not_found,F}}=M:open(F,1),
+{error,function_clause}=Reason(fun()->M:chunk(invalid) end),
+{error,function_clause}=Reason(fun()->M:chunk(invalid,infinity) end),
+io:format("ok ~p~n",[M]),halt().

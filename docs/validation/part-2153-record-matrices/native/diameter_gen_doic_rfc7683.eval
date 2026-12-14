@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=diameter_gen_doic_rfc7683,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Key='diameter_doic_OC-OLR',P=M:'#new-'(Key),[A,B|_]=M:'#info-'(Key,fields),
+Q=M:'#set-'([{A,1},{B,2},{A,3}],P),[3,2,3]=M:'#get-'([A,B,A],Q),
+{error,badarg}=Reason(fun()->M:'#new-'(unknown) end),
+{error,function_clause}=Reason(fun()->M:'#get-'(missing,Q) end),
+<<0:32>>=M:empty_value('OC-Report-Type',#{}),
+{error,badarg}=Reason(fun()->M:avp(decode,<<>>,unknown,#{}) end),
+io:format("ok ~p~n",[M]),halt().

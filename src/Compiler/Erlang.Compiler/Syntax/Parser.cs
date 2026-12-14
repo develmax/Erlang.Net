@@ -119,6 +119,7 @@ public sealed partial class Parser
         var documentation = new List<DocumentationSourceForm>();
         var typeForms = new List<ModuleAttribute>();
         List<(string Name, int Arity)>? declaredNifs = null;
+        string? firstFunctionFile = null;
         string? onLoad = null;
         int onLoadOffset = 0;
         var callBindings = new SourceCallBindingBuilder(AdmitParseTransform);
@@ -261,6 +262,11 @@ public sealed partial class Parser
                     throw new CompileException(CompilerDiagnosticCodes.UnsupportedSyntax, ParserDiagnostics.UnsupportedAttribute(attr), Current.Start);
                 continue;
             }
+            if (functions.Count == 0)
+            {
+                firstFunctionFile = Current.PreprocessorFile;
+            }
+
             string fname = Name();
             Expect(ErlangSyntaxTokens.OpenParenthesis);
             var patterns = PatternArguments();
@@ -313,7 +319,7 @@ public sealed partial class Parser
         IReadOnlyList<int> diameterAccessorLines = [];
         if (callBindings.HasDiameterRecordTransform)
         {
-            var accessors = DiameterRecordSourceTransform.Generate(attributes, records);
+            var accessors = DiameterRecordSourceTransform.Generate(attributes, records, firstFunctionFile);
             functions.InsertRange(0, accessors.Select(entry => entry.Function));
             exports.AddRange(accessors.Select(entry => (entry.Function.Name, entry.Function.Arity)));
             diameterAccessorLines = accessors.Select(entry => entry.Line).ToArray();

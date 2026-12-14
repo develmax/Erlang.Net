@@ -2775,6 +2775,135 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongAtomSchedule = "Share equal argument schedules after atom selection and retain scalar checks on binary leaves.";
+
+    private static void VerifyAtomSchedule()
+    {
+        const string source = """
+            -module(atom_schedule).
+            -export([choose/3, pick/2, decode/3, guard/2, bind/2]).
+            choose(A,B,first) -> erlang:append_element(A,B);
+            choose(A,B,other) -> erlang:insert_element(1,A,B);
+            choose(A,B,third) -> erlang:append_element(A,B);
+            choose(_,_,_) -> erlang:error(badarg).
+            pick(alpha,X) -> local(alpha,X);
+            pick(beta,_) -> <<0,0,0,0>>;
+            pick(gamma,X) -> local(gamma,X);
+            pick(Key,X) -> local(X,Key).
+            local(A,B) -> {A,B}.
+            decode(read,f,<<0,0,0,0>>) -> 0;
+            decode(read,f,<<0,0,0,1>>) -> 1;
+            decode(write,f,0) -> <<0,0,0,0>>;
+            decode(write,f,1) -> <<0,0,0,1>>;
+            decode(_,_,_) -> erlang:error(badarg).
+            guard(a,X) when is_atom(X) -> local(a,X);
+            guard(c,X) -> local(c,X);
+            guard(b,_) -> no;
+            guard(Key,X) -> local(X,Key).
+            bind(first,{A,A}) -> A;
+            bind(second,{_,B}) -> B;
+            bind(other,X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "atom_schedule.erl"));
+        if (Body("choose").Count(item => Opcode(item) == TailExternalCall) != 3
+            || Body("pick").Count(item => Opcode(item) == TailLocalCall) != 2
+            || Body("decode").Count(item => Opcode(item) == BinaryMatch) != 3
+            || Body("decode").Count(item => Opcode(item) == ExactEqualTest) != 8
+            || !Body("bind").Any(item => Opcode(item) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongAtomSchedule);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRecordSelect = "Generated record accessors must retain their source and restore the generator before recursion.";
+
+    private static void VerifyRecordSelect()
+    {
+        const string source = """
+            -module(record_select).
+            -compile({parse_transform, diameter_exprecs}).
+            -record(point, {x=0,y=1,z=2}).
+            -record(edge, {start,finish}).
+            -export_records([point,edge]).
+            -export([zero/0]).
+            -file("geometry.hrl", 35).
+            zero() -> #point{}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "record_select.erl"));
+        var cursor = Body("-#get-point/2-lc$^0/1-0-");
+        int trim = Array.FindIndex(cursor, item => Opcode(item) == TrimFrame);
+        if (trim < 0 || Opcode(cursor[trim + 2]) != Line
+            || cursor.Skip(trim).Count(item => Opcode(item) == Line) != 1
+            || Opcode(cursor[trim + 3]) != LocalCall
+            || Body("#get-point").Count(item => Opcode(item) == SelectValue) != 1
+            || Body("#set-point").Count(item => Opcode(item) == UpdateRecord) != 3)
+        {
+            throw new InvalidOperationException(WrongRecordSelect);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && Convert.ToInt32(Property(item, "Arity")) == 2);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMailProjection = "Keep projected operands live through both sends and restore the generator line after a mapped call.";
+
+    private static void VerifyMailProjection()
+    {
+        const string source = """
+            -module(mail_projection).
+            -export([select/2, query/2, notify/3, project/2]).
+            select(point,{X,_}) -> X;
+            select(left,X) -> X;
+            select(mid,X) -> X;
+            select(right,X) -> X.
+            query(N,{P,_,_}) ->
+                P ! {ask,N,self()},
+                receive {answer,X} -> X end.
+            notify(K,V,{P,R,_}) ->
+                R ! ready,
+                P ! {result,K,V},
+                ok.
+            project(Xs,Env) -> [combine(X,Env)
+                               || X <- Xs].
+            combine(X,Y) -> {X,Y}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mail_projection.erl"));
+        var cursor = Body("-project/2-lc$^0/1-0-");
+        int trim = Array.FindIndex(cursor, item => Opcode(item) == TrimFrame);
+        if (!Body("select").Any(item => Opcode(item) == SelectValue)
+            || Body("notify").Count(item => Opcode(item) == GetTupleElement) != 2
+            || Body("notify").Count(item => Opcode(item) == TrimFrame) != 1
+            || !Body("query").Any(item => Opcode(item) == LoopReceive)
+            || trim < 0 || Opcode(cursor[trim + 2]) != Line || cursor.Skip(trim).Count(item => Opcode(item) == Line) != 1)
+        {
+            throw new InvalidOperationException(WrongMailProjection);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -2836,6 +2965,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOrderedInputs();
         VerifyRoutePairs();
         VerifyClosedBounds();
+        VerifyAtomSchedule();
+        VerifyRecordSelect();
+        VerifyMailProjection();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

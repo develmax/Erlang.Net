@@ -1,0 +1,74 @@
+{
+  "ct_telnet_client": {
+    "total": 22,
+    "equal": 21,
+    "old": 11,
+    "gained": [
+      "check_msg/3",
+      "close/1",
+      "get_cmd/1",
+      "get_data/1",
+      "get_subcmd/2",
+      "init/7",
+      "open/6",
+      "respond_cmd/2",
+      "send/3",
+      "send_data/3"
+    ],
+    "lost": [],
+    "changed": [
+      "check_msg/3",
+      "close/1",
+      "get_cmd/1",
+      "get_data/1",
+      "get_subcmd/2",
+      "init/7",
+      "open/6",
+      "respond_cmd/2",
+      "send/3",
+      "send_data/3"
+    ]
+  },
+  "diameter_gen_doic_rfc7683": {
+    "total": 45,
+    "equal": 41,
+    "old": 26,
+    "gained": [
+      "'#get-'/1",
+      "'#get-'/2",
+      "'#get-diameter_doic_OC-OLR'/1",
+      "'#get-diameter_doic_OC-OLR'/2",
+      "'#get-diameter_doic_OC-Supported-Features'/1",
+      "'#get-diameter_doic_OC-Supported-Features'/2",
+      "'#info-'/2",
+      "'#info-diameter_doic_OC-OLR'/1",
+      "'#info-diameter_doic_OC-Supported-Features'/1",
+      "'#new-'/1",
+      "'#new-'/2",
+      "'#set-'/2",
+      "'#set-diameter_doic_OC-OLR'/2",
+      "'#set-diameter_doic_OC-Supported-Features'/2",
+      "enumerated_avp/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'#get-'/1",
+      "'#get-'/2",
+      "'#get-diameter_doic_OC-OLR'/1",
+      "'#get-diameter_doic_OC-OLR'/2",
+      "'#get-diameter_doic_OC-Supported-Features'/1",
+      "'#get-diameter_doic_OC-Supported-Features'/2",
+      "'#info-'/2",
+      "'#info-diameter_doic_OC-OLR'/1",
+      "'#info-diameter_doic_OC-Supported-Features'/1",
+      "'#new-'/1",
+      "'#new-'/2",
+      "'#set-'/2",
+      "'#set-diameter_doic_OC-OLR'/2",
+      "'#set-diameter_doic_OC-Supported-Features'/2",
+      "'-#get-diameter_doic_OC-OLR/2-lc$^0/1-0-'/2",
+      "'-#get-diameter_doic_OC-Supported-Features/2-lc$^0/1-0-'/2",
+      "enumerated_avp/3"
+    ]
+  }
+}
