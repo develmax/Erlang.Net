@@ -1,0 +1,23 @@
+{
+  "base": "9a4225c4f4d6183f0bf7531dc56a766e77f9c083",
+  "compiler": "B9C7145B6F98A7E31669069A4FE7C7642FD7A047365FA7322167681441AB89E5",
+  "files": {
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs": "15e6a7a3ccf19c3f896c335b7c68b931910417d7afe4ec22700cff9d4d415094",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.OwnedNilRetry.cs": "bd23862fccd5de17aee83a4fdc8471fd5cd3894cc5b8f30b32984fd6edf6ea02",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RetiredConsSlotClear.cs": "3ddbf4299efeb9e800ccfbb8f42ce1de8bcbdd1ddf8a5b03a7e4da1fc6e5346b",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SharedShortcutFallback.cs": "400e9fcc7288349cfb809fbcaf21817cb7bc4a12b215cc35df2b02e3879864fb",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SingleProjectionCall.cs": "1c19c4ddd589539cf84f1b2517216e12b96b3cfcfec6a0cfb3ccc9c85733f1cf",
+    "tests/Erlang.Tests/Compiler/Beam/BeamCallArgumentKillsChecks.cs": "555658bae203961c176c8129264667f577b2bf63e4147daeb9b3d4cbc1044e8f",
+    "tests/Erlang.Tests/Compiler/Beam/BeamOwnedNilRetryChecks.cs": "b0e8441982b67c6de97a46d0a42e5781f880717894f3e977471c722070756041",
+    "tests/Erlang.Tests/Compiler/Beam/BeamRetiredConsClearChecks.cs": "f07dc044ce0885bb3be8d6b8d02b00157433878c005adc9a1bd1c08090b4aeff",
+    "tests/Erlang.Tests/Compiler/Beam/BeamSharedShortcutFallbackChecks.cs": "817a7c1dda7e76199ab9b799d2812e584054bdd23707bade2a9493f6a28cdb09",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.RecordGuardForwarding.cs": "6d8fd83f35b732029d1190fab929930cf6c4e5f112d7711555323bd6fe7598e7",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CaughtMapContinuation.cs": "6ea5d67c8d79bcbbeef3e84c6ad9dd51896240efc8379149512f7ec59d093596",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.NormalizedTupleColumn.cs": "173d22adafd972a73d16e380528aa5eac7c95fc9b3318c7569217d8d3d91a6b0",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.CaughtProductLookup.cs": "291c30882251a2cc707a71187f14cbfe43ae0b3b0529c1e0682d071f85f5f57a",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.SubtractedRecordFold.cs": "fba2b1a0f593a37d980e555cb7b0eae809efd6ad788db17d9375886e56b53872",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.MembershipJoins.cs": "e2ab9900910f03e5c9622f90adf52b22f688624c4cf47aaf81fb4e5aa8247ba5",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.NestedMapCursor.cs": "89d82b879445425c4313e7eba73b2c12b7b27949084bf2bc3daf0d20f2bb0c2e",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.PreparedRecordCall.cs": "8449cc0acaf5a26e4d83db07767da425fb0d7330770d0d97a82ded2894dfe6f3"
+  }
+}

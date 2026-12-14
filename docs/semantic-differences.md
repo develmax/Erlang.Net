@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2200 removes a redundant join clear for an already retired list root. Transport checks cover invalid inputs and leave network operations untested. [Validation](validation/part-2200-record-guard-forwarding/README.md).
+
 Part 2021 preserves the typed register annotation during protected list result compaction. The regenerated scanner matches the entire reference file and its selected execution results. [Validation](validation/part-2021-typed-catch-results/README.md).
 
 Part 2020 matches the pinned complete choose/2 instruction sequence in the projected terminal case fixture. Whole-file and native execution evidence is measured separately. [Validation](validation/part-2020-terminal-case-projections/README.md).

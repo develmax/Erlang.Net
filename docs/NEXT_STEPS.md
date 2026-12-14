@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 26 candidates starting with list producers and dependent record projections. Preserve 802 controls. The connected regression and fresh 1,366-path acceptance remain pending. [Validation](validation/part-2200-record-guard-forwarding/README.md).
+
 Continue on the 27 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2199-protected-callback-selection/README.md).
 
 Continue on the 28 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2198-selected-call-lifetimes/README.md).

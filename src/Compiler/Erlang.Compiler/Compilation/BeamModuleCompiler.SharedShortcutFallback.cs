@@ -108,6 +108,19 @@ internal sealed partial class BeamModuleCompiler
             copied = body[continuation].Offset;
             foreach (int index in suffix.Reads)
             {
+                // A cons chain may kill its source before the call. The
+                // kill belongs to the value just moved, not its old slot.
+                // Rebuild the list so the remapped slots stay ordered.
+                if (body[index].Definition.Opcode == InitYRegisters)
+                {
+                    output.Write(wire[copied..body[index].Offset]);
+                    var slots = body[index].Operands.Skip(1)
+                        .Select(item => (int)(item == stored ? retained.Value : item.Value)).Order().ToArray();
+                    WriteFrameInitialization(output, slots);
+                    copied = body[index + 1].Offset;
+                    continue;
+                }
+
                 foreach (var operand in decoded.StackOperands)
                 {
                     if (operand.Start < body[index].Offset || operand.Start >= body[index + 1].Offset
@@ -208,8 +221,8 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                if (operand != stored || instruction.Definition.Opcode is not (Move or PutList)
-                    || position == StackWriteOperand(instruction))
+                if (operand != stored || instruction.Definition.Opcode is not (Move or PutList or InitYRegisters)
+                    || instruction.Definition.Opcode != InitYRegisters && position == StackWriteOperand(instruction))
                 {
                     return null;
                 }

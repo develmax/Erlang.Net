@@ -41,15 +41,23 @@ internal sealed partial class BeamModuleCompiler
             return slot < 0 ? null : new(call, slot, values.ToArray());
         }
 
-        private BeamSourceLocation EmitSingleProjectionCall(SingleProjectionCall plan)
+        private BeamSourceLocation EmitSingleProjectionCall(
+            SingleProjectionCall plan,
+            BeamSourceLocation? previous = null,
+            Action? beforeFinalMove = null
+        )
         {
             foreach (var move in plan.Constants.OrderBy(item => item.Index == 0 ? 2 : item.Value is Atom ? 0 : 1)
                 .ThenByDescending(item => item.Index))
             {
+                if (move.Index == 0)
+                {
+                    beforeFinalMove?.Invoke();
+                }
                 owner.EmitConstant(move.Value, move.Index);
             }
 
-            return EmitBranchCall(plan.Call, location);
+            return EmitBranchCall(plan.Call, previous ?? location);
         }
 
         // The outer tag has been checked at every call site. The child

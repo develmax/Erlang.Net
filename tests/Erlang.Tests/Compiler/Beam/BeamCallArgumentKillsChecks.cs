@@ -12756,6 +12756,299 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordGuardForwarding = "Keep entry registers intact on guard failure and allocate only after the record tail path.";
+
+    private static void VerifyRecordGuardForwarding()
+    {
+        const string source = """
+            -module(guard_probe).
+            -export([expand/2,forward/2,unwrap/1,observe/4,finish/2,accept/3]).
+            -record(data,{slot,flag}).
+            expand(R,K) when is_record(R,data), is_atom(K) -> ?MODULE:accept(prefix,R,K).
+            forward(P,R) when is_pid(P), is_record(R,data) -> ?MODULE:finish(P,R).
+            unwrap(R) when is_record(R,data) -> unwrap(R#data.slot);
+            unwrap(X) ->
+                ?MODULE:observe(9,test,origin,[{line,p}, {key,X}]),
+                ?MODULE:finish(X,[ok]).
+            observe(9,test,origin,[{line,p},{key,X}]) -> put(seen,X).
+            finish(A,B) -> {A,B}.
+            accept(T,R,K) -> {T,R,K}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guard_probe.erl"));
+        if (Array.FindIndex(Body("forward"), op => Opcode(op) == IsTaggedTuple) >= Array.FindIndex(Body("forward"), op => Opcode(op) == IsPid)
+            || !Body("expand").TakeWhile(op => Opcode(op) != Move).Any(op => Opcode(op) == IsAtom)
+            || !Body("unwrap").TakeWhile(op => Opcode(op) != AllocateHeap).Any(op => Opcode(op) == TailLocalCall)
+            || Body("unwrap").Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongRecordGuardForwarding);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCaughtProductLookup = "Merge identical wildcard exits, keep distinct list results and omit a line before the retired local tail.";
+
+    private static void VerifyCaughtProductLookup()
+    {
+        const string source = """
+            -module(effects_probe).
+            -export([make/3, submit/2, ensure/1, contrast/1]).
+            -record(unit,{owner,id,mode}).
+            make(A,{_,_}=I,M) -> build(A,I,M);
+            make(A,I0,M) ->
+                {found,I} = resolve(I0,default),
+                build(A,I,M).
+            resolve(invalid,_) -> missing;
+            resolve(Key,Default) -> {found,{Key,Default}}.
+            build(A,I,M) ->
+                U = #unit{owner=A,id=I,mode=M},
+                ensure(U),
+                U.
+            ensure(U) ->
+                Defaults=[x,y,z],
+                K={U,x},
+                case (catch read_row(table,K)) of
+                    [] -> init_row(U,Defaults);
+                    [_] -> exists;
+                    _ -> exists
+                end.
+            contrast(U) ->
+                Defaults=[x,y,z],
+                K={U,x},
+                case (catch read_row(table,K)) of
+                    [] -> init_row(U,Defaults);
+                    [_] -> exists;
+                    _ -> other
+                end.
+            read_row(table,{absent,x}) -> [];
+            read_row(table,{crash,x}) -> erlang:error(badrow);
+            read_row(table,{many,x}) -> [a,b];
+            read_row(table,{improper,x}) -> [a|b];
+            read_row(table,{throw_nil,x}) -> throw([]);
+            read_row(table,{_,x}) -> [a].
+            init_row(U,Values) -> {initialized,U,Values}.
+            submit(U,Data) when is_record(U, unit) ->
+                #unit{owner=A,id=I,mode=M} = U,
+                Result = consume(A,I,M,Data),
+                _ = case Result of
+                    accepted -> observe(U), measure(U,byte_size(Data));
+                    _ -> nothing
+                end,
+                Result;
+            submit(U,_Data) -> {failure,{invalid,U}}.
+            consume(_,_,reject,_) -> denied;
+            consume(_,_,_,_) -> accepted.
+            observe(#unit{owner=stop}) -> erlang:error(stopped);
+            observe(_) -> seen.
+            measure(_,2) -> measured;
+            measure(_,N) -> erlang:error({unexpected,N}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "effects_probe.erl"));
+        if (!Body("make").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("submit").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("ensure").Count(op => Opcode(op) == IsNil) != 1
+            || Body("contrast").Count(op => Opcode(op) == IsNil) != 2
+            || !Body("ensure").Zip(Body("ensure").Skip(1)).Any(pair => Opcode(pair.First) != Line && Opcode(pair.Second) == TailLocalCallWithFrame)
+            || !Body("build").Any(op => Opcode(op) == AllocateHeap))
+        {
+            throw new InvalidOperationException(WrongCaughtProductLookup);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSharedMembershipResults = "Preserve short circuit evaluation and retain only live map cursor values across the membership tests.";
+
+    private static void VerifySharedMembershipResults()
+    {
+        const string source = """
+            -module(membership_probe).
+            -export([qm_keys/1, qm_mode/1]).
+            qm_keys(Opts) ->
+                case lists:keymember(one,1,Opts) orelse lists:keymember(two,1,Opts) of
+                    true -> Opts;
+                    false -> qm_mode(Opts)
+                end.
+            qm_mode(Opts) ->
+                case lists:member(alpha,Opts) of
+                    true -> qm_choose(alpha,Opts);
+                    false ->
+                        case lists:member(beta,Opts) of
+                            true -> qm_choose(beta,Opts);
+                            false -> qm_choose(alpha,Opts)
+                        end
+                end.
+            qm_choose(Mode,[_,Rows|_]) -> qm_scan(Mode,Rows,[done]).
+            qm_scan(_Kind,[] = _End,Acc) -> Acc;
+            qm_scan(alpha,[#{entry := #{kind := alpha,item := {F,S,_}}}|Rest],Acc)
+                when (F =:= 4) orelse ((F =:= 5) andalso (S =:= 3)) ->
+                qm_scan(alpha,Rest,Acc);
+            qm_scan(alpha,[#{entry := #{kind := alpha,item := Item},opts := Opts}|Rest],Acc) ->
+                case lists:member(good,Opts) of
+                    true -> [{found,Item}|Acc];
+                    false -> qm_scan(alpha,Rest,Acc)
+                end;
+            qm_scan(beta,[#{entry := #{kind := beta,item := {F,_}}}|Rest],Acc)
+                when (F =:= 8) orelse (F =:= 10) ->
+                qm_scan(beta,Rest,Acc);
+            qm_scan(beta,[#{entry := #{kind := beta,item := Item},opts := Opts}|Rest],Acc) ->
+                case lists:member(good,Opts) andalso not lists:member(bad,Opts) of
+                    true -> [{got,Item}|Acc];
+                    false -> qm_scan(beta,Rest,Acc)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "membership_probe.erl"));
+        if (!Body("qm_scan").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("qm_keys").Any(op => Opcode(op) == SelectValue)
+            || Body("qm_scan").Count(op => Opcode(op) == IsMap) != 4
+            || Body("qm_scan").Count(op => Opcode(op) == SelectValue) != 2)
+        {
+            throw new InvalidOperationException(WrongSharedMembershipResults);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongFreshRecordCall = "Materialize the unaliased record before entering a destructive fold. Preserve the guarded lookup and the try join.";
+
+    private static void VerifyFreshRecordCall()
+    {
+        const string source = """
+            -module(call_probe).
+            -export([prepare/2, guarded/1, resumed/0, resumed/1]).
+            -record(cfg,{item,attrs=[],first,second,extra,flag=false,mode=regular}).
+
+            resumed() -> ignored, catch preview(interrupt), resume_case().
+            resumed(X) -> catch preview(X), resume_case(X,done).
+            preview(interrupt) -> throw(rejected);
+            preview(X) -> X.
+            resume_case() -> continued.
+            resume_case(X,Code) -> {Code,X}.
+
+            guarded({slot,X,_}) -> guarded(X);
+            guarded(X) ->
+                trace_case(5,from,to,"probe",[{stage,guarded},{value,X}]),
+                case inspect_case(X) of
+                    _Info=#{key:=P} when is_pid(P) -> catch preview_pid(P);
+                    nothing -> {missing,key}
+                end.
+            inspect_case(X) -> X.
+            preview_pid(_) -> throw(found).
+
+            prepare(Ctx,Opts) ->
+                Req=[item],
+                case fold(Opts,#cfg{},Req) of
+                    {done,#cfg{item=I,attrs=A,mode=Mode}=C} ->
+                        Args=(case Mode of regular -> []; Mode -> [{mode,Mode}] end) ++
+                            [base,{fixed,1}|sift(Mode,A)],
+                        case (catch candidate(I,Args)) of
+                            {pass,X} ->
+                                Y=X,
+                                trace_case(3,from,to,"candidate",[{stage,candidate},C]),
+                                Updated=C#cfg{first=Y,second=X},
+                                case use_candidate(Ctx,Updated) of
+                                    {done,Result} ->
+                                        _ = confirm(X,Result),
+                                        {ok,Y,Result};
+                                    {fail,R} ->
+                                        R2={refused,R},
+                                        Error={failure,R2},
+                                        trace_case(4,from,to,"refusal",[{stage,rejected},{observed,X}]),
+                                        discard_case(X),
+                                        Error
+                                end;
+                            {fail,R} ->
+                                R2={candidate_error,R},
+                                Error={failure,R2},
+                                trace_case(4,from,to,"err",[{stage,error},C,Error]),
+                                Error;
+                            {'EXIT',R} ->
+                                R2={exception,R},
+                                Error={failure,R2},
+                                trace_case(4,from,to,"exit",[{stage,exit},C,Error]),
+                                Error
+                        end;
+                    {fail,_Reason}=Error ->
+                        trace_case(4,from,to,"opts",[{stage,opts},#cfg{},Error,{opts,Opts}]),
+                        Error
+                end.
+            fold([{K,V}|Rest],C,Required) ->
+                Left=Required--[K],
+                case K of
+                    item -> fold(Rest,C#cfg{item=V},Left);
+                    attrs when is_list(V) -> fold(Rest,C#cfg{attrs=V},Left);
+                    extra when is_atom(V) -> fold(Rest,C#cfg{extra=V},Left);
+                    flag when is_boolean(V) -> fold(Rest,C#cfg{flag=V},Left);
+                    mode when V =:= regular orelse V =:= custom -> fold(Rest,C#cfg{mode=V},Left);
+                    Bad -> {fail,{unknown,Bad}}
+                end;
+            fold([],C,[]) -> {done,C};
+            fold([],_C,Req) -> {fail,{missing,Req}};
+            fold(Bad,_C,_Req) -> {fail,{invalid,Bad}}.
+            sift(custom=_Mode,A) ->
+                case local_mode() of
+                    {a,b} -> change_case(A);
+                    _ -> A
+                end;
+            sift(_Mode,A) -> A.
+            local_mode() -> {a,b}.
+            change_case(A) -> [new|A].
+            candidate(odd,_) -> {unexpected,tag};
+            candidate(reject,_) -> {fail,no};
+            candidate(raised,_) -> exit(reason);
+            candidate(I,Args) -> {pass,{I,Args}}.
+            use_candidate(odd,_) -> malformed;
+            use_candidate(reject,_) -> {fail,second};
+            use_candidate(_,#cfg{first=X,second=X,extra=E,flag=F}) -> {done,{X,E,F}}.
+            trace_case(_,_,_,_,[{stage,guarded},{value,abrupt}]) -> throw(uncaught);
+            trace_case(_,_,_,_,[{stage,candidate},#cfg{item=stop}]) -> throw(before_update);
+            trace_case(_,_,_,_,_) -> ok.
+            discard_case({stop_cleanup,_}) -> throw(cleanup);
+            discard_case(_) -> ok.
+            confirm({stop_final,_},_) -> throw(last);
+            confirm(_,_) -> ok.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "call_probe.erl"));
+        if (!Body("prepare").Any(op => Opcode(op) == AllocateHeap)
+            || !Body("guarded").Any(op => Opcode(op) == IsPid)
+            || Body("fold").Count(op => Opcode(op) == SelectValue) != 2
+            || !Body("fold").Any(op => Opcode(op) == UpdateRecord)
+            || !Body("resumed").Any(op => Opcode(op) == TryEnd))
+        {
+            throw new InvalidOperationException(WrongFreshRecordCall);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -12981,6 +13274,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProductDispatch();
         VerifyProtectedAritySelection();
         VerifyCaughtRecordAccess();
+        VerifyRecordGuardForwarding();
+        VerifyCaughtProductLookup();
+        VerifySharedMembershipResults();
+        VerifyFreshRecordCall();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

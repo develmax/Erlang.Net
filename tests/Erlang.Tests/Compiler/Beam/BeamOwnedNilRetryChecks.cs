@@ -16,6 +16,9 @@ internal static class BeamOwnedNilRetryChecks
         _ = Call(compiler, "Intern", "ok");
         if (Apply(Fixture()) is not ValueTuple<ReadOnlyMemory<byte>, int> ordered
             || ordered.Item2 != 6 || !ordered.Item1.Span.SequenceEqual(Fixture(ordered: true))
+            || Apply(Fixture(clearBoth: true)) is not ValueTuple<ReadOnlyMemory<byte>, int> spine
+            || spine.Item2 != 6 || !spine.Item1.Span.SequenceEqual(ordered.Item1.Span)
+            || Apply(Fixture(clearBoth: true, wrongSlot: true)) is not null
             || Apply(Fixture(readsOldRoot: true)) is not null
             || Apply(Fixture(otherFallback: true)) is not null
             || Apply(Fixture(hasOtherStatusEdge: false)) is not null)
@@ -37,7 +40,9 @@ internal static class BeamOwnedNilRetryChecks
         bool ordered = false,
         bool readsOldRoot = false,
         bool otherFallback = false,
-        bool hasOtherStatusEdge = true
+        bool hasOtherStatusEdge = true,
+        bool clearBoth = false,
+        bool wrongSlot = false
     )
     {
         // The other status arm shares the original-value fallback with nil.
@@ -45,7 +50,9 @@ internal static class BeamOwnedNilRetryChecks
         byte[] guard = ordered
             ? [ExactNotEqualTest, F(4), X(0), A(0)]
             : [IsNil, F(3), X(0), Move, Y(0), X(0), Jump, F(6), Label, U(3)];
-        byte[] clears = ordered ? [U(3), Y(0), Y(1), Y(2)] : [U(1), Y(2)];
+        byte[] clears = ordered ? [U(3), Y(0), Y(1), Y(2)] : clearBoth
+            ? [U(2), Y(wrongSlot ? 0 : 1), Y(2)]
+            : [U(1), Y(2)];
         byte[] extra = readsOldRoot ? [Move, Y(0), X(0)] : [];
 
         return

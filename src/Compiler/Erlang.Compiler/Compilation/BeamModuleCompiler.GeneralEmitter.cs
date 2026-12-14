@@ -532,7 +532,8 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (owner.receiveScratchRegisters is null && (TryEmitCapturedPairEffectRow(function)
+            if (owner.receiveScratchRegisters is null && (TryEmitPreparedRecordCall(function)
+                    || TryEmitCapturedPairEffectRow(function)
                     || TryEmitCapturedConsPair(function)
                     || TryEmitClosureTupleProjection(function)
                     || TryEmitProjectedTagActions(function)
@@ -547,7 +548,17 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitProjectedPairCursor(function, failure)
+                if (TryEmitIgnoredCallContinuation(function)
+                    || TryEmitCaughtMapContinuation(function)
+                    || TryEmitNormalizedTupleColumn(function)
+                    || TryEmitSavedInputTupleEffects(function)
+                    || TryEmitCaughtProductLookup(function)
+                    || TryEmitMeasuredRecordEffects(function)
+                    || TryEmitSubtractedRecordFold(function)
+                    || TryEmitSharedMembershipResult(function)
+                    || TryEmitConditionalProjectionIdentity(function)
+                    || TryEmitNestedMapCursor(function, failure)
+                    || TryEmitProjectedPairCursor(function, failure)
                     || TryEmitCallbackProjectionUpdate(function)
                     || TryEmitInsertedProductArgument(function)
                     || TryEmitRetainedProductEffects(function)
@@ -711,6 +722,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitGuardedNestedCallback(function)
                     || TryEmitNestedProjectionProduct(function)
                     || TryEmitProductDispatch(function)
+                    || TryEmitGuardedRecordForward(function, failure)
+                    || TryEmitRecordFieldOrEffect(function)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
