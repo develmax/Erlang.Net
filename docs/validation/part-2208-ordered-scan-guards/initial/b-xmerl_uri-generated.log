@@ -1,0 +1,9 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=xmerl_uri,
+{module,M}=code:load_abs(filename:rootname(File)),
+R=M:parse("ftp://user:pw@example.org/a"),
+io:format("~p~n",[[M:parse(U)||U<-["http://a.com/a b?x=%41","ftp://host/a;param?x","http://host/%20","http://host/a%","test+4:abc","1:a"]]]),
+io:format("~p~n",[R]),halt().
+
+Runtime terminating during boot ({{case_clause,{"?x","/a;param"}},[{xmerl_uri,parse_ftp,2,[{file,"xmerl_uri.erl"},{line,151}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr_list,7,[{file,"erl_eval.erl"},{line,1664}]},{erl_eval,eval_lc1,7,[{file,"erl_eval.erl"},{line,1078}]},{erl_eval,eval_generate,9,[{file,"erl_eval.erl"},{line,1462}]},{erl_eval,eval_lc,7,[{file,"erl_eval.erl"},{line,1061}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,441}]},{erl_eval,expr_list,7,[{file,"erl_eval.erl"},{line,1664}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ordered-scan-guards-2208/b-xmerl_uri-generated.log.dump...done

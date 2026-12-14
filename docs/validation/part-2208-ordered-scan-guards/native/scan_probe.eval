@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=scan_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+{'B-2',"x"}=M:start("B-2*x"),
+failed=M:start("G*x"),failed=M:start("A"),
+"A!10-"=M:encode("A!10-",[]),
+"8"=M:encode([56],[]),
+"!10!11"=M:encode([8,9],[]),
+failed=M:encode([200],[]),
+{'EXIT',{function_clause,_}}=(catch M:raw(8)),
+{'EXIT',{function_clause,_}}=(catch M:encode("!XX",[])),
+io:format("~p~n",[M:encode([1,6,7,47],[])]),halt().

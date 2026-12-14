@@ -13369,6 +13369,72 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOrderedScan = "Keep the original cursor through rejected guards and close only proven field tables.";
+
+    private static void VerifyOrderedScanBounds()
+    {
+        const string source = """
+            -module(scan_probe).
+            -export([start/1,take/2,encode/2,raw/1]).
+            start(L) -> first(L,[]).
+            first([X|T],A) when 65=<X,X=<70;48=<X,X=<57 -> take(T,[X|A]);
+            first(_,_) -> failed.
+            take([X|T],A) when 65=<X,X=<70;48=<X,X=<57;X==45 -> take(T,[X|A]);
+            take([42|T],A) -> {list_to_atom(lists:reverse(A)),T};
+            take(_,_) -> failed.
+            encode([],A) -> lists:reverse(A);
+            encode([33,X,Y|T],A) -> encode([digit(X)*8+digit(Y)|T],A);
+            encode([H|T],A) when 65=<H,H=<70;48=<H,H=<57 -> encode(T,[H|A]);
+            encode([H|T],A) when H==45;H==46 -> encode(T,[H|A]);
+            encode([H|T],A) when 0=<H,H=<63 ->
+                {X,Y}=parts(H),
+                encode(T,[Y,X,33|A]);
+            encode([_|_],_) -> failed.
+            digit(X) when X>=48, X=<55 -> X-48.
+            parts(H) when H<64 ->
+                <<X:3,Y:3>> = <<H:6>>,
+                {to_char(X),to_char(Y)}.
+            to_char(X) when 0=<X,X=<4 -> X+48;
+            to_char(5) -> 97;
+            to_char(6) -> 98;
+            to_char(7) -> 99.
+            raw(X) when 0=<X,X=<4 -> X+48;
+            raw(5) -> 97;
+            raw(6) -> 98;
+            raw(7) -> 99.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "scan_probe.erl"));
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        if (!Body("parts").Any(op => Opcode(op) == StartBinaryMatchKnown)
+            || !Body("parts").Any(op => Opcode(op) == BadMatch)
+            || !Body("encode").Any(op => Opcode(op) == TrimFrame)
+            || Body("first").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !Body("take").Any(op => Opcode(op) == NumericEqualTest)
+            || Body("raw").Count(op => Opcode(op) == IsGreaterOrEqual) < 2
+            || Body("to_char").Count(op => Opcode(op) == IsGreaterOrEqual) != 1
+            || !Body("to_char").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongOrderedScan);
+        }
+
+        var entry = Items(Body("to_char").Single(op => Opcode(op) == SelectValue), "Operands").First();
+        if (Property(entry, "TypeIndex") is not int index || (long)Property(types[index], "Minimum") != 5
+            || (long)Property(types[index], "Maximum") != 7)
+        {
+            throw new InvalidOperationException(WrongOrderedScan);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14064,6 +14130,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClosedScalarDomains();
         VerifyCapturedWidths();
         VerifyPrivateEntryBounds();
+        VerifyOrderedScanBounds();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

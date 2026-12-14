@@ -84,7 +84,7 @@ internal sealed partial class BeamModuleCompiler
                 && Empty(zero) && !IsWildcard(defaultArg) && defaultArg.Name == result.Name)
             {
                 int more = Label();
-                Test(0, new BitString([]), more);
+                EmitExactInput(0, new BitString([]), more);
                 owner.MoveToX0(XRegisterTag, 1);
                 owner.instructions.WriteByte(Return);
                 Mark(more);
@@ -163,7 +163,7 @@ internal sealed partial class BeamModuleCompiler
                 absent,
                 (selected.Key, XRegisterTag, 0)
             );
-            Test(0, selected.Expected, absent);
+            EmitExactInput(0, selected.Expected, absent);
             owner.EmitLiteralReturn(selected.Answer);
             Mark(absent);
             owner.EmitLiteralReturn(fallback);
@@ -179,13 +179,13 @@ internal sealed partial class BeamModuleCompiler
 
             static bool Empty(Pattern pattern) => pattern is BitPattern { Segments.Count: 0 }
                 or Erlang.Pattern.Literal { Value: BitString { BitLength: 0 } };
+        }
 
-            void Test(int inputRegister, Term expected, int failure)
-            {
-                owner.Op(ExactEqualTest, LabelTag, failure);
-                owner.Operand(XRegisterTag, inputRegister);
-                owner.LiteralOperand(expected);
-            }
+        private void EmitExactInput(int inputRegister, Term expected, int failure)
+        {
+            owner.Op(ExactEqualTest, LabelTag, failure);
+            owner.Operand(XRegisterTag, inputRegister);
+            owner.LiteralOperand(expected);
         }
     }
 }

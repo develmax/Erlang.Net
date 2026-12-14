@@ -555,7 +555,11 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitSegmentLoops(function, failure)
+                if (TryEmitOrderedListEntry(function)
+                    || TryEmitEscapedScan(function, failure)
+                    || TryEmitSplitFieldPair(function)
+                    || TryEmitBoundedOffsetTable(function)
+                    || TryEmitSegmentLoops(function, failure)
                     || TryEmitBinaryAliasForward(function, failure)
                     || TryEmitTaggedListProducts(function)
                     || TryEmitSparseBinaryReturn(function)

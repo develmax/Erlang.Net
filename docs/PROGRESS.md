@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2208 raises normalized function matches to 1180/1649. Whole files remain at 25/48 and 287/287 controls. [Validation](validation/part-2208-ordered-scan-guards/README.md).
+
 Part 2207 matches 827 of 856 whole files. Normalized function matches rose by 11 on 48 candidates and 14 on six additional modules. [Validation](validation/part-2207-masked-input-ranges/README.md).
 
 Part 2206 adds diameter_types. Whole files match on 25/48 candidates and 287/287 controls. Normalized reference functions match on 1163/1649. [Validation](validation/part-2206-dynamic-segments/README.md).

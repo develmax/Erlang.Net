@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=xmerl_uri,
+{module,M}=code:load_abs(filename:rootname(File)),
+R=M:parse("ftp://user:pw@example.org/a"),
+io:format("~p~n",[[M:parse(U)||U<-["http://a.com/a b?x=%41","ftp://host/a;param?x","http://host/%20","http://host/a%","test+4:abc","1:a"]]]),
+io:format("~p~n",[R]),halt().
