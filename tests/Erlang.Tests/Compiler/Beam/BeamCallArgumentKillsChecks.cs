@@ -7926,6 +7926,7 @@ internal static class BeamCallArgumentKillsChecks
         if (!Body("boot").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
             || !Body("query").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
             || !Body("pipeline").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Property(Items(Body("pick").Single(op => Opcode(op) == GetMapElements), "Operands").ElementAt(3), "TypeIndex") is not int
             || !Body("query").Any(op => Opcode(op) == TrimFrame)
             || Body("pipeline").Any(op => Opcode(op) == Swap))
         {
@@ -7982,10 +7983,265 @@ internal static class BeamCallArgumentKillsChecks
             """;
         object code = Code(CodeGeneration.CompileBeamModule(source, "column_replies.erl"));
         if (Body("deliver").Count(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2) != 3
+            || Value(Items(Body("list_effect").Where(op => Opcode(op) == PutList).ElementAt(3), "Operands").ElementAt(2)) != 0
             || !Body("list_effect").Any(op => Opcode(op) == SelectValue)
             || !Body("list_effect").Any(op => Opcode(op) == TrimFrame))
         {
             throw new InvalidOperationException(WrongFallbackReplyColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongAcquisitionLifetimes = "Keep the cleanup value and exception separate and reserve a resource slot only for a dynamic result.";
+
+    private static void VerifyAcquisitionLifetimes()
+    {
+        const string source = """
+            -module(cleanup_fold).
+            -export([run/1, checked/1, retained/1, dynamic/1]).
+            mark(S) ->
+                put(events,[S|get(events)]),
+                case get(S) of
+                    stop -> exit(stopped);
+                    toss -> throw(thrown);
+                    fail -> error(failed);
+                    _ -> ok
+                end.
+            acquire() -> mark(acquire), handle.
+            setup(handle,mode,3,-2,flag,mode) -> mark(setup).
+            setup(handle) -> mark(setup).
+            step(handle,X,done) -> mark(step), [X].
+            step(handle,X) -> mark(step), [X].
+            post(handle) -> mark(post).
+            post(handle,X) -> put(retained,X), mark(post).
+            release(handle) -> mark(release).
+
+            run(X) ->
+                H = acquire(),
+                Out = try
+                    setup(H,mode,1+2,-2,flag,mode),
+                    R = step(H,X,done),
+                    post(H),
+                    R
+                after
+                    release(H)
+                end,
+                iolist_to_binary(Out).
+
+            checked(X) ->
+                try iolist_size(X) of
+                    N ->
+                        if
+                            N >= 2 ->
+                                H = acquire(),
+                                Out = try
+                                    setup(H),
+                                    R = step(H,X),
+                                    post(H),
+                                    R
+                                after
+                                    release(H)
+                                end,
+                                iolist_to_binary(Out);
+                            true -> erlang:error(short)
+                        end
+                catch
+                    _:_ -> erlang:error(invalid)
+                end.
+
+            retained(X) ->
+                H = acquire(),
+                Out = try
+                    setup(H),
+                    R = step(H,X),
+                    post(H,X),
+                    R
+                after
+                    release(H)
+                end,
+                iolist_to_binary(Out).
+
+            select_handle() -> get(handle_key).
+            dynamic(X) ->
+                H = select_handle(),
+                Out = try
+                    setup(H),
+                    R = step(H,X),
+                    post(H),
+                    R
+                after
+                    release(H)
+                end,
+                iolist_to_binary(Out).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cleanup_fold.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("checked").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("dynamic").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("dynamic").Count(op => Opcode(op) == TrimFrame) != 2
+            || Body("checked").Count(op => Opcode(op) == TryCase) != 2)
+        {
+            throw new InvalidOperationException(WrongAcquisitionLifetimes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongDisjointGuardRanges = "Preserve integer range failures and use a tagged tuple only for the invariant lookup key.";
+
+    private static void VerifyDisjointGuardRanges()
+    {
+        const string source = """
+            -module(range_pairs).
+            -export([splice/2, range/1, overlap/1, opts/0, guarded_opts/0, fixed/2, alternating/2, restore/1, resume/1]).
+            -record(params,{method,chunk,mode}).
+
+            splice([],R) when is_list(R) -> R;
+            splice([],R) -> [R];
+            splice(L,[]) -> L;
+            splice(L,[R]) -> [L,R];
+            splice(L,R) -> [L,R].
+
+            range(N) when is_integer(N) andalso
+                          ((17 =< N andalso N < 24) orelse (-6 =< N andalso N =< -2)) -> N;
+            range(_) -> erlang:error(bad_interval).
+            overlap(N) when is_integer(N) andalso
+                            ((0 =< N andalso N < 4) orelse (1 =< N andalso N =< 7)) -> N;
+            overlap(_) -> erlang:error(overlap_rejected).
+
+            opts() -> #params{method=fun twice/1,chunk=3 bsl 3,mode=level(cold)}.
+            guarded_opts() -> #params{method=fun twice/1,chunk=3 bsl 3,mode=level(warm)}.
+            twice(N) -> N*2.
+            level(cold) -> 7;
+            level(warm) -> put(observed_field,seen), 13;
+            level(_) -> erlang:error(invalid_level).
+
+            fixed(Rows,Default) -> scan(Rows,watched,Default).
+            scan([],_,Default) -> Default;
+            scan([{K,V}|_],K,_) -> V;
+            scan([_|Tail],K,Default) -> scan(Tail,K,Default).
+            alternating(Rows,true) -> choose(Rows,first,none);
+            alternating(Rows,false) -> choose(Rows,second,none).
+            choose([],_,Default) -> Default;
+            choose([{K,V}|_],K,_) -> V;
+            choose([_|Tail],K,Default) -> choose(Tail,K,Default).
+
+            restore(C) -> take(C,stored).
+            resume(C) -> take(C,pending).
+            take(C,K) ->
+                case fetch(C) of
+                    {found,{K,V}} -> cleared=drop_entry(C), V;
+                    missing -> []
+                end.
+            fetch(C) -> get(C).
+            drop_entry(C) -> erase(C), get(check_ack).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "range_pairs.erl"));
+        if (!Body("take").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("range").Count(op => Opcode(op) == IsGreaterOrEqual) != 4
+            || !Body("scan").Any(op => Opcode(op) == IsTaggedTuple)
+            || Body("choose").Any(op => Opcode(op) == IsTaggedTuple)
+            || !Body("take").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongDisjointGuardRanges);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongValidatedCallSeries = "Keep the validation order and use checked callback field proofs only for closed producers.";
+
+    private static void VerifyValidatedCallSeries()
+    {
+        const string source = """
+            -module(series_steps).
+            -export([validated/5, change/3, run/1, probe/1, unchecked/2, consume/2]).
+            -record(config,{op,n,m}).
+
+            validated(S,A,B,C,D) -> combine(S,check(A),fixed(B),check(C),check(D)).
+            check(X) -> put(trail,[X|get(trail)]), X.
+            fixed(tag) -> 7;
+            fixed(_) -> erlang:error(wrong).
+            combine(S,A,B,C,D) -> {S,A,B,C,D}.
+
+            change(S,A,B) ->
+                X = check(A),
+                Y = check(B),
+                Prior = snapshot(S,<<>>,start),
+                case replace(S,X,Y) of
+                    done -> commit(S,old,Prior), done;
+                    Else -> Else
+                end.
+            snapshot(S,_,_) -> get(S).
+            replace(S,X,Y) -> put(S,{X,Y}), get(mode).
+            commit(S,K,V) -> done = store(S,K,V).
+            store(S,K,V) -> put({S,K},V), get(ack).
+
+            run(S) -> loop(S,config(),[]).
+            probe(S) -> invoke(S,second()).
+            config() -> #config{op=fun first/3,n=3 bsl 1,m=2}.
+            second() -> #config{op=fun last/3,n=6,m=4}.
+            first(S,N,K) -> [V|T] = get(S), put(S,T), put(limits,{N,K}), V.
+            last(S,N,K) -> {S,N,K}.
+            loop(S,C,Acc) ->
+                case invoke(S,C) of
+                    {wait,_,_}=Info -> Info;
+                    {more,V} -> loop(S,C,pair(Acc,V));
+                    {done,V} -> pair(Acc,V)
+                end.
+            pair(A,B) -> {A,B}.
+            invoke(S,C) ->
+                F = C#config.op,
+                N = C#config.n,
+                M = C#config.m,
+                F(S,N,M).
+            unchecked(S,C) ->
+                F = C#config.op,
+                N = C#config.n,
+                M = C#config.m,
+                F(S,N,M).
+
+            consume(S,{blocked,Why,Data}) ->
+                Old = previous(S,part),
+                store(S,part,pair(Old,Data)),
+                erlang:error({blocked,Why});
+            consume(S,Data) when is_list(Data); is_binary(Data) ->
+                Old = previous(S,part),
+                pair(Old,Data).
+            previous(S,K) -> get({S,K}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "series_steps.erl"));
+        if (!Body("validated").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("change").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("invoke").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("consume").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("validated").Count(op => Opcode(op) == Swap) != 1
+            || Body("consume").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("unchecked").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongValidatedCallSeries);
         }
 
         object[] Body(string name)
@@ -8155,6 +8411,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackAlternatives();
         VerifyGroupedReads();
         VerifyFallbackReplyColumns();
+        VerifyAcquisitionLifetimes();
+        VerifyDisjointGuardRanges();
+        VerifyValidatedCallSeries();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

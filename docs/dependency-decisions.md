@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2180 reuses C# cleanup and call emission, entry proofs, callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2180-cleanup-intervals/README.md).
+
 Part 2179 reuses C# argument construction, entry proofs, callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2179-guarded-arguments/README.md).
 
 Part 2178 reuses C# capture analysis, record expansion, checked tuple calls and SDK collections. Apache-2.0 OTP erl_expand_records, v3_core, beam_ssa_codegen, beam_ssa_type and beam_trim guide fun identity, result checking, type proofs and frame assignment. No new dependency. [Validation](validation/part-2178-record-closures/README.md).

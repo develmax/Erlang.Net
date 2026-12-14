@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2180 adds zlib. The same build matches 296 of 338 checked Windows images with no loss. Another 1,028 paths remain outside the sample. [Validation](validation/part-2180-cleanup-intervals/README.md).
+
 Part 2179 adds snmp_ex2_manager. The same build matches 262 of 305 checked Windows images with no loss. Another 1,061 paths remain outside the sample. [Validation](validation/part-2179-guarded-arguments/README.md).
 
 Part 2178 adds snmp_ex2_simple_standard_test and retains all earlier matches. The same build matches 806 of 850 checked Windows images. 516 more remain outside the sample. [Validation](validation/part-2178-record-closures/README.md).

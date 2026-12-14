@@ -1,0 +1,44 @@
+{
+  "zlib": {
+    "total": 69,
+    "equal": 69,
+    "old": 53,
+    "gained": [
+      "append_iolist/2",
+      "arg_bitsz/1",
+      "compress/1",
+      "deflateInit/6",
+      "deflateParams/3",
+      "dequeue_all_chunks_1/3",
+      "dequeue_next_chunk/2",
+      "exception_on_need_dict/2",
+      "gunzip/1",
+      "gzip/1",
+      "inflate_opts/0",
+      "proplist_get_value/3",
+      "restore_progress/2",
+      "uncompress/1",
+      "unzip/1",
+      "zip/1"
+    ],
+    "lost": [],
+    "changed": [
+      "append_iolist/2",
+      "arg_bitsz/1",
+      "compress/1",
+      "deflateInit/6",
+      "deflateParams/3",
+      "dequeue_all_chunks_1/3",
+      "dequeue_next_chunk/2",
+      "exception_on_need_dict/2",
+      "gunzip/1",
+      "gzip/1",
+      "inflate_opts/0",
+      "proplist_get_value/3",
+      "restore_progress/2",
+      "uncompress/1",
+      "unzip/1",
+      "zip/1"
+    ]
+  }
+}

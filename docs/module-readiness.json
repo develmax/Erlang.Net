@@ -34682,7 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part 2179 checks guarded call arguments, callback projections, grouped reads and reply continuations across 48 Windows candidates and 257 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
+        "Part 2180 checks protected resource lifetimes, callback fields, validator order, list operands and integer guard ranges on 48 candidates and 290 controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",

@@ -41,6 +41,7 @@ internal sealed partial class BeamModuleCompiler
         // constants. A straight-line plan can bypass Function entirely.
         internal bool TryEmitClosedTailWrapper(FunctionDefinition function) =>
             TryEmitInterleavedLiteralTail(function)
+            || TryEmitValidatedArgumentSeries(function)
             || TryEmitCountedRetry(function)
             || TryEmitAppendedLength(function)
             || TryEmitNamedTupleRequest(function, owner.nextLabel - 2)

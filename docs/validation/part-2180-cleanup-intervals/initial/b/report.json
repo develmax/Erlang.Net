@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\zlib.beam",
+      "Status": "Equal",
+      "Source": "lib\\erts-17.1\\src\\zlib.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

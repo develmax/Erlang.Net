@@ -216,13 +216,18 @@ internal sealed partial class BeamModuleCompiler
             EmitWindowSingleton(XRegisterTag, carrier, carrier);
             for (int i = effect.Order.Length - 2; i >= 0; i--)
             {
+                // Both operands expire at this cons. Reuse the lowest
+                // free register until the final call argument is ready.
+                int head = registers[effect.Order[i]];
+                int destination = i == 0 ? 1 : Math.Min(head, carrier);
                 EmitFormatCons(
                     XRegisterTag,
-                    registers[effect.Order[i]],
+                    head,
                     XRegisterTag,
                     carrier,
-                    i == 0 ? 1 : carrier
+                    destination
                 );
+                carrier = destination;
             }
 
             owner.EmitConstant(effect.Prefix, 0);

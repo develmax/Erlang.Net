@@ -168,7 +168,15 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (operand.Register is int key)
                 {
-                    owner.Operand(XRegisterTag, key);
+                    if (owner.SsaTypeInferenceEnabled && CanUseEntryTypeFacts()
+                        && plan.Projection is null && ReadAtomEntryType(function, key) == AtomTypeBits)
+                    {
+                        owner.EmitTypedRegister(key, AtomTypeBits);
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, key);
+                    }
                 }
                 else
                 {
