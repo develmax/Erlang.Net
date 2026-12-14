@@ -128,7 +128,7 @@ internal sealed partial class BeamModuleCompiler
                 index,
                 entry,
                 tested,
-                argument => HasProperListEntryFact(signature, argument)
+                argument => HasProperListEntryFact(signature, argument) || HasProjectedListEntry(signature, argument)
             );
         }
 

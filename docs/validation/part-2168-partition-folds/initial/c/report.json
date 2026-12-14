@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_make.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_make.erl",
+      "Detail": "Original length 15804, generated length 15864. AtU8 1037-\u003E1037, Code 3897-\u003E3961, ImpT 436-\u003E436, ExpT 76-\u003E76, FunT 28-\u003E28, LocT 364-\u003E364, Attr 39-\u003E39, Type 18-\u003E16",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\make.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\make.erl",
+      "Detail": "Original length 17060, generated length 17124. Code 3667-\u003E3733, ExpT 88-\u003E88, FunT 28-\u003E28, LocT 340-\u003E340, Attr 39-\u003E39, Type 18-\u003E16",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

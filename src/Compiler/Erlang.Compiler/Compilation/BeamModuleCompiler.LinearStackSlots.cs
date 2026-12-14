@@ -9,7 +9,7 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
         bool useValueLiveness = false,
-        IReadOnlyDictionary<int, bool>? closureEntries = null
+        IReadOnlyDictionary<int, int>? closureEntries = null
     ) => RewriteReusedStackSlots(
         code,
         body,
@@ -24,7 +24,7 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
         bool useValueLiveness,
-        IReadOnlyDictionary<int, bool>? closureEntries,
+        IReadOnlyDictionary<int, int>? closureEntries,
         bool atomicOnly,
         bool nestedCheckedEntriesOnly = false,
         IReadOnlySet<int>? entriesToCompact = null,
@@ -141,14 +141,14 @@ internal sealed partial class BeamModuleCompiler
             if (!atomicOnly && useValueLiveness && allocation is null)
             {
                 int entryFrame = FindEntryFrameAllocation(body, entry, end);
-                bool unary = false;
-                bool closure = entryFrame >= 0 && closureEntries?.TryGetValue((int)body[entry].Operands[0].Value, out unary) == true;
+                int arity = -1;
+                bool closure = entryFrame >= 0 && closureEntries?.TryGetValue((int)body[entry].Operands[0].Value, out arity) == true;
                 allocation = PlanSavedEntrySlotOrder(
                     body,
                     entryFrame,
                     end,
                     closure,
-                    unary
+                    arity
                 );
             }
 
@@ -301,7 +301,7 @@ internal sealed partial class BeamModuleCompiler
         int allocation,
         int end,
         bool closure,
-        bool unary
+        int arity
     )
     {
         if (allocation < 0)
@@ -337,7 +337,7 @@ internal sealed partial class BeamModuleCompiler
             Definition.Opcode: GetTupleElement, Operands: [{ Kind: BeamOperandParameters.X } captured, _, _]
         } && captured.Value == count;
 
-        if ((unary || projectedEnvironment) && live == count + 1 && body[allocation + 1] is
+        if ((arity == 1 || projectedEnvironment) && live == count + 1 && body[allocation + 1] is
             {
                 Definition.Opcode: Move, Operands: [
                 { Kind: BeamOperandParameters.X, Value.IsZero: true },
@@ -387,10 +387,17 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        // OTP reverses the reserved argument slots when numbering the frame.
+        // A lifted environment is defined before the function parameters.
+        // With one captured value and the first X argument left unspilled,
+        // reserve_yregs numbers the captured root first. turn_yregs reverses
+        // that order, even though the environment is last in the X argument list.
+        bool lifted = closure && arity > 1 && live == arity + 1 && count == arity
+            && !inputs.Contains(0) && inputs.Contains(arity);
+
+        int Root(int slot) => lifted && entriesBySlot[slot] == arity ? -1 : entriesBySlot[slot];
         var slots = new int[count];
         int destination = 0;
-        foreach (int slot in entriesBySlot.Keys.OrderByDescending(slot => entriesBySlot[slot]))
+        foreach (int slot in entriesBySlot.Keys.OrderByDescending(Root))
         {
             slots[slot] = destination++;
         }

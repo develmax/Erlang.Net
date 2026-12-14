@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared generator and reduction logic in parser modules and the 28 local residuals. Retain the 769 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2168-partition-folds/README.md).
+
 Continue with shared list and option folds in make and ct_make and the 30 local residuals. Retain the 767 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2167-state-columns/README.md).
 
 Continue with shared state callbacks in TLS and DTLS and the 30 local residuals. Retain the 763 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2166-ber-cursors/README.md).

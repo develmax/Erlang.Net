@@ -4940,6 +4940,143 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPartitionRows = "Partition heads must retain their complete value. Only a closed list alternative can omit the case failure.";
+
+    private static void VerifyPartitionRows()
+    {
+        const string source = """
+            -module(partition_rows).
+            -export([split/3,other/3,chosen/1,checked/1,route/1,empty/1]).
+            split([{code,_}=H|T],A,B) -> split(T,[H|A],B);
+            split([H|T],A,B) ->
+                case lists:member(H,[blue,red]) of
+                    true -> split(T,[H|A],B);
+                    false -> split(T,A,[H|B])
+                end;
+            split([],A,B) -> {A,lists:reverse(B)}.
+            other([H|T],A,B) ->
+                case lists:member(H,[blue,red]) of
+                    true -> other(T,[H|A],B);
+                    false -> other(T,[H|A],B)
+                end;
+            other([],A,B) -> {A,lists:reverse(B)}.
+            chosen({entry,zulu,_}) -> true;
+            chosen({entry,alpha,_}) -> true;
+            chosen(_) -> false.
+            checked({entry,zulu,z}) -> true;
+            checked({entry,alpha,_}) -> true;
+            checked(_) -> false.
+            route(Input) ->
+                {A,B}=split(Input,[],[]),
+                case pairs(value,B) of
+                    Items when is_list(Items) -> result(Items,A);
+                    absent -> {none,[]}
+                end.
+            pairs(_,[]) -> absent;
+            pairs(Key,Values) -> [{Key,Values}].
+            result(X,Y) -> {X,Y}.
+            empty(Input) ->
+                {A,B}=split(Input,[],[]),
+                case dynamic(value,B) of
+                    Items when is_list(Items) -> result(Items,A);
+                    absent -> {none,[]}
+                end.
+            dynamic(_,[]) -> absent;
+            dynamic(_,[X|_]) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "partition_rows.erl"));
+        if (!Body("chosen").Any(op => Opcode(op) == SelectValue)
+            || !Body("split").Any(op => Opcode(op) == IsTaggedTuple)
+            || Body("route").Any(op => Opcode(op) == CaseEnd)
+            || !Body("empty").Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongPartitionRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongGroupedCursor = "Only a closed atom domain and a proved pair column can eliminate the alternative checks.";
+
+    private static void VerifyGroupedCursor()
+    {
+        const string source = """
+            -module(beam_grouped_cursor).
+            -export([closed/1, open/1, step/1, unknown/1, projected/2, passthrough/2]).
+            closed(X) -> case pick(X) of fast -> fast; slow -> flag(X) end.
+            pick(true) -> fast;
+            pick(_) -> slow.
+            flag(X) -> X.
+
+            open(X) -> case X of fast -> fast; slow -> flag(X) end.
+
+            step(Items) -> walk([{Items,context}], lists:member(check, [check]), state).
+            walk([{[],_}|Rest], B, S) -> walk(Rest, B, S);
+            walk([{[H|T],A}|Rest], B, S) ->
+                case decide(flag(H), B, S, A) of
+                    abort -> abort;
+                    _ -> walk([{T,A}|Rest], B, S)
+                end;
+            walk([], _, _) -> done.
+
+            unknown(Candidates) -> scan(Candidates, true, state).
+            scan([{[],_}|Rest], B, S) -> scan(Rest, B, S);
+            scan([{[H|T],A}|Rest], B, S) ->
+                case decide(flag(H), B, S, A) of
+                    abort -> abort;
+                    _ -> scan([{T,A}|Rest], B, S)
+                end;
+            scan([], _, _) -> done.
+
+            decide(H, _, _, _) -> H.
+
+            projected(X, Values) -> project(X, lists:member(skip, Values), a, Values).
+            project(_, true, _, _) -> skipped;
+            project(X, false, A, V) ->
+                notify(ready, [X]),
+                case build(X, [left, right | V]) of
+                    T when is_tuple(T), element(1, T) == ok ->
+                        consume(element(2,T), A, V);
+                    _ -> rejected
+                end.
+
+            passthrough(X, V) ->
+                case build(X, V) of
+                    {ok, _} -> ok;
+                    Other -> Other
+                end.
+
+            notify(_, _) -> ok.
+            build(X, _) -> X.
+            consume(P, A, V) -> {P,A,V}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "beam_grouped_cursor.erl"));
+        if (Body("closed").Any(op => Opcode(op) == CaseEnd)
+            || !Body("open").Any(op => Opcode(op) == CaseEnd)
+            || Body("walk").Any(op => Opcode(op) == TestArity)
+            || !Body("scan").Any(op => Opcode(op) == TestArity)
+            || !Body("passthrough").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongGroupedCursor);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5048,6 +5185,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOptionalLengths();
         VerifyNestedEventFields();
         VerifyTransferredProducts();
+        VerifyPartitionRows();
+        VerifyGroupedCursor();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

@@ -1,0 +1,18 @@
+System.ArgumentException: An item with the same key has already been added. Key: 94
+   at System.Collections.Generic.Dictionary`2.TryInsert(TKey key, TValue value, InsertionBehavior behavior)
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value)
+   at System.Linq.Enumerable.ToDictionary[TSource,TKey,TElement](IEnumerable`1 source, Func`2 keySelector, Func`2 elementSelector, IEqualityComparer`1 comparer)
+   at System.Linq.Enumerable.ToDictionary[TSource,TKey,TElement](IEnumerable`1 source, Func`2 keySelector, Func`2 elementSelector)
+   at Erlang.Compiler.BeamModuleCompiler.BeamProjectionFlow..ctor(IReadOnlyList`1 body) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.ProjectionFlow.cs:line 17
+   at Erlang.Compiler.BeamModuleCompiler.ForwardCallResult(ReadOnlyMemory`1 code, IReadOnlyList`1 body) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.TerminalCallResults.cs:line 144
+   at Erlang.Compiler.BeamModuleCompiler.ShareReturnBlocksOnce(ReadOnlyMemory`1 code, Int32 labelCount, Boolean shareReturns) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.SharedReturns.cs:line 228
+   at Erlang.Compiler.BeamModuleCompiler.ShareReturnBlocks(ReadOnlyMemory`1 code) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.SharedReturns.cs:line 28
+   at Erlang.Compiler.BeamModuleCompiler.EmitCode(Stream output, IReadOnlyList`1 functions, IReadOnlyDictionary`2 localEntries) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.cs:line 1254
+   at Erlang.Compiler.BeamModuleCompiler.<>c__DisplayClass667_0.<Emit>b__7(Stream output) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.cs:line 1005
+   at Erlang.Compiler.BeamModuleCompiler.Payload(Action`1 write) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.cs:line 2019
+   at Erlang.Compiler.BeamModuleCompiler.WriteImage(BeamModuleMetadata metadata, Action`1 writeCode) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.cs:line 1010
+   at Erlang.Compiler.BeamModuleCompiler.Emit(IReadOnlyList`1 functions, IReadOnlyList`1 sourceLines, IReadOnlySet`1 publicFunctions, BeamModuleMetadata metadata) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.cs:line 1005
+   at Erlang.Compiler.CodeGeneration.CompileBeamModule(String sourcePath, BeamMacroPreprocessor preprocessor, BeamReleaseBuildProfile buildProfile) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\CodeGeneration.cs:line 307
+   at Erlang.Compiler.CodeGeneration.CompileBeamModule(String source, String sourcePath) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\CodeGeneration.cs:line 159
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
