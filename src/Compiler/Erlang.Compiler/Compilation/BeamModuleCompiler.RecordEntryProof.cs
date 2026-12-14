@@ -3949,6 +3949,10 @@ internal sealed partial class BeamModuleCompiler
         {
             var active = new HashSet<(string Function, int Arity, int? Parameter, int? Field)>();
 
+            // Cache within this one shape proof. Every traversed edge is required,
+            // so a failed dependency aborts the whole proof, including cycles.
+            var provenParameters = new HashSet<(string Function, int Arity, int Parameter)>();
+
             return input < 0 ? ProveResult(function, null) : ProveParameter(function, input);
 
             bool ProveParameter(FunctionDefinition target, int parameter)
@@ -3959,7 +3963,8 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 var key = (target.Name, target.Arity, (int?)parameter, (int?)null);
-                if (!active.Add(key))
+                var parameterKey = (target.Name, target.Arity, parameter);
+                if (provenParameters.Contains(parameterKey) || !active.Add(key))
                 {
                     // Every caller on the cycle must preserve the shape on successful return.
                     return true;
@@ -3994,6 +3999,10 @@ internal sealed partial class BeamModuleCompiler
                 }
                 );
                 active.Remove(key);
+                if (proven)
+                {
+                    provenParameters.Add(parameterKey);
+                }
 
                 return proven;
             }

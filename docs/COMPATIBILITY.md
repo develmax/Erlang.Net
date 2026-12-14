@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2175 matches 689/689 normalized reference functions on three binary transformers. All 799 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. A separate 48-path diagnostic found 48 different files. Another 516 are unmeasured. Automatic inlining budgets remain approximate. [Validation](validation/part-2175-record-transformations/README.md).
+
 Part 2174 matches 2193/2193 normalized reference functions on three BER codecs. All 796 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. The combined measurements exclude 567 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2174-ber-record-columns/README.md).
 
 Part 2173 matches 201/201 normalized reference functions on three name resolvers. All 793 controls remain byte-identical. ERTS coverage is bounded to 5 pairs. The combined measurements exclude 570 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2173-typed-literal-cases/README.md).

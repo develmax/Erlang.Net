@@ -6250,6 +6250,407 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTransformedFields = "Project after the last guard, retain shared sources and reuse slots only after their last read.";
+
+    private static void VerifyTransformedFields()
+    {
+        const string source = """
+            -module(row_projection).
+            -export([pair/2, copy/2, saved/2, trans/2, guarded/2, closed/2, repeated/2, early/2, middle/2, both/2, single/2, prefix/2, last/2, values/2]).
+            -record(pair,{first,last}).
+            -record(row,{a,b,c,d,tag=blank}).
+            pair(#pair{first=A,last=B},S) -> #pair{first=op(A,S),last=op(B,S)}.
+            copy(#row{a=A,b=B,c=C,d=D},S) -> #row{a=op(A,S),b=op(B,S),c=op(C,S),d=op(D,S)}.
+            saved(#row{a=A,b=B,c=C,d=D},S) ->
+                Fourth = op(D,S),
+                #row{a=op(A,S),b=op(B,S),c=op(C,S),d=Fourth}.
+            trans(#row{a=A,b=B,c=C,d=D},S) ->
+                #row{a=op(A,S),b=op(B,S),c=op(C,S),d=use(D,S,A)}.
+            guarded(#pair{first=A,last=B},S) when is_list(B) -> #pair{first=op(A,S),last=op(B,S)}.
+            closed(Input,S) when is_record(Input,row) ->
+                #row{a=A,b=B,c=C,d=D}=Input,
+                R1=op(A,S),R2=op(B,S),R3=op(C,S),R4=op(D,S),
+                #row{a=R1,b=R2,c=R3,d=R4}.
+            repeated(#pair{first=A,last=A},S) -> #pair{first=op(A,S),last=op(A,S)}.
+            op({bad,Why},_) -> exit(Why);
+            op(V,S) -> {S,V}.
+            use(D,S,A) -> {D,S,A}.
+            early(#row{a=A,b=B,c=C,d=D},S) ->
+                Kind = case C of closed -> closed; open -> open; locked -> locked end,
+                #row{a=op(A,S),b=op(B,S),c=Kind,d=op(D,S)}.
+            middle(#row{a=A,b=B,c=C,d=D},S) ->
+                #row{a=op(A,S),b=use(B,S,A),c=op(C,S),d=op(D,S)}.
+            both(#row{a=A,b=B,c=C,d=D},S) ->
+                Kind = case C of closed -> closed; open -> open; locked -> locked end,
+                #row{a=op(A,S),b=op(B,S),c=Kind,d=none}.
+            single(#pair{last=B},S) -> #pair{last=op(B,S)}.
+            prefix(#row{a=A,b=B,c=C,d=D},S) ->
+                X = op(A,S),
+                Y = case B of none -> none; _ -> op(B,S) end,
+                Z = case C of here -> here; there -> there; missing -> missing end,
+                W = case D of none -> none; _ -> op(D,S) end,
+                #row{a=X,b=Y,c=Z,d=W}.
+            last(#pair{first=A,last=B},S) ->
+                #pair{first=op(A,S),last=use(B,[],S)}.
+            values({K,V},S) ->
+                case K of start -> {start,op(V,S)}; done -> {done,constant(V,S)} end.
+            constant(_,_) -> ok.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "row_projection.erl"));
+        if (!Body("closed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("last").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("early").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("both").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("middle").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("guarded").Any(op => Opcode(op) == Swap)
+            || !Body("both").Any(op => Opcode(op) == SelectValue)
+            || !Body("prefix").Any(op => Opcode(op) == SelectValue)
+            || !Body("values").Any(op => Opcode(op) == SelectValue)
+            || !Body("middle").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongTransformedFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCapturedAlternatives = "Retain the callback environment through dynamic calls and keep separate failure paths for tagged alternatives.";
+
+    private static void VerifyCapturedAlternatives()
+    {
+        const string source = """
+            -module(captured_calls).
+            -export([go/3, outgoing/3, incoming/3, route/2, block/2, boxed/2, pair/3, loose/2, qualified/2, wrapped/2, nonempty/2, relay/2]).
+            -record(cfg,{mode,adapter,options}).
+            go(V,Mode,Opts) ->
+                case Opts of
+                    [same] -> V;
+                    [check] -> C = #cfg{mode=inspect}, run(V,C);
+                    [] -> C = #cfg{mode=Mode,adapter=?MODULE,options=default}, run(V,C);
+                    [{use,{Mod,Arg}}] when is_atom(Mod) ->
+                        C = #cfg{mode=Mode,adapter=Mod,options=Arg}, run(V,C)
+                end.
+            run(V,S) ->
+                F = fun(X) -> check(X,S) end,
+                convert(key,V,S,F).
+            convert(K,V,S,F) ->
+                case S#cfg.mode of
+                    inspect -> V;
+                    send -> M = S#cfg.adapter, Opts = S#cfg.options,
+                            A = M:outgoing(Opts,K,V), verify(A,F);
+                    read -> B = verify(V,F), M = S#cfg.adapter, Opts = S#cfg.options,
+                            M:incoming(Opts,K,B)
+                end.
+            verify(V,F) -> F(V).
+            outgoing(_,_,stop) -> exit(out);
+            outgoing(A,K,V) -> {sent,A,K,V}.
+            incoming(A,K,V) -> {got,A,K,V}.
+            check(stop,_) -> error(rejected);
+            check(X,_) -> {checked,X}.
+            route({row,K,V},S) ->
+                F = fun(X) -> check(X,S) end,
+                {row,via(kind,K,S,F),check(V,S)}.
+            via(T,K,_,F) -> {T,F(K)}.
+            pair({pair,X,Y,Z},K,S) ->
+                F = fun(V) -> check(V,S) end,
+                R = via({tag,K},Y,S,F),
+                {pair,check(X,S),R,check(Z,S)}.
+            block({block,[X,Y,Z],P},S) ->
+                {block,[check(X,S),check(Y,S),check(Z,S)],check(P,S)}.
+            boxed({box,X,P},S) ->
+                B = {box,check(X,S),check(P,S)},
+                {value,R} = unpack(key,{box,B},S,final), R.
+            unpack(key,_,bad,final) -> nope;
+            unpack(key,{box,B},_,final) -> {value,B}.
+            outside(K,V,S,T) -> {K,V,S,T}.
+            loose(V,S) when S#cfg.mode =/= inspect -> outside(k,V,S,raw);
+            loose({left,X,Y},_) -> {left,X,Y};
+            loose({right,X,Y},S) -> {right,check(X,S),check(Y,S)}.
+            qualified({item,K,V},S) ->
+                ok,
+                F = fun(X) -> check(X,S) end,
+                A = via(kind,K,S,F),
+                ok,
+                B = case V of none -> none; _ -> check(V,S) end,
+                {item,A,B}.
+            wrapped({item,K,V},S) ->
+                A = case K of none -> none; _ -> check(K,S) end,
+                B = case V of
+                    none -> none;
+                    {one,U} -> {one,check(U,S)};
+                    {all,L} -> Ds = [check(X,S) || X <- L], {all,Ds}
+                end,
+                {item,A,B}.
+            nonempty(L,S) when is_list(L) andalso length(L) > 0 ->
+                [check(X,S) || X <- L];
+            nonempty(none,_) -> none.
+            relay(V,S) -> retained(V,S,4,12).
+            retained(V,_S,L,H) -> bounds(V,L,H), V.
+            bounds(V,L,H) when V >= L, V =< H -> ok;
+            bounds(V,L,H) -> error({bounds,V,L,H}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "captured_calls.erl"));
+        if (!Body("block").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("boxed").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("wrapped").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("wrapped").Any(op => Opcode(op) == SelectValue)
+            || !Body("go").Any(op => Opcode(op) == SelectValue)
+            || !Body("qualified").Any(op => Opcode(op) == TrimFrame)
+            || Body("nonempty").Any(op => Opcode(op) == Allocate)
+            || Body("loose").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCapturedAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMappedInputColumns = "Keep nested list helpers distinct and check open input domains.";
+
+    private static void VerifyMappedInputColumns()
+    {
+        const string source = """
+            -module(column_inputs).
+            -export([copy_rows/2, attach/3, checked_rows/2, checked_id/2, bounded_id/1, nonempty/1, id_or_token/2, tagged_row/2, plain_row/2]).
+            copy_rows(Rows,_Options) when is_list(Rows) ->
+                [[Item || Item <- Row] || Row <- Rows].
+            attach(Rows,Env,Key) -> [add_key(Item,Key,Env) || Item <- Rows].
+            add_key(Item,Key,Env) -> {Item,Key,Env}.
+            checked_rows(Rows,Env) when is_list(Rows) andalso length(Rows) > 0 ->
+                [add_env(Item,Env) || Item <- Rows];
+            checked_rows(skip,_) -> [].
+            add_env(Item,Env) -> {Item,Env}.
+            checked_id(Value,Limit) -> check_external(Value,none,Limit,8).
+            check_external(Value,_,Low,High) -> external_bounds(Value,Low,High), Value.
+            external_bounds(X,Low,High) when X >= Low, X =< High -> true.
+            bounded_id(Value) -> check_number(Value,none,0,7).
+            check_number(Value,_,Low,High) -> bounds(Value,Low,High), Value.
+            nonempty(Rows) -> check_rows(Rows,none).
+            check_rows(Rows,_) when is_list(Rows) -> bounds(length(Rows),1,any), Rows.
+            bounds(X,A,B) ->
+                if is_integer(X) ->
+                    if is_integer(A) andalso X >= A ->
+                        if is_integer(B) andalso X =< B -> X;
+                           B =:= any -> X;
+                           true -> erlang:error({limit,{above,X,B}})
+                        end;
+                       true -> erlang:error({limit,{below,X,A}})
+                    end;
+                   true -> erlang:error({limit,{invalid,X}})
+                end.
+            id_or_token(X,_) ->
+                case X of
+                    first -> first;
+                    second -> second;
+                    Y when is_integer(Y) -> Y
+                end.
+            tagged_row(X,Env) ->
+                Action = fun({row,Y}) -> add_key(Y,Env,fixed) end,
+                relay(tag,{row,X},Env,Action).
+            plain_row(X,Env) ->
+                Action = fun(Y) -> add_env(Y,Env) end,
+                relay(plain,X,Env,Action).
+            relay(_,X,skip,_) -> invoke(X,unchanged);
+            relay(_,X,_,F) -> invoke(X,F).
+            invoke(X,unchanged) -> X;
+            invoke(X,F) when is_function(F) -> F(X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "column_inputs.erl"));
+        if (Body("copy_rows").Any(op => Opcode(op) == Allocate)
+            || Body("-tagged_row/2-fun-0-").Any(op => Opcode(op) == Allocate)
+            || !Body("check_external").Any(op => Opcode(op) == Allocate)
+            || !Body("id_or_token").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongMappedInputColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongOptionalProducts = "Dispatch disjoint atoms together while preserving exact tuple and argument tests.";
+
+    private static void VerifyOptionalProducts()
+    {
+        const string source = """
+            -module(optional_fields).
+            -export([pairs/2, ordered/2, modes/2, box/2, row/2, compact/2, one/2, checked/2, bundle/2, named/2, whole/2, aliases/2, alternative/2]).
+            -record(boxed, {value}).
+            -record(cells, {first,choice,rest}).
+            -record(compact, {left,right}).
+            pairs(skip,_) -> skip;
+            pairs({Tag,V},S) ->
+                R = case Tag of
+                    one -> cv(V,S);
+                    many when is_list(V) andalso V =/= [] -> [cv(X,S) || X <- V]
+                end,
+                {Tag,R}.
+            ordered({Tag,V},S) ->
+                R = case Tag of
+                    many when is_list(V) -> [cv(X,S) || X <- V];
+                    many -> cv(V,S)
+                end,
+                {Tag,R}.
+            modes(skip = T,_) -> T;
+            modes(V,_) -> case V of green -> green; red -> red; blue -> blue end.
+            box(skip,_) -> skip;
+            box({fixed,V},_) ->
+                U = case V of a -> a; b -> b; c -> c end,
+                {fixed,U};
+            box({value,V},S) ->
+                U = cv(V,S),
+                {value,U}.
+            row(skip,_) -> skip;
+            row(#cells{first=A,choice=B,rest=C},S) ->
+                X = case A of none -> none; _ -> cv(A,S,1,5) end,
+                Y = case B of none -> none; true -> true; false -> false end,
+                Z = case C of none -> none; _ -> [cv(T,S) || T <- C] end,
+                #cells{first=X,choice=Y,rest=Z}.
+            compact(skip,_) -> skip;
+            compact({compact,P},S) ->
+                case cut(P,[]) of
+                    [A,B] -> X = cv(A,S,1,9), Y = cv(number(B),S), #compact{left=X,right=Y}
+                end;
+            compact(#compact{left=A,right=B},S) ->
+                X = cv(A,S,1,9), Y = cv(B,S),
+                P = wrap(joined(k,[X,Y])),
+                {compact,P}.
+            joined(K,[X,Y]) -> {K,X,Y}.
+            wrap(P) -> P.
+            number(B) -> B+1.
+            cut(P,_) -> P.
+            cv(V,S) -> {V,S}.
+            cv(V,S,A,B) -> {V,S,A,B}.
+            one(skip,_) -> skip;
+            one(#boxed{value=X},S) -> #boxed{value=cv(X,S)}.
+            checked(#boxed{value=X},S) ->
+                Y = case X of stop -> stop; _ -> cv(X,S) end,
+                #boxed{value=Y}.
+            bundle({single,A,B},S) ->
+                Y = case B of stop -> stop; _ -> cv(B,S) end,
+                {single,cv(A,S),Y}.
+            named({pair,A,B},S) ->
+                X = case A of stop -> stop; _ -> cv(A,S) end,
+                Y = case B of stop -> stop; _ -> cv(B,S) end,
+                {pair,X,Y}.
+            whole({Tag,X},S) ->
+                case Tag of
+                    old -> {old,constant(X,S)};
+                    new -> {new,cv(X,S)}
+                end.
+            constant(_,_) -> retired.
+            aliases({x,nil}=T,_) -> T;
+            aliases({y,nil}=T,_) -> T;
+            aliases({z=K,V},S) -> {K,cv(V,S)}.
+            alternative({x,nil}=T,_) -> T;
+            alternative({x=K,V},S) -> {K,cv(V,S)};
+            alternative({y,nil}=T,_) -> T.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "optional_fields.erl"));
+        if (!Body("aliases").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("checked").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("named").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("aliases").Any(op => Opcode(op) == SelectValue)
+            || !Body("modes").Any(op => Opcode(op) == SelectValue)
+            || Body("box").Count(op => Opcode(op) == SelectValue) != 2
+            || !Body("row").Any(op => Opcode(op) == SelectValue)
+            || !Body("whole").Any(op => Opcode(op) == SelectValue)
+            || Body("compact").Count(op => Opcode(op) == TrimFrame) != 3)
+        {
+            throw new InvalidOperationException(WrongOptionalProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedPairFold = "Prove the pair result before extracting fields and retain the original row across a conditional call.";
+
+    private static void VerifyProjectedPairFold()
+    {
+        const string source = """
+            -module(projected_rows).
+            -export([projected/2, guarded_field/2, combined_fields/2, seeded_rows/2]).
+            -record(option,{mode}).
+            -record(row,{first,second,last = none}).
+            -record(pair,{left,right}).
+            projected(L,M) -> collect_rows(L,[],#option{mode=M}).
+            collect_rows([],A,_) -> lists:reverse(A);
+            collect_rows([H|T],A,S) ->
+                case map_row(H,S) of
+                    {_,skip} when S#option.mode =:= reject -> error({rejected,H});
+                    {_,skip} when S#option.mode =:= pass -> collect_rows(T,A,S);
+                    {_,skip} -> collect_rows(T,A,S);
+                    Mapped -> collect_rows(T,[Mapped|A],S)
+                end.
+            map_row({Key,Value},State) ->
+                Output = case Key of
+                    omit -> skip;
+                    one -> {State,Value};
+                    many -> [Item || Item <- Value]
+                end,
+                {Key,Output}.
+            tagged(fail,_) -> error(failed);
+            tagged(X,S) -> {S,X}.
+            guarded_field(#row{first=X},S) ->
+                R = case X of none -> none; _ -> tagged(X,S) end,
+                #row{first=R}.
+            combined_fields(#row{first=X,second=Y,last=Z},S) ->
+                R = case Z of none -> none; _ -> [tagged(Item,S) || Item <- Z] end,
+                #row{first=tagged(X,S),second=tagged(Y,S),last=R}.
+            seeded_rows(#pair{left=X,right=Y},S) ->
+                ok,
+                #pair{left=[tagged(Item,S) || Item <- X],right=attach_rows(Y,[],S)}.
+            attach_rows([],A,_) -> lists:reverse(A);
+            attach_rows([H|T],A,S) -> attach_rows(T,[tagged(H,S)|A],S).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projected_rows.erl"));
+        if (!Body("collect_rows").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("guarded_field").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("combined_fields").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("seeded_rows").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || Body("collect_rows").Any(op => Opcode(op) == TestArity)
+            || !Body("combined_fields").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongProjectedPairFold);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -6380,6 +6781,11 @@ internal static class BeamCallArgumentKillsChecks
         VerifyColumnDispatch();
         VerifyPackedListSteps();
         VerifyOpenColumnShapes();
+        VerifyTransformedFields();
+        VerifyCapturedAlternatives();
+        VerifyMappedInputColumns();
+        VerifyOptionalProducts();
+        VerifyProjectedPairFold();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

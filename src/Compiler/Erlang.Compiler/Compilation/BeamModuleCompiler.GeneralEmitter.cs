@@ -152,15 +152,15 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }];
             bool taggedParser = function.Clauses is [
+            {
+                Body: Expr.Case
                 {
-                    Body: Expr.Case
-                    {
-                        Clauses: [
-                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
-                        { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
+                    Clauses: [
+                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal, Expr.Tuple] }] } },
+                    { Patterns: [Pattern.Tuple], Body: Expr.Call { Module: null } }, ..
             ]
-                    }
-                }];
+                }
+            }];
             bool recordDetails = function.Clauses is [
                 {
                     Body: Expr.Case
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-                {
-                    Patterns: [Pattern.Variable key],
-                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+            {
+                Patterns: [Pattern.Variable key],
+                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -363,13 +363,16 @@ internal sealed partial class BeamModuleCompiler
         bool closedSelector = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Clauses is [
-            {
-                Guard: null, Body: Expr.Sequence
                 {
-                    Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
-                }
-            }];
-        if (!retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
+                    }
+                }];
+        bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
+            && function.Arity == 4 && function.Clauses is [
+                { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
+        if (!checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
             return false;
@@ -386,7 +389,8 @@ internal sealed partial class BeamModuleCompiler
             0
         );
 
-        return closedSelector && emitter.TryEmitFiniteSelectorUse(function)
+        return checkedRange && emitter.TryEmitCheckedInputRange(function)
+            || closedSelector && emitter.TryEmitFiniteSelectorUse(function)
             || adjacent && emitter.TryEmitAdjacentListCalls(function)
             || retainedList && emitter.TryEmitCallResultsRetainedAsList(function.Clauses[0])
             || emitter.TryEmitPlannedOrderedAtoms(function) || emitter.TryEmitPlannedLiteralJoin(function);
@@ -666,6 +670,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitAppendedLength(function)
                     || TryEmitProtectedAcquisition(function)
                     || TryEmitCapturedSeedTransfer(function)
+                    || TryEmitCheckedClosureColumn(function)
                     || TryEmitPairedEffectClosure(function)
                     || TryEmitCarriedTupleProjection(function)
                     || TryEmitAcquiredAction(function)
@@ -713,6 +718,19 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitOpenDirectiveRows(function)
                     || TryEmitMeasuredBinarySuffix(function)
                     || TryEmitPaddedValueDispatch(function, failure)
+                    || TryEmitBoundCaptureProduct(function, failure)
+                    || TryEmitMappedPairProduct(function, failure)
+                    || TryEmitRecordModeCalls(function)
+                    || TryEmitRecordModePair(function, failure)
+                    || TryEmitSingletonProductChoice(function)
+                    || TryEmitCheckedInputRange(function)
+                    || TryEmitOptionalTransformHead(function, failure)
+                    || TryEmitConditionalRecordFields(function, failure)
+                    || TryEmitSmallConditionalProduct(function, failure)
+                    || TryEmitAliasedPairRows(function, failure)
+                    || TryEmitTransformedRecordFields(function, failure)
+                    || TryEmitProjectedPairFold(function, failure)
+                    || TryEmitPositiveLengthTail(function, failure)
                     || TryEmitProjectedPrefixTree(function)
                     || TryEmitExcludedInterval(function)
                     || TryEmitFreshPrefixUpdates(function, failure)
@@ -8598,14 +8616,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
+                                {
+                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Value: Pattern.Variable number, Specification:
-                                        {
-                                            Type: BitSegmentTypes.Integer,
-                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                            Size: Expr.Variable width
-                                        }
-                                    }]
+                                        Type: BitSegmentTypes.Integer,
+                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                        Size: Expr.Variable width
+                                    }
+                                }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result
@@ -12688,10 +12706,10 @@ internal sealed partial class BeamModuleCompiler
                         } convert,
                         After: null,
                         Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Variable result],
-                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
-                            }],
+                        {
+                            Guard: null, Patterns: [Pattern.Variable result],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }
+                        }],
                         Catches: [var handler]
                     }
                 }

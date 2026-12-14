@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the remaining 564 open paths from the earlier census, starting with the re-ranked 48 older gaps. Keep all 802 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2175-record-transformations/README.md).
+
 Continue on the remaining 567 unmeasured paths from the earlier census, starting with the Megaco binary transformers. Keep all 799 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2174-ber-record-columns/README.md).
 
 Continue on the remaining 570 unmeasured paths from the earlier census, starting with the Megaco BER codecs. Keep all 796 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2173-typed-literal-cases/README.md).

@@ -6,8 +6,34 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private bool TryEmitTerminalCaseTuple(FunctionDefinition function, int functionInfo)
+        private bool TryEmitTerminalCaseTuple(FunctionDefinition function, int functionInfo, Atom? omitted = null)
         {
+            if (function.Clauses is [{ Body: Expr.Case { Value: Expr.Variable discriminant } choice } row])
+            {
+                // Branch-local {Key,Call} products and a shared {Selector,Phi}
+                // have the same placement when every arm proves its own key.
+                var normalized = new List<Clause>();
+                foreach (var arm in choice.Clauses)
+                {
+                    if (arm is not
+                        {
+                            Patterns: [Pattern.Literal { Value: Atom testedKey }],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom emittedKey }, Expr.Call operation] }
+                        } || !testedKey.Equals(emittedKey))
+                    {
+                        return false;
+                    }
+
+                    normalized.Add(arm with { Body = operation });
+                }
+
+                // An empty name cannot come from a source variable. The usual
+                // distinct-binding check below also rejects any generated clash.
+                var assignment = new Expr.Match(new Pattern.Variable(string.Empty), choice with { Clauses = normalized });
+                var product = new Expr.Tuple([discriminant, new Expr.Variable(string.Empty)]);
+                function = function with { Clauses = [row with { Body = new Expr.Sequence([assignment, product]) }] };
+            }
+
             if (function.Clauses is not
                 [
                 {
@@ -72,31 +98,65 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            var branches = new List<(Atom Key, EntryCall Call, bool DoesNotReturn)>();
+            var branches = new List<(Atom Key, EntryCall Call, bool DoesNotReturn, int Tested, bool Nonempty)>();
             var keys = new HashSet<Atom>();
             foreach (var clause in decision.Clauses)
             {
-                if (clause is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom key }], Body: Expr.Call call }
+                if (clause is not { Patterns: [Pattern.Literal { Value: Atom key }], Body: Expr.Call call }
                     || !keys.Add(key)
                     || ReadEntryCall(call, parameters) is not { } entry)
                 {
                     return false;
                 }
 
-                branches.Add((key, entry, IsTerminalCaseNonreturningLocalCall(entry)));
+                int tested = -1;
+                bool nonempty = false;
+                if (clause.Guard is { } guard)
+                {
+                    // Keys are disjoint. A failed guard goes to case_end and
+                    // cannot fall through to another arm having the same key.
+                    string? narrowed = null;
+                    if (guard is Expr.Binary
+                        {
+                            Operator: ErlangOperators.AndAlso, Left: var check,
+                            Right: Expr.Binary
+                            {
+                                Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable checkedList, Right: var empty
+                            }
+                        } && AttributeLiteral.TryNormalizeConstant(empty, out var nil) && nil is Nil)
+                    {
+                        guard = check;
+                        narrowed = checkedList.Name;
+                        nonempty = true;
+                    }
+
+                    if (guard is not Expr.Call { Function: "is_list", Arguments: [Expr.Variable list] } predicate
+                        || !owner.ResolvesErlangBif(predicate) || narrowed is not null && narrowed != list.Name
+                        || (tested = Array.IndexOf(parameters, list.Name)) < 0 || tested == selectorRegister)
+                    {
+                        return false;
+                    }
+                }
+
+                branches.Add((key, entry, IsTerminalCaseNonreturningLocalCall(entry), tested, nonempty));
             }
 
             branches.Sort((left, right) => TermOrder.Compare(right.Key, left.Key, exact: true));
-            var targets = branches.Select(branch => (branch.Key, branch.Call, branch.DoesNotReturn, Label: Label())).ToArray();
+            if (omitted is not null && tupleInput != 0)
+            {
+                return false;
+            }
+
+            var targets = branches.Select(branch =>
+                (branch.Key, branch.Call, branch.DoesNotReturn, branch.Tested, branch.Nonempty, Label: Label())).ToArray();
+            int nonTuple = omitted is null ? functionInfo : Label();
             int failure = Label();
             if (tupleInput >= 0)
             {
-                EmitTupleShapeTest(
-                    XRegisterTag,
-                    tupleInput,
-                    2,
-                    functionInfo
-                );
+                EmitProjectionTest(IsTuple, tupleInput, nonTuple);
+                owner.Op(TestArity, LabelTag, functionInfo);
+                owner.Operand(XRegisterTag, tupleInput);
+                owner.Operand(BeamWire.UnsignedTag, 2);
                 owner.EmitTuplePart(tupleInput, 0, function.Arity);
                 owner.EmitTuplePart(tupleInput, 1, tupleInput);
             }
@@ -109,9 +169,20 @@ internal sealed partial class BeamModuleCompiler
             int[] saved = operands.Select(operand => operand.Register)
                 .OfType<int>().Where(register => register != selectorRegister).Distinct().Order().ToArray();
             int savedLive = saved.Length == 0 ? 0 : saved[^1] + 1;
-            foreach (var (key, call, doesNotReturn, target) in targets)
+            foreach (var (key, call, doesNotReturn, tested, nonempty, target) in targets)
             {
                 Mark(target);
+                if (tested >= 0)
+                {
+                    EmitProjectionTest(IsList, tested, failure);
+                    if (nonempty)
+                    {
+                        owner.Op(ExactNotEqualTest, LabelTag, failure);
+                        owner.EmitTypedRegister(tested, ProperListTypeBits);
+                        owner.Operand(AtomTag, NilAtomIndex);
+                    }
+                }
+
                 if (doesNotReturn)
                 {
                     EmitEntryCallArguments(call);
@@ -131,6 +202,21 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 EmitEntryCall(call);
+                if (saved.Length == 0 && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                    && owner.OnLoadFunction is null && call.Module is null && HasOrdinaryClosedTryTarget(call.Call)
+                    && localFunctions[(call.Call.Function, call.Call.Arguments.Count)].Clauses is
+                        [{ Guard: null, Body: Expr.Literal literal } callee]
+                    && HasUnconditionalParameters(callee))
+                {
+                    // Preserve the call and its line even for a singleton
+                    // return type. Only the final product becomes a literal.
+                    Term[] values = operands.Select(item =>
+                        item.Register == selectorRegister ? key : item.Constant ?? literal.Value).ToArray();
+                    owner.EmitConstant(Term.Tuple(values), 0);
+                    owner.EmitFrameReturn(0);
+                    continue;
+                }
+
                 owner.Op(TestHeap, BeamWire.UnsignedTag, tuple.Items.Count + 1);
                 owner.Operand(BeamWire.UnsignedTag, 1);
                 owner.EmitTupleHeader(XRegisterTag, tuple.Items.Count, 0);
@@ -155,6 +241,13 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 owner.EmitFrameReturn(saved.Length);
+            }
+
+            if (omitted is not null)
+            {
+                Mark(nonTuple);
+                owner.EmitAtomTest(0, omitted.Name, functionInfo);
+                owner.instructions.WriteByte(Return);
             }
 
             Mark(failure);
@@ -200,6 +293,7 @@ internal sealed partial class BeamModuleCompiler
         private bool IsTerminalCaseNonreturningLocalCall(EntryCall entry) =>
             entry.Module is null
             && localFunctions.TryGetValue((entry.Call.Function, entry.Call.Arguments.Count), out var target)
+            && !owner.IsDeclaredNative((entry.Call.Function, entry.Call.Arguments.Count))
             && target.Clauses is [
                 {
                     Guard: null, Body: Expr.Call

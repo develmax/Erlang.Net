@@ -43,15 +43,21 @@ internal sealed partial class BeamModuleCompiler
                     && tuple.Items.All(field => field is Erlang.Pattern.Variable) => tuple.Items.Cast<Erlang.Pattern.Variable>().ToArray(),
                 _ => []
             };
+            bool itemFirst = head is Erlang.Pattern.Variable element && MatchesVariables(
+                transform.Arguments,
+                element,
+                outer,
+                inner
+            );
             if (fields.Length == 0 || fields.Length + 2 >= FirstReservedXRegister
                 || !DistinctBindings([tail, inner, outer, .. fields])
-                || !MatchesVariables(transform.Arguments, [outer, inner, .. fields]))
+                || !itemFirst && !MatchesVariables(transform.Arguments, [outer, inner, .. fields]))
             {
                 return false;
             }
 
-            // X1 stays in its input position. X2 is free for a projected field
-            // once both captures are saved. Preserve X0 on a skipped row.
+            // Save both captures before projecting fields or permuting X1 and X2.
+            // Preserve X0 on a skipped row.
             int width = function.Arity;
             int skip = fields.Length > 1 ? Label() : 0;
             int done = Label();
@@ -102,13 +108,21 @@ internal sealed partial class BeamModuleCompiler
                 owner.EmitListParts(
                     0,
                     XRegisterTag,
-                    2,
+                    itemFirst ? 0 : 2,
                     YRegisterTag,
                     0
                 );
             }
 
-            ReloadOutgoingY(1, 0);
+            if (itemFirst)
+            {
+                owner.Op(Swap, XRegisterTag, 1);
+                owner.Operand(XRegisterTag, 2);
+            }
+            else
+            {
+                ReloadOutgoingY(1, 0);
+            }
             var at = EmitBranchCall(transform with { Module = module }, location);
             ReloadOutgoingY(0, width);
             ReloadOutgoingY(2, 1);
@@ -128,7 +142,14 @@ internal sealed partial class BeamModuleCompiler
                 EmitRecursiveListMappingRejection(function, entry, width);
             }
 
-            EmitRecursiveListMappingEnd(function, done);
+            if (itemFirst && function.Clauses[^1].Body is Expr.Call invalid && CallLocation(invalid, location) == location)
+            {
+                owner.EmitMappingEnd(done, Label());
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, done);
+            }
 
             return true;
         }

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2175 reuses the C# emitter, typed operands, closure conversion, closed call analysis and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide record projection, range facts, register assignment and stack trimming. No new library. [Validation](validation/part-2175-record-transformations/README.md).
+
 Part 2174 reuses the C# emitter, record and list analysis, range checks, bit syntax unit inference and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide branch ordering, type facts, call lifetimes and frame trimming. No new library. [Validation](validation/part-2174-ber-record-columns/README.md).
 
 Part 2173 reuses the C# emitter, integer and prefix dispatch, typed operands, closed call analysis and SDK collections. Pinned Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_codegen and beam_jump guide prefix trees, range facts, register assignment and shared returns. No new library. [Validation](validation/part-2173-typed-literal-cases/README.md).

@@ -6,6 +6,103 @@ internal sealed partial class BeamModuleCompiler
 {
     private readonly Dictionary<(string Name, int Arity), (string Name, int? Arity)[]> recursiveDefinitionOrder = [];
     private bool hasMixedRecursiveDefinitions;
+
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)?
+        ExtractNestedIdentityMappings(FunctionDefinition function, BeamSourceLocation fallback, HashSet<(string Name, int Arity)> declared)
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || function.IsInlineFailure
+            || function.Clauses is not [{ Body: Expr.ListComprehension { Items: [Expr.ListComprehension] } root } clause]
+            || !HasUnconditionalParameters(clause))
+        {
+            return null;
+        }
+
+        // Core allocates the generator names outside-in. Emit the nested
+        // expression as a separate mapper before registering its caller.
+        var helpers = new List<(FunctionDefinition Function, BeamSourceLocation Location)>();
+        var parameters = clause.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+        if (Lower(root, null, 0) is not { } call)
+        {
+            return null;
+        }
+
+        foreach (var (helper, _) in helpers)
+        {
+            declared.Add((helper.Name, helper.Arity));
+        }
+        recursiveDefinitionOrder.Add((function.Name, function.Arity), helpers.Select(p => (p.Function.Name, (int?)p.Function.Arity)).ToArray());
+
+        return (function with { Clauses = [clause with { Body = call }] }, helpers);
+
+        Expr.Call? Lower(Expr.ListComprehension query, string? parent, int depth)
+        {
+            if (query is not
+                {
+                    Items: [var body],
+                    Qualifiers: [ComprehensionQualifier.Generator
+                    {
+                        Strict: false, Pattern: Pattern.Variable item, Source: Expr.Variable input
+                    } generator]
+                } || item.Name == VariableScopeNames.Wildcard || input.Name == VariableScopeNames.Wildcard
+                || (parent is null ? !parameters.Contains(input.Name) : parent != input.Name))
+            {
+                return null;
+            }
+            string name = MappingName(
+                function.Name,
+                function.Arity,
+                depth,
+                depth
+            );
+            if (declared.Contains((name, 1)))
+            {
+                return null;
+            }
+            int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
+                : query.PreprocessorLine != 0 ? query.PreprocessorLine : query.Source?.Line ?? fallback.Line;
+            var at = new BeamSourceLocation(generator.GeneratorFile ?? query.PreprocessorFile ?? fallback.File, line);
+            // These mapper epilogues reuse the generator location on failure.
+            // Leave a distinct source location to the general lowering.
+            if (generator.InputLine != 0 && (generator.InputLine != line || (generator.InputFile ?? at.File) != at.File))
+            {
+                return null;
+            }
+            FunctionDefinition helper;
+            if (body is Expr.Variable result && result.Name == item.Name)
+            {
+                // Even a guarded is_list/1 accepts an improper cons. Retain
+                // the generated error arm at every level of the traversal.
+                helper = BuildRecursiveMapping(
+                    name,
+                    item,
+                    body,
+                    []
+                ) with
+                {
+                    IsRecursiveListMapper = true,
+                    HasProperListResult = true,
+                    RecursiveGenerator = query
+                };
+            }
+            else if (body is Expr.ListComprehension nested && Lower(nested, item.Name, depth + 1) is { } project)
+            {
+                var mapping = query with { Items = [project] };
+                helper = new(name, 1, [new([new Pattern.Variable(input.Name)], null, mapping)])
+                {
+                    IsClosedListMapper = true,
+                    HasNilTerminatedMapperResult = true
+                };
+            }
+            else
+            {
+                return null;
+            }
+            helpers.Add((helper, at));
+
+            return new Expr.Call(null, name, [input]) { SourceLine = line, PreprocessorFile = at.File };
+        }
+    }
+
     private const string PairedListAppendTail = "$list_generator_append_tail";
     private readonly Dictionary<(string Name, int Arity, int CoreOrdinal), int> recursiveClosureFailureOrdinals = [];
 
@@ -30,6 +127,11 @@ internal sealed partial class BeamModuleCompiler
         if (ExtractMappedField(function, location, declared) is { } mappedField)
         {
             return mappedField;
+        }
+
+        if (ExtractNestedIdentityMappings(function, location, declared) is { } nestedIdentities)
+        {
+            return nestedIdentities;
         }
 
         if (ExtractCallbackGenerators(function, location, declared) is { } nestedCallbacks)
@@ -129,21 +231,21 @@ internal sealed partial class BeamModuleCompiler
             && mapper is
             {
                 SelfName: null, Clauses: [
+                {
+                    Guard: null, Patterns: [Pattern.Variable source],
+                    Body: Expr.Call
                     {
-                        Guard: null, Patterns: [Pattern.Variable source],
-                        Body: Expr.Call
+                        DynamicRemote: false, Arguments: [Expr.ListComprehension
                         {
-                            DynamicRemote: false, Arguments: [Expr.ListComprehension
+                            Items: [Expr.Tuple output],
+                            Qualifiers: [ComprehensionQualifier.Generator
                             {
-                                Items: [Expr.Tuple output],
-                                Qualifiers: [ComprehensionQualifier.Generator
-                                {
-                                    Strict: false,
-                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
-                                }]
-                            } nested]
-                        }
-                    }]
+                                Strict: false,
+                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                            }]
+                        } nested]
+                    }
+                }]
             }
             && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
             && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
@@ -1465,7 +1567,23 @@ internal sealed partial class BeamModuleCompiler
             && localFunctions.TryGetValue((factory.Function, 0), out var producerDefinition)
             && producerDefinition.Clauses is [{ Guard: null, Patterns: [], Body: var literalList }]
             && IsProperProducerBody(literalList);
-        bool properSource = provenCells || closedListSource
+        // In a guard conjunction the right-hand test must have succeeded.
+        // A successful length/1, unlike is_list/1, rules out improper tails.
+        bool measuredSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
+            && !generator.Strict && appendTail is null && !discarded && comprehension.Qualifiers.Count == 1
+            && ReferenceEquals(parentClause.Body, comprehension)
+            && source is Expr.Variable formal && formal.Name != VariableScopeNames.Wildcard
+            && parentClause.Patterns.OfType<Pattern.Variable>().Any(p => p.Name == formal.Name)
+            && parentClause.Guard is Expr.Binary
+            {
+                Operator: ErlangOperators.AndAlso,
+                Right: Expr.Binary
+                {
+                    Left: Expr.Call { Function: AutoImportNames.Length, DynamicRemote: false, Arguments: [Expr.Variable lengthInput] } measuredList,
+                    Right: Expr.Literal { Value: Integer }
+                }
+            } && ResolvesErlangBif(measuredList) && lengthInput.Name == formal.Name;
+        bool properSource = provenCells || closedListSource || measuredSource
             || independent && !discarded && appendTail is null && HasProjectedAppendGenerator(parentClause, comprehension, localFunctions)
             || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
@@ -2165,13 +2283,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle
