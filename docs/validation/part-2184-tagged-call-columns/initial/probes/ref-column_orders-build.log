@@ -1,0 +1,6 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/tagged-call-columns-2184/column_orders.erl:20:23: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   20| guarded({two,_},V) -> catch erlang:exit(V).
+%     |                       ^
+

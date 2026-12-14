@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 38 residual candidates, starting with shared predicate and register differences. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2184-tagged-call-columns/README.md).
+
 Continue on the 39 residual candidates, starting with repeated guard and frame differences. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2183-guarded-service-calls/README.md).
 
 Continue on the 40 residual candidates, starting with checked service option paths. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2182-stateful-callbacks/README.md).

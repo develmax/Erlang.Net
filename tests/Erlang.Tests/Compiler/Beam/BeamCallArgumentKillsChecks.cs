@@ -9050,6 +9050,239 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMixedTagGuards = "Separate scalar keys from tuple tags before opening a catch or allocating a call frame.";
+
+    private static void VerifyMixedTagGuards()
+    {
+        const string source = """
+            -module(column_orders).
+            -export([fallback/1,fetch/2,lookup/1,read/2,guarded/2,call/1,alias/2,choose/2]).
+            fallback(one) -> shared;
+            fallback({one,_}) -> shared;
+            fallback({two,_}) -> call(two).
+            call(X) -> X.
+            lookup(X) -> X.
+            fetch(one, X) ->
+                case ?MODULE:lookup(X) of
+                    {yes, V} -> V;
+                    {no, _} -> []
+                end;
+            fetch({one,_}, X) -> fetch(one,X);
+            fetch({two,_}, X) -> call(X).
+            read(one,V) -> ?MODULE:call(V);
+            read({one,[]},V) -> ?MODULE:call(V);
+            read({two,_},V) -> ?MODULE:call({extra,V}).
+            guarded(one,V) -> ?MODULE:call(V);
+            guarded({one,_},V) -> ?MODULE:call(V);
+            guarded({two,_},V) -> catch erlang:exit(V).
+            alias(one,V) -> V;
+            alias({one,V},V) -> equal;
+            alias({two,_},V) -> V.
+            choose(one,V) -> call(?MODULE:lookup(V));
+            choose({one,_},V) -> call(?MODULE:lookup(V));
+            choose({two,_},V) -> call(?MODULE:lookup(V)).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "column_orders.erl"));
+        if (!Body("guarded").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Body("choose").Count(op => Opcode(op) == Allocate) != 3
+            || Body("fetch").Count(op => Opcode(op) == SelectValue) != 2
+            || !Body("guarded").Any(op => Opcode(op) == CatchEnter))
+        {
+            throw new InvalidOperationException(WrongMixedTagGuards);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedGuardColumns = "Keep the projected field through the tuple guard and separate the branches of a pair-producing case.";
+
+    private static void VerifyProjectedGuardColumns()
+    {
+        const string source = """
+            -module(guarded_pairs).
+            -export([shape/1, route/4, repeated/4]).
+            shape({data,{Object,Side}}) when tuple_size(Object) =:= 1 ->
+                Result = convert(Object), {Side,Result};
+            shape({data,{Object,Side}}) when erlang:tuple_size(Object) =:= 3 ->
+                Result = convert(Object), {Side,Result};
+            shape({absent,_}) -> {-7,"missing"}.
+            convert(Object) -> put(converted,Object), {wrapped,Object}.
+            route(basic,A,B,C) -> unchanged(A,B,[],unset,C);
+            route({basic,Opts},A,B,C) -> unchanged(A,B,Opts,unset,C);
+            route({special,Opts},A,B,C) ->
+                {Remaining,Extra} = case proplists:get_value(one,Opts,absent) of
+                    absent -> {Opts,[]};
+                    Item -> {proplists:delete(one,Opts),[{one,Item}]}
+                end,
+                changed(A,B,unset,Remaining,C,Extra).
+            repeated(basic,A,B,C) -> unchanged(A,B,[],unset,C);
+            repeated({basic,Opts},A,B,C) -> unchanged(A,B,Opts,unset,C);
+            repeated({special,Opts},A,B,C) ->
+                {Remaining,Extra} = case proplists:get_value(one,Opts,absent) of
+                    absent -> {Opts,[]};
+                    Item -> {proplists:delete(one,Opts),[{one,Item}]}
+                end,
+                changed(A,B,Extra,Remaining,C,Extra).
+            unchanged(A,B,L,D,C) -> {A,B,L,D,C}.
+            changed(A,B,D,L,C,E) -> {A,B,D,L,C,E}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_pairs.erl"));
+        if (!Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || Body("shape").Count(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1) != 2
+            || !Body("shape").Any(op => Opcode(op) == TestArity))
+        {
+            throw new InvalidOperationException(WrongProjectedGuardColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongPreparedArgumentPairs = "Elide the pair check only for a proven result. Keep the original append order and the surviving tag.";
+
+    private static void VerifyPreparedArgumentPairs()
+    {
+        const string source = """
+            -module(prepared_pairs).
+            -export([decorate/2, varied/2, choose/4, plain/5, chain/6, unsafe_pair/5]).
+            decorate(none,T) -> pack(T);
+            decorate(special=A,T) -> pack([{kind,A}|T]);
+            decorate(A,T) -> pack([{kind,A}|T]).
+            pack(T) -> [start|T].
+
+            varied(none,T) -> pack(T);
+            varied(special=A,T) -> pack([{override,A}|T]);
+            varied(A,T) -> pack([{kind,A}|T]).
+
+            choose(A,B,K,T) ->
+                case K of
+                    none -> {B,decorate(A,T)};
+                    K -> {fixed,pack([{slot,K}|T])}
+                end.
+
+            plain(A,B,T,K,H) ->
+                D = proplists:get_value(depth,T,6),
+                {Id,L} = choose(A,B,K,[{depth,D},{flag,false}|T]),
+                R = [H|L],
+                finish(Id,R).
+
+            chain(A,B,K,T,H,S) ->
+                D = proplists:get_value(depth,T,6),
+                {Id,L} = choose(A,B,K,[{depth,D},{flag,false}]),
+                L1 = L ++ T,
+                R = [H|L1],
+                finish(Id,R ++ S).
+
+            unsafe_pair(A,B,T,K,H) ->
+                D = proplists:get_value(depth,T,6),
+                {Id,L} = partial(A,B,K,[{depth,D},{flag,false}|T]),
+                R = [H|L],
+                finish(Id,R).
+            partial(bad,_,_,_) -> wrong;
+            partial(A,B,K,T) -> choose(A,B,K,T).
+            finish(K,T) -> {K,T}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "prepared_pairs.erl"));
+        if (!Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("plain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("chain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
+            || !Body("chain").Any(op => Opcode(op) == Swap)
+            || !Body("plain").Any(op => Opcode(op) == TrimFrame)
+            || Body("plain").Any(op => Opcode(op) == TestArity)
+            || !Body("unsafe_pair").Any(op => Opcode(op) == TestArity)
+            || Body("decorate").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongPreparedArgumentPairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedPrefixCalls = "Preserve the failure boundary of the append and the consumer, with the callback constructed before entering try.";
+
+    private static void VerifyProtectedPrefixCalls()
+    {
+        const string source = """
+            -module(protected_prefix).
+            -export([batch/0, submit/4, echo/4, step/1]).
+            batch() ->
+                try lists:foreach(fun(Item) -> ok = ?MODULE:step(Item) end, [one,two])
+                catch _:Reason -> {failed,Reason}
+                end.
+
+            step(Item) ->
+                put(last,Item),
+                case get(stop) of Item -> rejected; _ -> ok end.
+
+            submit(base,{K,V},Tail,Op) ->
+                L = [mark,{option,2}|Tail],
+                try ?MODULE:echo(K,V,L,Op) of
+                    {yes,_}=Y -> Y;
+                    {no,_}=N -> N
+                catch
+                    exit:{blocked,_} -> {stop,{pair,L}};
+                    exit:blocked -> {stop,{single,L}}
+                end;
+            submit({extra,End},{K,V},Tail,Op) ->
+                L = [mark,{option,2}|Tail] ++ End,
+                case catch ?MODULE:echo(K,V,L,Op) of
+                    {'EXIT',R} -> {stop,{reason,R}};
+                    {yes,_}=Y -> Y;
+                    {no,_}=N -> N
+                end.
+
+            echo(K,V,L,Op) ->
+                put(called,Op),
+                case Op of
+                    yes -> {yes,{K,V,L}};
+                    no -> {no,L};
+                    tagged -> exit({blocked,42});
+                    plain -> exit(blocked);
+                    other -> exit({bad,42});
+                    thrown -> throw(blocked);
+                    unknown -> unknown
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_prefix.erl"));
+        if (!Body("submit").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("submit").Any(op => Opcode(op) == TryCase)
+            || !Body("submit").Any(op => Opcode(op) == CatchEnd)
+            || !Body("batch").Any(op => Opcode(op) == AllocateHeap)
+            || !Body("batch").Any(op => Opcode(op) == TryCase))
+        {
+            throw new InvalidOperationException(WrongProtectedPrefixCalls);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -9222,6 +9455,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProperRecursiveInputs();
         VerifyDeferredEffectRows();
         VerifyInterruptedMonitorCopies();
+        VerifyMixedTagGuards();
+        VerifyProjectedGuardColumns();
+        VerifyPreparedArgumentPairs();
+        VerifyProtectedPrefixCalls();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();
