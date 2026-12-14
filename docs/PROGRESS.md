@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2198 adds dbg_wx_break_win. The same build matches 305 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
+
 Part 2197 adds group_history. The same build matches 304 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2197-guarded-effect-ranges/README.md).
 
 Part 2196 adds slave. The same build matches 303 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2196-list-entry-lifetimes/README.md).

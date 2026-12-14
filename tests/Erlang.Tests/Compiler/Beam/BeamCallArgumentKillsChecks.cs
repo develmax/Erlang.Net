@@ -12218,6 +12218,276 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedPairEffects = "Keep nested list length and exact equality checks before accepting a pair. Reuse the original argument list and trim after its last read.";
+
+    private static void VerifyProjectedPairEffects()
+    {
+        const string source = """
+            -module(project_probe).
+            -export([choose/1, collect/2, update/2, build/3, attach/4]).
+            -record(state,{target,items}).
+            choose([{Btn,Op}|T]) ->
+                case read(Btn) of
+                    true -> Op;
+                    false -> choose(T)
+                end.
+
+            collect([{Entry,Kind}|Rest],Acc) ->
+                Text = read(Entry),
+                case parse(Text) of
+                    {valid,[{Kind,_Index,V}],_End} -> collect(Rest,[V|Acc]);
+                    _Failure -> invalid
+                end;
+            collect([],Acc) -> lists:reverse(Acc).
+            read(X) -> X.
+            parse(V) -> V.
+
+            update(State,Pairs) ->
+                Names = lists:map(fun([K,V]) -> finish(pair(item,[K,V])) end,Pairs),
+                confirm(State#state.target, Names),
+                State#state{items=Pairs}.
+            pair(item,[K,V]) -> {K,V}.
+            finish(X) -> {done,X}.
+            confirm(valid,[{done,{a,b}}]) -> ok;
+            confirm(_,_) -> throw(unexpected).
+
+            build(A,B,D) ->
+                C = leaf(A,-2),
+                R = attach(A,B,C,D),
+                {R,C}.
+            leaf(A,-2) -> {child,A}.
+            attach(A,B,C,D) ->
+                Root = root(8),
+                Text = text(A,-3,B),
+                Border = {margin,4},
+                Mask = 1 bor 2 bor 4,
+                _ = add(Root,Text,[{mask,Mask},Border]),
+                _ = add(Root,C,[{mask,Mask bor 16},Border]),
+                apply_value(C,convert(D)),
+                Root.
+            root(N) -> {root,N}.
+            text(bad,_,_) -> throw(first);
+            text(A,-3,B) -> {text,A,B}.
+            add({root,8},{text,_,_},[{mask,7},{margin,4}]) -> ok;
+            add({root,8},{child,_},[{mask,23},{margin,4}]) -> ok;
+            add(_,_,_) -> throw(second).
+            convert(bad) -> throw(third);
+            convert(X) -> {converted,X}.
+            apply_value({child,_},{converted,v}) -> ok;
+            apply_value(_,_) -> throw(last).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "project_probe.erl"));
+        if (!Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("collect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("attach").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("-update/2-fun-0-").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("collect").Any(op => Opcode(op) == ExactEqualTest)
+            || Body("attach").Count(op => Opcode(op) == TrimFrame) != 3
+            || !Body("update").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongProjectedPairEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongIntersectingColumns = "Keep the independent selector routes and the failure edge of a captured list generator.";
+
+    private static void VerifyIntersectingColumns()
+    {
+        const string source = """
+            -module(route_probe).
+            -export([route_sample/2]).
+            inspect_sample(X) -> X.
+            mark_on(X) -> put(sample,{on,X}).
+            mark_off(X) -> put(sample,{off,X}).
+            finish_sample(X) -> put(sample,{closed,X}).
+            convert_sample(invalid) -> throw(not_convertible);
+            convert_sample(X) -> {converted,X}.
+            validate_sample(missing) -> absent;
+            validate_sample(_) -> [pass].
+            route_sample({packet,_,stop},{box,_,_,_,_,_,Ctl,_,_}) ->
+                finish_sample(Ctl), stopped;
+            route_sample({packet,{signal,edit},_},{box,Text,_,special,_,Button,_,_,_}) ->
+                Value = inspect_sample(Text),
+                mark_off(Button),
+                {changed,convert_sample(Value)};
+            route_sample({packet,{signal,edit},_},{box,Text,_,_,_,Button,_,Check,_}) ->
+                Value = inspect_sample(Text),
+                case validate_sample(Check) of
+                    absent -> mark_off(Button);
+                    _Other when Value =/= [] -> mark_on(Button);
+                    _ -> mark_off(Button)
+                end,
+                ignored;
+            route_sample({packet,{signal,select_item},_},{box,_,_,special,Sel,Button,_,_,_}) ->
+                case inspect_sample(Sel) of
+                    {Count,_} when Count > 2 -> mark_on(Button);
+                    _ -> mark_off(Button)
+                end,
+                ignored;
+            route_sample({packet,{signal,Kind},Id},{box,Text,Items,special,Sel,_,Ctl,_,_})
+                when Id =:= commit; Kind =:= chosen ->
+                Token = inspect_sample(Text),
+                {_,Indices} = inspect_sample(Sel),
+                Matches = [[convert_sample(Token)|lists:nth(Index+2,Items)] || Index <- Indices],
+                finish_sample(Ctl),
+                {picked,Matches,active};
+            route_sample({packet,_,commit},{box,Text,_,_,_,_,Ctl,Check,Mode}) ->
+                Token = inspect_sample(Text),
+                Status = validate_sample(Check),
+                Setting = inspect_sample(Mode),
+                finish_sample(Ctl),
+                {picked,[[convert_sample(Token)|Status]],Setting};
+            route_sample(_,_) -> ignored.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "route_probe.erl"));
+        if (!Body("route_sample").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("-route_sample/2-lc$^0/1-0-").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("route_sample").Count(op => Opcode(op) == Allocate) != 6
+            || !Body("route_sample").Any(op => Opcode(op) == SelectValue)
+            || !Body("-route_sample/2-lc$^0/1-0-").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongIntersectingColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCapturedPairEffects = "A remote producer still requires a pair guard. A proven pair releases its temporary before the effect.";
+
+    private static void VerifyCapturedPairEffects()
+    {
+        const string source = """
+            -module(capture_fields).
+            -export([pair/3,run/3,send/3,checked/3]).
+            run(Receiver,Window,Input) ->
+                F = fun({Item,Name,Size}) ->
+                        {Box,Entry}=pair(Window,Name,Size),
+                        _ = ?MODULE:send(Receiver,Box,[shared]),
+                        {Entry,Item}
+                    end,
+                F(Input).
+            pair(Window,Name,Size) -> {{Window,Name},Size}.
+            send(fail,_,_) -> throw(rejected);
+            send(K,B,Options) -> put(K,{B,Options}).
+            checked(Receiver,Window,Input) ->
+                F = fun({Item,Name,Size}) ->
+                        {Box,Entry}=?MODULE:pair(Window,Name,Size),
+                        _ = ?MODULE:send(Receiver,Box,[shared]),
+                        {Entry,Item}
+                    end,
+                F(Input).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "capture_fields.erl"));
+        if (!Body("-run/3-fun-0-").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("-run/3-fun-0-").Count(op => Opcode(op) == IsTuple) != 1
+            || Body("-checked/3-fun-0-").Count(op => Opcode(op) == IsTuple) != 2
+            || !Body("-run/3-fun-0-").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongCapturedPairEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSelectedLinearRows = "Reserve the common frame before the selector and check an unproven result before projecting it.";
+
+    private static void VerifySelectedLinearRows()
+    {
+        const string source = """
+            -module(stage_probe).
+            -export([assemble/5, require/1]).
+            assemble(P,Q,fixed,M,_N) ->
+                A = choose(P,0,fixed,[{slot,Q},{bits,1 bor 2}]),
+                B = keep(4),
+                L = item(A,1,label),
+                U = keep(8),
+                V = keep(U),
+                T = item(A,-1,[{v,double(M)},{k,V}]),
+                Options = [{bits,2 bor 4}],
+                _ = use(B,L,Options),
+                _ = use(B,T,[{extra,1},{bits,6}]),
+                C = item(A,1,marker),
+                D = item(A,2,entry),
+                _ = use(B,C,Options),
+                _ = use(B,D,Options),
+                Id = keep(A),
+                Last = wrap_owner(Id,[{parent,A}]),
+                keep(Last),
+                keep(A),
+                {fixed,A,D,T,Last};
+            assemble(P,Q,Kind,M,N) ->
+                Name = case Kind of short -> left; long -> right end,
+                Bits = 1 bor 2,
+                A = choose(P,0,Name,[{slot,Q},{bits,Bits}]),
+                B = keep(4),
+                U = keep(8),
+                V = keep(U),
+                T = item(A,-1,[{k,V}]),
+                C = choose(A,note,T,M),
+                _ = use(B,C,[]),
+                F = fun({K,X}) -> {K,X,A,B} end,
+                Inputs = case Kind of short -> [{n,N}]; long -> [{n,N},{x,0}] end,
+                Rows = lists:map(F,Inputs),
+                {S,Detail} = pair(A),
+                _ = use(B,S,[]),
+                keep(B), keep(T),
+                keep(A),
+                Id = keep(A),
+                Last = keep(Id),
+                keep(Last),
+                keep(A),
+                {Kind,A,Rows,Detail,T,Last}.
+            keep(X) -> X.
+            double(X) -> X*2.
+            choose(_,_,V,_) -> V.
+            item(_,_,V) -> V.
+            use(_,_,_) -> ok.
+            wrap_owner(_, [{parent,V}]) -> {linked,V}.
+            pair(A) -> {A,{pair,A}}.
+            require(Input) -> {_,V}=keep(Input), V.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "stage_probe.erl"));
+        if (!Body("assemble").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
+            || !Body("assemble").Any(op => Opcode(op) == SelectValue)
+            || !Body("assemble").Any(op => Opcode(op) == TrimFrame)
+            || !Body("require").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongSelectedLinearRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -12435,6 +12705,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRelayedCleanupCalls();
         VerifyStreamProducerDispatch();
         VerifyRecoverableProducerDispatch();
+        VerifyProjectedPairEffects();
+        VerifyIntersectingColumns();
+        VerifyCapturedPairEffects();
+        VerifySelectedLinearRows();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

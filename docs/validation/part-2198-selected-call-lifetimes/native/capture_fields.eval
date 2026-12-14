@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=capture_fields,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{4,field}=M:run(seen,parent,{field,title,4}),{{parent,title},[shared]}=get(seen),
+{error,function_clause}=Reason(fun()->M:run(seen,parent,{field,title}) end),
+{throw,rejected}=Reason(fun()->M:run(fail,parent,{field,title,4}) end),
+{4,field}=M:checked(other,parent,{field,title,4}),{{parent,title},[shared]}=get(other),
+io:format("ok ~p~n",[M]),halt().

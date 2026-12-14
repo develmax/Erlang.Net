@@ -85,11 +85,17 @@ internal sealed partial class BeamModuleCompiler
         // edge as an early nil, with the original X0 still intact.
         internal bool TryEmitIntactListForward(FunctionDefinition function, int failure)
         {
-            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Erlang.Pattern.List { Items.Count: > 0, Tail: null } pattern],
-                    Body: var body
-                }]
+            // An anonymous lifted function with no environment receives
+            // only its explicit arguments. Captured and recursive entries
+            // use a different failure convention.
+            if (!CanUseEntryTypeFacts() || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || recursiveClosure is not (null or { SelfName: null, GuardFailure: null, CaptureCount: 0 })
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.List { Items.Count: > 0, Tail: null } pattern],
+                        Body: var body
+                    }]
                 || !IndependentVariables(pattern.Items) || pattern.Items.Any(IsWildcard))
             {
                 return false;
@@ -98,6 +104,18 @@ internal sealed partial class BeamModuleCompiler
             if (body is Expr.Sequence { Items.Count: > 0 } prefix && prefix.Items.SkipLast(1).All(item => item is Expr.Literal))
             {
                 body = prefix.Items[^1];
+            }
+
+            Expr.Call? consumer = null;
+            if (body is Expr.Call { Arguments: [Expr.Call producer] } wrapper)
+            {
+                if (!BindColumnCall(ref wrapper))
+                {
+                    return false;
+                }
+
+                consumer = wrapper;
+                body = producer;
             }
 
             if (body is not Expr.Call tail || !BindColumnCall(ref tail) || tail.Arguments.Count >= FirstReservedXRegister)
@@ -141,8 +159,21 @@ internal sealed partial class BeamModuleCompiler
             }
 
             owner.EmitNilTest(XRegisterTag, cursor, failure);
+            if (consumer is not null)
+            {
+                EmitFrameAllocation(1, 0);
+            }
+
             owner.EmitOrderedTailMoves(destination == 0 ? [] : [(destination, 0)], constants);
-            EmitPreparedTail(tail, location);
+            if (consumer is null)
+            {
+                EmitPreparedTail(tail, location);
+            }
+            else
+            {
+                var at = EmitBranchCall(tail, location);
+                EmitProtectedProjectionTail(consumer, 0, at);
+            }
 
             return true;
         }

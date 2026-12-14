@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on the 28 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2198-selected-call-lifetimes/README.md).
+
 Continue on the 29 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2197-guarded-effect-ranges/README.md).
 
 Continue on the 30 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2196-list-entry-lifetimes/README.md).

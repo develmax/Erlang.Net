@@ -532,7 +532,9 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (owner.receiveScratchRegisters is null && (TryEmitClosureTupleProjection(function)
+            if (owner.receiveScratchRegisters is null && (TryEmitCapturedPairEffectRow(function)
+                    || TryEmitCapturedConsPair(function)
+                    || TryEmitClosureTupleProjection(function)
                     || TryEmitProjectedTagActions(function)
                     || TryEmitClosedElementProjection(function)
                     || TryEmitProtectedInputFallback(function) || TryEmitProtectedConversion(function)
@@ -545,7 +547,12 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitCompensatingPairCall(function)
+                if (TryEmitProjectedPairCursor(function, failure)
+                    || TryEmitCallbackProjectionUpdate(function)
+                    || TryEmitInsertedProductArgument(function)
+                    || TryEmitRetainedProductEffects(function)
+                    || TryEmitIntersectingColumns(function)
+                    || TryEmitCompensatingPairCall(function)
                     || TryEmitAcquiredCallbackArguments(function, failure)
                     || TryEmitAcquiredSequence(function)
                     || TryEmitGuardedIntegerRanges(function)
@@ -770,6 +777,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRetainedPairTransfer(function)
                     || TryEmitProtectedSearches(function)
                     || TryEmitRankedCandidateLoop(function, failure)
+                    || TryEmitSelectedLinearRows(function)
                     || TryEmitCheckedLinearFrame(function)
                     || TryEmitDelimitedRangeCursor(function)
                     || TryEmitDelimitedSearchCursor(function)
