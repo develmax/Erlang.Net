@@ -8510,6 +8510,259 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackTailRows = "Keep only the output live across non-tail recursion and preserve the input cursor on the skip edge.";
+
+    private static void VerifyCallbackTailRows()
+    {
+        const string source = """
+            -module(cursor_actions).
+            -export([run/2, apply_one/3, open_loop/2]).
+            run(State,Items) -> repeat(fun apply_one/3,State,Items).
+            apply_one(S,H,Flag) -> put(history,[{S,H,Flag}|get(history)]), H.
+            repeat(F,S,[Head|Rest]) ->
+                Kind = case Rest of [] -> last; _ -> more end,
+                case F(S,Head,Kind) of
+                    {next,Remainder,Output} -> [Output|repeat(F,S,[Remainder|Rest])];
+                    {next,<<>>} -> repeat(F,S,Rest);
+                    {next,Output} -> [Output|repeat(F,S,Rest)];
+                    {extra,Output} -> [Output|repeat(F,S,[{stop,no_more}])];
+                    {stop,Output} -> [Output]
+                end.
+            open_loop(F,X) -> F(X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_actions.erl"));
+        if (!Body("repeat").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("repeat").Count(op => Opcode(op) == TrimFrame) != 3
+            || !Body("repeat").Any(op => Opcode(op) == CallFunTyped)
+            || Body("open_loop").Any(op => Opcode(op) == CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongCallbackTailRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedCursorActions = "Keep a protected conversion distinct from the callback cases and retain their original failure values.";
+
+    private static void VerifyProtectedCursorActions()
+    {
+        const string source = """
+            -module(stream_rows).
+            -export([step/2, finish_rows/2, drain/1, vector/1]).
+            vector([raise]) -> error(short);
+            vector([odd]) -> wrong;
+            vector(X) -> X.
+
+            step(C,D) when is_list(D) ->
+                try ?MODULE:vector(D) of
+                    [] -> step(C,<<>>);
+                    [H] -> step(C,H);
+                    [H|T] ->
+                        case step(C,H) of
+                            {go,R,V} -> {go,[R|T],V};
+                            {go,V} -> {go,T,V}
+                        end
+                catch _:_ -> error(badarg) end;
+            step({alpha,R},D) -> left_edge(R,D,read);
+            step({beta,R},D) -> right_edge(R,D,read).
+
+            left_edge(_,split,read) -> {go,<<"c">>,<<"a">>};
+            left_edge(_,invalid,read) -> bad;
+            left_edge(_,D,read) -> {go,D};
+            left_edge(_,_,pull) ->
+                [H|T] = get(events),
+                put(events,T), H;
+            left_edge(_,<<"a">>,last) -> {go,<<"b">>,1};
+            left_edge(_,<<"b">>,last) -> {again,2};
+            left_edge(_,<<>>,last) -> {end_row,3};
+            left_edge(_,<<"!">>,last) -> {other,4};
+            left_edge(_,D,last) -> {end_row,D}.
+            right_edge(R,D,Op) -> left_edge(R,D,Op).
+            reset_row(C) -> put(reset,C).
+
+            drain({alpha,R}=C) ->
+                case left_edge(R,<<>>,pull) of
+                    {go,_}=Y -> Y;
+                    {end_row,D} -> {go,D};
+                    {again,H} ->
+                        {go,T} = drain(C),
+                        {go,iolist_to_binary([H,T])}
+                end;
+            drain(C={beta,_}) -> error({reject,{context,C}}).
+
+            finish_rows({alpha,R},D) when is_binary(D) ->
+                walk(fun left_edge/3,R,D);
+            finish_rows({beta,R}=C,D) when is_binary(D) ->
+                Y = walk(fun right_edge/3,R,D), reset_row(C), Y;
+            finish_rows(C,[]) -> finish_rows(C,<<>>);
+            finish_rows(C,[H]) when is_binary(H) -> finish_rows(C,H);
+            finish_rows(C,D) ->
+                case step(C,D) of
+                    {go,R,V} ->
+                        case finish_rows(C,R) of {closed,T} -> {closed,[V|T]} end;
+                    {go,V} ->
+                        case finish_rows(C,<<>>) of {closed,T} -> {closed,[V|T]} end
+                end.
+
+            walk(F,R,D) when is_binary(D) ->
+                case F(R,D,last) of
+                    {go,Next,H} ->
+                        case walk(F,R,Next) of {closed,T} -> {closed,[H|T]} end;
+                    {again,H} ->
+                        case walk(F,R,<<>>) of {closed,T} -> {closed,[H|T]} end;
+                    {end_row,H} -> {closed,[H]}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "stream_rows.erl"));
+        if (!Body("step").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("drain").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("finish_rows").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("walk").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("walk").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("finish_rows").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongProtectedCursorActions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongTaggedParameterRows = "Preserve the original option on a failed guard and separate missing keys from non-map input.";
+
+    private static void VerifyTaggedParameterRows()
+    {
+        const string source = """
+            -module(tagged_streams).
+            -export([read/2, write/3, build/3, protect/1]).
+            read({left,A},K) -> left(A,K);
+            read({right,A},K) -> right(A,K);
+            read(A,_) -> error({bad_key,{source,A}}).
+
+            write({left,A},item,{ref,B}) when is_reference(B) -> left(A,B);
+            write({left,A},item,B) -> right(A,B);
+            write({left,A},other,B) -> pair(A,B);
+            write({right,A},item,{token,B}) when is_integer(B) -> right(A,B);
+            write({right,A},item,B) -> left(A,B);
+            write({left,A},K,V) -> triple(A,K,V);
+            write({right,A},K,V) -> reverse_triple(A,K,V);
+            write(A,_,_) -> error({bad_key,{source,A}}).
+
+            left(A,B) -> {left,A,B}.
+            right(A,B) -> {right,A,B}.
+            pair(A,B) -> {A,B}.
+            triple(A,B,C) -> {A,B,C}.
+            reverse_triple(A,B,C) -> {C,B,A}.
+
+            build(red,D,#{tone := T}) -> {ok,{red,pair(D,T)}};
+            build(red,D,M=#{}) -> build(red,D,M#{tone => 7});
+            build(blue,D,#{}) -> {ok,{blue,step(D)}}.
+
+            protect(X) ->
+                try step(X)
+                catch error:{fault,R} -> {failed,R}
+                end.
+
+            step({fail,R}) -> error(R);
+            step({toss,R}) -> throw(R);
+            step(X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_streams.erl"));
+        if (!Body("build").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("protect").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("read").Any(op => Opcode(op) == SelectValue)
+            || Body("write").Count(op => Opcode(op) == SelectValue) < 2
+            || !Body("build").Any(op => Opcode(op) == GetMapElements))
+        {
+            throw new InvalidOperationException(WrongTaggedParameterRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMapCursorCleanup = "Carry the checked map state through the iterator and keep the original exception through cleanup.";
+
+    private static void VerifyMapCursorCleanup()
+    {
+        const string source = """
+            -module(iterator_options).
+            -export([make/2, plain/2, measured/2]).
+            make(a,Options) ->
+                Handle = {a,initialize()},
+                [done = update_key(Handle,K,V) || K := V <- Options],
+                {ready,Handle};
+            make(b,Options) ->
+                Handle = {b,initialize()},
+                [done = update_key(Handle,K,V) || K := V <- Options],
+                {ready,Handle}.
+            initialize() -> put(created,yes), handle.
+            update_key(H,K,V) -> put(setting,{H,K,V}), V.
+            plain(Data,Options) when is_map(Options) ->
+                {ready,H} = make(a,Options),
+                try plain(Data,H) after release(H) end;
+            plain(Data,{a,H}) ->
+                dispatch(fun left/3,H,convert(Data)).
+            measured(Data,Options) when is_map(Options) ->
+                {ready,H} = make(b,Options),
+                try measured(Data,H) after release(H) end;
+            measured(Data,{b,H}) ->
+                Values = case convert(Data) of
+                    [] -> [empty];
+                    Original -> Original
+                end,
+                done = accept(H,count_values(Values)),
+                dispatch(fun right/3,H,Values).
+            release(H) ->
+                put(released,H),
+                case get(fail_release) of true -> erlang:error(release_failed); _ -> done end.
+            convert(invalid) -> erlang:error(input_error);
+            convert(V) -> V.
+            count_values(V) -> length(V).
+            accept(H,N) -> put(size_check,{H,N}), get(answer).
+            dispatch(F,H,V) -> F(H,V,done).
+            left(H,V,Tag) -> {l,H,V,Tag}.
+            right(H,V,Tag) -> {r,H,V,Tag}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "iterator_options.erl"));
+        if (Body("make").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("plain").Any(op => Opcode(op) == TryCase)
+            || !Body("measured").Any(op => Opcode(op) == TryCase)
+            || !Body("-make/2-lc$^0/1-0-").Any(op => Opcode(op) == TestArity)
+            || !Body("-make/2-lc$^1/1-1-").Any(op => Opcode(op) == TestArity))
+        {
+            throw new InvalidOperationException(WrongMapCursorCleanup);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -8674,6 +8927,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedHandlerCleanup();
         VerifyGuardedOptionEffects();
         VerifyRecordProbeFrames();
+        VerifyCallbackTailRows();
+        VerifyProtectedCursorActions();
+        VerifyTaggedParameterRows();
+        VerifyMapCursorCleanup();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

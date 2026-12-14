@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/uses-tuple-record-update-field-failure-location",
+    "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+    "compiler/beam/uses-zero-slot-frame-for-single-returning-call",
+    "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+    "compiler/beam/writes-lists-directly-to-dead-copy-destinations"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 3922
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+      "Status": "Passed",
+      "Milliseconds": 322
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-for-single-returning-call",
+      "Status": "Passed",
+      "Milliseconds": 249
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/beam/writes-lists-directly-to-dead-copy-destinations",
+      "Status": "Passed",
+      "Milliseconds": 83
+    }
+  ]
+}

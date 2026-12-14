@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2182 adds zstd. The same build matches 293 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2182-stateful-callbacks/README.md).
+
 Part 2181 adds wx. The same build matches 521 of 562 checked Windows images with no loss. Another 804 paths remain outside the sample. [Validation](validation/part-2181-checked-continuations/README.md).
 
 Part 2180 adds zlib. The same build matches 296 of 338 checked Windows images with no loss. Another 1,028 paths remain outside the sample. [Validation](validation/part-2180-cleanup-intervals/README.md).

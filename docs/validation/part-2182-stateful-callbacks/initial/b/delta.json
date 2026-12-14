@@ -1,0 +1,40 @@
+{
+  "zstd": {
+    "total": 48,
+    "equal": 48,
+    "old": 34,
+    "gained": [
+      "'-context/2-lc$^0/1-0-'/2",
+      "'-context/2-lc$^1/1-1-'/2",
+      "codec_loop/3",
+      "compress/2",
+      "context/2",
+      "decompress/2",
+      "dict/3",
+      "finish/2",
+      "finish_1/3",
+      "flush/1",
+      "get_frame_header/1",
+      "get_parameter/2",
+      "set_parameter/3",
+      "stream/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-context/2-lc$^0/1-0-'/2",
+      "'-context/2-lc$^1/1-1-'/2",
+      "codec_loop/3",
+      "compress/2",
+      "context/2",
+      "decompress/2",
+      "dict/3",
+      "finish/2",
+      "finish_1/3",
+      "flush/1",
+      "get_frame_header/1",
+      "get_parameter/2",
+      "set_parameter/3",
+      "stream/2"
+    ]
+  }
+}

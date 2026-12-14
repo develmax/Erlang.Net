@@ -63,13 +63,19 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            if ((GeneralEmitter.ExtractMappedCallbackProduct(
+            if ((GeneralEmitter.ExtractCheckedMapIteratorEffects(
                 this,
                 function,
                 locations[index],
-                declared,
-                localFunctions
+                declared
             )
+                ?? GeneralEmitter.ExtractMappedCallbackProduct(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
                 ?? GeneralEmitter.ExtractPairedMaps(
                     this,
                     function,

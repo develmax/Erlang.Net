@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2182 matches 838/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2182-stateful-callbacks/README.md).
+
 Part 2181 matches 824/1649 normalized functions on 48 candidates and 514/514 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2181-checked-continuations/README.md).
 
 Part 2180 matches 808/1649 normalized functions on 48 candidates and 290/290 control files by bytes. ERTS checks cover six pairs with stock preloaded compression measured separately. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2180-cleanup-intervals/README.md).

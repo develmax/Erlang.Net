@@ -76,6 +76,71 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
+        private void EmitAcquiredCleanup(
+            Expr.Call release,
+            BeamSourceLocation at,
+            int releaseFailure,
+            Term? known,
+            Expr.Call? finish
+        )
+        {
+            const int resource = 0;
+            int saved = known is null ? 1 : 0;
+            int tag = saved + 1;
+            int frame = tag + 1;
+            owner.Op(TryEnd, YRegisterTag, tag);
+
+            // Both copies of after run outside the protected region.
+            // beam_trim packs the normal value into the retired try slot.
+            if (known is null)
+            {
+                ReloadOutgoingY(resource, 0);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    saved,
+                    YRegisterTag,
+                    tag
+                );
+                EmitRangeTrim(tag, 1);
+            }
+            else
+            {
+                owner.EmitConstant(known, 0);
+            }
+
+            var closed = EmitBranchCall(release, at);
+            ReloadOutgoingY(0, 0);
+            int remaining = known is null ? 1 : frame;
+            if (finish is null)
+            {
+                owner.EmitFrameReturn(remaining);
+            }
+            else
+            {
+                EmitProtectedProjectionTail(finish, remaining, closed);
+            }
+
+            // On failure keep the raw trace and reason through cleanup.
+            // If cleanup fails, its own exception supersedes the original.
+            Mark(releaseFailure);
+            owner.Op(TryCase, YRegisterTag, tag);
+            SaveOutgoingX(1, saved);
+            SaveOutgoingX(2, tag);
+            if (known is null)
+            {
+                ReloadOutgoingY(resource, 0);
+                EmitRangeTrim(saved, 2);
+            }
+            else
+            {
+                owner.EmitConstant(known, 0);
+            }
+
+            EmitBranchCall(release, at);
+            owner.Op(Raise, YRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+        }
+
         private bool TryEmitAcquiredSequence(FunctionDefinition function)
         {
             if (recursiveClosure is not null || function.IsInlineFailure || owner.ModuleOptimizationDisabled
@@ -231,49 +296,13 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            owner.Op(TryEnd, YRegisterTag, tag);
-
-            // Both copies of after run outside the protected region.
-            // beam_trim packs the normal value into the retired try slot.
-            if (known is null)
-            {
-                ReloadOutgoingY(resource, 0);
-                owner.MoveRegister(
-                    YRegisterTag,
-                    saved,
-                    YRegisterTag,
-                    tag
-                );
-                EmitRangeTrim(tag, 1);
-            }
-            else
-            {
-                owner.EmitConstant(known, 0);
-            }
-
-            var closed = EmitBranchCall(release, at);
-            ReloadOutgoingY(0, 0);
-            EmitProtectedProjectionTail(finish, known is null ? 1 : frame, closed);
-
-            // On failure keep the raw trace and reason through cleanup.
-            // If cleanup fails, its own exception supersedes the original.
-            Mark(releaseFailure);
-            owner.Op(TryCase, YRegisterTag, tag);
-            SaveOutgoingX(1, saved);
-            SaveOutgoingX(2, tag);
-            if (known is null)
-            {
-                ReloadOutgoingY(resource, 0);
-                EmitRangeTrim(saved, 2);
-            }
-            else
-            {
-                owner.EmitConstant(known, 0);
-            }
-
-            EmitBranchCall(release, at);
-            owner.Op(Raise, YRegisterTag, 1);
-            owner.Operand(YRegisterTag, 0);
+            EmitAcquiredCleanup(
+                release,
+                at,
+                releaseFailure,
+                known,
+                finish
+            );
 
             if (gate is not null)
             {
