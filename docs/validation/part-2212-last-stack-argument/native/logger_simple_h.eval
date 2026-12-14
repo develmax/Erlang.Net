@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=logger_simple_h,
+code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+ok=M:removing_handler(#{id=>simple}),
+{ok,C}=M:adding_handler(#{id=>simple}),
+true=is_pid(whereis(M)),ok=M:removing_handler(C),undefined=whereis(M),
+io:format("ok~n"),halt().

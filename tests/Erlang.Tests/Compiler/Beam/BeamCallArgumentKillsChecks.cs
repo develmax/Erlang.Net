@@ -13710,6 +13710,60 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetiredStackArgument = "Drop the last root after its final argument load and retain it if the tail call reads it again.";
+
+    private static void VerifyRetiredStackArgument()
+    {
+        const string source = """
+            -module(retire_probe).
+            -export([fold/1,fill/2,signal/1,keep/2]).
+            fold(X) ->
+                F=fun(V,A) -> [V|A] end,
+                Values=source(X),
+                final(lists:foldl(F, [], Values)).
+            source(X) -> X.
+            final(X) -> {result,X}.
+            fill(Cs,L) ->
+                Z=lists:duplicate(lists:sum(Cs) div 4,0),
+                lists:reverse(Z ++ L).
+            signal(To) ->
+                source(start),
+                To ! {self(),hello},
+                final(done).
+            keep(X,L) ->
+                Z=source(X),
+                H=lists:append(Z,L),
+                finish(H,L).
+            finish(H,L) -> {H,L}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "retire_probe.erl"));
+        if (Body("keep").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongRetiredStackArgument);
+        }
+
+        foreach (string name in new[] { "signal", "fill", "fold" })
+        {
+            var body = Body(name);
+            int trim = Array.FindIndex(body, op => Opcode(op) == TrimFrame);
+            if (trim < 1 || Opcode(body[trim - 1]) != Move
+                || Value(Items(body[trim], "Operands").First()) != 1
+                || Value(Items(body[trim], "Operands").Last()) != 0)
+            {
+                throw new InvalidOperationException(WrongRetiredStackArgument);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -14409,6 +14463,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedPairCalls();
         VerifyClosedScanState();
         VerifyProjectedProductCases();
+        VerifyRetiredStackArgument();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

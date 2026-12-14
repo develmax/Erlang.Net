@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2212 matches three additional final stack argument sequences. All three whole files still differ. [Validation](validation/part-2212-last-stack-argument/README.md).
+
 Part 2211 matches 31/31 functions of xmerl_uri. Its full Windows release BEAM matches. [Validation](validation/part-2211-pair-case-continuations/README.md).
 
 Part 2210 matches 26/31 functions of xmerl_uri. Its full BEAM still differs. [Validation](validation/part-2210-private-state-scans/README.md).

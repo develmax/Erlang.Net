@@ -72,7 +72,18 @@ internal sealed partial class BeamModuleCompiler
             entry = end + 1;
             if (independentArms)
             {
-                TrimIndependentArms(start, end);
+                // Send lowering can collapse a two-slot entry frame after
+                // the first trim pass. Revisit just its final message send.
+                if (start + 1 < end && body[start + 1] is
+                    { Definition.Opcode: Allocate or AllocateHeap, Operands: [{ Value.IsOne: true }, ..] })
+                {
+                    TrimDeadBranchFrames(start, end);
+                }
+                else
+                {
+                    TrimIndependentArms(start, end);
+                }
+
                 continue;
             }
 
@@ -421,6 +432,11 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 var width = body[exit].Operands[size].Value;
+                if (independentArms && (size != 2 || !width.IsOne))
+                {
+                    continue;
+                }
+
                 int retained = size == 0 && width >= 2 && width <= BeamOperandParameters.MaximumRegister
                     ? width == 2 ? 0 : (int)width - 1
                     : -1;
@@ -438,7 +454,7 @@ internal sealed partial class BeamModuleCompiler
                     || slots.Length != width)
                 {
                     retained = -1;
-                    site = FindDeadBranchTrimSite(body, start, exit);
+                    site = independentArms ? -1 : FindDeadBranchTrimSite(body, start, exit);
                     if (site < 0 && size == 0 && width >= 3 && body[start].Definition.Opcode == Label
                         && registerSelectorEntries.Contains((int)body[start].Operands[0].Value))
                     {
@@ -446,7 +462,12 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                int loaded = site < 0 ? FindFinalLoadedCallTrimSite(body, start, exit) : -1;
+                int loaded = site < 0 ? FindFinalLoadedCallTrimSite(
+                    body,
+                    start,
+                    exit,
+                    onlySend: independentArms
+                ) : -1;
                 if (loaded >= 0
                     && (ownership ??= ReadDisjointFrameOwnership(body, start, end)) is { } joined
                     && joined.Owners[loaded - start] == joined.Owners[exit - start]
@@ -689,8 +710,62 @@ internal sealed partial class BeamModuleCompiler
         return landing > start && body[landing].Definition.Opcode == Label ? site : -1;
     }
 
-    private static int FindFinalLoadedCallTrimSite(IReadOnlyList<BeamInstruction> body, int start, int exit)
+    private int FindFinalLoadedCallTrimSite(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int exit,
+        bool onlySend
+    )
     {
+        // After the final Y0 read, the returning call owns its argument
+        // in X. If its continuation only prepares a tail call, the frame
+        // has no remaining roots. Replacing the one kill by one trim costs
+        // no more even for a pure BIF. The caller checks frame ownership.
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled
+            && body[exit] is
+            {
+                Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
+                Operands: [_, _, { Value.IsOne: true }]
+            })
+        {
+            int invoke = exit - 1;
+            while (invoke > start && body[invoke].Definition.Opcode is Line or Move)
+            {
+                if (body[invoke].Operands.Any(operand => operand.Kind == BeamOperandParameters.Y))
+                {
+                    return -1;
+                }
+
+                invoke--;
+            }
+
+            if (invoke > start && (body[invoke].Definition.Opcode == Send
+                || !onlySend && body[invoke].Definition.Opcode is LocalCall or ExternalCall))
+            {
+                int setup = invoke;
+                while (setup > start && body[setup - 1].Definition.Opcode == Line)
+                {
+                    setup--;
+                }
+
+                if (setup > start && body[setup - 1] is
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null, Value.IsZero: true },
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } argument]
+                    }
+                    && argument.Value < (body[invoke].Definition.Opcode == Send ? 2 : body[invoke].Operands[0].Value))
+                {
+                    return setup;
+                }
+            }
+        }
+
+        if (onlySend)
+        {
+            return -1;
+        }
+
         if (body[exit] is
             {
                 Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
