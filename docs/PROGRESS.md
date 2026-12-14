@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2173 adds 3 whole-file matches across the Megaco binary name resolvers and retains 793 controls. All 796 checked Windows paths match. [Validation](validation/part-2173-typed-literal-cases/README.md).
+
 Part 2172 adds 12 Windows OTP whole-file matches and retains 781 controls. All 793 checked Windows paths match. [Validation](validation/part-2172-forwarded-columns/README.md).
 
 Part 2171 adds 3 whole-file matches across the Megaco text parsers and retains 778 controls. All 781 checked Windows paths match. [Validation](validation/part-2171-column-guards/README.md).

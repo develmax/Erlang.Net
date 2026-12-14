@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2173 matches 201/201 normalized reference functions on three name resolvers. All 793 controls remain byte-identical. ERTS coverage is bounded to 5 pairs. The combined measurements exclude 570 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2173-typed-literal-cases/README.md).
+
 Part 2172 matches 307/307 normalized reference functions on 12 modules. All 781 controls remain byte-identical. ERTS coverage is bounded to 17 pairs. The measurement excludes 573 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2172-forwarded-columns/README.md).
 
 Part 2171 matches 3241/3241 normalized reference functions on three parsers. All 778 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 585 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2171-column-guards/README.md).

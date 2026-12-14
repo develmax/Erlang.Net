@@ -5656,6 +5656,79 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTypedPrefixColumns = "Only a closed set of tagged pairs may bypass arity checks. Preserve distinct case failure values.";
+
+    private static void VerifyTypedPrefixColumns()
+    {
+        const string source = """
+            -module(typed_prefixes).
+            -export([plain/2, field/3, loose/2]).
+            plain(Kind,Key) when is_atom(Kind) -> choose(Kind,Key).
+            field(Tag,Name,Key) when is_atom(Tag) -> choose({Tag,Name},Key).
+            choose(item,K) ->
+                case K of "ab" -> [0,1]; "ac" -> [0,2]; "d" -> [0,3] end;
+            choose({detail,Name},K) ->
+                case Name of
+                    "ab" -> case K of "abc" -> [0,1]; "a" -> [0,2] end;
+                    "b" -> case K of "at" -> [0,3]; "ax" -> [0,4] end
+                end;
+            choose({info,Name},K) ->
+                case Name of "b" -> case K of "c" -> [0,1] end end.
+            loose({a,X},Y) -> case X of "x" -> case Y of "a" -> ok end end;
+            loose({b,X},Y) -> case X of "y" -> case Y of "b" -> no end end;
+            loose(c,Y) -> case Y of "c" -> got end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "typed_prefixes.erl"));
+        var closed = Body("choose");
+        if (closed.Any(op => Opcode(op) is TestArity or Allocate)
+            || !Body("loose").Any(op => Opcode(op) == TestArity)
+            || closed.Count(op => Opcode(op) == CaseEnd) != 6)
+        {
+            throw new InvalidOperationException(WrongTypedPrefixColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongKeyColumns = "Prefix tests must distinguish the empty key. Nested selection must keep separate failure exits.";
+
+    private static void VerifyKeyColumns()
+    {
+        const string source = """
+            -module(key_columns).
+            -export([read/1, pair/1]).
+            read(X) -> case X of "ax" -> a; "ay" -> b; "b" -> c; "" -> d end.
+            pair(X) ->
+                [A,B]=X,
+                case A of
+                    1 -> case B of 1 -> a; 2 -> b end;
+                    2 -> case B of 1 -> z end
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "key_columns.erl"));
+        if (Body("read").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("pair").Count(op => Opcode(op) == CaseEnd) != 3)
+        {
+            throw new InvalidOperationException(WrongKeyColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5779,6 +5852,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMapContinuation();
         VerifyForwardedLimit();
         VerifyKeyEffectArgument();
+        VerifyTypedPrefixColumns();
+        VerifyKeyColumns();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

@@ -34682,7 +34682,7 @@
       "Project": "src/Runtime/Erlang.Runtime.Core",
       "Status": "Partially compatible",
       "Implemented": [
-        "Part 2172 checks captured arguments, guarded calls, typed retries and mapped effects on 12 Windows modules and 781 prior controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
+        "Part 2173 checks typed prefix dispatch, nested list cases and comprehension bounds on three Megaco binary name resolvers and 793 Windows controls. Full suite baseline remains Part 2129. Complete release acceptance is pending.",
         "Part 2092 verifies checked tuple accumulator emission and xmerl native behavior. Part 2071 remains the full managed baseline.",
         "Part 2091 verifies complete eunit release byte parity. Part 2071 remains the full managed baseline.",
         "Part 2090 verifies direct tagged receive dispatch and terminal frame trimming. Part 2071 remains the full managed baseline.",

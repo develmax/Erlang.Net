@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=typed_prefixes,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[0,1]=M:plain(item,"ab"),[0,2]=M:field(detail,"ab","a"),
+[0,4]=M:field(detail,"b","ax"),[0,1]=M:field(info,"b","c"),
+{error,{case_clause,"abc"}}=Reason(fun()->M:plain(item,"abc") end),
+{error,{case_clause,"qq"}}=Reason(fun()->M:field(detail,"qq","a") end),
+{error,{case_clause,[97|bad]}}=Reason(fun()->M:field(detail,"b",[97|bad]) end),
+{error,function_clause}=Reason(fun()->M:loose({a},"a") end),
+{error,function_clause}=Reason(fun()->M:loose({a,"x",1},"a") end),
+{error,function_clause}=Reason(fun()->M:field(unknown,"a",[]) end),
+io:format("ok ~p~n",[M]),halt().
