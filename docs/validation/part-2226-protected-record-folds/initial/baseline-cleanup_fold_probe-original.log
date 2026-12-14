@@ -1,0 +1,14 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=cleanup_fold_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+K=key,S={bag,[key,b],[]},put(K,[1,2]),
+{bag,[b],[2,1]}=M:run(K,S),{done,K}=erase(cleanup),K=erase(prepared),
+put(K,[fail]),try M:run(K,S) of _ -> error(accepted) catch error:row_failure:Trace when is_list(Trace) -> ok end,
+{done,K}=erase(cleanup),K=erase(prepared),
+try M:run(K,{bag,not_list,[]}) of _ -> error(accepted) catch error:_ -> ok end,
+undefined=get(cleanup),undefined=get(prepared),
+try M:run(K,bad) of _ -> error(accepted) catch error:function_clause -> ok end,
+undefined=get(cleanup),io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{stacktrace_guard,'Trace'},[{erl_eval,exprs,2,[{file,"erl_eval.erl"},{line,222}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2226/baseline-cleanup_fold_probe-original.log.dump...done

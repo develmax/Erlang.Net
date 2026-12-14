@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2226 reuses record proofs, closure capture, call lowering and trim emission against pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2226-protected-record-folds/README.md).
+
 Part 2225 reuses ReadCallArgumentConstructions, entry facts and callback emission against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2225-projected-callbacks/README.md).
 
 Part 2224 reuses ProperListEntryFacts, decoded instructions and compact register writing against pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2224-cons-send-inputs/README.md).

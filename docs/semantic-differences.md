@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2226 keeps failing preparation outside the handler and preserves the original reason and trace after successful cleanup. [Validation](validation/part-2226-protected-record-folds/README.md).
+
 Part 2225 retains tuple checks on open inputs and releases projected fields only after their last read. [Validation](validation/part-2225-projected-callbacks/README.md).
 
 Part 2224 keeps unproven exports untyped and drops outer facts for shadowed generator names. The private probe still differs in constant argument propagation. [Validation](validation/part-2224-cons-send-inputs/README.md).

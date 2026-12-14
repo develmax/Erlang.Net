@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 22 candidates with guarded dispatch and shared reply continuations. [Validation](validation/part-2226-protected-record-folds/README.md).
+
 Continue on 22 candidates with try-after cleanup and shared guarded dispatch. [Validation](validation/part-2225-projected-callbacks/README.md).
 
 Continue on 22 candidates with nested tuple construction, guarded callbacks and exception paths. [Validation](validation/part-2224-cons-send-inputs/README.md).

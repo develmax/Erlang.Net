@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=cleanup_fold_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+K=key,S={bag,[key,b],[]},put(K,[1,2]),
+{bag,[b],[2,1]}=M:run(K,S),{done,K}=erase(cleanup),K=erase(prepared),
+put(K,[fail]),try M:run(K,S) of _ -> error(accepted) catch error:row_failure:Trace when is_list(Trace) -> ok end,
+{done,K}=erase(cleanup),K=erase(prepared),
+try M:run(K,{bag,not_list,[]}) of _ -> error(accepted) catch error:_ -> ok end,
+undefined=get(cleanup),undefined=get(prepared),
+try M:run(K,bad) of _ -> error(accepted) catch error:function_clause -> ok end,
+undefined=get(cleanup),io:format("ok~n"),halt().

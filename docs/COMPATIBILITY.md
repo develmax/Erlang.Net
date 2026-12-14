@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2226 reuses consumed stack slots on normal and exceptional cleanup paths. The containing release file still differs. [Validation](validation/part-2226-protected-record-folds/README.md).
+
 Part 2225 reserves heap space for tuple and list construction together with a local callback. The containing release file still differs. [Validation](validation/part-2225-projected-callbacks/README.md).
 
 Part 2224 preserves the list head across message construction. The containing release file still differs. [Validation](validation/part-2224-cons-send-inputs/README.md).

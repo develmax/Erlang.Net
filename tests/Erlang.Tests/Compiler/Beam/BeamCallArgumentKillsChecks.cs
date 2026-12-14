@@ -14438,6 +14438,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFoldCleanup = "Release the callback argument before cleanup and retain reason and stack on the exceptional edge.";
+
+    private static void VerifyFoldCleanup()
+    {
+        const string source = """
+            -module(cleanup_fold_probe).
+            -export([run/2]).
+            -record(bag,{items,seen}).
+            run(K,#bag{items=Items}=S) ->
+                Rows=fetch(rows,K),
+                A=prepare(K,S#bag{items=lists:delete(K,Items)}),
+                try
+                    lists:foldl(fun(Row,Bag) -> process_row(Row,Bag) end,A,Rows)
+                after
+                    erlang:put(cleanup,{done,K})
+                end.
+            fetch(rows,K) -> erlang:get(K).
+            prepare(K,#bag{}=S) -> erlang:put(prepared,K),S.
+            process_row(fail,_) -> erlang:error(row_failure);
+            process_row(X,#bag{seen=Old}=S) -> S#bag{seen=[X|Old]}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cleanup_fold_probe.erl"));
+        var ops = Body("run");
+        int allocation = Array.FindIndex(ops, op => Opcode(op) == Allocate);
+        int callback = Array.FindIndex(ops, op => Opcode(op) == MakeFun);
+        int enter = Array.FindIndex(ops, op => Opcode(op) == TryEnter);
+        int handler = Array.FindIndex(ops, op => Opcode(op) == TryCase);
+        int raise = Array.FindIndex(ops, op => Opcode(op) == Raise);
+        if (allocation < 0 || Value(Items(ops[allocation], "Operands").First()) != 3
+            || callback <= allocation || enter <= callback || handler <= enter || raise <= handler
+            || !ops.Take(handler).Any(op => Trims(op, 2, 1))
+            || !ops.Skip(handler).Any(op => Trims(op, 1, 2))
+            || !Items(ops[raise], "Operands").All(op => (string)Property(op, "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongFoldCleanup);
+        }
+
+        static bool Trims(object op, int drop, int keep) => Opcode(op) == TrimFrame
+            && Value(Items(op, "Operands").First()) == drop
+            && Value(Items(op, "Operands").Last()) == keep;
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15152,6 +15203,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyComparisonEffects();
         VerifyConsDelivery();
         VerifyCallbackPipeline();
+        VerifyFoldCleanup();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();
