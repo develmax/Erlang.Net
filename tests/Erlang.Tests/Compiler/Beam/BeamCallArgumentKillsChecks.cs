@@ -14708,6 +14708,65 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongForwardedRecord = "A checked record may flow through a recursive local call. Exported inputs still require validation.";
+
+    private static void VerifyForwardedRecord()
+    {
+        const string source = """
+            -module(projected_record).
+            -export([run/3,other/5]).
+            -record(item,{id,body,number,marker}).
+            run(A,B,L) ->
+                #item{id=_}=B,
+                walk(A,B,L,2,[]).
+            walk(A,B,[H],I,S) ->
+                R=map_one(A,B,H,I,last),
+                {done,lists:reverse([{I,R}|S])};
+            walk(A,B,[H|T],I,S) ->
+                R=map_one(A,B,H,I,more),
+                walk(A,B,T,I+1,[{I,R}|S]).
+            map_one(A,B,H,I,Flag) ->
+                Res={part,[H]},
+                T=B#item{body=Res,number=I,marker=Flag},
+                X=convert(A,T),
+                Y={wrapped,X},
+                case respond(A,Y) of
+                    {ready,Value} -> Value;
+                    Error -> throw(Error)
+                end.
+            other(A,B,H,I,Flag) ->
+                Res={part,[H]},
+                T=B#item{body=Res,number=I,marker=Flag},
+                X=convert(A,T),
+                Y={wrapped,X},
+                case respond(A,Y) of
+                    {ready,Value} -> Value;
+                    Error -> throw(Error)
+                end.
+            convert(_,X) -> X.
+            respond(fail,_) -> {failed,reason};
+            respond(_,Y) -> {ready,Y}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projected_record.erl"));
+        var map = Body("map_one");
+        int update = Array.FindIndex(map, op => Opcode(op) == UpdateRecord);
+        if (update < 0 || map.Any(op => Opcode(op) == BadRecord)
+            || !map.Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || !Body("other").Any(op => Opcode(op) == BadRecord))
+        {
+            throw new InvalidOperationException(WrongForwardedRecord);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongNumberedFrames = "Split the singleton and recursive frame after extracting the head and tail. Keep the index increment after the call.";
 
     private static void VerifyNumberedListFrames()
@@ -15601,6 +15660,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTaggedTransfers();
         VerifyCaughtPairSlots();
         VerifyNumberedListFrames();
+        VerifyForwardedRecord();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

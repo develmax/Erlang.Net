@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2234 reached 1249/1649 normalized functions, 27/48 whole candidates and 140/140 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2234-forwarded-record-updates/README.md).
+
 Part 2233 reached 1248/1649 normalized functions, 27/48 whole candidates and 219/219 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2233-numbered-list-branches/README.md).
 
 Part 2232 reached 1247/1649 normalized functions, 27/48 whole candidates and 229/229 controls. The separate Part 2230 comparison reached 829/850 files. [Validation](validation/part-2232-caught-pairs/README.md).

@@ -4029,7 +4029,8 @@ internal sealed partial class BeamModuleCompiler
             bool unique = false,
             int operandType = 0,
             bool forceCopy = false,
-            int? operandUnit = null
+            int? operandUnit = null,
+            IReadOnlyDictionary<int, (int Type, long? Lower)>? fieldTypes = null
         )
         {
             owner.Op(UpdateRecord, AtomTag, owner.Intern(unique ? UniqueRecordUpdateHint : !forceCopy && fields.Length == 1 ? "reuse" : "copy"));
@@ -4044,6 +4045,15 @@ internal sealed partial class BeamModuleCompiler
                 if (field.Literal is { } literal)
                 {
                     owner.LiteralOperand(literal);
+                }
+                else if (fieldTypes is not null && fieldTypes.TryGetValue(field.Index, out var fact))
+                {
+                    owner.EmitTypedRegister(
+                        field.Source,
+                        fact.Type,
+                        lower: fact.Lower,
+                        registerTag: field.Tag
+                    );
                 }
                 else if (operandType != 0)
                 {
