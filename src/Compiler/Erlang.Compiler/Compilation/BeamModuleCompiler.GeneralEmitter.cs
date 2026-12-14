@@ -551,6 +551,19 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRepeatedPairProjection(function, failure)
                     || TryEmitPayloadCallback(function, failure)
                     || TryEmitCursorReferenceFold(function)
+                    || TryEmitCheckedPairChoice(function)
+                    || TryEmitFirstAcceptedHead(function, failure)
+                    || TryEmitCollectedCallExit(function)
+                    || TryEmitCollectedTupleSearch(function)
+                    || TryEmitCommonGuardTails(function, failure)
+                    || TryEmitNestedFunctionMap(function)
+                    || TryEmitRetainedTaggedConstruction(function)
+                    || TryEmitProtectedSingletonInput(function)
+                    || TryEmitCaughtProjectionGate(function)
+                    || TryEmitGuardedLookupSeries(function, failure)
+                    || TryEmitTupleWaitAndLookup(function, failure)
+                    || TryEmitDeferredMapReceiver(function, failure)
+                    || TryEmitProjectedPairLists(function, failure)
                     || TryEmitCountedRetry(function)
                     || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
@@ -3126,7 +3139,9 @@ internal sealed partial class BeamModuleCompiler
                 {
                     entryPatterns = EmitEntryShapeTests(function, clauses[0],
                         capturedEntryFailure == 0 ? functionInfo : capturedEntryFailure);
-                    entryGuard = EmitEntryGuardPrefix(clauses[0], clauses[0].Guard, functionInfo);
+                    entryGuard = entryInfo is null && ProvesEntryConjunction(function, clauses[0])
+                        ? null
+                        : EmitEntryGuardPrefix(clauses[0], clauses[0].Guard, functionInfo);
                 }
             }
             else if (clauses.Count == function.Clauses.Count && canRejectAtEntry)

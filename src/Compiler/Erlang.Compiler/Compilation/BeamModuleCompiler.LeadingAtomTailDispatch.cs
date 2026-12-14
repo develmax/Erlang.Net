@@ -33,7 +33,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             // Unguarded complete selectors are handled by the other literal dispatch paths.
-            int? guardRegister = null;
+            (byte Opcode, int Register)? commonTest = null;
             var keys = new HashSet<Atom>();
             var branches = new List<(Atom Key, EntryCall Entry)>();
             foreach (Clause clause in function.Clauses.Take(armCount))
@@ -53,24 +53,17 @@ internal sealed partial class BeamModuleCompiler
 
                 if (closed)
                 {
-                    if (clause.Guard is not Expr.Call
-                        {
-                            Function: AutoImportNames.IsPid, DynamicRemote: false,
-                            Module: null or ErlangModuleNames.Module, Arguments: [Expr.Variable argument]
-                        } guard
-                        || !owner.ResolvesErlangBif(guard))
+                    if (ReadEntryTypeGuard(clause, clause.Guard) is not { } test
+                        || test.Register == selector || commonTest is { } previous && previous != test
+                        || test.Opcode != IsPid && (!CanEmitClosedTryTuple(function)
+                            || call.Arguments.Count <= selector
+                            || call.Arguments[selector] is not Expr.Literal { Value: Atom forwarded }
+                            || !forwarded.Equals(key)))
                     {
                         return false;
                     }
 
-                    int register = Array.FindIndex(parameters, parameter =>
-                        parameter is Pattern.Variable { Name: var name } && name == argument.Name);
-                    if (register < 0 || register == selector || guardRegister is int previous && previous != register)
-                    {
-                        return false;
-                    }
-
-                    guardRegister = register;
+                    commonTest = test;
                 }
                 else if (clause.Guard is not null)
                 {
@@ -119,10 +112,10 @@ internal sealed partial class BeamModuleCompiler
                 Mark(branch.Label);
                 // A distinct selector value has already matched. Guard failure
                 // can only reach the function's failure label.
-                if (guardRegister is int register)
+                if (commonTest is { } test)
                 {
-                    owner.Op(IsPid, LabelTag, functionInfo);
-                    owner.Operand(XRegisterTag, register);
+                    owner.Op(test.Opcode, LabelTag, functionInfo);
+                    owner.Operand(XRegisterTag, test.Register);
                 }
 
                 EmitEntryCallArguments(branch.Entry);

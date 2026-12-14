@@ -8763,6 +8763,293 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedArgumentRows = "The catch slot can be reused only after leaving catch. Retain the three cleanup inputs.";
+
+    private static void VerifyProtectedArgumentRows()
+    {
+        const string source = """
+            -module(protected_rows).
+            -export([route/2, load_rows/1, parse_rows/1, unsafe_input/2]).
+            route(L=[H|_],Mode) when is_tuple(H) -> run_rows(L,Mode);
+            route(Source,Mode) ->
+                try ?MODULE:load_rows(Source) of
+                    {loaded,[L]} -> run_rows(L,Mode)
+                catch
+                    exit:_ -> throw({failed,{source,Source}})
+                end.
+
+            load_rows(stop) -> exit(stopped);
+            load_rows(bad) -> error(raised);
+            load_rows(other) -> throw(outside);
+            load_rows(short) -> {loaded,[]};
+            load_rows(long) -> {loaded,[a,b]};
+            load_rows(L) -> {loaded,[L]}.
+
+            parse_rows(ignored) -> throw(skipped);
+            parse_rows(L) -> {parsed,L}.
+
+            run_rows(L,M) ->
+                case catch ?MODULE:parse_rows(L) of
+                    {parsed,C} ->
+                        A = proplists:get_value(first,C,a),
+                        B = proplists:get_value(second,C,1),
+                        D = proplists:get_value(third,C,d),
+                        case select_row(A,B,D,M) of
+                            yes ->
+                                Y = perform(C,A,B,D),
+                                cleanup(A,B,D), Y;
+                            R -> R
+                        end;
+                    R -> R
+                end.
+
+            select_row(A,B,D,pass) when is_integer(B) -> accept(A,B,D,pass);
+            select_row(A,B,D,deny) when is_integer(B) -> accept(A,B,D,deny).
+            accept(A,B,D,M) when is_integer(B) andalso is_atom(M) ->
+                Name = identify(A,B,D),
+                case whereis(Name) of
+                    P when is_pid(P) -> permit(P,M);
+                    _ -> missing
+                end.
+            identify(_,_,_) -> init.
+            permit(_,pass) -> yes;
+            permit(_,deny) -> no.
+            perform(_,fail,_,_) -> error(operation);
+            perform(C,A,B,D) -> {C,D,B,A}.
+            cleanup(A,B,D) -> put(cleaned,{A,B,D}).
+
+            unsafe_input(A,M) -> check(A,M).
+            check(A,M) when is_integer(A) andalso is_atom(M) -> {M,A}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_rows.erl"));
+        if (!Body("route").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("run_rows").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("run_rows").Any(op => Opcode(op) == Swap)
+            || !Body("run_rows").Any(op => Opcode(op) == TrimFrame)
+            || !Body("select_row").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongProtectedArgumentRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProperRecursiveInputs = "Retain rejection for an unknown tail and preserve the original pair on a failed literal test.";
+
+    private static void VerifyProperRecursiveInputs()
+    {
+        const string source = """
+            -module(tagged_choices).
+            -export([choose/1,project/1,test/1,first/0,public/1]).
+            project(X) -> X.
+            choose(X) ->
+                case ?MODULE:project(X) of
+                    {value,V} -> V;
+                    {failed,missing} -> error(no_value)
+                end.
+            test(X) -> put(history,[X|get(history)]), get(X).
+            first() ->
+                Inputs = [one,two],
+                search(Inputs).
+            search([H|T]) ->
+                case ?MODULE:test(H) of
+                    true -> H;
+                    false -> search(T)
+                end;
+            search([]) -> exhausted.
+            public([H|T]) ->
+                case ?MODULE:test(H) of
+                    true -> H;
+                    false -> public(T)
+                end;
+            public([]) -> not_found.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_choices.erl"));
+        if (!Body("choose").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("search").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("choose").Any(op => Opcode(op) == SelectValue)
+            || Body("search").Any(op => Opcode(op) == IsNil)
+            || !Body("public").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongProperRecursiveInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongDeferredEffectRows = "Defer pure constructors until the producer returns and preserve the matching message across the last call.";
+
+    private static void VerifyDeferredEffectRows()
+    {
+        const string source = """
+            -module(deferred_map).
+            -export([dispatch/1, descriptor/0, adapt/1, same/1]).
+            descriptor() ->
+                #{rows => [#{id=>base},#{id=>live, field=>{custom,fun prepare/1}}],
+                  note => other, apply_to => fun dispatch/1}.
+            adapt(Items) ->
+                case proplists:get_value(mode,Items) of
+                    {old,V} -> lists:keyreplace(mode,1,Items,{mode,{new,V}});
+                    _ -> Items
+                end.
+            same(V) ->
+                case get_pair(V) of
+                    {old,V} -> store(V,{matched,V});
+                    _ -> V
+                end.
+            get_pair(_) -> get(test_pair).
+            store(A,B) -> {A,B}.
+            dispatch(#{brief := yes}) ->
+                notice(short,[wrap(seed())]),
+                finish(short);
+            dispatch(#{actor := Actor, level := Level, name := Name}) ->
+                Value = decorate(prepare(Name),outer,[]),
+                reset_seen(),
+                End = case Actor of
+                    {_,_} -> [];
+                    _ -> [extra]
+                end,
+                {ready,Token} = launch([{actor,Actor},{item,Value},{level,Level},{current,seed()},last] ++ End),
+                [{cost,N}] = inspect(Token,[cost]),
+                notice(long,[wrap(Actor),N,Value]),
+                receive
+                    {From,complete} ->
+                        done = stop(Token),
+                        From ! acknowledged
+                end.
+            notice(Kind,Values) -> put(noticed,{Kind,Values}).
+            finish(Kind) -> {finished,Kind}.
+            seed() -> get(seed).
+            wrap(V) -> {wrapped,V}.
+            prepare(Name) -> {prepared,Name}.
+            decorate(V,Tag,_) -> {Tag,V}.
+            reset_seen() -> erase(launched).
+            launch(List) -> put(launched,List),get(launch_result).
+            inspect(Token,_) -> put(inspected,Token), get(details).
+            stop(Token) -> put(stopped,Token),get(stop_result).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "deferred_map.erl"));
+        if (!Body("dispatch").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("dispatch").Any(op => Opcode(op) == TrimFrame)
+            || !Body("dispatch").Any(op => Opcode(op) == RemoveMessage))
+        {
+            throw new InvalidOperationException(WrongDeferredEffectRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongInterruptedMonitorCopies = "A monitor creates a new reference. Keep the interrupted copy cycle intact until after swap folding.";
+
+    private static void VerifyInterruptedMonitorCopies()
+    {
+        const string source = """
+            -module(collected_lookups).
+            -export([summary/1, query/2, query/3, notify/1]).
+            summary(Id) ->
+                try [{Label,Key} || {Label,Key,_} <- rows(entries)] of
+                    Pairs -> describe(scan(Id,Pairs))
+                catch exit:{empty,_} -> {missing,offline}
+                end.
+            rows(Name) ->
+                case get(Name) of
+                    {quit,X} -> exit(X);
+                    X -> X
+                end.
+            scan(_,[]) -> none;
+            scan(K,[{V,K}|_]) -> V;
+            scan(K,[_|T]) -> scan(K,T).
+            describe(none) -> {missing,id};
+            describe({unit,local,B,C}) ->
+                {yes,N} = probe(),
+                T = props(local,B,C,[note]),
+                {yes,[{a,local},{extra,N},{b,B}|T]};
+            describe({unit,A,B,C}) ->
+                T = props(A,B,C,[note]),
+                case lookup(A) of
+                    {yes,{_,N,_}} -> {yes,[{a,A},{extra,N},{b,B}|T]};
+                    _ -> {yes,[{a,A},{b,B}|T]}
+                end.
+            probe() -> rows(probe_result).
+            lookup(A) -> rows(A).
+            props(_,_,C,_) -> [{c,C}].
+
+            query(K,L) when is_pid(K) andalso is_list(L) ->
+                {yes,S} = summary(K),
+                A = proplists:get_value(a,S),
+                B = proplists:get_value(b,S),
+                C = proplists:get_value(c,S,unset),
+                case L of
+                    [] -> query(A,B,C);
+                    _ -> answer(A,B,C,L)
+                end;
+            query(A,B) when is_integer(B) -> query(A,B,unset).
+            query(A,B,C) when is_integer(B), is_atom(C) -> answer(A,B,C);
+            query(A,B,L) when is_integer(B) andalso is_list(L) -> answer(A,B,unset,L).
+            answer(A,B,C) -> {A,B,C}.
+            answer(A,B,C,L) -> {A,B,C,L}.
+
+            notify({A,B}) -> notify({A,B,added});
+            notify({A,B,C}) ->
+                Key = build([key],A,B,C),
+                Target = resolve(Key),
+                Ref = erlang:monitor(process,Target),
+                Answer = answer(A,B,C),
+                receive {'DOWN',Ref,_,_,_} -> Answer end;
+            notify(K) when is_pid(K) ->
+                case summary(K) of
+                    {yes,S} ->
+                        A = proplists:get_value(a,S),
+                        B = proplists:get_value(b,S),
+                        C = proplists:get_value(c,S,unset),
+                        notify({A,B,C});
+                    Other -> Other
+                end.
+            build(_,A,_,_) -> A.
+            resolve(A) -> A.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "collected_lookups.erl"));
+        if (!Body("summary").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("notify").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("describe").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("notify").Any(op => Opcode(op) == Swap)
+            || !Body("notify").Any(op => Opcode(op) == ReceiveMarkerUse)
+            || Body("describe").Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongInterruptedMonitorCopies);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -8931,6 +9218,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedCursorActions();
         VerifyTaggedParameterRows();
         VerifyMapCursorCleanup();
+        VerifyProtectedArgumentRows();
+        VerifyProperRecursiveInputs();
+        VerifyDeferredEffectRows();
+        VerifyInterruptedMonitorCopies();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

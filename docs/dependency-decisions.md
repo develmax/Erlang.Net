@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2183 reuses C# guard lowering, receive markers, argument ordering and tuple construction and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2183-guarded-service-calls/README.md).
+
 Part 2182 reuses C# map iterator lowering, acquisition cleanup, arity proofs and callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, sys_core_fold and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2182-stateful-callbacks/README.md).
 
 Part 2181 reuses C# handler lowering, constant folding, entry proofs and callback dispatch and SDK collections. Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen, sys_core_fold and beam_trim guide projection lifetimes, register moves and continuation frames. No new dependency. [Validation](validation/part-2181-checked-continuations/README.md).
