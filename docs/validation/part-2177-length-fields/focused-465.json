@@ -1,0 +1,270 @@
+{
+  "Partial": true,
+  "SelectedCount": 43,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+    "compiler/beam/tagged-tuple-test-preserves-atom-fallback",
+    "compiler/beam/tail-converts-a-selected-prepared-binary-result",
+    "compiler/beam/terminal-record-update-exact-x-roots",
+    "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+    "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+    "compiler/beam/tuple-join-fields-feed-options-without-intermediate-tuple",
+    "compiler/beam/tuple-list-generator-checks-before-recursing",
+    "compiler/beam/tuple-tail-switch-shares-identical-external-calls",
+    "compiler/beam/type-operator-source-annotations",
+    "compiler/beam/type-ordinals-follow-final-code-operand-order",
+    "compiler/beam/types-a-measured-proved-local-binary-result",
+    "compiler/beam/types-a-private-product-of-a-captured-list-length",
+    "compiler/beam/types-atom-comparisons-on-checked-fallthrough",
+    "compiler/beam/types-both-operands-after-list-guards",
+    "compiler/beam/types-compacted-list-helper-record-operand",
+    "compiler/beam/types-nil-tests-on-proven-list-operands",
+    "compiler/beam/types-numeric-case-comparisons-across-local-calls",
+    "compiler/beam/types-only-closed-integer-recurrence-operands",
+    "compiler/beam/types-private-entry-from-integer-stack-elements",
+    "compiler/beam/types-private-selectors-from-unsigned-octet-matches",
+    "compiler/beam/types-proven-atom-entry-operands",
+    "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+    "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+    "compiler/beam/uses-a-closed-integer-default-with-a-single-exception-slot",
+    "compiler/beam/uses-binary-append-unit-floor",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+    "compiler/beam/uses-dominating-literal-bit-operands",
+    "compiler/beam/uses-dominating-record-guard-for-field-access",
+    "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+    "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+    "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+    "compiler/beam/uses-recorded-executable-include-filenames",
+    "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+    "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/uses-tuple-record-update-field-failure-location",
+    "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 43,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 34935
+    },
+    {
+      "Name": "compiler/beam/tagged-tuple-test-preserves-atom-fallback",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/beam/types-numeric-case-comparisons-across-local-calls",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/types-proven-atom-entry-operands",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/type-operator-source-annotations",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/type-ordinals-follow-final-code-operand-order",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-literal-bit-operands",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/types-compacted-list-helper-record-operand",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/beam/types-private-selectors-from-unsigned-octet-matches",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "compiler/beam/types-only-closed-integer-recurrence-operands",
+      "Status": "Passed",
+      "Milliseconds": 232
+    },
+    {
+      "Name": "compiler/beam/terminal-record-update-exact-x-roots",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/types-atom-comparisons-on-checked-fallthrough",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/uses-recorded-executable-include-filenames",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/types-nil-tests-on-proven-list-operands",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+      "Status": "Passed",
+      "Milliseconds": 340
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/tuple-join-fields-feed-options-without-intermediate-tuple",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/types-private-entry-from-integer-stack-elements",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/types-a-measured-proved-local-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/tail-converts-a-selected-prepared-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/uses-binary-append-unit-floor",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/types-both-operands-after-list-guards",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/uses-a-closed-integer-default-with-a-single-exception-slot",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/tuple-tail-switch-shares-identical-external-calls",
+      "Status": "Passed",
+      "Milliseconds": 72
+    }
+  ]
+}

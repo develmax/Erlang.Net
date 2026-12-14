@@ -73,43 +73,43 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Arity != 1
                 || owner.receiveScratchRegisters is not null || owner.IsDeclaredNative((function.Name, 1))
                 || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable index], Body: Expr.Case
                     {
-                        Guard: null, Patterns: [Pattern.Variable index], Body: Expr.Case
+                        Value: Expr.Call { Function: AutoImportNames.BinaryToTerm, Arguments: [Expr.Bits bits] } decode,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom stop }], Body: Expr.Literal same },
                         {
-                            Value: Expr.Call { Function: AutoImportNames.BinaryToTerm, Arguments: [Expr.Bits bits] } decode,
-                            Clauses: [
-                            { Guard: null, Patterns: [Pattern.Literal { Value: Atom stop }], Body: Expr.Literal same },
+                            Guard: null, Patterns: [Pattern.Variable output], Body: Expr.Case
                             {
-                                Guard: null, Patterns: [Pattern.Variable output], Body: Expr.Case
+                                Value: Expr.Call
                                 {
-                                    Value: Expr.Call
-                                    {
-                                        Function: AutoImportNames.Hd, Arguments: [
+                                    Function: AutoImportNames.Hd, Arguments: [
                                     Expr.Call { Function: AutoImportNames.AtomToList, Arguments: [Expr.Variable read] } convert]
-                                    } head,
-                                    Clauses: [
+                                } head,
+                                Clauses: [
+                                {
+                                    Patterns: [Pattern.Literal { Value: Integer marker }],
+                                    Guard: Expr.Binary
                                     {
-                                        Patterns: [Pattern.Literal { Value: Integer marker }],
-                                        Guard: Expr.Binary
-                                        {
-                                            Operator: ErlangOperators.Greater, Left: Expr.Variable checkedInput,
-                                            Right: Expr.Literal { Value: Integer limit }
-                                        },
-                                        Body: Expr.Call
-                                        {
-                                            Module: null, DynamicRemote: false, Arguments: [Expr.Binary
-                                            {
-                                                Operator: ErlangOperators.Minus, Left: Expr.Variable initial,
-                                                Right: Expr.Literal { Value: Integer step }
-                                            } update]
-                                        } retry
+                                        Operator: ErlangOperators.Greater, Left: Expr.Variable checkedInput,
+                                        Right: Expr.Literal { Value: Integer limit }
                                     },
-                                    { Guard: null, Patterns: [Pattern.Literal alternative], Body: Expr.Literal fallback },
-                                    { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Variable keep }]
-                                }
-                            }]
-                        }
-                    }]
+                                    Body: Expr.Call
+                                    {
+                                        Module: null, DynamicRemote: false, Arguments: [Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Minus, Left: Expr.Variable initial,
+                                            Right: Expr.Literal { Value: Integer step }
+                                        } update]
+                                    } retry
+                                },
+                                { Guard: null, Patterns: [Pattern.Literal alternative], Body: Expr.Literal fallback },
+                                { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Variable keep }]
+                            }
+                        }]
+                    }
+                }]
                 || !DistinctBindings(index, output) || !owner.ResolvesErlangBif(decode)
                 || !owner.ResolvesErlangBif(convert) || !owner.ResolvesErlangBif(head)
                 || !same.Value.Equals(stop) || !marker.Equals(alternative.Value) || read.Name != output.Name
@@ -201,6 +201,71 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // A private binary argument can be sized in place before the
+        // constructor. A non-binary caller must retain its own failure path.
+        private bool TryEmitMeasuredBinaryInput(FunctionDefinition function, Clause clause, Expr.Bits bits)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || clause.Patterns is not [Pattern.Variable input] || IsWildcard(input)
+                || bits.Segments.Count != 2
+                || bits.Segments[0].Value is not Expr.Call
+                {
+                    Function: AutoImportNames.ByteSize, DynamicRemote: false,
+                    Arguments: [Expr.Variable source]
+                } measure
+                || source.Name != input.Name || !owner.ResolvesErlangBif(measure)
+                || bits.Segments[1].Value is not Expr.Variable payload || payload.Name != source.Name)
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments is not [
+                { Kind: BitSegmentTypes.Integer, Size: Expr.Literal { Value: Integer { Value.Sign: > 0 } } } length,
+                {
+                    Kind: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit,
+                    Size: Expr.Literal { Value: Atom { Name: BitSizeAtoms.All } }
+                } data
+                ]
+                || !HasBinaryLocalArgument(
+                    function,
+                    binaryRecursion: null,
+                    trackGuardedBinaryInputs: true,
+                    trackBinaryConstructors: true
+                ))
+            {
+                return false;
+            }
+
+            EmitStateByteSize(
+                measure,
+                0,
+                1,
+                1
+            );
+            EmitBinaryConstructionHeader(
+                bits,
+                segments,
+                2,
+                null,
+                CallLocation(measure, location)
+            );
+            EmitBinaryConstructionSegment(length);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+            EmitDirectOperand(clause, length.Size);
+            EmitBinaryConstructionSegment(data);
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            EmitDirectOperand(clause, data.Size);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitDirectBits(FunctionDefinition function)
         {
             if (function.Clauses is not [{ Guard: null, Body: Expr.Bits bits } clause]
@@ -209,7 +274,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (TryEmitDirectMeasuredRecord(clause, bits))
+            if (TryEmitMeasuredBinaryInput(function, clause, bits) || TryEmitDirectMeasuredRecord(clause, bits))
             {
                 return true;
             }

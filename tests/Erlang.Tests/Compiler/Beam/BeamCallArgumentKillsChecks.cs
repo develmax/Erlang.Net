@@ -7352,6 +7352,225 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedSizeOperands = "Preserve X0 until checked extraction and schedule independent tail arguments by dependency.";
+
+    private static void VerifyCheckedSizeOperands()
+    {
+        const string source = """
+            -module(measured_pairs).
+            -export([run/2, relay/3, chain/3, rebound/2, take/3]).
+            relay(X,Y,Options) ->
+                Meta=proplists:get_value(meta,Options,[]),
+                Mod=proplists:get_value(receiver,Meta,?MODULE),
+                Mod:take(X,Y,Options).
+            chain(X,Y,Options) ->
+                Meta=proplists:get_value(meta,Options,[]),
+                Info=proplists:get_value(info,Meta,[]),
+                Mod=proplists:get_value(receiver,Info,?MODULE),
+                Mod:take(Y,X,Options).
+            rebound(X,Options) ->
+                Meta=proplists:get_value(meta,Options,[]),
+                X=proplists:get_value(receiver,Meta,?MODULE),
+                X:take(X,X,Options).
+            take(X,Y,Z) -> {X,Y,Z}.
+            run(Payload,Params) ->
+                Place=proplists:get_value(where,Params,default()),
+                Limit=proplists:get_value(limit,Params,19),
+                Mode=[read,{kind,raw}],
+                {ready,Ref}=begin_read({place,Place},zero,Mode,Limit),
+                Packet=wrap(recode(Payload)),
+                pushed=push(Ref,Packet),
+                {size,<<N:16>>}=measure(Ref,2,Limit),
+                {row,Result}=collect(Ref,N,Limit),
+                closed=finish(Ref),
+                unpack(Result).
+            default() -> put(step,default), home.
+            begin_read({place,P},zero,[read,{kind,raw}],L) -> put(step,{open,P,L}), get(initial).
+            wrap(X) -> {packet,X}.
+            recode(X) -> {input,X}.
+            push(R,P) -> put(sent,{R,P}), get(action).
+            measure(_Ref,2,_L) -> get(size).
+            collect(R,N,L) -> put(collected,{R,N,L}), get(row).
+            finish(Ref) -> put(step,{closed,Ref}), get(last).
+            unpack(Row) -> {read,Row}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "measured_pairs.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("run").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("run").Any(op => Opcode(op) == BinaryMatch)
+            || new[] { "relay", "chain" }.Any(name => !Body(name).Where(op => Opcode(op) == Move)
+                .TakeLast(5).Select(op => (int)Value(Items(op, "Operands").Last())).SequenceEqual(new[] { 2, 3, 1, 4, 0 })))
+        {
+            throw new InvalidOperationException(WrongCheckedSizeOperands);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongOrderedRequestFields = "Preserve the original tuple on projection failure and keep closure captures alive.";
+
+    private static void VerifyOrderedRequestFields()
+    {
+        const string source = """
+            -module(request_fields).
+            -export([lookup_item/2, read_part/3, checked_part/3, project_send/2]).
+            -record(request_row,{key,value,flags}).
+            -record(list_request,{}).
+            -record(item,{id,label}).
+
+            read_part(Key,Value,Options) ->
+                Context = proplists:get_value(context,Options,[]),
+                Flags = 1 bor 8,
+                Request = #request_row{key=Key,value=Value,flags=Flags},
+                Response = ?MODULE:project_send(Request,Context),
+                {reply,{part,_,Data}} = Response,
+                Data.
+
+            checked_part(Key,Value,Options) ->
+                Context = proplists:get_value(context,Options,[]),
+                Flags = 1 bor 8,
+                Request = #request_row{key=Key,value=Value,flags=Flags},
+                Response = ?MODULE:project_send(Request,Context),
+                {reply,{part,_,Key}} = Response,
+                Key.
+
+            project_send(Request,Context) ->
+                put(request_trace,{Request,Context}),
+                get(project_reply).
+
+            matches_item(#item{label=Label},Name) -> Label =:= Name.
+
+            lookup_item(Kind,Options) ->
+                Context = proplists:get_value(context,Options,[]),
+                Request = #list_request{},
+                Response = ?MODULE:project_send(Request,Context),
+                {entries,Rows} = Response,
+                Name = atom_to_list(Kind),
+                Hits = lists:filter(fun(Row) -> matches_item(Row,Name) end,Rows),
+                case Hits of
+                    [#item{id=Id}|_Other] -> {found,{id,Id}};
+                    _ -> {missing,entry}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "request_fields.erl"));
+        if (!Body("read_part").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("lookup_item").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("read_part").Any(op => Opcode(op) == TrimFrame)
+            || !Body("lookup_item").Any(op => Opcode(op) == GetHead))
+        {
+            throw new InvalidOperationException(WrongOrderedRequestFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMeasuredFieldPairs = "Re-evaluate fallible list conversions and prove all producers return a binary before direct sizing.";
+
+    private static void VerifyMeasuredFieldPairs()
+    {
+        const string source = """
+            -module(field_sizes).
+            -export([build_fields/1, wrap_fields/1, wrap_unproved/1, different_fields/1]).
+            -define(NORMAL_FIELD(X), (if is_binary(X) -> X; is_list(X) -> list_to_binary(X); X == absent -> <<>> end)).
+            -define(LENGTH_FIELD(X), (byte_size(?NORMAL_FIELD(X))):16, (?NORMAL_FIELD(X))/binary).
+
+            wrap_fields(X) -> sized_fields(build_fields(X)).
+            sized_fields(B) -> <<(byte_size(B)):16,B/binary>>.
+            build_fields({zero}) -> <<7>>;
+            build_fields({fields,A,B,T}) ->
+                <<9,?LENGTH_FIELD(A),?LENGTH_FIELD(B),T:8>>.
+
+            wrap_unproved(X) -> unproved_size(maybe_fields(X)).
+            maybe_fields(raw) -> dirty;
+            maybe_fields(X) -> <<X:8>>.
+            unproved_size(B) -> <<(byte_size(B)):16,B/binary>>.
+            different_fields({fields,A,B,T}) ->
+                <<9,(byte_size(?NORMAL_FIELD(A))):16,(?NORMAL_FIELD(B))/binary,T:8>>.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "field_sizes.erl"));
+        if (!Body("build_fields").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || Body("sized_fields").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !Body("unproved_size").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !Body("build_fields").Any(op => Opcode(op) == SelectTupleArity))
+        {
+            throw new InvalidOperationException(WrongMeasuredFieldPairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongLengthDrivenCursor = "Restore the input on failure and preserve the body suffix for a failed length match.";
+
+    private static void VerifyLengthDrivenCursor()
+    {
+        const string source = """
+            -module(slice_products).
+            -export([unpack/1, by_name/2, any_name/2]).
+            unpack(<<19>>) -> empty;
+            unpack(<<4>>) -> {none};
+            unpack(<<23,N:16,B/binary>>) -> {rows, rows(B, [], N)};
+            unpack(<<7,N:8,B:N/binary>>) -> {values, split(B)}.
+
+            rows(<<>>, Acc, 0) -> lists:reverse(Acc);
+            rows(<<N:8,X:N/binary,M:16,Y:M/binary,Rest/binary>>, Acc, K) ->
+                R = {row,Y,X},
+                rows(Rest, [R | Acc], K - 1).
+
+            split(<<M:8,A:M/binary,Rest/binary>>) ->
+                <<N:16,B:N/binary>> = Rest,
+                {value,A,B}.
+
+            by_name(Name, Entries) ->
+                Str = atom_to_list(Name),
+                lists:filter(fun(X) -> named(X,Str) end, Entries).
+            named({item,_,Bin}, Target) ->
+                <<N:8,Key:N/binary,_/binary>> = Bin,
+                binary_to_list(Key) == Target.
+            any_name({item,_,Bin}, Target) ->
+                <<N:8,Key:N/binary,_/binary>> = Bin,
+                binary_to_list(Key) == Target.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "slice_products.erl"));
+        if (!Body("named").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("unpack").Any(op => Opcode(op) == SelectValue)
+            || Body("rows").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || Body("split").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !Body("any_name").Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongLengthDrivenCursor);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -7497,6 +7716,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedSends();
         VerifyProtectedSetup();
         VerifyRetainedSendInputs();
+        VerifyCheckedSizeOperands();
+        VerifyOrderedRequestFields();
+        VerifyMeasuredFieldPairs();
+        VerifyLengthDrivenCursor();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

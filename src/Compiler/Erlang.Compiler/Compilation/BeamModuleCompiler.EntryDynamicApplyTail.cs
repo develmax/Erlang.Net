@@ -1184,9 +1184,9 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Items: [
                         Expr.Match { Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } binding, Value: Expr.Call prefix },
-                        Expr.Call tail
+                        .., Expr.Call tail
                     ]
-                })
+                } chain)
             {
                 return false;
             }
@@ -1204,6 +1204,27 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            // Only X0 survives as the result of each call. Earlier bindings
+            // may not be read again, including as selectors of the apply.
+            var bound = new HashSet<string>(parameters, StringComparer.Ordinal) { binding.Name };
+            var intermediates = new List<EntryCall>();
+            string result = binding.Name;
+            for (int index = 1; index < chain.Items.Count - 1; index++)
+            {
+                if (chain.Items[index] is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard } next,
+                        Value: Expr.Call operation
+                    }
+                    || !bound.Add(next.Name) || ReadEntryCall(operation, [result]) is not { } entry)
+                {
+                    return false;
+                }
+
+                intermediates.Add(entry);
+                result = next.Name;
+            }
+
             IReadOnlyList<Expr> operands = apply is { } dynamic
                 ? [.. dynamic.Arguments, dynamic.Module, dynamic.Function] : tail.Arguments;
             var registerMoves = new List<(int Destination, int Source)>();
@@ -1213,7 +1234,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 switch (operands[destination])
                 {
-                    case Expr.Variable variable when variable.Name == binding.Name:
+                    case Expr.Variable variable when variable.Name == result:
                         if (destination != 0)
                         {
                             registerMoves.Add((destination, 0));
@@ -1248,12 +1269,18 @@ internal sealed partial class BeamModuleCompiler
             }
 
             EmitEntryCall(first);
+            var previous = CallLocation(prefix, location);
+            foreach (var entry in intermediates)
+            {
+                EmitEntryCall(entry, previous);
+                previous = CallLocation(entry.Call, previous);
+            }
+
             owner.EmitOrderedTailMoves(
                 registerMoves,
                 constants,
                 stackMoves.Select(move => (move.Destination, Array.IndexOf(saved, move.Source))).ToList()
             );
-            var previous = CallLocation(prefix, location);
             if (apply is { } fixedApply)
             {
                 owner.EmitCallLine(tail, previous);

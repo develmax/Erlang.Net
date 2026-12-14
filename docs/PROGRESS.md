@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2177 adds ssh_agent and retains all earlier matches. The same build matches 805 of 850 checked Windows images. 516 more remain outside the sample. [Validation](validation/part-2177-length-fields/README.md).
+
 Part 2176 adds whole-file matches for error_logger, heart. The final sample has 2 equal and 46 different. The preceding build retained 802 controls. [Validation](validation/part-2176-map-mailbox/README.md).
 
 Part 2175 adds 3 whole-file matches across the Megaco binary transformers and retains 799 controls. All 802 checked Windows paths match. [Validation](validation/part-2175-record-transformations/README.md).

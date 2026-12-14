@@ -1,0 +1,28 @@
+{
+  "ssh_agent": {
+    "total": 16,
+    "equal": 11,
+    "old": 3,
+    "gained": [
+      "add_host_key/3",
+      "add_host_key/4",
+      "is_host_key/4",
+      "is_host_key/5",
+      "pack/1",
+      "send/2",
+      "sign/3",
+      "user_key/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_host_key/3",
+      "add_host_key/4",
+      "is_host_key/4",
+      "is_host_key/5",
+      "pack/1",
+      "send/2",
+      "sign/3",
+      "user_key/2"
+    ]
+  }
+}
