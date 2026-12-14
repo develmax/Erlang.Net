@@ -2111,8 +2111,8 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Guard: null, Body: Expr.Sequence
                     {
-                        Items: [
-                    Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call setup },
+                        Items: [..,
+                    Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call },
                     Expr.Match
                         {
                             Pattern: Pattern.Tuple { Items: [Pattern.Variable field, Pattern.Variable status] },
@@ -2130,10 +2130,10 @@ internal sealed partial class BeamModuleCompiler
                         Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable list, Expr.Variable projection] } apply,
                         Expr.Variable result]
                         }]
-                    }
+                    } chain
                 } row]
                 || !HasUnconditionalParameters(row) || field.Name != projection.Name || result.Name != status.Name
-                || !entries.ContainsKey((apply.Function, 2)) || !TryResolveOrdinaryCallTarget(seed, out _)
+                || !entries.ContainsKey((apply.Function, 2)) || !BindColumnCall(ref seed)
                 || !DistinctBindings([.. row.Patterns.Cast<Pattern.Variable>(), binding, field, status])
                 || !HasFixedTupleResult(closure.Clauses.Select(clause => clause.Body), 2))
             {
@@ -2143,48 +2143,91 @@ internal sealed partial class BeamModuleCompiler
             string[] parameters = row.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToArray();
             int folded = Array.IndexOf(parameters, source.Name);
             int filtered = Array.IndexOf(parameters, list.Name);
-            if (folded < 0 || filtered < 0 || folded == filtered || ReadEntryCall(setup, parameters) is not { } prepare)
+            if (folded < 0 || filtered < 0 || folded == filtered)
             {
                 return false;
             }
 
-            var order = parameters.Append(binding.Name).Select((name, index) => (name, index))
+            // Prepare local calls in source order. Numeric Core parameters
+            // precede atom-named locals in the lifted environment.
+            var plan = new List<(string Name, EntryCall Call)>();
+            var bound = parameters.Append(field.Name).Append(status.Name).ToHashSet(StringComparer.Ordinal);
+            foreach (var item in chain.Items.SkipLast(2))
+            {
+                if (item is not Expr.Match { Pattern: Pattern.Variable name, Value: Expr.Call setup }
+                    || !BindOnce(bound, name)
+                    || (plan.Count == 0 ? ReadEntryCall(setup, parameters) : ReadEntryCall(setup, [], parameters))
+                        is not { } operation)
+                {
+                    return false;
+                }
+                plan.Add((name.Name, operation));
+            }
+
+            var order = parameters.Concat(plan.Select(step => step.Name).OrderBy(name => Term.A(name), MapKeyOrder))
+                .Select((name, index) => (name, index))
                 .ToDictionary(e => e.name, e => e.index, StringComparer.Ordinal);
             var captures = ClosureCaptures.Capture(closure, order.Keys.ToDictionary(name => name, _ => (Term)Nil.Value));
-            if (!captures.ContainsKey(binding.Name))
+            if (!captures.ContainsKey(binding.Name)
+                || plan.Count > 1 && (plan.Any(step => !captures.ContainsKey(step.Name) || step.Name.StartsWith('\0'))
+                    || captures.Count + 2 > BeamWire.MaximumArity))
             {
                 return false;
             }
 
-            // Place both sources and the closure in a suffix, then keep only the
-            // second component of the accumulator across the final projection.
-            int size = parameters.Length;
-            int[] saved = Enumerable.Range(0, size).ToArray();
+            // The current call result stays in X0. Only earlier values
+            // need additional Y slots before the live entry suffix.
+            int locals = plan.Count - 1;
+            int size = parameters.Length + locals;
+            int[] saved = Enumerable.Range(0, parameters.Length).ToArray();
             (saved[0], saved[folded]) = (saved[folded], saved[0]);
             int from = Array.IndexOf(saved, filtered);
             (saved[2], saved[from]) = (saved[from], saved[2]);
-            EmitFrameAllocation(size, size);
-            for (int i = size - 1; i >= 0; i--)
-            {
-                variables.Add(parameters[saved[i]], size - 1 - i);
-                SaveOutgoingX(saved[i], size - 1 - i);
-            }
-
-            EmitEntryCall(prepare);
+            EmitFrameAllocation(parameters.Length, size);
+            EmitFrameInitialization(0, locals);
             var previous = entryCaptureOrder;
-            entryCaptureOrder = order;
-            owner.EmitClosureAllocation(captures.Count, 1, 1);
-            EmitGeneralClosure(
-                closure,
-                heapChecked: true,
-                destination: size - 2,
-                x0Capture: binding.Name,
-                destinationTag: YRegisterTag
-            );
-            entryCaptureOrder = previous;
-            foreach (var parameter in parameters)
+            var prior = variables;
+            var at = location;
+            try
             {
-                variables.Remove(parameter);
+                variables = new(StringComparer.Ordinal);
+                for (int i = saved.Length - 1; i >= 0; i--)
+                {
+                    variables.Add(parameters[saved[i]], size - 1 - i);
+                    SaveOutgoingX(saved[i], size - 1 - i);
+                }
+
+                for (int i = 0; i < plan.Count; i++)
+                {
+                    var (name, call) = plan[i];
+                    foreach (var move in call.SavedInputs ?? [])
+                    {
+                        ReloadOutgoingY(variables[parameters[move.Source]], move.Destination);
+                    }
+                    EmitEntryCall(call, at);
+                    at = CallLocation(call.Call, at);
+                    if (i < locals)
+                    {
+                        int slot = locals - 1 - i;
+                        variables.Add(name, slot);
+                        SaveOutgoingX(0, slot);
+                    }
+                }
+
+                entryCaptureOrder = order;
+                owner.EmitClosureAllocation(captures.Count, 1, 1);
+                EmitGeneralClosure(
+                    closure,
+                    heapChecked: true,
+                    destination: size - 2,
+                    x0Capture: binding.Name,
+                    destinationTag: YRegisterTag
+                );
+            }
+            finally
+            {
+                variables = prior;
+                entryCaptureOrder = previous;
             }
 
             if (size > 3)
@@ -2192,7 +2235,7 @@ internal sealed partial class BeamModuleCompiler
                 EmitRangeTrim(size - 3, 3);
             }
 
-            var at = EmitBranchCall(seed, CallLocation(setup, location));
+            at = EmitBranchCall(seed, at);
             EmitOwnedRecordHeap(3, 1);
             owner.EmitTupleHeader(XRegisterTag, 2, 1);
             owner.Operand(XRegisterTag, 0);
@@ -2609,40 +2652,40 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable map],
-                    Body: Expr.Sequence
                     {
-                        Items: [
-                        Expr.Match
+                        Guard: null, Patterns: [Pattern.Variable map],
+                        Body: Expr.Sequence
                         {
-                            Pattern: Pattern.Variable alternatives, Value: Expr.Case
+                            Items: [
+                        Expr.Match
                             {
-                                Value: Expr.Call selector, Clauses: [
-                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
-                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
-                            } choice
-                        },
+                                Pattern: Pattern.Variable alternatives, Value: Expr.Case
+                                {
+                                    Value: Expr.Call selector, Clauses: [
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
+                                } choice
+                            },
                         Expr.Match { Pattern: Pattern.Variable option, Value: Expr.Call get },
                         Expr.Binary
-                        {
-                            Operator: ErlangOperators.Append,
-                            Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
-                            Right: Expr.ListComprehension
                             {
-                                Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
-                                Qualifiers: [ComprehensionQualifier.Filter
+                                Operator: ErlangOperators.Append,
+                                Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
+                                Right: Expr.ListComprehension
                                 {
-                                    Expression: Expr.Binary
+                                    Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
+                                    Qualifiers: [ComprehensionQualifier.Filter
                                     {
-                                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
-                                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
-                                    }
-                                }]
-                            }
-                        }]
-                    }
-                }]
+                                        Expression: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                                            Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
+                                        }
+                                    }]
+                                }
+                            }]
+                        }
+                    }]
                 || !DistinctBindings(map, alternatives, option) || a.Name == b.Name || tail.Name != alternatives.Name
                 || item.Name != option.Name || tested.Name != option.Name
                 || !IsBoundMapRead(selector, map.Name) || !IsBoundMapRead(get, map.Name) || !IsBoundMapRead(read, map.Name)

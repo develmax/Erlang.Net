@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2201 preserves the pre-sort order during swap selection and combines callback and closure failure stubs. Observations cover only selected doclet rejection and independent programs. [Validation](validation/part-2201-checked-list-producers/README.md).
+
 Part 2200 removes a redundant join clear for an already retired list root. Transport checks cover invalid inputs and leave network operations untested. [Validation](validation/part-2200-record-guard-forwarding/README.md).
 
 Part 2021 preserves the typed register annotation during protected list result compaction. The regenerated scanner matches the entire reference file and its selected execution results. [Validation](validation/part-2021-typed-catch-results/README.md).

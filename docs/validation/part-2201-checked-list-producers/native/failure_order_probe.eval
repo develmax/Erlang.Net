@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=failure_order_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+[{inspect,1}]=M:behaviour_info(callbacks),
+[]=M:behaviour_info(optional_callbacks),
+A=M:ahead(left),Z=M:zoom(right),
+{left,atom}=A(atom),{right,2}=Z(2),
+Fail=fun(F)->try F() of _->false catch error:function_clause->true end end,
+true=Fail(fun()->A(2) end),true=Fail(fun()->Z(atom) end),
+true=Fail(fun()->M:behaviour_info(unknown) end),
+io:format("ok ~p~n",[M]),halt().

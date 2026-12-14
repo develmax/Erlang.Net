@@ -50,6 +50,22 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
+            // beam_block runs swap_opt on the original copy order.
+            // Sorting stack loads first can make two non-adjacent moves
+            // appear to form a swap. Do not revisit the sorted run.
+            if (ReadDelayedResultLoads(body, index) is { } loads)
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                foreach (int move in loads)
+                {
+                    output.Write(code.Span[body[move].Offset..body[move + 1].Offset]);
+                }
+
+                index += loads.Length - 1;
+                copied = body[index + 1].Offset;
+                continue;
+            }
+
             int argumentSwap = FindIndependentArgumentSwap(body, index);
             if (argumentSwap >= 0)
             {
@@ -99,6 +115,49 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private static int[]? ReadDelayedResultLoads(IReadOnlyList<BeamInstruction> body, int start)
+    {
+        if (start + 2 >= body.Count || !IsLoad(body[start]) || !IsLoad(body[start + 1])
+            || start > 0 && IsLoad(body[start - 1]))
+        {
+            return null;
+        }
+
+        int end = start + 2;
+        while (end < body.Count && IsLoad(body[end]))
+        {
+            end++;
+        }
+
+        if (end >= body.Count || body[end] is not
+            {
+                Definition.Opcode: Move,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true },
+                { Kind: BeamOperandParameters.Y, TypeIndex: null } saved]
+            } || saved == body[end - 1].Operands[0])
+        {
+            return null;
+        }
+
+        int[] order = Enumerable.Range(start, end - start).ToArray();
+        if (!order.Any(index => body[index].Operands[0] == saved)
+            || order.Select(index => body[index].Operands[1]).Distinct().Count() != order.Length)
+        {
+            return null;
+        }
+
+        SortOutgoingStackLoads(body, order, preserveReceiver: false);
+
+        return order;
+
+        static bool IsLoad(BeamInstruction instruction) => instruction is
+        {
+            Definition.Opcode: Move,
+            Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null },
+            { Kind: BeamOperandParameters.X, TypeIndex: null, Value.Sign: > 0 }]
+        };
     }
 
     private static int FindIndependentArgumentSwap(IReadOnlyList<BeamInstruction> body, int start)

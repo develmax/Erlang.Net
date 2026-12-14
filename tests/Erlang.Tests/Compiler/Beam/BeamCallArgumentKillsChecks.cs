@@ -12932,6 +12932,353 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongFreshRecordCall = "Materialize the unaliased record before entering a destructive fold. Preserve the guarded lookup and the try join.";
 
+    private const string WrongDelayedRecordArguments = "Keep the nonadjacent temporary copy through swap selection and sort stack loads only afterwards.";
+
+    private const string WrongCombinedFailureOrder = "Sort the implicit callback failure together with earlier and later closure failures.";
+
+    private static void VerifyCombinedFailureOrder()
+    {
+        const string source = """
+            -module(failure_order_probe).
+            -export([ahead/1, zoom/1]).
+            -callback inspect(term()) -> term().
+            ahead(K) -> fun(X) when is_atom(X) -> {K,X} end.
+            zoom(K) -> fun(X) when is_integer(X) -> {K,X} end.
+            """;
+        byte[] image = CodeGeneration.CompileBeamModule(source, "failure_order_probe.erl");
+        var chunks = BeamDocumentationEmissionChecks.Chunks(image);
+        string names = System.Text.Encoding.UTF8.GetString(chunks.Single(chunk => chunk.Id == "AtU8").Data);
+        int first = names.IndexOf("-ahead/1-inlined-0-", StringComparison.Ordinal);
+        int middle = names.IndexOf("-inlined-behaviour_info/1-", StringComparison.Ordinal);
+        int last = names.IndexOf("-zoom/1-inlined-0-", StringComparison.Ordinal);
+        if (first < 0 || middle <= first || last <= middle)
+        {
+            throw new InvalidOperationException(WrongCombinedFailureOrder);
+        }
+    }
+
+    private static void VerifyDelayedRecordArguments()
+    {
+        const string source = """
+            -module(projection_probe).
+            -export([route/2, package/2, pipeline/4, render/4, finish/2]).
+            -record(wide,{task,app,batch}).
+            -record(narrow,{key,ignored}).
+            -record(settings,{dest,env,opts}).
+            -record(doc,{kind,attrs=[],marker}).
+            -record(pair,{name,text}).
+
+            route(#wide{}=R,C) -> pipeline(R#wide.task,R#wide.app,R#wide.batch,C);
+            route(#narrow{}=R,C) -> package(R#narrow.key,C).
+            package(K,C) ->
+                O=C#settings.opts,
+                D=C#settings.dest,
+                E=C#settings.env,
+                packaged(K,D,E,O).
+            packaged(K,D,E,O) -> {K,D,E,O}.
+
+            pipeline(P,A,M,C) ->
+                D=C#settings.dest,
+                E=C#settings.env,
+                O=C#settings.opts,
+                T=header(A,O),
+                Theme=theme(O),
+                {Data,Flag}=produce(P,D,M,E,O),
+                audit(D,Data,T,Theme,O),
+                render(D,T,E,O),
+                confirm(D,T),
+                post(A,Data,D),
+                prefinal(D,O),
+                final_step(D),
+                case Flag of true -> exit(blocked); false -> complete end.
+            header(A,O) -> {A,O}.
+            theme(O) -> {theme,O}.
+            produce(P,D,M,E,O) -> {{D,M,E,O},P}.
+            audit(D,{D,_,_,O},{_,O},{theme,O},O) -> approved.
+            confirm(_,_) -> confirmed.
+            post(A,{D,A,_,_},D) -> posted.
+            prefinal(_,_) -> accepted.
+            final_step(stop) -> throw(late);
+            final_step(_) -> ready.
+
+            render(D,T,E,O) ->
+                Source=choose(fixed,O,origin(D,base)),
+                Code=metadata(Source,[{select,true}]),
+                Raw=load_part(Source,fixed,E,O),
+                Original=combine(T,Raw,E,O),
+                Added=#pair{name=tag,text=atom_to_list(Code)},
+                #doc{attrs=Tail}=Original,
+                Revised=Original#doc{attrs=[Added|Tail]},
+                F=fun(Q) -> Q:finish(Revised,O) end,
+                Text=visit(F,O),
+                Extra=[{tag,Code}],
+                emit(Text,D,done,Extra).
+            origin(D,base) -> D.
+            choose(fixed,O,D) -> {O,D}.
+            metadata({_,invalid_code},_) -> 0;
+            metadata(_,_) -> good.
+            load_part({O,D},fixed,E,O) -> {E,D}.
+            combine(_,_,wrong,_) -> bad;
+            combine(T,{E,D},E,O) -> #doc{kind=T,attrs=[{E,D}],marker=O}.
+            visit(F,_) -> F(?MODULE).
+            finish(#doc{marker=O}=R,O) -> {R,O}.
+            emit(Text,D,done,Extra) -> {Text,D,Extra}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projection_probe.erl"));
+        if (!Frame("pipeline", 8) || Body("pipeline").Any(op => Opcode(op) == Swap)
+            || !Frame("render", 5) || Body("package").Count(op => Opcode(op) == Swap) != 2
+            || Body("route").Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongDelayedRecordArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+
+        bool Frame(string name, int size) =>
+            Body(name).Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == size);
+    }
+
+    private const string WrongCheckedListInputs = "Retire a checked list on its own edge and retain the other input across a nested producer.";
+
+    private static void VerifyCheckedListInputs()
+    {
+        const string source = """
+            -module(list_option).
+            -export([option/2,render/1,write_pair/1,selected/2]).
+            option(A,O) -> take(mode,O,if A == empty -> value; true -> format(token,[A]) end).
+            format(token,[A]) -> {new,A}.
+            take(mode,O,V) -> {O,V}.
+            directory(root) -> get(dir).
+            join(A,B) -> {A,B}.
+            finish(A,B) -> {A,B}.
+            reject(Code,[]) -> put(reject,Code).
+            read(key,Opts) -> maps:get(key,Opts,undefined);
+            read(value,Opts) -> maps:get(value,Opts,undefined).
+            write_pair(D) ->
+                case directory(root) of
+                    List when is_list(List) ->
+                        V=join(List,data),
+                        finish(V,join(D,name));
+                    _ -> reject(missing,[]), exit(no_source)
+                end.
+            selected(D,O) ->
+                case read(key,O) of
+                    undefined ->
+                        V=case read(value,O) of
+                            File when is_list(File) -> File;
+                            _ -> case directory(root) of
+                                List when is_list(List) -> join(List,data);
+                                _ -> reject(no_file,[]), exit(no_source)
+                            end
+                        end,
+                        finish(V,join(D,name));
+                    _ -> skip
+                end.
+            render(O) ->
+                case read(key,O) of
+                    [] -> [];
+                    S ->
+                        V=case S of
+                            undefined -> [fallback];
+                            [] -> [];
+                            S when is_list(S) -> S;
+                            _ -> reject(bad,[]),exit(invalid)
+                        end,
+                        [{outer,[{k,t},{element,V},{tail,1}],[]},stop]
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "list_option.erl"));
+        if (!Frame("option", 1) || !Frame("render", 0) || !Frame("write_pair", 1)
+            || !Body("write_pair").Any(op => Opcode(op) == Swap)
+            || Body("selected").Count(op => Opcode(op) == InitYRegisters) != 2
+            || Body("selected").Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongCheckedListInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+
+        bool Frame(string name, int size) =>
+            Body(name).Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == size);
+    }
+
+    private const string WrongCheckedFoldPredicates = "Preserve short-circuit effects and check the filtered singleton tail before projecting its field.";
+
+    private static void VerifyCheckedFoldPredicates()
+    {
+        const string source = """
+            -module(predicate_probe).
+            -export([qd_collect/5,qd_step/9,qd_check/3,qd_get/2]).
+            qd_collect(Inputs,Dest,Probe,Env,Opts) ->
+                Suffix = qd_default(suffix,Opts,".bin"),
+                Private = qd_flag(p,Opts),
+                Hidden = qd_flag(h,Opts),
+                {Acc,Fault} = lists:foldl(fun(Item,{Set,Failed}) ->
+                    qd_step(Item,Dest,Suffix,Env,Set,Private,Hidden,Failed,Opts)
+                end,{qd_new(),false},Inputs),
+                {qd_observe(Probe,Acc),Fault}.
+            qd_default(_,_,D) -> D.
+            qd_flag(K,Opts) -> lists:member(K,Opts).
+            qd_new() -> [].
+            qd_observe(K,List) -> {K,List}.
+            qd_step({Expected,Data,Control},Dest,Suffix,Env,Set,Private,Hidden,Failed,Opts) ->
+                Input = qd_bind(Control,Data),
+                case catch {done,qd_access(Input,Env,Opts)} of
+                    {done,{Id,Item}} ->
+                        qd_check(Id,Expected,Input),
+                        case ((not qd_a(Item)) orelse Private)
+                             andalso ((not qd_b(Item)) orelse Hidden) of
+                            true ->
+                                Text = qd_value(Item,Opts),
+                                Name = atom_to_list(Expected) ++ Suffix,
+                                Details = [{kind,qd_type(Item)}],
+                                qd_write(Text,Dest,Name,Details),
+                                {qd_push(Id,Set),Failed};
+                            false -> {Set,Failed}
+                        end;
+                    Problem ->
+                        qd_report(failed,[Input,Problem,4]),
+                        {Set,true}
+                end.
+            qd_bind(broken,_) -> throw(before_catch);
+            qd_bind(K,V) -> {K,V}.
+            qd_access({ignored,_},_,_) -> wrong;
+            qd_access({raise,_},_,_) -> throw(problem);
+            qd_access({recover,Item},_,_) -> throw({done,{recover,Item}});
+            qd_access({K,V},_,_) -> {K,V}.
+            qd_a(first) -> true;
+            qd_a(_) -> false.
+            qd_b(second) -> true;
+            qd_b(_) -> false.
+            qd_value(stop,_) -> throw(early);
+            qd_value(T,_) -> T.
+            qd_type(Item) -> Item.
+            qd_write(Text,fail,Name,[{kind,Text}]) -> throw({write,Name});
+            qd_write(Text,_,_,[{kind,Text}]) -> Text.
+            qd_push(X,Set) -> [X|Set].
+            qd_report(failed,[{ignored,bad},{done,wrong},4]) -> throw(branch);
+            qd_report(_,_) -> ok.
+            qd_check(M,M0,Arg) ->
+                N = M,
+                N0 = M0,
+                case N of
+                    [$# | _] -> done;
+                    _ -> if N =/= N0 -> qd_difference(mismatch,[Arg,M]);
+                            true -> done
+                         end
+                end,
+                done.
+            qd_difference(mismatch,[Arg,M]) -> throw({different,Arg,M}).
+            qd_get(K,{bag,Items,_}) ->
+                case qd_filter(K,Items) of
+                    [{row,_,Value}] -> Value;
+                    [] -> []
+                end.
+            qd_filter(K,[{row,K,_}=R|Rest]) -> [R|qd_filter(K,Rest)];
+            qd_filter(K,[_|Rest]) -> qd_filter(K,Rest);
+            qd_filter(_,[]) -> [].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "predicate_probe.erl"));
+        if (!Frame("qd_step", 11) || !Frame("qd_collect", 7) || !Frame("qd_check", 0)
+            || Body("qd_get").Count(op => Opcode(op) == IsTaggedTuple) != 1
+            || !Body("qd_get").Any(op => Opcode(op) == IsNil)
+            || Body("qd_step").Count(op => Opcode(op) == TrimFrame) < 3)
+        {
+            throw new InvalidOperationException(WrongCheckedFoldPredicates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+
+        bool Frame(string name, int size) =>
+            Body(name).Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == size);
+    }
+
+    private const string WrongDelayedListProducts = "Only omit pair checks for a closed input whose mapper proves the element width.";
+
+    private static void VerifyDelayedListProducts()
+    {
+        const string source = """
+            -module(mapped_probe).
+            -export([products/1, render/1, nested/3, captured/2, run/4, unchecked/1]).
+            products(Xs) -> [{first_of(X),second_of(X)} || X <- Xs].
+            first_of(fail) -> erlang:error(first_failed);
+            first_of(X) -> {id,X}.
+            second_of(fail) -> erlang:error(second_failed);
+            second_of(X) -> X.
+            render(Xs) ->
+                Pairs = [{first_of(X),second_of(X)} || X <- Xs],
+                labels(Pairs).
+            labels(Pairs) ->
+                [[{node,[{text,[{ref,combine(A,B)},{other,x}],[B]}]}] || {A,B} <- Pairs].
+            unchecked(Pairs) ->
+                [[{node,[{text,[{ref,combine(A,B)},{other,x}],[B]}]}] || {A,B} <- Pairs].
+            combine(A,B) -> {A,B}.
+            captured(Xs,S) ->
+                pick([X || X <- Xs],S).
+            pick(Xs,S) ->
+                [[marker,{item,[{ref,combine(X,S)}],[second_of(X)]}] || X <- Xs].
+            nested(X,S,Z) ->
+                {root,[pre,{nested,[a,{child,[X]},b] ++ S},stop,Z,done]}.
+            run(Xs,K,Env,Options) ->
+                T = pick_option(title,Options,default),
+                C = setting(Options),
+                Ps = [{first_of(X),second_of(X)} || X <- Xs],
+                header(K,T),
+                values(K,Ps,T,C),
+                frame(K,[],T,C,Options),
+                overview(K,T,Env,Options),
+                finish(K,Options).
+            pick_option(title,opts,default) -> title_value.
+            setting(opts) -> css.
+            header(key,title_value) -> ok.
+            values(key,[{{id,n},n}],title_value,css) -> ok.
+            frame(key,[],title_value,css,opts) -> ok.
+            overview(key,title_value,env,opts) -> ok.
+            finish(key,opts) -> complete.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mapped_probe.erl"));
+        if (!Frame("render", 0) || !Frame("run", 6)
+            || Body("nested").Count(op => Opcode(op) == TestHeap) != 1
+            || Body("-labels/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
+            || !Body("-unchecked/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongDelayedListProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+
+        bool Frame(string name, int size) =>
+            Body(name).Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == size);
+    }
+
     private static void VerifyFreshRecordCall()
     {
         const string source = """
@@ -13278,6 +13625,11 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtProductLookup();
         VerifySharedMembershipResults();
         VerifyFreshRecordCall();
+        VerifyCombinedFailureOrder();
+        VerifyDelayedRecordArguments();
+        VerifyCheckedListInputs();
+        VerifyCheckedFoldPredicates();
+        VerifyDelayedListProducts();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

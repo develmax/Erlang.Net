@@ -987,11 +987,7 @@ internal sealed partial class BeamModuleCompiler(
             guardFailures,
             emittedClosures
         );
-        EmitLiftedGuardFailures(guardFailures);
-        if (callbackInfo is not null)
-        {
-            EmitBehaviourInfoFailure();
-        }
+        EmitLiftedGuardFailures(guardFailures, callbackInfo is not null);
         ResolveListClosureTargets();
         ResolveLocalCallTargets();
         ResolveDeferredLabelOperands();

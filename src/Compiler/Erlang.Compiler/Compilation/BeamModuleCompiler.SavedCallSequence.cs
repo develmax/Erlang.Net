@@ -939,6 +939,36 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        // A suffix of simple saved-input calls may have several independent
+        // last uses. Pre-trimming the contiguous prefix commits a slot layout
+        // before beam_trim can relocate live roots into the interior holes.
+        private static int ReadSavedTrimSuffix(SavedCallSequence plan)
+        {
+            int start = plan.Steps.Count;
+            int releases = 0;
+            bool hole = false;
+            while (start > 0 && plan.Steps[start - 1] is
+                {
+                    Spill: null, ReuseSlot: false, SlotRelocation: null, Closure: null, TupleArguments: null,
+                    ReloadRelocatedArgument: false, Call:
+                    {
+                        Module: null, RegisterConstructions: null, ConstructedArgument: null,
+                        FunctionArgument: null, SavedInputs: { Count: > 0 } loads, Moves.Count: 0
+                    } call
+                } step && loads.Count + call.Constants.Count == call.Call.Arguments.Count)
+            {
+                if (start < plan.Steps.Count && step.Released.Length != 0)
+                {
+                    releases++;
+                    hole |= step.Released.Any(slot => plan.LastSlotReads.Skip(slot + 1).Any(last => last > start));
+                }
+
+                start--;
+            }
+
+            return releases > 1 && hole ? start : plan.Steps.Count;
+        }
+
         private static int TupleCallTrim(List<int> lastSlotReads, int lastCall, PreparedCallClosure? closure)
         {
             // A closure prepared in X registers can release its captures before the call.
@@ -959,6 +989,19 @@ internal sealed partial class BeamModuleCompiler
             bool hasCase = decision is not null || plan.ProjectedCase is not null;
             bool hasTuple = tuple is not null || plan.ProjectedReturn is not null;
             int size = lastSlotReads.Count;
+            int trimSuffix = steps.Count;
+            if (protection is null && terminalMatch is null && deferredFailures is null && checks is null
+                && constant is null && !hasCase && !hasTuple && !plan.DelayReturnCopies
+                && parentFunction is { Clauses: [{ Guard: null, Body: Expr.Sequence }] } current
+                && CanEmitClosedTryTuple(current))
+            {
+                trimSuffix = ReadSavedTrimSuffix(plan);
+                if (trimSuffix < steps.Count)
+                {
+                    owner.checkedLinearPlans.Add((current.Name, current.Arity));
+                }
+            }
+
             int handler = protection is null ? 0 : Label();
             EmitFrameAllocation(live, size + (protection is null ? 0 : 1), first.ConstructedArgument?.HeapWords ?? 0);
             EmitFrameInitialization(0, size - inputs.Count);
@@ -1016,7 +1059,7 @@ internal sealed partial class BeamModuleCompiler
                     && step.Released.Any(slot => slot != step.Spill);
                 bool tupleField = hasTuple && last;
                 int trimTo = last && hasTuple ? TupleCallTrim(lastSlotReads, index + 1, step.Closure) : trimmed;
-                while (protection is null && (!last || finalCheck) && trimTo < size && lastSlotReads[size - 1 - trimTo] <= index + 1)
+                while (index < trimSuffix && protection is null && (!last || finalCheck) && trimTo < size && lastSlotReads[size - 1 - trimTo] <= index + 1)
                 {
                     trimTo++;
                 }
@@ -1033,7 +1076,7 @@ internal sealed partial class BeamModuleCompiler
                     )
                     : null;
                 int? deferredSlot = null;
-                if (finalTrim is null && (hasTuple || protection is not null) && checks is null && step is
+                if (finalTrim is null && (hasTuple || protection is not null || index >= trimSuffix && !last) && checks is null && step is
                     { Spill: null, ReloadRelocatedArgument: false, Closure: null, TupleArguments: null }
                     && step.Call.RegisterConstructions is null
                     && step.Call.SavedInputs is { } savedInputs)

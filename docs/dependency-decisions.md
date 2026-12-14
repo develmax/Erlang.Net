@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2201 reuses C# call-site proofs, stack move ordering, tuple emitters and SDK collections. Pinned Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen, beam_block and beam_trim guide the implementation. No new dependency. [Validation](validation/part-2201-checked-list-producers/README.md).
+
 Part 2200 reuses C# stack ownership, ordered calls, projection flow and SDK collections. The pinned Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim provide the comparison algorithms. No added dependency. [Validation](validation/part-2200-record-guard-forwarding/README.md).
 
 Part 2199 reuses C# record proofs, event projections, ordered moves and guarded tuple checks. Pinned Apache-2.0 OTP beam_ssa_opt, beam_ssa_type, beam_ssa_codegen, beam_trim and beam_ssa_pre_codegen guide the implementation. No new dependency. [Validation](validation/part-2199-protected-callback-selection/README.md).
