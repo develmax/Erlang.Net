@@ -8,10 +8,16 @@ internal sealed partial class BeamModuleCompiler
     {
         // Plan the reduction before allocating any labels. Every source operand
         // must be a value-stack member or a total constructor of such members.
-        private Action<int>? PlanStackArguments(StackReduction plan, bool states, bool values)
+        private Action<int>? PlanStackArguments(
+            StackReduction plan,
+            bool states,
+            bool values,
+            bool expanded = false
+        )
         {
             if (ReadStackArgumentStages(plan) is not
-                { Producer: { DynamicRemote: false, Arguments.Count: >= 2 and < ReductionArgumentCount } invoke } stages)
+                { Producer: { DynamicRemote: false, Arguments.Count: > 0 and < ReductionArgumentCount } invoke } stages
+                || invoke.Arguments.Count == 1 && (plan.Values.Length < 2 || invoke.Arguments[0] is not Expr.List { Items: [Expr.Variable], Tail: Expr.Variable }))
             {
                 return null;
             }
@@ -82,9 +88,34 @@ internal sealed partial class BeamModuleCompiler
             List<(int Destination, int Source)> copies = [];
             List<(int Destination, Term Value)> constants = [];
             int words = 0;
-            foreach (int i in Enumerable.Range(0, invoke.Arguments.Count).OrderBy(index => index != stages.FirstArgument))
+            // The list depending on the popped heads precedes a deferred
+            // record constructor. Keep its result in the first free register
+            // until the next construction would overwrite that value.
+            bool rematerialize = invoke.Arguments is [Expr.RecordConstruction { Fields.Count: 0 }, Expr.List];
+            int first = stages.FirstArgument;
+            if (rematerialize || expanded && invoke.Arguments.Any(arg => arg is Expr.RecordConstruction))
             {
-                var value = Build(invoke.Arguments[i], i);
+                first = Array.FindIndex(invoke.Arguments.ToArray(), arg => arg is Expr.List
+                    && LocalFunctionEntries.Walk(arg).Any(node => node is Expr.Variable));
+            }
+
+            foreach (int i in Enumerable.Range(0, invoke.Arguments.Count).OrderBy(index => index != first))
+            {
+                bool temporary = i == first && first > 0 && (expanded || rematerialize) && !occupied.Contains(0);
+                var value = Build(invoke.Arguments[i], temporary ? 0 : i);
+                if (rematerialize && temporary && value.Register == 0 && !occupied.Contains(i))
+                {
+                    builders.Add(() => owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        XRegisterTag,
+                        i
+                    ));
+                    occupied.Remove(0);
+                    occupied.Add(i);
+                    continue;
+                }
+
                 if (value.Constant is { } literal)
                 {
                     constants.Add((i, literal));

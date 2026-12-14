@@ -23,7 +23,8 @@ internal sealed partial class BeamModuleCompiler
                     Value: Expr.Variable source
                 } checkedField]
                 || !plan.Values.Any(variable => variable.Name == source.Name)
-                || !IndependentVariables(pattern.Items.Where(field => !IsEffectWildcard(field)))
+                || !IndependentVariables(pattern.Items.Skip(pattern.Items is [Erlang.Pattern.Literal { Value: Atom }, ..] ? 1 : 0)
+                    .Where(field => !IsEffectWildcard(field)))
                 || function.Clauses.FirstOrDefault(row => row.Body is Expr.Sequence
                 {
                     Items: [.., Expr.Match { Value: Expr.Sequence { Items: [var read, _] } }, _]
@@ -90,7 +91,9 @@ internal sealed partial class BeamModuleCompiler
             var live = locations.Values.Append(input).ToHashSet();
             int roots = Math.Max(ReductionArgumentCount, live.Max() + 1);
             int temporary = ReductionArgumentCount;
-            int final = tuple == result || !live.Contains(result) ? result : tuple;
+            Atom? tag = pattern.Items is [Erlang.Pattern.Literal { Value: Atom label }, ..] ? label : null;
+            int reuse = tag is not null && selected.Count > 1 && !live.Contains(result) ? result : -1;
+            int final = reuse < 0 && !live.Contains(result) ? result : tuple;
             foreach (var (position, name) in selected)
             {
                 while (live.Contains(temporary))
@@ -98,7 +101,8 @@ internal sealed partial class BeamModuleCompiler
                     temporary++;
                 }
 
-                int register = position == selected.Keys.Last() ? final : temporary++;
+                int register = position == selected.Keys.Last() ? final : reuse >= 0 ? reuse : temporary++;
+                reuse = -1;
                 if (register >= FirstReservedXRegister)
                 {
                     return null;
@@ -143,7 +147,7 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 int invalid = Label();
-                owner.Op(IsTuple, LabelTag, invalid);
+                owner.Op(tag is null ? IsTuple : IsTaggedTuple, LabelTag, invalid);
                 if (type == 0)
                 {
                     owner.Operand(XRegisterTag, tuple);
@@ -153,9 +157,18 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitTypedRegister(tuple, type);
                 }
 
-                owner.Op(TestArity, LabelTag, invalid);
-                owner.Operand(XRegisterTag, tuple);
+                if (tag is null)
+                {
+                    owner.Op(TestArity, LabelTag, invalid);
+                    owner.Operand(XRegisterTag, tuple);
+                }
+
                 owner.Operand(BeamWire.UnsignedTag, pattern.Items.Count);
+                if (tag is not null)
+                {
+                    owner.LiteralOperand(tag);
+                }
+
                 EmitOwnedRecordHeap(words, roots);
                 foreach (var (position, name) in selected)
                 {

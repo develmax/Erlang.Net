@@ -6,7 +6,12 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private sealed record MappedListItem(Expr.Call Call, Term First, Term Second);
+        private sealed record MappedListItem(
+            Expr.Call Call,
+            Term First,
+            Term Second,
+            MappedListItem? Alternative = null
+        );
 
         private static bool ReadListFields(Pattern shape, out Erlang.Pattern.Variable[] fields)
         {
@@ -86,8 +91,32 @@ internal sealed partial class BeamModuleCompiler
             int count = elements.Count;
             List<Erlang.Pattern.Variable> results = [];
             List<MappedListItem> mapping = [];
+            bool projected = whole is not null && sequence[0] is Expr.Match { Value: not Expr.Call };
+            Erlang.Pattern.Variable[] reserved = projected
+                ? [.. inputs, .. elements.Cast<Erlang.Pattern.Variable>(), .. sequence.OfType<Expr.Match>()
+                    .Select(match => match.Pattern).OfType<Erlang.Pattern.Variable>()]
+                : [];
             for (int i = 0; i < count; i++)
             {
+                if (projected)
+                {
+                    if (sequence[i] is not Expr.Match { Pattern: Erlang.Pattern.Variable mapped, Value: var choice }
+                        || IsWildcard(mapped)
+                        || ReadFixedListChoice(
+                            choice,
+                            reserved,
+                            fields,
+                            (Erlang.Pattern.Variable)elements[i]
+                        ) is not { } plan)
+                    {
+                        return false;
+                    }
+
+                    mapping.Add(plan);
+                    results.Add(mapped);
+                    continue;
+                }
+
                 if (sequence[i] is not Expr.Match
                     {
                         Pattern: Erlang.Pattern.Variable result, Value: Expr.Call
@@ -172,6 +201,16 @@ internal sealed partial class BeamModuleCompiler
             }
 
             EmitProjectionTest(IsNil, 0, invalid);
+            if (projected)
+            {
+                EmitFixedListChoices(mapping, retained, frame);
+                Mark(invalid);
+                ReloadOutgoingY(retained, 0);
+                EmitProtectedProjectionTail(fallback, frame, location);
+
+                return true;
+            }
+
             int[] slots = new int[count - 1];
             int removed = 0;
             for (int i = 0; i < count; i++)

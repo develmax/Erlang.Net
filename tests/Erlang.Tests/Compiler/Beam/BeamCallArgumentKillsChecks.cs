@@ -5317,6 +5317,147 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedPrefixLeaves = "Share equivalent suffix returns, preserve short prefixes and check an untrusted record before selecting fields.";
+
+    private static void VerifySharedPrefixLeaves()
+    {
+        const string source = """
+            -module(prefix_tests).
+            -export([lookup/1, flags/2, check/1]).
+            -record(job,{pair,one=none,two=none}).
+            lookup(T) ->
+                case T of
+                    {key,_, "go"} -> next;
+                    {key,_, "goto"} -> next;
+                    {key,_, "hx"} -> stop;
+                    {key,_, "halt"} -> stop;
+                    {key,_, "hy"} -> wait;
+                    {key,L,S} -> fail(L,{wrong,S})
+                end.
+            flags({K,{_,_,Text}},V) ->
+                R = #job{pair={K,V}},
+                case Text of
+                    [97,98|_] -> R#job{one=set};
+                    [99,100,97,98|_] -> R#job{one=set,two=set};
+                    [99,100|_] -> R#job{two=set};
+                    _ -> R
+                end.
+            check(#job{one=A,two=B}=R) when A =/= none andalso B =/= none -> R;
+            check(R) -> fail(0,{missing,R}).
+            fail(L,What) -> {L,What}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "prefix_tests.erl"));
+        if (Body("lookup").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("lookup").Count(op => Opcode(op) == ExactNotEqualTest) != 1
+            || Body("flags").Count(op => Opcode(op) == UpdateRecord) != 3
+            || !Body("check").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongSharedPrefixLeaves);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongReturningRanges = "Require bounds on every normal exit before annotating the result of a call.";
+
+    private static void VerifyReturningRanges()
+    {
+        const string source = """
+            -module(checked_limits).
+            -export([read/1, loose/1]).
+            read(T) ->
+                {_,Line,Text}=T,
+                case Text of
+                    "a" -> 7;
+                    "b" -> 99;
+                    Input ->
+                        R = bound(Input,1,5),
+                        if R =/= 2 andalso R =/= 4 -> R;
+                           true -> fail(Line,{reserved,R})
+                        end
+                end.
+            loose(T) ->
+                {_,Line,Text}=T,
+                case Text of
+                    "a" -> 7;
+                    "b" -> 99;
+                    Input ->
+                        R = unknown(Input,1,5),
+                        if R =/= 2 andalso R =/= 4 -> R;
+                           true -> fail(Line,{reserved,R})
+                        end
+                end.
+            bound(Input,Min,Max) ->
+                case Input of
+                    Val when is_integer(Val) ->
+                        if is_integer(Min) andalso Val >= Min ->
+                            if is_integer(Max) andalso Val =< Max -> Val;
+                               Max =:= infinity -> Val;
+                               true -> fail(0,{large,Val,Max})
+                            end;
+                           true -> fail(0,{small,Val,Min})
+                        end;
+                    _ -> fail(0,invalid)
+                end.
+            unknown(X,_,_) -> X.
+            fail(L,R) -> throw({L,R}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_limits.erl"));
+        if (Body("read").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("loose").Count(op => Opcode(op) == ExactNotEqualTest) != 2)
+        {
+            throw new InvalidOperationException(WrongReturningRanges);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRetainedUpdateInput = "Keep the empty replacement when an earlier caller may supply a different field and preserve its old record.";
+
+    private static void VerifyRetainedUpdateInput()
+    {
+        const string source = """
+            -module(retained_state).
+            -export([pair/2, fixed/0]).
+            -record(slot,{flag=empty,items=none}).
+            pair(Value,Items) ->
+                R = #slot{flag=Value,items=original},
+                {R,clear(R,Items)}.
+            fixed() -> clear(#slot{flag=set},[]).
+            clear(R,L) when R#slot.flag =:= empty andalso L =:= [] -> absent;
+            clear(R,[]) -> R#slot{items=none};
+            clear(R,L) -> R#slot{items=L}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "retained_state.erl"));
+        if (Body("clear").Count(op => Opcode(op) == UpdateRecord) != 2)
+        {
+            throw new InvalidOperationException(WrongRetainedUpdateInput);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5432,6 +5573,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyInlineDepth();
         VerifyProtectedAppend();
         VerifyMovedInputTail();
+        VerifySharedPrefixLeaves();
+        VerifyReturningRanges();
+        VerifyRetainedUpdateInput();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

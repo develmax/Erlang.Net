@@ -1,0 +1,20 @@
+[File]=init:get_plain_arguments(),M=megaco_text_parser_v1,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+V=1,
+Front="MEGACO/"++integer_to_list(V)++" [127.0.0.1]:2944 ",
+Scan=fun(X)->{ok,Tokens,V,_}=megaco_text_scanner:scan(Front++X),Tokens end,
+Request=fun(C,S)->"Transaction = 123 { Context = "++C++" { "++S++" } }" end,
+Change=fun(Method)->"ServiceChange = ROOT { Services { Method = "++Method++", Reason = \"901\" } }" end,
+Audit="AuditValue = ROOT {Audit {Media}}",
+Good=[Request("-",Change("Restart")),Request("1",Audit)],
+Cases=Good++[Request(C,Audit)||C<-["*","$","0","4294967293","4294967294","4294967295","4294967296","abc"]]++
+[Request("-",Change(S))||S<-["RS","restart","fl","failover","handOff","forced","graceful","bogus"]]++
+[Request("1",X++Audit)||X<-["O-","W-","O-W-"]]++
+["TransactionResponseAck {1, 2-6}","TransactionResponseAck {3-5-6}","Transaction = 42 { Context = 2 { Add = a/b { Media { Stream = 1 { LocalControl { Mode = SendRecv } } } } } }","Transaction = 3 { "],
+Results=[Reason(fun()->M:parse(Scan(S)) end)||S<-Cases],
+[{returned,{ok,_}},{returned,{ok,_}}|_]=Results,
+Extra=[Reason(fun()->M:parse(Bad) end)||Bad<-[[],[bad],[{unknown_symbol,2}],[{atom,1,a}|bad]]],
+io:format("~p~n~p~n",[Results,Extra]),
+io:format("ok ~p~n",[M]),halt().

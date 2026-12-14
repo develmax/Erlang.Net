@@ -12,48 +12,98 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call Convert,
             Term Tag,
             Expr.Call Reject,
-            Term Reason
+            Term Reason,
+            Expr.Match? Checked,
+            Term? Start,
+            Term? End
         );
+
+        private bool ReadConstantPair(
+            Expr.Call call,
+            Erlang.Pattern.Variable input,
+            out Term? start,
+            out Term? end
+        )
+        {
+            start = end = null;
+            if (!HasOrdinaryClosedTryTarget(call))
+            {
+                return false;
+            }
+
+            if (call.Arguments is [Expr.Variable source, var a, var b] && source.Name == input.Name
+                && TryFoldSourceConstant(a, out var first) && TryFoldSourceConstant(b, out var second))
+            {
+                start = first;
+                end = second;
+
+                return true;
+            }
+
+            return MatchesVariables(call.Arguments, input);
+        }
 
         private PairedListResult? ReadPairedListResult(FunctionDefinition function)
         {
-            if (function.Clauses is not [
+            if (function.Clauses is not [{ Guard: null, Patterns: [var tuple], Body: var body }])
+            {
+                return null;
+            }
+
+            Expr.Match? test = null;
+            Erlang.Pattern.Variable[] original = [];
+            if (tuple is Erlang.Pattern.Variable inputName && !IsWildcard(inputName)
+                && body is Expr.Sequence
                 {
-                    Guard: null, Patterns: [var tuple],
-                    Body: Expr.Case
+                    Items: [
+                    Expr.Match { Pattern: var shape, Value: Expr.Variable source } check, var resultBody
+                ]
+                } && inputName.Name == source.Name)
+            {
+                original = [inputName];
+                tuple = shape;
+                test = check;
+                body = resultBody;
+            }
+
+            if (body is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable text, var literal] } split,
+                    Clauses: [
                     {
-                        Value: Expr.Call { Arguments: [Expr.Variable text, var literal] } split,
-                        Clauses: [
+                        Guard: null, Patterns: [Erlang.Pattern.List
                         {
-                            Guard: null, Patterns: [Erlang.Pattern.List
-                            {
-                                Items: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second], Tail: null
-                            }],
-                            Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second], Tail: null
+                        }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                                     Expr.Match { Pattern: Erlang.Pattern.Variable value, Value: Expr.Call convert }, var product
                                 ]
-                            }
-                        },
+                        }
+                    },
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable fallback],
+                        Body: Expr.Call
                         {
-                            Guard: null, Patterns: [Erlang.Pattern.Variable fallback],
-                            Body: Expr.Call
-                            {
-                                Arguments: [
+                            Arguments: [
                                     Expr.Variable context, Expr.Tuple { Items: [Expr.Literal reason, Expr.Variable input] }
                                 ]
-                            } reject
-                        }
-                        ]
+                        } reject
                     }
-                }]
+                        ]
+                }
                 || !ReadListFields(tuple, out var fields) || text.Name != fields[2].Name || !BindActionCall(ref split)
-                || !TryFoldSourceConstant(literal, out var delimiter) || !DistinctBindings([.. fields, first, second, value])
-                || !HasOrdinaryClosedTryTarget(convert) || !MatchesVariables(convert.Arguments, second)
+                || !TryFoldSourceConstant(literal, out var delimiter) || !DistinctBindings([.. original, .. fields, first, second, value])
+                || !ReadConstantPair(
+                    convert,
+                    second,
+                    out var start,
+                    out var end
+                )
                 || (product is Expr.RecordConstruction { Wildcard: null } creation ? RecordExpressions.Create(creation) : product)
                     is not Expr.Tuple { Items: [Expr.Literal tag, Expr.Variable retained, Expr.Variable result] }
-                || retained.Name != first.Name || result.Name != value.Name || !IndependentVariables(fields, fallback)
+                || retained.Name != first.Name || result.Name != value.Name || !IndependentVariables(fields, [.. original, fallback])
                 || !HasOrdinaryClosedTryTarget(reject) || context.Name != fields[1].Name || input.Name != fields[2].Name)
             {
                 return null;
@@ -65,7 +115,10 @@ internal sealed partial class BeamModuleCompiler
                 convert,
                 tag.Value,
                 reject,
-                reason.Value
+                reason.Value,
+                test,
+                start,
+                end
             );
         }
 
@@ -77,7 +130,8 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int bad = Label();
-            owner.EmitTupleCheck(0, 3, failure);
+            int mismatch = plan.Checked is null ? failure : Label();
+            owner.EmitTupleCheck(0, 3, mismatch);
             EmitFrameAllocation(1, 3);
             EmitFrameInitialization(0, 1);
             for (int i = 1; i <= 2; i++)
@@ -105,6 +159,13 @@ internal sealed partial class BeamModuleCompiler
                 bad
             );
             EmitProjectionTest(IsNil, 0, bad);
+            if (plan.Start is { } start)
+            {
+                owner.EmitConstant(plan.End!, 2);
+                owner.MoveToX0(XRegisterTag, 1);
+                owner.EmitConstant(start, 1);
+            }
+
             owner.MoveRegister(
                 YRegisterTag,
                 0,
@@ -112,7 +173,11 @@ internal sealed partial class BeamModuleCompiler
                 2
             );
             EmitRangeTrim(2, 1);
-            owner.MoveToX0(XRegisterTag, 1);
+            if (plan.Start is null)
+            {
+                owner.MoveToX0(XRegisterTag, 1);
+            }
+
             EmitBranchCall(plan.Convert, at);
             EmitOwnedRecordHeap(4, 1);
             owner.EmitTupleHeader(XRegisterTag, 3);
@@ -127,6 +192,12 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(YRegisterTag, 1);
             ReloadOutgoingY(2, 0);
             EmitProtectedProjectionTail(plan.Reject, 3, at);
+            if (plan.Checked is { } match)
+            {
+                Mark(mismatch);
+                owner.EmitLine(match.SourceLine == 0 ? location : new BeamSourceLocation(match.PreprocessorFile ?? location.File, match.SourceLine));
+                owner.Op(BadMatch, XRegisterTag, 0);
+            }
 
             return true;
         }

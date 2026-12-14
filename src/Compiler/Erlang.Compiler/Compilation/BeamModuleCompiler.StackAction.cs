@@ -13,6 +13,11 @@ internal sealed partial class BeamModuleCompiler
                 return PlanReturnedStackValue(plan, states, values);
             }
 
+            if (PlanCheckedStackProjection(plan, states, values) is { } projected)
+            {
+                return projected;
+            }
+
             if (PlanStackFieldProjection(plan, states, values) is { } projection)
             {
                 return projection;
@@ -21,6 +26,17 @@ internal sealed partial class BeamModuleCompiler
             if (PlanStackArguments(plan, states, values) is { } invocation)
             {
                 return invocation;
+            }
+
+            if (ReadExpandedStackBindings(plan) is { } expanded
+                && PlanStackArguments(
+                    expanded,
+                    states,
+                    values,
+                    expanded: true
+                ) is { } compact)
+            {
+                return compact;
             }
 
             if (PlanCheckedStackAction(plan, values) is { } check)

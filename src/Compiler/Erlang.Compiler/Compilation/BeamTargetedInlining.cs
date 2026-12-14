@@ -249,6 +249,34 @@ internal static class BeamTargetedInlining
                         + node + Expression(result);
                 case Expr.Case selection:
                     return node + Expression(selection.Value) + matchFailure + Clauses(selection.Clauses);
+                case Expr.If decision:
+                    // v3_core builds case <> and appends a failure clause:
+                    // c_clause, true guard, c_primop, match_fail and if_clause.
+                    const int ifFailure = 5;
+                    int? cost = node + node + ifFailure;
+                    foreach (var row in decision.Clauses)
+                    {
+                        int? guard = row.Guard switch
+                        {
+                            Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } } => node,
+                            Expr.RecordTest { Value: Expr.Variable, Arity: > 0 } => remoteAndTarget + 3 * node,
+                            Expr.Call
+                            {
+                                Module: ErlangModuleNames.Module, Function: RecordPredicateNames.IsRecord,
+                                DynamicRemote: false, Arguments: [Expr.Variable, Expr.Literal { Value: Atom },
+                                    Expr.Literal { Value: Integer }]
+                            } => remoteAndTarget + 3 * node,
+                            _ => null
+                        };
+                        if (row.Patterns.Count != 0 || guard is null)
+                        {
+                            return null;
+                        }
+
+                        cost += node + guard + Expression(row.Body);
+                    }
+
+                    return cost;
                 default:
                     return null;
             }

@@ -6,7 +6,11 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private sealed record PrefixDispatch(int Labels, Action<int> Emit);
+        private sealed record PrefixDispatch(int Labels, Action<int> Emit)
+        {
+            public Term? Result { get; init; }
+            public Term? Suffix { get; init; }
+        }
 
         private bool TryEmitMixedPrefixDispatch(FunctionDefinition function, int failure)
         {
@@ -124,6 +128,25 @@ internal sealed partial class BeamModuleCompiler
             {
                 var longer = values.Single(pair => pair.Key is not Nil);
 
+                // An empty suffix and one literal suffix can fall through
+                // to the same return. The first comparison jumps on success.
+                if (!typedList && empty.Result is { } result && result.Equals(longer.Value.Result))
+                {
+                    return new(
+                        1,
+                        register =>
+                    {
+                        int success = Label();
+                        owner.Op(ExactNotEqualTest, LabelTag, success);
+                        owner.Operand(XRegisterTag, register);
+                        owner.LiteralOperand(longer.Key);
+                        Test(register, Nil.Value, fallback());
+                        Mark(success);
+                        empty.Emit(register);
+                    }
+                    );
+                }
+
                 return new(
                     longer.Value.Labels + empty.Labels + 1,
                     register =>
@@ -145,7 +168,11 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Test(register, leaf.Key, fallback());
                     leaf.Value.Emit(register);
-                });
+                })
+                {
+                    Result = leaf.Value.Result,
+                    Suffix = leaf.Key
+                };
             }
             if (!System.Runtime.CompilerServices.RuntimeHelpers.TryEnsureSufficientExecutionStack() || values.Keys.Any(item => item is not Cons { Head: Integer }))
             {
@@ -166,6 +193,28 @@ internal sealed partial class BeamModuleCompiler
                 ) is not { } child)
                 {
                     return null;
+                }
+
+                // Adjacent final tests with equal literal results use
+                // one return block. Count its label in the second child.
+                if (branches.Count != 0 && child is { Result: { } literal, Suffix: { } suffix }
+                    && branches[^1].Child is { Result: { } other, Suffix: { } previous }
+                    && literal.Equals(other))
+                {
+                    branches[^1] = (branches[^1].Key, new(0, input =>
+                    {
+                        Test(input, previous, fallback());
+                        int success = owner.nextLabel + 1;
+                        owner.Op(Jump, LabelTag, success);
+                    }));
+                    branches.Add((group.Key, new(1, input =>
+                    {
+                        Test(input, suffix, fallback());
+                        Mark(Label());
+                        owner.EmitLiteralReturn(literal);
+                    })));
+
+                    continue;
                 }
 
                 branches.Add((group.Key, child));

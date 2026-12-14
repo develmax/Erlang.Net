@@ -59,6 +59,7 @@ internal sealed partial class BeamModuleCompiler
 
                         if (suffix)
                         {
+                            owner.EmitCallLine(head, location);
                             owner.MoveRegister(
                                 XRegisterTag,
                                 input,
@@ -99,7 +100,11 @@ internal sealed partial class BeamModuleCompiler
 
                 if (count > 1)
                 {
-                    owner.EmitCallLine(head, location);
+                    if (!suffix)
+                    {
+                        owner.EmitCallLine(head, location);
+                    }
+
                     owner.MoveRegister(
                         XRegisterTag,
                         0,

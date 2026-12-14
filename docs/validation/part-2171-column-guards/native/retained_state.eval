@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=retained_state,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{{slot,set,original},{slot,set,none}}=M:pair(set,[]),
+{{slot,set,original},{slot,set,[x]}}=M:pair(set,[x]),
+{{slot,empty,original},absent}=M:pair(empty,[]),
+{{slot,set,original},{slot,set,bad}}=M:pair(set,bad),
+{slot,set,none}=M:fixed(),
+io:format("ok ~p~n",[M]),halt().

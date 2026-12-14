@@ -32,6 +32,33 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
+            // A projection may have additional total arguments. A checked
+            // second projection has two successors, so the first result
+            // needs a slot until the failing branch no longer needs its input.
+            Expr.Call? extended = null;
+            CheckedStackStep? guarded = null;
+            if (plan.Key is null && plan.Values.Length > 1
+                && result is Expr.Tuple
+                {
+                    Items: [Expr.Literal tag,
+                    Expr.Call { Arguments: [Expr.Variable, _, ..] } producer, var second]
+                } record
+                && producer.Arguments.Count < ReductionArgumentCount
+                && producer.Arguments.Skip(1).All(item => item is Expr.Literal))
+            {
+                if (second is Expr.If predicate && ReadCheckedStackStep(predicate) is { } checkedCall)
+                {
+                    guarded = checkedCall;
+                    second = checkedCall.Call;
+                    result = record with { Items = [tag, producer, second] };
+                }
+
+                if (second is Expr.Call { Arguments: [Expr.Variable] })
+                {
+                    extended = producer;
+                }
+            }
+
             var names = plan.Values.Select(v => v.Name).ToArray();
             var used = new HashSet<string>(StringComparer.Ordinal);
             var projections = new List<(Expr.Call Call, string Input)>();
@@ -43,7 +70,8 @@ internal sealed partial class BeamModuleCompiler
             bool valid = true;
             var decision = result as Expr.Case;
             Expr body = Read(decision?.Value ?? result);
-            if (!valid || used.Except(names).Any() || projections.Count == 0 && collect is null)
+            if (!valid || used.Except(names).Any() || projections.Count == 0 && collect is null
+                || guarded is not null && (projections.Count != 2 || element is not null || collect is not null))
             {
                 return null;
             }
@@ -176,19 +204,22 @@ internal sealed partial class BeamModuleCompiler
                 int baseSlot = held + 1;
                 int frame = baseSlot + (plan.Key is null ? 5 : 4);
                 int state = last > 0 ? baseSlot : baseSlot + 3;
-                EmitFrameAllocation(live, frame);
+                int reserve = guarded is null ? 0 : 1;
+                int reject = guarded is null ? 0 : Label();
+                EmitFrameAllocation(live, frame + reserve);
+                EmitFrameInitialization(0, reserve);
                 for (int i = last - 1; i >= 0; i--)
                 {
                     if (slots.TryGetValue(names[i], out int slot))
                     {
-                        SaveOutgoingX(registers[names[i]], slot);
+                        SaveOutgoingX(registers[names[i]], slot + reserve);
                     }
                 }
 
                 var outer = last > 0 ? new[] { 0, 6, 5, 4, 1 } : new[] { 6, 5, 4, 2, 1 };
                 for (int i = 0; i < frame - baseSlot; i++)
                 {
-                    SaveOutgoingX(outer[i], baseSlot + i);
+                    SaveOutgoingX(outer[i], baseSlot + i + reserve);
                 }
 
                 if (slots.TryGetValue(names[last], out int keep))
@@ -196,9 +227,9 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitListParts(
                         cursor,
                         YRegisterTag,
-                        keep,
+                        keep + reserve,
                         YRegisterTag,
-                        0
+                        reserve
                     );
                 }
                 else if (immediate.Contains(names[last]))
@@ -208,14 +239,14 @@ internal sealed partial class BeamModuleCompiler
                         XRegisterTag,
                         0,
                         YRegisterTag,
-                        0
+                        reserve
                     );
                     registers.Add(names[last], 0);
                 }
                 else
                 {
                     owner.Op(GetTail, XRegisterTag, cursor);
-                    owner.Operand(YRegisterTag, 0);
+                    owner.Operand(YRegisterTag, reserve);
                 }
 
                 Prepare(first, registers, null);
@@ -223,8 +254,32 @@ internal sealed partial class BeamModuleCompiler
                 for (int i = 1; i < projections.Count; i++)
                 {
                     var (call, source) = projections[i];
-                    owner.Op(Swap, YRegisterTag, slots[source]);
-                    owner.Operand(XRegisterTag, 0);
+                    if (guarded is null)
+                    {
+                        owner.Op(Swap, YRegisterTag, slots[source]);
+                        owner.Operand(XRegisterTag, 0);
+                    }
+                    else
+                    {
+                        int input = slots[source] + reserve;
+                        SaveOutgoingX(0, 0);
+                        owner.EmitRecordTest(
+                            reject,
+                            YRegisterTag,
+                            input,
+                            guarded.Tag,
+                            guarded.Width
+                        );
+                        ReloadOutgoingY(input, 0);
+                        owner.MoveRegister(
+                            YRegisterTag,
+                            0,
+                            YRegisterTag,
+                            input
+                        );
+                        EmitRangeTrim(reserve, frame);
+                    }
+
                     at = EmitBranchCall(call, at);
                 }
 
@@ -298,6 +353,16 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 EmitProtectedProjectionTail(plan.Target, frame, location);
+                if (guarded is not null)
+                {
+                    Mark(reject);
+                    EmitOwnedRecordHeap(3, 0);
+                    owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                    owner.LiteralOperand(guarded.Reason);
+                    owner.Operand(YRegisterTag, slots[projections[1].Input] + reserve);
+                    owner.EmitConstant(guarded.Position, 0);
+                    EmitProtectedProjectionTail(guarded.Exit, frame + reserve, location);
+                }
             };
 
             void Prepare(Expr.Call call, Dictionary<string, int> args, Dictionary<string, int>? inputs)
@@ -391,6 +456,13 @@ internal sealed partial class BeamModuleCompiler
                     valid = false;
 
                     return item;
+                }
+
+                if (ReferenceEquals(extended, item) && call.Arguments[0] is Expr.Variable projected)
+                {
+                    projections.Add((call, projected.Name));
+
+                    return Read(projected);
                 }
 
                 if (call.Arguments is [Expr.Variable single])

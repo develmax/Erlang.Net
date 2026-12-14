@@ -168,6 +168,18 @@ internal sealed partial class BeamModuleCompiler
                         return true;
                     }
 
+                    if (arm.Body is Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Sequence { Items: [Expr.Match { Value: Expr.Call forced }, ..] }, var next
+                        ]
+                        }
+                        && ReferenceEquals(next, call)
+                        && IsDirectStateBif(forced, AutoImportNames.Length, variable.Name))
+                    {
+                        return true;
+                    }
+
                     if (arm.Body is Expr.Sequence { Items: [Expr.Call { Arguments: [Expr.Call measured, ..] }, var tail] }
                         && ReferenceEquals(tail, call)
                         && IsDirectStateBif(measured, AutoImportNames.Length, variable.Name))

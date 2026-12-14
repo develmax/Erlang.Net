@@ -8,7 +8,7 @@ internal sealed partial class BeamModuleCompiler
     {
         // Trace a parameter through private forwarding functions. A recursive
         // edge can add no integer except one supplied by a literal predecessor.
-        private (long Lower, long Upper)? ReadForwardedColumnBounds(FunctionDefinition function, int column)
+        private (long Lower, long Upper)? ReadForwardedColumnBounds(FunctionDefinition function, int column, bool skipImpossible = false)
         {
             if (!CanUseEntryTypeFacts())
             {
@@ -37,6 +37,11 @@ internal sealed partial class BeamModuleCompiler
 
                 foreach (var site in calls)
                 {
+                    if (skipImpossible && IsUnreachableMeasuredArm(site))
+                    {
+                        continue;
+                    }
+
                     var value = site.Call.Arguments[node.Column];
                     if (value is Expr.Literal { Value: Integer key }
                         && key.Value >= long.MinValue && key.Value <= long.MaxValue)

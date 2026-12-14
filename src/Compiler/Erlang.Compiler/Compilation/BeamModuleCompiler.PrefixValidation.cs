@@ -10,6 +10,7 @@ internal sealed partial class BeamModuleCompiler
             long Key,
             Expr.Call Measure,
             Expr.Call Validate,
+            Term? Extra,
             Expr.Call Convert
         );
 
@@ -30,11 +31,11 @@ internal sealed partial class BeamModuleCompiler
                     || row.Body is not Expr.Sequence
                     {
                         Items: [
-                        Expr.Call { Arguments: [Expr.Call measure, ..] } check,
+                        var validation,
                         Expr.Call { Arguments: [Expr.Variable payload, var seed] } convert
                     ]
                     }
-                    || !HasOrdinaryClosedTryTarget(check) || !HasOrdinaryClosedTryTarget(convert)
+                    || !HasOrdinaryClosedTryTarget(convert)
                     || !IsNilExpression(seed))
                 {
                     return false;
@@ -65,9 +66,13 @@ internal sealed partial class BeamModuleCompiler
                     } || !IndependentVariables(other, tail) || IsWildcard(tail)
                     || prefix is not null && first.Value != prefix.Value
                     || TermOrderLowerBound(second) is not long key || rows.Any(r => r.Key == key)
-                    || tail.Name != payload.Name || !IsDirectStateBif(measure, AutoImportNames.Length, tail.Name)
-                    || row.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>().Any(IsWildcard)
-                    || !MatchesVariables(check.Arguments.Skip(1).ToArray(), row.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>().ToArray()))
+                    || tail.Name != payload.Name || row.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>().Any(IsWildcard)
+                    || ReadMeasuredCheck(
+                        validation,
+                        other.Append(tail).Cast<Erlang.Pattern.Variable>().ToArray(),
+                        row.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>().ToArray()
+                    ) is not { } check
+                    || !IsDirectStateBif(check.Measure, AutoImportNames.Length, tail.Name))
                 {
                     return false;
                 }
@@ -75,8 +80,9 @@ internal sealed partial class BeamModuleCompiler
                 prefix = first;
                 rows.Add(new ValidatedSuffix(
                     key,
-                    measure,
-                    check,
+                    check.Measure,
+                    check.Call,
+                    check.Extra,
                     convert
                 ));
             }
@@ -135,6 +141,11 @@ internal sealed partial class BeamModuleCompiler
                     );
                     EmitFrameAllocation(rest + 1, 1);
                     SaveOutgoingX(rest, 0);
+                    if (row.Extra is { } constant)
+                    {
+                        owner.EmitConstant(constant, temp);
+                    }
+
                     EmitBranchCall(row.Validate, CallLocation(row.Measure, location));
                     owner.EmitConstant(Nil.Value, 1);
                     ReloadOutgoingY(0, 0);
