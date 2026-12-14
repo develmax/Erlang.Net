@@ -9402,6 +9402,326 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDeferredLookupRoots = "Keep an unprojected carrier across record checks and retain the counter only on the arithmetic edge.";
+
+    private static void VerifyDeferredLookupRoots()
+    {
+        const string source = """
+            -module(lookup_roots).
+            -export([lookup/2,recorded/2,discard/2,consume/1,get_row/1,step/2,write/1,project/1,source/2,pair/2,check/1]).
+            -record(meta,{number,id}).
+            lookup(_,X) -> X.
+            recorded(K,X) ->
+                case ?MODULE:lookup(K,X) of
+                    {found,V} ->
+                        Info = check(K),
+                        pair(V,Info#meta.number);
+                    absent -> absent
+                end.
+            discard(K,X) ->
+                case ?MODULE:lookup(K,X) of
+                    {found,V} -> ?MODULE:consume({K,V});
+                    absent -> ignored
+                end.
+            check(bad) -> wrong;
+            check(Key) -> #meta{number=Key}.
+            consume(X) -> put(result,X),X.
+            pair(A,B) -> {A,B}.
+            get_row(Key) ->
+                case ?MODULE:project({item,Key}) of
+                    [{_,_,V}] -> {out,V};
+                    _ -> missing
+                end.
+            project({item,Key}) -> Key.
+            step(Key,Value) ->
+                case ?MODULE:source({input,Key},Value) of
+                    Result when Result < 17 -> small;
+                    Result -> ?MODULE:write({output,Key,Result rem 13})
+                end.
+            source(_,Value) -> Value.
+            write(V) -> put(written,V),V.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "lookup_roots.erl"));
+        if (!Body("recorded").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("discard").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("recorded").Any(op => Opcode(op) == TrimFrame)
+            || !Body("step").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || !Body("step").Any(op => Opcode(op) == GcBifTwo)
+            || !Body("get_row").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongDeferredLookupRoots);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCheckedEntryUpdates = "Respect the head match after the update and preserve captured values across the callback.";
+
+    private static void VerifyCheckedEntryUpdates()
+    {
+        const string source = """
+            -module(measured_pairs).
+            -export([act/4, one/4, many/4]).
+            -record(meta,{columns,origin}).
+            act(simple,R,C,T) ->
+                Info = read(T),
+                pack({T,kind},R,C,Info#meta.origin);
+            act(fields,R,C,T) ->
+                #meta{origin=O,columns=I} = read(T),
+                pack({T,kind},R,C,O,I);
+            act(direct,R,C,T) -> pack({T,kind},nil,R,C);
+            act(attempt,R,C,T) ->
+                case run(fun() -> apply_action({T,kind},mark,fun result/2,R,C) end) of
+                    {accepted,V} -> V;
+                    {failed,Reason} ->
+                        notify(problem,[T,R,C,Reason]),
+                        {Id,_Val} = hd(C),
+                        {failure,Id}
+                end;
+            act(ignore,_R,_C,_T) -> ignored.
+            pack(A,B,C,D) -> {A,B,C,D}.
+            pack(A,B,C,D,E) -> {A,B,C,D,E}.
+            run(F) -> F().
+            apply_action(T,M,F,R,C) -> F(R,{T,M,C}).
+            result(ok,X) -> {accepted,X};
+            result(fail,_) -> {failed,bad};
+            result(_,_) -> unexpected.
+            notify(problem,[_,_,_,bad]) -> noted.
+            read(T) -> T.
+            fetch(_,Row) -> Row.
+            record_result(_) -> ok.
+            one(T,R,C,V) ->
+                #meta{columns=Widths,origin=Origin} = read(T),
+                Position = if Origin == 0 -> C + 1; true -> 2 + Origin - length(Widths) + C end,
+                case fetch(T,R) of
+                    {found,Row} ->
+                        New = setelement(Position,Row,V),
+                        record_result(New),
+                        changed;
+                    missing -> ignored
+                end.
+            many(T,R,C,F) ->
+                #meta{columns=Widths,origin=Origin} = read(T),
+                Offset = if Origin == 0 -> 1; true -> 2 + Origin - length(Widths) end,
+                case fetch(T,R) of
+                    {found,Row} ->
+                        New = construct(C,Offset,Row),
+                        record_result(New),
+                        deliver(F,[R,New]);
+                    missing ->
+                        {Id,_Val} = hd(C),
+                        {failure,Id}
+                end.
+            construct(C,O,Row) -> {C,O,Row}.
+            deliver(F,L) -> {F,L}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "measured_pairs.erl"));
+        if (!Body("one").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || !Body("many").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 5)
+            || !Body("many").Any(op => Opcode(op) == TrimFrame)
+            || Body("-act/4-fun-0-").Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongCheckedEntryUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongRelayedIndexProofs = "Use an offset proof from a dominating branch only on closed forwarding edges.";
+
+    private static void VerifyRelayedIndexProofs()
+    {
+        const string source = """
+            -module(tuple_columns).
+            -export([read/3, patch/3, assemble/4, unknown/3]).
+            -record(meta,{width,seed,flag,hidden,kind,unused,step}).
+
+            read(Row,Skip,Columns) ->
+                R = unpack(Row,Skip),
+                pick(Columns,R).
+
+            pick([I|Is],R) -> [element(I,R)|pick(Is,R)];
+            pick([],_) -> [].
+
+            unpack(R,0) ->
+                [_,_|Rest] = tuple_to_list(R),
+                list_to_tuple(Rest);
+            unpack(R,N) ->
+                list_to_tuple(drop(flatten_key(R),N)).
+
+            drop(L,1) -> L;
+            drop([_|L],N) -> drop(L,N-1).
+
+            flatten_key(T) when is_tuple(T) -> walk(tuple_size(T),T,[]).
+            walk(I,T,A) when I > 2 ->
+                walk(I-1,T,[element(I,T)|A]);
+            walk(2,T,A) ->
+                case element(2,T) of
+                    K when is_tuple(K) -> lists:append(tuple_to_list(K),A);
+                    K -> [K|A]
+                end.
+
+            patch(Pairs,S,R) ->
+                if is_number(S) ->
+                    Offset = if S == 0 -> 0; true -> S+0 end,
+                    relay(Pairs,Offset,R);
+                   true -> error(badarith)
+                end.
+
+            relay(Pairs,D,R) -> change(Pairs,D,R).
+
+            unknown([{I,V}|T],D,R) -> unknown(T,D,setelement(I+D,R,V));
+            unknown([],_,R) -> R.
+
+            change([{I,V}|T],D,R) -> change(T,D,setelement(I+D,R,V));
+            change([],_,R) -> R.
+
+            assemble(Name,Input,S,C) ->
+                #meta{width=W,seed=D,flag=F,hidden=H,kind=K,step=N}=metadata(Name),
+                Keys = parts(K,Input),
+                Chosen = choose(N,Keys),
+                Start = length(Chosen)+2,
+                Cells = expand(Start,W,F,S,C,H),
+                L = complete(D,Cells,Start),
+                Key = case Keys of [One] -> One; _ -> list_to_tuple(Keys) end,
+                list_to_tuple([Name,Key|L]).
+
+            metadata(bad) -> broken;
+            metadata(_) -> #meta{width=4,seed=q,flag=f,hidden=h,kind=k,step=n}.
+            parts(k,Input) -> Input.
+            choose(n,Keys) -> Keys.
+            expand(Start,W,F,S,C,H) -> [{Start,W,F,S,C,H}].
+            complete(D,Cells,Start) -> [{D,Start}|Cells].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tuple_columns.erl"));
+
+        bool HasOffsetType(string name)
+        {
+            object add = Body(name).First(op => Opcode(op) == GcBifTwo);
+            object register = Items(add, "Operands").ElementAt(4);
+
+            return register.GetType().GetProperty("TypeIndex")!.GetValue(register) is int;
+        }
+
+        if (!HasOffsetType("change") || HasOffsetType("unknown")
+            || !Body("change").Any(op => Opcode(op) == Swap)
+            || Body("flatten_key").Any(op => Opcode(op) == Allocate)
+            || !Body("unpack").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongRelayedIndexProofs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongConsumedListRoots = "Recompute the remaining frame only after the last constructor read and keep a dynamic element checked.";
+
+    private static void VerifyConsumedListRoots()
+    {
+        const string source = """
+            -module(projected_lists).
+            -export([dispatch/6, examine/2, info/1, notify/2]).
+            -record(spec,{field,types,start}).
+            info(invalid) -> unknown;
+            info({F,T,S}) -> #spec{field=F,types=T,start=S}.
+            notify(check,[_,_]) -> {ok,0};
+            notify(item,[_,_,_,_]) -> {ok,0};
+            notify(stop,_) -> stopped;
+            notify(_,L) -> {sent,L}.
+
+            dispatch(A,I,1,C,F,_R) ->
+                P = prepare(A,I,8,C),
+                put(last,P),
+                ?MODULE:notify(F,[A,1,I,C]);
+            dispatch(A,I,2,C,F,R) ->
+                P = prepare(A,I,9,C),
+                put(last,P),
+                case ?MODULE:notify(R,[I,P]) of
+                    {ok,0} -> ?MODULE:notify(F,[A,2,I,C]);
+                    E -> E
+                end;
+            dispatch(A,I,3,C,F,_R) ->
+                case ?MODULE:notify(F,[A,3,I,C]) of
+                    {ok,0} ->
+                        #spec{types=T} = ?MODULE:info(A),
+                        K = case keys(T,I) of
+                                [H] -> H;
+                                L -> list_to_tuple(L)
+                            end,
+                        drop({A,K}), {done,0};
+                    E -> E
+                end;
+            dispatch(A,I,V,C,F,R) ->
+                prepare(A,I,C,R), ?MODULE:notify(F,[A,V,I,C]).
+            prepare(A,I,C,R) -> {A,I,C,R}.
+            keys([],I) -> I;
+            keys(T,I) -> T ++ I.
+            drop(V) -> put(last,V).
+
+            examine(Id,Row) ->
+                K = element(1,Row),
+                #spec{field=P,types=T,start=B} = ?MODULE:info(K),
+                if is_integer(P) ->
+                        New = build(Row,B),
+                        V = element(P,New),
+                        D = if B == 0 -> 7;
+                               true -> 1 + B - length(T)
+                            end,
+                        handle(K,Id,New,Row,D,P,V);
+                   true -> skip
+                end.
+            build({_,L},_) -> list_to_tuple(L).
+            handle(A,I,N,R,D,P,42) ->
+                case lists:member(unset,tuple_to_list(N)) of
+                    true -> skip;
+                    false ->
+                        prepare(A,I,P,10),
+                        X = update([{P,10}],D,R),
+                        drop(X),
+                        skip
+                end;
+            handle(_,_,_,_,_,_,_) -> skip.
+            update(V,D,R) -> {V,D,R}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projected_lists.erl"));
+        if (!Body("examine").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
+            || Body("handle").Count(op => Opcode(op) == TrimFrame) != 2
+            || !Body("dispatch").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongConsumedListRoots);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -9580,6 +9900,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedPrefixCalls();
         VerifyClosedPredicateReturns();
         VerifyPartialCallCopies();
+        VerifyDeferredLookupRoots();
+        VerifyCheckedEntryUpdates();
+        VerifyRelayedIndexProofs();
+        VerifyConsumedListRoots();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

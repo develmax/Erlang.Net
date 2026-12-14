@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2187 adds snmp_generic_mnesia. The same build matches 342 of 379 checked Windows images with no loss. Another 987 paths remain outside the sample. [Validation](validation/part-2187-checked-pair-projections/README.md).
+
 Part 2186 improves partial call setup and atom predicates in the direct emitter. The same build matches 812 of 858 checked Windows images with no loss. Another 508 paths remain outside the sample. [Validation](validation/part-2186-independent-call-inputs/README.md).
 
 Part 2185 improves exact predicates in the direct emitter. The same build matches 295 of 341 checked Windows images with no loss. Another 1,025 paths remain outside the sample. [Validation](validation/part-2185-redundant-branches/README.md).

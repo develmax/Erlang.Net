@@ -65,12 +65,14 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            if (setup > 0 && body[setup] is
+            BeamOperand? spine = null;
+            while (setup > 0 && body[setup] is
                 {
                     Definition.Opcode: PutList,
                     Operands: [var head, var tail, { Kind: BeamOperandParameters.X, TypeIndex: null } list]
                 }
-                && list.Value < arity.Value && !destinations.Contains((int)list.Value))
+                && (spine is { } needed ? SameProjectionRegister(needed, list)
+                    : list.Value < arity.Value && !destinations.Contains((int)list.Value)))
             {
                 flow ??= new BeamProjectionFlow(body);
                 // The outgoing cons holds these values after their stack slots die.
@@ -84,6 +86,16 @@ internal sealed partial class BeamModuleCompiler
                         sources.Add((int)input.Value);
                     }
                 }
+
+                // Consecutive constructors may overwrite the same X
+                // register. Follow only the tail reaching this cell.
+                if (tail is not { Kind: BeamOperandParameters.X, TypeIndex: null })
+                {
+                    break;
+                }
+
+                spine = tail;
+                setup--;
             }
 
             if (sources.Count != 0)

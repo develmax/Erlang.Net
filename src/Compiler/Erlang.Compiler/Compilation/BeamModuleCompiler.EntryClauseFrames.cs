@@ -931,7 +931,12 @@ internal sealed partial class BeamModuleCompiler
                                     Pattern: Erlang.Pattern.Variable,
                                     Value: var value
                                 } && AttributeLiteral.TryNormalizeConstant(value, out _)));
-                        if (constantTailBodies || independentDynamicFallback
+                        bool independentIntegerEffects = arms[0].Literals[0].Value is Integer
+                            && arms.Length + 1 == branches.Count && HasUnconditionalParameters(branches[^1].Clause)
+                            && branches[^1].Clause.Guard is null && CanEmitClosedTryTuple(function)
+                            && arms.All(arm => arm.Equalities.Count == 0 && arm.Clause.Body is Expr.Sequence or Expr.Case)
+                            && arms.Any(arm => ReadEntryListKeyGate(arm.Clause.Body, arm.Parameters) is not null);
+                        if (constantTailBodies || independentDynamicFallback || independentIntegerEffects
                             || branches.Skip(dispatchedCount).Any(branch => branch.Clause.Guard is not null))
                         {
                             sorted.Reverse().ToArray().CopyTo(order, 0);
@@ -2278,6 +2283,8 @@ internal sealed partial class BeamModuleCompiler
                             );
                         if (!registerTupleTail && (clause.Guard is not null || !TryEmitProtectedTaggedResult(clause.Body, parameters))
                             && !TryEmitPrefixedCallResultCase(clause.Body, parameters)
+                            && !(literalDispatch && clause.Guard is null && CanEmitClosedTryTuple(function)
+                                && TryEmitEntryListKeyGate(clause.Body, parameters, tupleMatchFailures))
                             && (cons.Count == 0 || !TryEmitListEntryComparisonCase(
                                 sourceFunction,
                                 clause,

@@ -1897,6 +1897,8 @@ internal sealed partial class BeamModuleCompiler(
             {
                 code = earlier;
             }
+
+            code = TrimRemainingConstructorInputs(code, labelCount) ?? code;
         }
 
         code = OrderFinalAssemblyTables(code, labelCount);

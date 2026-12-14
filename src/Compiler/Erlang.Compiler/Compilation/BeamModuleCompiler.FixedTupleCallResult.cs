@@ -59,6 +59,11 @@ internal sealed partial class BeamModuleCompiler
                     case Expr.If conditional:
                         PushClauses(conditional.Clauses);
                         break;
+                    case Expr.Call { Function: AutoImportNames.ListToTuple, Arguments.Count: 1 } conversion
+                        when arity is null && owner.ResolvesErlangBif(conversion):
+                        // Failure does not return. No particular arity follows from successful conversion.
+                        hasTuple = true;
+                        break;
                     case Expr.Call call when owner.IsKnownNonreturningLocalResult(call):
                         break;
                     case Expr.Call { Module: null, DynamicRemote: false } call:
