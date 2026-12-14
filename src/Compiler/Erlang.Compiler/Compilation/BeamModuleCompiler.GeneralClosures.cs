@@ -1521,10 +1521,10 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private bool TryEmitForwardedClosureArgumentTail(FunctionDefinition function)
+        private bool TryEmitForwardedClosureArgumentTail(FunctionDefinition function, int? failure = null)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
-                || function.Clauses is not [{ Guard: null, Body: Expr.Call call } clause]
+                || function.Clauses is not [{ Body: Expr.Call call } clause]
                 || function.Arity == 0 || call.Arguments.Count <= function.Arity
                 || call.Arguments.Count >= FirstReservedXRegister
                 || clause.Patterns.Any(pattern => pattern is not Erlang.Pattern.Variable))
@@ -1575,22 +1575,35 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            // An identity exit from a closed callback leaves the value
-            // unconstrained. Move the live input once before constructing
-            // the callback in the first argument register.
-            if (slot == 0 && incoming.Length == 1 && extra.Count == 0
-                && closure.Clauses is [_, .., { Guard: null, Body: Expr.Variable result } fallback]
+            // A fun_type annotation for a constrained result separates the
+            // make_fun from the swap. An identity exit leaves them adjacent
+            // and beam_block:swap_opt_block can retarget the definition.
+            bool identity = slot == incoming.Length - 1 && extra.Count == 0
+                && closure.Clauses is [.., { Guard: null, Body: Expr.Variable result } fallback]
                 && HasUnconditionalParameters(fallback)
-                && fallback.Patterns.OfType<Pattern.Variable>().Any(parameter => parameter.Name == result.Name))
+                && fallback.Patterns.OfType<Erlang.Pattern.Variable>().Any(parameter =>
+                    !IsWildcard(parameter) && parameter.Name == result.Name);
+            if (clause.Guard is not null)
             {
-                owner.EmitClosureAllocation(0, 1, 1);
+                if (!identity || failure is not int reject
+                    || ReadEntryTypeGuard(clause, clause.Guard) is not (var test, var input))
+                {
+                    return false;
+                }
+
+                EmitProjectionTest(test, input, reject);
+            }
+
+            if (identity)
+            {
+                owner.EmitClosureAllocation(0, incoming.Length, 1);
                 owner.MoveRegister(
                     XRegisterTag,
-                    0,
+                    slot,
                     XRegisterTag,
-                    1
+                    incoming.Length
                 );
-                EmitGeneralClosure(closure, heapChecked: true);
+                EmitGeneralClosure(closure, heapChecked: true, destination: slot);
                 EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count);
 
                 return true;

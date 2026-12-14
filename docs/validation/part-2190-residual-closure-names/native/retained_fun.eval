@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=retained_fun,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+F=M:wrap(one),G=F(two),{one,two,three}=G(three),
+12=M:select(12),{error,function_clause}=Reason(fun()->M:select(a) end),
+none=M:combine(x,skip),{x,y}=M:combine(x,y),{ignored,z}=M:call(skip,z),
+io:format("ok ~p~n",[M]),halt().

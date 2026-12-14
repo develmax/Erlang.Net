@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the 36 candidates and 12 related residuals. Keep the matching controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2190-residual-closure-names/README.md).
+
 Continue with the 36 candidates and 12 related residuals. Keep the matching controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2189-protected-entry-values/README.md).
 
 Continue on the 36 residual candidates, starting with shared guards and frame placement. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2188-guarded-application-calls/README.md).

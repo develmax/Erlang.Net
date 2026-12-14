@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2190 matches 297 of 345 Windows files with no file changes and 23 more matching functions. Another 1,021 paths remain outside the sample. [Validation](validation/part-2190-residual-closure-names/README.md).
+
 Part 2189 matches 297 of 345 Windows files with no file changes and 22 more matching functions. Another 1,021 paths remain outside the sample. [Validation](validation/part-2189-protected-entry-values/README.md).
 
 Part 2188 adds application. The same build matches 297 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2188-guarded-application-calls/README.md).

@@ -1084,6 +1084,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitConvertedRecordBranches(function)
                     || TryEmitGuardedPairContinuation(function, failure)
                     || TryEmitGuardedRecordRelay(function, failure)
+                    || function.Clauses is [{ Guard: not null }] && TryEmitForwardedClosureArgumentTail(function, failure)
                     || TryEmitTailClosureBatch(function)
                     || TryEmitFreshCallbackInput(function, failure)
                     || TryEmitForwardedTupleCallback(function, failure)
@@ -8758,14 +8759,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
-                                {
-                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Type: BitSegmentTypes.Integer,
-                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                        Size: Expr.Variable width
-                                    }
-                                }]
+                                        Value: Pattern.Variable number, Specification:
+                                        {
+                                            Type: BitSegmentTypes.Integer,
+                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                            Size: Expr.Variable width
+                                        }
+                                    }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result

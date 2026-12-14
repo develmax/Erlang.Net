@@ -2,6 +2,13 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // compile.erl can run cerl_inline after sys_core_inline. An explicit
+    // inline target list alone does not erase identity annotations.
+    internal bool ErasesCoreClosureIds
+    {
+        get; init;
+    }
+
     private Dictionary<(string Name, int Arity), FunctionDefinition>? automaticClosureSourceFunctions;
     private readonly Dictionary<(string Name, int Arity), bool> automaticClosureIdentities = [];
 
@@ -14,7 +21,9 @@ internal sealed partial class BeamModuleCompiler
     {
         if (!automaticCoreInlining || sourceModule is null)
         {
-            return null;
+            return ErasesCoreClosureIds && IsExhaustiveAnonymousClosure(closure) && HasOnlyAnonymousDefinitions(lexicalOwner)
+                ? LinearClosureName(lexicalOwner, coreOrdinal)
+                : null;
         }
 
         if (ReadLinearClosureIdentity(lexicalOwner, closure, coreOrdinal) is { } linear)
@@ -36,9 +45,49 @@ internal sealed partial class BeamModuleCompiler
             ordinal = 0;
         }
 
+        // cerl_inline:kill_id_anns discards the source identity on a
+        // residual fun. beam_core_to_ssa:uexpr visits the body before
+        // assigning the anonymous name. Use the postorder numbering of
+        // surviving definitions if no other construct reserves a name.
+        if (ordinal is null && IsExhaustiveAnonymousClosure(closure)
+            && HasOnlyAnonymousDefinitions(lexicalOwner))
+        {
+            ordinal = coreOrdinal;
+        }
+
         return ordinal is { } value
             ? FormattableString.Invariant($"-{lexicalOwner.Name}/{lexicalOwner.Arity}-anonymous-{value}-")
             : null;
+    }
+
+    private readonly Dictionary<FunctionDefinition, bool> onlyAnonymousDefinitions =
+        new(ReferenceEqualityComparer.Instance);
+
+    private bool HasOnlyAnonymousDefinitions(FunctionDefinition function)
+    {
+        if (onlyAnonymousDefinitions.TryGetValue(function, out bool known))
+        {
+            return known;
+        }
+
+        bool found = false;
+        foreach (var node in LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk))
+        {
+            if (node is Expr.Fun callback && IsExhaustiveAnonymousClosure(callback))
+            {
+                found = true;
+            }
+            else if (node is Expr.Fun or Expr.ListComprehension or Expr.MapComprehension
+                or Expr.BinaryComprehension or Expr.Receive or Expr.FunctionReference)
+            {
+                found = false;
+                break;
+            }
+        }
+
+        onlyAnonymousDefinitions[function] = found;
+
+        return found;
     }
 
     private int? ReadPredicateValueClosureOrdinal(FunctionDefinition owner, Expr.Fun closure)
@@ -413,18 +462,18 @@ internal sealed partial class BeamModuleCompiler
                         {
                             SelfName: null,
                             Clauses: [
-                                {
-                                    Guard: null,
-                                    Patterns: [
+                            {
+                                Guard: null,
+                                Patterns: [
                                                     Pattern.Variable { Name: not VariableScopeNames.Wildcard } handler,
                                                     Pattern.Variable { Name: not VariableScopeNames.Wildcard } accumulator
                                                 ],
-                                    Body: Expr.Apply
-                                    {
-                                        Function: Expr.Variable applied,
-                                        Arguments: [Expr.Variable argument]
-                                    }
+                                Body: Expr.Apply
+                                {
+                                    Function: Expr.Variable applied,
+                                    Arguments: [Expr.Variable argument]
                                 }
+                            }
                                         ]
                         },
                                     Expr.Variable seed,
@@ -501,7 +550,10 @@ internal sealed partial class BeamModuleCompiler
         // reserve a synthetic name for the caller's function-clause failure.
         head[selector] = new Pattern.Variable(VariableScopeNames.Wildcard);
 
-        return HasUnconditionalParameters(first with { Patterns = head });
+        return HasUnconditionalParameters(first with
+        {
+            Patterns = head
+        });
     }
 
     private static bool IsTotalAnonymousClosure(Expr.Fun closure) => closure.SelfName is null

@@ -319,6 +319,7 @@ public static partial class CodeGeneration
             inlineListFunctions: inlineListFunctions
         )
         {
+            ErasesCoreClosureIds = automaticInlining,
             CoreMapCallsEnabled = coreMapCallsEnabled
         }.Emit(
             functions,

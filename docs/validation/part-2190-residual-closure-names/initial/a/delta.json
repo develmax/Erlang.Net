@@ -1,0 +1,258 @@
+{
+  "beam_block": {
+    "total": 29,
+    "equal": 5,
+    "old": 4,
+    "gained": [
+      "'-collect_block/2-anonymous-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-collect_block/2-anonymous-0-'/1",
+      "'-collect_block/2-fun-0-'/1",
+      "collect_block/2"
+    ]
+  },
+  "beam_jump": {
+    "total": 57,
+    "equal": 11,
+    "old": 6,
+    "gained": [
+      "'-classify_labels/3-anonymous-0-'/3",
+      "'-opt/3-anonymous-0-'/1",
+      "'-share/1-anonymous-0-'/1",
+      "'-share_1/6-anonymous-0-'/1",
+      "'-share_1/6-anonymous-1-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-classify_labels/3-anonymous-0-'/3",
+      "'-classify_labels/3-fun-0-'/3",
+      "'-opt/2-anonymous-0-'/2",
+      "'-opt/2-fun-0-'/2",
+      "'-opt/3-anonymous-0-'/1",
+      "'-opt/3-fun-0-'/1",
+      "'-share/1-anonymous-0-'/1",
+      "'-share/1-fun-0-'/1",
+      "'-share_1/6-anonymous-0-'/1",
+      "'-share_1/6-anonymous-1-'/3",
+      "'-share_1/6-fun-0-'/1",
+      "'-share_1/6-fun-1-'/3",
+      "classify_labels/3",
+      "opt/2",
+      "opt/3",
+      "share/1",
+      "share_1/6"
+    ]
+  },
+  "beam_ssa_bc_size": {
+    "total": 46,
+    "equal": 5,
+    "old": 4,
+    "gained": [
+      "'-call_size_func/2-anonymous-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-call_size_func/2-anonymous-0-'/1",
+      "'-call_size_func/2-fun-0-'/1",
+      "call_size_func/2"
+    ]
+  },
+  "beam_ssa_bsm": {
+    "total": 95,
+    "equal": 11,
+    "old": 8,
+    "gained": [
+      "'-aca_enable_reuse/5-anonymous-0-'/3",
+      "'-amb_1/3-anonymous-0-'/3",
+      "'-ccc_1/4-anonymous-0-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-aca_enable_reuse/5-anonymous-0-'/3",
+      "'-aca_enable_reuse/5-fun-0-'/3",
+      "'-add_unopt_binary_info/5-anonymous-0-'/4",
+      "'-add_unopt_binary_info/5-anonymous-1-'/5",
+      "'-add_unopt_binary_info/5-fun-0-'/4",
+      "'-add_unopt_binary_info/5-fun-1-'/5",
+      "'-amb_1/3-anonymous-0-'/3",
+      "'-amb_1/3-fun-0-'/3",
+      "'-annotate_context_parameters/2-anonymous-0-'/3",
+      "'-annotate_context_parameters/2-fun-0-'/3",
+      "'-ccc_1/4-anonymous-0-'/3",
+      "'-ccc_1/4-fun-0-'/3",
+      "aca_enable_reuse/5",
+      "add_unopt_binary_info/5",
+      "amb_1/3",
+      "annotate_context_parameters/2",
+      "ccc_1/4"
+    ]
+  },
+  "beam_ssa_dead": {
+    "total": 88,
+    "equal": 14,
+    "old": 13,
+    "gained": [
+      "'-update_successors/3-anonymous-0-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-update_successors/3-anonymous-0-'/3",
+      "'-update_successors/3-fun-0-'/3",
+      "update_successors/3"
+    ]
+  },
+  "beam_ssa_destructive_update": {
+    "total": 72,
+    "equal": 9,
+    "old": 8,
+    "gained": [
+      "'-patch_instructions/5-anonymous-1-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-patch_instructions/5-anonymous-0-'/3",
+      "'-patch_instructions/5-anonymous-1-'/2",
+      "'-patch_instructions/5-anonymous-2-'/4",
+      "'-patch_instructions/5-anonymous-3-'/4",
+      "'-patch_instructions/5-anonymous-4-'/3",
+      "'-patch_instructions/5-fun-0-'/3",
+      "'-patch_instructions/5-fun-1-'/2",
+      "'-patch_instructions/5-fun-2-'/4",
+      "'-patch_instructions/5-fun-3-'/4",
+      "'-patch_instructions/5-fun-4-'/3",
+      "patch_instructions/5"
+    ]
+  },
+  "beam_ssa_lint": {
+    "total": 46,
+    "equal": 8,
+    "old": 6,
+    "gained": [
+      "'-vvars_terminator_1/3-anonymous-1-'/3",
+      "'-vvars_terminator_1/3-anonymous-2-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-vvars_terminator_1/3-anonymous-1-'/3",
+      "'-vvars_terminator_1/3-anonymous-2-'/2",
+      "'-vvars_terminator_1/3-fun-1-'/3",
+      "'-vvars_terminator_1/3-fun-2-'/2",
+      "vvars_terminator_1/3"
+    ]
+  },
+  "beam_ssa_ss": {
+    "total": 66,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "beam_trim": {
+    "total": 49,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-is_safe_label_block/1-anonymous-0-'/1",
+      "'-is_safe_label_block/1-fun-0-'/1",
+      "'-is_too_expensive_fun/1-anonymous-0-'/3",
+      "'-is_too_expensive_fun/1-anonymous-1-'/3",
+      "'-is_too_expensive_fun/1-fun-0-'/3",
+      "'-is_too_expensive_fun/1-fun-1-'/3",
+      "is_safe_label_block/1",
+      "is_too_expensive_fun/1"
+    ]
+  },
+  "cerl_trees": {
+    "total": 38,
+    "equal": 16,
+    "old": 14,
+    "gained": [
+      "'-mapfold/3-anonymous-0-'/2",
+      "'-size/1-anonymous-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-depth/1-anonymous-0-'/2",
+      "'-depth/1-fun-0-'/2",
+      "'-depth_1/1-anonymous-0-'/2",
+      "'-depth_1/1-fun-0-'/2",
+      "'-mapfold/3-anonymous-0-'/2",
+      "'-mapfold/3-fun-0-'/2",
+      "'-size/1-anonymous-0-'/2",
+      "'-size/1-fun-0-'/2",
+      "depth/1",
+      "depth_1/1",
+      "mapfold/3",
+      "size/1"
+    ]
+  },
+  "core_lint": {
+    "total": 76,
+    "equal": 12,
+    "old": 11,
+    "gained": [
+      "'-clauses/5-anonymous-0-'/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-bitstr_list/3-anonymous-0-'/3",
+      "'-bitstr_list/3-fun-0-'/3",
+      "'-clauses/5-anonymous-0-'/5",
+      "'-clauses/5-fun-0-'/5",
+      "'-expr_list/3-anonymous-0-'/3",
+      "'-expr_list/3-fun-0-'/3",
+      "'-gbitstr_list/3-anonymous-0-'/3",
+      "'-gbitstr_list/3-fun-0-'/3",
+      "'-gexpr_list/3-anonymous-0-'/3",
+      "'-gexpr_list/3-fun-0-'/3",
+      "'-module_defs/3-anonymous-0-'/3",
+      "'-module_defs/3-fun-0-'/3",
+      "bitstr_list/3",
+      "clauses/5",
+      "expr_list/3",
+      "gbitstr_list/3",
+      "gexpr_list/3",
+      "module_defs/3"
+    ]
+  },
+  "rec_env": {
+    "total": 33,
+    "equal": 9,
+    "old": 7,
+    "gained": [
+      "'-new_key/1-anonymous-0-'/1",
+      "'-new_keys/2-anonymous-0-'/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-bind_recursive/4-anonymous-0-'/4",
+      "'-bind_recursive/4-anonymous-1-'/3",
+      "'-bind_recursive/4-fun-0-'/4",
+      "'-bind_recursive/4-fun-1-'/3",
+      "'-new_key/1-anonymous-0-'/1",
+      "'-new_key/1-fun-0-'/1",
+      "'-new_keys/2-anonymous-0-'/1",
+      "'-new_keys/2-fun-0-'/1",
+      "bind_recursive/4",
+      "new_key/1",
+      "new_keys/2"
+    ]
+  },
+  "sys_coverage": {
+    "total": 47,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-transform/2-anonymous-0-'/5",
+      "'-transform/2-fun-0-'/5",
+      "transform/2"
+    ]
+  }
+}

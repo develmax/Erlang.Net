@@ -10106,6 +10106,82 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongResidualClosureNames = "Erasing Core identifiers must preserve nested postorder and keep the no_inline path independent.";
+
+    private static void VerifyResidualClosureNames()
+    {
+        const string source = """
+            -module(residual_fun).
+            -export([wrap/1,select/1,combine/2,call/2]).
+            -compile(inline).
+            wrap(X) -> fun(Y) -> fun(Z) -> {X,Y,Z} end end.
+            select(N) when is_integer(N) -> call(fun(X) -> X end,N).
+            combine(_,skip) -> none;
+            combine(X,Y) -> call(fun(V) -> {X,V} end,Y).
+            call(F,V) when is_function(F,1) -> F(V);
+            call(_,V) -> {ignored,V}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "residual_fun.erl"));
+        object original = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("-compile(inline).", "-compile(no_inline).", StringComparison.Ordinal),
+            "residual_fun.erl"
+        ));
+        var retained = Items(original, "Functions").Select(item => (string)Property(item, "Name")).ToArray();
+        if (Body("-wrap/1-anonymous-0-").Length == 0 || Body("-wrap/1-anonymous-1-").Length == 0
+            || Body("-combine/2-anonymous-0-").Length == 0
+            || !retained.Contains("-wrap/1-fun-0-") || !retained.Contains("-wrap/1-fun-1-")
+            || !retained.Contains("-combine/2-fun-0-"))
+        {
+            throw new InvalidOperationException(WrongResidualClosureNames);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCombinedInlineOptions = "Only the automatic inliner discards the callback identity and a closed tail argument needs no frame.";
+
+    private static void VerifyCombinedInlineOptions()
+    {
+        const string source = """
+            -module(mixed_callbacks).
+            -export([invoke/2,hold/2]).
+            -compile([{inline,[helper/1]},inline]).
+            invoke(A,B) when is_integer(A) -> deliver(A,fun(X) -> X end,B).
+            hold(A,B) -> deliver(A,fun(X) -> {A,X} end,B).
+            deliver(skip,_,_) -> ignored;
+            deliver(A,F,B) when is_function(F,1) -> {helper(A),F(B)}.
+            helper(X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mixed_callbacks.erl"));
+        object targeted = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("},inline]).", "}]).", StringComparison.Ordinal),
+            "mixed_callbacks.erl"
+        ));
+        var names = Items(targeted, "Functions").Select(item => (string)Property(item, "Name")).ToArray();
+        if (Body("-invoke/2-anonymous-0-").Length == 0 || Body("-hold/2-anonymous-0-").Length == 0
+            || !names.Contains("-invoke/2-fun-0-") || !names.Contains("-hold/2-fun-0-")
+            || Body("invoke").Any(op => Opcode(op) == Allocate || Opcode(op) == AllocateHeap || Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongCombinedInlineOptions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -10293,6 +10369,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOutcomeRowFields();
         VerifyRecursiveMapInputs();
         VerifyProtectedEntryValues();
+        VerifyResidualClosureNames();
+        VerifyCombinedInlineOptions();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();
