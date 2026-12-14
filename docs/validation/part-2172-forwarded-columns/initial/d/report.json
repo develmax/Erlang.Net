@@ -1,0 +1,45 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 5,
+  "Counts": {
+    "Different": 4,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_cl_parse.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_cl_parse.erl",
+      "Detail": "Original length 34288, generated length 34476. AtU8 907-\u003E909, Code 1905-\u003E2073, ImpT 412-\u003E436, ExpT 40-\u003E40, FunT 100-\u003E100, LitT 14154-\u003E14154, LocT 136-\u003E124, Attr 39-\u003E39, Line 104-\u003E106",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\gen_tcp.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\gen_tcp.erl",
+      "Detail": "Original length 22288, generated length 22420. AtU8 385-\u003E394, Code 2208-\u003E2319, ImpT 160-\u003E172, ExpT 196-\u003E196, LocT 40-\u003E40, Attr 39-\u003E39, Line 170-\u003E172",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\reltool-1.1\\ebin\\reltool.beam",
+      "Status": "Equal",
+      "Source": "lib\\reltool-1.1\\src\\reltool.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_standard_mib.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmp_standard_mib.erl",
+      "Detail": "Original length 22504, generated length 22612. AtU8 1713-\u003E1713, Code 4221-\u003E4335, ImpT 544-\u003E544, ExpT 700-\u003E700, FunT 124-\u003E124, LocT 184-\u003E184, Attr 64-\u003E64, Type 14-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\ssl_session.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\ssl_session.erl",
+      "Detail": "Original length 19704, generated length 19928. AtU8 771-\u003E790, Code 1956-\u003E2147, ImpT 184-\u003E196, ExpT 88-\u003E88, FunT 28-\u003E28, LocT 136-\u003E136, Attr 39-\u003E39, Type 20-\u003E18",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

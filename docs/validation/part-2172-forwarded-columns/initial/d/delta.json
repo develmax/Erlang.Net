@@ -1,0 +1,123 @@
+{
+  "dialyzer_cl_parse": {
+    "total": 14,
+    "equal": 12,
+    "old": 7,
+    "gained": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "start/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "start/0"
+    ]
+  },
+  "gen_tcp": {
+    "total": 19,
+    "equal": 12,
+    "old": 9,
+    "gained": [
+      "accept/1",
+      "controlling_process/2",
+      "fdopen/2",
+      "recv/2"
+    ],
+    "lost": [
+      "recv/3"
+    ],
+    "changed": [
+      "accept/1",
+      "controlling_process/2",
+      "fdopen/2",
+      "recv/2",
+      "recv/3"
+    ]
+  },
+  "reltool": {
+    "total": 27,
+    "equal": 27,
+    "old": 13,
+    "gained": [
+      "'-apply_fun/3-lc$^0/1-0-'/1",
+      "apply_fun/3",
+      "create_target/2",
+      "eval_server/3",
+      "get_config/3",
+      "get_rel/2",
+      "get_script/2",
+      "get_server/1",
+      "get_status/1",
+      "get_target_spec/1",
+      "start/1",
+      "start_link/1",
+      "start_server/1",
+      "stop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-apply_fun/3-lc$^0/1-0-'/1",
+      "apply_fun/3",
+      "create_target/2",
+      "eval_server/3",
+      "get_config/3",
+      "get_rel/2",
+      "get_script/2",
+      "get_server/1",
+      "get_status/1",
+      "get_target_spec/1",
+      "start/1",
+      "start_link/1",
+      "start_server/1",
+      "stop/1"
+    ]
+  },
+  "snmp_standard_mib": {
+    "total": 73,
+    "equal": 63,
+    "old": 61,
+    "gained": [
+      "configure/1",
+      "reconfigure/1"
+    ],
+    "lost": [],
+    "changed": [
+      "configure/1",
+      "reconfigure/1"
+    ]
+  },
+  "ssl_session": {
+    "total": 18,
+    "equal": 14,
+    "old": 5,
+    "gained": [
+      "client_select_session/5",
+      "do_client_select_session/5",
+      "is_new/2",
+      "is_owncert/2",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "select_session/4",
+      "valid_session/2"
+    ],
+    "lost": [],
+    "changed": [
+      "client_select_session/5",
+      "do_client_select_session/5",
+      "is_new/2",
+      "is_owncert/2",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "select_session/4",
+      "valid_session/2"
+    ]
+  }
+}

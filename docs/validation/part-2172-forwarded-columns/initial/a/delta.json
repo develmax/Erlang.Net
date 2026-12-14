@@ -1,0 +1,112 @@
+{
+  "erl_internal": {
+    "total": 28,
+    "equal": 28,
+    "old": 18,
+    "gained": [
+      "'-get_optional_callbacks/1-lc$^0/1-0-'/1",
+      "'-module_predef_func_beh_info/2-lc$^0/1-0-'/1",
+      "'-predefined_functions/1-lc$^1/1-1-'/1",
+      "'-predefined_functions/1-lc$^2/1-2-'/1",
+      "'-predefined_functions/1-lc$^3/1-3-'/1",
+      "is_fa_list/1",
+      "make_list/1",
+      "module_predef_func_beh_info/2",
+      "predefined_functions/1",
+      "type_test/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_optional_callbacks/1-lc$^0/1-0-'/1",
+      "'-module_predef_func_beh_info/2-lc$^0/1-0-'/1",
+      "'-predefined_functions/1-lc$^1/1-1-'/1",
+      "'-predefined_functions/1-lc$^2/1-2-'/1",
+      "'-predefined_functions/1-lc$^3/1-3-'/1",
+      "is_fa_list/1",
+      "make_list/1",
+      "module_predef_func_beh_info/2",
+      "predefined_functions/1",
+      "type_test/2"
+    ]
+  },
+  "snmpm_conf": {
+    "total": 51,
+    "equal": 37,
+    "old": 25,
+    "gained": [
+      "append_agents_config/2",
+      "append_manager_config/2",
+      "append_users_config/2",
+      "append_usm_config/2",
+      "read_agents_config/1",
+      "read_manager_config/1",
+      "read_users_config/1",
+      "read_usm_config/1",
+      "write_agents_config/3",
+      "write_manager_config/3",
+      "write_users_config/3",
+      "write_usm_config/3"
+    ],
+    "lost": [],
+    "changed": [
+      "append_agents_config/2",
+      "append_manager_config/2",
+      "append_users_config/2",
+      "append_usm_config/2",
+      "read_agents_config/1",
+      "read_manager_config/1",
+      "read_users_config/1",
+      "read_usm_config/1",
+      "write_agents_config/3",
+      "write_manager_config/3",
+      "write_users_config/3",
+      "write_usm_config/3"
+    ]
+  },
+  "ssl_alert": {
+    "total": 16,
+    "equal": 16,
+    "old": 8,
+    "gained": [
+      "alert_format/4",
+      "alert_txt/1",
+      "decode/3",
+      "own_alert_format/1",
+      "own_alert_format/4",
+      "own_alert_format_depth/1",
+      "own_alert_txt/1",
+      "reason_code/4"
+    ],
+    "lost": [],
+    "changed": [
+      "alert_format/4",
+      "alert_txt/1",
+      "decode/3",
+      "own_alert_format/1",
+      "own_alert_format/4",
+      "own_alert_format_depth/1",
+      "own_alert_txt/1",
+      "reason_code/4"
+    ]
+  },
+  "sys_core_fold_lists": {
+    "total": 5,
+    "equal": 5,
+    "old": 2,
+    "gained": [
+      "'-call/4-anonymous-0-'/4",
+      "'-call/4-anonymous-1-'/4",
+      "call/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-call/4-anonymous-0-'/4",
+      "'-call/4-anonymous-1-'/4",
+      "'-call/4-fun-0-'/4",
+      "'-call/4-fun-1-'/4",
+      "call/4",
+      "function_clause/2",
+      "match_fail/2"
+    ]
+  }
+}

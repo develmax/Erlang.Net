@@ -1,0 +1,62 @@
+{
+  "ex_notificationMessage": {
+    "total": 21,
+    "equal": 21,
+    "old": 11,
+    "gained": [
+      "'-create_buttons/3-fun-0-'/2",
+      "'-create_buttons/3-fun-4-'/2",
+      "'-create_buttons/3-inlined-0-'/1",
+      "'-create_buttons/3-inlined-3-'/1",
+      "'-create_buttons/3-lc$^1/1-1-'/1",
+      "'-create_buttons/3-lc$^2/1-2-'/3",
+      "'-create_buttons/3-lc$^3/1-4-'/2",
+      "create_buttons/3",
+      "do_init/1",
+      "handle_event/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-create_buttons/3-fun-0-'/2",
+      "'-create_buttons/3-fun-4-'/2",
+      "'-create_buttons/3-fun-4-'/3",
+      "'-create_buttons/3-inlined-0-'/1",
+      "'-create_buttons/3-inlined-1-'/1",
+      "'-create_buttons/3-inlined-3-'/1",
+      "'-create_buttons/3-lc$^1/1-1-'/1",
+      "'-create_buttons/3-lc$^2/1-2-'/3",
+      "'-create_buttons/3-lc$^3/1-4-'/2",
+      "create_buttons/3",
+      "do_init/1",
+      "handle_event/2"
+    ]
+  },
+  "ssh_lsocket": {
+    "total": 17,
+    "equal": 16,
+    "old": 7,
+    "gained": [
+      "controlling_process/3",
+      "get_lsocket/3",
+      "listen/2",
+      "provide_lsocket/4",
+      "ssh_dbg_comment/2",
+      "ssh_dbg_format/3",
+      "start_link/4",
+      "try_listen/4",
+      "wait_for_acceptor_sup/2"
+    ],
+    "lost": [],
+    "changed": [
+      "controlling_process/3",
+      "get_lsocket/3",
+      "listen/2",
+      "provide_lsocket/4",
+      "ssh_dbg_comment/2",
+      "ssh_dbg_format/3",
+      "start_link/4",
+      "try_listen/4",
+      "wait_for_acceptor_sup/2"
+    ]
+  }
+}

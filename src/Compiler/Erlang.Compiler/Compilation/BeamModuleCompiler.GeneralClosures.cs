@@ -1627,13 +1627,45 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            // Keep the incoming value in X0 through the heap check and closure creation.
+            // beam_ssa_codegen emits fun_type only for a known result.
+            // With no annotation between make_fun and the swap, beam_block
+            // can move the incoming argument first and write directly to X0.
+            var key = (reference.Reference.Name, reference.Reference.Arity);
+            bool untyped = !owner.IsDeclaredNative(key) && localFunctions.TryGetValue(key, out var target)
+                && target.Clauses.All(row => HasOpaqueCallResult(row.Body));
             owner.EmitClosureAllocation(0, 1, 1);
-            owner.EmitDeclaredFunctionReference(reference.Reference, reference.Entry, 1);
-            owner.EmitOrderedTailMoves([(0, 1), (1, 0)], []);
+            if (untyped)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitDeclaredFunctionReference(reference.Reference, reference.Entry, 0);
+            }
+            else
+            {
+                owner.EmitDeclaredFunctionReference(reference.Reference, reference.Entry, 1);
+                owner.EmitOrderedTailMoves([(0, 1), (1, 0)], []);
+            }
+
             EmitRegisterTailTarget(call with { Module = tail.Module }, call.Arguments.Count);
 
             return true;
+        }
+
+        private static bool HasOpaqueCallResult(Expr expression)
+        {
+            // The catch-all arm in beam_call_types:types/3 returns any().
+            const string mathModule = "math";
+            Expr last = expression is Expr.Sequence sequence ? sequence.Items[^1] : expression;
+
+            return last is Expr.Call
+            {
+                DynamicRemote: false,
+                Module: not (null or ErlangModuleNames.Module or ListModuleNames.Module or MapModuleNames.Module or mathModule)
+            };
         }
 
         private bool TryEmitRegisterCapturedClosure(FunctionDefinition function)

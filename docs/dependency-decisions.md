@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2172 reuses C# closure construction, entry proofs, branch emitters, list lowering and SDK collections. Pinned Apache-2.0 OTP beam_call_types, beam_ssa_codegen, beam_block, beam_ssa_pre_codegen, beam_trim, beam_z and v3_core guide callback type annotations, saved arguments, stack planning, lines and comprehensions. No new library. [Validation](validation/part-2172-forwarded-columns/README.md).
+
 Part 2171 reuses the C# emitter, integer dispatch, constructor planner, closed call analysis and SDK collections. Pinned Apache-2.0 OTP v3_core, beam_ssa_type, beam_ssa_alias, beam_ssa_pre_codegen and beam_jump guide range proofs, update ownership, register assignment and shared returns. No new library. [Validation](validation/part-2171-column-guards/README.md).
 
 Part 2170 reuses the C# emitter, register allocator, shared constructor planner and SDK collections. Pinned Apache-2.0 OTP sys_core_inline, v3_core, beam_ssa_type, beam_ssa_pre_codegen and beam_trim guide substitutions, binary ownership and frame planning. No new library. [Validation](validation/part-2170-inline-reductions/README.md).

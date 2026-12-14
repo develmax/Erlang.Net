@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=ssh_lsocket,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[connections]=M:ssh_dbg_trace_points(),[c]=M:ssh_dbg_flags(connections),
+{error,function_clause}=Reason(fun()->M:ssh_dbg_flags(unrecognized) end),
+{skip,[{port,42}]}=M:ssh_dbg_format(tcp,{call,{M,listen,[42,[]]}},[]),
+{[_Title,_Info],[]}=M:ssh_dbg_format(tcp,{return_from,{M,listen,2},{ok,sock}},[{port,42}]),
+[_]=M:ssh_dbg_format(connections,{call,{M,try_listen,[42,[],1,4]}}),
+undefined=whereis(ssh_lsocket_sup),{error,{no_provider_pid,ssh_not_started}}=M:get_lsocket(localhost,0,#{}),
+io:format("ok ~p~n",[M]),halt().

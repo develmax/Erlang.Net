@@ -16,6 +16,17 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (GeneralEmitter.ExtractMappedEffects(
+            this,
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } mappedEffect)
+        {
+            return mappedEffect;
+        }
+
         if (ExtractMappedField(function, location, declared) is { } mappedField)
         {
             return mappedField;
@@ -1150,6 +1161,8 @@ internal sealed partial class BeamModuleCompiler
             || !dynamicRemoteSource && source is not (Expr.Variable or Expr.Call { DynamicRemote: false })
                 && !(discarded && IsComputedDiscardedListSource(source))
                 && !recordFieldSource
+                && !(independent && !discarded && appendTail is null
+                    && HasProjectedAppendGenerator(parentClause, comprehension, localFunctions))
                 && !(independent && !discarded && !generator.Strict && SsaTypeInferenceEnabled
                     && !ModuleOptimizationDisabled && appendTail is null
                     && IsFixedListComprehensionBinding(parentClause, comprehension))
@@ -1452,7 +1465,9 @@ internal sealed partial class BeamModuleCompiler
             && localFunctions.TryGetValue((factory.Function, 0), out var producerDefinition)
             && producerDefinition.Clauses is [{ Guard: null, Patterns: [], Body: var literalList }]
             && IsProperProducerBody(literalList);
-        bool properSource = provenCells || closedListSource || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
+        bool properSource = provenCells || closedListSource
+            || independent && !discarded && appendTail is null && HasProjectedAppendGenerator(parentClause, comprehension, localFunctions)
+            || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
                 && source is Expr.Call { Module: null, DynamicRemote: false, Arguments: [_, var seedList] } fold
                 && IsNilExpression(seedList) && !IsDeclaredNative((fold.Function, 2))
@@ -1748,6 +1763,32 @@ internal sealed partial class BeamModuleCompiler
         if (effect is Expr.Call { DynamicRemote: false } or Expr.Apply { Function: Expr.Variable })
         {
             return pattern is Pattern.Variable || pattern is Pattern.Tuple && IsRecursiveListPattern(pattern);
+        }
+
+        // The result is ignored, but the comparison and the right hand
+        // side of andalso belong to the same accepting generator clause.
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && pattern is Pattern.Variable head && head.Name != VariableScopeNames.Wildcard
+            && source is Expr.Call { DynamicRemote: false, Function: AutoImportNames.MapGet, Arguments.Count: 2 } lookup
+            && ResolvesErlangBif(lookup)
+            && effect is Expr.Binary
+            {
+                Operator: ErlangOperators.AndAlso,
+                Left: Expr.Binary
+                {
+                    Operator: ErlangOperators.ExactNotEqual,
+                    Left: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable argument] },
+                    Right: Expr.Literal
+                },
+                Right: Expr.Call
+                {
+                    DynamicRemote: false, Arguments: [
+                    Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Literal, Right: Expr.Variable input }]
+                }
+            }
+            && input.Name == head.Name && argument.Name == head.Name)
+        {
+            return true;
         }
 
         if (IsDiscardedLexicalListEffect(comprehension))

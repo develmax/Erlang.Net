@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=applied_queries,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{one,two,{converted,three}}=M:query(one,{M,two},three),
+{two,one,{converted,three}}=M:resolve(one,{M,two},three),
+{error,{badmatch,bad}}=Reason(fun()->M:query(one,bad,three) end),
+{error,badarg}=Reason(fun()->M:query(one,{123,two},three) end),
+io:format("ok ~p~n",[M]),halt().

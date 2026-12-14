@@ -5458,6 +5458,204 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongForwardedReference = "A local function reference requires a heap reservation before construction. External references remain literal.";
+
+    private static void VerifyForwardedReference()
+    {
+        const string source = """
+            -module(forwarded_ref).
+            -export([walk/1, other/1, wrap/1, unsafe/1, open/1, direct/1, render/1]).
+            walk(List) -> lists:map(fun pair/1, List).
+            render(List) -> lists:map(fun text/1, List).
+            text(X) -> io_lib:format("~p",[X]).
+            pair(X) -> {value,X}.
+            other(List) -> lists:map(fun erlang:is_integer/1,List).
+            wrap(List) when is_list(List) ->
+                F=fun(X) -> classify(List,X) end,
+                F.
+            classify([],X) -> {empty,X};
+            classify(Else,X) -> {Else,X}.
+            unsafe(List) when is_list(List) ->
+                F=fun(List) -> choose(List) end,
+                F.
+            open(List) when is_list(List) ->
+                F=fun() -> choose(List) end,
+                F.
+            direct(X) -> choose(X).
+            choose([]) -> empty;
+            choose(X) -> {other,X}.
+            """;
+        object code = ReadExportReferences(CodeGeneration.CompileBeamModule(source, "forwarded_ref.erl"));
+        var walk = Body("walk");
+        int heap = Array.FindIndex(walk, op => Opcode(op) == TestHeap);
+        if (heap < 0 || Array.FindIndex(walk, op => Opcode(op) == MakeFun) <= heap
+            || !walk.Any(op => Opcode(op) == Swap)
+            || Body("render").Any(op => Opcode(op) == Swap)
+            || !Body("render").Any(op => Opcode(op) == MakeFun)
+            || Body("other").Any(op => Opcode(op) == MakeFun)
+            || !Body("choose").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongForwardedReference);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongAppliedQueries = "Only the ordered query may trim after preserving its receiver and before converting the last argument.";
+
+    private static void VerifyAppliedQueries()
+    {
+        const string source = """
+            -module(applied_queries).
+            -export([query/3, finish/3, resolve/3]).
+            query(A,B,C) ->
+                {Target,Data}=lookup(B,A),
+                Target:finish(A,Data,convert(C)).
+            resolve(A,B,C) ->
+                {Target,Data}=lookup(B,A),
+                Target:finish(Data,A,convert(C)).
+            lookup(B,_A) -> B.
+            convert(C) -> {converted,C}.
+            finish(A,B,C) -> {A,B,C}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "applied_queries.erl"));
+        if (Body("query").Count(op => Opcode(op) == TrimFrame) != 1
+            || Body("resolve").Any(op => Opcode(op) == TrimFrame)
+            || !Body("query").Any(op => Opcode(op) == TailDynamicApply))
+        {
+            throw new InvalidOperationException(WrongAppliedQueries);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMapContinuation = "A short circuit must lift both list branches and preserve the predicate closure.";
+
+    private static void VerifyMapContinuation()
+    {
+        const string source = """
+            -module(map_continuation).
+            -export([process/2, guarded/2]).
+            process(Arg,Items) ->
+                case is_map_key(a,Arg) andalso lists:all(fun(X)->is_integer(X) end, Items) of
+                    true -> [X+1 || X <- Items];
+                    false -> [Y || {ok,Y} <- Items]
+                end.
+            guarded(Arg,Items) when is_map_key(a,Arg) -> [V || {ok,V} <- Items];
+            guarded(_,_) -> none.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "map_continuation.erl"));
+        if (Body("process").Count(op => Opcode(op) == TailLocalCallWithFrame) != 2
+            || !Body("process").Any(op => Opcode(op) == MakeFun)
+            || !Body("guarded").Any(op => Opcode(op) == TailLocalCall))
+        {
+            throw new InvalidOperationException(WrongMapContinuation);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongForwardedLimit = "Only a wrapper with one proven incoming limit may replace its last argument by that limit.";
+
+    private static void VerifyForwardedLimit()
+    {
+        const string source = """
+            -module(forwarded_limit).
+            -export([single/2,short/2,long/2]).
+            single(A,B) -> start(A,B,5).
+            short(A,B) -> run(A,B,3).
+            long(A,B) -> run(A,B,7).
+            start(A,B,Limit) -> loop(A,B,1,Limit).
+            run(A,B,Limit) -> loop(A,B,1,Limit).
+            loop(A,B,N,Max) ->
+                case test(A,B) of
+                    {retry,yes} when N<Max ->
+                        save(2*N),
+                        loop(A,B,N+1,Max);
+                    Other -> Other
+                end.
+            test(repeat,_) -> {retry,yes};
+            test(_,B) -> B.
+            save(X) -> put(attempt,X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "forwarded_limit.erl"));
+        var constant = Items(Body("start").First(op => Opcode(op) == Move), "Operands").First();
+        var variable = Items(Body("run").First(op => Opcode(op) == Move), "Operands").First();
+        if (Value(constant) != 5 || (string)Property(variable, "Kind") != "x" || Value(variable) != 2)
+        {
+            throw new InvalidOperationException(WrongForwardedLimit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongKeyEffectArgument = "The side effect result must be replaced by the literal passed to the continuation.";
+
+    private static void VerifyKeyEffectArgument()
+    {
+        const string source = """
+            -module(key_effect).
+            -export([eval/1]).
+            eval(M) when is_map_key(stop,M) -> erase_flag(flag), done(ok);
+            eval(M) ->
+                M1=case is_map_key(a,M) andalso lists:all(fun(X)->is_integer(X) end,maps:get(a,M)) of
+                    true -> M#{b=>1};
+                    false -> M
+                end,
+                case maps:get(t,M1,none) of
+                    x -> {x,M1};
+                    y -> {y,M1};
+                    _ -> {z,M1}
+                end.
+            erase_flag(Key) -> erlang:erase(Key).
+            done(X) -> {done,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "key_effect.erl"));
+        var body = Body("eval");
+        int tail = Array.FindIndex(body, op => Opcode(op) == TailLocalCallWithFrame);
+        if (tail < 1 || Opcode(body[tail - 1]) != Move || !CopiesToX0(body[tail - 1], "atom"))
+        {
+            throw new InvalidOperationException(WrongKeyEffectArgument);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -5576,6 +5774,11 @@ internal static class BeamCallArgumentKillsChecks
         VerifySharedPrefixLeaves();
         VerifyReturningRanges();
         VerifyRetainedUpdateInput();
+        VerifyForwardedReference();
+        VerifyAppliedQueries();
+        VerifyMapContinuation();
+        VerifyForwardedLimit();
+        VerifyKeyEffectArgument();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

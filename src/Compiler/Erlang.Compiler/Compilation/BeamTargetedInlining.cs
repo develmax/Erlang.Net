@@ -299,6 +299,8 @@ internal static class BeamTargetedInlining
         var recursiveListDispatches = new Dictionary<(string, int), (string, int)>();
         var predicateAdapters = new Dictionary<(string, int), (string Name, int Arity)?>();
         var constructorTemplates = new HashSet<(string, int)>();
+        var recordAdapters = new HashSet<(string, int)>();
+        ILookup<(string, int), (Clause Row, Expr.Call Call)>? recordAdapterSites = null;
         var releaseMapCallbacks = new HashSet<(string, int)>();
         var substitutedReleaseTargets = new HashSet<(string, int)>();
         bool sourceAutomatic = module.AutomaticInlining && !profileInlining.SuppressAutomatic;
@@ -426,6 +428,10 @@ internal static class BeamTargetedInlining
                     if (IsBoundedReleaseMapCallback(candidate, size))
                     {
                         releaseMapCallbacks.Add(signature);
+                    }
+                    else if (IsRecordAdapter(function, candidate, size))
+                    {
+                        recordAdapters.Add(signature);
                     }
                     else if (IsRecordConstructorTemplate(function, candidate, size))
                     {
@@ -565,7 +571,8 @@ internal static class BeamTargetedInlining
                     }
 
                     if ((!dispatch && !targets.ContainsKey(targetKey))
-                        || releaseLeaf && !predicate && !local.Arguments.All(argument => IsInlineOperand(argument, constructor))
+                        || releaseLeaf && !predicate && !recordAdapters.Contains(targetKey)
+                            && !local.Arguments.All(argument => IsInlineOperand(argument, constructor))
                         || recursiveListDispatches.TryGetValue(targetKey, out var sibling)
                             && (sibling == signature || local.Arguments[0] is not Expr.Variable)
                         || closedListDispatches.Contains(targetKey) && local.Arguments[0] is not Expr.Variable
@@ -594,7 +601,8 @@ internal static class BeamTargetedInlining
                     for (int index = 0; index < operands.Length; index++)
                     {
                         Expr argument = local.Arguments[index];
-                        if (predicate || IsInlineOperand(argument, constructor))
+                        if (predicate || IsInlineOperand(argument, constructor)
+                            || recordAdapters.Contains(targetKey) && IsVariableList(argument))
                         {
                             operands[index] = argument;
                             continue;
@@ -926,6 +934,89 @@ internal static class BeamTargetedInlining
         static bool IsPredicateInput(Expr value) => value is Expr.Variable
             || value is Expr.List { Items.Count: 1 or 2, Tail: null or Expr.Variable } list
                 && list.Items.All(item => item is Expr.Variable);
+
+        static bool IsVariableList(Expr value) => value is Expr.List { Tail: null } list
+            && list.Items.All(item => item is Expr.Variable);
+
+        // cerl_inline charges for applications and constructed fields. A
+        // literal subtree is a single operand. Keep the substitution within
+        // record builders whose arguments need no observable evaluation.
+        bool IsRecordAdapter(FunctionDefinition target, Clause clause, int baseSize)
+        {
+            if (exports.Contains((target.Name, target.Arity))
+                || clause.Body is not (Expr.RecordConstruction or Expr.Sequence { Items: [.., Expr.Call] }))
+            {
+                return false;
+            }
+
+            var names = clause.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+            bool applied = false;
+            long limit = Math.Min(AutomaticInlineEffort, (long)baseSize + CoreApplyWeight + target.Arity);
+            if (!Charge(clause.Body) || !applied)
+            {
+                return false;
+            }
+
+            recordAdapterSites ??= module.DeclaredFunctions.SelectMany(caller => caller.Clauses)
+                .SelectMany(row => LocalFunctionEntries.ClauseExpressions([row]).SelectMany(LocalFunctionEntries.Walk)
+                    .OfType<Expr.Call>().Where(call => call is { Module: null, DynamicRemote: false })
+                    .Select(call => (Row: row, Call: call)))
+                .ToLookup(site => (site.Call.Function, site.Call.Arguments.Count));
+            var sites = recordAdapterSites[(target.Name, target.Arity)];
+
+            return sites.Any() && sites.All(site => site.Row.Guard is null
+                && site.Row.Patterns is [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom }, ..] }, .., Pattern.List { Tail: null }]
+                && site.Row.Body is Expr.Sequence { Items: [.., Expr.RecordConstruction] }
+                && site.Call.Arguments.All(a => IsImmutableReleaseOperand(a) || IsVariableList(a)));
+
+            bool Charge(Expr value)
+            {
+                if (limit <= 0)
+                {
+                    return false;
+                }
+
+                if (value is Expr.Variable variable)
+                {
+                    return names.Contains(variable.Name);
+                }
+
+                if (value is Expr.RecordConstruction { Wildcard: null } construction)
+                {
+                    value = RecordExpressions.Create(construction);
+                }
+
+                if (AttributeLiteral.TryNormalizeConstant(value, out _))
+                {
+                    limit -= CoreLiteralWeight;
+
+                    return limit > 0;
+                }
+
+                switch (value)
+                {
+                    case Expr.Sequence sequence:
+                        return sequence.Items.All(Charge);
+                    case Expr.Match { Pattern: Pattern.Variable local } match:
+                        return local.Name != VariableScopeNames.Wildcard && Charge(match.Value) && names.Add(local.Name);
+                    case Expr.Call { Module: not null, DynamicRemote: false } invoke:
+                        applied = true;
+                        limit -= CoreApplyWeight + (long)CoreArgumentWeight * invoke.Arguments.Count;
+
+                        return limit > 0 && invoke.Arguments.All(Charge);
+                    case Expr.List { Tail: null } list:
+                        limit -= (CoreConstructorWeight + 2L * CoreElementWeight) * list.Items.Count;
+
+                        return limit > 0 && list.Items.All(Charge);
+                    case Expr.Tuple tuple:
+                        limit -= CoreConstructorWeight + (long)CoreElementWeight * tuple.Items.Count;
+
+                        return limit > 0 && tuple.Items.All(Charge);
+                    default:
+                        return false;
+                }
+            }
+        }
 
         bool IsRecordConstructorTemplate(FunctionDefinition target, Clause clause, int baseSize)
         {

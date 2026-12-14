@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=map_continuation,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[2,3]=M:process(#{a=>1},[1,2]),
+[ok]=M:process(#{},[{ok,ok},no]),
+{error,{badmap,bad}}=Reason(fun()->M:process(bad,[]) end),
+none=M:guarded(bad,[]),
+{error,{bad_generator,bad}}=Reason(fun()->M:guarded(#{a=>2},bad) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with typed dispatch and nested selections in the three binary name resolvers, then work through the remaining families in the earlier census. Keep the 793 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2172-forwarded-columns/README.md).
+
 Continue on the remaining 585 unmeasured paths from the earlier census, including erl_parse, snmpc_mib_gram and the release transform for merl_transform. Keep all 781 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2171-column-guards/README.md).
 
 Continue with shared argument binding, record updates and checked calls in the 5 parser residuals. Retain the 778 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2170-inline-reductions/README.md).

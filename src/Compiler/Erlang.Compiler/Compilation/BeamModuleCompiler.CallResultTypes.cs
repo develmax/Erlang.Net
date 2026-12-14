@@ -40,7 +40,8 @@ internal sealed partial class BeamModuleCompiler
         // Both entry paths need the complete local call graph to prove
         // constants. A straight-line plan can bypass Function entirely.
         internal bool TryEmitClosedTailWrapper(FunctionDefinition function) =>
-            TryEmitAppendedLength(function)
+            TryEmitCountedRetry(function)
+            || TryEmitAppendedLength(function)
             || TryEmitNamedTupleRequest(function, owner.nextLabel - 2)
             || TryEmitSingletonResultTailWrapper(function);
 

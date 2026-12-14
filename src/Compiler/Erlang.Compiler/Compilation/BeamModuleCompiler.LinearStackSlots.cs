@@ -364,6 +364,22 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // The lifted environment may also be the direct first call argument.
+        // All ordinary parameters have already been saved by the entry plan.
+        // In that case, preserve their order just as for a projected capture.
+        int firstArgument = allocation + count + 1;
+        if (closure && count == arity && live == arity + 1 && !inputs.Contains(arity)
+            && firstArgument < end && body[firstArgument] is
+            {
+                Definition.Opcode: Move,
+                Operands: [
+                { Kind: BeamOperandParameters.X, TypeIndex: null } environment,
+                { Kind: BeamOperandParameters.X, Value.IsZero: true }]
+            } && environment.Value == arity)
+        {
+            return null;
+        }
+
         for (int index = allocation + count + 1; index < end; index++)
         {
             var instruction = body[index];

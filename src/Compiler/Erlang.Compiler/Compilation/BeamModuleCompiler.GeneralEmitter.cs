@@ -262,6 +262,7 @@ internal sealed partial class BeamModuleCompiler
                 && ReadTupleProjectionHelper(function) is null && ReadTupleFieldComprehensionHelper(function) is null
                 && !function.IsClosedListMapper && !emptyScan && nestedGenerator is null
                 && !callbackProducts.ContainsKey((function.Name, function.Arity))
+                && !mappedEffects.ContainsKey((function.Name, function.Arity))
                 && !pairLoops.ContainsKey((function.Name, function.Arity))
                 && ReadTaggedAccumulator(function) is null)
             {
@@ -289,6 +290,11 @@ internal sealed partial class BeamModuleCompiler
             if (pairLoops.TryGetValue((function.Name, function.Arity), out var pairLayout))
             {
                 planner.pairLoops.Add((function.Name, function.Arity), pairLayout);
+            }
+
+            if (mappedEffects.TryGetValue((function.Name, function.Arity), out var effectLayout))
+            {
+                planner.mappedEffects.Add((function.Name, function.Arity), effectLayout);
             }
 
             if (callbackProducts.TryGetValue((function.Name, function.Arity), out var productLayout))
@@ -350,10 +356,10 @@ internal sealed partial class BeamModuleCompiler
         bool adjacent = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Arity == 3 && function.Clauses is [
-            {
-                Guard: null, Body: Expr.Sequence
-                { Items: [Expr.Match { Value: Expr.Call }, Expr.Match { Value: Expr.Call }, Expr.Call, Expr.Call] }
-            }];
+                {
+                    Guard: null, Body: Expr.Sequence
+                    { Items: [Expr.Match { Value: Expr.Call }, Expr.Match { Value: Expr.Call }, Expr.Call, Expr.Call] }
+                }];
         bool closedSelector = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Clauses is [
@@ -500,7 +506,8 @@ internal sealed partial class BeamModuleCompiler
         internal void Function(FunctionDefinition function)
         {
             parentFunction ??= function;
-            if (owner.receiveScratchRegisters is null && (TryEmitProjectedTagActions(function)
+            if (owner.receiveScratchRegisters is null && (TryEmitClosureTupleProjection(function)
+                    || TryEmitProjectedTagActions(function)
                     || TryEmitClosedElementProjection(function)
                     || TryEmitProtectedInputFallback(function) || TryEmitProtectedConversion(function)
                 || TryEmitOptionalListPair(function, owner.nextLabel - 2) || TryEmitMappedFieldHelper(function)))
@@ -512,7 +519,8 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitFieldColumn(function, failure)
+                if (TryEmitCountedRetry(function)
+                    || TryEmitFieldColumn(function, failure)
                     || TryEmitTaggedLiteralColumn(function, failure)
                     || TryEmitClosedNilResult(function)
                     || TryEmitCommonLiteralColumn(function)
@@ -626,6 +634,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitClassifiedCons(function)
                     || TryEmitGuardedTransformPairs(function, failure)
                     || TryEmitDynamicConsCase(function)
+                    || TryEmitNestedEventActions(function, failure)
+                    || TryEmitRetainedEventColumns(function, failure)
                     || TryEmitStateEvents(function, failure)
                     || TryEmitUnchangedCursor(function)
                     || TryEmitDelayedTupleAppend(function)
@@ -656,6 +666,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitAppendedLength(function)
                     || TryEmitProtectedAcquisition(function)
                     || TryEmitCapturedSeedTransfer(function)
+                    || TryEmitPairedEffectClosure(function)
                     || TryEmitCarriedTupleProjection(function)
                     || TryEmitAcquiredAction(function)
                     || TryEmitEventMapDispatch(function, failure)
@@ -703,6 +714,69 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitOptionalRecordListFold(function, failure)
                     || TryEmitMixedRecordReducer(function, failure)
                     || TryEmitPendingRecordFold(function, failure)
+                    || TryEmitJoinedTupleList(function)
+                    || TryEmitGuardedArgumentTuple(function, failure)
+                    || TryEmitValidatedPair(function, failure)
+                    || TryEmitProductArgumentList(function)
+                    || TryEmitGuardedClosureTransfer(function, failure)
+                    || TryEmitSpreadEffect(function)
+                    || TryEmitProjectedPairReturns(function, failure)
+                    || TryEmitRepeatedRecordChoice(function)
+                    || TryEmitHeadProjectionSearch(function, failure)
+                    || TryEmitDefaultedAtomChoice(function)
+                    || TryEmitProjectedClockBounds(function, failure)
+                    || TryEmitMapSelectedFieldTest(function)
+                    || TryEmitMonitoredPairConversion(function, failure)
+                    || TryEmitPairedMapApply(function, failure)
+                    || TryEmitFilteredPairLookup(function, failure)
+                    || TryEmitScannedColumns(function)
+                    || TryEmitProtectedResultColumns(function)
+                    || TryEmitSelectedReceiver(function, failure)
+                    || TryEmitSelectedModulePair(function)
+                    || TryEmitForwardedClosureDispatch(function)
+                    || TryEmitUnaryGeneratorCalls(function)
+                    || TryEmitPairedColumnCalls(function)
+                    || TryEmitSavedFunctionMaps(function)
+                    || TryEmitProtectedPairLookup(function)
+                    || TryEmitCapturedNotification(function)
+                    || TryEmitAppliedPairQueries(function)
+                    || TryEmitCheckedEffectRows(function)
+                    || TryEmitKeyedSideEffects(function)
+                    || TryEmitProjectedResultEffects(function, failure)
+                    || TryEmitProjectedDropHead(function, failure)
+                    || TryEmitProtectedReceiver(function, failure)
+                    || TryEmitCountedLoop(function)
+                    || TryEmitAppliedAlternatives(function)
+                    || TryEmitAppliedRetry(function, failure)
+                    || TryEmitCallbackPair(function, failure)
+                    || TryEmitReturnedCallbackPair(function)
+                    || TryEmitProjectedCommandRows(function)
+                    || TryEmitRetainedProductKey(function, failure)
+                    || TryEmitSharedNestedSelector(function, failure)
+                    || TryEmitNotifyingCursor(function)
+                    || TryEmitDiscriminatedPairList(function, failure)
+                    || TryEmitPackedListPair(function)
+                    || TryEmitPublishedPairSetup(function, failure)
+                    || TryEmitComputedCommandInputs(function, failure)
+                    || TryEmitMappedEffects(function)
+                    || TryEmitTaggedEventReports(function, failure)
+                    || TryEmitEnvelopeStack(function, failure)
+                    || TryEmitCheckedReplyContinuations(function)
+                    || TryEmitGuardedAssembly(function)
+                    || TryEmitProtectedReplyEnvelopes(function)
+                    || TryEmitKnownEnvelopeColumns(function)
+                    || TryEmitCallbackSequence(function, failure)
+                    || TryEmitRecordProductColumns(function)
+                    || TryEmitForwardedPredicates(function)
+                    || TryEmitPairedConstructors(function, failure)
+                    || TryEmitMappedSpineProjection(function)
+                    || TryEmitRetainedLookupProjection(function)
+                    || TryEmitAppendedPair(function)
+                    || TryEmitOptionalPairList(function, failure)
+                    || TryEmitSelectedPairConsumer(function, failure)
+                    || TryEmitDeferredFieldAppend(function, failure)
+                    || TryEmitMapGuardedAppend(function, failure)
+                    || TryEmitBoundedCursorProduct(function, failure)
                     || TryEmitRepeatedProductFold(function, failure)
                     || TryEmitSplitAccumulator(function, failure)
                     || TryEmitPairAccumulations(function, failure)
@@ -1263,6 +1337,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRetainedEffects(function)
                     || TryEmitProjectedRowCallback(function, failure)
                     || TryEmitEnvelopeContinuation(function, failure)
+                    || TryEmitProjectedHeadPredicate(function)
                     || TryEmitTuplePredicateClosure(function)
                     || TryEmitCapturedRequestLoop(function)
                     || TryEmitConstantRecordReport(function)
@@ -3015,18 +3090,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence

@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=key_effect,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+put(flag,old),{done,ok}=M:eval(#{stop=>yes}),undefined=get(flag),
+{x,#{a:=[1],b:=1}}=M:eval(#{a=>[1],t=>x}),
+{z,#{a:=[bad]}}=M:eval(#{a=>[bad]}),
+{z,#{}}=M:eval(#{}),
+{error,{badmap,invalid}}=Reason(fun()->M:eval(invalid) end),
+io:format("ok ~p~n",[M]),halt().

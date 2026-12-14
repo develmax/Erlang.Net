@@ -648,7 +648,7 @@ internal sealed partial class BeamModuleCompiler
                 {
                     EntryCall call = branch.Tail!;
                     owner.EmitOrderedTailMoves(call.Moves, call.Constants);
-                    EmitRegisterTailTarget(call.Call with { Module = call.Module }, call.Call.Arguments.Count);
+                    EmitRegisterTailTarget(call.Call with { Module = call.Module }, call.Call.Arguments.Count, owner.lastEmittedLine);
                 }
             }
 

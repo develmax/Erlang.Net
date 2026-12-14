@@ -1,0 +1,129 @@
+{
+  "dialyzer_cl_parse": {
+    "total": 14,
+    "equal": 13,
+    "old": 7,
+    "gained": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "'-postprocess_side_effects/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "start/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "'-postprocess_side_effects/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "postprocess_side_effects/1",
+      "start/0"
+    ]
+  },
+  "ex_notificationMessage": {
+    "total": 21,
+    "equal": 20,
+    "old": 11,
+    "gained": [
+      "'-create_buttons/3-fun-0-'/2",
+      "'-create_buttons/3-fun-4-'/2",
+      "'-create_buttons/3-inlined-0-'/1",
+      "'-create_buttons/3-inlined-3-'/1",
+      "'-create_buttons/3-lc$^1/1-1-'/1",
+      "'-create_buttons/3-lc$^2/1-2-'/3",
+      "'-create_buttons/3-lc$^3/1-4-'/2",
+      "create_buttons/3",
+      "handle_event/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-create_buttons/3-fun-0-'/2",
+      "'-create_buttons/3-fun-4-'/2",
+      "'-create_buttons/3-fun-4-'/3",
+      "'-create_buttons/3-inlined-0-'/1",
+      "'-create_buttons/3-inlined-1-'/1",
+      "'-create_buttons/3-inlined-3-'/1",
+      "'-create_buttons/3-lc$^1/1-1-'/1",
+      "'-create_buttons/3-lc$^2/1-2-'/3",
+      "'-create_buttons/3-lc$^3/1-4-'/2",
+      "create_buttons/3",
+      "handle_event/2"
+    ]
+  },
+  "snmp_standard_mib": {
+    "total": 73,
+    "equal": 73,
+    "old": 61,
+    "gained": [
+      "'-read_standard/1-fun-0-'/3",
+      "add_agent_caps/2",
+      "check_standard/1",
+      "configure/1",
+      "do_configure/1",
+      "do_reconfigure/1",
+      "maybe_create_persistent_var/1",
+      "read_standard/1",
+      "reconfigure/1",
+      "snmp_set_serial_no/1",
+      "snmp_set_serial_no/2",
+      "variable_func/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-read_standard/1-fun-0-'/3",
+      "add_agent_caps/2",
+      "check_standard/1",
+      "configure/1",
+      "do_configure/1",
+      "do_reconfigure/1",
+      "maybe_create_persistent_var/1",
+      "read_standard/1",
+      "reconfigure/1",
+      "snmp_set_serial_no/1",
+      "snmp_set_serial_no/2",
+      "variable_func/2"
+    ]
+  },
+  "ssh_lsocket": {
+    "total": 17,
+    "equal": 9,
+    "old": 7,
+    "gained": [
+      "listen/2",
+      "start_link/4"
+    ],
+    "lost": [],
+    "changed": [
+      "listen/2",
+      "start_link/4"
+    ]
+  },
+  "ssh_shell": {
+    "total": 18,
+    "equal": 17,
+    "old": 9,
+    "gained": [
+      "fmt_kv/1",
+      "fmt_kv1/1",
+      "handle_msg/2",
+      "handle_ssh_msg/2",
+      "init/1",
+      "input_loop/2",
+      "ssh_dbg_off/1",
+      "ssh_dbg_on/1"
+    ],
+    "lost": [],
+    "changed": [
+      "fmt_kv/1",
+      "fmt_kv1/1",
+      "handle_msg/2",
+      "handle_ssh_msg/2",
+      "init/1",
+      "input_loop/2",
+      "ssh_dbg_off/1",
+      "ssh_dbg_on/1"
+    ]
+  }
+}

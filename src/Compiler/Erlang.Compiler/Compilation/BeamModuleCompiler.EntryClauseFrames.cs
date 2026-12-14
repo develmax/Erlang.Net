@@ -1735,7 +1735,8 @@ internal sealed partial class BeamModuleCompiler
 
                         owner.Op(IsNil, LabelTag, failure);
                         if (reuseMixedTail && mixedPrefix is { } sharedList && branch >= sharedList.Count
-                            && index != sharedList.Input && HasProperListEntry(sourceFunction, index, followForwarding: true))
+                            && index != sharedList.Input && HasProperListEntry(sourceFunction, index, followForwarding: true)
+                            || branch == 0 && HasGuardedListCapture(sourceFunction, index))
                         {
                             owner.EmitTypedRegister(index, ProperListTypeBits);
                         }
