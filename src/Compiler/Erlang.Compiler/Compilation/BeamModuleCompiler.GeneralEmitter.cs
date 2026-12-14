@@ -548,7 +548,9 @@ internal sealed partial class BeamModuleCompiler
                 && !owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 int failure = owner.nextLabel - 2;
-                if (TryEmitConditionalCallArgument(function)
+                if (TryEmitProtectedLengthGuard(function)
+                    || TryEmitCheckedNilSubstitution(function)
+                    || TryEmitConditionalCallArgument(function)
                     || TryEmitCheckedListProduct(function)
                     || TryEmitCheckedListPair(function)
                     || TryEmitFilteredRecordElement(function, failure)
@@ -11251,7 +11253,7 @@ internal sealed partial class BeamModuleCompiler
             RecordPredicateNames.IsRecord when owner.ResolvesErlangBif(test) => IsAnyNativeRecord,
             AutoImportNames.IsFloat => IsFloat,
             AutoImportNames.IsMap => IsMap,
-            AutoImportNames.IsBoolean when owner.receiveScratchRegisters is not null => IsBoolean,
+            AutoImportNames.IsBoolean when owner.ResolvesErlangBif(test) => IsBoolean,
             AutoImportNames.IsNumber => IsNumber,
             AutoImportNames.IsFunction => IsFunction,
             _ => 0

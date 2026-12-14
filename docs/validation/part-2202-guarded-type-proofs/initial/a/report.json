@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\erts_code_purger.beam",
+      "Status": "Different",
+      "Source": "lib\\erts-17.1\\src\\erts_code_purger.erl",
+      "Detail": "Original length 14808, generated length 15292. AtU8 901->893, Code 4068->4601, ImpT 268->268, ExpT 100->100, LitT 62->47, LocT 256->256, Attr 39->39, Line 230->240, Type 54->18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\erl_kernel_errors.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\erl_kernel_errors.erl",
+      "Detail": "Original length 16612, generated length 16976. AtU8 1337->1345, Code 3768->4367, ImpT 220->232, ExpT 40->40, FunT 100->100, LitT 1856->1608, LocT 244->244, Attr 39->39, Line 148->160, Type 42->22",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

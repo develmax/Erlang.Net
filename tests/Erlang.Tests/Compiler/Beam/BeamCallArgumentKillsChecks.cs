@@ -12936,6 +12936,59 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongCombinedFailureOrder = "Sort the implicit callback failure together with earlier and later closure failures.";
 
+    private const string WrongGuardFacts = "Use direct boolean tests, protect length with one handler, and specialize only callbacks with proven arity.";
+
+    private static void VerifyGuardedTypeFacts()
+    {
+        const string source = """
+            -module(type_proof_probe).
+            -export([valid/1, proper/2, only/1, route/2, any/1, mixed/2]).
+            valid(X) when is_boolean(X) -> [];
+            valid(_) -> invalid.
+            proper(X,Value) when is_list(X) ->
+                try length(X) of
+                    _ -> Value
+                catch
+                    error:badarg -> improper
+                end;
+            proper(_,_) -> not_list.
+            check(X) -> proper(X,[]).
+            only(X) ->
+                case check(X) of
+                    [] -> empty;
+                    Other -> Other
+                end.
+            route(left,X) -> choose(fun() -> {left,X} end);
+            route(right,X) -> choose(fun() -> {right,X} end).
+            choose(F) -> case get(enabled) of true -> F(); false -> disabled end.
+            any(F) -> F().
+            mixed(left,X) -> uncertain(fun() -> X end);
+            mixed(right,X) -> uncertain(X).
+            uncertain(F) -> F().
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "type_proof_probe.erl"));
+        if (!Body("valid").Any(op => Opcode(op) == IsBoolean)
+            || !Body("proper").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("proper").Any(op => Opcode(op) == Raise)
+            || !Body("proper").Any(op => Opcode(op) == GcBifOne && Value(Items(op, "Operands").Skip(1).First()) == 2)
+            || Body("only").Count(op => Opcode(op) == Return) != 2
+            || !Body("choose").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("any").Any(op => Opcode(op) == CallFun)
+            || !Body("uncertain").Any(op => Opcode(op) == CallFun))
+        {
+            throw new InvalidOperationException(WrongGuardFacts);
+        }
+
+        object[] Body(string name)
+        {
+            var function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -13625,6 +13678,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtProductLookup();
         VerifySharedMembershipResults();
         VerifyFreshRecordCall();
+        VerifyGuardedTypeFacts();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=erl_kernel_errors,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(B,O)->M:format_error(badarg,[{trace,process,[test,self(),B,O],[{error_info,#{cause=>badopt}}]}]) end,
+A=F(invalid,[a|b]),true=is_map_key(3,A),true=is_map_key(4,A),
+B=F(false,[a]),false=is_map_key(3,B),true=is_map_key(4,B),
+C=F(true,atom),false=is_map_key(3,C),true=is_map_key(4,C),
+io:format("~p~n",[{A,B,C}]),halt().

@@ -90,11 +90,60 @@ internal sealed partial class BeamModuleCompiler
             ReleaseOperandSlots(operandBase);
         }
 
+        // beam_ssa_codegen:fun_call_tag uses 'safe' when the arity is
+        // fixed but the target is not. A single target may instead carry
+        // a local label. Keep that case in the existing call path.
+        private bool HasMultipleKnownCallbackTargets(Expr.Apply apply)
+        {
+            if (parentFunction is not { } parent || recursiveClosure is not null
+                || apply.Function is not Expr.Variable parameter || !CanUseEntryTypeFacts())
+            {
+                return false;
+            }
+
+            foreach (var clause in parent.Clauses)
+            {
+                int input = FindAtomParameter(clause.Patterns, parameter.Name);
+                if (input < 0 || !LocalFunctionEntries.Walk(clause.Body).Any(node => ReferenceEquals(node, apply)))
+                {
+                    continue;
+                }
+
+                if (LocalFunctionEntries.Walk(clause.Body).Any(node =>
+                    node is Expr.Fun or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension
+                    && LocalFunctionEntries.Walk(node).Any(nested => ReferenceEquals(nested, apply))))
+                {
+                    return false;
+                }
+
+                var targets = new HashSet<Expr.Fun>(ReferenceEqualityComparer.Instance);
+
+                return HasClosedRelayedInputs(
+                    parent,
+                    input,
+                    (_, site, column) =>
+                {
+                    if (site.Arguments[column] is not Expr.Fun { Clauses.Count: > 0 } literal
+                        || literal.Clauses.Any(row => row.Patterns.Count != apply.Arguments.Count))
+                    {
+                        return false;
+                    }
+
+                    targets.Add(literal);
+
+                    return true;
+                }
+                ) && targets.Count > 1;
+            }
+
+            return false;
+        }
+
         private void EmitFunctionValueCallOpcode(Expr.Apply apply)
         {
             var previous = location;
             owner.EmitArithmeticLine(apply.SourceLine, ref previous);
-            if (owner.provenCallbackSites.Contains(apply))
+            if (owner.provenCallbackSites.Contains(apply) || HasMultipleKnownCallbackTargets(apply))
             {
                 owner.Op(CallFunTyped, AtomTag, owner.Intern(SafeFunctionCallAtom));
                 owner.Operand(BeamWire.UnsignedTag, apply.Arguments.Count);

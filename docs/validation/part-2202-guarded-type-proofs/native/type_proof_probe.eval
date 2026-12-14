@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=type_proof_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[]=M:valid(false),[]=M:valid(true),invalid=M:valid(1),invalid=M:valid([]),
+ok=M:proper([a,b],ok),nil=M:proper([],nil),improper=M:proper([a|b],ok),not_list=M:proper(1,ok),
+empty=M:only([]),improper=M:only([a|b]),not_list=M:only(a),
+put(enabled,true),{left,42}=M:route(left,42),{right,43}=M:route(right,43),
+put(enabled,false),disabled=M:route(left,44),
+{error,{badfun,unknown}}=Reason(fun()->M:any(unknown) end),
+{error,{badfun,unknown}}=Reason(fun()->M:mixed(right,unknown) end),
+ok=M:mixed(left,ok),
+io:format("ok~n"),halt().
