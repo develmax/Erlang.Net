@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=callback_lengths,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+1=M:run([]),4=M:run([{a,1},{long,2},{ab,3}]),3=M:open([{abc,1}],-2),
+atom=M:open([{abc,1}],atom),
+{error,function_clause}=Reason(fun()->M:run([{3,2}]) end),
+{error,function_clause}=Reason(fun()->M:run([{a,3}|tail]) end),
+io:format("ok ~p~n",[M]),halt().

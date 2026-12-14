@@ -71,6 +71,7 @@ internal static class BeamTerminalEffectCallTrimChecks
             "TrimLinearStackFrames",
             new ReadOnlyMemory<byte>(bytes),
             3,
+            null,
             null
         );
 

@@ -3191,6 +3191,173 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOwnerCheck = "Map matching must guard the owner read and retain a failure path for unproven inputs.";
+
+    private static void VerifyOwnerCheck()
+    {
+        const string source = """
+            -module(map_owner).
+            -record(handle,{id,data}).
+            -export([read/1,release/1,pass/1]).
+            read(#handle{data=D}) ->
+                #{who:=P}=D,
+                case self() of
+                    P -> D;
+                    _ -> error(owner)
+                end.
+            release(H) -> cancel(read(H)).
+            cancel(#{status:=none}) -> ok;
+            cancel(#{status:=Key}) -> _=erlang:put(Key,cancelled), done.
+            pass(#{status:=none}) -> ok;
+            pass(#{status:=Key}) -> _=erlang:put(Key,cancelled), done.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "map_owner.erl"));
+        var read = Body("read");
+        if (read.Count(op => Opcode(op) == IsMap) != 1
+            || read.Count(op => Opcode(op) == GetMapElements) != 1
+            || read.Any(op => Opcode(op) == Allocate)
+            || !Body("pass").Any(op => Opcode(op) == IsMap))
+        {
+            throw new InvalidOperationException(WrongOwnerCheck);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongLengthCounter = "Only a closed loop with bounded initial and recursive values may annotate both comparison operands.";
+
+    private static void VerifyLengthCounter()
+    {
+        const string source = """
+            -module(callback_lengths).
+            -export([run/1,open/2]).
+            run(Pairs) -> longest(Pairs,1).
+            longest([],N) -> N;
+            longest([{K,_}|Tail],N) when is_atom(K) ->
+                Size=length(atom_to_list(K)),
+                if Size > N -> longest(Tail,Size);
+                   true -> longest(Tail,N)
+                end.
+            open([],N) -> N;
+            open([{K,_}|Tail],N) when is_atom(K) ->
+                Size=length(atom_to_list(K)),
+                if Size > N -> open(Tail,Size);
+                   true -> open(Tail,N)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_lengths.erl"));
+        var known = Body("longest").Single(op => Opcode(op) == IsLess);
+        var open = Body("open").Single(op => Opcode(op) == IsLess);
+        if (!Items(known, "Operands").Skip(1).All(Typed)
+            || Typed(Items(open, "Operands").ElementAt(1)))
+        {
+            throw new InvalidOperationException(WrongLengthCounter);
+        }
+
+        static bool Typed(object item)
+        {
+            return item.GetType().GetProperty("TypeIndex")!.GetValue(item) is int;
+        }
+
+        if (Body("longest").Any(op => Opcode(op) == InitYRegisters))
+        {
+            throw new InvalidOperationException(WrongLengthCounter);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongSizedAlternatives = "Check function arity and copy the record before passing it to a private updater.";
+
+    private static void VerifySizedAlternatives()
+    {
+        const string source = """
+            -module(sized_updates).
+            -record(packet,{length,kind,flag}).
+            -export([set/4,override/2]).
+            set(P,K,B,[]) ->
+                case B of
+                    [] -> R=P#packet{length="e"}, override(R,K);
+                    <<>> -> R=P#packet{length="b"}, override(R,K);
+                    {F,_} when is_function(F,2) -> R=P#packet{kind=K}, clear(R);
+                    _ -> P#packet{length=bytes(B),kind=K}
+                end;
+            set(_,_,_,Value) -> Value.
+            bytes(B) when is_binary(B) -> integer_to_list(byte_size(B));
+            bytes(L) when is_list(L) -> integer_to_list(iolist_size(L)).
+            override(P,[]) -> P;
+            override(P,K) -> P#packet{kind=K}.
+            clear(P=#packet{flag=keep}) -> P;
+            clear(P) -> P#packet{length=undefined}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "sized_updates.erl"));
+        var updates = Body("set");
+        if (updates.Count(op => Opcode(op) == UpdateRecord) != 4
+            || !updates.Any(op => Opcode(op) == IsFunctionWithArity)
+            || Body("clear").Any(op => Opcode(op) == IsTaggedTuple)
+            || !Body("override").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongSizedAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongReturningClosure = "A terminal callback returns through the current frame without another slot shuffle.";
+
+    private static void VerifyReturningClosure()
+    {
+        const string source = """
+            -module(callback_return).
+            -export([make/4]).
+            make(I,Key,Hit,Miss) ->
+                fun(Id,Row) ->
+                    case element(I,Row) of
+                        active -> apply_effect(Key,Id), Hit(Id);
+                        _ -> Miss(Id), ok
+                    end
+                end.
+            apply_effect(K,V) -> put(K,V).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_return.erl"));
+        var lifted = Body("-make/4-fun-0-");
+        if (lifted.Count(op => Opcode(op) == CallFun) != 2
+            || lifted.Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongReturningClosure);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3261,6 +3428,10 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedKeys();
         VerifyIntegerBounds();
         VerifyPredicateFallback();
+        VerifyOwnerCheck();
+        VerifyLengthCounter();
+        VerifySizedAlternatives();
+        VerifyReturningClosure();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

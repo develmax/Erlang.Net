@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2156 residuals to extend checked record dispatch, linked callbacks and recursive guard propagation on the 44 different files. Retain the 187 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2156-map-continuations/README.md).
+
 Use the Part 2155 residuals to extend checked map projections, callback frames and record updates on the 47 different files. Retain the 184 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2155-guarded-projections/README.md).
 
 Use the Part 2154 residuals to extend branch joins, closed result projections and list recursion on the 51 different files. Retain the 180 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2154-closure-generators/README.md).

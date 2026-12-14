@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=snmpa_mib_lib,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:print_variables([{a,{value,1}},{longer,missing}]),ok=M:print_tables([]),
+{error,mnesia_not_supported}=M:table_cre_row({x,mnesia},key,row),
+{error,mnesia_not_supported}=M:table_del_row({x,mnesia},key),
+{error,function_clause}=Reason(fun()->M:print_variables([{42,invalid}]) end),
+io:format("ok ~p~n",[M]),halt().

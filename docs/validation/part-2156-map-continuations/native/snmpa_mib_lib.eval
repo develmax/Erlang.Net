@@ -1,0 +1,43 @@
+[File]=init:get_plain_arguments(),M=snmpa_mib_lib,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:print_variables([{a,{value,1}},{longer,missing}]),ok=M:print_tables([]),
+{error,mnesia_not_supported}=M:table_cre_row({x,mnesia},key,row),
+{error,mnesia_not_supported}=M:table_del_row({x,mnesia},key),
+{error,function_clause}=Reason(fun()->M:print_variables([{42,invalid}]) end),
+put(verbosity,silence),
+undefined=whereis(snmpa_local_db),
+DB=spawn_link(fun Loop() ->
+  receive
+    {'$gen_call',From,Req} ->
+      Reply=case Req of
+        {table_next,cycle,volatile,Oid}->Oid;
+        {table_next,_,volatile,[]}->[1];
+        {table_next,_,volatile,[1]}->[2];
+        {table_next,_,volatile,[2]}->endOfTable;
+        {table_get_row,absent,volatile,_}->undefined;
+        {table_get_row,_,volatile,[1]}->{2,old};
+        {table_get_row,_,volatile,[2]}->{3,new};
+        {table_delete_row,_,volatile,[1]}->true;
+        {table_create_row,_,volatile,[1],row}->true
+      end,
+      gen_server:reply(From,Reply),
+      Loop();
+    done -> ok
+  end
+end),
+true=register(snmpa_local_db,DB),
+T={demo,volatile},
+true=M:table_cre_row(T,[1],row),
+true=M:table_del_row(T,[1]),
+{ok,[{[1],{2,old}},{[2],{3,new}}]}=M:get_table(T,undefined),
+{error,{cyclic_db_reference,[],[]}}=M:get_table({cycle,volatile},1),
+{error,{invalid_rowindex,[1],[]}}=M:get_table({absent,volatile},1),
+ok=M:gc_tab(T,1,undefined),
+ok=M:gc_tab(T,1,1,fun(K)->put(removed,K) end,fun(K)->put(kept,K) end),
+[1]=get(removed),[2]=get(kept),
+ok=M:print_tables([{demo,T,1,fun(P,{_,V})->P++atom_to_list(V) end}]),
+true=unregister(snmpa_local_db),
+DB ! done,
+io:format("ok ~p~n",[M]),halt().

@@ -195,6 +195,17 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
+                // beam_ssa_codegen:setup_args/3 omits kills on a returning fun call.
+                // With no init_yregs at this site beam_trim cannot introduce a new trim.
+                if (instruction.Definition.Opcode is CallFun or CallFunTyped
+                    && body[release].Definition.Opcode == Deallocate
+                    && (call + 1 == release || call + 2 == release && body[call + 1] is
+                    { Definition.Opcode: Move, Operands: [_, { Kind: BeamOperandParameters.X, Value.IsZero: true }] }))
+                {
+                    previousCall = call;
+                    continue;
+                }
+
                 int site = call;
                 while (site > previousCall + 1 && body[site - 1].Definition.Opcode == Line)
                 {

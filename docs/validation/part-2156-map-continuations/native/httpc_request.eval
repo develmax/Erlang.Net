@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=httpc_request,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:is_idempotent(get),false=M:is_idempotent(post),
+{error,{badrecord,bad}}=Reason(fun()->M:is_client_closing(bad) end),
+{error,function_clause}=Reason(fun()->M:send(addr,invalid,invalid) end),
+io:format("ok ~p~n",[M]),halt().
