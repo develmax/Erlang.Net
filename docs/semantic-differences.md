@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2231 elides the final tag comparison only when all successful local returns are covered by the two tags. [Validation](validation/part-2231-tagged-transfers/README.md).
+
 Part 2230 can retire the carrier at its final projection on guarded and unguarded exits. A repeated binding keeps the exact test. [Validation](validation/part-2230-record-carriers/README.md).
 
 Part 2229 preserves an independent field read when the old outgoing register is still live. [Validation](validation/part-2229-outgoing-tuples/README.md).

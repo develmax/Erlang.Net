@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 21 candidates with common guarded case continuations across protected calls. [Validation](validation/part-2231-tagged-transfers/README.md).
+
 Continue on 21 candidates with live fields across protected dispatch and shared tuple-result tests. [Validation](validation/part-2230-record-carriers/README.md).
 
 Continue on 21 candidates with projected fields before protected calls and record reconstruction. [Validation](validation/part-2229-outgoing-tuples/README.md).

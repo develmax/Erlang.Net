@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=tagged_transfer_probe,
+{module,M}=code:load_abs(filename:rootname(File)),
+A={cfg,k,extra},B={cfg,k,true},
+{A,send,x,[false]}=M:run(A,true,x),
+{failed,y}=M:run(A,false,y),
+{B,retry,x,[]}=M:relay(B,true,x),
+{B,send,x,[]}=M:relay(B,false,x),
+{other,send,x,[]}=M:relay(other,true,x),
+try M:open(A,other,x) of _ -> error(missing) catch error:{case_clause,{other,x}} -> ok end,
+io:format("ok~n"),halt().

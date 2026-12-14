@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2231 checks the local result tag set and preserves a third-tag failure. The complete megaco_messenger_misc image still differs. [Validation](validation/part-2231-tagged-transfers/README.md).
+
 Part 2230 checks record carriers before reuse in protected calls and preserves the badrecord and badmatch operands. [Validation](validation/part-2230-record-carriers/README.md).
 
 Part 2229 projects nested results into outgoing registers where prior inputs are dead. Three release modules still differ in other functions. [Validation](validation/part-2229-outgoing-tuples/README.md).

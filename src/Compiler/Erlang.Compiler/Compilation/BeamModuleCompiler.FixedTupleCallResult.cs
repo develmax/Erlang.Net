@@ -13,7 +13,12 @@ internal sealed partial class BeamModuleCompiler
         private bool HasFixedTupleResult(IEnumerable<Expr> roots, int arity) => HasTupleResult(roots, arity);
 
         // A tagged test can use the tuple type even when return arities differ.
-        private bool HasTupleResult(IEnumerable<Expr> roots, int? arity, bool requireAtomTag = false)
+        private bool HasTupleResult(
+            IEnumerable<Expr> roots,
+            int? arity,
+            bool requireAtomTag = false,
+            HashSet<Atom>? tags = null
+        )
         {
             var visited = new HashSet<(string Name, int Arity)>();
             var pending = new Stack<Expr>(roots);
@@ -28,12 +33,32 @@ internal sealed partial class BeamModuleCompiler
                             return false;
                         }
 
+                        if (tags is not null)
+                        {
+                            if (tuple.Items is not [Expr.Literal { Value: Atom literal }, ..])
+                            {
+                                return false;
+                            }
+
+                            tags.Add(literal);
+                        }
+
                         hasTuple = true;
                         break;
                     case Expr.Literal { Value: TupleTerm tupleValue } when arity is null || tupleValue.Items.Count == arity:
                         if (requireAtomTag && tupleValue.Items is not [Atom, ..])
                         {
                             return false;
+                        }
+
+                        if (tags is not null)
+                        {
+                            if (tupleValue.Items is not [Atom first, ..])
+                            {
+                                return false;
+                            }
+
+                            tags.Add(first);
                         }
 
                         hasTuple = true;

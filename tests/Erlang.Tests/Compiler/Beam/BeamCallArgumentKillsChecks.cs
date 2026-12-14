@@ -14708,6 +14708,58 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTagTransfer = "Check the complete local return set before removing a pair failure and schedule literal columns in term order.";
+
+    private static void VerifyTaggedTransfers()
+    {
+        const string source = """
+            -module(tagged_transfer_probe).
+            -export([run/3,decide/3,relay/3,dispatch/4,open/3,external/3,choose/3]).
+            -record(cfg,{id,mode}).
+            run(C,T,B) ->
+                case decide(C,T,B) of
+                    {ready,X} -> relay(C,false,X);
+                    {failed,R} -> {failed,R}
+                end.
+            decide(_,true,B) -> {ready,B};
+            decide(_,_,B) -> {failed,B}.
+            relay(#cfg{mode=extra}=C,Flag,B) -> dispatch(C,send,B,[Flag]);
+            relay(#cfg{mode=true}=C,true,B) -> dispatch(C,retry,B,[]);
+            relay(C,_,B) -> dispatch(C,send,B,[]).
+            dispatch(C,T,B,L) -> {C,T,B,L}.
+            open(C,T,B) ->
+                case choose(C,T,B) of
+                    {ready,X} -> relay(C,false,X);
+                    {failed,R} -> {failed,R}
+                end.
+            choose(_,true,B) -> {ready,B};
+            choose(_,false,B) -> {failed,B};
+            choose(_,_,B) -> {other,B}.
+            external(C,T,B) -> open(C,T,B).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_transfer_probe.erl"));
+        var closed = Body("run");
+        var open = Body("open");
+        var relay = Body("relay");
+        int select = Array.FindIndex(relay, op => Opcode(op) == SelectValue);
+        if (closed.Any(op => Opcode(op) is IsTaggedTuple or CaseEnd)
+            || !closed.Any(op => Opcode(op) == ExactEqualTest)
+            || !open.Any(op => Opcode(op) == CaseEnd)
+            || select < 0 || Opcode(relay[select + 2]) != ExactEqualTest)
+        {
+            throw new InvalidOperationException(WrongTagTransfer);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private static void VerifyCombinedFailureOrder()
     {
         const string source = """
@@ -15427,6 +15479,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySavedInputs();
         VerifyOutgoingTuples();
         VerifyProjectedFieldPlans();
+        VerifyTaggedTransfers();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

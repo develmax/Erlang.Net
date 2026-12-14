@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=megaco_messenger_misc,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{module,local_transport}=code:load_abs(filename:absname("artifacts/beam-local/part-2231/support/local_transport")),
+C=erlang:make_tuple(43,unused,[{1,conn_data},{2,{megaco_conn_handle,local,remote}},{21,local_transport},{22,h},{23,local_transport},{24,[]},{25,3},{26,auth},{36,true}]),
+{ok,<<42>>}=M:send_body(C,trace,body),{normal,h,<<42>>}=erase(event),
+{ok,<<5>>}=M:send_message(C,true,<<5>>),{retry,h,<<5>>}=erase(event),
+{ok,<<6>>}=M:send_message(setelement(36,C,flag),true,<<6>>),{extra,h,<<6>>,true}=erase(event),
+io:format("ok~n"),halt().
