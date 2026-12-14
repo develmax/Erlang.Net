@@ -1,0 +1,111 @@
+{
+  "edoc_scanner": {
+    "total": 27,
+    "equal": 25,
+    "old": 8,
+    "gained": [
+      "format_error/1",
+      "name_char/1",
+      "scan_after_fraction/5",
+      "scan_after_int/5",
+      "scan_atom/4",
+      "scan_char/2",
+      "scan_char_const/3",
+      "scan_exponent/5",
+      "scan_exponent1/5",
+      "scan_hex/3",
+      "scan_integer/3",
+      "scan_name/2",
+      "scan_number/4",
+      "scan_signed_number/5",
+      "scan_string/4",
+      "scan_variable/4",
+      "string/2"
+    ],
+    "lost": [],
+    "changed": [
+      "format_error/1",
+      "name_char/1",
+      "scan_after_fraction/5",
+      "scan_after_int/5",
+      "scan_atom/4",
+      "scan_char/2",
+      "scan_char_const/3",
+      "scan_exponent/5",
+      "scan_exponent1/5",
+      "scan_hex/3",
+      "scan_integer/3",
+      "scan_name/2",
+      "scan_number/4",
+      "scan_signed_number/5",
+      "scan_string/4",
+      "scan_variable/4",
+      "string/2"
+    ]
+  },
+  "inet_dns_tsig": {
+    "total": 16,
+    "equal": 12,
+    "old": 3,
+    "gained": [
+      "'-encode_name/1-lc$^0/1-0-'/1",
+      "encode_name/1",
+      "mac/4",
+      "mac/5",
+      "mac0/1",
+      "macN/2",
+      "otherdata/2",
+      "sign/3",
+      "verify/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-encode_name/1-lc$^0/1-0-'/1",
+      "encode_name/1",
+      "mac/4",
+      "mac/5",
+      "mac0/1",
+      "macN/2",
+      "otherdata/2",
+      "sign/3",
+      "sign/5",
+      "verify/3"
+    ]
+  },
+  "supervisor_bridge": {
+    "total": 27,
+    "equal": 25,
+    "old": 13,
+    "gained": [
+      "format_child_log_error_single/2",
+      "format_log/2",
+      "format_log_multi/2",
+      "format_log_single/2",
+      "handle_info/2",
+      "init/1",
+      "limit_report/2",
+      "p/1",
+      "report_error/3",
+      "report_progress/4",
+      "supname/2",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "format_child_log_error_single/2",
+      "format_child_log_progress_single/3",
+      "format_log/2",
+      "format_log_multi/2",
+      "format_log_single/2",
+      "handle_info/2",
+      "init/1",
+      "limit_child_report/2",
+      "limit_report/2",
+      "p/1",
+      "report_error/3",
+      "report_progress/4",
+      "supname/2",
+      "terminate/2"
+    ]
+  }
+}

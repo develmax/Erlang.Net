@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=key_pairs,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{fmt,[t,a,b]}=M:emit([{second,b},{first,a}],t),
+{error,{badmatch,false}}=Reason(fun()->M:emit([{first,a}],t) end),
+{error,{badmatch,{first,a,b}}}=Reason(fun()->M:emit([{first,a,b},{second,b}],t) end),
+{fmt,[t,a,b]}=M:numeric([{1,a},{second,b}],t),
+{error,{badmatch,false}}=Reason(fun()->M:numeric([{1.5,a},{second,b}],t) end),
+io:format("numeric_alias=~p~n",[Reason(fun()->M:numeric([{1.0,a},{second,b}],t) end)]),
+{returned,{fmt,[t,a,b]}}=Reason(fun()->M:numeric([{1.0,a},{second,b}],t) end),
+io:format("ok ~p~n",[M]),halt().

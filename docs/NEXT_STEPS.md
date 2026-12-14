@@ -1,5 +1,7 @@
 # Next steps
 
+Use the Part 2161 residuals for the 30 different files. Extend singleton record columns, common selectors and dynamic map tails from the separate compiler census. Retain the 739 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2161-guarded-scans/README.md).
+
 Use the Part 2160 residuals to extend scanner cursors, guarded startup and nested record states on the 33 different files. Retain the 736 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2160-projected-lists/README.md).
 
 Use the Part 2159 residuals to extend deferred list construction, subscription maps and projected formatting on the 36 different files. Also address the three historical register differences and measure the remaining 597 release paths. Retain the 195 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2159-checked-servers/README.md).

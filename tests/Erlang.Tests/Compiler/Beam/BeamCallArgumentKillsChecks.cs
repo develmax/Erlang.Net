@@ -3859,6 +3859,115 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongConstrainedKeyPairs = "Keep the full pair for failures, test both widths and trim the first lookup before the next call.";
+
+    private static void VerifyConstrainedKeyPairs()
+    {
+        const string source = """
+            -module(key_pairs).
+            -export([emit/2, numeric/2]).
+            emit(L,T) ->
+                {first,A}=lists:keyfind(first,1,L),
+                {second,B}=lists:keyfind(second,1,L),
+                {fmt,[T,A,B]}.
+            numeric(L,T) ->
+                {1,A}=lists:keyfind(1,1,L),
+                {second,B}=lists:keyfind(second,1,L),
+                {fmt,[T,A,B]}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "key_pairs.erl"));
+
+        static bool IsPair(object[] ops) =>
+            ops.Count(op => Opcode(op) == TrimFrame) == 1
+            && ops.Count(op => Opcode(op) == TestArity) == 2
+            && ops.Count(op => Opcode(op) == GetTupleElement) == 2
+            && ops.Count(op => Opcode(op) == BadMatch) == 2;
+
+        if (!IsPair(Body("emit")) || !IsPair(Body("numeric")))
+        {
+            throw new InvalidOperationException(WrongConstrainedKeyPairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMeasuredPrefix = "Measure each binary once and preserve the rest of the generator across construction.";
+
+    private static void VerifyMeasuredPrefix()
+    {
+        const string source = """
+            -module(byte_prefixes).
+            -export([prefix/1,pack/1]).
+            prefix(L) -> iolist_to_binary([[<<(byte_size(B)):16,B/binary>> || B <- binary:split(list_to_binary(L), <<",">>, [global])], <<0>>]).
+            pack(L) -> [<<(bit_size(B)):16,B/bitstring>> || B <- L].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "byte_prefixes.erl"));
+        var items = Body("-prefix/1-lc$^0/1-0-");
+        if (!items.Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 0)
+            || !items.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || Body("prefix").Any(op => Opcode(op) == GetList))
+        {
+            throw new InvalidOperationException(WrongMeasuredPrefix);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCursorNumbers = "Discard failed longer digit rows without consuming the first digit or reserving a frame before the lookup.";
+
+    private static void VerifyCursorNumbers()
+    {
+        const string source = """
+            -module(cursor_values).
+            -export([read/2]).
+            read([A,B|Cs],P) when A >= 48,A =< 51,B >= 48,B =< 55 ->
+                V=A*8+B-432, {V,Cs,P};
+            read([A|Cs],P) when A >= 48,A =< 55 ->
+                {A-48,Cs,P};
+            read([120,C|Cs],P) ->
+                if C >= 65,C =< 75 -> {C-65,Cs,P}; true -> error end;
+            read([94,C|Cs],P) ->
+                if C >= 64,C =< 95 -> {C-64,Cs,P}; true -> error end;
+            read([C|Cs],P) ->
+                case decode(C) of X when X > 0 -> {X,Cs,P}; _ -> error end;
+            read([],_) -> empty.
+            decode(90) -> 42;
+            decode(_) -> 0.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "cursor_values.erl"));
+        var ops = Body("read");
+        int frame = Array.FindIndex(ops, op => Opcode(op) == Allocate);
+        if (frame < 0 || Value(Items(ops[frame], "Operands").First()) != 2
+            || ops.Take(frame).Count(op => Opcode(op) == GetList) != 4
+            || ops.Count(op => Opcode(op) == Allocate) != 1)
+        {
+            throw new InvalidOperationException(WrongCursorNumbers);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     internal static Task Run()
     {
         object code = Code(CodeGeneration.CompileBeamModule(Source, Fixture));
@@ -3945,6 +4054,9 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedQuotient();
         VerifyProjectedListSaves();
         VerifyDelayedListSelector();
+        VerifyConstrainedKeyPairs();
+        VerifyMeasuredPrefix();
+        VerifyCursorNumbers();
         VerifyClosureStreams();
         VerifyProductCallers();
         VerifyFoldProjection();

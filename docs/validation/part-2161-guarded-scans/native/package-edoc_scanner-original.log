@@ -1,0 +1,12 @@
+[{returned,{ok,[{char,4,1}],4}},
+ {returned,{ok,[{char,4,10}],4}},
+ {returned,{ok,[{char,4,83}],4}},
+ {returned,{ok,[{char,4,49}],4}},
+ {returned,{ok,[{char,4,65}],4}},
+ {returned,{ok,[{char,4,1}],4}},
+ {error,{case_clause,{error,illegal_control_character}}},
+ {returned,{ok,[{char,4,10}],4}},
+ {returned,{ok,[{string,4,"ab"}],4}},
+ {returned,{ok,[{atom,4,a}],4}},
+ {returned,{ok,[{'->',4},{'...',4},{'..',4},{':=',4}],4}}]
+ok edoc_scanner

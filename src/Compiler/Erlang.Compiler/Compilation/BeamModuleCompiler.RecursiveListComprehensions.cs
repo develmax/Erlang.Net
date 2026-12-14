@@ -1232,11 +1232,16 @@ internal sealed partial class BeamModuleCompiler
         Expr[] filterOperands = orderedFilters is not null
             ? orderedFilters.SelectMany(qualifier => LocalFunctionEntries.Walk(qualifier.Expression)).ToArray()
             : filter is null ? [] : LocalFunctionEntries.Walk(filter).ToArray();
-        bool flatOutput = mappedOperands.All(CanUseMappedExpression) && filterOperands.All(CanUseExpression);
+        bool measured = !discarded && !generator.Strict && appendTail is null && SsaTypeInferenceEnabled
+            && !ModuleOptimizationDisabled && comprehension.Qualifiers.Count == 1 && GeneralEmitter.IsSizedMapper(item, mapped)
+            && mapped is Expr.Bits measuredBits && measuredBits.Segments[0].Value is Expr.Call size && ResolvesErlangBif(size);
+        bool flatOutput = mappedOperands.All(operand => CanUseMappedExpression(operand) || measured && ReferenceEquals(operand, mapped))
+            && filterOperands.All(CanUseExpression);
         // The source stays in the parent and runs once, before the helper can bind a generator pattern.
         if (orderedFilters is not null && !flatOutput
             || !simpleElement && !flatOutput && !guardedElement
-            || !dynamicRemoteSource && !LocalFunctionEntries.Walk(source).All(CanUseExpression))
+            || !dynamicRemoteSource && !LocalFunctionEntries.Walk(source).All(operand => CanUseExpression(operand)
+                || measured && operand is Expr.Bits constant && AttributeLiteral.TryNormalizeConstant(constant, out _)))
         {
             return null;
         }
@@ -2748,6 +2753,11 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitIdentityListComprehension(FunctionDefinition function)
         {
+            if (TryEmitSizedMapper(function))
+            {
+                return true;
+            }
+
             if (TryEmitSingletonProjectionMapper(function))
             {
                 return true;

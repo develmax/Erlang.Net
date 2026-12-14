@@ -47,7 +47,14 @@ internal sealed partial class BeamModuleCompiler
                         PushClauses(attempt.Catches);
                         break;
                     case Expr.Case decision:
-                        PushClauses(decision.Clauses);
+                        // A whole-value pattern returned unchanged has exactly
+                        // the scrutinee's shape on the successful match edge.
+                        foreach (var arm in decision.Clauses)
+                        {
+                            pending.Push(arm is { Patterns: [Erlang.Pattern.Variable name], Body: Expr.Variable value }
+                                && name.Name == value.Name && !IsWildcard(name) ? decision.Value : arm.Body);
+                        }
+
                         break;
                     case Expr.If conditional:
                         PushClauses(conditional.Clauses);
