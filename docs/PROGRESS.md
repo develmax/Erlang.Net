@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2303 reached 1404/1649 normalized functions. Whole files reached 36/48 plus 802/802 controls, 838/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
 Part 2302 reached 1403/1649 normalized functions. Whole files remain 35/48 and 24/24 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2302-reported-callbacks/README.md).
 
 Part 2301 reached 1402/1649 normalized functions. Whole files remain 35/48 and 34/34 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2301-depth-walk/README.md).

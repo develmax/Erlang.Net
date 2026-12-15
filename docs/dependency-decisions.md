@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2303 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
 Part 2302 reuses record expansion, closure allocation, call emission and shared reporting against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2302-reported-callbacks/README.md).
 
 Part 2301 reuses record parsing, tuple dispatch, typed arithmetic and boolean result proofs against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2301-depth-walk/README.md).

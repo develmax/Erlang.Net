@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2303 aligns sys_core_alias pre/2. All 24 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
 Part 2302 aligns sys_core_alias def/1. The complete image still differs. [Validation](validation/part-2302-reported-callbacks/README.md).
 
 Part 2301 aligns sys_core_alias ntk_1/4. The complete image still differs. [Validation](validation/part-2301-depth-walk/README.md).

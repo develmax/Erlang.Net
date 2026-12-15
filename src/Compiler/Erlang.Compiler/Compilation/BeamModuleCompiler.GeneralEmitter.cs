@@ -1845,6 +1845,7 @@ internal sealed partial class BeamModuleCompiler
                     || function.Arity is 4 or 5 && TryEmitEventRecordCounters(function)
                     || TryEmitDepthWalk(function, failure)
                     || TryEmitRecordRestoration(function)
+                    || TryEmitGuardedStateTraversal(function)
                     || TryEmitRecordVisitor(function)
                     || TryEmitCallbackMatrix(function)
                     || TryEmitEventConstructors(function, failure)

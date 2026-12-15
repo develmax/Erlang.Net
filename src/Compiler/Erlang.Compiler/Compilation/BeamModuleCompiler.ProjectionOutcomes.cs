@@ -9,13 +9,15 @@ internal sealed partial class BeamModuleCompiler
         // A regular call edge back into the same SCC can only yield a value from
         // another normal exit of that SCC. Gather all such exits, including all
         // branches, before dropping arity, tag and singleton-atom checks.
-        private bool HasOnlyProjectionOutcomes(Expr.Call root, Atom[] atoms, Atom[] pairTags)
+        private bool HasOnlyProjectionOutcomes(Expr.Call root, Atom[] atoms, Atom[]? pairTags)
         {
             var visited = new HashSet<(string, int)>();
             var values = new HashSet<Atom>();
             var tags = new HashSet<Atom>();
 
-            return Visit(root) && values.SetEquals(atoms) && tags.SetEquals(pairTags);
+            bool sawPair = false;
+
+            return Visit(root) && values.SetEquals(atoms) && (pairTags is null ? sawPair : tags.SetEquals(pairTags));
 
             bool Visit(Expr expression)
             {
@@ -31,6 +33,13 @@ internal sealed partial class BeamModuleCompiler
                         return guard.Clauses.All(c => Visit(c.Body));
                     case Expr.Literal { Value: Atom value }:
                         values.Add(value);
+
+                        return true;
+                    // A tuple discriminator needs only arity when the caller
+                    // binds both fields without testing a tag.
+                    case Expr.Tuple { Items.Count: 2 } when pairTags is null:
+                    case Expr.Literal { Value: TupleTerm { Items.Count: 2 } } when pairTags is null:
+                        sawPair = true;
 
                         return true;
                     case Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, _] }:

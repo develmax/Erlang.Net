@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=scope_visit,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={env,[],on}, A={block,[a,b],x,y}, E={block,[skip],x,y}, L={loop,[a],x}, D={bind,[b],x,y},
+{{block,[],x,y},{env,[b,a,b],{resume,[a,b],[b,a],[b],on}}}=M:visit(A,S),
+{E,{env,[skip],on}}=M:visit(E,S),{E,bad}=M:visit(E,bad),
+{L,{env,[a],on}}=M:visit(L,S),{D,{env,[b],on}}=M:visit(D,S),{D,bad}=M:visit(D,bad),
+done=M:visit(stop,S),{stop,{env,[],off}}=M:visit(stop,{env,[],off}),
+{{found,k},S}=M:visit({item,k},S),{{item,skip},S}=M:visit({item,skip},S),
+try M:visit(bad,S) of _->halt(2) catch error:{case_clause,other}->ok end,io:format("ok~n"),halt().

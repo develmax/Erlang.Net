@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared branch and call scheduling among 12 candidates. [Validation](validation/part-2303-guarded-state-traversal/README.md).
+
 Continue with sys_core_alias state dispatch among 13 candidates. [Validation](validation/part-2302-reported-callbacks/README.md).
 
 Continue with sys_core_alias protected rethrows and state dispatch among 13 candidates. [Validation](validation/part-2301-depth-walk/README.md).
