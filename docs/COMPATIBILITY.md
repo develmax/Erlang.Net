@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2352 checks side-effect ordering and tuple-field lifetimes in closures. [Validation](validation/part-2352-live-projections/README.md).
+
 Part 2351 checks cons and nil failure edges across retries and a fold. [Validation](validation/part-2351-cons-branches/README.md).
 
 Part 2350 checks the first extraction region, recursive boundary and final stack use. [Validation](validation/part-2350-field-destinations/README.md).

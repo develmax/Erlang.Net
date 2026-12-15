@@ -16,9 +16,54 @@ internal sealed partial class BeamModuleCompiler
             int InputTag = XRegisterTag
         );
 
+        private bool TryEmitProjectedGeneratorEffects(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper || function.Arity != 1
+                || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Body: Expr.Sequence { Items: [_, Expr.Call { Module: null, DynamicRemote: false } recur] }
+                } row, ..]
+                || !DistinctBindings(head, tail) || recur.Function != function.Name || !MatchesVariables(recur.Arguments, tail)
+                || ReadProjectedEntry(row, null) is not { Matched.Calls.Length: >= 3 } plan)
+            {
+                return false;
+            }
+
+            // Both parts originate at the same get_list. If neither can
+            // stay in X across the first call, reserve their homes together
+            // in definition order and let the ordinary trim planner relocate
+            // the remaining tail after the head's final use.
+            var saved = BeamFrameValueLiveness.FindSavedValues(
+                Enumerable.Range(0, plan.Parameters.Length),
+                plan.Matched.Operations
+            );
+            if (!plan.Fields.All(field => saved.Contains(field.Value))
+                || AllocateTerminalCaseRegisters(
+                    plan.Matched,
+                    plan.Parameters,
+                    plan.Input,
+                    plan.Fields
+                ) is not { } loop)
+            {
+                return false;
+            }
+
+            int empty = Label();
+            owner.EmitNonemptyList(plan.Input, empty);
+            EmitTerminalCaseArm(loop, true);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitPlannedProjectedEntry(FunctionDefinition function, int functionInfo)
         {
-            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || recursiveClosure is not null && (recursiveClosure is not { CaptureCount: 0, SelfName: null, GuardFailure: null }
+                    || function.Clauses is not [{ Patterns: [Erlang.Pattern.Tuple], Body: Expr.Sequence }])
                 || function.Clauses.Count is < 1 or > 2 || function.Clauses.Any(clause => clause.Guard is not null))
             {
                 return false;

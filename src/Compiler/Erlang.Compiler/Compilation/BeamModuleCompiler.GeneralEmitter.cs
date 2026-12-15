@@ -2486,6 +2486,7 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitNestedListCursorLayout(function)
                 || TryEmitComputedTupleZip(function)
                 || TryEmitProjectedRowSend(function)
+                || TryEmitProjectedGeneratorEffects(function)
                 || TryEmitDiscardedRowCallback(function)
                 || TryEmitMappedCallFrame(function)
                 || TryEmitRecursiveListCallMapping(function)
@@ -10744,6 +10745,7 @@ internal sealed partial class BeamModuleCompiler
                             or (AutoImportNames.SpawnOpt, 2 or 3 or 4 or 5)
                             or (AutoImportNames.Apply, 2 or 3)
                             or (ErlangOperators.Append, 2)
+                            or (DisplayFunction, 1) or (ErlangStandardStreamNames.DisplayString, 1 or 2)
                             or (ErlangBasicBifNames.AppendElement, 2)
                             or (ErlangBasicBifNames.InsertElement, 3)
                             or (AutoImportNames.BinaryToList, 3)));

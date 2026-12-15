@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2352 matched 1499/1649 normalized functions, 40/48 files plus 87/87 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2352-live-projections/README.md).
+
 Part 2351 matched 1497/1649 normalized functions, 40/48 files plus 121/121 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2351-cons-branches/README.md).
 
 Part 2350 matched 1494/1649 normalized functions, 40/48 files plus 121/121 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2350-field-destinations/README.md).

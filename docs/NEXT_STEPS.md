@@ -1,5 +1,7 @@
 # Next steps
 
+Check multi-generator recursion and closure ordering. [Validation](validation/part-2352-live-projections/README.md).
+
 Check captured tuple fields and discarded comprehension lifetimes. [Validation](validation/part-2351-cons-branches/README.md).
 
 Check private list argument facts and nested generator scopes. [Validation](validation/part-2350-field-destinations/README.md).

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2352 reuses the frame planner following Apache-2.0 OTP beam_ssa_pre_codegen reserve_yregs and beam_ssa_opt filter_gc_deflocs. No new dependency. [Validation](validation/part-2352-live-projections/README.md).
+
 Part 2351 reuses the compiler list analysis following Apache-2.0 OTP beam_call_types copy_list, lists_fold_type_1 and beam_ssa_type. No new dependency. [Validation](validation/part-2351-cons-branches/README.md).
 
 Part 2350 reuses the terminal planner following Apache-2.0 OTP beam_ssa_opt partition_deflocs, filter_deflocs and filter_gc_deflocs. No new dependency. [Validation](validation/part-2350-field-destinations/README.md).

@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=live_cells,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+ok=M:walk([a,b]),ok=M:early([a,b]),ok=M:both([a,b]),ok=M:pairs([{key,{val,1}},{other,2}]),
+try M:walk([x|bad]) of _->error(accepted) catch error:{bad_generator,bad}->ok end,
+try M:pairs([bad]) of _->error(accepted) catch error:function_clause->ok end,
+try M:pairs([{1,2}]) of _->error(accepted) catch error:badarg->ok end,
+halt().

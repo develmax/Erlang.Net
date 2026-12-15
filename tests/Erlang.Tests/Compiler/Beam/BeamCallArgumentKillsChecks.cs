@@ -16355,6 +16355,55 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongLiveCells = "List cells and tuple fields must retain their live source across independent calls.";
+
+    private static void VerifyLiveCells()
+    {
+        const string source = """
+            -module(live_cells).
+            -export([walk/1,early/1,both/1,pairs/1]).
+            walk(L) ->
+                [begin erlang:display(enter), erlang:display(X) end || X <- L],
+                ok.
+            early(L) ->
+                [begin erlang:display(X), erlang:display(done) end || X <- L],
+                ok.
+            both([H|T]) ->
+                erlang:display({H,T}),
+                erlang:display(H),
+                both(T);
+            both([]) -> ok.
+            pairs(L) ->
+                lists:foreach(fun({K,V}) ->
+                    erlang:display_string(stdout,"  " ++ atom_to_list(K) ++ ": "),
+                    erlang:display(V)
+                end,L).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "live_cells.erl"));
+        var walk = Body("-walk/1-lc$^0/1-0-");
+        var parts = Items(walk.Single(i => Opcode(i) == GetList), "Operands").ToArray();
+        var pair = Body("-pairs/1-fun-0-");
+        var fields = pair.Where(i => Opcode(i) == GetTupleElement).ToArray();
+        if (Value(parts[1]) != 1 || Value(parts[2]) != 0
+            || !walk.Any(i => Opcode(i) == TrimFrame)
+            || Body("-early/1-lc$^0/1-0-").Any(i => Opcode(i) == TrimFrame)
+            || fields.Length != 2 || (string)Property(Items(fields[1], "Operands").First(), "Kind") != "y"
+            || Value(Items(fields[0], "Operands").Last()) != 0
+            || !Body("both").Any(i => Opcode(i) == GetList))
+        {
+            throw new InvalidOperationException(WrongLiveCells);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSpineProof = "Shared list matches must preserve the failed edge, exact head comparison and generator proof.";
 
     private static void VerifySpineProof()
@@ -22548,6 +22597,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyLiveCells();
         VerifySpineProof();
         VerifyFirstUse();
         VerifyAliasFields();
