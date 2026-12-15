@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=bound_calls,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[c,b,a]=M:collect([a,b,c]),{k,[c,b,a]}=M:route(k,[a,b,c,d]),{z,[]}=M:another(z,[]),
+{bucket,#{},S,{seed,tag}}=M:start(tag),true=sets:is_empty(S),{bucket,#{},S,tag}=M:new(tag),
+true=sets:is_element(k,M:join(S,sets:from_list([k]))),io:format("ok~n"),halt().

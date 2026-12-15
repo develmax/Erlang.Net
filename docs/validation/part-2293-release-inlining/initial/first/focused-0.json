@@ -1,0 +1,145 @@
+{
+  "Partial": true,
+  "SelectedCount": 22,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback",
+    "compiler/beam/inlines-isolated-immediate-effect-closures",
+    "compiler/beam/keeps-a-closed-list-callback-in-registers",
+    "compiler/beam/keeps-a-release-zip-call-boundary",
+    "compiler/beam/keeps-callback-fold-state-in-two-constructor-slots",
+    "compiler/beam/keeps-checked-pair-callback-roots-per-list-result",
+    "compiler/beam/keeps-checked-record-callback-protection",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-inline-table-callbacks-framed-and-protected",
+    "compiler/beam/names-opaque-inline-callback-after-core",
+    "compiler/beam/orders-named-call-captures-in-lifted-callback",
+    "compiler/beam/partitions-wx-forwarding-pairs-from-tagged-records",
+    "compiler/beam/protects-callback-option-calls-with-branch-local-frames",
+    "compiler/beam/rebuild-installed-otp-release-images",
+    "compiler/beam/release-debug-records-library-include-root",
+    "compiler/beam/release-debug-records-selected-include-directory",
+    "compiler/beam/release-inline-bounded-leaf",
+    "compiler/beam/relocates-live-roots-before-a-complete-frame-release",
+    "compiler/beam/shares-sparse-wx-record-tests-before-default-option-forwarding",
+    "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+    "compiler/beam/source-passes-use-release-forms-and-metadata",
+    "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining"
+  ],
+  "Passed": 21,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/release-inline-bounded-leaf",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Release auto-inlining must substitute only the bounded leaf and honor the effective options.\r\n   at Erlang.Tests.BeamReleaseLeafInliningChecks.<Run>g__CheckLocalCount|5_0(String source, BeamReleaseBuildProfile profile, Int32 expected, Nullable`1 exports, <>c__DisplayClass5_0&) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamReleaseLeafInliningChecks.cs:line 100\r\n   at Erlang.Tests.BeamReleaseLeafInliningChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamReleaseLeafInliningChecks.cs:line 58\r\n   at Program.<Main>$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 4930
+    },
+    {
+      "Name": "compiler/beam/keeps-a-release-zip-call-boundary",
+      "Status": "Passed",
+      "Milliseconds": 1765
+    },
+    {
+      "Name": "compiler/beam/keeps-a-closed-list-callback-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 316
+    },
+    {
+      "Name": "compiler/beam/protects-callback-option-calls-with-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "compiler/beam/keeps-callback-fold-state-in-two-constructor-slots",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/shares-sparse-wx-record-tests-before-default-option-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 182
+    },
+    {
+      "Name": "compiler/beam/orders-named-call-captures-in-lifted-callback",
+      "Status": "Passed",
+      "Milliseconds": 144
+    },
+    {
+      "Name": "compiler/beam/names-opaque-inline-callback-after-core",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "compiler/beam/source-passes-use-release-forms-and-metadata",
+      "Status": "Passed",
+      "Milliseconds": 562
+    },
+    {
+      "Name": "compiler/beam/inlines-isolated-immediate-effect-closures",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/relocates-live-roots-before-a-complete-frame-release",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-pair-callback-roots-per-list-result",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+      "Status": "Passed",
+      "Milliseconds": 354
+    },
+    {
+      "Name": "compiler/beam/keeps-checked-record-callback-protection",
+      "Status": "Passed",
+      "Milliseconds": 407
+    },
+    {
+      "Name": "compiler/beam/partitions-wx-forwarding-pairs-from-tagged-records",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16470
+    },
+    {
+      "Name": "compiler/beam/keeps-inline-table-callbacks-framed-and-protected",
+      "Status": "Passed",
+      "Milliseconds": 122
+    },
+    {
+      "Name": "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/rebuild-installed-otp-release-images",
+      "Status": "Passed",
+      "Milliseconds": 24080
+    },
+    {
+      "Name": "compiler/beam/release-debug-records-library-include-root",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/release-debug-records-selected-include-directory",
+      "Status": "Passed",
+      "Milliseconds": 8
+    }
+  ]
+}

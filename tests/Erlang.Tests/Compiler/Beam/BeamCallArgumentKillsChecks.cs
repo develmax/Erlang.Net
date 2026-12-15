@@ -14814,6 +14814,81 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBoundCalls = "Inline bounded calls with immutable operands and retain the named callback and recursive worker.";
+
+    private static void VerifyBoundCalls()
+    {
+        const string source = """
+            -module(bound_calls).
+            -export([collect/1,route/2,another/2,join/2,start/1,new/1]).
+            -record(bucket,{index=#{},seen=sets:new(),label}).
+            collect(Xs)->gather(Xs).
+            gather(Xs)->lists:foldl(fun add/2,[],Xs).
+            add(X,A)->[X|A].
+            route(A,B)->step(A,B).
+            another(A,B)->step(A,B).
+            step(A,B)->walk(B,[],A,3).
+            walk([H|T],L,A,N) when N>0->walk(T,[H|L],A,N-1);
+            walk(_,L,A,_)->{A,L}.
+            join(A,B)->combine(A,B).
+            combine(A,B)->sets:union(A,B).
+            start(X)->bucket({seed,X}).
+            new(X)->bucket(X).
+            bucket(Tag)->#bucket{label=Tag}.
+            """;
+        const string cases = """
+            -module(fold_payload).
+            -export([put_if/2]).
+            put_if(V,T) -> case pick(V) of {yes,H} -> [H|T]; none -> T end.
+            pick({ok,X}) -> {yes,X};
+            pick(_) -> none.
+            """;
+        if (CountTags(cases) != 0 || CountTags(cases.Replace("pick(_) -> none", "pick(_) -> get(unknown)", StringComparison.Ordinal)) == 0)
+        {
+            throw new InvalidOperationException(WrongBoundCalls);
+        }
+
+        static int CountTags(string text)
+        {
+            var code = Code(CodeGeneration.CompileBeamModule(text, "fold_payload.erl"));
+            var entry = Items(code, "Functions").Single(f => (string)Property(f, "Name") == "put_if");
+            int first = (int)Property(entry, "FirstInstructionIndex");
+            int end = (int)Property(entry, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).Count(instruction => Opcode(instruction) == IsTaggedTuple);
+        }
+
+        var directory = Directory.CreateTempSubdirectory("bound_calls_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "bound_calls.erl");
+            File.WriteAllText(path, source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
+            );
+            var selected = Names(profile);
+            var excluded = Names(profile with { RecordedCompileOptions = [Term.A(CompilerOptionNames.NoInline)] });
+            if (!selected.Contains("add") || !selected.Contains("walk") || selected.Overlaps(["bucket", "combine", "gather", "step"])
+                || !excluded.IsSupersetOf(["bucket", "combine", "gather", "step"]))
+            {
+                throw new InvalidOperationException(WrongBoundCalls);
+            }
+
+            HashSet<string> Names(BeamReleaseBuildProfile options) =>
+                Items(Code(CodeGeneration.CompileBeamFile(path, buildProfile: options)), "Functions")
+                    .Select(item => (string)Property(item, "Name")).ToHashSet();
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     private const string WrongJoinedPaths = "Keep tuple fields and state alive through joins and retain checks on open record arguments.";
 
     private static void VerifyJoinedPaths()
@@ -19240,6 +19315,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTaggedStream();
         VerifyCallbackTable();
         VerifyJoinedPaths();
+        VerifyBoundCalls();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

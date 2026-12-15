@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2293 removed 5 extra local functions. Normalized functions reached 1388/1649. Whole files remain 35/48 and 16/16 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2293-release-inlining/README.md).
+
 Part 2292 reached 1387/1649 normalized functions. Whole files reached 35/48 plus 802/802 controls, 837/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2292-joined-projections/README.md).
 
 Part 2291 reached 1385/1649 normalized functions. Whole files remain 34/48 and 341/341 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2291-callback-tables/README.md).

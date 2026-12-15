@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with closed result choices and record projections in sys_core_alias among 13 candidates. [Validation](validation/part-2293-release-inlining/README.md).
+
 Continue with automatic inlining in sys_core_alias among 13 candidates. [Validation](validation/part-2292-joined-projections/README.md).
 
 Continue with edoc_macros record state and result joins among 14 candidates. [Validation](validation/part-2291-callback-tables/README.md).

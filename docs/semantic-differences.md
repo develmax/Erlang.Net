@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2293 expands bounded linear call templates and constructors with nullary default calls. Unknown tuple producers retain their checks. [Validation](validation/part-2293-release-inlining/README.md).
+
 Part 2292 retains the second pair across effects and eliminates accumulator slots only with a closed empty-input proof. [Validation](validation/part-2292-joined-projections/README.md).
 
 Part 2291 removes the final atom comparison only after checking all calls including recursive paths and rejecting exported or captured targets. [Validation](validation/part-2291-callback-tables/README.md).

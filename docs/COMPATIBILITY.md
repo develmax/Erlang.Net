@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2293 aligns the function inventory of sys_core_alias under release inlining. The complete image still differs. [Validation](validation/part-2293-release-inlining/README.md).
+
 Part 2292 aligns edoc_macros link_macro/3 and expand_macro_def/6. All 25 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2292-joined-projections/README.md).
 
 Part 2291 aligns edoc_macros std_macros/1 and throw_error/2. The complete image still differs. [Validation](validation/part-2291-callback-tables/README.md).
