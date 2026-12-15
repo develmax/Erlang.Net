@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2370 checks arithmetic on a transient length in the presence of a call frame. [Validation](validation/part-2370-measured-arguments/README.md).
+
 Part 2369 checks constant bindings across terminal case branches and guarded bodies. [Validation](validation/part-2369-dominating-literals/README.md).
 
 Part 2368 checks RAM file open and failure paths. [Validation](validation/part-2368-protected-resources/README.md).

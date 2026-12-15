@@ -16355,6 +16355,52 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongLengthCopies = "Keep a transient list length in X across arithmetic, retaining the slot when the length escapes.";
+
+    private static void VerifyLengthCopies()
+    {
+        const string source = """
+            -module(length_copies).
+            -export([pad/2,misread/2]).
+            pad(Key,V) when is_atom(Key) ->
+                W = 9,
+                S = atom_to_list(Key),
+                N = length(S),
+                Space = lists:duplicate(W - N, $.),
+                put(previous,S ++ Space),
+                consume(V);
+            pad(Other,V) -> {Other,V}.
+            misread(Key,V) when is_atom(Key) ->
+                W = 9,
+                S = atom_to_list(Key),
+                N = length(S),
+                Space = lists:duplicate(W - N, $.),
+                put(previous,S ++ Space),
+                consume({N,V});
+            misread(Other,V) -> {Other,V}.
+            consume(X) -> {got,X}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "length_copies.erl"));
+        var scan = Body("pad");
+        var negative = Body("misread");
+        if (Value(Items(scan.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || Value(Items(negative.First(i => Opcode(i) == Allocate), "Operands").First()) != 3
+            || scan.Count(i => Opcode(i) == TrimFrame) != 1
+            || Value(Items(scan.First(i => Opcode(i) == GcBifTwo), "Operands").ElementAt(1)) != 2)
+        {
+            throw new InvalidOperationException(WrongLengthCopies);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongBoundLiterals = "Use dominating literals without retaining stack slots, preserving argument and pattern equality.";
 
     private static void VerifyBoundLiterals()
@@ -23577,6 +23623,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyLengthCopies();
         VerifyBoundLiterals();
         VerifyResourcePaths();
         VerifyIndexedPackets();

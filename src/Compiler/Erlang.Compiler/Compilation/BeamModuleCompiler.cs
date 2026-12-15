@@ -1938,6 +1938,8 @@ internal sealed partial class BeamModuleCompiler(
         code = SinkRecordPairProjection(code, labelCount) ?? code;
         code = TransferUpdatedRecords(code, labelCount, freshOnly: true) ?? code;
         code = AnnotateHeadsAfterNilFailure(code, labelCount) ?? code;
+        // Argument copies and their trim epochs are now final.
+        code = ScheduleMeasuredArgumentTrims(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

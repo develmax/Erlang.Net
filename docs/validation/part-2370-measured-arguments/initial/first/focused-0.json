@@ -1,0 +1,169 @@
+{
+  "Partial": true,
+  "SelectedCount": 26,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/accumulated-pair-lengths-preserve-minimum",
+    "compiler/beam/compacts-single-retained-trim-beside-full-frame-branch",
+    "compiler/beam/gc-bif-keeps-call-result-root",
+    "compiler/beam/joins-proven-lengths-after-repeated-optional-fields",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-reverse-fold-length-types-proven-across-callers",
+    "compiler/beam/length-numeric-entry",
+    "compiler/beam/list-converted-measured-tail",
+    "compiler/beam/orders-trimmed-call-result-arguments",
+    "compiler/beam/private-branch-trims-dead-stack-slots",
+    "compiler/beam/resumes-a-measured-binary-only-in-a-closed-decoder",
+    "compiler/beam/retains-nonnegative-count-and-pair-length",
+    "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+    "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+    "compiler/beam/shares-private-binary-length-prefix",
+    "compiler/beam/skips-proven-binary-length-payload",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+    "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+    "compiler/beam/trims-owned-terminal-construction-frames",
+    "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+    "compiler/beam/trims-the-final-retained-effect-call-slot",
+    "compiler/beam/types-a-measured-proved-local-binary-result",
+    "compiler/beam/types-a-private-product-of-a-captured-list-length",
+    "compiler/beam/uses-joined-length-evidence-for-sequence-annotations"
+  ],
+  "Passed": 25,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/gc-bif-keeps-call-result-root",
+      "Status": "Passed",
+      "Milliseconds": 6431
+    },
+    {
+      "Name": "compiler/beam/private-branch-trims-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 628
+    },
+    {
+      "Name": "compiler/beam/accumulated-pair-lengths-preserve-minimum",
+      "Status": "Passed",
+      "Milliseconds": 475
+    },
+    {
+      "Name": "compiler/beam/length-numeric-entry",
+      "Status": "Passed",
+      "Milliseconds": 1575
+    },
+    {
+      "Name": "compiler/beam/list-converted-measured-tail",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+      "Status": "Passed",
+      "Milliseconds": 208
+    },
+    {
+      "Name": "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/beam/trims-the-final-retained-effect-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/compacts-single-retained-trim-beside-full-frame-branch",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 398
+    },
+    {
+      "Name": "compiler/beam/orders-trimmed-call-result-arguments",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/skips-proven-binary-length-payload",
+      "Status": "Passed",
+      "Milliseconds": 356
+    },
+    {
+      "Name": "compiler/beam/shares-private-binary-length-prefix",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "compiler/beam/retains-nonnegative-count-and-pair-length",
+      "Status": "Passed",
+      "Milliseconds": 205
+    },
+    {
+      "Name": "compiler/beam/joins-proven-lengths-after-repeated-optional-fields",
+      "Status": "Passed",
+      "Milliseconds": 155
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/types-a-measured-proved-local-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/uses-joined-length-evidence-for-sequence-annotations",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Keep a transient list length in X across arithmetic, retaining the slot when the length escapes.\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyLengthCopies() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCallArgumentKillsChecks.cs:line 16391\r\n   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCallArgumentKillsChecks.cs:line 23626\r\n   at Program.<Main>$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 23273
+    },
+    {
+      "Name": "compiler/beam/resumes-a-measured-binary-only-in-a-closed-decoder",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/keeps-reverse-fold-length-types-proven-across-callers",
+      "Status": "Passed",
+      "Milliseconds": 112
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{"Partial":true,"SelectedCount":26,"TotalCount":10718}
+PASS compiler/beam/gc-bif-keeps-call-result-root
+PASS compiler/beam/private-branch-trims-dead-stack-slots
+PASS compiler/beam/accumulated-pair-lengths-preserve-minimum
+PASS compiler/beam/length-numeric-entry
+PASS compiler/beam/list-converted-measured-tail
+PASS compiler/beam/shares-list-entry-and-trims-timed-monitor-frame
+PASS compiler/beam/trims-keyfind-frames-after-a-pair-match
+PASS compiler/beam/trims-the-final-retained-effect-call-slot
+PASS compiler/beam/trimmed-closure-call-arguments
+PASS compiler/beam/compacts-single-retained-trim-beside-full-frame-branch
+PASS compiler/beam/trims-a-consumed-terminal-constructor-argument-slot
+PASS compiler/beam/types-a-private-product-of-a-captured-list-length
+PASS compiler/beam/orders-trimmed-call-result-arguments
+PASS compiler/beam/skips-proven-binary-length-payload
+PASS compiler/beam/shares-private-binary-length-prefix
+PASS compiler/beam/retains-nonnegative-count-and-pair-length
+PASS compiler/beam/joins-proven-lengths-after-repeated-optional-fields
+PASS compiler/beam/trim-nested-tuple-return-after-call-arguments
+PASS compiler/beam/shares-prefix-for-disjoint-proper-list-lengths
+PASS compiler/beam/types-a-measured-proved-local-binary-result
+PASS compiler/beam/trims-owned-terminal-construction-frames
+PASS compiler/beam/uses-joined-length-evidence-for-sequence-annotations
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: Keep a transient list length in X across arithmetic, retaining the slot when the length escapes.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyLengthCopies() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 16391
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 23626
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+PASS compiler/beam/resumes-a-measured-binary-only-in-a-closed-decoder
+PASS compiler/beam/trims-per-branch-frames-after-a-signed-remainder
+PASS compiler/beam/keeps-reverse-fold-length-types-proven-across-callers
+25/26 passed

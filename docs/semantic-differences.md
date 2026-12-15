@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2370 requires a single entry, no intervening branch and a dead length after the operation. [Validation](validation/part-2370-measured-arguments/README.md).
+
 Part 2369 leaves guard and pattern reads of bound literals intact. A managed diagnostic on two earlier matching kernel images reported invalid literal terms. [Validation](validation/part-2369-dominating-literals/README.md).
 
 Part 2368 retains the acquired value across request construction and reuses the expired try token for the failure result. [Validation](validation/part-2368-protected-resources/README.md).

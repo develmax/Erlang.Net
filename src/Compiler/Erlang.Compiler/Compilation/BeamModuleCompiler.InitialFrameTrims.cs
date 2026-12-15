@@ -138,6 +138,185 @@ internal sealed partial class BeamModuleCompiler
         return output.ToArray();
     }
 
+    private byte[]? ScheduleMeasuredArgumentTrims(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(TrimFrame)
+            || !code.Span.Contains(GcBifOne) || !code.Span.Contains(GcBifTwo)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 0; index < body.Count; index++)
+        {
+            if (body[index].Definition.Opcode != Allocate)
+            {
+                continue;
+            }
+
+            int resume = FoldMeasuredArgumentTrim(
+                code,
+                body,
+                index,
+                output,
+                ref copied
+            );
+            if (resume > index)
+            {
+                index = resume - 1;
+            }
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
+    // A call creates the input in X0. Its length has a single use in
+    // arithmetic before the next call. Move the spill past that use,
+    // keeping X0 live at both GC points. Build the surviving slot layout
+    // directly when the trim would otherwise copy the first slot up.
+    private int FoldMeasuredArgumentTrim(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int allocation,
+        Stream output,
+        ref int copied
+    )
+    {
+        if (body[allocation] is not { Definition.Opcode: Allocate, Operands: [var size, var live] }
+            || size.Value < 3 || size.Value > BeamOperandParameters.MaximumRegister
+            || !atoms.TryGetValue(ErlangModuleNames.Module, out int erlang)
+            || !atoms.TryGetValue(AutoImportNames.Length, out int length)
+            || !imports.TryGetValue((erlang, length, 1), out int measure))
+        {
+            return allocation;
+        }
+
+        int frame = (int)size.Value;
+        int kept = frame - 1;
+        int list = kept - 1;
+        int saveCount = frame - 2;
+        int firstSave = allocation + 2;
+        if (firstSave + saveCount + 7 >= body.Count
+            || body[allocation + 1] is not { Definition.Opcode: InitYRegisters, Operands: [_, var free, var transient] }
+            || free != Y(list) || transient != Y(kept))
+        {
+            return allocation;
+        }
+
+        var assigned = new HashSet<int>();
+        int next = firstSave;
+        for (; next < firstSave + saveCount; next++)
+        {
+            if (body[next] is not
+                {
+                    Definition.Opcode: Move, Operands: [
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } source,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } target]
+                }
+                || source.Value >= live.Value || target.Value >= saveCount || !assigned.Add((int)target.Value))
+            {
+                return allocation;
+            }
+        }
+
+        int call = SkipLines(next);
+        int read = SkipLines(call + 1);
+        int arithmetic = SkipLines(read + 2);
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        var x1 = new BeamOperand(BeamOperandParameters.X, 1);
+        if (arithmetic + 4 >= body.Count
+            || body[call] is not { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value.IsOne: true }, _] }
+            || body[read] is not
+            {
+                Definition.Opcode: GcBifOne, Operands: [
+                { Kind: BeamOperandParameters.Failure, Value.IsZero: true }, { Value.IsOne: true }, var bif,
+                { Kind: BeamOperandParameters.X, Value.IsZero: true } operand, var measured]
+            }
+            || bif.Value != (emittedImports?[measure] ?? measure) || measured != transient
+            || body[read + 1] is not { Definition.Opcode: Move, Operands: [var saved, var destination] }
+            || saved != x0 || destination != free
+            || body[arithmetic] is not
+            {
+                Definition.Opcode: GcBifTwo, Operands: [
+                { Kind: BeamOperandParameters.Failure, Value.IsZero: true }, { Value.IsZero: true }, var operation,
+                var left, var right, var result]
+            }
+            || result != x0 || !(left == measured && IsFrameCopyLiteral(right) || right == measured && IsFrameCopyLiteral(left))
+            || body[arithmetic + 1] is not { Definition.Opcode: Move, Operands: [var constant, var argument] }
+            || !IsFrameCopyLiteral(constant) || argument != x1
+            || body[arithmetic + 2] is not { Definition.Opcode: Move, Operands: [var retired, var replacement] }
+            || retired != Y(0) || replacement != transient
+            || body[arithmetic + 3] is not { Definition.Opcode: TrimFrame, Operands: [{ Value.IsOne: true }, var remaining] }
+            || remaining.Value != kept)
+        {
+            return allocation;
+        }
+
+        // Only moves from X and line directives precede the first call.
+        // The first Y slot becomes the last one after copying and trimming.
+        output.Write(code.Span[copied..body[allocation].Offset]);
+        output.WriteByte(Allocate);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, kept);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, live.Value);
+        WriteFrameInitialization(output, [list - 1]);
+        for (int at = firstSave; at < next; at++)
+        {
+            int slot = (int)body[at].Operands[1].Value;
+            MoveValue(body[at].Operands[0], Y(slot == 0 ? kept - 1 : slot - 1));
+        }
+
+        output.Write(code.Span[body[next].Offset..body[read].Offset]);
+        output.WriteByte(GcBifOne);
+        BeamCompactWriter.Write(output, LabelTag, 0);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, bif.Value);
+        WriteMapJoinOperand(output, operand);
+        WriteRegister(output, x1);
+        output.Write(code.Span[body[read + 2].Offset..body[arithmetic].Offset]);
+        output.WriteByte(GcBifTwo);
+        BeamCompactWriter.Write(output, LabelTag, 0);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, operation.Value);
+        var typed = x1 with { TypeIndex = GetOperandTypeIndex((IntegerTypeBits, 0, ListLengthTypeMaximum, null)) };
+        WriteMapJoinOperand(output, left == measured ? typed : left);
+        WriteMapJoinOperand(output, right == measured ? typed : right);
+        WriteRegister(output, x1);
+        MoveValue(x0, Y(list - 1));
+        MoveValue(x1, x0);
+        output.Write(code.Span[body[arithmetic + 1].Offset..body[arithmetic + 2].Offset]);
+        copied = body[arithmetic + 4].Offset;
+
+        return arithmetic + 4;
+
+        static BeamOperand Y(int slot) => new(BeamOperandParameters.Y, slot);
+
+        void MoveValue(BeamOperand from, BeamOperand to)
+        {
+            output.WriteByte(Move);
+            WriteRegister(output, from);
+            WriteRegister(output, to);
+        }
+
+        int SkipLines(int start)
+        {
+            while (start < body.Count && body[start].Definition.Opcode == Line)
+            {
+                start++;
+            }
+
+            return start;
+        }
+    }
+
     private static (BeamOperand Saved, BeamOperand Destination)? ReadTransientArgumentTrim(
         IReadOnlyList<BeamInstruction> body,
         int allocation
