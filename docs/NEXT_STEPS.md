@@ -1,5 +1,7 @@
 # Next steps
 
+Project common fields before dispatch and move allocation below the request guards. [Validation](validation/part-2390-monitor-joins/README.md).
+
 Trace monitor messages and failure edges through progress notifications. [Validation](validation/part-2389-guarded-cursor/README.md).
 
 Follow selectors through completion callbacks and carry the pending request list across the branches. [Validation](validation/part-2388-counted-queue/README.md).

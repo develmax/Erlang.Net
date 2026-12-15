@@ -2352,6 +2352,7 @@ internal sealed partial class BeamModuleCompiler
 
         private enum FieldFact
         {
+            Process,
             BoundedNumber,
             Integer,
             Reference,
@@ -2598,6 +2599,14 @@ internal sealed partial class BeamModuleCompiler
                 FieldFact needed
             )
             {
+                if (index is null && needed == FieldFact.Process && ClauseBindsName(scope.Clause.Patterns, name)
+                    && ProvesUnaryGuard(scope.Clause.Guard, name, AutoImportNames.IsPid))
+                {
+                    seeded = true;
+
+                    return true;
+                }
+
                 for (int cursor = scope.Prefix.Count - 1; cursor >= 0; cursor--)
                 {
                     if (scope.Prefix[cursor] is Expr.Match { Pattern: Pattern.Variable bound } match && name == bound.Name)
@@ -3338,6 +3347,253 @@ internal sealed partial class BeamModuleCompiler
                 pattern.Skip(1).Select((item, i) => IsWildcard(item) || selected.Contains(i + 1)).All(ok => ok);
         }
 
+        private sealed record MonitorArm(
+            Atom Key,
+            Atom Live,
+            Expr.Binary SendEvent,
+            Term Payload,
+            Expr.Call Watch,
+            Term Kind,
+            Term Exit,
+            Term Subject,
+            Term Reply,
+            Expr.Call Release,
+            Term Options
+        );
+
+        private MonitorArm? ReadMonitorArm(Clause row, Atom stopped)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom key }, Pattern.Variable pid, Pattern.Variable id,
+                    Pattern.Literal { Value: Atom live }],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send, Left: Expr.Variable recipient,
+                            Right: Expr.Tuple { Items: [var payload, Expr.Variable value] }
+                        } send,
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable reference, Value: Expr.Call
+                            {
+                                Function: AutoImportNames.Monitor, Arguments: [Expr.Literal kind, Expr.Variable target]
+                            } watch
+                        },
+                    Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [Pattern.Literal exit, Pattern.Variable ticket,
+                            Pattern.Literal subject, Pattern.Variable source, Pattern.Variable ignored]
+                                }], Body: Expr.Literal failure
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal reply, Pattern.Variable echoed] }],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [Expr.Call
+                                    {
+                                        Function: AutoImportNames.Demonitor,
+                                        Arguments: [Expr.Variable released, var options]
+                                    } close, Expr.Literal success]
+                                }
+                            }]
+                        }]
+                    }
+                }
+                || !DistinctBindings(pid, id, reference) || !IndependentVariables(
+                    [ignored],
+                    pid,
+                    id,
+                    reference
+                )
+                || recipient.Name != pid.Name || value.Name != id.Name || target.Name != pid.Name
+                || ticket.Name != reference.Name || source.Name != pid.Name || echoed.Name != id.Name || released.Name != reference.Name
+                || !failure.Value.Equals(stopped) || !success.Value.Equals(live) || stopped.Equals(live)
+                || !owner.ResolvesErlangBif(watch) || !owner.ResolvesErlangBif(close)
+                || !TryFoldSourceConstant(payload, out var message) || !TryFoldSourceConstant(options, out var flags))
+            {
+                return null;
+            }
+
+            return new(
+                key,
+                live,
+                send,
+                message,
+                watch,
+                kind.Value,
+                exit.Value,
+                subject.Value,
+                reply.Value,
+                close,
+                flags
+            );
+        }
+
+        private bool TryEmitMonitorArms(FunctionDefinition function)
+        {
+            if (!owner.ReceiveOptimizationEnabled || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable a, Pattern.Variable b, Pattern.Variable c,
+                    Pattern.Literal { Value: Atom stopped }], Body: Expr.Literal result
+                }, _, ..]
+                || !IndependentVariables([a, b, c]) || !stopped.Equals(result.Value))
+            {
+                return false;
+            }
+
+            var arms = new List<MonitorArm>();
+            var keys = new HashSet<Atom>();
+            foreach (var row in function.Clauses.Skip(1))
+            {
+                if (ReadMonitorArm(row, stopped) is not { } arm || !keys.Add(arm.Key)
+                    || arms.Count > 0 && !arm.Live.Equals(arms[0].Live))
+                {
+                    return false;
+                }
+
+                arms.Add(arm);
+            }
+
+            if (ReadFiniteAtomArguments(function, 0, requireInferredAtomType: false) is not { } cases || !keys.SetEquals(cases)
+                || ReadFiniteAtomArguments(function, 3, requireInferredAtomType: false) is not { } states
+                || !states.SetEquals([stopped, arms[0].Live]) || !HasProjectedInput(
+                    function,
+                    1,
+                    null,
+                    FieldFact.Process
+                ))
+            {
+                return false;
+            }
+
+            int active = Label();
+            int common = Label();
+            owner.Op(ExactEqualTest, LabelTag, active);
+            owner.EmitTypedRegister(3, AtomTypeBits);
+            owner.LiteralOperand(stopped);
+            owner.EmitLiteralReturn(stopped);
+            Mark(active);
+            for (int i = 0; i < arms.Count; i++)
+            {
+                bool last = i == arms.Count - 1;
+                int alternate = last ? 0 : Label();
+                if (!last)
+                {
+                    EmitColumnComparison(0, arms[i].Key, alternate);
+                }
+
+                EmitMonitorArm(
+                    arms[i],
+                    stopped,
+                    common,
+                    last
+                );
+                if (!last)
+                {
+                    Mark(alternate);
+                }
+            }
+
+            return true;
+        }
+
+        private void EmitMonitorArm(
+            MonitorArm arm,
+            Atom stopped,
+            int common,
+            bool last
+        )
+        {
+            int scan = Label();
+            int wait = Label();
+            int next = Label();
+            int down = Label();
+            int reply = Label();
+            EmitFrameAllocation(3, 4, 3);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(1, 3);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.LiteralOperand(arm.Payload);
+            owner.Operand(XRegisterTag, 2);
+            ReloadOutgoingY(3, 0);
+            var at = location;
+            owner.EmitArithmeticLine(arm.SendEvent.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+
+            // Only the longer message depends on the fresh reference. Bind
+            // its marker but never skip messages queued before the monitor.
+            owner.Op(ReceiveMarkerReserve, YRegisterTag, 1);
+            ReloadOutgoingY(3, 1);
+            owner.EmitConstant(arm.Kind, 0);
+            at = EmitBranchCall(arm.Watch, at);
+            SaveOutgoingX(0, 0);
+            owner.Op(ReceiveMarkerBind, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleArityDispatch(next, [(2, reply), (5, down)]);
+            Mark(down);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitTuplePart(0, 2, 3);
+            owner.EmitTuplePart(0, 3, 0);
+            EmitColumnComparison(1, arm.Exit, next);
+            EmitColumnComparison(3, arm.Subject, next);
+            owner.Op(ExactEqualTest, LabelTag, next);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitTypedRegister(0, ReferenceTypeBits, registerTag: YRegisterTag);
+            owner.Op(ExactEqualTest, LabelTag, next);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTypedRegister(3, PidTypeBits, registerTag: YRegisterTag);
+            if (last)
+            {
+                Mark(common);
+                owner.Op(ReceiveMarkerClear, YRegisterTag, 0);
+                owner.instructions.WriteByte(RemoveMessage);
+                owner.EmitConstant(stopped, 0);
+                owner.EmitFrameReturn(4);
+            }
+            else
+            {
+                owner.Op(Jump, LabelTag, common);
+            }
+
+            Mark(reply);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitColumnComparison(1, arm.Reply, next);
+            owner.Op(ExactEqualTest, LabelTag, next);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 2);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitConstant(arm.Options, 1);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                3
+            );
+            EmitRangeTrim(3, 1);
+            ReloadOutgoingY(0, 0);
+            EmitBranchCall(arm.Release, at);
+            owner.Op(ReceiveMarkerClear, YRegisterTag, 0);
+            owner.EmitConstant(arm.Live, 0);
+            owner.EmitFrameReturn(1);
+            Mark(next);
+            owner.Op(LoopReceiveEnd, LabelTag, scan);
+            Mark(wait);
+            owner.Op(Wait, LabelTag, scan);
+        }
+
         private bool IsGuardedBooleanInput(FunctionDefinition function, int argument)
         {
             return ReadClosedBooleanParameter(function, argument)
@@ -3347,18 +3603,18 @@ internal sealed partial class BeamModuleCompiler
                     (caller, invocation) =>
                     invocation.Arguments[argument] is Expr.Variable value
                     && caller.Clauses.Any(row => HasUnshadowedInvocation(row, invocation)
-                        && ClauseBindsName(row.Patterns, value.Name) && Test(row.Guard, value.Name))
+                        && ClauseBindsName(row.Patterns, value.Name) && ProvesUnaryGuard(row.Guard, value.Name, AutoImportNames.IsBoolean))
                 );
-
-            bool Test(Expr? expression, string variable) => expression switch
-            {
-                Expr.Call { Function: AutoImportNames.IsBoolean, Arguments: [Expr.Variable read] } call =>
-                    read.Name == variable && owner.ResolvesErlangBif(call),
-                Expr.Binary { Operator: ErlangOperators.AndAlso } conjunction =>
-                    Test(conjunction.Left, variable) || Test(conjunction.Right, variable),
-                _ => false
-            };
         }
+
+        private bool ProvesUnaryGuard(Expr? expression, string variable, string predicate) => expression switch
+        {
+            Expr.Call { Arguments: [Expr.Variable read] } call =>
+                call.Function == predicate && read.Name == variable && owner.ResolvesErlangBif(call),
+            Expr.Binary { Operator: ErlangOperators.AndAlso } conjunction =>
+                ProvesUnaryGuard(conjunction.Left, variable, predicate) || ProvesUnaryGuard(conjunction.Right, variable, predicate),
+            _ => false
+        };
 
         private bool TryEmitGuardedContinuation(FunctionDefinition function)
         {
@@ -3713,7 +3969,7 @@ internal sealed partial class BeamModuleCompiler
 
             return function.Arity switch
             {
-                4 => !function.IsInlineFailure && (TryEmitCountedInitialization(function) || TryEmitCountedCursor(function)),
+                4 => !function.IsInlineFailure && (TryEmitCountedInitialization(function) || TryEmitCountedCursor(function) || TryEmitMonitorArms(function)),
                 1 => TryEmitProjectedMembershipChain(function) || TryEmitEmptyRecordForward(function),
                 2 => TryEmitReferenceRemoval(function) || TryEmitProtectedListChange(function) || TryEmitProjectedRecordPipeline(function) || TryEmitRecordConsUpdates(function),
                 3 => TryEmitGuardedContinuation(function) || TryEmitSavedListPrefixes(function) || TryEmitMappedListEffects(function) || TryEmitRecordScans(function),
@@ -4612,13 +4868,13 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable target, Fields: [
+                        {
+                            Value: Expr.Call
                             {
-                                Value: Expr.Call
-                                {
-                                    Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
-                                    Arguments: [Expr.Variable reversed]
-                                } finish
-                            }]
+                                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                                Arguments: [Expr.Variable reversed]
+                            } finish
+                        }]
                     } end
                 }
             ] || !DistinctBindings(

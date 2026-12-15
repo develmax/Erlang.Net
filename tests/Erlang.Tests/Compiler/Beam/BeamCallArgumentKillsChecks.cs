@@ -17210,6 +17210,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNotifyWait = "Share the monitor exit without skipping older replies.";
+
+    private static void VerifyNotifyWait()
+    {
+        const string source = """
+            -module(notify_wait).
+            -export([run/2]).
+            run(P,R) when is_pid(P) ->
+                V = stage(open,P,R,live),
+                stage(close,P,R,V).
+            stage(_Mode,_Dest,_Key,dead) -> dead;
+            stage(open,P,R,live) ->
+                P ! {first,R},
+                M = erlang:monitor(process,P),
+                receive
+                    {'DOWN',M,process,P,_} -> dead;
+                    {ready,R} -> erlang:demonitor(M,[flush]), live
+                end;
+            stage(close,P,R,live) ->
+                P ! {last,R},
+                M = erlang:monitor(process,P),
+                receive
+                    {'DOWN',M,process,P,_} -> dead;
+                    {finish,R} -> erlang:demonitor(M,[flush]), live
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "notify_wait.erl"));
+        var body = Body("stage");
+        if (body.Count(op => Opcode(op) == ReceiveMarkerBind) != 2
+            || body.Any(op => Opcode(op) == ReceiveMarkerUse)
+            || body.Count(op => Opcode(op) == ReceiveMarkerClear) != 3
+            || body.Count(op => Opcode(op) == RemoveMessage) != 3
+            || body.Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongNotifyWait);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNotifyWait);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24835,6 +24883,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyReferenceQueue();
         VerifyCountedQueue();
         VerifyGuardedCursor();
+        VerifyNotifyWait();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

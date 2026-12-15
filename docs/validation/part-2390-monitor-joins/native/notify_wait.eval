@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=notify_wait,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R=make_ref(),self()!{ready,wrong},self()!{ready,R},self()!{finish,R},live=M:run(self(),R),
+receive {ready,wrong}->ok after 0->error(skip) end,
+receive {first,R}->ok after 0->error(first) end,receive {last,R}->ok after 0->error(last) end,
+{monitors,[]}=process_info(self(),monitors),
+{P,T}=spawn_monitor(fun()->ok end),receive {'DOWN',T,process,P,_}->ok end,dead=M:run(P,R),
+self()!{ready,R},dead=M:run(P,R),
+{'EXIT',{function_clause,_}}=(catch M:run(invalid,R)),
+io:format("ok~n"),halt().

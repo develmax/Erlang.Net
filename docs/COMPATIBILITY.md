@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2390 checks the following behavior. The isolated fixture checks prequeued replies, selective skipping, both sends, monitor disposal, a dead process at each stage and a failed pid guard. The preloaded smoke checks a missing module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2390-monitor-joins/README.md).
+
 Part 2389 checks the following behavior. The isolated fixture checks early return, success and badmatch, nonboolean cases, variable bounds, cursor exhaustion and unknown replies. The preloaded smoke checks a missing module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2389-guarded-cursor/README.md).
 
 Part 2388 checks the following behavior. The isolated fixture checks empty queues, limits above and below the threshold, waiting items, callbacks and local monitor references. The preloaded smoke checks a missing module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2388-counted-queue/README.md).

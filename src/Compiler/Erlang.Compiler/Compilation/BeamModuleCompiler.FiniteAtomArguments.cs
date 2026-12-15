@@ -169,6 +169,9 @@ internal sealed partial class BeamModuleCompiler
                     return true;
                 case Expr.Case decision:
                     return decision.Clauses.All(clause => CollectReturnedAtoms(clause.Body, values, active));
+                case Expr.Receive receive:
+                    return receive.Clauses.All(clause => CollectReturnedAtoms(clause.Body, values, active))
+                        && (receive.After is null || CollectReturnedAtoms(receive.After, values, active));
                 case Expr.If decision:
                     return decision.Clauses.All(clause => CollectReturnedAtoms(clause.Body, values, active));
                 case Expr.Sequence { Items.Count: > 0 } sequence:
