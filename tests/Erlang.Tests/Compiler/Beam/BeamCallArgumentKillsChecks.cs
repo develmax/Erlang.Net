@@ -14708,6 +14708,76 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackOptions = "Option tuples may reuse only dead registers and must preserve previous closures.";
+
+    private static void VerifyCallbackOptions()
+    {
+        const string source = """
+            -module(callback_options).
+            -export([start/2,start/4,open/2,finish/2]).
+            start(Path,Options) ->
+                Acc=fun(X,A,S) -> {[X|A],S} end,
+                case ?MODULE:open(Path,[flag]) of
+                    {opened,Fd} ->
+                        Empty=list_to_binary([]),
+                        Items=[{Empty,Path,Fd}],
+                        Opts=extend(Options,[{next,fun resume/3,Items},{collect,Acc},
+                                             {lookup,fun find/2},{table,fun read_item/3,fun write_item/4,[]},
+                                             {finish,fun close/1}]),
+                        ?MODULE:finish([],Opts);
+                    Error -> Error
+                end.
+            start(Path,C,State,Options) ->
+                Pair={callbacks(C),State},
+                Acc=fun(X,A,S) -> {[X|A],S} end,
+                Hook=fun(X,S) -> {S,X} end,
+                case ?MODULE:open(Path,[flag]) of
+                    {opened,Fd} ->
+                        Empty=list_to_binary([]),
+                        Items=[{Empty,Path,Fd}],
+                        Opts=extend(Options,[{collect,Acc},{finish,fun close/1},
+                                             {next,fun resume/3,Items},{lookup,fun find/2},
+                                             {hook,Hook},{table,fun read_item/3,fun write_item/4,[]},{pair,Pair}]),
+                        ?MODULE:finish([],Opts);
+                    Error -> Error
+                end.
+            callbacks(C) -> C.
+            open(failed,_) -> failed;
+            open(P,[flag]) -> {opened,{file,P}}.
+            extend(A,B) -> A++B.
+            finish([],Opts) -> Opts.
+            resume(X,Y,Z) -> {X,Y,Z}.
+            close(X) -> X.
+            find(X,Y) -> {X,Y}.
+            read_item(A,B,C) -> {A,B,C}.
+            write_item(A,B,C,D) -> {A,B,C,D}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_options.erl"));
+        if (Body("start", 2).Count(op => Opcode(op) == MakeFun) != 6
+            || Body("start", 4).Count(op => Opcode(op) == MakeFun) != 7
+            || !Body("start", 2).Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 3)
+            || !Body("start", 4).Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 5))
+        {
+            throw new InvalidOperationException(WrongCallbackOptions);
+        }
+
+        var capture = source.Replace("{S,X}", "{S,X,State}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(capture, "callback_options.erl"));
+        if (Body("start", 4).Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 5))
+        {
+            throw new InvalidOperationException(WrongCallbackOptions);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name && Convert.ToInt32(Property(item, "Arity")) == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongContinuationRows = "Record and list projections must retain the selector for case failures.";
 
     private static void VerifyContinuationRows()
@@ -17017,6 +17087,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTimedRequest();
         VerifyGuardedStream();
         VerifyContinuationRows();
+        VerifyCallbackOptions();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

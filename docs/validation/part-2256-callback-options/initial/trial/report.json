@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_eventp.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_eventp.erl",
+      "Detail": "Original length 17712, generated length 17756. AtU8 840->815, Code 3200->3279, ImpT 376->376, ExpT 76->76, FunT 292->292, LitT 100->110, LocT 268->268, Line 196->196, Type 59->34",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

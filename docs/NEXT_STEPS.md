@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 18 candidates with binary splitting and continuation effects. [Validation](validation/part-2256-callback-options/README.md).
+
 Continue with the remaining 18 candidates with binary splitting and callback options. [Validation](validation/part-2255-continuation-rows/README.md).
 
 Continue with the remaining 18 candidates with record access and continuation state. [Validation](validation/part-2254-guarded-streams/README.md).

@@ -738,6 +738,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitGuardedScan(function)
                     || TryEmitGuardedFieldAccumulator(function)
                     || TryEmitCheckedCallbackResult(function)
+                    || TryEmitSeededCallbackOptions(function)
                     || TryEmitCallbackOptions(function)
                     || TryEmitProjectedDispatchRows(function)
                     || TryEmitDeferredTransfers(function, failure)

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2256 checks shared option construction on xmerl_eventp and an independent fixture. Its complete image still differs. [Validation](validation/part-2256-callback-options/README.md).
+
 Part 2255 checks continuation and table callbacks on xmerl_eventp and an independent fixture. Its complete image still differs. [Validation](validation/part-2255-continuation-rows/README.md).
 
 Part 2254 checks option construction and callbacks on xmerl_eventp and an independent fixture. Its complete image still differs. [Validation](validation/part-2254-guarded-streams/README.md).

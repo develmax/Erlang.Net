@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2256 reached 1311/1649 normalized functions. Whole files remain 30/48 and 309/309 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2256-callback-options/README.md).
+
 Part 2255 reached 1309/1649 normalized functions. Whole files remain 30/48 and 296/296 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2255-continuation-rows/README.md).
 
 Part 2254 reached 1304/1649 normalized functions. Whole files remain 30/48 and 359/359 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2254-guarded-streams/README.md).
