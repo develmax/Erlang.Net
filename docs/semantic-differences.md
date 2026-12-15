@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2305 replaces a temporary with a swap only with a proven dead slot. Longer proper prefixes still call append. [Validation](validation/part-2305-trimmed-arguments/README.md).
+
 Part 2304 retains the second tuple across calls and keeps repeated bindings in the general matcher. [Validation](validation/part-2304-tuple-field-lists/README.md).
 
 Part 2303 specializes a lookup only after proving both the sentinel and arity of all returning tuples. [Validation](validation/part-2303-guarded-state-traversal/README.md).

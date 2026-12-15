@@ -1848,6 +1848,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRecordRestoration(function)
                     || TryEmitGuardedStateTraversal(function)
                     || TryEmitTupleFieldListTail(function)
+                    || TryEmitTupleExpansionTail(function)
+                    || TryEmitTaggedPrefixCalls(function)
                     || TryEmitRecordVisitor(function)
                     || TryEmitCallbackMatrix(function)
                     || TryEmitEventConstructors(function, failure)

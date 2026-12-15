@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2305 aligns ttb_et mfa/3 and both label dispatchers plus beam_ssa_type update_tuple_type/3. The complete image still differs. [Validation](validation/part-2305-trimmed-arguments/README.md).
+
 Part 2304 aligns four ttb_et callbacks. The complete image still differs. [Validation](validation/part-2304-tuple-field-lists/README.md).
 
 Part 2303 aligns sys_core_alias pre/2. All 24 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2303-guarded-state-traversal/README.md).

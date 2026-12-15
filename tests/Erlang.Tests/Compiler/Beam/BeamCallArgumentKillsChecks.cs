@@ -14814,6 +14814,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTrimCycle = "Preserve live stack values and schedule the consumed tuple before the tail dispatch.";
+
+    private static void VerifyTrimCycle()
+    {
+        const string source = """
+            -module(swap_trim).
+            -export([render/3,keep/3,route/2,build/2]).
+            render(A,B,C) -> atom_to_list(A) ++ ":" ++ pair(B,C).
+            keep(A,B,C) -> {atom_to_list(A),pair(B,C),C}.
+            pair(B,C) -> atom_to_list(B) ++ integer_to_list(C).
+            route(K,{X,Y,Z}) -> route(K,X,Y,Z);
+            route(K,V) -> swap_trim:build(fallback,[K,V]).
+            route(one,X,Y,Z) -> "a" ++ render(X,Y,Z);
+            route(two,X,Y,Z) -> "abcde" ++ render(X,Y,Z);
+            route(three,X,Y,Z) -> "abcd" ++ render(X,Y,Z).
+            build(K,L) -> {K,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "swap_trim.erl"));
+        const string guarded = """
+            -module(checked_moves).
+            -export([run/3,finish/2]).
+            run([_|_]=Xs,Src,Env) ->
+                Changes=collect(Xs,Env),
+                checked_moves:finish(translate(Src,Env),Changes).
+            collect(Xs,Env) -> {Xs,Env}.
+            translate(Src,Env) -> {Src,Env}.
+            finish(A,B) -> {A,B}.
+            """;
+        var guardedCode = Code(CodeGeneration.CompileBeamModule(guarded, "checked_moves.erl"));
+        if (!Items(guardedCode, "Instructions").Any(i => Opcode(i) == Swap))
+        {
+            throw new InvalidOperationException(WrongTrimCycle);
+        }
+
+        var render = Body("render", 3);
+        var pair = Body("route", 2);
+        var select = Body("route", 4);
+        if (!render.Any(i => Opcode(i) == Swap) || !render.Any(i => Opcode(i) == TrimFrame)
+            || Body("keep", 3).Any(i => Opcode(i) == TrimFrame)
+            || pair.Any(i => Opcode(i) == Allocate) || pair.Count(i => Opcode(i) == Swap) != 2
+            || select.Count(i => Opcode(i) == LocalCall) != 3
+            || select.Zip(select.Skip(1)).Count(pair => Opcode(pair.First) == Line && Opcode(pair.Second) == LocalCall) != 3
+            || !select.Any(i => Opcode(i) == SelectValue) || select.Count(i => Opcode(i) == TestHeap) != 2)
+        {
+            throw new InvalidOperationException(WrongTrimCycle);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && Convert.ToInt32(Property(item, "Arity")) == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTupleFields = "Keep the second tuple across the call and reserve list cells before projecting its fields.";
 
     private static void VerifyTupleFields()
@@ -20012,6 +20069,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyReportedWalk();
         VerifyScopeVisit();
         VerifyTupleFields();
+        VerifyTrimCycle();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

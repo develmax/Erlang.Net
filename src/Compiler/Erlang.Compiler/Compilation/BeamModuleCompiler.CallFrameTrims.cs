@@ -120,12 +120,70 @@ internal sealed partial class BeamModuleCompiler
 
         if (copied == 0)
         {
-            return null;
+            return independentArms ? FoldRetiredCopies(code, body) : null;
         }
 
         output.Write(code.Span[copied..]);
+        var trimmed = output.ToArray();
+        if (independentArms && DecodeLateAtomicProjectionSlots(trimmed, labelCount) is { Body: var updated })
+        {
+            return FoldRetiredCopies(trimmed, updated) ?? trimmed;
+        }
 
-        return output.ToArray();
+        return trimmed;
+
+        byte[]? FoldRetiredCopies(ReadOnlyMemory<byte> bytes, IReadOnlyList<BeamInstruction> instructions)
+        {
+            using var folded = new MemoryStream();
+            int written = 0;
+            // After stack allocation the temporary in a parallel move
+            // cycle can be a Y slot. The following trim proves that it is
+            // dead. A surviving slot must never be treated as scratch.
+            for (int i = 0; i + 4 < instructions.Count; i++)
+            {
+                if (instructions[i] is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } temporary,
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } argument]
+                    }
+                    || instructions[i + 1] is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.X, TypeIndex: null } result, var spill]
+                    }
+                    || spill != temporary || argument == result
+                    || instructions[i + 2] is not
+                    {
+                        Definition.Opcode: Move, Operands: [
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } saved, var target]
+                    } || target != result
+                    || instructions[i + 3] is not { Definition.Opcode: Move, Operands: [var copy, var destination] }
+                    || copy != temporary || destination != saved
+                    || instructions[i + 4] is not { Definition.Opcode: TrimFrame, Operands: [var removed, var kept] }
+                    || temporary.Value >= removed.Value || saved.Value < removed.Value || saved.Value >= removed.Value + kept.Value)
+                {
+                    continue;
+                }
+
+                folded.Write(bytes.Span[written..instructions[i].Offset]);
+                folded.WriteByte(Swap);
+                WriteRegister(folded, saved);
+                WriteRegister(folded, result);
+                folded.Write(bytes.Span[instructions[i].Offset..instructions[i + 1].Offset]);
+                highestOpcode = Math.Max(highestOpcode, Swap);
+                written = instructions[i + 4].Offset;
+                i += 3;
+            }
+
+            if (written == 0)
+            {
+                return null;
+            }
+            folded.Write(bytes.Span[written..]);
+
+            return folded.ToArray();
+        }
 
         void TrimIndependentArms(int start, int end)
         {

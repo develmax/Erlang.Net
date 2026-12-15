@@ -1,0 +1,1 @@
+[Path]=init:get_plain_arguments(),M=checked_moves,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),{{src,env},{[a],env}}=M:run([a],src,env),try M:run([],src,env) of _->halt(1) catch error:function_clause->ok end,io:format("ok~n"),halt().

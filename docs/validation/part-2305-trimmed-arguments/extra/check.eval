@@ -1,0 +1,1 @@
+[F]=init:get_plain_arguments(), M=beam_ssa_type, {ok,B}=file:read_file(F), {module,M}=code:load_binary(M,F,B), State=#{foo=>bar}, {State,#{}}=M:opt_start(State,#{}),io:format("~p~n",[lists:sort(M:module_info(exports))]),halt().
