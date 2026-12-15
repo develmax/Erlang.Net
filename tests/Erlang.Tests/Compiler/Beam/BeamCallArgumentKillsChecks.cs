@@ -16355,6 +16355,98 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongReturnedRecord = "A returned record must keep the result exchange before trimming the producer frame.";
+
+    private static void VerifyReturnedRecord()
+    {
+        const string source = """
+            -module(return_fields).
+            -export([get/2]).
+            -record(settings,{a,b,c,tag=0,d}).
+            get(Input,#settings{a=A,b=B,c=C,d=D}) ->
+                #settings{a=proplists:get_value(a,Input,A),
+                          b=proplists:get_value(b,Input,B),
+                          c=proplists:get_value(c,Input,C),
+                          d=resolve(Input,D)}.
+            resolve([],D) -> D;
+            resolve([{d,V}|_],_) when V =< 0 -> false;
+            resolve([{d,V}|_],_) -> V;
+            resolve([_|T],D) -> resolve(T,D).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "return_fields.erl"));
+        var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "get");
+        int first = (int)Property(fn, "FirstInstructionIndex");
+        int end = (int)Property(fn, "EndInstructionIndex");
+        var body = Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        int exchange = Array.FindIndex(body, item => Opcode(item) == Swap);
+        if (exchange < 0 || exchange + 2 >= body.Length || Opcode(body[exchange + 2]) != TrimFrame
+            || Value(Items(body[exchange], "Operands").First()) != 3
+            || Value(Items(body[exchange + 2], "Operands").First()) != 1)
+        {
+            throw new InvalidOperationException(WrongReturnedRecord);
+        }
+    }
+
+    private const string WrongLateFields = "Delay checked projections until needed without moving a captured field past its own closure.";
+
+    private static void VerifyLateFields()
+    {
+        const string source = """
+            -module(late_fields).
+            -export([start/1,close/2,notify/2,emit/1,run/3,shared/2,setup/1]).
+            -record(config,{ignored=[],owner,mode}).
+            setup({A,B,Options}) ->
+                run(A,B,#config{owner=A,mode=proplists:get_value(mode,Options,normal)}).
+            start({A,B,Options}) ->
+                run(A,B,{config,[],A,proplists:get_value(mode,Options,normal)}).
+            run(X,Y,Z) -> {X,Y,Z}.
+            close(_,{info,Logs,_,_}) ->
+                lists:foreach(fun(I) -> self() ! {seen,I} end,Logs),
+                done.
+            notify(P,{info,Logs,_,_}) ->
+                lists:foreach(fun(I) -> P ! {sent,I} end,Logs),
+                done.
+            emit({info,Logs,_,_}) ->
+                lists:foreach(fun(I) -> self() ! {got,I} end,Logs),
+                done.
+            shared(_,{info,Logs,_,_}) ->
+                lists:foreach(fun(I) -> self() ! {same,I,Logs} end,Logs),
+                done.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "late_fields.erl"));
+        foreach (string function in new[] { "close", "notify", "emit", "shared" })
+        {
+            var body = Body(function);
+            int closure = Array.FindIndex(body, instruction => Opcode(instruction) == MakeFun);
+            int projection = Array.FindIndex(body, instruction => Opcode(instruction) == GetTupleElement);
+            if (closure < 0 || projection < 0 || (projection < closure) != (function == "shared")
+                || body.Any(instruction => Opcode(instruction) == Swap) != (function == "emit"))
+            {
+                throw new InvalidOperationException(WrongLateFields);
+            }
+        }
+
+        foreach (string function in new[] { "start", "setup" })
+        {
+            var body = Body(function);
+            if (Value(Items(body.Single(i => Opcode(i) == Allocate), "Operands").First()) != 1
+                || body.Count(i => Opcode(i) == Swap) != 1
+                || Array.FindLastIndex(body, i => Opcode(i) == GetTupleElement) < Array.FindIndex(body, i => Opcode(i) == PutTuple))
+            {
+                throw new InvalidOperationException(WrongLateFields);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCaptureOrder = "Lifted arguments must follow Core free variable order and only proven boolean branches can omit failure.";
 
     private static void VerifyCaptureOrder()
@@ -22315,6 +22407,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyReturnedRecord();
+        VerifyLateFields();
         VerifyCaptureOrder();
         VerifyBitTree();
         VerifyGuardTail();

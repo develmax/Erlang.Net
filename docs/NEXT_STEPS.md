@@ -1,5 +1,7 @@
 # Next steps
 
+Check private list spines and projection lifetimes. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
 Check private list spines and projection lifetimes. [Validation](validation/part-2347-projected-closure-inputs/README.md).
 
 Check Core free variable ordering and closed boolean arguments. [Validation](validation/part-2346-bitwise-result-registers/README.md).

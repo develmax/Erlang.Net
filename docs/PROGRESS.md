@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2348 matched 1492/1649 normalized functions, 40/48 files plus 54/54 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
 Part 2347 matched 1490/1649 normalized functions, 40/48 files plus 30/30 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2347-projected-closure-inputs/README.md).
 
 Part 2346 matched 1487/1649 normalized functions, 40/48 files plus 42/42 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2346-bitwise-result-registers/README.md).

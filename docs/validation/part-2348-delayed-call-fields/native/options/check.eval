@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=dtls_socket,
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S={socket_options,list,raw,5,0,true},
+S=M:emulated_socket_options([],S),
+{socket_options,binary,raw,12,0,false}=M:emulated_socket_options([{mode,binary},{active,-2},{packet_size,12}],S),
+{socket_options,list,1,5,0,6}=M:emulated_socket_options([{active,6},{packet,1}],S),
+try M:emulated_socket_options([],{invalid,1}) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

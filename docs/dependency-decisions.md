@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2348 reuses RecordExpressions.Create with erl_expand_records record_inits field order, the terminal planner and BEAM reader following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
 Part 2347 reuses the closure writer and branch planner following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2347-projected-closure-inputs/README.md).
 
 Part 2346 reuses the arithmetic register planner and writer following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2346-bitwise-result-registers/README.md).

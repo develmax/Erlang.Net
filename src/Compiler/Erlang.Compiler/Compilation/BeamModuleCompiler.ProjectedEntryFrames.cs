@@ -253,7 +253,14 @@ internal sealed partial class BeamModuleCompiler
 
             if (input < 0 || !HasDistinctTerminalBindings(parameters) || !HasDistinctTerminalBindings(alternate)
                 || parameters.Count >= FirstReservedXRegister
-                || LowerTerminalCaseArm(null, matched.Body, parameters.ToArray()) is not { } body)
+                || LowerTerminalCaseArm(
+                    null,
+                    matched.Body,
+                    parameters.ToArray(),
+                    // Expand records only inside outgoing arguments. A record
+                    // returned by the function has its own result lifetimes.
+                    expandProjectedRecords: remaining is null && matched.Body is Expr.Call
+                ) is not { } body)
             {
                 return null;
             }

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2348 checks delayed argument projections through constructors and callbacks. [Validation](validation/part-2348-delayed-call-fields/README.md).
+
 Part 2347 checks projection after calls and equivalent boolean branches for list construction. [Validation](validation/part-2347-projected-closure-inputs/README.md).
 
 Part 2346 checks live widths and result registers for nested shifts with bitwise operators. [Validation](validation/part-2346-bitwise-result-registers/README.md).

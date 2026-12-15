@@ -57,6 +57,49 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int start = 0; start + 1 < body.Count; start++)
         {
+            // A checked field used only by the call can stay in the
+            // tuple until after make_fun3. A captured field cannot.
+            if (SsaTypeInferenceEnabled && start >= 2 && start + 3 < body.Count
+                && body[start - 2] is { Definition.Opcode: IsTaggedTuple, Operands: [_, var checkedInput, _, _] }
+                && body[start - 1].Definition.Opcode == AllocateHeap
+                && body[start] is { Definition.Opcode: GetTupleElement, Operands: [var input, var offset, var argument] }
+                && input == checkedInput && argument is { Kind: BeamOperandParameters.X, Value.IsOne: true, TypeIndex: null }
+                && body[start + 1] is { Definition.Opcode: MakeFun, Operands: [var lambda, var result, var count, ..] } closure
+                && IsBareX0(result) && (input == argument || input == result && count.Value.IsZero)
+                && !closure.Operands.Skip(3).Any(operand => SameProjectionRegister(operand, argument))
+                && body[start + (body[start + 2].Definition.Opcode == Line ? 3 : 2)] is
+                { Definition.Opcode: LocalCall or ExternalCall, Operands: [var arity, ..] } && arity.Value == 2)
+            {
+                output.Write(code.Span[copied..body[start].Offset]);
+                if (input == argument)
+                {
+                    output.Write(code.Span[closure.Offset..body[start + 2].Offset]);
+                    output.Write(code.Span[body[start].Offset..closure.Offset]);
+                }
+                else
+                {
+                    // X0 still holds the tuple. The fun takes X1 and the
+                    // parallel argument copies form a two-register cycle.
+                    output.WriteByte(MakeFun);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, lambda.Value);
+                    WriteRegister(output, argument);
+                    output.WriteByte(ExtendedListOperand);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+                    output.WriteByte(GetTupleElement);
+                    WriteRegister(output, input);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, offset.Value);
+                    WriteRegister(output, input);
+                    output.WriteByte(Swap);
+                    WriteRegister(output, input);
+                    WriteRegister(output, argument);
+                    highestOpcode = Math.Max(highestOpcode, Swap);
+                }
+
+                copied = body[start + 2].Offset;
+                start++;
+                continue;
+            }
+
             // Match each argument column through its literal field
             // before testing the next tuple. Both failures must reach
             // func_info with all original argument registers intact.
