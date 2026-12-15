@@ -16792,6 +16792,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectionMap = "Guard tuple projection before allocation and dispatch map values by arity.";
+
+    private static void VerifyProjectionMap()
+    {
+        const string source = """
+            -module(projection_map).
+            -export([describe/2]).
+            describe(Key,[{_A,_B,_C,Info}|_]) ->
+                Details = proplists:get_value(details,Info,#{}),
+                Code = maps:get(code,Details,missing),
+                Message = case Code of
+                    invalid -> "not valid";
+                    absent -> "not present";
+                    {type,Type} -> io_lib:format("type ~p",[Type]);
+                    {argument,Arg} -> io_lib:format("value ~p",[Arg]);
+                    {argument,Count,_Data} -> io_lib:format("count ~B",[Count])
+                end,
+                #{description => io_lib:format("~s",[Message]),
+                  label => io_lib:format("~p: ~p",[?MODULE,Key])}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projection_map.erl"));
+        var body = Body("describe");
+        int frame = Array.FindIndex(body, op => Opcode(op) == Allocate);
+        int guard = Array.FindIndex(body, op => Opcode(op) == TestArity);
+        if (guard < 0 || guard >= frame
+            || !body.Any(op => Opcode(op) == SelectTupleArity)
+            || body.Count(op => Opcode(op) == GetTupleElement) != 5
+            || body.Count(op => Opcode(op) == CaseEnd) != 1)
+        {
+            throw new InvalidOperationException(WrongProjectionMap);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectionMap);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24411,6 +24454,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySharedDispatch();
         VerifyWidthCases();
         VerifyRetryRows();
+        VerifyProjectionMap();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

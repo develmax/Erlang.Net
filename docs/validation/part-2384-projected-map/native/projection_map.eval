@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=projection_map,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+F=fun(D)->M:describe(x,[{1,2,3,[{details,D}]}]) end,
+lists:foreach(fun({K,Expected})->#{description:=Text,label:=Label}=F(#{code=>K}),Expected=lists:flatten(Text),"projection_map: x"=lists:flatten(Label) end,
+[{invalid,"not valid"},{absent,"not present"},{{type,one},"type one"},{{argument,two},"value two"},{{argument,3,none},"count 3"}]),
+{'EXIT',{{badmap,wrong},_}}=(catch F(wrong)),
+{'EXIT',{{case_clause,missing},_}}=(catch F(#{})),
+{'EXIT',{{case_clause,{bad,1}},_}}=(catch F(#{code=>{bad,1}})),
+{'EXIT',{function_clause,_}}=(catch M:describe(x,[bad])),
+io:format("ok~n"),halt().

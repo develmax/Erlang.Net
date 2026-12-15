@@ -1,5 +1,7 @@
 # Next steps
 
+Audit values retained across retry paths, binary concatenation and error construction. [Validation](validation/part-2384-projected-map/README.md).
+
 Audit guarded projection from stack frames and the map default continuation. [Validation](validation/part-2383-finite-retry/README.md).
 
 Track private return sets through recursive list dispatch. [Validation](validation/part-2382-length-continuations/README.md).

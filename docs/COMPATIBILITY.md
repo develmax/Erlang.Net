@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2384 checks the following behavior. Fixture checks both literal cases, all tagged arities, badmap, missing and unexpected keys and malformed input. Public calls exercise both constants, all tagged descriptions, missing cause and empty stack. [Validation](validation/part-2384-projected-map/README.md).
+
 Part 2383 checks the following behavior. The fixture exercises skip, success, replacement, failed matches, an unknown classifier and an improper tail. The public path covers an empty list, a missing file, a non-certificate file and an empty directory. [Validation](validation/part-2383-finite-retry/README.md).
 
 Part 2382 checks the following behavior. The fixture covers prefix and suffix placement, equal lengths, integer conversion, excess width and a negative repeat count. The two public checks exercise logger handler startup and cleanup plus connection termination and file closing. [Validation](validation/part-2382-length-continuations/README.md).

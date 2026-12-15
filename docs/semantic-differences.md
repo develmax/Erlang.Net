@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2384. pubkey_os_cacerts:format_error/2 now agrees. [Validation](validation/part-2384-projected-map/README.md).
+
 Part 2383. pubkey_os_cacerts:load/2 now agrees. [Validation](validation/part-2383-finite-retry/README.md).
 
 Part 2382. ct_conn_log_h:pad0/2, pad_char_end/3 and logger_simple_h:pad/2 now agree. [Validation](validation/part-2382-length-continuations/README.md).
