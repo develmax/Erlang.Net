@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2337 supports closure selection after a proved private option fold, with temporary roots below the saved arguments. [Validation](validation/part-2337-selected-closures/README.md).
+
 Part 2336 supports guard alternatives before signed slice calls and private tuple state updates. [Validation](validation/part-2336-signed-slice-options/README.md).
 
 Part 2335 supports position and pair cursors over binary slices with conservative entry facts. [Validation](validation/part-2335-slice-producers/README.md).

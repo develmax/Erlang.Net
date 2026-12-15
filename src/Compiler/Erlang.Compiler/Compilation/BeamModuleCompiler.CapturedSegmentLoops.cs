@@ -486,7 +486,7 @@ internal sealed partial class BeamModuleCompiler
             // an integral number of bytes. Only the split prefix is counted.
             owner.EmitLine(default);
             EmitSizeInstruction(AutoImportNames.BitSize, 0, roots);
-            owner.EmitMatchContext(chunk);
+            owner.EmitTypedRegister(chunk, MatchableTypeBits, unit: stride);
             owner.Operand(XRegisterTag, 0);
             owner.EmitWritableCapacityOperation(
                 ErlangOperators.ShiftRight,
@@ -649,9 +649,15 @@ internal sealed partial class BeamModuleCompiler
                 accumulator,
                 fields.Length + 1
             );
+            // The empty writable seed has unit 256. Join with the size added
+            // on every back edge, including the smaller tail iterations.
+            int unit = (int)System.Numerics.BigInteger.GreatestCommonDivisor(
+                MaximumSerializedTypeUnit,
+                plan.Fields.Sum(field => field.Width)
+            );
             if (lifted)
             {
-                owner.EmitWritableBinaryAccumulator(XRegisterTag);
+                owner.EmitWritableBinaryAccumulator(XRegisterTag, unit);
             }
             else
             {
@@ -661,7 +667,8 @@ internal sealed partial class BeamModuleCompiler
                     plan.Unit,
                     BitByteOrders.Big
                 );
-                owner.EmitTypedRegister(accumulator, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+                unit = (int)System.Numerics.BigInteger.GreatestCommonDivisor(unit, plan.Last.Width);
+                owner.EmitTypedRegister(accumulator, MatchableTypeBits, unit: unit);
                 owner.LiteralOperand(Term.A(BitSizeAtoms.All));
             }
 

@@ -359,7 +359,7 @@ internal sealed partial class BeamModuleCompiler
                     register,
                     MatchableTypeBits,
                     registerTag: tag,
-                    unit: BitSyntaxDefaults.BitStringUnit
+                    unit: BitSyntaxDefaults.BinaryUnit
                 );
             }
             else

@@ -16105,8 +16105,11 @@ internal static class BeamCallArgumentKillsChecks
             escape(<<>>, Acc) -> Acc.
             """;
         var code = Code(CodeGeneration.CompileBeamModule(source, "bits_loop.erl"));
+        var units = Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries")
+            .Select(entry => (byte)Property(entry, "SizeUnit")).ToHashSet();
         var names = Items(code, "Functions").Select(fn => (string)Property(fn, "Name")).ToHashSet(StringComparer.Ordinal);
-        if (!names.Contains("-blocks/1-lbc$^0/2-0-") || !names.Contains("-pairs/2-lbc$^0/2-0-")
+        if (!units.Contains(16) || !units.Contains(32) ||
+            !names.Contains("-blocks/1-lbc$^0/2-0-") || !names.Contains("-pairs/2-lbc$^0/2-0-")
             || !Body("blocks", 1).Any(i => Opcode(i) == InitializeWritableBinary)
             || !Body("finish", 2).Any(i => Opcode(i) == StartBinaryMatchKnown)
             || !Body("rest", 3).Any(i => Opcode(i) == StartBinaryMatchKnown)
@@ -16205,7 +16208,10 @@ internal static class BeamCallArgumentKillsChecks
             reject(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
             """;
         var code = Code(CodeGeneration.CompileBeamModule(source, "fold_bytes.erl"));
-        if (!Body("merge", 2).Any(i => Opcode(i) == InitializeWritableBinary)
+        var units = Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries")
+            .Select(entry => (byte)Property(entry, "SizeUnit")).ToHashSet();
+        if (!units.Contains(8) ||
+            !Body("merge", 2).Any(i => Opcode(i) == InitializeWritableBinary)
             || Body("build", 3).Any(i => Opcode(i) == Allocate)
             || !Body("build", 3).Any(i => Opcode(i) == TailLocalCall)
             || Body("external", 3).Any(i => Opcode(i) == InitializeWritableBinary))
@@ -16335,6 +16341,80 @@ internal static class BeamCallArgumentKillsChecks
         if (!Body("scan", 2).Any(i => Opcode(i) == IsTuple && Value(Items(i, "Operands").Last()) == 1))
         {
             throw new InvalidOperationException(WrongSliceGuard);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
+
+    private static void VerifyTransformCalls()
+    {
+        const string source = """
+            -module(transform_calls).
+            -export([map/4]).
+            -compile({inline,[fail/1,fail/2]}).
+            map(B,P,R,O) ->
+                try
+                    true = is_binary(R) orelse is_function(R,1),
+                    {Range,All,Slot} = read(O,{none,false,[]}),
+                    Opt = case Range of none -> []; {A,D} -> [{scope,{A,D}}] end,
+                    Hits = if All -> binary:matches(B,P,Opt);
+                              true -> case binary:match(B,P,Opt) of nomatch -> []; H -> [H] end
+                           end,
+                    Fn = case is_function(R,1) orelse Slot of
+                        true -> R;
+                        [] -> fun(_) -> R end;
+                        N when is_integer(N) ->
+                            <<L:N/binary,T/binary>> = R,
+                            fun(X) -> [L,X,T] end;
+                        S when is_list(S) ->
+                            Chunks = pieces(R,0,lists:sort(S)),
+                            fun(X) -> lists:join(X,Chunks) end
+                    end,
+                    iolist_to_binary(write(B,Hits,Fn,0))
+                catch
+                    throw:invalid -> fail([B,P,R,O],invalid);
+                    _:_ -> fail([B,P,R,O])
+                end.
+            read([],{A,B,C}) -> {A,B,C};
+            read([{window,{L,N}}|T],{_,B,C}) -> read(T,{{L,N},B,C});
+            read([every|T],{A,_,C}) -> read(T,{A,true,C});
+            read([{insert,N}|T],{A,B,_}) -> read(T,{A,B,N});
+            read(_,_) -> throw(invalid).
+            pieces(B,N,[]) -> [binary:part(B,{N,byte_size(B)-N})];
+            pieces(B,N,[I|T]) -> [binary:part(B,{N,I-N})|pieces(B,I,T)].
+            write(B,[],_,N) -> [binary:part(B,{N,byte_size(B)-N})];
+            write(B,[{A,D}|T],F,N) -> [binary:part(B,{N,A-N}),F(binary:part(B,{A,D}))|write(B,T,F,A+D)].
+            fail(Args,Why) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors,cause => Why}}]).
+            fail(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "transform_calls.erl"));
+        var map = Body("map", 4);
+        var definitions = Items(code, "Functions").OrderBy(fn => (int)Property(fn, "FirstInstructionIndex"))
+            .Select(fn => (string)Property(fn, "Name"))
+            .Where(name => name.StartsWith("-map/4-fun-", StringComparison.Ordinal));
+        if (!definitions.SequenceEqual(["-map/4-fun-1-", "-map/4-fun-2-", "-map/4-fun-0-"])
+            || !map.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 7)
+            || map.Count(i => Opcode(i) == MakeFun && Value(Items(i, "Operands").ElementAt(1)) == 2) != 3)
+        {
+            throw new InvalidOperationException(WrongTransformCalls);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("-export([map", "-export([read/2,map", StringComparison.Ordinal),
+            "transform_calls.erl"
+        ));
+        if (Body("map", 4).Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 7))
+        {
+            throw new InvalidOperationException(WrongTransformCalls);
         }
 
         object[] Body(string name, int arity)
@@ -21781,6 +21861,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyTransformCalls();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

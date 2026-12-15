@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2337 matched binary.beam in full, 40/48 candidates and 802/802 controls. This measures 842/850 files. The remaining 516 files await remeasurement. [Validation](validation/part-2337-selected-closures/README.md).
+
 Part 2336 reached 45/46 matching functions in binary. Files remain 39/48 plus 162/162 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2336-signed-slice-options/README.md).
 
 Part 2335 reached 43/46 matching functions in binary. Files remain 39/48 plus 22/22 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2335-slice-producers/README.md).
