@@ -14774,6 +14774,83 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchValues = "Terminal lookups must test before allocating and keep the incoming map live across guard failure.";
+
+    private static void VerifyBranchValues()
+    {
+        const string source = """
+            -module(branch_value).
+            -export([lookup/0,select/2,choose/1,limit/1,other/1,write/2,retain/1,present/2]).
+            lookup() ->
+                case get(token) of
+                    undefined ->
+                        V = erlang:make_ref(),
+                        put(token,V),
+                        V;
+                    V -> V
+                end.
+            select(A,B) ->
+                case get(flag) of
+                    yes -> A;
+                    _ -> B
+                end.
+            choose(#{} = M) -> maps:get(key,M,[]);
+            choose(V) when is_list(V) -> V;
+            choose(_) -> [].
+            limit(#{n := I}) when is_integer(I), 2 =< I -> I;
+            limit(I) when is_integer(I), 2 =< I -> I;
+            limit(_) -> none.
+            other(#{} = M) -> maps:get(key,M,missing);
+            other(_) -> other.
+            write(A,B) ->
+                case get(saved) of
+                    A -> erlang:put(saved,B);
+                    _ -> no
+                end.
+            retain(Key) ->
+                case get(Key) of
+                    undefined ->
+                        V = erlang:make_ref(),
+                        put(Key,V),
+                        V;
+                    V -> V
+                end.
+            present(Key,_Extra) ->
+                case get(Key) of
+                    undefined -> false;
+                    _ -> true
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "branch_value.erl"));
+        if (!Body("present").Any(i => Opcode(i) == BifOne && Value(Items(i, "Operands").Last()) == 0)
+            || !TestsBeforeFrame("lookup") || !TestsBeforeFrame("retain")
+            || Body("write").Concat(Body("select")).Any(i => Opcode(i) == Allocate)
+            || Body("limit").Count(i => Opcode(i) == Move) != 2
+            || Body("choose").Count(i => Opcode(i) == Move) != 1
+            || Body("other").Count(i => Opcode(i) == Move) != 2)
+        {
+            throw new InvalidOperationException(WrongBranchValues);
+        }
+
+        bool TestsBeforeFrame(string function)
+        {
+            var body = Body(function);
+            int test = Array.FindIndex(body, i => Opcode(i) == ExactEqualTest);
+            int frame = Array.FindIndex(body, i => Opcode(i) == Allocate);
+
+            return test >= 0 && frame > test;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongChunkScan = "Binary offset scans require a proven binary seed and a live cursor.";
 
     private static void VerifyChunkScan()
@@ -17220,6 +17297,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyContinuationRows();
         VerifyCallbackOptions();
         VerifyChunkScan();
+        VerifyBranchValues();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

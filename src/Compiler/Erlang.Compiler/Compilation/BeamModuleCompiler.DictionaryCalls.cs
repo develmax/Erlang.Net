@@ -184,13 +184,13 @@ internal sealed partial class BeamModuleCompiler
         } call && input.Name == key.Name
         && (call.Module is not null || !entries.ContainsKey((AutoImportNames.Get, 1)));
 
-    private void EmitDictionaryLookup(int destination, Term? key = null)
+    private void EmitDictionaryLookup(int destination, Term? key = null, int source = 0)
     {
         Op(BifOne, LabelTag, 0);
         Operand(BeamWire.UnsignedTag, Import(ErlangModuleNames.Module, AutoImportNames.Get, 1));
         if (key is null)
         {
-            Operand(XRegisterTag, 0);
+            Operand(XRegisterTag, source);
         }
         else
         {

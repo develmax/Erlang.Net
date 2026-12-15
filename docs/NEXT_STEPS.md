@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 17 candidates with call argument order, safe BIF lines and the live slots used for constructors. [Validation](validation/part-2258-terminal-lookups/README.md).
+
 Continue the 17 different candidates with shared list, guard and frame passes. Retain all 833 matches as controls for the broader gate. [Validation](validation/part-2257-offset-scans/README.md).
 
 Continue with the remaining 18 candidates with binary splitting and continuation effects. [Validation](validation/part-2256-callback-options/README.md).

@@ -745,6 +745,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSeededCallbackOptions(function)
                     || TryEmitCallbackOptions(function)
                     || TryEmitProjectedDispatchRows(function)
+                    || TryEmitLookupLeaves(function)
+                    || TryEmitTerminalMapColumn(function)
                     || TryEmitDeferredTransfers(function, failure)
                     || TryEmitChoiceConsumers(function, failure)
                     || TryEmitBinaryStateChoices(function, failure)
