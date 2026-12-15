@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2304 retains the second tuple across calls and keeps repeated bindings in the general matcher. [Validation](validation/part-2304-tuple-field-lists/README.md).
+
 Part 2303 specializes a lookup only after proving both the sentinel and arity of all returning tuples. [Validation](validation/part-2303-guarded-state-traversal/README.md).
 
 Part 2302 keeps the raw exception across the reporting call and checks the result before cleanup inside the protected region. [Validation](validation/part-2302-reported-callbacks/README.md).

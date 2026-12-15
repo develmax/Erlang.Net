@@ -6,6 +6,156 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitTupleFieldListTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
+                || recursiveClosure is not (null or { SelfName: null, CaptureCount: 0, GuardFailure: null }
+                    or { SelfName: null, CaptureCount: 0, EntryPatternFailure: true })
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple first, Pattern.Tuple second],
+                        Body: Expr.Call { Arguments: [var constant, Expr.List { Tail: null, Items: [var head, ..] } list] } tail
+                    }] || list.Items.Count < 2 || list.Items.Count >= FirstReservedXRegister
+                || !TryResolveOrdinaryCallTarget(tail, out var module) || !TryFoldSourceConstant(constant, out var prefix))
+            {
+                return false;
+            }
+
+            // An alias shared between fields adds an equality edge. Leave
+            // those patterns and any nested tests to the full matcher.
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            if (!ReadFields(first, out var left) || !ReadFields(second, out var right))
+            {
+                return false;
+            }
+
+            var inputs = head is Expr.Call nested ? nested.Arguments : new[] { head };
+            if (inputs.Count == 0 || inputs.Count >= FirstReservedXRegister
+                || head is Expr.Call invoke && !TryResolveOrdinaryCallTarget(invoke, out _)
+                || ReadIndices(inputs, left) is not { } arguments || ReadIndices(list.Items.Skip(1), right) is not { } fields)
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                first.Items.Count,
+                failure
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                1,
+                second.Items.Count,
+                failure
+            );
+
+            // Save only the tuple whose fields are needed after the call.
+            // The final field consumes the original X root. Schedule cycles
+            // with the same parallel move planner as ordinary arguments.
+            var at = location;
+            if (head is Expr.Call call)
+            {
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(1, 0);
+                var moves = new List<(int Destination, int Source)>();
+                for (int i = 0; i < arguments.Length; i++)
+                {
+                    int register = (i + 1) % arguments.Length;
+                    owner.EmitTuplePart(0, arguments[i], register);
+                    if (i != register)
+                    {
+                        moves.Add((i, register));
+                    }
+                }
+
+                owner.EmitOrderedTailMoves(moves, []);
+                at = EmitBranchCall(call, at);
+            }
+
+            bool stacked = head is Expr.Call;
+            EmitOwnedRecordHeap(list.Items.Count * ConsHeapWords, stacked ? 1 : 2);
+            if (!stacked)
+            {
+                owner.EmitTuplePart(0, arguments[0], 0);
+            }
+
+            var sources = new int[list.Items.Count];
+            for (int i = 0; i < fields.Length; i++)
+            {
+                int destination = stacked ? i + 1 : i + 1 == fields.Length ? 1 : i + 2;
+                sources[i + 1] = destination;
+                owner.EmitTuplePart(
+                    stacked ? 0 : 1,
+                    fields[i],
+                    destination,
+                    stacked ? YRegisterTag : XRegisterTag
+                );
+            }
+
+            int? partial = null;
+            for (int i = sources.Length - 1; i >= 0; i--)
+            {
+                int destination = stacked ? Math.Max(i, 1) : 1;
+                EmitBranchCons(() => owner.Operand(XRegisterTag, sources[i]), partial, destination);
+                partial = destination;
+            }
+            owner.EmitConstant(prefix, 0);
+            if (stacked)
+            {
+                EmitPreparedFrameTail(new EntryCall(
+                    tail,
+                    module,
+                    [],
+                    []
+                ), at, 1);
+            }
+            else
+            {
+                EmitRegisterTailTarget(tail with { Module = module }, tail.Arguments.Count);
+            }
+
+            return true;
+
+            bool ReadFields(Pattern.Tuple tuple, out Dictionary<string, int> indices)
+            {
+                indices = new(StringComparer.Ordinal);
+                for (int i = 0; i < tuple.Items.Count; i++)
+                {
+                    if (tuple.Items[i] is Erlang.Pattern.Any or Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard })
+                    {
+                        continue;
+                    }
+
+                    if (tuple.Items[i] is not Pattern.Variable field || !names.Add(field.Name))
+                    {
+                        return false;
+                    }
+
+                    indices.Add(field.Name, i);
+                }
+
+                return true;
+            }
+
+            static int[]? ReadIndices(IEnumerable<Expr> values, Dictionary<string, int> fields)
+            {
+                var indices = new List<int>();
+                foreach (var value in values)
+                {
+                    if (value is not Expr.Variable field || !fields.TryGetValue(field.Name, out int index))
+                    {
+                        return null;
+                    }
+
+                    indices.Add(index);
+                }
+
+                return indices.ToArray();
+            }
+        }
+
         private bool TryEmitTupleEntryListCall(Clause clause, int failure)
         {
             if (clause is not

@@ -14814,6 +14814,43 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTupleFields = "Keep the second tuple across the call and reserve list cells before projecting its fields.";
+
+    private static void VerifyTupleFields()
+    {
+        const string source = """
+            -module(tuple_fields).
+            -export([read/2,project/2,alias/2,build/2,callback/0]).
+            read({A,_,_},{_,D}) -> tuple_fields:build(read,[A,D]).
+            project({A,B,C},{D,E}) -> tuple_fields:build(project,[combine(A,B,C),D,E]).
+            combine(A,B,C) -> {A,B,C}.
+            alias({A,_},{A,D}) -> tuple_fields:build(alias,[A,D]).
+            build(Tag,Items) -> {Tag,Items}.
+            callback() -> fun({_,A},{B,_,C}) -> tuple_fields:build(callback,[A,B,C]) end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tuple_fields.erl"));
+        var read = Body("read");
+        var project = Body("project");
+        var callback = Body("-callback/0-fun-0-");
+        if (Array.FindIndex(callback, i => Opcode(i) == TestHeap) >= Array.FindIndex(callback, i => Opcode(i) == GetTupleElement)
+            || Array.FindIndex(read, i => Opcode(i) == TestHeap) >= Array.FindIndex(read, i => Opcode(i) == GetTupleElement)
+            || project.Count(i => Opcode(i) == Swap) != 2
+            || project.SkipWhile(i => Opcode(i) != TestHeap).Count(i => Opcode(i) == GetTupleElement) != 2
+            || !Body("alias").Any(i => Opcode(i) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongTupleFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongScopeVisit = "Share guard failure only after proving the record shape and the returned pair.";
 
     private static void VerifyScopeVisit()
@@ -19974,6 +20011,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDepthWalk();
         VerifyReportedWalk();
         VerifyScopeVisit();
+        VerifyTupleFields();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
