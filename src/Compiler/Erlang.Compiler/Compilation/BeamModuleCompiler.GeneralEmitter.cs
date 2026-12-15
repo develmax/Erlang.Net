@@ -732,6 +732,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProtectedTicket(function)
                     || TryEmitAliasedTailSelection(function, failure)
                     || TryEmitProtectedEffects(function)
+                    || TryEmitBinaryStateChoices(function, failure)
                     || TryEmitSharedStateWrites(function, failure)
                     || TryEmitVariantMapContinuation(function, failure)
                     || TryEmitNestedMapContinuation(function, failure)

@@ -6,6 +6,414 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record BinaryStateGuard(
+            Atom Parent,
+            StatePartition Field,
+            Pattern.Variable Alias,
+            Expr.Tuple Output
+        );
+
+        private static BinaryStateGuard? ReadBinaryStateGuard(Clause row)
+        {
+            if (row.Patterns[1] is not AliasPattern state || !TryReadPatternAlias(state, out var alias, out var shape)
+                || IsWildcard(alias)
+                || shape is not MapPattern
+                {
+                    Fields: [
+                        {
+                            Key: Expr.Literal { Value: Atom parent }, Value: MapPattern
+                            {
+                                Fields: [{ Key: Expr.Literal { Value: Atom key }, Value: Pattern.Tuple tuple }]
+                            }
+                        }]
+                }
+                || ReadStatePartition(key, tuple, []) is not { Expected: not null, Bindings.Count: 0 } field
+                || row.Body is not Expr.Tuple { Items: [var value, Expr.Variable kept] } || kept.Name != alias.Name
+                || (value is Expr.RecordConstruction create ? RecordExpressions.Create(create) : value) is not Expr.Tuple output)
+            {
+                return null;
+            }
+
+            return new(
+                parent,
+                field,
+                alias,
+                output
+            );
+        }
+
+        private void EmitBinaryStateGuard(
+            BinaryStateGuard guard,
+            int target,
+            int resume,
+            int invalid
+        )
+        {
+            EmitMapTest(1, invalid);
+            EmitKnownMapFields(
+                XRegisterTag,
+                1,
+                resume,
+                (guard.Parent, XRegisterTag, target)
+            );
+            EmitMapTest(target, resume);
+            var field = guard.Field;
+            EmitKnownMapFields(
+                XRegisterTag,
+                target,
+                resume,
+                (field.Key, XRegisterTag, target)
+            );
+            owner.EmitRecordTest(
+                resume,
+                XRegisterTag,
+                target,
+                field.Tag,
+                field.Arity
+            );
+            owner.EmitTuplePart(target, field.Test, target);
+            owner.Op(ExactEqualTest, LabelTag, resume);
+            owner.Operand(XRegisterTag, target);
+            owner.LiteralOperand(field.Expected!);
+        }
+
+        private static Term? ReadConstantPairHead(Clause clause) =>
+            clause is { Guard: null, Patterns: [_, Pattern.Variable input], Body: Expr.Tuple { Items: [var value, Expr.Variable kept] } }
+            && !IsWildcard(input) && input.Name == kept.Name
+            && TryFoldSourceConstant(value is Expr.RecordConstruction record ? RecordExpressions.Create(record) : value, out var head)
+                ? head : null;
+
+        private static bool ReadByteDomain(Expr guard, string name, SortedSet<byte> domain)
+        {
+            if (guard is Expr.Binary { Operator: ErlangOperators.OrElse } choice)
+            {
+                return ReadByteDomain(choice.Left, name, domain) && ReadByteDomain(choice.Right, name, domain);
+            }
+
+            return guard is Expr.Binary
+            {
+                Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual,
+                Left: Expr.Variable tested, Right: Expr.Literal { Value: Integer number }
+            } && tested.Name == name && number.Value >= byte.MinValue && number.Value <= byte.MaxValue
+                && domain.Add((byte)number.Value);
+        }
+
+        private static bool ReadStateOutput(
+            Expr.Tuple tuple,
+            out Term[] literals,
+            out Expr kind,
+            out Expr data
+        )
+        {
+            literals = new Term[tuple.Items.Count];
+            kind = data = null!;
+            if (tuple.Items is not [_, var tag, _, var field, ..])
+            {
+                return false;
+            }
+
+            kind = tag;
+            data = field;
+            for (int i = 0; i < literals.Length; i++)
+            {
+                if (i is not (1 or 3) && !TryFoldSourceConstant(tuple.Items[i], out literals[i]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // A shared tag column can select several continuations. Preserve the
+        // original version and data until the last row which may need them.
+        private bool TryEmitBinaryStateChoices(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Arity != 2
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [var direct, var deferred, var literal, var guarded, var single, var general, var fallback]
+                || direct.Patterns[0] is not Pattern.Tuple first || !HasTupleTag(first, out var tag)
+                || first.Items is not [_, Pattern.Literal { Value: Integer primary }, Pattern.Tuple version, Pattern.Variable input, ..]
+                || version.Items.Count == 0 || version.Items.Any(member => member is not Erlang.Pattern.Literal)
+                || ReadClosedTuplePatternLiteral(version) is not { } expected
+                || !function.Clauses.All(row => row.Patterns[0] is Pattern.Tuple tuple && tuple.Items.Count == first.Items.Count
+                    && HasTupleTag(tuple, out var key) && key.Equals(tag) && tuple.Items.Skip(4).All(IsWildcard)))
+            {
+                return false;
+            }
+
+            IReadOnlyList<Pattern> Columns(Clause row) => ((Pattern.Tuple)row.Patterns[0]).Items;
+
+            var domain = new SortedSet<byte>();
+            if (function.Clauses.SkipLast(1).Any(row => !expected.Equals(ReadClosedTuplePatternLiteral(Columns(row)[2])))
+                || IsWildcard(input) || Columns(deferred) is not [_, Pattern.Literal other, _, Pattern.Variable second, ..]
+                || !primary.Equals(other.Value) || IsWildcard(second)
+                || Columns(literal)[1] is not Pattern.Literal { Value: Integer pair }
+                || Columns(guarded)[1] is not Pattern.Literal group || !pair.Equals(group.Value)
+                || Columns(single)[1] is not Pattern.Literal { Value: Integer one }
+                || primary.Value <= pair.Value || pair.Value <= one.Value
+                || ReadBinaryLiteral(Columns(literal)[3]) is not [var leading, var trailing]
+                || ReadBinaryLiteral(Columns(single)[3]) is not { } bytes
+                || ReadConstantPairHead(literal) is not { } exact || ReadConstantPairHead(single) is not { } constant
+                || Columns(guarded)[3] is not BitPattern
+                {
+                    Segments: [
+                    { Value: Pattern.Variable unused, Specification: var start },
+                    { Value: Pattern.Variable octet, Specification: var end }]
+                }
+                || !IsByte(start) || !IsByte(end) || guarded.Guard is not { } guard
+                || !ReadByteDomain(guard, octet.Name, domain) || domain.Count < 2
+                || ReadBinaryStateGuard(guarded) is not { } gate || !DistinctBindings(octet, gate.Alias)
+                || !IsWildcard(unused) && !DistinctBindings(octet, gate.Alias, unused)
+                || !ReadStateOutput(
+                    gate.Output,
+                    out var dynamicFields,
+                    out var kind,
+                    out var body
+                )
+                || !TryFoldSourceConstant(kind, out dynamicFields[1])
+                || body is not Expr.Bits
+                {
+                    Segments: [
+                    { Value: Expr.Literal { Value: Integer prefix } } initial, { Value: Expr.Variable part } suffix]
+                } bits
+                || !IsByte(initial) || !IsByte(suffix) || prefix.Value < byte.MinValue || prefix.Value > byte.MaxValue
+                || part.Name != octet.Name
+                || general.Guard is not null || Columns(general) is not [_, Pattern.Variable type, _, Pattern.Variable data, ..]
+                || ReadBinaryStateGuard(general) is not { } common || !DistinctBindings(type, data, common.Alias)
+                || !ReadStateOutput(
+                    common.Output,
+                    out var plain,
+                    out var tagOutput,
+                    out var dataOutput
+                )
+                || tagOutput is not Expr.Variable selected || selected.Name != type.Name
+                || dataOutput is not Expr.Variable contents || contents.Name != data.Name
+                || fallback.Guard is not null || !IsWildcard(fallback.Patterns[1])
+                || Columns(fallback)[1] is not Pattern.Variable unknown || IsWildcard(unknown)
+                || !Columns(fallback).Skip(2).All(IsWildcard)
+                || ReadTupleSpine(fallback.Body, unknown.Name) is not { } mismatch
+                || ReadStateDecision(direct, input.Name, false) is not { } immediate
+                || ReadStateDecision(deferred, second.Name, true) is not { } delayed
+                || !immediate.Parent.Equals(delayed.Parent) || !immediate.Payload.Equals(delayed.Payload)
+                || !immediate.Tag.Equals(delayed.Tag) || immediate.Width != delayed.Width
+                || immediate.Field != delayed.Field || !immediate.Counter.Equals(delayed.Counter))
+            {
+                return false;
+            }
+
+            int active = Label();
+            int normal = Label();
+            int retry = Label();
+            int create = Label();
+            int invoke = Label();
+            int propagate = Label();
+            int success = Label();
+            int ordinary = Label();
+            int binary = Label();
+            int restore = Label();
+            int build = Label();
+            int fixedValue = Label();
+            int resume = Label();
+            int invalid = Label();
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                0,
+                tag,
+                first.Items.Count
+            );
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitTuplePart(0, 2, 3);
+            owner.EmitTuplePart(0, 3, 0);
+            owner.EmitMembershipSelect(2, resume, [(one, fixedValue), (pair, binary), (primary, active)]);
+
+            Mark(active);
+            MatchVersion();
+            EmitStateDecision(
+                immediate,
+                delayed,
+                resume,
+                invalid,
+                normal,
+                retry,
+                create,
+                invoke,
+                propagate,
+                success,
+                ordinary
+            );
+
+            Mark(binary);
+            MatchVersion();
+            const int cursor = 4;
+            const int value = cursor + 1;
+            const int position = value + 1;
+            owner.Op(StartBinaryMatch, LabelTag, resume);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, cursor);
+            owner.Operand(XRegisterTag, cursor);
+            EmitScanByte(cursor, value, resume);
+            EmitScanKey(value, leading, restore);
+            EmitBitMatchHeader(
+                cursor,
+                restore,
+                6,
+                ByteMatrixWidth,
+                null
+            );
+            EmitFixedBitEquality(ByteMatrixWidth, trailing);
+            Pair(exact);
+
+            // Retry the variable second byte from the saved cursor even when
+            // the failed fixed match has already advanced its input.
+            Mark(restore);
+            owner.Op(SetBinaryPosition, XRegisterTag, cursor);
+            owner.Operand(XRegisterTag, position);
+            EmitBitMatchHeader(
+                cursor,
+                resume,
+                8,
+                ByteMatrixWidth,
+                null
+            );
+            EmitBitSegment(
+                end,
+                ByteMatrixWidth,
+                value,
+                XRegisterTag,
+                value
+            );
+            EmitBinaryStateGuard(
+                gate,
+                cursor,
+                resume,
+                invalid
+            );
+            owner.EmitMembershipSelect(
+                value,
+                resume,
+                domain.Select(number => ((Term)Term.I(number), build)),
+                IntegerTypeBits,
+                (byte.MinValue, byte.MaxValue)
+            );
+            Mark(build);
+            var at = location;
+            owner.EmitArithmeticLine(bits.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                position,
+                ByteMatrixWidth * 2,
+                0,
+                bits.Segments.Count,
+                dynamicFields.Length + 4
+            );
+            owner.EmitBinarySegmentPrefix(
+                BinaryStringSegment,
+                0,
+                ByteMatrixWidth,
+                BitByteOrders.Big
+            );
+            owner.Operand(BeamWire.UnsignedTag, owner.InternBinaryString([(byte)prefix.Value]));
+            owner.LiteralOperand(Term.I(1));
+            owner.EmitBinarySegmentPrefix(
+                BitSegmentTypes.Integer,
+                bits.Segments.Count,
+                suffix.Unit,
+                suffix.Endian
+            );
+            owner.EmitTypedRegister(
+                value,
+                IntegerTypeBits,
+                domain.Min,
+                domain.Max
+            );
+            owner.LiteralOperand(Term.I(ByteMatrixWidth));
+            Construct(dynamicFields, false);
+
+            Mark(fixedValue);
+            Exact(3, expected, invalid);
+            Exact(0, new BitString(bytes), resume);
+            Pair(constant);
+
+            Mark(resume);
+            Exact(3, expected, invalid);
+            EmitBinaryStateGuard(
+                common,
+                3,
+                invalid,
+                invalid
+            );
+            EmitOwnedRecordHeap(plain.Length + 4, 3);
+            Construct(plain, true);
+
+            Mark(invalid);
+            EmitTupleSpine(
+                mismatch,
+                2,
+                3,
+                0
+            );
+
+            return true;
+
+            void MatchVersion()
+            {
+                EmitTupleArityGuard(3, version.Items.Count, resume);
+                for (int index = 0; index < version.Items.Count; index++)
+                {
+                    owner.EmitTuplePart(3, index, 4);
+                    Exact(4, ((Pattern.Literal)version.Items[index]).Value, resume);
+                }
+            }
+
+            void Exact(int register, Term literalValue, int target)
+            {
+                owner.Op(ExactEqualTest, LabelTag, target);
+                owner.Operand(XRegisterTag, register);
+                owner.LiteralOperand(literalValue);
+            }
+
+            void Construct(Term[] fields, bool useInput)
+            {
+                owner.EmitTupleHeader(XRegisterTag, fields.Length);
+                for (int index = 0; index < fields.Length; index++)
+                {
+                    if (index == 3 || index == 1 && useInput)
+                    {
+                        owner.Operand(XRegisterTag, index == 3 ? 0 : 2);
+                    }
+                    else
+                    {
+                        owner.LiteralOperand(fields[index]);
+                    }
+                }
+
+                Pair(null);
+            }
+
+            void Pair(Term? literalValue)
+            {
+                if (literalValue is not null)
+                {
+                    EmitOwnedRecordHeap(3, 2);
+                }
+
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                if (literalValue is null)
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.LiteralOperand(literalValue);
+                }
+
+                owner.Operand(XRegisterTag, 1);
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
         private sealed record StatePartition(
             Atom Key,
             Atom Tag,
@@ -125,20 +533,20 @@ internal sealed partial class BeamModuleCompiler
                 Expr.Map
                     {
                         Base: Expr.Variable basis, Fields: [
-                        {
-                            Exact: true, Key: Expr.Literal { Value: Atom destination },
-                            Value: Expr.Map
                             {
-                                Base: Expr.Variable source, Fields: [
+                                Exact: true, Key: Expr.Literal { Value: Atom destination },
+                                Value: Expr.Map
                                 {
-                                    Exact: true, Key: Expr.Literal { Value: Atom counter },
-                                    Value: Expr.Binary
+                                    Base: Expr.Variable source, Fields: [
                                     {
-                                        Operator: ErlangOperators.Plus, Left: Expr.Variable current, Right: Expr.Literal { Value: Integer }
-                                    } advance
-                                }, ..]
-                            } update
-                        }]
+                                        Exact: true, Key: Expr.Literal { Value: Atom counter },
+                                        Value: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Plus, Left: Expr.Variable current, Right: Expr.Literal { Value: Integer }
+                                        } advance
+                                    }, ..]
+                                } update
+                            }]
                     }]
                 }]
                 || !parent.Equals(destination) || outer.Name != basis.Name || inner.Name != source.Name
@@ -719,7 +1127,14 @@ internal sealed partial class BeamModuleCompiler
                 input = 0;
             }
 
-            owner.EmitFrameReturn(frame);
+            if (frame == 0)
+            {
+                owner.instructions.WriteByte(Return);
+            }
+            else
+            {
+                owner.EmitFrameReturn(frame);
+            }
         }
 
         private bool TryEmitNestedMapContinuation(FunctionDefinition function, int failure)
@@ -737,7 +1152,7 @@ internal sealed partial class BeamModuleCompiler
                             Pattern: Pattern.Variable changed, Value: Expr.Map
                             {
                                 Base: Expr.Variable child, Fields: [
-                                { Exact: false, Key: Expr.Literal { Value: Atom key }, Value: Expr.Variable data }]
+                                    { Exact: false, Key: Expr.Literal { Value: Atom key }, Value: Expr.Variable data }]
                             } inner
                         },
                             Expr.Match
@@ -955,13 +1370,13 @@ internal sealed partial class BeamModuleCompiler
                                         Pattern: Pattern.Variable moved, Value: Expr.Map
                                         {
                                             Base: Expr.Variable before, Fields: [
-                                            {
-                                                Exact: false, Key: Expr.Literal { Value: Atom branchKey }, Value: Expr.Map
                                                 {
-                                                    Base: Expr.Variable source, Fields: [
-                                                    { Exact: false, Key: Expr.Literal { Value: Atom counter }, Value: Expr.Binary advance }]
+                                                    Exact: false, Key: Expr.Literal { Value: Atom branchKey }, Value: Expr.Map
+                                                    {
+                                                        Base: Expr.Variable source, Fields: [
+                                                        { Exact: false, Key: Expr.Literal { Value: Atom counter }, Value: Expr.Binary advance }]
+                                                    }
                                                 }
-                                            }
                                     ]
                                         }
                                     },

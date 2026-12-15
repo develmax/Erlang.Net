@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2249 matches tls_record_1_3 in all bytes with 21/21 normalized functions and local record probes. [Validation](validation/part-2249-binary-state-choices/README.md).
+
 Part 2248 checks nested state transitions with shared reads and separate call frames. The complete tls_record_1_3 image still differs. [Validation](validation/part-2248-shared-state-writes/README.md).
 
 Part 2247 checks normal, suppressed and caught effects with paired local probes. The complete tls_record_1_3 image still differs. [Validation](validation/part-2247-protected-effects/README.md).

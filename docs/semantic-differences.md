@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2249 requires a binary or a single proven tuple shape for simplifying guarded result tests. [Validation](validation/part-2249-binary-state-choices/README.md).
+
 Part 2248 retains the discriminator test for an exported function and respects map failure order. [Validation](validation/part-2248-shared-state-writes/README.md).
 
 Part 2247 keeps the process query inside the effect branch and consumes the raw stack trace before retrieving the handler setting. [Validation](validation/part-2247-protected-effects/README.md).

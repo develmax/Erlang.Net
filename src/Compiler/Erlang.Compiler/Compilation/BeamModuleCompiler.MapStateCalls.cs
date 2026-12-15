@@ -8,6 +8,681 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private sealed record StateDecision(
+            Atom Parent,
+            Atom Counter,
+            Atom Cached,
+            Atom Payload,
+            Atom Tag,
+            int Width,
+            int Field,
+            Expr.Call Read,
+            Expr.Call Finish,
+            Expr.Binary Advance,
+            StateRetry? Retry
+        );
+
+        private sealed record StateRetry(
+            StatePartition Condition,
+            Atom Limits,
+            Atom Trial,
+            Atom Available,
+            Atom Enabled,
+            Term Missing,
+            DerivedStateValue Derived,
+            int Last,
+            Term TrialValue,
+            Term DisabledValue,
+            Term EnabledValue,
+            Term RejectLimit,
+            Term AcceptLimit,
+            Expr.Call Reject,
+            Expr.Call Accept
+        );
+
+        // Prove the complete union before lowering a tagged test to is_tuple.
+        // Exceptions handled within the producer participate in the same join.
+        private bool ReturnsBinaryOrTag(Expr.Call call, Atom tag, int arity)
+        {
+            if (call.Module is not null || call.DynamicRemote
+                || !localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var producer)
+                || owner.IsDeclaredNative((producer.Name, producer.Arity)))
+            {
+                return false;
+            }
+
+            return producer.Clauses.Count > 0 && producer.Clauses.All(row => Check(row.Body));
+
+            bool Check(Expr expression)
+            {
+                return expression switch
+                {
+                    Expr.Try { Clauses: [], After: null } attempt =>
+                        Check(attempt.Body) && attempt.Catches.All(arm => Check(arm.Body)),
+                    Expr.Sequence { Items: [.., var last] } => Check(last),
+                    Expr.Case choice => choice.Clauses.All(arm =>
+                        arm is
+                        {
+                            Guard: Expr.Call { Function: AutoImportNames.IsBinary, Arguments: [Expr.Variable tested] } guard,
+                            Body: Expr.Variable returned
+                        } && owner.ResolvesErlangBif(guard) && tested.Name == returned.Name || Check(arm.Body)),
+                    Expr.RecordConstruction record => Check(RecordExpressions.Create(record)),
+                    Expr.Tuple { Items: [Expr.Literal { Value: Atom name }, ..] } tuple =>
+                        name.Equals(tag) && tuple.Items.Count == arity,
+                    _ => false
+                };
+            }
+        }
+
+        private static bool ReadStateFilter(
+            Expr guard,
+            List<(string Name, Term Value)> tests,
+            out string counter,
+            out Term limit
+        )
+        {
+            string? input = null;
+            Term? threshold = null;
+            bool valid = Visit(guard);
+            counter = input ?? string.Empty;
+            limit = threshold!;
+
+            return valid && threshold is not null;
+
+            bool Visit(Expr expression)
+            {
+                // A size bound must be the final test in the conjunction.
+                if (threshold is not null)
+                {
+                    return false;
+                }
+
+                if (expression is Expr.Binary { Operator: ErlangOperators.AndAlso } both)
+                {
+                    return Visit(both.Left) && Visit(both.Right);
+                }
+
+                if (expression is Expr.Binary
+                    {
+                        Operator: ErlangOperators.ExactEqual, Left: Expr.Variable variable, Right: Expr.Literal literal
+                    })
+                {
+                    tests.Add((variable.Name, literal.Value));
+
+                    return true;
+                }
+
+                if (expression is Expr.Binary
+                    {
+                        Operator: ErlangOperators.Greater, Left: Expr.Variable measured, Right: Expr.Literal bound
+                    })
+                {
+                    input = measured.Name;
+                    threshold = bound.Value;
+
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
+        private StateDecision? ReadStateDecision(Clause row, string input, bool withRetry)
+        {
+            if (row.Guard is not null || row.Patterns[1] is not AliasPattern root
+                || !TryReadPatternAlias(root, out var outer, out var shape)
+                || shape is not MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom parent }, Value: AliasPattern branch }] }
+                || !TryReadPatternAlias(branch, out var inner, out var nested) || nested is not MapPattern state
+                || (withRetry ? row.Body is not Expr.Sequence { Items.Count: 2 } : row.Body is not Expr.Case)
+                || (row.Body is Expr.Sequence seq ? seq.Items[^1] : row.Body) is not Expr.Case
+                {
+                    Value: Expr.Call
+                    {
+                        Arguments: [
+                        Expr.Variable handle, Expr.Variable data, Expr.Variable number, Expr.Variable field]
+                    } read
+                } decision)
+            {
+                return null;
+            }
+
+            var arms = decision.Clauses;
+            if (arms.Count != (withRetry ? 4 : 2)
+                || arms[withRetry ? 1 : 0] is not { Guard: null, Patterns: [AliasPattern error], Body: Expr.Variable returned }
+                || !TryReadPatternAlias(error, out var caught, out var rejected)
+                || rejected is not Pattern.Tuple tag || !HasTupleTag(tag, out var name)
+                || !tag.Items.Skip(1).All(IsWildcard) || returned.Name != caught.Name || data.Name != input
+                || !ReturnsBinaryOrTag(read, name, tag.Items.Count)
+                || arms[^1] is not
+                {
+                    Guard: null, Patterns: [Pattern.Variable accepted],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable updated,
+                            Value: Expr.Map
+                            {
+                                Base: Expr.Variable basis, Fields: [
+                                    {
+                                        Exact: false, Key: Expr.Literal { Value: Atom target }, Value: Expr.Map
+                                        {
+                                            Base: Expr.Variable original, Fields: [
+                                            {
+                                                Exact: false, Key: Expr.Literal { Value: Atom counter },
+                                                Value: Expr.Binary
+                                                {
+                                                    Operator: ErlangOperators.Plus,
+                                                    Left: Expr.Variable current, Right: Expr.Literal { Value: Integer }
+                                                } advance
+                                            },
+                                            { Exact: false, Key: Expr.Literal { Value: Atom cached }, Value: Expr.Variable stored }]
+                                        }
+                                    }]
+                            }
+                        },
+                        Expr.Tuple
+                        {
+                            Items: [
+                            Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable content] } finish,
+                            Expr.Variable changed]
+                        }]
+                    }
+                }
+                || !parent.Equals(target) || cached.Equals(counter)
+                || basis.Name != outer.Name || original.Name != inner.Name || current.Name != number.Name
+                || stored.Name != handle.Name || content.Name != accepted.Name || changed.Name != updated.Name
+                || state.Fields.Count != (withRetry ? 4 : 3))
+            {
+                return null;
+            }
+
+            var bound = new List<Pattern.Variable> { outer, inner, caught, accepted, updated };
+            var fields = new Dictionary<Atom, Pattern>();
+            foreach (var member in state.Fields)
+            {
+                if (member.Key is not Expr.Literal { Value: Atom key } || !fields.TryAdd(key, member.Value))
+                {
+                    return null;
+                }
+            }
+
+            if (!fields.Remove(counter, out var count) || count is not Pattern.Variable index || index.Name != number.Name)
+            {
+                return null;
+            }
+
+            bound.Add(index);
+            var records = new List<StatePartition>();
+            foreach (var (key, pattern) in fields)
+            {
+                if (pattern is Pattern.Tuple tuple)
+                {
+                    if (ReadStatePartition(key, tuple, bound) is not { } part)
+                    {
+                        return null;
+                    }
+
+                    records.Add(part);
+                }
+            }
+
+            var payload = records.Find(part => part.Expected is null);
+            if (payload is null || !payload.Bindings.TryGetValue(field.Name, out int projection))
+            {
+                return null;
+            }
+
+            var plan = new StateDecision(
+                parent,
+                counter,
+                cached,
+                payload.Key,
+                payload.Tag,
+                payload.Arity,
+                projection,
+                read,
+                finish,
+                advance,
+                null
+            );
+            if (!withRetry)
+            {
+                return fields.GetValueOrDefault(cached) is Pattern.Variable existing && existing.Name == handle.Name
+                    && !bound.Any(item => item.Name == input) && input != existing.Name
+                    && DistinctBindings([.. bound, existing]) ? plan : null;
+            }
+
+            if (records.Find(part => part.Expected is not null) is not { } condition
+                || !fields.Remove(payload.Key) || !fields.Remove(condition.Key)
+                || fields.Single() is not { Key: var limits, Value: MapPattern options }
+                || ReadAtomMapFields(options) is not { Length: 3 } flags
+                || ((Expr.Sequence)row.Body).Items[0] is not Expr.Match
+                {
+                    Pattern: Pattern.Variable resource,
+                    Value: Expr.Case
+                    {
+                        Value: Expr.Variable lookup,
+                        Clauses: [
+                        {
+                            Patterns: [MapPattern
+                            {
+                                Fields: [
+                                    { Key: Expr.Literal { Value: Atom lookupKey }, Value: Pattern.Variable found }]
+                            }],
+                            Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable tested, Right: Expr.Literal absent
+                            },
+                            Body: Expr.Variable kept
+                        },
+                        {
+                            Guard: null, Patterns: [var any], Body: Expr.Sequence
+                            {
+                                Items: [
+                                Expr.Match
+                                {
+                                    Pattern: Pattern.Variable mode, Value: Expr.Call
+                                    {
+                                        DynamicRemote: false, Arguments: [
+                                            Expr.Variable choice,
+                                            Expr.Call { Function: AutoImportNames.ByteSize, Arguments: [Expr.Variable measured] } size]
+                                    } select
+                                },
+                                Expr.Call
+                                {
+                                    DynamicRemote: false, Arguments: [
+                                    Expr.Variable selected, Expr.Variable keyPart, Expr.Variable length, Expr.Literal flag]
+                                } create]
+                            }
+                        }]
+                    }
+                }
+                || !IsWildcard(any) || resource.Name != handle.Name || lookup.Name != inner.Name || !lookupKey.Equals(cached)
+                || found.Name != tested.Name || found.Name != kept.Name || !owner.ResolvesErlangBif(size)
+                || !condition.Bindings.TryGetValue(choice.Name, out int selector) || mode.Name != selected.Name
+                || keyPart.Name != measured.Name || !payload.Bindings.TryGetValue(measured.Name, out int partIndex)
+                || !payload.Bindings.TryGetValue(length.Name, out int last) || projection >= last
+                || arms[0] is not { Patterns: [Pattern.Tuple fail], Guard: { } onError, Body: Expr.Call reject }
+                || !HasTupleTag(fail, out var same) || !name.Equals(same) || fail.Items.Count != tag.Items.Count
+                || !fail.Items.Skip(1).All(IsWildcard)
+                || arms[2] is not { Patterns: [Pattern.Variable success], Guard: { } onSuccess, Body: Expr.Call accept }
+                || success.Name != accepted.Name)
+            {
+                return null;
+            }
+
+            var miss = new List<(string Name, Term Value)>();
+            var hit = new List<(string Name, Term Value)>();
+            if (!ReadStateFilter(
+                onError,
+                miss,
+                out string quota,
+                out var rejectLimit
+            )
+                || !ReadStateFilter(
+                    onSuccess,
+                    hit,
+                    out string other,
+                    out var acceptLimit
+                )
+                || miss.Count != 2 || hit.Count != 1 || miss[1].Name != hit[0].Name || quota != other
+                || !IsLocalTail(
+                    reject,
+                    outer.Name,
+                    inner.Name,
+                    quota,
+                    choice.Name,
+                    input,
+                    resource.Name
+                )
+                || !IsLocalTail(
+                    accept,
+                    outer.Name,
+                    inner.Name,
+                    quota,
+                    number.Name,
+                    success.Name,
+                    resource.Name
+                ))
+            {
+                return null;
+            }
+
+            bound.AddRange([resource, found, mode, .. flags.Select(f => f.Variable)]);
+            if (!DistinctBindings(bound.ToArray()) || bound.Any(variable => variable.Name == input))
+            {
+                return null;
+            }
+
+            var names = flags.ToDictionary(f => f.Variable.Name, f => f.Key);
+            if (!names.Remove(miss[0].Name, out var trial) || !names.Remove(quota, out var available)
+                || !names.Remove(hit[0].Name, out var enabled))
+            {
+                return null;
+            }
+
+            return plan with
+            {
+                Retry = new(
+                    condition,
+                    limits,
+                    trial,
+                    available,
+                    enabled,
+                    absent.Value,
+                    new(
+                        size,
+                        select,
+                        create,
+                        flag.Value,
+                        selector,
+                        partIndex,
+                        cached
+                    ),
+                    last,
+                    miss[0].Value,
+                    miss[1].Value,
+                    hit[0].Value,
+                    rejectLimit,
+                    acceptLimit,
+                    reject,
+                    accept
+                )
+            };
+
+            bool IsLocalTail(Expr.Call call, params string[] expected) =>
+                call is { Module: null, DynamicRemote: false } && entries.ContainsKey((call.Function, expected.Length))
+                && call.Arguments.Select(arg => (arg as Expr.Variable)?.Name).SequenceEqual(expected);
+        }
+
+        private void EmitStateDecision(
+            StateDecision first,
+            StateDecision second,
+            int resume,
+            int invalid,
+            int normal,
+            int retry,
+            int create,
+            int invoke,
+            int propagate,
+            int success,
+            int ordinary
+        )
+        {
+            var plan = second.Retry!;
+            const int state = 1;
+            const int child = 4;
+            int payload = MapKeyOrder.Compare(first.Payload, first.Counter) < 0 ? child + 1 : child + 2;
+            int count = payload == child + 1 ? child + 2 : child + 1;
+            const int value = 7;
+            const int last = value + 1;
+            const int cached = last + 1;
+            EmitMapTest(state, invalid);
+            EmitKnownMapFields(
+                XRegisterTag,
+                state,
+                resume,
+                (first.Parent, XRegisterTag, child)
+            );
+            EmitMapTest(child, resume);
+            EmitKnownMapFields(
+                XRegisterTag,
+                child,
+                resume,
+                (first.Counter, XRegisterTag, count),
+                (first.Payload, XRegisterTag, payload)
+            );
+            owner.EmitRecordTest(
+                resume,
+                XRegisterTag,
+                payload,
+                first.Tag,
+                first.Width
+            );
+            owner.EmitTuplePart(payload, first.Field, value);
+            owner.EmitTuplePart(payload, plan.Last, last);
+            EmitKnownMapFields(
+                XRegisterTag,
+                child,
+                retry,
+                (first.Cached, XRegisterTag, cached)
+            );
+            const int directFrame = 4;
+            EmitFrameAllocation(cached + 1, directFrame);
+            SaveOutgoingX(cached, 0);
+            SaveOutgoingX(count, 1);
+            SaveOutgoingX(child, 2);
+            SaveOutgoingX(state, 3);
+            owner.EmitOrderedTailMoves([(0, cached), (1, 0), (2, count), (3, value)], []);
+            var at = EmitBranchCall(first.Read, location);
+            TestResult(normal);
+            owner.EmitFrameReturn(directFrame);
+            Mark(normal);
+            EmitStateResume(
+                first,
+                at,
+                directFrame,
+                0,
+                1,
+                2
+            );
+
+            Mark(retry);
+            int limits = MapKeyOrder.Compare(plan.Limits, plan.Condition.Key) < 0 ? cached : cached + 1;
+            int policy = limits == cached ? cached + 1 : cached;
+            EmitKnownMapFields(
+                XRegisterTag,
+                child,
+                resume,
+                (plan.Limits, XRegisterTag, limits),
+                (plan.Condition.Key, XRegisterTag, policy)
+            );
+            EmitMapTest(limits, resume);
+            var fields = new[] { plan.Trial, plan.Available, plan.Enabled }.OrderBy(k => k, MapKeyOrder).ToArray();
+            const int firstFlag = cached + 2;
+            const int live = firstFlag + 2;
+            EmitKnownMapFields(
+                XRegisterTag,
+                limits,
+                resume,
+                fields.Select((key, i) => (key, XRegisterTag, i == fields.Length - 1 ? limits : firstFlag + i)).ToArray()
+            );
+            owner.EmitRecordTest(
+                resume,
+                XRegisterTag,
+                policy,
+                plan.Condition.Tag,
+                plan.Condition.Arity
+            );
+            owner.EmitTuplePart(policy, plan.Condition.Test, live);
+            owner.Op(ExactEqualTest, LabelTag, resume);
+            owner.Operand(XRegisterTag, live);
+            owner.LiteralOperand(plan.Condition.Expected!);
+
+            // Save join operands in reverse lifetime order. The last projected
+            // argument is dead on both edges after lookup or creation, so its
+            // slot can hold the merged result.
+            const int scratch = 0;
+            const int selector = 1;
+            const int flags = selector + 1;
+            int input = flags + fields.Length;
+            int resource = input + 1;
+            int number = resource + 1;
+            int branch = number + 1;
+            int contents = branch + 1;
+            int outer = contents + 1;
+            int frame = outer + 1;
+
+            int Flag(Atom key) => flags + Array.IndexOf(fields, key);
+
+            EmitFrameAllocation(live, frame);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(firstFlag, flags);
+            SaveOutgoingX(firstFlag + 1, flags + 1);
+            SaveOutgoingX(limits, flags + 2);
+            SaveOutgoingX(value, input);
+            SaveOutgoingX(last, resource);
+            SaveOutgoingX(count, number);
+            SaveOutgoingX(child, branch);
+            SaveOutgoingX(0, contents);
+            SaveOutgoingX(state, outer);
+            var derived = plan.Derived;
+            Project(policy, derived.Selector, selector);
+            EmitKnownMapFields(
+                XRegisterTag,
+                child,
+                create,
+                (derived.Destination, YRegisterTag, scratch)
+            );
+            owner.Op(ExactNotEqualTest, LabelTag, create);
+            owner.Operand(YRegisterTag, scratch);
+            owner.LiteralOperand(plan.Missing);
+            owner.MoveRegister(
+                YRegisterTag,
+                scratch,
+                YRegisterTag,
+                resource
+            );
+            owner.Op(Jump, LabelTag, invoke);
+
+            Mark(create);
+            Project(payload, derived.Input, scratch);
+            at = EmitUntypedStateSize(
+                derived.Measure,
+                YRegisterTag,
+                scratch,
+                0
+            );
+            ReloadOutgoingY(selector, 0);
+            at = EmitBranchCall(derived.Select, at);
+            ReloadOutgoingY(resource, 2);
+            owner.EmitConstant(derived.Mode, 3);
+            ReloadOutgoingY(scratch, 1);
+            owner.EmitSlotKills([scratch, resource]);
+            at = EmitBranchCall(derived.Create, at);
+            SaveOutgoingX(0, resource);
+
+            Mark(invoke);
+            owner.EmitOrderedTailMoves(
+                [],
+                [],
+                [(0, resource), (1, contents), (2, number), (3, input)],
+                [input]
+            );
+            at = EmitBranchCall(second.Read, at);
+            TestResult(success);
+            TestFlag(plan.Trial, plan.TrialValue, propagate);
+            TestFlag(plan.Enabled, plan.DisabledValue, propagate);
+            TestAvailable(plan.RejectLimit, propagate);
+            owner.EmitOrderedTailMoves([], [], [
+                (0, outer), (1, branch), (2, Flag(plan.Available)), (3, selector), (4, contents), (5, resource)]);
+            EmitTerminalCallTail(
+                plan.Reject,
+                null,
+                true,
+                frame
+            );
+            Mark(propagate);
+            owner.EmitFrameReturn(frame);
+            Mark(success);
+            TestFlag(plan.Enabled, plan.EnabledValue, ordinary);
+            TestAvailable(plan.AcceptLimit, ordinary);
+            owner.EmitOrderedTailMoves([(4, 0)], [], [
+                (0, outer), (1, branch), (2, Flag(plan.Available)), (3, number), (5, resource)]);
+            EmitTerminalCallTail(
+                plan.Accept,
+                null,
+                true,
+                frame
+            );
+            Mark(ordinary);
+            EmitStateResume(
+                second,
+                at,
+                frame,
+                resource,
+                number,
+                branch
+            );
+
+            void Project(int source, int field, int slot)
+            {
+                owner.Op(GetTupleElement, XRegisterTag, source);
+                owner.Operand(BeamWire.UnsignedTag, field);
+                owner.Operand(YRegisterTag, slot);
+            }
+
+            void TestResult(int target)
+            {
+                owner.Op(IsTuple, LabelTag, target);
+                owner.EmitTypedRegister(0, TupleTypeBits | MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            }
+
+            void TestFlag(Atom key, Term expected, int target)
+            {
+                owner.Op(ExactEqualTest, LabelTag, target);
+                owner.Operand(YRegisterTag, Flag(key));
+                owner.LiteralOperand(expected);
+            }
+
+            void TestAvailable(Term threshold, int target)
+            {
+                owner.Op(IsLess, LabelTag, target);
+                owner.LiteralOperand(threshold);
+                owner.Operand(YRegisterTag, Flag(plan.Available));
+            }
+        }
+
+        private void EmitStateResume(
+            StateDecision row,
+            BeamSourceLocation at,
+            int frame,
+            int resource,
+            int counter,
+            int child
+        )
+        {
+            EmitStateAdvance(row.Advance, counter, at);
+            EmitMapInstruction(
+                false,
+                0,
+                child,
+                2,
+                2,
+                1,
+                sourceTag: YRegisterTag
+            );
+            var entries = new[] { (row.Cached, YRegisterTag, resource), (row.Counter, XRegisterTag, 1) };
+            foreach (var (key, kind, register) in entries.OrderBy(field => field.Item1, MapKeyOrder))
+            {
+                owner.LiteralOperand(key);
+                owner.Operand(kind, register);
+            }
+
+            int outer = frame - 1;
+            EmitMapInstruction(
+                false,
+                0,
+                outer,
+                2,
+                1,
+                outer,
+                YRegisterTag,
+                YRegisterTag
+            );
+            owner.LiteralOperand(row.Parent);
+            owner.Operand(XRegisterTag, 1);
+            EmitRangeTrim(outer, 1);
+            EmitBranchCall(row.Finish, row.Advance.SourceLine == 0 ? at : new(at.File, row.Advance.SourceLine));
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+        }
+
         private sealed record PrefixMapStep(
             Expr.Map Update,
             SortedDictionary<Atom, Term?> Replacements,
@@ -146,10 +821,10 @@ internal sealed partial class BeamModuleCompiler
                             Expr.Map
                         {
                             Base: Expr.Variable map, FailureSourceLine: > 0, Fields: [
-                            {
-                                Exact: true,
-                                Key: Expr.Literal key, Value: Expr.Literal replacement
-                            }]
+                                {
+                                    Exact: true,
+                                    Key: Expr.Literal key, Value: Expr.Literal replacement
+                                }]
                         } reset]
                     } retry
                 },
@@ -909,10 +1584,10 @@ internal sealed partial class BeamModuleCompiler
                     Items: [var wrapper, Expr.Map
                     {
                         Base: Expr.Variable original, Fields: [
-                        {
-                            Exact: false, Key: Expr.Variable slot,
-                            Value: Expr.Tuple { Items: [var initial, Expr.Variable supplied] }
-                        }]
+                            {
+                                Exact: false, Key: Expr.Variable slot,
+                                Value: Expr.Tuple { Items: [var initial, Expr.Variable supplied] }
+                            }]
                     }]
                 }
                 && original.Name == map.Name && slot.Name == key.Name && supplied.Name == expected.Name
