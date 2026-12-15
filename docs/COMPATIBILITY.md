@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2252 checks dynamic application in a fixture and removal of queued requests on diameter_sync. Its complete image still differs. [Validation](validation/part-2252-counted-transfers/README.md).
+
 Part 2251 checks timer and queue behavior in a fixture and ETS lookups on diameter_sync. Its complete image still differs. [Validation](validation/part-2251-deferred-transfers/README.md).
 
 Part 2250 checks ETS lookups and queue operations on diameter_sync. Its complete image still differs. [Validation](validation/part-2250-closed-result-edges/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 19 candidates with callback and record state transitions. [Validation](validation/part-2252-counted-transfers/README.md).
+
 Continue with the remaining 19 candidates with timer and callback control flow. [Validation](validation/part-2251-deferred-transfers/README.md).
 
 Continue with the remaining 19 candidates with closure ordering and remaining queue control flow. [Validation](validation/part-2250-closed-result-edges/README.md).

@@ -63,6 +63,9 @@ internal sealed partial class BeamModuleCompiler
         // A binding is usable only after its match. Reject open uses,
         // escaped fun references, shadowed calls and cycles.
         private bool AllPrivateSources(FunctionDefinition target, int column, Func<Expr.Call, bool> accept)
+            => AllPrivateArguments(target, column, argument => argument is Expr.Call call && accept(call));
+
+        private bool AllPrivateArguments(FunctionDefinition target, int column, Func<Expr, bool> accept)
         {
             var active = new HashSet<(string Name, int Arity, int Column)>();
             var proven = new HashSet<(string Name, int Arity, int Column)>();
@@ -96,14 +99,9 @@ internal sealed partial class BeamModuleCompiler
 
             bool Accepts(FunctionDefinition caller, Expr.Call call, Expr argument)
             {
-                if (argument is Expr.Call direct)
-                {
-                    return accept(direct);
-                }
-
                 if (argument is not Expr.Variable variable)
                 {
-                    return false;
+                    return accept(argument);
                 }
 
                 var rows = caller.Clauses.Where(row => HasUnshadowedInvocation(row, call)).ToArray();
@@ -132,7 +130,7 @@ internal sealed partial class BeamModuleCompiler
                             return false;
                         }
 
-                        if (item is Expr.Match { Pattern: Pattern.Variable bound, Value: Expr.Call producer }
+                        if (item is Expr.Match { Pattern: Pattern.Variable bound, Value: var producer }
                             && bound.Name == variable.Name)
                         {
                             return accept(producer);

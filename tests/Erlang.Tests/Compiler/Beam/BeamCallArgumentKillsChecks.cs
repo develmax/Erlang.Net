@@ -14708,6 +14708,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCountedTransfer = "Checked projection and arithmetic must run before forwarding the remaining queue.";
+
+    private static void VerifyCountedTransfer()
+    {
+        const string source = """
+            -module(counted_transfer).
+            -export([pop/5,perform/1]).
+            pop({Count,Q},Key,_Reason,Name,Table) ->
+                {{value,Item},Rest}=queue:out(Q),
+                dispatch(Count-2,Key,Item,Rest,Name,Table).
+            dispatch(N,K,{K,_},Q,Name,T) ->
+                commit(N,Q,Name,T);
+            dispatch(N,K,Item,Q,Name,T) ->
+                write(Name,{N,remove(K,queue:from_list([Item]),Q)},T).
+            commit(0,Q,Name,T) ->
+                true=queue:is_empty(Q),
+                drop(Name,T);
+            commit(N,Q,Name,T) ->
+                start(queue:head(Q)),
+                write(Name,{N,Q},T).
+            write(K,V,T) -> maps:put(K,V,T).
+            drop(K,T) -> maps:remove(K,T).
+            start(X) -> put(started,X).
+            remove(K,Front,Q) -> queue:join(Front,queue:from_list([V || {Id,_}=V <- queue:to_list(Q),Id=/=K])).
+            perform({M,F,A}) -> apply(M,F,A);
+            perform([Fun|Args]) -> apply(Fun,Args);
+            perform({Fun,A}) -> Fun(A);
+            perform(Fun) -> Fun().
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "counted_transfer.erl"));
+        if (Value(Items(Body("pop").First(op => Opcode(op) == Allocate), "Operands").First()) != 4
+            || Body("dispatch").Count(op => Opcode(op) == TrimFrame) != 1
+            || Body("perform").Count(op => Opcode(op) == CallFun) != 2
+            || Body("perform").Count(op => Opcode(op) == SelectTupleArity) != 1
+            || Body("commit").Count(op => Opcode(op) == BadMatch) != 1)
+        {
+            throw new InvalidOperationException(WrongCountedTransfer);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongDeferredCalls = "Deferred pairs must retain exact receive matching and preserve the failure of a partial projection.";
 
     private static void VerifyDeferredCalls()
@@ -16672,6 +16721,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPacketChoices();
         VerifyChoiceDomain();
         VerifyDeferredCalls();
+        VerifyCountedTransfer();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

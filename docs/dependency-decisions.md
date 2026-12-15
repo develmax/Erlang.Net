@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2252 reuses private argument analysis, function application and tuple projections with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2252-counted-transfers/README.md).
+
 Part 2251 reuses private argument analysis, receive helpers and tuple projections with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2251-deferred-transfers/README.md).
 
 Part 2250 reuses closed result analysis, closure allocation and tuple projections with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2250-closed-result-edges/README.md).

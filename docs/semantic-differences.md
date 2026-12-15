@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2252 requires numeric proof through private callers before adding a type to the counter. [Validation](validation/part-2252-counted-transfers/README.md).
+
 Part 2251 requires a closed incoming pair proof before removing timer tuple checks. [Validation](validation/part-2251-deferred-transfers/README.md).
 
 Part 2250 retains checks for exported consumers and producers with another tuple tag. [Validation](validation/part-2250-closed-result-edges/README.md).

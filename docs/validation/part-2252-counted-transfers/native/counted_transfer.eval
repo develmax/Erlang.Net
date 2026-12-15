@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=counted_transfer,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Q=queue:from_list([{a,1},{b,2}]),
+#{slot:={2,Q1}}=M:pop({4,Q},a,ignored,slot,#{}),[{b,2}]=queue:to_list(Q1),{b,2}=erase(started),
+#{slot:={2,Q2}}=M:pop({4,Q},b,ignored,slot,#{}),[{a,1}]=queue:to_list(Q2),undefined=get(started),
+0=map_size(M:pop({2,Q1},b,ignored,slot,#{slot=>old})),
+{'EXIT',{{badmatch,false},_}}=(catch M:pop({2,Q},a,b,k,#{})),
+{'EXIT',{{badmatch,{empty,_}},_}}=(catch M:pop({x,queue:new()},a,b,k,#{})),
+{'EXIT',{badarith,_}}=(catch M:pop({x,Q},a,b,k,#{})),
+7=M:perform({erlang,abs,[-7]}),7=M:perform([fun erlang:abs/1,-7]),
+7=M:perform({fun erlang:abs/1,-7}),7=M:perform(fun()->7 end),
+{'EXIT',{{badfun,bad},_}}=(catch M:perform(bad)),
+io:format("ok~n"),halt().
