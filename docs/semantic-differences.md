@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2289 retains the failure context across catch and projects a shared pair only after arity validation. Stack-free throw requires the caller proof. [Validation](validation/part-2289-retained-call-arguments/README.md).
+
 Part 2288 consumes the second list element only on success. Integer depth annotations require a closed set of integer seeds and arithmetic updates. [Validation](validation/part-2288-nested-character-scans/README.md).
 
 Part 2287 joins equivalent guard outcomes and uses exact exclusions only for exact inequality. A retained cursor alias keeps the original list live. [Validation](validation/part-2287-guarded-character-scans/README.md).

@@ -14814,6 +14814,74 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongResultFlows = "Keep only the live context across a wrapped catch and recycle the last argument slots.";
+
+    private static void VerifyResultFlows()
+    {
+        const string source = """
+            -module(result_flows).
+            -export([outer/5,inner/2,combine/3,prepare/3]).
+            -record(ctx,{key,opts}).
+            outer(A,B,C,D,E) ->
+                case catch {ok,work(A,B,C,D,E)} of
+                    {ok,V} -> lists:reverse(V);
+                    {'EXIT',R} -> exit(R);
+                    {err,L,Reason} ->
+                        note(L,E,Reason),
+                        exit(failure);
+                    Other -> throw(Other)
+                end.
+            inner(S,N) ->
+                case catch {ok,step(S,[],N,0)} of
+                    {ok,V} -> V;
+                    {'EXIT',R} -> exit(R);
+                    short -> fail(N,eof);
+                    Other -> throw(Other)
+                end.
+            work(A,B,C,D,E) -> put(args,{B,C,D,E}),A().
+            step(S,A,N,D) -> put(state,{A,N,D}),S().
+            note(A,B,C) -> put(note,{A,B,C}).
+            fail(A,B) -> {error,A,B}.
+            combine(A,B,C) -> before(A,B,C) ++ " " ++ after_call(A,B,C).
+            before(A,B,C) -> [A,B,C].
+            after_call(A,B,C) -> [C,B,A].
+            prepare(S,C,Where) ->
+                Data=dict:from_list(lists:reverse(C#ctx.opts)),
+                consume(S,Data,C,Where).
+            consume(S,D,C,W) -> {S,D,C,W}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "result_flows.erl"));
+        var outer = Body("outer");
+        var inner = Body("inner");
+        var combine = Body("combine");
+        var prepare = Body("prepare");
+        if (Value(Items(outer.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || Value(Items(inner.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || !inner.Any(i => Opcode(i) == SelectValue) || !outer.Any(i => Opcode(i) == SelectTupleArity)
+            || Value(Items(combine.Single(i => Opcode(i) == TrimFrame), "Operands").First()) != 2
+            || prepare.Count(i => Opcode(i) == BadRecord) != 1
+            || Value(Items(prepare.First(i => Opcode(i) == Move), "Operands").First()) != 2)
+        {
+            throw new InvalidOperationException(WrongResultFlows);
+        }
+
+        var changed = source.Replace("note(L,E,Reason)", "note(L,{B,E},Reason)", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "result_flows.erl"));
+        if (Value(Items(Body("outer").First(i => Opcode(i) == Allocate), "Operands").First()) < 3)
+        {
+            throw new InvalidOperationException(WrongResultFlows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongNestedCursor = "Retain the unconsumed tail on a second-key miss and type only closed integer counters.";
 
     private static void VerifyNestedCursor()
@@ -18969,6 +19037,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyStateDispatch();
         VerifyScanNames();
         VerifyNestedCursor();
+        VerifyResultFlows();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

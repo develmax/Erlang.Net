@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2289 reuses tuple selection, input scheduling, throw stack analysis and append lowering against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2289-retained-call-arguments/README.md).
+
 Part 2288 reuses ordered selection, local caller analysis, throw stack analysis and list construction against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2288-nested-character-scans/README.md).
 
 Part 2287 reuses ordered cursor intervals, literal selection and accumulator input proofs against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2287-guarded-character-scans/README.md).

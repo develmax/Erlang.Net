@@ -554,6 +554,145 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitRetainedArgumentCalls(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [
+                    Erlang.Pattern.Variable first, Erlang.Pattern.Variable middle, Erlang.Pattern.Variable last], Body: var body
+                    }]
+                || !DistinctBindings(first, middle, last))
+            {
+                return false;
+            }
+
+            // A second call consuming the same arguments can release the
+            // entire input frame. Preserve the first result in the highest
+            // slot as soon as the corresponding input has been reloaded.
+            if (body is Expr.Binary
+                {
+                    Operator: ErlangOperators.Append, Left: Expr.Call left,
+                    Right: Expr.Binary { Operator: ErlangOperators.Append, Left: var separator, Right: Expr.Call right }
+                }
+                && MatchesVariables(
+                    left.Arguments,
+                    first,
+                    middle,
+                    last
+                ) && MatchesVariables(
+                    right.Arguments,
+                    first,
+                    middle,
+                    last
+                )
+                && TryResolveOrdinaryCallTarget(left, out _) && TryResolveOrdinaryCallTarget(right, out _)
+                && ReadRetainedAppendPrefix(separator) is { Length: > 0 } prefix)
+            {
+                SaveAll();
+                var at = EmitBranchCall(left, location);
+                ReloadOutgoingY(1, 1);
+                ReloadOutgoingY(2, 3);
+                SaveOutgoingX(0, 2);
+                ReloadOutgoingY(0, 2);
+                EmitRangeTrim(2, 1);
+                owner.MoveToX0(XRegisterTag, 3);
+                EmitBranchCall(right, at);
+                EmitAppendPrefixInX1(prefix);
+                ReloadOutgoingY(0, 0);
+                EmitAppendTail(1);
+
+                return true;
+            }
+
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match { Pattern: Erlang.Pattern.Variable result, Value: var source }, Expr.Call tail]
+                }
+                || !DistinctBindings(
+                    first,
+                    middle,
+                    last,
+                    result
+                )
+                || !MatchesVariables(
+                    tail.Arguments,
+                    first,
+                    result,
+                    middle,
+                    last
+                )
+                || !TryResolveOrdinaryCallTarget(tail, out var target))
+            {
+                return false;
+            }
+
+            var calls = new Stack<Expr.Call>();
+            while (source is Expr.Call { Arguments: [var argument] } call && TryResolveOrdinaryCallTarget(call, out _))
+            {
+                calls.Push(call);
+                source = argument;
+            }
+
+            if (source is not Expr.RecordAccess { Value: Expr.Variable variable } access || variable.Name != middle.Name
+                || calls.Count == 0 || access.Index < 1 || access.Index >= access.Arity)
+            {
+                return false;
+            }
+
+            // The local record failure precedes the first effect. All three
+            // inputs survive every call, so only the inserted value lives in X0.
+            int bad = Label();
+            owner.EmitRecordTest(
+                bad,
+                XRegisterTag,
+                1,
+                Term.A(access.Name),
+                access.Arity
+            );
+            SaveAll();
+            owner.EmitTuplePart(1, access.Index, 0);
+            var previous = location;
+            foreach (var stage in calls)
+            {
+                previous = EmitBranchCall(stage, previous);
+            }
+
+            ReloadOutgoingY(1, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 3);
+            ReloadOutgoingY(2, 0);
+            if (target is not null)
+            {
+                owner.EmitCallLine(tail, previous);
+            }
+            EmitTerminalCallTail(
+                tail,
+                target,
+                true,
+                3
+            );
+            Mark(bad);
+            owner.Op(BadRecord, XRegisterTag, 1);
+
+            return true;
+
+            void SaveAll()
+            {
+                EmitFrameAllocation(function.Arity, function.Arity);
+                for (int i = function.Arity - 1; i >= 0; i--)
+                {
+                    SaveOutgoingX(i, function.Arity - i - 1);
+                }
+            }
+        }
+
         private void EmitAppendTail(int size)
         {
             owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 2);

@@ -1252,6 +1252,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProtectedCallChoice(function) || TryEmitNestedReasonTail(function)
                     || TryEmitProjectedStateCall(function, failure)
                     || TryEmitProjectedStateEvent(function, failure)
+                    || TryEmitRetainedArgumentCalls(function) || TryEmitWrappedCatchChoice(function)
                     || TryEmitNestedCharacterScan(function, failure)
                     || TryEmitGuardedCharacterScan(function, failure)
                     || TryEmitProtectedRecordUpdate(function, failure)
