@@ -14814,6 +14814,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedStream = "Share guarded pair heads and retain the second tuple across the consumer.";
+
+    private static void VerifyTaggedStream()
+    {
+        const string source = """
+            -module(tagged_stream).
+            -export([check/1,convert/4,chain/5]).
+            -record(row,{line,id,data}).
+            check([{K,D}|T]) when is_atom(K),is_list(D) -> check(T);
+            check([{K,D}|T]) when is_atom(K),is_function(D,2) -> check(T);
+            check([X|_]) -> report(invalid,[X,7]),exit(wrong);
+            check([]) -> ok.
+            report(Tag,Details) -> put(Tag,Details).
+            convert([#row{line=N,data=V}=R|T],Defs,Env,Where) ->
+                [R#row{data=change(V,N,Defs,Env,Where)}|convert(T,Defs,Env,Where)];
+            convert([X|T],Defs,Env,Where) -> [X|convert(T,Defs,Env,Where)];
+            convert([],_,_,_) -> [].
+            change(V,N,D,E,W) -> [V,N,D,E,W].
+            chain(S,L,D,E,A) ->
+                {Key,S1,L1}=head(S,L),
+                {Item,S2,L2}=read(S1,L1),
+                A1=merge(Key,Item,L,D,E,A),
+                end_stream(S2,L2,D,E,A1).
+            head([K|T],L) -> {K,T,L+1}.
+            read(T,L) -> get({T,L}).
+            merge(K,I,L,D,E,A) -> [K,I,L,D,E|A].
+            end_stream(S,L,D,E,A) -> {S,L,D,E,A}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_stream.erl"));
+        var check = Body("check");
+        var convert = Body("convert");
+        var chain = Body("chain");
+        if (check.Count(i => Opcode(i) == GetList) != 1 || check.Count(i => Opcode(i) == TestArity) != 1
+            || check.Count(i => Opcode(i) == IsFunctionWithArity) != 1 || convert.Count(i => Opcode(i) == TrimFrame) != 1
+            || Value(Items(convert.First(i => Opcode(i) == Allocate), "Operands").First()) != 5
+            || chain.Count(i => Opcode(i) == TestArity) != 1 || chain.Count(i => Opcode(i) == TrimFrame) != 1
+            || Value(Items(chain.First(i => Opcode(i) == Allocate), "Operands").First()) != 6)
+        {
+            throw new InvalidOperationException(WrongTaggedStream);
+        }
+
+        var changed = source.Replace("{K,T,L+1}", "get({K,T,L})", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "tagged_stream.erl"));
+        if (Body("chain").Count(i => Opcode(i) == TestArity) != 2)
+        {
+            throw new InvalidOperationException(WrongTaggedStream);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongResultFlows = "Keep only the live context across a wrapped catch and recycle the last argument slots.";
 
     private static void VerifyResultFlows()
@@ -19038,6 +19096,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyScanNames();
         VerifyNestedCursor();
         VerifyResultFlows();
+        VerifyTaggedStream();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

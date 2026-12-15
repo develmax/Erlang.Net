@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2290 reached 1383/1649 normalized functions. Whole files remain 34/48 and 289/289 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2290-tagged-streams/README.md).
+
 Part 2289 reached 1380/1649 normalized functions. Whole files remain 34/48 and 543/543 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2289-retained-call-arguments/README.md).
 
 Part 2288 reached 1376/1649 normalized functions. Whole files remain 34/48 and 260/260 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2288-nested-character-scans/README.md).

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2290 retains a tuple across a call when its trailing fields survive together. Unknown producer arity still requires a match. [Validation](validation/part-2290-tagged-streams/README.md).
+
 Part 2289 retains the failure context across catch and projects a shared pair only after arity validation. Stack-free throw requires the caller proof. [Validation](validation/part-2289-retained-call-arguments/README.md).
 
 Part 2288 consumes the second list element only on success. Integer depth annotations require a closed set of integer seeds and arithmetic updates. [Validation](validation/part-2288-nested-character-scans/README.md).

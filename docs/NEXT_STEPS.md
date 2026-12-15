@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with edoc_macros closure construction and error selection among 14 candidates. [Validation](validation/part-2290-tagged-streams/README.md).
+
 Continue with edoc_macros guarded list and record transformations among 14 candidates. [Validation](validation/part-2289-retained-call-arguments/README.md).
 
 Continue with edoc_macros caught macros and list construction among 14 candidates. [Validation](validation/part-2288-nested-character-scans/README.md).

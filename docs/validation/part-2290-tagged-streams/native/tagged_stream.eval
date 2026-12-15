@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=tagged_stream,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+ok=M:check([{a,[]},{b,fun(X,Y)->{X,Y} end}]),{'EXIT',wrong}=(catch M:check([{42,[]}])) ,[{42,[]},7]=get(invalid),
+{'EXIT',wrong}=(catch M:check([malformed])),[malformed,7]=get(invalid),
+[keep,{row,2,id,[ok,2,d,e,w]},end_row]=M:convert([keep,{row,2,id,ok},end_row],d,e,w),
+put({[b],2},{value,rest,3}),{rest,3,d,e,[a,value,1,d,e]}=M:chain([a,b],1,d,e,[]),
+try M:chain([c],1,d,e,[]) of _->halt(4) catch error:{badmatch,undefined}->ok end,io:format("ok~n"),halt().

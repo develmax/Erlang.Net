@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=edoc_macros,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Env={env,example,"root",undefined,undefined,undefined,undefined,[{test,"yes"},{'A1_', "done"}],[]},
+ok=M:check_defs([{foo,"test"},{bar,fun(_,_,_)->ok end}]),
+[{module,"example"}|_]=M:std_macros(Env),
+Expand=fun(S)->[{tag,doc,4,comment,V,none}]=M:expand_tags([{tag,doc,4,comment,S,none}],Env,where),V end,
+"yes done"=Expand("{@test} {@A1_ \t\n value}"),"@{}"=Expand("@@@{@}"),"yes"=Expand("{@test {@A1_ x}}"),"@{"=Expand("@@@{"),[other,{tag,doc,5,comment,"yes",none}]=M:expand_tags([other,{tag,doc,5,comment,"{@test}",none}],Env,where),io:format("ok~n"),halt().
