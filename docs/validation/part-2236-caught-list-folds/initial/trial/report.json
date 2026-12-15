@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_messenger_misc.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\engine\\megaco_messenger_misc.erl",
+      "Detail": "Original length 16672, generated length 16820. AtU8 921->927, Code 3467->3615, ImpT 196->196, ExpT 136->136, LitT 958->958, LocT 136->136, Attr 65->65, Line 182->184, Type 61->58",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

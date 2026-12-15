@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2236 uses a successful length guard to establish proper list input. A binary guard dominates byte_size and the index addition. [Validation](validation/part-2236-caught-list-folds/README.md).
+
 Part 2235 preserves field demand and fallthrough order on guard failure before allocating branch frames. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
 
 Part 2234 uses a dominating successful match as a record proof on local calls and retains badrecord for unproven inputs. [Validation](validation/part-2234-forwarded-record-updates/README.md).

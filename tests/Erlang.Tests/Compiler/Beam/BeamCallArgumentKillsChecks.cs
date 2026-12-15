@@ -14708,6 +14708,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaughtFold = "A checked list fold must save the whole caught result and keep the payload for the binary-size guard.";
+
+    private const string WrongFoldTarget = "The list proof must agree during planning and emission so later tail calls retain the correct entry.";
+
+    private static void VerifyCaughtFold()
+    {
+        const string source = """
+            -module(binary_fold).
+            -export([run/2,apply_one/3]).
+            -record(info,{id,mod,args,version}).
+            run(#info{}=C,L) when length(L) >= 0 -> catch collect(C,L,0,[]).
+            collect(_,[],N,S) -> {N,lists:reverse(S)};
+            collect(#info{mod=M,args=A,version=V}=C,[X|T],N,S) ->
+                case catch M:apply_one(A,V,X) of
+                    {ready,B} when is_binary(B) -> collect(C,T,N+byte_size(B),[B|S]);
+                    {'EXIT',{undef,_}} -> throw({failure,missing});
+                    {failure,missing}=D -> throw(D);
+                    {failure,R} -> note(C#info.id),throw({failure,{M,apply_one,[A,X],R}});
+                    Other -> note(C#info.id),throw({failure,{M,apply_one,[A,X],Other}})
+                end.
+            apply_one(_,_,X) -> X.
+            note(X) -> keep({X,event}).
+            keep({X,Key}) -> put(Key,X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "binary_fold.erl"));
+        var target = Items(code, "Functions").Single(item => (string)Property(item, "Name") == "keep");
+        int entry = (int)Property(target, "EntryLabel");
+        if (!Body("note").Any(op => Opcode(op) == TailLocalCall
+            && Value(Items(op, "Operands").ElementAt(1)) == entry))
+        {
+            throw new InvalidOperationException(WrongFoldTarget);
+        }
+
+        var ops = Body("collect");
+        int end = Array.FindIndex(ops, op => Opcode(op) == CatchEnd);
+        if (end < 0 || Opcode(ops[end + 1]) != Move || Opcode(ops[end + 6]) != SelectValue
+            || !ops.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 9)
+            || ops.Any(op => Opcode(op) is BadRecord or IsNonemptyList)
+            || ops.Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongCaughtFold);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongGuardedDispatch = "Test guarded record fields before committing to a branch frame. Keep the open tuple fallback.";
 
     private static void VerifyGuardedDispatch()
@@ -15708,6 +15761,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNumberedListFrames();
         VerifyForwardedRecord();
         VerifyGuardedDispatch();
+        VerifyCaughtFold();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

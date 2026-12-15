@@ -35,6 +35,13 @@ internal sealed partial class BeamModuleCompiler
 
     private bool HasProjectedListEntry((string Name, int Arity) signature, int input)
     {
+        // Planning must see the same entry proof as emission. Otherwise the
+        // measured number of branch labels shifts later local call targets.
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasProjectedListEntry(signature, input);
+        }
+
         if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
             || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 }
             || exportedFunctions.Contains(signature) || !properListSourceFunctions.TryGetValue(signature, out var target)
@@ -629,7 +636,7 @@ internal sealed partial class BeamModuleCompiler
                 if (clause.Guard is { } guard)
                 {
                     Read(guard, new(scope, StringComparer.Ordinal));
-                    RefineSuccessfulMapGuard(guard, scope);
+                    RefineSuccessfulGuard(guard, scope);
                 }
 
                 result = Join(result, Read(clause.Body, scope));
@@ -1189,7 +1196,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private void RefineSuccessfulMapGuard(Expr guard, Dictionary<string, Fact> scope)
+        private void RefineSuccessfulGuard(Expr guard, Dictionary<string, Fact> scope)
         {
             if (guard is Expr.Call
                 {
@@ -1200,10 +1207,21 @@ internal sealed partial class BeamModuleCompiler
             {
                 RefineToMap(tested, scope);
             }
+            else if (trackPairSpines && guard is Expr.Binary
+            {
+                Operator: ErlangOperators.GreaterOrEqual or ErlangOperators.Greater,
+                Left: Expr.Call { DynamicRemote: false, Function: AutoImportNames.Length, Arguments: [Expr.Variable input] } length,
+                Right: Expr.Literal { Value: Integer }
+            } && owner.ResolvesErlangBif(length))
+            {
+                // A successful length/1 proves termination in [], even when
+                // the bound does not prove a nonempty list.
+                scope[input.Name] = scope.GetValueOrDefault(input.Name, Fact.Unknown).Intersect(Shape.ProperList);
+            }
             else if (guard is Expr.Binary { Operator: ErlangOperators.AndAlso or ErlangOperators.And } conjunction)
             {
-                RefineSuccessfulMapGuard(conjunction.Left, scope);
-                RefineSuccessfulMapGuard(conjunction.Right, scope);
+                RefineSuccessfulGuard(conjunction.Left, scope);
+                RefineSuccessfulGuard(conjunction.Right, scope);
             }
         }
 

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2236 reuses list entry analysis, throw stack proofs and stack slot relocation against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2236-caught-list-folds/README.md).
+
 Part 2235 reuses record tests, integer floor normalization and outgoing tuple emission against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
 
 Part 2234 reuses record proofs, counter ranges and direct update emission against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2234-forwarded-record-updates/README.md).

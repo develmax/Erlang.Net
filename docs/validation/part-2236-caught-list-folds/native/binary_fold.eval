@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=binary_fold,
+{module,M}=code:load_abs(filename:rootname(File)),C={info,seen,M,opts,1},
+{0,[]}=M:run(C,[]),
+{3,[<<1>>,<<2,3>>]}=M:run(C,[{ready,<<1>>},{ready,<<2,3>>}]),
+{failure,missing}=M:run(C,[{failure,missing}]),
+{failure,missing}=M:run(setelement(3,C,absent_backend),[x]),undefined=erase(event),
+{failure,{M,apply_one,[opts,{failure,bad}],bad}}=M:run(C,[{failure,bad}]),seen=erase(event),
+{failure,{M,apply_one,[opts,{ready,a}],{ready,a}}}=M:run(C,[{ready,a}]),seen=erase(event),
+{'EXIT',{function_clause,_}}=(catch M:run(C,[x|bad])),
+io:format("ok~n"),halt().

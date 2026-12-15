@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the measured aggregate returned by a checked list fold. [Validation](validation/part-2236-caught-list-folds/README.md).
+
 Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
 
 Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2234-forwarded-record-updates/README.md).
