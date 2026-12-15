@@ -201,7 +201,8 @@ internal sealed partial class BeamModuleCompiler
             bool requireClearedSlot = false,
             bool allowOwnedCollectingWrite = false,
             bool allowUnchangedTryEntry = false,
-            bool allowRegisterRecordUpdates = false
+            bool allowRegisterRecordUpdates = false,
+            bool allowNullaryBifs = false
         )
         {
             var work = new Stack<(int Index, bool Initialized)>();
@@ -238,6 +239,7 @@ internal sealed partial class BeamModuleCompiler
                         case InitYRegisters:
                             initialized |= instruction.Operands.Any(operand => SameProjectionRegister(operand, slot));
                             break;
+                        case BifZero when allowNullaryBifs:
                         case Move:
                         case GetTupleElement:
                         case GetHead:
@@ -316,7 +318,8 @@ internal sealed partial class BeamModuleCompiler
             bool afterCall = false,
             int dictionaryLookupImport = -1,
             bool allowEntryFramePredicates = false,
-            bool endsAtCatchSlotWrite = false
+            bool endsAtCatchSlotWrite = false,
+            bool allowNullaryBifs = false
         )
         {
             var work = new Stack<(int Index, BeamOperand Slot, bool PassedCall)>();
@@ -405,6 +408,7 @@ internal sealed partial class BeamModuleCompiler
                         && SameProjectionRegister(instruction.Operands[0], current):
                         foundEnd = true;
                         continue;
+                    case BifZero when allowNullaryBifs && instruction.Operands[^1].Kind == BeamOperandParameters.X:
                     case BifOne when IsInfallibleDictionaryLookup(instruction, dictionaryLookupImport):
                         break;
                     case Jump:

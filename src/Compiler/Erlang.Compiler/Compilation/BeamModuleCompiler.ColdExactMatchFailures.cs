@@ -8,7 +8,8 @@ internal sealed partial class BeamModuleCompiler
         int Test,
         int Line,
         int Failure,
-        int Success
+        int Success,
+        bool ForwardResult
     );
 
     private byte[]? MoveColdExactMatchFailures(ReadOnlyMemory<byte> code, int labelCount)
@@ -88,24 +89,48 @@ internal sealed partial class BeamModuleCompiler
                 if (body[index] is not
                     {
                         Definition.Opcode: ExactNotEqualTest,
-                        Operands: [var target, { Kind: BeamOperandParameters.X, Value.IsZero: true } result, _]
+                        Operands: [var target, var result, _]
                     })
+                {
+                    continue;
+                }
+
+                bool saved = result is { Kind: BeamOperandParameters.Y, TypeIndex: null };
+                var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+                if (!saved && result != x0)
                 {
                     continue;
                 }
 
                 int line = index + 1;
                 int failure = body[line].Definition.Opcode == Line ? line + 1 : line;
+                bool inherited = failure == line;
+                if (saved)
+                {
+                    // The cold edge only reloads X0 to raise. The normal
+                    // edge must overwrite the slot before any read or GC.
+                    if (!IsNonRegisterValue(body[index].Operands[2]) || failure + 3 >= suffix
+                        || body[index - 1] is not { Definition.Opcode: Move, Operands: [var from, var to] }
+                        || from != x0 || to != result
+                        || body[failure] is not { Definition.Opcode: Move, Operands: [var reload, var destination] }
+                        || reload != result || destination != x0
+                        || body[failure + 3] is not { Definition.Opcode: BifZero, Operands: [_, var overwritten] }
+                        || overwritten != result)
+                    {
+                        continue;
+                    }
+                    failure++;
+                }
                 int success = failure + 1;
                 if (success >= suffix
-                    || body[failure] is not { Definition.Opcode: BadMatch, Operands: [var rejected] } || result != rejected
+                    || body[failure] is not { Definition.Opcode: BadMatch, Operands: [var rejected] } || x0 != rejected
                     || body[success] is not { Definition.Opcode: Label, Operands: [var label] } || target.Value != label.Value
                     || !(flow ??= new BeamProjectionFlow(body)).TryGetSingleForwardTarget(index, (int)label.Value, out _))
                 {
                     continue;
                 }
 
-                int producer = index - 1;
+                int producer = index - (saved ? 2 : 1);
                 if (body[producer].Definition.Opcode == InitYRegisters)
                 {
                     producer--;
@@ -116,7 +141,7 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
-                if (line == failure)
+                if (inherited)
                 {
                     // The inline failure inherited the call position on its only incoming path.
                     line = producer - 1;
@@ -130,7 +155,8 @@ internal sealed partial class BeamModuleCompiler
                     index,
                     line,
                     failure,
-                    success
+                    success,
+                    saved
                 ));
             }
 
@@ -166,9 +192,22 @@ internal sealed partial class BeamModuleCompiler
             foreach (ColdExactMatch match in matches)
             {
                 int test = body[match.Test].Offset;
-                output.Write(code.Span[copied..test]);
+                int startTest = match.ForwardResult ? body[match.Test - 1].Offset : test;
+                output.Write(code.Span[copied..startTest]);
                 output.WriteByte(ExactEqualTest);
-                output.Write(code.Span[(test + 1)..body[match.Test + 1].Offset]);
+                if (match.ForwardResult)
+                {
+                    var cursor = new BeamCursor(code[(test + 1)..]);
+                    _ = BeamCompactReader.Read(cursor);
+                    output.Write(code.Span.Slice(test + 1, cursor.Position));
+                    _ = BeamCompactReader.Read(cursor);
+                    BeamCompactWriter.Write(output, XRegisterTag, 0);
+                    output.Write(code.Span[(test + 1 + cursor.Position)..body[match.Test + 1].Offset]);
+                }
+                else
+                {
+                    output.Write(code.Span[(test + 1)..body[match.Test + 1].Offset]);
+                }
                 copied = body[match.Success + 1].Offset;
             }
 

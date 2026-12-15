@@ -214,6 +214,43 @@ internal sealed partial class BeamModuleCompiler
             && body[call + 4].Definition.Opcode == Deallocate && body[call + 5].Definition.Opcode == Return;
     }
 
+    // A safe BIF has no location of its own. If the next caller
+    // inherited its line, carry the location across list construction
+    // and frame cleanup, stopping before any observable instruction.
+    private static int? ReadListCallLocationTarget(
+        IReadOnlyList<BeamInstruction> body,
+        int call,
+        int end,
+        HashSet<int> safeImports
+    )
+    {
+        if (body[call].Definition.Opcode != ExternalCall || !IsSafeExternalBifCall(body[call], safeImports))
+        {
+            return null;
+        }
+
+        bool constructed = false;
+        for (int next = call + 1; next < end; next++)
+        {
+            switch (body[next].Definition.Opcode)
+            {
+                case TestHeap:
+                case InitYRegisters:
+                case TrimFrame:
+                    continue;
+                case PutList:
+                    constructed = true;
+                    continue;
+                case LocalCall when constructed:
+                    return next;
+                default:
+                    return null;
+            }
+        }
+
+        return null;
+    }
+
     private bool CanDropSafeCallLine(
         IReadOnlyList<BeamInstruction> body,
         int call,
@@ -239,7 +276,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 case Line or Return:
                     return true;
-                case Move or Swap or TestHeap or PutList or PutTuple or InitYRegisters or Deallocate:
+                case Move or Swap or TestHeap or PutList or PutTuple or InitYRegisters or TrimFrame or Deallocate:
                     continue;
                 case PutMapAssoc when instruction.Operands is
                     [

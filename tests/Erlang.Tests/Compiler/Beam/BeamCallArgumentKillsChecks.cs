@@ -14774,6 +14774,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDelayedInputProducts = "Keep a converted head and its source across recursion and defer construction until return.";
+
+    private static void VerifyDelayedInputProducts()
+    {
+        const string source = """
+            -module(delayed_input).
+            -export([prepare/1,values/1]).
+            prepare([]) ->
+                ok = probe:init(),
+                probe:write([{atom_to_binary(K,utf8), K} || K <- [node()|nodes()]]),
+                {ok,probe:done()}.
+            values(L) ->
+                [{atom_to_binary(K,utf8), K} || K <- L].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "delayed_input.erl"));
+        var prepare = Body("prepare");
+        var loop = Body("-values/1-lc$^0/1-0-");
+        if (!loop.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 2)
+            || !loop.Any(i => Opcode(i) == Swap)
+            || !prepare.Zip(prepare.Skip(1)).Any(pair => Opcode(pair.First) == TrimFrame && Opcode(pair.Second) == Line)
+            || prepare.Any(i => Opcode(i) == ExactNotEqualTest))
+        {
+            throw new InvalidOperationException(WrongDelayedInputProducts);
+        }
+
+        var dependent = source.Replace("{atom_to_binary(K,utf8), K}", "{atom_to_binary(K,utf8), node()}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(dependent, "delayed_input.erl"));
+        if (Body("-values/1-lc$^0/1-0-").All(i => Opcode(i) != BifZero))
+        {
+            throw new InvalidOperationException(WrongDelayedInputProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongListApplyAlternatives = "Tuple dispatch and list lookup must retain the live item only across the predicate.";
 
     private static void VerifyListApplyAlternatives()
@@ -18146,6 +18188,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyVariantContinuations();
         VerifyCapturedReductions();
         VerifyListApplyAlternatives();
+        VerifyDelayedInputProducts();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

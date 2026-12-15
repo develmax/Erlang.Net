@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2275 reuses the projection liveness, cold failure relocation and delayed product planning against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2275-delayed-input-products/README.md).
+
 Part 2274 reuses the list, map, tuple and tail call emitters against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2274-list-apply-alternatives/README.md).
 
 Part 2273 reuses the call graph, closure writer, integer range and trim emitters against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2273-captured-reductions/README.md).

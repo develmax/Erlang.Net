@@ -103,7 +103,7 @@ internal sealed partial class BeamModuleCompiler
 
         // Debug and executable source markers have separate location references.
         bool hasExecutionMarkers = body.Any(instruction => instruction.Definition.Opcode is DebugLine or ExecutableLine);
-        var safeImports = removeCallLocations && !hasExecutionMarkers ? ReadLocationNeutralExternalImports() : [];
+        var safeImports = !hasExecutionMarkers ? ReadLocationNeutralExternalImports() : [];
         var starts = new List<int>();
         for (int index = 0; index + 1 < body.Count; index++)
         {
@@ -126,6 +126,7 @@ internal sealed partial class BeamModuleCompiler
         using var output = new MemoryStream();
         int copied = 0;
         int removed = 0;
+        bool moved = false;
         bool removedCallLine = false;
         BeamProjectionFlow? flow = null;
         for (int function = 0; function + 1 < starts.Count; function++)
@@ -197,6 +198,22 @@ internal sealed partial class BeamModuleCompiler
                         removed++;
                         removedCallLine |= redundantCallLine;
                     }
+                    // The first sweep can leave the inherited location on
+                    // the producer until late stack trims have been applied.
+                    else if (!removeCallLocations && !hasHandler && safeImports.Count != 0 && index + 1 < end
+                        && ReadListCallLocationTarget(
+                            body,
+                            index + 1,
+                            end,
+                            safeImports
+                        ) is int target)
+                    {
+                        output.Write(code.Span[copied..instruction.Offset]);
+                        output.Write(code.Span[body[index + 1].Offset..body[target].Offset]);
+                        output.Write(code.Span[instruction.Offset..body[index + 1].Offset]);
+                        copied = body[target].Offset;
+                        moved = true;
+                    }
 
                     if (!redundantCallLine)
                     {
@@ -207,7 +224,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        if (removed == 0)
+        if (removed == 0 && !moved)
         {
             return code;
         }

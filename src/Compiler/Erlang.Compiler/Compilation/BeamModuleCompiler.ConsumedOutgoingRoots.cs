@@ -120,8 +120,18 @@ internal sealed partial class BeamModuleCompiler
                 {
                     if (input is { Kind: BeamOperandParameters.Y, TypeIndex: null }
                         && flow.HasLiveSharedFrameRoot(setup, input, cleared)
-                        && flow.IsInitialized(setup, input, allowFramePredicates: true)
-                        && flow.IsDead(call, input, allowBadRecordExit: true))
+                        && flow.IsInitialized(
+                            setup,
+                            input,
+                            allowFramePredicates: true,
+                            allowNullaryBifs: true
+                        )
+                        && flow.IsDead(
+                            call,
+                            input,
+                            allowBadRecordExit: true,
+                            allowNullaryBifs: true
+                        ))
                     {
                         sources.Add((int)input.Value);
                     }

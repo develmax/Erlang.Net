@@ -178,6 +178,8 @@ internal sealed partial class BeamModuleCompiler
             var bindings = new Dictionary<string, ProductValue>(StringComparer.Ordinal);
             var first = calls[0];
             Expr.Call? second = null;
+            Term? parameter = null;
+            bool keepHead = !pair && calls.Count == 1;
             if (pair)
             {
                 if (capture || calls.Count != 1 || function.Clauses.Count != 4
@@ -194,6 +196,20 @@ internal sealed partial class BeamModuleCompiler
                     return false;
                 }
                 bindings.Add(right.Name, new ProductValue { Y = 0 });
+            }
+            else if (keepHead)
+            {
+                if (capture || function.Clauses.Count != 3 || head is not Erlang.Pattern.Variable retained
+                    || !DistinctBindings(retained, tail) || first.Arguments is not [Expr.Variable source, Expr.Literal option]
+                    || source.Name != retained.Name)
+                {
+                    return false;
+                }
+
+                // The original head stays live across both calls. Exchange
+                // the tail for the result, then construct the product once.
+                parameter = option.Value;
+                bindings.Add(retained.Name, new ProductValue { Y = 1 });
             }
             else
             {
@@ -212,8 +228,10 @@ internal sealed partial class BeamModuleCompiler
                 slots.Add(calls[1], new ProductValue { Y = capture ? 1 : 0 });
             }
 
-            slots.Add(calls[0], new ProductValue { Y = capture ? 0 : 1 });
-            if (!MatchesVariables(recur.Arguments, [tail, .. context]) || !BindActionCall(ref first)
+            slots.Add(calls[0], new ProductValue { Y = capture || keepHead ? 0 : 1 });
+            if (!MatchesVariables(recur.Arguments, [tail, .. context])
+                || !BindActionCall(ref first) && !(keepHead && first is { Function: AutoImportNames.AtomToBinary, DynamicRemote: false }
+                    && owner.ResolvesErlangBif(first))
                 || PlanDelayedProducts(
                     product,
                     bindings,
@@ -263,13 +281,18 @@ internal sealed partial class BeamModuleCompiler
                     YRegisterTag,
                     0
                 );
+                if (parameter is not null)
+                {
+                    owner.EmitConstant(parameter, 1);
+                }
+
                 ReloadOutgoingY(1, 0);
             }
 
             // On return, X0 and the consumed slot exchange roles. The
             // recursive call must follow all potentially failing leaf calls.
             var at = EmitBranchCall(first, location);
-            owner.Op(Swap, YRegisterTag, 1);
+            owner.Op(Swap, YRegisterTag, keepHead ? 0 : 1);
             owner.Operand(XRegisterTag, 0);
             if (second is not null)
             {
