@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
+
 Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2234-forwarded-record-updates/README.md).
 
 Continue with record proofs through recursive forwarding and checked field replacement. [Validation](validation/part-2233-numbered-list-branches/README.md).

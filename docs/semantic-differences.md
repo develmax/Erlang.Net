@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2235 preserves field demand and fallthrough order on guard failure before allocating branch frames. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
+
 Part 2234 uses a dominating successful match as a record proof on local calls and retains badrecord for unproven inputs. [Validation](validation/part-2234-forwarded-record-updates/README.md).
 
 Part 2233 retains a function-clause failure on empty or improper input and requires a proven positive counter before specializing numbered list branches. [Validation](validation/part-2233-numbered-list-branches/README.md).

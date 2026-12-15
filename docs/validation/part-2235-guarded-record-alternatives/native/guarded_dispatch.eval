@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=guarded_dispatch,
+{module,M}=code:load_abs(filename:rootname(File)),
+{caught,1}=M:run({conf,no,no,all},1),
+{caught,2}=M:run({conf,4,12,2},2),
+undefined=erase(event),
+{saved,{converted,{entry,3}}}=M:run({conf,3,12,2},{entry,3}),first=erase(event),
+{saved,{plain,4}}=M:run({conf,4,11,2},{plain,4}),second=erase(event),
+{'EXIT',{function_clause,_}}=(catch M:run({conf,4,12,1},{})),
+{'EXIT',{function_clause,_}}=(catch M:run(no,{entry,1,2})),
+io:format("ok~n"),halt().

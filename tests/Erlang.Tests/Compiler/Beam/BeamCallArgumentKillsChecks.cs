@@ -14708,6 +14708,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedDispatch = "Test guarded record fields before committing to a branch frame. Keep the open tuple fallback.";
+
+    private static void VerifyGuardedDispatch()
+    {
+        const string source = """
+            -module(guarded_dispatch).
+            -export([run/2,observe/4]).
+            -record(conf,{version,limit,mode}).
+            -record(entry,{data}).
+            run(#conf{mode=S,limit=L,version=V}=C,B)
+                when S == all; is_integer(S), S > 1, is_integer(V), V >= 4, is_integer(L), L >= 12 ->
+                catch process_entry(C,B);
+            run(C,B) when is_record(B,entry) ->
+                guarded_dispatch:observe(4,tag,first,[marker,C|[B]]),
+                X={saved,convert(C,B)},
+                finish(C,X);
+            run(C,B) when is_tuple(B),element(1,B) == plain ->
+                guarded_dispatch:observe(4,tag,second,[marker,C|[B]]),
+                X={saved,B},
+                finish(C,X).
+            process_entry(_,B) -> throw({caught,B}).
+            observe(_,_,T,_) -> put(event,T).
+            convert(_,B) -> {converted,B}.
+            finish(_,X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_dispatch.erl"));
+        var ops = Body("run");
+        int frame = Array.FindIndex(ops, op => Opcode(op) == Allocate);
+        if (frame < 0 || Value(Items(ops[frame], "Operands").First()) != 1
+            || ops.Take(frame).Count(op => Opcode(op) == IsInteger) != 3
+            || ops.Count(op => Opcode(op) == AllocateHeap) != 2
+            || !ops.Any(op => Opcode(op) == BifTwo) || !ops.Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongGuardedDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongForwardedRecord = "A checked record may flow through a recursive local call. Exported inputs still require validation.";
 
     private static void VerifyForwardedRecord()
@@ -15661,6 +15707,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtPairSlots();
         VerifyNumberedListFrames();
         VerifyForwardedRecord();
+        VerifyGuardedDispatch();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();
