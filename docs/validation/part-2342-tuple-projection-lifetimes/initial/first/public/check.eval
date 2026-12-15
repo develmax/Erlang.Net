@@ -1,0 +1,21 @@
+[File,Ct]=init:get_plain_arguments(),
+C=ct_conn_log_h,{ok,Beam}=file:read_file(Ct),{module,C}=code:load_binary(C,Ct,Beam),
+Self=self(),GL=spawn(fun Loop()->receive
+  {io_request,Pid,Ref,{put_chars,_,Mod,Fun,Args}} ->
+      Chars=unicode:characters_to_binary(apply(Mod,Fun,Args)),
+      Self ! {data,Chars}, Pid ! {io_reply,Ref,ok},Loop();
+  stop->ok end end),
+{ok,S}=C:init({GL,[{sample,{html,[]}}],[{prefix,full}]}),
+{ok,S}=C:handle_event({info_report,GL,{Self,{ct_connection,sample,open,demo},[]}},S),
+receive {data,Bin}->true=byte_size(Bin)>80,true=binary:match(Bin,<<"SAMPLE">>)=/=nomatch after 1000->error(no_header) end,
+GL ! stop,io:format("header ok~n"), M=diameter_capx,
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+D=diameter_gen_base_rfc3588,
+F=fun(L,R,Expected)->
+  Caps={diameter_caps,<<"a">>,<<"b">>,[],1,<<"prod">>,[],[],[],L,[],[],[],[]},
+  Cea=D:'#new-'(diameter_base_CEA),
+  Resp=D:'#set-'([{'Inband-Security-Id',R}],Cea),
+  {ok,{[],Expected,Remote}}=M:recv_CEA(Resp,{diameter_service,self(),Caps,[]},D),
+  R=element(10,Remote),
+  io:format("~w~n",[{L,R,Expected}]) end,
+F([],[],[0]),F([0],[1],[]),F([0,1],[1,0],[1]),F([2,3],[3,2],[2]),halt().

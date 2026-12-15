@@ -1917,6 +1917,8 @@ internal sealed partial class BeamModuleCompiler(
 
         code = CompactConsSendInputs(code, labelCount) ?? code;
         code = ScheduleClosedCallProjections(code, ref labelCount);
+        // Calls in independent arms now have their final trim epochs.
+        code = SinkLinearTupleCalls(code, labelCount) ?? code;
         code = SinkRecordPairProjection(code, labelCount) ?? code;
         code = TransferUpdatedRecords(code, labelCount, freshOnly: true) ?? code;
         code = AnnotateHeadsAfterNilFailure(code, labelCount) ?? code;

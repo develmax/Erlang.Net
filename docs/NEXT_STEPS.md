@@ -1,5 +1,7 @@
 # Next steps
 
+Check record tests before argument spills and repeated comparisons in the eight remaining candidates. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
+
 Check tuple field lifetimes across calls and frames in the eight remaining candidates. [Validation](validation/part-2341-recursive-map-inputs/README.md).
 
 Continue with branch lifetimes and surviving call inputs across the eight remaining candidates. [Validation](validation/part-2340-frameless-guard-inputs/README.md).

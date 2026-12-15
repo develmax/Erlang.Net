@@ -16355,6 +16355,43 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongTupleLifetime = "Delay checked tuple projections until the field is consumed across a call.";
+
+    private static void VerifyTupleLifetime()
+    {
+        const string source = """
+            -module(field_calls).
+            -export([collect/1,pair/1,forward/1,twice/1]).
+            collect({data,A,B,C}) -> finish(A ++ B ++ lists:flatmap(fun unwrap/1,C)).
+            unwrap({item,V}) -> V.
+            finish(L) -> lists:usort(L).
+            pair({_,_,C}=T) -> {erlang:tuple_to_list(T),C}.
+            forward({_,_,C}=T) -> {lists:duplicate(1,T),C}.
+            twice({_,_,C}=T) -> {finish([T]),C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "field_calls.erl"));
+        var collect = Body("collect");
+        if (!collect.Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 1)
+            || collect.Count(i => Opcode(i) == GetTupleElement) != 3
+            || collect.Count(i => Opcode(i) == Swap) != 2
+            || collect.Count(i => Opcode(i) == TrimFrame) != 1
+            || new[] { "collect", "forward", "pair", "twice" }.Any(name =>
+                Body(name).Where(i => Opcode(i) == GetTupleElement)
+                    .Any(i => (string)Property(Items(i, "Operands").First(), "Kind") != "y")))
+        {
+            throw new InvalidOperationException(WrongTupleLifetime);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongMapLoop = "Only closed map arguments can omit the entry type check. Keep the key failure edge.";
 
     private static void VerifyMapLoop()
@@ -22080,6 +22117,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyTupleLifetime();
         VerifyMapLoop();
         VerifyBranchInputs();
         VerifyFieldOrder();

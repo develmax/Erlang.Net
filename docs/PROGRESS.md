@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2342 matched 1482/1649 normalized functions, 40/48 files plus 76/76 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
+
 Part 2341 matched 1480/1649 normalized functions, 40/48 files plus 69/69 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2341-recursive-map-inputs/README.md).
 
 Part 2340 matched 1479/1649 normalized functions, 40/48 files plus 64/64 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
