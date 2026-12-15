@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2392. cpc_receive/4 now agrees. All 29 normalized functions in erts_code_purger match. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
 Part 2391. handle_request/2 now agrees. [Validation](validation/part-2391-tagged-effects/README.md).
 
 Part 2390. test_progress/4 now agrees. [Validation](validation/part-2390-monitor-joins/README.md).

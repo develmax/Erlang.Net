@@ -1,5 +1,7 @@
 # Next steps
 
+Trace argument and map field facts across the remaining logging callbacks. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
 Follow cursor, request and queue values through the recursive receive loop. [Validation](validation/part-2391-tagged-effects/README.md).
 
 Project common fields before dispatch and move allocation below the request guards. [Validation](validation/part-2390-monitor-joins/README.md).

@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=event_cursor,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+put(answer,false),self()!bad,self()!{push,x},self()!{event,a,update,1,2},self()!{set,b,2,3},self()!{reply,{wrong,x},true},self()!{save,y},
+{[{save,y},{push,x}],false}=M:run(true),a=get(drop),{2,3}=get(b),undefined=get(mark),
+{[],finished}=M:run(false),put(answer,true),{[],rejected}=M:run(false),undefined=get(mark),
+{[],true}=M:run(true),request=get(mark),receive _->error(extra) after 0->ok end,io:format("ok~n"),halt().

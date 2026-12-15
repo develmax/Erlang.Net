@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2392 checks the following behavior. The isolated fixture checks deferral, a wrong ticket, a side effect, a state update, both terminal modes and rejection. Public calls cover a missing module, invalid arguments and a pending lambda. No active code was purged. [Validation](validation/part-2392-recursive-mailbox/README.md).
+
 Part 2391 checks the following behavior. The isolated fixture checks both pair producers, a nested boolean, the argument cycle, an effect with unchanged state, seven rejected shapes or guards and absence of extra messages. Public calls cover a missing module, invalid arguments and a pending lambda. No active code was purged. [Validation](validation/part-2391-tagged-effects/README.md).
 
 Part 2390 checks the following behavior. The isolated fixture checks prequeued replies, selective skipping, both sends, monitor disposal, a dead process at each stage and a failed pid guard. The preloaded smoke checks a missing module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2390-monitor-joins/README.md).
