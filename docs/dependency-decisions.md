@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2261 reuses the atom matrix, tuple projection, checked record update and cold failure writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
 Part 2260 reuses frame interval mapping, checked tuple writes and framed tails against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2260-retained-tuple-roots/README.md).
 
 Part 2259 reuses frame root numbering, safe imports and the line table writer. Apache-2.0 OTP beam_ssa_pre_codegen turn_yregs, beam_ssa_codegen call_line and order_moves, beam_ssa_opt and erl_bifs are the references. No dependency change. [Validation](validation/part-2259-saved-constructor-inputs/README.md).

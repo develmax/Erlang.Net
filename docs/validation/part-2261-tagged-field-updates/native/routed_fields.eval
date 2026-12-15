@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=routed_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={config,[a],[b],[c]}, {config,[],[b],[c]}=M:set({tag,a},S),{config,[a],[],[c]}=M:set({group,b},S),{config,[a],[b],[]}=M:set({id,c},S),
+{config,[a],[],[c]}=M:clear({g,b},S),other=M:other({id,c},other),
+try M:set({tag,a},bad) of _ -> halt(3) catch error:{badrecord,bad} -> ok end,
+try M:set({bad,a},bad) of _ -> halt(4) catch error:function_clause -> ok end,
+io:format("ok~n"),halt().

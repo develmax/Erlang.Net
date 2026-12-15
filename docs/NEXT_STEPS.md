@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with record access and queue updates on branching paths among 17 candidates. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
 Continue with shared record validation and tuple selection in 17 candidates. [Validation](validation/part-2260-retained-tuple-roots/README.md).
 
 Continue on 17 candidates with post-call values and linear constructor frame roots. [Validation](validation/part-2259-saved-constructor-inputs/README.md).

@@ -140,6 +140,93 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
+        // Test the tag column before opening a frame. A bad record belongs
+        // to the selected clause, while an unknown tag is a function_clause.
+        private bool TryEmitTaggedRecordCalls(FunctionDefinition function, int failure)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses.Count < 2)
+            {
+                return false;
+            }
+
+            var rows = new List<(Atom Key, Expr.RecordAccess Read, Action Emit)>();
+            var keys = new HashSet<Atom>();
+            foreach (var row in function.Clauses)
+            {
+                if (row is not
+                    {
+                        Guard: null,
+                        Patterns: [
+                            Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable item] },
+                            Pattern.Variable state
+                        ],
+                        Body: Expr.RecordUpdate
+                        {
+                            Value: Expr.Variable source,
+                            Fields: [{ Index: var field, Value: Expr.Call call }]
+                        } update
+                    } || !DistinctBindings(item, state) || source.Name != state.Name || !keys.Add(tag)
+                    || !TryResolveOrdinaryCallTarget(call, out var module)
+                    || call.Arguments.OfType<Expr.RecordAccess>().FirstOrDefault() is not { } read
+                    || read.Name != update.Name || read.Arity != update.Arity
+                    || read.Value is not Expr.Variable input || input.Name != source.Name)
+                {
+                    return false;
+                }
+
+                // After projecting the pair, X3 holds the payload and X1
+                // still holds the record. The shared planner must reject
+                // argument orders that overwrite either before its last use.
+                var bindings = new Dictionary<string, (int Input, int Field)>(StringComparer.Ordinal)
+                {
+                    [item.Name] = (3, -1),
+                    [state.Name] = (1, -1)
+                };
+                if (PlanCheckedRecordCallUpdate(
+                    update.Arity,
+                    field,
+                    1,
+                    call,
+                    module,
+                    bindings,
+                    [],
+                    read
+                ) is not { } plan)
+                {
+                    return false;
+                }
+
+                rows.Add((tag, read, plan));
+            }
+
+            owner.EmitTupleCheck(0, 2, failure);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.EmitTuplePart(0, 1, 3);
+            var arms = rows.OrderBy(row => row.Key, AtomDispatchOrder)
+                .Select(row => (row.Key, row.Read, row.Emit, Entry: Label(), Invalid: Label())).ToArray();
+            EmitAtomMatrixSelection(2, failure, arms.Select(arm => (arm.Key, arm.Entry)));
+            foreach (var arm in arms.Reverse())
+            {
+                Mark(arm.Entry);
+                owner.EmitRecordTest(
+                    arm.Invalid,
+                    XRegisterTag,
+                    1,
+                    Term.A(arm.Read.Name),
+                    arm.Read.Arity
+                );
+                arm.Emit();
+            }
+
+            foreach (var arm in arms.Reverse())
+            {
+                EmitProjectionRecordError(arm.Read, 1, arm.Invalid);
+            }
+
+            return true;
+        }
+
         private Action? PlanCheckedRecordCallUpdate(
             int recordWidth,
             int field,
@@ -147,7 +234,8 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call call,
             string? module,
             IReadOnlyDictionary<string, (int Input, int Field)> fields,
-            Term[] wrapper
+            Term[] wrapper,
+            Expr.RecordAccess? checkedRead = null
         )
         {
             var arguments = new List<(int Destination, int Input, int Field, Term? Constant)>();
@@ -159,6 +247,10 @@ internal sealed partial class BeamModuleCompiler
                     && !overwritten.Contains(projection.Input))
                 {
                     arguments.Add((index, projection.Input, projection.Field, null));
+                }
+                else if (checkedRead is not null && ReferenceEquals(argument, checkedRead) && !overwritten.Contains(source))
+                {
+                    arguments.Add((index, source, checkedRead.Index, null));
                 }
                 else if (AttributeLiteral.TryNormalizeConstant(argument, out Term constant))
                 {
@@ -204,7 +296,7 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                owner.EmitCallLine(call, location);
+                owner.EmitCallLine(call, checkedRead is null ? location : owner.lastEmittedLine);
                 Call(module, call.Function, call.Arguments.Count);
                 int recordHeap = recordWidth + 1;
                 int wrapperHeap = wrapper.Length == 0 ? 0 : wrapper.Length + 2;

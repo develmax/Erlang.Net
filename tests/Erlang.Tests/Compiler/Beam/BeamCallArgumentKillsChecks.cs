@@ -14774,6 +14774,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRoutedFieldUpdates = "Tag selection must precede allocation and retain a badrecord exit for each source field.";
+
+    private static void VerifyRoutedFieldUpdates()
+    {
+        const string source = """
+            -module(routed_fields).
+            -export([set/2,clear/2,other/2]).
+            -record(config,{tags=[],groups=[],ids=[]}).
+            set({tag,V},S) -> S#config{tags=lists:delete(V,S#config.tags)};
+            set({group,V},S) -> S#config{groups=lists:delete(V,S#config.groups)};
+            set({id,V},S) -> S#config{ids=lists:delete(V,S#config.ids)}.
+            clear({g,V},S) -> S#config{groups=lists:delete(V,S#config.groups)};
+            clear({t,V},S) -> S#config{tags=lists:delete(V,S#config.tags)}.
+            other({g,V},S) -> S#config{groups=lists:delete(V,S#config.groups)};
+            other(_,S) -> S.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "routed_fields.erl"));
+        foreach (var (name, count) in new[] { ("set", 3), ("clear", 2) })
+        {
+            var body = Body(name);
+            int select = Array.FindIndex(body, i => Opcode(i) == SelectValue);
+            int allocation = Array.FindIndex(body, i => Opcode(i) == Allocate);
+            if (select < 0 || allocation <= select
+                || body.Count(i => Opcode(i) == IsTaggedTuple) != count
+                || body.Count(i => Opcode(i) == BadRecord) != count
+                || body.Count(i => Opcode(i) == UpdateRecord) != count)
+            {
+                throw new InvalidOperationException(WrongRoutedFieldUpdates);
+            }
+        }
+
+        if (!Body("other").Any(i => Opcode(i) == Return))
+        {
+            throw new InvalidOperationException(WrongRoutedFieldUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongConstructedRoots = "Tuple roots must follow definition order and survive only calls that need them.";
 
     private static void VerifyConstructedRoots()
@@ -17439,6 +17485,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchValues();
         VerifyCallConstructors();
         VerifyConstructedRoots();
+        VerifyRoutedFieldUpdates();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

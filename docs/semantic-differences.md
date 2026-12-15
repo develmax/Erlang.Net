@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2261 preserves function_clause before selecting a record and badrecord after a matching tag. Only a proven source projection uses the shared record update plan. [Validation](validation/part-2261-tagged-field-updates/README.md).
+
 Part 2260 distinguishes incoming arguments from call results in Y assignment. A call between the nil test and tuple construction still needs a saved result. [Validation](validation/part-2260-retained-tuple-roots/README.md).
 
 Part 2259 moves a shared line past a safe call to the throwing operation and limits Y reordering to straight-line regions ending in full trim or exit. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
