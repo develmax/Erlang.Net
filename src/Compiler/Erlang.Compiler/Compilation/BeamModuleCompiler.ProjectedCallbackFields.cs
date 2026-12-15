@@ -6,17 +6,186 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitRecordExit(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure)
+            {
+                return false;
+            }
+
+            if (function.Clauses is [{ Guard: null, Patterns: [Erlang.Pattern.Tuple record], Body: Expr.Call tail }]
+                && ReadRecordExit(record, tail) is { } exit
+                && HasProvenRecordInput(
+                    function,
+                    0,
+                    exit.Tag.Name,
+                    record.Items.Count
+                ))
+            {
+                // The last projection kills the input. Let the normal parallel
+                // copy scheduler resolve cycles between arguments and module.
+                var moves = new List<(int Destination, int Source)>();
+                EmitFrameAllocation(1, 0);
+                for (int i = 0; i < exit.Fields.Length; i++)
+                {
+                    int source = (i + 1) % exit.Fields.Length;
+                    var (position, destination) = exit.Fields[i];
+                    owner.EmitTuplePart(0, position, source);
+                    if (destination != source)
+                    {
+                        moves.Add((destination, source));
+                    }
+                }
+
+                owner.EmitOrderedTailMoves(moves, [(exit.Fields.Length, exit.Member)]);
+                EmitPreparedApply(
+                    tail,
+                    exit.Fields.Length - 1,
+                    0,
+                    location
+                );
+
+                return true;
+            }
+
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom selector }, Erlang.Pattern.Tuple shape],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Call { Arguments: [Expr.Call value] } start,
+                        Expr.Call { Arguments: [Expr.Variable saved] } use,
+                        Expr.Call invoke]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [var skip, Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom other }, ..] } fallback],
+                    Body: Expr.Literal result
+                }]
+                || !IsEffectWildcard(skip) || shape.Items.Count != fallback.Items.Count
+                || !fallback.Items.Skip(1).All(IsEffectWildcard)
+                || ReadRecordExit(shape, invoke) is not { Fields: [(var receiver, 2), (var first, 0), (var second, 1)] } plan
+                || !plan.Tag.Equals(other) || shape.Items[first] is not Erlang.Pattern.Variable argument || argument.Name != saved.Name
+                || !IsImmediateBif(value) || !TryResolveOrdinaryCallTarget(start, out _)
+                || !(TryResolveOrdinaryCallTarget(use, out _) || use is { DynamicRemote: false, Function: AutoImportNames.Unlink }
+                    && owner.ResolvesErlangBif(use)))
+            {
+                return false;
+            }
+
+            // Both clauses require the same shape. The record spans both
+            // calls, only the reused argument needs an additional Y register.
+            int alternate = Label();
+            owner.EmitAtomTest(0, selector.Name, alternate);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                plan.Tag,
+                shape.Items.Count
+            );
+            EmitFrameAllocation(2, 2);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(1, 1);
+            EmitNullaryValue(value, 0);
+            var at = EmitBranchCall(start, location);
+            EmitSavedTupleField(
+                YRegisterTag,
+                1,
+                first,
+                0
+            );
+            ReloadOutgoingY(0, 0);
+            at = EmitBranchCall(use, at);
+            owner.EmitTuplePart(
+                1,
+                receiver,
+                0,
+                YRegisterTag
+            );
+            owner.EmitTuplePart(
+                1,
+                second,
+                1,
+                YRegisterTag
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.EmitConstant(plan.Member, 3);
+            ReloadOutgoingY(0, 0);
+            EmitPreparedApply(
+                invoke,
+                2,
+                2,
+                at
+            );
+
+            Mark(alternate);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                plan.Tag,
+                shape.Items.Count
+            );
+            owner.EmitConstant(result.Value, 0);
+            owner.instructions.WriteByte(BeamEmissionFormat.Return);
+
+            return true;
+        }
+
+        private (Atom Tag, Atom Member, (int Position, int Destination)[] Fields)? ReadRecordExit(Erlang.Pattern.Tuple record, Expr.Call call)
+        {
+            if (record.Items is not [Erlang.Pattern.Literal { Value: Atom tag }, ..]
+                || ReadFixedApply(call) is not { Module: Expr.Variable module, Function: Expr.Literal { Value: Atom member } } apply)
+            {
+                return null;
+            }
+
+            var destinations = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var operand in apply.Arguments.Append(module))
+            {
+                if (operand is not Expr.Variable variable || !destinations.TryAdd(variable.Name, destinations.Count))
+                {
+                    return null;
+                }
+            }
+
+            var fields = new List<(int, int)>();
+            for (int i = 1; i < record.Items.Count; i++)
+            {
+                if (IsEffectWildcard(record.Items[i]))
+                {
+                    continue;
+                }
+
+                if (record.Items[i] is not Erlang.Pattern.Variable binding || !destinations.Remove(binding.Name, out int destination))
+                {
+                    return null;
+                }
+
+                fields.Add((i, destination));
+            }
+
+            return destinations.Count == 0 ? (tag, member, fields.ToArray()) : null;
+        }
+
         private bool TryEmitProjectedCallbackFields(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.Arity != 2
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable head, Erlang.Pattern.Variable record],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Erlang.Pattern.Variable head, Erlang.Pattern.Variable record],
-                        Body: Expr.Sequence
-                        {
-                            Items: [_, .., Expr.Apply { Function: Expr.Variable target, Arguments: [Expr.Variable first, ..] } apply]
-                        } body
-                    }]
+                        Items: [_, .., Expr.Apply { Function: Expr.Variable target, Arguments: [Expr.Variable first, ..] } apply]
+                    } body
+                }]
                 || !DistinctBindings(head, record) || first.Name != head.Name
                 || apply.Arguments.Count != body.Items.Count - 1 || apply.Arguments.Count + 2 >= FirstReservedXRegister)
             {

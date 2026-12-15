@@ -14814,6 +14814,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordExit = "Keep the record across effects and release the last projection into its dead input.";
+
+    private static void VerifyRecordExit()
+    {
+        const string source = """
+            -module(record_exit).
+            -export([close/2,run/1]).
+            -record(ctx,{m,a,b}).
+            run(#ctx{}=C) -> invoke(C).
+            invoke(#ctx{m=M,a=A,b=B}) -> M:append(A,B).
+            close(done,#ctx{m=M,a=A,b=B}) ->
+                mark(self()),
+                keep(A),
+                M:append(A,B);
+            close(_,#ctx{}) -> ok.
+            mark(P) -> put(last,P).
+            keep(V) -> put(value,V).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "record_exit.erl"));
+        var close = Body("close");
+        var invoke = Body("invoke");
+        if (invoke.Count(i => Opcode(i) == Swap) != 2
+            || invoke.Count(i => Opcode(i) == TailDynamicApply) != 1
+            || Value(Items(invoke.First(i => Opcode(i) == Allocate), "Operands").First()) != 0
+            || Value(Items(close.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || close.Count(i => Opcode(i) == IsTaggedTuple) != 2)
+        {
+            throw new InvalidOperationException(WrongRecordExit);
+        }
+
+        var escaped = source.Replace("run/1]", "run/1,invoke/1]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(escaped, "record_exit.erl"));
+        if (Body("invoke").All(i => Opcode(i) != IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongRecordExit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProtectedChoices = "Release dead try arguments per edge and keep unmatched replies outside the catch.";
 
     private static void VerifyProtectedChoices()
@@ -18598,6 +18645,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMonitoredReturn();
         VerifySignalChoices();
         VerifyProtectedChoices();
+        VerifyRecordExit();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

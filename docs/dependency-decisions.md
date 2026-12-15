@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2283 reuses the record proof, parallel move scheduler and fixed apply planner against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2283-record-exits/README.md).
+
 Part 2282 reuses the argument constructor planner, exception branches and nested tuple selection against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2282-protected-choices/README.md).
 
 Part 2281 reuses closed caller enumeration, closure environments and existing monitor instructions against Apache-2.0 OTP beam_ssa_recv, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2281-signal-choices/README.md).

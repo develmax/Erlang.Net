@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2283 aligns ct_gen_conn reconnect/1 and terminate/2. The complete image still differs. [Validation](validation/part-2283-record-exits/README.md).
+
 Part 2282 aligns ct_gen_conn do_start/1, gen_call/3 and rc/2. The complete image still differs. [Validation](validation/part-2282-protected-choices/README.md).
 
 Part 2281 aligns ct_gen_conn do_within_time/4, its lifted callback, down/4 and rc/3. The complete image still differs. [Validation](validation/part-2281-signal-choices/README.md).
