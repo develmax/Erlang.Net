@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2394 checks the following behavior. The isolated fixture checks empty, partial and saturated input, repeated overflow, order and a malformed tail. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2394-map-value-joins/README.md).
+
 Part 2393 checks the following behavior. The isolated fixture checks a matching guard, explicit rejection, invalid shapes, missing required fields, optional fallback and the side effects of both selected paths. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2393-nested-map-paths/README.md).
 
 Part 2392 checks the following behavior. The isolated fixture checks deferral, a wrong ticket, a side effect, a state update, both terminal modes and rejection. Public calls cover a missing module, invalid arguments and a pending lambda. No active code was purged. [Validation](validation/part-2392-recursive-mailbox/README.md).

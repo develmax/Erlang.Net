@@ -17430,6 +17430,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBoundedEvents = "Propagate the map value union through the update and defer the list constructor.";
+
+    private static void VerifyBoundedEvents()
+    {
+        const string source = """
+            -module(bounded_events).
+            -export([run/1]).
+            run(Items) -> scan(Items,#{space=>2,missing=>0,values=>[]}).
+            scan([A|Rest],S) -> scan(Rest,insert(S,A));
+            scan([],S) -> finish(S).
+            insert(#{space:=0,missing:=N}=State,_Event) ->
+                State#{missing=>N+1};
+            insert(#{space:=Slots,values:=Items}=State,Event) ->
+                State#{space=>Slots-1,values=>[Event|Items]}.
+            finish(#{missing:=N,values:=Items}) -> lists:reverse(Items, lost(N)).
+            lost(0) -> [];
+            lost(N) -> [#{kind=>overflow,payload=>{dropped,[N]},extra=>#{ref=>os:type()}}].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "bounded_events.erl"));
+        var insert = Body("insert");
+        var lost = Body("lost");
+        if (insert.Count(op => Opcode(op) == GetMapElements) != 3
+            || insert.Any(op => Opcode(op) == IsMap)
+            || lost.Count(op => Opcode(op) == PutMapAssoc) != 2
+            || Array.FindIndex(lost, op => Opcode(op) == PutList) < Array.FindIndex(lost, op => Opcode(op) == PutMapAssoc))
+        {
+            throw new InvalidOperationException(WrongBoundedEvents);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBoundedEvents);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25059,6 +25099,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRoutedEffects();
         VerifyEventCursor();
         VerifyNestedDispatch();
+        VerifyBoundedEvents();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

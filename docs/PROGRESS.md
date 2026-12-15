@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2394 matched 1579/1649 normalized functions, 43/48 files plus 25/25 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2394-map-value-joins/README.md).
+
 Part 2393 matched 1577/1649 normalized functions, 43/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2393-nested-map-paths/README.md).
 
 Part 2392 matched 1575/1649 normalized functions, 43/48 files plus 29/29 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2392-recursive-mailbox/README.md).

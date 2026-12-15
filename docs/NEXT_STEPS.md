@@ -1,5 +1,7 @@
 # Next steps
 
+Trace map pattern propagation through recursive closure and receive branches. [Validation](validation/part-2394-map-value-joins/README.md).
+
 Trace the map value union through recursive updates and list construction. [Validation](validation/part-2393-nested-map-paths/README.md).
 
 Trace argument and map field facts across the remaining logging callbacks. [Validation](validation/part-2392-recursive-mailbox/README.md).

@@ -217,6 +217,363 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // For a closed chain of map constructors and updates, join all
+        // possible field values, irrespective of key. Do not infer a type
+        // for an individual field from the last update on just one edge.
+        private int ReadMapValueUnion(FunctionDefinition target, int argument)
+        {
+            var seen = new HashSet<(string Name, int Arity, int Argument)>();
+            int types = 0;
+            bool seeded = false;
+
+            return Input(target, argument) && seeded ? types : 0;
+
+            bool Input(FunctionDefinition function, int index)
+            {
+                if (owner.IsDeclaredNative((function.Name, function.Arity)))
+                {
+                    return false;
+                }
+
+                return !seen.Add((function.Name, function.Arity, index))
+                    || HasOnlyLocalCalls(
+                        function,
+                        function.Arity,
+                        (caller, call) =>
+                        caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)
+                            && MapValue(caller, row, call.Arguments[index]))
+                    );
+            }
+
+            bool MapValue(FunctionDefinition function, Clause row, Expr expression)
+            {
+                switch (expression)
+                {
+                    case Expr.Variable input:
+                        for (int i = 0; i < row.Patterns.Count; i++)
+                        {
+                            var pattern = row.Patterns[i];
+                            if (pattern is Erlang.Pattern.Variable v && v.Name == input.Name
+                                || pattern is AliasPattern alias && TryReadPatternAlias(alias, out var binding, out _)
+                                    && binding.Name == input.Name)
+                            {
+                                return Input(function, i);
+                            }
+                        }
+
+                        return false;
+                    case Expr.Call { Module: null, DynamicRemote: false } call
+                        when localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var next)
+                            && !owner.IsDeclaredNative((next.Name, next.Arity)):
+                        return !seen.Add((next.Name, next.Arity, -1))
+                            || next.Clauses.All(arm => MapValue(next, arm, arm.Body));
+                    case Expr.Map map:
+                        if (map.Base is null)
+                        {
+                            seeded = true;
+                        }
+                        else if (!MapValue(function, row, map.Base))
+                        {
+                            return false;
+                        }
+
+                        return map.Fields.All(field => Value(field.Value, row, map.Base));
+                    case Expr.Literal { Value: MapTerm literal }:
+                        seeded = true;
+
+                        return literal.Entries.All(field => Literal(field.Value));
+                    default:
+                        return false;
+                }
+            }
+
+            bool Literal(Term value)
+            {
+                if (value is Integer)
+                {
+                    types |= IntegerTypeBits;
+
+                    return true;
+                }
+
+                if (value is Nil)
+                {
+                    types |= ProperListTypeBits;
+
+                    return true;
+                }
+
+                return false;
+            }
+
+            bool Value(Expr value, Clause row, Expr? basis)
+            {
+                if (value is Expr.Literal literal)
+                {
+                    return Literal(literal.Value);
+                }
+
+                if (value is Expr.List { Tail: null } || value is Expr.List { Items.Count: > 0, Tail: Expr.Variable tail }
+                    && FromMap(row, basis, tail.Name))
+                {
+                    types |= ProperListTypeBits;
+
+                    return true;
+                }
+
+                // A successful integer step on a field known to contain
+                // integers or lists must have started with an integer.
+                if (value is Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus,
+                        Left: Expr.Variable field, Right: Expr.Literal { Value: Integer }
+                    } && FromMap(row, basis, field.Name))
+                {
+                    types |= IntegerTypeBits;
+
+                    return true;
+                }
+
+                return false;
+            }
+
+            static bool FromMap(Clause row, Expr? basis, string name) => row.Patterns.Any(pattern =>
+                basis is Expr.Variable source && pattern is AliasPattern alias && TryReadPatternAlias(alias, out var whole, out var shape) && whole.Name == source.Name
+                && shape is MapPattern map && map.Fields.Any(field => field.Value is Erlang.Pattern.Variable value && value.Name == name));
+        }
+
+        private bool TryEmitCountedMapUpdate(FunctionDefinition function, int failure)
+        {
+            if (!owner.CoreMapCallsEnabled || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern first, Erlang.Pattern.Variable unused], Body: Expr.Map
+                    {
+                        Base: Expr.Variable full, Fields: [
+                            {
+                                Exact: false, Key: Expr.Literal { Value: Atom counter }, Value: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus, Left: Expr.Variable count,
+                                    Right: Expr.Literal { Value: Integer delta }
+                                } increment
+                            }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [AliasPattern second, Erlang.Pattern.Variable item], Body: Expr.Map
+                    {
+                        Base: Expr.Variable partial,
+                        Fields.Count: 2
+                    } extension
+                }]
+                || !TryReadPatternAlias(first, out var complete, out var a) || !TryReadPatternAlias(second, out var active, out var b)
+                || a is not MapPattern { Fields.Count: 2 } primary || b is not MapPattern { Fields.Count: 2 } alternate
+                || complete.Name != full.Name || active.Name != partial.Name
+                || primary.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Literal) is not
+                { Key: Expr.Literal { Value: Atom key }, Value: Erlang.Pattern.Literal { Value: Integer limit } }
+                || key.Equals(counter) || primary.Fields.FirstOrDefault(field => field.Key is Expr.Literal k && k.Value.Equals(counter))?.Value
+                    is not Erlang.Pattern.Variable total || total.Name != count.Name
+                || !DistinctBindings(complete, total) || !IndependentVariables([unused], complete, total)
+                || extension.Fields.FirstOrDefault(field => field.Key is Expr.Literal k && k.Value.Equals(key)) is not
+                {
+                    Exact: false, Value: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus,
+                        Left: Expr.Variable size, Right: Expr.Literal { Value: Integer step }
+                    } decrease
+                }
+                || extension.Fields.FirstOrDefault(field => field.Value is Expr.List) is not
+                { Exact: false, Key: Expr.Literal { Value: Atom list }, Value: Expr.List { Items: [Expr.Variable element], Tail: Expr.Variable rest } }
+                || key.Equals(list) || item.Name != element.Name
+                || alternate.Fields.FirstOrDefault(field => field.Key is Expr.Literal k && k.Value.Equals(key))?.Value is not Erlang.Pattern.Variable slots
+                || alternate.Fields.FirstOrDefault(field => field.Key is Expr.Literal k && k.Value.Equals(list))?.Value is not Erlang.Pattern.Variable prefix
+                || !DistinctBindings(
+                    active,
+                    item,
+                    slots,
+                    prefix
+                ) || slots.Name != size.Name || prefix.Name != rest.Name
+                || ReadMapValueUnion(function, 0) != (IntegerTypeBits | ProperListTypeBits))
+            {
+                return false;
+            }
+
+            int extend = Label();
+            EmitKnownMapFields(
+                XRegisterTag,
+                0,
+                failure,
+                (key, XRegisterTag, 2)
+            );
+            owner.Op(ExactEqualTest, LabelTag, extend);
+            owner.EmitTypedRegister(2, IntegerTypeBits | ProperListTypeBits);
+            owner.LiteralOperand(limit);
+            EmitKnownMapFields(
+                XRegisterTag,
+                0,
+                extend,
+                (counter, XRegisterTag, 3)
+            );
+            Arithmetic(
+                increment,
+                delta,
+                3,
+                1
+            );
+            EmitMapInstruction(
+                false,
+                0,
+                0,
+                2,
+                1
+            );
+            owner.LiteralOperand(counter);
+            owner.Operand(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(extend);
+            EmitKnownMapFields(
+                XRegisterTag,
+                0,
+                failure,
+                (list, XRegisterTag, 3)
+            );
+            Arithmetic(
+                decrease,
+                step,
+                2,
+                2
+            );
+            EmitOwnedRecordHeap(ConsHeapWords, 4);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 3, 1);
+            EmitMapInstruction(
+                false,
+                0,
+                0,
+                3,
+                2
+            );
+            foreach (var field in new[] { key, list }.OrderBy(atom => atom, MapKeyOrder))
+            {
+                owner.LiteralOperand(field);
+                owner.Operand(XRegisterTag, field.Equals(key) ? 2 : 1);
+            }
+
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void Arithmetic(
+                Expr.Binary operation,
+                Integer amount,
+                int source,
+                int target
+            )
+            {
+                var at = location;
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                EmitCheckedArithmetic(operation.Operator, 4);
+                owner.EmitTypedRegister(source, IntegerTypeBits | ProperListTypeBits);
+                owner.LiteralOperand(amount);
+                owner.Operand(XRegisterTag, target);
+            }
+        }
+
+        private bool TryEmitProjectedMapSingleton(FunctionDefinition function)
+        {
+            if (!owner.CoreMapCallsEnabled || function.Clauses is not [
+                { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Integer stop }], Body: var skip },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input], Body: Expr.List
+                    {
+                        Tail: null, Items: [
+                    Expr.Map { Base: null, Fields.Count: 3 } result]
+                    }
+                }]
+                || !TryFoldSourceConstant(skip, out var empty) || empty is not Nil || IsWildcard(input)
+                || result.Fields.FirstOrDefault(field => field.Value is Expr.Map) is not
+                {
+                    Exact: false, Key: Expr.Literal { Value: Atom extra }, Value: Expr.Map
+                    {
+                        Base: null, Fields: [
+                            { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
+                    }
+                }
+                || result.Fields.FirstOrDefault(field => field.Value is Expr.Tuple) is not
+                {
+                    Exact: false, Key: Expr.Literal { Value: Atom payload }, Value: Expr.Tuple
+                    {
+                        Items: [
+                        var text, Expr.List { Tail: null, Items: [Expr.Variable value] }]
+                    }
+                }
+                || value.Name != input.Name || !TryFoldSourceConstant(text, out var prefix) || !TryResolveOrdinaryCallTarget(read, out _)
+                || result.Fields.Any(field => field.Exact || field.Key is not Expr.Literal { Value: Atom })
+                || result.Fields.Select(field => ((Expr.Literal)field.Key).Value).Distinct().Count() != 3
+                || result.Fields.FirstOrDefault(field => field.Key is Expr.Literal key && !key.Value.Equals(extra)
+                    && !key.Value.Equals(payload)) is not { Key: Expr.Literal { Value: Atom third }, Value: var literal }
+                || !TryFoldSourceConstant(literal, out var constant)
+                || !HasOnlyLocalCalls(
+                    function,
+                    1,
+                    (caller, call) => call.Arguments[0] is Expr.Variable variable
+                    && caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)
+                        && row.Patterns.Select((pattern, i) => (pattern, i)).Any(arg => arg.pattern is MapPattern map
+                            && map.Fields.Any(field => field.Value is Erlang.Pattern.Variable v && v.Name == variable.Name)
+                            && ReadMapValueUnion(caller, arg.i) == (IntegerTypeBits | ProperListTypeBits)))
+                ))
+            {
+                return false;
+            }
+
+            int build = Label();
+            owner.Op(ExactEqualTest, LabelTag, build);
+            owner.EmitTypedRegister(0, IntegerTypeBits | ProperListTypeBits);
+            owner.LiteralOperand(stop);
+            owner.EmitLiteralReturn(empty);
+            Mark(build);
+            EmitFrameAllocation(1, 1);
+            SaveOutgoingX(0, 0);
+            EmitBranchCall(read, location);
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                1,
+                1
+            );
+            owner.LiteralOperand(stamp);
+            owner.Operand(XRegisterTag, 0);
+            EmitOwnedRecordHeap(5, 1);
+            EmitWindowSingleton(YRegisterTag, 0, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.LiteralOperand(prefix);
+            owner.Operand(XRegisterTag, 1);
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                2,
+                3
+            );
+            foreach (var field in new[] { extra, payload, third }.OrderBy(atom => atom, MapKeyOrder))
+            {
+                owner.LiteralOperand(field);
+                if (field.Equals(third))
+                {
+                    owner.LiteralOperand(constant);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, field.Equals(extra) ? 0 : 1);
+                }
+            }
+
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitWindowSingleton(XRegisterTag, 0, 0);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
         private bool TryEmitClosedMapColumns(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null)
@@ -224,7 +581,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function)))
+            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function)))
             {
                 return true;
             }
