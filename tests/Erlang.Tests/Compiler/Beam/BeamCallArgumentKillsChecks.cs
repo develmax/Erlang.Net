@@ -14814,6 +14814,76 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongJoinedPaths = "Keep tuple fields and state alive through joins and retain checks on open record arguments.";
+
+    private static void VerifyJoinedPaths()
+    {
+        const string source = """
+            -module(join_paths).
+            -export([render/3,begin_path/5]).
+            -record(ctx,{owner,target,used}).
+            render(S,N,Env) ->
+                {A,B}=split(S),
+                Key=lists:append(A,N),
+                {First,Second}=split(Key),
+                U=proplists:get_value(Key,Env),
+                Text=if B =:= [] -> "<code>" ++ A ++ "</code>"; true -> B end,
+                Flag=case proplists:is_defined(Key,Env) of true -> "*"; false -> "" end,
+                lists:flatten(io_lib:format("~p ~p ~p ~p ~p",[First,Second,U,Flag,Text])).
+            split(S) -> lists:split(1,S).
+            begin_path(Key,Arg,N,D,Env) ->
+                S=#ctx{owner=self(),target=Env,used=sets:new()},
+                walk({Key,Arg},N,D,S,[]).
+            walk({K,V},N,D,S,A) -> choose(K,V,N,D,S,A);
+            walk(X,_,_,_,A) -> X ++ A.
+            choose(K,V,N,D,S,A) ->
+                Used=S#ctx.used,
+                case sets:is_element(K,Used) of
+                    true -> fail(N,{"seen",[K]});
+                    false ->
+                        X=lists:reverse(walk(V,N,D,S,[])),
+                        D1=dict:store(extra,X,D),
+                        S1=S#ctx{used=sets:add_element(K,Used)},
+                        case dict:find(K,D) of
+                            {ok,F} ->
+                                Y=if is_function(F) -> F(X,N,S1#ctx.target); is_list(F) -> F end,
+                                walk(Y,N,D1,S1,A);
+                            error ->
+                                warn(N,S1#ctx.owner,"unknown",[K]),
+                                "?"
+                        end
+                end.
+            fail(N,R) -> throw({N,R}).
+            warn(N,Pid,Msg,Args) -> Pid ! {N,Msg,Args}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "join_paths.erl"));
+        var render = Body("render");
+        var select = Body("choose");
+        if (render.Count(i => Opcode(i) == TestArity) != 2 || render.Count(i => Opcode(i) == TrimFrame) != 1
+            || Value(Items(render.First(i => Opcode(i) == Allocate), "Operands").First()) != 6
+            || select.Count(i => Opcode(i) == IsTaggedTuple) != 1 || select.Count(i => Opcode(i) == CallFunTyped) != 1
+            || Value(Items(select.First(i => Opcode(i) == Allocate), "Operands").First()) != 6)
+        {
+            throw new InvalidOperationException(WrongJoinedPaths);
+        }
+
+        var changed = source.Replace("begin_path/5]", "begin_path/5,choose/6]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "join_paths.erl"));
+        if (!Body("choose").Any(i => Opcode(i) == BadRecord))
+        {
+            throw new InvalidOperationException(WrongJoinedPaths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCallbackTable = "Share validated fields and batch the entries while preserving open error inputs.";
 
     private static void VerifyCallbackTable()
@@ -15095,6 +15165,22 @@ internal static class BeamCallArgumentKillsChecks
             || tail.Count(i => Opcode(i) == PutList) != 3 || skip.Any(i => Opcode(i) == Allocate))
         {
             throw new InvalidOperationException(WrongScanNames);
+        }
+
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var entries = Items(table, "Entries").ToArray();
+        CheckJoinedLimit(first, 90);
+        CheckJoinedLimit(tail, 57);
+
+        void CheckJoinedLimit(object[] instructions, long expected)
+        {
+            var register = Items(instructions.Last(i => Opcode(i) == IsGreaterOrEqual
+                && Value(Items(i, "Operands").Last()) == 192), "Operands").ElementAt(1);
+            if (Property(register, "TypeIndex") is not int index
+                || entries[index].GetType().GetProperty("Minimum")!.GetValue(entries[index]) is not long actual || actual != expected)
+            {
+                throw new InvalidOperationException(WrongScanNames);
+            }
         }
 
         var open = source.Replace("read/2,", "read/2,first/3,", StringComparison.Ordinal);
@@ -19153,6 +19239,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyResultFlows();
         VerifyTaggedStream();
         VerifyCallbackTable();
+        VerifyJoinedPaths();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

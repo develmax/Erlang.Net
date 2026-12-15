@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with automatic inlining in sys_core_alias among 13 candidates. [Validation](validation/part-2292-joined-projections/README.md).
+
 Continue with edoc_macros record state and result joins among 14 candidates. [Validation](validation/part-2291-callback-tables/README.md).
 
 Continue with edoc_macros closure construction and error selection among 14 candidates. [Validation](validation/part-2290-tagged-streams/README.md).

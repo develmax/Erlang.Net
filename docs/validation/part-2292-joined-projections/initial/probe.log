@@ -1,0 +1,10 @@
+Error! Failed to eval: [Path]=init:get_plain_arguments(),M=edoc_macros,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Env={env,example,"root",undefined,undefined,undefined,undefined,[{test,"yes"},{'A1_', "done"}],[]},
+ok=M:check_defs([{foo,"test"},{bar,fun(_,_,_)->ok end}]),
+[{module,"example"}|Entries]=M:std_macros(Env),Entries=M:std_macros(setelement(2,Env,[])),[{date,Date},{docRoot,"root"}|_]=Entries,true=is_function(Date,3),
+Expand=fun(S)->[{tag,doc,4,comment,V,none}]=M:expand_tags([{tag,doc,4,comment,S,none}],Env,where),V end,
+"yes done"=Expand("{@test} {@A1_ \t\n value}"),"@{}"=Expand("@@@{@}"),"yes"=Expand("{@test {@A1_ x}}"),"@{"=Expand("@@@{"),[other,{tag,doc,5,comment,"yes",none}]=M:expand_tags([other,{tag,doc,5,comment,"{@test}",none}],Env,where),{link,Link}=lists:keyfind(link,1,Entries),true=is_list(Link("lists:map/2",1,Env)),io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badfun,undefined},[{edoc_refs,module_ref,2,[{file,"edoc_refs.erl"},{line,177}]},{edoc_refs,module_ref,2,[{file,"edoc_refs.erl"},{line,177}]},{edoc_refs,get_uri,2,[{file,"edoc_refs.erl"},{line,165}]},{edoc_macros,link_macro,3,[{file,"edoc_macros.erl"},{line,98}]},{erl_eval,do_apply,6,[{file,"erl_eval.erl"},{line,1031}]},{erl_eval,expr_list,7,[{file,"erl_eval.erl"},{line,1664}]},{erl_eval,expr_list,5,[{file,"erl_eval.erl"},{line,1660}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,765}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2292/probe.dump...done

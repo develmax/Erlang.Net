@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2292 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2292-joined-projections/README.md).
+
 Part 2291 reuses closure entries, call-site enumeration and throw stack proofs against Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_ssa_throw. No dependency change. [Validation](validation/part-2291-callback-tables/README.md).
 
 Part 2290 reuses tuple selection, frame trimming, tuple result analysis and record updates against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2290-tagged-streams/README.md).

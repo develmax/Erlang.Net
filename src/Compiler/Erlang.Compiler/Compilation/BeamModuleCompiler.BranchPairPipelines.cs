@@ -6,6 +6,237 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // Elements in X registers remain live through their last occurrence.
+        // Allocate the spine from right to left, coalescing the final cell
+        // with the outgoing argument even if it consumes that register.
+        private void EmitJoinedSpine(IReadOnlyList<(int Tag, int Source)> items, int destination)
+        {
+            var uses = new int[items.Count + 1];
+            foreach (var item in items)
+            {
+                if (item.Tag == XRegisterTag)
+                {
+                    uses[item.Source]++;
+                }
+            }
+
+            int? tail = null;
+            for (int index = items.Count - 1; index >= 0; index--)
+            {
+                var item = items[index];
+                if (item.Tag == XRegisterTag)
+                {
+                    uses[item.Source]--;
+                }
+
+                int result = index == 0 ? destination : Array.IndexOf(uses, 0);
+                EmitBranchCons(() => owner.Operand(item.Tag, item.Source), tail, result);
+                tail = result;
+            }
+        }
+
+        private bool TryEmitJoinedPairs(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable parameter, Erlang.Pattern.Variable context],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable left, Erlang.Pattern.Variable right] },
+                            Value: Expr.Call split
+                        } first,
+                        Expr.Match { Pattern: Erlang.Pattern.Variable key, Value: Expr.Call derive },
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable low, Erlang.Pattern.Variable high] },
+                            Value: Expr.Call project
+                        } second,
+                        Expr.Match { Pattern: Erlang.Pattern.Variable value, Value: Expr.Call fetch },
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable text, Value: Expr.If
+                            {
+                                Clauses: [
+                                {
+                                    Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable condition, Right: var empty },
+                                    Body: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Append, Left: var prefix, Right:
+                                  Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Variable middle, Right: var suffix } inner
+                                    } outer
+                                },
+                                { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: Expr.Variable other }]
+                            }
+                        },
+                        Expr.Match { Pattern: Erlang.Pattern.Variable flag, Value: Expr.Case { Value: Expr.Call test } choice },
+                        Expr.Call { Arguments: [Expr.Call { Arguments: [var title, Expr.List { Tail: null, Items: var sequence }] } build] } finish]
+                    }
+                }]
+                || !DistinctBindings(
+                    source,
+                    parameter,
+                    context,
+                    left,
+                    right,
+                    key,
+                    low,
+                    high,
+                    value,
+                    text,
+                    flag
+                )
+                || !MatchesVariables(split.Arguments, source) || !MatchesVariables(derive.Arguments, left, parameter)
+                || !MatchesVariables(project.Arguments, key) || !MatchesVariables(fetch.Arguments, key, context)
+                || !MatchesVariables(test.Arguments, key, context) || !IsNilExpression(empty)
+                || condition.Name != right.Name || other.Name != right.Name || middle.Name != left.Name
+                || !ReadBooleanBranches(choice, out var yes, out var no)
+                || !TryFoldSourceConstant(yes, out var positive) || !TryFoldSourceConstant(no, out var negative)
+                || !TryFoldSourceConstant(prefix, out var before) || !TryFoldSourceConstant(suffix, out var after)
+                || !TryFoldSourceConstant(title, out var label)
+                || !TryResolveOrdinaryCallTarget(split, out _) || !TryResolveOrdinaryCallTarget(derive, out _)
+                || !TryResolveOrdinaryCallTarget(project, out _) || !TryResolveOrdinaryCallTarget(fetch, out _)
+                || !TryResolveOrdinaryCallTarget(test, out _) || !TryResolveOrdinaryCallTarget(build, out _)
+                || !TryResolveOrdinaryCallTarget(finish, out var module))
+            {
+                return false;
+            }
+
+            var sources = new Dictionary<string, (int Tag, int Source)>(StringComparer.Ordinal)
+            {
+                [low.Name] = (XRegisterTag, 1),
+                [high.Name] = (XRegisterTag, 2),
+                [flag.Name] = (XRegisterTag, 0),
+                [value.Name] = (YRegisterTag, 0),
+                [text.Name] = (YRegisterTag, 3)
+            };
+            var items = new List<(int Tag, int Source)>();
+            foreach (var element in sequence)
+            {
+                if (element is not Expr.Variable variable || !sources.TryGetValue(variable.Name, out var operand))
+                {
+                    return false;
+                }
+                items.Add(operand);
+            }
+            if (items.Distinct().Count() != sources.Count)
+            {
+                return false;
+            }
+
+            int keep = Label();
+            int join = Label();
+            int accept = Label();
+            int reject = Label();
+            int done = Label();
+            int invalid = Label();
+            int badSecond = Label();
+            int badFirst = Label();
+            EmitFrameAllocation(3, 6);
+            EmitFrameInitialization(0, 4);
+            SaveOutgoingX(2, 4);
+            SaveOutgoingX(1, 5);
+            var at = EmitBranchCall(split, location);
+            owner.EmitTupleCheck(0, 2, badFirst);
+            EmitSavedTupleField(
+                XRegisterTag,
+                0,
+                0,
+                3
+            );
+            EmitSavedTupleField(
+                XRegisterTag,
+                0,
+                1,
+                2
+            );
+            ReloadOutgoingY(5, 1);
+            EmitFrameInitialization(5, 6);
+            ReloadOutgoingY(3, 0);
+            at = EmitBranchCall(derive, at);
+            SaveOutgoingX(0, 5);
+            at = EmitBranchCall(project, at);
+            SaveOutgoingX(0, 1);
+            owner.EmitTupleCheck(0, 2, badSecond);
+            ReloadOutgoingY(4, 1);
+            ReloadOutgoingY(5, 0);
+            at = EmitBranchCall(fetch, at);
+            SaveOutgoingX(0, 0);
+            owner.EmitNilTest(YRegisterTag, 2, keep);
+            owner.EmitConstant(after, 1);
+            ReloadOutgoingY(3, 0);
+            EmitFrameInitialization(2, 4);
+            owner.EmitArithmeticLine(inner.SourceLine, ref at);
+            EmitAppend();
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(before, 0);
+            owner.EmitArithmeticLine(outer.SourceLine, ref at);
+            EmitAppend();
+            SaveOutgoingX(0, 3);
+            JumpTo(join);
+            Mark(keep);
+            owner.MoveRegister(
+                YRegisterTag,
+                2,
+                YRegisterTag,
+                3
+            );
+
+            Mark(join);
+            ReloadOutgoingY(4, 1);
+            ReloadOutgoingY(5, 0);
+            EmitFrameInitialization(4, 6);
+            at = EmitBranchCall(test, at);
+            EmitBooleanSelector(accept, reject, invalid);
+            owner.EmitConstant(positive, 0);
+            JumpTo(done);
+            Mark(reject);
+            owner.EmitConstant(negative, 0);
+
+            Mark(done);
+            EmitOwnedRecordHeap(items.Count * ConsHeapWords, 1);
+            owner.EmitTuplePart(
+                1,
+                0,
+                1,
+                YRegisterTag
+            );
+            owner.EmitTuplePart(
+                1,
+                1,
+                2,
+                YRegisterTag
+            );
+            EmitJoinedSpine(items, 1);
+            EmitRangeTrim(6, 0);
+            owner.EmitConstant(label, 0);
+            at = EmitBranchCall(build, at);
+            if (module is not null)
+            {
+                owner.EmitCallLine(finish, at);
+            }
+            EmitTerminalCallTail(
+                finish,
+                module,
+                true,
+                0
+            );
+
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(choice));
+            EmitBinaryDetailBadMatch(badSecond, second, project);
+            EmitBinaryDetailBadMatch(badFirst, first, split);
+
+            return true;
+        }
+
         private sealed record DeferredPair(Term? Constant, Term? Key, string? Input);
         private sealed record PairVector(List<DeferredPair> Reversed, Term? Suffix, string? Tail)
         {

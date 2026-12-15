@@ -485,7 +485,10 @@ internal sealed partial class BeamModuleCompiler
                 Mark(bands[^1]);
                 var final = ranges[^1];
                 owner.Op(IsGreaterOrEqual, LabelTag, select);
-                owner.EmitTypedRegister(head, AnyTypeBits);
+                // All incoming edges missed a closed upper bound. Joining
+                // them retains the least of those bounds for the numeric
+                // component, even when non-numbers are still possible.
+                owner.EmitTypedRegister(head, AnyTypeBits, lower: ranges[^2].Band.High);
                 owner.LiteralOperand(Term.I(final.Band.Low));
                 EmitBandUpper(
                     head,
