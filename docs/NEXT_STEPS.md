@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with pubkey_ocsp list traversal and tuple selection among 11 candidates. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
 Continue with pubkey_ocsp nested records among 11 candidates. [Validation](validation/part-2316-maybe-list-continuations/README.md).
 
 Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2315-sibling-closure-lists/README.md).

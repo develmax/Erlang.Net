@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2317 only folds a failed match into a literal when all failing returns agree. An effectful argument precedes any subsequent record exception. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
 Part 2316 retains invariant arguments and the list tail across failing maybe matches. Only a proven binary return justifies strengthening numeric equality. [Validation](validation/part-2316-maybe-list-continuations/README.md).
 
 Part 2315 retains badarg for an unknown left operand. Only a proven boolean return can skip that edge. [Validation](validation/part-2315-sibling-closure-lists/README.md).

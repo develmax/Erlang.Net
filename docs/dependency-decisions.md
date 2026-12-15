@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2317 reuses the exhaustive literal result visitor and failure emitter against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2317-nested-maybe-results/README.md).
+
 Part 2316 reuses record matching, atom selection and ordinary call resolution against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2316-maybe-list-continuations/README.md).
 
 Part 2315 reuses closure environment analysis, record proof and guarded boolean calls against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2315-sibling-closure-lists/README.md).

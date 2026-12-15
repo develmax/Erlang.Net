@@ -1,0 +1,10 @@
+[Path]=init:get_plain_arguments(),M=checked_flow,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P={data,0,code,positive,0,0},K={kind,id,extra},Q={packet,P,K,sig,0},
+{error,stale}=M:run({packet,setelement(4,P,old),bad,sig,0},a,b,c,true),
+receive _->halt(2) after 0->ok end,
+try M:run(setelement(2,Q,invalid),a,b,c,true) of _->halt(3) catch error:{badmatch,invalid}->ok end,
+try M:run(setelement(3,Q,invalid),a,b,c,true) of _->halt(4) catch error:{badrecord,invalid}->ok end,
+receive prepared->ok after 0->halt(5) end,
+{error,rejected}=M:run(Q,a,b,c,false),{P,b}=M:run(Q,a,b,c,true),
+[prepared,{P,id,sig,a,code,c,false},prepared,{P,id,sig,a,code,c,true}]=[receive X->X after 0->timeout end||_<-lists:seq(1,4)],
+io:format("ok~n"),halt().

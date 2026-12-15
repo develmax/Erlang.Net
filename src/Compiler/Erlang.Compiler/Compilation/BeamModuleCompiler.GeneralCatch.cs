@@ -1089,8 +1089,8 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                    {
-                        Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
+                {
+                    Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
                     Pattern.Variable data, Pattern.Variable extra], Body: Expr.Sequence
                     {
                         Items: [Expr.Match { Pattern: Pattern.Tuple tuple, Value: Expr.Variable origin } match, ..,
@@ -1116,7 +1116,7 @@ internal sealed partial class BeamModuleCompiler
                             }, ..]
                         } choice]
                     } sequence
-                    }]
+                }]
                 || sequence.Items.Skip(1).SkipLast(3).Any(item => item is not Expr.Literal)
                 || tuple.Items is not [Pattern.Literal { Value: Atom record }, ..]
                 || tuple.Items.Skip(1).Any(item => item is not Erlang.Pattern.Variable)
@@ -4921,9 +4921,22 @@ internal sealed partial class BeamModuleCompiler
         {
             var allowed = keys.ToHashSet();
             var results = new HashSet<Term>();
+
+            return VisitLiteralResults(call, Collect) && results.SetEquals(allowed);
+
+            bool Collect(Term literal)
+            {
+                results.Add(literal);
+
+                return allowed.Contains(literal);
+            }
+        }
+
+        private bool VisitLiteralResults(Expr.Call call, Func<Term, bool> accept, bool includeMaybe = false)
+        {
             var visited = new HashSet<(string Name, int Arity)>();
 
-            return ReadCall(call) && results.SetEquals(allowed);
+            return ReadCall(call);
 
             bool ReadCall(Expr.Call target)
             {
@@ -4953,15 +4966,16 @@ internal sealed partial class BeamModuleCompiler
                         return decision.Clauses.All(branch => ReadResult(branch.Body));
                     case Expr.If conditional:
                         return conditional.Clauses.All(branch => ReadResult(branch.Body));
+                    case Expr.Maybe
+                    {
+                        Items: [.., Expr.MaybeMatch { Pattern: Erlang.Pattern.Literal success }],
+                        Clauses: [{ Guard: null, Patterns: [Erlang.Pattern.Variable fallback], Body: var retry }]
+                    } when includeMaybe && IsWildcard(fallback):
+                        // All failed matches enter the same continuation.
+                        // The last successful match returns its literal.
+                        return accept(success.Value) && ReadResult(retry);
                     default:
-                        if (AttributeLiteral.TryNormalizeConstant(expression, out Term literal) && allowed.Contains(literal))
-                        {
-                            results.Add(literal);
-
-                            return true;
-                        }
-
-                        return false;
+                        return AttributeLiteral.TryNormalizeConstant(expression, out Term literal) && accept(literal);
                 }
             }
         }

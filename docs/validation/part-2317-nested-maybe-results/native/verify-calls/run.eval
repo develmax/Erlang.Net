@@ -1,0 +1,10 @@
+[Path]=init:get_plain_arguments(),M=pubkey_ocsp,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+D={'ResponseData',asn1_DEFAULT,{byKey,<<1,2>>},"20991231235959Z",[],asn1_NOVALUE},
+Q={'BasicOCSPResponse',D,invalid,<<>>,asn1_NOVALUE},
+Verify=fun(T)->M:verify_response(T,[],undefined,unused,unused) end,
+try Verify(setelement(2,Q,bad)) of _->halt(2) catch error:{badmatch,bad}->ok end,
+{error,ocsp_stale_response}=Verify(Q),
+Past=setelement(2,Q,setelement(4,D,"20000101000000Z")),
+try Verify(Past) of _->halt(3) catch error:{badrecord,invalid}->ok end,
+{error,ocsp_responder_cert_not_found}=Verify(setelement(3,Past,{'BasicOCSPResponse_signatureAlgorithm',{1,2,3},asn1_NOVALUE})),
+io:format("ok~n"),halt().

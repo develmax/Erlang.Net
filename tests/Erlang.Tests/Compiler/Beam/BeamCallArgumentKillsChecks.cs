@@ -15343,6 +15343,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedFlow = "Preserve the nested match and record failure edges and release dead arguments before the second test.";
+
+    private static void VerifyCheckedFlow()
+    {
+        const string source = """
+            -module(checked_flow).
+            -export([run/5,prepare/2,send/7]).
+            -record(packet,{payload,kind,signature,unused}).
+            -record(data,{unused,code,stamp,pad,extra}).
+            -record(kind,{id,extra}).
+            run(#packet{payload=P,kind=K,signature=S},Choices,Nonce,Issuer,F) ->
+                #data{code=Code,stamp=Stamp}=P,
+                maybe
+                    ok ?= fresh(Stamp),
+                    ok ?= verify(
+                            checked_flow:prepare(payload,P),
+                            K#kind.id,S,Choices,Code,Issuer,F),
+                    finish(P,Nonce)
+                else
+                    {error,Reason} -> {error,Reason}
+                end.
+            fresh(positive) -> ok;
+            fresh(_) -> {error,stale}.
+            verify(A,B,C,D,E,F,G) ->
+                case checked_flow:send(A,B,C,D,E,F,G) of
+                    true -> ok;
+                    _ -> {error,rejected}
+                end.
+            send(A,B,C,D,E,F,G) -> self() ! {A,B,C,D,E,F,G}, G.
+            prepare(payload,P) -> self() ! prepared, P.
+            finish(P,Nonce) -> {P,Nonce}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_flow.erl"));
+        var run = Body("run");
+        if (!run.Any(i => Opcode(i) == BadRecord && Value(Items(i, "Operands").Single()) == 1)
+            || !run.Any(i => Opcode(i) == BadMatch && Value(Items(i, "Operands").Single()) == 5)
+            || !run.Any(i => Opcode(i) == TailLocalCallWithFrame)
+            || run.Count(i => Opcode(i) == ExactEqualTest) != 2)
+        {
+            throw new InvalidOperationException(WrongCheckedFlow);
+        }
+
+        // Two failure literals cannot be collapsed to a single constant.
+        var open = source.Replace("fresh(positive) -> ok;", "fresh(positive) -> ok; fresh(other) -> {error,other};");
+        code = Code(CodeGeneration.CompileBeamModule(open, "checked_flow.erl"));
+        if (Body("run").Any(i => Opcode(i) == BadMatch && Value(Items(i, "Operands").Single()) == 5)
+            && Body("run").Count(i => Opcode(i) == ExactEqualTest) == 2
+            && Body("run").Any(i => Opcode(i) == TailLocalCallWithFrame))
+        {
+            throw new InvalidOperationException(WrongCheckedFlow);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20760,6 +20822,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRecordPath();
         VerifyFunPaths();
         VerifyScanChoices();
+        VerifyCheckedFlow();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
