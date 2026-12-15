@@ -6,6 +6,210 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // A successful whereis/1 constrains the actual argument to
+        // atoms. Follow that fact into an immediately captured thunk,
+        // without crossing any binding which could shadow the input.
+        private bool HasCheckedAtomCapture(FunctionDefinition target)
+        {
+            return HasOnlyLocalCalls(
+                target,
+                target.Arity,
+                (caller, edge) =>
+            {
+                if (edge.Arguments[0] is Expr.Literal { Value: Atom })
+                {
+                    return true;
+                }
+
+                if (edge.Arguments[0] is not Expr.Variable value)
+                {
+                    return false;
+                }
+
+                return caller.Clauses.Any(clause =>
+                    clause.Body is Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Function: AutoImportNames.Whereis, DynamicRemote: false,
+                            Arguments: [Expr.Variable input]
+                        } lookup,
+                        Clauses: var arms
+                    }
+                    && input.Name == value.Name && owner.ResolvesErlangBif(lookup)
+                    && arms.Any(row => row.Body is Expr.Sequence sequence && sequence.Items.Any(item =>
+                        item is Expr.Match
+                        {
+                            Value: Expr.Call
+                            {
+                                Arguments: [Expr.Fun
+                                {
+                                    SelfName: null, Clauses: [{ Patterns.Count: 0, Guard: null, Body: var body }]
+                                }]
+                            }
+                        } && ReferenceEquals(edge, body))));
+            }
+            );
+        }
+
+        // Separate the identity clause before placing a try frame. Only
+        // the protected expression can reach the catch. An unmatched of
+        // result must raise try_clause after removing the handler.
+        private bool TryEmitProtectedIdentity(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias, Pattern.Variable pass], Body: Expr.Call direct
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable peer],
+                    Body: Expr.Try
+                    {
+                        After: null, Body: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable key, Expr.Call self] } call,
+                        Clauses: [{ Guard: null, Patterns: [Pattern.Literal expected], Body: Expr.Call accepted }],
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var stack] }],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [
+                                Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Send, Left: Expr.Variable destination,
+                                        Right: Expr.Tuple { Items: [Expr.Call sender, Expr.Literal tag] }
+                                    } send,
+                                Expr.Call { DynamicRemote: false, Arguments: [Expr.Literal value] } fail]
+                                }
+                            }]
+                    }
+                }]
+                || !TryReadPatternAlias(alias, out var name, out var shape)
+                || shape is not Pattern.Literal { Value: Atom bypass }
+                || !DistinctBindings(name, pass) || !DistinctBindings(input, peer)
+                || !MatchesVariables(direct.Arguments, name, pass) || !MatchesVariables(accepted.Arguments, input, peer)
+                || destination.Name != peer.Name || key.Name != input.Name
+                || !IsReceiverSelf(self) || !IsReceiverSelf(sender)
+                || !IsWildcard(kind) || !IsWildcard(reason) || !IsWildcard(stack)
+                || !TryResolveOrdinaryCallTarget(direct, out var directModule)
+                || !TryResolveOrdinaryCallTarget(accepted, out var acceptedModule)
+                || !TryResolveOrdinaryCallTarget(call, out _) && !(call.Function == AutoImportNames.Register && owner.ResolvesErlangBif(call))
+                || !owner.ResolvesErlangBif(fail) || !BeamTrimBifs.IsExit(ErlangModuleNames.Module, fail.Function, 1))
+            {
+                return false;
+            }
+
+            int protect = Label();
+            int caught = Label();
+            int unexpected = Label();
+            int type = ReadAtomEntryType(function, 0);
+            if (type == 0 && !owner.IsDeclaredNative((function.Name, function.Arity)) && HasCheckedAtomCapture(function))
+            {
+                type = AtomTypeBits;
+            }
+            Atom? survivor = null;
+            bool single = type == AtomTypeBits && HasOnlyLocalCalls(
+                function,
+                2,
+                (_, edge) =>
+            {
+                if (edge.Arguments[0] is not Expr.Literal { Value: Atom literal })
+                {
+                    return false;
+                }
+                if (bypass.Equals(literal))
+                {
+                    return true;
+                }
+
+                survivor ??= literal;
+
+                return survivor.Equals(literal);
+            }
+            ) && survivor is not null;
+            int handler = single ? 1 : 2;
+            int slots = handler + 1;
+            owner.EmitAtomTest(
+                0,
+                bypass.Name,
+                protect,
+                type
+            );
+            if (directModule is not null)
+            {
+                owner.EmitCallLine(direct, location);
+            }
+            EmitTerminalCallTail(
+                direct,
+                directModule,
+                false,
+                0
+            );
+
+            Mark(protect);
+            EmitFrameAllocation(2, slots);
+            SaveOutgoingX(1, 0);
+            if (!single)
+            {
+                SaveOutgoingX(0, 1);
+            }
+            EmitReceiverSelf(1);
+            owner.Op(TryEnter, YRegisterTag, handler);
+            owner.Operand(LabelTag, caught);
+            if (single)
+            {
+                owner.EmitConstant(survivor!, 0);
+            }
+            var protectedAt = EmitBranchCall(call, location);
+            owner.Op(TryEnd, YRegisterTag, handler);
+            owner.Op(ExactEqualTest, LabelTag, unexpected);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(expected.Value);
+            ReloadOutgoingY(0, 1);
+            if (single)
+            {
+                owner.EmitConstant(survivor!, 0);
+            }
+            else
+            {
+                ReloadOutgoingY(1, 0);
+            }
+            if (acceptedModule is not null)
+            {
+                owner.EmitCallLine(accepted, protectedAt);
+            }
+            EmitTerminalCallTail(
+                accepted,
+                acceptedModule,
+                true,
+                slots
+            );
+
+            Mark(caught);
+            owner.Op(TryCase, YRegisterTag, handler);
+            EmitOwnedRecordHeap(3, 0);
+            EmitReceiverSelf(0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(tag.Value);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(slots, 0);
+            EmitMessageSource(send, protectedAt);
+            owner.EmitConstant(value.Value, 0);
+            owner.EmitCallLine(fail, owner.lastEmittedLine);
+            EmitTerminalCallTail(
+                fail,
+                ErlangModuleNames.Module,
+                true,
+                0
+            );
+            Mark(unexpected);
+            owner.EmitLine(protectedAt);
+            owner.Op(TryCaseEnd, XRegisterTag, 0);
+
+            return true;
+        }
+
         private bool TryEmitProtectedCacheCall(FunctionDefinition function)
         {
             if (function.Clauses is not [

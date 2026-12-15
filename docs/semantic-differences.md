@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2270 keeps the handler active only for the protected call. A failed result test outside the handler preserves try_clause. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
 Part 2269 reuses a dead capture slot for the spawned PID, retains the recipient across both exits and applies integer guard refinement only with proven seeds and a decrement back edge. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
 
 Part 2268 places record checks after earlier effects, preserves badarg for nonboolean results and drops the last saved field only after projection. [Validation](validation/part-2268-record-use-order/README.md).

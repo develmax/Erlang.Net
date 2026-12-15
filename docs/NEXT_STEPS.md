@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with receive selection and independent command arms among 17 candidates. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
 Continue with conditional registration, exception edges and receive continuations among 17 candidates. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
 
 Continue with closure captures, sends and receive continuations among 17 candidates. [Validation](validation/part-2268-record-use-order/README.md).

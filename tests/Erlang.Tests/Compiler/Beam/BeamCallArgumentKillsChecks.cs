@@ -14774,6 +14774,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedIdentity = "The unprotected tail must bypass the try frame and preserve the catch continuation.";
+
+    private static void VerifyProtectedIdentity()
+    {
+        const string source = """
+            -module(protected_many).
+            -export([go/2,unsafe/2]).
+            go(skip,P) -> bind(none,P);
+            go(use,P) -> bind(sample_name,P);
+            go(Name,P) when is_atom(Name) -> bind(Name,P).
+            bind(none=Name,P) -> finish(Name,P);
+            bind(Name,P) ->
+                try register(Name,self()) of
+                    true -> finish(Name,P)
+                catch
+                    _:_ ->
+                        P ! {self(),failed},
+                        exit(unavailable)
+                end.
+            finish(Name,P) -> {Name,P}.
+            unsafe(Name,P) ->
+                try register(Name,self()) of
+                    true -> finish(Name,P)
+                catch
+                    error:badarg -> P ! {self(),bad}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_many.erl"));
+        var bind = Body("bind");
+        if (Array.FindIndex(bind, i => Opcode(i) == Allocate) <= Array.FindIndex(bind, i => Opcode(i) == ExactEqualTest)
+            || !bind.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 3)
+            || !Body("unsafe").Any(i => Opcode(i) == TryEnter))
+        {
+            throw new InvalidOperationException(WrongProtectedIdentity);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSpawnWaitLifetimes = "A captured argument dies at closure creation and a spawned PID survives the mailbox scan.";
 
     private static void VerifySpawnWaitLifetimes()
@@ -17867,6 +17913,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedVariantRows();
         VerifyFieldUseOrder();
         VerifySpawnWaitLifetimes();
+        VerifyProtectedIdentity();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

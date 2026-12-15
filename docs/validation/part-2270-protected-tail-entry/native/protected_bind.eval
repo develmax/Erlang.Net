@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=protected_bind,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),{none,P}=M:go(skip,P),{sample_name,P}=M:go(use,P),P=whereis(sample_name),
+try M:go(use,P) of _ -> halt(2) catch exit:unavailable ->ok end,receive {P,failed}->ok after 0 -> halt(3) end,
+{P,bad}=M:unsafe(3,P),io:format("ok~n"),halt().

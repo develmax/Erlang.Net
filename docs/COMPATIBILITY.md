@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2270 aligns eunit_server server_start/2. The complete image still differs. [Validation](validation/part-2270-protected-tail-entry/README.md).
+
 Part 2269 aligns eunit_server auto_super/2 and ensure_started/2. The complete image still differs. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
 
 Part 2268 aligns eunit_server start_job/4 and is_watched/2. The complete image still differs. [Validation](validation/part-2268-record-use-order/README.md).
