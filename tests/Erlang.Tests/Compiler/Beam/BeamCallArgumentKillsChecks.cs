@@ -15754,6 +15754,56 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedContinuations = "Drop tag checks only if each returned arity implies its matching tag.";
+
+    private static void VerifyTaggedContinuations()
+    {
+        const string source = """
+            -module(reverse_tags).
+            -export([walk/4,other/4]).
+            walk(A,B,C,[D|Ds]) ->
+                case next(A,B,C,D) of
+                    {go,_,U,F} -> walk(A,U,5,[1,F|Ds]);
+                    {last,V,F} -> {V,[F|Ds]};
+                    {done,F} -> {[F|Ds]}
+                end.
+            next(_,{again,X},_,D) -> {go,unused,X,D};
+            next(_,stop,C,D) -> {last,C,D};
+            next(_,done,_,D) -> {done,D};
+            next(_,_,_,_) -> exit(no_choice).
+            other(A,B,C,[D|Ds]) ->
+                case alt(A,B,C,D) of
+                    {go,_,U,F} -> other(A,U,5,[1,F|Ds]);
+                    {last,V,F} -> {V,[F|Ds]};
+                    {done,F} -> {[F|Ds]}
+                end.
+            alt(_,{again,X},_,D) -> {go,unused,X,D};
+            alt(_,stop,C,D) -> {last,C,D};
+            alt(_,done,_,D) -> {done,D};
+            alt(_,_,_,D) -> {unexpected,D}.
+
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "reverse_tags.erl"));
+        var walk = Body("walk", 4);
+        var other = Body("other", 4);
+        if (!walk.Any(i => Opcode(i) == SelectTupleArity)
+            || walk.Any(i => Opcode(i) is ExactEqualTest or IsTuple)
+            || walk.Count(i => Opcode(i) == GetTupleElement) != 5
+            || !other.Any(i => Opcode(i) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongTaggedContinuations);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21178,6 +21228,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLevelValue();
         VerifyIndexFields();
         VerifyCaughtSelection();
+        VerifyTaggedContinuations();
         VerifyDigits();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();

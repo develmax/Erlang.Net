@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2325 retains tag checks when any successful producer can return a different tag of the same arity. [Validation](validation/part-2325-tagged-list-continuations/README.md).
+
 Part 2324 projects the caught reason after the tag test. The normal arm keeps X0 intact. [Validation](validation/part-2324-caught-reason-selection/README.md).
 
 Part 2323 retains the original head on failed singleton tests. Ordered producers use exact equality before arithmetic ordering. [Validation](validation/part-2323-counted-head-selection/README.md).

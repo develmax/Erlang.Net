@@ -1,0 +1,81 @@
+{
+  "base": "eaad14528f3c5e9027e9524882e7123c16ffb0ad",
+  "sources": [
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FixedTupleCallResult.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs"
+  ],
+  "changes": {
+    ".github/workflows/nif-pending-native.yml": {
+      "before": "A425B5818EBC390FE229F36C85BBEB42B795F770D74B8BD8272E0E1E2364A3E4",
+      "after": "E64C98E28B972B4632F2146CB6034F8250B5899CAE33417B3007BE086F547D4E",
+      "dependencies": [
+        "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json"
+      ]
+    },
+    ".github/workflows/nif-reallocation-native.yml": {
+      "before": "0B26DC1A8A76244B10792A03B0039AAC86D9C88A5D9BDA2490D05C62752F9F83",
+      "after": "7D6AF5B1F8E7C2E080E05440B6F0DBC6644A743AE9844EBBFFDBDC626BA2C4F4",
+      "dependencies": [
+        "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json"
+      ]
+    },
+    ".github/workflows/nif-upgrade-integrated.yml": {
+      "before": "65F5EB4B1043FEF278AD146178B2E2ED87147F0248838D08495B8C766DBF358B",
+      "after": "A7A7E66AD3FA4621AD116E6EC05C2A65EEB4BD2F0D6683138BC552CD54293464",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+      ]
+    },
+    "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+      "before": "D8CE4BEF93C7C0FDA32CE2A9397E81808C64F39178387A0B9FA1FFC80A5677E6",
+      "after": "7435B064C026EF18A9FAC49D4AFD6A4DCE1C9A4B5D6CFC423FBEFBB8684965F1",
+      "dependencies": [
+        "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+      ]
+    },
+    "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+      "before": "1BCB7E97479E22164B1D263CF984DC86BA4CD2140124238F9F1A1C10326E7B5A",
+      "after": "33B6F7EBF80262E6EDFCB5563E327344BFDB3B597C4EE7664F6558A72378C1CC",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+        "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+        "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FixedTupleCallResult.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+      "before": "EBA370A35A66C96989ADE5D3A7EDE5C968855CC6D8614ABBABC55FDB1FC70D30",
+      "after": "0C829F35B49CF421D3A120DD9FE750BB90F7E0F45A054BF91E3D5E4E05F511D1",
+      "dependencies": [
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FixedTupleCallResult.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+      "before": "C8AD88E308BA76C8644269E8D89D47454567307A694784C24A178777AB42DDB6",
+      "after": "7EE709225D30E4F44362D3638434643C82C6D1E72F248B65D3B679298B864094",
+      "dependencies": [
+        ".github/workflows/nif-pending-native.yml",
+        "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FixedTupleCallResult.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+      "before": "8BDB4AAC04562C17EB202F3C4C3F457105107B8D3036F96C96FC39465A340EB0",
+      "after": "3D0D18B06336808CACCEAD15DC4369A7892657B478C1CAE5CAC3212C301F1963",
+      "dependencies": [
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.FixedTupleCallResult.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs"
+      ]
+    },
+    "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+      "before": "64B21892001530B6DB1D164BAE963174F4EC17F8097D332C23E9187EB2789EBA",
+      "after": "092C3012C96CE3EEF4FCE40E025C694499AC1A4744CF5605B0F32AA286319551",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+      ]
+    }
+  }
+}

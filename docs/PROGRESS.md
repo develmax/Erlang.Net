@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2325 reached 1452/1649 normalized functions. Whole files remain 38/48 and 99/99 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2325-tagged-list-continuations/README.md).
+
 Part 2324 reached 1451/1649 normalized functions. Whole files remain 38/48 and 75/75 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2324-caught-reason-selection/README.md).
 
 Part 2323 reached 1450/1649 normalized functions. Whole files remain 38/48 and 30/30 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2323-counted-head-selection/README.md).
