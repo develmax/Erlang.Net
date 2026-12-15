@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=normalized_fields,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+D={carrier,selected,owner},
+{owner,<<1,128,2>>}=M:run(D,-128),{owner,<<1,127,7>>}=M:run(D,{blue,127}),
+{owner,<<1,3,2>>}=M:run(D,red),{owner,<<1,2,9>>}=M:run(D,green),
+outside=M:run(D,128),outside=M:run(D,{red,-129}),{bad,unknown}=M:run(D,{green,bad}),
+{bad,unknown}=M:run(D,unknown),{bad,unknown}=M:run(D,{red,1,1}),
+{owner,<<1,1,2>>}=M:blocked(D,a),{other,1,2}=M:blocked(D,b),outside=M:blocked(D,c),
+try M:run({carrier,other,p},1) of _ -> error(accepted) catch error:function_clause -> ok end,
+io:format("ok~n"),halt().

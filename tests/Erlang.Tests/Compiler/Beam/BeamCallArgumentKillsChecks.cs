@@ -16355,6 +16355,62 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongNormalizedFields = "A guarded normalization must separate tuple and atom inputs and narrow tagged integer fields only for closed results.";
+
+    private static void VerifyNormalizedFields()
+    {
+        const string source = """
+            -module(normalized_fields).
+            -export([run/2,plain/1,blocked/2]).
+            -record(carrier,{key,owner}).
+            -define(FITS(X),is_integer(X), X >= -(1 bsl 7), X < (1 bsl 7)).
+            plain(N) when is_integer(N) -> plain({red,N});
+            plain(blue) -> plain({blue,1});
+            plain(red) -> plain({red,3});
+            plain(green) -> plain({green,2});
+            plain({green,N}) when is_integer(N) -> {ready,N,9};
+            plain({red,N}) when is_integer(N) -> {ready,N,2};
+            plain({blue,N}) when is_integer(N) -> {ready,N,7};
+            plain(_) -> {bad,unknown}.
+            run(#carrier{key=selected,owner=P},Q) ->
+                case plain(Q) of
+                    {ready,N,T} when ?FITS(N) -> deliver(P,<<1,N:8,T:8>>);
+                    {ready,_,_} -> outside;
+                    Other -> Other
+                end.
+            blocked(#carrier{key=selected,owner=P},Q) ->
+                case reject(Q) of
+                    {ready,N,T} when ?FITS(N) -> deliver(P,<<1,N:8,T:8>>);
+                    {ready,_,_} -> outside;
+                    Other -> Other
+                end.
+            reject(a) -> {ready,1,2};
+            reject(b) -> {other,1,2};
+            reject(_) -> {ready,wrong,1}.
+            deliver(P,B) -> {P,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "normalized_fields.erl"));
+        var run = Body("run");
+        if (Body("plain").Count(i => Opcode(i) == SelectValue) != 2
+            || run.Count(i => Opcode(i) == TestArity) != 1
+            || run.TakeWhile(i => Opcode(i) != ExactEqualTest).Count(i => Opcode(i) == GetTupleElement) != 2
+            || run.Any(i => Opcode(i) == IsInteger)
+            || !run.Any(i => Opcode(i) == CreateBinary)
+            || !Body("blocked").Any(i => Opcode(i) == IsInteger))
+        {
+            throw new InvalidOperationException(WrongNormalizedFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongReplyPaths = "A retry must retain both call inputs and the tested length, then release the two dead operands before the second call.";
 
     private static void VerifyReplyPaths()
@@ -23109,6 +23165,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyNormalizedFields();
         VerifyReplyPaths();
         VerifyBoundedRequests();
         VerifyPacketFields();

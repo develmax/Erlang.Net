@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2362 checks RAM file position normalization. [Validation](validation/part-2362-normalized-fields/README.md).
+
 Part 2361 checks RAM file sequential and positional I/O. [Validation](validation/part-2361-reply-retries/README.md).
 
 Part 2360 checks RAM file read, write and content queries. [Validation](validation/part-2360-bounded-requests/README.md).

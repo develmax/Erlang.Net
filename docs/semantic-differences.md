@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2362 partitions tuple and atom keys and bounds normalized integer fields from the producer. [Validation](validation/part-2362-normalized-fields/README.md).
+
 Part 2361 narrows tuple projections after tag tests and releases dead retry operands. [Validation](validation/part-2361-reply-retries/README.md).
 
 Part 2360 intersects guard bounds and retains a length only across calls followed by a dependent test. [Validation](validation/part-2360-bounded-requests/README.md).

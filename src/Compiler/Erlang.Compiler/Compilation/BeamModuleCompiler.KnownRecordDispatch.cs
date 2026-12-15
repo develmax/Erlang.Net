@@ -1298,9 +1298,305 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // Group disjoint constructors before sorting their literal keys.
+        // Integer inputs are rewritten by the leading row. The following
+        // tuple and atom rows can be reordered only within separate domains.
+        private bool TryEmitNormalizingDispatch(FunctionDefinition function)
+        {
+            var rows = function.Clauses;
+            if (function.Arity != 1 || !CanUseEntryTypeFacts() || recursiveClosure is not null
+                || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
+                || rows is not [
+                {
+                    Patterns: [Pattern.Variable number], Guard: { } test, Body: Expr.Call
+                    {
+                        Arguments: [
+                        Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable value] }]
+                    } normalize
+                },
+                    .., { Patterns: [Erlang.Pattern.Variable], Guard: null, Body: var fallback }]
+                || IsWildcard(number) || value.Name != number.Name || !IsDirectStateBif(test, AutoImportNames.IsInteger, number.Name)
+                || normalize.Function != function.Name || !HasOrdinaryClosedTryTarget(normalize)
+                || !AttributeLiteral.TryNormalizeConstant(fallback, out var invalid))
+            {
+                return false;
+            }
+
+            var atoms = new Dictionary<Atom, (Term Argument, Expr.Call Call)>();
+            var pairs = new Dictionary<Atom, (Atom Tag, Term Suffix)>();
+            foreach (var row in rows.Skip(1).SkipLast(1))
+            {
+                if (row is
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom key }],
+                        Body: Expr.Call { Arguments: [var arg] } tail
+                    }
+                    && tail.Function == function.Name && HasOrdinaryClosedTryTarget(tail)
+                    && AttributeLiteral.TryNormalizeConstant(arg, out var constant)
+                    && atoms.TryAdd(key, (constant, tail)))
+                {
+                    continue;
+                }
+
+                if (row is not
+                    {
+                        Guard: { } guard,
+                        Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom selector }, Pattern.Variable field] }],
+                        Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom result }, Expr.Variable projected, var suffix] }
+                    } || IsWildcard(field) || projected.Name != field.Name || !IsDirectStateBif(guard, AutoImportNames.IsInteger, field.Name)
+                    || !AttributeLiteral.TryNormalizeConstant(suffix, out var literal) || !pairs.TryAdd(selector, (result, literal)))
+                {
+                    return false;
+                }
+            }
+
+            if (atoms.Count < 2 || pairs.Count < 2)
+            {
+                return false;
+            }
+
+            int compound = Label();
+            var tuples = Schedule(pairs.Keys);
+            int simple = Label();
+            var scalars = Schedule(atoms.Keys);
+            int miss = Label();
+            owner.Op(IsInteger, LabelTag, compound);
+            owner.Operand(XRegisterTag, 0);
+            EmitOwnedRecordHeap(3, 1);
+            EmitWrappingPair(tag, 0);
+            EmitTerminalCallTail(
+                normalize,
+                null,
+                false,
+                0
+            );
+            Mark(compound);
+            owner.Op(IsTuple, LabelTag, simple);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, miss);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitLiteralBranches(1, miss, tuples);
+            foreach (var (key, label) in tuples)
+            {
+                var (result, suffix) = pairs[(Atom)key];
+                Mark(label);
+                owner.Op(IsInteger, LabelTag, miss);
+                owner.Operand(XRegisterTag, 0);
+                EmitOwnedRecordHeap(4, 1);
+                owner.EmitTupleHeader(XRegisterTag, 3);
+                owner.LiteralOperand(result);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(suffix);
+                owner.instructions.WriteByte(Return);
+            }
+
+            Mark(simple);
+            EmitLiteralBranches(0, miss, scalars);
+            foreach (var (key, label) in scalars)
+            {
+                Mark(label);
+                var (argument, call) = atoms[(Atom)key];
+                owner.EmitConstant(argument, 0);
+                EmitTerminalCallTail(
+                    call,
+                    null,
+                    false,
+                    0
+                );
+            }
+
+            Mark(miss);
+            owner.EmitConstant(invalid, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            (Term Key, int Label)[] Schedule(IEnumerable<Atom> keys) =>
+                keys.OrderByDescending(key => key, Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)))
+                    .Select(key => ((Term)key, Label())).ToArray();
+        }
+
+        // A recursive tail edge adds no new normal return. All other
+        // results must be tuples. Arity alone must imply the expected
+        // tag, the integer projection and a bounded final element.
+        private bool ReadIntegerTriple(Expr.Call call, Atom tag, out ClosedInputRange range)
+        {
+            range = default;
+            if (!HasOrdinaryClosedTryTarget(call))
+            {
+                return false;
+            }
+
+            var target = localFunctions[(call.Function, call.Arguments.Count)];
+            bool hasTriple = false;
+            foreach (var row in target.Clauses)
+            {
+                if (row.Body is Expr.Call tail && tail.Function == target.Name && tail.Arguments.Count == target.Arity
+                    && HasOrdinaryClosedTryTarget(tail))
+                {
+                    continue;
+                }
+
+                if (row.Body is Expr.Tuple other && other.Items.Count != 3
+                    || row.Body is Expr.Literal { Value: TupleTerm literal } && literal.Items.Count != 3)
+                {
+                    continue;
+                }
+
+                if (row.Body is not Expr.Tuple { Items: [Expr.Literal { Value: Atom key }, var middle, var suffix] }
+                    || !tag.Equals(key) || !ReadBound(suffix, out long value)
+                    || !(ReadBound(middle, out _) || middle is Expr.Variable variable && row.Guard is { } guard
+                        && PredicateConjuncts(guard).Any(predicate => IsDirectStateBif(predicate, AutoImportNames.IsInteger, variable.Name))))
+                {
+                    return false;
+                }
+
+                range = hasTriple
+                    ? new(Math.Min(range.Minimum, value), Math.Max(range.Maximum, value))
+                    : new(value, value);
+                hasTriple = true;
+            }
+
+            return hasTriple;
+        }
+
+        private bool TryEmitNormalizedFieldTail(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 2 || !CanUseEntryTypeFacts() || recursiveClosure is not null
+                || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom record }, Pattern.Literal { Value: Atom key },
+                        Pattern.Variable payload]
+                    }, Pattern.Variable argument],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable input] } call,
+                        Clauses: [
+                        {
+                            Guard: { } guard, Patterns: [Pattern.Tuple
+                            {
+                                Items: [
+                                    Pattern.Literal { Value: Atom tag }, Pattern.Variable number, Pattern.Variable code]
+                            }],
+                            Body: Expr.Call { Arguments: [Expr.Variable port, Expr.Bits bits] } tail
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [
+                                Pattern.Literal { Value: Atom same }, var ignored, var discarded]
+                            }], Body: var invalid
+                        },
+                            var miss]
+                    }
+                } row]
+                || !DistinctBindings(
+                    payload,
+                    argument,
+                    number,
+                    code
+                ) || input.Name != argument.Name || port.Name != payload.Name
+                || !tag.Equals(same) || !IsWildcard(ignored) || !IsWildcard(discarded)
+                || !HasFreshIdentityExit(miss, payload, argument) || !HasOrdinaryClosedTryTarget(tail)
+                || !AttributeLiteral.TryNormalizeConstant(invalid, out var reject)
+                || !ReadRequestRange(PredicateConjuncts(guard).ToArray(), number.Name, out var limits)
+                || !ReadIntegerTriple(call, tag, out var codes))
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments.Count == 0 || segments.Any(part => part.Bytes is null &&
+                (part.Kind != BitSegmentTypes.Integer || part.Size is not Expr.Literal { Value: Integer }
+                    || part.Value is not Expr.Variable value || value.Name != number.Name && value.Name != code.Name)))
+            {
+                return false;
+            }
+
+            int outside = Label();
+            int forward = Label();
+            EmitDetailRecordTest(
+                0,
+                3,
+                record,
+                failure
+            );
+            owner.EmitTuplePart(0, 1, 2);
+            // The payload belongs to the live X prefix of the success frame.
+            owner.frameEntryTupleReads.Add((entries[(function.Name, function.Arity)], 0, 2, 3));
+            owner.EmitTuplePart(0, 2, 3);
+            owner.EmitAtomTest(2, key.Name, failure);
+            EmitFrameAllocation(4, 1);
+            SaveOutgoingX(3, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            var at = EmitBranchCall(call, location);
+            owner.Op(TestArity, LabelTag, forward);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.EmitTuplePart(0, 1, 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, outside);
+            owner.EmitTypedRegister(1, IntegerTypeBits);
+            owner.LiteralOperand(Term.I(limits.Minimum));
+            owner.Op(IsGreaterOrEqual, LabelTag, outside);
+            owner.LiteralOperand(Term.I(limits.Maximum));
+            owner.EmitTypedRegister(1, IntegerTypeBits, lower: limits.Minimum);
+            owner.EmitTuplePart(0, 2, 0);
+            owner.EmitArithmeticLine(bits.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                2,
+                BinaryConstructionResultUnit(segments),
+                1,
+                segments.Count
+            );
+            foreach (var segment in segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    bool first = ((Expr.Variable)segment.Value).Name == number.Name;
+                    var range = first ? limits : codes;
+                    owner.EmitTypedRegister(
+                        first ? 1 : 0,
+                        IntegerTypeBits,
+                        range.Minimum,
+                        range.Maximum
+                    );
+                    EmitDirectOperand(row, segment.Size);
+                }
+            }
+
+            Load(0);
+            EmitTerminalCallTail(
+                tail,
+                null,
+                true,
+                1
+            );
+            Mark(outside);
+            owner.EmitConstant(reject, 0);
+            owner.EmitFrameReturn(1);
+            Mark(forward);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
-            if (TryEmitSingleRecordRequest(function, failure) || TryEmitBoundedRecordRequest(function, failure)
+            if (TryEmitNormalizingDispatch(function) || TryEmitNormalizedFieldTail(function, failure)
+                || TryEmitSingleRecordRequest(function, failure) || TryEmitBoundedRecordRequest(function, failure)
                 || TryEmitProjectedBinaryTail(function, failure))
             {
                 return true;

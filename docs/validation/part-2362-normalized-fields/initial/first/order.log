@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: A guarded normalization must separate tuple and atom inputs and narrow tagged integer fields only for closed results.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyNormalizedFields()
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run()
+   at Program.<Main>$(String[] args)
+0/1 passed
