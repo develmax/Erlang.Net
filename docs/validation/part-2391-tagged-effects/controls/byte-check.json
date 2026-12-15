@@ -1,0 +1,106 @@
+[
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1_db.beam",
+    "Status": "Equal",
+    "Reference": "f31a79853e2b2289b735e239889c53efc22cc0566b417b4ff185410e2c10aca1",
+    "Generated": "f31a79853e2b2289b735e239889c53efc22cc0566b417b4ff185410e2c10aca1",
+    "OriginalBytes": 9220,
+    "GeneratedBytes": 9220
+  },
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_name.beam",
+    "Status": "Equal",
+    "Reference": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "Generated": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "OriginalBytes": 6764,
+    "GeneratedBytes": 6764
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_default_gl.beam",
+    "Status": "Equal",
+    "Reference": "df590c31ffd4398ebeaab7771c30c038b1b16f1687af7f48021d8359add9ba87",
+    "Generated": "df590c31ffd4398ebeaab7771c30c038b1b16f1687af7f48021d8359add9ba87",
+    "OriginalBytes": 4160,
+    "GeneratedBytes": 4160
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_telnet_client.beam",
+    "Status": "Equal",
+    "Reference": "7c269ec68fc7f4125540dccedce79378d19c2b590f64ce27bd8fab3c01ede0ea",
+    "Generated": "7c269ec68fc7f4125540dccedce79378d19c2b590f64ce27bd8fab3c01ede0ea",
+    "OriginalBytes": 14240,
+    "GeneratedBytes": 14240
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_gl.beam",
+    "Status": "Equal",
+    "Reference": "d70330ae86363f7268816a24833a0b6b72522916607a4edfd5a6633f7aebc0d6",
+    "Generated": "d70330ae86363f7268816a24833a0b6b72522916607a4edfd5a6633f7aebc0d6",
+    "OriginalBytes": 14824,
+    "GeneratedBytes": 14824
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_debugged.beam",
+    "Status": "Equal",
+    "Reference": "29c0ff2b8ad504aaf80ec1e4473222a12576c9a8bc485f57cd368f5e57a41beb",
+    "Generated": "29c0ff2b8ad504aaf80ec1e4473222a12576c9a8bc485f57cd368f5e57a41beb",
+    "OriginalBytes": 3724,
+    "GeneratedBytes": 3724
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_winman.beam",
+    "Status": "Equal",
+    "Reference": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "Generated": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "OriginalBytes": 7564,
+    "GeneratedBytes": 7564
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_timing.beam",
+    "Status": "Equal",
+    "Reference": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "Generated": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "OriginalBytes": 6020,
+    "GeneratedBytes": 6020
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_etcp.beam",
+    "Status": "Equal",
+    "Reference": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+    "Generated": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+    "OriginalBytes": 9700,
+    "GeneratedBytes": 9700
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\erts_literal_area_collector.beam",
+    "Status": "Equal",
+    "Reference": "e5912d848cef6599dbe539804aa814b9c1ad141a76600f74ef219b03c4a1d3b6",
+    "Generated": "e5912d848cef6599dbe539804aa814b9c1ad141a76600f74ef219b03c4a1d3b6",
+    "OriginalBytes": 6600,
+    "GeneratedBytes": 6600
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\erl_compile_server.beam",
+    "Status": "Equal",
+    "Reference": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "Generated": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "OriginalBytes": 13824,
+    "GeneratedBytes": 13824
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\file_server.beam",
+    "Status": "Equal",
+    "Reference": "93bd8819e23248907151ff4666c5c92ea5f84e743dde5a6f3410802a09428b1c",
+    "Generated": "93bd8819e23248907151ff4666c5c92ea5f84e743dde5a6f3410802a09428b1c",
+    "OriginalBytes": 11764,
+    "GeneratedBytes": 11764
+  },
+  {
+    "Beam": "lib\\os_mon-2.12\\ebin\\nteventlog.beam",
+    "Status": "Equal",
+    "Reference": "51b3ab239ae406d3046737a5c4cbc6da9b3fc35b4bdd32374e639b58b2b770ab",
+    "Generated": "51b3ab239ae406d3046737a5c4cbc6da9b3fc35b4bdd32374e639b58b2b770ab",
+    "OriginalBytes": 7980,
+    "GeneratedBytes": 7980
+  }
+]

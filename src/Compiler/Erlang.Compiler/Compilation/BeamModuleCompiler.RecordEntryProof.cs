@@ -3954,6 +3954,425 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // Partition the pattern matrix by arity, then by distinct literal
+        // tags. The default continuation is shared only when the original
+        // state is still in X1 on every failing edge.
+        private sealed record EffectRow(
+            Atom Tag,
+            Pattern.Tuple Input,
+            Pattern.Variable State,
+            Expr.Call Action,
+            Expr.Binary? SendEvent,
+            bool ProjectResult,
+            Term? Prefix,
+            Term? Operation,
+            Term? Reply,
+            (byte Test, string Name)[] Tests
+        );
+
+        private EffectRow? ReadEffectRow(Clause row, string continuation)
+        {
+            if (row is not
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, _, _, ..] } input, Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [var first, .., Expr.Call
+                        {
+                            Module: null, DynamicRemote: false,
+                            Arguments: [Expr.Variable final]
+                        } tail]
+                    } sequence
+                }
+                || tail.Function != continuation || input.Items.Count >= FirstReservedXRegister - 1 || IsWildcard(state))
+            {
+                return null;
+            }
+
+            var tests = new List<(byte, string)>();
+            if (row.Guard is not null && !Collect(row.Guard))
+            {
+                return null;
+            }
+
+            if (sequence.Items.Count == 2 && input.Items.Skip(1).All(item => item is Erlang.Pattern.Variable))
+            {
+                var args = input.Items.Skip(1).Cast<Pattern.Variable>().ToArray();
+                if (!DistinctBindings([.. args, state]))
+                {
+                    return null;
+                }
+
+                if (first is Expr.Call effect && final.Name == state.Name && MatchesVariables(effect.Arguments, args)
+                    && TryResolveOrdinaryCallTarget(effect, out _))
+                {
+                    return new(
+                        tag,
+                        input,
+                        state,
+                        effect,
+                        null,
+                        false,
+                        null,
+                        null,
+                        null,
+                        tests.ToArray()
+                    );
+                }
+
+                if (first is Expr.Match { Pattern: Pattern.Variable updated, Value: Expr.Call producer }
+                    && final.Name == updated.Name && DistinctBindings([.. args, state, updated])
+                    && MatchesVariables(producer.Arguments, [.. args, state]) && TryResolveOrdinaryCallTarget(producer, out _))
+                {
+                    return new(
+                        tag,
+                        input,
+                        state,
+                        producer,
+                        null,
+                        false,
+                        null,
+                        null,
+                        null,
+                        tests.ToArray()
+                    );
+                }
+
+                return null;
+            }
+
+            if (sequence.Items is not [Expr.Match { Value: Expr.Call call } match,
+                Expr.Binary
+                {
+                    Operator: ErlangOperators.Send, Left: Expr.Variable destination,
+                    Right: Expr.Tuple { Items: [var prefix, var operation, var payload, Expr.Variable token] }
+                } send, _]
+                || input.Items is not [_, var parameter, Pattern.Variable recipient, Pattern.Variable id]
+                || recipient.Name != destination.Name || token.Name != id.Name || !TryResolveOrdinaryCallTarget(call, out _)
+                || !TryFoldSourceConstant(prefix, out var head) || !TryFoldSourceConstant(operation, out var label))
+            {
+                return null;
+            }
+
+            Pattern.Variable[] parameters;
+            if (parameter is Pattern.Variable single)
+            {
+                parameters = [single];
+            }
+            else if (parameter is Pattern.Tuple { Items: [Pattern.Variable left, Pattern.Variable right] })
+            {
+                parameters = [left, right];
+            }
+            else
+            {
+                return null;
+            }
+
+            if (!MatchesVariables(call.Arguments, [.. parameters, state]))
+            {
+                return null;
+            }
+
+            if (match.Pattern is Pattern.Tuple { Items: [Pattern.Variable part, Pattern.Variable rest] }
+                && payload is Expr.Variable value && value.Name == part.Name && final.Name == rest.Name
+                && DistinctBindings([.. parameters, recipient, id, state, part, rest]) && HasFixedTupleCallResult(call, 2))
+            {
+                return new(
+                    tag,
+                    input,
+                    state,
+                    call,
+                    send,
+                    true,
+                    head,
+                    label,
+                    null,
+                    tests.ToArray()
+                );
+            }
+
+            if (match.Pattern is Pattern.Variable result && final.Name == result.Name
+                && DistinctBindings([.. parameters, recipient, id, state, result]) && TryFoldSourceConstant(payload, out var reply))
+            {
+                return new(
+                    tag,
+                    input,
+                    state,
+                    call,
+                    send,
+                    false,
+                    head,
+                    label,
+                    reply,
+                    tests.ToArray()
+                );
+            }
+
+            return null;
+
+            bool Collect(Expr test)
+            {
+                if (test is Expr.Binary { Operator: ErlangOperators.AndAlso } both)
+                {
+                    return Collect(both.Left) && Collect(both.Right);
+                }
+
+                if (test is not Expr.Call { Arguments: [Expr.Variable read] } guard || !owner.ResolvesErlangBif(guard)
+                    || TypeGuardOpcode(guard) is not (IsAtom or IsBoolean or IsPid or IsInteger or IsList)
+                    || !ClauseBindsName([input], read.Name))
+                {
+                    return false;
+                }
+
+                tests.Add((TypeGuardOpcode(guard), read.Name));
+
+                return true;
+            }
+        }
+
+        private bool TryEmitEffectMatrix(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || function.Clauses is not [_, _, ..,
+                {
+                    Guard: null, Patterns: [Pattern.Variable ignored, Pattern.Variable input],
+                    Body: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable saved] } finish
+                }]
+                || !IndependentVariables([ignored], input) || input.Name != saved.Name
+                || !entries.TryGetValue((finish.Function, 1), out int entry))
+            {
+                return false;
+            }
+
+            var rows = new List<EffectRow>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (ReadEffectRow(row, finish.Function) is not { } plan)
+                {
+                    return false;
+                }
+
+                rows.Add(plan);
+            }
+
+            var groups = rows.GroupBy(row => row.Input.Items.Count).OrderBy(group => group.Key).ToArray();
+            if (groups.Length < 2 || !rows.Any(row => row.SendEvent is not null))
+            {
+                return false;
+            }
+
+            foreach (var group in groups)
+            {
+                if (group.Count() == 1)
+                {
+                    var single = group.First();
+                    if (single.SendEvent is not null || single.Action.Arguments.Count != group.Key
+                        || single.Tests.Length >= group.Key - 1
+                        || !single.Tests.Select(test => test.Name).SequenceEqual(single.Input.Items.Skip(1)
+                            .Take(single.Tests.Length).Cast<Pattern.Variable>().Select(v => v.Name)))
+                    {
+                        return false;
+                    }
+                }
+                else if (group.Select(row => row.Tag).Distinct().Count() != group.Count())
+                {
+                    return false;
+                }
+            }
+
+            int target = owner.LocalCallTarget(finish.Function, 1, entry);
+            int failure = Label();
+            var branches = groups.Select(group => (Group: group, Start: Label())).ToArray();
+            owner.EmitTupleArityDispatch(failure, branches.Select(b => (b.Group.Key, b.Start)).ToArray());
+            foreach (var branch in branches.Reverse())
+            {
+                Mark(branch.Start);
+                var group = branch.Group;
+                if (group.Count() == 1)
+                {
+                    EmitEffectPrefix(group.First(), target, failure);
+                    continue;
+                }
+
+                int width = group.Key;
+                for (int column = 0; column < width; column++)
+                {
+                    owner.EmitTuplePart(0, column, column == width - 1 ? 0 : column + 2);
+                }
+
+                var arms = group.OrderBy(row => row.Tag, Comparer<Atom>.Create((x, y) => TermOrder.Compare(x, y, exact: true)))
+                    .Select(row => (Row: row, Start: Label())).ToArray();
+                EmitAtomMatrixSelection(2, failure, arms.Select(arm => (arm.Row.Tag, arm.Start)));
+                foreach (var arm in arms.Reverse())
+                {
+                    Mark(arm.Start);
+                    EmitSelectedEffect(arm.Row, target, failure);
+                }
+            }
+
+            Mark(failure);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitTailLocal(target, 1, null);
+
+            return true;
+        }
+
+        // Keep the source tuple live up to the last projection. A singleton
+        // tag can relinquish its temporary before any stack is reserved.
+        private void EmitEffectPrefix(EffectRow row, int target, int failure)
+        {
+            int width = row.Input.Items.Count;
+            owner.EmitTuplePart(0, 0, 2);
+            EmitColumnComparison(2, row.Tag, failure);
+            int proved = row.Tests.Length;
+            for (int i = 0; i < proved; i++)
+            {
+                owner.EmitTuplePart(0, i + 1, i + 2);
+                EmitProjectionTest(row.Tests[i].Test, i + 2, failure);
+            }
+
+            EmitFrameAllocation(proved + 2, 0);
+            for (int i = proved + 1; i < width; i++)
+            {
+                owner.EmitTuplePart(0, i, i == width - 1 ? 0 : i + 1);
+            }
+
+            var moves = Enumerable.Range(0, width - 2).Select(i => (i, i + 2)).ToList();
+            moves.Add((width - 2, 0));
+            moves.Add((width - 1, 1));
+            owner.EmitOrderedTailMoves(moves, []);
+            EmitBranchCall(row.Action, location);
+            EmitTailLocal(target, 1, 0);
+        }
+
+        private void EmitSelectedEffect(EffectRow row, int target, int failure)
+        {
+            int width = row.Input.Items.Count;
+            var fields = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int i = 1; i < width; i++)
+            {
+                if (row.Input.Items[i] is Pattern.Variable v)
+                {
+                    fields.Add(v.Name, i == width - 1 ? 0 : i + 2);
+                }
+            }
+
+            var pair = row.Input.Items[1] as Pattern.Tuple;
+            if (pair is not null)
+            {
+                EmitTupleShapeTest(
+                    XRegisterTag,
+                    3,
+                    2,
+                    failure
+                );
+                fields.Add(((Pattern.Variable)pair.Items[0]).Name, 2);
+                fields.Add(((Pattern.Variable)pair.Items[1]).Name, 3);
+            }
+
+            int projected = 0;
+            foreach (var test in row.Tests)
+            {
+                int reg = fields[test.Name];
+                if (pair is not null && reg is 2 or 3)
+                {
+                    ProjectThrough(reg - 1);
+                }
+
+                EmitProjectionTest(test.Test, reg, failure);
+            }
+
+            if (pair is not null)
+            {
+                ProjectThrough(2);
+            }
+
+            if (row.SendEvent is null)
+            {
+                bool keep = row.Action.Arguments.Count < width;
+                EmitFrameAllocation(width + 1, keep ? 1 : 0);
+                if (keep)
+                {
+                    SaveOutgoingX(1, 0);
+                }
+
+                fields.Add(row.State.Name, 1);
+                var moves = row.Action.Arguments.Cast<Expr.Variable>()
+                    .Select((arg, i) => (Destination: i, Source: fields[arg.Name]))
+                    .Where(move => move.Destination != move.Source).ToList();
+                owner.EmitOrderedTailMoves(moves, []);
+                EmitBranchCall(row.Action, location);
+                if (keep)
+                {
+                    ReloadOutgoingY(0, 0);
+                }
+
+                EmitTailLocal(target, 1, keep ? 1 : 0);
+
+                return;
+            }
+
+            EmitFrameAllocation(width + 1, 2);
+            SaveOutgoingX(4, 0);
+            SaveOutgoingX(0, 1);
+            if (pair is null)
+            {
+                owner.MoveToX0(XRegisterTag, 3);
+            }
+            else
+            {
+                owner.EmitOrderedTailMoves([(0, 2), (1, 3), (2, 1)], []);
+            }
+
+            var at = EmitBranchCall(row.Action, location);
+            EmitOwnedRecordHeap(5, 1);
+            if (row.ProjectResult)
+            {
+                owner.EmitTuplePart(0, 0, 1);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 4, 1);
+            owner.LiteralOperand(row.Prefix!);
+            owner.LiteralOperand(row.Operation!);
+            if (row.ProjectResult)
+            {
+                owner.Operand(XRegisterTag, 1);
+            }
+            else
+            {
+                owner.LiteralOperand(row.Reply!);
+            }
+
+            owner.Operand(YRegisterTag, 1);
+            SaveOutgoingX(0, 1);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 1);
+            EmitMessageSource(row.SendEvent, at);
+            if (row.ProjectResult)
+            {
+                EmitSavedTuplePart(
+                    0,
+                    1,
+                    XRegisterTag,
+                    0
+                );
+            }
+            else
+            {
+                ReloadOutgoingY(0, 0);
+            }
+
+            EmitTailLocal(target, 1, 1);
+
+            void ProjectThrough(int end)
+            {
+                while (projected < end)
+                {
+                    owner.EmitTuplePart(3, projected, projected + 2);
+                    projected++;
+                }
+            }
+        }
+
         private bool TryEmitProjectedRecordBranches(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
@@ -3971,7 +4390,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 4 => !function.IsInlineFailure && (TryEmitCountedInitialization(function) || TryEmitCountedCursor(function) || TryEmitMonitorArms(function)),
                 1 => TryEmitProjectedMembershipChain(function) || TryEmitEmptyRecordForward(function),
-                2 => TryEmitReferenceRemoval(function) || TryEmitProtectedListChange(function) || TryEmitProjectedRecordPipeline(function) || TryEmitRecordConsUpdates(function),
+                2 => TryEmitEffectMatrix(function) || TryEmitReferenceRemoval(function) || TryEmitProtectedListChange(function) || TryEmitProjectedRecordPipeline(function) || TryEmitRecordConsUpdates(function),
                 3 => TryEmitGuardedContinuation(function) || TryEmitSavedListPrefixes(function) || TryEmitMappedListEffects(function) || TryEmitRecordScans(function),
                 _ => false
             };
@@ -4102,15 +4521,15 @@ internal sealed partial class BeamModuleCompiler
                 if (predicate is not { Module: null, DynamicRemote: false, Arguments: [Expr.Variable arg] }
                     || arg.Name != state.Name || !localFunctions.TryGetValue((predicate.Function, 1), out var helper)
                     || owner.IsDeclaredNative((predicate.Function, 1)) || helper.Clauses is not [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable variable],
-                            Body: Expr.Binary { Operator: ErlangOperators.OrElse } choice
-                        }] || ReadProjectedMembership(
-                            helper,
-                            0,
-                            variable,
-                            choice.Left
-                        ) is null
+                    {
+                        Guard: null, Patterns: [Pattern.Variable variable],
+                        Body: Expr.Binary { Operator: ErlangOperators.OrElse } choice
+                    }] || ReadProjectedMembership(
+                        helper,
+                        0,
+                        variable,
+                        choice.Left
+                    ) is null
                     || ReadProjectedMembership(
                         helper,
                         0,
@@ -4868,13 +5287,13 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable target, Fields: [
-                        {
-                            Value: Expr.Call
                             {
-                                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
-                                Arguments: [Expr.Variable reversed]
-                            } finish
-                        }]
+                                Value: Expr.Call
+                                {
+                                    Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                                    Arguments: [Expr.Variable reversed]
+                                } finish
+                            }]
                     } end
                 }
             ] || !DistinctBindings(

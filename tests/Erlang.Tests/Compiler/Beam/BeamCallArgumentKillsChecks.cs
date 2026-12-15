@@ -17258,6 +17258,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRoutedEffects = "Dispatch tagged requests before allocating frames for the selected effects.";
+
+    private static void VerifyRoutedEffects()
+    {
+        const string source = """
+            -module(routed_effects).
+            -export([route/2]).
+            route({left,K,P,R},S) when is_atom(K), is_pid(P) ->
+                {A,T}=pair(K,S),
+                P ! {got,left,A,R},
+                finish(T);
+            route({right,K,P,R},S) when is_atom(K), is_pid(P) ->
+                {A,T}=other(K,S),
+                P ! {got,right,A,R},
+                finish(T);
+            route({record,{K,B},P,R},S) when is_atom(K), is_boolean(B), is_pid(P) ->
+                T=update(K,B,S),
+                P ! {got,record,done,R},
+                finish(T);
+            route({long,K,P,X,R},S) when is_atom(K), is_pid(P) ->
+                T=all(K,P,X,R,S),
+                finish(T);
+            route({note,K,X,Y},S) ->
+                note(K,X,Y),
+                finish(S);
+            route(_Other,S) -> finish(S).
+            pair(K,S) -> put(first,K), {K,[K|S]}.
+            other(K,S) -> put(second,K), {ok,[other|S]}.
+            update(K,B,S) -> put(K,B), [B|S].
+            all(K,P,X,R,S) -> put(K,{P,X,R}), [X|S].
+            note(K,X,Y) -> put(K,{X,Y}).
+            finish(S) -> lists:reverse(S).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "routed_effects.erl"));
+        var body = Body("route");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 3
+            || body.Count(op => Opcode(op) == Swap) != 4
+            || body.Count(op => Opcode(op) == Send) != 3)
+        {
+            throw new InvalidOperationException(WrongRoutedEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRoutedEffects);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24884,6 +24937,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCountedQueue();
         VerifyGuardedCursor();
         VerifyNotifyWait();
+        VerifyRoutedEffects();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

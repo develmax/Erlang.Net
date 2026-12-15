@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2391 matched 1574/1649 normalized functions, 42/48 files plus 13/13 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2391-tagged-effects/README.md).
+
 Part 2390 matched 1573/1649 normalized functions, 42/48 files plus 17/17 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2390-monitor-joins/README.md).
 
 Part 2389 matched 1572/1649 normalized functions, 42/48 files plus 25/25 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2389-guarded-cursor/README.md).

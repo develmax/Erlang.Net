@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2391. handle_request/2 now agrees. [Validation](validation/part-2391-tagged-effects/README.md).
+
 Part 2390. test_progress/4 now agrees. [Validation](validation/part-2390-monitor-joins/README.md).
 
 Part 2389. do_finish_after_on_load/3 and cpc_make_requests/4 now agree. [Validation](validation/part-2389-guarded-cursor/README.md).
