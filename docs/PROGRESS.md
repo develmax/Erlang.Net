@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2262 reached 1325/1649 normalized functions. Whole files remain 31/48 and 76/76 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
 Part 2261 reached 1323/1649 normalized functions. Whole files remain 31/48 and 80/80 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2261-tagged-field-updates/README.md).
 
 Part 2260 reached 1321/1649 normalized functions. Whole files remain 31/48 and 50/50 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2260-retained-tuple-roots/README.md).

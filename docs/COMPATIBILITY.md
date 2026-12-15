@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2262 aligns two queue updates in eunit_server. The complete image still differs. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
 Part 2261 aligns eunit_server watch insertion and deletion. The complete image still differs. [Validation](validation/part-2261-tagged-field-updates/README.md).
 
 Part 2260 covers retained inputs and tuple construction on diameter_dist and eunit_server. Both complete images still differ. [Validation](validation/part-2260-retained-tuple-roots/README.md).

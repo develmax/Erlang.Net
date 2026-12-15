@@ -14774,6 +14774,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongStagedRecordUpdates = "Record continuations must retain only the carrier after the last payload read.";
+
+    private static void VerifyStagedRecordUpdates()
+    {
+        const string source = """
+            -module(staged_record).
+            -export([push/4,next/3]).
+            -record(bucket,{jobs,backlog}).
+            push(Job,Pid,Ref,S) ->
+                case dict:size(S#bucket.jobs) of
+                    0 -> go(Job,Pid,Ref,S);
+                    _ -> S#bucket{backlog=queue:in({Job,Pid,Ref},S#bucket.backlog)}
+                end.
+            go(Job,Pid,Ref,S) -> Pid ! {Job,Ref}, S.
+            next(Pid,X,S) ->
+                case queue:is_empty(S#bucket.backlog) of
+                    true -> start(Pid,X);
+                    false -> ok
+                end,
+                S#bucket{backlog=queue:in({Pid,X},S#bucket.backlog)}.
+            start(Pid,X) -> Pid ! X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "staged_record.erl"));
+        foreach (string name in new[] { "push", "next" })
+        {
+            var body = Body(name);
+            if (body.Count(i => Opcode(i) == IsTaggedTuple) != 1
+                || body.Count(i => Opcode(i) == BadRecord) != 1
+                || body.Count(i => Opcode(i) == UpdateRecord) != 1
+                || !body.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").Last()) == 1))
+            {
+                throw new InvalidOperationException(WrongStagedRecordUpdates);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRoutedFieldUpdates = "Tag selection must precede allocation and retain a badrecord exit for each source field.";
 
     private static void VerifyRoutedFieldUpdates()
@@ -17486,6 +17531,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallConstructors();
         VerifyConstructedRoots();
         VerifyRoutedFieldUpdates();
+        VerifyStagedRecordUpdates();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

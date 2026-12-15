@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2262 reuses the record test, tuple projection, frame trim and record update writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
 Part 2261 reuses the atom matrix, tuple projection, checked record update and cold failure writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2261-tagged-field-updates/README.md).
 
 Part 2260 reuses frame interval mapping, checked tuple writes and framed tails against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2260-retained-tuple-roots/README.md).

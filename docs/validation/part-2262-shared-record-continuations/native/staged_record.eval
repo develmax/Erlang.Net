@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=staged_record,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),D=dict:new(),Q=queue:new(),S={bucket,D,Q},Ref=make_ref(),
+S=M:push(x,P,Ref,S),receive {x,Ref}->ok after 200->halt(1) end,
+D1=dict:store(key,1,D),{bucket,D1,Q1}=M:push(y,P,Ref,{bucket,D1,Q}),[{y,P,Ref}]=queue:to_list(Q1),
+{bucket,D,Q2}=M:next(P,one,S),receive one->ok after 200->halt(2) end,
+{bucket,D,Q3}=M:next(P,two,{bucket,D,Q2}),[{P,one},{P,two}]=queue:to_list(Q3),receive two->halt(3) after 0->ok end,
+try M:next(P,x,invalid) of _->halt(4) catch error:{badrecord,invalid}->ok end,
+try M:push(x,P,Ref,invalid) of _->halt(5) catch error:{badrecord,invalid}->ok end,io:format("ok~n"),halt().

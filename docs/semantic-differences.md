@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2262 keeps a record proof across calls when the binding is unchanged. The final queue update retains a single Y slot. [Validation](validation/part-2262-shared-record-continuations/README.md).
+
 Part 2261 preserves function_clause before selecting a record and badrecord after a matching tag. Only a proven source projection uses the shared record update plan. [Validation](validation/part-2261-tagged-field-updates/README.md).
 
 Part 2260 distinguishes incoming arguments from call results in Y assignment. A call between the nil test and tuple construction still needs a saved result. [Validation](validation/part-2260-retained-tuple-roots/README.md).

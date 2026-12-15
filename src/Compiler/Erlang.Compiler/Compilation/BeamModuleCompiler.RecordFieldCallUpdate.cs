@@ -140,6 +140,163 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
+        // A field read common to both paths proves the record before
+        // the first call. Keep the carrier at the bottom of the frame
+        // until the other inputs have been consumed by the tuple.
+        private bool TryEmitSharedRecordContinuation(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Arity < 2 || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [{ Guard: null } row] || row.Patterns.Any(pattern => pattern is not Erlang.Pattern.Variable))
+            {
+                return false;
+            }
+
+            Expr.Case decision;
+            Expr.RecordUpdate update;
+            Expr.Call selected;
+            Term? literal = null;
+            if (row.Body is Expr.Case
+                {
+                    Clauses: [
+                    { Guard: null, Patterns: [Erlang.Pattern.Literal key], Body: Expr.Call transfer },
+                    { Guard: null, Patterns: [var fallback], Body: Expr.RecordUpdate change }
+                    ]
+                } tail && (IsWildcard(fallback) || fallback is Erlang.Pattern.Any))
+            {
+                decision = tail;
+                selected = transfer;
+                update = change;
+                literal = key.Value;
+            }
+            else if (row.Body is Expr.Sequence { Items: [Expr.Case choice, Expr.RecordUpdate continuation] }
+                && ReadBooleanBranches(choice, out var yes, out var no)
+                && yes is Expr.Call effect && TryFoldSourceConstant(no, out _))
+            {
+                decision = choice;
+                selected = effect;
+                update = continuation;
+            }
+            else
+            {
+                return false;
+            }
+
+            var arguments = row.Patterns.Cast<Erlang.Pattern.Variable>().ToArray();
+            int width = arguments.Length;
+            int last = width - 1;
+            if (!DistinctBindings(arguments) || decision.Value is not Expr.Call
+                {
+                    Arguments: [Expr.RecordAccess { Value: Expr.Variable source } initial]
+                } inspect || source.Name != arguments[last].Name
+                || update is not
+                {
+                    Value: Expr.Variable state,
+                    Fields: [
+                    {
+                        Index: var field, Value: Expr.Call
+                        {
+                            Arguments: [Expr.Tuple payload, Expr.RecordAccess { Value: Expr.Variable record } access]
+                        } insert
+                    }]
+                } || source.Name != state.Name || source.Name != record.Name
+                || initial.Name != update.Name || initial.Arity != update.Arity
+                || access.Name != update.Name || access.Arity != update.Arity
+                || !MatchesVariables(payload.Items, arguments[..last])
+                || !MatchesVariables(selected.Arguments, literal is null ? arguments[..last] : arguments)
+                || !TryResolveOrdinaryCallTarget(inspect, out _)
+                || !TryResolveOrdinaryCallTarget(selected, out var module)
+                || !TryResolveOrdinaryCallTarget(insert, out _))
+            {
+                return false;
+            }
+
+            int invalid = Label();
+            int next = Label();
+            owner.EmitRecordTest(
+                invalid,
+                XRegisterTag,
+                last,
+                Term.A(initial.Name),
+                initial.Arity
+            );
+            EmitFrameAllocation(width, width);
+            for (int i = last; i >= 0; i--)
+            {
+                SaveOutgoingX(i, last - i);
+            }
+
+            owner.EmitTuplePart(last, initial.Index, 0);
+            var inspected = EmitBranchCall(inspect, location);
+            int unexpected = 0;
+            if (literal is null)
+            {
+                unexpected = Label();
+                EmitBooleanSelector(Label(), next, unexpected);
+            }
+            else
+            {
+                owner.Op(ExactEqualTest, LabelTag, next);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(literal);
+            }
+
+            for (int i = selected.Arguments.Count - 1; i >= 0; i--)
+            {
+                ReloadOutgoingY(last - i, i);
+            }
+
+            if (literal is null)
+            {
+                EmitBranchCall(selected, inspected);
+            }
+            else
+            {
+                if (module is not null)
+                {
+                    owner.EmitCallLine(selected, inspected);
+                }
+
+                EmitTerminalCallTail(
+                    selected,
+                    module,
+                    true,
+                    width
+                );
+            }
+
+            Mark(next);
+            EmitOwnedRecordHeap(last + 1, 0);
+            owner.EmitTupleHeader(XRegisterTag, last);
+            for (int i = last; i > 0; i--)
+            {
+                owner.Operand(YRegisterTag, i);
+            }
+
+            EmitSavedRecordField(0, access.Index, 1);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                last
+            );
+            EmitRangeTrim(last, 1);
+            EmitBranchCall(insert, owner.lastEmittedLine);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitSavedRecordUpdate(update.Arity, field);
+            owner.EmitFrameReturn(1);
+            if (literal is null)
+            {
+                Mark(unexpected);
+                owner.EmitLine(inspected);
+                owner.Op(CaseEnd, XRegisterTag, 0);
+            }
+
+            EmitProjectionRecordError(initial, last, invalid);
+
+            return true;
+        }
+
         // Test the tag column before opening a frame. A bad record belongs
         // to the selected clause, while an unknown tag is a function_clause.
         private bool TryEmitTaggedRecordCalls(FunctionDefinition function, int failure)
