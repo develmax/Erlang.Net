@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2359 reuses binary segment packing and literal dispatch following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2359-projected-binaries/README.md).
+
 Part 2358 reuses terminal construction plans, binary fold segments and the local call walk following Apache-2.0 OTP beam_ssa_destructive_update, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2358-receive-accumulator/README.md).
 
 Part 2357 reuses terminal construction plans following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2357-protected-values/README.md).

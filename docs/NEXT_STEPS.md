@@ -1,5 +1,7 @@
 # Next steps
 
+Check shared guarded record prefixes and integer bounds. [Validation](validation/part-2359-projected-binaries/README.md).
+
 Check port cleanup, private call continuations and exception paths. [Validation](validation/part-2358-receive-accumulator/README.md).
 
 Check writable binary seeds and receiving loops. [Validation](validation/part-2357-protected-values/README.md).

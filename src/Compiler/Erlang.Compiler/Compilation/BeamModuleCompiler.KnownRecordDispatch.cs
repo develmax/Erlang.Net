@@ -163,8 +163,204 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitProjectedBinaryTail(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Arity < 2 || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [
+                { Guard: null, Patterns: [Pattern.Tuple input, ..] } first,
+                { Guard: null } fallback]
+                || !HasTupleTag(input, out var tag)
+                || !AttributeLiteral.TryNormalizeConstant(fallback.Body, out var other))
+            {
+                return false;
+            }
+
+            int[] fields = Enumerable.Range(1, input.Items.Count - 1).Where(i => !IsWildcard(input.Items[i])).ToArray();
+            if (fields is not [var test, var projection]
+                || input.Items[test] is not Pattern.Literal { Value: Atom key }
+                || input.Items[projection] is not Pattern.Variable payload
+                || first.Patterns.Skip(1).Any(p => p is not Erlang.Pattern.Variable)
+                || !HasDistinctTerminalBindings(first.Patterns.Skip(1).Cast<Pattern.Variable>().Select(p => p.Name).Append(payload.Name)))
+            {
+                return false;
+            }
+
+            bool open = HasUnconditionalParameters(fallback);
+            if (!open && (fallback.Patterns is not [Pattern.Tuple retry, ..]
+                || retry.Items.Count != input.Items.Count || !HasTupleTag(retry, out var same) || !same.Equals(tag)
+                || retry.Items.Skip(1).Any(p => !IsWildcard(p))
+                || fallback.Patterns.Skip(1).Any(p => p is not Erlang.Pattern.Variable)
+                || !HasDistinctTerminalBindings(fallback.Patterns.Skip(1).Cast<Pattern.Variable>().Select(p => p.Name))))
+            {
+                return false;
+            }
+
+            Expr.Bits prefix;
+            int selector = -1;
+            Term? missing = null;
+            Expr.Call? tail = null;
+            var branches = new Dictionary<Atom, (Expr.Call Call, Expr.Bits Bits, List<BinaryConstructionSegment> Parts)>();
+            if (first.Body is Expr.Call { Arguments: [Expr.Variable arg, Expr.Bits bits] } direct
+                && arg.Name == payload.Name && HasOrdinaryClosedTryTarget(direct))
+            {
+                prefix = bits;
+                tail = direct;
+            }
+            else if (first.Body is Expr.Sequence
+            {
+                Items: [
+                Expr.Match { Pattern: Pattern.Variable saved, Value: Expr.Bits pre },
+                Expr.Case { Value: Expr.Variable choice, Clauses: var rows }]
+            }
+                && !IsWildcard(saved) && saved.Name != payload.Name && FindParameterIndex(first, saved.Name) < 0
+                && rows.Count >= 3 && rows[^1] is { Guard: null, Patterns: [var unused] } last
+                && IsWildcard(unused) && AttributeLiteral.TryNormalizeConstant(last.Body, out missing))
+            {
+                prefix = pre;
+                selector = FindParameterIndex(first, choice.Name);
+                if (selector <= 1)
+                {
+                    return false;
+                }
+
+                foreach (var row in rows.SkipLast(1))
+                {
+                    if (row is not
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom literal }],
+                            Body: Expr.Call { Arguments: [Expr.Variable field, Expr.Bits appended] } call
+                        }
+                        || field.Name != payload.Name || !HasOrdinaryClosedTryTarget(call)
+                        || appended.Segments.Count < 2 || !IsFoldSource(appended.Segments[0], saved.Name)
+                        || ReadBinaryConstruction(appended) is not [{ Kind: BinaryAppendSegment }, _, ..] parts
+                        || parts.Skip(1).Any(segment => segment.Bytes is null)
+                        || !branches.TryAdd(literal, (call, appended, parts)))
+                    {
+                        return false;
+                    }
+                }
+            }
+            else
+            {
+                return false;
+            }
+
+            var values = ReadBinaryConstruction(prefix);
+            if (values.Count == 0 || values.Any(segment => segment.Bytes is null
+                && (segment.Kind != BitSegmentTypes.Integer || segment.Size is not Expr.Literal { Value: Integer }
+                    || segment.Value is not Expr.Variable value || FindParameterIndex(first, value.Name) < 1))
+                || BinaryConstructionResultUnit(values) != BitSyntaxDefaults.BinaryUnit)
+            {
+                return false;
+            }
+
+            // The selector and all segment operands must survive the GC
+            // point. Delay the payload projection until the binary is ready.
+            int live = Math.Max(
+                selector + 1,
+                values.Where(segment => segment.Bytes is null)
+                .Select(segment => ArgumentRegister(first, ((Expr.Variable)segment.Value).Name) + 1)
+                .DefaultIfEmpty(1).Max()
+            );
+            var ordered = branches.OrderByDescending(pair => pair.Key,
+                Comparer<Atom>.Create((left, right) => TermOrder.Compare(left, right, exact: true))).ToArray();
+            int[] labels = ordered.Select(_ => Label()).ToArray();
+            int invalid = tail is null ? Label() : 0;
+            int rejected = Label();
+            EmitDetailRecordTest(
+                0,
+                input.Items.Count,
+                tag,
+                open ? rejected : failure
+            );
+            owner.EmitTuplePart(0, test, function.Arity);
+            owner.EmitAtomTest(function.Arity, key.Name, rejected);
+
+            var at = location;
+            owner.EmitArithmeticLine(prefix.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                live,
+                BitSyntaxDefaults.BinaryUnit,
+                1,
+                values.Count
+            );
+            foreach (var segment in values)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    EmitDirectOperand(first, segment.Value);
+                    EmitDirectOperand(first, segment.Size);
+                }
+            }
+
+            owner.EmitTuplePart(0, projection, 0);
+            if (tail is not null)
+            {
+                EmitTerminalCallTail(
+                    tail,
+                    null,
+                    false,
+                    0
+                );
+            }
+            else
+            {
+                EmitLiteralBranches(selector, invalid, ordered.Select((pair, index) => ((Term)pair.Key, labels[index])).ToArray());
+                for (int index = 0; index < ordered.Length; index++)
+                {
+                    Mark(labels[index]);
+                    var (call, appended, parts) = ordered[index].Value;
+                    var previous = at;
+                    owner.EmitArithmeticLine(appended.SourceLine, ref previous);
+                    owner.BeginBinaryConstruction(
+                        0,
+                        2,
+                        BitSyntaxDefaults.BinaryUnit,
+                        1,
+                        parts.Count
+                    );
+                    EmitFoldSegment(
+                        BinaryAppendSegment,
+                        1,
+                        XRegisterTag,
+                        1,
+                        true
+                    );
+                    foreach (var segment in parts.Skip(1))
+                    {
+                        EmitBinaryConstructionSegment(segment);
+                    }
+
+                    EmitTerminalCallTail(
+                        call,
+                        null,
+                        false,
+                        0
+                    );
+                }
+
+                Mark(invalid);
+                owner.EmitConstant(missing!, 0);
+                owner.instructions.WriteByte(Return);
+            }
+
+            Mark(rejected);
+            owner.EmitConstant(other, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
+            if (TryEmitProjectedBinaryTail(function, failure))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
                 || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [{ Guard: null, Patterns: [Pattern.Tuple tuple, ..] }, _, ..]

@@ -16355,6 +16355,50 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongPacketFields = "A checked record can retain its carrier across a binary construction and avoid a stack frame.";
+
+    private static void VerifyPacketFields()
+    {
+        const string source = """
+            -module(packet_fields).
+            -export([write/3,pick/4,open/3]).
+            -record(packet,{kind,key}).
+            write(#packet{kind=ready,key=Key},A,B) ->
+                send(Key,<<42,A:16/signed,B:32>>);
+            write(#packet{},_,_) -> {error,closed}.
+            pick(#packet{kind=ready,key=Key},A,B,Choice) ->
+                Payload = <<9,A:16,B:16>>,
+                case Choice of
+                    small -> send(Key,<<Payload/binary,1:16>>);
+                    large -> send(Key,<<Payload/binary,2:16>>);
+                    medium -> send(Key,<<Payload/binary,3:16>>);
+                    _ -> unknown
+                end;
+            pick(#packet{},_,_,_) -> {error,closed}.
+            open(#packet{kind=ready,key=Key},A,B) -> send(Key,<<42,A:16,B:32>>);
+            open(_,_,_) -> unknown.
+            send(K,Bin) -> {K,Bin}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "packet_fields.erl"));
+        if (new[] { "write", "pick" }.Any(name => Body(name).Any(i => Opcode(i) is Allocate or AllocateHeap))
+            || Body("pick").Count(i => Opcode(i) == CreateBinary) != 4
+            || Array.FindIndex(Body("pick"), i => Opcode(i) == CreateBinary)
+                >= Array.FindIndex(Body("pick"), i => Opcode(i) == SelectValue)
+            || Body("write").Count(i => Opcode(i) == IsTaggedTuple) != 1)
+        {
+            throw new InvalidOperationException(WrongPacketFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongReceivedChunks = "Only an unescaped receiver with fresh inputs can own a writable binary.";
 
     private static void VerifyReceivedChunks()
@@ -22918,6 +22962,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyPacketFields();
         VerifyReceivedChunks();
         VerifyProtectedValues();
         VerifyGuardedForward();

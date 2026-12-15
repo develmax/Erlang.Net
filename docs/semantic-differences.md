@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2359 keeps the carrier live across binary construction and consumes it after the GC point. [Validation](validation/part-2359-projected-binaries/README.md).
+
 Part 2358 requires a fresh writable seed on every nonrecursive edge. [Validation](validation/part-2358-receive-accumulator/README.md).
 
 Part 2357 removes identity tests only with an exhaustive final clause. [Validation](validation/part-2357-protected-values/README.md).
