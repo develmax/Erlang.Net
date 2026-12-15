@@ -1,5 +1,7 @@
 # Next steps
 
+Extend the proven pair continuation to callbacks between projection and the final consumer. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
 Audit values retained across retry paths, binary concatenation and error construction. [Validation](validation/part-2384-projected-map/README.md).
 
 Audit guarded projection from stack frames and the map default continuation. [Validation](validation/part-2383-finite-retry/README.md).

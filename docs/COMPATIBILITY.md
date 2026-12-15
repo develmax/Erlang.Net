@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2385 checks the following behavior. The fixture checks cached and missing values, setup effects, success, wrong cases, conversion failure, two retry choices, preserved errors, both conditional logging outcomes and a binary append. Public calls check the cached value, invalid paths and a failed lookup including cause and stack line. The Windows VM does not execute the macOS branch. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
 Part 2384 checks the following behavior. Fixture checks both literal cases, all tagged arities, badmap, missing and unexpected keys and malformed input. Public calls exercise both constants, all tagged descriptions, missing cause and empty stack. [Validation](validation/part-2384-projected-map/README.md).
 
 Part 2383 checks the following behavior. The fixture exercises skip, success, replacement, failed matches, an unknown classifier and an improper tail. The public path covers an empty list, a missing file, a non-certificate file and an empty directory. [Validation](validation/part-2383-finite-retry/README.md).

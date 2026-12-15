@@ -16835,6 +16835,129 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongJoinedRetry = "Reuse the retry frame and keep only the live payload across the next call.";
+
+    private static void VerifyJoinedRetry()
+    {
+        const string source = """
+            -module(retry_path).
+            -on_load(init/0).
+            -export([cached/0,stage/0,read/1,query/0,deliver/3,collect/0,enabled/2,report/4,probe/0,base/1,join/1,attempt/2,platform/0,arch/1,find/2]).
+            init() -> ok.
+            probe() ->
+                Base = ?MODULE:base(root),
+                Name = "demo",
+                Full = ?MODULE:join([Base,"sub",Name]),
+                case ?MODULE:attempt(Full,0) of
+                    done -> done;
+                    {failed,{retry,_}} = Failure ->
+                        Arch = case ?MODULE:platform() of
+                            {local,_} -> native;
+                            _ -> ?MODULE:arch(other)
+                        end,
+                        Dir = ?MODULE:join([Base,"sub",Arch]),
+                        Candidate = ?MODULE:find(?MODULE:join([Dir,Name ++ "*"]),loader),
+                        case Candidate of
+                            [] -> Failure;
+                            _ ->
+                                Path = ?MODULE:join([Dir,Name]),
+                                ?MODULE:attempt(Path,0)
+                        end;
+                    Other -> Other
+                end.
+            base(root) -> top.
+            join(Parts) -> Parts.
+            attempt([top,_,_],0) -> get(initial);
+            attempt([Path,_],0) -> {ok,Path}.
+            platform() -> get(platform).
+            arch(other) -> fallback.
+            find(_,loader) -> get(files).
+            cached() ->
+                case ?MODULE:read(cache) of
+                    empty ->
+                        _ = ?MODULE:stage(),
+                        R = case ?MODULE:query() of
+                            {item,V} -> use([V]);
+                            absent -> fallback()
+                        end,
+                        case R of
+                            ok -> ?MODULE:read(result);
+                            {failed,Why} ->
+                                ?MODULE:deliver({reason,convert(Why)},none,[{detail,#{cause=>Why,module=>?MODULE}}])
+                        end;
+                    Hit -> Hit
+                end.
+            read(Key) -> get(Key).
+            stage() -> put(staged,true).
+            query() -> get(query).
+            use([V]) -> V.
+            fallback() -> ok.
+            convert(crash) -> erlang:error(bad);
+            convert(V) -> {converted,V}.
+            deliver(A,B,C) -> {A,B,C}.
+            collect() ->
+                A = first,
+                case piece(A) of
+                    {pass,X} ->
+                        B = second,
+                        case piece(B) of
+                            {pass,Y} ->
+                                finish(<<X/binary,Y/binary>>);
+                            Error ->
+                                case ?MODULE:enabled(level,context) of
+                                    true -> ?MODULE:report(meta,level,fmt,[Error]);
+                                    false -> ok
+                                end,
+                                finish(X)
+                        end;
+                    Error -> Error
+                end.
+            piece(Key) ->
+                case ?MODULE:read(Key) of
+                    a -> {pass,<<1>>};
+                    b -> {pass,<<2>>};
+                    _ -> {failed,Key}
+                end.
+            finish(X) -> {got,X}.
+            enabled(_,_) -> get(enabled).
+            report(_,_,_,E) -> put(logged,E).
+            """;
+        const int binaryType = 1 << 1;
+        const int hasUnit = 1 << 15;
+        var image = CodeGeneration.CompileBeamModule(source, "retry_path.erl");
+        var code = Code(image);
+        var retry = Body("probe");
+        var context = Body("cached");
+        var joined = Body("collect");
+        if (Width(retry) != 2 || !retry.Any(op => Opcode(op) == TrimFrame)
+            || Width(context) != 1 || Width(joined) != 2
+            || !joined.Any(op => Opcode(op) == GetTupleElement && (string)Property(Items(op, "Operands").First(), "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongJoinedRetry);
+        }
+
+        var types = Items(joined.Single(op => Opcode(op) == CreateBinary), "Operands")
+            .Select(operand => operand.GetType().GetProperty("TypeIndex")!.GetValue(operand))
+            .OfType<int>().ToArray();
+        if (types.Length != 2 || types[0] != types[1]
+            || BeamAdjacentNumericResultChecks.ReadOperandTypeBits(image, types[0]) != (binaryType | hasUnit))
+        {
+            throw new InvalidOperationException("Both proven binary operands must use the same unit-bearing type.");
+        }
+
+        static int Width(object[] body) => (int)Value(Items(body.First(op => Opcode(op) == Allocate), "Operands").First());
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongJoinedRetry);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24455,6 +24578,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyWidthCases();
         VerifyRetryRows();
         VerifyProjectionMap();
+        VerifyJoinedRetry();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

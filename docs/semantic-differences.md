@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2385. All 29 normalized functions of pubkey_os_cacerts now agree. [Validation](validation/part-2385-fallback-lifetimes/README.md).
+
 Part 2384. pubkey_os_cacerts:format_error/2 now agrees. [Validation](validation/part-2384-projected-map/README.md).
 
 Part 2383. pubkey_os_cacerts:load/2 now agrees. [Validation](validation/part-2383-finite-retry/README.md).
