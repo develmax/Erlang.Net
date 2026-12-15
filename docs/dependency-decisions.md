@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2278 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2278-tagged-effects/README.md).
+
 Part 2277 reuses local caller enumeration, fixed bit matching and branch frames against Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2277-counted-tails/README.md).
 
 Part 2276 reuses local caller enumeration, ordered map keys and branch frames against Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2276-checked-carriers/README.md).

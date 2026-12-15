@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with ct_gen_conn record updates and guard folding among 15 candidates. [Validation](validation/part-2278-tagged-effects/README.md).
+
 Continue with diameter_dist tagged callback branches among 16 candidates. [Validation](validation/part-2277-counted-tails/README.md).
 
 Continue with diameter_dist counted tails and binary scanning among 16 candidates. [Validation](validation/part-2276-checked-carriers/README.md).

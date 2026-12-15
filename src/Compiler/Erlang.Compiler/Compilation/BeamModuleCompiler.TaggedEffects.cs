@@ -18,9 +18,369 @@ internal sealed partial class BeamModuleCompiler
             {
                 0 => TryEmitBoundMapResult(function) || TryEmitPreparedPairResult(function),
                 1 => TryEmitBoundClauseResults(function, failure) || TryEmitSelfFallback(function),
-                2 => TryEmitTupleTagGuard(function) || TryEmitRetainedTupleCalls(function, failure) || TryEmitFlagEffects(function),
+                2 => TryEmitTagEffectRows(function) || TryEmitTupleTagGuard(function) || TryEmitRetainedTupleCalls(function, failure) || TryEmitFlagEffects(function),
                 _ => false
             };
+        }
+
+        private sealed record TagEffectCall(Expr.Call Call, CallArgumentConstructions Arguments, Expr.Call? Immediate);
+
+        private sealed record TagUpdate(Expr.Call Selector, Expr.Call Prepare, Expr.Call Merge);
+
+        private sealed record TagEffects(Atom Tag, List<TagEffectCall> Calls, TagUpdate? Update);
+
+        private bool PlanEffectChain(
+            Expr.Call call,
+            Dictionary<string, int> saved,
+            Dictionary<string, int> incoming,
+            List<TagEffectCall> chain
+        )
+        {
+            // Ordinary nested calls write X0. A second such input needs an
+            // independent spill plan. Keep it on the general path.
+            Expr.Call? prior = null;
+            Expr.Call? immediate = null;
+            if (!TryResolveOrdinaryCallTarget(call, out _)
+                && !(call is { Function: AutoImportNames.AtomToBinary, DynamicRemote: false, Arguments.Count: 2 }
+                    && owner.ResolvesErlangBif(call))
+                || !call.Arguments.All(Collect) || prior is not null && immediate is not null)
+            {
+                return false;
+            }
+
+            if (prior is not null && !PlanEffectChain(
+                prior,
+                saved,
+                incoming,
+                chain
+            ))
+            {
+                return false;
+            }
+
+            var inputs = chain.Count == 0 ? incoming : new Dictionary<string, int>();
+            var slots = saved.Where(pair => !inputs.ContainsKey(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value);
+            if (ReadCallArgumentConstructions(
+                call.Arguments,
+                -1,
+                slots,
+                inputs: inputs,
+                isSelf: immediate is null ? null : value => ReferenceEquals(value, immediate),
+                priorResult: prior,
+                allowMovesOnly: true
+            ) is not { } arguments)
+            {
+                return false;
+            }
+
+            chain.Add(new TagEffectCall(call, arguments, immediate));
+
+            return true;
+
+            bool Collect(Expr expr)
+            {
+                if (expr is Expr.Variable || AttributeLiteral.TryNormalizeConstant(expr, out _))
+                {
+                    return true;
+                }
+                if (expr is Expr.Tuple tuple)
+                {
+                    return tuple.Items.All(Collect);
+                }
+                if (expr is Expr.List list)
+                {
+                    return list.Items.All(Collect) && (list.Tail is null || Collect(list.Tail));
+                }
+                if (expr is not Expr.Call nested)
+                {
+                    return false;
+                }
+                if (IsImmediateBif(nested))
+                {
+                    if (immediate is not null)
+                    {
+                        return false;
+                    }
+
+                    immediate = nested;
+
+                    return true;
+                }
+                if (prior is not null)
+                {
+                    return false;
+                }
+
+                prior = nested;
+
+                return true;
+            }
+        }
+
+        private TagEffects? ReadTagEffects(Clause row, Atom reply)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Tuple
+                    {
+                        Items: [
+                    Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable key, var third]
+                    }, Erlang.Pattern.Variable state],
+                    Body: Expr.Sequence { Items: [.., Expr.Tuple { Items: [Expr.Literal status, var value] }] } body
+                } || !reply.Equals(status.Value) || body.Items.Count < 2 || !DistinctBindings(key, state))
+            {
+                return null;
+            }
+
+            var saved = new Dictionary<string, int> { [key.Name] = 0 };
+            var incoming = new Dictionary<string, int> { [state.Name] = 1 };
+            TagUpdate? update = null;
+            if (IsEffectWildcard(third) && value is Expr.Variable final && final.Name == state.Name)
+            {
+                saved.Add(state.Name, 1);
+                incoming.Add(key.Name, 0);
+            }
+            else if (third is Erlang.Pattern.Variable items && DistinctBindings(items, key, state)
+                && value is Expr.Case
+                {
+                    Value: Expr.Call selector, Clauses: [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable test], Body: Expr.Call
+                        {
+                            Arguments: [
+                        Expr.Variable previous, Expr.Call prepare]
+                        } merge
+                    },
+                    { Guard: null, Patterns: [var any], Body: Expr.Variable returned }]
+                }
+                && selector.Function == AutoImportNames.Node && IsImmediateBif(selector) && test.Name == key.Name && previous.Name == state.Name
+                && MatchesVariables(prepare.Arguments, items) && IsEffectWildcard(any) && returned.Name == state.Name
+                && TryResolveOrdinaryCallTarget(prepare, out _) && TryResolveOrdinaryCallTarget(merge, out _))
+            {
+                incoming.Add(key.Name, 3);
+                incoming.Add(items.Name, 0);
+                saved.Add(items.Name, 1);
+                saved.Add(state.Name, 2);
+                update = new TagUpdate(selector, prepare, merge);
+            }
+            else
+            {
+                return null;
+            }
+
+            var chain = new List<TagEffectCall>();
+            foreach (var effect in body.Items.SkipLast(1))
+            {
+                if (effect is not Expr.Call call || !PlanEffectChain(
+                    call,
+                    saved,
+                    incoming,
+                    chain
+                ))
+                {
+                    return null;
+                }
+            }
+
+            return new TagEffects(tag, chain, update);
+        }
+
+        private bool TryEmitTagEffectRows(FunctionDefinition function)
+        {
+            if (function.Clauses.Count < 3 || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [var any, Erlang.Pattern.Variable state],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom reply }, Expr.Variable returned] }
+                } || !IsEffectWildcard(any) || returned.Name != state.Name)
+            {
+                return false;
+            }
+
+            var choices = new SortedDictionary<Atom, TagEffects>(MapKeyOrder);
+            (Atom Tag, Expr.Call Bif, Expr.Call Body)? pair = null;
+            foreach (var clause in function.Clauses.SkipLast(1))
+            {
+                if (clause is
+                    {
+                        Patterns: [Erlang.Pattern.Tuple
+                        {
+                            Items: [Erlang.Pattern.Literal { Value: Atom key },
+                        Erlang.Pattern.Variable field]
+                        }, Erlang.Pattern.Variable saved],
+                        Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                            Left: Expr.Variable test, Right: Expr.Call { Function: AutoImportNames.Node } bif
+                        },
+                        Body: Expr.Sequence
+                        {
+                            Items: [Expr.Call effect, Expr.Tuple
+                            {
+                                Items: [
+                        Expr.Literal status, Expr.Variable result]
+                            }]
+                        }
+                    } && pair is null && IsImmediateBif(bif) && test.Name == field.Name && DistinctBindings(field, saved)
+                    && MatchesVariables(effect.Arguments, field, saved) && TryResolveOrdinaryCallTarget(effect, out _)
+                    && reply.Equals(status.Value) && result.Name == saved.Name)
+                {
+                    pair = (key, bif, effect);
+                    continue;
+                }
+
+                if (ReadTagEffects(clause, reply) is not { } row || !choices.TryAdd(row.Tag, row))
+                {
+                    return false;
+                }
+            }
+
+            if (choices.Count < 2 || choices.Values.Any(row => row.Update is null) && choices.Values.Any(row => row.Update is not null))
+            {
+                return false;
+            }
+
+            bool updating = choices.Values.First().Update is not null;
+            int wide = pair.HasValue ? Label() : 0;
+            var branches = choices.Values.Reverse().Select(row => (Row: row, Entry: Label())).ToArray();
+            int unchanged = updating ? Label() : 0;
+            int narrow = pair.HasValue ? Label() : 0;
+            int fallback = Label();
+            if (pair.HasValue)
+            {
+                owner.EmitTupleArityDispatch(fallback, [(2, narrow), (3, wide)]);
+                Mark(wide);
+            }
+            else
+            {
+                EmitTupleShapeTest(
+                    XRegisterTag,
+                    0,
+                    3,
+                    fallback
+                );
+            }
+
+            // The fallback needs only the state. Project the last used
+            // field into the dying tuple register before the tag switch.
+            owner.EmitTuplePart(0, 0, 2);
+            if (updating)
+            {
+                owner.EmitTuplePart(0, 1, 3);
+                owner.EmitTuplePart(0, 2, 0);
+            }
+            else
+            {
+                owner.EmitTuplePart(0, 1, 0);
+            }
+            owner.EmitMembershipSelect(2, fallback, branches.Reverse().Select(branch => ((Term)branch.Row.Tag, branch.Entry)));
+            foreach (var branch in branches)
+            {
+                Mark(branch.Entry);
+                EmitTagEffects(branch.Row, reply, unchanged);
+            }
+
+            if (updating)
+            {
+                Mark(unchanged);
+                EmitSavedReply(reply, 3);
+            }
+
+            if (pair is { } small)
+            {
+                Mark(narrow);
+                owner.EmitTuplePart(0, 0, 2);
+                owner.EmitAtomTest(2, small.Tag.Name, fallback);
+                owner.EmitTuplePart(0, 1, 0);
+                EmitNullaryValue(small.Bif, 2);
+                owner.Op(ExactNotEqualTest, LabelTag, fallback);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitTypedRegister(2, AtomTypeBits);
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(1, 0);
+                EmitBranchCall(small.Body, location);
+                EmitSavedReply(reply, 1);
+            }
+
+            Mark(fallback);
+            EmitOwnedRecordHeap(3, 2);
+            EmitMessagePair(
+                reply,
+                XRegisterTag,
+                1,
+                0
+            );
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private void EmitSavedReply(Atom reply, int slots)
+        {
+            EmitOwnedRecordHeap(3, 0);
+            EmitMessagePair(
+                reply,
+                YRegisterTag,
+                slots - 1,
+                0
+            );
+            owner.EmitFrameReturn(slots);
+        }
+
+        private void EmitTagEffects(TagEffects row, Atom reply, int unchanged)
+        {
+            int frame = row.Update is null ? 2 : 3;
+            EmitFrameAllocation(row.Update is null ? 2 : 4, frame);
+            if (row.Update is not null)
+            {
+                SaveOutgoingX(3, 0);
+            }
+
+            SaveOutgoingX(0, frame - 2);
+            SaveOutgoingX(1, frame - 1);
+            var at = location;
+            foreach (var step in row.Calls)
+            {
+                bool trim = row.Update is null && ReferenceEquals(step, row.Calls[^1]);
+                bool afterBuild = trim && step.Arguments.Loads.Count == 0;
+                EmitCallArgumentConstructions(
+                    step.Arguments,
+                    -1,
+                    afterConstruction: afterBuild ? () => EmitRangeTrim(1, 1) : null,
+                    immediate: step.Immediate
+                );
+                if (trim && !afterBuild)
+                {
+                    EmitRangeTrim(1, 1);
+                }
+
+                at = EmitBranchCall(step.Call, at);
+            }
+
+            if (row.Update is not { } update)
+            {
+                EmitSavedReply(reply, 1);
+
+                return;
+            }
+
+            EmitNullaryValue(update.Selector, 0);
+            owner.Op(ExactEqualTest, LabelTag, unchanged);
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.Operand(YRegisterTag, 0);
+            ReloadOutgoingY(1, 0);
+            EmitRangeTrim(2, 1);
+            at = EmitBranchCall(update.Prepare, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 0);
+            EmitBranchCall(update.Merge, at);
+            EmitTaggedRegisterResult(reply);
+            owner.EmitFrameReturn();
         }
 
         private static Term? ReadBoundResult(Expr expression)

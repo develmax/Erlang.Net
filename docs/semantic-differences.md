@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2278 reuses a dying tuple register when every fallback ignores the carrier. An effect chain may have only one ordinary nested call per step. Multiple simultaneous results remain on the general path. [Validation](validation/part-2278-tagged-effects/README.md).
+
 Part 2277 retains the original tail for case_clause and the exact chunk for badmatch. Cursor restoration precedes each variable length read. [Validation](validation/part-2277-counted-tails/README.md).
 
 Part 2276 removes tuple tests in closed consumers only when all incoming paths check the same alias. Escaped targets retain failure paths. [Validation](validation/part-2276-checked-carriers/README.md).

@@ -1563,7 +1563,9 @@ internal sealed partial class BeamModuleCompiler
             bool stageConsOperands = false,
             Func<Expr.Call, bool>? isSelf = null,
             Expr.Map? savedMapUpdate = null,
-            IReadOnlyCollection<int>? reservedRegisters = null
+            IReadOnlyCollection<int>? reservedRegisters = null,
+            Expr.Call? priorResult = null,
+            bool allowMovesOnly = false
         )
         {
             var namedReads = inputs is null ? null : (bindings?.Select(binding => binding.Value) ?? []).Concat(arguments)
@@ -1571,6 +1573,11 @@ internal sealed partial class BeamModuleCompiler
                 .GroupBy(variable => variable.Name).ToDictionary(group => group.Key, group => group.Count());
             var inputReads = inputs?.Where(input => namedReads!.ContainsKey(input.Key)).GroupBy(input => input.Value)
                 .ToDictionary(group => group.Key, group => group.Sum(input => namedReads![input.Key]));
+            if (priorResult is not null && inputReads is not null)
+            {
+                inputReads[0] = 1;
+            }
+
             if (preserveX0 && inputReads is not null)
             {
                 // Keep the previous result live through the heap check and every constructor.
@@ -1661,10 +1668,15 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            return plan.Constructions.Count == 0 ? null : plan;
+            return plan.Constructions.Count == 0 && !allowMovesOnly ? null : plan;
 
             ConstructionOperand? Read(Expr expression, int destination)
             {
+                if (ReferenceEquals(expression, priorResult))
+                {
+                    return new ConstructionOperand(XRegisterTag, 0);
+                }
+
                 if (expression is Expr.RecordConstruction record)
                 {
                     expression = RecordExpressions.Create(record);
@@ -1931,7 +1943,8 @@ internal sealed partial class BeamModuleCompiler
             bool heapChecked = false,
             int? spillSlot = null,
             Action? afterConstruction = null,
-            int? finalMapSlot = null
+            int? finalMapSlot = null,
+            Expr.Call? immediate = null
         )
         {
             int heapWords = plan.Constructions.Sum(item => item.HeapWords);
@@ -1943,7 +1956,14 @@ internal sealed partial class BeamModuleCompiler
 
             if (plan.SelfRegister is int selfRegister)
             {
-                EmitReceiverSelf(selfRegister);
+                if (immediate is null)
+                {
+                    EmitReceiverSelf(selfRegister);
+                }
+                else
+                {
+                    EmitNullaryValue(immediate, selfRegister);
+                }
             }
 
             foreach (var construction in plan.Constructions)

@@ -14774,6 +14774,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedUpdates = "Reclaim the tuple register only when the fallback ignores the message.";
+
+    private static void VerifyTaggedUpdates()
+    {
+        const string source = """
+            -module(tagged_updates).
+            -export([note/2,change/2]).
+            note({add,K,_},State) ->
+                erlang:put(key,{atom_to_binary(K,utf8),K}),
+                erlang:put(K,{seen,node()}),
+                store(K,State),
+                {ok,State};
+            note({drop,K,_},State) ->
+                erlang:put(key,atom_to_binary(K,utf8)),
+                erlang:put(last,[{{item,K},[],[true]}]),
+                {ok,State};
+            note(_,State) -> {ok,State}.
+            store(K,V) -> erlang:put(value,{K,V}).
+            change({add,K},State) when K /= node() ->
+                store(K,State),
+                {ok,State};
+            change({add,K,Items},State) ->
+                erlang:put(key,[{Item,K} || Item <- Items]),
+                {ok,case node() of K -> sets:union(State,sets:from_list(Items)); _ -> State end};
+            change({drop,K,Items},State) ->
+                erlang:put(key,[{{item,K},[list_to_tuple([any,false|[{v,I} || I <- Items]])],[true]}]),
+                {ok,case node() of K -> sets:subtract(State,sets:from_list(Items)); _ -> State end};
+            change(_,State) -> {ok,State}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_updates.erl"));
+        var note = Body("note");
+        var change = Body("change");
+        if (note.Count(i => Opcode(i) == TrimFrame) != 2
+            || change.Count(i => Opcode(i) == TrimFrame) != 4
+            || change.Any(i => Opcode(i) == AllocateHeap)
+            || change.Count(i => Opcode(i) == SelectTupleArity) != 1)
+        {
+            throw new InvalidOperationException(WrongTaggedUpdates);
+        }
+
+        var fallback = source.Replace("note(_,State) -> {ok,State}", "note(M,_) -> {ok,M}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(fallback, "tagged_updates.erl"));
+        if (Body("note").Count(i => Opcode(i) == TrimFrame) == 2)
+        {
+            throw new InvalidOperationException(WrongTaggedUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCountedTails = "Trim counted cons tails and restore binary aliases before each variable sized read.";
 
     private static void VerifyCountedTails()
@@ -18323,6 +18380,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDelayedInputProducts();
         VerifyCheckedCarriers();
         VerifyCountedTails();
+        VerifyTaggedUpdates();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
