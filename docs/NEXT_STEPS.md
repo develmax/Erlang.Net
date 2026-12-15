@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with conditional registration, exception edges and receive continuations among 17 candidates. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
+
 Continue with closure captures, sends and receive continuations among 17 candidates. [Validation](validation/part-2268-record-use-order/README.md).
 
 Continue with branch frames, process messages and guarded calls among 17 candidates. [Validation](validation/part-2267-nested-variant-rows/README.md).

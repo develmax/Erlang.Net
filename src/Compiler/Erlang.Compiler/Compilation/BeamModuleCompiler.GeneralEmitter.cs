@@ -1907,6 +1907,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitGuardedForwardedAtom(function)
                     || TryEmitNestedApplicationColumns(function, failure)
                     || function.Arity == 3 && TryEmitDepthComparison(function, failure)
+                    || TryEmitCapturedSpawnWait(function)
+                    || TryEmitRetryingSpawn(function)
                     || TryEmitSpawnTickets(function)
                     || TryEmitMonitoredNotification(function)
                     || TryEmitMonitoredForwardingLoop(function)

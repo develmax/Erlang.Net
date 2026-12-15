@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2269 reuses a dead capture slot for the spawned PID, retains the recipient across both exits and applies integer guard refinement only with proven seeds and a decrement back edge. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).
+
 Part 2268 places record checks after earlier effects, preserves badarg for nonboolean results and drops the last saved field only after projection. [Validation](validation/part-2268-record-use-order/README.md).
 
 Part 2267 checks the entire nested shape before overwriting a case selector. Only a proven fresh producer on every emitted edge allows a destructive update. [Validation](validation/part-2267-nested-variant-rows/README.md).

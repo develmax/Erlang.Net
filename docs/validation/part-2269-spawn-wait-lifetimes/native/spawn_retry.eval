@@ -1,0 +1,2 @@
+[Path]=init:get_plain_arguments(),M=spawn_retry,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+true=is_pid(M:run(ok_name)),P=self(),register(active_name,P),P=M:run(active_name),exhausted=(catch M:run(retry_name)),io:format("ok~n"),halt().

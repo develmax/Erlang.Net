@@ -6,6 +6,410 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool IsSpawnClosure(Expr.Call launch, Expr.Fun closure, params Pattern.Variable[] inputs)
+        {
+            if (launch.DynamicRemote || launch.Function is not (AutoImportNames.Spawn or AutoImportNames.SpawnLink)
+                || !owner.ResolvesErlangBif(launch) || closure.SelfName is not null
+                || closure.Clauses is not [{ Patterns.Count: 0, Guard: null }])
+            {
+                return false;
+            }
+
+            var scope = inputs.ToDictionary(input => input.Name, _ => (Term)Nil.Value);
+
+            return ClosureCaptures.Capture(closure, scope).Keys.ToHashSet().SetEquals(scope.Keys);
+        }
+
+        private void EmitSpawnPidTest(int register, int failure)
+        {
+            owner.Op(ExactEqualTest, LabelTag, failure);
+            owner.Operand(XRegisterTag, register);
+            owner.EmitTypedRegister(0, PidTypeBits, registerTag: YRegisterTag);
+            owner.instructions.WriteByte(RemoveMessage);
+        }
+
+        // For a linear effect sequence, plan the operands before writing
+        // code. A nested call in the leading column can stay in X0 while
+        // a following self/0 is evaluated. No other call can cross it.
+        private Action? PlanSpawnEffect(Expr expression, string? pid = null)
+        {
+            if (expression is Expr.Receive { Clauses.Count: 0, Timeout: Expr.Literal { Value: Integer delay }, After: Expr.Literal }
+                && delay.Value > 0 && delay.Value <= uint.MaxValue)
+            {
+                return () =>
+                {
+                    int loop = Label();
+                    EmitLiteralWaitTimeout(loop, loop, delay);
+                };
+            }
+
+            if (expression is not Expr.Call { DynamicRemote: false } call
+                || !TryResolveOrdinaryCallTarget(call, out _)
+                    && !(call is { Function: AutoImportNames.ProcessFlag or AutoImportNames.GroupLeader, Arguments.Count: 2 }
+                        && owner.ResolvesErlangBif(call)))
+            {
+                return null;
+            }
+
+            if (call.Arguments is [Expr.Call { Arguments: [Expr.Literal arg] } nested, Expr.Call self]
+                && IsReceiverSelf(self) && TryResolveOrdinaryCallTarget(nested, out _))
+            {
+                return () =>
+                {
+                    owner.EmitConstant(arg.Value, 0);
+                    var at = EmitBranchCall(nested, owner.lastEmittedLine);
+                    EmitReceiverSelf(1);
+                    EmitBranchCall(call, at);
+                };
+            }
+
+            var args = new List<Term?>();
+            foreach (var item in call.Arguments)
+            {
+                if (item is Expr.Variable variable && variable.Name == pid)
+                {
+                    args.Add(null);
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(item, out var term))
+                {
+                    args.Add(term);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            return () =>
+            {
+                for (int i = args.Count - 1; i >= 0; i--)
+                {
+                    if (args[i] is { } constant)
+                    {
+                        owner.EmitConstant(constant, i);
+                    }
+                    else
+                    {
+                        ReloadOutgoingY(0, i);
+                    }
+                }
+                if (args.Contains(null))
+                {
+                    owner.EmitSlotKills([0]);
+                }
+                EmitBranchCall(call, owner.lastEmittedLine);
+            };
+        }
+
+        private bool TryEmitCapturedSpawnWait(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable destination, Pattern.Variable captured],
+                    Body: Expr.Sequence
+                    {
+                        Items: [..,
+                    Expr.Match { Pattern: Pattern.Variable pid, Value: Expr.Call { Arguments: [Expr.Fun closure] } launch },
+                    Expr.Receive
+                        {
+                            Clauses: [
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple
+                                    {
+                                        Items: [
+                            Pattern.Literal { Value: Atom tag }, Pattern.Variable expected, var discard]
+                                    }], Body: Expr.Literal
+                                }],
+                            Timeout: Expr.Literal { Value: Integer timeout }, After: Expr.Sequence expired
+                        },
+                    Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send, Left: Expr.Variable peer,
+                            Right: Expr.Tuple { Items: [.., Expr.Call self] } message
+                        } send]
+                    } sequence
+                }] || !DistinctBindings(destination, captured, pid)
+                || !IsWildcard(discard) || expected.Name != pid.Name || peer.Name != destination.Name
+                || !IsReceiverSelf(self) || message.Items.Take(message.Items.Count - 1).Any(item => item is not Expr.Literal)
+                || !IsSpawnClosure(
+                    launch,
+                    closure,
+                    destination,
+                    captured
+                )
+                || timeout.Value <= 0 || timeout.Value > uint.MaxValue
+                || !expired.Items.Any() || expired.Items[0] is not Expr.Call first
+                || !first.Arguments.OfType<Expr.Variable>().Any(item => item.Name == pid.Name))
+            {
+                return false;
+            }
+
+            var prefix = sequence.Items.SkipLast(3).Select(item => PlanSpawnEffect(item)).ToArray();
+            var suffix = expired.Items.Select((item, index) => PlanSpawnEffect(item, index == 0 ? pid.Name : null)).ToArray();
+            if (prefix.Any(item => item is null) || suffix.Any(item => item is null))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            foreach (var emit in prefix)
+            {
+                emit!();
+            }
+
+            // Y0 dies when its value enters the closure environment. The
+            // launch result takes that slot, and Y1 survives both exits.
+            owner.EmitClosureAllocation(2, 0, 1);
+            EmitOrderedCapture(
+                closure,
+                0,
+                (destination.Name, 1),
+                (captured.Name, 0)
+            );
+            owner.EmitSlotKills([0]);
+            EmitBranchCall(launch, owner.lastEmittedLine);
+            SaveOutgoingX(0, 0);
+
+            int scan = Label();
+            int next = Label();
+            int wait = Label();
+            int done = Label();
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                3,
+                tag,
+                next
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitSpawnPidTest(0, next);
+            JumpTo(done);
+            Mark(next);
+            owner.Op(LoopReceiveEnd, LabelTag, scan);
+            EmitLiteralWaitTimeout(scan, wait, timeout);
+            foreach (var emit in suffix)
+            {
+                emit!();
+            }
+
+            Mark(done);
+            EmitOwnedRecordHeap(message.Items.Count + 1, 0);
+            EmitReceiverSelf(0);
+            owner.EmitTupleHeader(XRegisterTag, message.Items.Count, 1);
+            foreach (var literal in message.Items.SkipLast(1).Cast<Expr.Literal>())
+            {
+                owner.LiteralOperand(literal.Value);
+            }
+            owner.Operand(XRegisterTag, 0);
+            ReloadOutgoingY(1, 0);
+            EmitMessageSource(send, owner.lastEmittedLine);
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
+        private bool TryEmitRetryingSpawn(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable input, Pattern.Variable count],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Greater, Left: Expr.Variable tested,
+                        Right: Expr.Literal { Value: Integer { Value.IsZero: true } }
+                    },
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call lookup,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom missing }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                Expr.Match { Pattern: Pattern.Variable parent, Value: Expr.Call self },
+                                Expr.Match { Pattern: Pattern.Variable pid, Value: Expr.Call { Arguments: [Expr.Fun closure] } spawn },
+                                Expr.Receive
+                                {
+                                    Timeout: null, After: null, Clauses: [
+                                    {
+                                        Guard: null,
+                                        Patterns: [Pattern.Tuple { Items: [Pattern.Variable bound, Pattern.Literal { Value: Atom accepted }] }],
+                                        Body: Expr.Variable result
+                                    },
+                                    {
+                                        Guard: null,
+                                        Patterns: [Pattern.Tuple { Items: [Pattern.Variable again, Pattern.Literal { Value: Atom rejected }] }],
+                                        Body: Expr.Receive
+                                        {
+                                            Clauses.Count: 0, Timeout: Expr.Literal { Value: Integer delay },
+                                            After: Expr.Call
+                                            {
+                                                Module: null, DynamicRemote: false,
+                                                Arguments: [Expr.Variable retained, Expr.Binary
+                                                {
+                                                    Operator: ErlangOperators.Minus,
+                                                    Left: Expr.Variable old, Right: Expr.Literal { Value: Integer { Value.IsOne: true } }
+                                                }]
+                                            } retry
+                                        }
+                                    }]
+                                }]
+                            }
+                        },
+                        { Guard: null, Patterns: [Pattern.Variable found], Body: Expr.Variable same }]
+                    }
+                },
+                { Guard: null, Patterns: [var ignored, var unused], Body: Expr.Call { Arguments: [Expr.Literal reason] } fail }]
+                || !DistinctBindings(
+                    input,
+                    count,
+                    parent,
+                    pid
+                ) || !DistinctBindings(input, count, found)
+                || tested.Name != count.Name || !MatchesVariables(lookup.Arguments, input)
+                || !IsReceiverSelf(self) || !IsSpawnClosure(
+                    spawn,
+                    closure,
+                    input,
+                    parent
+                )
+                || ClosureCaptures.Capture(closure, new Dictionary<string, Term> { [count.Name] = Nil.Value }).Count != 0
+                || bound.Name != pid.Name || again.Name != pid.Name || result.Name != pid.Name
+                || accepted.Equals(rejected) || same.Name != found.Name
+                || retained.Name != input.Name || old.Name != count.Name || retry.Function != function.Name
+                || delay.Value <= 0 || delay.Value > uint.MaxValue
+                || !IsWildcard(ignored) || !IsWildcard(unused)
+                || !TryResolveOrdinaryCallTarget(lookup, out _) || !owner.ResolvesErlangBif(fail)
+                || fail.DynamicRemote || !BeamTrimBifs.IsExit(ErlangModuleNames.Module, fail.Function, 1))
+            {
+                return false;
+            }
+
+            // A closed set of integer seeds plus the decrement back edge
+            // proves the entry type. The successful guard refines it to >= 1.
+            bool seeded = false;
+            if (!HasOnlyLocalCalls(
+                function,
+                2,
+                (_, call) =>
+                {
+                    if (ReferenceEquals(call, retry))
+                    {
+                        return true;
+                    }
+
+                    seeded = true;
+
+                    return call.Arguments[1] is Expr.Literal { Value: Integer };
+                }
+            ) || !seeded)
+            {
+                return false;
+            }
+
+            int scan = Label();
+            bool acceptFirst = AtomDispatchOrder.Compare(accepted, rejected) > 0;
+            int accept = acceptFirst ? Label() : 0;
+            int repeat = Label();
+            int pause = Label();
+            if (!acceptFirst)
+            {
+                accept = Label();
+            }
+            int skip = Label();
+            int wait = Label();
+            int exists = Label();
+            int exhausted = Label();
+
+            owner.Op(IsGreaterOrEqual, LabelTag, exhausted);
+            owner.EmitTypedRegister(1, IntegerTypeBits);
+            owner.LiteralOperand(Term.I(1));
+            EmitFrameAllocation(2, 3);
+            owner.EmitSlotKills([0]);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            var inspected = EmitBranchCall(lookup, location);
+            owner.EmitAtomTest(0, missing.Name, exists);
+
+            owner.EmitClosureAllocation(2, 0, 1);
+            EmitReceiverSelf(0);
+            var previous = entryCaptureOrder;
+            var saved = variables;
+            variables = new(StringComparer.Ordinal) { [input.Name] = 2 };
+            entryCaptureOrder = new Dictionary<string, int> { [input.Name] = 0, [parent.Name] = 1 };
+            EmitGeneralClosure(closure, heapChecked: true, x0Capture: parent.Name);
+            variables = saved;
+            entryCaptureOrder = previous;
+            var launched = EmitBranchCall(spawn, inspected);
+            SaveOutgoingX(0, 0);
+
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitTupleArityGuard(0, 2, skip);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitAtomMatrixSelection(0, skip, acceptFirst ? [(rejected, repeat), (accepted, accept)] : [(accepted, accept), (rejected, repeat)]);
+            if (acceptFirst)
+            {
+                EmitAccept();
+            }
+            Mark(repeat);
+            EmitSpawnPidTest(1, skip);
+            EmitLiteralWaitTimeout(pause, pause, delay);
+            owner.EmitCallLine(retry, launched);
+            owner.Op(GcBifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Minus, 2));
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                lower: 1,
+                registerTag: YRegisterTag
+            );
+            owner.LiteralOperand(Term.I(1));
+            owner.Operand(XRegisterTag, 1);
+            ReloadOutgoingY(2, 0);
+            EmitTerminalCallTail(
+                retry,
+                null,
+                true,
+                3
+            );
+            if (!acceptFirst)
+            {
+                EmitAccept();
+            }
+            EmitWaitEdges(scan, skip, wait);
+            Mark(exists);
+            owner.EmitFrameReturn(3);
+            Mark(exhausted);
+            owner.EmitConstant(reason.Value, 0);
+            owner.EmitCallLine(fail, location);
+            EmitTerminalCallTail(
+                fail,
+                ErlangModuleNames.Module,
+                false,
+                0
+            );
+
+            return true;
+
+            void EmitAccept()
+            {
+                Mark(accept);
+                EmitSpawnPidTest(1, skip);
+                ReloadOutgoingY(0, 0);
+                owner.EmitFrameReturn(3);
+            }
+        }
+
         private sealed record TaggedExit(
             int Width,
             Atom Tag,
@@ -120,7 +524,7 @@ internal sealed partial class BeamModuleCompiler
                                 Arguments: [Expr.Fun
                                 {
                                     SelfName: null, Clauses: [
-                                    { Guard: null, Patterns: [], Body: Expr.Call { Module: null, DynamicRemote: false } target }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Module: null, DynamicRemote: false } target }
                                 ]
                                 } closure]
                             } spawn

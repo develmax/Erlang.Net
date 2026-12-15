@@ -14774,6 +14774,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSpawnWaitLifetimes = "A captured argument dies at closure creation and a spawned PID survives the mailbox scan.";
+
+    private static void VerifySpawnWaitLifetimes()
+    {
+        const string source = """
+            -module(capture_wait).
+            -export([watch/2,run/1]).
+            watch(P,V) ->
+                process_flag(trap_exit,true),
+                receive after 1 -> ok end,
+                group_leader(whereis(user),self()),
+                W = spawn_link(fun() -> send(P,V) end),
+                receive { 'EXIT', W, _ } -> ok
+                after 2000 ->
+                    exit(W,kill),
+                    put(expired,true),
+                    put(seen,false)
+                end,
+                P ! {finished,job,self()}.
+            send(P,V) -> P ! {started,V}.
+            run(Name) -> attempt(Name,2).
+            attempt(Name,N) when N > 0 ->
+                case whereis(Name) of
+                    undefined ->
+                        Parent = self(),
+                        Pid = spawn(fun() -> reply(Name,Parent) end),
+                        receive
+                            {Pid,ready} -> Pid;
+                            {Pid,retry} -> receive after 1 -> attempt(Name,N-1) end
+                        end;
+                    Other -> Other
+                end;
+            attempt(_,_) -> throw(exhausted).
+            reply(ok_name,Parent) -> Parent ! {self(),ready};
+            reply(_,Parent) -> Parent ! {self(),retry}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "capture_wait.erl"));
+        var watch = Body("watch");
+        var attempt = Body("attempt");
+        if (Value(Items(watch.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || watch.Count(i => Opcode(i) == InitYRegisters) != 2
+            || !attempt.Any(i => Opcode(i) == SelectValue)
+            || attempt.Count(i => Opcode(i) == GetTupleElement) != 2)
+        {
+            throw new InvalidOperationException(WrongSpawnWaitLifetimes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongFieldUseOrder = "Record tests must follow earlier effects and dominate later projections.";
 
     private static void VerifyFieldUseOrder()
@@ -17809,6 +17866,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedEffectRoots();
         VerifyNestedVariantRows();
         VerifyFieldUseOrder();
+        VerifySpawnWaitLifetimes();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
