@@ -1,0 +1,126 @@
+{
+  "Partial": true,
+  "SelectedCount": 19,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+    "compiler/beam/fresh-reference-receive-marker",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+    "compiler/beam/keeps-received-message-across-one-owned-try",
+    "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/localizes-guarded-receive-recurrence-frames",
+    "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+    "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+    "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+    "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+    "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+    "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+    "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+    "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+    "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+    "compiler/beam/stage-binary-call-receiver-while-saving-result",
+    "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver"
+  ],
+  "Passed": 19,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/fresh-reference-receive-marker",
+      "Status": "Passed",
+      "Milliseconds": 4490
+    },
+    {
+      "Name": "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 793
+    },
+    {
+      "Name": "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+      "Status": "Passed",
+      "Milliseconds": 151
+    },
+    {
+      "Name": "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/keeps-received-message-across-one-owned-try",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/stage-binary-call-receiver-while-saving-result",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+      "Status": "Passed",
+      "Milliseconds": 150
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16190
+    },
+    {
+      "Name": "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/localizes-guarded-receive-recurrence-frames",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 89
+    }
+  ]
+}

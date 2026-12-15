@@ -20,6 +20,344 @@ internal sealed partial class BeamModuleCompiler
             return ClosureCaptures.Capture(closure, scope).Keys.ToHashSet().SetEquals(scope.Keys);
         }
 
+        // place_frames and fix_receives: the dispatch value dies at the
+        // test. Only the unchanged prefix lives through spawn and wait.
+        private bool TryEmitSpawnReceiveTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Arity < 3 || function.Arity > FirstReservedXRegister
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [.., Pattern.Literal { Value: Atom initial }],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                                Expr.Match { Pattern: Pattern.Variable parent, Value: Expr.Call self },
+                                Expr.Call { Arguments: [Expr.Fun closure] } launch,
+                                Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                            {
+                                Guard: null,
+                                Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable reply] }],
+                                Body: Expr.Literal
+                            }]
+                        },
+                                Expr.Call { Module: null, DynamicRemote: false } tail]
+                    }
+                } start,
+                {
+                    Guard: null, Patterns: [_, Pattern.Literal { Value: Atom stop }, .., Pattern.Variable endState],
+                    Body: Expr.Sequence { Items: [Expr.Call effect, Expr.Literal done] }
+                } finish,
+                {
+                    Guard: null, Patterns: [_, Pattern.Variable arg, .., Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                                Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom ok }, Pattern.Variable result] },
+                            Value: Expr.Call update
+                        },
+                                Expr.Variable returned]
+                    }
+                } step]
+                || !IsReceiverSelf(self)
+                || closure.Clauses is not [{ Body: Expr.Call { Module: null, DynamicRemote: false } invoke }]
+                || !MatchesVariables(invoke.Arguments, parent) || !entries.ContainsKey((invoke.Function, 1))
+                || !IsSpawnClosure(launch, closure, parent)
+                || !MatchesVariables(effect.Arguments, endState) || !TryResolveOrdinaryCallTarget(effect, out _)
+                || !HasUnconditionalParameters(step) || !DistinctBindings(arg, state, result)
+                || step.Patterns.OfType<Pattern.Variable>().Any(v => v.Name == result.Name)
+                || !MatchesVariables(update.Arguments, state, arg) || !TryResolveOrdinaryCallTarget(update, out _)
+                || returned.Name != result.Name || tail.Function != function.Name)
+            {
+                return false;
+            }
+
+            int live = function.Arity - 1;
+            var inputs = start.Patterns.Take(live).OfType<Pattern.Variable>().ToArray();
+            var parameters = finish.Patterns.OfType<Pattern.Variable>().ToArray();
+            if (inputs.Length != live || !DistinctBindings([.. inputs, parent, reply])
+                || !MatchesVariables(tail.Arguments, [.. inputs, reply])
+                || parameters.Length != live || IsWildcard(endState)
+                || !DistinctBindings(parameters.Where(v => !IsWildcard(v)).ToArray()))
+            {
+                return false;
+            }
+
+            int scan = Label();
+            int skip = Label();
+            int wait = Label();
+            int next = Label();
+            int other = Label();
+            int bad = Label();
+            owner.EmitAtomTest(live, initial.Name, next);
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, live);
+            owner.EmitClosureHeap(1, live, 1);
+            for (int x = live - 1; x >= 0; x--)
+            {
+                SaveOutgoingX(x, live - 1 - x);
+            }
+
+            EmitReceiverSelf(0);
+            EmitGeneralClosure(closure, heapChecked: true, x0Capture: parent.Name);
+            EmitBranchCall(launch, location);
+
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                2,
+                tag,
+                skip
+            );
+            // The projection is needed only by the continuation. Rejected
+            // messages must remain in the mailbox.
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitTuplePart(0, 1, live);
+            for (int x = live - 1; x >= 0; x--)
+            {
+                ReloadOutgoingY(live - 1 - x, x);
+            }
+
+            EmitTerminalCallTail(
+                tail,
+                null,
+                true,
+                live
+            );
+            EmitWaitEdges(scan, skip, wait);
+
+            Mark(next);
+            owner.EmitAtomTest(1, stop.Name, other);
+            EmitFrameAllocation(function.Arity, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                live,
+                XRegisterTag,
+                0
+            );
+            EmitBranchCall(effect, location);
+            owner.EmitConstant(done.Value, 0);
+            owner.EmitFrameReturn();
+
+            Mark(other);
+            EmitFrameAllocation(function.Arity, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                live,
+                XRegisterTag,
+                0
+            );
+            EmitBranchCall(update, location);
+            EmitDetailRecordTest(
+                0,
+                2,
+                ok,
+                bad
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitFrameReturn();
+            Mark(bad);
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
+        // A contiguous run of tuples ending in local fun references has
+        // no intervening GC boundary. Materialize all funs in source order,
+        // then consume those registers from the tail of the list.
+        private Action? PlanDeclaredCallbackList(Expr.List list)
+        {
+            var prefix = new List<Term>();
+            var suffix = new List<Term>();
+            var callbacks = new List<(Term[] Fields, Expr.FunctionReference Reference, int Entry)>();
+            foreach (var item in list.Items)
+            {
+                if (AttributeLiteral.TryNormalizeConstant(item, out Term constant))
+                {
+                    (callbacks.Count == 0 ? prefix : suffix).Add(constant);
+                    continue;
+                }
+
+                if (item is not Expr.Tuple { Items: [.., Expr.FunctionReference reference] } tuple
+                    || suffix.Count != 0 || !entries.TryGetValue((reference.Name, reference.Arity), out int entry))
+                {
+                    return null;
+                }
+
+                var fields = new Term[tuple.Items.Count - 1];
+                for (int i = 0; i < fields.Length; i++)
+                {
+                    if (!AttributeLiteral.TryNormalizeConstant(tuple.Items[i], out fields[i]))
+                    {
+                        return null;
+                    }
+                }
+
+                callbacks.Add((fields, reference, entry));
+            }
+
+            if (callbacks.Count == 0 || callbacks.Count > FirstReservedXRegister || list.Tail is not null)
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int words = prefix.Count * 2 + callbacks.Sum(item => item.Fields.Length + 2 + 2);
+                owner.EmitClosureAllocation(words, 0, callbacks.Count);
+                for (int i = 0; i < callbacks.Count; i++)
+                {
+                    owner.EmitDeclaredFunctionReference(callbacks[i].Reference, callbacks[i].Entry, i);
+                }
+
+                for (int i = callbacks.Count - 1; i >= 0; i--)
+                {
+                    var fields = callbacks[i].Fields;
+                    owner.EmitTupleHeader(XRegisterTag, fields.Length + 1, i);
+                    foreach (Term field in fields)
+                    {
+                        owner.LiteralOperand(field);
+                    }
+
+                    owner.Operand(XRegisterTag, i);
+                    owner.Op(PutList, XRegisterTag, i);
+                    if (i == callbacks.Count - 1)
+                    {
+                        owner.LiteralOperand(Term.List(suffix.ToArray()));
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, i + 1);
+                    }
+
+                    owner.Operand(XRegisterTag, i);
+                }
+
+                for (int i = prefix.Count - 1; i >= 0; i--)
+                {
+                    EmitBranchCons(() => owner.LiteralOperand(prefix[i]), 0, 0);
+                }
+            };
+        }
+
+        private bool TryEmitDeclaredCallbackWait(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable parent],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Call
+                            {
+                                Function: AutoImportNames.ProcessFlag, DynamicRemote: false,
+                                Arguments: [Expr.Literal flag, Expr.Literal value]
+                            } set,
+                            Expr.Match { Pattern: Pattern.Variable options, Value: Expr.List list },
+                            Expr.Match
+                            {
+                                Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom ok }, Pattern.Variable state] },
+                                Value: Expr.Call open
+                            } match,
+                            Expr.Match { Pattern: Pattern.Variable result, Value: Expr.Call fetch },
+                            Expr.Binary
+                            {
+                                Operator: ErlangOperators.Send, Left: Expr.Variable target,
+                                Right: Expr.Tuple { Items: [Expr.Literal ready, Expr.Variable payload] }
+                            } send,
+                            Expr.Receive
+                            {
+                                Timeout: null, After: null, Clauses: [
+                                    {
+                                        Guard: null,
+                                        Patterns: [Pattern.Tuple
+                                        {
+                                            Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable expected,
+                                            Pattern.Literal { Value: Atom reason }]
+                                        }],
+                                        Body: Expr.Literal done
+                                    }]
+                            }]
+                        }
+                    }]
+                || !DistinctBindings(
+                    parent,
+                    options,
+                    state,
+                    result
+                ) || !owner.ResolvesErlangBif(set)
+                || !MatchesVariables(open.Arguments, options) || !TryResolveOrdinaryCallTarget(open, out _)
+                || !MatchesVariables(fetch.Arguments, state) || !TryResolveOrdinaryCallTarget(fetch, out _)
+                || target.Name != parent.Name || payload.Name != result.Name || expected.Name != state.Name
+                || PlanDeclaredCallbackList(list) is not { } emitList)
+            {
+                return false;
+            }
+
+            int scan = Label();
+            int skip = Label();
+            int wait = Label();
+            int bad = Label();
+            EmitFrameAllocation(1, 2);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(0, 1);
+            owner.EmitConstant(value.Value, 1);
+            owner.EmitConstant(flag.Value, 0);
+            var at = EmitBranchCall(set, location);
+            emitList();
+            at = EmitBranchCall(open, at);
+            EmitDetailRecordTest(
+                0,
+                2,
+                ok,
+                bad
+            );
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                outputTag: YRegisterTag
+            );
+            ReloadOutgoingY(0, 0);
+            at = EmitBranchCall(fetch, at);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.LiteralOperand(ready.Value);
+            owner.Operand(XRegisterTag, 0);
+            ReloadOutgoingY(1, 0);
+            owner.EmitSlotKills([1]);
+            EmitMessageSource(send, at);
+
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                3,
+                tag,
+                skip
+            );
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitTuplePart(0, 2, 0);
+            owner.EmitAtomTest(0, reason.Name, skip);
+            owner.Op(ExactEqualTest, LabelTag, skip);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitConstant(done.Value, 0);
+            owner.EmitFrameReturn(2);
+            EmitWaitEdges(scan, skip, wait);
+            EmitBinaryDetailBadMatch(bad, match, open);
+
+            return true;
+        }
+
         private void EmitSpawnPidTest(int register, int failure)
         {
             owner.Op(ExactEqualTest, LabelTag, failure);
@@ -113,13 +451,13 @@ internal sealed partial class BeamModuleCompiler
                     Expr.Receive
                         {
                             Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
                                 {
-                                    Guard: null, Patterns: [Pattern.Tuple
-                                    {
-                                        Items: [
+                                    Items: [
                             Pattern.Literal { Value: Atom tag }, Pattern.Variable expected, var discard]
-                                    }], Body: Expr.Literal
-                                }],
+                                }], Body: Expr.Literal
+                            }],
                             Timeout: Expr.Literal { Value: Integer timeout }, After: Expr.Sequence expired
                         },
                     Expr.Binary

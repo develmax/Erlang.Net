@@ -14814,6 +14814,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSpawnWait = "Hold only live inputs across selective receive and group declared closures before construction.";
+
+    private static void VerifySpawnWait()
+    {
+        const string source = """
+            -module(spawn_wait).
+            -export([run/4,init/1,open/1,fetch/1,apply_one/2]).
+            run(A,B,C,initial) ->
+                S=self(),
+                spawn(fun() -> init(S) end),
+                receive {ready,Key} -> ok end,
+                run(A,B,C,Key);
+            run(_,stop,_,Key) ->
+                finish(Key),
+                ok;
+            run(_,Action,_,Key) ->
+                {ok,Value}=spawn_wait:apply_one(Key,Action),
+                Value.
+            init(Owner) ->
+                process_flag(trap_exit,true),
+                Opts=[{enabled,true},{add,{name,first},fun first/1},
+                      {add,{name,second},fun second/1},{max,3}],
+                {ok,State}=spawn_wait:open(Opts),
+                Token=spawn_wait:fetch(State),
+                Owner ! {ready,Token},
+                receive {finish,State,closed} -> ok end.
+            first(X) -> {first,X}.
+            second(X) -> {second,X}.
+            open([{enabled,true},{add,{name,first},A},{add,{name,second},B},{max,3}]) ->
+                {ok,{A(a),B(b)}}.
+            fetch(State) -> {self(),State}.
+            finish({Pid,State}) -> Pid ! {finish,State,closed}.
+            apply_one(_,bad) -> invalid;
+            apply_one({Pid,State},go) -> Pid ! {finish,State,closed},{ok,State}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "spawn_wait.erl"));
+        var run = Body("run");
+        var init = Body("init");
+        int remove = Array.FindIndex(run, i => Opcode(i) == RemoveMessage);
+        if (remove < 0 || Opcode(run[remove + 1]) != GetTupleElement
+            || !run.Any(i => Opcode(i) == AllocateHeap)
+            || !run.Any(i => Opcode(i) == BadMatch)
+            || !init.Zip(init.Skip(1)).Any(pair => Opcode(pair.First) == MakeFun && Opcode(pair.Second) == MakeFun)
+            || !init.Any(i => Opcode(i) == LoopReceiveEnd))
+        {
+            throw new InvalidOperationException(WrongSpawnWait);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20218,6 +20276,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPairViews();
         VerifyKeyViews();
         VerifySelectedViews();
+        VerifySpawnWait();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

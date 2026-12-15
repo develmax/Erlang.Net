@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2309 keeps the accepted payload after remove_message and validates the captured owner and the bound receive field. [Validation](validation/part-2309-captured-receive-tails/README.md).
+
 Part 2308 uses the union of pid and port at the common node call. Paired projections require a proven record return and two nested pairs. [Validation](validation/part-2308-projected-record-pairs/README.md).
 
 Part 2307 keeps the original selector in X0 for wrong tags, while a default payload and a failed lookup can share a return. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).

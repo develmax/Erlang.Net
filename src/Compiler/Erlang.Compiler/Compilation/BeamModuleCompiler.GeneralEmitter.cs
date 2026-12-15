@@ -1945,6 +1945,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitNestedApplicationColumns(function, failure)
                     || function.Arity == 3 && TryEmitDepthComparison(function, failure)
                     || TryEmitCapturedSpawnWait(function)
+                    || TryEmitSpawnReceiveTail(function)
+                    || TryEmitDeclaredCallbackWait(function)
                     || TryEmitRetryingSpawn(function)
                     || TryEmitReceiveRoutes(function)
                     || TryEmitProtectedIdentity(function)

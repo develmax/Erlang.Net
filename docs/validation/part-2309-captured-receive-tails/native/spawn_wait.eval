@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=spawn_wait,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+self()!skip,{{first,a},{second,b}}=M:run(a,go,b,initial),receive skip->ok after 0->halt(1) end,
+ok=M:run(a,stop,b,initial),try M:run(x,bad,y,none) of _->halt(2) catch error:{badmatch,invalid}->ok end,
+io:format("ok~n"),halt().
