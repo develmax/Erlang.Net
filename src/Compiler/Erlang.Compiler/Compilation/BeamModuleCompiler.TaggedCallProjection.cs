@@ -340,6 +340,170 @@ internal sealed partial class BeamModuleCompiler
             EmitPreparedFrameTail(tailPlan, previous, 0);
         }
 
+        // Distinct literal tags make the rows disjoint. Test the second
+        // parameter inside each arm before committing to its frame.
+        private bool TryEmitTaggedProjectionCalls(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Arity != 2 || function.Clauses.Count < 2)
+            {
+                return false;
+            }
+
+            var arms = new SortedDictionary<Atom, Action>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var clause in function.Clauses)
+            {
+                if (clause is not
+                    {
+                        Guard: null,
+                        Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable payload] }, var pattern]
+                    }
+                    || IsWildcard(payload) || ReadEventRecord(pattern) is not { Alias: null, Fields.Count: 1 } record
+                    || record.Fields.ContainsKey(payload.Name)
+                    || PlanBranch(clause.Body, payload.Name, record) is not { } emit || !arms.TryAdd(tag, emit))
+                {
+                    return false;
+                }
+            }
+
+            owner.EmitTupleCheck(0, 2, failure);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.EmitTuplePart(0, 1, 3);
+            var targets = arms.Keys.Select(tag => (Key: tag, Target: Label())).ToArray();
+            EmitAtomMatrixSelection(2, failure, targets);
+            foreach (var branch in targets.Reverse())
+            {
+                Mark(branch.Target);
+                arms[branch.Key]();
+            }
+
+            return true;
+
+            Action? PlanBranch(Expr expression, string payload, EventRecord record)
+            {
+                void Allocate(int retained)
+                {
+                    EmitDetailRecordTest(
+                        1,
+                        record.Count,
+                        record.Tag,
+                        failure
+                    );
+                    EmitFrameAllocation(4, 1);
+                    SaveOutgoingX(retained, 0);
+                }
+
+                if (expression is Expr.Binary
+                    {
+                        Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual,
+                        Left: Expr.Call { Arguments: [Expr.Literal constant, Expr.Variable arg] } left,
+                        Right: Expr.Call { Arguments: [Expr.Variable value] } right
+                    } comparison
+                    && arg.Name == payload && record.Fields.TryGetValue(value.Name, out int field)
+                    && TryResolveOrdinaryCallTarget(left, out _) && TryResolveOrdinaryCallTarget(right, out _))
+                {
+                    // The record dies when the projection is read. Its slot
+                    // can then hold the left result through the right call.
+                    return () =>
+                    {
+                        Allocate(1);
+                        owner.MoveRegister(
+                            XRegisterTag,
+                            3,
+                            XRegisterTag,
+                            1
+                        );
+                        owner.EmitConstant(constant.Value, 0);
+                        var at = EmitBranchCall(left, location);
+                        owner.EmitTuplePart(
+                            0,
+                            field,
+                            1,
+                            YRegisterTag
+                        );
+                        SaveOutgoingX(0, 0);
+                        owner.MoveRegister(
+                            XRegisterTag,
+                            1,
+                            XRegisterTag,
+                            0
+                        );
+                        EmitBranchCall(right, at);
+                        bool binary = HasOrdinaryClosedTryTarget(right)
+                            && localFunctions[(right.Function, right.Arguments.Count)].Clauses.All(row =>
+                                row.Body is Expr.Call call && IsTermToBinaryCall(call));
+                        string op = binary ? ErlangOperators.ExactEqual : comparison.Operator;
+                        owner.Op(BifTwo, LabelTag, 0);
+                        owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, op, 2));
+                        owner.Operand(YRegisterTag, 0);
+                        if (binary)
+                        {
+                            owner.EmitTypedRegister(0, MatchableTypeBits, unit: 1);
+                        }
+                        else
+                        {
+                            owner.Operand(XRegisterTag, 0);
+                        }
+
+                        owner.Operand(XRegisterTag, 0);
+                        owner.EmitFrameReturn(1);
+                    };
+                }
+
+                if (expression is not Expr.Call { Arguments: [Expr.Variable original, var nested] } tail
+                    || original.Name != payload || !TryResolveOrdinaryCallTarget(tail, out var target))
+                {
+                    return null;
+                }
+
+                var wrappers = new Stack<(Expr.Call Call, Term Key)>();
+                while (nested is Expr.Call { Arguments: [Expr.Literal key, var inner] } wrapper
+                    && TryResolveOrdinaryCallTarget(wrapper, out _))
+                {
+                    wrappers.Push((wrapper, key.Value));
+                    nested = inner;
+                }
+
+                if (nested is not Expr.Call { Arguments: [Expr.Variable source] } first
+                    || !record.Fields.TryGetValue(source.Name, out int index) || !TryResolveOrdinaryCallTarget(first, out _))
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    Allocate(3);
+                    owner.EmitTuplePart(1, index, 0);
+                    var at = EmitBranchCall(first, location);
+                    foreach (var (call, key) in wrappers)
+                    {
+                        owner.MoveRegister(
+                            XRegisterTag,
+                            0,
+                            XRegisterTag,
+                            1
+                        );
+                        owner.EmitConstant(key, 0);
+                        at = EmitBranchCall(call, at);
+                    }
+
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        0,
+                        XRegisterTag,
+                        1
+                    );
+                    ReloadOutgoingY(0, 0);
+                    EmitPreparedFrameTail(new EntryCall(
+                        tail,
+                        target,
+                        [],
+                        []
+                    ), at, 1);
+                };
+            }
+        }
+
         private void EmitPreparedFrameTail(EntryCall tailPlan, BeamSourceLocation previous, int slots)
         {
             var tail = tailPlan.Call;
