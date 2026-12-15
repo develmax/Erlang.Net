@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2299 aligns sys_core_alias get_pattern_keys/2 and alias_pattern_keys/2. The complete image still differs. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
 Part 2298 aligns sys_core_alias sub_cache_nodes/3 and new_var_name/2. The complete image still differs. The extra key_cache fixture retains reuse across a forwarding function where OTP infers inplace. [Validation](validation/part-2298-record-map-lifetimes/README.md).
 
 Part 2297 aligns sys_core_alias put_pattern_keys/2. The complete image still differs. [Validation](validation/part-2297-fold-remainder/README.md).

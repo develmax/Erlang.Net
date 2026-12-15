@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2299 projects a common child only after the arity test and preserves original children until reconstruction completes. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
 Part 2298 preserves the case_clause value for non-maps and the process dictionary side effect before a failing map update. [Validation](validation/part-2298-record-map-lifetimes/README.md).
 
 Part 2297 requires a concrete proper list producer and checks each returning edge before typing a projected caller input. [Validation](validation/part-2297-fold-remainder/README.md).

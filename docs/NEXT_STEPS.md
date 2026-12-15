@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with sys_core_alias nested alias states and protected continuations among 13 candidates. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
 Continue with sys_core_alias recursive pattern key walks and protected continuations among 13 candidates. [Validation](validation/part-2298-record-map-lifetimes/README.md).
 
 Continue with sys_core_alias shared map lookup paths and record field lifetimes among 13 candidates. [Validation](validation/part-2297-fold-remainder/README.md).

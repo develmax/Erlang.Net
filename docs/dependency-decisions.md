@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2299 reuses event record parsing, tuple arity dispatch, call result proofs and closure allocation against Apache-2.0 OTP beam_core_to_ssa, beam_call_types, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2299-recursive-record-visitors/README.md).
+
 Part 2298 reuses closed result proofs, dictionary access, arithmetic, tuple and map emitters against Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No dependency change. [Validation](validation/part-2298-record-map-lifetimes/README.md).
 
 Part 2297 reuses cardinality checks, callback operands and trim emission against Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_opt and beam_trim. No dependency change. [Validation](validation/part-2297-fold-remainder/README.md).

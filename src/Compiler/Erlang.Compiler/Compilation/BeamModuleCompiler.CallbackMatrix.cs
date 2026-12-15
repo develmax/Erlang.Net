@@ -6,6 +6,659 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record VisitorArm(
+            EventRecord Record,
+            int Child,
+            int? Sibling,
+            int? Metadata,
+            Expr.Call Recur,
+            Expr.Call? Right,
+            Expr.FunctionReference? Reference,
+            Expr.Call? Effect,
+            Term? Kind
+        );
+
+        private bool TryEmitRecordVisitor(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity != 2
+                || function.Clauses.Count < 3 || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable item, Erlang.Pattern.Variable acc]
+                } fallback || !IndependentVariables([item, acc]) || IsWildcard(acc)
+                || !entries.TryGetValue((function.Name, function.Arity), out int self))
+            {
+                return false;
+            }
+
+            bool rebuild = fallback.Body is Expr.Tuple pair && !IsWildcard(item) && MatchesVariables(pair.Items, item, acc);
+            if (!rebuild && (fallback.Body is not Expr.Variable variable || variable.Name != acc.Name))
+            {
+                return false;
+            }
+
+            var groups = new SortedDictionary<int, SortedDictionary<Atom, VisitorArm>>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row is not { Guard: null, Patterns: [var pattern, Erlang.Pattern.Variable state] }
+                    || ReadEventRecord(pattern) is not { } record || record.Count >= RecordUpdateArityLimit
+                    || IsWildcard(state) || record.Alias?.Name == state.Name || record.Fields.ContainsKey(state.Name)
+                    || ReadVisitorArm(
+                        function,
+                        row.Body,
+                        state,
+                        record,
+                        rebuild
+                    ) is not { } arm)
+                {
+                    return false;
+                }
+
+                if (!groups.TryGetValue(record.Count, out var tags))
+                {
+                    tags = new SortedDictionary<Atom, VisitorArm>(Comparer<Atom>.Create(CompareAtoms));
+                    groups.Add(record.Count, tags);
+                }
+                if (!tags.TryAdd(record.Tag, arm))
+                {
+                    return false;
+                }
+            }
+            if (groups.Count < 2)
+            {
+                return false;
+            }
+
+            var starts = new Dictionary<int, int>();
+            var labels = new Dictionary<(int, Atom), int>();
+            foreach (var (width, tags) in groups.Reverse())
+            {
+                starts.Add(width, Label());
+                foreach (var tag in tags.Keys.Reverse())
+                {
+                    labels.Add((width, tag), tags.Count == 1 ? starts[width] : Label());
+                }
+            }
+
+            int alternate = Label();
+            owner.EmitTupleArityDispatch(alternate, groups.Keys.Select(width => (width, starts[width])).ToArray());
+            foreach (var (width, tags) in groups.Reverse())
+            {
+                Mark(starts[width]);
+                owner.EmitTuplePart(0, 0, 2);
+                int? shared = null;
+                if (tags.Count == 1)
+                {
+                    owner.EmitAtomTest(2, tags.First().Key.Name, alternate);
+                }
+                else
+                {
+                    // A field common to every tag may be read after the
+                    // arity test. Retain the carrier if any arm needs it.
+                    var first = tags.Values.First();
+                    int column = first.Sibling ?? first.Child;
+                    if (tags.Values.All(a => (a.Sibling ?? a.Child) == column))
+                    {
+                        shared = rebuild || tags.Values.Any(a => a.Sibling.HasValue || a.Effect is not null) ? 3 : 0;
+                        owner.EmitTuplePart(0, column, shared.Value);
+                    }
+                    EmitAtomMatrixSelection(2, alternate, tags.Keys.Select(tag => (tag, labels[(width, tag)])));
+                }
+                foreach (var (tag, arm) in tags.Reverse())
+                {
+                    if (tags.Count != 1)
+                    {
+                        Mark(labels[(width, tag)]);
+                    }
+                    if (rebuild)
+                    {
+                        EmitRebuildingVisitor(arm, shared, self);
+                    }
+                    else
+                    {
+                        EmitFoldingVisitor(arm, shared, self);
+                    }
+                }
+            }
+
+            Mark(alternate);
+            if (rebuild)
+            {
+                EmitOwnedRecordHeap(3, 2);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+            }
+            else
+            {
+                owner.MoveToX0(XRegisterTag, 1);
+            }
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private VisitorArm? ReadVisitorArm(
+            FunctionDefinition function,
+            Expr body,
+            Erlang.Pattern.Variable state,
+            EventRecord record,
+            bool rebuild
+        )
+        {
+            var bound = record.Fields.Keys.ToHashSet(StringComparer.Ordinal);
+            bound.Add(state.Name);
+            if (record.Alias is { } alias)
+            {
+                bound.Add(alias.Name);
+            }
+
+            bool Recur(Expr.Call call) => call is { Module: null, DynamicRemote: false, Arguments.Count: 2 }
+                && call.Function == function.Name;
+
+            bool Reference(Expr.FunctionReference reference) => reference.Name == function.Name && reference.Arity == 2;
+
+            if (!rebuild)
+            {
+                Expr.Call? effect = null;
+                Term? kind = null;
+                if (body is Expr.Sequence
+                    {
+                        Items: [Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable next, Value: Expr.Call
+                            {
+                                Arguments: [Expr.Literal label, _, Expr.Variable initial]
+                            } visit
+                        }, var rest]
+                    })
+                {
+                    if (!BindOnce(bound, next) || initial.Name != state.Name || !HasOrdinaryClosedTryTarget(visit))
+                    {
+                        return null;
+                    }
+                    effect = visit;
+                    kind = label.Value;
+                    state = next;
+                    body = rest;
+                }
+
+                if (body is Expr.Call { Arguments: [Expr.Variable child, Expr.Variable prior] } single
+                    && Recur(single) && effect is null && prior.Name == state.Name
+                    && record.Fields.TryGetValue(child.Name, out int field))
+                {
+                    return new(
+                        record,
+                        field,
+                        null,
+                        null,
+                        single,
+                        null,
+                        null,
+                        null,
+                        null
+                    );
+                }
+                if (body is Expr.Call
+                    {
+                        Module: ListModuleNames.Module, Function: ListModuleNames.FoldLeft or ListModuleNames.FoldRight,
+                        DynamicRemote: false, Arguments: [Expr.FunctionReference callback, Expr.Variable seed, Expr.Variable list]
+                    } fold
+                    && Reference(callback) && seed.Name == state.Name && record.Fields.TryGetValue(list.Name, out int column)
+                    && (effect is null || effect.Arguments[1] is Expr.Variable input && input.Name == list.Name))
+                {
+                    return new(
+                        record,
+                        column,
+                        null,
+                        null,
+                        fold,
+                        null,
+                        callback,
+                        effect,
+                        kind
+                    );
+                }
+
+                if (body is Expr.Call
+                    {
+                        Arguments: [Expr.Variable last,
+                    Expr.Call { Arguments: [Expr.Variable head, Expr.Variable start] } inner]
+                    } outer
+                    && Recur(outer) && Recur(inner) && start.Name == state.Name
+                    && effect?.Arguments[1] is Expr.List { Items: [Expr.Variable a, Expr.Variable b], Tail: null }
+                    && head.Name == a.Name && last.Name == b.Name && record.Fields.TryGetValue(a.Name, out int left)
+                    && record.Fields.TryGetValue(b.Name, out int right) && left < right)
+                {
+                    return new(
+                        record,
+                        left,
+                        right,
+                        null,
+                        inner,
+                        outer,
+                        null,
+                        effect,
+                        kind
+                    );
+                }
+
+                return null;
+            }
+
+            if (record.Alias is null || body is not Expr.Sequence { Items: var sequence }
+                || sequence.Count is not (2 or 3) || sequence[0] is not Expr.Match
+                {
+                    Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable mapped, Erlang.Pattern.Variable accumulator] },
+                    Value: Expr.Call first
+                } || !BindOnce(bound, mapped, accumulator))
+            {
+                return null;
+            }
+
+            int index;
+            Expr.FunctionReference? reference = null;
+            if (first is
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.MapFoldLeft or ListModuleNames.MapFoldRight,
+                    DynamicRemote: false, Arguments: [Expr.FunctionReference fun, Expr.Variable initialMap, Expr.Variable children]
+                }
+                && Reference(fun) && initialMap.Name == state.Name && record.Fields.TryGetValue(children.Name, out index))
+            {
+                reference = fun;
+            }
+            else if (!Recur(first) || first.Arguments is not [Expr.Variable childValue, Expr.Variable priorState]
+                || priorState.Name != state.Name || !record.Fields.TryGetValue(childValue.Name, out index))
+            {
+                return null;
+            }
+
+            Expr.Call? second = null;
+            int? sibling = null;
+            string? replacement = null;
+            if (sequence.Count == 3)
+            {
+                if (reference is not null || sequence[1] is not Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable changed, Erlang.Pattern.Variable after] },
+                        Value: Expr.Call { Arguments: [Expr.Variable nextChild, Expr.Variable argument] } step
+                    }
+                    || !BindOnce(bound, changed, after) || !Recur(step) || argument.Name != accumulator.Name
+                    || !record.Fields.TryGetValue(nextChild.Name, out int position) || position <= index)
+                {
+                    return null;
+                }
+                replacement = changed.Name;
+                second = step;
+                sibling = position;
+                accumulator = after;
+            }
+
+            Expr.RecordUpdate update;
+            Expr.Call? finish = null;
+            Term? marker = null;
+            int? metadata = null;
+            if (sequence[^1] is Expr.Tuple { Items: [Expr.RecordUpdate result, Expr.Variable kept] }
+                && kept.Name == accumulator.Name && second is null)
+            {
+                update = result;
+            }
+            else if (sequence[^1] is Expr.Call
+            {
+                Arguments: [Expr.Literal type, var source, Expr.Variable annotation,
+                Expr.RecordUpdate rewritten, Expr.Variable output]
+            } tail && output.Name == accumulator.Name
+                && HasOrdinaryClosedTryTarget(tail) && HasFixedTupleCallResult(tail, 2)
+                && record.Fields.TryGetValue(annotation.Name, out int meta)
+                && (sibling is null
+                    ? reference is not null && source is Expr.Variable elements && record.Fields.GetValueOrDefault(elements.Name) == index
+                    : source is Expr.List { Items: [Expr.Variable x, Expr.Variable y], Tail: null }
+                        && record.Fields.GetValueOrDefault(x.Name) == index && record.Fields.GetValueOrDefault(y.Name) == sibling))
+            {
+                finish = tail;
+                marker = type.Value;
+                metadata = meta;
+                update = rewritten;
+            }
+            else
+            {
+                return null;
+            }
+
+            if (update.Name != record.Tag.Name || update.Arity != record.Count
+                || update.Value is not Expr.Variable original || original.Name != record.Alias.Name
+                || update.Fields.Count != sequence.Count - 1 || update.Fields[0].Index != index
+                || update.Fields[0].Value is not Expr.Variable value || value.Name != mapped.Name
+                || sibling.HasValue && (update.Fields[1].Index != sibling
+                    || update.Fields[1].Value is not Expr.Variable saved || saved.Name != replacement))
+            {
+                return null;
+            }
+
+            return new(
+                record,
+                index,
+                sibling,
+                metadata,
+                first,
+                second,
+                reference,
+                finish,
+                marker
+            );
+        }
+
+        private void EmitFoldingVisitor(VisitorArm arm, int? shared, int self)
+        {
+            if (arm.Effect is null)
+            {
+                if (arm.Reference is null)
+                {
+                    if (shared is int register)
+                    {
+                        if (register != 0)
+                        {
+                            owner.MoveToX0(XRegisterTag, register);
+                        }
+                    }
+                    else
+                    {
+                        owner.EmitTuplePart(0, arm.Child, 0);
+                    }
+                    EmitTailLocal(self, 2, null);
+
+                    return;
+                }
+
+                owner.EmitClosureAllocation(0, shared == 3 ? 4 : 2, 1);
+                if (shared is int ready)
+                {
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        ready,
+                        XRegisterTag,
+                        2
+                    );
+                    owner.EmitDeclaredFunctionReference(arm.Reference, self, 0);
+                }
+                else
+                {
+                    owner.EmitDeclaredFunctionReference(arm.Reference, self, 2);
+                    owner.EmitTuplePart(0, arm.Child, 0);
+                    owner.Op(Swap, XRegisterTag, 0);
+                    owner.Operand(XRegisterTag, 2);
+                }
+                EmitPreparedTail(arm.Recur, location);
+
+                return;
+            }
+
+            if (arm.Sibling is int sibling)
+            {
+                owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+                owner.Operand(BeamWire.UnsignedTag, 2 * ConsHeapWords);
+                owner.Operand(BeamWire.UnsignedTag, shared.HasValue ? 4 : 2);
+                if (shared is int right)
+                {
+                    SaveOutgoingX(right, 1);
+                }
+                else
+                {
+                    owner.EmitTuplePart(0, sibling, 3);
+                    SaveOutgoingX(3, 1);
+                }
+                owner.EmitTuplePart(
+                    0,
+                    arm.Child,
+                    0,
+                    XRegisterTag,
+                    YRegisterTag
+                );
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 3), null, 0);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    2
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+            }
+            else
+            {
+                EmitFrameAllocation(shared.HasValue ? 4 : 2, 1);
+                if (shared is int register)
+                {
+                    SaveOutgoingX(register, 0);
+                }
+                else
+                {
+                    owner.EmitTuplePart(
+                        0,
+                        arm.Child,
+                        0,
+                        XRegisterTag,
+                        YRegisterTag
+                    );
+                }
+                owner.MoveRegister(
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    2
+                );
+                ReloadOutgoingY(0, 1);
+            }
+
+            owner.EmitConstant(arm.Kind!, 0);
+            var at = EmitBranchCall(arm.Effect, location);
+            if (arm.Reference is { } callback)
+            {
+                owner.EmitClosureAllocation(0, 1, 1);
+                owner.EmitDeclaredFunctionReference(callback, self, 1);
+                ReloadOutgoingY(0, 2);
+                owner.Op(Swap, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                EmitBranchTail(arm.Recur, 1, at);
+
+                return;
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 1);
+            EmitBranchCall(arm.Recur, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitTailLocal(self, 2, 1);
+        }
+
+        private void EmitRebuildingVisitor(VisitorArm arm, int? shared, int self)
+        {
+            int width = arm.Record.Count;
+            int words = width + 1;
+            int live = shared.HasValue ? 4 : 2;
+            if (arm.Right is { } second && arm.Sibling is int sibling)
+            {
+                EmitFrameAllocation(live, 4);
+                EmitFrameInitialization(0, 1);
+                if (shared is int right)
+                {
+                    SaveOutgoingX(right, 2);
+                }
+                else
+                {
+                    owner.EmitTuplePart(
+                        0,
+                        sibling,
+                        2,
+                        XRegisterTag,
+                        YRegisterTag
+                    );
+                }
+
+                SaveOutgoingX(0, 3);
+                owner.EmitTuplePart(
+                    0,
+                    arm.Child,
+                    1,
+                    XRegisterTag,
+                    YRegisterTag
+                );
+                ReloadOutgoingY(1, 0);
+                var at = EmitBranchCall(arm.Recur, location);
+                owner.EmitTuplePart(
+                    0,
+                    0,
+                    0,
+                    XRegisterTag,
+                    YRegisterTag
+                );
+                owner.EmitTuplePart(0, 1, 1);
+                ReloadOutgoingY(2, 0);
+                EmitBranchCall(second, at);
+                EmitOwnedRecordHeap(words + 2 * ConsHeapWords, 1);
+                owner.EmitTuplePart(0, 0, 1);
+                EmitStackRecordUpdateTo(
+                    width,
+                    3,
+                    1,
+                    false,
+                    (arm.Child, YRegisterTag, 0, 0),
+                    (sibling, XRegisterTag, 1, 0)
+                );
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 2), null, 2);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 1), 2, 2);
+                owner.EmitTuplePart(0, 1, 4);
+                owner.EmitTuplePart(
+                    3,
+                    arm.Metadata!.Value,
+                    0,
+                    YRegisterTag
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    3
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    2
+                );
+                owner.EmitConstant(arm.Kind!, 0);
+                EmitTailLocal(entries[(arm.Effect!.Function, 5)], 5, 4);
+
+                return;
+            }
+
+            int frame = arm.Effect is null ? 1 : 2;
+            if (arm.Reference is { } reference)
+            {
+                owner.Op(AllocateHeap, BeamWire.UnsignedTag, frame);
+                owner.EmitClosureHeap(0, live, 1);
+                SaveOutgoingX(0, frame - 1);
+                owner.EmitDeclaredFunctionReference(reference, self, 0);
+                if (frame == 2)
+                {
+                    owner.EmitTuplePart(
+                        1,
+                        arm.Child,
+                        0,
+                        YRegisterTag,
+                        YRegisterTag
+                    );
+                    ReloadOutgoingY(0, 2);
+                }
+                else if (shared is int register)
+                {
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        register,
+                        XRegisterTag,
+                        2
+                    );
+                }
+                else
+                {
+                    owner.EmitTuplePart(
+                        0,
+                        arm.Child,
+                        2,
+                        YRegisterTag
+                    );
+                }
+            }
+            else
+            {
+                EmitFrameAllocation(live, 1);
+                SaveOutgoingX(0, 0);
+                if (shared is int register)
+                {
+                    owner.MoveToX0(XRegisterTag, register);
+                }
+                else
+                {
+                    owner.EmitTuplePart(0, arm.Child, 0);
+                }
+            }
+
+            EmitBranchCall(arm.Recur, location);
+            EmitOwnedRecordHeap(words + (frame == 1 ? 3 : 0), 1);
+            owner.EmitTuplePart(0, 0, 1);
+            int type = arm.Reference is null ? 0 : ProperListTypeBits;
+            EmitStackRecordUpdateTo(
+                width,
+                frame - 1,
+                frame == 1 ? 1 : 3,
+                true,
+                (arm.Child, XRegisterTag, 1, type)
+            );
+            if (arm.Effect is { } finish)
+            {
+                owner.EmitTuplePart(0, 1, 4);
+                owner.EmitTuplePart(
+                    1,
+                    arm.Metadata!.Value,
+                    2,
+                    YRegisterTag
+                );
+                ReloadOutgoingY(0, 1);
+                owner.EmitConstant(arm.Kind!, 0);
+                EmitTailLocal(entries[(finish.Function, 5)], 5, 2);
+
+                return;
+            }
+
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+        }
+
         private sealed record CallbackArm(
             int InnerCount,
             int FailureCount,
@@ -517,10 +1170,10 @@ internal sealed partial class BeamModuleCompiler
                                         Arguments: [Expr.Variable m, Expr.Variable f,
                                     Expr.List { Items: [Expr.Variable arg], Tail: null }]
                                     } invoke, Catches: [
-                                        {
-                                            Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [var kind, Erlang.Pattern.Variable why, var trace] }],
-                                            Body: Expr.Tuple { Items: [Expr.Literal caught, Expr.Variable wrapped] }
-                                        }]
+                                    {
+                                        Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [var kind, Erlang.Pattern.Variable why, var trace] }],
+                                        Body: Expr.Tuple { Items: [Expr.Literal caught, Expr.Variable wrapped] }
+                                    }]
                                 },
                                 Clauses: [
                                 {
