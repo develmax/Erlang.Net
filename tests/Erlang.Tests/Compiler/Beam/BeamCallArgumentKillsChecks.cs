@@ -14708,6 +14708,105 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongChoiceDomain = "Only closed calls can drop checks for the tag and arity of a producer result.";
+
+    private static void VerifyChoiceDomain()
+    {
+        const string source = """
+            -module(choice_domain).
+            -export([lookup/2,count/2,first/2,limit/3,both/3]).
+            lookup(K,D) ->
+                {found,V}=search(K,D),
+                V.
+            count(K,D) -> project(search(K,D)).
+            first(K,D) -> head(search(K,D)).
+            limit(K,D,Default) -> choose(Default,search(K,D)).
+            both(K,D,A) ->
+                R=search(K,D),
+                pass(A,R).
+            pass(A,V) -> choose(A,V).
+            search(K,D) ->
+                case ets:lookup(D,K) of
+                    [{K,V}] -> {found,V};
+                    [] -> none
+                end.
+            project({found,{N,_}}) -> N;
+            project(none) -> 42.
+            head({found,{_,Q}}) ->
+                {P,_}=queue:head(Q),
+                {item,P};
+            head(none) -> false.
+            choose(_,none) -> missing;
+            choose(D,_) -> D.
+            """;
+        const string actions = """
+            -module(choice_actions).
+            -export([push/3,drop/2,keys/1]).
+            push(K,T,E) -> append(search(K,T),E).
+            drop(K,T) -> trim(search(K,T)).
+            keys(T) -> ets:foldl(fun({K,_},A) -> [K|A] end,[],T).
+            search(K,T) ->
+                case ets:lookup(T,K) of
+                    [{K,V}] -> {ready,V};
+                    [] -> missing
+                end.
+            append({ready,{N,Q}},Item) ->
+                {N+2,queue:in(Item,Q)};
+            append(missing,Item) ->
+                mark(Item),
+                {2,queue:from_list([Item])}.
+            mark(X) -> put(mark,X).
+            trim({ready,{N,Q}}) ->
+                {_,Rest}=queue:split(1,Q),
+                drain(fun({P,R})->P!{R,discard} end,N-1,Rest),
+                N-1;
+            trim(missing) -> 0.
+            drain(F,_,Q) -> lists:foreach(F,queue:to_list(Q)).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(actions, "choice_actions.erl"));
+        if (Body("append").Count(op => Opcode(op) == TrimFrame) != 1
+            || Body("trim").Count(op => Opcode(op) == Swap) != 2
+            || Body("keys").Any(op => Opcode(op) == AllocateHeap)
+            || Value(Items(Body("-trim/1-fun-0-").First(op => Opcode(op) == AllocateHeap), "Operands").First()) != 0)
+        {
+            throw new InvalidOperationException(WrongChoiceDomain);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source, "choice_domain.erl"));
+        if (Value(Items(Body("search").First(op => Opcode(op) == Allocate), "Operands").First()) != 1
+            || Body("lookup").Any(op => Opcode(op) == TestArity)
+            || Body("project").Any(op => Opcode(op) == IsTaggedTuple)
+            || Body("head").Count(op => Opcode(op) == TestArity) != 2
+            || Body("choose").Count(op => Opcode(op) == ExactEqualTest) != 1)
+        {
+            throw new InvalidOperationException(WrongChoiceDomain);
+        }
+
+        var open = source.Replace("lookup/2,", "lookup/2,project/1,", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(open, "choice_domain.erl"));
+        if (!Body("project").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongChoiceDomain);
+        }
+
+        var ambiguous = source.Replace("[] -> none", "[_] -> {other,0}; [] -> none", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(ambiguous, "choice_domain.erl"));
+        if (!Body("project").Any(op => Opcode(op) == IsTaggedTuple)
+            || !Body("lookup").Any(op => Opcode(op) is TestArity or IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongChoiceDomain);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongPacketChoices = "A binary choice must restore the cursor and prove every tuple exit before omitting a result tag.";
 
     private static void VerifyPacketChoices()
@@ -16498,6 +16597,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedEffects();
         VerifyStateRows();
         VerifyPacketChoices();
+        VerifyChoiceDomain();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

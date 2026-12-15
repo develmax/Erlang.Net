@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2250 checks ETS lookups and queue operations on diameter_sync. Its complete image still differs. [Validation](validation/part-2250-closed-result-edges/README.md).
+
 Part 2249 matches tls_record_1_3 in all bytes with 21/21 normalized functions and local record probes. [Validation](validation/part-2249-binary-state-choices/README.md).
 
 Part 2248 checks nested state transitions with shared reads and separate call frames. The complete tls_record_1_3 image still differs. [Validation](validation/part-2248-shared-state-writes/README.md).
