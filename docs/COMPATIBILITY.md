@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2330 aligns all 37 megaco_binary_term_id_gen functions and the full file. Behavior evidence covers the reported examples. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
 Part 2329 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2329-protected-cursor-joins/README.md).
 
 Part 2328 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2328-retained-tuple-appends/README.md).

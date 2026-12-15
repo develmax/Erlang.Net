@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2330 tests the paired cons pattern before the residual length guards. Catch arguments include the checked subtraction and the length call. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
 Part 2329 retains the catch result in X0 until the last payload check so case_clause receives the full result. [Validation](validation/part-2329-protected-cursor-joins/README.md).
 
 Part 2328 retains the tuple across append only when every producer returns the required width. The original input is available to the failure clause. [Validation](validation/part-2328-retained-tuple-appends/README.md).

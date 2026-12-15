@@ -1,0 +1,317 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/drops-immediately-overwritten-catch-entry-roots",
+      "Status": "Passed",
+      "Milliseconds": 278
+    },
+    {
+      "Name": "compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/closed-atom-list-tail",
+      "Status": "Passed",
+      "Milliseconds": 4632
+    },
+    {
+      "Name": "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+      "Status": "Passed",
+      "Milliseconds": 535
+    },
+    {
+      "Name": "compiler/beam/trims-an-owned-call-result-branch",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "compiler/beam/checked-list-decoder-tail",
+      "Status": "Passed",
+      "Milliseconds": 314
+    },
+    {
+      "Name": "compiler/beam/list-tail-keeps-first-source-annotation",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/shares-dominated-short-returns-after-catch",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/prepared-boolean-case-orders-clause-and-failure-labels",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/accumulated-pair-lengths-preserve-minimum",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "compiler/beam/proper-list-proof-follows-only-tail",
+      "Status": "Passed",
+      "Milliseconds": 188
+    },
+    {
+      "Name": "compiler/beam/length-numeric-entry",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "compiler/beam/orders-closed-nested-record-case-failures",
+      "Status": "Passed",
+      "Milliseconds": 140
+    },
+    {
+      "Name": "compiler/beam/list-converted-measured-tail",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/keeps-optional-table-decode-roots-through-the-catch",
+      "Status": "Passed",
+      "Milliseconds": 250
+    },
+    {
+      "Name": "compiler/beam/places-leading-catch-token-and-terminal-tuple-results",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/preserves-exact-catch-inputs-and-boolean-defaults",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/places-nested-case-failures-after-normal-branches",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/trims-the-final-retained-effect-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/beam/roots-terminal-list-tail-before-returned-pair-fields",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/tails-an-empty-stack-throw-after-the-catch-closes",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/reuses-dead-entry-tuple-register-across-arity-retry",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/forwards-a-checked-payload-before-an-owned-catch",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-list-tail-in-its-outgoing-argument",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 214
+    },
+    {
+      "Name": "compiler/beam/orders-trimmed-call-result-arguments",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/shortens-catch-after-proven-append-preparation",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "compiler/beam/allocates-catch-frame-only-on-protected-branch",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/skips-proven-binary-length-payload",
+      "Status": "Passed",
+      "Milliseconds": 168
+    },
+    {
+      "Name": "compiler/beam/shares-private-binary-length-prefix",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/retains-nonnegative-count-and-pair-length",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "compiler/beam/joins-proven-lengths-after-repeated-optional-fields",
+      "Status": "Passed",
+      "Milliseconds": 120
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/keeps-constructor-results-and-catch-entry-arguments-in-x",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/trim-consumed-outgoing-root-before-terminal-call",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/beam/preserves-computed-list-roots-across-catch",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/clears-consumed-arguments-inside-a-closed-catch",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/builds-closed-function-containers-before-a-catch",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/keeps-exact-catch-registers-with-literal-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "compiler/beam/keeps-only-the-terminal-list-roots-across-catch",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/trims-owned-return-arm-after-closed-catch",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/shares-a-checked-pair-after-closing-catch",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/keeps-live-entry-alias-and-delays-cold-case-failure",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/uses-joined-length-evidence-for-sequence-annotations",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 17048
+    },
+    {
+      "Name": "compiler/beam/shortens-isolated-tuple-arity-failures",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/shares-protected-singleton-options-and-catch-class",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/keeps-reverse-fold-length-types-proven-across-callers",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 24906
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2490
+    }
+  ],
+  "Passed": 62,
+  "Failed": 0,
+  "Partial": true
+}

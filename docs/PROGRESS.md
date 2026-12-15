@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2330 reached 1458/1649 normalized functions. Whole files reached 39/48 and 802/802 controls, 841/850. Another 516 paths were outside this measurement. Part 2319 measured 840/850 separately. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
 Part 2329 reached 1456/1649 normalized functions. Whole files remain 38/48 and 108/108 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2329-protected-cursor-joins/README.md).
 
 Part 2328 reached 1455/1649 normalized functions. Whole files remain 38/48 and 146/146 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2328-retained-tuple-appends/README.md).

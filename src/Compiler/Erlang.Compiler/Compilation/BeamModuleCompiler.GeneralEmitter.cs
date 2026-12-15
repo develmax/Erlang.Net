@@ -585,6 +585,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitPartitionedConsRows(function, failure)
                     || TryEmitRetainedTupleAppend(function)
                     || TryEmitProtectedCursorJoin(function, failure)
+                    || TryEmitProtectedZipReduction(function, failure)
+                    || TryEmitProtectedZipProducer(function)
                     || TryEmitCountedHeadSelection(function, failure)
                     || TryEmitOrderedArithmeticProducts(function)
                     || TryEmitSegmentLoops(function, failure)

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared branch scheduling among 9 candidates. [Validation](validation/part-2330-protected-zip-loops/README.md).
+
 Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2329-protected-cursor-joins/README.md).
 
 Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2328-retained-tuple-appends/README.md).
