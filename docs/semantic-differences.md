@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2239 tracks binary result fields across matching branches. Union operands that cannot be proven binary retain the generic check. [Validation](validation/part-2239-clamped-sizes/README.md).
+
 Part 2238 retains the original arguments through size guard failures, including nonbinary inputs. [Validation](validation/part-2238-guarded-sizes/README.md).
 
 Part 2237 retains the original callback value through diagnostics and handles failed arithmetic guards on the second pair edge. [Validation](validation/part-2237-measured-products/README.md).

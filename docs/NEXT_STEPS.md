@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 20 candidates and binary construction from record fields. [Validation](validation/part-2239-clamped-sizes/README.md).
+
 Continue with the remaining 20 candidates and size arithmetic after proven binary guards. [Validation](validation/part-2238-guarded-sizes/README.md).
 
 Continue from the remaining 20 candidates and the separately ranked corpus residuals. Refresh broader controls before the final connected gate. [Validation](validation/part-2237-measured-products/README.md).

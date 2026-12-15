@@ -14708,6 +14708,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongClampedSizes = "Clamped sizes must preserve the live source, bound and projection proof.";
+
+    private static void VerifyClampedSizes()
+    {
+        const string source = """
+            -module(clamped_sizes).
+            -export([cost/2,adjust/3,run/2,mixed/2]).
+            -record(part, {value}).
+            cost(N, B) -> N - max(3, byte_size(B)).
+            adjust(N, K, B) ->
+                Fixed = 2,
+                N - max(3, byte_size(B) -
+                         Fixed - extra(K)).
+            extra(first) -> 5;
+            extra(_) -> 11.
+            run(N,B) ->
+                case X = split(B) of
+                    {part, D} -> paid(N,D);
+                    _ -> X
+                end.
+            paid(N,B) -> N - max(2,byte_size(B)).
+            split(<<0,B/binary>>) -> split(B);
+            split(<<2,B/binary>>) -> #part{value = B};
+            split(<<1,B/binary>>) ->
+                case byte_size(B) > 5 of
+                    true -> {reject, B};
+                    false -> {part, B}
+                end;
+            split(_) -> {reject, other}.
+            mixed(N,B) ->
+                case choose(B) of
+                    {part, D} -> other(N,D)
+                end.
+            choose(<<1,B/binary>>) -> {part, B};
+            choose(_) -> {part, other}.
+            other(N,B) -> N - max(2,byte_size(B)).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "clamped_sizes.erl"));
+        var adjust = Body("adjust");
+        var subtract = adjust.Where(op => Opcode(op) == GcBifTwo).ToArray();
+        var projected = Items(Body("paid").Single(op => Opcode(op) == GcBifOne), "Operands").ElementAt(3);
+        var mixed = Items(Body("other").Single(op => Opcode(op) == GcBifOne), "Operands").ElementAt(3);
+        if (Body("cost").Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || subtract.Length != 3
+            || Value(Items(subtract[0], "Operands").ElementAt(1)) != 3
+            || Property(projected, "TypeIndex") is not int index
+            || (byte)Property(Items(Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure")), "Entries").ElementAt(index), "SizeUnit") != BitSyntaxDefaults.BinaryUnit
+            || mixed.GetType().GetProperty("TypeIndex")!.GetValue(mixed) is int)
+        {
+            throw new InvalidOperationException(WrongClampedSizes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongGuardSizes = "Size guards must keep both source registers and route failures before the call frame.";
 
     private static void VerifyGuardSizes()
@@ -15908,6 +15970,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtFold();
         VerifyMeasuredProducts();
         VerifyGuardSizes();
+        VerifyClampedSizes();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -773,6 +773,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitRetainedCursor(function)
                     || TryEmitTimedTransfer(function)
                     || TryEmitRetainedListChoice(function)
+                    || TryEmitClampedSize(function)
                     || TryEmitClampedQuotient(function)
                     || TryEmitClosedArgumentList(function)
                     || TryEmitGuardedDictionaryEffect(function)

@@ -324,7 +324,10 @@ internal sealed partial class BeamModuleCompiler
         return true;
     }
 
-    private static int ArgumentRegister(Clause clause, string name)
+    private static int ArgumentRegister(Clause clause, string name) =>
+        FindParameterIndex(clause, name) is >= 0 and var register ? register : throw new NotSupportedException(Unsupported);
+
+    private static int FindParameterIndex(Clause clause, string name)
     {
         for (int index = 0; index < clause.Patterns.Count; index++)
         {
@@ -334,6 +337,6 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        throw new NotSupportedException(Unsupported);
+        return -1;
     }
 }

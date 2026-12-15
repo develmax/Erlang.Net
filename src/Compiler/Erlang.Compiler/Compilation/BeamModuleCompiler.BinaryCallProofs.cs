@@ -11,7 +11,9 @@ internal sealed partial class BeamModuleCompiler
             (int Arity, int Element)? projectedBinaryTuple = null,
             bool materializedBitstringOnly = false,
             bool trackGuardedBinaryInputs = false,
-            bool trackBinaryConstructors = false
+            bool trackBinaryConstructors = false,
+            int inputIndex = 0,
+            bool trackTaggedResults = false
         )
         {
             if (owner.ModuleOptimizationDisabled)
@@ -19,7 +21,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            return Prove(function, 0, []);
+            return Prove(function, inputIndex, []);
 
             bool Prove(FunctionDefinition target, int argument, HashSet<(string Name, int Arity, int Argument)> active)
             {
@@ -217,6 +219,11 @@ internal sealed partial class BeamModuleCompiler
                                         branchScope.Add(projected);
                                     }
 
+                                    if (trackTaggedResults && branch.Patterns is [var expected])
+                                    {
+                                        AddBinaryResultFields(decision.Value, expected, branchScope);
+                                    }
+
                                     return VisitClause(
                                         branch,
                                         binaries,
@@ -361,18 +368,6 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            static void AddCaptures(BitPattern pattern, HashSet<string> binaries)
-            {
-                foreach (BitPatternSegment segment in pattern.Segments)
-                {
-                    if (segment.Specification is { Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit }
-                        && segment.Value is Pattern.Variable { Name: not VariableScopeNames.Wildcard } capture)
-                    {
-                        binaries.Add(capture.Name);
-                    }
-                }
-            }
-
             bool ReturnsBinaryPair(Expr.Call call, HashSet<(string Name, int Arity)> active)
             {
                 var signature = (call.Function, call.Arguments.Count);
@@ -411,6 +406,95 @@ internal sealed partial class BeamModuleCompiler
                 active.Remove(signature);
 
                 return known;
+            }
+        }
+
+        private static void AddCaptures(BitPattern pattern, HashSet<string> binaries)
+        {
+            foreach (BitPatternSegment segment in pattern.Segments)
+            {
+                if (segment.Specification is { Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit }
+                    && segment.Value is Pattern.Variable { Name: not VariableScopeNames.Wildcard } capture)
+                {
+                    binaries.Add(capture.Name);
+                }
+            }
+        }
+
+        // Follow a tagged result only through branches that can actually
+        // match it. A recursive tail edge contributes no new result shape.
+        private void AddBinaryResultFields(Expr value, Pattern tuplePattern, HashSet<string> facts)
+        {
+            if (value is Expr.Match { Pattern: Erlang.Pattern.Variable } alias)
+            {
+                value = alias.Value;
+            }
+
+            if (value is not Expr.Call producer || !HasOrdinaryClosedTryTarget(producer)
+                || tuplePattern is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple)
+            {
+                return;
+            }
+
+            var provider = localFunctions[(producer.Function, producer.Arguments.Count)];
+            for (int index = 1; index < tuple.Items.Count; index++)
+            {
+                if (tuple.Items[index] is not Pattern.Variable binding || IsWildcard(binding))
+                {
+                    continue;
+                }
+
+                bool found = false;
+                if (provider.Clauses.All(row => ReturnsField(row, [])) && found)
+                {
+                    facts.Add(binding.Name);
+                }
+
+                bool ReturnsField(Clause clause, HashSet<string> inherited)
+                {
+                    var captures = new HashSet<string>(inherited, StringComparer.Ordinal);
+                    foreach (var bits in clause.Patterns.OfType<BitPattern>())
+                    {
+                        AddCaptures(bits, captures);
+                    }
+
+                    Expr result = clause.Body;
+                    while (result is Expr.Sequence { Items: [.., var last] })
+                    {
+                        result = last;
+                    }
+
+                    if (result is Expr.Case decision)
+                    {
+                        return decision.Clauses.All(arm => ReturnsField(arm, captures));
+                    }
+
+                    if (result is Expr.Call { Module: null, DynamicRemote: false } tail)
+                    {
+                        return tail.Function == provider.Name && tail.Arguments.Count == provider.Arity;
+                    }
+
+                    if (result is Expr.RecordConstruction record)
+                    {
+                        result = RecordExpressions.Create(record);
+                    }
+
+                    if (result is not Expr.Tuple fields)
+                    {
+                        return false;
+                    }
+
+                    if (fields.Items.Count != tuple.Items.Count
+                        || fields.Items[0] is Expr.Literal discriminator && !tag.Equals(discriminator.Value))
+                    {
+                        return true;
+                    }
+
+                    found = true;
+
+                    return fields.Items[index] is Expr.Variable field && captures.Contains(field.Name)
+                        || fields.Items[index] is Expr.Literal { Value: BitString { IsBinary: true } };
+                }
             }
         }
     }

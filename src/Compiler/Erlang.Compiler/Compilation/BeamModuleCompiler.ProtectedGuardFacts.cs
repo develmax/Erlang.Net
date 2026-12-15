@@ -25,7 +25,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            int source = ArgumentRegister(row, value.Name);
+            int source = FindParameterIndex(row, value.Name);
             if (source < 0 || function.Arity >= BeamOperandParameters.MaximumRegister)
             {
                 return false;
@@ -38,7 +38,7 @@ internal sealed partial class BeamModuleCompiler
                     Operator: ErlangOperators.ExactEqual or ErlangOperators.NumericEqual,
                     Right: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable second] } other
                 } && other.Function == measure.Function && owner.ResolvesErlangBif(other)
-                && ArgumentRegister(row, second.Name) is var right && right >= 0 && right != source
+                && FindParameterIndex(row, second.Name) is var right && right >= 0 && right != source
                 && row.Body is Expr.Call { Module: not null } call && TryResolveOrdinaryCallTarget(call, out _)
                 && MatchesVariables(call.Arguments, row.Patterns.Cast<Pattern.Variable>().ToArray())
                 && fallback.Guard is null && fallback.Patterns.All(p => IsWildcard(p))
