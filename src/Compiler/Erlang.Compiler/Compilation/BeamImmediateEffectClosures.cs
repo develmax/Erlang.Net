@@ -29,6 +29,8 @@ internal static class BeamImmediateEffectClosures
                 }
 
                 bool changed = false;
+                Dictionary<string, int>? privateUses = null;
+                int freshIndex = 0;
                 Expr replacement = BeamTargetedInlining.Rewrite(original.Body, Transform, rewriteComprehensions: true);
                 if (changed)
                 {
@@ -61,7 +63,7 @@ internal static class BeamImmediateEffectClosures
                             continue;
                         }
 
-                        if (!CanInline(body))
+                        if (!TryIsolate(body, out var isolated))
                         {
                             continue;
                         }
@@ -70,11 +72,76 @@ internal static class BeamImmediateEffectClosures
                         // effect position. Its local bindings cannot collide
                         // with any name in the surrounding source clause.
                         items ??= sequence.Items.ToArray();
-                        items[item] = new Expr.Block(body);
+                        items[item] = new Expr.Block(isolated);
                         changed = true;
                     }
 
                     return items is null ? expression : sequence with { Items = items };
+                }
+
+                // Separate immediate calls introduced by the same macro
+                // often bind identical source names. Only names whose every
+                // occurrence belongs to a binding effect are private to it.
+                // An outer match or parameter must retain equality semantics.
+                bool TryIsolate(Expr body, out Expr isolated)
+                {
+                    isolated = body;
+                    if (CanInline(body))
+                    {
+                        return true;
+                    }
+
+                    if (!CanInline(body, isolated: true)
+                        || LocalFunctionEntries.Walk(original.Body).Any(node => node is Expr.Fun { SelfName: not null }))
+                    {
+                        return false;
+                    }
+
+                    var nodes = LocalFunctionEntries.Walk(body).ToArray();
+                    var patterns = nodes.SelectMany(Patterns).ToArray();
+                    if (patterns.Any(pattern => pattern is not (Pattern.Variable or Pattern.Literal)))
+                    {
+                        return false;
+                    }
+
+                    privateUses ??= CountBindingEffects(original.Body);
+                    var locals = new Dictionary<string, string>(StringComparer.Ordinal);
+                    foreach (var variable in patterns.OfType<Pattern.Variable>())
+                    {
+                        string key = variable.Name;
+                        if (key == VariableScopeNames.Wildcard || locals.ContainsKey(key))
+                        {
+                            continue;
+                        }
+
+                        if (privateUses.GetValueOrDefault(key) != outside.GetValueOrDefault(key))
+                        {
+                            return false;
+                        }
+
+                        string fresh;
+                        do
+                        {
+                            fresh = FormattableString.Invariant($"$effect{freshIndex++}");
+                        } while (outside.ContainsKey(fresh));
+                        locals.Add(key, fresh);
+                    }
+
+                    isolated = BeamTargetedInlining.Rewrite(body, RenameUse, RenameBinding);
+
+                    return true;
+
+                    Pattern RenameBinding(Pattern pattern) =>
+                        pattern is Pattern.Variable variable && locals.TryGetValue(variable.Name, out string? name)
+                            ? variable with { Name = name } : pattern;
+
+                    Expr RenameUse(Expr expression) => expression switch
+                    {
+                        Expr.Match match => match with { Pattern = RenameBinding(match.Pattern) },
+                        Expr.Variable variable when locals.TryGetValue(variable.Name, out string? name) =>
+                            variable with { Name = name },
+                        _ => expression
+                    };
                 }
 
                 bool CanInline(Expr body, bool isolated = false)
@@ -148,6 +215,39 @@ internal static class BeamImmediateEffectClosures
             Clauses: [{ Guard: null, Patterns: [], Body: var body }]
         }
     } ? body : null;
+
+    private static Dictionary<string, int> CountBindingEffects(Expr root)
+    {
+        var totals = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var sequence in LocalFunctionEntries.Walk(root).OfType<Expr.Sequence>())
+        {
+            foreach (var item in sequence.Items.SkipLast(1))
+            {
+                if (ReadImmediateBody(item) is not { } body)
+                {
+                    continue;
+                }
+
+                // Exclude overlapping scopes and any nontrivial pattern
+                // that could use a variable in a map key or bit size.
+                var nodes = LocalFunctionEntries.Walk(body).ToArray();
+                if (nodes.Any(node => node is Expr.Fun or Expr.Receive or Expr.Try or Expr.Catch
+                    or Expr.Maybe or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension)
+                    || nodes.SelectMany(Patterns).Any(pattern => pattern is not (Pattern.Variable or Pattern.Literal)))
+                {
+                    continue;
+                }
+
+                var counts = Counts(body, []);
+                foreach (string name in nodes.SelectMany(Patterns).SelectMany(Semantics.Variables).Distinct(StringComparer.Ordinal))
+                {
+                    totals[name] = totals.GetValueOrDefault(name) + counts.GetValueOrDefault(name);
+                }
+            }
+        }
+
+        return totals;
+    }
 
     private static Dictionary<string, int> Counts(Expr root, IEnumerable<Pattern> parameters)
     {

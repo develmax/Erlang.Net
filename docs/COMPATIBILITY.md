@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2244 checks independently bound names and outer matches. The complete tls_record_1_3 image still differs. [Validation](validation/part-2244-private-bindings/README.md).
+
 Part 2243 checks repeated padding and the exact size boundary. The complete tls_record_1_3 image still differs. [Validation](validation/part-2243-shared-prefix/README.md).
 
 Part 2242 checks dynamic prefix lengths, integer masks, and badmatch precedence. The complete tls_record_1_3 image still differs. [Validation](validation/part-2242-dynamic-suffix/README.md).

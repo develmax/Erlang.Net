@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/inlines-isolated-immediate-effect-closures: System.InvalidOperationException: Only immediate anonymous effects with isolated bindings can be inlined.
+   at Erlang.Tests.BeamImmediateEffectClosureChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\Calls\BeamImmediateEffectClosureChecks.cs:line 45
+   at Program.<>c__DisplayClass0_20.<<Main>$>b__557() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 4443
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed

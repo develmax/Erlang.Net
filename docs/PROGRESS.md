@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2244 reached 1264/1649 normalized functions. Whole files remain 28/48 and 311/311 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2244-private-bindings/README.md).
+
 Part 2243 reached 1264/1649 normalized functions. Whole files remain 28/48 and 28/28 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2243-shared-prefix/README.md).
 
 Part 2242 reached 1263/1649 normalized functions. Whole files remain 28/48 and 19/19 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2242-dynamic-suffix/README.md).

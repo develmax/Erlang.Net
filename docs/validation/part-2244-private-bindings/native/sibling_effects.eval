@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=sibling_effects,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{{first,17},{second,17}}=M:run(17),
+put(setting,shared),
+{{shared,18},{shared,18}}=M:run(18),
+{'EXIT',{{badmatch,b},_}}=(catch M:conflict(a)),a=get(result),
+io:format("ok~n"),halt().
