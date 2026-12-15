@@ -6,6 +6,60 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitGuardedLookupApplication(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable name, Erlang.Pattern.Variable args],
+                        Body: Expr.Case
+                        {
+                            Value: Expr.Call { DynamicRemote: false, Function: AutoImportNames.Get, Arguments: [Expr.Literal key] } get,
+                            Clauses: [
+                            { Patterns: [Erlang.Pattern.Literal test], Guard: var guard, Body: Expr.Literal result },
+                            {
+                                Patterns: [var any], Guard: null,
+                                Body: Expr.Call { Arguments: [Expr.Literal { Value: Atom module }, Expr.Variable member, Expr.Variable arguments] } apply
+                            }
+                        ]
+                        }
+                    }]
+                || !DistinctBindings(name, args) || !IsEffectWildcard(any)
+                || !owner.ResolvesErlangBif(get) || !IsApplyBif(apply) || member.Name != name.Name || arguments.Name != args.Name
+                || guard is not null && !IsDefaultGuard(guard)
+                    && guard is not Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } } })
+            {
+                return false;
+            }
+
+            int fallback = Label();
+            owner.Op(BifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Get, 1));
+            owner.LiteralOperand(key.Value);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(ExactEqualTest, LabelTag, fallback);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(test.Value);
+            owner.EmitLiteralReturn(result.Value);
+            Mark(fallback);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(module, 0);
+            EmitPreparedTail(apply, location);
+
+            return true;
+        }
+
         // Fold external fun references through closed literal maps and
         // collapse apply(M, F, [A,...]) only for known atoms and a proper
         // argument list. No effectful expression may be moved above the gate.

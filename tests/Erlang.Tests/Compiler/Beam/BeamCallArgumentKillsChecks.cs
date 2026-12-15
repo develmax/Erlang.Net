@@ -14774,6 +14774,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOptionRows = "Check the target after selecting the key and keep constant guards outside call frames.";
+
+    private static void VerifyOptionRows()
+    {
+        const string source = """
+            -module(option_rows).
+            -export([set/2,read/2]).
+            -record(item,{first,second,third}).
+            set({one,X},R) -> R#item{first=X};
+            set({two,X},R) -> R#item{second=X};
+            set({three,X},R) -> R#item{third=X}.
+            read(F,A) ->
+                case get(quiet) of
+                    true when not false -> ok;
+                    _ -> apply(lists,F,A)
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "option_rows.erl"));
+        var set = Body("set");
+        var read = Body("read");
+        if (set.Concat(read).Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || set.Count(i => Opcode(i) == SelectValue) != 1
+            || set.Count(i => Opcode(i) == UpdateRecord) != 3
+            || set.Count(i => Opcode(i) == BadRecord) != 3
+            || read.Count(i => Opcode(i) == ExactEqualTest) != 1)
+        {
+            throw new InvalidOperationException(WrongOptionRows);
+        }
+
+        var repeated = source.Replace("set({two,X},R)", "set({two,X},X)", StringComparison.Ordinal)
+            .Replace("R#item{second=X}", "X#item{second=X}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(repeated, "option_rows.erl"));
+        if (Body("set").All(i => Opcode(i) != ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongOptionRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTaggedUpdates = "Reclaim the tuple register only when the fallback ignores the message.";
 
     private static void VerifyTaggedUpdates()
@@ -18381,6 +18428,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedCarriers();
         VerifyCountedTails();
         VerifyTaggedUpdates();
+        VerifyOptionRows();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

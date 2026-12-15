@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2279 selects command tags before testing the record. Missing tags still hit function_clause and invalid records keep per-arm failure locations. [Validation](validation/part-2279-option-rows/README.md).
+
 Part 2278 reuses a dying tuple register when every fallback ignores the carrier. An effect chain may have only one ordinary nested call per step. Multiple simultaneous results remain on the general path. [Validation](validation/part-2278-tagged-effects/README.md).
 
 Part 2277 retains the original tail for case_clause and the exact chunk for badmatch. Cursor restoration precedes each variable length read. [Validation](validation/part-2277-counted-tails/README.md).

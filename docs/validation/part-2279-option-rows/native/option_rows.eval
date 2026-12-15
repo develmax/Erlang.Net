@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=option_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+R={item,one,two,three},
+{item,a,two,three}=M:set({one,a},R),{item,one,b,three}=M:set({two,b},R),{item,one,two,c}=M:set({three,c},R),
+try M:set({four,d},bad) of _->halt(2) catch error:function_clause->ok end,
+try M:set({two,b},bad) of _->halt(3) catch error:{badrecord,bad}->ok end,
+[b,a]=M:read(reverse,[[a,b]]),put(quiet,true),ok=M:read(unknown,[]),io:format("ok~n"),halt().

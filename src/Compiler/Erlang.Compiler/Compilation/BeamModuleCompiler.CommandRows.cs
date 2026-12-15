@@ -18,6 +18,7 @@ internal sealed partial class BeamModuleCompiler
 
             var atoms = new Dictionary<Atom, Action>();
             var pairs = new Dictionary<Atom, Action>();
+            var replacements = new Dictionary<Atom, Expr.RecordUpdate>();
             Action? nested = null;
             Expr.Case? cause = null;
             int join = 0;
@@ -44,6 +45,10 @@ internal sealed partial class BeamModuleCompiler
                             || ReadPair(state, payload, row.Body) is not { } apply || !pairs.TryAdd(command, apply))
                         {
                             return false;
+                        }
+                        if (row.Body is Expr.RecordUpdate direct)
+                        {
+                            replacements.Add(command, direct);
                         }
                         break;
                     case Erlang.Pattern.Tuple
@@ -83,6 +88,63 @@ internal sealed partial class BeamModuleCompiler
                         return false;
                 }
             }
+            if (pairs.Count >= 2 && replacements.Count == function.Clauses.Count
+                && shape.Arity < RecordUpdateArityLimit
+                && replacements.Values.All(update => update.FailureSourceLine > 0))
+            {
+                // A missing tag fails the function clause. Record validation
+                // belongs to the selected arm and must retain its own line.
+                bool proven = HasProvenRecordInput(
+                    function,
+                    1,
+                    shape.Name,
+                    shape.Arity
+                );
+                var badRecords = new List<(int Target, Expr.RecordUpdate Update)>();
+                var arms = new Dictionary<Atom, Action>();
+                foreach (var (key, update) in replacements)
+                {
+                    arms.Add(
+                        key,
+                        () =>
+                    {
+                        if (!proven)
+                        {
+                            int target = Label();
+                            badRecords.Add((target, update));
+                            owner.EmitRecordTest(
+                                target,
+                                XRegisterTag,
+                                1,
+                                Term.A(update.Name),
+                                update.Arity
+                            );
+                        }
+
+                        Write(update, false);
+                    }
+                    );
+                }
+
+                EmitTupleShapeTest(
+                    XRegisterTag,
+                    0,
+                    2,
+                    failure
+                );
+                owner.EmitTuplePart(0, 0, 2);
+                owner.EmitTuplePart(0, 1, 3);
+                Dispatch(arms, 2, failure);
+                foreach (var (target, update) in badRecords)
+                {
+                    Mark(target);
+                    owner.EmitLine(new BeamSourceLocation(update.FailureSourceFile ?? location.File, update.FailureSourceLine));
+                    owner.Op(BadRecord, XRegisterTag, 1);
+                }
+
+                return true;
+            }
+
             if (nested is null || cause is null || !sharesReturn || pairs.Count < 2 || atoms.Count < 2
                 || !HasProvenRecordInput(
                     function,

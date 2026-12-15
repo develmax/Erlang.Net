@@ -1467,6 +1467,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitIdentityGuardExit(function)
                     || TryEmitNoticeJoin(function)
                     || TryEmitGuardedListActivation(function, failure)
+                    || TryEmitGuardedLookupApplication(function)
                     || TryEmitGuardedLiteralApplication(function)
                     || TryEmitMeasuredSuffixPair(function, failure)
                     || TryEmitConditionalPacket(function, failure)

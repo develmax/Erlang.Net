@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2279 aligns ct_gen_conn opt/2 and log/2. The complete image still differs. [Validation](validation/part-2279-option-rows/README.md).
+
 Part 2278 aligns diameter_dist handle_cast/2 and handle_info/2. All 37 functions and the complete 14,656-byte image match. Only the documented behavior was exercised. [Validation](validation/part-2278-tagged-effects/README.md).
 
 Part 2277 aligns diameter_dist session_id/2 and split/3. The complete image still differs. [Validation](validation/part-2277-counted-tails/README.md).
