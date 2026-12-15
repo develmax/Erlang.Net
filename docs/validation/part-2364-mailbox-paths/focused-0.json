@@ -1,0 +1,132 @@
+{
+  "Partial": true,
+  "SelectedCount": 20,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/builds-protected-message-tuple-in-outgoing-x1",
+    "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+    "compiler/beam/constructs-a-tuple-message-directly-in-x1",
+    "compiler/beam/emits-immediate-selective-timeout",
+    "compiler/beam/fresh-reference-receive-marker",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+    "compiler/beam/keeps-received-message-across-one-owned-try",
+    "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+    "compiler/beam/localizes-guarded-receive-recurrence-frames",
+    "compiler/beam/partitions-disjoint-message-tags-before-checked-state",
+    "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+    "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+    "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+    "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+    "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+    "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+    "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+    "compiler/beam/stage-binary-call-receiver-while-saving-result",
+    "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver"
+  ],
+  "Passed": 20,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/fresh-reference-receive-marker",
+      "Status": "Passed",
+      "Milliseconds": 6884
+    },
+    {
+      "Name": "compiler/beam/emits-immediate-selective-timeout",
+      "Status": "Passed",
+      "Milliseconds": 349
+    },
+    {
+      "Name": "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 772
+    },
+    {
+      "Name": "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+      "Status": "Passed",
+      "Milliseconds": 65
+    },
+    {
+      "Name": "compiler/beam/constructs-a-tuple-message-directly-in-x1",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+      "Status": "Passed",
+      "Milliseconds": 98
+    },
+    {
+      "Name": "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+      "Status": "Passed",
+      "Milliseconds": 287
+    },
+    {
+      "Name": "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+      "Status": "Passed",
+      "Milliseconds": 193
+    },
+    {
+      "Name": "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/builds-protected-message-tuple-in-outgoing-x1",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-message-tags-before-checked-state",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "compiler/beam/keeps-received-message-across-one-owned-try",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/stage-binary-call-receiver-while-saving-result",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 208
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+      "Status": "Passed",
+      "Milliseconds": 382
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 23838
+    },
+    {
+      "Name": "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/localizes-guarded-receive-recurrence-frames",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 100
+    }
+  ]
+}

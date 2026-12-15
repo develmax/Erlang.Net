@@ -1,5 +1,7 @@
 # Next steps
 
+Check return tags through protected calls and command decoding. [Validation](validation/part-2364-mailbox-paths/README.md).
+
 Propagate guarded tuple results to callers and inspect port response decoding. [Validation](validation/part-2363-paired-masks/README.md).
 
 Check list inputs and accumulator facts across tail calls. [Validation](validation/part-2362-normalized-fields/README.md).

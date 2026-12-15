@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2364 keeps the bound sender through the scan and shares a receive loop between successful and caught exits. [Validation](validation/part-2364-mailbox-paths/README.md).
+
 Part 2363 retains pair checks for exported folds and propagates mask bounds through known state pairs. [Validation](validation/part-2363-paired-masks/README.md).
 
 Part 2362 partitions tuple and atom keys and bounds normalized integer fields from the producer. [Validation](validation/part-2362-normalized-fields/README.md).

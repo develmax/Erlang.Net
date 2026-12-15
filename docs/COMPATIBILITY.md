@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2364 checks RAM file selective receives. [Validation](validation/part-2364-mailbox-paths/README.md).
+
 Part 2363 checks RAM file opening modes. [Validation](validation/part-2363-paired-masks/README.md).
 
 Part 2362 checks RAM file position normalization. [Validation](validation/part-2362-normalized-fields/README.md).

@@ -16355,6 +16355,53 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongMailboxPaths = "Only the bound input may spill during selective receive and the handler must join the scan without a discarded move.";
+
+    private static void VerifyMailboxPaths()
+    {
+        const string source = """
+            -module(mailbox_paths).
+            -export([watch/1,any/1,finish/1]).
+            watch(P) when is_port(P),P =/= undefined -> read_answer(P).
+            read_answer(P) ->
+                receive
+                    {P,{packet,[H|T]}} -> convert(H,T);
+                    {gone,P,_Reason} -> {failed,down}
+                end.
+            any(P) ->
+                receive
+                    {P,{packet,[H|T]}} -> convert(H,T);
+                    {gone,P,_Reason} -> {failed,down}
+                end.
+            convert(H,T) -> {item,H,T}.
+            finish(P) ->
+                try lists:reverse(P) catch error:_ -> ignored end,
+                receive
+                    {gone,P,_} -> consumed
+                after 0 -> missing
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_paths.erl"));
+        var finish = Body("finish");
+        if (new[] { "read_answer", "any" }.Any(name =>
+                Value(Items(Body(name).Single(i => Opcode(i) == Allocate), "Operands").First()) != 1
+                || Body(name).Count(i => Opcode(i) == RemoveMessage) != 2)
+            || finish.Count(i => Opcode(i) == Jump) != 1
+            || !finish.Any(i => Opcode(i) == ReceiveTimeout))
+        {
+            throw new InvalidOperationException(WrongMailboxPaths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongFlagPair = "A closed state pair must share list dispatch and keep its integer range without narrowing the exported variant.";
 
     private static void VerifyFlagPair()
@@ -23209,6 +23256,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyMailboxPaths();
         VerifyFlagPair();
         VerifyNormalizedFields();
         VerifyReplyPaths();

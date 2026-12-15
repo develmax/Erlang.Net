@@ -1,0 +1,11 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    Ops=[Opcode(I)||I<-Ins,Opcode(I)=/=line],
+    lists:member(loop_rec,Ops) andalso lists:member(remove_message,Ops) andalso
+      (lists:member(select_tuple_arity,Ops) orelse lists:member('try',Ops) orelse lists:member(get_list,Ops)) andalso length(Ops)<97
+    end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().
