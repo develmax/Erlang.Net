@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=spine_proof,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[]=M:wrap([0]),[0.0]=M:wrap([0.0]),[yes]=M:wrap([yes]),other=M:wrap([a,b]),other=M:wrap([a|b]),
+[]=M:open([0]),[yes]=M:open([yes]),[{a,true}]=M:marked([a,b]),[]=M:marked([a]),
+[{x,true}]=M:unknown([x]),ok=M:fold([x,ok]),{ok,[a,b]}=M:fold([a,b]),
+lists:foreach(fun(L)->try M:open(L) of _->error(accepted) catch error:function_clause->ok end end,[[],[0,1],[a,b],[a|bad],bad]),
+try M:unknown([a|bad]) of _->error(accepted) catch error:{bad_generator,bad}->ok end,
+try M:fold([]) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

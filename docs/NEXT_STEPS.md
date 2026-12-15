@@ -1,5 +1,7 @@
 # Next steps
 
+Check captured tuple fields and discarded comprehension lifetimes. [Validation](validation/part-2351-cons-branches/README.md).
+
 Check private list argument facts and nested generator scopes. [Validation](validation/part-2350-field-destinations/README.md).
 
 Check the single-call tuple result case and nested generator scopes. [Validation](validation/part-2349-retained-tuple-arguments/README.md).

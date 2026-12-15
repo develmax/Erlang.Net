@@ -1917,6 +1917,15 @@ internal sealed partial class BeamModuleCompiler
                 ? branches.Take(branches.Count - 2).Select(branch => (Arity: branch.Tuples[0].Arity, Tag: branch.Tuples[0].Tag!)).ToArray()
                 : [];
             bool groupCheckedHeads = checkedHeadShapes.Select(shape => shape.Arity).Distinct().Skip(1).Any();
+            // Partition the two rows by constructor before testing the
+            // literal head. A head mismatch preserves the original cons.
+            bool sharedHeadRetry = mixedPrefix is null && sharedConsInput < 0 && function.Arity == 1
+                && branches is [
+                { Clause.Guard: null, Cons: [(0, _, -1, not null)] },
+                { Clause.Guard: null, Cons: [(0, -1, -1, null)] }
+                ];
+            int nilFailure = sharedHeadRetry && owner.ReadConsBranchFacts()?.OnlyNilOnConsFailure((function.Name, function.Arity), 0) == true
+                ? Label() : 0;
             int[]? sharedGuardFailures = sharedConsInput < 0 || groupCheckedHeads
                 ? null
                 : Enumerable.Range(0, branches.Count - 2).Select(_ => Label()).ToArray();
@@ -2515,12 +2524,18 @@ internal sealed partial class BeamModuleCompiler
                     bool shared = (!nestedPrefix || depth == 0) && (input == sharedConsInput
                         || mixedPrefix is { } prefix && input == prefix.Input && branch < prefix.Count);
                     bool firstCons = twoCellPrefix is null && (mixedPrefix is null ? branch == 0 : position == 0);
+                    if (sharedHeadRetry && branch != 0)
+                    {
+                        continue;
+                    }
                     if (!arityBranch && !(checkedHead && depth == 0) && (!shared || firstCons))
                     {
                         if ((nestedPrefix && depth != 0) || !firstCons
                             || !HasProvenConsEntry(reorderedListInput >= 0 ? sourceFunction : function, input))
                         {
-                            owner.Op(IsNonemptyList, LabelTag, shared ? nonCons : failure);
+                            int rejected = sharedHeadRetry ? (nilFailure == 0 ? functionInfo : nilFailure)
+                                : shared ? nonCons : failure;
+                            owner.Op(IsNonemptyList, LabelTag, rejected);
                             owner.Operand(XRegisterTag, input);
                         }
                         if (heapWords > 0 && headLiteral is null && clause.Guard is null && tuples.Count == 0 && cons.Count == 1)
@@ -3062,6 +3077,13 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Mark(failure);
                 }
+            }
+
+            if (nilFailure != 0)
+            {
+                Mark(nilFailure);
+                owner.EmitConstant(Nil.Value, 0);
+                owner.Op(Jump, LabelTag, functionInfo);
             }
 
             foreach (Action emitFailure in savedCallFailures)

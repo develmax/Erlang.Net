@@ -6,6 +6,60 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitSharedSingletonRows(FunctionDefinition function, int functionInfo)
+        {
+            if (function.Clauses is not [
+                { Guard: null, Patterns: [Pattern.List { Items: [Pattern.Literal key], Tail: null }], Body: var hit },
+                { Guard: null, Patterns: [AliasPattern alias], Body: Expr.Variable result }
+            ] || !TryReadPatternAlias(alias, out var whole, out var shape) || result.Name != whole.Name
+                || shape is not Pattern.List { Items: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Tail: null }
+                || !AttributeLiteral.TryNormalizeConstant(hit, out Term value))
+            {
+                return false;
+            }
+
+            var facts = owner.ReadConsBranchFacts();
+            var signature = (function.Name, function.Arity);
+            if (facts?.Proves(signature, 0, nonempty: true) != true)
+            {
+                owner.EmitNonemptyList(0, functionInfo);
+            }
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            int retry = Label();
+            owner.Op(ExactEqualTest, LabelTag, retry);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(key.Value);
+            TestEnd();
+            owner.EmitConstant(value, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(retry);
+            TestEnd();
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void TestEnd()
+            {
+                // Both rows require the very same tail to be empty.
+                // A failed end test cannot succeed in the wildcard row.
+                if (facts?.Proves(signature, 0, nonempty: false) == true)
+                {
+                    owner.Op(IsNil, LabelTag, functionInfo);
+                    owner.EmitTypedRegister(2, ProperListTypeBits);
+                }
+                else
+                {
+                    owner.EmitNilTest(XRegisterTag, 2, functionInfo);
+                }
+            }
+        }
+
         private bool TryEmitEmptyOrSingleton(FunctionDefinition function)
         {
             if (function.Clauses is not [

@@ -1995,7 +1995,12 @@ internal sealed partial class BeamModuleCompiler
     {
         DynamicRemote: false,
         Arguments.Count: 1
-    } call && (call is { Module: "lists", Function: "reverse" or "sort" }
+    } call && (call is
+    {
+        Module: ListModuleNames.Module,
+        Function: ListModuleNames.Reverse or ListModuleNames.Sort or ListModuleNames.UniqueSort
+            or ListModuleNames.Flatten or ListModuleNames.DropLast
+    }
         || call is { Module: "maps", Function: "keys" or "values" or "to_list" });
 
     private bool ProvesIntegerArgument(Expr guard, string name) => guard switch

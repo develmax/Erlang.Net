@@ -1,0 +1,27 @@
+[File]=init:get_plain_arguments(), M=diameter_capx,
+{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+D=diameter_gen_base_rfc3588,
+F=fun(L,R,Expected)->
+  Caps={diameter_caps,<<"a">>,<<"b">>,[],1,<<"prod">>,[],[],[],L,[],[],[],[]},
+  Cea=D:'#new-'(diameter_base_CEA),
+  Resp=D:'#set-'([{'Inband-Security-Id',R}],Cea),
+  {ok,{[],Expected,Remote}}=M:recv_CEA(Resp,{diameter_service,self(),Caps,[]},D),
+  R=element(10,Remote),
+  io:format("~w~n",[{L,R,Expected}]) end,
+F([],[],[0]),F([0],[1],[]),F([0,1],[1,0],[1]),F([2,3],[3,2],[2]),
+Apps=[{diameter_app,Alias,D,[],[],Id,false,[]} || {Id,Alias} <- [{11,one},{22,two}]],
+Run=fun(Ids,Peer,Expected)->
+  Local={diameter_caps,<<"a">>,<<"b">>,[],1,<<"prod">>,[],[],Ids,[],[],[],[],[]},
+  Answer=D:'#set-'([{'Auth-Application-Id',Peer}],D:'#new-'(diameter_base_CEA)),
+  {ok,{Common,[0],_}}=M:recv_CEA(Answer,{diameter_service,self(),Local,Apps},D),
+  Expected=lists:sort(Common),io:format("~w~n",[Common]) end,
+Run([11,22],[11],[{11,one}]),Run([11],[22],[]),Run([22,11,11],[16#ffffffff],[{11,one},{22,two}]),
+Check=fun(Security,Expected) ->
+  Caps0={diameter_caps,<<"a">>,<<"b">>,[],1,<<"prod">>,[],[],[11],Security,[],[],[],[]},
+  {ok,Caps0}=M:make_caps(Caps0,[]),
+  {ok,Req}=M:build_CER(Caps0,D),
+  {ok,{[{11,one}],_,Response}}=M:recv_CER(Req,{diameter_service,self(),Caps0,Apps},D),
+  Expected=D:'#get-'('Inband-Security-Id',Response),
+  io:format("~w~n",[{Security,Expected}]) end,
+Check([0],[]), Check([1],[1]),
+halt().

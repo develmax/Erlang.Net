@@ -8,6 +8,29 @@ internal sealed partial class BeamModuleCompiler
     private ProperListEntryFacts? projectedListEntries;
     private ProperListEntryFacts? projectedArgumentTypes;
 
+    private ProperListEntryFacts? consBranchFacts;
+
+    private ProperListEntryFacts? ReadConsBranchFacts()
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.ReadConsBranchFacts();
+        }
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 })
+        {
+            return null;
+        }
+
+        return consBranchFacts ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: true,
+            trackConsBranches: true
+        );
+    }
+
     private int ReadProjectedArgumentType((string Name, int Arity) signature, int index, bool element = false)
     {
         if (layoutProbeSource is not null)
@@ -423,6 +446,7 @@ internal sealed partial class BeamModuleCompiler
         private readonly bool trackAlternatives;
         private readonly bool trackPairSpines;
         private readonly bool trackProjectionTypes;
+        private readonly bool trackConsBranches;
         internal const int MaximumAtomCharacter = 0x10ffff;
         private readonly IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions;
         private readonly HashSet<(string Name, int Arity)> exports;
@@ -443,7 +467,8 @@ internal sealed partial class BeamModuleCompiler
             bool trackPairSpines = false,
             bool trackProjectionTypes = false,
             bool trackOutcomeRows = false,
-            bool trackCapturedAtoms = false
+            bool trackCapturedAtoms = false,
+            bool trackConsBranches = false
         )
         {
             this.owner = owner;
@@ -454,6 +479,7 @@ internal sealed partial class BeamModuleCompiler
             this.trackProjectionTypes = trackProjectionTypes;
             this.trackOutcomeRows = trackOutcomeRows;
             this.trackCapturedAtoms = trackCapturedAtoms;
+            this.trackConsBranches = trackConsBranches;
             this.functions = functions;
             this.exports = exports.ToHashSet();
             var escaped = functions.Values.SelectMany(function => LocalFunctionEntries.ClauseExpressions(function.Clauses))
@@ -499,6 +525,9 @@ internal sealed partial class BeamModuleCompiler
         internal bool ProvesProperConsAlternative((string Name, int Arity) signature, int argument) =>
             ReadEntryArgument(signature, argument) is { } input
             && (input.Possible & Shape.Cons) == Shape.ProperCons;
+
+        internal bool OnlyNilOnConsFailure((string Name, int Arity) signature, int argument) =>
+            ReadEntryArgument(signature, argument) is { } fact && (fact.Possible & ~Shape.Cons) == Shape.EmptyList;
 
         internal bool Proves((string Name, int Arity) signature, int argument, bool nonempty) =>
             ReadEntryArgument(signature, argument) is { } input && input != Fact.Unreachable
@@ -625,6 +654,13 @@ internal sealed partial class BeamModuleCompiler
                 for (int index = 0; index < clause.Patterns.Count; index++)
                 {
                     Fact argument = index < arguments.Count ? arguments[index] : Fact.Unknown;
+                    // A checked cons proves a head and a tail. Only the
+                    // producer can also establish how that tail terminates.
+                    if (trackConsBranches && clause.Patterns[index] is AliasPattern alias
+                        && (alias.Left is Pattern.List { Items.Count: > 0 } || alias.Right is Pattern.List { Items.Count: > 0 }))
+                    {
+                        argument = argument.Intersect(Shape.Cons);
+                    }
                     Bind(clause.Patterns[index], argument, scope);
                 }
 
@@ -1126,6 +1162,28 @@ internal sealed partial class BeamModuleCompiler
                 return new Fact(Shape.ProperList);
             }
 
+            if (trackConsBranches && call is { Module: ListModuleNames.Module, DynamicRemote: false })
+            {
+                if (IsProperListGeneratorCall(call))
+                {
+                    return new Fact(Shape.ProperList);
+                }
+
+                // beam_call_types:lists_fold_type_1 joins the callback result
+                // with the seed only when the input can be empty. A constructed
+                // cons alone does not prove that its tail is a proper list.
+                if (call.Function is ListModuleNames.FoldLeft or ListModuleNames.FoldRight
+                    && call.Arguments is [Expr.Fun { Clauses.Count: > 0 } callback, _, _]
+                    && arguments is [_, var seed, var foldSource]
+                    && callback.Clauses.All(row => row.Body is Expr.List { Items.Count: > 0 } or Expr.Literal { Value: Cons }))
+                {
+                    var returned = new Fact(Shape.Cons);
+
+                    return foldSource.Possible == Shape.EmptyList ? seed
+                        : (foldSource.Possible & ~Shape.Cons) == 0 ? returned : Join(seed, returned);
+                }
+            }
+
             if (trackProjectionTypes && !call.DynamicRemote && call.Module == ListModuleNames.Module
                 && call.Function == ListModuleNames.Reverse && arguments is [var reversed])
             {
@@ -1228,6 +1286,19 @@ internal sealed partial class BeamModuleCompiler
                 } call && owner.ResolvesErlangBif(call))
             {
                 RefineToMap(tested, scope);
+            }
+            else if (trackConsBranches && guard is Expr.Binary
+            { Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual } equal)
+            {
+                // Nil has no distinct numerically equal representation.
+                if (equal.Left is Expr.Variable left && IsNilExpression(equal.Right))
+                {
+                    scope[left.Name] = Fact.EmptyList;
+                }
+                else if (equal.Right is Expr.Variable right && IsNilExpression(equal.Left))
+                {
+                    scope[right.Name] = Fact.EmptyList;
+                }
             }
             else if (trackPairSpines && guard is Expr.Binary
             {

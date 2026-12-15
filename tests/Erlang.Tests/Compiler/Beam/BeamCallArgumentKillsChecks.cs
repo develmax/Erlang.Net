@@ -16355,6 +16355,54 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongSpineProof = "Shared list matches must preserve the failed edge, exact head comparison and generator proof.";
+
+    private static void VerifySpineProof()
+    {
+        const string source = """
+            -module(spine_proof).
+            -export([wrap/1,open/1,marked/1,unknown/1,fold/1]).
+            wrap(L) ->
+                case L of
+                    [_] = S -> choose(S);
+                    _ -> other
+                end.
+            choose([0]) -> [];
+            choose([_] = S) -> S.
+            open([0]) -> [];
+            open([_] = S) -> S.
+            marked(L) -> [{X,true} || X <- lists:droplast(L)].
+            unknown(L) -> [{X,true} || X <- L].
+            fold(L) -> result(lists:foldl(fun(X,A) -> [X|A] end, [], L)).
+            result([ok|_]) -> ok;
+            result([_|_] = R) -> {ok, lists:reverse(R)}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "spine_proof.erl"));
+        var closed = Body("choose");
+        var exposed = Body("open");
+        var folded = Body("result");
+        if (closed.Any(i => Opcode(i) is IsNonemptyList or GetTail)
+            || exposed.Count(i => Opcode(i) == IsNonemptyList) != 1 || exposed.Any(i => Opcode(i) == GetTail)
+            || closed.Count(i => Opcode(i) == IsNil) != 2 || exposed.Count(i => Opcode(i) == IsNil) != 2
+            || closed.Concat(exposed).Where(i => Opcode(i) == IsNil)
+                .Any(i => Items(i, "Operands").Last().GetType().GetProperty("TypeIndex")!.GetValue(Items(i, "Operands").Last()) is int)
+            || folded.Count(i => Opcode(i) == IsNonemptyList) != 1 || !folded.Any(i => Opcode(i) == Jump)
+            || Body("-marked/1-lc$^0/1-0-").Any(i => Opcode(i) == IsNil)
+            || !Body("-unknown/1-lc$^0/1-0-").Any(i => Opcode(i) == IsNil))
+        {
+            throw new InvalidOperationException(WrongSpineProof);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongFirstUse = "Projection placement must distinguish the first field use from a later use across a call.";
 
     private static void VerifyFirstUse()
@@ -22500,6 +22548,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifySpineProof();
         VerifyFirstUse();
         VerifyAliasFields();
         VerifyReturnedRecord();

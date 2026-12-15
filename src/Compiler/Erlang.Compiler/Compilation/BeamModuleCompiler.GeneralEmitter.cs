@@ -3110,6 +3110,10 @@ internal sealed partial class BeamModuleCompiler
                 function = FoldSingletonEntryCase(function);
                 function = FoldClosedEntryListPattern(function);
             }
+            if (recursiveClosure is null && TryEmitSharedSingletonRows(function, functionInfo))
+            {
+                return;
+            }
             if (recursiveClosure is null && (TryEmitCaughtPositionalListLoop(function, functionInfo)
                 || TryEmitCaughtComputedListResult(function)))
             {
@@ -3610,18 +3614,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
+                    {
+                        Guard: null, Body: Expr.Sequence
                         {
-                            Guard: null, Body: Expr.Sequence
-                            {
-                                Items: [
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                            }
-                        }]
+                        }
+                    }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
