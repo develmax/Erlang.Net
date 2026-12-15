@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2389 matched 1572/1649 normalized functions, 42/48 files plus 25/25 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2389-guarded-cursor/README.md).
+
 Part 2388 matched 1570/1649 normalized functions, 42/48 files plus 23/23 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2388-counted-queue/README.md).
 
 Part 2387 matched 1567/1649 normalized functions, 42/48 files plus 48/48 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2387-field-proofs/README.md).

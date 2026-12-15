@@ -3338,6 +3338,366 @@ internal sealed partial class BeamModuleCompiler
                 pattern.Skip(1).Select((item, i) => IsWildcard(item) || selected.Contains(i + 1)).All(ok => ok);
         }
 
+        private bool IsGuardedBooleanInput(FunctionDefinition function, int argument)
+        {
+            return ReadClosedBooleanParameter(function, argument)
+                || HasOnlyLocalCalls(
+                    function,
+                    function.Arity,
+                    (caller, invocation) =>
+                    invocation.Arguments[argument] is Expr.Variable value
+                    && caller.Clauses.Any(row => HasUnshadowedInvocation(row, invocation)
+                        && ClauseBindsName(row.Patterns, value.Name) && Test(row.Guard, value.Name))
+                );
+
+            bool Test(Expr? expression, string variable) => expression switch
+            {
+                Expr.Call { Function: AutoImportNames.IsBoolean, Arguments: [Expr.Variable read] } call =>
+                    read.Name == variable && owner.ResolvesErlangBif(call),
+                Expr.Binary { Operator: ErlangOperators.AndAlso } conjunction =>
+                    Test(conjunction.Left, variable) || Test(conjunction.Right, variable),
+                _ => false
+            };
+        }
+
+        private bool TryEmitGuardedContinuation(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable flag, Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Call effect, Expr.Case { Value: Expr.Variable decision } outer]
+                    }
+                }]
+                || !DistinctBindings(key, flag, state) || !MatchesVariables(effect.Arguments, key, flag)
+                || !Static(effect) || decision.Name != flag.Name || !ReadBooleanBranches(outer, out var yes, out var no)
+                || yes is not Expr.Variable saved || saved.Name != state.Name
+                || no is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable queried, var option] } read,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                        Body: Expr.Variable original
+                    },
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Tuple { Items: [Pattern.Variable ignored, Pattern.Variable updated] },
+                                Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Call { Arguments.Count: 0 } seed,
+                                        Expr.Variable input, var mode, Expr.Variable current]
+                                } produce
+                            },
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Literal check, Value: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable subject, var action]
+                                } finish
+                            },
+                                Expr.Variable result]
+                        }
+                    }]
+                } choice
+                || queried.Name != key.Name || original.Name != state.Name || input.Name != key.Name
+                || current.Name != state.Name || subject.Name != key.Name || result.Name != updated.Name
+                || !DistinctBindings(
+                    key,
+                    flag,
+                    state,
+                    updated
+                ) || !IndependentVariables(
+                    [ignored],
+                    key,
+                    flag,
+                    state,
+                    updated
+                )
+                || !TryFoldSourceConstant(option, out var lookup) || !TryFoldSourceConstant(mode, out var tag)
+                || !TryFoldSourceConstant(action, out var close)
+                || !Static(read) || !Static(seed) || !Static(finish) || !HasOrdinaryClosedTryTarget(produce)
+                || !HasFixedTupleCallResult(produce, 2) || !IsGuardedBooleanInput(function, 1))
+            {
+                return false;
+            }
+
+            int resume = Label();
+            int work = Label();
+            int failed = Label();
+            int invalid = Label();
+            EmitBranchFrame(3, 0);
+            var at = EmitBranchCall(effect, location);
+            EmitColumnComparison(
+                1,
+                Term.A(ErlangBooleanAtoms.True),
+                resume,
+                ExactNotEqualTest,
+                YRegisterTag
+            );
+            owner.EmitConstant(lookup, 1);
+            owner.InitStackSlot(1);
+            ReloadOutgoingY(2, 0);
+            at = EmitBranchCall(read, at);
+            EmitBooleanSelector(work, resume, invalid);
+            at = EmitBranchCall(seed, at);
+            owner.EmitConstant(tag, 2);
+            ReloadOutgoingY(0, 3);
+            ReloadOutgoingY(2, 1);
+            EmitRangeTrim(2, 1);
+            at = EmitBranchCall(produce, at);
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(close, 1);
+            EmitBranchCall(finish, at);
+            EmitColumnComparison(0, check.Value, failed);
+            EmitSavedTuplePart(
+                0,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitFrameReturn(1);
+            Mark(resume);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(3);
+            Mark(failed);
+            owner.Op(BadMatch, XRegisterTag, 0);
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(choice));
+
+            return true;
+
+            bool Static(Expr.Call call) => !call.DynamicRemote && (call.Module is not null || TryResolveOrdinaryCallTarget(call, out _));
+        }
+
+        // Enter the framed loop only after the terminal cursor test and
+        // the guard. Failure of the arithmetic in the guard must reach the
+        // next clause, while the recursive increment still raises normally.
+        private bool TryEmitCountedCursor(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var one, var two, Pattern.Variable size, Pattern.Literal { Value: Atom end }],
+                    Body: Expr.Tuple { Items: [Expr.Variable finished, Expr.Literal stop] }
+                },
+                {
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable capacity,
+                        Right: Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Variable existing, Right: Expr.Variable extra }
+                    },
+                    Patterns: [var left, var right, Pattern.Variable used, Pattern.Variable remaining],
+                    Body: Expr.Tuple { Items: [Expr.Variable total, Expr.Variable rest] }
+                },
+                {
+                    Guard: null, Patterns: [AliasPattern header, AliasPattern state, Pattern.Variable current, Pattern.Variable cursor],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call next, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal empty], Body: Expr.Tuple { Items: [Expr.Variable count, Expr.Literal nil] } },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable item, Pattern.Variable tail] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [Expr.Call emit, Expr.Call
+                                {
+                                    Module: null, DynamicRemote: false, Arguments: [
+                                Expr.Variable config, Expr.Variable saved, Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Plus,
+                                        Left: Expr.Variable value, Right: Expr.Literal { Value: Integer step }
+                                    } add, Expr.Variable following]
+                                } repeat]
+                            }
+                        }]
+                    } choice
+                }]
+                || !end.Equals(stop.Value) || !end.Equals(empty.Value) || !end.Equals(nil.Value)
+                || IsWildcard(size) || size.Name != finished.Name || used.Name != existing.Name || total.Name != used.Name
+                || remaining.Name != rest.Name || count.Name != current.Name || current.Name != value.Name
+                || following.Name != tail.Name || repeat.Function != function.Name || !entries.TryGetValue((function.Name, 4), out int entry)
+                || !MatchesVariables(next.Arguments, cursor) || next.DynamicRemote || next.Module is null && !TryResolveOrdinaryCallTarget(next, out _)
+                || !TryResolveOrdinaryCallTarget(emit, out _) || !TryReadPatternAlias(header, out var first, out var primary)
+                || !TryReadPatternAlias(state, out var second, out var secondary) || !MatchesVariables(emit.Arguments, first, item)
+                || config.Name != first.Name || saved.Name != second.Name || !DistinctBindings(
+                    first,
+                    second,
+                    current,
+                    cursor,
+                    item,
+                    tail
+                )
+                || !Field(
+                    one,
+                    left,
+                    primary,
+                    capacity.Name,
+                    0,
+                    out int limit,
+                    out var upper
+                )
+                || !Field(
+                    two,
+                    right,
+                    secondary,
+                    extra.Name,
+                    1,
+                    out int pending,
+                    out var lower
+                )
+                || !DistinctBindings(
+                    upper,
+                    lower,
+                    used,
+                    remaining
+                )
+                || !HasProjectedInput(
+                    function,
+                    2,
+                    null,
+                    FieldFact.Integer
+                )
+                || !HasProjectedInput(
+                    function,
+                    1,
+                    pending,
+                    FieldFact.Integer
+                ))
+            {
+                return false;
+            }
+
+            int guard = Label();
+            int loop = Label();
+            int atom = Label();
+            int reject = Label();
+            EmitColumnComparison(3, end, guard);
+            Result(3, 2, false);
+            Mark(guard);
+            owner.EmitTuplePart(1, pending, 4);
+            EmitCheckedArithmetic(ErlangOperators.Plus, 5, loop);
+            owner.EmitTypedRegister(2, IntegerTypeBits);
+            owner.EmitTypedRegister(4, IntegerTypeBits);
+            owner.Operand(XRegisterTag, 4);
+            owner.EmitTuplePart(0, limit, 5);
+            owner.Op(IsGreaterOrEqual, LabelTag, loop);
+            owner.EmitTypedRegister(4, IntegerTypeBits);
+            owner.Operand(XRegisterTag, 5);
+            Result(4, 2, true);
+            Mark(loop);
+            EmitFrameAllocation(4, 4);
+            owner.InitStackSlot(0);
+            SaveOutgoingX(2, 1);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            owner.MoveToX0(XRegisterTag, 3);
+            var at = EmitBranchCall(next, location);
+            EmitProjectionTest(IsTuple, 0, atom);
+            owner.Op(TestArity, LabelTag, reject);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                outputTag: YRegisterTag
+            );
+            ReloadOutgoingY(3, 0);
+            at = EmitBranchCall(emit, at);
+            owner.EmitArithmeticLine(add.SourceLine, ref at);
+            EmitCheckedArithmetic(add.Operator, 0);
+            owner.EmitTypedRegister(1, IntegerTypeBits, registerTag: YRegisterTag);
+            owner.LiteralOperand(step);
+            owner.Operand(XRegisterTag, 2);
+            ReloadOutgoingY(0, 3);
+            ReloadOutgoingY(2, 1);
+            ReloadOutgoingY(3, 0);
+            EmitTailLocal(entry, 4, 4);
+            Mark(atom);
+            EmitColumnComparison(0, end, reject);
+            Result(0, 1, false);
+            EmitBooleanCaseFailure(reject, CaseSourceLocation(choice));
+
+            return true;
+
+            bool Field(
+                Pattern initial,
+                Pattern guarded,
+                Pattern active,
+                string variable,
+                int index,
+                out int position,
+                out Pattern.Variable binding
+            )
+            {
+                position = -1;
+                binding = null!;
+                if (initial is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] a }
+                    || guarded is not Pattern.Tuple { Items: [Pattern.Literal same, ..] b }
+                    || active is not Pattern.Tuple { Items: [Pattern.Literal last, ..] d }
+                    || !tag.Equals(same.Value) || !tag.Equals(last.Value)
+                    || a.Count != b.Count || a.Count != d.Count || !a.Skip(1).All(IsWildcard) || !d.Skip(1).All(IsWildcard))
+                {
+                    return false;
+                }
+
+                for (int i = 1; i < b.Count; i++)
+                {
+                    if (IsWildcard(b[i]))
+                    {
+                        continue;
+                    }
+
+                    if (position >= 0 || b[i] is not Pattern.Variable v || v.Name != variable)
+                    {
+                        return false;
+                    }
+
+                    position = i;
+                    binding = v;
+                }
+
+                return position >= 0 && HasProvenRecordInput(
+                    function,
+                    index,
+                    tag.Name,
+                    b.Count
+                );
+            }
+
+            void Result(int live, int register, bool keep)
+            {
+                EmitOwnedRecordHeap(3, live);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(live == 0 ? YRegisterTag : XRegisterTag, register);
+                if (keep)
+                {
+                    owner.Operand(XRegisterTag, 3);
+                }
+                else
+                {
+                    owner.LiteralOperand(end);
+                }
+
+                if (live == 0)
+                {
+                    owner.EmitFrameReturn(4);
+                }
+                else
+                {
+                    owner.instructions.WriteByte(Return);
+                }
+            }
+        }
+
         private bool TryEmitProjectedRecordBranches(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
@@ -3353,10 +3713,10 @@ internal sealed partial class BeamModuleCompiler
 
             return function.Arity switch
             {
-                4 => !function.IsInlineFailure && TryEmitCountedInitialization(function),
+                4 => !function.IsInlineFailure && (TryEmitCountedInitialization(function) || TryEmitCountedCursor(function)),
                 1 => TryEmitProjectedMembershipChain(function) || TryEmitEmptyRecordForward(function),
                 2 => TryEmitReferenceRemoval(function) || TryEmitProtectedListChange(function) || TryEmitProjectedRecordPipeline(function) || TryEmitRecordConsUpdates(function),
-                3 => TryEmitSavedListPrefixes(function) || TryEmitMappedListEffects(function) || TryEmitRecordScans(function),
+                3 => TryEmitGuardedContinuation(function) || TryEmitSavedListPrefixes(function) || TryEmitMappedListEffects(function) || TryEmitRecordScans(function),
                 _ => false
             };
         }
@@ -3486,15 +3846,15 @@ internal sealed partial class BeamModuleCompiler
                 if (predicate is not { Module: null, DynamicRemote: false, Arguments: [Expr.Variable arg] }
                     || arg.Name != state.Name || !localFunctions.TryGetValue((predicate.Function, 1), out var helper)
                     || owner.IsDeclaredNative((predicate.Function, 1)) || helper.Clauses is not [
-                    {
-                        Guard: null, Patterns: [Pattern.Variable variable],
-                        Body: Expr.Binary { Operator: ErlangOperators.OrElse } choice
-                    }] || ReadProjectedMembership(
-                        helper,
-                        0,
-                        variable,
-                        choice.Left
-                    ) is null
+                        {
+                            Guard: null, Patterns: [Pattern.Variable variable],
+                            Body: Expr.Binary { Operator: ErlangOperators.OrElse } choice
+                        }] || ReadProjectedMembership(
+                            helper,
+                            0,
+                            variable,
+                            choice.Left
+                        ) is null
                     || ReadProjectedMembership(
                         helper,
                         0,

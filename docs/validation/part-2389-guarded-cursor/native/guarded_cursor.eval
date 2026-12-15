@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=guarded_cursor,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{0,none}=M:run(none,0),{0,[x]}=M:run([x],0),{2,none}=M:run([a,b],5),b=get(q),{1,[b]}=M:run([a,b],1),put(seed,offset),{0,[a,b]}=M:run([a,b],1),erase(seed),
+{'EXIT',{{case_clause,bad},_}}=(catch M:run(bad,1)),
+[] = M:finish(k,true,[]),true=get(k),put(start,false),[] = M:finish(k,false,[]),false=get(k),
+put(start,true),put(stop,ok),put(seed,9),[9,2]=M:finish(k,false,[2]),
+put(stop,wrong),{'EXIT',{{badmatch,wrong},_}}=(catch M:finish(k,false,[2])),
+put(start,wrong),{'EXIT',{{case_clause,wrong},_}}=(catch M:finish(k,false,[2])),
+{'EXIT',{function_clause,_}}=(catch M:finish(k,other,[2])),
+io:format("ok~n"),halt().

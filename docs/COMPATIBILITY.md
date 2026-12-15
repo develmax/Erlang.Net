@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2389 checks the following behavior. The isolated fixture checks early return, success and badmatch, nonboolean cases, variable bounds, cursor exhaustion and unknown replies. The preloaded smoke checks a missing module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2389-guarded-cursor/README.md).
+
 Part 2388 checks the following behavior. The isolated fixture checks empty queues, limits above and below the threshold, waiting items, callbacks and local monitor references. The preloaded smoke checks a missing module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2388-counted-queue/README.md).
 
 Part 2387 checks the following behavior. The fixture checks head and interior deletion, recovery on a missing key, and an exported function with a non-reference element and improper tail. The isolated preloaded module smoke covers a nonexistent module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2387-field-proofs/README.md).
