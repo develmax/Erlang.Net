@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2237 retains the original callback value through diagnostics and handles failed arithmetic guards on the second pair edge. [Validation](validation/part-2237-measured-products/README.md).
+
 Part 2236 uses a successful length guard to establish proper list input. A binary guard dominates byte_size and the index addition. [Validation](validation/part-2236-caught-list-folds/README.md).
 
 Part 2235 preserves field demand and fallthrough order on guard failure before allocating branch frames. [Validation](validation/part-2235-guarded-record-alternatives/README.md).

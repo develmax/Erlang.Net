@@ -1,5 +1,7 @@
 # Next steps
 
+Continue from the remaining 20 candidates and the separately ranked corpus residuals. Refresh broader controls before the final connected gate. [Validation](validation/part-2237-measured-products/README.md).
+
 Continue with the measured aggregate returned by a checked list fold. [Validation](validation/part-2236-caught-list-folds/README.md).
 
 Continue with recursive accumulator types across protected dynamic calls. [Validation](validation/part-2235-guarded-record-alternatives/README.md).

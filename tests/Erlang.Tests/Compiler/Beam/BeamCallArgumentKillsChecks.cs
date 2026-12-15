@@ -14708,6 +14708,95 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMeasuredProducts = "Split the measured alternatives and retain the original callback value across all diagnostics.";
+
+    private static void VerifyMeasuredProducts()
+    {
+        const string source = """
+            -module(guarded_products).
+            -export([run/2,handle/4,track/4,act/2]).
+            -record(cfg,{limit,handler,ref,id}).
+            -record(entry,{id,part}).
+            run(#cfg{}=C,R) -> choose(C,R).
+            choose(#cfg{limit=Max}=C,R) ->
+                #entry{part=Field}=R,
+                case Field of
+                    {parts,L} when is_list(L) andalso length(L) >= 1 ->
+                        case measure(C,L) of
+                            {N,A} when N =< (Max-5) ->
+                                guarded_products:track(3,group,small,[mark,C|[N,Max]]),
+                                V={parts,A},
+                                P=R#entry{part=V},
+                                Q=convert(C,P),
+                                Out={result,Q},
+                                finish(C,Out);
+                            {N,A} ->
+                                guarded_products:track(3,group,big,[mark,C|[N,Max]]),
+                                split(C,R,A)
+                        end;
+                    _ ->
+                        Q=convert(C,R),
+                        Out={result,Q},
+                        finish(C,Out)
+                end.
+            measure(_,L) -> {length(L),lists:reverse(L)}.
+            split(_,_,A) -> {big,A}.
+            convert(_,X) -> X.
+            finish(_,Out) -> Out.
+            track(_,_,Label,Values) -> put(log,{Label,Values}).
+            handle(C,F,X,Extra) ->
+                #cfg{handler=M,ref=H}=C,
+                guarded_products:track(3,group,beginning,[mark,C|[{data,X},{method,F}]]),
+                Args=[H,X|Extra],
+                case catch apply(M,F,Args) of
+                    good -> {done,X};
+                    {skip,Why} ->
+                        guarded_products:track(3,group,skipped,[mark,C|[{data,X},{skip,Why}]]),
+                        {bad,{skipped,Why}};
+                    {wrong,Why} ->
+                        mark(C#cfg.id),
+                        guarded_products:track(3,group,fault,[mark,C|[{data,X},{wrong,Why}]]),
+                        describe(one,[F,H,Why]),
+                        {bad,{failed,Why}};
+                    {'EXIT',Why}=All ->
+                        mark(C#cfg.id),
+                        guarded_products:track(3,group,fault,[mark,C|[{data,X},{exit,Why}]]),
+                        describe(two,[F,H,Why]),
+                        {bad,{failed,All}};
+                    Other ->
+                        mark(C#cfg.id),
+                        guarded_products:track(3,group,fault,[mark,C|[{data,X},{other,Other}]]),
+                        describe(three,[F,H,Other]),
+                        {bad,{failed,Other}}
+                end.
+            act(_,Value) -> Value.
+            mark(Id) -> put(id,Id).
+            describe(Key,Values) -> put(info,{Key,Values}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_products.erl"));
+        var choose = Body("choose");
+        var handle = Body("handle");
+        int close = Array.FindIndex(handle, op => Opcode(op) == CatchEnd);
+        if (choose.Count(op => Opcode(op) == Allocate) != 2
+            || choose.Any(op => Opcode(op) is BadRecord or CaseEnd)
+            || !choose.Any(op => Opcode(op) == BadMatch && Value(Items(op, "Operands").First()) == 1)
+            || close < 0 || Opcode(handle[close + 6]) != SelectValue
+            || handle.Count(op => Opcode(op) == TrimFrame) != 7
+            || !handle.Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongMeasuredProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCaughtFold = "A checked list fold must save the whole caught result and keep the payload for the binary-size guard.";
 
     private const string WrongFoldTarget = "The list proof must agree during planning and emission so later tail calls retain the correct entry.";
@@ -14743,6 +14832,15 @@ internal static class BeamCallArgumentKillsChecks
 
         var ops = Body("collect");
         int end = Array.FindIndex(ops, op => Opcode(op) == CatchEnd);
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        var operand = Items(ops.Single(op => Opcode(op) == GcBifOne), "Operands").ElementAt(3);
+        if (Property(operand, "TypeIndex") is not int typeIndex
+            || (byte)Property(types[typeIndex], "SizeUnit") != BitSyntaxDefaults.BinaryUnit)
+        {
+            throw new InvalidOperationException(WrongCaughtFold);
+        }
+
         if (end < 0 || Opcode(ops[end + 1]) != Move || Opcode(ops[end + 6]) != SelectValue
             || !ops.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 9)
             || ops.Any(op => Opcode(op) is BadRecord or IsNonemptyList)
@@ -15762,6 +15860,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyForwardedRecord();
         VerifyGuardedDispatch();
         VerifyCaughtFold();
+        VerifyMeasuredProducts();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

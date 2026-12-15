@@ -2284,6 +2284,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitPostTryTaggedListAppend(function)
                 || TryEmitDeferredTupleListClosure(function)
                 || TryEmitProtectedSingletonOptions(function)
+                || TryEmitObservedApply(function)
+                || TryEmitMeasuredAlternatives(function)
                 || TryEmitCaughtBinaryFold(function)
                 || TryEmitGuardedRecordAlternatives(function, owner.nextLabel - 2)
                 || TryEmitCaughtPairContinuations(function, owner.nextLabel - 2)

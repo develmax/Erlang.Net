@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2237 matches the complete megaco_messenger_misc release image, with focused ERTS checks on guarded selection and callback effects. [Validation](validation/part-2237-measured-products/README.md).
+
 Part 2236 checks list and counter proofs through a protected callback. megaco_messenger_misc still differs as a file. [Validation](validation/part-2236-caught-list-folds/README.md).
 
 Part 2235 checks record field guards, catch and open tuple fallback. megaco_messenger_misc still differs as a file. [Validation](validation/part-2235-guarded-record-alternatives/README.md).
