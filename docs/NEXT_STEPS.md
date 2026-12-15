@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
 Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
 
 Continue with ttb_et call scheduling among 12 candidates. [Validation](validation/part-2306-tuple-result-flow/README.md).

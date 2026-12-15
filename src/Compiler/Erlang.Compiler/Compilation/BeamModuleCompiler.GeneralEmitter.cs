@@ -1854,6 +1854,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitForwardedRecordFields(function)
                     || TryEmitProjectedTupleReplacement(function)
                     || TryEmitNestedPayloadChoice(function)
+                    || TryEmitIdentifierPair(function)
+                    || TryEmitPairedRecordLists(function)
                     || TryEmitRecordVisitor(function)
                     || TryEmitCallbackMatrix(function)
                     || TryEmitEventConstructors(function, failure)

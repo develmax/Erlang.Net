@@ -14814,6 +14814,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
+
+    private static void VerifySelectedViews()
+    {
+        const string source = """
+            -module(selected_views).
+            -export([part/1,format/1]).
+            -record(row,{a,b,tail}).
+            part({_,Name,Id}) when is_atom(Name) -> {Name,Id};
+            part({Key,_,Id}) -> {Key,Id};
+            part(P) when is_pid(P); is_port(P) -> {P,node(P)};
+            part(P) -> P.
+            format(X) ->
+                R=prepare(X),
+                {{A,B},{C,D}}=both(R#row.a,R#row.b),
+                {ready,R#row{a=io_lib:format("~w:~w",[A,B]),b=io_lib:format("~w:~w",[C,D])}}.
+            prepare(#row{}=R) -> R#row{tail=true}.
+            both(A,B) ->
+                case {part(A),part(B)} of
+                    {{_,_},{_,_}}=Pair -> Pair;
+                    {{X,Y},V} -> {{X,Y},{V,Y}};
+                    {V,{X,Y}} -> {{V,Y},{X,Y}};
+                    {X,Y} -> {{X,missing},{Y,missing}}
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "selected_views.erl"));
+        var part = Body("part");
+        var format = Body("format");
+        if (part.Any(i => Opcode(i) == Allocate) || part.Count(i => Opcode(i) == TestArity) != 1
+            || !part.Any(i => Opcode(i) == IsPort) || !part.Any(i => Opcode(i) == IsPid)
+            || format.Any(i => Opcode(i) == BadMatch || Opcode(i) == BadRecord)
+            || format.Count(i => Opcode(i) == UpdateRecord) != 1)
+        {
+            throw new InvalidOperationException(WrongSelectedViews);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongKeyViews = "Share the outer tuple tests but preserve the whole selector on case failure.";
 
     private static void VerifyKeyViews()
@@ -20171,6 +20217,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTrimCycle();
         VerifyPairViews();
         VerifyKeyViews();
+        VerifySelectedViews();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

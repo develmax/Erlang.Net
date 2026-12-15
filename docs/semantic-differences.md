@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2308 uses the union of pid and port at the common node call. Paired projections require a proven record return and two nested pairs. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
 Part 2307 keeps the original selector in X0 for wrong tags, while a default payload and a failed lookup can share a return. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
 
 Part 2306 uses a returned whole-value alias only on the matched edge. Unknown external results still require the original match. [Validation](validation/part-2306-tuple-result-flow/README.md).

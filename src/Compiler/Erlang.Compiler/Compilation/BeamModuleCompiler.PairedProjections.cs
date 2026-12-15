@@ -6,7 +6,7 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private bool TryEmitPairedTupleChoices(FunctionDefinition function)
+        private (Expr.Call First, Expr.Call Second, int Left, int Right, Term FillLeft, Term FillRight)? ReadPairedTupleChoices(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
                 {
@@ -47,7 +47,7 @@ internal sealed partial class BeamModuleCompiler
                 || vx.Name != x.Name || vy.Name != y.Name || !TryFoldSourceConstant(defaultLeft, out var fillLeft)
                 || !TryFoldSourceConstant(defaultRight, out var fillRight))
             {
-                return false;
+                return null;
             }
 
             var bound = new HashSet<string> { a.Name, b.Name, alias.Name };
@@ -55,7 +55,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (item is not Erlang.Pattern.Any && (item is not Pattern.Variable field || !IsWildcard(field) && !bound.Add(field.Name)))
                 {
-                    return false;
+                    return null;
                 }
             }
 
@@ -63,9 +63,300 @@ internal sealed partial class BeamModuleCompiler
             int rightField = SharedPairField(rightOnly, 1);
             if (leftField < 0 || rightField < 0)
             {
+                return null;
+            }
+
+            return (first, second, leftField, rightField, fillLeft, fillRight);
+
+            int SharedPairField(Clause row, int side)
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items.Count: 2 } inputs],
+                        Body: Expr.Tuple { Items.Count: 2 } outputs
+                    }
+                    || inputs.Items[side] is not Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }
+                    || inputs.Items[1 - side] is not Pattern.Variable other || !DistinctBindings(
+                        a,
+                        b,
+                        key,
+                        value,
+                        other
+                    )
+                    || outputs.Items[side] is not Expr.Tuple pair || !MatchesVariables(pair.Items, key, value)
+                    || outputs.Items[1 - side] is not Expr.Tuple { Items: [Expr.Variable original, Expr.Variable shared] }
+                    || original.Name != other.Name)
+                {
+                    return -1;
+                }
+
+                return shared.Name == key.Name ? 0 : shared.Name == value.Name ? 1 : -1;
+            }
+
+        }
+
+        private bool TryEmitIdentifierPair(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                { Patterns: [Pattern.Tuple first], Guard: { } guard, Body: Expr.Tuple { Items: [Expr.Variable key, Expr.Variable a] } },
+                { Patterns: [Pattern.Tuple second], Guard: null, Body: Expr.Tuple { Items: [Expr.Variable otherwise, Expr.Variable b] } },
+                {
+                    Patterns: [Pattern.Variable input], Guard: Expr.GuardAlternatives { Items: [var pid, var port] },
+                    Body: Expr.Tuple { Items: [Expr.Variable original, var node] }
+                },
+                { Patterns: [Pattern.Variable fallback], Guard: null, Body: Expr.Variable same }
+            ] || first.Items.Count != second.Items.Count || !ReadFields(
+                first,
+                key,
+                a,
+                out int checkedField,
+                out int shared
+            )
+                || !ReadFields(
+                    second,
+                    otherwise,
+                    b,
+                    out int alternate,
+                    out int repeated
+                )
+                || shared != repeated || alternate == checkedField || checkedField >= shared
+                || !IsDirectStateBif(guard, AutoImportNames.IsAtom, key.Name)
+                || input.Name != original.Name || fallback.Name != same.Name || IsWildcard(input) || IsWildcard(fallback)
+                || !IsDirectStateBif(pid, AutoImportNames.IsPid, input.Name)
+                || !IsDirectStateBif(port, AutoImportNames.IsPort, input.Name)
+                || !IsDirectStateBif(node, AutoImportNames.Node, input.Name))
+            {
                 return false;
             }
 
+            int retry = Label();
+            int identifier = Label();
+            int testPort = Label();
+            int matched = Label();
+            int other = Label();
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                first.Items.Count,
+                identifier
+            );
+            owner.EmitTuplePart(0, checkedField, 1);
+            owner.EmitTuplePart(0, shared, 2);
+            owner.Op(IsAtom, LabelTag, retry);
+            owner.Operand(XRegisterTag, 1);
+            EmitOwnedRecordHeap(3, 3);
+            ReturnPair(1, 2);
+            Mark(retry);
+            EmitOwnedRecordHeap(3, 3);
+            owner.EmitTuplePart(0, alternate, 0);
+            ReturnPair(0, 2);
+
+            // Both incoming edges prove that node/1 cannot raise badarg.
+            // The unmatched input retains its original identity in X0.
+            Mark(identifier);
+            owner.Op(IsPid, LabelTag, testPort);
+            owner.Operand(XRegisterTag, 0);
+            JumpTo(matched);
+            Mark(testPort);
+            owner.Op(IsPort, LabelTag, other);
+            owner.Operand(XRegisterTag, 0);
+            Mark(matched);
+            EmitOwnedRecordHeap(3, 1);
+            owner.Op(BifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Node, 1));
+            owner.EmitTypedRegister(0, PidTypeBits | PortTypeBits);
+            owner.Operand(XRegisterTag, 1);
+            ReturnPair(0, 1);
+            Mark(other);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void ReturnPair(int left, int right)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, left);
+                owner.Operand(XRegisterTag, right);
+                owner.instructions.WriteByte(Return);
+            }
+
+            static bool ReadFields(
+                Pattern.Tuple tuple,
+                Expr.Variable name,
+                Expr.Variable value,
+                out int left,
+                out int right
+            )
+            {
+                left = right = -1;
+                var bound = new HashSet<string>();
+                for (int i = 0; i < tuple.Items.Count; i++)
+                {
+                    if (tuple.Items[i] is Erlang.Pattern.Any or Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard })
+                    {
+                        continue;
+                    }
+                    if (tuple.Items[i] is not Pattern.Variable field || !bound.Add(field.Name))
+                    {
+                        return false;
+                    }
+
+                    if (field.Name == name.Name)
+                    {
+                        left = i;
+                    }
+                    if (field.Name == value.Name)
+                    {
+                        right = i;
+                    }
+                }
+
+                return left >= 0 && right >= 0 && left != right;
+            }
+        }
+
+        private bool TryEmitPairedRecordLists(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input], Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Variable carrier, Value: Expr.Call { Arguments: [Expr.Variable original] } prepare },
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Tuple
+                            {
+                                Items: [
+                        Pattern.Tuple { Items: [Pattern.Variable a, Pattern.Variable b] },
+                        Pattern.Tuple { Items: [Pattern.Variable c, Pattern.Variable d] }]
+                            },
+                            Value: Expr.Call
+                            {
+                                Arguments: [
+                            Expr.RecordAccess { Value: Expr.Variable first } left, Expr.RecordAccess { Value: Expr.Variable second } right]
+                            } split
+                        },
+                    Expr.Tuple
+                        {
+                            Items: [Expr.Literal { Value: Atom tag }, Expr.RecordUpdate
+                            {
+                                Value: Expr.Variable root,
+                                Fields: [
+                                { Value: Expr.Call { Arguments: [var firstKey, Expr.List { Items: var xs, Tail: null }] } one } x,
+                                { Value: Expr.Call { Arguments: [var secondKey, Expr.List { Items: var ys, Tail: null }] } two } y
+                        ]
+                            } update]
+                        }
+                ]
+                    }
+                }
+            ] || !DistinctBindings(
+                input,
+                carrier,
+                a,
+                b,
+                c,
+                d
+            ) || original.Name != input.Name || root.Name != carrier.Name
+                || first.Name != carrier.Name || second.Name != carrier.Name || left.Index >= right.Index
+                || left.Name != update.Name || right.Name != update.Name || left.Arity != update.Arity || right.Arity != update.Arity
+                || x.Index >= y.Index || update.Arity >= RecordUpdateArityLimit
+                || !MatchesVariables(xs, a, b) || !MatchesVariables(ys, c, d)
+                || !TryFoldSourceConstant(firstKey, out var key) || !TryFoldSourceConstant(secondKey, out var other)
+                || !TryResolveOrdinaryCallTarget(one, out _) || !TryResolveOrdinaryCallTarget(two, out _)
+                || !HasOrdinaryClosedTryTarget(prepare) || !HasOrdinaryClosedTryTarget(split)
+                || ReadPairedTupleChoices(localFunctions[(split.Function, 2)]) is null
+                || !ProveRecordShape(
+                    localFunctions[(prepare.Function, 1)],
+                    -1,
+                    update.Name,
+                    update.Arity,
+                    owner.exportedFunctions,
+                    localFunctions,
+                    owner.IsDeclaredNative,
+                    owner.ResolvesErlangBif
+                ))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(1, 2);
+            EmitFrameInitialization(0, 2);
+            var at = EmitBranchCall(prepare, location);
+            owner.EmitTuplePart(0, left.Index, 1);
+            owner.EmitTuplePart(0, right.Index, 2);
+            SaveOutgoingX(0, 1);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            at = EmitBranchCall(split, at);
+
+            // Keep only the second pair across the first conversion.
+            // Its last projection releases the slot for the first result.
+            EmitOwnedRecordHeap(2 * ConsHeapWords, 1);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(1, 0, 2);
+            owner.EmitTuplePart(1, 1, 1);
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                XRegisterTag,
+                YRegisterTag
+            );
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 2), 0, 1);
+            owner.EmitConstant(key, 0);
+            at = EmitBranchCall(one, at);
+            EmitOwnedRecordHeap(2 * ConsHeapWords, 1);
+            owner.EmitTuplePart(
+                0,
+                0,
+                1,
+                YRegisterTag
+            );
+            owner.EmitTuplePart(
+                0,
+                1,
+                2,
+                YRegisterTag
+            );
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 2), null, 2);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 2, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitConstant(other, 0);
+            EmitBranchCall(two, at);
+
+            EmitOwnedRecordHeap(update.Arity + 1 + 3, 1);
+            EmitStackRecordUpdateTo(
+                update.Arity,
+                1,
+                0,
+                false,
+                (x.Index, YRegisterTag, 0, 0),
+                (y.Index, XRegisterTag, 0, 0)
+            );
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(tag);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
+        private bool TryEmitPairedTupleChoices(FunctionDefinition function)
+        {
+            if (ReadPairedTupleChoices(function) is not { } choices)
+            {
+                return false;
+            }
+
+            var (first, second, leftField, rightField, fillLeft, fillRight) = choices;
             // Evaluate both operands before testing either result. Keep
             // the matching operand intact on single and double hits.
             int leftHit = Label();
@@ -130,31 +421,6 @@ internal sealed partial class BeamModuleCompiler
             Finish(XRegisterTag, 1);
 
             return true;
-
-            int SharedPairField(Clause row, int side)
-            {
-                if (row is not
-                    {
-                        Guard: null, Patterns: [Pattern.Tuple { Items.Count: 2 } inputs],
-                        Body: Expr.Tuple { Items.Count: 2 } outputs
-                    }
-                    || inputs.Items[side] is not Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }
-                    || inputs.Items[1 - side] is not Pattern.Variable other || !DistinctBindings(
-                        a,
-                        b,
-                        key,
-                        value,
-                        other
-                    )
-                    || outputs.Items[side] is not Expr.Tuple pair || !MatchesVariables(pair.Items, key, value)
-                    || outputs.Items[1 - side] is not Expr.Tuple { Items: [Expr.Variable original, Expr.Variable shared] }
-                    || original.Name != other.Name)
-                {
-                    return -1;
-                }
-
-                return shared.Name == key.Name ? 0 : shared.Name == value.Name ? 1 : -1;
-            }
 
             void Finish(int tag, int register)
             {

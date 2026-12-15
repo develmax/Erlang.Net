@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2308 reuses guard and BIF resolution, record shape proofs and paired tuple analysis against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
 Part 2307 reuses typed tag tests, tuple reconstruction, case failures and record updates against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
 
 Part 2306 reuses tuple shape proofs, pair construction and frame tails against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2306-tuple-result-flow/README.md).

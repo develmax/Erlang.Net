@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2308 aligns two ttb_et functions. The complete image still differs. [Validation](validation/part-2308-projected-record-pairs/README.md).
+
 Part 2307 aligns two ttb_et functions. The complete image still differs. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
 
 Part 2306 aligns three ttb_et functions. The complete image still differs. [Validation](validation/part-2306-tuple-result-flow/README.md).
