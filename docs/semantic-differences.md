@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2361 narrows tuple projections after tag tests and releases dead retry operands. [Validation](validation/part-2361-reply-retries/README.md).
+
 Part 2360 intersects guard bounds and retains a length only across calls followed by a dependent test. [Validation](validation/part-2360-bounded-requests/README.md).
 
 Part 2359 keeps the carrier live across binary construction and consumes it after the GC point. [Validation](validation/part-2359-projected-binaries/README.md).

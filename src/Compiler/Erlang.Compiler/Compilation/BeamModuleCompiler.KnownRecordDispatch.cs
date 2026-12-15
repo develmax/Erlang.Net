@@ -213,14 +213,107 @@ internal sealed partial class BeamModuleCompiler
 
         // Follow normal returns through try/of, handlers, receives and local
         // tail calls. A recursive edge contributes no new return constructor.
-        private (int Type, bool ExcludesNil) ReadProjectedReplyType(Expr.Call root, Atom tag)
+        private readonly record struct ReplyFacts(
+            int Type,
+            int FieldType,
+            bool PairsOnly,
+            ClosedInputRange? Head,
+            Atom? Alternate,
+            bool AlternateAtoms
+        );
+
+        private ReplyFacts ReadProjectedReplyType(Expr.Call root, Atom tag)
         {
             int types = 0;
             bool excludesNil = true;
+            bool pairsOnly = true;
+            bool hasPair = false;
+            bool bounded = true;
+            bool closed = true;
+            bool alternateAtoms = true;
+            Atom? alternate = null;
+            ClosedInputRange? heads = null;
             var seen = new HashSet<(string, int)>();
             Visit(root);
+            if (types != LocalAtomOrTupleType)
+            {
+                return default;
+            }
 
-            return (types == LocalAtomOrTupleType ? types : 0, excludesNil && types == LocalAtomOrTupleType);
+            bool pairs = hasPair && pairsOnly;
+            int fieldType = excludesNil ? NonNilTypeBits : 0;
+            if (pairs && !excludesNil)
+            {
+                fieldType = TupleTypeBits | (ProperListTypeBits & ~ConsTypeBits);
+            }
+
+            return new(
+                types,
+                fieldType,
+                pairs,
+                pairs && bounded ? heads : null,
+                closed ? alternate : null,
+                alternateAtoms
+            );
+
+            // The tag partitions the return set. Only a complete proof for
+            // all tuple constructors allows eliminating the alternate test.
+            void Observe(
+                Expr key,
+                Expr field,
+                Clause? row,
+                Clause? prior
+            )
+            {
+                if (key is not Expr.Literal { Value: Atom name })
+                {
+                    closed = false;
+                }
+                else if (!name.Equals(tag))
+                {
+                    alternate ??= name;
+                    closed &= alternate.Equals(name);
+                    alternateAtoms &= field is Expr.Literal { Value: Atom };
+
+                    return;
+                }
+
+                if (AttributeLiteral.TryNormalizeConstant(field, out var literal) && literal is Nil)
+                {
+                    excludesNil = false;
+
+                    return;
+                }
+
+                excludesNil &= NonNil(field, row, prior);
+                Expr head;
+                if (field is Expr.Tuple { Items: [var first, _] })
+                {
+                    head = first;
+                }
+                else if (literal is TupleTerm { Items: [var number, _] })
+                {
+                    head = new Expr.Literal(number);
+                }
+                else
+                {
+                    pairsOnly = false;
+
+                    return;
+                }
+
+                hasPair = true;
+                if (!ReadBound(head, out long value))
+                {
+                    bounded = false;
+
+                    return;
+                }
+
+                heads = heads is { } interval
+                    ? new(Math.Min(interval.Minimum, value), Math.Max(interval.Maximum, value))
+                    : new(value, value);
+            }
 
             void Visit(Expr value, Clause? row = null, Clause? prior = null)
             {
@@ -231,18 +324,35 @@ internal sealed partial class BeamModuleCompiler
                         break;
                     case Expr.Tuple tuple:
                         types |= TupleTypeBits;
-                        if (tuple.Items is [var key, var field]
-                            && (key is not Expr.Literal { Value: Atom atom } || atom.Equals(tag)))
+                        if (tuple.Items is [var key, var field])
                         {
-                            excludesNil &= NonNil(field, row, prior);
+                            Observe(
+                                key,
+                                field,
+                                row,
+                                prior
+                            );
+                        }
+                        else
+                        {
+                            closed = false;
                         }
 
                         break;
                     case Expr.Literal { Value: TupleTerm constant }:
                         types |= TupleTypeBits;
-                        if (constant.Items is [Atom keyAtom, Nil] && keyAtom.Equals(tag))
+                        if (constant.Items is [var first, var second])
                         {
-                            excludesNil = false;
+                            Observe(
+                                new Expr.Literal(first),
+                                new Expr.Literal(second),
+                                row,
+                                prior
+                            );
+                        }
+                        else
+                        {
+                            closed = false;
                         }
 
                         break;
@@ -309,6 +419,378 @@ internal sealed partial class BeamModuleCompiler
                     && current is { Patterns: [Pattern.Literal next, Pattern.Variable input] }
                     && old.Value.Equals(next.Value) && input.Name == payload.Name;
             }
+        }
+
+
+        private void EmitReplyProjectionTest(ReplyFacts reply, int register, int forward)
+        {
+            owner.Op(IsTuple, LabelTag, forward);
+            if (reply.FieldType == 0)
+            {
+                owner.Operand(XRegisterTag, register);
+            }
+            else
+            {
+                owner.EmitTypedRegister(register, reply.FieldType);
+            }
+
+            if (!reply.PairsOnly)
+            {
+                owner.Op(TestArity, LabelTag, forward);
+                owner.Operand(XRegisterTag, register);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+            }
+        }
+
+        private void EmitReplyHeadTest(ReplyFacts reply, Term expected, int failure)
+        {
+            owner.Op(ExactEqualTest, LabelTag, failure);
+            if (reply.Head is { } range)
+            {
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    range.Minimum,
+                    range.Maximum
+                );
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.LiteralOperand(expected);
+        }
+
+        private bool TryEmitSingleRecordRequest(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                {
+                    Patterns: [
+                    Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom tag },
+                        Pattern.Literal { Value: Atom key }, Pattern.Variable source]
+                    },
+                    Pattern.Variable input]
+                } row] || !DistinctBindings(source, input))
+            {
+                return false;
+            }
+
+            if (row is
+                {
+                    Guard: null, Body: Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Arguments: [Expr.Variable argument,
+                            Expr.List { Items: [var prefix], Tail: Expr.Variable tail }]
+                        } send,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [
+                            Pattern.Literal { Value: Atom ok }, Pattern.Variable ignored]
+                            }], Body: var result
+                        }, var miss]
+                    }
+                }
+                && argument.Name == source.Name && tail.Name == input.Name
+                && ignored.Name != source.Name && ignored.Name != input.Name
+                && HasFreshIdentityExit(miss, source, input) && HasOrdinaryClosedTryTarget(send)
+                && AttributeLiteral.TryNormalizeConstant(prefix, out var head)
+                && AttributeLiteral.TryNormalizeConstant(result, out var direct))
+            {
+                int fallback = Label();
+                EmitPrefix();
+                EmitFrameAllocation(2, 0, ConsHeapWords);
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(head);
+                owner.Operand(XRegisterTag, 1);
+                owner.Operand(XRegisterTag, 1);
+                owner.EmitTuplePart(0, 2, 0);
+                EmitBranchCall(send, location);
+                EmitReplyTagTest(ReadProjectedReplyType(send, ok), ok, fallback);
+                owner.EmitConstant(direct, 0);
+                owner.EmitFrameReturn(0);
+                Mark(fallback);
+                owner.EmitFrameReturn(0);
+
+                return true;
+            }
+
+            if (row.Guard is null || PredicateConjuncts(row.Guard).ToArray() is not [
+                    var integer, Expr.Binary { Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable size, Right: var floor }]
+                || size.Name != input.Name || !IsDirectStateBif(integer, AutoImportNames.IsInteger, input.Name)
+                || !ReadRequestBound(floor, out long minimum)
+                || row.Body is not Expr.If
+                {
+                    Clauses: [
+                    {
+                        Guard: { } inner, Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match { Pattern: Pattern.Variable packet, Value: Expr.Bits bits },
+                        Expr.Case
+                            {
+                                Value: Expr.Call first, Clauses: [var early, var accepted,
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple
+                                    {
+                                        Items: [
+                                Pattern.Literal { Value: Atom alternate }, Pattern.Literal reason]
+                                    }],
+                                    Body: Expr.Sequence
+                                    {
+                                        Items: [
+                                    Expr.Call { Module: not null, DynamicRemote: false, Arguments.Count: 0 } effect,
+                                    Expr.Case { Value: Expr.Call again, Clauses: [var repeatedEarly, var repeated, var finalMiss] }]
+                                    }
+                                }, var firstMiss]
+                            }]
+                        }
+                    },
+                    { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: var invalid }]
+                }
+                || !ReadRequestRange(PredicateConjuncts(inner).ToArray(), input.Name, out var range)
+                || minimum < range.Minimum || minimum > range.Maximum || !DistinctBindings(source, input, packet)
+                || !AttributeLiteral.TryNormalizeConstant(invalid, out var outside)
+                || !SameArguments(first, source, packet) || !SameArguments(again, source, packet)
+                || !HasOrdinaryClosedTryTarget(first) || !HasOrdinaryClosedTryTarget(again) || again.Function != first.Function
+                || !HasFreshIdentityExit(
+                    firstMiss,
+                    source,
+                    input,
+                    packet
+                ) || !HasFreshIdentityExit(
+                    finalMiss,
+                    source,
+                    input,
+                    packet
+                )
+                || !ReadProjection(
+                    early,
+                    accepted,
+                    packet,
+                    out var plan
+                )
+                || !ReadProjection(
+                    repeatedEarly,
+                    repeated,
+                    packet,
+                    out var retry
+                ) || !plan.Equals(retry))
+            {
+                return false;
+            }
+
+            var facts = ReadProjectedReplyType(first, plan.Tag);
+            if (!alternate.Equals(facts.Alternate) || alternate.Equals(plan.Tag))
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments.Count == 0 || segments.Any(part => part.Bytes is null &&
+                (part.Kind != BitSegmentTypes.Integer || part.Size is not Expr.Literal { Value: Integer }
+                    || part.Value is not Expr.Variable number || number.Name != input.Name)))
+            {
+                return false;
+            }
+
+            int project = Label();
+            int recover = Label();
+            int shortResult = Label();
+            int projectAgain = Label();
+            int forward = Label();
+            int reject = Label();
+            EmitPrefix();
+            owner.Op(IsInteger, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(IsGreaterOrEqual, LabelTag, failure);
+            owner.EmitTypedRegister(1, IntegerTypeBits);
+            owner.LiteralOperand(Term.I(minimum));
+            owner.Op(IsGreaterOrEqual, LabelTag, reject);
+            owner.LiteralOperand(Term.I(range.Maximum));
+            owner.EmitTypedRegister(1, IntegerTypeBits, lower: minimum);
+            var at = location;
+            owner.EmitArithmeticLine(bits.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                2,
+                BinaryConstructionResultUnit(segments),
+                2,
+                segments.Count
+            );
+            foreach (var segment in segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    owner.EmitTypedRegister(
+                        1,
+                        IntegerTypeBits,
+                        minimum,
+                        range.Maximum
+                    );
+                    EmitDirectOperand(row, segment.Size);
+                }
+            }
+
+            // The first call dominates the retry. Both arguments are live
+            // through its effect, but only the tested input survives retry.
+            const int frame = 3;
+            EmitFrameAllocation(3, frame);
+            SaveOutgoingX(2, 1);
+            SaveOutgoingX(1, 2);
+            owner.EmitTuplePart(
+                0,
+                2,
+                0,
+                XRegisterTag,
+                YRegisterTag
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            Load(0);
+            at = EmitBranchCall(first, at);
+            owner.Op(IsTuple, LabelTag, forward);
+            owner.EmitTypedRegister(0, facts.Type);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitAtomTest(1, plan.Tag.Name, recover);
+            EmitProjection(2, project, false);
+
+            Mark(recover);
+            owner.Op(ExactEqualTest, LabelTag, forward);
+            if (facts.AlternateAtoms)
+            {
+                owner.EmitTypedRegister(2, AtomTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 2);
+            }
+
+            owner.LiteralOperand(reason.Value);
+            at = EmitBranchCall(effect, at);
+            Load(1, 1);
+            Load(0);
+            ClearDetailSlots(0, 1);
+            EmitBranchCall(again, at);
+            EmitReplyTagTest(facts, plan.Tag, forward);
+            owner.EmitTuplePart(0, 1, 1);
+            EmitProjection(1, projectAgain, true);
+            Mark(forward);
+            owner.EmitFrameReturn(frame);
+            Mark(reject);
+            owner.EmitConstant(outside, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitPrefix()
+            {
+                EmitDetailRecordTest(
+                    0,
+                    3,
+                    tag,
+                    failure
+                );
+                owner.EmitTuplePart(0, 1, 2);
+                owner.EmitAtomTest(2, key.Name, failure);
+            }
+
+            static bool SameArguments(Expr.Call call, Pattern.Variable carrier, Pattern.Variable saved) =>
+                call.Arguments is [Expr.Variable port, Expr.Variable command]
+                && port.Name == carrier.Name && command.Name == saved.Name;
+
+            bool ReadProjection(
+                Clause special,
+                Clause normal,
+                Pattern.Variable saved,
+                out (Atom Tag, Term Head, Term Limit, Term Short, Atom Label) projection
+            )
+            {
+                projection = default;
+                if (special is not
+                    {
+                        Patterns: [Pattern.Tuple
+                        {
+                            Items: [Pattern.Literal { Value: Atom name },
+                            Pattern.Tuple { Items: [Pattern.Literal test, Pattern.Variable skip] }]
+                        }],
+                        Guard: Expr.Binary { Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable length, Right: Expr.Literal limit }
+                    } || length.Name != input.Name || !AttributeLiteral.TryNormalizeConstant(special.Body, out var constant)
+                    || normal is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple
+                        {
+                            Items: [Pattern.Literal { Value: Atom other },
+                            Pattern.Tuple { Items: [Pattern.Variable unused, Pattern.Variable data] }]
+                        }],
+                        Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom label }, Expr.Variable value] }
+                    } || !name.Equals(other) || value.Name != data.Name || IsWildcard(data) || unused.Name == data.Name
+                    || new[] { skip, unused, data }.Any(p => p.Name == source.Name || p.Name == input.Name || p.Name == saved.Name))
+                {
+                    return false;
+                }
+
+                projection = (name, test.Value, limit.Value, constant, label);
+
+                return true;
+            }
+
+            void EmitProjection(int field, int keep, bool last)
+            {
+                EmitReplyProjectionTest(facts, field, forward);
+                owner.EmitTuplePart(field, 0, 0);
+                EmitReplyHeadTest(facts, plan.Head, keep);
+                owner.Op(last ? ExactNotEqualTest : ExactEqualTest, LabelTag, last ? keep : shortResult);
+                owner.EmitTypedRegister(
+                    2,
+                    IntegerTypeBits,
+                    minimum,
+                    range.Maximum,
+                    YRegisterTag
+                );
+                owner.LiteralOperand(plan.Limit);
+                if (last)
+                {
+                    Mark(shortResult);
+                    owner.EmitConstant(plan.Short, 0);
+                    owner.EmitFrameReturn(frame);
+                }
+
+                Mark(keep);
+                EmitOwnedRecordHeap(3, field + 1);
+                owner.EmitTuplePart(field, 1, 0);
+                EmitWrappingPair(plan.Label, 0);
+                owner.EmitFrameReturn(frame);
+            }
+        }
+
+        private void EmitReplyTagTest(ReplyFacts reply, Atom success, int forward)
+        {
+            owner.Op(IsTaggedTuple, LabelTag, forward);
+            if (reply.Type == 0)
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                owner.EmitTypedRegister(0, reply.Type);
+            }
+
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(success);
         }
 
         private bool TryEmitBoundedRecordRequest(FunctionDefinition function, int failure)
@@ -562,18 +1044,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             EmitBranchCall(call, at);
-            owner.Op(IsTaggedTuple, LabelTag, forward);
-            if (reply.Type == 0)
-            {
-                owner.Operand(XRegisterTag, 0);
-            }
-            else
-            {
-                owner.EmitTypedRegister(0, reply.Type);
-            }
-
-            owner.Operand(BeamWire.UnsignedTag, 2);
-            owner.LiteralOperand(success);
+            EmitReplyTagTest(reply, success, forward);
             if (direct is not null)
             {
                 owner.EmitConstant(direct, 0);
@@ -581,25 +1052,11 @@ internal sealed partial class BeamModuleCompiler
             else
             {
                 owner.EmitTuplePart(0, 1, 1);
-                owner.Op(IsTuple, LabelTag, forward);
-                if (reply.ExcludesNil)
-                {
-                    owner.EmitTypedRegister(1, NonNilTypeBits);
-                }
-                else
-                {
-                    owner.Operand(XRegisterTag, 1);
-                }
-
-                owner.Op(TestArity, LabelTag, forward);
-                owner.Operand(XRegisterTag, 1);
-                owner.Operand(BeamWire.UnsignedTag, 2);
+                EmitReplyProjectionTest(reply, 1, forward);
                 if (initialMinimum.HasValue)
                 {
                     owner.EmitTuplePart(1, 0, 0);
-                    owner.Op(ExactEqualTest, LabelTag, project);
-                    owner.Operand(XRegisterTag, 0);
-                    owner.LiteralOperand(emptyField!);
+                    EmitReplyHeadTest(reply, emptyField!, project);
                     owner.Op(ExactNotEqualTest, LabelTag, project);
                     owner.EmitTypedRegister(
                         0,
@@ -843,7 +1300,8 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
-            if (TryEmitBoundedRecordRequest(function, failure) || TryEmitProjectedBinaryTail(function, failure))
+            if (TryEmitSingleRecordRequest(function, failure) || TryEmitBoundedRecordRequest(function, failure)
+                || TryEmitProjectedBinaryTail(function, failure))
             {
                 return true;
             }

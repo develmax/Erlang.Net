@@ -16355,6 +16355,89 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongReplyPaths = "A retry must retain both call inputs and the tested length, then release the two dead operands before the second call.";
+
+    private static void VerifyReplyPaths()
+    {
+        const string source = """
+            -module(reply_paths).
+            -export([push/2,pull/2,unsafe_pull/2]).
+            -record(req,{type,id}).
+            -define(LIM, (1 bsl 9)).
+            -define(B(N), is_integer(N), N >= -?LIM, N < ?LIM).
+            push(#req{type=sample,id=Id},Tail) ->
+                case ask(Id,[11|Tail]) of
+                    {found,_} -> sent;
+                    Rest -> Rest
+                end.
+            pull(#req{type=sample,id=Id},N) when is_integer(N), N >= 0 ->
+                if ?B(N) ->
+                        Packet = <<33,N:16>>,
+                        case ask(Id,Packet) of
+                            {found,{0,_}} when N =/= 0 -> empty;
+                            {found,{_,R}} -> {data,R};
+                            {failed,transient} ->
+                                erlang:garbage_collect(),
+                                case ask(Id,Packet) of
+                                    {found,{0,_}} when N =/= 0 -> empty;
+                                    {found,{_,R}} -> {data,R};
+                                    Miss -> Miss
+                                end;
+                            Miss -> Miss
+                        end;
+                   true -> range
+                end.
+            ask(a,_) -> {found,{0,x}};
+            ask(b,_) -> {found,{2,y}};
+            ask(c,_) -> {found,[]};
+            ask(d,_) -> {failed,transient};
+            ask(e,_) -> {failed,permanent};
+            ask(_,_) -> none.
+            unsafe_pull(#req{type=sample,id=Id},N) when is_integer(N), N >= 0 ->
+                if ?B(N) ->
+                        Packet = <<33,N:16>>,
+                        case other(Id,Packet) of
+                            {found,{0,_}} when N =/= 0 -> empty;
+                            {found,{_,R}} -> {data,R};
+                            {failed,transient} ->
+                                erlang:garbage_collect(),
+                                case other(Id,Packet) of
+                                    {found,{0,_}} when N =/= 0 -> empty;
+                                    {found,{_,R}} -> {data,R};
+                                    Miss -> Miss
+                                end;
+                            Miss -> Miss
+                        end;
+                   true -> range
+                end.
+            other(a,_) -> {found,{1,a}};
+            other(b,_) -> {third,transient};
+            other(c,_) -> {found};
+            other(d,_) -> {failed,transient};
+            other(_,_) -> none.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "reply_paths.erl"));
+        var pull = Body("pull");
+        var push = Body("push");
+        if (Value(Items(pull.Single(i => Opcode(i) == Allocate), "Operands").First()) != 3
+            || pull.Count(i => Opcode(i) == InitYRegisters) != 1
+            || pull.Any(i => Opcode(i) == TestArity)
+            || Array.FindIndex(push, i => Opcode(i) == PutList) < 0
+            || Array.FindIndex(push, i => Opcode(i) == PutList) > Array.FindLastIndex(push, i => Opcode(i) == GetTupleElement))
+        {
+            throw new InvalidOperationException(WrongReplyPaths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongBoundedRequests = "Guard failures must precede the frame and only the length needed after the call may spill.";
 
     private static void VerifyBoundedRequests()
@@ -16397,11 +16480,13 @@ internal static class BeamCallArgumentKillsChecks
             ask(_,_) -> miss.
             """;
         var code = Code(CodeGeneration.CompileBeamModule(source, "bounded_requests.erl"));
-        if (Value(Items(Body("fetch").Single(i => Opcode(i) == Allocate), "Operands").First()) != 1
+        if (Body("fetch").Concat(Body("get")).Any(i => Opcode(i) == TestArity)
+            || Value(Items(Body("fetch").Single(i => Opcode(i) == Allocate), "Operands").First()) != 1
             || Value(Items(Body("store").Single(i => Opcode(i) == AllocateHeap), "Operands").First()) != 0
             || Value(Items(Body("get").Single(i => Opcode(i) == Allocate), "Operands").Last()) != 1
             || new[] { "store", "fetch" }.Any(name =>
-                Array.FindIndex(Body(name), i => Opcode(i) == CreateBinary)
+                Array.FindIndex(Body(name), i => Opcode(i) == CreateBinary) < 0
+                || Array.FindIndex(Body(name), i => Opcode(i) == CreateBinary)
                     >= Array.FindIndex(Body(name), i => Opcode(i) is Allocate or AllocateHeap)))
         {
             throw new InvalidOperationException(WrongBoundedRequests);
@@ -23024,6 +23109,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyReplyPaths();
         VerifyBoundedRequests();
         VerifyPacketFields();
         VerifyReceivedChunks();

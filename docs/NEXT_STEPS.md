@@ -1,5 +1,7 @@
 # Next steps
 
+Check recursive normalization, tuple arity proofs and integer bounds at the caller. [Validation](validation/part-2361-reply-retries/README.md).
+
 Extend reply handling to shared retry continuations and list prefixes. [Validation](validation/part-2360-bounded-requests/README.md).
 
 Check shared guarded record prefixes and integer bounds. [Validation](validation/part-2359-projected-binaries/README.md).

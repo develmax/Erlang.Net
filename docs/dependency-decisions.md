@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2361 reuses reply analysis, frame allocation and saved argument moves following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2361-reply-retries/README.md).
+
 Part 2360 reuses integer range normalization, binary segment packing and record tests following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2360-bounded-requests/README.md).
 
 Part 2359 reuses binary segment packing and literal dispatch following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2359-projected-binaries/README.md).
