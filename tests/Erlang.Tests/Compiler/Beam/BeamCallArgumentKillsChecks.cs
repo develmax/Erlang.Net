@@ -16355,6 +16355,61 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongRecordSelector = "A single record column should replace its dead carrier only after all shape checks.";
+
+    private static void VerifyRecordSelector()
+    {
+        const string source = """
+            -module(record_selector).
+            -export([run/2,open/1,lookup/2]).
+            -record(item,{key,kind}).
+            run(#item{}=I,Props) -> {text(I),find(I,Props)}.
+            text(#item{kind=z}) -> "same";
+            text(#item{kind=a}) -> "same";
+            text(#item{kind=b}) -> "left";
+            text(#item{kind=c}) -> "right";
+            text(_) -> "other".
+            open(#item{kind=z}) -> "same";
+            open(#item{kind=a}) -> "same";
+            open(#item{kind=b}) -> "left";
+            open(_) -> "other".
+            find(#item{key=undefined},L) -> proplists:get_value(default,L);
+            find(#item{key=K},L) ->
+                case proplists:get_value(K,L) of
+                    undefined -> proplists:get_value(default,L);
+                    V -> V
+                end.
+            lookup(#item{key=undefined},L) -> proplists:get_value(default,L);
+            lookup(#item{key=K},L) ->
+                case proplists:get_value(K,L) of
+                    undefined -> proplists:get_value(default,L);
+                    V -> V
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "record_selector.erl"));
+        if (Body("open").Count(i => Opcode(i) == IsTaggedTuple) != 1
+            || Body("text").Any(i => Opcode(i) == IsTaggedTuple)
+            || Body("lookup").Count(i => Opcode(i) == IsTaggedTuple) != 1
+            || Body("find").Any(i => Opcode(i) == IsTaggedTuple)
+            || Body("open").Count(i => Opcode(i) == SelectValue) != 1
+            || Body("text").Count(i => Opcode(i) == SelectValue) != 1
+            || Body("text").Count(i => Opcode(i) == Return) != 4
+            || new[] { "open", "text", "lookup", "find" }.Any(name =>
+                Value(Items(Body(name).Single(i => Opcode(i) == GetTupleElement), "Operands").Last()) != 0))
+        {
+            throw new InvalidOperationException(WrongRecordSelector);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTagReturns = "Only identical tuple tag returns may share a continuation across arity branches.";
 
     private static void VerifyTagReturns()
@@ -22650,6 +22705,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyRecordSelector();
         VerifyTagReturns();
         VerifyLiveCells();
         VerifySpineProof();

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2354 reuses the dead carrier register for a checked field. [Validation](validation/part-2354-record-selector/README.md).
+
 Part 2353 shares matching return blocks after an arity dispatch. [Validation](validation/part-2353-tag-returns/README.md).
 
 Part 2352 delays tuple projection and assigns simultaneous list spills in definition order. [Validation](validation/part-2352-live-projections/README.md).

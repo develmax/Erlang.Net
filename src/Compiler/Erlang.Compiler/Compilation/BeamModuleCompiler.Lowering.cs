@@ -492,7 +492,8 @@ internal sealed partial class BeamModuleCompiler
         bool reuseMatchingInput = false,
         Action? emitComputedFallback = null,
         bool hasFallbackClause = true,
-        int selectorType = 0
+        int selectorType = 0,
+        Action<int>? prepareSelector = null
     )
     {
         var comparer = Comparer<Term>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
@@ -507,6 +508,7 @@ internal sealed partial class BeamModuleCompiler
             labels.Add(branch.Result, nextLabel++);
         }
         int failure = functionInfo ?? nextLabel++;
+        prepareSelector?.Invoke(failure);
 
         instructions.WriteByte(SelectValue);
         if (selectorType != 0 && branches.All(branch => branch.Key is Atom)

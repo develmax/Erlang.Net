@@ -1,0 +1,23 @@
+open opened session to
+close closed session to
+connect connected to
+disconnect disconnected from
+Error! Failed to eval: [Ct]=init:get_plain_arguments(),
+C=ct_conn_log_h,{ok,Beam}=file:read_file(Ct),{module,C}=code:load_binary(C,Ct,Beam),
+Self=self(),GL=spawn(fun Loop()->receive
+  {io_request,Pid,Ref,{put_chars,_,Mod,Fun,Args}} ->
+      [Fmt|Rest]=Args,Chars=unicode:characters_to_binary(apply(Mod,Fun,[lists:flatten(Fmt)|Rest])),
+      Self ! {data,Chars}, Pid ! {io_reply,Ref,ok},Loop();
+  stop->ok end end),
+{ok,S}=C:init({GL,[{sample,{html,[]}}],[{prefix,full}]}),
+lists:foreach(fun({Action,Expected})->
+{ok,S}=C:handle_event({info_report,GL,{Self,{ct_connection,sample,Action,demo},[]}},S),
+receive {data,Bin}->true=byte_size(Bin)>80,true=binary:match(Bin,Expected)=/=nomatch,true=binary:match(Bin,<<"SAMPLE">>)=/=nomatch,true=binary:match(Bin,<<"= Client ">>)=/=nomatch after 1000->error(no_header) end,
+io:format("~p ~s~n",[Action,Expected]) end,
+[{open,<<"opened session to">>},{close,<<"closed session to">>},{connect,<<"connected to">>},{disconnect,<<"disconnected from">>},
+ {send,<<"----->">>},{cmd,<<"----->">>},{recv,<<"<-----">>},{unknown,<<"<---->">>}]),
+GL ! stop,io:format("header ok~n"),halt().
+
+Runtime terminating during boot ({no_header,[{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{lists,foreach_1,2,[{file,"lists.erl"},{line,2641}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2354/parent-public/generated.dump...done
