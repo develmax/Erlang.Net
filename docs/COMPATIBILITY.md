@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2296 aligns sys_core_alias sub_add_keys/2 and its anonymous callback. The complete image still differs. [Validation](validation/part-2296-map-fold-edges/README.md).
+
 Part 2295 aligns sys_core_alias sub_take_keys/2 and sub_fold/2. The complete image still differs. [Validation](validation/part-2295-record-products/README.md).
 
 Part 2294 aligns sys_core_alias sub_take_keys/3, nodes_to_alias/5 and sub_unfold/1. The complete image still differs. [Validation](validation/part-2294-take-edges/README.md).

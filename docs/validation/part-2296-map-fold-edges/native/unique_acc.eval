@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=unique_acc,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{store,#{a:=0,b:=0},[],empty}=M:start([a,b],#{}),
+{store,invalid,[],empty}=M:start([],invalid),
+#{x:=marker}=M:insert(x,#{}),#{x:=changed}=M:ensure(x,#{x=>old}),
+[{badmatch,true},{badmatch,true},{badmatch,false},{badmap,invalid},{badmap,other}]=[try F() of _->halt(3) catch error:E->E end || F<-[fun()->M:start([a,a],#{}) end,fun()->M:insert(x,#{x=>old}) end,fun()->M:ensure(x,#{}) end,fun()->M:insert(x,invalid) end,fun()->M:wrong(x,#{},other) end]],io:format("ok~n"),halt().

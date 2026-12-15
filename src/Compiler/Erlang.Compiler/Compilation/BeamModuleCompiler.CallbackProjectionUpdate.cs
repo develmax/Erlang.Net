@@ -4,15 +4,16 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private readonly HashSet<(string Name, int Arity)> freshRecordFolds = [];
     private readonly HashSet<(string Name, int Arity)> transferredRecordFolds = [];
     private readonly HashSet<(string Name, int Arity)> transferredRecordTails = [];
 
     // beam_ssa_destructive_update requires a unique, dying source. Even
     // when all source calls supply an update, lowering can eliminate one
     // or retain its input. Verify every emitted edge before changing hints.
-    private byte[]? TransferUpdatedRecords(ReadOnlyMemory<byte> code, int labelCount)
+    private byte[]? TransferUpdatedRecords(ReadOnlyMemory<byte> code, int labelCount, bool freshOnly = false)
     {
-        if (transferredRecordFolds.Count == 0 && transferredRecordTails.Count == 0
+        if ((freshOnly ? freshRecordFolds.Count == 0 : transferredRecordFolds.Count == 0 && transferredRecordTails.Count == 0)
             || !atoms.TryGetValue(ReuseRecordUpdateHint, out int reuse)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
@@ -20,7 +21,8 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var patches = new SortedDictionary<int, string>();
-        foreach (var (name, arity) in transferredRecordFolds.Concat(transferredRecordTails))
+        var candidates = freshOnly ? freshRecordFolds : transferredRecordFolds.Concat(transferredRecordTails);
+        foreach (var (name, arity) in candidates)
         {
             if (!atoms.TryGetValue(name, out int atom))
             {
@@ -71,17 +73,17 @@ internal sealed partial class BeamModuleCompiler
                         continue;
                     }
 
-                    if (tail && call > 0 && body[call - 1] is
+                    if ((tail || freshOnly) && call > 0 && body[call - 1] is
                         {
                             Definition.Opcode: PutTuple,
-                            Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true }, var size, ..]
-                        } && size.Value == width.Value)
+                            Operands: [{ Kind: BeamOperandParameters.X } destination, var size, ..]
+                        } && size.Value == width.Value && destination.Value == (freshOnly ? arity - 1 : 0))
                     {
                         fresh = true;
                         continue;
                     }
 
-                    int producer = FindTransferredUpdate(body, call, arity - 1);
+                    int producer = freshOnly ? -1 : FindTransferredUpdate(body, call, arity - 1);
                     if (producer < 0 || body[producer].Operands[1].Value != width.Value
                         || body[producer].Operands[0].Value != reuse)
                     {
@@ -506,6 +508,245 @@ internal sealed partial class BeamModuleCompiler
             EmitBooleanCaseFailure(invalid, CaseSourceLocation(decision) ?? at);
 
             return true;
+        }
+
+        private bool TryEmitCheckedMapInsertion(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || owner.OnLoadFunction is not null
+                || recursiveClosure is not (null or { CaptureCount: 0, GuardFailure: null, SelfName: null })
+                || !ReadCheckedMapInsertion(
+                    function.Clauses,
+                    out var check,
+                    out var expected,
+                    out var value
+                ))
+            {
+                return false;
+            }
+
+            // A successful is_map_key proves the map on both boolean edges.
+            // Keep the BIF in the body so a bad map still raises at the check.
+            int absent = Label();
+            owner.EmitCallLine(check, location);
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.IsMapKey, 2));
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitAtomTest(2, ErlangBooleanAtoms.True, absent);
+            if (expected)
+            {
+                EmitInsert();
+                Mark(absent);
+                owner.Op(BadMatch, AtomTag, owner.Intern(ErlangBooleanAtoms.False));
+            }
+            else
+            {
+                owner.Op(BadMatch, AtomTag, owner.Intern(ErlangBooleanAtoms.True));
+                Mark(absent);
+                EmitInsert();
+            }
+
+            return true;
+
+            void EmitInsert()
+            {
+                EmitMapInstruction(
+                    false,
+                    0,
+                    1,
+                    2,
+                    1
+                );
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(value);
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
+        private bool ReadCheckedMapInsertion(
+            IReadOnlyList<Clause> clauses,
+            out Expr.Call check,
+            out bool expected,
+            out Term value
+        )
+        {
+            check = null!;
+            expected = false;
+            value = null!;
+            if (clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable map],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } desired },
+                            Value: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable tested, Expr.Variable source] } test
+                        },
+                    Expr.Call
+                        {
+                            Module: MapModuleNames.Module, Function: MapModuleNames.Put, DynamicRemote: false,
+                            Arguments: [Expr.Variable inserted, var replacement, Expr.Variable target]
+                        }
+                ]
+                    }
+                }] || !DistinctBindings(key, map) || tested.Name != key.Name || inserted.Name != key.Name
+                || source.Name != map.Name || target.Name != map.Name
+                || test.Function != AutoImportNames.IsMapKey || !owner.ResolvesErlangBif(test)
+                || !TryFoldSourceConstant(replacement, out var constant))
+            {
+                return false;
+            }
+
+            check = test;
+            expected = desired.Name == ErlangBooleanAtoms.True;
+            value = constant;
+
+            return true;
+        }
+
+        private bool TryEmitIndependentRecordFold(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable input, var carrier],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable result, Value: Expr.Call
+                                {
+                                    Module: ListModuleNames.Module, Function: ListModuleNames.FoldLeft or ListModuleNames.FoldRight,
+                                    DynamicRemote: false,
+                                    Arguments: [Expr.Fun { SelfName: null } callback, Expr.Variable initial, Expr.Variable values]
+                                } fold
+                            },
+                        Expr.RecordUpdate
+                            {
+                                Value: Expr.Variable original,
+                                Fields: [{ Value: Expr.Variable returned } changed]
+                            } update
+                    ]
+                        }
+                    }]
+                || ReadSelectedRecordAlias(carrier, update.Name, update.Arity) is not { Item: Erlang.Pattern.Variable field } record
+                || !DistinctBindings(
+                    input,
+                    record.State,
+                    field,
+                    result
+                )
+                || original.Name != record.State.Name || record.Field != changed.Index
+                || initial.Name != field.Name || values.Name != input.Name || returned.Name != result.Name
+                || !ReadCheckedMapInsertion(
+                    callback.Clauses,
+                    out _,
+                    out _,
+                    out _
+                ))
+            {
+                return false;
+            }
+
+            var bindings = new Dictionary<string, Term>(StringComparer.Ordinal)
+            {
+                [input.Name] = Nil.Value,
+                [record.State.Name] = Nil.Value,
+                [field.Name] = Nil.Value
+            };
+            if (ClosureCaptures.Capture(callback, bindings).Count != 0)
+            {
+                return false;
+            }
+
+            // beam_call_types:lists_fold_type_1 joins the initial value with
+            // the callback result unless a successful fold must iterate.
+            bool nonempty = HasOnlyLocalCalls(function, function.Arity, ExcludesEmptyFold);
+            if (!HasProvenRecordInput(
+                function,
+                1,
+                update.Name,
+                update.Arity
+            ))
+            {
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    1,
+                    Term.A(update.Name),
+                    update.Arity
+                );
+            }
+            else
+            {
+                // The parameter proof excludes exports and indirect calls.
+                // Check the final instructions at every direct call. A new
+                // tuple built straight into the argument has no other owner.
+                owner.freshRecordFolds.Add((function.Name, function.Arity));
+            }
+
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
+            owner.EmitClosureHeap(0, 2, 1);
+            SaveOutgoingX(1, 0);
+            EmitGeneralClosure(callback, heapChecked: true, destination: 1);
+            owner.EmitTuplePart(
+                0,
+                record.Field,
+                2,
+                YRegisterTag
+            );
+            owner.Op(Swap, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            EmitBranchCall(fold, location);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitStackRecordUpdate(
+                update.Arity,
+                0,
+                update.Arity < RecordUpdateArityLimit,
+                (record.Field, XRegisterTag, 0, nonempty ? MapTypeBits : 0)
+            );
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
+        private static bool ExcludesEmptyFold(FunctionDefinition caller, Expr.Call call)
+        {
+            if (call.Arguments[0] is Expr.List { Items.Count: > 0 })
+            {
+                return true;
+            }
+
+            if (call.Arguments[0] is not Expr.Variable argument
+                || caller.Clauses.FirstOrDefault(row => HasUnshadowedInvocation(row, call)) is not { } clause)
+            {
+                return false;
+            }
+
+            foreach (var choice in LocalFunctionEntries.Walk(clause.Body).OfType<Expr.Case>())
+            {
+                bool excluded = false;
+                foreach (var branch in choice.Clauses)
+                {
+                    if (excluded && branch.Patterns is [Erlang.Pattern.Variable binding]
+                        && binding.Name == argument.Name && !IsWildcard(binding) && HasUnshadowedInvocation(branch, call))
+                    {
+                        return true;
+                    }
+                    if (branch.Guard is null && branch.Patterns is [var pattern] && IsEmptyListPattern(pattern))
+                    {
+                        excluded = true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         private bool TryEmitProjectedRecordFold(FunctionDefinition function, int failure)

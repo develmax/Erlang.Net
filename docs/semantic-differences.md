@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2296 retains unknown initial values for a possibly empty fold. The map proof applies only to the tested operand. [Validation](validation/part-2296-map-fold-edges/README.md).
+
 Part 2295 keeps evaluated arguments before default calls. The tuple carrier can only be overwritten on its final read. [Validation](validation/part-2295-record-products/README.md).
 
 Part 2294 uses the exact pair or error result of maps:take/2 only for direct calls. Invalid maps still raise. [Validation](validation/part-2294-take-edges/README.md).

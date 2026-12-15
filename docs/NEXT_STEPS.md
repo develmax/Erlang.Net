@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with sys_core_alias mapfold and projected accumulators among 13 candidates. [Validation](validation/part-2296-map-fold-edges/README.md).
+
 Continue with sys_core_alias state propagation and callbacks among 13 candidates. [Validation](validation/part-2295-record-products/README.md).
 
 Continue with sys_core_alias record result projections among 13 candidates. [Validation](validation/part-2294-take-edges/README.md).

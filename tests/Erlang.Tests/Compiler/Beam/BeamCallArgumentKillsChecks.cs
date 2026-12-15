@@ -14814,6 +14814,84 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongUniqueAccumulator = "Only a successful membership test proves its map. Keep empty folds independent of the callback result.";
+
+    private static void VerifyUniqueAccumulator()
+    {
+        const string source = """
+            -module(unique_acc).
+            -export([start/2,insert/2,ensure/2,wrong/3]).
+            -record(store,{items=#{},seen=[],prev=empty}).
+            start(Keys, D) -> add(Keys,#store{items=D}).
+            add(Keys,#store{items=M}=S) ->
+                Result=lists:foldl(fun(Key, Acc) ->
+                    false = maps:is_key(Key, Acc),
+                    maps:put(Key, 0, Acc)
+                end, M, Keys),
+                S#store{items=Result}.
+            insert(K,M) ->
+                false = maps:is_key(K,M),
+                maps:put(K,marker,M).
+            ensure(K,M) ->
+                true = maps:is_key(K,M),
+                maps:put(K,changed,M).
+            wrong(K,M,N) ->
+                false = maps:is_key(K,M),
+                maps:put(K,another,N).
+            """;
+        var directory = Directory.CreateTempSubdirectory("unique_acc_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "unique_acc.erl");
+            File.WriteAllText(path, source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
+            );
+            var code = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+            var fold = Body("add");
+            var update = Items(fold.Single(i => Opcode(i) == UpdateRecord), "Operands").ToArray();
+            var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+            var operand = update.Last();
+            if (atoms[(int)Value(update.First())] != "inplace"
+                || operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int
+                || !Body("-add/2-anonymous-0-").Any(i => Opcode(i) == PutMapAssoc)
+                || fold.Count(i => Opcode(i) == Swap) != 2
+                || !fold.Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 1)
+                || !Body("insert").Any(i => Opcode(i) == PutMapAssoc)
+                || !Body("ensure").Any(i => Opcode(i) == PutMapAssoc)
+                || Body("wrong").Any(i => Opcode(i) == PutMapAssoc))
+            {
+                throw new InvalidOperationException(WrongUniqueAccumulator);
+            }
+
+            var disabled = profile with { RecordedCompileOptions = [Term.A(CompilerOptionNames.DisableCoreOptimization)] };
+            code = Code(CodeGeneration.CompileBeamFile(path, buildProfile: disabled));
+            if (Body("insert").Any(i => Opcode(i) == PutMapAssoc)
+                || !Body("insert").Any(i => Opcode(i) == ExternalCall))
+            {
+                throw new InvalidOperationException(WrongUniqueAccumulator);
+            }
+
+            object[] Body(string name)
+            {
+                var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+                int first = (int)Property(fn, "FirstInstructionIndex");
+                int end = (int)Property(fn, "EndInstructionIndex");
+
+                return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     private const string WrongStateProducts = "Keep argument construction before default calls and defer the surviving tuple field.";
 
     private static void VerifyStateProducts()
@@ -19449,6 +19527,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBoundCalls();
         VerifyTakeEdges();
         VerifyStateProducts();
+        VerifyUniqueAccumulator();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
