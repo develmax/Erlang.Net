@@ -17564,6 +17564,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongUnpackFields = "Reuse the selected map field when tail calling the recursive closure.";
+
+    private static void VerifyUnpackFields()
+    {
+        const string source = """
+            -module(unpack_fields).
+            -export([run/1]).
+            run(List) ->
+                lists:map(fun Fold(#{payload:={K,V}}=Item) when K =:= item; K =:= wrap ->
+                                  Fold(Item#{payload:=V});
+                              Fold(#{label:=Label,payload:=Payload,quality:=Quality}) ->
+                                  lists:sublist(Label,Payload,Quality)
+                          end,List).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "unpack_fields.erl"));
+        var body = Body("-run/1-Fold/1-0-");
+        if (body.Count(op => Opcode(op) == GetMapElements) != 2
+            || body.Count(op => Opcode(op) == IsMap) != 1
+            || body.Count(op => Opcode(op) == PutMapExact) != 1
+            || body.Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongUnpackFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongUnpackFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25196,6 +25231,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBoundedEvents();
         VerifyMailboxMaps();
         VerifyRoutedMaps();
+        VerifyUnpackFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -1,5 +1,7 @@
 # Next steps
 
+Trace live tuple projections through the append chain. [Validation](validation/part-2397-recursive-map-fields/README.md).
+
 Trace the recursive closure through the map update and tuple tag dispatch. [Validation](validation/part-2396-nested-map-defaults/README.md).
 
 Trace presence tests into default map lookups and fallback sends. [Validation](validation/part-2395-receive-map-guards/README.md).

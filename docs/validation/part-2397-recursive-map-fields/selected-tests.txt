@@ -1,0 +1,14 @@
+compiler/beam/coalesces-map-fields-through-a-checked-tuple-pattern
+compiler/beam/forwards-identity-errors-and-checked-map-fields
+compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-literal-map-entry-and-tail-call-frameless
+compiler/beam/keeps-terminal-closure-captures-in-call-result-register
+compiler/beam/lowers-static-map-aliases
+compiler/beam/orders-straight-call-closure-captures-by-core-name
+compiler/beam/replaces-only-proven-constant-closure-captures
+compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture
+compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture
+compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

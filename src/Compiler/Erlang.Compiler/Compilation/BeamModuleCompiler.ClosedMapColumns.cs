@@ -738,7 +738,7 @@ internal sealed partial class BeamModuleCompiler
                     Exact: false, Key: Expr.Literal { Value: Atom extra }, Value: Expr.Map
                     {
                         Base: null, Fields: [
-                            { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
+                        { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
                     }
                 }
                 || result.Fields.FirstOrDefault(field => field.Value is Expr.Tuple) is not
@@ -906,7 +906,7 @@ internal sealed partial class BeamModuleCompiler
                 else if (produce is null && member.Value is Expr.Map
                 {
                     Base: null, Fields: [
-                    { Exact: false, Key: Expr.Literal { Value: Atom generated }, Value: Expr.Call { Arguments.Count: 0 } call }]
+                        { Exact: false, Key: Expr.Literal { Value: Atom generated }, Value: Expr.Call { Arguments.Count: 0 } call }]
                 }
                     && TryResolveOrdinaryCallTarget(call, out _))
                 {
@@ -1024,8 +1024,130 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // A named closure can jump straight back to its entry when no
+        // capture or materialized self value is needed by either row.
+        private bool TryEmitRecursiveMapField(FunctionDefinition function, int failure)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || !owner.CoreMapCallsEnabled
+                || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || recursiveClosure is not { SelfName: { } self, CaptureCount: 0, GuardFailure: null }
+                || function.Clauses is not [
+                {
+                    Guard: { } guard, Patterns: [AliasPattern alias], Body: Expr.Apply
+                    {
+                        Function: Expr.Variable recur, Arguments: [
+                        Expr.Map { Base: Expr.Variable basis, Fields: [{ Exact: true, Key: Expr.Literal key, Value: Expr.Variable payload }] } update]
+                    }
+                },
+                { Guard: null, Patterns: [MapPattern final], Body: Expr.Call consume }]
+                || recur.Name != self || !TryReadPatternAlias(alias, out var map, out var shape)
+                || shape is not MapPattern
+                {
+                    Fields: [
+                        {
+                            Key: Expr.Literal { Value: Atom column }, Value: Erlang.Pattern.Tuple
+                            {
+                                Items: [Erlang.Pattern.Variable tag, Erlang.Pattern.Variable item]
+                            }
+                        }]
+                }
+                || !DistinctBindings(map, tag, item) || map.Name == self || tag.Name == self || item.Name == self
+                || basis.Name != map.Name || payload.Name != item.Name || !column.Equals(key.Value)
+                || ReadAtomMapFields(final) is not { Length: >= 2 } fields || fields.Length >= FirstReservedXRegister - 1
+                || !fields.Any(f => f.Key.Equals(column)) || fields.Any(f => f.Variable.Name == self)
+                || !DistinctBindings(fields.Select(f => f.Variable).ToArray()) || !TryResolveOrdinaryCallTarget(consume, out _)
+                || consume.Arguments.Count != fields.Length || consume.Arguments.Any(arg => arg is not Expr.Variable))
+            {
+                return false;
+            }
+
+            var keys = new List<Atom>();
+            if (!ReadAtomGuardKeys(guard, tag.Name, keys) || keys.Distinct().Count() < 2)
+            {
+                return false;
+            }
+
+            var registers = new Dictionary<string, int>(StringComparer.Ordinal);
+            var extra = new List<(Atom, int, int)>();
+            foreach (var field in fields)
+            {
+                if (field.Key.Equals(column))
+                {
+                    registers.Add(field.Variable.Name, 1);
+                }
+                else
+                {
+                    registers.Add(field.Variable.Name, extra.Count + 2);
+                    extra.Add((field.Key, XRegisterTag, extra.Count + 2));
+                }
+            }
+
+            var moves = new List<(int, int)>();
+            var used = new HashSet<int>();
+            for (int i = 0; i < consume.Arguments.Count; i++)
+            {
+                if (!registers.TryGetValue(((Expr.Variable)consume.Arguments[i]).Name, out int source) || !used.Add(source))
+                {
+                    return false;
+                }
+
+                if (source != i)
+                {
+                    moves.Add((i, source));
+                }
+            }
+
+            int entry = owner.nextLabel - 1;
+            int fallback = Label();
+            int repeat = Label();
+            EmitCheckedMapRead(
+                0,
+                column,
+                1,
+                failure
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                1,
+                2,
+                fallback
+            );
+            owner.EmitTuplePart(1, 0, 2);
+            EmitAtomMatrixSelection(2, fallback, keys.Distinct().OrderBy(atom => atom, MapKeyOrder).Select(atom => (atom, repeat)));
+            Mark(repeat);
+            owner.EmitTuplePart(1, 1, 1);
+            var at = location;
+            owner.EmitArithmeticLine(((Expr.Apply)function.Clauses[0].Body).SourceLine, ref at);
+            EmitMapInstruction(
+                true,
+                0,
+                0,
+                2,
+                1
+            );
+            owner.LiteralOperand(column);
+            owner.Operand(XRegisterTag, 1);
+            EmitTailLocal(entry, 1, null);
+            Mark(fallback);
+            EmitKnownMapFields(
+                XRegisterTag,
+                0,
+                failure,
+                extra.ToArray()
+            );
+            owner.EmitOrderedTailMoves(moves, []);
+            EmitPreparedTail(consume, location);
+
+            return true;
+        }
+
         private bool TryEmitClosedMapColumns(FunctionDefinition function, int failure)
         {
+            if (TryEmitRecursiveMapField(function, failure))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null)
             {
                 return false;
