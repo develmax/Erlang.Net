@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2260 reuses frame interval mapping, checked tuple writes and framed tails against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
 Part 2259 reuses frame root numbering, safe imports and the line table writer. Apache-2.0 OTP beam_ssa_pre_codegen turn_yregs, beam_ssa_codegen call_line and order_moves, beam_ssa_opt and erl_bifs are the references. No dependency change. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
 
 Part 2258 reuses argument moves, typed map fields and saved call operands. Apache-2.0 OTP beam_ssa_pre_codegen place_frames and reserve_xregs and beam_ssa_codegen guide branch placement and register use. No dependency change. [Validation](validation/part-2258-terminal-lookups/README.md).

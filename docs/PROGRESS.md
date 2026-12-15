@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2260 reached 1321/1649 normalized functions. Whole files remain 31/48 and 50/50 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
 Part 2259 reached 1319/1649 normalized functions. Whole files remain 31/48 and 7/7 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
 
 Part 2258 reached 1318/1649 normalized functions. Whole files remain 31/48 and 250/250 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2258-terminal-lookups/README.md).

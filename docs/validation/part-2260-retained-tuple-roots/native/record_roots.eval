@@ -1,0 +1,2 @@
+[Path]=init:get_plain_arguments(),M=record_roots,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{session,name,false,D,Q,Q,S,S,S}=M:build(name),{session,name,false,D,Q,undefined,undefined,undefined,S}=M:again(name),io:format("ok~n"),halt().

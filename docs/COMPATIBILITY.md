@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2260 covers retained inputs and tuple construction on diameter_dist and eunit_server. Both complete images still differ. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
 Part 2259 aligns diameter_dist abcast/1 and verifies five constructor paths. Conditional frames remain open. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
 
 Part 2258 covers terminal dictionary and map lookups. Three more functions in diameter_dist match, its complete file still differs. [Validation](validation/part-2258-terminal-lookups/README.md).

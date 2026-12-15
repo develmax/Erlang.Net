@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared record validation and tuple selection in 17 candidates. [Validation](validation/part-2260-retained-tuple-roots/README.md).
+
 Continue on 17 candidates with post-call values and linear constructor frame roots. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
 
 Continue on 17 candidates with call argument order, safe BIF lines and the live slots used for constructors. [Validation](validation/part-2258-terminal-lookups/README.md).

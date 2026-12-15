@@ -14774,6 +14774,92 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongConstructedRoots = "Tuple roots must follow definition order and survive only calls that need them.";
+
+    private static void VerifyConstructedRoots()
+    {
+        const string source = """
+            -module(constructed_values).
+            -export([state/1,send/2,again/2,copy/1]).
+            state(Name) ->
+                finish({session,Name,off,dict:new(),queue:new(),sets:new(),maps:new()}).
+            finish(State) -> State.
+            send(Pid,S) ->
+                case sets:to_list(S) of
+                    [] -> ok;
+                    V -> relay(Pid,{ready,self(),V})
+                end.
+            relay(Pid,Msg) -> Pid ! Msg.
+            again(Pid,S) ->
+                case sets:to_list(S) of
+                    [] -> ok;
+                    V -> erlang:put(previous,V), relay(Pid,{again,self(),V})
+                end.
+            copy(Name) ->
+                finish({state,Name,queue:new(),dict:new(),Name,sets:new()}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "constructed_values.erl"));
+        if (Value(Items(Body("send").Single(i => Opcode(i) == Allocate), "Operands").First()) != 1
+            || Value(Items(Body("again").Single(i => Opcode(i) == Allocate), "Operands").First()) != 2)
+        {
+            throw new InvalidOperationException(WrongConstructedRoots);
+        }
+
+        const string retained = """
+            -module(retained_inputs).
+            -export([build/2]).
+            build(Key, Value) ->
+                _ = ensure(Key),
+                finish({result,Key,Value}).
+            ensure(Key) -> erlang:put(key,Key).
+            finish(X) -> X.
+            """;
+        code = Code(CodeGeneration.CompileBeamModule(retained, "retained_inputs.erl"));
+        var saves = Body("build").Where(i => Opcode(i) == Move).Take(2).ToArray();
+        if (saves.Length != 2 || saves.Any(i =>
+            Value(Items(i, "Operands").First()) + Value(Items(i, "Operands").Last()) != 1))
+        {
+            throw new InvalidOperationException(WrongConstructedRoots);
+        }
+
+        const string records = """
+            -module(record_roots).
+            -export([build/1,again/1]).
+            -record(session,{name,active=false,sessions,queue,pending,modules,paths,patterns}).
+            build(Name) ->
+                finish(#session{name=Name,
+                                sessions=dict:new(),
+                                queue=queue:new(),
+                                pending=queue:new(),
+                                modules=sets:new(),
+                                paths=sets:new(),
+                                patterns=sets:new()}).
+            again(Name) ->
+                finish(#session{name=Name,sessions=dict:new(),queue=queue:new(),patterns=sets:new()}).
+            finish(S) -> S.
+            """;
+        code = Code(CodeGeneration.CompileBeamModule(records, "record_roots.erl"));
+        foreach (var name in new[] { "build", "again" })
+        {
+            var body = Body(name);
+            int width = (int)Value(Items(body.Single(i => Opcode(i) == Allocate), "Operands").First());
+            var slots = body.Where(i => Opcode(i) == Move).Select(i => (int)Value(Items(i, "Operands").Last()));
+            if (!slots.SequenceEqual(Enumerable.Range(0, width).Reverse()))
+            {
+                throw new InvalidOperationException(WrongConstructedRoots);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCallConstructors = "Nonthrowing calls must preserve root order and the next throwing call location.";
 
     private static void VerifyCallConstructors()
@@ -17352,6 +17438,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyChunkScan();
         VerifyBranchValues();
         VerifyCallConstructors();
+        VerifyConstructedRoots();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

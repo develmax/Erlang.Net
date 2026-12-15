@@ -1,0 +1,42 @@
+~ build/2
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,48,47,114,101,116,97,105,110,101,100,95,105,110,112,117,116,115,46,101,114,108],3}]}
+{func_info,{atom,retained_inputs},{atom,build},2}
+{label,2}
+{allocate,2,2}
+{move,{x,1},{y,0}}
+{move,{x,0},{y,1}}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,48,47,114,101,116,97,105,110,101,100,95,105,110,112,117,116,115,46,101,114,108],4}]}
+{call,1,{retained_inputs,ensure,1}}
+{test_heap,4,0}
+{put_tuple2,{x,0},{list,[{atom,result},{y,1},{y,0}]}}
+{call_last,1,{retained_inputs,finish,1},2}
+~ ensure/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,48,47,114,101,116,97,105,110,101,100,95,105,110,112,117,116,115,46,101,114,108],6}]}
+{func_info,{atom,retained_inputs},{atom,ensure},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,key},{x,0}}
+{call_ext_only,2,{extfunc,erlang,put,2}}
+~ finish/1
+{label,1}
+{line,[{location,[97,114,116,105,102,97,99,116,115,47,98,101,97,109,45,108,111,99,97,108,47,112,97,114,116,45,50,50,54,48,47,114,101,116,97,105,110,101,100,95,105,110,112,117,116,115,46,101,114,108],7}]}
+{func_info,{atom,retained_inputs},{atom,finish},1}
+{label,2}
+return
+~ module_info/0
+{label,1}
+{line,[]}
+{func_info,{atom,retained_inputs},{atom,module_info},0}
+{label,2}
+{move,{atom,retained_inputs},{x,0}}
+{call_ext_only,1,{extfunc,erlang,get_module_info,1}}
+~ module_info/1
+{label,1}
+{line,[]}
+{func_info,{atom,retained_inputs},{atom,module_info},1}
+{label,2}
+{move,{x,0},{x,1}}
+{move,{atom,retained_inputs},{x,0}}
+{call_ext_only,2,{extfunc,erlang,get_module_info,2}}
