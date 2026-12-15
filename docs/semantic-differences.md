@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2378. diameter_capx:try_it/1 and diameter_make:make/4 now agree. [Validation](validation/part-2378-protected-calls/README.md).
+
 Part 2377. diameter_capx:bcaps/2 now returns directly on the unchanged path and preserves the two saved values only on conversion. [Validation](validation/part-2377-projected-return/README.md).
 
 Part 2376. Both traversal functions and the callback of ct_conn_log_h:terminate/2 now agree. [Validation](validation/part-2376-nested-rows/README.md).

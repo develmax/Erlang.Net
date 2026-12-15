@@ -1,5 +1,7 @@
 # Next steps
 
+Check record field lifetimes across protected continuations. [Validation](validation/part-2378-protected-calls/README.md).
+
 Check protected calls and exception-only argument lifetimes. [Validation](validation/part-2377-projected-return/README.md).
 
 Move the frame below early returns after BIF projections. [Validation](validation/part-2376-nested-rows/README.md).

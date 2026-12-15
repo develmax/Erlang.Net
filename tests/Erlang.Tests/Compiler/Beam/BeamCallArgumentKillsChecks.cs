@@ -16411,6 +16411,61 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedCalls = "Retain only exception inputs across protected calls and leave raw trace values intact on rejection.";
+
+    private static void VerifyProtectedCalls()
+    {
+        const string source = """
+            -module(protected_calls).
+            -export([route/2,call/3,unproved/1]).
+            route(F,X) ->
+                invoke([F,X]).
+            invoke([Target|Args]) ->
+                try apply(Target,Args) of
+                    V -> {value,V}
+                catch
+                    throw:{{tag},{Reason}} -> {caught,Reason}
+                end.
+            call(List,Count,Start) ->
+                try
+                    lists:sublist(List,Start,Count)
+                catch
+                    error:Reason:Stack ->
+                        erlang:error({Reason,Count,Stack})
+                end.
+            unproved([Target|Args]) ->
+                try apply(Target,Args) of
+                    V -> {value,V}
+                catch
+                    throw:{{tag},{Reason}} -> {caught,Reason}
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_calls.erl"));
+        var apply = Body("invoke");
+        var call = Body("call");
+        if (!HasWidth(apply, 1) || !HasWidth(call, 2)
+            || !apply.Any(op => Opcode(op) == Swap)
+            || call.Count(op => Opcode(op) == BuildStacktrace) != 1
+            || !Body("unproved").Any(op => Opcode(op) == IsNonemptyList))
+        {
+            throw new InvalidOperationException(WrongProtectedCalls);
+        }
+
+        static bool HasWidth(object[] ops, int width) =>
+            ops.Count(i => Opcode(i) == Allocate) == 1
+            && Value(Items(ops.Single(i => Opcode(i) == Allocate), "Operands").First()) == width;
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProtectedCalls);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24023,6 +24078,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySliceRows();
         VerifySliceGuard();
         VerifyProjectionFrame();
+        VerifyProtectedCalls();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

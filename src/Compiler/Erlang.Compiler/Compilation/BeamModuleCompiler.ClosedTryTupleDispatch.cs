@@ -14,11 +14,16 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
+            if (TryEmitProtectedStackReport(function))
+            {
+                return true;
+            }
+
             return function.Arity switch
             {
                 1 when function.IsRecursiveListMapper => TryEmitGuardedPairMapper(function),
                 1 => TryEmitBoundedConsHead(function) || TryEmitAppendPipeline(function, functionInfo)
-                    || TryEmitProperListJoin(function) || TryEmitProtectedZeroApply(function),
+                    || TryEmitProperListJoin(function) || TryEmitProtectedZeroApply(function) || TryEmitProtectedListApply(function),
                 3 => TryEmitProtectedUnaryApply(function),
                 _ => false
             };
@@ -421,6 +426,205 @@ internal sealed partial class BeamModuleCompiler
                         Body: Expr.Call recovery
                     }]
             } && IsWildcard(kind) && IsWildcard(reason) && IsWildcard(stack) ? recovery : null;
+
+        // Only parameters used by the handler must survive the protected
+        // call. The exception reason can reuse the tag after try_case.
+        private bool TryEmitProtectedStackReport(FunctionDefinition function)
+        {
+            if (function.Arity >= FirstReservedXRegister || function.Clauses is not [
+                {
+                    Guard: null, Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0, Body: Expr.Call { DynamicRemote: false } invoke,
+                        Catches: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom kind }, Pattern.Variable reason, Pattern.Variable trace]
+                            }],
+                            Body: Expr.Call
+                            {
+                                DynamicRemote: false, Module: not null, Arguments: [Expr.Tuple
+                                {
+                                    Items: [Expr.Variable error, Expr.Variable context, Expr.Variable stack]
+                                }]
+                            } report
+                        }]
+                    }
+                } clause]
+                || !HasUnconditionalParameters(clause)
+                || !DistinctBindings(reason, trace) || reason.Name != error.Name || trace.Name != stack.Name
+                || invoke.Arguments.Count != function.Arity || !TryResolveOrdinaryCallTarget(invoke, out _))
+            {
+                return false;
+            }
+
+            var parameters = clause.Patterns.OfType<Pattern.Variable>().ToArray();
+            if (parameters.Length != function.Arity || !DistinctBindings(parameters)
+                || parameters.Any(p => p.Name == reason.Name || p.Name == trace.Name))
+            {
+                return false;
+            }
+
+            int retained = Array.FindIndex(parameters, p => p.Name == context.Name);
+            if (retained < 0)
+            {
+                return false;
+            }
+
+            var moves = new List<(int Destination, int Source)>();
+            var used = new HashSet<int>();
+            for (int i = 0; i < invoke.Arguments.Count; i++)
+            {
+                if (invoke.Arguments[i] is not Expr.Variable read)
+                {
+                    return false;
+                }
+
+                int source = Array.FindIndex(parameters, p => p.Name == read.Name);
+                if (source < 0 || !used.Add(source))
+                {
+                    return false;
+                }
+
+                if (source != i)
+                {
+                    moves.Add((i, source));
+                }
+            }
+
+            int handler = Label();
+            int propagate = Label();
+            EmitFrameAllocation(function.Arity, 2);
+            SaveOutgoingX(retained, 0);
+            owner.Op(TryEnter, YRegisterTag, 1);
+            owner.Operand(LabelTag, handler);
+            owner.EmitArgumentMoves(moves, []);
+            EmitBranchCall(invoke, location);
+            owner.Op(TryEnd, YRegisterTag, 1);
+            owner.EmitFrameReturn(2);
+
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, 1);
+            SaveOutgoingX(1, 1);
+            owner.EmitAtomTest(
+                0,
+                kind.Name,
+                propagate,
+                AtomTypeBits
+            );
+            owner.MoveToX0(XRegisterTag, 2);
+            owner.instructions.WriteByte(BuildStacktrace);
+            EmitOwnedRecordHeap(4, 1);
+            owner.EmitTupleHeader(XRegisterTag, 3, 0);
+            owner.Operand(YRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitBranchTail(report, 2, location);
+            EmitUncaughtException(propagate);
+
+            return true;
+        }
+
+        private bool TryEmitProtectedListApply(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest }],
+                    Body: Expr.Try
+                    {
+                        After: null,
+                        Body: Expr.Call { Function: AutoImportNames.Apply, DynamicRemote: false } invoke,
+                        Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Variable value],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom success }, Expr.Variable output] }
+                            }],
+                        Catches: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [
+                                        Pattern.Literal { Value: Atom kind },
+                                        Pattern.Tuple { Items: [var key, Pattern.Tuple { Items: [Pattern.Variable reason] }] },
+                                        var trace]
+                            }],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom failure }, Expr.Variable problem] }
+                        }]
+                    }
+                }]
+                || !DistinctBindings(head, rest, value) || !DistinctBindings(head, rest, reason)
+                || !IsWildcard(trace) || value.Name != output.Name || reason.Name != problem.Name
+                || !MatchesVariables(invoke.Arguments, head, rest) || invoke.Module is null && entries.ContainsKey((invoke.Function, 2))
+                || (invoke.Module ?? owner.ResolveExternalModule(invoke.Function, 2)) != ErlangModuleNames.Module
+                || !HasProvenConsEntry(function, 0))
+            {
+                return false;
+            }
+
+            Term? constant = key switch
+            {
+                Pattern.Literal item => item.Value,
+                Pattern.Tuple { Items: [Pattern.Literal tag] } => new TupleTerm([tag.Value]),
+                _ => null
+            };
+            if (constant is null)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int propagate = Label();
+            EmitFrameAllocation(1, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.Op(TryEnter, YRegisterTag, 0);
+            owner.Operand(LabelTag, handler);
+            SwapPairInputs();
+            EmitBranchCall(invoke, location);
+            owner.Op(TryEnd, YRegisterTag, 0);
+            EmitOwnedRecordHeap(3, 1);
+            TaggedReturn(success);
+
+            // Failure edges still need the original reason and raw trace.
+            // Reuse only the class register until every test has succeeded.
+            EmitMatchedExceptionClass(
+                handler,
+                0,
+                kind,
+                propagate
+            );
+            owner.EmitTupleCheck(1, 2, propagate);
+            owner.EmitTuplePart(1, 0, 0);
+            owner.Op(ExactEqualTest, LabelTag, propagate);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(constant);
+            owner.EmitTuplePart(1, 1, 0);
+            owner.EmitTupleCheck(0, 1, propagate);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTuplePart(0, 0, 0);
+            TaggedReturn(failure);
+            EmitUncaughtException(propagate);
+
+            return true;
+
+            void TaggedReturn(Atom tag)
+            {
+                EmitMessagePair(
+                    tag,
+                    XRegisterTag,
+                    0,
+                    0
+                );
+                owner.EmitFrameReturn(1);
+            }
+        }
 
         private bool TryEmitProtectedZeroApply(FunctionDefinition function)
         {
