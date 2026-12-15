@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with branch frames, process messages and guarded calls among 17 candidates. [Validation](validation/part-2267-nested-variant-rows/README.md).
+
 Continue with nested tuple selection and checked record updates among 17 candidates. [Validation](validation/part-2266-guarded-effect-joins/README.md).
 
 Continue with discarded effects and shared continuations among 17 candidates. [Validation](validation/part-2265-receive-columns/README.md).

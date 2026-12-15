@@ -140,6 +140,354 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
+        // A pair whose first component is either an atom or a tagged
+        // product has disjoint first-column constructors. Keep the entire
+        // selector in X0 until all tests that can raise case_clause finish.
+        private bool TryEmitNestedVariantRows(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [{ Guard: null, Patterns: [Pattern.Variable input], Body: var body }]
+                || IsWildcard(input))
+            {
+                return false;
+            }
+
+            Expr.Case decision;
+            Expr.Call first;
+            Pattern.Variable retained;
+            Expr.RecordUpdate update;
+            bool terminal;
+            if (body is Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match { Pattern: Pattern.Tuple { Items: [var ignored, Pattern.Variable saved] }, Value: Expr.Call initial },
+                        Expr.Case choice,
+                        Expr.RecordUpdate result]
+                } && IsWildcard(ignored))
+            {
+                decision = choice;
+                first = initial;
+                retained = saved;
+                update = result;
+                terminal = false;
+            }
+            else if (body is Expr.Case { Value: Expr.Call read } direct
+                && direct.Clauses.FirstOrDefault(c => c.Body is Expr.Call) is
+                {
+                    Patterns: [Pattern.Tuple { Items: [_, Pattern.Variable next] }],
+                    Body: Expr.Call { Arguments: [.., Expr.RecordUpdate replacement] }
+                })
+            {
+                decision = direct;
+                first = read;
+                retained = next;
+                update = replacement;
+                terminal = true;
+            }
+            else
+            {
+                return false;
+            }
+
+            if (decision.Clauses.Count != 2 || decision.Clauses.Any(row => row.Guard is not null)
+                || decision.Value is not Expr.Call selector || !TryResolveOrdinaryCallTarget(first, out _)
+                || first.Arguments is not [Expr.RecordAccess { Value: Expr.Variable source } field]
+                || source.Name != input.Name || field.Name != update.Name || field.Arity != update.Arity
+                || update.Value is not Expr.Variable target || target.Name != input.Name
+                || update.Fields is not [{ Value: Expr.Variable value } change] || value.Name != retained.Name
+                || decision.Clauses.FirstOrDefault(row => row.Body is Expr.Call) is not
+                {
+                    Patterns: [Pattern.Tuple
+                    {
+                        Items: [
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Tuple payload] }, var remainder]
+                    }],
+                    Body: Expr.Call invoke
+                }
+                || decision.Clauses.FirstOrDefault(row => row.Body is not Expr.Call) is not
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom fallback }, var discarded] }],
+                    Body: var alternative
+                }
+                || !IsWildcard(discarded) || payload.Items.Count < 2 || payload.Items.Count >= FirstReservedXRegister
+                || payload.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || !TryResolveOrdinaryCallTarget(invoke, out var module))
+            {
+                return false;
+            }
+
+            var columns = payload.Items.Cast<Pattern.Variable>().ToArray();
+            int width = columns.Length;
+            if (!DistinctBindings([input, retained, .. columns])
+                || !MatchesVariables(invoke.Arguments.Take(width).ToArray(), columns))
+            {
+                return false;
+            }
+
+            if (terminal)
+            {
+                if (invoke.Arguments.Count != width + 1 || alternative is not Expr.Variable unchanged
+                    || unchanged.Name != input.Name || !ReferenceEquals(remainder, retained))
+                {
+                    return false;
+                }
+
+                if (!HasOnlyLocalCalls(
+                    function,
+                    1,
+                    (_, edge) => edge.Arguments[0] switch
+                    {
+                        Expr.RecordConstruction record => record.Definition.Name == update.Name
+                            && record.Definition.Fields.Count + 1 == update.Arity,
+                        Expr.RecordUpdate producer => producer.Name == update.Name && producer.Arity == update.Arity,
+                        _ => false
+                    }
+                ))
+                {
+                    return false;
+                }
+
+                // A known shape permits a direct read. Destructive updates
+                // separately require a fresh producer on each emitted edge.
+                owner.transferredRecordTails.Add((function.Name, function.Arity));
+            }
+            else if (invoke.Arguments.Count != width || !IsWildcard(remainder)
+                || alternative is not Expr.Literal || !MatchesVariables(selector.Arguments, retained)
+                || !TryResolveOrdinaryCallTarget(selector, out _))
+            {
+                return false;
+            }
+
+            int atom = Label();
+            int join = terminal ? 0 : Label();
+            int failure = Label();
+            int mismatch = terminal ? 0 : Label();
+            int invalid = terminal ? 0 : Label();
+            if (!terminal)
+            {
+                EmitDetailRecordTest(
+                    0,
+                    field.Arity,
+                    Term.A(field.Name),
+                    invalid
+                );
+            }
+
+            EmitFrameAllocation(1, terminal ? 1 : 2);
+            if (!terminal)
+            {
+                owner.EmitSlotKills([0]);
+            }
+            SaveOutgoingX(0, terminal ? 0 : 1);
+            owner.EmitTuplePart(0, field.Index, 0);
+            var initialLocation = EmitBranchCall(first, location);
+            var selectedLocation = initialLocation;
+            if (!terminal)
+            {
+                EmitTupleArityGuard(0, 2, mismatch);
+                owner.Op(GetTupleElement, XRegisterTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.Operand(YRegisterTag, 0);
+                ReloadOutgoingY(0, 0);
+                selectedLocation = EmitBranchCall(selector, initialLocation);
+            }
+
+            EmitTupleArityGuard(0, 2, failure);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(IsTuple, LabelTag, atom);
+            owner.Operand(XRegisterTag, 1);
+            EmitDetailRecordTest(
+                1,
+                2,
+                tag,
+                failure,
+                TupleTypeBits
+            );
+            owner.EmitTuplePart(1, 1, 1);
+            EmitTupleArityGuard(1, width, failure);
+            if (terminal)
+            {
+                EmitOwnedRecordHeap(update.Arity + 1, 2);
+                owner.EmitTuplePart(0, 1, 0);
+                EmitOwnedRecordUpdate(
+                    update.Arity,
+                    YRegisterTag,
+                    0,
+                    width,
+                    [(change.Index, XRegisterTag, 0, null)]
+                );
+            }
+
+            // Project in index order. The second result cannot occupy X1
+            // until the last read of the product, so exchange it afterwards.
+            for (int i = 0; i < width; i++)
+            {
+                int destination = i == width - 1 ? 1 : i == 1 ? width - 1 : i;
+                owner.EmitTuplePart(1, i, destination);
+            }
+            if (width > 2)
+            {
+                owner.Op(Swap, XRegisterTag, 1);
+                owner.Operand(XRegisterTag, width - 1);
+            }
+
+            if (terminal)
+            {
+                owner.EmitCallLine(invoke, selectedLocation);
+                EmitTerminalCallTail(
+                    invoke,
+                    module,
+                    true,
+                    1
+                );
+            }
+            else
+            {
+                EmitBranchCall(invoke, selectedLocation);
+                JumpTo(join);
+            }
+            Mark(atom);
+            owner.EmitAtomTest(1, fallback.Name, failure);
+            if (terminal)
+            {
+                ReloadOutgoingY(0, 0);
+                owner.EmitFrameReturn(1);
+            }
+            else
+            {
+                Mark(join);
+                EmitOwnedRecordHeap(update.Arity + 1, 0);
+                EmitOwnedRecordUpdate(
+                    update.Arity,
+                    YRegisterTag,
+                    1,
+                    0,
+                    [(change.Index, YRegisterTag, 0, null)]
+                );
+                owner.EmitFrameReturn(2);
+            }
+
+            Mark(failure);
+            owner.EmitLine(selectedLocation);
+            owner.Op(CaseEnd, XRegisterTag, 0);
+            if (!terminal)
+            {
+                Mark(mismatch);
+                owner.EmitLine(initialLocation);
+                owner.Op(BadMatch, XRegisterTag, 0);
+                EmitProjectionRecordError(field, 0, invalid);
+            }
+
+            return true;
+        }
+
+        // A lookup followed by a send needs the two original arguments
+        // across the first call. Only the record crosses the second call.
+        private bool TryEmitNotifiedRecordTransfer(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable state],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable lookupKey, Expr.RecordAccess read] } lookup,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom present }, Pattern.Variable address] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Send, Left: Expr.Variable recipient,
+                                    Right: Expr.Tuple { Items: [Expr.Literal tag, Expr.Variable messageKey] }
+                                } send,
+                            Expr.Call
+                                {
+                                    Arguments: [Expr.RecordUpdate
+                                    {
+                                        Value: Expr.Variable saved,
+                                        Fields: [{ Value: Expr.Call { Arguments: [Expr.Variable changeKey, Expr.RecordAccess again] } change } field]
+                                    } update]
+                                } transfer]
+                            }
+                        },
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom absent }], Body: Expr.Variable unchanged }]
+                    }
+                }] || !DistinctBindings(key, state, address) || key.Name != lookupKey.Name || key.Name != changeKey.Name
+                || key.Name != messageKey.Name || state.Name != saved.Name || state.Name != unchanged.Name
+                || address.Name != recipient.Name || read.Value is not Expr.Variable input || input.Name != state.Name
+                || again.Value is not Expr.Variable record || record.Name != state.Name || again.Arity != read.Arity
+                || again.Name != read.Name || update.Arity != read.Arity || update.Name != read.Name
+                || !TryResolveOrdinaryCallTarget(lookup, out _) || !TryResolveOrdinaryCallTarget(change, out _)
+                || !TryResolveOrdinaryCallTarget(transfer, out var module))
+            {
+                return false;
+            }
+
+            int other = Label();
+            int failure = Label();
+            int invalid = Label();
+            EmitDetailRecordTest(
+                1,
+                read.Arity,
+                Term.A(read.Name),
+                invalid
+            );
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            owner.EmitTuplePart(1, read.Index, 1);
+            var selection = EmitBranchCall(lookup, location);
+            owner.Op(IsTuple, LabelTag, other);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                2,
+                present,
+                failure,
+                TupleTypeBits
+            );
+            EmitOwnedRecordHeap(3, 1);
+            owner.Op(PutTuple, XRegisterTag, 1);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(tag.Value);
+            owner.Operand(YRegisterTag, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitMessageSource(send, selection);
+            EmitSavedRecordField(0, again.Index, 1);
+            ReloadOutgoingY(1, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            EmitRangeTrim(1, 1);
+            var changed = EmitBranchCall(change, owner.lastEmittedLine);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitSavedRecordUpdate(update.Arity, field.Index);
+            owner.EmitCallLine(transfer, changed);
+            EmitTerminalCallTail(
+                transfer,
+                module,
+                true,
+                1
+            );
+
+            Mark(other);
+            owner.EmitAtomTest(0, absent.Name, failure);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(2);
+            Mark(failure);
+            owner.EmitLine(selection);
+            owner.Op(CaseEnd, XRegisterTag, 0);
+            EmitProjectionRecordError(read, 1, invalid);
+
+            return true;
+        }
+
         // A field read common to both paths proves the record before
         // the first call. Keep the carrier at the bottom of the frame
         // until the other inputs have been consumed by the tuple.

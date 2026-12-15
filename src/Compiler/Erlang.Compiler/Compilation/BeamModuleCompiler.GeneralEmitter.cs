@@ -746,6 +746,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSeededCallbackOptions(function)
                     || TryEmitCallbackOptions(function)
                     || TryEmitProjectedDispatchRows(function)
+                    || TryEmitNestedVariantRows(function)
+                    || TryEmitNotifiedRecordTransfer(function)
                     || TryEmitSharedRecordContinuation(function)
                     || TryEmitTaggedRecordCalls(function, failure)
                     || TryEmitForwardedTupleResult(function)

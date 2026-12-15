@@ -5,13 +5,14 @@ namespace Erlang.Compiler;
 internal sealed partial class BeamModuleCompiler
 {
     private readonly HashSet<(string Name, int Arity)> transferredRecordFolds = [];
+    private readonly HashSet<(string Name, int Arity)> transferredRecordTails = [];
 
     // beam_ssa_destructive_update requires a unique, dying source. Even
     // when all source calls supply an update, lowering can eliminate one
     // or retain its input. Verify every emitted edge before changing hints.
     private byte[]? TransferUpdatedRecords(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (transferredRecordFolds.Count == 0
+        if (transferredRecordFolds.Count == 0 && transferredRecordTails.Count == 0
             || !atoms.TryGetValue(ReuseRecordUpdateHint, out int reuse)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
@@ -19,7 +20,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var patches = new SortedDictionary<int, string>();
-        foreach (var (name, arity) in transferredRecordFolds)
+        foreach (var (name, arity) in transferredRecordFolds.Concat(transferredRecordTails))
         {
             if (!atoms.TryGetValue(name, out int atom))
             {
@@ -45,13 +46,20 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Definition.Opcode: UpdateRecord,
                         Operands: [var hint, var width, { Kind: BeamOperandParameters.Y, Value.IsZero: true }, _, ..]
-                    } || hint.Value != reuse || body[update + 1].Definition.Opcode != Deallocate
-                    || body[update + 2].Definition.Opcode != Return)
+                    } || hint.Value != reuse)
+                {
+                    continue;
+                }
+
+                bool tail = transferredRecordTails.Contains((name, arity));
+                if (tail ? !TransfersUpdatedTuple(body, update)
+                    : body[update + 1].Definition.Opcode != Deallocate || body[update + 2].Definition.Opcode != Return)
                 {
                     continue;
                 }
 
                 var sources = new List<int>();
+                bool fresh = false;
                 for (int call = 0; call < body.Count; call++)
                 {
                     if (body[call] is not
@@ -63,10 +71,21 @@ internal sealed partial class BeamModuleCompiler
                         continue;
                     }
 
+                    if (tail && call > 0 && body[call - 1] is
+                        {
+                            Definition.Opcode: PutTuple,
+                            Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true }, var size, ..]
+                        } && size.Value == width.Value)
+                    {
+                        fresh = true;
+                        continue;
+                    }
+
                     int producer = FindTransferredUpdate(body, call, arity - 1);
                     if (producer < 0 || body[producer].Operands[1].Value != width.Value
                         || body[producer].Operands[0].Value != reuse)
                     {
+                        fresh = false;
                         sources.Clear();
                         break;
                     }
@@ -74,7 +93,7 @@ internal sealed partial class BeamModuleCompiler
                     sources.Add(body[producer].Offset);
                 }
 
-                if (sources.Count != 0)
+                if (fresh || sources.Count != 0)
                 {
                     foreach (int offset in sources)
                     {
@@ -106,6 +125,20 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private static bool TransfersUpdatedTuple(IReadOnlyList<BeamInstruction> body, int update)
+    {
+        // The source dies here only if the entire successful suffix
+        // projects into X registers and transfers the frame immediately.
+        int end = update + 1;
+        while (end < body.Count && body[end].Definition.Opcode is GetTupleElement or Swap or Line
+            && body[end].Operands.All(operand => operand.Kind != BeamOperandParameters.Y))
+        {
+            end++;
+        }
+
+        return end < body.Count && body[end].Definition.Opcode is TailLocalCallWithFrame or TailExternalCallWithFrame;
     }
 
     private static int FindTransferredUpdate(IReadOnlyList<BeamInstruction> body, int call, int argument)

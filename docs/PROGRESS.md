@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2267 reached 1334/1649 normalized functions. Whole files remain 31/48 and 57/57 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2267-nested-variant-rows/README.md).
+
 Part 2266 reached 1331/1649 normalized functions. Whole files remain 31/48 and 138/138 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2266-guarded-effect-joins/README.md).
 
 Part 2265 reached 1330/1649 normalized functions. Whole files remain 31/48 and 55/55 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2265-receive-columns/README.md).

@@ -14774,6 +14774,65 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedVariantRows = "Nested tuple columns must be checked before the carrier is consumed.";
+
+    private static void VerifyNestedVariantRows()
+    {
+        const string source = """
+            -module(nested_rows).
+            -export([take/1,peek/1,inspect/1,notify/2]).
+            -record(data,{a,b,c,d,e}).
+            notify(Key,S) ->
+
+                case first(Key,S#data.a) of
+                    {found,Who} ->
+                        Who ! {sent,Key},
+                        pop(S#data{a=change(Key,S#data.a)});
+                    none -> S
+                end.
+            first(_,V) -> V.
+            change(K,_) -> K.
+            take(V) -> pop(#data{d=V}).
+            pop(S) ->
+                case first(S#data.d) of
+                    {none,_} -> S;
+                    {{found,{A,B,C}},Next} -> finish(A,B,C,S#data{d=Next})
+                end.
+            finish(A,B,C,S) -> {A,B,C,S}.
+            peek(S) ->
+                {_,Next} = first(S#data.d),
+                case first(Next) of
+                    {{found,{A,B}},_} -> effect(A,B);
+                    {none,_} -> ok
+                end,
+                S#data{d=Next}.
+            effect(A,B) -> put(A,B).
+            inspect({{found,{A,A}},_}) -> A;
+            inspect(_) -> other.
+            first(V) -> hd(V).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "nested_rows.erl"));
+        var pop = Body("pop");
+        var peek = Body("peek");
+        if (Value(Items(pop.First(i => Opcode(i) == Allocate), "Operands").First()) != 1
+            || !pop.Any(i => Opcode(i) == Swap)
+            || peek.Count(i => Opcode(i) == GetTupleElement) != 6
+            || !Body("notify").Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 1)
+            || !Body("inspect").Any(i => Opcode(i) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongNestedVariantRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongGuardedEffectRoots = "A guarded effect must share its continuation without retaining dead arguments.";
 
     private static void VerifyGuardedEffectRoots()
@@ -17704,6 +17763,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTaggedPairLifetime();
         VerifyReceiveColumnLifetimes();
         VerifyGuardedEffectRoots();
+        VerifyNestedVariantRows();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
