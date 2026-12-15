@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2377. diameter_capx:bcaps/2 now returns directly on the unchanged path and preserves the two saved values only on conversion. [Validation](validation/part-2377-projected-return/README.md).
+
 Part 2376. Both traversal functions and the callback of ct_conn_log_h:terminate/2 now agree. [Validation](validation/part-2376-nested-rows/README.md).
 
 Part 2375 requires the fresh reference on every successful receive path before skipping earlier messages. [Validation](validation/part-2375-map-watch/README.md).

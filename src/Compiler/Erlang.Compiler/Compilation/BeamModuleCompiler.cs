@@ -1510,6 +1510,14 @@ internal sealed partial class BeamModuleCompiler(
             code = PreferEntryArgumentRegisters(code, scheduled.Body) ?? code;
         }
 
+        // Keep the original argument lifetimes visible until Y slot ordering
+        // is complete. The direct return no longer reads the saved argument.
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(BifTwo)
+            && DecodeLateAtomicProjectionSlots(code, labelCount) is { } projections)
+        {
+            code = DelayProjectedReturnFrame(code, projections.Body) ?? code;
+        }
+
         if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(PutTuple)
             && DecodeLateAtomicProjectionSlots(code, labelCount) is { } constructors)
         {

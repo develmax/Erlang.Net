@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2377 matched 1544/1649 normalized functions, 41/48 files plus 10/10 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2377-projected-return/README.md).
+
 Part 2376 matched 1543/1649 normalized functions, 41/48 files plus 56/56 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2376-nested-rows/README.md).
 
 Part 2375 matched 1540/1649 normalized functions, 41/48 files plus 15/15 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2375-map-watch/README.md).

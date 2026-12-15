@@ -4,6 +4,124 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // A raising BIF with failure label zero either produces its value or
+    // leaves the function. It has no local failure edge into the frame.
+    // If the first test can return an original argument, only its single
+    // remaining successor needs the frame and the argument shuffle.
+    private static byte[]? DelayProjectedReturnFrame(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body
+    )
+    {
+        BeamProjectionFlow? flow = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int info = 0; info + 2 < body.Count; info++)
+        {
+            if (body[info].Definition.Opcode != FunctionInfo || body[info + 1].Definition.Opcode != Label)
+            {
+                continue;
+            }
+
+            int bif = info + 2;
+            while (bif < body.Count && body[bif].Definition.Opcode == Line)
+            {
+                bif++;
+            }
+
+            int frame = bif + 1;
+            if (frame >= body.Count || body[bif] is not
+                {
+                    Definition.Opcode: BifTwo,
+                    Operands: [{ Value.IsZero: true }, _, _, _, { Kind: BeamOperandParameters.X, TypeIndex: null } result]
+                }
+                || body[frame] is not
+                {
+                    Definition.Opcode: Allocate,
+                    Operands: [{ Value.Sign: > 0 } width, var live]
+                }
+                || live.Value <= result.Value || live.Value >= FirstReservedXRegister)
+            {
+                continue;
+            }
+
+            var saved = new Dictionary<int, BeamOperand>();
+            int move = frame + 1;
+            while (move < body.Count && body[move] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } from,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } to]
+                } && from.Value < live.Value && to.Value < width.Value)
+            {
+                saved[(int)to.Value] = from;
+                move++;
+            }
+
+            int guard = move + 1;
+            int exit = guard + 1;
+            if (exit + 4 >= body.Count || body[move] is not { Definition.Opcode: Move, Operands: [var value, var input] }
+                || value != result || !IsBareX0(input)
+                || body[guard] is not
+                {
+                    Definition.Opcode: ExactEqualTest or IsNil,
+                    Operands: [{ Kind: BeamOperandParameters.Label, Value.Sign: > 0 } failure, var tested, ..]
+                }
+                || input != tested
+                || body[guard].Definition.Opcode == ExactEqualTest && !IsNonRegisterValue(body[guard].Operands[2])
+                || body[exit] is not
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } slot, var destination]
+                }
+                || destination != input || !saved.TryGetValue((int)slot.Value, out var original)
+                || body[exit + 1] is not { Definition.Opcode: Deallocate, Operands: [var size] }
+                || size != width || body[exit + 2].Definition.Opcode != Return
+                || body[exit + 3].Definition.Opcode != Label)
+            {
+                continue;
+            }
+
+            flow ??= new BeamProjectionFlow(body);
+            if (!flow.TryGetSingleForwardTarget(guard, (int)failure.Value, out int continuation)
+                || continuation != exit + 3)
+            {
+                continue;
+            }
+
+            // Preserve the constant operand verbatim, including extended
+            // literal indexes. The predicate now reads the original BIF result.
+            output.Write(code.Span[copied..body[frame].Offset]);
+            int operands = body[guard].Offset + 1;
+            var cursor = new BeamCursor(code[operands..]);
+            _ = BeamCompactReader.Read(cursor);
+            output.Write(code.Span[body[guard].Offset..(operands + cursor.Position)]);
+            _ = BeamCompactReader.Read(cursor);
+            WriteRegister(output, result);
+            output.Write(code.Span[(operands + cursor.Position)..body[exit].Offset]);
+            if (original != destination)
+            {
+                output.WriteByte(Move);
+                WriteRegister(output, original);
+                WriteRegister(output, destination);
+            }
+
+            copied = body[continuation + 1].Offset;
+            output.Write(code.Span[body[exit + 2].Offset..copied]);
+            output.Write(code.Span[body[frame].Offset..body[guard].Offset]);
+            info = continuation;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     private static byte[]? DelayEntryStackFrame(
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,

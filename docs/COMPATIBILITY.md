@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2377 checks the following behavior. The fixture checks reversed arguments, the unchanged value, conversion, invalid indexes and catch behavior. The public binary_caps/1 check exercises both paths and badarg. [Validation](validation/part-2377-projected-return/README.md).
+
 Part 2376 checks the following behavior. Generator mismatches skip rows. Improper inputs still raise bad_generator and strict mismatches still raise badmatch. The public terminate/2 check closes two open file handles and rejects an improper list. [Validation](validation/part-2376-nested-rows/README.md).
 
 Part 2375 checks guarded process startup and monitored shutdown. [Validation](validation/part-2375-map-watch/README.md).

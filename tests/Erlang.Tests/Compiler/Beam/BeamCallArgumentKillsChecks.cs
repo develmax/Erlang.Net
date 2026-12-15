@@ -16355,6 +16355,62 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongProjectionFrame = "Place a frame only on the continuing arm of a projected value test.";
+
+    private static void VerifyProjectionFrame()
+    {
+        const string source = """
+            -module(early_projection).
+            -export([convert/2,transform/2,guarded/2]).
+            convert(N,T) ->
+                case element(N,T) of
+                    keep -> T;
+                    V -> setelement(N,T,iolist_to_binary(V))
+                end.
+            transform(T,I) ->
+                case element(I,T) of
+                    [] -> T;
+                    V -> setelement(I,T,lists:reverse(V))
+                end.
+            guarded(N,T) ->
+                try element(N,T) of
+                    ignore -> T;
+                    V -> setelement(N,T,iolist_to_binary(V))
+                catch error:badarg -> rejected end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "early_projection.erl"));
+        var direct = Body("convert");
+        var reversed = Body("transform");
+        var guarded = Body("guarded");
+        int allocation = Array.FindIndex(direct, i => Opcode(i) == Allocate);
+        if (!AfterTest(direct, ExactEqualTest) || !AfterTest(reversed, IsNil)
+            || Opcode(direct[allocation + 1]) != Move
+            || Value(Items(direct[allocation + 1], "Operands").First()) != 1
+            || Value(Items(direct[allocation + 1], "Operands").Last()) != 0
+            || Array.FindIndex(guarded, i => Opcode(i) == Allocate) >= Array.FindIndex(guarded, i => Opcode(i) == BifTwo))
+        {
+            throw new InvalidOperationException(WrongProjectionFrame);
+        }
+
+        static bool AfterTest(object[] ops, int predicate)
+        {
+            int guard = Array.FindIndex(ops, i => Opcode(i) == predicate);
+            int frame = Array.FindIndex(ops, i => Opcode(i) == Allocate);
+
+            return guard >= 0 && guard < frame && Value(Items(ops[frame], "Operands").First()) == 2;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectionFrame);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -23966,6 +24022,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyProjectionFrame();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
