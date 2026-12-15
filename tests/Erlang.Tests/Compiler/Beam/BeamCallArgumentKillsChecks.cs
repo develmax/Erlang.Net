@@ -15663,6 +15663,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDigits = "Share a single integer dispatch for list heads and reuse the last consumed arithmetic operands.";
+
+    private static void VerifyDigits()
+    {
+        const string source = """
+            -module(digits).
+            -export([pack/3,run/4]).
+            pack(S,N,Max) -> scan(S,N,Max-N,length(S)).
+            scan([],0,_,_) -> empty;
+            scan([],P,_,_) -> exit({short,P});
+            scan(S,0,_,_) -> exit({long,S});
+            scan([7|S],P,X,Y) -> scan(S,P-2,X,Y);
+            scan([4|S],P,X,Y) -> scan(S,P-2,X,Y);
+            scan([6],P,X,Y) -> a(P-2,X,Y);
+            scan([3],P,X,Y) -> b(P-2,X,Y);
+            scan([V|_],P,_,_) -> exit({bad,{P-2,V}}).
+            a(A,B,C) -> {a,A,B,C}.
+            b(A,B,C) -> {b,A,B,C}.
+            run(N,N,X,_) -> {same,ok,X bsl N};
+            run(N,M,X,Y) when N > M -> {above,ok,[Y],N-M,X bsl M};
+            run(N,M,X,_) -> {below,ok,M-N,X bsl N}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "digits.erl"));
+        var scan = Body("scan", 4);
+        var run = Body("run", 4);
+        if (scan.Count(i => Opcode(i) == SelectValue) != 1
+            || scan.Count(i => Opcode(i) == GetList) != 1
+            || scan.Count(i => Opcode(i) == GcBifTwo) != 5
+            || !run.Where(i => Opcode(i) == GcBifTwo)
+                .Select(i => Value(Items(i, "Operands").Last()))
+                .SequenceEqual([0, 0, 1, 1, 0]))
+        {
+            throw new InvalidOperationException(WrongDigits);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21086,6 +21131,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListOffsets();
         VerifyLevelValue();
         VerifyIndexFields();
+        VerifyDigits();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

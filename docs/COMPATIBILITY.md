@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2323 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2323-counted-head-selection/README.md).
+
 Part 2322 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2322-measured-call-arguments/README.md).
 
 Part 2321 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2321-forwarded-length-bounds/README.md).

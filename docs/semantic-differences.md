@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2323 retains the original head on failed singleton tests. Ordered producers use exact equality before arithmetic ordering. [Validation](validation/part-2323-counted-head-selection/README.md).
+
 Part 2322 keeps errors on the first bitwise operation and only annotates later uses of its input as integers. [Validation](validation/part-2322-measured-call-arguments/README.md).
 
 Part 2321 only narrows a positive length to an inclusive integer lower bound. Other numeric inputs retain strict comparisons and integer zero patterns. [Validation](validation/part-2321-forwarded-length-bounds/README.md).

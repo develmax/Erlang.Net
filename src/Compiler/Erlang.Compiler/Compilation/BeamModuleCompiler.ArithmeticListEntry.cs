@@ -514,6 +514,424 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // beam_ssa_pre_codegen:reserve_xregs/3. In straight-line tuple
+        // producers, release the last reads before assigning a destination.
+        // Constructors can follow all checked operations, but their inputs
+        // remain live until the heap reservation.
+        private bool TryEmitOrderedArithmeticProducts(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity < 2
+                || function.Clauses is not [
+                { Patterns: [Erlang.Pattern.Variable a, Erlang.Pattern.Variable b, ..], Guard: null } same,
+                { Guard: Expr.Binary { Operator: ErlangOperators.Greater, Left: Expr.Variable left, Right: Expr.Variable right } } above,
+                { Guard: null } other]
+                || a.Name != b.Name || IsWildcard(a)
+                || above.Patterns is not [Erlang.Pattern.Variable x, Erlang.Pattern.Variable y, ..]
+                || left.Name != x.Name || right.Name != y.Name
+                || Plan(same, true) is not { } emitEqual
+                || Plan(above, false) is not { } emitGreater
+                || Plan(other, false) is not { } emitDefault)
+            {
+                return false;
+            }
+
+            int distinct = Label();
+            int remaining = Label();
+            owner.Op(ExactEqualTest, LabelTag, distinct);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            emitEqual();
+            Mark(distinct);
+            owner.Op(IsLess, LabelTag, remaining);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            emitGreater();
+            Mark(remaining);
+            emitDefault();
+
+            return true;
+
+            Action? Plan(Clause row, bool equal)
+            {
+                if (row.Body is not Expr.Tuple tuple)
+                {
+                    return null;
+                }
+
+                var registers = new Dictionary<string, int>(StringComparer.Ordinal);
+                for (int i = 0; i < row.Patterns.Count; i++)
+                {
+                    if (row.Patterns[i] is not Erlang.Pattern.Variable parameter
+                        || !IsWildcard(parameter) && !(equal && i == 1) && !registers.TryAdd(parameter.Name, i))
+                    {
+                        return null;
+                    }
+                }
+
+                var arithmetic = new List<(int Field, Expr.Binary Operation, int Left, int Right)>();
+                var lists = new List<(int Field, int Input)>();
+                var tags = new List<(int Field, Atom Value)>();
+                for (int i = 0; i < tuple.Items.Count; i++)
+                {
+                    switch (tuple.Items[i])
+                    {
+                        case Expr.Literal { Value: Atom tag }:
+                            tags.Add((i, tag));
+                            break;
+                        case Expr.List { Items: [Expr.Variable item], Tail: null } when registers.TryGetValue(item.Name, out int source):
+                            lists.Add((i, source));
+                            break;
+                        case Expr.Binary
+                        {
+                            Operator: ErlangOperators.Minus or ErlangOperators.Plus or ErlangOperators.ShiftLeft or ErlangOperators.ShiftRight,
+                            Left: Expr.Variable lhs, Right: Expr.Variable rhs
+                        } op when registers.TryGetValue(lhs.Name, out int first) && registers.TryGetValue(rhs.Name, out int second):
+                            arithmetic.Add((i, op, first, second));
+                            break;
+                        default:
+                            return null;
+                    }
+                }
+
+                if (arithmetic.Count == 0)
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    var fields = new (int Tag, int Value)[tuple.Items.Count];
+                    var reads = arithmetic.SelectMany(op => new[] { op.Left, op.Right }).Concat(lists.Select(l => l.Input))
+                        .GroupBy(r => r).ToDictionary(g => g.Key, g => g.Count());
+                    var numbers = new HashSet<int>();
+                    var at = location;
+                    foreach (var (field, op, lhs, rhs) in arithmetic)
+                    {
+                        owner.EmitArithmeticLine(op.SourceLine, ref at);
+                        owner.Op(GcBifTwo, LabelTag, 0);
+                        owner.Operand(BeamWire.UnsignedTag, reads.Keys.Max() + 1);
+                        owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, op.Operator, 2));
+                        Read(lhs);
+                        Read(rhs);
+                        numbers.Add(lhs);
+                        numbers.Add(rhs);
+                        owner.Operand(XRegisterTag, Assign(field));
+                    }
+
+                    EmitOwnedRecordHeap(fields.Length + 1 + lists.Count * 2, reads.Keys.Max() + 1);
+                    foreach (var (field, source) in lists)
+                    {
+                        Release(source);
+                        EmitFormatCons(
+                            XRegisterTag,
+                            source,
+                            null,
+                            0,
+                            Assign(field)
+                        );
+                    }
+
+                    foreach (var (field, atom) in tags)
+                    {
+                        fields[field] = (AtomTag, owner.Intern(atom.Name));
+                    }
+
+                    owner.EmitTagMatchTuple(0, fields);
+                    owner.instructions.WriteByte(Return);
+
+                    void Read(int register)
+                    {
+                        if (numbers.Contains(register))
+                        {
+                            owner.EmitTypedRegister(register, NumberTypeBits);
+                        }
+                        else
+                        {
+                            owner.Operand(XRegisterTag, register);
+                        }
+
+                        Release(register);
+                    }
+
+                    void Release(int register)
+                    {
+                        if (--reads[register] == 0)
+                        {
+                            reads.Remove(register);
+                        }
+                    }
+
+                    int Assign(int field)
+                    {
+                        int result = 0;
+                        while (reads.ContainsKey(result))
+                        {
+                            result++;
+                        }
+
+                        fields[field] = (XRegisterTag, result);
+                        reads.Add(result, 1);
+
+                        return result;
+                    }
+                };
+            }
+        }
+
+        // Match the empty and exhausted rows before projecting the head.
+        // Singleton tests belong to the selected arm. A failed tail test
+        // must still reach the catch-all with the original head.
+        private bool TryEmitCountedHeadSelection(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity != 4
+                || function.Clauses.Count < 6 || function.Clauses.Any(row => row.Guard is not null)
+                || function.Clauses[0] is not
+                {
+                    Patterns: [var nil, Erlang.Pattern.Literal { Value: Integer end }, Erlang.Pattern.Variable a, Erlang.Pattern.Variable b],
+                    Body: Expr.Literal { Value: Atom result }
+                }
+                || !IsEmptyListPattern(nil) || !Independent(a, b)
+                || function.Clauses[1] is not
+                {
+                    Patterns: [var empty, Erlang.Pattern.Variable count, Erlang.Pattern.Variable c, Erlang.Pattern.Variable d],
+                    Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom shortTag }, Expr.Variable remaining] }] } early
+                }
+                || !IsEmptyListPattern(empty) || IsWildcard(count) || !Independent(count, c, d) || count.Name != remaining.Name
+                || function.Clauses[2] is not
+                {
+                    Patterns: [Erlang.Pattern.Variable input, Erlang.Pattern.Literal { Value: Integer limit }, Erlang.Pattern.Variable e, Erlang.Pattern.Variable f],
+                    Body: Expr.Call { Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom longTag }, Expr.Variable extra] }] } late
+                }
+                || !Independent(input, e, f) || IsWildcard(input) || input.Name != extra.Name
+                || function.Clauses[^1] is not
+                {
+                    Patterns: [
+                        Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable ignored },
+                        Erlang.Pattern.Variable position, Erlang.Pattern.Variable g, Erlang.Pattern.Variable h],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Tuple
+                        {
+                            Items: [
+                        Expr.Literal { Value: Atom badTag }, Expr.Tuple { Items: [Expr.Binary offset, Expr.Variable bad] }]
+                        }]
+                    } reject
+                }
+                || !Independent(
+                    head,
+                    ignored,
+                    position,
+                    g,
+                    h
+                ) || IsWildcard(head) || head.Name != bad.Name
+                || !Step(offset, position) || !IsExit(early) || !IsExit(late) || !IsExit(reject))
+            {
+                return false;
+            }
+
+            var arms = new List<(Integer Key, Expr.Binary Step, Expr.Call Target, bool Singleton)>();
+            foreach (var row in function.Clauses.Skip(3).SkipLast(1))
+            {
+                if (row.Patterns is not [
+                    Erlang.Pattern.List { Items: [Erlang.Pattern.Literal { Value: Integer key }], Tail: var tail },
+                    Erlang.Pattern.Variable n, Erlang.Pattern.Variable x, Erlang.Pattern.Variable y]
+                    || !DistinctBindings(n, x, y) || row.Body is not Expr.Call target || !HasOrdinaryClosedTryTarget(target)
+                    || arms.Any(arm => arm.Key.Equals(key)))
+                {
+                    return false;
+                }
+
+                if (tail is Erlang.Pattern.Variable rest && DistinctBindings(
+                    rest,
+                    n,
+                    x,
+                    y
+                )
+                    && target.Arguments is [Expr.Variable next, Expr.Binary advance, Expr.Variable first, Expr.Variable second]
+                    && next.Name == rest.Name && Step(advance, n) && first.Name == x.Name && second.Name == y.Name)
+                {
+                    arms.Add((key, advance, target, false));
+                }
+                else if (tail is null && target.Arguments is [Expr.Binary last, Expr.Variable left, Expr.Variable right]
+                    && Step(last, n) && left.Name == x.Name && right.Name == y.Name)
+                {
+                    arms.Add((key, last, target, true));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            // A successful subtraction in another argument refines a
+            // forwarded variable before the call. The proof must hold on
+            // every incoming edge, including back edges.
+            bool numeric = HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (_, call) =>
+                call.Arguments[1] is Expr.Binary { Operator: ErlangOperators.Minus or ErlangOperators.Plus }
+                || call.Arguments[1] is Expr.Variable value && call.Arguments.Any(arg =>
+                    arg is Expr.Binary { Operator: ErlangOperators.Minus, Right: Expr.Variable used } && value.Name == used.Name)
+            );
+            bool proper = owner.HasProperListEntryFact((function.Name, function.Arity), 0);
+            int tooShort = Label();
+            int more = Label();
+            int inspect = Label();
+            NilTest(more);
+            CountTest(end, tooShort);
+            owner.EmitConstant(result, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(tooShort);
+            EmitOwnedRecordHeap(3, 2);
+            Exit(
+                early,
+                shortTag,
+                1,
+                location
+            );
+            Mark(more);
+            CountTest(limit, inspect);
+            EmitOwnedRecordHeap(3, 1);
+            Exit(
+                late,
+                longTag,
+                0,
+                location
+            );
+            Mark(inspect);
+            if (!proper)
+            {
+                owner.EmitNonemptyList(0, failure);
+            }
+
+            int scratch = function.Arity;
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                scratch,
+                XRegisterTag,
+                0
+            );
+            var schedule = arms.OrderByDescending(arm => arm.Key.Value).Select(arm => (Arm: arm, Label: Label())).ToArray();
+            int invalid = Label();
+            owner.Op(SelectValue, XRegisterTag, scratch);
+            owner.Operand(LabelTag, invalid);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, schedule.Length * 2);
+            foreach (var (arm, label) in schedule.Reverse())
+            {
+                owner.LiteralOperand(arm.Key);
+                owner.Operand(LabelTag, label);
+            }
+
+            foreach (var (arm, label) in schedule)
+            {
+                Mark(label);
+                if (arm.Singleton)
+                {
+                    NilTest(invalid);
+                }
+
+                Advance(arm.Step, scratch, arm.Singleton ? 0 : 1);
+                if (arm.Singleton)
+                {
+                    for (int i = 2; i < scratch; i++)
+                    {
+                        owner.MoveRegister(
+                            XRegisterTag,
+                            i,
+                            XRegisterTag,
+                            i - 1
+                        );
+                    }
+                }
+
+                var signature = (arm.Target.Function, arm.Target.Arguments.Count);
+                EmitTailLocal(owner.LocalCallTarget(signature.Function, signature.Count, entries[signature]), signature.Count, null);
+            }
+
+            Mark(invalid);
+            var at = Advance(offset, scratch + 1, 0);
+            EmitOwnedRecordHeap(6, scratch + 1);
+            owner.EmitTagMatchTuple(0, (XRegisterTag, 0), (XRegisterTag, scratch));
+            Exit(
+                reject,
+                badTag,
+                0,
+                at
+            );
+
+            return true;
+
+            static bool Independent(params Erlang.Pattern.Variable[] vars) => DistinctBindings(vars.Where(v => !IsWildcard(v)).ToArray());
+
+            static bool Step(Expr.Binary op, Erlang.Pattern.Variable input) => !IsWildcard(input)
+                && op is { Operator: ErlangOperators.Minus, Left: Expr.Variable value, Right: Expr.Literal { Value: Integer amount } }
+                && value.Name == input.Name && !amount.Value.IsZero;
+
+            bool IsExit(Expr.Call call) => call is { Function: AutoImportNames.Exit, DynamicRemote: false } && owner.ResolvesErlangBif(call);
+
+            void NilTest(int fail)
+            {
+                if (proper)
+                {
+                    owner.Op(IsNil, LabelTag, fail);
+                    owner.EmitTypedRegister(0, ProperListTypeBits);
+                }
+                else
+                {
+                    owner.EmitNilTest(XRegisterTag, 0, fail);
+                }
+            }
+
+            void CountTest(Integer key, int fail)
+            {
+                owner.Op(ExactEqualTest, LabelTag, fail);
+                CountOperand();
+                owner.LiteralOperand(key);
+            }
+
+            void CountOperand()
+            {
+                if (numeric)
+                {
+                    owner.EmitTypedRegister(1, NumberTypeBits);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, 1);
+                }
+            }
+
+            BeamSourceLocation Advance(Expr.Binary op, int live, int target)
+            {
+                var previous = location;
+                owner.EmitArithmeticLine(op.SourceLine, ref previous);
+                owner.Op(GcBifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, live);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, op.Operator, 2));
+                CountOperand();
+                owner.LiteralOperand(((Expr.Literal)op.Right).Value);
+                owner.Operand(XRegisterTag, target);
+
+                return previous;
+            }
+
+            void Exit(
+                Expr.Call call,
+                Atom tag,
+                int value,
+                BeamSourceLocation previous
+            )
+            {
+                owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(tag.Name)), (XRegisterTag, value));
+                owner.EmitCallLine(call, previous);
+                owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, call.Function, 1));
+            }
+        }
+
         private bool TryEmitLiteralHeadShift(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
