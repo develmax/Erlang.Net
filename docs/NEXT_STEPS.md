@@ -1,5 +1,7 @@
 # Next steps
 
+Check port cleanup, private call continuations and exception paths. [Validation](validation/part-2358-receive-accumulator/README.md).
+
 Check writable binary seeds and receiving loops. [Validation](validation/part-2357-protected-values/README.md).
 
 Check intermediate values surviving calls and heap reservations. [Validation](validation/part-2356-guarded-inputs/README.md).

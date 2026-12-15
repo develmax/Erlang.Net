@@ -765,14 +765,14 @@ internal sealed partial class BeamModuleCompiler(
             {
                 try
                 {
-                    if (new GeneralEmitter(
+                    var direct = new GeneralEmitter(
                         this,
                         localEntries,
                         byName,
                         line,
                         frameSize: 0
-                    )
-                        .TryEmitClosedTailWrapper(function))
+                    );
+                    if (direct.TryEmitBinaryReceiveFold(function) || direct.TryEmitClosedTailWrapper(function))
                     {
                         continue;
                     }
@@ -933,7 +933,17 @@ internal sealed partial class BeamModuleCompiler(
 
             if (!general.TryGetValue((function.Name, function.Arity), out var plan))
             {
-                EmitFunctionBody(function.Clauses, line, localEntries);
+                var direct = new GeneralEmitter(
+                    this,
+                    localEntries,
+                    byName,
+                    line,
+                    frameSize: 0
+                );
+                if (!direct.TryEmitBinaryReceiveFold(function))
+                {
+                    EmitFunctionBody(function.Clauses, line, localEntries);
+                }
 
                 return;
             }
@@ -988,6 +998,11 @@ internal sealed partial class BeamModuleCompiler(
             emittedClosures
         );
         EmitLiftedGuardFailures(guardFailures, callbackInfo is not null);
+        if (!requiredReceiveSeeds.IsSubsetOf(emittedReceiveSeeds))
+        {
+            throw new NotSupportedException(Unsupported);
+        }
+
         ResolveListClosureTargets();
         ResolveLocalCallTargets();
         ResolveDeferredLabelOperands();

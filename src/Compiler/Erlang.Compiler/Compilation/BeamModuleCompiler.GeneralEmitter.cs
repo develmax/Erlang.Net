@@ -545,6 +545,7 @@ internal sealed partial class BeamModuleCompiler
         {
             parentFunction ??= function;
             if (owner.receiveScratchRegisters is null && (TryEmitFoldedTailTest(function)
+                    || TryEmitBinaryReceiveFold(function)
                     || TryEmitGuardedDynamicTail(function)
                     || TryEmitColumnBranches(function, owner.nextLabel - 2)
                     || TryEmitSingleColumnDispatch(function, owner.nextLabel - 2)

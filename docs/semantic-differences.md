@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2358 requires a fresh writable seed on every nonrecursive edge. [Validation](validation/part-2358-receive-accumulator/README.md).
+
 Part 2357 removes identity tests only with an exhaustive final clause. [Validation](validation/part-2357-protected-values/README.md).
 
 Part 2356 propagates atom guards through record aliases and updates. [Validation](validation/part-2356-guarded-inputs/README.md).

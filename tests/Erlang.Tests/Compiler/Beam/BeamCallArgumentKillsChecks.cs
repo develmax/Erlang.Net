@@ -16355,6 +16355,58 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongReceivedChunks = "Only an unescaped receiver with fresh inputs can own a writable binary.";
+
+    private static void VerifyReceivedChunks()
+    {
+        const string source = """
+            -module(received_chunks).
+            -export([read/2,mixed/2,other/2]).
+            read(A,B) ->
+                Opts=[one,two,three],
+                Key=tag({k,A},[{item,B}|Opts]),
+                announce(Key),
+                collect(Key,<<>>).
+            tag(X,Y) -> {X,Y}.
+            announce(X) -> self() ! {seen,X}.
+            collect(Key,Acc) ->
+                receive
+                    {Key,{part,Bin}} -> collect(Key,<<Acc/binary,Bin/binary>>);
+                    {Key,{done,0}} -> {ok,Acc};
+                    {Key,{done,Code}} -> {failed,{code,Code,Acc}}
+                end.
+            mixed(K,Acc) ->
+                receive
+                    {K,{part,Chunk}} -> mixed(K,<<Acc/binary,Chunk/binary>>);
+                    {K,{done,0}} -> {ok,Acc};
+                    {K,{done,S}} -> {failed,{code,S,Acc}}
+                end.
+            other(A,B) ->
+                Opts=[one,two,three],
+                Key=tag({k,A},[{item,B}|Opts]),
+                announce(Key),
+                mixed(Key,<<>>).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "received_chunks.erl"));
+        if (Body("read").Count(i => Opcode(i) == InitializeWritableBinary) != 1
+            || Body("other").Any(i => Opcode(i) == InitializeWritableBinary)
+            || Value(Items(Body("collect").Single(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || Body("collect").Count(i => Opcode(i) == RemoveMessage) != 3
+            || Body("collect").Count(i => Opcode(i) == SelectValue) != 1)
+        {
+            throw new InvalidOperationException(WrongReceivedChunks);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProtectedValues = "A protected identity return should preserve the catch slot and drop only exhaustive identity rows.";
 
     private static void VerifyProtectedValues()
@@ -22866,6 +22918,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyReceivedChunks();
         VerifyProtectedValues();
         VerifyGuardedForward();
         VerifyColumnBranches();
