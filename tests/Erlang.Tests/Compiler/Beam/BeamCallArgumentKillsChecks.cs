@@ -14814,6 +14814,77 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFoldRemainder = "Use the mapfold pair only after the call, preserving the untrusted input and failed size match.";
+
+    private static void VerifyFoldRemainder()
+    {
+        const string source = """
+            -module(fold_check).
+            -export([consume/2, collect/2]).
+            collect(Items,Keys) ->
+                {_,Pairs}=take(Keys,[],[]),
+                checked(Items,Pairs).
+            take([K|Ks],M,A) -> take(Ks,M,[{K,used}|A]);
+            take([],M,A) -> {M,A}.
+            checked(Items,[]) -> Items;
+            checked(Items,Keys) ->
+                {Done,Left}=lists:mapfoldl(fun remove/2, maps:from_list(Keys), Items),
+                0 = map_size(Left),
+                Done.
+            consume(Items,[]) -> Items;
+            consume(Items,Keys) ->
+                {Done,Left}=lists:mapfoldl(fun remove/2, maps:from_list(Keys), Items),
+                0 = map_size(Left),
+                Done.
+            remove(K,M) -> {K,maps:remove(K,M)}.
+            """;
+        var directory = Directory.CreateTempSubdirectory("fold_check_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "fold_check.erl");
+            File.WriteAllText(path, source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
+            );
+            var code = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+            var known = Body("checked");
+            var general = Body("consume");
+            if (!TypedList(known) || TypedList(general)
+                || !known.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").Last()) == 0)
+                || general.Any(i => Opcode(i) == IsTuple)
+                || Array.FindIndex(known, i => Opcode(i) == GcBifOne) >= Array.FindLastIndex(known, i => Opcode(i) == GetTupleElement)
+                || !general.Any(i => Opcode(i) == BadMatch && Value(Items(i, "Operands").Last()) == 1))
+            {
+                throw new InvalidOperationException(WrongFoldRemainder);
+            }
+
+            static bool TypedList(object[] body)
+            {
+                var input = Items(body.Single(i => Opcode(i) == IsNil), "Operands").Last();
+
+                return input.GetType().GetProperty("TypeIndex")!.GetValue(input) is int;
+            }
+
+            object[] Body(string name)
+            {
+                var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+                int first = (int)Property(fn, "FirstInstructionIndex");
+                int end = (int)Property(fn, "EndInstructionIndex");
+
+                return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     private const string WrongUniqueAccumulator = "Only a successful membership test proves its map. Keep empty folds independent of the callback result.";
 
     private static void VerifyUniqueAccumulator()
@@ -19528,6 +19599,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTakeEdges();
         VerifyStateProducts();
         VerifyUniqueAccumulator();
+        VerifyFoldRemainder();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

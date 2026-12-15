@@ -6,6 +6,224 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCheckedMapFold(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || !owner.CoreMapCallsEnabled
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable unchanged, var empty],
+                    Body: Expr.Variable original
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable items, Erlang.Pattern.Variable keys],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable output, Erlang.Pattern.Variable rest] },
+                            Value: Expr.Call
+                            {
+                                Module: ListModuleNames.Module, Function: ListModuleNames.MapFoldLeft or ListModuleNames.MapFoldRight,
+                                DynamicRemote: false,
+                                Arguments: [Expr.FunctionReference { Arity: 2 } callback, Expr.Call
+                                {
+                                    Module: MapModuleNames.Module, Function: MapModuleNames.FromList, DynamicRemote: false,
+                                    Arguments: [Expr.Variable input]
+                                } build, Expr.Variable list]
+                            } fold
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Literal { Value: Integer expected },
+                            Value: Expr.Call { Function: AutoImportNames.MapSize, Arguments: [Expr.Variable measured] } size
+                        },
+                        Expr.Variable returned
+                    ]
+                    }
+                }] || !IsEmptyListPattern(empty) || IsWildcard(unchanged) || original.Name != unchanged.Name
+                || !DistinctBindings(
+                    items,
+                    keys,
+                    output,
+                    rest
+                )
+                || input.Name != keys.Name || list.Name != items.Name || rest.Name != measured.Name || returned.Name != output.Name
+                || !owner.ResolvesErlangBif(size) || !expected.Value.IsZero
+                || !entries.TryGetValue((callback.Name, callback.Arity), out int entry)
+                || !localFunctions.TryGetValue((callback.Name, callback.Arity), out var target)
+                || owner.IsDeclaredNative((target.Name, target.Arity)))
+            {
+                return false;
+            }
+
+            bool knownList = HasOnlyLocalCalls(function, function.Arity, ReceivesProjectedList);
+            bool knownMap = target.Clauses.Count > 0 && target.Clauses.All(row =>
+                row.Body is Expr.Tuple
+                {
+                    Items: [_, Expr.Call
+                    {
+                        Module: MapModuleNames.Module, Function: MapModuleNames.Remove, DynamicRemote: false, Arguments.Count: 2
+                    }]
+                });
+            int check = Label();
+            int mismatch = Label();
+            owner.Op(IsNil, LabelTag, check);
+            if (knownList)
+            {
+                owner.EmitTypedRegister(1, ProperListTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 1);
+            }
+
+            owner.instructions.WriteByte(Return);
+            Mark(check);
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(0, 2, 1);
+            SaveOutgoingX(0, 1);
+            owner.EmitDeclaredFunctionReference(
+                callback,
+                entry,
+                0,
+                YRegisterTag
+            );
+            owner.MoveToX0(XRegisterTag, 1);
+            var at = EmitBranchCall(build, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(1, 2);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(2, 0);
+            at = EmitBranchCall(fold, at);
+
+            // lists:mapfoldl/r always return a pair on success. The first
+            // projection is dead on the failed assertion, so keep its carrier
+            // live through map_size and project only on the successful edge.
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitCallLine(size, at);
+            EmitMapCardinality(
+                XRegisterTag,
+                1,
+                1,
+                2,
+                0,
+                knownMap
+            );
+            TestMapCardinality(1, expected, mismatch);
+            owner.EmitTuplePart(0, 0, 0);
+            owner.EmitFrameReturn(0);
+            Mark(mismatch);
+            owner.Op(BadMatch, XRegisterTag, 1);
+
+            return true;
+        }
+
+        private bool ReceivesProjectedList(FunctionDefinition caller, Expr.Call invocation)
+        {
+            if (invocation.Arguments[1] is not Expr.Variable input
+                || caller.Clauses.FirstOrDefault(row => HasUnshadowedInvocation(row, invocation)) is not { } clause)
+            {
+                return false;
+            }
+
+            // Each visited edge records which argument is known to carry
+            // a list. A recursive edge by itself is not a base case.
+            var visited = new HashSet<(string Name, int Arity, int Seed)>();
+            bool concrete = false;
+            foreach (var sequence in LocalFunctionEntries.Walk(clause.Body).OfType<Expr.Sequence>())
+            {
+                foreach (var item in sequence.Items)
+                {
+                    if (LocalFunctionEntries.Walk(item).Any(child => ReferenceEquals(child, invocation)))
+                    {
+                        break;
+                    }
+
+                    if (item is Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [_, Erlang.Pattern.Variable bound] },
+                            Value: Expr.Call call
+                        } && bound.Name == input.Name && sequence.Items.Any(part => ReferenceEquals(part, invocation)
+                            || part is Expr.Match match && ReferenceEquals(match.Value, invocation)))
+                    {
+                        return ProvePair(call, null) && concrete;
+                    }
+                }
+            }
+
+            return false;
+
+            bool ProvePair(Expr expression, string? seed)
+            {
+                switch (expression)
+                {
+                    case Expr.Tuple { Items: [_, var output] }:
+                        concrete = true;
+
+                        return IsList(output, seed);
+                    case Expr.Sequence
+                    {
+                        Items: [Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [_, Erlang.Pattern.Variable field] },
+                            Value: Expr.Call producer
+                        }, Expr.Tuple { Items: [_, Expr.Variable result] }]
+                    }:
+                        return !IsWildcard(field) && result.Name == field.Name && ProvePair(producer, seed);
+                    case Expr.Case decision:
+                        return decision.Clauses.Count > 0 && decision.Clauses.All(row => ProvePair(row.Body, seed));
+                    case Expr.Call { Module: null, DynamicRemote: false } call:
+                        var key = (call.Function, call.Arguments.Count);
+                        if (!localFunctions.TryGetValue(key, out var target) || owner.IsDeclaredNative(key)
+                            || target.IsInlineFailure || target.Clauses.Count == 0)
+                        {
+                            return false;
+                        }
+
+                        int slot = -1;
+                        for (int index = call.Arguments.Count - 1; index >= 0; index--)
+                        {
+                            if (IsList(call.Arguments[index], seed))
+                            {
+                                slot = index;
+                                break;
+                            }
+                        }
+                        if (!visited.Add((call.Function, call.Arguments.Count, slot)))
+                        {
+                            return true;
+                        }
+                        foreach (var row in target.Clauses)
+                        {
+                            string? argument = slot >= 0 && row.Patterns[slot] is Erlang.Pattern.Variable variable
+                                && !IsWildcard(variable) ? variable.Name : null;
+                            if (!ProvePair(row.Body, argument))
+                            {
+                                return false;
+                            }
+                        }
+
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+
+            static bool IsList(Expr value, string? seed) => value switch
+            {
+                Expr.Variable variable => variable.Name == seed,
+                Expr.Literal { Value: Nil } => true,
+                Expr.List list => list.Tail is null || IsList(list.Tail, seed),
+                _ => false
+            };
+        }
+
         private void EmitMapCardinality(
             int tag,
             int register,

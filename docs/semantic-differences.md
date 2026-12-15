@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2297 requires a concrete proper list producer and checks each returning edge before typing a projected caller input. [Validation](validation/part-2297-fold-remainder/README.md).
+
 Part 2296 retains unknown initial values for a possibly empty fold. The map proof applies only to the tested operand. [Validation](validation/part-2296-map-fold-edges/README.md).
 
 Part 2295 keeps evaluated arguments before default calls. The tuple carrier can only be overwritten on its final read. [Validation](validation/part-2295-record-products/README.md).

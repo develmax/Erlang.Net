@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2297 aligns sys_core_alias put_pattern_keys/2. The complete image still differs. [Validation](validation/part-2297-fold-remainder/README.md).
+
 Part 2296 aligns sys_core_alias sub_add_keys/2 and its anonymous callback. The complete image still differs. [Validation](validation/part-2296-map-fold-edges/README.md).
 
 Part 2295 aligns sys_core_alias sub_take_keys/2 and sub_fold/2. The complete image still differs. [Validation](validation/part-2295-record-products/README.md).
