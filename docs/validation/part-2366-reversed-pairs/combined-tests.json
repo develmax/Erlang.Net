@@ -1,0 +1,92 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/list-conversion-types-its-successful-bif-consumer",
+      "Status": "Passed",
+      "Milliseconds": 6290
+    },
+    {
+      "Name": "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+      "Status": "Passed",
+      "Milliseconds": 574
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-in-tuple-record-field-order",
+      "Status": "Passed",
+      "Milliseconds": 305
+    },
+    {
+      "Name": "compiler/beam/lifts-list-siblings-through-literal-tuple-choices",
+      "Status": "Passed",
+      "Milliseconds": 213
+    },
+    {
+      "Name": "compiler/beam/generated-list-result-types-its-local-consumer",
+      "Status": "Passed",
+      "Milliseconds": 307
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "compiler/beam/list-result-keeps-proper-list-type",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/propagates-pair-and-list-types-through-private-membership-entries",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "compiler/beam/roots-terminal-list-tail-before-returned-pair-fields",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/shares-tagged-list-tests-and-terminal-tuple-values",
+      "Status": "Passed",
+      "Milliseconds": 141
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 20188
+    },
+    {
+      "Name": "compiler/beam/keeps-reverse-fold-length-types-proven-across-callers",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/lays-out-independent-field-selector-arms-in-reverse-postorder",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/owns-apply-frame-after-list-and-tuple-entry",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 24200
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2530
+    }
+  ],
+  "Passed": 17,
+  "Failed": 0,
+  "Partial": true
+}

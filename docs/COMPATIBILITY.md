@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2366 checks RAM file vector reads. [Validation](validation/part-2366-reversed-pairs/README.md).
+
 Part 2365 checks RAM file response decoding. [Validation](validation/part-2365-prefix-columns/README.md).
 
 Part 2364 checks RAM file selective receives. [Validation](validation/part-2364-mailbox-paths/README.md).

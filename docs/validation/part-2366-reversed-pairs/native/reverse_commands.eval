@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=reverse_commands,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{items,[]}=M:run(a,[]),{items,[short,<<3,1,0>>]}=M:run(a,[{0,1},{1,0}]),
+{items,[<<3,128,127>>,<<3,127,2>>]}=M:run(b,[{-128,127},{127,2}]),
+{error,denied}=M:run(c,[{1,1}]),gone=M:run(z,[{0,0}]),
+invalid=M:run(a,[{1,-1}]),invalid=M:run(a,[bad]),invalid=M:run(a,[{1,1}|bad]),
+limit=M:run(a,[{-129,1}]),limit=M:run(a,[{1,128}]),limit=M:run(a,[{128,1}]),
+try M:exposed(a,[bad],[]) of _->error(accepted) catch error:function_clause->ok end,io:format("ok~n"),halt().

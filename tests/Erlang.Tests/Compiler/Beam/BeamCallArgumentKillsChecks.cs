@@ -16355,6 +16355,62 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongReverseCommands = "Follow pair facts through a reversed accumulator, preserving checks at an exported entry.";
+
+    private static void VerifyReverseCommands()
+    {
+        const string source = """
+            -module(reverse_commands).
+            -export([run/2,exposed/3]).
+            -define(I(X), is_integer(X), X >= -128, X < 128).
+            run(Id,L) -> make(Id,L,[]).
+            make(Id,[],A) -> use(Id,lists:reverse(A),[]);
+            make(Id,[{X,N}|T],A) when is_integer(X),is_integer(N),N>=0 ->
+                if ?I(X), ?I(N) -> make(Id,T,[{N,<<3,X:8,N:8>>}|A]);
+                   true -> limit
+                end;
+            make(_,_,_) -> invalid.
+            use(_,[],R) -> {items,lists:reverse(R)};
+            use(Id,[{N,C}|T],R) ->
+                case ask(Id,C) of
+                    {ok,{0,_}} when N =/= 0 -> use(Id,T,[short|R]);
+                    {ok,{_,D}} -> use(Id,T,[D|R]);
+                    Other -> Other
+                end.
+            exposed(_,[],R) -> {items,lists:reverse(R)};
+            exposed(Id,[{N,C}|T],R) ->
+                case ask(Id,C) of
+                    {ok,{0,_}} when N =/= 0 -> exposed(Id,T,[short|R]);
+                    {ok,{_,D}} -> exposed(Id,T,[D|R]);
+                    Other -> Other
+                end.
+            ask(a,C) -> {ok,{0,C}};
+            ask(b,C) -> {ok,{2,C}};
+            ask(c,_) -> {error,denied};
+            ask(_,_) -> gone.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "reverse_commands.erl"));
+        var scan = Body("use");
+        var producer = Body("make");
+        if (Value(Items(scan.First(i => Opcode(i) == Allocate), "Operands").First()) != 4
+            || Array.FindIndex(scan, i => Opcode(i) == Allocate) >= Array.FindIndex(scan, i => Opcode(i) == GetList)
+            || !Body("exposed").Any(i => Opcode(i) == TestArity)
+            || Value(Items(producer.First(i => Opcode(i) == GetList), "Operands").Last()) != 1
+            || !producer.Any(i => Opcode(i) == CreateBinary))
+        {
+            throw new InvalidOperationException(WrongReverseCommands);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongPrefixColumns = "Group integer keys, preserve both inputs through prefix failures and spill only the live list suffix.";
 
     private static void VerifyPrefixColumns()
@@ -23291,6 +23347,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyReverseCommands();
         VerifyPrefixColumns();
         VerifyMailboxPaths();
         VerifyFlagPair();

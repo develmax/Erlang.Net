@@ -442,13 +442,18 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private void EmitReplyHeadTest(ReplyFacts reply, Term expected, int failure)
+        private void EmitReplyHeadTest(
+            ReplyFacts reply,
+            Term expected,
+            int failure,
+            int register = 0
+        )
         {
             owner.Op(ExactEqualTest, LabelTag, failure);
             if (reply.Head is { } range)
             {
                 owner.EmitTypedRegister(
-                    0,
+                    register,
                     IntegerTypeBits,
                     range.Minimum,
                     range.Maximum
@@ -456,7 +461,7 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, register);
             }
 
             owner.LiteralOperand(expected);
@@ -990,14 +995,14 @@ internal sealed partial class BeamModuleCompiler
                 {
                     owner.Op(IsInteger, LabelTag, bad);
                     owner.Operand(XRegisterTag, 2);
-                    Lower(2, minimum, bad);
+                    EmitRequestLower(2, minimum, bad);
                 }
 
-                Lower(1, first.Minimum, outside);
-                Upper(1, first);
+                EmitRequestLower(1, first.Minimum, outside);
+                EmitRequestUpper(1, first, outside);
                 if (initialMinimum.HasValue)
                 {
-                    Upper(2, second);
+                    EmitRequestUpper(2, second, outside);
                 }
 
                 owner.EmitArithmeticLine(binary.SourceLine, ref at);
@@ -1091,20 +1096,20 @@ internal sealed partial class BeamModuleCompiler
             owner.instructions.WriteByte(Return);
 
             return true;
+        }
 
-            void Lower(int input, long minimum, int target)
-            {
-                owner.Op(IsGreaterOrEqual, LabelTag, target);
-                owner.EmitTypedRegister(input, IntegerTypeBits);
-                owner.LiteralOperand(Term.I(minimum));
-            }
+        private void EmitRequestLower(int input, long minimum, int target)
+        {
+            owner.Op(IsGreaterOrEqual, LabelTag, target);
+            owner.EmitTypedRegister(input, IntegerTypeBits);
+            owner.LiteralOperand(Term.I(minimum));
+        }
 
-            void Upper(int input, ClosedInputRange interval)
-            {
-                owner.Op(IsGreaterOrEqual, LabelTag, outside);
-                owner.LiteralOperand(Term.I(interval.Maximum));
-                owner.EmitTypedRegister(input, IntegerTypeBits, lower: interval.Minimum);
-            }
+        private void EmitRequestUpper(int input, ClosedInputRange interval, int outside)
+        {
+            owner.Op(IsGreaterOrEqual, LabelTag, outside);
+            owner.LiteralOperand(Term.I(interval.Maximum));
+            owner.EmitTypedRegister(input, IntegerTypeBits, lower: interval.Minimum);
         }
 
         private bool TryEmitProjectedBinaryTail(FunctionDefinition function, int failure)
@@ -1682,13 +1687,13 @@ internal sealed partial class BeamModuleCompiler
                     }, false));
                 }
                 else if (rows is [
-                {
-                    Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
                     {
-                        Items: [
+                        Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
+                        {
+                            Items: [
                     Expr.Literal { Value: Atom result }, var wrapped]
-                    }
-                }]
+                        }
+                    }]
                     && ReadPrefixProjection(list, wrapped) is { } projection)
                 {
                     arms.Add((selector, (miss, _) =>
@@ -1814,8 +1819,420 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitFrameReturn(suffix ? 1 : 0);
         }
 
+        private sealed record PairProducer(
+            Clause Row,
+            Expr.Call Repeat,
+            Expr.Call Reverse,
+            Expr.Call Finish,
+            Term Seed,
+            Term Invalid,
+            Term Outside,
+            ClosedInputRange Key,
+            ClosedInputRange Length,
+            string KeyName,
+            Expr.Bits Packet
+        );
+
+        private PairProducer? ReadPairProducer(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 3))
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable id, var nil, Pattern.Variable collected],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable carrier, Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                            Arguments: [Expr.Variable list]
+                        } reverse, var start]
+                    } finish
+                },
+                {
+                    Patterns: [Pattern.Variable first, Pattern.List
+                    {
+                        Items: [
+                            Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable size] }], Tail: Pattern.Variable rest
+                    },
+                            Pattern.Variable acc],
+                    Guard: { } entry,
+                    Body: Expr.If
+                    {
+                        Clauses: [
+                        {
+                            Guard: { } inner, Body: Expr.Call
+                            {
+                                Arguments: [
+                                Expr.Variable original, Expr.Variable next,
+                                Expr.List { Items: [Expr.Tuple { Items: [Expr.Variable length, Expr.Bits bits] }], Tail: Expr.Variable previous }
+                            ]
+                            } repeat
+                        },
+                        { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: var rejected }]
+                    }
+                } row,
+                { Guard: null } miss]
+                || !IsEmptyListPattern(nil) || !DistinctBindings(id, collected) || carrier.Name != id.Name || collected.Name != list.Name
+                || !HasOrdinaryClosedTryTarget(finish) || !AttributeLiteral.TryNormalizeConstant(start, out var seed)
+                || !DistinctBindings(
+                    first,
+                    key,
+                    size,
+                    rest,
+                    acc
+                ) || first.Name != original.Name || next.Name != rest.Name
+                || previous.Name != acc.Name || length.Name != size.Name || !HasOrdinaryClosedTryTarget(repeat)
+                || repeat.Function != function.Name || !HasUnconditionalParameters(miss)
+                || !AttributeLiteral.TryNormalizeConstant(miss.Body, out var invalid)
+                || !AttributeLiteral.TryNormalizeConstant(rejected, out var outside)
+                || PredicateConjuncts(entry).ToArray() is not [var a, var b, Expr.Binary
+                {
+                    Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable value, Right: var limit
+                }]
+                || value.Name != size.Name || !IsDirectStateBif(a, AutoImportNames.IsInteger, key.Name)
+                || !IsDirectStateBif(b, AutoImportNames.IsInteger, size.Name) || !ReadRequestBound(limit, out long low))
+            {
+                return null;
+            }
+
+            var bounds = PredicateConjuncts(inner).ToArray();
+            if (bounds.Length != 6 || !ReadRequestRange(bounds[..3], key.Name, out var offset)
+                || !ReadRequestRange(bounds[3..], size.Name, out var count) || low < count.Minimum || low > count.Maximum
+                || bits.Segments.Count == 0 || bits.Segments.Any(s => s.Value is Expr.Variable input
+                    && input.Name != key.Name && input.Name != size.Name))
+            {
+                return null;
+            }
+
+            return new(
+                row,
+                repeat,
+                reverse,
+                finish,
+                seed,
+                invalid,
+                outside,
+                offset,
+                count with { Minimum = low },
+                key.Name,
+                bits
+            );
+        }
+
+        private bool TryEmitPairProducer(FunctionDefinition function)
+        {
+            if (ReadPairProducer(function) is not { } plan)
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(plan.Packet);
+            if (segments.Count == 0 || segments.Any(s => s.Bytes is null &&
+                (s.Kind != BitSegmentTypes.Integer || s.Size is not Expr.Literal { Value: Integer } || s.Value is not Erlang.Compiler.Expr.Variable)))
+            {
+                return false;
+            }
+
+            int outside = Label();
+            int done = Label();
+            int invalid = Label();
+            owner.EmitNonemptyList(1, done);
+            owner.Op(GetList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(IsTuple, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(TestArity, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(3, 0, 4);
+            owner.Op(IsInteger, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 4);
+            owner.EmitTuplePart(3, 1, 3);
+            owner.Op(IsInteger, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 3);
+            EmitRequestLower(3, plan.Length.Minimum, invalid);
+            EmitRequestLower(4, plan.Key.Minimum, outside);
+            EmitRequestUpper(4, plan.Key, outside);
+            EmitRequestUpper(3, plan.Length, outside);
+            var at = location;
+            owner.EmitArithmeticLine(plan.Packet.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                5,
+                BinaryConstructionResultUnit(segments),
+                4,
+                segments.Count,
+                3 + ConsHeapWords
+            );
+            foreach (var segment in segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    bool key = ((Expr.Variable)segment.Value).Name == plan.KeyName;
+                    var range = key ? plan.Key : plan.Length;
+                    owner.EmitTypedRegister(
+                        key ? 4 : 3,
+                        IntegerTypeBits,
+                        range.Minimum,
+                        range.Maximum
+                    );
+                    EmitDirectOperand(plan.Row, segment.Size);
+                }
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 2, 3);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 4);
+            owner.Op(PutList, XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 2);
+            EmitTerminalCallTail(
+                plan.Repeat,
+                null,
+                false,
+                0
+            );
+            Mark(outside);
+            owner.EmitConstant(plan.Outside, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(done);
+            owner.EmitNilTest(XRegisterTag, 1, invalid);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(0, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitBranchCall(plan.Reverse, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(plan.Seed, 2);
+            Load(0);
+            EmitTerminalCallTail(
+                plan.Finish,
+                null,
+                true,
+                1
+            );
+            Mark(invalid);
+            owner.EmitConstant(plan.Invalid, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        // Reversing a list preserves its element type. Check every seed
+        // and recursive edge of both functions before skipping any tests
+        // on the list spine or its elements.
+        private ClosedInputRange? ReversedPairRange(FunctionDefinition function, Expr.Call first, Expr.Call second)
+        {
+            ClosedInputRange? range = null;
+            if (!HasOnlyLocalCalls(function, 3, Accepts))
+            {
+                return null;
+            }
+
+            return range;
+
+            bool Accepts(FunctionDefinition caller, Expr.Call call)
+            {
+                if (caller.Name == function.Name && caller.Arity == 3)
+                {
+                    return ReferenceEquals(call, first) || ReferenceEquals(call, second);
+                }
+
+                if (ReadPairProducer(caller) is not { } plan || !ReferenceEquals(call, plan.Finish)
+                    || !HasOnlyLocalCalls(
+                        caller,
+                        3,
+                        (_, edge) => ReferenceEquals(edge, plan.Repeat)
+                        || AttributeLiteral.TryNormalizeConstant(edge.Arguments[2], out var seed) && seed is Nil
+                    ))
+                {
+                    return false;
+                }
+
+                range = range is { } known
+                    ? new(Math.Min(known.Minimum, plan.Length.Minimum), Math.Max(known.Maximum, plan.Length.Maximum))
+                    : plan.Length;
+
+                return true;
+            }
+        }
+
+        private bool TryEmitReversedPairs(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 3))
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable ignored, var nil, Pattern.Variable result],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom complete }, Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                            Arguments: [Expr.Variable reversed]
+                        } reverse]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable id, Pattern.List
+                    {
+                        Items: [
+                            Pattern.Tuple { Items: [Pattern.Variable length, Pattern.Variable command] }], Tail: Pattern.Variable rest
+                    },
+                            Pattern.Variable acc],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable input, Expr.Variable arg] } call,
+                        Clauses: [
+                        {
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom key },
+                                        Pattern.Tuple { Items: [Pattern.Literal head, Pattern.Variable skip] }]
+                            }],
+                            Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.ExactNotEqual,
+                                Left: Expr.Variable checkedLength, Right: Expr.Literal limit
+                            },
+                            Body: Expr.Call early
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom same },
+                                        Pattern.Tuple { Items: [Pattern.Variable unused, Pattern.Variable payload] }]
+                            }],
+                            Body: Expr.Call normal
+                        }, var miss]
+                    }
+                }]
+                || !IsEmptyListPattern(nil) || ignored.Name == result.Name || IsWildcard(result) || result.Name != reversed.Name
+                || !DistinctBindings(
+                    id,
+                    length,
+                    command,
+                    rest,
+                    acc,
+                    payload
+                ) || input.Name != id.Name || arg.Name != command.Name
+                || !HasOrdinaryClosedTryTarget(call) || !key.Equals(same) || length.Name != checkedLength.Name
+                || early.Arguments is not [_, _, Expr.List { Items: [var empty] }]
+                || !AttributeLiteral.TryNormalizeConstant(empty, out var constant)
+                || normal.Arguments is not [_, _, Expr.List { Items: [Expr.Variable value] }] || value.Name != payload.Name)
+            {
+                return false;
+            }
+
+            var bound = new[] { id, length, command, rest, acc };
+            if (!HasFreshIdentityExit(miss, bound) || bound.Any(p => p.Name == skip.Name || p.Name == unused.Name)
+                || payload.Name == unused.Name || !Continues(early) || !Continues(normal)
+                || ReversedPairRange(function, early, normal) is not { } range)
+            {
+                return false;
+            }
+
+            var facts = ReadProjectedReplyType(call, key);
+            bool proven = facts.PairsOnly && facts.FieldType == NonNilTypeBits;
+            int field = proven ? 0 : 1;
+            int project = Label();
+            int forward = Label();
+            int done = Label();
+            const int frame = 4;
+            owner.EmitNonemptyList(1, done);
+            EmitFrameAllocation(3, frame);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(0, 3);
+            owner.Op(GetList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 1);
+            owner.EmitTuplePart(
+                0,
+                0,
+                0,
+                XRegisterTag,
+                YRegisterTag
+            );
+            owner.EmitTuplePart(0, 1, 1);
+            Load(3);
+            EmitBranchCall(call, location);
+            EmitReplyTagTest(facts, key, forward);
+            owner.EmitTuplePart(0, 1, field);
+            if (!proven)
+            {
+                EmitReplyProjectionTest(facts, field, forward);
+            }
+
+            int test = 1 - field;
+            owner.EmitTuplePart(field, 0, test);
+            EmitReplyHeadTest(
+                facts,
+                head.Value,
+                project,
+                test
+            );
+            owner.Op(ExactNotEqualTest, LabelTag, project);
+            owner.EmitTypedRegister(
+                0,
+                IntegerTypeBits,
+                range.Minimum,
+                range.Maximum,
+                YRegisterTag
+            );
+            owner.LiteralOperand(limit.Value);
+            EmitOwnedRecordHeap(ConsHeapWords, 0);
+            owner.instructions.WriteByte(PutList);
+            owner.LiteralOperand(constant);
+            Continue(early);
+            Mark(project);
+            EmitOwnedRecordHeap(ConsHeapWords, field + 1);
+            owner.EmitTuplePart(field, 1, 0);
+            owner.Op(PutList, XRegisterTag, 0);
+            Continue(normal);
+            Mark(forward);
+            owner.EmitFrameReturn(frame);
+            Mark(done);
+            EmitFrameAllocation(3, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitBranchCall(reverse, location);
+            EmitOwnedRecordHeap(3, 1);
+            EmitWrappingPair(complete, 0);
+            owner.EmitFrameReturn(0);
+
+            return true;
+
+            bool Continues(Expr.Call recur) =>
+                recur.Function == function.Name && HasOrdinaryClosedTryTarget(recur)
+                && recur.Arguments is [Expr.Variable port, Expr.Variable next, Expr.List { Items.Count: 1, Tail: Expr.Variable tail }]
+                && port.Name == id.Name && next.Name == rest.Name && tail.Name == acc.Name;
+
+            void Continue(Expr.Call recur)
+            {
+                owner.Operand(YRegisterTag, 2);
+                owner.Operand(XRegisterTag, 2);
+                Load(1, 1);
+                Load(3);
+                EmitTerminalCallTail(
+                    recur,
+                    null,
+                    true,
+                    frame
+                );
+            }
+        }
+
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
+            if (CanUseEntryTypeFacts() && recursiveClosure is null && (TryEmitPairProducer(function) || TryEmitReversedPairs(function)))
+            {
+                return true;
+            }
+
             if (TryEmitPrefixColumns(function) || TryEmitNormalizingDispatch(function) || TryEmitNormalizedFieldTail(function, failure)
                 || TryEmitSingleRecordRequest(function, failure) || TryEmitBoundedRecordRequest(function, failure)
                 || TryEmitProjectedBinaryTail(function, failure))

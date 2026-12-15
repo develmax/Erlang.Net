@@ -1,5 +1,7 @@
 # Next steps
 
+Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2366-reversed-pairs/README.md).
+
 Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2365-prefix-columns/README.md).
 
 Check return tags through protected calls and command decoding. [Validation](validation/part-2364-mailbox-paths/README.md).
