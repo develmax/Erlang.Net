@@ -179,55 +179,56 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, 0);
             owner.Operand(XRegisterTag, 1);
             owner.instructions.WriteByte(Return);
-            Bad(badNested, nested, 1);
-            Bad(badInner, left, 0);
-            Bad(badOuter, outer, 0);
+            EmitProjectionFailure(badNested, nested, 1);
+            EmitProjectionFailure(badInner, left, 0);
+            EmitProjectionFailure(badOuter, outer, 0);
 
             return true;
 
-            void Bad(int label, Expr.RecordAccess access, int register)
-            {
-                Mark(label);
-                if (access.SourceLine > 0)
-                {
-                    owner.EmitLine(new(access.PreprocessorFile ?? location.File, access.SourceLine));
-                }
+        }
 
-                owner.Op(BadRecord, XRegisterTag, register);
+        private void EmitProjectionFailure(int label, Expr.RecordAccess access, int register)
+        {
+            Mark(label);
+            if (access.SourceLine > 0)
+            {
+                owner.EmitLine(new(access.PreprocessorFile ?? location.File, access.SourceLine));
             }
+
+            owner.Op(BadRecord, XRegisterTag, register);
         }
 
         private bool TryEmitBoundFieldComparison(FunctionDefinition function)
         {
             if (function.Arity != 2 || !CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable record, Pattern.Variable supplied],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable record, Pattern.Variable supplied],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                             Expr.Match { Pattern: var shape, Value: Expr.Variable source },
                             Expr.Match { Pattern: Pattern.Variable received, Value: Expr.Call { Arguments: [Expr.Variable argument] } call },
                             Expr.Case
+                        {
+                            Value: Expr.Tuple pair, Clauses: [
                             {
-                                Value: Expr.Tuple pair, Clauses: [
-                                {
-                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom disabled }, var skip] }],
-                                    Body: var normal
-                                },
-                                {
-                                    Guard: Expr.Call { DynamicRemote: false, Function: AutoImportNames.IsBinary } guard,
-                                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable check, Pattern.Literal { Value: Atom absent }] }],
-                                    Body: var missing
-                                },
-                                {
-                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable a, Pattern.Variable b] }],
-                                    Body: var equal
-                                },
-                                { Guard: null, Patterns: [Pattern.Variable fail], Body: var rejected }]
-                            }]
-                        }
-                    }]
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom disabled }, var skip] }],
+                                Body: var normal
+                            },
+                            {
+                                Guard: Expr.Call { DynamicRemote: false, Function: AutoImportNames.IsBinary } guard,
+                                Patterns: [Pattern.Tuple { Items: [Pattern.Variable check, Pattern.Literal { Value: Atom absent }] }],
+                                Body: var missing
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable a, Pattern.Variable b] }],
+                                Body: var equal
+                            },
+                            { Guard: null, Patterns: [Pattern.Variable fail], Body: var rejected }]
+                        }]
+                    }
+                }]
                 || record.Name != source.Name || !DistinctBindings(record, supplied, received)
                 || ReadEventRecord(shape) is not { Fields.Count: 2, Alias: null } row
                 || !row.Fields.TryGetValue(argument.Name, out int field)
@@ -836,6 +837,290 @@ internal sealed partial class BeamModuleCompiler
 
                 return false;
             }
+        }
+
+        private bool TryEmitDelayedRecordReads(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [{ Guard: null } clause])
+            {
+                return false;
+            }
+
+            return TryEmitRecordFieldContinuation(clause, failure)
+                || TryEmitDelayedPairOperand(clause, failure)
+                || TryEmitCheckedRecordLookupTail(clause);
+        }
+
+        // The record and the field are both arguments of the continuation.
+        // Give the field its own slot after saving the incoming arguments.
+        private bool TryEmitRecordFieldContinuation(Clause clause, int failure)
+        {
+            if (clause.Patterns is not [var shape, ..] || clause.Patterns.Count >= FirstReservedXRegister
+                || clause.Body is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable input] } inspect,
+                    Clauses: [
+                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom tag }], Body: Expr.Call tail },
+                    { Guard: null, Patterns: [Pattern.Variable ignored], Body: var fallback }]
+                }
+                || ReadEventRecord(shape) is not { Alias: { } whole, Fields.Count: 1 } record
+                || !record.Fields.TryGetValue(input.Name, out int field)
+                || !AttributeLiteral.TryNormalizeConstant(fallback, out var value)
+                || !TryResolveOrdinaryCallTarget(inspect, out _) || !TryResolveOrdinaryCallTarget(tail, out var module))
+            {
+                return false;
+            }
+
+            var forwarded = clause.Patterns.Skip(1).OfType<Pattern.Variable>().ToArray();
+            Pattern.Variable[] arguments = [whole, new(input.Name), .. forwarded];
+            if (forwarded.Length + 1 != clause.Patterns.Count || !DistinctBindings(arguments)
+                || !MatchesVariables(tail.Arguments, arguments) || arguments.Any(v => v.Name == ignored.Name))
+            {
+                return false;
+            }
+
+            int slots = arguments.Length;
+            int reject = Label();
+            EmitDetailRecordTest(
+                0,
+                record.Count,
+                record.Tag,
+                failure
+            );
+            EmitFrameAllocation(slots - 1, slots);
+            for (int x = slots - 2; x >= 0; x--)
+            {
+                SaveOutgoingX(x, slots - 1 - x);
+            }
+
+            owner.EmitTuplePart(
+                0,
+                field,
+                0,
+                outputTag: YRegisterTag
+            );
+            ReloadOutgoingY(0, 0);
+            var at = EmitBranchCall(inspect, location);
+            owner.EmitAtomTest(0, tag.Name, reject);
+            ReloadOutgoingY(0, 1);
+            for (int x = slots - 1; x >= 2; x--)
+            {
+                ReloadOutgoingY(slots - x, x);
+            }
+
+            ReloadOutgoingY(slots - 1, 0);
+            EmitPreparedFrameTail(new EntryCall(
+                tail,
+                module,
+                [],
+                []
+            ), at, slots);
+            Mark(reject);
+            owner.EmitConstant(value, 0);
+            owner.EmitFrameReturn(slots);
+
+            return true;
+        }
+
+        // A failed pair match must retain the whole producer result. The
+        // inner call can consume the checked record before the outer call
+        // needs the pair field, so neither projection needs a spill.
+        private bool TryEmitDelayedPairOperand(Clause clause, int failure)
+        {
+            if (clause.Patterns is not [Pattern.Variable a, Pattern.Variable b, Pattern.Variable c, var shape]
+                || clause.Body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Tuple { Items: [Pattern.Variable first, Pattern.Variable discard] },
+                        Value: Expr.Call producer
+                    } match,
+                        Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Arguments: [Expr.Variable left, Expr.Variable payload, Expr.Variable right,
+                                    Expr.Call { Arguments: [Expr.Variable field] } convert]
+                        } test
+                    } decision]
+                }
+                || ReadEventRecord(shape) is not { Alias: null, Fields.Count: 1 } record
+                || !record.Fields.TryGetValue(field.Name, out int index)
+                || !DistinctBindings(
+                    a,
+                    b,
+                    c,
+                    first,
+                    new Pattern.Variable(field.Name)
+                )
+                || new[] { a.Name, b.Name, c.Name, first.Name, field.Name }.Contains(discard.Name)
+                || !MatchesVariables(producer.Arguments, c)
+                || left.Name != a.Name || payload.Name != first.Name || right.Name != b.Name
+                || !TryResolveOrdinaryCallTarget(producer, out _) || !TryResolveOrdinaryCallTarget(convert, out _)
+                || !TryResolveOrdinaryCallTarget(test, out _)
+                || !ReadBooleanBranches(decision, out var yes, out var no)
+                || !AttributeLiteral.TryNormalizeConstant(yes, out var positive)
+                || !AttributeLiteral.TryNormalizeConstant(no, out var negative))
+            {
+                return false;
+            }
+
+            int hit = Label();
+            int miss = Label();
+            int invalid = Label();
+            int bad = Label();
+            EmitDetailRecordTest(
+                3,
+                record.Count,
+                record.Tag,
+                failure
+            );
+            EmitFrameAllocation(4, 4);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(3, 1);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            var at = EmitBranchCall(producer, location);
+            SaveOutgoingX(0, 0);
+            owner.EmitTupleCheck(0, 2, bad);
+            owner.EmitTuplePart(
+                1,
+                index,
+                0,
+                YRegisterTag
+            );
+            owner.EmitSlotKills([1]);
+            at = EmitBranchCall(convert, at);
+            owner.EmitTuplePart(
+                0,
+                0,
+                1,
+                YRegisterTag
+            );
+            ReloadOutgoingY(2, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                3
+            );
+            ReloadOutgoingY(3, 0);
+            owner.EmitSlotKills([0, 2, 3]);
+            EmitBranchCall(test, at);
+            EmitBooleanSelector(hit, miss, invalid);
+            owner.EmitConstant(positive, 0);
+            owner.EmitFrameReturn(4);
+            Mark(miss);
+            owner.EmitConstant(negative, 0);
+            owner.EmitFrameReturn(4);
+            Mark(invalid);
+            EmitCaseEnd(CaseSourceLocation(decision));
+            EmitBinaryDetailBadMatch(bad, match, producer);
+
+            return true;
+        }
+
+        private bool TryEmitCheckedRecordLookupTail(Clause clause)
+        {
+            if (clause.Patterns is not [Pattern.Variable root] || clause.Body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match { Pattern: Pattern.Variable inner, Value: Expr.RecordAccess { Value: Expr.Variable a } outer },
+                        Expr.Match { Pattern: Pattern.Variable field, Value: Expr.RecordAccess { Value: Expr.Variable b } nested },
+                        Expr.Match { Pattern: Pattern.Variable list, Value: Expr.Call prepare },
+                        Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [var prefix, Expr.Variable source] } lookup,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom absent }], Body: var missing },
+                        {
+                            Guard: null, Patterns: [var shape],
+                            Body: Expr.Call { Arguments: [var key, Expr.Variable item] } tail
+                        }]
+                    } choice]
+                }
+                || !DistinctBindings(
+                    root,
+                    inner,
+                    field,
+                    list,
+                    new Pattern.Variable(item.Name)
+                )
+                || a.Name != root.Name || b.Name != inner.Name || source.Name != list.Name
+                || !MatchesVariables(prepare.Arguments, field) || !TryResolveOrdinaryCallTarget(prepare, out _)
+                || !TryResolveOrdinaryCallTarget(lookup, out _) || !TryResolveOrdinaryCallTarget(tail, out var module)
+                || !AttributeLiteral.TryNormalizeConstant(prefix, out var selector)
+                || !AttributeLiteral.TryNormalizeConstant(missing, out var fallback)
+                || !AttributeLiteral.TryNormalizeConstant(key, out var constant)
+                || ReadEventRecord(shape) is not { Alias: null, Fields.Count: 1 } record
+                || !record.Fields.TryGetValue(item.Name, out int index))
+            {
+                return false;
+            }
+
+            int scalar = Label();
+            int invalid = Label();
+            int badInner = Label();
+            int badOuter = Label();
+            EmitDetailRecordTest(
+                0,
+                outer.Arity,
+                Term.A(outer.Name),
+                badOuter
+            );
+            owner.EmitTuplePart(0, outer.Index, 0);
+            EmitDetailRecordTest(
+                0,
+                nested.Arity,
+                Term.A(nested.Name),
+                badInner
+            );
+            EmitFrameAllocation(1, 0);
+            owner.EmitTuplePart(0, nested.Index, 0);
+            var at = EmitBranchCall(prepare, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(selector, 0);
+            at = EmitBranchCall(lookup, at);
+            owner.Op(IsTuple, LabelTag, scalar);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                record.Count,
+                record.Tag,
+                invalid,
+                TupleTypeBits
+            );
+            owner.EmitTuplePart(0, index, 1);
+            owner.EmitConstant(constant, 0);
+            EmitPreparedFrameTail(new EntryCall(
+                tail,
+                module,
+                [],
+                []
+            ), at, 0);
+            Mark(scalar);
+            owner.EmitAtomTest(0, absent.Name, invalid);
+            owner.EmitConstant(fallback, 0);
+            owner.EmitFrameReturn();
+            Mark(invalid);
+            EmitCaseEnd(CaseSourceLocation(choice));
+            EmitProjectionFailure(badInner, nested, 0);
+            EmitProjectionFailure(badOuter, outer, 0);
+
+            return true;
         }
 
         private static Term? ReadClosedTuplePatternLiteral(Pattern pattern)

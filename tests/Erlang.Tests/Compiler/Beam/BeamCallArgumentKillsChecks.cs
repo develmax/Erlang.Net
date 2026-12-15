@@ -15165,6 +15165,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordPath = "Project checked call and record fields at their last independent use and preserve error terms.";
+
+    private static void VerifyRecordPath()
+    {
+        const string source = """
+            -module(record_path).
+            -record(r,{data,value}).
+            -record(s,{a,b}).
+            -export([route/3,run/4,find/1,inspect/1,parts/1,test/4,items/1,pick/2]).
+            route(Full=#r{value=V},A,B) ->
+                case record_path:inspect(V) of
+                    yes -> next(Full,V,A,B);
+                    _ -> denied
+                end.
+            next(R,V,A,B) -> {R,V,B,A}.
+            run(X,Y,Z,#r{value=V}) ->
+                {P,_}=record_path:parts(Z),
+                case record_path:test(
+                       X,P,Y,
+                       convert(V)) of
+                    true -> good;
+                    false -> {error,invalid}
+                end.
+            convert(X) -> erlang:term_to_binary(X).
+            find(R) ->
+                S=R#r.value,
+                Values=S#s.b,
+                Items=record_path:items(Values),
+                case record_path:pick({k,1},Items) of
+                    absent -> false;
+                    #r{value=L} -> lists:member({m,2},L)
+                end.
+            inspect(V) -> V.
+            parts(V) -> V.
+            test(ok,P,P,_) -> true;
+            test(ok,_,_,_) -> false;
+            test(_,_,_,_) -> other.
+            items(V) -> V.
+            pick(_,V) -> V.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "record_path.erl"));
+        var route = Body("route");
+        var run = Body("run");
+        var find = Body("find");
+        if (route.Any(i => Opcode(i) == GetTupleElement && Value(Items(i, "Operands").Last()) != 0)
+            || !find.Any(i => Opcode(i) == IsTuple) || find.Count(i => Opcode(i) == BadRecord) != 2
+            || !run.Any(i => Opcode(i) == BadMatch) || !run.Any(i => Opcode(i) == CaseEnd)
+            || Array.FindLastIndex(run, i => Opcode(i) == GetTupleElement) <= Array.FindIndex(run, i => Opcode(i) == LocalCall))
+        {
+            throw new InvalidOperationException(WrongRecordPath);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20579,6 +20641,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRowStack();
         VerifyFieldKeys();
         VerifyTaggedOutputs();
+        VerifyRecordPath();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2314 reuses record shape readers, checked calls and frame tail emission against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2314-delayed-record-reads/README.md).
+
 Part 2313 reuses finite atom flow, tuple return proof and arity dispatch against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2313-closed-guard-directions/README.md).
 
 Part 2312 reuses literal pattern analysis, type proofs and tuple projection helpers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2312-literal-record-fields/README.md).

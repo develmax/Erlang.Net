@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2314 aligns more pubkey_ocsp functions. The complete image still differs. [Validation](validation/part-2314-delayed-record-reads/README.md).
+
 Part 2313 aligns more pubkey_ocsp functions. The complete image still differs. [Validation](validation/part-2313-closed-guard-directions/README.md).
 
 Part 2312 aligns more pubkey_ocsp functions. The complete image still differs. [Validation](validation/part-2312-literal-record-fields/README.md).

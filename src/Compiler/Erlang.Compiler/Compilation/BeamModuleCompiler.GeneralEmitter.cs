@@ -1859,6 +1859,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitTaggedResultColumns(function, failure)
                     || TryEmitClosedComparisonDirections(function)
                     || TryEmitTupleResultDispatch(function, failure)
+                    || TryEmitDelayedRecordReads(function, failure)
                     || TryEmitProjectedTupleReplacement(function)
                     || TryEmitNestedPayloadChoice(function)
                     || TryEmitIdentifierPair(function)
