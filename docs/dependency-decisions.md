@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2318 reuses closed pattern folding, tagged selection and paired call results against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
+
 Part 2317 reuses the exhaustive literal result visitor and failure emitter against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2317-nested-maybe-results/README.md).
 
 Part 2316 reuses record matching, atom selection and ordinary call resolution against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2316-maybe-list-continuations/README.md).

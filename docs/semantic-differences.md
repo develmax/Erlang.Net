@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2318 does not reorder overlapping tuple arms and retains the distinction between a closed list and an unused tail. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
+
 Part 2317 only folds a failed match into a literal when all failing returns agree. An effectful argument precedes any subsequent record exception. [Validation](validation/part-2317-nested-maybe-results/README.md).
 
 Part 2316 retains invariant arguments and the list tail across failing maybe matches. Only a proven binary return justifies strengthening numeric equality. [Validation](validation/part-2316-maybe-list-continuations/README.md).

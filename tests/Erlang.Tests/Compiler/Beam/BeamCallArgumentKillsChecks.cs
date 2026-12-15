@@ -15405,6 +15405,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongEventText = "Dispatch disjoint tuple arities before destructuring list arguments and allocating the call frame.";
+
+    private static void VerifyEventText()
+    {
+        const string source = """
+            -module(event_text).
+            -record(entry,{a,b,c,d,e}).
+            -export([render/3]).
+            render(ev,{invoke,{tag,walk,[_,_,_,[#entry{c=C,d=D}|_]]}},S) ->
+                {io_lib:format("~p ~p",[C,D]),S};
+            render(ev,{invoke,{tag,read,[A,B]}},S) ->
+                {io_lib:format("~P ~P",[A,9,B,9]),S};
+            render(ev,{invoke,{tag,find,[A,B|_]}},S) ->
+                {io_lib:format("~W ~W",[A,6,B,6]),S};
+            render(ev,{completed,{tag,read,2},R},S) ->
+                {io_lib:format("~p",[R]),S}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "event_text.erl"));
+        var run = Body("render");
+        if (run.Count(i => Opcode(i) == SelectTupleArity) != 1
+            || run.Count(i => Opcode(i) == SelectValue) != 1
+            || run.Count(i => Opcode(i) == GetTail) != 3
+            || run.Count(i => Opcode(i) == GetHead) != 2
+            || run.Count(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 1) != 4)
+        {
+            throw new InvalidOperationException(WrongEventText);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20823,6 +20861,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFunPaths();
         VerifyScanChoices();
         VerifyCheckedFlow();
+        VerifyEventText();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

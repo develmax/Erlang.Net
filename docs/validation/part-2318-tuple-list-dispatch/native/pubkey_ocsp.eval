@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=pubkey_ocsp,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{ok,test}=M:status({good,ok},test),{error,{bad_cert,{revoked,why}}}=M:status({revoked,why},[]),
+{error,{bad_cert,{revocation_status_undetermined,why}}}=M:status({unknown,why},[]),
+{Rendered,stack}=M:handle_trace(csp,{return_from,{pubkey_ocsp,is_responder,2},ok},stack),"Return = ok"=lists:flatten(Rendered),{_,stack}=M:handle_trace(csp,{call,{pubkey_ocsp,match_single_response,[a,b,c,[{'SingleResponse',1,2,3,4,5}]]}},stack),{_,stack}=M:handle_trace(csp,{call,{pubkey_ocsp,is_responder,[a,b]}},stack),{_,stack}=M:handle_trace(csp,{call,{pubkey_ocsp,find_single_response,[a,b,c]}},stack),try M:handle_trace(csp,{call,{pubkey_ocsp,is_responder,[a]}},stack) of _->halt(2) catch error:function_clause->ok end,
+undefined=M:get_nonce_extn(undefined),{'Extension',{1,3,6,1,5,5,7,48,1,2},asn1_DEFAULT,<<1,2>>}=M:get_nonce_extn(<<1,2>>),
+try M:get_nonce_extn(bad) of _->halt(1) catch error:function_clause->ok end,
+io:format("ok~n"),halt().
