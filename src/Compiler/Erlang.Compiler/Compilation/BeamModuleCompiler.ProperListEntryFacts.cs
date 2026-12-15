@@ -842,7 +842,14 @@ internal sealed partial class BeamModuleCompiler
 
                     if (binary.Operator is ErlangOperators.AndAlso or ErlangOperators.OrElse)
                     {
-                        Read(binary.Right, new(scope, StringComparer.Ordinal));
+                        Fact shortcutResult = Read(binary.Right, new(scope, StringComparer.Ordinal));
+                        if (includeAtomDomains && shortcutResult.Atoms is { Values.Length: > 0 } shortcutAtoms
+                            && shortcutAtoms.Values.All(atom => atom.Name is ErlangBooleanAtoms.True or ErlangBooleanAtoms.False))
+                        {
+                            // The short edge yields a boolean. The evaluated edge
+                            // returns its value unchanged, even for andalso/orelse.
+                            return BooleanSuccess;
+                        }
 
                         return Fact.Unknown;
                     }

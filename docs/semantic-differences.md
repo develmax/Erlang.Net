@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2347 retains the failure edge for an unknown short-circuit right operand. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
 Part 2346 does not apply straight-line bitwise scheduling across guard exits. [Validation](validation/part-2346-bitwise-result-registers/README.md).
 
 Part 2345 keeps unknown numeric operands and fallible line information intact. [Validation](validation/part-2345-guard-entry-order/README.md).

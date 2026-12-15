@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2347 checks projection after calls and equivalent boolean branches for list construction. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
 Part 2346 checks live widths and result registers for nested shifts with bitwise operators. [Validation](validation/part-2346-bitwise-result-registers/README.md).
 
 Part 2345 applies checked integer bounds across distinct guard exits and orders record tests per argument. [Validation](validation/part-2345-guard-entry-order/README.md).

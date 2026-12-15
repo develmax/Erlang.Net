@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2347 reuses the closure writer and branch planner following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2347-projected-closure-inputs/README.md).
+
 Part 2346 reuses the arithmetic register planner and writer following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2346-bitwise-result-registers/README.md).
 
 Part 2345 reuses the safe BIF catalog, tagged tuple reader and integer type table following Apache-2.0 OTP beam_ssa_codegen, beam_jump and beam_core_to_ssa. No new dependency. [Validation](validation/part-2345-guard-entry-order/README.md).

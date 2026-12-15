@@ -182,7 +182,10 @@ internal sealed partial class BeamModuleCompiler
             failure = owner.nextLabel - 2;
             var ordered = branches.OrderBy(branch => branch.Arm.Key!, Comparer<Atom>.Create(CompareAtoms)).ToArray();
             var arms = remaining is { } fallback ? [.. ordered, fallback] : ordered;
-            if (!arms.Any(branch => branch.Arm.RequiresFrame))
+            // A proven pair of construction arms needs only a test and
+            // a fallthrough. Neither arm has to own a stack frame.
+            if (!arms.Any(branch => branch.Arm.RequiresFrame)
+                && !(closedPair && arms.All(branch => branch.Arm.Calls.Length == 0)))
             {
                 return false;
             }

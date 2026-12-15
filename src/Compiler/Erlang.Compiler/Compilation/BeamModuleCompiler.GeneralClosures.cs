@@ -361,8 +361,102 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // The checked tuple survives both calls. Sink its only projection to
+        // the closure, and reuse the second argument's slot for the first result.
+        private bool TryEmitProjectedCallbackTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
+                || function.IsInlineFailure || parentFunction is null || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match { Pattern: Pattern.Variable first, Value: Expr.Call { Arguments: [Expr.Variable a] } leftCall },
+                        Expr.Match { Pattern: Pattern.Variable second, Value: Expr.Call { Arguments: [Expr.Variable b] } rightCall },
+                        Expr.Call { Arguments: [Expr.Fun { SelfName: null } callback, var seed, Expr.Variable items] } tail
+                    ]
+                        }
+                    }]
+                || !ReadOnlyField(tuple, out int field, out var tag) || tuple.Items[field] is not Pattern.Variable projected
+                || !DistinctBindings(
+                    left,
+                    right,
+                    projected,
+                    first,
+                    second
+                )
+                || left.Name != a.Name || right.Name != b.Name || items.Name != first.Name
+                || !TryResolveOrdinaryCallTarget(leftCall, out var firstModule)
+                || !TryResolveOrdinaryCallTarget(rightCall, out var secondModule)
+                || !TryResolveOrdinaryCallTarget(tail, out var tailModule)
+                || !AttributeLiteral.TryNormalizeConstant(seed, out Term initial)
+                || callback.Clauses[0].Patterns.Count + 2 > BeamWire.MaximumArity)
+            {
+                return false;
+            }
+
+            var bindings = new[] { left, right, projected, first, second }
+                .ToDictionary(variable => variable.Name, _ => (Term)Nil.Value, StringComparer.Ordinal);
+            var captures = ClosureCaptures.Capture(callback, bindings);
+            if (captures.Count != 2 || !captures.ContainsKey(projected.Name) || !captures.ContainsKey(second.Name))
+            {
+                return false;
+            }
+
+            // A failed match must reach func_info before either producer runs.
+            owner.EmitRecordTest(
+                owner.nextLabel - 2,
+                XRegisterTag,
+                2,
+                tag,
+                tuple.Items.Count
+            );
+            peakSlot = Math.Max(peakSlot, 2);
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            var at = EmitBranchCall(leftCall with { Module = firstModule }, location);
+            owner.Op(Swap, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            at = EmitBranchCall(rightCall with { Module = secondModule }, at);
+            owner.EmitClosureAllocation(captures.Count, 1, 1);
+            EmitSavedTuplePart(
+                0,
+                field,
+                XRegisterTag,
+                1
+            );
+
+            // beam_core_to_ssa appends free variables in Core term order.
+            // The numeric match variable precedes the named call binding.
+            var previous = entryCaptureOrder;
+            entryCaptureOrder = new Dictionary<string, int> { [projected.Name] = 0, [second.Name] = 1 };
+            try
+            {
+                EmitGeneralClosure(callback, heapChecked: true,
+                    captureRegisters: new Dictionary<string, int> { [projected.Name] = 1, [second.Name] = 0 });
+            }
+            finally
+            {
+                entryCaptureOrder = previous;
+            }
+
+            ReloadOutgoingY(1, 2);
+            owner.EmitConstant(initial, 1);
+            EmitBranchTail(tail with { Module = tailModule }, 2, at);
+
+            return true;
+        }
+
         private bool TryEmitCapturedRecordPaths(FunctionDefinition function)
         {
+            if (TryEmitProjectedCallbackTail(function))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
                 || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [{ Guard: null, Body: Expr.Sequence sequence } row]
@@ -827,14 +921,14 @@ internal sealed partial class BeamModuleCompiler
                     Function: Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable input],
-                            Body: Expr.Binary
                             {
-                                Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
-                                Left: Expr.Variable variable
-                            } operation
-                        }]
+                                Guard: null, Patterns: [Pattern.Variable input],
+                                Body: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                                    Left: Expr.Variable variable
+                                } operation
+                            }]
                     } fun
                 } apply
                 || IsWildcard(input) || input.Name != variable.Name

@@ -16355,6 +16355,51 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongCaptureOrder = "Lifted arguments must follow Core free variable order and only proven boolean branches can omit failure.";
+
+    private static void VerifyCaptureOrder()
+    {
+        const string source = """
+            -module(capture_order).
+            -export([merge/3,check/4,unknown/4,reverse/3]).
+            merge(P,Q,{row,Left}) ->
+                Items = lists:reverse(P),
+                Right = lists:reverse(Q),
+                lists:foldl(fun(I,A) -> add(I,Left,Right,A) end, [], Items).
+            reverse(P,Q,{row,Zed}) ->
+                Items = lists:reverse(P),
+                Alpha = lists:reverse(Q),
+                lists:foldl(fun(I,A) -> add(I,Zed,Alpha,A) end, [], Items).
+            add(I,L,R,A) -> [{I,L,R}|A].
+            check(X,K,V,Vs) -> push(X orelse K == V orelse lists:member(K,Vs),K,V,Vs).
+            push(true,K,V,Acc) -> [{K,V}|Acc];
+            push(false,_,_,Acc) -> Acc.
+            unknown(X,K,V,Vs) -> open(X andalso V,K,V,Vs).
+            open(true,K,V,Acc) -> [{K,V}|Acc];
+            open(false,_,_,Acc) -> Acc.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "capture_order.erl"));
+        if (Value(Items(Body("merge").Single(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || Value(Items(Body("reverse").Single(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || Body("-merge/3-fun-0-").Count(i => Opcode(i) == Swap) != 2
+            || Body("-reverse/3-fun-0-").Count(i => Opcode(i) == Swap) != 2
+            || !Body("push").Any(i => Opcode(i) == ExactEqualTest)
+            || Body("push").Any(i => Opcode(i) == SelectValue || Opcode(i) == Move && Value(Items(i, "Operands").Last()) == 1)
+            || !Body("open").Any(i => Opcode(i) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongCaptureOrder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongBitTree = "Bitwise arithmetic must preserve repeated inputs and reuse dead registers after each operation.";
 
     private static void VerifyBitTree()
@@ -22270,6 +22315,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyCaptureOrder();
         VerifyBitTree();
         VerifyGuardTail();
         VerifyFieldInputs();
