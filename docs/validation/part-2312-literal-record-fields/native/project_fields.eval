@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=project_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+K={key,x,y},K=M:extract({box,{box,{inner,{box,on},K}}}),{K,off}=M:extract({box,{box,{inner,{box,off},K}}}),
+try M:extract({box,{box,{inner,bad,K}}}) of _->halt(1) catch error:{badrecord,bad}->ok end,
+{ok,v,[]}=M:compare({inner,v,other},none),{ok,v,[]}=M:compare({inner,v,3},3),
+{ok,v,[missing]}=M:compare({inner,v,none},<<2>>),{error,different}=M:compare({inner,v,3.0},3),
+io:format("ok~n"),halt().

@@ -15034,6 +15034,85 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFieldKeys = "Combine only constant pattern fields and keep the matched tuple available for fallback.";
+
+    private static void VerifyFieldKeys()
+    {
+        const string source = """
+            -module(field_keys).
+            -record(option,{id,mode=off,data}).
+            -record(packet,{key,body}).
+            -export([make/1,find/1,decode/1,variable/1]).
+            make(absent) -> absent;
+            make(X) when is_binary(X) -> #option{id={1,2,3},data=X}.
+            find(missing) -> absent;
+            find([]) -> absent;
+            find([#option{id={1,2,3},data=V}|_]) -> V;
+            find([_|T]) -> find(T).
+            decode(#packet{key={4,5,6},body=B}) ->
+                {yes,lists:duplicate(2,B)};
+            decode(#packet{key=K}) -> {no,{unknown,K}}.
+            variable(#packet{key={N,N,6}}) -> N;
+            variable(_) -> missing.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "field_keys.erl"));
+        var find = Body("find");
+        var decode = Body("decode");
+        if (Body("make").Any(i => Opcode(i) == Allocate)
+            || find.Count(i => Opcode(i) == GetList) != 1 || find.Any(i => Opcode(i) == TestArity)
+            || decode.Any(i => Opcode(i) == TestArity)
+            || !decode.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 0)
+            || !Body("variable").Any(i => Opcode(i) == TestArity))
+        {
+            throw new InvalidOperationException(WrongFieldKeys);
+        }
+
+        const string projected = """
+            -module(project_fields).
+            -record(box,{value}).
+            -record(inner,{left,right}).
+            -record(key,{a,b}).
+            -export([extract/1,compare/2,relay/1]).
+            extract(#box{value=B}) ->
+                I=B#box.value,
+                Flag=I#inner.left#box.value,
+                V=I#inner.right,
+                case {V,Flag} of
+                    {#key{},on} -> V;
+                    {_,_} -> {V,Flag}
+                end.
+            compare(#inner{}=I,A) -> check(I,A).
+            check(I,A) ->
+                #inner{left=L,right=R}=I,
+                B=project_fields:relay(R),
+                case {A,B} of
+                    {none,_} -> {ok,L,[]};
+                    {A,none} when is_binary(A) -> {ok,L,[missing]};
+                    {A,A} -> {ok,L,[]};
+                    _ -> {error,different}
+                end.
+            relay(V) -> V.
+            """;
+        code = Code(CodeGeneration.CompileBeamModule(projected, "project_fields.erl"));
+        var extract = Body("extract");
+        var check = Body("check");
+        if (extract.Any(i => Opcode(i) is Allocate or CaseEnd) || extract.Count(i => Opcode(i) == BadRecord) != 3
+            || extract.Count(i => Opcode(i) == PutTuple) != 1
+            || check.Any(i => Opcode(i) == TestArity) || check.Count(i => Opcode(i) == PutTuple) != 2)
+        {
+            throw new InvalidOperationException(WrongFieldKeys);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20446,6 +20525,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySpawnWait();
         VerifyRoutedFields();
         VerifyRowStack();
+        VerifyFieldKeys();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

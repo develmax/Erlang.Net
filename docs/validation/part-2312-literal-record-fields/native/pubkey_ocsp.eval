@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=pubkey_ocsp,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+undefined=M:get_nonce_extn(undefined),{'Extension',{1,3,6,1,5,5,7,48,1,2},asn1_DEFAULT,<<1,2>>}=M:get_nonce_extn(<<1,2>>),
+try M:get_nonce_extn(bad) of _->halt(1) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

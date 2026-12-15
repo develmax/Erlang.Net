@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2312 tests a single complex literal as a unit and keeps selector projections available for the failure path. [Validation](validation/part-2312-literal-record-fields/README.md).
+
 Part 2311 keeps the original tail for a failed second match and stages both record updates before either side effect. The OTP identifier join includes reference in the encoded mask. [Validation](validation/part-2311-record-stack-joins/README.md).
 
 Part 2310 preserves the whole lookup result on failed matches. Safe function calls depend on all incoming edges. [Validation](validation/part-2310-record-callback-dispatch/README.md).

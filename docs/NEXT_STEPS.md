@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2312-literal-record-fields/README.md).
+
 Continue with shared branch and call scheduling among 11 candidates. [Validation](validation/part-2311-record-stack-joins/README.md).
 
 Continue with ttb_et record stack updates among 12 candidates. [Validation](validation/part-2310-record-callback-dispatch/README.md).
