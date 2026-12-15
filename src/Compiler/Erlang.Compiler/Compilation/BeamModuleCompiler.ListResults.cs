@@ -10,6 +10,158 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitListInputColumn(FunctionDefinition function, int failure)
+        {
+            if (function.IsInlineFailure || owner.receiveScratchRegisters is not null || !CanEmitClosedTryTuple(function))
+            {
+                return false;
+            }
+
+            if (function.Clauses is [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [var first], Tail: Pattern.Variable rest }],
+                    Body: var body
+                }] && !IsWildcard(rest))
+            {
+                Pattern.Variable? alias = null;
+                if (first is AliasPattern pair && TryReadPatternAlias(pair, out var name, out var shape))
+                {
+                    alias = name;
+                    first = shape;
+                }
+
+                if (first is not Pattern.Literal value || alias is not null && !DistinctBindings(alias, rest))
+                {
+                    return false;
+                }
+
+                if (body is Expr.Call tail && MatchesVariables(tail.Arguments, rest)
+                    && TryResolveOrdinaryCallTarget(tail, out _))
+                {
+                    EmitHeadTest(value.Value);
+                    owner.MoveToX0(XRegisterTag, 2);
+                    EmitPreparedTail(tail, location);
+
+                    return true;
+                }
+
+                if (body is not Expr.List
+                    {
+                        Items: [Expr.Variable retained], Tail: Expr.Call
+                        {
+                            Arguments: [Expr.FunctionReference reference, Expr.Variable input, ..]
+                        } combine
+                    } || alias?.Name != retained.Name || input.Name != rest.Name
+                    || !entries.TryGetValue((reference.Name, reference.Arity), out int target)
+                    || !TryResolveOrdinaryCallTarget(combine, out _)
+                    || ReadConstantArguments(combine.Arguments.Skip(2)) is not { } constants)
+                {
+                    return false;
+                }
+
+                EmitHeadTest(value.Value);
+                owner.Op(AllocateHeap, BeamWire.UnsignedTag, 0);
+                owner.EmitClosureHeap(0, 3, 1);
+                owner.EmitDeclaredFunctionReference(reference, target, 0);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+                for (int i = constants.Length - 1; i >= 0; i--)
+                {
+                    owner.EmitConstant(constants[i], i + 2);
+                }
+
+                EmitBranchCall(combine, location);
+                EmitOwnedRecordHeap(2, 1);
+                EmitBranchCons(() => owner.LiteralOperand(value.Value), 0, 0);
+                owner.EmitFrameReturn(0);
+
+                return true;
+            }
+
+            // After the list test the cons itself is dead. Preserve the
+            // context before overwriting X1 and project the tail into Y0.
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable suffix }, Pattern.Variable context],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable source, Expr.Variable item, ..] } query,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal expected], Body: var done },
+                        { Guard: null, Patterns: [var fallback], Body: Expr.Call { Module: null, DynamicRemote: false } retry }
+                        ]
+                    }
+                },
+                { Guard: null, Patterns: [var empty, Erlang.Pattern.Variable or Erlang.Pattern.Any], Body: var exhausted }
+            ] || !DistinctBindings(head, suffix, context) || !IsEmptyListPattern(empty)
+                || source.Name != context.Name || item.Name != head.Name || retry.Function != function.Name
+                || !MatchesVariables(retry.Arguments, suffix, context)
+                || !IsWildcard(fallback) && fallback is not Erlang.Pattern.Any
+                || !TryResolveOrdinaryCallTarget(query, out _)
+                || ReadConstantArguments(query.Arguments.Skip(2)) is not { } options
+                || !entries.TryGetValue((function.Name, function.Arity), out int loop)
+                || !TryFoldSourceConstant(done, out var answer) || !TryFoldSourceConstant(exhausted, out var absent))
+            {
+                return false;
+            }
+
+            int nil = Label();
+            int more = Label();
+            owner.EmitNonemptyList(0, nil);
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            for (int i = options.Length - 1; i >= 0; i--)
+            {
+                owner.EmitConstant(options[i], i + 2);
+            }
+
+            ReloadOutgoingY(1, 0);
+            EmitBranchCall(query, location);
+            owner.Op(ExactEqualTest, LabelTag, more);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(expected.Value);
+            owner.EmitConstant(answer, 0);
+            owner.EmitFrameReturn(2);
+            Mark(more);
+            ReloadOutgoingY(1, 1);
+            ReloadOutgoingY(0, 0);
+            EmitTailLocal(owner.LocalCallTarget(retry.Function, 2, loop), 2, 2);
+            Mark(nil);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            owner.EmitLiteralReturn(absent);
+
+            return true;
+
+            void EmitHeadTest(Term literal)
+            {
+                // The function_clause exit still needs the incoming X0.
+                owner.EmitNonemptyList(0, failure);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    2
+                );
+                owner.Op(ExactEqualTest, LabelTag, failure);
+                owner.Operand(XRegisterTag, 1);
+                owner.LiteralOperand(literal);
+            }
+        }
+
         private bool TryEmitBoundedListPrefix(FunctionDefinition function, int failure)
         {
             if (function.Clauses is not [

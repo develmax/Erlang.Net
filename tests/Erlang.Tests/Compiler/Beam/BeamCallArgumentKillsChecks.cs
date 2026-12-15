@@ -14774,6 +14774,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongListColumns = "List tests must keep the failure input and save only the live tail and context.";
+
+    private static void VerifyListColumns()
+    {
+        const string source = """
+            -module(list_columns).
+            -export([read/1,make/1,contains/2,helper/1]).
+            read([9|Rest]) -> helper(Rest).
+            helper(X) -> {ok,X}.
+            make([tag=T|Rest]) ->
+                [T|lists:foldl(fun combine/2, Rest, [a,b])].
+            combine(X,Acc) -> [X|Acc].
+            contains([Needle|More],Text) ->
+                case re:run(Text,Needle,[{capture,none}]) of
+                    match -> true;
+                    _ -> contains(More,Text)
+                end;
+            contains([],_) -> false.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "list_columns.erl"));
+        var loop = Body("contains");
+        if (Body("read").Any(i => Opcode(i) == Allocate || Opcode(i) == AllocateHeap)
+            || !Body("make").Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 0)
+            || !loop.Any(i => Opcode(i) == GetList && (string)Property(Items(i, "Operands").Last(), "Kind") == "y")
+            || Array.FindIndex(loop, i => Opcode(i) == GetList) < Array.FindIndex(loop, i => Opcode(i) == Allocate))
+        {
+            throw new InvalidOperationException(WrongListColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongStagedRecordUpdates = "Record continuations must retain only the carrier after the last payload read.";
 
     private static void VerifyStagedRecordUpdates()
@@ -17532,6 +17571,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyConstructedRoots();
         VerifyRoutedFieldUpdates();
         VerifyStagedRecordUpdates();
+        VerifyListColumns();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

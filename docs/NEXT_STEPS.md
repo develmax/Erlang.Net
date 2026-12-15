@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with projected pair results and case failures on branching paths among 17 candidates. [Validation](validation/part-2263-list-column-lifetimes/README.md).
+
 Continue with list matching and tagged call results on branching paths among 17 candidates. [Validation](validation/part-2262-shared-record-continuations/README.md).
 
 Continue with record access and queue updates on branching paths among 17 candidates. [Validation](validation/part-2261-tagged-field-updates/README.md).

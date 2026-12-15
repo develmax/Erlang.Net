@@ -713,6 +713,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitClosureProductSeed(function)
                     || TryEmitScaledInputs(function, failure)
                     || TryEmitTaggedTakeRows(function, failure)
+                    || TryEmitListInputColumn(function, failure)
                     || TryEmitKeyedListScan(function, failure)
                     || TryEmitConsHeadPaths(function, failure)
                     || TryEmitMappedPairField(function)
