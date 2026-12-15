@@ -582,6 +582,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitCaughtReasonSelection(function)
                     || TryEmitTaggedListContinuation(function, failure)
                     || TryEmitMaskedListCursor(function)
+                    || TryEmitPartitionedConsRows(function, failure)
                     || TryEmitCountedHeadSelection(function, failure)
                     || TryEmitOrderedArithmeticProducts(function)
                     || TryEmitSegmentLoops(function, failure)

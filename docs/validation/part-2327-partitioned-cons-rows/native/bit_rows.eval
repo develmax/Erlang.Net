@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=bit_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{end_of_data,no,2}=M:accept([9,8],2,2,0),{remaining,no,1,3}=M:deny([9,9],2,3,0),{full,no,[8],1,0}=M:accept([8],1,0,0),
+{1,1,1,6}=M:accept([9,6],2,2,0),{'EXIT',{denied,{3,1,2}}}=(catch M:deny([3],1,2,0)),
+{'EXIT',{invalid,{2,2,6}}}=(catch M:accept([6,8],2,2,0)),{'EXIT',{badarith,_}}=(catch M:accept([9],2,bad,0)),
+{'EXIT',{function_clause,_}}=(catch M:deny([],1,1,0)),io:format("ok~n"),halt().
