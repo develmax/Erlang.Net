@@ -1,0 +1,13 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+  Call=fun(T)->case T of [{line,_},C|_]->lists:member(Opcode(C),[call,call_ext]);[C|_]->lists:member(Opcode(C),[call,call_ext]);_->false end end,
+  Walk=fun Match([{move,{x,_},{y,_}},{move,{x,_},{y,_}},{get_tuple_element,_,_,{x,0}}|T])->Call(T) orelse Match(T);
+    Match([{move,{y,Y},{x,1}},{get_tuple_element,{y,Y},_,{x,0}}|T])->Call(T) orelse Match(T);
+    Match([{get_tuple_element,{y,Y},_,{x,0}},{move,{y,Y},{x,1}}|T])->Call(T) orelse Match(T);
+    Match([_|T])->Match(T);Match([])->false end,
+    Walk(Ins) end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

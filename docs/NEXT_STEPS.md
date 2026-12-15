@@ -1,5 +1,7 @@
 # Next steps
 
+Check source line elimination, call return types and remaining stack copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
+
 Check projected tuple continuations after the generated call and complex comprehension sources. [Validation](validation/part-2343-list-send-effects/README.md).
 
 Check record tests before argument spills and repeated comparisons in the eight remaining candidates. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).

@@ -172,6 +172,96 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
+    // beam_ssa_codegen:prefer_xregs preserves the source of a spill
+    // until either register changes. A contiguous group of X-to-Y copies
+    // cannot overwrite an X input. Stop at the first other instruction.
+    private byte[]? ScheduleCopiedTupleInputs(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(GetTupleElement)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 1; index + 1 < body.Count; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: GetTupleElement,
+                    Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } saved, var field,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true } result]
+                })
+            {
+                continue;
+            }
+
+            int call = index + 1;
+            while (call < body.Count && body[call].Definition.Opcode == Line)
+            {
+                call++;
+            }
+
+            if (call == body.Count || body[call] is not
+                { Definition.Opcode: LocalCall or ExternalCall, Operands: [var arity, _] })
+            {
+                continue;
+            }
+
+            // Project the first argument before setup_args reloads the
+            // tuple itself. Both operations only read the saved tuple.
+            if (arity.Value == 2 && body[index - 1] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [var source, { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsOne: true }]
+                } && source == saved)
+            {
+                output.Write(code.Span[copied..body[index - 1].Offset]);
+                output.Write(code.Span[body[index].Offset..body[index + 1].Offset]);
+                output.Write(code.Span[body[index - 1].Offset..body[index].Offset]);
+                copied = body[index + 1].Offset;
+
+                continue;
+            }
+
+            for (int prior = index - 1; prior >= 0; prior--)
+            {
+                if (body[prior] is not
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } input,
+                        { Kind: BeamOperandParameters.Y, TypeIndex: null } destination]
+                    })
+                {
+                    break;
+                }
+
+                if (destination != saved)
+                {
+                    continue;
+                }
+
+                output.Write(code.Span[copied..body[index].Offset]);
+                output.WriteByte(GetTupleElement);
+                WriteRegister(output, input);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, field.Value);
+                WriteRegister(output, result);
+                copied = body[index + 1].Offset;
+                break;
+            }
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
     private static bool HasInitializedListCopySource(
         IReadOnlyList<BeamInstruction> body,
         int copy,

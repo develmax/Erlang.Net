@@ -16355,6 +16355,44 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongFieldInputs = "Use a surviving X copy only until the call and extract the field before loading a sibling argument.";
+
+    private static void VerifyFieldInputs()
+    {
+        const string source = """
+            -module(field_inputs).
+            -export([go/2]).
+            go(Reason,{A,B,L}=State) ->
+                _=[Pid ! {Tag,done} || {Tag,Pid} <- L],
+                pass(A,State),
+                consume(B),
+                exit(Reason).
+            pass(A,S) -> put(first,{A,S}).
+            consume(B) -> put(second,B).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "field_inputs.erl"));
+        var run = Body("go");
+        var reads = run.Select((op, index) => (op, index)).Where(item => Opcode(item.op) == GetTupleElement).ToArray();
+        if (reads.Length != 3
+            || (string)Property(Items(reads[0].op, "Operands").First(), "Kind") != "x"
+            || Value(Items(reads[0].op, "Operands").First()) != 1
+            || (string)Property(Items(reads[1].op, "Operands").First(), "Kind") != "y"
+            || Opcode(run[reads[1].index + 1]) != Move
+            || Value(Items(run[reads[1].index + 1], "Operands").Last()) != 1)
+        {
+            throw new InvalidOperationException(WrongFieldInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSendRows = "Retain effects of discarded generators without constructing output cells.";
 
     private static void VerifySendRows()
@@ -22150,6 +22188,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyFieldInputs();
         VerifySendRows();
         VerifyTupleLifetime();
         VerifyMapLoop();

@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=field_inputs,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={foo,bar,[{tag,self()}]},try M:go(stop,S) of _->error(accepted) catch exit:stop->ok end,
+receive {tag,done}->ok after 0->error(missing) end,{foo,S}=erase(first),bar=erase(second),
+try M:go(stop,invalid) of _->error(accepted) catch error:function_clause->ok end,
+try M:go(stop,{a,b,bad}) of _->error(accepted) catch error:{bad_generator,bad}->ok end,
+undefined=get(first),undefined=get(second),io:format("ok~n"),halt().

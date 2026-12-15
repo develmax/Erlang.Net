@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2344 reuses incoming tuple registers through consecutive stack spills and reads a saved tuple field before outgoing parallel copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
+
 Part 2343 retains send order in recursive list comprehensions while discarding unused output cells. [Validation](validation/part-2343-list-send-effects/README.md).
 
 Part 2342 retains a checked tuple across linear calls and delays field reads until argument or pair construction. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
