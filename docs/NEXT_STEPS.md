@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with frame width and delayed projections across calls in eight candidates. [Validation](validation/part-2339-independent-tail-fields/README.md).
+
 Continue with tuple field extraction order and delayed projections across calls in eight candidates. [Validation](validation/part-2338-record-callers/README.md).
 
 Continue with shared private record and tuple arguments in the eight remaining candidates. [Validation](validation/part-2337-selected-closures/README.md).

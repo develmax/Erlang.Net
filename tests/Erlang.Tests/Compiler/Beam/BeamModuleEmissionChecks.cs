@@ -1440,8 +1440,8 @@ internal static class BeamModuleEmissionChecks
             BeamEmissionFormat.GetTupleElement, 0x13, 0x10, 0x03
         ];
         ReadOnlySpan<byte> localTail = [
-            BeamEmissionFormat.GetTupleElement, 0x03, 0x10, 0x03,
             BeamEmissionFormat.GetTupleElement, 0x13, 0x10, 0x13,
+            BeamEmissionFormat.GetTupleElement, 0x03, 0x10, 0x03,
             BeamEmissionFormat.TailLocalCall, 0x20
         ];
         ReadOnlySpan<byte> released = [BeamEmissionFormat.Deallocate, 0x00, BeamEmissionFormat.Return];

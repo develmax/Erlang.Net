@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2339 reuses the existing tuple projection order pass and compact operand writer following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No dependency change. [Validation](validation/part-2339-independent-tail-fields/README.md).
+
 Part 2338 reuses the existing record proof and projection flow following Apache-2.0 OTP beam_ssa_type and beam_types. No dependency change. [Validation](validation/part-2338-record-callers/README.md).
 
 Part 2337 reuses closure capture analysis, tuple state proofs, error arms and frame code following OTP beam_core_to_ssa, beam_types, beam_ssa_pre_codegen and beam_ssa_codegen under Apache-2.0. No dependency change. [Validation](validation/part-2337-selected-closures/README.md).

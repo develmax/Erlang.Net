@@ -16355,6 +16355,54 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongFieldOrder = "Independent tail projections must keep their input registers until the final argument permutation.";
+
+    private static void VerifyFieldOrder()
+    {
+        const string source = """
+            -module(field_order).
+            -export([run/2,known/2,checked/2,both/2,reverse/2,mixed/2,trip/3]).
+            -record(cell,{key,tail}).
+            run(X,V) -> pair(X,#cell{key=V}).
+            pair(#cell{key=A},#cell{key=B}) -> combine(A,B).
+            known(V,X) -> other(#cell{key=V},X).
+            other(#cell{key=A},#cell{key=B}) -> combine(A,B).
+            checked(#cell{key=A},#cell{key=B}) -> combine(A,B).
+            both(A,B) -> proven(#cell{key=A},#cell{key=B}).
+            proven(#cell{key=A},#cell{key=B}) -> combine(A,B).
+            reverse(#cell{key=A},#cell{key=B}) -> combine(B,A).
+            mixed(X,V) -> distinct(X,#cell{tail=V}).
+            distinct(#cell{key=A},#cell{tail=B}) -> combine(A,B).
+            trip(X,V,Y) -> three(X,#cell{key=V},Y).
+            three(#cell{key=A},#cell{key=B},#cell{key=C}) -> combine3(A,B,C).
+            combine(A,B) -> {A,B}.
+            combine3(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "field_order.erl"));
+        foreach (string name in new[] { "pair", "other", "checked", "proven", "distinct", "reverse", "three" })
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+            var body = Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+            int next = (int)Property(fn, "Arity");
+            foreach (var projection in body.Where(item => Opcode(item) == GetTupleElement))
+            {
+                var operands = Items(projection, "Operands").ToArray();
+                next--;
+                if (Value(operands[0]) != next || Value(operands[2]) != next)
+                {
+                    throw new InvalidOperationException(WrongFieldOrder);
+                }
+            }
+
+            if (next != 0 || body.Any(item => Opcode(item) == Swap) != (name == "reverse"))
+            {
+                throw new InvalidOperationException(WrongFieldOrder);
+            }
+        }
+    }
+
     private const string WrongRecordCycles = "Private record arguments must retain the same tag on every recursive and exceptional path.";
 
     private static void VerifyRecordCycles()
@@ -21928,6 +21976,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyFieldOrder();
         VerifyRecordCycles();
         VerifyTransformCalls();
         VerifyCaughtRows();

@@ -33,6 +33,34 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            if (SsaTypeInferenceEnabled && source is { Kind: BeamOperandParameters.X, Value.IsZero: true }
+                && ReadIndependentTailFields(body, start) is { } fields)
+            {
+                output.Write(code.Span[copied..body[start].Offset]);
+                // Sinking independent definitions to the same call inserts
+                // each at the front. Keep the original inputs until read.
+                for (int index = fields.Count - 1; index >= 0; index--)
+                {
+                    var operands = body[start + index].Operands;
+                    output.WriteByte(GetTupleElement);
+                    WriteRegister(output, operands[0]);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, operands[1].Value);
+                    WriteRegister(output, operands[0]);
+                }
+
+                if (fields.Exchange)
+                {
+                    output.WriteByte(Swap);
+                    WriteRegister(output, body[start].Operands[0]);
+                    WriteRegister(output, body[start + 1].Operands[0]);
+                    highestOpcode = Math.Max(highestOpcode, Swap);
+                }
+
+                copied = body[fields.End].Offset;
+                start = fields.End - 1;
+                continue;
+            }
+
             int end = start + 1;
             bool ordered = true;
             while (end + 1 < body.Count && body[end] is
@@ -70,6 +98,52 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private static (int Count, int End, bool Exchange)? ReadIndependentTailFields(
+        IReadOnlyList<BeamInstruction> body,
+        int start
+    )
+    {
+        // Each tuple must be a distinct incoming argument, and each field
+        // must replace just that argument. No label or test can intervene.
+        int end = start;
+        while (end < body.Count && body[end] is
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } input, _, var result]
+            } && input.Value == end - start && result == input)
+        {
+            end++;
+        }
+
+        int count = end - start;
+        bool exchange = false;
+        if (count == 0 && start + 3 < body.Count
+            && body[start].Operands[2] is { Kind: BeamOperandParameters.X, TypeIndex: null } temporary
+            && temporary.Value >= 2 && body[start + 1] is
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsOne: true } second, _, var first]
+            } && first == body[start].Operands[0]
+            && body[start + 2] is { Definition.Opcode: Move, Operands: [var saved, var destination] }
+            && saved == temporary && destination == second)
+        {
+            // The temporary holds the first field until the second tuple
+            // has been consumed. Only the two result registers survive.
+            count = 2;
+            end = start + 3;
+            exchange = true;
+        }
+
+        if (count < 2 || end >= body.Count
+            || body[end] is not { Definition.Opcode: TailLocalCall or TailExternalCall, Operands: [var arity, _] }
+            || arity.Value != count)
+        {
+            return null;
+        }
+
+        return (count, end, exchange);
     }
 
     private static bool AreIndependentTupleProjections(
