@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2328 retains the tuple across append only when every producer returns the required width. The original input is available to the failure clause. [Validation](validation/part-2328-retained-tuple-appends/README.md).
+
 Part 2327 retains the original list until the partition is selected. Only known boolean inputs allow the second mode to be implicit. [Validation](validation/part-2327-partitioned-cons-rows/README.md).
 
 Part 2326 checks the mask before allocating. A conflicting tag invalidates its own size proof only. [Validation](validation/part-2326-masked-list-cursors/README.md).

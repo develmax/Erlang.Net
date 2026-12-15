@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=append_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[c,b,a]=M:collect([],[b,c],0,[a]),{endkey,4,[q],1,[{k,5,p},a]}=M:collect([{k,add,5},{endkey,stop,4}],[p,q],0,[a]),
+[q,{k,5,p}]=M:collect([{k,add,5}],[p,q],0,[]),
+W=[{a,stop,2},b],{'EXIT',{bad,W}}=(catch M:collect(W,[],0,[])),
+{'EXIT',{bad,[a]}}=(catch M:collect([a],[],0,[])),
+{'EXIT',{bad,not_list}}=(catch M:collect(not_list,[],0,[])),
+io:format("ok~n"),halt().

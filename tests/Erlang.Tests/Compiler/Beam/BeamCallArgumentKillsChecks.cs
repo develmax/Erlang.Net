@@ -15886,6 +15886,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongAppendRows = "Retain the triple across concatenation, keep the failure input and rotate the terminal arguments in place.";
+
+    private static void VerifyAppendRows()
+    {
+        const string source = """
+            -module(append_rows).
+            -export([collect/4]).
+            collect([],Vals,_,Acc) ->
+                lists:reverse(Vals) ++ Acc;
+            collect([{Key,stop,N}],Vals,K,Acc) ->
+                finish(Key,N,Vals,K,Acc);
+            collect([{Key,add,N}|Rs],Vals,K,Acc) ->
+                {Front,Remaining,Next}=split(Key,N,Vals,K,[]),
+                collect(Rs,Remaining,Next,Front++Acc);
+            collect(Rows,_,_,_) -> exit({bad,Rows}).
+            finish(A,B,C,D,E) -> {A,B,C,D,E}.
+            split(A,B,[C|Cs],D,E) -> {[{A,B,C}|E],Cs,D+1}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "append_rows.erl"));
+        var scan = Body("collect", 4);
+        if (scan.Count(i => Opcode(i) == SelectValue) != 1
+            || scan.Count(i => Opcode(i) == GetList) != 1
+            || scan.Count(i => Opcode(i) == Swap) != 3
+            || scan.Count(i => Opcode(i) == GetTupleElement && (string)Property(Items(i, "Operands").First(), "Kind") == "y") != 2)
+        {
+            throw new InvalidOperationException(WrongAppendRows);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21312,6 +21350,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtSelection();
         VerifyShiftCursor();
         VerifyBitRows();
+        VerifyAppendRows();
         VerifyTaggedContinuations();
         VerifyDigits();
         VerifySelectedPath();

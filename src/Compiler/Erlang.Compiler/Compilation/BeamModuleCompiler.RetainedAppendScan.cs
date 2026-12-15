@@ -37,6 +37,200 @@ internal sealed partial class BeamModuleCompiler
             EmitAppend();
         }
 
+        // The terminal and recursive rows share the head tuple, but
+        // only the terminal edge consumes the entire list. Keep the
+        // original X0 available to the final catch-all until selection.
+        private bool TryEmitRetainedTupleAppend(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var nil, Erlang.Pattern.Variable seq, Erlang.Pattern.Variable ignored, Erlang.Pattern.Variable baseAcc],
+                    Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append,
+                        Left: Expr.Call { DynamicRemote: false, Module: ListModuleNames.Module, Function: ListModuleNames.Reverse } reverse,
+                        Right: Expr.Variable end
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Tuple
+                        { Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Literal { Value: Atom stop }, Erlang.Pattern.Variable count] }], Tail: null
+                    },
+                            Erlang.Pattern.Variable values, Erlang.Pattern.Variable state, Erlang.Pattern.Variable acc],
+                    Body: Expr.Call terminal
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Tuple
+                        { Items: [Erlang.Pattern.Variable first, Erlang.Pattern.Literal { Value: Atom more }, Erlang.Pattern.Variable last] }], Tail: Erlang.Pattern.Variable tail
+                    },
+                            Erlang.Pattern.Variable data, Erlang.Pattern.Variable context, Erlang.Pattern.Variable saved],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable front, Erlang.Pattern.Variable rest, Erlang.Pattern.Variable next] },
+                            Value: Expr.Call { Arguments: [Expr.Variable a, Expr.Variable b, Expr.Variable c, Expr.Variable d, var empty] } split
+                        },
+                            Expr.Call
+                        {
+                            Arguments: [Expr.Variable list, Expr.Variable remainder, Expr.Variable updated,
+                                Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Variable lhs, Right: Expr.Variable rhs } append]
+                        } recur]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input, ..],
+                    Body: Expr.Call
+                    {
+                        Function: AutoImportNames.Exit,
+                        Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable original] }]
+                    } exit
+                } fallback]
+                || !IsEmptyListPattern(nil) || !DistinctBindings(seq, baseAcc) || ignored.Name == seq.Name || ignored.Name == baseAcc.Name
+                || !MatchesVariables(reverse.Arguments, seq) || end.Name != baseAcc.Name
+                || !DistinctBindings(
+                    key,
+                    count,
+                    values,
+                    state,
+                    acc
+                ) || stop.Equals(more)
+                || !MatchesVariables(
+                    terminal.Arguments,
+                    key,
+                    count,
+                    values,
+                    state,
+                    acc
+                )
+                || !DistinctBindings(
+                    first,
+                    last,
+                    tail,
+                    data,
+                    context,
+                    saved,
+                    front,
+                    rest,
+                    next
+                )
+                || a.Name != first.Name || b.Name != last.Name || c.Name != data.Name || d.Name != context.Name || !IsNilExpression(empty)
+                || list.Name != tail.Name || remainder.Name != rest.Name || updated.Name != next.Name || lhs.Name != front.Name || rhs.Name != saved.Name
+                || !HasOrdinaryClosedTryTarget(terminal) || !HasOrdinaryClosedTryTarget(split) || !HasFixedTupleCallResult(split, 3)
+                || !HasOrdinaryClosedTryTarget(recur) || recur.Function != function.Name
+                || !HasUnconditionalParameters(fallback) || IsWildcard(input) || original.Name != input.Name || !owner.ResolvesErlangBif(exit))
+            {
+                return false;
+            }
+
+            int emptyList = Label();
+            int invalid = Label();
+            bool terminalFirst = TermOrder.Compare(stop, more, exact: true) > 0;
+            int firstArm = Label();
+            int secondArm = Label();
+            owner.EmitNonemptyList(0, emptyList);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                4,
+                XRegisterTag,
+                5
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                4,
+                3,
+                invalid
+            );
+            owner.EmitTuplePart(4, 0, 6);
+            owner.EmitTuplePart(4, 1, 7);
+            owner.EmitTuplePart(4, 2, 4);
+            owner.Op(SelectValue, XRegisterTag, 7);
+            owner.EmitMembershipSelectTable(invalid, [(terminalFirst ? more : stop, secondArm), (terminalFirst ? stop : more, firstArm)]);
+            Mark(firstArm);
+            EmitArm(terminalFirst);
+            Mark(secondArm);
+            EmitArm(!terminalFirst);
+            Mark(emptyList);
+            owner.EmitNilTest(XRegisterTag, 0, invalid);
+            EmitFrameAllocation(function.Arity, 1);
+            SaveOutgoingX(3, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(reverse, location);
+            ReloadOutgoingY(0, 1);
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Append, 2));
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            Mark(invalid);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(tag.Name)), (XRegisterTag, 0));
+            owner.EmitCallLine(exit, location);
+            owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, exit.Function, 1));
+
+            return true;
+
+            void EmitArm(bool isTerminal)
+            {
+                if (isTerminal)
+                {
+                    owner.EmitNilTest(XRegisterTag, 5, invalid);
+                    // The last projection takes the first argument of the
+                    // shifted range. Rotate from the last retained input.
+                    for (int to = function.Arity - 1; to > 0; to--)
+                    {
+                        owner.Op(Swap, XRegisterTag, to == 1 ? function.Arity : to - 1);
+                        owner.Operand(XRegisterTag, to);
+                    }
+                    owner.MoveToX0(XRegisterTag, 6);
+                    int finish = owner.LocalCallTarget(terminal.Function, 5, entries[(terminal.Function, 5)]);
+                    EmitTailLocal(finish, 5, null);
+
+                    return;
+                }
+
+                EmitFrameAllocation(7, 2);
+                SaveOutgoingX(5, 0);
+                SaveOutgoingX(3, 1);
+                owner.EmitArgumentMoves([(3, 2), (2, 1), (1, 4)], []);
+                owner.EmitConstant(Nil.Value, 4);
+                owner.MoveToX0(XRegisterTag, 6);
+                var at = EmitBranchCall(split, location);
+                owner.EmitTuplePart(0, 0, 1);
+                ReloadOutgoingY(1, 2);
+                SaveOutgoingX(0, 1);
+                owner.EmitArgumentMoves([(0, 1), (1, 2)], []);
+                EmitRetainedAppend(append, at);
+                EmitSavedTuplePart(
+                    1,
+                    1,
+                    XRegisterTag,
+                    1
+                );
+                EmitSavedTuplePart(
+                    1,
+                    2,
+                    XRegisterTag,
+                    2
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    3
+                );
+                ReloadOutgoingY(0, 0);
+                int entry = owner.LocalCallTarget(function.Name, function.Arity, entries[(function.Name, function.Arity)]);
+                EmitTailLocal(entry, function.Arity, 2);
+            }
+        }
+
         private bool TryEmitRetainedAppendScan(FunctionDefinition function, int failure)
         {
             if (function.IsInlineFailure || !CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
