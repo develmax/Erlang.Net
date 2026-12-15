@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2386 matched 1565/1649 normalized functions, 42/48 files plus 64/64 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2386-notified-products/README.md).
+
 Part 2385 matched 1563/1649 normalized functions, 42/48 files plus 27/27 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2385-fallback-lifetimes/README.md).
 
 Part 2384 matched 1560/1649 normalized functions, 41/48 files plus 22/22 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2384-projected-map/README.md).

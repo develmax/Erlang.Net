@@ -1,5 +1,7 @@
 # Next steps
 
+Trace monitor references through lists in private record fields. [Validation](validation/part-2386-notified-products/README.md).
+
 Extend the proven pair continuation to callbacks between projection and the final consumer. [Validation](validation/part-2385-fallback-lifetimes/README.md).
 
 Audit values retained across retry paths, binary concatenation and error construction. [Validation](validation/part-2384-projected-map/README.md).

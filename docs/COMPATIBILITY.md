@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2386 checks the following behavior. The fixture checks an invalid selector, a mismatched closing result, the effects on the early path and both successful consumers. The isolated preloaded module smoke covers a nonexistent module, invalid arguments and a pending lambda. It does not force a purge of an active process. [Validation](validation/part-2386-notified-products/README.md).
+
 Part 2385 checks the following behavior. The fixture checks cached and missing values, setup effects, success, wrong cases, conversion failure, two retry choices, preserved errors, both conditional logging outcomes and a binary append. Public calls check the cached value, invalid paths and a failed lookup including cause and stack line. The Windows VM does not execute the macOS branch. [Validation](validation/part-2385-fallback-lifetimes/README.md).
 
 Part 2384 checks the following behavior. Fixture checks both literal cases, all tagged arities, badmap, missing and unexpected keys and malformed input. Public calls exercise both constants, all tagged descriptions, missing cause and empty stack. [Validation](validation/part-2384-projected-map/README.md).

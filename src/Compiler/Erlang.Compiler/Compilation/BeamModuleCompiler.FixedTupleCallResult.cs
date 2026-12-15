@@ -169,8 +169,328 @@ internal sealed partial class BeamModuleCompiler
 
         // In a boolean branch the bypass can still need an input that dies
         // in the call on the other edge. Split their trim epochs at the branch.
+        // Keep the selector in its saved register across an intervening
+        // notification. When the closing call consumes a field, split off
+        // its sibling before the notification. Otherwise sink both reads.
+        private bool TryEmitNotifiedProduct(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable from, Pattern.Variable id, Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Variable select, Value: Expr.Call { Arguments: [Expr.Variable lookup, var start] } prepare },
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable token, Value: Expr.Call
+                            {
+                                Arguments: [
+                        var eventName, Expr.Variable sender, Expr.Variable identity, var initial]
+                            } notify
+                        },
+                    Expr.Case { Value: Expr.Variable decision, Clauses.Count: 2 } choice]
+                    }
+                }]
+                || !DistinctBindings(
+                    key,
+                    from,
+                    id,
+                    state,
+                    select,
+                    token
+                )
+                || key.Name != lookup.Name || sender.Name != from.Name || identity.Name != id.Name || decision.Name != select.Name
+                || !TryFoldSourceConstant(start, out var startValue) || !TryFoldSourceConstant(eventName, out var eventValue)
+                || !TryFoldSourceConstant(initial, out var initialValue)
+                || !TryResolveOrdinaryCallTarget(prepare, out _) || !TryResolveOrdinaryCallTarget(notify, out _))
+            {
+                return false;
+            }
+
+            Expr? yes = null;
+            Expr? no = null;
+            foreach (var row in choice.Clauses)
+            {
+                if (row is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom which }] })
+                {
+                    return false;
+                }
+
+                if (which.Name == ErlangBooleanAtoms.True)
+                {
+                    yes = row.Body;
+                }
+                else if (which.Name == ErlangBooleanAtoms.False)
+                {
+                    no = row.Body;
+                }
+            }
+
+            if (no is not Expr.Sequence { Items: [var skip, Expr.Tuple { Items: [var early, Expr.Variable kept] }] }
+                || kept.Name != state.Name || !TryFoldSourceConstant(early, out var constant)
+                || yes is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Tuple { Items: [Pattern.Variable first, Pattern.Variable second] },
+                        Value: Expr.Call
+                        {
+                            Arguments: [Expr.Call { DynamicRemote: false, Arguments.Count: 0 } seed,
+                            Expr.Variable input, var mode, Expr.Variable remaining]
+                        } produce
+                    },
+                    var done, ..]
+                } branch
+                || !DistinctBindings(
+                    key,
+                    from,
+                    id,
+                    state,
+                    select,
+                    token,
+                    first,
+                    second
+                )
+                || input.Name != key.Name || remaining.Name != state.Name || !TryFoldSourceConstant(mode, out var flag)
+                || !HasOrdinaryClosedTryTarget(produce) || !HasFixedTupleCallResult(produce, 2)
+                || seed.Module is null && !TryResolveOrdinaryCallTarget(seed, out _)
+                || !Notification(skip, out var skipped, out var skipEvent)
+                || !Notification(done, out var completed, out var completeEvent))
+            {
+                return false;
+            }
+
+            Expr.Match? check = null;
+            Expr.Call consumer;
+            Term? expected = null;
+            Term? argument = null;
+            Term? tag = null;
+            if (branch.Items is [_, _, Expr.Match
+                {
+                    Pattern: Pattern.Literal literal,
+                    Value: Expr.Call { Arguments: [Expr.Variable target, var operand] } checkedCall
+                } match,
+                    Expr.Tuple { Items: [Expr.Tuple { Items: [Expr.Literal wrap, Expr.Variable payload] }, Expr.Variable saved] }]
+                && target.Name == key.Name && payload.Name == first.Name && saved.Name == second.Name
+                && TryFoldSourceConstant(operand, out argument))
+            {
+                check = match;
+                consumer = checkedCall;
+                expected = literal.Value;
+                tag = wrap.Value;
+            }
+            else if (branch.Items is [_, _, Expr.Tuple { Items: [Expr.Call call, Expr.Variable survivor] }]
+                && survivor.Name == second.Name && MatchesVariables(call.Arguments, key, first))
+            {
+                consumer = call;
+            }
+            else
+            {
+                return false;
+            }
+
+            if (!TryResolveOrdinaryCallTarget(consumer, out _))
+            {
+                return false;
+            }
+
+            int success = Label();
+            int bypass = Label();
+            int invalid = Label();
+            int mismatch = check is null ? 0 : Label();
+            EmitBranchFrame(function.Arity, 2);
+            owner.EmitConstant(startValue, 1);
+            var at = EmitBranchCall(prepare, location);
+            ReloadOutgoingY(4, 1);
+            SaveOutgoingX(0, 1);
+            ReloadOutgoingY(3, 2);
+            owner.EmitConstant(initialValue, 3);
+            owner.EmitConstant(eventValue, 0);
+            at = EmitBranchCall(notify, at);
+            SaveOutgoingX(0, 0);
+            owner.Op(SelectValue, YRegisterTag, 1);
+            owner.EmitMembershipSelectTable(invalid, [(Term.A(ErlangBooleanAtoms.False), bypass), (Term.A(ErlangBooleanAtoms.True), success)]);
+            Mark(success);
+            PreserveAndTrim(
+                0,
+                1,
+                1,
+                5
+            );
+            var producedAt = EmitBranchCall(seed, at);
+            owner.EmitConstant(flag, 2);
+            ReloadOutgoingY(1, 3);
+            ReloadOutgoingY(4, 1);
+            if (check is null)
+            {
+                owner.InitStackSlot(1);
+            }
+            else
+            {
+                PreserveAndTrim(
+                    0,
+                    1,
+                    1,
+                    4
+                );
+            }
+
+            producedAt = EmitBranchCall(produce, producedAt);
+            if (check is null)
+            {
+                owner.EmitTuplePart(
+                    0,
+                    1,
+                    1,
+                    outputTag: YRegisterTag
+                );
+                ReloadOutgoingY(2, 2);
+                ReloadOutgoingY(3, 1);
+                SaveOutgoingX(0, 3);
+                ReloadOutgoingY(0, 3);
+                PreserveAndTrim(
+                    1,
+                    2,
+                    2,
+                    3
+                );
+            }
+            else
+            {
+                ReloadOutgoingY(1, 2);
+                ReloadOutgoingY(2, 1);
+                SaveOutgoingX(0, 2);
+                ReloadOutgoingY(0, 3);
+                EmitRangeTrim(2, 2);
+            }
+
+            owner.EmitConstant(completeEvent, 0);
+            var closingAt = EmitBranchCall(completed, producedAt);
+            if (check is null)
+            {
+                EmitSavedTuplePart(
+                    1,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                ReloadOutgoingY(2, 0);
+                PreserveAndTrim(
+                    0,
+                    2,
+                    2,
+                    1
+                );
+                EmitBranchCall(consumer, closingAt);
+                EmitOwnedRecordHeap(3, 1);
+            }
+            else
+            {
+                owner.EmitConstant(argument!, 1);
+                ReloadOutgoingY(1, 0);
+                PreserveAndTrim(
+                    0,
+                    1,
+                    1,
+                    1
+                );
+                EmitBranchCall(consumer, closingAt);
+                EmitColumnComparison(0, expected!, mismatch);
+                EmitOwnedRecordHeap(6, 0);
+                EmitSavedTuplePart(
+                    0,
+                    0,
+                    XRegisterTag,
+                    0
+                );
+                EmitSavedTuplePart(
+                    0,
+                    1,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(tag!);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(check is null ? YRegisterTag : XRegisterTag, check is null ? 0 : 1);
+            owner.EmitFrameReturn(1);
+            Mark(bypass);
+            ReloadOutgoingY(3, 2);
+            ReloadOutgoingY(4, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                3
+            );
+            PreserveAndTrim(
+                2,
+                5,
+                5,
+                1
+            );
+            owner.EmitConstant(skipEvent, 0);
+            EmitBranchCall(skipped, at);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(constant);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            if (check is not null)
+            {
+                EmitBinaryDetailBadMatch(mismatch, check, consumer);
+            }
+
+            Mark(invalid);
+            if (CaseSourceLocation(choice) is { } source)
+            {
+                owner.EmitLine(source);
+            }
+
+            owner.Op(CaseEnd, YRegisterTag, 1);
+
+            return true;
+
+            bool Notification(Expr body, out Expr.Call effect, out Term message)
+            {
+                effect = DiscardedCall(body)!;
+                message = null!;
+
+                return effect is { Arguments: [var value, Expr.Variable recipient, Expr.Variable reference, Expr.Variable previous] }
+                    && recipient.Name == from.Name && reference.Name == id.Name && previous.Name == token.Name
+                    && TryFoldSourceConstant(value, out message) && TryResolveOrdinaryCallTarget(effect, out _);
+            }
+
+            void PreserveAndTrim(
+                int sourceSlot,
+                int destination,
+                int count,
+                int left
+            )
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    sourceSlot,
+                    YRegisterTag,
+                    destination
+                );
+                EmitRangeTrim(count, left);
+            }
+        }
+
         private bool TryEmitBranchProduct(FunctionDefinition function)
         {
+            if (function.Arity == 4 && TryEmitNotifiedProduct(function))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
                     {

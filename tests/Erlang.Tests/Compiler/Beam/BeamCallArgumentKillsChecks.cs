@@ -16958,6 +16958,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongEffectPairs = "Retain the selector through the notification and sink proven pair projections.";
+
+    private static void VerifyEffectPairs()
+    {
+        const string source = """
+            -module(effect_pairs).
+            -export([combine/4,checked/4,prepare/2,seed/0,finish/2]).
+            combine(Key,Owner,Id,State) ->
+                Choice = ?MODULE:prepare(Key,start),
+                Ticket = update(beginning,Owner,Id,initial),
+                case Choice of
+                    false ->
+                        _ = update(next,Owner,Id,Ticket),
+                        {skipped,State};
+                    true ->
+                        {Action,NewState} = build(?MODULE:seed(),Key,a,State),
+                        _ = update(next,Owner,Id,Ticket),
+                        {?MODULE:finish(Key,Action),NewState}
+                end.
+            checked(Key,Owner,Id,State) ->
+                Choice = ?MODULE:prepare(Key,start),
+                Ticket = update(beginning,Owner,Id,initial),
+                case Choice of
+                    false ->
+                        _ = update(next,Owner,Id,Ticket),
+                        {{a,b},State};
+                    true ->
+                        {Action,NewState} = build(?MODULE:seed(),Key,b,State),
+                        _ = update(next,Owner,Id,Ticket),
+                        ok = ?MODULE:finish(Key,done),
+                        {{complete,Action},NewState}
+                end.
+            prepare(K,start) -> K.
+            update(Event,Owner,Id,Previous) -> put(Event,{Owner,Id,Previous}).
+            seed() -> 42.
+            build(Seed,Key,How,State) -> {{Seed,Key,How},[done|State]}.
+            finish(_,done) -> get(reply);
+            finish(_,Action) -> Action.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "effect_pairs.erl"));
+        var checkedPair = Body("checked");
+        var combined = Body("combine");
+        if (checkedPair.Count(op => Opcode(op) == TrimFrame) != 5
+            || combined.Count(op => Opcode(op) == TrimFrame) != 4
+            || new[] { checkedPair, combined }.Any(body =>
+                body.Any(op => Opcode(op) == TestArity)
+                || !body.Any(op => Opcode(op) == CaseEnd && (string)Property(Items(op, "Operands").First(), "Kind") == "y")))
+        {
+            throw new InvalidOperationException(WrongEffectPairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongEffectPairs);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24579,6 +24641,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetryRows();
         VerifyProjectionMap();
         VerifyJoinedRetry();
+        VerifyEffectPairs();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
