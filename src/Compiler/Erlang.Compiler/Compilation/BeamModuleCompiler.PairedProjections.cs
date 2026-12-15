@@ -240,26 +240,210 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private bool TryEmitProjectedTupleReplacement(FunctionDefinition function)
+        private sealed record NestedPayload(Atom Outer, Atom Inner, Erlang.Pattern Value);
+
+        private static NestedPayload? ReadNestedPayload(Clause clause)
+        {
+            if (clause is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [
+                    Pattern.Literal { Value: Atom outer }, Pattern.Tuple
+                        {
+                            Items: [
+                        Pattern.Literal { Value: Atom inner }, var value]
+                        }]
+                    }]
+                })
+            {
+                return null;
+            }
+
+            return new(outer, inner, value);
+        }
+
+        private void EmitNestedPayload(NestedPayload payload, int alternative, int invalid)
+        {
+            // The atom arm accepts only non-tuples. A failed inner tag
+            // must report the original selector, so leave X0 untouched.
+            owner.Op(IsTuple, LabelTag, alternative);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                2,
+                payload.Outer,
+                invalid,
+                TupleTypeBits
+            );
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitRecordTest(
+                invalid,
+                XRegisterTag,
+                1,
+                payload.Inner,
+                2
+            );
+        }
+
+        private bool TryEmitNestedPayloadChoice(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
                 {
-                    Guard: null, Patterns: [Pattern.Variable input], Body: Expr.Case
+                    Guard: null, Patterns: [var shape],
+                    Body: Expr.Case
                     {
-                        Value: Expr.Call { Arguments: [Expr.Variable source] } read,
-                        Clauses: [
-                        { Guard: null, Patterns: [Pattern.Tuple tuple], Body: Expr.Tuple updated },
-                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable same }
-                    ]
-                    }
-                }
-            ] || !DistinctBindings(input, other) || source.Name != input.Name || same.Name != other.Name
-                || !TryResolveOrdinaryCallTarget(read, out _) || tuple.Items.Count != updated.Items.Count
-                || tuple.Items.Count < 2 || tuple.Items.Count >= FirstReservedXRegister)
+                        Value: Expr.Call { Arguments: [var key, var index, Expr.Variable values] } call,
+                        Clauses: [var hit, .., var miss]
+                    } choice
+                }]
+                || ReadNestedPayload(hit) is not { } payload
+                || miss is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom absent }] }
+                || !TryFoldSourceConstant(key, out var selector) || !TryFoldSourceConstant(index, out var position)
+                || !TryResolveOrdinaryCallTarget(call, out _))
             {
                 return false;
             }
 
+            if (choice.Clauses.Count == 2 && ReadEventRecord(shape) is { Alias: { } original, Fields.Count: 2 } record
+                && record.Count < RecordUpdateArityLimit && record.Fields.TryGetValue(values.Name, out int source)
+                && payload.Value is Pattern.Variable selected && !IsWildcard(selected) && selected.Name != original.Name
+                && !record.Fields.ContainsKey(selected.Name) && miss.Body is Expr.Variable same && same.Name == original.Name
+                && hit.Body is Expr.RecordUpdate
+                {
+                    Value: Expr.Variable target, Fields: [
+                    { Value: Expr.Call { Arguments: [Expr.Variable prior, Expr.Variable value] } combine } field]
+                } update
+                && target.Name == original.Name && update.Name == record.Tag.Name && update.Arity == record.Count
+                && record.Fields.TryGetValue(prior.Name, out int saved) && saved != source && value.Name == selected.Name
+                && TryResolveOrdinaryCallTarget(combine, out _))
+            {
+                int failure = owner.nextLabel - 2;
+                int no = Label();
+                int invalid = Label();
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    0,
+                    record.Tag,
+                    record.Count
+                );
+                EmitFrameAllocation(1, 1);
+                SaveOutgoingX(0, 0);
+                owner.EmitTuplePart(0, source, 2);
+                owner.EmitConstant(position, 1);
+                owner.EmitConstant(selector, 0);
+                var at = EmitBranchCall(call, location);
+                EmitNestedPayload(payload, no, invalid);
+                owner.EmitTuplePart(1, 1, 1);
+                owner.EmitTuplePart(
+                    0,
+                    saved,
+                    0,
+                    YRegisterTag
+                );
+                EmitBranchCall(combine, at);
+                EmitOwnedRecordHeap(record.Count + 1, 1);
+                int type = HasFixedTupleCallResult(combine, 2) ? TupleTypeBits : 0;
+                EmitStackRecordUpdateTo(
+                    record.Count,
+                    0,
+                    0,
+                    true,
+                    (field.Index, XRegisterTag, 0, type)
+                );
+                owner.EmitFrameReturn(1);
+                Mark(no);
+                owner.EmitAtomTest(0, absent.Name, invalid);
+                ReloadOutgoingY(0, 0);
+                owner.EmitFrameReturn(1);
+                Mark(invalid);
+                EmitCaseEnd(CaseSourceLocation(choice));
+
+                return true;
+            }
+
+            if (shape is not Pattern.Variable input || values.Name != input.Name || IsWildcard(input)
+                || choice.Clauses is not [_, var special, var rest, _]
+                || ReadNestedPayload(special) is not { Value: Pattern.Literal { Value: Atom sentinel } } literal
+                || ReadNestedPayload(rest) is not { Value: Pattern.Variable other } fallback
+                || !literal.Outer.Equals(payload.Outer) || !literal.Inner.Equals(payload.Inner)
+                || !fallback.Outer.Equals(payload.Outer) || !fallback.Inner.Equals(payload.Inner)
+                || other.Name == input.Name || payload.Value is not Pattern.Tuple tuple
+                || hit.Body is not Expr.Tuple result || result.Items.Count != tuple.Items.Count
+                || tuple.Items.Count < 2 || tuple.Items.Count >= FirstReservedXRegister
+                || !TryFoldSourceConstant(special.Body, out var exact) || !TryFoldSourceConstant(rest.Body, out var missing)
+                || !TryFoldSourceConstant(miss.Body, out var empty) || missing is not Atom || !missing.Equals(empty))
+            {
+                return false;
+            }
+
+            if (ReadTupleReplacement(tuple, result, input) is not { } replacement)
+            {
+                return false;
+            }
+
+            var (selectedIndex, edit) = replacement;
+            int atom = Label();
+            int noTuple = Label();
+            int otherValue = Label();
+            int rejected = Label();
+            EmitFrameAllocation(1, 1);
+            EmitFrameInitialization(0, 1);
+            owner.EmitConstant(position, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.EmitConstant(selector, 0);
+            var previous = EmitBranchCall(call, location);
+            EmitNestedPayload(payload, noTuple, rejected);
+            owner.EmitTuplePart(
+                1,
+                1,
+                0,
+                XRegisterTag,
+                YRegisterTag
+            );
+            owner.Op(IsTuple, LabelTag, atom);
+            owner.Operand(YRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, otherValue);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, tuple.Items.Count);
+            owner.EmitTuplePart(
+                0,
+                selectedIndex,
+                0,
+                YRegisterTag
+            );
+            EmitReplacedTuple(
+                tuple,
+                selectedIndex,
+                edit,
+                previous
+            );
+
+            Mark(atom);
+            owner.Op(ExactEqualTest, LabelTag, otherValue);
+            owner.Operand(YRegisterTag, 0);
+            owner.LiteralOperand(sentinel);
+            owner.EmitConstant(exact, 0);
+            owner.EmitFrameReturn(1);
+            Mark(noTuple);
+            owner.EmitAtomTest(0, absent.Name, rejected);
+            Mark(otherValue);
+            owner.EmitConstant(missing, 0);
+            owner.EmitFrameReturn(1);
+            Mark(rejected);
+            EmitCaseEnd(CaseSourceLocation(choice));
+
+            return true;
+        }
+
+        private (int Index, Expr.Call Edit)? ReadTupleReplacement(Pattern.Tuple tuple, Expr.Tuple updated, Pattern.Variable input)
+        {
             int selected = -1;
             Expr.Call? edit = null;
             var bound = new HashSet<string> { input.Name };
@@ -267,7 +451,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (tuple.Items[i] is not Pattern.Variable field || !BindOnce(bound, field))
                 {
-                    return false;
+                    return null;
                 }
 
                 if (updated.Items[i] is Expr.Variable value && value.Name == field.Name)
@@ -278,7 +462,7 @@ internal sealed partial class BeamModuleCompiler
                 if (edit is not null || updated.Items[i] is not Expr.Call { Arguments: [Expr.Variable argument] } call
                     || argument.Name != field.Name || !TryResolveOrdinaryCallTarget(call, out _))
                 {
-                    return false;
+                    return null;
                 }
 
                 edit = call;
@@ -287,23 +471,19 @@ internal sealed partial class BeamModuleCompiler
 
             if (edit is null)
             {
-                return false;
+                return null;
             }
 
-            // Keep the whole selector across the update. The other edge
-            // returns the original X0, even when the value is not a tuple.
-            int unchanged = Label();
-            EmitFrameAllocation(1, 1);
-            EmitFrameInitialization(0, 1);
-            var at = EmitBranchCall(read, location);
-            SaveOutgoingX(0, 0);
-            EmitTupleShapeTest(
-                XRegisterTag,
-                0,
-                tuple.Items.Count,
-                unchanged
-            );
-            owner.EmitTuplePart(0, selected, 0);
+            return (selected, edit);
+        }
+
+        private void EmitReplacedTuple(
+            Pattern.Tuple tuple,
+            int selected,
+            Expr.Call edit,
+            BeamSourceLocation at
+        )
+        {
             EmitBranchCall(edit, at);
             EmitOwnedRecordHeap(tuple.Items.Count + 1, 1);
             int next = 1;
@@ -327,6 +507,54 @@ internal sealed partial class BeamModuleCompiler
                 owner.Operand(XRegisterTag, i == selected ? 0 : next++);
             }
             owner.EmitFrameReturn(1);
+        }
+
+        private bool TryEmitProjectedTupleReplacement(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input], Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable source] } read,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Tuple tuple], Body: Expr.Tuple updated },
+                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable same }
+                    ]
+                    }
+                }
+            ] || !DistinctBindings(input, other) || source.Name != input.Name || same.Name != other.Name
+                || !TryResolveOrdinaryCallTarget(read, out _) || tuple.Items.Count != updated.Items.Count
+                || tuple.Items.Count < 2 || tuple.Items.Count >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            if (ReadTupleReplacement(tuple, updated, input) is not { } replacement)
+            {
+                return false;
+            }
+
+            var (selected, edit) = replacement;
+            // Keep the whole selector across the update. The other edge
+            // returns the original X0, even when the value is not a tuple.
+            int unchanged = Label();
+            EmitFrameAllocation(1, 1);
+            EmitFrameInitialization(0, 1);
+            var at = EmitBranchCall(read, location);
+            SaveOutgoingX(0, 0);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                tuple.Items.Count,
+                unchanged
+            );
+            owner.EmitTuplePart(0, selected, 0);
+            EmitReplacedTuple(
+                tuple,
+                selected,
+                edit,
+                at
+            );
             Mark(unchanged);
             owner.EmitFrameReturn(1);
 

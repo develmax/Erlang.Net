@@ -14814,6 +14814,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKeyViews = "Share the outer tuple tests but preserve the whole selector on case failure.";
+
+    private static void VerifyKeyViews()
+    {
+        const string source = """
+            -module(key_views).
+            -export([lookup/1,change/1]).
+            -record(item,{key,values}).
+            lookup(L) ->
+                case lists:keysearch(data,1,L) of
+                    {value,{data,{A,B,X}}} -> {A,B,change_value(X)};
+                    {value,{data,off}} -> disabled;
+                    {value,{data,_Other}} -> missing;
+                    false -> missing
+                end.
+            change(#item{key=K,values=L}=R) ->
+                case lists:keysearch(data,1,L) of
+                    {value,{data,V}} -> R#item{key=combine(K,V)};
+                    false -> R
+                end.
+            change_value(N) -> N+2.
+            combine(A,B) -> {A,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "key_views.erl"));
+        var lookup = Body("lookup");
+        var update = Body("change");
+        if (lookup.Count(i => Opcode(i) == IsTaggedTuple) != 2
+            || !lookup.Any(i => Opcode(i) == CaseEnd)
+            || !update.Any(i => Opcode(i) == CaseEnd)
+            || update.Any(i => Opcode(i) == TrimFrame)
+            || !update.Any(i => Opcode(i) == UpdateRecord))
+        {
+            throw new InvalidOperationException(WrongKeyViews);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongPairViews = "Keep the original selector for unmatched values and retain unproven pair checks.";
 
     private static void VerifyPairViews()
@@ -20125,6 +20170,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleFields();
         VerifyTrimCycle();
         VerifyPairViews();
+        VerifyKeyViews();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

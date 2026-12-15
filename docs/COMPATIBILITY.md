@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2307 aligns two ttb_et functions. The complete image still differs. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
+
 Part 2306 aligns three ttb_et functions. The complete image still differs. [Validation](validation/part-2306-tuple-result-flow/README.md).
 
 Part 2305 aligns ttb_et mfa/3 and both label dispatchers plus beam_ssa_type update_tuple_type/3. The complete image still differs. [Validation](validation/part-2305-trimmed-arguments/README.md).

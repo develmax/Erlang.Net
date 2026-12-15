@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2307 reached 1416/1649 normalized functions. Whole files remain 36/48 and 48/48 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2307-nested-tagged-alternatives/README.md).
+
 Part 2306 reached 1414/1649 normalized functions. Whole files remain 36/48 and 158/158 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2306-tuple-result-flow/README.md).
 
 Part 2305 reached 1411/1649 normalized functions. Whole files remain 36/48 and 173/173 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2305-trimmed-arguments/README.md).

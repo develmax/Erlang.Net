@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=key_views,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{a,b,7}=M:lookup([{data,{a,b,5}}]),disabled=M:lookup([{data,off}]),missing=M:lookup([{data,other}]),missing=M:lookup([{data,{one}}]),missing=M:lookup([]),
+Bad={data,1,2},try M:lookup([Bad]) of _->halt(1) catch error:{case_clause,{value,Bad}}->ok end,
+R={item,a,[]},R=M:change(R),L=[{data,v}],{item,{a,v},L}=M:change({item,a,L}),
+try M:change({item,a,[Bad]}) of _->halt(2) catch error:{case_clause,{value,Bad}}->ok end,
+try M:change(bad) of _->halt(3) catch error:function_clause->ok end,io:format("ok~n"),halt().
