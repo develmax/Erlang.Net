@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=protected_effects,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+<<42>>=M:act(normal,[],a,b),undefined=get(result),
+failed=M:act(other,[],a,b),{first,unexpected}=erase(result),
+put(setting,second),caught=M:act(fail,[],a,b),{second,failure}=erase(result),
+caught=M:act(normal,[bad],a,b),{second,badarg}=erase(result),
+put(setting,skip),failed=M:act(other,[],a,b),undefined=get(result),
+io:format("ok~n"),halt().

@@ -14708,6 +14708,72 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedEffects = "Protected calls must release dead arguments and keep conditional effects inside the selected edge.";
+
+    private static void VerifyProtectedEffects()
+    {
+        const string source = """
+            -module(protected_effects).
+            -export([act/4,invoke/4,send/4,compare/2]).
+            -define(NOTE(R,S), fun() ->
+                Level=case get(setting) of undefined -> first; L -> L end,
+                case ?MODULE:compare(Level,check) of
+                    skip -> ok;
+                    _ -> ?MODULE:send(check,Level,#{label=>issue,fields=>[{reason,R},{trace,S}]},here)
+                end
+            end()).
+            act(Mode,Data,A,B) ->
+                try
+                    N=iolist_size(Data),
+                    Extra=prepare(N),
+                    Arg=join(A,B),
+                    case ?MODULE:invoke(Mode,Arg,Data,Extra) of
+                        Bin when is_binary(Bin) -> Bin;
+                        Reason ->
+                            ?NOTE(Reason,process_info(self(),current_stacktrace)),
+                            failed
+                    end
+                catch
+                    _:Error:Trace ->
+                        ?NOTE(Error,Trace),
+                        caught
+                end.
+            prepare(N) -> {size,N}.
+            join(A,B) -> {A,B}.
+            invoke(normal,_,_,_) -> <<42>>;
+            invoke(fail,_,_,_) -> error(failure);
+            invoke(_,_,_,_) -> unexpected.
+            compare(skip,_) -> skip;
+            compare(_,_) -> log.
+            send(_,Level,#{fields:=[{reason,R},{trace,_}]},_) -> put(result,{Level,R}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_effects.erl"));
+        var act = Body("act");
+        if (act.Count(op => Opcode(op) == InitYRegisters) != 5
+            || act.Count(op => Opcode(op) == TestHeap) != 2
+            || act.Count(op => Opcode(op) == ExactNotEqualTest) != 2
+            || act.Count(op => Opcode(op) == BuildStacktrace) != 1)
+        {
+            throw new InvalidOperationException(WrongProtectedEffects);
+        }
+
+        var guarded = source.Replace("Bin when is_binary(Bin)", "Bin when is_atom(Bin)", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(guarded, "protected_effects.erl"));
+        if (Body("act").Any(op => Opcode(op) == IsBinary) || !Body("act").Any(op => Opcode(op) == IsAtom))
+        {
+            throw new InvalidOperationException(WrongProtectedEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongVariantMaps = "Only a proven tagged variant can bypass the tuple test before a state update.";
 
     private static void VerifyVariantMaps()
@@ -16298,6 +16364,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySharedSuffix();
         VerifyNestedTransfers();
         VerifyVariantMaps();
+        VerifyProtectedEffects();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();
