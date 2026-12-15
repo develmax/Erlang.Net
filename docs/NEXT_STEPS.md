@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with private binary folds and list cursors in the nine remaining candidates. [Validation](validation/part-2333-protected-arguments/README.md).
+
 Continue with argument retention on protected errors and guarded dispatch in the nine remaining candidates. [Validation](validation/part-2332-fixed-binary-generators/README.md).
 
 Continue with binary generator lifting and bitstring append planning in the nine remaining candidates. [Validation](validation/part-2331-inline-generators/README.md).

@@ -16125,6 +16125,61 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedArgs = "Keep the reason live while constructing saved error arguments and share the guarded failure edge.";
+
+    private static void VerifyProtectedArgs()
+    {
+        const string source = """
+            -module(protected_args).
+            -export([one/1,spread/2,extend/3,even/1,mode/2,other/1]).
+            -compile({inline,[fail/2,reject/1]}).
+            one(B) ->
+                try binary_to_list(B)
+                catch error:R -> fail(R,[B]) end.
+            spread(B,{A,N}) ->
+                try slice(B,A,N)
+                catch error:R -> fail(R,[B,{A,N}]) end;
+            spread(B,P) -> reject([B,P]).
+            slice(B,A,N) -> binary:part(B,A,N).
+            extend(A,B,C) ->
+                try update(A,B,C,[])
+                catch error:R -> fail(R,[A,B,C]) end.
+            update(A,B,C,D) -> binary:replace(A,B,C,D).
+            even(B) when byte_size(B) rem 2 =:= 0 ->
+                try first(B) catch error:badarg -> reject([B]) end;
+            even(B) -> reject([B]).
+            first(B) -> binary:first(B).
+            mode(B,up) when is_binary(B) -> apply_mode(B,7);
+            mode(B,down) when is_binary(B) -> apply_mode(B,2);
+            mode(B,M) -> fail(badarg,[B,M]).
+            apply_mode(B,K) -> {B,K}.
+            other(B) ->
+                try binary_to_list(B)
+                catch error:R -> fail(R,[other,B]) end.
+            fail(R,Args) -> erlang:error(R,Args,[{error_info,#{module => erl_stdlib_errors}}]).
+            reject(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_args.erl"));
+        if (!Body("one", 1).Any(i => Opcode(i) == Swap)
+            || !Body("spread", 2).Any(i => Opcode(i) == Swap)
+            || !Body("extend", 3).Any(i => Opcode(i) == Swap)
+            || !Body("mode", 2).Any(i => Opcode(i) == SelectValue)
+            || Body("even", 1).Count(i => Opcode(i) == TryCase) != 1
+            || Body("other", 1).Count(i => Opcode(i) == PutList) != 2)
+        {
+            throw new InvalidOperationException(WrongProtectedArgs);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21555,6 +21610,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyZippedCatches();
         VerifyInlineGenerators();
         VerifyBitsLoop();
+        VerifyProtectedArgs();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

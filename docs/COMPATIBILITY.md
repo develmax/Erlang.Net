@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2333 supports protected calls preserving the original arguments, tuple reconstruction, literal call suffixes and guarded mode dispatch. [Validation](validation/part-2333-protected-arguments/README.md).
+
 Part 2332 supports fixed-width byte lookups, a captured integer offset and a private remainder consumer under closed call-site proofs. [Validation](validation/part-2332-fixed-binary-generators/README.md).
 
 Part 2331 covers explicit inlining inside comprehensions. binary still differs in 18 reference functions. [Validation](validation/part-2331-inline-generators/README.md).

@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=protected_args,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[1]=M:one(<<1>>),<<2>>=M:spread(<<1,2>>,{1,1}),<<2>>=M:extend(<<1>>,<<1>>,<<2>>),4=M:even(<<4,0>>),{<<>>,2}=M:mode(<<>>,down),
+lists:foreach(fun({F,A})->try apply(M,F,A) of X->error({unexpected,X}) catch error:badarg:Stack->[{M,F,A,_}|_]=Stack end end,
+[{one,[a]},{spread,[<<>>,{2,2}]},{spread,[<<>>,no]},{extend,[x,b,c]},{even,[<<>>]},{even,[<<3>>]},{mode,[bad,up]},{mode,[<<>>,bad]}]),
+{'EXIT',{badarg,[{M,other,[other,x],_}|_]}}=(catch M:other(x)),io:format("ok~n"),halt().

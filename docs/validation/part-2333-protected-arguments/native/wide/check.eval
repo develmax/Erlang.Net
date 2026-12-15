@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=binary,code:unstick_mod(M),{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Xs = [<<>>, <<0>>, <<1,2,3,4,5,6,7>>, <<0,1,15,16,127,128,254,255>>, <<255,128,127,3,5,8,6,0,1>>, list_to_binary(lists:seq(0,255))],
+lists:foreach(fun(Bytes) -> Up=M:encode_hex(Bytes,uppercase),Lo=M:encode_hex(Bytes,lowercase),
+Bytes=M:decode_hex(Up), Bytes=M:decode_hex(Lo),io:format("~p ~p~n",[Up,Lo]) end,Xs),
+lists:foreach(fun(Input)->try M:decode_hex(Input) of Value -> io:format("unexpected ~p~n",[Value]) catch C:R -> io:format("~p ~p~n",[C,R]) end end, [<<"f">>,<<"0000000Z">>,<<0,255>>,<<0:15>>,<<0:63>>,<<0:79>>]),Probes=[{bin_to_list,[<<1,2>>]},{bin_to_list,[<<1,2>>,{1,1}]},{bin_to_list,[123]},{bin_to_list,[<<>>,bad]},{bin_to_list,[<<1>>,{1,3}]},{encode_hex,[<<255>>,uppercase]},{encode_hex,[bad,lowercase]},{encode_hex,[<<>>,unknown]},{replace,[<<"aba">>,<<"a">>,<<"c">>]},{replace,[bad,<<"a">>,<<"c">>]},{decode_hex,[bad]},{decode_hex,[<<"xx">>]}],
+lists:foreach(fun({F,A})->try apply(M,F,A) of V -> io:format("~p ~p~n",[F,V]) catch C:R:St -> [{Mod,Fun,Args,Info}|_]=St,io:format("~p ~p ~p ~p ~p ~p~n",[C,R,Mod,Fun,Args,proplists:get_value(error_info,Info)]) end end, Probes),halt().

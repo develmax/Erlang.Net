@@ -416,10 +416,10 @@ internal sealed partial class BeamModuleCompiler
             {
                 After: null,
                 Catches: [
-                {
-                    Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var stack] }],
-                    Body: Expr.Call recovery
-                }]
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var stack] }],
+                        Body: Expr.Call recovery
+                    }]
             } && IsWildcard(kind) && IsWildcard(reason) && IsWildcard(stack) ? recovery : null;
 
         private bool TryEmitProtectedZeroApply(FunctionDefinition function)
@@ -435,10 +435,10 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Body: Expr.Call invoke,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable rows],
-                            Body: Expr.Call { Module: null, DynamicRemote: false } process
-                        }]
+                            {
+                                Guard: null, Patterns: [Pattern.Variable rows],
+                                Body: Expr.Call { Module: null, DynamicRemote: false } process
+                            }]
                     } region
                 }]
                 || !DistinctBindings(receiver, rows) || !entries.ContainsKey((direct.Function, 0))
@@ -601,6 +601,348 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private sealed record ArgumentError(Expr.Call Call, Term? Reason, Term Options);
+
+        // An explicitly inlined wrapper can leave a fresh binding for the
+        // argument list. Only elide it if the list reconstructs the entry
+        // values in order and the options and fixed reason are constants.
+        private ArgumentError? ReadArgumentError(
+            Clause row,
+            Expr expression,
+            Erlang.Pattern.Variable? caught = null
+        )
+        {
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            Expr.List? list = null;
+            string? temporary = null;
+            if (expression is Expr.Sequence
+                {
+                    Items: [
+                Expr.Match { Pattern: Erlang.Pattern.Variable binding, Value: Expr.List args }, var tail
+            ]
+                })
+            {
+                list = args;
+                temporary = binding.Name;
+                expression = tail;
+            }
+
+            if (expression is not Expr.Call
+                {
+                    Function: AutoImportNames.Error, Arguments: [var reason, var actual, var metadata]
+                } call || !owner.ResolvesErlangBif(call) || !TryFoldSourceConstant(metadata, out var options))
+            {
+                return null;
+            }
+
+            if (list is null)
+            {
+                list = actual as Expr.List;
+            }
+            else if (actual is not Expr.Variable use || use.Name != temporary || temporary == VariableScopeNames.Wildcard)
+            {
+                return null;
+            }
+
+            if (list is not { Tail: null } || list.Items.Count != row.Patterns.Count)
+            {
+                return null;
+            }
+
+            for (int i = 0; i < list.Items.Count; i++)
+            {
+                if (row.Patterns[i] is Erlang.Pattern.Tuple { Items: [var left, var right] })
+                {
+                    if (list.Items[i] is not Expr.Tuple { Items: [var a, var b] }
+                        || !Matches(left, a) || !Matches(right, b))
+                    {
+                        return null;
+                    }
+                }
+                else if (!Matches(row.Patterns[i], list.Items[i]))
+                {
+                    return null;
+                }
+            }
+
+            if (caught is not null)
+            {
+                return Matches(caught, reason) ? new ArgumentError(call, null, options) : null;
+            }
+
+            return TryFoldSourceConstant(reason, out var value) ? new ArgumentError(call, value, options) : null;
+
+            bool Matches(Erlang.Pattern pattern, Expr item) =>
+                pattern is Erlang.Pattern.Variable variable && !IsWildcard(variable)
+                && item is Expr.Variable input && input.Name == variable.Name
+                && variable.Name != temporary && names.Add(variable.Name);
+        }
+
+        private ArgumentError? ReadArgumentFallback(Clause row) =>
+            row.Guard is null && row.Patterns.All(p => p is Erlang.Pattern.Variable)
+                ? ReadArgumentError(row, row.Body)
+                : null;
+
+        private bool TryEmitProtectedArguments(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function)
+                || function.Arity is < 1 or > 3 || function.Clauses.Count != 2
+                || function.Clauses[0] is not
+                {
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0, Body: Expr.Call invoke, Catches: [
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                {
+                                    Items: [
+                            Erlang.Pattern.Literal { Value: Atom kind }, var reason, var trace
+                        ]
+                                }], Body: var recovery
+                            }]
+                    }
+                } row || !IsEffectWildcard(trace) || reason is not (Erlang.Pattern.Variable or Erlang.Pattern.Literal)
+                || !TryResolveOrdinaryCallTarget(invoke, out _)
+                || ReadArgumentError(row, recovery, reason as Erlang.Pattern.Variable) is not { } error)
+            {
+                return false;
+            }
+
+            int arity = function.Arity;
+            int frame = arity + 1;
+            bool spread = row.Patterns is [Erlang.Pattern.Variable, Erlang.Pattern.Tuple
+            {
+                Items: [
+                Erlang.Pattern.Variable, Erlang.Pattern.Variable
+            ]
+            }];
+            if (!spread && row.Patterns.Any(p => p is not Erlang.Pattern.Variable))
+            {
+                return false;
+            }
+
+            var inputs = row.Patterns.SelectMany(p => p is Erlang.Pattern.Tuple pair ? pair.Items : new[] { p })
+                .Cast<Erlang.Pattern.Variable>().ToArray();
+            if (!MatchesVariables(invoke.Arguments.Take(inputs.Length).ToArray(), inputs)
+                || ReadConstantArguments(invoke.Arguments.Skip(inputs.Length)) is not { } constants)
+            {
+                return false;
+            }
+
+            if (!spread && row.Guard is null || ReadArgumentFallback(function.Clauses[1]) is not { } fallback)
+            {
+                return false;
+            }
+
+            Integer? divisor = null;
+            Integer? expected = null;
+            if (row.Guard is not null)
+            {
+                if (arity != 1 || row.Guard is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.ExactEqual,
+                        Left: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Remainder,
+                            Left: Expr.Call { Function: AutoImportNames.ByteSize } size,
+                            Right: Expr.Literal { Value: Integer modulus }
+                        },
+                        Right: Expr.Literal { Value: Integer target }
+                    } || !owner.ResolvesErlangBif(size) || !MatchesVariables(size.Arguments, inputs)
+                    || modulus.Value <= 0 || modulus.Value > int.MaxValue)
+                {
+                    return false;
+                }
+
+                divisor = modulus;
+                expected = target;
+            }
+
+            int handler = Label();
+            int propagate = Label();
+            int rejected = Label();
+            if (spread)
+            {
+                owner.EmitTupleCheck(1, 2, rejected);
+                owner.EmitTuplePart(1, 0, 2);
+                owner.EmitTuplePart(1, 1, 3);
+            }
+            else if (divisor is not null)
+            {
+                EmitSizeInstruction(AutoImportNames.ByteSize, rejected, 1);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                EmitCheckedArithmetic(ErlangOperators.Remainder, 2);
+                owner.EmitTypedRegister(
+                    1,
+                    IntegerTypeBits,
+                    0,
+                    MaximumBitSize
+                );
+                owner.LiteralOperand(divisor);
+                owner.Operand(XRegisterTag, 1);
+                owner.Op(ExactEqualTest, LabelTag, rejected);
+                owner.EmitTypedRegister(
+                    1,
+                    IntegerTypeBits,
+                    0,
+                    (long)divisor.Value - 1
+                );
+                owner.LiteralOperand(expected!);
+            }
+
+            EmitFrameAllocation(spread ? arity + 2 : arity, frame);
+            for (int slot = 0; slot < arity; slot++)
+            {
+                SaveOutgoingX(arity - slot - 1, slot);
+            }
+
+            owner.Op(TryEnter, YRegisterTag, arity);
+            owner.Operand(LabelTag, handler);
+            if (spread)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    3,
+                    XRegisterTag,
+                    2
+                );
+            }
+
+            for (int index = 0; index < constants.Length; index++)
+            {
+                owner.EmitConstant(constants[index], inputs.Length + index);
+            }
+
+            EmitBranchCall(invoke, location);
+            owner.Op(TryEnd, YRegisterTag, arity);
+            owner.EmitFrameReturn(frame);
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, arity);
+            owner.Op(ExactEqualTest, LabelTag, propagate);
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.LiteralOperand(kind);
+            if (reason is Erlang.Pattern.Literal literal)
+            {
+                owner.Op(ExactEqualTest, LabelTag, propagate);
+                owner.Operand(XRegisterTag, 1);
+                owner.LiteralOperand(literal.Value);
+            }
+
+            EmitArgumentError(error, arity, frame);
+            Mark(propagate);
+            owner.Op(Raise, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            Mark(rejected);
+            EmitArgumentError(fallback, arity, null);
+
+            return true;
+        }
+
+        private bool TryEmitGuardedArgumentModes(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Arity != 2 || function.Clauses.Count < 3
+                || ReadArgumentFallback(function.Clauses[^1]) is not { } error)
+            {
+                return false;
+            }
+
+            var keys = new HashSet<Atom>();
+            var cases = new List<(Atom Key, Term Value, int Entry)>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row.Patterns is not [Erlang.Pattern.Variable input, Erlang.Pattern.Literal { Value: Atom key }]
+                    || !keys.Add(key) || IsWildcard(input) || !IsUnaryEntryTest(row.Guard, AutoImportNames.IsBinary, input)
+                    || row.Body is not Expr.Call
+                    {
+                        Module: null, DynamicRemote: false, Arguments: [
+                        Expr.Variable arg, var option
+                    ]
+                    } call || input.Name != arg.Name || !TryFoldSourceConstant(option, out var value)
+                    || !entries.TryGetValue((call.Function, 2), out int entry))
+                {
+                    return false;
+                }
+
+                cases.Add((key, value, owner.LocalCallTarget(call.Function, 2, entry)));
+            }
+
+            var targets = cases.Select(item => (item.Key, item.Value, item.Entry, Target: Label())).ToArray();
+            int failed = Label();
+            EmitAtomMatrixSelection(
+                1,
+                failed,
+                targets.OrderBy(item => item.Key, AtomDispatchOrder).Select(item => (item.Key, item.Target))
+            );
+            foreach (var branch in targets)
+            {
+                Mark(branch.Target);
+                owner.Op(IsBinary, LabelTag, failed);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitConstant(branch.Value, 1);
+                EmitTailLocal(branch.Entry, 2, null);
+            }
+
+            Mark(failed);
+            EmitArgumentError(error, function.Arity, null);
+
+            return true;
+        }
+
+        private void EmitArgumentError(ArgumentError error, int arity, int? frame)
+        {
+            // beam_ssa_codegen builds the list backwards. A live reason occupies
+            // X1 until the final call, so use dead X0 and break the move cycle.
+            bool forward = error.Reason is null;
+            int live = forward ? 2 : frame.HasValue ? 0 : arity;
+            EmitOwnedRecordHeap(ConsHeapWords * arity, live);
+            int? tailTag = null;
+            int tail = 0;
+            for (int slot = 0; slot < arity; slot++)
+            {
+                int index = arity - slot - 1;
+                int destination = forward ? 0 : frame.HasValue ? (index == 0 ? 1 : 0) : Math.Max(1, index);
+                EmitFormatCons(
+                    frame.HasValue ? YRegisterTag : XRegisterTag,
+                    frame.HasValue ? slot : index,
+                    tailTag,
+                    tail,
+                    destination
+                );
+                tailTag = XRegisterTag;
+                tail = destination;
+            }
+
+            owner.EmitConstant(error.Options, 2);
+            if (forward)
+            {
+                owner.Op(Swap, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+            }
+            else
+            {
+                owner.EmitConstant(error.Reason!, 0);
+            }
+
+            if (frame.HasValue)
+            {
+                EmitBranchTail(error.Call, frame.Value, location);
+
+                return;
+            }
+
+            owner.EmitCallLine(error.Call, location);
+            int count = error.Call.Arguments.Count;
+            owner.Op(TailExternalCall, BeamWire.UnsignedTag, count);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, error.Call.Function, count));
+        }
+
         private bool TryEmitProtectedArgumentError(FunctionDefinition function)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.OnLoadFunction is not null
@@ -686,6 +1028,21 @@ internal sealed partial class BeamModuleCompiler
         private Action? ReadProtectedArgumentCalls(Expr body, Pattern.Variable[] arguments)
         {
             int arity = arguments.Length;
+            if (body is Expr.Call direct && TryResolveOrdinaryCallTarget(direct, out _)
+                && MatchesVariables(direct.Arguments.Take(arity).ToArray(), arguments)
+                && ReadConstantArguments(direct.Arguments.Skip(arity)) is { } constants)
+            {
+                return () =>
+                {
+                    for (int i = 0; i < constants.Length; i++)
+                    {
+                        owner.EmitConstant(constants[i], arity + i);
+                    }
+
+                    EmitBranchCall(direct, location);
+                };
+            }
+
             if (body is Expr.Call call && call.Arguments.Count == arity && TryResolveOrdinaryCallTarget(call, out _)
                 && call.Arguments[^1] is Expr.Unary { Operator: ErlangOperators.Minus or ErlangOperators.BitwiseNot, Operand: Expr.Variable input } unary
                 && input.Name == arguments[^1].Name)
@@ -823,27 +1180,7 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitAtomTest(1, matched.Name, rethrow);
                 }
 
-                // Until the last test, X2 and X1 are the untouched exception trace and reason.
-                // Preserve X1 across GC only if the handler forwards the original reason.
-                EmitOwnedRecordHeap(2 * arguments.Length, replacement is null ? 2 : 0);
-                for (int slot = 0; slot < arguments.Length; slot++)
-                {
-                    int destination = replacement is not null && slot == arguments.Length - 1 ? 1 : 0;
-                    EmitBranchCons(() => owner.Operand(YRegisterTag, slot), slot == 0 ? null : 0, destination);
-                }
-
-                owner.EmitConstant(metadata, 2);
-                if (replacement is null)
-                {
-                    owner.Op(Swap, XRegisterTag, 0);
-                    owner.Operand(XRegisterTag, 1);
-                }
-                else
-                {
-                    owner.EmitConstant(replacement, 0);
-                }
-
-                EmitBranchTail(fail, arguments.Length + 1, location);
+                EmitArgumentError(new ArgumentError(fail, replacement, metadata), arguments.Length, arguments.Length + 1);
             };
         }
 

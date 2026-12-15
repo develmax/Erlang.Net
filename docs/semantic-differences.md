@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2333 keeps the exception reason live across list allocation until the error call. Nonmatching exceptions retain the original trace. [Validation](validation/part-2333-protected-arguments/README.md).
+
 Part 2332 distinguishes proven binary input from a successful byte_size guard. The latter requires suffix alignment and restoration on failure. [Validation](validation/part-2332-fixed-binary-generators/README.md).
 
 Part 2331 preserves ordinary calls inside generators when an explicit inline target is absent. [Validation](validation/part-2331-inline-generators/README.md).
