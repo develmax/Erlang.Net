@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2242 reached 1263/1649 normalized functions. Whole files remain 28/48 and 19/19 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
 Part 2241 reached 1262/1649 normalized functions. Whole files remain 28/48 and 82/82 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2241-measured-list-folds/README.md).
 
 Part 2240 reached 1260/1649 normalized functions. Whole files remain 28/48 and 66/66 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2240-map-continuations/README.md).

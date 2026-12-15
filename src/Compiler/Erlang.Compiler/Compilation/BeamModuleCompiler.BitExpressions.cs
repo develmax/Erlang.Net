@@ -73,43 +73,43 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Arity != 1
                 || owner.receiveScratchRegisters is not null || owner.IsDeclaredNative((function.Name, 1))
                 || function.IsInlineFailure || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable index], Body: Expr.Case
                     {
-                        Value: Expr.Call { Function: AutoImportNames.BinaryToTerm, Arguments: [Expr.Bits bits] } decode,
-                        Clauses: [
-                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom stop }], Body: Expr.Literal same },
+                        Guard: null, Patterns: [Pattern.Variable index], Body: Expr.Case
                         {
-                            Guard: null, Patterns: [Pattern.Variable output], Body: Expr.Case
+                            Value: Expr.Call { Function: AutoImportNames.BinaryToTerm, Arguments: [Expr.Bits bits] } decode,
+                            Clauses: [
+                            { Guard: null, Patterns: [Pattern.Literal { Value: Atom stop }], Body: Expr.Literal same },
                             {
-                                Value: Expr.Call
+                                Guard: null, Patterns: [Pattern.Variable output], Body: Expr.Case
                                 {
-                                    Function: AutoImportNames.Hd, Arguments: [
+                                    Value: Expr.Call
+                                    {
+                                        Function: AutoImportNames.Hd, Arguments: [
                                     Expr.Call { Function: AutoImportNames.AtomToList, Arguments: [Expr.Variable read] } convert]
-                                } head,
-                                Clauses: [
-                                {
-                                    Patterns: [Pattern.Literal { Value: Integer marker }],
-                                    Guard: Expr.Binary
+                                    } head,
+                                    Clauses: [
                                     {
-                                        Operator: ErlangOperators.Greater, Left: Expr.Variable checkedInput,
-                                        Right: Expr.Literal { Value: Integer limit }
-                                    },
-                                    Body: Expr.Call
-                                    {
-                                        Module: null, DynamicRemote: false, Arguments: [Expr.Binary
+                                        Patterns: [Pattern.Literal { Value: Integer marker }],
+                                        Guard: Expr.Binary
                                         {
-                                            Operator: ErlangOperators.Minus, Left: Expr.Variable initial,
-                                            Right: Expr.Literal { Value: Integer step }
-                                        } update]
-                                    } retry
-                                },
-                                { Guard: null, Patterns: [Pattern.Literal alternative], Body: Expr.Literal fallback },
-                                { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Variable keep }]
-                            }
-                        }]
-                    }
-                }]
+                                            Operator: ErlangOperators.Greater, Left: Expr.Variable checkedInput,
+                                            Right: Expr.Literal { Value: Integer limit }
+                                        },
+                                        Body: Expr.Call
+                                        {
+                                            Module: null, DynamicRemote: false, Arguments: [Expr.Binary
+                                            {
+                                                Operator: ErlangOperators.Minus, Left: Expr.Variable initial,
+                                                Right: Expr.Literal { Value: Integer step }
+                                            } update]
+                                        } retry
+                                    },
+                                    { Guard: null, Patterns: [Pattern.Literal alternative], Body: Expr.Literal fallback },
+                                    { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Variable keep }]
+                                }
+                            }]
+                        }
+                    }]
                 || !DistinctBindings(index, output) || !owner.ResolvesErlangBif(decode)
                 || !owner.ResolvesErlangBif(convert) || !owner.ResolvesErlangBif(head)
                 || !same.Value.Equals(stop) || !marker.Equals(alternative.Value) || read.Name != output.Name
@@ -509,6 +509,268 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(BadRecord, XRegisterTag, 0);
 
             return true;
+        }
+
+        // A successful bit_size proves that starting the match cannot
+        // fail. Keep the input intact for badmatch until the whole suffix
+        // has been checked. Only then reuse its register for arithmetic.
+        private bool TryEmitSizedWordSuffix(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable word, Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable width, Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Minus,
+                                Left: Expr.Call
+                                {
+                                    Function: AutoImportNames.BitSize, DynamicRemote: false,
+                                    Arguments: [Expr.Variable sized]
+                                } size, Right: var total
+                            } difference
+                        },
+                        Expr.Match
+                        {
+                            Pattern: BitPattern
+                            {
+                                Segments: [
+                                {
+                                    Value: Pattern.Variable prefix, Specification:
+                                    {
+                                        Type: BitSegmentTypes.Binary,
+                                        Unit: BitSyntaxDefaults.BitStringUnit, Size: Expr.Variable leading
+                                    }
+                                },
+                                { Value: Pattern.Variable high, Specification: var left },
+                                { Value: Pattern.Variable low, Specification: var right }
+                        ]
+                            }, Value: Expr.Variable source
+                        } match,
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable lowBits, Value: Expr.Binary
+                            { Operator: ErlangOperators.BitwiseAnd, Left: Expr.Variable whole, Right: var lowMask } first
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable highBits, Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.BitwiseAnd, Left: Expr.Binary
+                                { Operator: ErlangOperators.ShiftRight, Left: Expr.Variable original, Right: var shift } shifted,
+                                Right: var highMask
+                            } second
+                        },
+                        Expr.Bits
+                        {
+                            Segments: [
+                            {
+                                Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BitStringUnit,
+                                Value: Expr.Variable copied, Size: Expr.Variable length
+                            },
+                            var top, var bottom
+                        ]
+                        } binary
+                    ]
+                    }
+                }] || !owner.ResolvesErlangBif(size)
+                || !DistinctBindings(
+                    word,
+                    input,
+                    width,
+                    prefix,
+                    high,
+                    low,
+                    lowBits,
+                    highBits
+                )
+                || sized.Name != input.Name || input.Name != source.Name || leading.Name != width.Name
+                || length.Name != width.Name || copied.Name != prefix.Name
+                || whole.Name != word.Name || original.Name != word.Name
+                || !UnsignedField(left, out int highWidth) || !UnsignedField(right, out int lowWidth)
+                || !UnsignedField(top, out int topWidth) || !UnsignedField(bottom, out int bottomWidth)
+                || highWidth != topWidth || lowWidth != bottomWidth
+                || !TryFoldSourceConstant(total, out var count) || !count.Equals(Term.I(highWidth + lowWidth))
+                || !TryFoldSourceConstant(shift, out var distance) || !distance.Equals(Term.I(lowWidth))
+                || !TryFoldSourceConstant(lowMask, out var lowBound) || !lowBound.Equals(Term.I(Mask(lowWidth)))
+                || !TryFoldSourceConstant(highMask, out var highBound) || !highBound.Equals(Term.I(Mask(highWidth)))
+                || !IsXor(top.Value, high, highBits) || !IsXor(bottom.Value, low, lowBits))
+            {
+                return false;
+            }
+
+            int tailWidth = highWidth + lowWidth;
+            int bad = Label();
+            owner.EmitCallLine(size, location);
+            owner.GcArithmetic(
+                GcBifOne,
+                size.Function,
+                2,
+                2,
+                (XRegisterTag, 1, 0)
+            );
+            var at = CallLocation(size, location);
+            owner.EmitArithmeticLine(difference.SourceLine, ref at);
+            EmitCheckedArithmetic(difference.Operator, 3);
+            owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+            owner.LiteralOperand(count);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern(BeamBinaryNames.NoFail));
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(GetBinarySegment, LabelTag, bad);
+            owner.EmitMatchContext(3);
+            owner.Operand(BeamWire.UnsignedTag, 4);
+            WidthOperand();
+            owner.Operand(BeamWire.UnsignedTag, BitSyntaxDefaults.BitStringUnit);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+            owner.Operand(XRegisterTag, 4);
+            const int exactOperands = 2;
+            const int fieldOperands = 6;
+            EmitBitMatchHeader(
+                3,
+                bad,
+                exactOperands + 2 * fieldOperands,
+                tailWidth,
+                null
+            );
+            EmitBitSegment(
+                left,
+                highWidth,
+                5,
+                XRegisterTag,
+                5
+            );
+            EmitBitSegment(
+                right,
+                lowWidth,
+                6,
+                XRegisterTag,
+                6
+            );
+
+            // The mask checks the original integer. Only subsequent uses
+            // can assume an integer input. Both fields are still live.
+            const int live = 7;
+            owner.EmitArithmeticLine(first.SourceLine, ref at);
+            EmitCheckedArithmetic(first.Operator, live);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(lowBound);
+            owner.Operand(XRegisterTag, 1);
+            IntegerOperation(shifted, distance);
+            IntegerOperation(second, highBound);
+            Combine(
+                (Expr.Binary)top.Value,
+                highWidth,
+                5,
+                0
+            );
+            Combine(
+                (Expr.Binary)bottom.Value,
+                lowWidth,
+                6,
+                1
+            );
+
+            var segments = ReadBinaryConstruction(binary);
+            EmitBinaryConstructionHeader(
+                binary,
+                segments,
+                5,
+                null,
+                at
+            );
+            EmitBinaryConstructionSegment(segments[0]);
+            owner.EmitTypedRegister(4, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+            WidthOperand();
+            WriteWord(segments[1], highWidth, 0);
+            WriteWord(segments[2], lowWidth, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(bad);
+            owner.EmitArithmeticLine(match.SourceLine, ref at);
+            owner.Op(BadMatch, XRegisterTag, 1);
+
+            return true;
+
+            static bool UnsignedField(BitSegment field, out int bits)
+            {
+                bits = FixedSize(field) ?? 0;
+
+                return field is
+                {
+                    Type: BitSegmentTypes.Integer, Signed: false, Endian: BitByteOrders.Big,
+                    Unit: BitSyntaxDefaults.NumericUnit
+                } && bits > 0 && bits < sizeof(long) * BitSyntaxDefaults.BinaryUnit;
+            }
+
+            static long Mask(int bits) => (long)((1UL << bits) - 1);
+
+            static bool IsXor(Expr value, Pattern.Variable field, Pattern.Variable part) =>
+                value is Expr.Binary { Operator: ErlangOperators.BitwiseXor, Left: Expr.Variable a, Right: Expr.Variable b }
+                    && field.Name == a.Name && part.Name == b.Name;
+
+            void WidthOperand() => owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                -tailWidth,
+                MaximumBitSize - tailWidth
+            );
+
+            void IntegerOperation(Expr.Binary operation, Term parameter)
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                EmitCheckedArithmetic(operation.Operator, live);
+                owner.EmitTypedRegister(0, IntegerTypeBits);
+                owner.LiteralOperand(parameter);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            void Combine(
+                Expr.Binary operation,
+                int bits,
+                int field,
+                int destination
+            )
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                EmitCheckedArithmetic(operation.Operator, live);
+                owner.EmitTypedRegister(
+                    field,
+                    IntegerTypeBits,
+                    0,
+                    Mask(bits)
+                );
+                owner.EmitTypedRegister(
+                    destination,
+                    IntegerTypeBits,
+                    0,
+                    Mask(bits)
+                );
+                owner.Operand(XRegisterTag, destination);
+            }
+
+            void WriteWord(BinaryConstructionSegment segment, int bits, int register)
+            {
+                EmitBinaryConstructionSegment(segment);
+                owner.EmitTypedRegister(
+                    register,
+                    IntegerTypeBits,
+                    0,
+                    Mask(bits)
+                );
+                owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+            }
         }
 
         private List<BinaryConstructionSegment> ReadBinaryConstruction(Expr.Bits bits)

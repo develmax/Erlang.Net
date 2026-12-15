@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2242 uses the bit_size success edge for a known match context. The input stays live for badmatch. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
 Part 2241 keeps the original tuple check for an exposed parameter and the badmatch edge for unknown callback results. [Validation](validation/part-2241-measured-list-folds/README.md).
 
 Part 2240 tests the map before allocation and reads every projected field before replacing the source. [Validation](validation/part-2240-map-continuations/README.md).

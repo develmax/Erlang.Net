@@ -14708,6 +14708,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSizedSuffix = "A checked dynamic suffix must keep the original match value and avoid a frame.";
+
+    private static void VerifySizedSuffix()
+    {
+        const string source = """
+            -module(sized_suffix).
+            -export([mix/2,invalid/2]).
+            mix(Word,Input) ->
+                N = bit_size(Input) - 16,
+                <<Prefix:N/bits,A:8,B:8>> = Input,
+                Lo = Word band 255,
+                Hi = (Word bsr 8) band 255,
+                <<Prefix:N/bits,(A bxor Hi):8,(B bxor Lo):8>>.
+            invalid(Word,Input) ->
+                N = bit_size(Input) - 15,
+                <<Prefix:N/bits,A:8,B:8>> = Input,
+                Lo = Word band 255,
+                Hi = (Word bsr 8) band 255,
+                <<Prefix:N/bits,(A bxor Hi):8,(B bxor Lo):8>>.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "sized_suffix.erl"));
+        var mix = Body("mix");
+        var fail = mix.Single(op => Opcode(op) == BadMatch);
+        if (mix.Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || mix.Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
+            || mix.Count(op => Opcode(op) == BinaryMatch) != 1
+            || Value(Items(fail, "Operands").First()) != 1
+            || Body("invalid").Any(op => Opcode(op) == StartBinaryMatchKnown))
+        {
+            throw new InvalidOperationException(WrongSizedSuffix);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongMeasuredPairs = "Pair fields consumed by a tail call must remain in X. Only closed header tuples may be folded.";
 
     private static void VerifyMeasuredPairs()
@@ -16075,6 +16117,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyClampedSizes();
         VerifyDefaultTransfer();
         VerifyMeasuredPairs();
+        VerifySizedSuffix();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 20 candidates and common prefixes of alternative binary patterns. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
 Continue with the remaining 20 candidates and shared binary match contexts. [Validation](validation/part-2241-measured-list-folds/README.md).
 
 Continue with the remaining 20 candidates and live tuple fields in loop continuations. [Validation](validation/part-2240-map-continuations/README.md).

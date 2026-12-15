@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2242 checks dynamic prefix lengths, integer masks, and badmatch precedence. The complete tls_record_1_3 image still differs. [Validation](validation/part-2242-dynamic-suffix/README.md).
+
 Part 2241 checks plaintext header bytes and sequence numbers. The complete tls_record_1_3 image still differs. [Validation](validation/part-2241-measured-list-folds/README.md).
 
 Part 2240 checks map failure order before size calls. The complete tls_record_1_3 image still differs. [Validation](validation/part-2240-map-continuations/README.md).
