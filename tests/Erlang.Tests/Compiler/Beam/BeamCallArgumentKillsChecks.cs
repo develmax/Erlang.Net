@@ -14708,6 +14708,79 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongContinuationRows = "Record and list projections must retain the selector for case failures.";
+
+    private static void VerifyContinuationRows()
+    {
+        const string source = """
+            -module(continuation_rows).
+            -export([read/3,write/4,find/3,resume/3,close/1,inspect/1,inspect_list/1,merge/2,end_item/1]).
+            -record(box,{name,storage=none,extra}).
+            read(_K,_N,#box{storage=none}) -> none;
+            read(K,N,#box{storage=T}) ->
+                case ets:lookup(T,{K,N}) of
+                    [] -> none;
+                    [{_Key,V}] -> V
+                end.
+            write(K,N,V,#box{storage=none}=S) ->
+                T=ets:new(storage,[set,public]),
+                write(K,N,V,S#box{storage=T});
+            write(K,N,V,#box{storage=T}=S) ->
+                ets:insert(T,{{K,N},V}),
+                S.
+            find([D|Ds],N,Default) ->
+                X=filename:join(D,N),
+                case ?MODULE:inspect(X) of
+                    {yes,{entry,_,accept,_}} -> X;
+                    _ -> find(Ds,N,Default)
+                end;
+            find([],_N,Default) -> Default.
+            inspect(X) -> case X of "ok/file" -> {yes,{entry,x,accept,y}}; _ -> no end.
+            resume(F,G,S) ->
+                case ?MODULE:inspect_list(S) of
+                    [{_X,done}|_] -> G(S);
+                    [{A,B,C}|Rest] -> apply_state(F,G,A,C,B,Rest,S)
+                end.
+            apply_state(F,G,A,C,B,Rest,S) -> {F,G,A,C,B,Rest,S}.
+            close(S) ->
+                Items=?MODULE:inspect_list(S),
+                case Items of
+                    [{_X,done}|Rest] -> ?MODULE:merge(Rest,S);
+                    [{_A,_B,C}|Rest] ->
+                        closed=?MODULE:end_item(C),
+                        ?MODULE:merge(Rest,S)
+                end.
+            inspect_list(X) -> X.
+            merge(X,S) -> {next,X,S}.
+            end_item(X) -> X.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "continuation_rows.erl"));
+        if (!Body("read").Any(op => Opcode(op) == CaseEnd)
+            || Body("write").Count(op => Opcode(op) == AllocateHeap) != 1
+            || Body("resume").Count(op => Opcode(op) == SelectTupleArity) != 1
+            || Body("close").Count(op => Opcode(op) == SelectTupleArity) != 1
+            || Value(Items(Body("find").First(op => Opcode(op) == GetList), "Operands").Last()) != 1)
+        {
+            throw new InvalidOperationException(WrongContinuationRows);
+        }
+
+        var repeated = source.Replace("{_A,_B,C}", "{A,A,C}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(repeated, "continuation_rows.erl"));
+        if (Body("close").Count(op => Opcode(op) == ExactEqualTest) < 3)
+        {
+            throw new InvalidOperationException(WrongContinuationRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongGuardedStream = "Guarded scans and callback options must preserve failure values and live captures.";
 
     private static void VerifyGuardedStream()
@@ -14755,6 +14828,13 @@ internal static class BeamCallArgumentKillsChecks
             || !Body("parse").Any(op => Opcode(op) == TrimFrame)
             || !Body("acc").Any(op => Opcode(op) == TrimFrame)
             || !Body("-parse/4-fun-1-").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongGuardedStream);
+        }
+
+        var repeated = source.Replace("skip", "keep", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(repeated, "guarded_stream.erl"));
+        if (Body("acc").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 3))
         {
             throw new InvalidOperationException(WrongGuardedStream);
         }
@@ -14836,6 +14916,14 @@ internal static class BeamCallArgumentKillsChecks
             || Body("walk").Any(op => Opcode(op) is CallFun or CallFunTyped)
             || !Body("walk").Any(op => Opcode(op) == TrimFrame)
             || !Body("convert").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongRequestFrame);
+        }
+
+        var repeated = source.Replace("expired=T", "yes=T", StringComparison.Ordinal)
+            .Replace("drop=D", "keep=D", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(repeated, "timed_request.erl"));
+        if (Body("wait_for").Any(op => Opcode(op) == SelectValue) || Body("convert").Any(op => Opcode(op) == SelectValue))
         {
             throw new InvalidOperationException(WrongRequestFrame);
         }
@@ -16928,6 +17016,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedDispatch();
         VerifyTimedRequest();
         VerifyGuardedStream();
+        VerifyContinuationRows();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

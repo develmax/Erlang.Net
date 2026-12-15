@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2255 reuses exact tests, stack record updates and tuple arity selection with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2255-continuation-rows/README.md).
+
 Part 2254 reuses head comparisons, closed selections, stack record projections and closure allocation with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2254-guarded-streams/README.md).
 
 Part 2253 reuses local call analysis, record projections, existing closure targets and frame emission. Apache-2.0 OTP beam_ssa_type, beam_ssa_recv, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim guide the changes. No new dependency. [Validation](validation/part-2253-correlated-dispatch/README.md).

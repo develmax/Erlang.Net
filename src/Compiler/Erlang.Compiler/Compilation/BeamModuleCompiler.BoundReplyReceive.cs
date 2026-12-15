@@ -887,7 +887,7 @@ internal sealed partial class BeamModuleCompiler
                 || !TryReadPatternAlias(pair, out var original, out var shape) || IsWildcard(original)
                 || shape is not Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom pass }, var ignored] }
                 || !IsWildcard(ignored) || original.Name != result.Name || !ReadAtomBinding(key, out var name, out var action)
-                || !DistinctBindings(name, field) || field.Name != arg.Name || name.Name != returned.Name || pass == action
+                || !DistinctBindings(name, field) || field.Name != arg.Name || name.Name != returned.Name || pass.Name == action.Name
                 || !TryResolveOrdinaryCallTarget(effect, out _)
                 || !AllPrivateArguments(function, 0, value => value is Expr.Tuple { Items.Count: 2 } or Expr.Literal { Value: TupleTerm { Items.Count: 2 } }))
                 return false;
@@ -1535,7 +1535,7 @@ internal sealed partial class BeamModuleCompiler
                         }]
                     }
                 }]
-                || !ReadAtomBinding(code, out var status, out var expired) || good == expired || status.Name != returned.Name
+                || !ReadAtomBinding(code, out var status, out var expired) || good.Name == expired.Name || status.Name != returned.Name
                 || !TryReadPatternAlias(alias, out var whole, out var shape) || message.Name != whole.Name
                 || shape is not Erlang.Pattern.Tuple
                 {
