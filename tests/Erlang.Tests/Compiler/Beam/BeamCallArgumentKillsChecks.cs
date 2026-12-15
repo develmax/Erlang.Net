@@ -16355,6 +16355,49 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongMapLoop = "Only closed map arguments can omit the entry type check. Keep the key failure edge.";
+
+    private static void VerifyMapLoop()
+    {
+        const string source = """
+            -module(map_loop).
+            -export([start/1,unsafe/2,open/1,escape/0]).
+            start(N) -> loop(N, #{items=>[],count=>0}).
+            loop(0,M) -> finish(M);
+            loop(N,M) -> loop(N-1,add(M,N)).
+            add(#{items:=L,count:=C}=M,N) -> M#{items=>[N|L],count=>C+1}.
+            finish(#{items:=L,count:=C}) -> lists:foreach(fun(X) -> abs(X) end,lists:reverse(L,seq(C))).
+            seq(0) -> [];
+            seq(C) -> lists:seq(1,C).
+            unsafe(0,M) -> mixed(M);
+            unsafe(N,_) -> unsafe(N-1,#{items=>[],count=>0}).
+            mixed(#{items:=L,count:=C}) -> {L,C}.
+            open(#{items:=L,count:=C}) -> {C,L}.
+            escape() -> fun captured/1.
+            captured(#{items:=L,count:=C}) -> [C|L].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "map_loop.erl"));
+        var finish = Body("finish");
+        if (finish.Any(i => Opcode(i) == IsMap)
+            || finish.Count(i => Opcode(i) == GetMapElements) != 1
+            || !finish.Any(i => Opcode(i) == TrimFrame && Items(i, "Operands").Select(Value).SequenceEqual([1, 1]))
+            || Body("mixed").Count(i => Opcode(i) == IsMap) != 1
+            || Body("open").Count(i => Opcode(i) == IsMap) != 1
+            || Body("captured").Count(i => Opcode(i) == IsMap) != 1)
+        {
+            throw new InvalidOperationException(WrongMapLoop);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongBranchInputs = "Only a successful boolean call with complete coverage can discard its case failure and selector spill.";
 
     private static void VerifyBranchInputs()
@@ -22037,6 +22080,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyMapLoop();
         VerifyBranchInputs();
         VerifyFieldOrder();
         VerifyRecordCycles();

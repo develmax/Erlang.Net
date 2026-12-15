@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2341 applies private map proofs to entry projections and trims dead stack inputs after their final read. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
 Part 2340 handles private and external tail exits before allocation, covered boolean guards and a checked list argument copied on either side of allocation. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
 
 Part 2339 schedules independent tuple fields before tail argument permutation. [Validation](validation/part-2339-independent-tail-fields/README.md).

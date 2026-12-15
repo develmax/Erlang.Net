@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2341 retains key failures and unknown map checks. The managed test decoder rejected an external fun literal accepted by ERTS. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
 Part 2340 preserves failure for partial guards and unknown selectors. The failed nil test leaves hd fallible. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
 
 Part 2339 keeps existing checks and excludes dependent reads, intervening labels and live temporaries. [Validation](validation/part-2339-independent-tail-fields/README.md).

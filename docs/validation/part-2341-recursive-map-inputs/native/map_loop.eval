@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=map_loop,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+ok=M:start(0),ok=M:start(3),{[],0}=M:unsafe(2,other),{2,[a]}=M:open(#{count=>2,items=>[a]}),
+F=M:escape(),[4,z]=F(#{items=>[z],count=>4}),
+lists:foreach(fun(G)->try G() of _->error(accepted) catch error:function_clause->ok end end,
+ [fun()->M:unsafe(0,bad) end,fun()->M:open(bad) end,fun()->F(bad) end,fun()->M:open(#{count=>1}) end]),
+io:format("ok~n"),halt().

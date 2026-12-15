@@ -292,6 +292,29 @@ internal sealed partial class BeamModuleCompiler
                     release,
                     instruction
                 );
+                // setup_args cannot sink an X0 load past the kill of its
+                // source. A forwarded result and the last read of a stack
+                // argument form a complete parallel copy for a binary call.
+                if (instruction.Definition.Opcode is LocalCall or ExternalCall
+                    && instruction.Operands[0].Value == 2 && site == previousCall + 3
+                    && IsTrimRegisterMove(
+                        body[site - 2],
+                        BeamOperandParameters.X,
+                        0,
+                        BeamOperandParameters.X,
+                        1
+                    )
+                    && body[site - 1] is
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } loadedSlot,
+                        { Kind: BeamOperandParameters.X, Value.IsZero: true }]
+                    }
+                    && lastUse[(int)loadedSlot.Value] == site - 1)
+                {
+                    outgoingKills = [(int)loadedSlot.Value];
+                }
+
                 if (outgoingKills.Length == 0 && site > previousCall + 1 && body[site - 1] is
                     { Definition.Opcode: Move, Operands: [_, { Kind: BeamOperandParameters.X, Value.IsZero: true }] })
                 {

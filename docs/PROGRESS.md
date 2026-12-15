@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2341 matched 1480/1649 normalized functions, 40/48 files plus 69/69 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
 Part 2340 matched 1479/1649 normalized functions, 40/48 files plus 64/64 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
 
 Part 2339 matched 1478/1649 normalized functions. Files remain 40/48 plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2339-independent-tail-fields/README.md).

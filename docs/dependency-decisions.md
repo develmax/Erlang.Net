@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2341 reuses private entry facts and linear frame trimming following Apache-2.0 OTP beam_ssa_type, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2341-recursive-map-inputs/README.md).
+
 Part 2340 reuses frame ownership, list-tail liveness and the boolean result catalog following Apache-2.0 OTP beam_ssa_pre_codegen, beam_call_types and beam_ssa_type. No new dependency. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
 
 Part 2339 reuses the existing tuple projection order pass and compact operand writer following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No dependency change. [Validation](validation/part-2339-independent-tail-fields/README.md).
