@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2306 aligns three ttb_et functions. The complete image still differs. [Validation](validation/part-2306-tuple-result-flow/README.md).
+
 Part 2305 aligns ttb_et mfa/3 and both label dispatchers plus beam_ssa_type update_tuple_type/3. The complete image still differs. [Validation](validation/part-2305-trimmed-arguments/README.md).
 
 Part 2304 aligns four ttb_et callbacks. The complete image still differs. [Validation](validation/part-2304-tuple-field-lists/README.md).

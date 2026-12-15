@@ -14814,6 +14814,60 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPairViews = "Keep the original selector for unmatched values and retain unproven pair checks.";
+
+    private static void VerifyPairViews()
+    {
+        const string source = """
+            -module(pair_views).
+            -export([map/1,forward/2,unknown/2,echo/2]).
+            -record(frame,{left,flag,right}).
+            map(X) ->
+                case extract(X) of
+                    {A,B,C} -> {A,B,adjust(C)};
+                    Other -> Other
+                end.
+            extract({wrap,X}) -> X.
+            adjust(X) -> X + 1.
+            forward(F,Context) ->
+                {L,R}=both(F#frame.left,F#frame.right),
+                finish(F,L,R,Context).
+            unknown(F,Context) ->
+                {L,R}=pair_views:echo(F#frame.left,F#frame.right),
+                finish(F,L,R,Context).
+            echo(X,_) -> X.
+            finish(F,L,R,Context) -> {F,L,R,Context}.
+            both(A,B) ->
+                case {part(A),part(B)} of
+                    {{_,_},{_,_}}=Pair -> Pair;
+                    {{X,Y},V} -> {{X,Y},{V,Y}};
+                    {V,{X,Y}} -> {{V,Y},{X,Y}};
+                    {X,Y} -> {{X,missing},{Y,missing}}
+                end.
+            part({K,V}) -> {K,V};
+            part(A) -> A.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "pair_views.erl"));
+        var map = Body("map");
+        if (Body("forward").Any(i => Opcode(i) == BadMatch)
+            || !Body("unknown").Any(i => Opcode(i) == BadMatch)
+            || Body("both").Count(i => Opcode(i) == TestArity) != 3
+            || map.Count(i => Opcode(i) == Return) != 2
+            || Array.FindIndex(map, i => Opcode(i) == Move) >= Array.FindIndex(map, i => Opcode(i) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongPairViews);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTrimCycle = "Preserve live stack values and schedule the consumed tuple before the tail dispatch.";
 
     private static void VerifyTrimCycle()
@@ -20070,6 +20124,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyScopeVisit();
         VerifyTupleFields();
         VerifyTrimCycle();
+        VerifyPairViews();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

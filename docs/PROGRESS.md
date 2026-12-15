@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2306 reached 1414/1649 normalized functions. Whole files remain 36/48 and 158/158 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2306-tuple-result-flow/README.md).
+
 Part 2305 reached 1411/1649 normalized functions. Whole files remain 36/48 and 173/173 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2305-trimmed-arguments/README.md).
 
 Part 2304 reached 1408/1649 normalized functions. Whole files remain 36/48 and 23/23 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2304-tuple-field-lists/README.md).

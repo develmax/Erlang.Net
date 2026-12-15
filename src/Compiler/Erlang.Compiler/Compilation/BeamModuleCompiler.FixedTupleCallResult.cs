@@ -88,8 +88,11 @@ internal sealed partial class BeamModuleCompiler
                         // the scrutinee's shape on the successful match edge.
                         foreach (var arm in decision.Clauses)
                         {
-                            pending.Push(arm is { Patterns: [Erlang.Pattern.Variable name], Body: Expr.Variable value }
-                                && name.Name == value.Name && !IsWildcard(name) ? decision.Value : arm.Body);
+                            bool returnsSelector = arm is { Patterns: [var pattern], Body: Expr.Variable value }
+                                && (pattern is Erlang.Pattern.Variable name && name.Name == value.Name && !IsWildcard(name)
+                                    || pattern is AliasPattern alias && TryReadPatternAlias(alias, out var whole, out _)
+                                        && whole.Name == value.Name && !IsWildcard(whole));
+                            pending.Push(returnsSelector ? decision.Value : arm.Body);
                         }
 
                         break;
