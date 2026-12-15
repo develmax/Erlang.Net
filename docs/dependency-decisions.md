@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2322 reuses call-site analysis, entry type facts and register trimming against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2322-measured-call-arguments/README.md).
+
 Part 2321 reuses the measured loop entry proof for parameter forwarding against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
 
 Part 2320 reuses ordinary call resolution and conditional branch emitters against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2320-measured-list-offsets/README.md).

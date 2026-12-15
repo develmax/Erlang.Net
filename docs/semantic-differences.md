@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2322 keeps errors on the first bitwise operation and only annotates later uses of its input as integers. [Validation](validation/part-2322-measured-call-arguments/README.md).
+
 Part 2321 only narrows a positive length to an inclusive integer lower bound. Other numeric inputs retain strict comparisons and integer zero patterns. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
 
 Part 2320 restricts position bounds to closed entry paths with a nonnegative seed. Open calls still accept arbitrary terms. [Validation](validation/part-2320-measured-list-offsets/README.md).

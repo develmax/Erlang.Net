@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=index_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{[{128,64,13},{0,0,15}],{[a,b],[8,8]}}=M:start([[194],[0]],[a,b],2),
+{[],{[],[]}}=M:start([],[],[]),
+try M:start([[bad]],[],[]) of _->halt(2) catch error:badarith->ok end,
+try M:start([[1,2]],[],[]) of _->halt(3) catch error:function_clause->ok end,
+try M:start([],bad,[]) of _->halt(4) catch error:badarg->ok end,
+io:format("ok~n"),halt().

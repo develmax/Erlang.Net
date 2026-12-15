@@ -15618,6 +15618,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongIndexFields = "Trim the consumed length input and allocate projected masks only after the first checked operation.";
+
+    private static void VerifyIndexFields()
+    {
+        const string source = """
+            -module(index_fields).
+            -export([start/3,collect/2,first/1,last/1]).
+            start(Keys,Items,Config) when is_list(Config) ->
+                Data=index_fields:collect(Items,Config),
+                Rows=read(Keys,length(Items)*8-1),
+                join(Rows,Data);
+            start(Keys,Items,N) when is_integer(N) ->
+                start(Keys,Items,lists:duplicate(N,8)).
+            collect(A,B) -> {A,B}.
+            read(Keys,N) -> [bounds(K,N) || K <- Keys].
+            bounds([K],N) ->
+                {index_fields:first(K band 128),
+                 index_fields:last(K band 64),
+                 N-(K band 63)}.
+            first(X) -> X.
+            last(X) -> X.
+            join(A,B) -> {A,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "index_fields.erl"));
+        var start = Body("start", 3);
+        var bounds = Body("bounds", 2);
+        if (start.Count(i => Opcode(i) == TrimFrame) != 1
+            || start.Count(i => Opcode(i) == Swap) != 1
+            || !start.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 2)
+            || !bounds.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
+            || !bounds.TakeWhile(i => Opcode(i) != Allocate).Any(i => Opcode(i) == GcBifTwo))
+        {
+            throw new InvalidOperationException(WrongIndexFields);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21040,6 +21085,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMatchRows();
         VerifyListOffsets();
         VerifyLevelValue();
+        VerifyIndexFields();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

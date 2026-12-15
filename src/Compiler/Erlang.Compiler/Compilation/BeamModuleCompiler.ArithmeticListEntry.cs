@@ -189,6 +189,331 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitMeasuredArgumentPair(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Patterns: [Erlang.Pattern.Variable context, Erlang.Pattern.Variable data, Erlang.Pattern.Variable config],
+                    Guard: Expr.Call listGuard,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable saved,
+                            Value: Expr.Call { Arguments: [Expr.Variable source, Expr.Variable options] } collect
+                        },
+                            Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable result,
+                            Value: Expr.Call
+                            {
+                                Arguments: [
+                                        Expr.Variable state,
+                                        Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Minus,
+                                    Left: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Multiply,
+                                        Left: Expr.Call { Function: AutoImportNames.Length, Arguments: [Expr.Variable items] } measure,
+                                        Right: Expr.Literal { Value: Integer scale }
+                                    } product,
+                                    Right: Expr.Literal { Value: Integer delta }
+                                } difference]
+                            } consume
+                        },
+                            Expr.Call { Arguments: [Expr.Variable a, Expr.Variable b] } join]
+                    }
+                },
+                {
+                    Patterns: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second, Erlang.Pattern.Variable count],
+                    Guard: Expr.Call countGuard,
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable left, Expr.Variable right,
+                            Expr.Call { Arguments: [Expr.Variable size, Expr.Literal fill] } expand]
+                    } retry
+                }]
+                || !DistinctBindings(
+                    context,
+                    data,
+                    config,
+                    saved,
+                    result
+                ) || !DistinctBindings(first, second, count)
+                || !MatchesDispatchGuard(listGuard, IsList, config.Name) || !MatchesDispatchGuard(countGuard, IsInteger, count.Name)
+                || context.Name != state.Name || data.Name != source.Name || data.Name != items.Name || config.Name != options.Name
+                || a.Name != result.Name || b.Name != saved.Name || first.Name != left.Name || second.Name != right.Name
+                || count.Name != size.Name || !owner.ResolvesErlangBif(measure)
+                || scale.Value <= 1 || scale.Value > long.MaxValue / ListLengthTypeMaximum || delta.Value.IsZero
+                || !TryResolveOrdinaryCallTarget(collect, out _) || !TryResolveOrdinaryCallTarget(consume, out _)
+                || !TryResolveOrdinaryCallTarget(join, out var target) || !TryResolveOrdinaryCallTarget(expand, out _)
+                || !HasOrdinaryClosedTryTarget(retry) || retry.Function != function.Name)
+            {
+                return false;
+            }
+
+            int number = Label();
+            EmitProjectionTest(IsList, 2, number);
+            SaveInputs();
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            var at = EmitBranchCall(collect, location);
+            owner.EmitCallLine(measure, at);
+            at = CallLocation(measure, at);
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, measure.Function, 1));
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            Apply(product, scale, ListLengthTypeMaximum);
+            Apply(difference, delta, ListLengthTypeMaximum * (long)scale.Value);
+
+            // Once the measurement has consumed the source, exchange the
+            // other live input for the first result and drop the dead slot.
+            owner.Op(Swap, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            EmitRangeTrim(1, 1);
+            at = EmitBranchCall(consume, at);
+            ReloadOutgoingY(0, 1);
+            EmitPreparedFrameTail(new EntryCall(
+                join,
+                target,
+                [],
+                []
+            ), at, 1);
+            Mark(number);
+            EmitProjectionTest(IsInteger, 2, failure);
+            SaveInputs();
+            owner.EmitConstant(fill.Value, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            EmitBranchCall(expand, location);
+            ReloadOutgoingY(0, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(1, 0);
+            EmitTerminalCallTail(
+                retry,
+                null,
+                true,
+                2
+            );
+
+            return true;
+
+            void SaveInputs()
+            {
+                EmitFrameAllocation(3, 2);
+                SaveOutgoingX(1, 0);
+                SaveOutgoingX(0, 1);
+            }
+
+            void Apply(Expr.Binary operation, Integer operand, long bound)
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                owner.Op(GcBifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation.Operator, 2));
+                owner.EmitTypedRegister(
+                    1,
+                    IntegerTypeBits,
+                    0,
+                    bound <= BeamBinaryExtractRangeLimits.MaximumEncodedInteger ? bound : null
+                );
+                owner.LiteralOperand(operand);
+                owner.Operand(XRegisterTag, 1);
+            }
+        }
+
+        // A single generator can only shadow its own binder. Inspect
+        // original calls before lifting to distinguish a captured offset
+        // from a similarly named iteration variable.
+        private bool HasCapturedIntegerInput(FunctionDefinition function)
+        {
+            if (owner.SourceModule is not { } module)
+            {
+                return false;
+            }
+
+            var originals = module.Functions.ToDictionary(f => (f.Name, f.Arity));
+
+            return originals.ContainsKey((function.Name, function.Arity))
+                && HasOnlyLocalCalls(
+                    function,
+                    function.Arity,
+                    owner.exportedFunctions,
+                    originals,
+                    (caller, site) =>
+                {
+                    if (site.Arguments[1] is not Expr.Variable value)
+                    {
+                        return false;
+                    }
+
+                    foreach (var clause in caller.Clauses)
+                    {
+                        var body = clause.Body;
+                        var items = body is Expr.Call { Arguments: [_, Expr.ListComprehension nested] }
+                            ? nested : body as Expr.ListComprehension;
+                        if (items is not
+                            {
+                                Items: [Expr.Call op],
+                                Qualifiers: [ComprehensionQualifier.Generator { Pattern: Erlang.Pattern.Variable binder }]
+                            } || !ReferenceEquals(site, op) || binder.Name == value.Name)
+                        {
+                            continue;
+                        }
+
+                        for (int i = 0; i < clause.Patterns.Count; i++)
+                        {
+                            if (clause.Patterns[i] is Erlang.Pattern.Variable input && input.Name == value.Name)
+                            {
+                                return HasForwardedEntryFact(caller, i, IsIntegerExpression);
+                            }
+                        }
+                    }
+
+                    return false;
+                }
+                );
+
+            bool IsIntegerExpression(Expr value) => value switch
+            {
+                Expr.Literal { Value: Integer } => true,
+                Expr.Call { Arguments.Count: 1, Function: AutoImportNames.Length } length => owner.ResolvesErlangBif(length),
+                Expr.Binary { Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply } op =>
+                    IsIntegerExpression(op.Left) && IsIntegerExpression(op.Right),
+                _ => false
+            };
+        }
+
+        private bool TryEmitMaskedCallProduct(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable input], Tail: null }, Erlang.Pattern.Variable offset],
+                    Body: Expr.Tuple
+                    {
+                        Items: [
+                        Expr.Call { Arguments: [Expr.Binary first] } left,
+                        Expr.Call { Arguments: [Expr.Binary second] } right,
+                        Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable baseValue, Right: Expr.Binary third } difference]
+                    }
+                }] || !DistinctBindings(input, offset) || baseValue.Name != offset.Name
+                || !TryResolveOrdinaryCallTarget(left, out _) || !TryResolveOrdinaryCallTarget(right, out _)
+                || Mask(first) is not { } a || Mask(second) is not { } b || Mask(third) is not { } c)
+            {
+                return false;
+            }
+
+            bool integer = owner.HasIntegerEntryFact((function.Name, function.Arity), 1) || HasCapturedIntegerInput(function);
+            EmitProjectionTest(IsNonemptyList, 0, failure);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                3
+            );
+            EmitProjectionTest(IsNil, 3, failure);
+            var at = location;
+            Apply(first, a, true);
+            EmitFrameAllocation(3, 3);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(2, 1);
+            SaveOutgoingX(1, 2);
+            at = EmitBranchCall(left, at);
+
+            // The first successful band is the proof for both later
+            // operations. No integer assumption is valid on the entry edge.
+            Apply(second, b, false);
+            SaveOutgoingX(0, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            at = EmitBranchCall(right, at);
+            Apply(third, c, false);
+            owner.EmitArithmeticLine(difference.SourceLine, ref at);
+            owner.Op(GcBifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, difference.Operator, 2));
+            if (integer)
+            {
+                owner.EmitTypedRegister(2, IntegerTypeBits, registerTag: YRegisterTag);
+            }
+            else
+            {
+                owner.Operand(YRegisterTag, 2);
+            }
+
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                0,
+                (long)c.Value
+            );
+            owner.Operand(XRegisterTag, 1);
+            EmitOwnedRecordHeap(4, 2);
+            owner.EmitTagMatchTuple(
+                0,
+                (YRegisterTag, 0),
+                (XRegisterTag, 0),
+                (XRegisterTag, 1)
+            );
+            owner.EmitFrameReturn(3);
+
+            return true;
+
+            Integer? Mask(Expr.Binary expression) => expression is
+            {
+                Operator: ErlangOperators.BitwiseAnd, Left: Expr.Variable value, Right: Expr.Literal { Value: Integer mask }
+            } && value.Name == input.Name && mask.Value.Sign > 0 && mask.Value <= BeamBinaryExtractRangeLimits.MaximumEncodedInteger
+                ? mask : null;
+
+            void Apply(Expr.Binary operation, Integer mask, bool initial)
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                owner.Op(GcBifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, initial ? 3 : 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation.Operator, 2));
+                if (initial)
+                {
+                    owner.Operand(XRegisterTag, 2);
+                }
+                else
+                {
+                    owner.EmitTypedRegister(1, IntegerTypeBits, registerTag: YRegisterTag);
+                }
+
+                owner.LiteralOperand(mask);
+                owner.Operand(XRegisterTag, initial ? 0 : 1);
+            }
+        }
+
         private bool TryEmitLiteralHeadShift(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
