@@ -731,6 +731,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitKeyMapActions(function)
                     || TryEmitProtectedTicket(function)
                     || TryEmitAliasedTailSelection(function, failure)
+                    || TryEmitNestedMapContinuation(function, failure)
                     || TryEmitSharedMeasuredPrefix(function)
                     || TryEmitSizedWordSuffix(function)
                     || TryEmitMeasuredListHeader(function)

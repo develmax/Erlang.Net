@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 20 candidates and guarded record results feeding nested map updates. [Validation](validation/part-2245-nested-map-transfers/README.md).
+
 Continue with the remaining 20 candidates and protected call argument lifetimes and nested map continuations. [Validation](validation/part-2244-private-bindings/README.md).
 
 Continue with the remaining 20 candidates and remaining multibranch call and map continuations. [Validation](validation/part-2243-shared-prefix/README.md).

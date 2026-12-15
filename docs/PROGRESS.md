@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2245 reached 1265/1649 normalized functions. Whole files remain 28/48 and 47/47 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2245-nested-map-transfers/README.md).
+
 Part 2244 reached 1264/1649 normalized functions. Whole files remain 28/48 and 311/311 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2244-private-bindings/README.md).
 
 Part 2243 reached 1264/1649 normalized functions. Whole files remain 28/48 and 28/28 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2243-shared-prefix/README.md).

@@ -14708,6 +14708,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedTransfers = "Map destructuring must retain the exact update and check unproven roots.";
+
+    private static void VerifyNestedTransfers()
+    {
+        const string source = """
+            -module(nested_transfers).
+            -export([run/5, invalid/6]).
+            run(#{state := #{pending := _} = S} = Root, A, B, C, H) ->
+                update(Root,S,A,B,C,H).
+            update(Root,#{pending := Pending} = S,A,B,C,H) ->
+                Left = minus(A,B,C),
+                New = Pending#{limit => Left},
+                Updated = Root#{state => S#{pending := New, handle => H}},
+                if Left < 0 -> {error, {threshold,{limit,Left}}};
+                   true -> {ok, Updated}
+                end.
+            minus(A,B,C) -> A-B-C.
+            invalid(Root,#{pending := Pending} = S,A,B,C,H) ->
+                Left = minus(A,B,C),
+                New = Pending#{limit => Left},
+                Updated = Root#{state => S#{pending := New, handle => H}},
+                if Left < 0 -> {error, {threshold,{limit,Left}}};
+                   true -> {ok, Updated}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "nested_transfers.erl"));
+        var update = Body("update");
+        if (Value(Items(update.First(op => Opcode(op) == Allocate), "Operands").First()) != 4
+            || update.Count(op => Opcode(op) == IsMap) != 1
+            || update.Count(op => Opcode(op) == PutMapExact) != 1
+            || update.Count(op => Opcode(op) == PutMapAssoc) != 3
+            || Body("invalid").Count(op => Opcode(op) == IsMap) < 2)
+        {
+            throw new InvalidOperationException(WrongNestedTransfers);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSharedSuffix = "Shared binary clauses must use one prefix match and retain their separate failure tests.";
 
     private static void VerifySharedSuffix()
@@ -16183,6 +16229,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMeasuredPairs();
         VerifySizedSuffix();
         VerifySharedSuffix();
+        VerifyNestedTransfers();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

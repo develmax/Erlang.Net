@@ -10,6 +10,286 @@ internal sealed partial class BeamModuleCompiler
             owner.HasMapEntryFact((function.Name, function.Arity), argument)
             || ProvesStructuralValue(function, argument, new MapShape());
 
+        // A map alias in a successful head pattern is stronger than a
+        // bare parameter. Propagate it only across closed, unshadowed calls.
+        private bool HasMatchedMapInput(FunctionDefinition target, int column) =>
+            HasStructuralMapArgument(target, column)
+            || HasOnlyLocalCalls(
+                target,
+                target.Arity,
+                (caller, call) =>
+                call.Arguments[column] is Expr.Variable input
+                && caller.Clauses.Any(row => HasUnshadowedInvocation(row, call)
+                    && row.Patterns.Any(pattern => BindsMap(pattern, input.Name)))
+            );
+
+        private static bool BindsMap(Pattern pattern, string name)
+        {
+            if (pattern is AliasPattern alias && TryReadPatternAlias(alias, out var binding, out var shape))
+            {
+                if (binding.Name == name && shape is MapPattern)
+                {
+                    return true;
+                }
+
+                pattern = shape;
+            }
+
+            return pattern switch
+            {
+                MapPattern map => map.Fields.Any(field => BindsMap(field.Value, name)),
+                Pattern.Tuple tuple => tuple.Items.Any(item => BindsMap(item, name)),
+                _ => false
+            };
+        }
+
+        // A chain of tuple constructors with the dynamic value in the
+        // final position needs just one heap check and one result register.
+        private static List<Term[]>? ReadTupleSpine(Expr result, string input)
+        {
+            var frames = new List<Term[]>();
+            while (true)
+            {
+                if (result is Expr.RecordConstruction record)
+                {
+                    result = RecordExpressions.Create(record);
+                }
+
+                if (result is not Expr.Tuple { Items: [.., var tail] } tuple)
+                {
+                    return frames.Count != 0 && result is Expr.Variable last && last.Name == input ? frames : null;
+                }
+
+                if (ReadConstantArguments(tuple.Items.SkipLast(1)) is not { } constants)
+                {
+                    return null;
+                }
+
+                frames.Add(constants);
+                result = tail;
+            }
+        }
+
+        private void EmitTupleSpine(
+            List<Term[]> frames,
+            int input,
+            int live,
+            int frame
+        )
+        {
+            EmitOwnedRecordHeap(frames.Sum(row => row.Length + 2), live);
+            for (int index = frames.Count - 1; index >= 0; index--)
+            {
+                Term[] row = frames[index];
+                owner.EmitTupleHeader(XRegisterTag, row.Length + 1);
+                foreach (Term constant in row)
+                {
+                    owner.LiteralOperand(constant);
+                }
+
+                owner.Operand(XRegisterTag, input);
+                input = 0;
+            }
+
+            owner.EmitFrameReturn(frame);
+        }
+
+        private bool TryEmitNestedMapContinuation(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || !owner.CoreMapCallsEnabled || owner.receiveScratchRegisters is not null
+                || function.Arity >= FirstReservedXRegister || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable root, AliasPattern alias, .., Pattern.Variable extra],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match { Pattern: Pattern.Variable value, Value: Expr.Call call },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable changed, Value: Expr.Map
+                            {
+                                Base: Expr.Variable child, Fields: [
+                                    { Exact: false, Key: Expr.Literal { Value: Atom key }, Value: Expr.Variable data }]
+                            } inner
+                        },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable result, Value: Expr.Map
+                            {
+                                Base: Expr.Variable original, Fields: [
+                                    {
+                                        Exact: false, Key: Expr.Literal { Value: Atom outerKey }, Value: Expr.Map
+                                        {
+                                            Base: Expr.Variable source, Fields: [
+                                            { Exact: true, Key: Expr.Literal { Value: Atom updatedKey }, Value: Expr.Variable replacement },
+                                            { Exact: false, Key: Expr.Literal { Value: Atom additionalKey }, Value: Expr.Variable added }
+                                        ]
+                                        } middle
+                                    }
+                                ]
+                            }
+                        },
+                            Expr.If
+                        {
+                            Clauses: [
+                            {
+                                Guard: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Less, Left: Expr.Variable tested,
+                                    Right: Expr.Literal { Value: Integer limit }
+                                }, Body: var below
+                            },
+                            { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: var above }
+                            ]
+                        }
+                        ]
+                    }
+                } row]
+                || !TryReadPatternAlias(alias, out var map, out var shape)
+                || shape is not MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom field }, Value: Pattern.Variable part }] }
+                || field.Equals(additionalKey) || !field.Equals(updatedKey)
+                || child.Name != part.Name || data.Name != value.Name || original.Name != root.Name
+                || source.Name != map.Name || replacement.Name != changed.Name || added.Name != extra.Name
+                || tested.Name != value.Name || !HasOrdinaryClosedTryTarget(call)
+                || call.Arguments.Count + 3 != function.Arity
+                || ReadTupleSpine(below, value.Name) is not { } rejected
+                || ReadTupleSpine(above, result.Name) is not { } accepted)
+            {
+                return false;
+            }
+
+            var parameters = row.Patterns.Skip(2).SkipLast(1).OfType<Pattern.Variable>().ToArray();
+            if (!MatchesVariables(call.Arguments, parameters)
+                || !DistinctBindings([root, map, part, .. parameters, extra, value, changed, result])
+                || !HasMatchedMapInput(function, 0) || !HasMatchedMapInput(function, 1))
+            {
+                return false;
+            }
+
+            int success = Label();
+            int invalid = Label();
+            int projection = function.Arity;
+            EmitKnownMapFields(
+                XRegisterTag,
+                1,
+                failure,
+                (field, XRegisterTag, projection)
+            );
+            const int frame = 4;
+            EmitFrameAllocation(projection + 1, frame);
+            SaveOutgoingX(projection, 0);
+            SaveOutgoingX(function.Arity - 1, 1);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            owner.EmitOrderedTailMoves(parameters.Select((_, index) => (index, index + 2)).ToList(), []);
+            owner.EmitCallLine(call, location);
+            Call(null, call.Function, call.Arguments.Count);
+
+            // The extracted child need not be a map. Check it after the
+            // call, before either result branch, and keep the original
+            // value for badmap. Distinct keys permit grouping associations
+            // ahead of the exact write without hiding a missing key.
+            owner.Op(IsMap, LabelTag, invalid);
+            owner.Operand(YRegisterTag, 0);
+            Put(
+                key,
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                0,
+                1,
+                1
+            );
+            Put(
+                additionalKey,
+                YRegisterTag,
+                2,
+                YRegisterTag,
+                1,
+                2,
+                2
+            );
+            owner.EmitLine(new(middle.FailureSourceFile ?? location.File, middle.FailureSourceLine));
+            Put(
+                field,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1,
+                3,
+                1,
+                true
+            );
+            Put(
+                outerKey,
+                YRegisterTag,
+                3,
+                XRegisterTag,
+                1,
+                2,
+                1
+            );
+
+            owner.Op(IsLess, LabelTag, success);
+            if (localFunctions[(call.Function, call.Arguments.Count)].Clauses.All(clause =>
+                (clause.Body is Expr.Sequence { Items: [.., var last] } ? last : clause.Body)
+                    is Expr.Binary { Operator: ErlangOperators.Minus or ErlangOperators.Plus or ErlangOperators.Multiply }))
+            {
+                owner.EmitTypedRegister(0, NumberTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.LiteralOperand(limit);
+            EmitTupleSpine(
+                rejected,
+                0,
+                1,
+                frame
+            );
+            Mark(success);
+            EmitTupleSpine(
+                accepted,
+                1,
+                2,
+                frame
+            );
+            Mark(invalid);
+            EmitBadMapTuple(0, YRegisterTag);
+            owner.EmitLine(new(inner.FailureSourceFile ?? location.File, inner.FailureSourceLine));
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangModuleNames.Error, 1));
+            owner.Operand(BeamWire.UnsignedTag, frame);
+
+            return true;
+
+            void Put(
+                Atom name,
+                int sourceTag,
+                int basis,
+                int tag,
+                int operand,
+                int live,
+                int destination,
+                bool exact = false
+            )
+            {
+                EmitMapInstruction(
+                    exact,
+                    0,
+                    basis,
+                    live,
+                    1,
+                    destination,
+                    sourceTag: sourceTag
+                );
+                owner.LiteralOperand(name);
+                owner.Operand(tag, operand);
+            }
+        }
+
         private void EmitStructuralMapRead(int key, int map, int destination)
         {
             owner.Op(BifTwo, LabelTag, 0);

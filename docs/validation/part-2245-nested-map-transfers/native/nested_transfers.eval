@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=nested_transfers,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+CS=#{state=>#{pending=>#{keep=>true}}},
+{ok,#{state:=#{handle:=new,pending:=#{keep:=true,limit:=0}}}}=M:run(CS,7,3,4,new),
+{error,{threshold,{limit,-2}}}=M:run(CS,7,3,6,new),
+{'EXIT',{{badmap,bad},_}}=(catch M:run(#{state=>#{pending=>bad}},1,2,3,new)),
+{'EXIT',{badarith,_}}=(catch M:run(#{state=>#{pending=>bad}},bad,2,3,new)),
+{'EXIT',{{badmap,invalid},_}}=(catch M:invalid(invalid,#{pending=>#{}},1,2,3,new)),
+io:format("ok~n"),halt().
