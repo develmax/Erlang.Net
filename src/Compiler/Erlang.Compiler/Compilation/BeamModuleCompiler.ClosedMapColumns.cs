@@ -30,7 +30,7 @@ internal sealed partial class BeamModuleCompiler
                     Key: Expr.Literal { Value: Atom mapKey }, Value: MapPattern
                     {
                         Fields: [
-                            { Key: Expr.Literal { Value: Atom shared }, Value: Erlang.Pattern.Variable id }]
+                        { Key: Expr.Literal { Value: Atom shared }, Value: Erlang.Pattern.Variable id }]
                     }
                 }
                 || common.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Variable) is not
@@ -303,8 +303,8 @@ internal sealed partial class BeamModuleCompiler
             // Only the common projection remains valid when the guard
             // fails. Validate the second row before consuming its message.
             Mark(alternate);
-            Require(1, required);
-            Require(0, outer);
+            EmitMapPresence(1, required, discard);
+            EmitMapPresence(0, outer, discard);
             SaveOutgoingX(0, 0);
             owner.instructions.WriteByte(RemoveMessage);
             owner.MoveRegister(
@@ -370,15 +370,6 @@ internal sealed partial class BeamModuleCompiler
                 );
                 ReloadOutgoingY(0, 0);
                 EmitTailLocal(entry, 2, 1);
-            }
-
-            void Require(int register, Atom key)
-            {
-                owner.Op(HasMapFields, LabelTag, discard);
-                owner.Operand(XRegisterTag, register);
-                owner.instructions.WriteByte(ExtendedListOperand);
-                owner.Operand(BeamWire.UnsignedTag, 1);
-                owner.LiteralOperand(key);
             }
         }
 
@@ -747,7 +738,7 @@ internal sealed partial class BeamModuleCompiler
                     Exact: false, Key: Expr.Literal { Value: Atom extra }, Value: Expr.Map
                     {
                         Base: null, Fields: [
-                        { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
+                            { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
                     }
                 }
                 || result.Fields.FirstOrDefault(field => field.Value is Expr.Tuple) is not
@@ -827,6 +818,212 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private void EmitMapPresence(int register, Atom key, int failure)
+        {
+            owner.Op(HasMapFields, LabelTag, failure);
+            owner.Operand(XRegisterTag, register);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.LiteralOperand(key);
+        }
+
+        private bool TryEmitNestedMapDefault(FunctionDefinition function)
+        {
+            if (!owner.CoreMapCallsEnabled || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [var request] } lookup, Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Literal missing], Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Case
+                                {
+                                    Value: Expr.Call
+                                    {
+                                        Module: "maps", Function: "get", DynamicRemote: false,
+                                        Arguments: [Expr.Literal { Value: Atom option }, Expr.Variable input, Expr.Literal defaultValue]
+                                    }, Clauses: [
+                                    {
+                                        Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }], Body: Expr.Call
+                                        {
+                                            Arguments: [var prefix, Expr.Map { Base: null } map]
+                                        } notify
+                                    },
+                                    { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Literal }]
+                                } selection,
+                            Expr.Call { Module: null, DynamicRemote: false, Arguments: [var next, Expr.Variable whole] } done]
+                            }
+                        },
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Variable unused],
+                            Body: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Send, Left: var destination,
+                                Right: Expr.Tuple { Items: [var label, Expr.Variable body] }
+                            } send
+                        }]
+                    }
+                },
+                { Guard: null, Patterns: [Erlang.Pattern.Variable _], Body: Expr.Literal fallback }]
+                || !TryReadPatternAlias(alias, out var message, out var shape) || shape is not MapPattern { Fields.Count: 2 } outer
+                || outer.Fields.FirstOrDefault(f => IsEffectWildcard(f.Value))?.Key is not Expr.Literal { Value: Atom required }
+                || outer.Fields.FirstOrDefault(f => f.Value is AliasPattern) is not
+                { Key: Expr.Literal { Value: Atom nested }, Value: AliasPattern inner }
+                || nested.Equals(required) || !TryReadPatternAlias(inner, out var data, out var child)
+                || child is not MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom present }, Value: var field }] } || !IsEffectWildcard(field)
+                || !DistinctBindings(message, data) || !IndependentVariables([unused], message, data)
+                || body.Name != message.Name || whole.Name != message.Name || input.Name != data.Name
+                || defaultValue.Value is not Atom { Name: ErlangBooleanAtoms.False }
+                || !TryResolveOrdinaryCallTarget(lookup, out _) || !TryResolveOrdinaryCallTarget(notify, out _)
+                || !entries.TryGetValue((done.Function, 2), out int tail)
+                || !TryFoldSourceConstant(request, out var subject) || !TryFoldSourceConstant(prefix, out var before)
+                || !TryFoldSourceConstant(next, out var after) || !TryFoldSourceConstant(destination, out var receiver)
+                || !TryFoldSourceConstant(label, out var key))
+            {
+                return false;
+            }
+
+            // A nested map with a single effectful value can be built
+            // directly in X0. Schedule the effect before constructing
+            // the parent, keeping literal fields in the constant pool.
+            var items = new SortedDictionary<Atom, Term?>(MapKeyOrder);
+            Expr.Call? produce = null;
+            Atom? stamp = null;
+            foreach (var member in map.Fields)
+            {
+                if (member.Exact || member.Key is not Expr.Literal { Value: Atom column } || items.ContainsKey(column))
+                {
+                    return false;
+                }
+
+                if (TryFoldSourceConstant(member.Value, out var term))
+                {
+                    items.Add(column, term);
+                }
+                else if (produce is null && member.Value is Expr.Map
+                {
+                    Base: null, Fields: [
+                    { Exact: false, Key: Expr.Literal { Value: Atom generated }, Value: Expr.Call { Arguments.Count: 0 } call }]
+                }
+                    && TryResolveOrdinaryCallTarget(call, out _))
+                {
+                    produce = call;
+                    stamp = generated;
+                    items.Add(column, null);
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            if (produce is null || stamp is null)
+            {
+                return false;
+            }
+
+            int reject = Label();
+            int direct = Label();
+            int create = Label();
+            int resume = Label();
+            int invalid = Label();
+            EmitMapTypeTest(0, reject);
+            bool first = MapKeyOrder.Compare(required, nested) < 0;
+            if (first)
+            {
+                EmitMapPresence(0, required, reject);
+            }
+
+            EmitKnownMapFields(
+                XRegisterTag,
+                0,
+                reject,
+                (nested, XRegisterTag, 1)
+            );
+            if (!first)
+            {
+                EmitMapPresence(0, required, reject);
+            }
+
+            EmitMapTypeTest(1, reject);
+            EmitMapPresence(1, present, reject);
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            owner.EmitConstant(subject, 0);
+            var at = EmitBranchCall(lookup, location);
+            EmitColumnComparison(0, missing.Value, direct);
+            EmitKnownMapFields(
+                YRegisterTag,
+                0,
+                create,
+                (option, XRegisterTag, 0)
+            );
+            owner.EmitAtomSelection(
+                0,
+                invalid,
+                ErlangBooleanAtoms.False,
+                create,
+                ErlangBooleanAtoms.True,
+                resume
+            );
+            Mark(create);
+            owner.InitStackSlot(0);
+            at = EmitBranchCall(produce, at);
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                1,
+                1
+            );
+            owner.LiteralOperand(stamp);
+            owner.Operand(XRegisterTag, 0);
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                1,
+                items.Count,
+                1
+            );
+            foreach (var (column, constant) in items)
+            {
+                owner.LiteralOperand(column);
+                if (constant is not null)
+                {
+                    owner.LiteralOperand(constant);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+            }
+
+            owner.EmitConstant(before, 0);
+            EmitBranchCall(notify, at);
+            Mark(resume);
+            ReloadOutgoingY(1, 1);
+            owner.EmitConstant(after, 0);
+            EmitTailLocal(owner.LocalCallTarget(done.Function, 2, tail), 2, 2);
+            Mark(direct);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.LiteralOperand(key);
+            owner.Operand(YRegisterTag, 1);
+            owner.EmitConstant(receiver, 0);
+            EmitMessageSource(send, location);
+            owner.EmitFrameReturn(2);
+            Mark(reject);
+            owner.EmitLiteralReturn(fallback.Value);
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(selection));
+
+            return true;
+        }
+
         private bool TryEmitClosedMapColumns(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null)
@@ -834,7 +1031,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function) || TryEmitMapMailbox(function)))
+            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function) || TryEmitMapMailbox(function) || TryEmitNestedMapDefault(function)))
             {
                 return true;
             }

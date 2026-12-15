@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2396 checks the following behavior. The isolated fixture checks a missing and a registered destination, a nonboolean selector, suppression, nested key failures, fallback delivery and the final send. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2396-nested-map-defaults/README.md).
+
 Part 2395 checks the following behavior. The isolated fixture checks the guarded and general message paths, missing fields, malformed messages, accumulation order, mode handoff and termination. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2395-receive-map-guards/README.md).
 
 Part 2394 checks the following behavior. The isolated fixture checks empty, partial and saturated input, repeated overflow, order and a malformed tail. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2394-map-value-joins/README.md).

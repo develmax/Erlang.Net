@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2396 matched 1581/1649 normalized functions, 43/48 files plus 27/27 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2396-nested-map-defaults/README.md).
+
 Part 2395 matched 1580/1649 normalized functions, 43/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2395-receive-map-guards/README.md).
 
 Part 2394 matched 1579/1649 normalized functions, 43/48 files plus 25/25 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2394-map-value-joins/README.md).

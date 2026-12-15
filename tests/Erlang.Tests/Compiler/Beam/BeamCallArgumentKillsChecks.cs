@@ -17519,6 +17519,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRoutedMaps = "Retain the nested alias until the optional lookup and branch on a missing key.";
+
+    private static void VerifyRoutedMaps()
+    {
+        const string source = """
+            -module(routed_maps).
+            -export([handle/1]).
+            handle(#{body:=_,info:=#{stamp:=_}=Data}=Input) ->
+                case whereis(routed_maps_target) of
+                    undefined ->
+                        case maps:get(skip,Data,false) of
+                            false ->
+                                deliver(local,#{kind=>absent,body=>{missing,receiver},info=>#{stamp=>os:type()}});
+                            true ->
+                                pass
+                        end,
+                        deliver(local,Input);
+                    _ ->
+                        routed_maps_target ! {event,Input}
+                end;
+            handle(_) -> ignored.
+            deliver(Tag,X) -> self() ! {Tag,X}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "routed_maps.erl"));
+        var body = Body("handle");
+        if (body.Count(op => Opcode(op) == GetMapElements) != 2
+            || body.Count(op => Opcode(op) == IsMap) != 2
+            || body.Count(op => Opcode(op) == PutMapAssoc) != 2
+            || body.Count(op => Opcode(op) == Send) != 1
+            || body.Count(op => Opcode(op) == CaseEnd) != 1)
+        {
+            throw new InvalidOperationException(WrongRoutedMaps);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRoutedMaps);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25150,6 +25195,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedDispatch();
         VerifyBoundedEvents();
         VerifyMailboxMaps();
+        VerifyRoutedMaps();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
