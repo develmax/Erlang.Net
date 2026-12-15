@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2240 checks map failure order before size calls. The complete tls_record_1_3 image still differs. [Validation](validation/part-2240-map-continuations/README.md).
+
 Part 2239 checks the public plaintext alert path and independent size arithmetic. The complete tls_record_1_3 image still differs. [Validation](validation/part-2239-clamped-sizes/README.md).
 
 Part 2238 checks failed and oversized size guards. The complete pubkey_ocsp image still differs. [Validation](validation/part-2238-guarded-sizes/README.md).

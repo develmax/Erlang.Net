@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2240 tests the map before allocation and reads every projected field before replacing the source. [Validation](validation/part-2240-map-continuations/README.md).
+
 Part 2239 tracks binary result fields across matching branches. Union operands that cannot be proven binary retain the generic check. [Validation](validation/part-2239-clamped-sizes/README.md).
 
 Part 2238 retains the original arguments through size guard failures, including nonbinary inputs. [Validation](validation/part-2238-guarded-sizes/README.md).

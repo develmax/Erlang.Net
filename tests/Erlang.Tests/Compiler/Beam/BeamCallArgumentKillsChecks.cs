@@ -14708,6 +14708,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDefaultTransfer = "Map failures must precede allocation. Only live fields may cross calls.";
+
+    private static void VerifyDefaultTransfer()
+    {
+        const string source = """
+            -module(default_transfer).
+            -export([pass/2,split/2,combine/2,convert/1,pack/2]).
+            -record(fields, {x,y}).
+            pass(D,M) ->
+                Max = maps:get(bound,M,4),
+                X = ?MODULE:combine(D,Max),
+                finish(simple,X,M).
+            split(D,M) ->
+                Max = maps:get(bound,M,4),
+                case iolist_size(D) of
+                    N when N > Max ->
+                        X = ?MODULE:combine(?MODULE:convert(D), Max),
+                        finish(big,X,M);
+                    _ -> finish(small,D,M)
+                end.
+            pack(#fields{x=A,y=B},M) -> finish(packed, <<A,B:16>>,M).
+            combine(D,N) -> {D,N}.
+            convert(D) -> iolist_to_binary(D).
+            finish(Tag,Data,M) -> {Tag,Data,M}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "default_transfer.erl"));
+        var direct = Body("pass");
+        var split = Body("split");
+        var pack = Body("pack");
+        if (Array.FindIndex(direct, op => Opcode(op) == IsMap) is not (>= 0 and var check)
+            || Array.FindIndex(direct, op => Opcode(op) == Allocate) <= check
+            || split.Count(op => Opcode(op) == TrimFrame) != 2
+            || split.Count(op => Opcode(op) == GetMapElements) != 1
+            || pack.Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !pack.Any(op => Opcode(op) == CreateBinary))
+        {
+            throw new InvalidOperationException(WrongDefaultTransfer);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongClampedSizes = "Clamped sizes must preserve the live source, bound and projection proof.";
 
     private static void VerifyClampedSizes()
@@ -15971,6 +16020,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMeasuredProducts();
         VerifyGuardSizes();
         VerifyClampedSizes();
+        VerifyDefaultTransfer();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

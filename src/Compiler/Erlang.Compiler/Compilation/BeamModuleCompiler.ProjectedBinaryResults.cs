@@ -6,6 +6,87 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // Project each field once, in tuple order. The last projection
+        // can reuse the tuple register before building the binary argument.
+        private bool TryEmitProjectedBitTail(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple record, Pattern.Variable saved],
+                        Body: Expr.Call { Arguments: [var tag, Expr.Bits bits, Expr.Variable same] } call
+                    }] || !HasOrdinaryClosedTryTarget(call) || IsWildcard(saved) || same.Name != saved.Name
+                || !TryFoldSourceConstant(tag, out var prefix)
+                || ReadTaggedProjection(record, saved) is not { Index: 0 } shape
+                || shape.Fields.Count == 0 || shape.Fields.Count + 1 >= FirstReservedXRegister
+                || bits.Segments.Count == 0 || bits.Segments.Any(segment =>
+                    segment.Type != BitSegmentTypes.Integer || FixedSize(segment) is not > 0
+                    || segment.Value is not Expr.Variable value || !shape.Fields.ContainsKey(value.Name)))
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments.Any(segment => segment.Value is not Expr.Variable || segment.Size is not Expr.Literal))
+            {
+                return false;
+            }
+
+            var used = segments.Select(s => ((Expr.Variable)s.Value).Name).ToHashSet(StringComparer.Ordinal);
+            var fields = shape.Fields.Where(field => used.Contains(field.Key)).OrderBy(field => field.Value).ToArray();
+            if (fields.Length == 0)
+            {
+                return false;
+            }
+
+            EmitDetailRecordTest(
+                0,
+                record.Items.Count,
+                shape.Tag,
+                failure
+            );
+            var registers = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int index = 0; index < fields.Length; index++)
+            {
+                int register = index == fields.Length - 1 ? 0 : function.Arity + index;
+                owner.EmitTuplePart(0, fields[index].Value, register);
+                registers.Add(fields[index].Key, register);
+            }
+
+            EmitBinaryConstructionHeader(
+                bits,
+                segments,
+                fields.Length + 1,
+                null
+            );
+            foreach (var segment in segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    owner.Operand(XRegisterTag, registers[((Expr.Variable)segment.Value).Name]);
+                    owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+                }
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(prefix, 0);
+            int address = entries[(call.Function, call.Arguments.Count)];
+            EmitTailLocal(owner.LocalCallTarget(call.Function, call.Arguments.Count, address), call.Arguments.Count, null);
+
+            return true;
+        }
+
         private sealed record ProjectedBitResult(
             Expr.Call? Measure,
             EntryCall[] Convert,

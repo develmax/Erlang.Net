@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2240 reuses map default lowering and frame slot compaction with Apache-2.0 OTP sys_core_fold, beam_ssa_pre_codegen and beam_trim as references. No dependency change. [Validation](validation/part-2240-map-continuations/README.md).
+
 Part 2239 reuses call-site and integer result proofs with Apache-2.0 OTP beam_ssa_pre_codegen, beam_call_types and beam_ssa_type as references. No dependency change. [Validation](validation/part-2239-clamped-sizes/README.md).
 
 Part 2238 reuses size BIF emission and checked projections with Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_ssa_type as references. No dependency change. [Validation](validation/part-2238-guarded-sizes/README.md).
