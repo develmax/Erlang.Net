@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2302 keeps the raw exception across the reporting call and checks the result before cleanup inside the protected region. [Validation](validation/part-2302-reported-callbacks/README.md).
+
 Part 2301 keeps depth as a separate live value across independent visits. A local boolean proof removes only the unreachable case failure. [Validation](validation/part-2301-depth-walk/README.md).
 
 Part 2300 keeps the same-tag retry until both state and payload match. A shared predecessor prevents destructive transfer. [Validation](validation/part-2300-nested-state-fallback/README.md).

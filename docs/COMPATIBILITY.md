@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2302 aligns sys_core_alias def/1. The complete image still differs. [Validation](validation/part-2302-reported-callbacks/README.md).
+
 Part 2301 aligns sys_core_alias ntk_1/4. The complete image still differs. [Validation](validation/part-2301-depth-walk/README.md).
 
 Part 2300 aligns sys_core_alias post/2. The complete image still differs. [Validation](validation/part-2300-nested-state-fallback/README.md).

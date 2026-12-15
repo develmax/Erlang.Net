@@ -14814,6 +14814,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReportedWalk = "Preserve the raw exception and defer pair projection until after the protected effect.";
+
+    private static void VerifyReportedWalk()
+    {
+        const string source = """
+            -module(reported_walk).
+            -export([run/1,walk/4]).
+            -record(key,{info,id}).
+            -record(state,{entries=#{},seen=sets:new(),temp=none}).
+            run({#key{id={X,Y}}=K,Input}) ->
+                try
+                    put(probe,0),
+                    {Result,_}=reported_walk:walk(fun enter/2,fun leave/2,#state{},Input),
+                    erase(probe),
+                    {K,Result}
+                catch
+                    Class:Reason:Stack ->
+                        report(context,[X,Y]),
+                        erlang:raise(Class,Reason,Stack)
+                end.
+            enter(X,S) -> {X,S}.
+            leave(X,S) -> {X,S}.
+            walk(_,_,_,bad) -> invalid;
+            walk(_,_,_,failed) -> throw(aborted);
+            walk(A,B,S,X) -> {V,T}=A(X,S),B(V,T).
+            report(Key,Values) -> put(Key,Values).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "reported_walk.erl"));
+        var walk = Body("run");
+        if (!walk.Any(i => Opcode(i) == RawRaise)
+            || walk.Any(i => Opcode(i) == BuildStacktrace)
+            || walk.TakeWhile(i => Opcode(i) != IsTaggedTuple).Count(i => Opcode(i) == GetTupleElement) != 2
+            || Array.FindIndex(walk, i => Opcode(i) == IsTaggedTuple) >= Array.FindIndex(walk, i => Opcode(i) == Allocate)
+            || Array.FindIndex(walk, i => Opcode(i) == TryEnd) >= Array.FindLastIndex(walk, i => Opcode(i) == GetTupleElement))
+        {
+            throw new InvalidOperationException(WrongReportedWalk);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongDepthWalk = "Enter the recursive frame only on the general child and keep the original depth across both calls.";
 
     private static void VerifyDepthWalk()
@@ -19843,6 +19891,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTreeFold();
         VerifyRecordReturn();
         VerifyDepthWalk();
+        VerifyReportedWalk();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

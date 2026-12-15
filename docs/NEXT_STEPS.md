@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with sys_core_alias state dispatch among 13 candidates. [Validation](validation/part-2302-reported-callbacks/README.md).
+
 Continue with sys_core_alias protected rethrows and state dispatch among 13 candidates. [Validation](validation/part-2301-depth-walk/README.md).
 
 Continue with sys_core_alias pre/2, def/1 and ntk_1/4 among 13 candidates. [Validation](validation/part-2300-nested-state-fallback/README.md).

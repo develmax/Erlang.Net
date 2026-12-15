@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=reported_walk,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+K={key,meta,{a,7}},{K,fine}=M:run({K,fine}),undefined=get(probe),undefined=get(context),
+try M:run({K,bad}) of _->halt(2) catch error:{badmatch,invalid}->ok end,
+[a,7]=erase(context),0=erase(probe),
+try M:run({K,failed}) of _->halt(3) catch throw:aborted:S -> [{M,walk,4,_}|_]=S,ok end,
+[a,7]=erase(context),0=erase(probe),try M:run({{key,meta,invalid},fine}) of _->halt(4) catch error:function_clause->ok end,undefined=get(probe),io:format("ok~n"),halt().

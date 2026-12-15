@@ -16,7 +16,7 @@ internal sealed partial class BeamModuleCompiler
 
             return function.Arity switch
             {
-                1 => TryEmitNestedAliasAlternatives(function) || TryEmitReportedListMap(function),
+                1 => TryEmitNestedAliasAlternatives(function) || TryEmitReportedListMap(function) || TryEmitReportedCallbackPair(function),
                 2 => TryEmitMappedRecordResult(function) || TryEmitStrictRecordMap(function)
                     || TryEmitSplitPrepend(function) || TryEmitMinimumCase(function)
                     || TryEmitMinimumSearch(function),
@@ -195,25 +195,25 @@ internal sealed partial class BeamModuleCompiler
                                 }
                             }],
                         Catches: [
-                        {
-                            Guard: null, Patterns: [Pattern.Tuple
                             {
-                                Items: [
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [
                                 Pattern.Variable kind, Pattern.Variable reason, Pattern.Variable trace
                             ]
-                            }],
-                            Body: Expr.Sequence
-                            {
-                                Items: [
+                                }],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [
                                 Expr.Call { Arguments: [var message, Expr.List { Tail: null } values] } report,
                                 Expr.Call
-                                {
-                                    Module: ErlangModuleNames.Module, Function: ErlangRaiseBifNames.Raise,
-                                    DynamicRemote: false, Arguments: [Expr.Variable cls, Expr.Variable why, Expr.Variable stack]
-                                }
+                                    {
+                                        Module: ErlangModuleNames.Module, Function: ErlangRaiseBifNames.Raise,
+                                        DynamicRemote: false, Arguments: [Expr.Variable cls, Expr.Variable why, Expr.Variable stack]
+                                    }
                             ]
-                            }
-                        }]
+                                }
+                            }]
                     }
                 },
                 { Guard: null, Patterns: [var empty], Body: var done }
@@ -261,6 +261,263 @@ internal sealed partial class BeamModuleCompiler
                 ),
                 format
             );
+        }
+
+        private bool TryEmitReportedCallbackPair(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [AliasPattern alias, Pattern.Variable input] }],
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0,
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Call { Arguments: [Expr.Literal slot, Expr.Literal initial] } before,
+                        Expr.Match
+                            {
+                                Pattern: Pattern.Tuple { Items: [Pattern.Variable result, var ignored] },
+                                Value: Expr.Call
+                                {
+                                    Arguments: [
+                                Expr.FunctionReference first, Expr.FunctionReference second,
+                                Expr.RecordConstruction { Wildcard: null } record, Expr.Variable argument
+                            ]
+                                } fold
+                            },
+                        Expr.Call { Arguments: [Expr.Literal cleanup] } after,
+                        Expr.Tuple { Items: [Expr.Variable retained, Expr.Variable returned] }
+                    ]
+                        },
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [
+                        Pattern.Variable kind, Pattern.Variable reason, Pattern.Variable trace
+                    ]
+                                }], Body: Expr.Sequence
+                                {
+                                    Items: [
+                        Expr.Call { Arguments: [var message, Expr.List { Tail: null } values] } report,
+                        Expr.Call
+                                    {
+                                        Module: ErlangModuleNames.Module, Function: ErlangRaiseBifNames.Raise,
+                                        DynamicRemote: false, Arguments: var raised
+                                    }
+                    ]
+                                }
+                            }]
+                    }
+                }] || !TryReadPatternAlias(alias, out var key, out var shape) || shape is not Pattern.Tuple outer
+                || !ReadOnlyField(outer, out int field, out var tag) || outer.Items[field] is not Pattern.Tuple args
+                || args.Items.Count < 2 || args.Items.Count + 5 >= FirstReservedXRegister
+                || !IsWildcard(ignored) || input.Name != argument.Name || returned.Name != result.Name || retained.Name != key.Name
+                || !MatchesVariables(
+                    raised,
+                    kind,
+                    reason,
+                    trace
+                ) || !TryFoldSourceConstant(message, out var format)
+                || !entries.TryGetValue((first.Name, first.Arity), out int firstEntry)
+                || !entries.TryGetValue((second.Name, second.Arity), out int secondEntry)
+                || !TryResolveOrdinaryCallTarget(before, out _) || !TryResolveOrdinaryCallTarget(after, out _)
+                || !TryResolveOrdinaryCallTarget(fold, out _) || !TryResolveOrdinaryCallTarget(report, out var module))
+            {
+                return false;
+            }
+
+            var fields = args.Items.OfType<Pattern.Variable>().ToArray();
+            if (fields.Length != args.Items.Count || !DistinctBindings([key, input, result, kind, reason, trace, .. fields])
+                || !MatchesVariables(values.Items, fields))
+            {
+                return false;
+            }
+
+            var items = RecordExpressions.Create(record).Items;
+            var literals = new Term?[items.Count];
+            Expr.Call? create = null;
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (items[i] is Expr.Call { Arguments.Count: 0 } call && create is null && TryResolveOrdinaryCallTarget(call, out _))
+                {
+                    create = call;
+                }
+                else if (TryFoldSourceConstant(items[i], out var literal))
+                {
+                    literals[i] = literal;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            if (create is null)
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int handler = Label();
+            int bad = Label();
+            int keySlot = fields.Length + 2;
+            int carrier = keySlot + 1;
+            int token = carrier + 1;
+            int size = token + 1;
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                failure
+            );
+            owner.EmitTuplePart(0, 0, 1);
+            // Both fields are live at the protected frame entry. Preserve
+            // their common projection group through guard scheduling.
+            owner.frameEntryTupleReads.Add((failure + 1, 0, 1, 2));
+            owner.EmitTuplePart(0, 1, 2);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                tag,
+                outer.Items.Count
+            );
+            owner.EmitTuplePart(1, field, 3);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                3,
+                fields.Length,
+                failure
+            );
+
+            // The try tag does not protect entry pattern failures. Keep the
+            // reporting fields separate from the two temporary fun roots.
+            EmitFrameAllocation(4, size);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(1, keySlot);
+            SaveOutgoingX(2, carrier);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                owner.EmitTuplePart(
+                    3,
+                    i,
+                    keySlot - i - 1,
+                    XRegisterTag,
+                    YRegisterTag
+                );
+            }
+            owner.Op(TryEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, handler);
+            owner.EmitConstant(initial.Value, 1);
+            owner.EmitConstant(slot.Value, 0);
+            var at = EmitBranchCall(before, location);
+            owner.EmitClosureAllocation(0, 0, 2);
+            owner.EmitDeclaredFunctionReference(
+                first,
+                firstEntry,
+                1,
+                YRegisterTag
+            );
+            owner.EmitDeclaredFunctionReference(
+                second,
+                secondEntry,
+                0,
+                YRegisterTag
+            );
+            at = EmitBranchCall(create, at);
+            EmitOwnedRecordHeap(items.Count + 1, 1);
+            owner.EmitTupleHeader(XRegisterTag, items.Count, 2);
+            foreach (var literal in literals)
+            {
+                if (literal is null)
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.LiteralOperand(literal);
+                }
+            }
+
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(carrier, 3);
+            ReloadOutgoingY(1, 0);
+            owner.EmitSlotKills([0, 1, carrier]);
+            at = EmitBranchCall(fold, at);
+            SaveOutgoingX(0, carrier);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                bad
+            );
+            owner.EmitConstant(cleanup.Value, 0);
+            EmitBranchCall(after, at);
+            owner.Op(TryEnd, YRegisterTag, token);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTuplePart(
+                carrier,
+                0,
+                0,
+                YRegisterTag
+            );
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(YRegisterTag, keySlot);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(size);
+
+            Mark(handler);
+            EmitReportAndReraise(
+                keySlot,
+                2,
+                format,
+                new EntryCall(
+                    report,
+                    module,
+                    [],
+                    []
+                )
+            );
+            Mark(bad);
+            owner.EmitLine(CallLocation(fold, location));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
+        private void EmitReportAndReraise(
+            int key,
+            int start,
+            Term message,
+            EntryCall report
+        )
+        {
+            int width = key - start;
+            int tail = key + 1;
+            int token = tail + 1;
+            int size = token + 1;
+            owner.Op(TryCase, YRegisterTag, token);
+            EmitOwnedRecordHeap(width * ConsHeapWords, 3);
+            for (int i = 0; i < 3; i++)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    i,
+                    YRegisterTag,
+                    key + i
+                );
+            }
+            for (int slot = start; slot < key; slot++)
+            {
+                EmitBranchCons(() => owner.Operand(YRegisterTag, slot), slot == start ? null : 0, slot == key - 1 ? 1 : 0);
+            }
+            EmitFrameInitialization(start, key);
+            owner.EmitConstant(message, 0);
+            EmitEntryCall(report);
+            owner.EmitOrderedTailMoves([], [], [(0, key), (1, tail), (2, token)]);
+            owner.instructions.WriteByte(RawRaise);
+            owner.EmitFrameReturn(size);
         }
 
         private bool TryEmitReportedListMap(FunctionDefinition function)
@@ -361,27 +618,12 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitFrameReturn(2);
 
             Mark(handler);
-            owner.Op(TryCase, YRegisterTag, token);
-            EmitOwnedRecordHeap(plan.Width * ConsHeapWords, 3);
-            for (int i = 0; i < 3; i++)
-            {
-                owner.MoveRegister(
-                    XRegisterTag,
-                    i,
-                    YRegisterTag,
-                    key + i
-                );
-            }
-            for (int slot = 1; slot <= plan.Width; slot++)
-            {
-                EmitBranchCons(() => owner.Operand(YRegisterTag, slot), slot == 1 ? null : 0, slot == plan.Width ? 1 : 0);
-            }
-            EmitFrameInitialization(1, key);
-            owner.EmitConstant(plan.Message, 0);
-            EmitEntryCall(plan.Report);
-            owner.EmitOrderedTailMoves([], [], [(0, key), (1, tail), (2, token)]);
-            owner.instructions.WriteByte(RawRaise);
-            owner.EmitFrameReturn(size);
+            EmitReportAndReraise(
+                key,
+                1,
+                plan.Message,
+                plan.Report
+            );
             Mark(empty);
             owner.EmitNilTest(XRegisterTag, 0, fail);
             owner.instructions.WriteByte(Return);
@@ -913,12 +1155,12 @@ internal sealed partial class BeamModuleCompiler
                         Items: [Expr.RecordUpdate
                         {
                             Value: Expr.Variable record, Fields: [
-                            {
-                                Index: var index, Value: Expr.Call
                                 {
-                                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable parameter, Expr.Variable argument]
-                                } transform
-                            }
+                                    Index: var index, Value: Expr.Call
+                                    {
+                                        Module: null, DynamicRemote: false, Arguments: [Expr.Variable parameter, Expr.Variable argument]
+                                    } transform
+                                }
                             ]
                         } update],
                         Tail: Expr.Call
@@ -1278,7 +1520,7 @@ internal sealed partial class BeamModuleCompiler
                                     Patterns: [MapPattern
                                     {
                                         Fields: [
-                                        { Key: Expr.Literal { Value: Atom key }, Value: Pattern.Literal { Value: Atom expected } }
+                                            { Key: Expr.Literal { Value: Atom key }, Value: Pattern.Literal { Value: Atom expected } }
                                 ]
                                     }], Guard: null, Body: Expr.Literal { Value: Atom returned }
                                 },
