@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2368 checks RAM file open and failure paths. [Validation](validation/part-2368-protected-resources/README.md).
+
 Part 2367 checks RAM file vector writes. [Validation](validation/part-2367-indexed-conversion/README.md).
 
 Part 2366 checks RAM file vector reads. [Validation](validation/part-2366-reversed-pairs/README.md).

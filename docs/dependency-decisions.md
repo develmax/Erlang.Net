@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2368 reuses mask bounds, type joins, binary construction, exception handling and beam_trim following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2368-protected-resources/README.md).
+
 Part 2367 reuses counter bounds, binary construction, tuple projection and exception handling following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2367-indexed-conversion/README.md).
 
 Part 2366 reuses range proofs, binary construction and reply projections following Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2366-reversed-pairs/README.md).

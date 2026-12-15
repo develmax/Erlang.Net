@@ -16355,6 +16355,117 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongResourcePaths = "Keep cleanup outside the protected call, trim the dead inputs and share the rethrow path.";
+
+    private static void VerifyResourcePaths()
+    {
+        const string source = """
+            -module(resource_paths).
+            -export([start/2,send/2,unsafe/2]).
+            -record(handle,{kind,id}).
+            start(D,M) when is_list(M) ->
+                case decode(M) of
+                    {I,O} when is_integer(I) ->
+                        case acquire(D,I,O) of
+                            {ready,P} -> {ready,#handle{kind=test,id=P}};
+                            E -> E
+                        end;
+                    {fail,_}=E -> E
+                end.
+            decode(M) when is_list(M) ->
+                case flags(M,{0,[]}) of
+                    {I,O} when I band 5 =:= 0 -> {I bor 1,O};
+                    Other -> Other
+                end.
+            flags([a|T],{I,O}) -> flags(T,{I bor 1,O});
+            flags([b|T],{I,O}) -> flags(T,{I bor 4,O});
+            flags([x|T],{I,O}) -> flags(T,{I,[x|O]});
+            flags([],{I,O}) -> {I,O};
+            flags(_,_) -> {fail,input}.
+            acquire(D,I,O) ->
+                try create(token,O) of
+                    P ->
+                        case request(P,[<<8,I:16>>|D]) of
+                            {fail,_}=E -> release(P), E;
+                            {ready,_} -> {ready,P}
+                        end
+                catch error:R -> {fail,R} end.
+            create(_,[]) -> get(target);
+            create(_,_) -> error(unavailable).
+            request(_,[_|pass]) -> {ready,data};
+            request(_,[_|other]) -> gone;
+            request(_,_) -> {fail,bad}.
+            release(P) -> put(released,P).
+            send(retry,X) ->
+                if is_integer(X) ->
+                    C = <<X:8>>,
+                    case deliver(a,C) of
+                        {got,_} -> erlang:garbage_collect(), deliver(a,C);
+                        Other -> Other
+                    end;
+                   true -> ignored
+                end;
+            send(Id,X) -> deliver(Id,[X]).
+            unsafe(Id,X) -> raw(Id,X).
+            deliver(Id,B) when is_atom(Id), is_binary(B) ->
+                try post(Id,B) of
+                    done -> answer(Id)
+                catch error:badarg -> {fail,invalid};
+                      error:R -> {fail,R}
+                end;
+            deliver(Id,L) ->
+                try erlang:iolist_to_binary(L) of
+                    B -> deliver(Id,B)
+                catch error:R -> {fail,R} end.
+            raw(Id,B) when is_atom(Id), is_binary(B) ->
+                try post(Id,B) of
+                    done -> answer(Id)
+                catch error:badarg -> {fail,invalid};
+                      error:R -> {fail,R}
+                end;
+            raw(Id,L) ->
+                try erlang:iolist_to_binary(L) of
+                    B -> raw(Id,B)
+                catch error:R -> {fail,R} end.
+            post(a,_) -> done;
+            post(b,_) -> error(badarg);
+            post(c,_) -> error(broken);
+            post(d,_) -> throw(external);
+            post(_,_) -> no.
+            answer(Id) -> {got,Id}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "resource_paths.erl"));
+        var guarded = Body("deliver");
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        if (BinaryType(guarded) is not int index || (byte)Property(types[index], "SizeUnit") != BitSyntaxDefaults.BinaryUnit
+            || BinaryType(Body("raw")) is not null
+            || Body("start").Any(i => Opcode(i) == TestArity)
+            || !Body("acquire").Any(i => Opcode(i) == TrimFrame)
+            || guarded.Count(i => Opcode(i) == TryEnter) != 2
+            || guarded.Where(i => Opcode(i) == Allocate).Any(i => Value(Items(i, "Operands").First()) != 2)
+            || Body("raw").Count(i => Opcode(i) == TryEnter) != 2)
+        {
+            throw new InvalidOperationException(WrongResourcePaths);
+        }
+
+        static object? BinaryType(object[] body)
+        {
+            var input = Items(body.First(i => Opcode(i) == IsBinary), "Operands").Last();
+
+            return input.GetType().GetProperty("TypeIndex")!.GetValue(input);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongIndexedPackets = "Preserve the counter across conversion and dispatch closed replies without a redundant arity check.";
 
     private static void VerifyIndexedPackets()
@@ -16390,7 +16501,9 @@ internal static class BeamCallArgumentKillsChecks
         var code = Code(CodeGeneration.CompileBeamModule(source, "indexed_packets.erl"));
         var scan = Body("send");
         var producer = Body("collect");
-        if (Value(Items(scan.First(i => Opcode(i) == Allocate), "Operands").First()) != 3
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        if (!Items(table, "Entries").Any(entry => (byte)Property(entry, "SizeUnit") == BitSyntaxDefaults.BinaryUnit)
+            || Value(Items(scan.First(i => Opcode(i) == Allocate), "Operands").First()) != 3
             || scan.Any(i => Opcode(i) == TestArity)
             || Value(Items(producer.First(i => Opcode(i) == Allocate), "Operands").First()) != 6
             || producer.Count(i => Opcode(i) == CreateBinary) != 2
@@ -23401,6 +23514,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyResourcePaths();
         VerifyIndexedPackets();
         VerifyReverseCommands();
         VerifyPrefixColumns();

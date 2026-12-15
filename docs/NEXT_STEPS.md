@@ -1,5 +1,7 @@
 # Next steps
 
+Check the remaining shared frame and tuple dispatch groups. [Validation](validation/part-2368-protected-resources/README.md).
+
 Check the common catch continuations, caller input unions and resource cleanup. [Validation](validation/part-2367-indexed-conversion/README.md).
 
 Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2366-reversed-pairs/README.md).

@@ -205,7 +205,17 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private bool TryEmitPairFoldGuard(FunctionDefinition function)
+        private sealed record GuardedFold(
+            Expr.Call Fold,
+            PairFold Plan,
+            Term Initial,
+            long Mask,
+            Integer Expected,
+            Expr.Binary Extend,
+            long Extension
+        );
+
+        private GuardedFold? ReadGuardedFold(FunctionDefinition function)
         {
             if (function.Clauses is not [
                 {
@@ -237,9 +247,28 @@ internal sealed partial class BeamModuleCompiler
                 || !ReadBound(extra, out long extension) || !AttributeLiteral.TryNormalizeConstant(start, out var initial)
                 || !HasOrdinaryClosedTryTarget(fold) || ReadPairFold(localFunctions[(fold.Function, 2)]) is not { } plan)
             {
+                return null;
+            }
+
+            return new(
+                fold,
+                plan,
+                initial,
+                mask,
+                expected,
+                extend,
+                extension
+            );
+        }
+
+        private bool TryEmitPairFoldGuard(FunctionDefinition function)
+        {
+            if (ReadGuardedFold(function) is not { } guardPlan)
+            {
                 return false;
             }
 
+            var (fold, plan, initial, mask, expected, extend, extension) = guardPlan;
             var signature = (function.Name, function.Arity);
             var sites = owner.atomCallSites ??= IndexAtomCallSites();
             bool listKnown = !owner.exportedFunctions.Contains(signature) && !sites.Indirect.Contains(signature)
@@ -266,7 +295,7 @@ internal sealed partial class BeamModuleCompiler
             );
             owner.LiteralOperand(Term.I(mask));
             owner.Operand(XRegisterTag, 2);
-            var result = MaskResultRange(plan.Bounds, andOp.Operator, mask);
+            var result = MaskResultRange(plan.Bounds, ErlangOperators.BitwiseAnd, mask);
             owner.Op(ExactEqualTest, LabelTag, forward);
             owner.EmitTypedRegister(
                 2,

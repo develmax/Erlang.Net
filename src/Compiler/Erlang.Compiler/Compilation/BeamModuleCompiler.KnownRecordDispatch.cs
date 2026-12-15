@@ -1693,13 +1693,13 @@ internal sealed partial class BeamModuleCompiler
                     }, false));
                 }
                 else if (rows is [
-                {
-                    Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
                     {
-                        Items: [
+                        Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
+                        {
+                            Items: [
                     Expr.Literal { Value: Atom result }, var wrapped]
-                    }
-                }]
+                        }
+                    }]
                     && ReadPrefixProjection(list, wrapped) is { } projection)
                 {
                     arms.Add((selector, (miss, _) =>
@@ -2596,7 +2596,7 @@ internal sealed partial class BeamModuleCompiler
                     }
                     else
                     {
-                        owner.EmitMatchContext(packet);
+                        owner.EmitTypedRegister(packet, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
                     }
 
                     owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
@@ -2751,9 +2751,651 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record ProjectedGuard(
+            Expr.Call Decode,
+            Expr.Call Apply,
+            Atom Tag,
+            Atom Record,
+            Term Field,
+            ClosedInputRange Bounds
+        );
+
+        private ProjectedGuard? ReadProjectedGuard(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable data, Pattern.Variable list], Guard: { } guard,
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable mode] } decode,
+                        Clauses: [var first, var miss]
+                    }
+                }]
+                || !DistinctBindings(data, list) || mode.Name != list.Name || !IsDirectStateBif(guard, AutoImportNames.IsList, list.Name)
+                || !HasOrdinaryClosedTryTarget(decode) || ReadGuardedFold(localFunctions[(decode.Function, 1)]) is not { } fold
+                || fold.Extension < 0 || fold.Extension > BeamBinaryExtractRangeLimits.MaximumEncodedInteger
+                || fold.Plan.Fallback is not TupleTerm { Items: [Atom invalid, _] }
+                || first is not
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable flags, Pattern.Variable options] }],
+                    Guard: { } check, Body: Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Arguments: [
+                        Expr.Variable original, Expr.Variable value, Expr.Variable opts]
+                        } apply, Clauses: [var success, var other]
+                    }
+                }
+                || !DistinctBindings(
+                    data,
+                    list,
+                    flags,
+                    options
+                ) || !IsDirectStateBif(check, AutoImportNames.IsInteger, flags.Name)
+                || data.Name != original.Name || flags.Name != value.Name || options.Name != opts.Name || !HasOrdinaryClosedTryTarget(apply)
+                || !HasFreshIdentityExit(
+                    other,
+                    data,
+                    list,
+                    flags,
+                    options
+                )
+                || miss is not { Guard: null, Patterns: [var fail], Body: Expr.Variable forwarded }
+                || UnwrapTerminalPattern(fail) is not (Pattern.Tuple
+                {
+                    Items: [Pattern.Literal { Value: Atom key },
+                    Pattern.Variable ignored]
+                }, { } alias)
+                || !key.Equals(invalid) || forwarded.Name != alias || alias == VariableScopeNames.Wildcard
+                || alias == data.Name || alias == list.Name || ignored.Name == alias || ignored.Name == data.Name || ignored.Name == list.Name
+                || success is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom tag },
+                    Pattern.Variable handle]
+                    }], Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom wrap },
+                    Expr.RecordConstruction
+                        {
+                            Wildcard: null, Definition: { Fields: [var a, var b] } definition,
+                            Fields: [var constant, { Value: Expr.Variable payload } last]
+                        }]
+                    }
+                }
+                || !tag.Equals(wrap) || !DistinctBindings(
+                    data,
+                    list,
+                    flags,
+                    options,
+                    handle
+                )
+                || handle.Name != payload.Name || a.Name != constant.Name || b.Name != last.Name
+                || !AttributeLiteral.TryNormalizeConstant(constant.Value, out var field))
+            {
+                return null;
+            }
+
+            var bounds = fold.Plan.Bounds;
+            var extended = MaskResultRange(bounds, ErlangOperators.BitwiseOr, fold.Extension);
+            var range = new ClosedInputRange(Math.Min(bounds.Lower, extended.Lower), Math.Max(bounds.Upper, extended.Upper));
+
+            return new(
+                decode,
+                apply,
+                tag,
+                Term.A(definition.Name),
+                field,
+                range
+            );
+        }
+
+        private bool TryEmitProjectedGuard(FunctionDefinition function, int failure)
+        {
+            if (ReadProjectedGuard(function) is not { } plan)
+            {
+                return false;
+            }
+
+            int forward = Label();
+            owner.Op(IsList, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(0, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(plan.Decode, location);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(IsInteger, LabelTag, forward);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits | AtomTypeBits,
+                plan.Bounds.Minimum,
+                plan.Bounds.Maximum
+            );
+            owner.EmitTuplePart(0, 1, 2);
+            Load(0);
+            EmitFrameInitialization(0, 1);
+            EmitBranchCall(plan.Apply, location);
+            owner.Op(IsTaggedTuple, LabelTag, forward);
+            if (ReadAcquisition(localFunctions[(plan.Apply.Function, 3)]) is not null)
+            {
+                owner.EmitTypedRegister(0, TupleTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(plan.Tag);
+            EmitOwnedRecordHeap(7, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitTupleHeader(XRegisterTag, 3, 0);
+            owner.LiteralOperand(plan.Record);
+            owner.LiteralOperand(plan.Field);
+            owner.Operand(XRegisterTag, 0);
+            EmitWrappingPair(plan.Tag, 0);
+            owner.EmitFrameReturn(1);
+            Mark(forward);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
+        private sealed record Acquisition(
+            Expr.Call Create,
+            Term Constant,
+            Expr.Bits Header,
+            List<BinaryConstructionSegment> Segments,
+            Expr.Call Invoke,
+            Expr.Call Release,
+            Atom ReturnTag,
+            Atom HandlerTag,
+            ReplyFacts Reply
+        );
+
+        private bool IsStaticRequest(Expr.Call call) =>
+            !call.DynamicRemote && (call.Module is not null || HasOrdinaryClosedTryTarget(call));
+
+        private Acquisition? ReadAcquisition(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 3))
+                || function.Clauses is not [
+                    {
+                        Patterns: [Pattern.Variable data, Pattern.Variable flags, Pattern.Variable options], Guard: null,
+                        Body: Expr.Try
+                        {
+                            After: null, Body: Expr.Call { Arguments: [var literal, Expr.Variable argument] } create,
+                            Clauses: [
+                                {
+                                    Patterns: [Pattern.Variable handle], Guard: null,
+                                    Body: Expr.Case
+                                    {
+                                        Value: Expr.Call
+                                        {
+                                            Arguments: [Expr.Variable id, Expr.List
+                                            {
+                                                Items: [Expr.Bits header],
+                                                Tail: Expr.Variable tail
+                                            }]
+                                        } invoke, Clauses: [var failure, var success]
+                                    }
+                                }],
+                            Catches: [var handler]
+                        }
+                    }]
+                || !DistinctBindings(
+                    data,
+                    flags,
+                    options,
+                    handle
+                ) || !IsStaticRequest(create) || !HasOrdinaryClosedTryTarget(invoke)
+                || !AttributeLiteral.TryNormalizeConstant(literal, out var constant)
+                || options.Name != argument.Name || handle.Name != id.Name || data.Name != tail.Name
+                || ErrorReasonWrapper(
+                    handler,
+                    data,
+                    flags,
+                    options
+                ) is not { } tag
+                || failure is not
+                {
+                    Guard: null, Patterns: [var shape],
+                    Body: Expr.Sequence { Items: [Expr.Call { Arguments: [Expr.Variable used] } release, Expr.Variable result] }
+                }
+                || UnwrapTerminalPattern(shape) is not (Pattern.Tuple
+                {
+                    Items: [Pattern.Literal { Value: Atom invalid },
+                    Pattern.Variable unused]
+                }, { } alias)
+                || alias == VariableScopeNames.Wildcard || alias == unused.Name || alias != result.Name
+                || used.Name != handle.Name || !HasOrdinaryClosedTryTarget(release)
+                || success is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom key },
+                    Pattern.Variable ignored]
+                    }], Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom wrap }, Expr.Variable value] }
+                }
+                || key.Equals(invalid) || value.Name != handle.Name
+                || new[] { data, flags, options, handle }.Any(p => p.Name == ignored.Name || p.Name == unused.Name || p.Name == alias))
+            {
+                return null;
+            }
+
+            var reply = ReadProjectedReplyType(invoke, key);
+            if (!invalid.Equals(reply.Alternate) || reply.SingleAtom is null || !key.Equals(wrap))
+            {
+                return null;
+            }
+
+            var segments = ReadBinaryConstruction(header);
+            if (segments.Count == 0 || segments.Any(s => s.Bytes is null
+                && (s is not { Kind: BitSegmentTypes.Integer, Value: Expr.Variable input, Size: Expr.Literal { Value: Integer } }
+                    || input.Name != flags.Name)))
+            {
+                return null;
+            }
+
+            return new(
+                create,
+                constant,
+                header,
+                segments,
+                invoke,
+                release,
+                wrap,
+                tag,
+                reply
+            );
+        }
+
+        private bool TryEmitAcquisition(FunctionDefinition function)
+        {
+            if (ReadAcquisition(function) is not { } plan)
+            {
+                return false;
+            }
+
+            ClosedInputRange? bounds = null;
+            if (!HasOnlyLocalCalls(function, 3, Accepts) || bounds is not { } range)
+            {
+                return false;
+            }
+
+            const int token = 3;
+            const int frame = token + 1;
+            int release = Label();
+            int caught = Label();
+            int rethrow = Label();
+            int failed = Label();
+            EmitFrameAllocation(3, frame);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.Op(TryEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, caught);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(plan.Constant, 0);
+            var at = EmitBranchCall(plan.Create, location);
+            SaveOutgoingX(0, 0);
+            owner.Op(TryEnd, YRegisterTag, token);
+            owner.EmitArithmeticLine(plan.Header.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                0,
+                BinaryConstructionResultUnit(plan.Segments),
+                0,
+                plan.Segments.Count,
+                ConsHeapWords
+            );
+            foreach (var segment in plan.Segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    owner.EmitTypedRegister(
+                        1,
+                        IntegerTypeBits,
+                        range.Minimum,
+                        range.Maximum,
+                        YRegisterTag
+                    );
+                    owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+                }
+            }
+
+            owner.Op(PutList, XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            EmitFrameInitialization(1, 3);
+            Load(0);
+            var line = EmitBranchCall(plan.Invoke, at);
+            // The token dies at try_end. Reuse its slot for the only value
+            // live after release so beam_trim can remove the whole prefix.
+            SaveOutgoingX(0, token);
+            owner.Op(IsTuple, LabelTag, failed);
+            owner.EmitTypedRegister(0, plan.Reply.Type);
+            owner.EmitTuplePart(0, 0, 0);
+            owner.Op(ExactEqualTest, LabelTag, release);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(plan.ReturnTag);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 0);
+            owner.LiteralOperand(plan.ReturnTag);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(frame);
+
+            Mark(release);
+            Load(0);
+            EmitRangeTrim(token, 1);
+            EmitBranchCall(plan.Release, line);
+            Load(0);
+            owner.EmitFrameReturn(1);
+
+            Mark(caught);
+            EmitErrorClassBranch(token, rethrow);
+            EmitCaughtReason(plan.HandlerTag, frame, rethrow);
+            Mark(failed);
+            owner.EmitLine(line);
+            owner.instructions.WriteByte(CaseEnd);
+            owner.LiteralOperand(plan.Reply.SingleAtom!);
+
+            return true;
+
+            bool Accepts(FunctionDefinition caller, Expr.Call edge)
+            {
+                if (ReadProjectedGuard(caller) is not { } proof || !ReferenceEquals(proof.Apply, edge))
+                {
+                    return false;
+                }
+
+                bounds = bounds is { } known
+                    ? new(Math.Min(known.Minimum, proof.Bounds.Minimum), Math.Max(known.Maximum, proof.Bounds.Maximum))
+                    : proof.Bounds;
+
+                return true;
+            }
+        }
+
+        // At a binary conversion back edge the result is byte aligned.
+        // Join the other inputs only when each site proves a non-empty
+        // cons or a bitstring whose unit is a multiple of the byte width.
+        private bool HasByteOrConsInput(FunctionDefinition function, Expr.Call retry)
+        {
+            var signature = (function.Name, function.Arity);
+            var sites = owner.atomCallSites ??= IndexAtomCallSites();
+            if (owner.exportedFunctions.Contains(signature) || sites.Indirect.Contains(signature)
+                || !sites.Direct.TryGetValue(signature, out var callers))
+            {
+                return false;
+            }
+
+            bool cons = false;
+            foreach (var site in callers)
+            {
+                if (site.InNestedScope)
+                {
+                    return false;
+                }
+                if (ReferenceEquals(site.Call, retry))
+                {
+                    continue;
+                }
+
+                var argument = site.Call.Arguments[1];
+                if (argument is Expr.List { Items.Count: > 0 } or Expr.Literal { Value: Cons })
+                {
+                    cons = true;
+                    continue;
+                }
+                if (argument is Expr.Bits bits && Aligned(bits)
+                    || argument is Expr.Literal { Value: BitString literal } && literal.BitLength % BitSyntaxDefaults.BinaryUnit == 0)
+                {
+                    continue;
+                }
+                if (argument is not Expr.Variable command)
+                {
+                    return false;
+                }
+
+                // A successful match dominates the rest of this sequence.
+                // A call can destroy the X register but cannot rebind an
+                // Erlang variable. Nested scopes were excluded above.
+                if (Dominates(site.Clause.Body)
+                    || site.Clause.Body is Expr.If choices && choices.Clauses.Any(row => Dominates(row.Body)))
+                {
+                    continue;
+                }
+
+                bool Dominates(Expr body)
+                {
+                    if (body is not Expr.Sequence sequence)
+                    {
+                        return false;
+                    }
+
+                    bool assigned = false;
+                    foreach (var expression in sequence.Items)
+                    {
+                        if (assigned && LocalFunctionEntries.Walk(expression).Any(e => ReferenceEquals(e, site.Call)))
+                        {
+                            return true;
+                        }
+
+                        if (expression is Expr.Match { Pattern: Pattern.Variable bound, Value: Expr.Bits value }
+                            && bound.Name == command.Name && Aligned(value))
+                        {
+                            assigned = true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                if (!ReversedElement(site, command))
+                {
+                    return false;
+                }
+            }
+
+            return cons;
+
+            bool Aligned(Expr.Bits value) =>
+                BinaryConstructionResultUnit(ReadBinaryConstruction(value)) % BitSyntaxDefaults.BinaryUnit == 0;
+
+            bool ReversedElement(AtomCallSites.Site site, Expr.Variable input)
+            {
+                if (site.Caller.Arity != 3 || site.Clause.Body is not Expr.Case { Value: Expr.Call invoke }
+                    || !ReferenceEquals(invoke, site.Call)
+                    || site.Clause.Patterns is not [_, Pattern.List { Items: [var head], Tail: Pattern.Variable rest }, _])
+                {
+                    return false;
+                }
+
+                bool pair = head is Pattern.Tuple { Items: [_, Pattern.Variable field] } && field.Name == input.Name;
+                if (!pair && (head is not Pattern.Variable element || element.Name != input.Name))
+                {
+                    return false;
+                }
+
+                bool seeded = false;
+                bool closed = HasOnlyLocalCalls(
+                    site.Caller,
+                    3,
+                    (caller, edge) =>
+                {
+                    if (caller.Name == site.Caller.Name && caller.Arity == 3)
+                    {
+                        return edge.Arguments[1] is Expr.Variable tail && tail.Name == rest.Name
+                            && LocalFunctionEntries.Walk(site.Clause.Body).Any(e => ReferenceEquals(e, edge));
+                    }
+
+                    seeded = true;
+                    if (pair)
+                    {
+                        return ReadPairProducer(caller) is { } source && ReferenceEquals(source.Finish, edge)
+                            && Aligned(source.Packet)
+                            && HasOnlyLocalCalls(
+                                caller,
+                                3,
+                                (_, call) => ReferenceEquals(source.Repeat, call)
+                                || AttributeLiteral.TryNormalizeConstant(call.Arguments[2], out var seed) && seed is Nil
+                            );
+                    }
+
+                    return ReadIndexedProducer(caller) is { } producer && ReferenceEquals(producer.Finish, edge)
+                        && Aligned(producer.Direct.Packet) && Aligned(producer.Converted.Packet);
+                }
+                );
+
+                return closed && seeded;
+            }
+        }
+
+        private bool TryEmitConversionRetry(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable id, Pattern.Variable payload], Guard: { } guard,
+                    Body: Expr.Try
+                    {
+                        After: null, Body: Expr.Call { Arguments: [Expr.Variable a, Expr.Variable b] } submit,
+                        Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Literal expected],
+                                Body: Expr.Call { Arguments: [Expr.Variable carrier] } continuation
+                            }],
+                        Catches: [var special, var fallback]
+                    }
+                } row,
+                {
+                    Patterns: [Pattern.Variable saved, Pattern.Variable raw], Guard: null,
+                    Body: Expr.Try
+                    {
+                        After: null, Body: Expr.Call { Arguments.Count: 1 } convert,
+                        Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Variable binary],
+                                Body: Expr.Call { Arguments: [Expr.Variable previous, Expr.Variable result] } retry
+                            }],
+                        Catches: [var handler]
+                    }
+                }]
+                || !DistinctBindings(id, payload) || a.Name != id.Name || b.Name != payload.Name || carrier.Name != id.Name
+                || !IsStaticRequest(submit) || !HasOrdinaryClosedTryTarget(continuation)
+                || PredicateConjuncts(guard).ToArray() is not [var first, var second]
+                || ReadEntryTypeGuard(row, first) is not (var opcode, 0)
+                || !IsDirectStateBif(second, AutoImportNames.IsBinary, payload.Name)
+                || !DistinctBindings(saved, raw, binary) || !IsDirectStateBif(convert, AutoImportNames.IolistToBinary, raw.Name)
+                || saved.Name != previous.Name || binary.Name != result.Name || !HasOrdinaryClosedTryTarget(retry)
+                || retry.Function != function.Name || ErrorReasonWrapper(handler, saved, raw) is not { } tag
+                || !tag.Equals(ErrorReasonWrapper(fallback, id, payload))
+                || special is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [
+                    Pattern.Literal { Value: Atom { Name: ErlangExceptionClasses.Error } }, Pattern.Literal reason,
+                    Pattern.Variable stack]
+                    }], Body: var replacement
+                }
+                || !IsWildcard(stack) || !AttributeLiteral.TryNormalizeConstant(replacement, out var mapped))
+            {
+                return false;
+            }
+
+            int map = Label();
+            int normalize = Label();
+            int caught = Label();
+            int report = Label();
+            int rethrow = Label();
+            int failed = Label();
+            owner.Op(opcode, LabelTag, normalize);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsBinary, LabelTag, normalize);
+            if (HasByteOrConsInput(function, retry))
+            {
+                owner.EmitTypedRegister(1, ConsTypeBits | MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 1);
+            }
+
+            Begin(map);
+            var line = EmitBranchCall(submit, location);
+            owner.Op(TryEnd, YRegisterTag, 1);
+            owner.Op(ExactEqualTest, LabelTag, failed);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(expected.Value);
+            Load(0);
+            EmitTerminalCallTail(
+                continuation,
+                null,
+                true,
+                2
+            );
+            Mark(map);
+            EmitErrorClassBranch(1, rethrow);
+            owner.Op(ExactEqualTest, LabelTag, report);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(reason.Value);
+            owner.EmitConstant(mapped, 0);
+            owner.EmitFrameReturn(2);
+
+            // The token and saved argument occupy identical slots on both
+            // paths. Share the generic error and rethrow continuations.
+            Mark(normalize);
+            Begin(caught);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(convert, location);
+            owner.Op(TryEnd, YRegisterTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            Load(0);
+            EmitTerminalCallTail(
+                retry,
+                null,
+                true,
+                2
+            );
+            Mark(caught);
+            EmitErrorClassBranch(1, rethrow);
+            Mark(report);
+            EmitCaughtReason(tag, 2, rethrow);
+            Mark(failed);
+            owner.EmitLine(line);
+            owner.Op(TryCaseEnd, XRegisterTag, 0);
+
+            return true;
+
+            void Begin(int handlerLabel)
+            {
+                EmitFrameAllocation(2, 2);
+                SaveOutgoingX(0, 0);
+                owner.Op(TryEnter, YRegisterTag, 1);
+                owner.Operand(LabelTag, handlerLabel);
+            }
+        }
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
-            if (CanUseEntryTypeFacts() && recursiveClosure is null && (TryEmitPairProducer(function) || TryEmitReversedPairs(function)
+            if (CanUseEntryTypeFacts() && recursiveClosure is null && !function.IsInlineFailure
+                && !owner.IsDeclaredNative((function.Name, function.Arity))
+                && (TryEmitProjectedGuard(function, failure) || TryEmitAcquisition(function) || TryEmitConversionRetry(function)
+                || TryEmitPairProducer(function) || TryEmitReversedPairs(function)
                 || TryEmitIndexedProducer(function) || TryEmitIndexedConsumer(function)))
             {
                 return true;

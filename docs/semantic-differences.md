@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2368 retains the acquired value across request construction and reuses the expired try token for the failure result. [Validation](validation/part-2368-protected-resources/README.md).
+
 Part 2367 limits the protected region to conversion and preserves the counter across that call. [Validation](validation/part-2367-indexed-conversion/README.md).
 
 Part 2366 carries tuple shape and bounded integer fields through reverse only with closed callers and proven seeds. [Validation](validation/part-2366-reversed-pairs/README.md).
