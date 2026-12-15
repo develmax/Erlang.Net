@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2291 aligns edoc_macros std_macros/1 and throw_error/2. The complete image still differs. [Validation](validation/part-2291-callback-tables/README.md).
+
 Part 2290 aligns edoc_macros expand_macro/5, check_defs/1 and expand_tags/4. The complete image still differs. [Validation](validation/part-2290-tagged-streams/README.md).
 
 Part 2289 aligns edoc_macros expand_tag/5, macro_content/2, expand_tags/3 and version_macro/3. The complete image still differs. [Validation](validation/part-2289-retained-call-arguments/README.md).

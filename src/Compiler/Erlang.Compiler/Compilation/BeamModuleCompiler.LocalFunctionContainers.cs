@@ -4,6 +4,163 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitProjectedFunctionPairs(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable input],
+                        Body: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append,
+                            Left: Expr.If
+                            {
+                                Clauses: [
+                                {
+                                    Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.RecordAccess condition, Right: var nil },
+                                    Body: var empty
+                                },
+                                {
+                                    Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                                    Body: Expr.List
+                                    {
+                                        Tail: null, Items: [Expr.Tuple
+                                        {
+                                            Items: [var title,
+                                  Expr.Call { Arguments: [Expr.RecordAccess field] } convert]
+                                        }]
+                                    }
+                                }]
+                            },
+                            Right: Expr.List { Tail: null, Items: var items }
+                        } append
+                    }]
+                || IsWildcard(input) || !ReadsField(condition, input) || !ReadsField(field, input)
+                || condition.Name != field.Name || condition.Arity != field.Arity || condition.Index != field.Index
+                || !IsNilExpression(nil) || !IsNilExpression(empty) || !TryFoldSourceConstant(title, out var key)
+                || !TryResolveOrdinaryCallTarget(convert, out _) || items.Count < 2 || items.Count >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            var keys = new List<Term>();
+            var references = new List<(int Position, Expr.FunctionReference Function, int Entry)>();
+            var projections = new List<(int Position, int Index)>();
+            foreach (var item in items)
+            {
+                if (item is not Expr.Tuple { Items: [var label, var value] } || !TryFoldSourceConstant(label, out var name))
+                {
+                    return false;
+                }
+
+                switch (value)
+                {
+                    case Expr.FunctionReference fun when entries.TryGetValue((fun.Name, fun.Arity), out var entry):
+                        references.Add((keys.Count, fun, entry));
+                        break;
+                    case Expr.RecordAccess access when ReadsField(access, input) && access.Name == field.Name && access.Arity == field.Arity:
+                        projections.Add((keys.Count, access.Index));
+                        break;
+                    default:
+                        return false;
+                }
+                keys.Add(name);
+            }
+
+            if (references.Count == 0)
+            {
+                return false;
+            }
+
+            // The false edge of the guard evaluates the same access in a
+            // value context, so both paths require this checked record.
+            int bad = Label();
+            int join = Label();
+            EmitDetailRecordTest(
+                0,
+                field.Arity,
+                Term.A(field.Name),
+                bad
+            );
+            EmitFrameAllocation(1, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitTuplePart(0, field.Index, 0);
+            owner.Op(ExactNotEqualTest, LabelTag, join);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(Nil.Value);
+            var at = EmitBranchCall(convert, location);
+            const int pairWords = 3 + ConsHeapWords;
+            EmitOwnedRecordHeap(pairWords, 1);
+            EmitSingletonPair(key, 0);
+
+            Mark(join);
+            owner.EmitClosureAllocation(keys.Count * pairWords, 1, references.Count);
+            // Keep X0 live for append. Sink the projections into the last
+            // construction block, preserving the order of lambda entries.
+            var occupied = new bool[keys.Count + 1];
+            occupied[0] = true;
+            var values = new int[keys.Count];
+            foreach (var reference in references)
+            {
+                if (reference.Position == references[^1].Position)
+                {
+                    foreach (var projection in projections)
+                    {
+                        int slot = Reserve();
+                        values[projection.Position] = slot;
+                        owner.EmitTuplePart(
+                            0,
+                            projection.Index,
+                            slot,
+                            YRegisterTag
+                        );
+                    }
+                }
+                int result = Reserve();
+                values[reference.Position] = result;
+                owner.EmitDeclaredFunctionReference(reference.Function, reference.Entry, result);
+            }
+
+            int? tail = null;
+            for (int index = keys.Count - 1; index >= 0; index--)
+            {
+                int value = values[index];
+                occupied[value] = false;
+                int pair = Reserve();
+                owner.EmitTupleHeader(XRegisterTag, 2, pair);
+                owner.LiteralOperand(keys[index]);
+                owner.Operand(XRegisterTag, value);
+                occupied[pair] = false;
+                if (tail is int previous)
+                {
+                    occupied[previous] = false;
+                }
+
+                int list = Reserve();
+                EmitBranchCons(() => owner.Operand(XRegisterTag, pair), tail, list);
+                tail = list;
+            }
+
+            owner.EmitArithmeticLine(append.SourceLine, ref at);
+            EmitAppendTail(1);
+            Mark(bad);
+            owner.EmitLine(new(field.PreprocessorFile ?? location.File, field.SourceLine));
+            owner.Op(BadRecord, XRegisterTag, 0);
+
+            return true;
+
+            int Reserve()
+            {
+                int register = Array.IndexOf(occupied, false);
+                occupied[register] = true;
+
+                return register;
+            }
+        }
+    }
+
     private bool TryEmitLocalFunctionContainer(Clause clause, IReadOnlyDictionary<(string Name, int Arity), int> entries)
     {
         if (clause.Guard is not null || !HasUnconditionalParameters(clause))

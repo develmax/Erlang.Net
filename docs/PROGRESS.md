@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2291 reached 1385/1649 normalized functions. Whole files remain 34/48 and 341/341 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2291-callback-tables/README.md).
+
 Part 2290 reached 1383/1649 normalized functions. Whole files remain 34/48 and 289/289 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2290-tagged-streams/README.md).
 
 Part 2289 reached 1380/1649 normalized functions. Whole files remain 34/48 and 543/543 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2289-retained-call-arguments/README.md).

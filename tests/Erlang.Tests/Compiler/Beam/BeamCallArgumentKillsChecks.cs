@@ -14814,6 +14814,61 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackTable = "Share validated fields and batch the entries while preserving open error inputs.";
+
+    private static void VerifyCallbackTable()
+    {
+        const string source = """
+            -module(callback_table).
+            -export([make/1,run/2]).
+            -record(data,{key,value}).
+            make(R) ->
+                (if R#data.key =:= [] -> []; true -> [{name, atom_to_list(R#data.key)}] end
+                 ++ [{one,fun early/1},{item,R#data.value},{two,fun late/1},{three,fun final/1}]).
+            early(X) -> {a,X}.
+            late(X) -> {b,X}.
+            final(X) -> {c,X}.
+            run(N,X) ->
+                case catch convert(N,X) of
+                    {invalid,At,Why} -> {At,Why};
+                    Other -> Other
+                end.
+            convert(N,zero) -> reject(N,empty);
+            convert(N,one) -> reject(N,missing);
+            convert(N,{bad,V}) -> reject(N,{reason,V});
+            convert(N,other) -> reject(N,{"other",[N]}).
+            reject(N,empty) -> reject(N,{"empty",[]});
+            reject(N,missing) -> reject(N,{"missing",[]});
+            reject(N,{reason,S}) -> reject(N,{"invalid",[lists:reverse(S)]});
+            reject(N,D) -> throw({invalid,N,D}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "callback_table.erl"));
+        var make = Body("make");
+        var reject = Body("reject");
+        if (make.Count(i => Opcode(i) == IsTaggedTuple) != 1 || make.Count(i => Opcode(i) == MakeFun) != 3
+            || make.Count(i => Opcode(i) == TestHeap) != 2 || reject.Count(i => Opcode(i) == ExactEqualTest) != 1
+            || reject.Count(i => Opcode(i) == TailLocalCall) != 2 || reject.Count(i => Opcode(i) == IsTuple) != 1)
+        {
+            throw new InvalidOperationException(WrongCallbackTable);
+        }
+
+        var changed = source.Replace("run/2]", "run/2,reject/2]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "callback_table.erl"));
+        if (Body("reject").Count(i => Opcode(i) == ExactEqualTest) != 2)
+        {
+            throw new InvalidOperationException(WrongCallbackTable);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTaggedStream = "Share guarded pair heads and retain the second tuple across the consumer.";
 
     private static void VerifyTaggedStream()
@@ -19097,6 +19152,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedCursor();
         VerifyResultFlows();
         VerifyTaggedStream();
+        VerifyCallbackTable();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
