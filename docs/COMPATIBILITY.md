@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2363 checks RAM file opening modes. [Validation](validation/part-2363-paired-masks/README.md).
+
 Part 2362 checks RAM file position normalization. [Validation](validation/part-2362-normalized-fields/README.md).
 
 Part 2361 checks RAM file sequential and positional I/O. [Validation](validation/part-2361-reply-retries/README.md).

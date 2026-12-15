@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2363 matched 1519/1649 normalized functions, 40/48 files plus 14/14 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2363-paired-masks/README.md).
+
 Part 2362 matched 1517/1649 normalized functions, 40/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2362-normalized-fields/README.md).
 
 Part 2361 matched 1515/1649 normalized functions, 40/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2361-reply-retries/README.md).

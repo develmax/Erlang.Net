@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=flag_pair,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{2,[]}=M:go([]),{8,[mark]}=M:go([flag,b]),{10,[mark,mark]}=M:go([b,a,flag,keep,flag]),
+{bad,invalid}=M:go([unknown]),{bad,invalid}=M:go([b|wrong]),
+{bad,invalid}=M:unsafe([a],no),{2,[mark]}=M:unsafe([a,flag],{0,[]}),
+try M:unsafe([a],{wrong,[]}) of _->error(accepted) catch error:badarith->ok end,
+try M:go(wrong) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

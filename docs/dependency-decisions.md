@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2363 reuses closed call enumeration, mask fixed points and field projection following Apache-2.0 OTP beam_bounds, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2363-paired-masks/README.md).
+
 Part 2362 reuses term ordering, literal selection and binary construction following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2362-normalized-fields/README.md).
 
 Part 2361 reuses reply analysis, frame allocation and saved argument moves following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2361-reply-retries/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Propagate guarded tuple results to callers and inspect port response decoding. [Validation](validation/part-2363-paired-masks/README.md).
+
 Check list inputs and accumulator facts across tail calls. [Validation](validation/part-2362-normalized-fields/README.md).
 
 Check recursive normalization, tuple arity proofs and integer bounds at the caller. [Validation](validation/part-2361-reply-retries/README.md).
