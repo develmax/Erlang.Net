@@ -16355,6 +16355,41 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongPrefixColumns = "Group integer keys, preserve both inputs through prefix failures and spill only the live list suffix.";
+
+    private static void VerifyPrefixColumns()
+    {
+        const string source = """
+            -module(prefix_columns).
+            -export([decode/2]).
+            decode(3,[]) -> done;
+            decode(3,D) -> {raw,D};
+            decode(5,L) when is_list(L) -> {name,list_to_atom(L)};
+            decode(9,[A,B,C]) -> {number,pack(A,B,C)};
+            decode(7,[A,B,C|D]) -> {pair,{pack(A,B,C),D}};
+            decode(Tag,Data) -> {miss,{unknown,Tag,Data}}.
+            pack(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "prefix_columns.erl"));
+        var decode = Body("decode");
+        if (decode.Count(i => Opcode(i) == SelectValue) != 1
+            || decode.Count(i => Opcode(i) == GetList) != 6
+            || !decode.Any(i => Opcode(i) == Swap)
+            || !decode.Where(i => Opcode(i) == Allocate).Select(i => Value(Items(i, "Operands").First())).SequenceEqual([0, 1, 0]))
+        {
+            throw new InvalidOperationException(WrongPrefixColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongMailboxPaths = "Only the bound input may spill during selective receive and the handler must join the scan without a discarded move.";
 
     private static void VerifyMailboxPaths()
@@ -23256,6 +23291,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyPrefixColumns();
         VerifyMailboxPaths();
         VerifyFlagPair();
         VerifyNormalizedFields();

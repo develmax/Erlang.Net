@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2365 preserves fallback arguments across list reads and schedules suffix handling after the last failing test. [Validation](validation/part-2365-prefix-columns/README.md).
+
 Part 2364 keeps the bound sender through the scan and shares a receive loop between successful and caught exits. [Validation](validation/part-2364-mailbox-paths/README.md).
 
 Part 2363 retains pair checks for exported folds and propagates mask bounds through known state pairs. [Validation](validation/part-2363-paired-masks/README.md).

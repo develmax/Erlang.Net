@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2365 reuses literal dispatch, frame allocation and ordered argument moves following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2365-prefix-columns/README.md).
+
 Part 2364 reuses guarded argument proofs, tuple arity dispatch and mailbox comparisons following Apache-2.0 OTP beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2364-mailbox-paths/README.md).
 
 Part 2363 reuses closed call enumeration, mask fixed points and field projection following Apache-2.0 OTP beam_bounds, beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2363-paired-masks/README.md).

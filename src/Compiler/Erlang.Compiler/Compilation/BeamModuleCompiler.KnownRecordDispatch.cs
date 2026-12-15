@@ -1593,9 +1593,230 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // Partition by the first literal before consuming a list prefix.
+        // Failure must retain both entry operands until all length and
+        // shape tests have succeeded. A live suffix can then go straight
+        // to the stack slot that spans the projection call.
+        private bool TryEmitPrefixColumns(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || !CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.Clauses.Count < 3
+                || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom failure },
+                        Expr.Tuple { Items: [Expr.Literal { Value: Atom reason }, Expr.Variable key, Expr.Variable payload] }]
+                    }
+                }
+                || !DistinctBindings(left, right) || left.Name != key.Name || right.Name != payload.Name)
+            {
+                return false;
+            }
+
+            var groups = new Dictionary<Integer, List<Clause>>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row.Patterns is not [Pattern.Literal { Value: Integer selector }, _])
+                {
+                    return false;
+                }
+
+                if (!groups.TryGetValue(selector, out var rows))
+                {
+                    groups.Add(selector, rows = []);
+                }
+
+                rows.Add(row);
+            }
+
+            if (groups.Count < 2)
+            {
+                return false;
+            }
+
+            var arms = new List<(Term Key, Action<int, int> Emit, bool Split)>();
+            foreach (var (selector, rows) in groups.OrderByDescending(item => item.Key.Value))
+            {
+                if (rows is [
+                    { Guard: null, Patterns: [_, var nil], Body: var empty },
+                    {
+                        Guard: null, Patterns: [_, Pattern.Variable item], Body: Expr.Tuple
+                        {
+                            Items: [
+                        Expr.Literal { Value: Atom label }, Expr.Variable data]
+                        }
+                    }]
+                    && IsEmptyListPattern(nil) && !IsWildcard(item) && item.Name == data.Name
+                    && AttributeLiteral.TryNormalizeConstant(empty, out var constant))
+                {
+                    arms.Add((selector, (_, nonempty) =>
+                    {
+                        owner.EmitNilTest(XRegisterTag, 1, nonempty);
+                        owner.EmitConstant(constant, 0);
+                        owner.instructions.WriteByte(Return);
+                        Mark(nonempty);
+                        EmitOwnedRecordHeap(3, 2);
+                        EmitWrappingPair(label, 1);
+                        owner.instructions.WriteByte(Return);
+                    }, true));
+                }
+                else if (rows is [
+                    {
+                        Guard: { } guard, Patterns: [_, Pattern.Variable input],
+                        Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Call { Arguments: [Expr.Variable source] } unary] }
+                    }] && !IsWildcard(input) && input.Name == source.Name && IsDirectStateBif(guard, AutoImportNames.IsList, input.Name)
+                    && !unary.DynamicRemote && (HasOrdinaryClosedTryTarget(unary) || owner.ResolvesErlangBif(unary)))
+                {
+                    arms.Add((selector, (miss, _) =>
+                    {
+                        owner.Op(IsList, LabelTag, miss);
+                        owner.Operand(XRegisterTag, 1);
+                        EmitFrameAllocation(2, 0);
+                        owner.MoveToX0(XRegisterTag, 1);
+                        EmitBranchCall(unary, location);
+                        EmitOwnedRecordHeap(3, 1);
+                        EmitWrappingPair(tag, 0);
+                        owner.EmitFrameReturn(0);
+                    }, false));
+                }
+                else if (rows is [
+                {
+                    Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
+                    {
+                        Items: [
+                    Expr.Literal { Value: Atom result }, var wrapped]
+                    }
+                }]
+                    && ReadPrefixProjection(list, wrapped) is { } projection)
+                {
+                    arms.Add((selector, (miss, _) =>
+                        EmitPrefixProjection(
+                            projection.Call,
+                            result,
+                            projection.Suffix,
+                            miss
+                        ), false));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            var labels = arms.Select(arm => (Start: Label(), Nonempty: arm.Split ? Label() : 0)).ToArray();
+            int fallback = Label();
+            EmitLiteralBranches(0, fallback, arms.Select((arm, i) => (arm.Key, labels[i].Start)).ToArray());
+            for (int i = 0; i < arms.Count; i++)
+            {
+                Mark(labels[i].Start);
+                arms[i].Emit(fallback, labels[i].Nonempty);
+            }
+
+            Mark(fallback);
+            EmitOwnedRecordHeap(7, 2);
+            owner.EmitTupleHeader(XRegisterTag, 3);
+            owner.LiteralOperand(reason);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitWrappingPair(failure, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
+        private (Expr.Call Call, bool Suffix)? ReadPrefixProjection(Pattern.List list, Expr result)
+        {
+            bool open = list.Tail is not null;
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            if (open)
+            {
+                if (list.Tail is not Pattern.Variable suffix || IsWildcard(suffix)
+                    || result is not Expr.Tuple { Items: [var nested, Expr.Variable rest] } || rest.Name != suffix.Name)
+                {
+                    return null;
+                }
+
+                names.Add(suffix.Name);
+                result = nested;
+            }
+
+            if (result is not Expr.Call call || call.Arguments.Count != list.Items.Count || !HasOrdinaryClosedTryTarget(call)
+                || list.Items.Count < 2 || list.Items.Count + 2 >= FirstReservedXRegister)
+            {
+                return null;
+            }
+
+            for (int index = 0; index < list.Items.Count; index++)
+            {
+                if (list.Items[index] is not Pattern.Variable item || IsWildcard(item) || !names.Add(item.Name)
+                    || call.Arguments[index] is not Expr.Variable arg || arg.Name != item.Name)
+                {
+                    return null;
+                }
+            }
+
+            return (call, open);
+        }
+
+        private void EmitPrefixProjection(
+            Expr.Call call,
+            Atom label,
+            bool suffix,
+            int failure
+        )
+        {
+            int count = call.Arguments.Count;
+            var moves = new List<(int Destination, int Source)>();
+            int cursor = 1;
+            const int next = 3;
+            for (int i = 0; i < count; i++)
+            {
+                owner.EmitNonemptyList(cursor, failure);
+                bool final = suffix && i == count - 1;
+                int head = i == 0 ? 2 : i + 3;
+                if (final)
+                {
+                    // The final extraction may reuse its destination argument
+                    // when that register is free. Otherwise X0 is dead here.
+                    EmitFrameAllocation(head, 1);
+                    head = moves.Any(move => move.Source == i) ? 0 : i;
+                }
+
+                owner.Op(GetList, XRegisterTag, cursor);
+                owner.Operand(XRegisterTag, head);
+                owner.Operand(final ? YRegisterTag : XRegisterTag, final ? 0 : next);
+                cursor = next;
+                if (i != head)
+                {
+                    moves.Add((i, head));
+                }
+            }
+
+            if (!suffix)
+            {
+                owner.EmitNilTest(XRegisterTag, cursor, failure);
+                EmitFrameAllocation(count + 3, 0);
+            }
+
+            owner.EmitOrderedTailMoves(moves, []);
+            EmitBranchCall(call, location);
+            EmitOwnedRecordHeap(suffix ? 6 : 3, 1);
+            if (suffix)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(YRegisterTag, 0);
+            }
+
+            EmitWrappingPair(label, 0);
+            owner.EmitFrameReturn(suffix ? 1 : 0);
+        }
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
-            if (TryEmitNormalizingDispatch(function) || TryEmitNormalizedFieldTail(function, failure)
+            if (TryEmitPrefixColumns(function) || TryEmitNormalizingDispatch(function) || TryEmitNormalizedFieldTail(function, failure)
                 || TryEmitSingleRecordRequest(function, failure) || TryEmitBoundedRecordRequest(function, failure)
                 || TryEmitProjectedBinaryTail(function, failure))
             {
