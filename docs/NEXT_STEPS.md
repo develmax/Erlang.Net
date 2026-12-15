@@ -1,5 +1,7 @@
 # Next steps
 
+Trace presence tests into default map lookups and fallback sends. [Validation](validation/part-2395-receive-map-guards/README.md).
+
 Trace map pattern propagation through recursive closure and receive branches. [Validation](validation/part-2394-map-value-joins/README.md).
 
 Trace the map value union through recursive updates and list construction. [Validation](validation/part-2393-nested-map-paths/README.md).

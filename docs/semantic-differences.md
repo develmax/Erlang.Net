@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2395. loop/2 now agrees. [Validation](validation/part-2395-receive-map-guards/README.md).
+
 Part 2394. drop_msg/1 and update_buffer/2 now agree. [Validation](validation/part-2394-map-value-joins/README.md).
 
 Part 2393. log/2 and display_log/1 now agree. [Validation](validation/part-2393-nested-map-paths/README.md).

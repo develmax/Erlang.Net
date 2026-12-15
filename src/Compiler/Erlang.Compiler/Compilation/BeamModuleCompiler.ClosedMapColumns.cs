@@ -115,6 +115,273 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record MapGuardPair(
+            Atom TagKey,
+            Term Tag,
+            Atom ValueKey,
+            Term Excluded
+        );
+
+        private static MapGuardPair? ReadMapGuardPair(
+            MapPattern current,
+            Expr.Variable tested,
+            Term excluded,
+            params Erlang.Pattern.Variable[] prior
+        )
+        {
+            if (current.Fields.Count != 2
+                || current.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Literal) is not
+                { Key: Expr.Literal { Value: Atom tagKey }, Value: Erlang.Pattern.Literal tag }
+                || current.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Variable) is not
+                { Key: Expr.Literal { Value: Atom keyName }, Value: Erlang.Pattern.Variable value }
+                || tested.Name != value.Name || IsWildcard(value) || !IndependentVariables(prior, value) || tagKey.Equals(keyName))
+            {
+                return null;
+            }
+
+            return new(
+                tagKey,
+                tag.Value,
+                keyName,
+                excluded
+            );
+        }
+
+        private void EmitMapGuardPair(MapGuardPair pair, int source, int failure)
+        {
+            EmitMapTypeTest(source, failure);
+            EmitKnownMapFields(
+                XRegisterTag,
+                source,
+                failure,
+                (pair.TagKey, XRegisterTag, source + 1),
+                (pair.ValueKey, XRegisterTag, source)
+            );
+            EmitColumnComparison(source + 1, pair.Tag, failure);
+            EmitColumnComparison(
+                source,
+                pair.Excluded,
+                failure,
+                ExactNotEqualTest
+            );
+        }
+
+        private bool TryEmitMapMailbox(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable mode, Erlang.Pattern.Variable state],
+                    Body: Expr.Receive
+                    {
+                        Timeout: null, After: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom stop }], Body: Expr.Sequence
+                            {
+                                Items: [
+                        Expr.Case
+                                {
+                                    Value: Expr.Call { Arguments: [var option] } get, Clauses: [
+                                    {
+                                        Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom ok }, Erlang.Pattern.Variable detail] }],
+                                        Body: Expr.Call replay
+                                    },
+                                    { Guard: null, Patterns: [Erlang.Pattern.Variable missing], Body: Expr.Literal }]
+                                },
+                        Expr.Call { Arguments: [Expr.Call { Arguments: [var seed] } read] } clean, Expr.Literal result]
+                            }
+                        },
+                        {
+                            Guard: Expr.Binary { Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable tested, Right: Expr.Literal except },
+                            Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom tag }, AliasPattern selective] }],
+                            Body: Expr.Call { Arguments: [Expr.Variable old, Expr.Call append] } direct
+                        },
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal same, AliasPattern general] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Match { Pattern: Erlang.Pattern.Variable changed, Value: Expr.Call update },
+                            Expr.Call { Arguments: [Expr.Variable next, Expr.Call put] } processed]
+                            }
+                        },
+                        { Guard: null, Patterns: [Erlang.Pattern.Variable ignored], Body: Expr.Call retry }]
+                    }
+                }]
+                || !DistinctBindings(mode, state) || !IndependentVariables([detail], mode, state)
+                || !IndependentVariables([missing], mode, state) || !IndependentVariables([ignored], mode, state)
+                || !TryFoldSourceConstant(option, out var setting) || !TryFoldSourceConstant(seed, out var subject)
+                || !MatchesVariables(replay.Arguments, state)
+                || !TryResolveOrdinaryCallTarget(get, out _) || !TryResolveOrdinaryCallTarget(replay, out _)
+                || !Normal(read) || !Normal(clean)
+                || !TryReadPatternAlias(selective, out var a, out var first)
+                || first is not MapPattern
+                {
+                    Fields: [
+                        {
+                            Key: Expr.Literal { Value: Atom shared }, Value: MapPattern
+                            {
+                                Fields: [{ Key: Expr.Literal { Value: Atom optional }, Value: MapPattern leaf }]
+                            }
+                        }]
+                }
+                || !DistinctBindings(mode, state, a)
+                || ReadMapGuardPair(
+                    leaf,
+                    tested,
+                    except.Value,
+                    mode,
+                    state,
+                    a
+                ) is not { } guard
+                || !TryReadPatternAlias(general, out var b, out var second)
+                || second is not MapPattern { Fields.Count: 2 } fallback || !DistinctBindings(
+                    mode,
+                    state,
+                    b,
+                    changed
+                )
+                || fallback.Fields.FirstOrDefault(f => f.Key is Expr.Literal key && key.Value.Equals(shared))?.Value
+                    is not MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom required }, Value: var inner }] }
+                || fallback.Fields.FirstOrDefault(f => IsEffectWildcard(f.Value))?.Key is not Expr.Literal { Value: Atom outer }
+                || !IsEffectWildcard(inner) || outer.Equals(shared) || !tag.Equals(same.Value)
+                || !Loop(direct) || !Loop(processed) || !Loop(retry) || !MatchesVariables(retry.Arguments, mode, state)
+                || old.Name != mode.Name || next.Name != changed.Name || !MatchesVariables(append.Arguments, state, a)
+                || !MatchesVariables(update.Arguments, mode, b) || !MatchesVariables(put.Arguments, state, b)
+                || !TryResolveOrdinaryCallTarget(append, out _) || !TryResolveOrdinaryCallTarget(update, out _)
+                || !TryResolveOrdinaryCallTarget(put, out _) || !entries.TryGetValue((function.Name, 2), out int entry))
+            {
+                return false;
+            }
+
+            int scan = Label();
+            int wait = Label();
+            int discard = Label();
+            int alternate = Label();
+            int terminate = Label();
+            int release = Label();
+            EmitFrameAllocation(2, 3);
+            owner.InitStackSlot(0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitProjectionTest(IsTuple, 0, terminate);
+            EmitDetailRecordTest(
+                0,
+                2,
+                tag,
+                discard,
+                TupleTypeBits
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitCheckedMapRead(
+                0,
+                shared,
+                1,
+                discard
+            );
+            EmitMapTypeTest(1, discard);
+            EmitKnownMapFields(
+                XRegisterTag,
+                1,
+                alternate,
+                (optional, XRegisterTag, 2)
+            );
+            EmitMapGuardPair(guard, 2, alternate);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.instructions.WriteByte(RemoveMessage);
+            ReloadOutgoingY(1, 0);
+            EmitRangeTrim(2, 1);
+            Continue(append, location);
+
+            // Only the common projection remains valid when the guard
+            // fails. Validate the second row before consuming its message.
+            Mark(alternate);
+            Require(1, required);
+            Require(0, outer);
+            SaveOutgoingX(0, 0);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(2, 0);
+            owner.InitStackSlot(2);
+            var at = EmitBranchCall(update, location);
+            ReloadOutgoingY(1, 2);
+            SaveOutgoingX(0, 2);
+            ReloadOutgoingY(0, 1);
+            EmitRangeTrim(2, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            Continue(put, at);
+
+            Mark(terminate);
+            EmitColumnComparison(0, stop, discard);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.InitStackSlot(2);
+            owner.EmitConstant(setting, 0);
+            at = EmitBranchCall(get, location);
+            EmitDetailRecordTest(
+                0,
+                2,
+                ok,
+                release
+            );
+            ReloadOutgoingY(1, 0);
+            owner.InitStackSlot(1);
+            EmitBranchCall(replay, at);
+            Mark(release);
+            owner.EmitConstant(subject, 0);
+            at = EmitBranchCall(read, at);
+            EmitBranchCall(clean, at);
+            owner.EmitConstant(result.Value, 0);
+            owner.EmitFrameReturn(3);
+            Mark(discard);
+            owner.instructions.WriteByte(RemoveMessage);
+            ReloadOutgoingY(1, 1);
+            ReloadOutgoingY(2, 0);
+            EmitTailLocal(entry, 2, 3);
+            Mark(wait);
+            owner.Op(Wait, LabelTag, scan);
+
+            return true;
+
+            bool Normal(Expr.Call call) => !call.DynamicRemote
+                && (TryResolveOrdinaryCallTarget(call, out _) || call.Function == AutoImportNames.Unlink && owner.ResolvesErlangBif(call));
+
+            bool Loop(Expr.Call call) => call.Module is null && !call.DynamicRemote && call.Function == function.Name;
+
+            void Continue(Expr.Call call, BeamSourceLocation previous)
+            {
+                EmitBranchCall(call, previous);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                ReloadOutgoingY(0, 0);
+                EmitTailLocal(entry, 2, 1);
+            }
+
+            void Require(int register, Atom key)
+            {
+                owner.Op(HasMapFields, LabelTag, discard);
+                owner.Operand(XRegisterTag, register);
+                owner.instructions.WriteByte(ExtendedListOperand);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.LiteralOperand(key);
+            }
+        }
+
         private bool TryEmitGuardedMapPath(FunctionDefinition function)
         {
             if (function.Clauses is not [
@@ -151,13 +418,13 @@ internal sealed partial class BeamModuleCompiler
                 current = nested;
             }
 
-            if (path.Count == 0 || current.Fields.Count != 2
-                || current.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Literal) is not
-                { Key: Expr.Literal { Value: Atom tagKey }, Value: Erlang.Pattern.Literal tag }
-                || current.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Variable) is not
-                { Key: Expr.Literal { Value: Atom keyName }, Value: Erlang.Pattern.Variable value }
-                || tested.Name != value.Name || !IndependentVariables([context], map, value) || !DistinctBindings(map, value)
-                || tagKey.Equals(keyName))
+            if (path.Count == 0 || ReadMapGuardPair(
+                current,
+                tested,
+                except.Value,
+                context,
+                map
+            ) is not { } guard)
             {
                 return false;
             }
@@ -178,21 +445,7 @@ internal sealed partial class BeamModuleCompiler
                 source = 1;
             }
 
-            EmitMapTypeTest(source, fallback);
-            EmitKnownMapFields(
-                XRegisterTag,
-                source,
-                fallback,
-                (tagKey, XRegisterTag, 2),
-                (keyName, XRegisterTag, 1)
-            );
-            EmitColumnComparison(2, tag.Value, fallback);
-            EmitColumnComparison(
-                1,
-                except.Value,
-                fallback,
-                ExactNotEqualTest
-            );
+            EmitMapGuardPair(guard, source, fallback);
             EmitFrameAllocation(1, 1);
             SaveOutgoingX(0, 0);
             for (int i = constants.Length - 1; i >= 0; i--)
@@ -494,7 +747,7 @@ internal sealed partial class BeamModuleCompiler
                     Exact: false, Key: Expr.Literal { Value: Atom extra }, Value: Expr.Map
                     {
                         Base: null, Fields: [
-                            { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
+                        { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
                     }
                 }
                 || result.Fields.FirstOrDefault(field => field.Value is Expr.Tuple) is not
@@ -581,7 +834,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function)))
+            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function) || TryEmitMapMailbox(function)))
             {
                 return true;
             }

@@ -17470,6 +17470,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMailboxMaps = "Preserve the selected map through the mode call and delay message removal until every test passes.";
+
+    private static void VerifyMailboxMaps()
+    {
+        const string source = """
+            -module(mailbox_maps).
+            -export([run/0]).
+            run() -> scan(plain,[]).
+            scan(Mode,Items) ->
+                receive
+                    finish ->
+                        case application:get_env(probe) of
+                            {ok,_} -> replay(Items);
+                            _ -> ignored
+                        end,
+                        erlang:unlink(erlang:whereis(init)),
+                        done;
+                    {event,#{data:=#{attr:=#{kind:=event,name:=N}}}=Obj} when N =/= skip ->
+                        scan(Mode,store(Items,Obj));
+                    {event,#{value:=_,data:=#{stamp:=_}}=Obj} ->
+                        Next=handle(Mode,Obj),
+                        scan(Next,store(Items,Obj));
+                    _ -> scan(Mode,Items)
+                end.
+            handle(M,X) -> put(handled,{M,X}),changed.
+            store(L,X) -> put(added,[X|L]),[X|L].
+            replay(L) -> put(replayed,L).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_maps.erl"));
+        var body = Body("scan");
+        if (body.Count(op => Opcode(op) == GetMapElements) != 3
+            || body.Count(op => Opcode(op) == RemoveMessage) != 4
+            || body.Count(op => Opcode(op) == IsMap) != 3
+            || body.Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongMailboxMaps);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMailboxMaps);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25100,6 +25149,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyEventCursor();
         VerifyNestedDispatch();
         VerifyBoundedEvents();
+        VerifyMailboxMaps();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

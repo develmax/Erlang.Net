@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=mailbox_maps,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+A=#{data=>#{attr=>#{kind=>event,name=>first}}},T=#{value=>10,data=>#{stamp=>0,attr=>#{kind=>event,name=>skip}}},V=#{value=>1,data=>#{stamp=>3}},
+lists:foreach(fun(Msg)->self()!Msg end,[bad,{event,A},{event,#{data=>1}},{event,T},{event,#{}},{event,V},finish]),
+done=M:run(),[V,T,A]=get(added),{changed,V}=get(handled),undefined=get(replayed),
+io:format("ok~n"),halt().
