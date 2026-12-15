@@ -1,5 +1,7 @@
 # Next steps
 
+Check captured accumulator tails in protected comprehensions. [Validation](validation/part-2379-protected-sources/README.md).
+
 Check record field lifetimes across protected continuations. [Validation](validation/part-2378-protected-calls/README.md).
 
 Check protected calls and exception-only argument lifetimes. [Validation](validation/part-2377-projected-return/README.md).

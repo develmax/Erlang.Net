@@ -8,8 +8,21 @@ internal sealed partial class BeamModuleCompiler
     {
         private bool TryEmitGuardedTransformPaths(FunctionDefinition function, int functionInfo)
         {
-            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure)
+            {
+                return false;
+            }
+
+            // These paths use only local pattern and liveness facts.
+            // No assumptions about callers cross an on_load boundary.
+            if (function.Arity == 1 && (TryEmitCheckedProtectedInput(function, functionInfo)
+                || TryEmitProtectedCallbackChain(function)))
+            {
+                return true;
+            }
+
+            if (!CanUseEntryTypeFacts())
             {
                 return false;
             }
@@ -437,19 +450,19 @@ internal sealed partial class BeamModuleCompiler
                     {
                         After: null, Clauses.Count: 0, Body: Expr.Call { DynamicRemote: false } invoke,
                         Catches: [
-                        {
-                            Guard: null, Patterns: [Pattern.Tuple
                             {
-                                Items: [Pattern.Literal { Value: Atom kind }, Pattern.Variable reason, Pattern.Variable trace]
-                            }],
-                            Body: Expr.Call
-                            {
-                                DynamicRemote: false, Module: not null, Arguments: [Expr.Tuple
+                                Guard: null, Patterns: [Pattern.Tuple
                                 {
-                                    Items: [Expr.Variable error, Expr.Variable context, Expr.Variable stack]
-                                }]
-                            } report
-                        }]
+                                    Items: [Pattern.Literal { Value: Atom kind }, Pattern.Variable reason, Pattern.Variable trace]
+                                }],
+                                Body: Expr.Call
+                                {
+                                    DynamicRemote: false, Module: not null, Arguments: [Expr.Tuple
+                                    {
+                                        Items: [Expr.Variable error, Expr.Variable context, Expr.Variable stack]
+                                    }]
+                                } report
+                            }]
                     }
                 } clause]
                 || !HasUnconditionalParameters(clause)
@@ -626,6 +639,192 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // A disjunction of type tests on the same parameter has a single
+        // successful continuation. No value from before the two calls is
+        // needed on the exceptional return.
+        private bool TryEmitCheckedProtectedInput(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable input],
+                    Guard: Expr.GuardAlternatives { Items: [Expr.Call first, Expr.Call second] },
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0,
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable value] },
+                                Value: Expr.Call producer
+                            } extract,
+                                Expr.Match { Pattern: Pattern.Literal expected, Value: Expr.Call consumer } accept]
+                        },
+                        Catches: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var trace] }],
+                            Body: var rejected
+                        }]
+                    }
+                }]
+                || !DistinctBindings(input, value) || !MatchesVariables(producer.Arguments, input)
+                || !MatchesVariables(consumer.Arguments, value) || !TryResolveOrdinaryCallTarget(producer, out _)
+                || !TryResolveOrdinaryCallTarget(consumer, out _)
+                || !IsWildcard(kind) || !IsWildcard(trace)
+                || !IsWildcard(reason) && (reason is not Pattern.Variable name || name.Name == input.Name)
+                || !TryFoldSourceConstant(rejected, out var fallback)
+                || Predicate(first) is not byte left || Predicate(second) is not byte right || left == right)
+            {
+                return false;
+            }
+
+            int next = Label();
+            int enter = Label();
+            int caught = Label();
+            int mismatch = Label();
+            int unpack = Label();
+            owner.Op(left, LabelTag, next);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(Jump, LabelTag, enter);
+            Mark(next);
+            owner.Op(right, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            Mark(enter);
+            EmitFrameAllocation(1, 1);
+            owner.Op(TryEnter, YRegisterTag, 0);
+            owner.Operand(LabelTag, caught);
+            var at = EmitBranchCall(producer, location);
+            owner.EmitRecordTest(
+                unpack,
+                XRegisterTag,
+                0,
+                tag,
+                2
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitBranchCall(consumer, at);
+            EmitColumnComparison(0, expected.Value, mismatch);
+            owner.Op(TryEnd, YRegisterTag, 0);
+            owner.EmitConstant(expected.Value, 0);
+            owner.EmitFrameReturn(1);
+            Mark(caught);
+            owner.Op(TryCase, YRegisterTag, 0);
+            owner.EmitConstant(fallback, 0);
+            owner.EmitFrameReturn(1);
+            EmitColumnMatchFailure(
+                mismatch,
+                accept,
+                XRegisterTag,
+                0
+            );
+            EmitColumnMatchFailure(
+                unpack,
+                extract,
+                XRegisterTag,
+                0
+            );
+
+            return true;
+
+            byte? Predicate(Expr.Call guard)
+            {
+                if (!owner.ResolvesErlangBif(guard) || !MatchesVariables(guard.Arguments, input))
+                {
+                    return null;
+                }
+
+                return guard.Function switch
+                {
+                    AutoImportNames.IsList => IsList,
+                    AutoImportNames.IsBinary => IsBinary,
+                    AutoImportNames.IsAtom => IsAtom,
+                    AutoImportNames.IsTuple => IsTuple,
+                    _ => null
+                };
+            }
+        }
+
+        // A closed fun can be made at the frame allocation. Keep it through
+        // the producer, then release its slot before entering the fold.
+        private bool TryEmitProtectedCallbackChain(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0,
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                                Expr.Match { Pattern: Pattern.Variable binder, Value: Expr.Fun { SelfName: null } callback },
+                                Expr.Match
+                            {
+                                Pattern: Pattern.Variable result,
+                                Value: Expr.Call { Arguments: [Expr.Variable supplied, var initial, Expr.Call produce] } combine
+                            },
+                                Expr.Call finish]
+                        },
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, Pattern.Variable reason, var trace] }],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable error] }
+                            }]
+                    }
+                }]
+                || !DistinctBindings(input, binder, result) || !DistinctBindings(input, reason)
+                || binder.Name != supplied.Name || error.Name != reason.Name
+                || !MatchesVariables(produce.Arguments, input) || !MatchesVariables(finish.Arguments, result)
+                || !TryFoldSourceConstant(initial, out var seed)
+                || !TryResolveOrdinaryCallTarget(produce, out _) || !TryResolveOrdinaryCallTarget(combine, out _)
+                || !TryResolveOrdinaryCallTarget(finish, out _) || !IsWildcard(kind) || !IsWildcard(trace)
+                || ClosureCaptures.Capture(callback, new Dictionary<string, Term> { [input.Name] = Nil.Value }).Count != 0)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(0, 1, 1);
+            owner.EmitSlotKills([0]);
+            EmitStackBoundClosure(
+                callback,
+                new Dictionary<string, int>(StringComparer.Ordinal),
+                0,
+                YRegisterTag
+            );
+            owner.Op(TryEnter, YRegisterTag, 1);
+            owner.Operand(LabelTag, handler);
+            var at = EmitBranchCall(produce, location);
+            owner.EmitConstant(seed, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 0);
+            owner.EmitSlotKills([0]);
+            at = EmitBranchCall(combine, at);
+            EmitBranchCall(finish, at);
+            owner.Op(TryEnd, YRegisterTag, 1);
+            owner.EmitFrameReturn(2);
+
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, 1);
+            EmitOwnedRecordHeap(3, 2);
+            EmitMessagePair(
+                tag,
+                XRegisterTag,
+                1,
+                0
+            );
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
         private bool TryEmitProtectedZeroApply(FunctionDefinition function)
         {
             if (function.Clauses is not [
@@ -639,10 +838,10 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Body: Expr.Call invoke,
                         Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Variable rows],
-                                Body: Expr.Call { Module: null, DynamicRemote: false } process
-                            }]
+                        {
+                            Guard: null, Patterns: [Pattern.Variable rows],
+                            Body: Expr.Call { Module: null, DynamicRemote: false } process
+                        }]
                     } region
                 }]
                 || !DistinctBindings(receiver, rows) || !entries.ContainsKey((direct.Function, 0))

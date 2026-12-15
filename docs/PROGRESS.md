@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2379 matched 1548/1649 normalized functions, 41/48 files plus 19/19 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2379-protected-sources/README.md).
+
 Part 2378 matched 1546/1649 normalized functions, 41/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2378-protected-calls/README.md).
 
 Part 2377 matched 1544/1649 normalized functions, 41/48 files plus 10/10 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2377-projected-return/README.md).

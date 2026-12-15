@@ -16466,6 +16466,61 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedSources = "Place guard alternatives before the try tag and keep a closed callback in its own slot.";
+
+    private static void VerifyProtectedSources()
+    {
+        const string source = """
+            -module(protected_sources).
+            -export([read/1,reduce/1]).
+            read(Source) when is_list(Source); is_binary(Source) ->
+                try
+                    {got,Bytes} = fetch(Source),
+                    done = check(Bytes)
+                catch _:_Reason ->
+                    {ignored,failed}
+                end.
+            fetch(<<>>) -> missing;
+            fetch(Path) -> {got,Path}.
+            check([1]) -> done;
+            check(<<1>>) -> done;
+            check([2]) -> rejected;
+            check(_) -> error(bad).
+            reduce(Input) ->
+                try
+                    Sum = fun(N,Acc) -> N + Acc end,
+                    Result = lists:foldl(Sum,0,lists:reverse(Input)),
+                    wrap(Result)
+                catch _:Reason ->
+                    {failed,Reason}
+                end.
+            wrap(Result) -> {sum,Result}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_sources.erl"));
+        var read = Body("read");
+        var reduce = Body("reduce");
+        int frame = Array.FindIndex(read, op => Opcode(op) == Allocate);
+        int closure = Array.FindIndex(reduce, op => Opcode(op) == MakeFun);
+        if (frame < 0 || !read.Take(frame).Any(op => Opcode(op) == IsList)
+            || !read.Take(frame).Any(op => Opcode(op) == IsBinary)
+            || Value(Items(read[frame], "Operands").First()) != 1
+            || closure < 0 || !reduce.Take(closure).Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 2)
+            || Array.FindIndex(reduce, op => Opcode(op) == TryEnter) <= closure)
+        {
+            throw new InvalidOperationException(WrongProtectedSources);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProtectedSources);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24079,6 +24134,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySliceGuard();
         VerifyProjectionFrame();
         VerifyProtectedCalls();
+        VerifyProtectedSources();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
