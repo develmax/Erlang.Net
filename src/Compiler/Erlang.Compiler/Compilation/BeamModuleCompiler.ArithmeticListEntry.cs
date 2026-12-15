@@ -189,8 +189,302 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitLengthContinuation(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || !CanEmitClosedTryTuple(function)
+                || owner.receiveScratchRegisters is not null || function.Arity is not (2 or 3))
+            {
+                return false;
+            }
+
+            return TryEmitCountedPrefix(function) || TryEmitGuardedSuffix(function) || TryEmitRepeatedPrefix(function);
+        }
+
+        private (long Lower, long Upper)? ReadForwardedWidth(FunctionDefinition function, int index)
+        {
+            long low = long.MaxValue;
+            long high = long.MinValue;
+            if (!HasForwardedEntryFact(function, index, Collect) || low > high)
+            {
+                return null;
+            }
+
+            return (low, high);
+
+            bool Collect(Expr argument)
+            {
+                if (argument is not Expr.Literal { Value: Integer size } || size.Value.Sign < 0 || size.Value > ListLengthTypeMaximum)
+                {
+                    return false;
+                }
+
+                low = Math.Min(low, (long)size.Value);
+                high = Math.Max(high, (long)size.Value);
+
+                return true;
+            }
+        }
+
+        private bool TryEmitCountedPrefix(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable width, Pattern.Variable text],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Variable count, Value: Expr.Call { Function: AutoImportNames.Length } length },
+                    Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append, Left: Expr.Call
+                            {
+                                Arguments: [
+                        Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable limit, Right: Expr.Variable used } difference,
+                        var item]
+                            } supply, Right: Expr.Variable tail
+                        }]
+                    }
+                }]
+                || !DistinctBindings(width, text, count) || !MatchesVariables(length.Arguments, text)
+                || !owner.ResolvesErlangBif(length) || !TryResolveOrdinaryCallTarget(supply, out _)
+                || limit.Name != width.Name || used.Name != count.Name || tail.Name != text.Name
+                || !TryFoldSourceConstant(item, out var constant) || ReadForwardedWidth(function, 0) is not { } range
+                || !HasForwardedEntryFact(
+                    function,
+                    1,
+                    argument => argument is Expr.Call
+                    { Function: AutoImportNames.IntegerToList, Arguments.Count: 1 or 2 } call && TryResolveOrdinaryCallTarget(call, out var module) && module == ErlangModuleNames.Module
+                ))
+            {
+                return false;
+            }
+
+            // The conversion never returns an empty list. Preserve that
+            // list once for the append and consume the two X operands in place.
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            owner.EmitCallLine(length, location);
+            var at = CallLocation(length, location);
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, length.Function, 1));
+            owner.EmitTypedRegister(1, ConsTypeBits);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitArithmeticLine(difference.SourceLine, ref at);
+            owner.Op(GcBifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, difference.Operator, 2));
+            owner.EmitTypedRegister(
+                0,
+                IntegerTypeBits,
+                range.Lower,
+                range.Upper
+            );
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                1,
+                ListLengthTypeMaximum
+            );
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(constant, 1);
+            EmitBranchCall(supply, at);
+            ReloadOutgoingY(0, 1);
+            EmitAppendTail(1);
+
+            return true;
+        }
+
+        private bool TryEmitGuardedSuffix(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable width, Pattern.Variable text, Pattern.Variable fill],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call measure, Clauses: [
+                        {
+                            Patterns: [Pattern.Variable count], Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Less,
+                                Left: Expr.Variable tested, Right: Expr.Variable bound
+                            },
+                            Body: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Append, Left: Expr.Variable head,
+                                Right: Expr.Call
+                                {
+                                    Arguments: [Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Minus, Left: Expr.Variable limit,
+                                        Right: Expr.Variable used
+                                    } difference, Expr.Variable item]
+                                } supply
+                            }
+                        },
+                        { Guard: null, Patterns: [var ignored], Body: Expr.Variable original }]
+                    }
+                }]
+                || !DistinctBindings(
+                    width,
+                    text,
+                    fill,
+                    count
+                ) || !IsWildcard(ignored)
+                || !MatchesVariables(measure.Arguments, text) || !TryResolveOrdinaryCallTarget(measure, out _)
+                || !TryResolveOrdinaryCallTarget(supply, out _) || bound.Name != width.Name || limit.Name != width.Name
+                || count.Name != tested.Name || used.Name != count.Name || item.Name != fill.Name
+                || head.Name != text.Name || original.Name != text.Name)
+            {
+                return false;
+            }
+
+            Integer? maximum = null;
+            Term? pad = null;
+            if (!HasOnlyLocalCalls(
+                function,
+                3,
+                (_, call) =>
+                {
+                    if (!TryFoldSourceConstant(call.Arguments[0], out var value) || value is not Integer size
+                        || size.Value.Sign < 0 || size.Value > ListLengthTypeMaximum
+                        || !TryFoldSourceConstant(call.Arguments[2], out var mark))
+                    {
+                        return false;
+                    }
+
+                    maximum ??= size;
+                    pad ??= mark;
+
+                    return maximum.Equals(size) && TermOrder.Compare(pad, mark, exact: true) == 0;
+                }
+            ) || maximum is null || pad is null)
+            {
+                return false;
+            }
+
+            // A successful term comparison against a finite integer
+            // excludes non-numeric terms. It still admits floating points.
+            int unchanged = Label();
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            var at = EmitBranchCall(measure, location);
+            owner.Op(IsLess, LabelTag, unchanged);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(maximum);
+            owner.EmitArithmeticLine(difference.SourceLine, ref at);
+            owner.Op(GcBifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, difference.Operator, 2));
+            owner.LiteralOperand(maximum);
+            owner.EmitTypedRegister(0, NumberTypeBits, upper: (long)maximum.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(pad, 1);
+            EmitBranchCall(supply, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitAppendTail(1);
+            Mark(unchanged);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
+        private bool TryEmitRepeatedPrefix(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable number, Pattern.Variable size], Guard: Expr.Call { Function: AutoImportNames.IsInteger } guard,
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false, Arguments: [
+                        Expr.Call { Function: AutoImportNames.IntegerToList } convert, Expr.Variable firstWidth]
+                    } retry
+                },
+                {
+                    Patterns: [Pattern.Variable text, Pattern.Variable width],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.NumericEqual or ErlangOperators.ExactEqual,
+                        Left: Expr.Call { Function: AutoImportNames.Length } measure, Right: Expr.Variable target
+                    },
+                    Body: Expr.Variable original
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable tail, Pattern.Variable remaining],
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false, Arguments: [
+                        Expr.List { Items: [var item], Tail: Expr.Variable rest }, Expr.Variable secondWidth]
+                    } recur
+                }]
+                || !DistinctBindings(number, size) || !DistinctBindings(text, width) || !DistinctBindings(tail, remaining)
+                || !MatchesVariables(guard.Arguments, number) || !MatchesVariables(convert.Arguments, number)
+                || !MatchesVariables(measure.Arguments, text) || !owner.ResolvesErlangBif(guard)
+                || !owner.ResolvesErlangBif(measure) || !TryResolveOrdinaryCallTarget(convert, out var module) || module != ErlangModuleNames.Module
+                || retry.Function != function.Name || recur.Function != function.Name || size.Name != firstWidth.Name
+                || width.Name != target.Name || text.Name != original.Name || tail.Name != rest.Name
+                || remaining.Name != secondWidth.Name || !TryFoldSourceConstant(item, out var prefix)
+                || !entries.TryGetValue((function.Name, 2), out int entry)
+                || ReadForwardedWidth(function, 1) is not { } range)
+            {
+                return false;
+            }
+
+            int check = Label();
+            int extend = Label();
+            EmitProjectionTest(IsInteger, 0, check);
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            EmitBranchCall(convert, location);
+            ReloadOutgoingY(0, 1);
+            EmitTailLocal(entry, 2, 1);
+
+            Mark(check);
+            owner.Op(GcBifOne, LabelTag, extend);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, measure.Function, 1));
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(ExactEqualTest, LabelTag, extend);
+            owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                0,
+                ListLengthTypeMaximum
+            );
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                range.Lower,
+                range.Upper
+            );
+            owner.instructions.WriteByte(Return);
+            Mark(extend);
+            EmitOwnedRecordHeap(ConsHeapWords, 2);
+            owner.instructions.WriteByte(PutList);
+            owner.LiteralOperand(prefix);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitTailLocal(entry, 2, null);
+
+            return true;
+        }
+
         private bool TryEmitMeasuredArgumentPair(FunctionDefinition function, int failure)
         {
+            if (TryEmitLengthContinuation(function))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
                 {
                     Patterns: [Erlang.Pattern.Variable context, Erlang.Pattern.Variable data, Erlang.Pattern.Variable config],

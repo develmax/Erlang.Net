@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=width_cases,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+"*2"=M:left(2,small),"**2"=M:left(2,large),"123"=M:left(123,large),
+{'EXIT',{function_clause,_}}=(catch M:left(1234,small)),
+"az+++"=M:right("az"),"longer"=M:right("longer"),"abcde"=M:right("abcde"),
+"++1"=M:fill(1,small),"++abc"=M:fill("abc",large),
+io:format("ok~n"),halt().

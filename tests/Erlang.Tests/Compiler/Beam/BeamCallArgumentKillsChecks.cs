@@ -16680,6 +16680,56 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongWidthCases = "Retain one list across length arithmetic and place conversion frames after integer guards.";
+
+    private static void VerifyWidthCases()
+    {
+        const string source = """
+            -module(width_cases).
+            -export([left/2,right/1,fill/2]).
+            left(N,small) -> digits(2,integer_to_list(N));
+            left(N,large) -> digits(3,integer_to_list(N)).
+            digits(Width,Text) ->
+                Count=length(Text),
+                lists:duplicate(Width-Count,$*) ++ Text.
+            right(Text) -> suffix(5,Text,$+).
+            suffix(Width,Text,Pad) ->
+                case string:length(Text) of
+                    K when K < Width -> Text ++ lists:duplicate(Width-K,Pad);
+                    _ -> Text
+                end.
+            fill(Input,small) -> extend(Input,3);
+            fill(Input,large) -> extend(Input,5).
+            extend(N,Width) when is_integer(N) ->
+                extend(integer_to_list(N),Width);
+            extend(Text,Width) when length(Text) == Width ->
+                Text;
+            extend(Text,Width) ->
+                extend([$+|Text],Width).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "width_cases.erl"));
+        foreach (string name in new[] { "digits", "extend", "suffix" })
+        {
+            var body = Body(name);
+            int frame = Array.FindIndex(body, op => Opcode(op) == Allocate);
+            if (frame < 0 || Value(Items(body[frame], "Operands").First()) != 1
+                || name == "extend" && !body.Take(frame).Any(op => Opcode(op) == IsInteger))
+            {
+                throw new InvalidOperationException(WrongWidthCases);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongWidthCases);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24297,6 +24347,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedRows();
         VerifyProtectedRecord();
         VerifySharedDispatch();
+        VerifyWidthCases();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

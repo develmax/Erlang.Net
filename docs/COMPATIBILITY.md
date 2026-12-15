@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2382 checks the following behavior. The fixture covers prefix and suffix placement, equal lengths, integer conversion, excess width and a negative repeat count. The two public checks exercise logger handler startup and cleanup plus connection termination and file closing. [Validation](validation/part-2382-length-continuations/README.md).
+
 Part 2381 checks the following behavior. The fixture covers a shared record, rejected shapes, separate inner and outer case_clause errors, conditional results, distinct call arms and unmatched payloads. Public load/1 checks missing, non-certificate and directory paths. [Validation](validation/part-2381-disjoint-payloads/README.md).
 
 Part 2380 checks the following behavior. The fixture exercises empty lists, failed matches, an invalid list, skipped tags, failing conversions and nonempty tails. The second fixture checks conversion failure, function_clause, an observable fallback and an element error outside the catch. Public load/1 covers empty input, a missing file, a non-certificate file and a directory without usable certificates. [Validation](validation/part-2380-protected-append/README.md).

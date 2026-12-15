@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2382 matched 1558/1649 normalized functions, 41/48 files plus 24/24 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2382-length-continuations/README.md).
+
 Part 2381 matched 1555/1649 normalized functions, 41/48 files plus 43/43 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2381-disjoint-payloads/README.md).
 
 Part 2380 matched 1553/1649 normalized functions, 41/48 files plus 46/46 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2380-protected-append/README.md).
