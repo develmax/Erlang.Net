@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2281 reached 1362/1649 normalized functions. Whole files remain 33/48 and 64/64 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2281-signal-choices/README.md).
+
 Part 2280 reached 1358/1649 normalized functions. Whole files remain 33/48 and 342/342 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2280-monitored-return/README.md).
 
 Part 2279 reached 1357/1649 normalized functions. Whole files remain 33/48 and 315/315 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2279-option-rows/README.md).

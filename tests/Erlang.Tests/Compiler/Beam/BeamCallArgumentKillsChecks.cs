@@ -14814,6 +14814,69 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSignalChoices = "Preserve forwarded monitor identities and clear only the completed branch.";
+
+    private static void VerifySignalChoices()
+    {
+        const string source = """
+            -module(signal_choices).
+            -export([run/3]).
+            run(F,T,S) ->
+                Ref = monitor(process,self()),
+                Child = spawn_link(fun() ->
+                    calendar:local_time(),
+                    put(flag,S),
+                    exit({Ref,F()})
+                end),
+                await(Child, Ref, T, missed).
+            await(P,R,T,Why) ->
+                receive
+                    {'EXIT',P,Reply} ->
+                        infinity == T orelse demonitor(R,[flush]),
+                        finish(R,Reply,Why);
+                    {'DOWN',R,process,_,_} ->
+                        abandon(P,R,closed)
+                after T ->
+                    demonitor(R,[flush]),
+                    abandon(P,R,late)
+                end.
+            abandon(P,R,Why) ->
+                exit(P,kill),
+                await(P,R,infinity,Why).
+            finish(Ref,{Ref,V},_Unused) -> V;
+            finish(_,T,missed) -> {other,T};
+            finish(_,_,Why) -> {other,Why}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "signal_choices.erl"));
+        var receive = Body("await");
+        if (Body("run").Count(i => Opcode(i) == ReceiveMarkerReserve) != 1
+            || Body("run").Count(i => Opcode(i) == ReceiveMarkerBind) != 1
+            || receive.Count(i => Opcode(i) == ReceiveMarkerClear) != 2
+            || receive.Any(i => Opcode(i) == ReceiveMarkerUse)
+            || receive.Count(i => Opcode(i) == WaitTimeout) != 1
+            || Body("-run/3-fun-0-").Count(i => Opcode(i) == TrimFrame) != 2
+            || Body("finish").Count(i => Opcode(i) == ExactEqualTest) != 2)
+        {
+            throw new InvalidOperationException(WrongSignalChoices);
+        }
+
+        var escaped = source.Replace("run/3]", "run/3,await/4]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(escaped, "signal_choices.erl"));
+        if (Body("await").Count(i => Opcode(i) == ReceiveMarkerClear) == 2)
+        {
+            throw new InvalidOperationException(WrongSignalChoices);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongOptionRows = "Check the target after selecting the key and keep constant guards outside call frames.";
 
     private static void VerifyOptionRows()
@@ -18470,6 +18533,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTaggedUpdates();
         VerifyOptionRows();
         VerifyMonitoredReturn();
+        VerifySignalChoices();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

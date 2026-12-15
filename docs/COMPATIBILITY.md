@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2281 aligns ct_gen_conn do_within_time/4, its lifted callback, down/4 and rc/3. The complete image still differs. [Validation](validation/part-2281-signal-choices/README.md).
+
 Part 2280 aligns ct_gen_conn call/3. The complete image still differs. [Validation](validation/part-2280-monitored-return/README.md).
 
 Part 2279 aligns ct_gen_conn opt/2 and log/2. The complete image still differs. [Validation](validation/part-2279-option-rows/README.md).

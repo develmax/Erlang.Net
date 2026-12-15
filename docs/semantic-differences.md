@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2281 tracks the reference over a closed relay and clears it after the independent PID arm. The receive loop may not skip older PID messages. [Validation](validation/part-2281-signal-choices/README.md).
+
 Part 2280 uses the newly created monitor reference to skip stale messages only when the sole successful receive arm checks that reference. [Validation](validation/part-2280-monitored-return/README.md).
 
 Part 2279 selects command tags before testing the record. Missing tags still hit function_clause and invalid records keep per-arm failure locations. [Validation](validation/part-2279-option-rows/README.md).
