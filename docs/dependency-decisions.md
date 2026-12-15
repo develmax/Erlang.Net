@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2373 uses the C# atom dispatch, move and message construction planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2373-product-sends/README.md).
+
 Part 2372 extends the C# tuple worklist and construction planner following Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No new dependency. [Validation](validation/part-2372-receive-product-returns/README.md).
 
 Part 2371 shares the direct send planner and existing wait edges following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2371-projected-replies/README.md).

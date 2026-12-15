@@ -16355,6 +16355,65 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongProductSend = "Only keep send operands across a proven pair producer and project the outgoing state after send.";
+
+    private static void VerifyProductSend()
+    {
+        const string source = """
+            -module(dispatch_products).
+            -export([route/5,guarded/5]).
+            route(Key,To,read,Ref,S) ->
+                {Value,State} = read_one(Key,To,Ref,S),
+                To ! {item,Value,Ref},
+                State;
+            route(Key,To,write,Ref,S) ->
+                {Value,State} = write_one(Key,To,Ref,S),
+                To ! {item,Value,Ref},
+                State;
+            route(_,_,_,_,S) -> S.
+            guarded(Key,To,read,Ref,S) ->
+                {Value,State} = maybe_one(Key,To,Ref,S),
+                To ! {item,Value,Ref},
+                State;
+            guarded(Key,To,write,Ref,S) ->
+                {Value,State} = write_one(Key,To,Ref,S),
+                To ! {item,Value,Ref},
+                State;
+            guarded(_,_,_,_,S) -> S.
+            read_one(Key,To,Ref,S) -> put(observed,{To,Ref}), {{found,Key},S}.
+            write_one(Key,To,Ref,S) -> put(observed,{To,Ref}), {Key,{new,S}}.
+            maybe_one(stop,_,_,_) -> stopped;
+            maybe_one(Key,To,Ref,S) -> read_one(Key,To,Ref,S).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "dispatch_products.erl"));
+        var ops = Body("route");
+        if (ops.Count(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 2) != 2
+            || ops.Count(i => Opcode(i) == Send) != 2 || ops.Count(i => Opcode(i) == Swap) != 2
+            || ops.Count(i => Opcode(i) == TrimFrame) != 2
+            || !Body("guarded").Any(i => Opcode(i) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongProductSend);
+        }
+
+        for (int i = 0; i < ops.Length; i++)
+        {
+            if (Opcode(ops[i]) == Send && (Opcode(ops[i + 1]) != GetTupleElement
+                || Value(Items(ops[i + 1], "Operands").ElementAt(1)) != 1))
+            {
+                throw new InvalidOperationException(WrongProductSend);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongReceiveProduct = "Project a proven returned pair only where its fields become live and check every timeout result.";
 
     private static void VerifyReceiveProducts()
@@ -23743,6 +23802,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyProductSend();
         VerifyReceiveProducts();
         VerifyProjectedReply();
         VerifyLengthCopies();

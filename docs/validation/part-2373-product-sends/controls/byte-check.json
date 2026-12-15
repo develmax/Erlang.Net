@@ -1,0 +1,226 @@
+[
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_name.beam",
+    "Status": "Equal",
+    "Reference": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "Generated": "e362ffe2245c77f5e26f652cc68e335396935043509fdc4f871f98f3f0c3071d",
+    "OriginalBytes": 6764,
+    "GeneratedBytes": 6764
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_telnet_client.beam",
+    "Status": "Equal",
+    "Reference": "7c269ec68fc7f4125540dccedce79378d19c2b590f64ce27bd8fab3c01ede0ea",
+    "Generated": "7c269ec68fc7f4125540dccedce79378d19c2b590f64ce27bd8fab3c01ede0ea",
+    "OriginalBytes": 14240,
+    "GeneratedBytes": 14240
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_gl.beam",
+    "Status": "Equal",
+    "Reference": "d70330ae86363f7268816a24833a0b6b72522916607a4edfd5a6633f7aebc0d6",
+    "Generated": "d70330ae86363f7268816a24833a0b6b72522916607a4edfd5a6633f7aebc0d6",
+    "OriginalBytes": 14824,
+    "GeneratedBytes": 14824
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_debugged.beam",
+    "Status": "Equal",
+    "Reference": "29c0ff2b8ad504aaf80ec1e4473222a12576c9a8bc485f57cd368f5e57a41beb",
+    "Generated": "29c0ff2b8ad504aaf80ec1e4473222a12576c9a8bc485f57cd368f5e57a41beb",
+    "OriginalBytes": 3724,
+    "GeneratedBytes": 3724
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_interpret.beam",
+    "Status": "Equal",
+    "Reference": "574b2a9b07dfd6c57a34f9254a7fe644e96b0d5e9e3f5806371cf4872e68a41a",
+    "Generated": "574b2a9b07dfd6c57a34f9254a7fe644e96b0d5e9e3f5806371cf4872e68a41a",
+    "OriginalBytes": 13860,
+    "GeneratedBytes": 13860
+  },
+  {
+    "Beam": "lib\\debugger-7.0\\ebin\\dbg_wx_winman.beam",
+    "Status": "Equal",
+    "Reference": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "Generated": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "OriginalBytes": 7564,
+    "GeneratedBytes": 7564
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_coordinator.beam",
+    "Status": "Equal",
+    "Reference": "db12c9cbd8afec6530bc77a86f31e0dff6b80431b649c01bae776cc6c1c3a909",
+    "Generated": "db12c9cbd8afec6530bc77a86f31e0dff6b80431b649c01bae776cc6c1c3a909",
+    "OriginalBytes": 16392,
+    "GeneratedBytes": 16392
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_timing.beam",
+    "Status": "Equal",
+    "Reference": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "Generated": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "OriginalBytes": 6020,
+    "GeneratedBytes": 6020
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_etcp.beam",
+    "Status": "Equal",
+    "Reference": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+    "Generated": "80cb0ed090ba4df476553f839a8d0cf361fe2fdeee7095486f791423bc71e11e",
+    "OriginalBytes": 9700,
+    "GeneratedBytes": 9700
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\erts_dirty_process_signal_handler.beam",
+    "Status": "Equal",
+    "Reference": "67cf9a522039dd3807c09bca1603dd06df04158127ee4fd4ec2ac5d4d60ad58c",
+    "Generated": "67cf9a522039dd3807c09bca1603dd06df04158127ee4fd4ec2ac5d4d60ad58c",
+    "OriginalBytes": 3444,
+    "GeneratedBytes": 3444
+  },
+  {
+    "Beam": "lib\\erts-17.1\\ebin\\erts_literal_area_collector.beam",
+    "Status": "Equal",
+    "Reference": "e5912d848cef6599dbe539804aa814b9c1ad141a76600f74ef219b03c4a1d3b6",
+    "Generated": "e5912d848cef6599dbe539804aa814b9c1ad141a76600f74ef219b03c4a1d3b6",
+    "OriginalBytes": 6600,
+    "GeneratedBytes": 6600
+  },
+  {
+    "Beam": "lib\\eunit-2.11\\ebin\\eunit_tty.beam",
+    "Status": "Equal",
+    "Reference": "812af21d0460739716b5046552a5389cc68d4c0a9e8fd11dffacde48f82a498e",
+    "Generated": "812af21d0460739716b5046552a5389cc68d4c0a9e8fd11dffacde48f82a498e",
+    "OriginalBytes": 12620,
+    "GeneratedBytes": 12620
+  },
+  {
+    "Beam": "lib\\inets-9.8\\ebin\\httpd_sup.beam",
+    "Status": "Equal",
+    "Reference": "633211135b40364859d389bab549b08ca5aca3fa13cab8098e4dd80524cc8de8",
+    "Generated": "633211135b40364859d389bab549b08ca5aca3fa13cab8098e4dd80524cc8de8",
+    "OriginalBytes": 11260,
+    "GeneratedBytes": 11260
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\erl_compile_server.beam",
+    "Status": "Equal",
+    "Reference": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "Generated": "ebbb966ab819bcdb668afdb3e980710dbc0259e6a11ecf6599d5850a01d41021",
+    "OriginalBytes": 13824,
+    "GeneratedBytes": 13824
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\file_server.beam",
+    "Status": "Equal",
+    "Reference": "93bd8819e23248907151ff4666c5c92ea5f84e743dde5a6f3410802a09428b1c",
+    "Generated": "93bd8819e23248907151ff4666c5c92ea5f84e743dde5a6f3410802a09428b1c",
+    "OriginalBytes": 11764,
+    "GeneratedBytes": 11764
+  },
+  {
+    "Beam": "lib\\kernel-11.0.4\\ebin\\prim_tty_sighandler.beam",
+    "Status": "Equal",
+    "Reference": "59462fb1e4c1fd8586acabb97da9309a50accd64960d1b25b6c1c75652712593",
+    "Generated": "59462fb1e4c1fd8586acabb97da9309a50accd64960d1b25b6c1c75652712593",
+    "OriginalBytes": 2320,
+    "GeneratedBytes": 2320
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\cdv_html_wx.beam",
+    "Status": "Equal",
+    "Reference": "19c6f8e23a3a5c55cb445a29a87be9e6172dd13e4e80504d6be16f6889c290a3",
+    "Generated": "19c6f8e23a3a5c55cb445a29a87be9e6172dd13e4e80504d6be16f6889c290a3",
+    "OriginalBytes": 18184,
+    "GeneratedBytes": 18184
+  },
+  {
+    "Beam": "lib\\os_mon-2.12\\ebin\\nteventlog.beam",
+    "Status": "Equal",
+    "Reference": "51b3ab239ae406d3046737a5c4cbc6da9b3fc35b4bdd32374e639b58b2b770ab",
+    "Generated": "51b3ab239ae406d3046737a5c4cbc6da9b3fc35b4bdd32374e639b58b2b770ab",
+    "OriginalBytes": 7980,
+    "GeneratedBytes": 7980
+  },
+  {
+    "Beam": "lib\\os_mon-2.12\\ebin\\os_mon_sysinfo.beam",
+    "Status": "Equal",
+    "Reference": "8bc71633e6e59b87b623b31dc8e4d0a1bb9b8de6c413c490df6aaf5520055e5e",
+    "Generated": "8bc71633e6e59b87b623b31dc8e4d0a1bb9b8de6c413c490df6aaf5520055e5e",
+    "OriginalBytes": 5364,
+    "GeneratedBytes": 5364
+  },
+  {
+    "Beam": "lib\\os_mon-2.12\\ebin\\os_sup.beam",
+    "Status": "Equal",
+    "Reference": "be15c85c00d3fb8295edf8758d626cfe2a6f8092a1c21e65872f1959d6b605b3",
+    "Generated": "be15c85c00d3fb8295edf8758d626cfe2a6f8092a1c21e65872f1959d6b605b3",
+    "OriginalBytes": 11332,
+    "GeneratedBytes": 11332
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\doc\\examples\\ex1\\ex1.beam",
+    "Status": "Equal",
+    "Reference": "4421e4ea7846dd191bad4c0b7f09f2fab1b98ab5dcabef1a5d1031fee1b3e24f",
+    "Generated": "4421e4ea7846dd191bad4c0b7f09f2fab1b98ab5dcabef1a5d1031fee1b3e24f",
+    "OriginalBytes": 8416,
+    "GeneratedBytes": 8416
+  },
+  {
+    "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_lsocket.beam",
+    "Status": "Equal",
+    "Reference": "762033ed1c787ae8f30aeaa13419879b75ac85f560b53fb9d503002eee5c847a",
+    "Generated": "762033ed1c787ae8f30aeaa13419879b75ac85f560b53fb9d503002eee5c847a",
+    "OriginalBytes": 17680,
+    "GeneratedBytes": 17680
+  },
+  {
+    "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_shell.beam",
+    "Status": "Equal",
+    "Reference": "250e9df2e846097c274db1e5edf531f1a72fe35e66f8fb5a4c3dff134dfe8edd",
+    "Generated": "250e9df2e846097c274db1e5edf531f1a72fe35e66f8fb5a4c3dff134dfe8edd",
+    "OriginalBytes": 19796,
+    "GeneratedBytes": 19796
+  },
+  {
+    "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_tcpip_forward_acceptor.beam",
+    "Status": "Equal",
+    "Reference": "e554352e89473bf2f123eea4456eeea11ad9a191999063a2f2ac4fa23d241c8f",
+    "Generated": "e554352e89473bf2f123eea4456eeea11ad9a191999063a2f2ac4fa23d241c8f",
+    "OriginalBytes": 13644,
+    "GeneratedBytes": 13644
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\dtls_connection_sup.beam",
+    "Status": "Equal",
+    "Reference": "10f770a667a43f5b70494e19925a7f1fe33baee953ca6549b847a348255d2f80",
+    "Generated": "10f770a667a43f5b70494e19925a7f1fe33baee953ca6549b847a348255d2f80",
+    "OriginalBytes": 3548,
+    "GeneratedBytes": 3548
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\tls_dyn_connection_sup.beam",
+    "Status": "Equal",
+    "Reference": "e8d5b32874bce48f175d4052a5ee2598232ebc0bdb506749495ef848264c3b8f",
+    "Generated": "e8d5b32874bce48f175d4052a5ee2598232ebc0bdb506749495ef848264c3b8f",
+    "OriginalBytes": 3780,
+    "GeneratedBytes": 3780
+  },
+  {
+    "Beam": "lib\\ssl-11.7.7\\ebin\\tls_server_connection.beam",
+    "Status": "Equal",
+    "Reference": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "Generated": "8e9fbb0e13b6a73335dd6aa3c72481215a02f32183debd824d15c68399b8a168",
+    "OriginalBytes": 36332,
+    "GeneratedBytes": 36332
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\pool.beam",
+    "Status": "Equal",
+    "Reference": "161e4c37d26f0e1379736d109e572010f68c250170e547937db79b95241f85de",
+    "Generated": "161e4c37d26f0e1379736d109e572010f68c250170e547937db79b95241f85de",
+    "OriginalBytes": 10884,
+    "GeneratedBytes": 10884
+  }
+]

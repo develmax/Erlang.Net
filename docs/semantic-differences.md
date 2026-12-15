@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2373 requires distinct message and result fields and an exhaustive proof of the pair returned by each producer. [Validation](validation/part-2373-product-sends/README.md).
+
 Part 2372 joins all normal receive exits, including timeout results. Mixed returns retain the checked match. [Validation](validation/part-2372-receive-product-returns/README.md).
 
 Part 2371 sinks only a fresh result projection. Repeated bindings, additional clauses or timeouts use existing paths. [Validation](validation/part-2371-projected-replies/README.md).

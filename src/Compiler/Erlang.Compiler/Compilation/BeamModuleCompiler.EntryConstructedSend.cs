@@ -758,6 +758,201 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitFrameReturn(3);
         }
 
+        private sealed record ProductSend(
+            Atom Key,
+            EntryCall Produce,
+            int[] Saved,
+            int Recipient,
+            int Field,
+            CallArgumentConstructions Message,
+            Expr.Binary Send,
+            Expr.Call? Resume
+        );
+
+        private ProductSend? ReadProductSend(Clause row, int column)
+        {
+            if (row.Guard is not null || row.Patterns[column] is not Erlang.Pattern.Literal { Value: Atom key }
+                || row.Body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable left, Erlang.Pattern.Variable right] },
+                        Value: Expr.Call produce
+                    },
+                        Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Variable to, Right: Expr.Tuple tuple } send,
+                        var rest]
+                }
+                || !HasOrdinaryClosedTryTarget(produce) || !HasFixedTupleCallResult(produce, 2))
+            {
+                return null;
+            }
+
+            var bindings = row.Patterns.OfType<Erlang.Pattern.Variable>().ToArray();
+            if (bindings.Length != row.Patterns.Count - 1
+                || !DistinctBindings([.. bindings.Where(v => !IsWildcard(v)), left, right]))
+            {
+                return null;
+            }
+
+            var parameters = row.Patterns.Select(p => p is Erlang.Pattern.Variable v ? v.Name : VariableScopeNames.Wildcard).ToArray();
+            if (ReadEntryCall(produce, parameters) is not { } entry)
+            {
+                return null;
+            }
+
+            Expr.Call? resume = rest as Expr.Call;
+            if (resume is not null && (!HasOrdinaryClosedTryTarget(resume) || resume.Arguments.Count != 1))
+            {
+                return null;
+            }
+
+            if ((resume?.Arguments[0] ?? rest) is not Expr.Variable remaining
+                || remaining.Name != left.Name && remaining.Name != right.Name)
+            {
+                return null;
+            }
+
+            int field = remaining.Name == left.Name ? 1 : 0;
+            string sent = field == 0 ? left.Name : right.Name;
+            var reads = LocalFunctionEntries.Walk(tuple).OfType<Expr.Variable>().Select(v => v.Name).ToHashSet(StringComparer.Ordinal);
+            if (!reads.Remove(sent) || reads.Contains(remaining.Name))
+            {
+                return null;
+            }
+
+            // Values read by the producer alone die at the call. Save only
+            // the send operands and reuse the last slot for the tuple itself.
+            reads.Add(to.Name);
+            int[] saved = reads.Select(name => Array.IndexOf(parameters, name)).OrderDescending().ToArray();
+            if (saved.Length == 0 || saved[^1] < 0)
+            {
+                return null;
+            }
+
+            var slots = saved.Select((input, slot) => (Name: parameters[input], Slot: slot))
+                .ToDictionary(item => item.Name, item => item.Slot, StringComparer.Ordinal);
+            var inputs = new Dictionary<string, int>(StringComparer.Ordinal) { [sent] = 1 };
+            if (ReadCallArgumentConstructions(
+                [to, tuple],
+                result: 0,
+                saved: slots,
+                inputs: inputs,
+                preserveX0: true
+            ) is not { } message)
+            {
+                return null;
+            }
+
+            return new(
+                key,
+                entry,
+                saved,
+                slots[to.Name],
+                field,
+                message,
+                send,
+                resume
+            );
+        }
+
+        private bool TryEmitProductSends(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity >= FirstReservedXRegister
+                || function.Clauses.Count < 3 || function.Clauses[^1] is not
+                { Guard: null, Body: Expr.Variable returned } fallback
+                || fallback.Patterns.Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings(fallback.Patterns.Cast<Erlang.Pattern.Variable>().Where(v => !IsWildcard(v)).ToArray()))
+            {
+                return false;
+            }
+
+            int unchanged = Array.FindIndex(fallback.Patterns.ToArray(), p => p is Erlang.Pattern.Variable v && v.Name == returned.Name);
+            int column = Array.FindIndex(function.Clauses[0].Patterns.ToArray(), p => p is Erlang.Pattern.Literal);
+            if (unchanged < 0 || column < 0)
+            {
+                return false;
+            }
+
+            var plans = new List<ProductSend>();
+            var keys = new HashSet<Atom>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (ReadProductSend(row, column) is not { } plan || !keys.Add(plan.Key))
+                {
+                    return false;
+                }
+
+                plans.Add(plan);
+            }
+
+            plans.Sort((a, b) => MapKeyOrder.Compare(b.Key, a.Key));
+            var arms = plans.Select(plan => (Plan: plan, Label: Label())).ToArray();
+            int miss = Label();
+            EmitAtomMatrixSelection(column, miss, arms.Reverse().Select(arm => (arm.Plan.Key, arm.Label)));
+            foreach (var (plan, start) in arms)
+            {
+                Mark(start);
+                EmitFrameAllocation(function.Arity, plan.Saved.Length);
+                for (int slot = 0; slot < plan.Saved.Length; slot++)
+                {
+                    SaveOutgoingX(plan.Saved[slot], slot);
+                }
+
+                EmitEntryCall(plan.Produce);
+                EmitOwnedRecordHeap(plan.Message.Constructions.Sum(item => item.HeapWords), 1);
+                owner.EmitTuplePart(0, plan.Field, 1);
+                EmitCallArgumentConstructions(plan.Message, -1, heapChecked: true);
+                int last = plan.Saved.Length - 1;
+                if (plan.Recipient == last)
+                {
+                    owner.Op(Swap, YRegisterTag, last);
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    SaveOutgoingX(0, last);
+                    ReloadOutgoingY(plan.Recipient, 0);
+                }
+
+                if (last != 0)
+                {
+                    EmitRangeTrim(last, 1);
+                }
+
+                EmitMessageSource(plan.Send, CallLocation(plan.Produce.Call, location));
+                EmitSavedTuplePart(
+                    0,
+                    1 - plan.Field,
+                    XRegisterTag,
+                    0
+                );
+                if (plan.Resume is null)
+                {
+                    owner.EmitFrameReturn(1);
+                }
+                else
+                {
+                    EmitTerminalCallTail(
+                        plan.Resume,
+                        null,
+                        true,
+                        1
+                    );
+                }
+            }
+
+            Mark(miss);
+            if (unchanged != 0)
+            {
+                owner.MoveToX0(XRegisterTag, unchanged);
+            }
+
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitMessagePaths(FunctionDefinition function, int failure)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
@@ -767,7 +962,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (owner.OnLoadFunction is null && !owner.IsDeclaredNative((function.Name, function.Arity))
-                && (TryEmitProjectedReply(function, failure) || TryEmitBoundedListPrefix(function, failure) || TryEmitProjectedGenerator(function)
+                && (TryEmitProductSends(function) || TryEmitProjectedReply(function, failure) || TryEmitBoundedListPrefix(function, failure) || TryEmitProjectedGenerator(function)
                     || TryEmitSingletonMapperInput(function, failure)
                     || TryEmitSingletonMapperResult(function, failure)))
             {
