@@ -37,11 +37,11 @@ internal sealed partial class BeamModuleCompiler
                                 Expr.Receive
                         {
                             Timeout: null, After: null, Clauses: [
-                            {
-                                Guard: null,
-                                Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable reply] }],
-                                Body: Expr.Literal
-                            }]
+                                {
+                                    Guard: null,
+                                    Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable reply] }],
+                                    Body: Expr.Literal
+                                }]
                         },
                                 Expr.Call { Module: null, DynamicRemote: false } tail]
                     }
@@ -274,15 +274,15 @@ internal sealed partial class BeamModuleCompiler
                             Expr.Receive
                             {
                                 Timeout: null, After: null, Clauses: [
+                                {
+                                    Guard: null,
+                                    Patterns: [Pattern.Tuple
                                     {
-                                        Guard: null,
-                                        Patterns: [Pattern.Tuple
-                                        {
-                                            Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable expected,
+                                        Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable expected,
                                             Pattern.Literal { Value: Atom reason }]
-                                        }],
-                                        Body: Expr.Literal done
-                                    }]
+                                    }],
+                                    Body: Expr.Literal done
+                                }]
                             }]
                         }
                     }]
@@ -356,6 +356,260 @@ internal sealed partial class BeamModuleCompiler
             EmitBinaryDetailBadMatch(bad, match, open);
 
             return true;
+        }
+
+        // Adjacent closure bindings do not need individual GC boundaries.
+        // Compute the final capture of every input before assigning the
+        // result registers. Even a dead destination must not clobber an
+        // argument still needed by a later environment.
+        private bool TryEmitSiblingClosureList(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null,
+                    Body: Expr.Sequence
+                    {
+                        Items: [.., Expr.Case
+                        {
+                            Value: Expr.Call
+                            {
+                                Module: ListModuleNames.Module, DynamicRemote: false,
+                                Function: ListModuleNames.Any or ListModuleNames.All,
+                                Arguments: [Expr.Fun { SelfName: null } predicate, Expr.List { Tail: null } arguments]
+                            } invoke
+                        } decision]
+                    } sequence
+                } clause]
+                || !HasUnconditionalParameters(clause) || arguments.Items.Count < 2
+                || arguments.Items.Count != sequence.Items.Count - 1
+                || function.Arity + sequence.Items.Count >= FirstReservedXRegister
+                || !ReadBooleanBranches(decision, out var yes, out var no)
+                || yes is not Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }
+                || !AttributeLiteral.TryNormalizeConstant(no, out var fallback))
+            {
+                return false;
+            }
+
+            var inputs = clause.Patterns.Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings(inputs))
+            {
+                return false;
+            }
+
+            var registers = inputs.Select((variable, index) => (variable.Name, index)).ToDictionary(p => p.Name, p => p.index);
+            var scope = inputs.ToDictionary(p => p.Name, _ => (Term)Nil.Value);
+            var closures = new List<Expr.Fun>();
+            for (int i = 0; i < arguments.Items.Count; i++)
+            {
+                if (sequence.Items[i] is not Expr.Match { Pattern: Pattern.Variable name, Value: Expr.Fun { SelfName: null } closure }
+                    || arguments.Items[i] is not Expr.Variable supplied || supplied.Name != name.Name || IsWildcard(name)
+                    || !scope.TryAdd(name.Name, Nil.Value))
+                {
+                    return false;
+                }
+
+                closures.Add(closure);
+            }
+
+            closures.Add(predicate);
+            int words = arguments.Items.Count * 2;
+            var last = Enumerable.Repeat(-1, inputs.Length).ToArray();
+            for (int i = 0; i < closures.Count; i++)
+            {
+                foreach (string name in ClosureCaptures.Capture(closures[i], scope).Keys)
+                {
+                    if (!registers.TryGetValue(name, out int register))
+                    {
+                        return false;
+                    }
+
+                    last[register] = i;
+                    words++;
+                }
+            }
+
+            int live = Array.FindLastIndex(last, position => position >= 0) + 1;
+            var destinations = new List<int>();
+            for (int i = 0; i < closures.Count; i++)
+            {
+                int free = 0;
+                while (free < last.Length && last[free] > i || destinations.Contains(free))
+                {
+                    free++;
+                }
+
+                destinations.Add(free);
+            }
+
+            // Reserve X0 for the growing list and X1 for its final cell.
+            // A read and a write of X0 may share the last list element.
+            if (destinations.Take(arguments.Items.Count - 1).Contains(0) || destinations[^1] < 2)
+            {
+                return false;
+            }
+
+            int reject = Label();
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 0);
+            owner.EmitClosureHeap(words, live, closures.Count);
+            for (int i = 0; i < closures.Count; i++)
+            {
+                EmitGeneralClosure(
+                    closures[i],
+                    heapChecked: true,
+                    destination: destinations[i],
+                    captureRegisters: registers
+                );
+            }
+
+            int? tail = null;
+            for (int i = arguments.Items.Count - 1; i >= 0; i--)
+            {
+                EmitBranchCons(() => owner.Operand(XRegisterTag, destinations[i]), tail, i == 0 ? 1 : 0);
+                tail = 0;
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                destinations[^1],
+                XRegisterTag,
+                0
+            );
+            EmitBranchCall(invoke, location);
+            owner.EmitAtomTest(0, ErlangBooleanAtoms.True, reject);
+            owner.EmitFrameReturn();
+            Mark(reject);
+            owner.EmitConstant(fallback, 0);
+            owner.EmitFrameReturn();
+
+            return true;
+        }
+
+        private bool TryEmitCapturedAndChain(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not
+                {
+                    CaptureCount: 3, SelfName: null, GuardFailure: null, LexicalOwner: { } parent, SourceLambda: { } lambda
+                }
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable record, Pattern.Variable a, Pattern.Variable b],
+                        Body: Expr.Binary
+                        {
+                            Operator: ErlangOperators.AndAlso, Left: Expr.Call first, Right: Expr.Binary
+                            {
+                                Operator: ErlangOperators.AndAlso, Left: Expr.Call second,
+                                Right: Expr.Call
+                                {
+                                    Arguments: [Expr.RecordAccess { Value: Expr.Variable source } field, Expr.Call prepare]
+                                } tail
+                            }
+                        }
+                    }]
+                || !DistinctBindings(record, a, b) || source.Name != record.Name
+                || !MatchesVariables(first.Arguments, a, b) || !TryResolveOrdinaryCallTarget(first, out _)
+                || !MatchesVariables(second.Arguments, a) || !TryResolveOrdinaryCallTarget(second, out _)
+                || !MatchesVariables(prepare.Arguments, b) || !TryResolveOrdinaryCallTarget(prepare, out _)
+                || !TryResolveOrdinaryCallTarget(tail, out var target)
+                || !IsBooleanProducer(second)
+                || parent.Clauses is not [{ Body: Expr.Sequence sequence } clause] || !HasUnconditionalParameters(clause)
+                || !sequence.Items.OfType<Expr.Match>().Any(item => ReferenceEquals(item.Value, lambda)))
+            {
+                return false;
+            }
+
+            int index = Array.FindIndex(clause.Patterns.ToArray(), p => p is Pattern.Variable v && v.Name == source.Name);
+            if (index < 0 || !HasProvenRecordInput(
+                parent,
+                index,
+                field.Name,
+                field.Arity
+            ))
+            {
+                return false;
+            }
+
+            // The first result is unrestricted and must retain its badarg
+            // edge. All normal returns of the second test are booleans.
+            int pass = Label();
+            int no = Label();
+            int stop = Label();
+            int bad = Label();
+            EmitFrameAllocation(3, 3);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            var at = EmitBranchCall(first, location);
+            EmitBooleanSelector(pass, stop, bad);
+            ReloadOutgoingY(1, 0);
+            owner.EmitSlotKills([1]);
+            at = EmitBranchCall(second, at);
+            owner.EmitAtomTest(0, ErlangBooleanAtoms.True, no);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(2, 1);
+            at = EmitBranchCall(prepare, at);
+            owner.EmitTuplePart(
+                0,
+                field.Index,
+                1,
+                YRegisterTag
+            );
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitPreparedFrameTail(new EntryCall(
+                tail,
+                target,
+                [],
+                []
+            ), at, 1);
+            Mark(no);
+            owner.EmitConstant(Term.A(ErlangBooleanAtoms.False), 0);
+            owner.EmitFrameReturn(3);
+            Mark(stop);
+            owner.EmitFrameReturn(3);
+            Mark(bad);
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitProtectedPair(AtomTag, owner.Intern(ErlangErrorReasons.BadArgument));
+            owner.EmitLine(CallLocation(first, location));
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
+            owner.Operand(BeamWire.UnsignedTag, 3);
+
+            return true;
+        }
+
+        private bool IsBooleanProducer(Expr.Call call)
+        {
+            if (HasProvenBooleanResult(call))
+            {
+                return true;
+            }
+
+            var signature = (call.Function, call.Arguments.Count);
+
+            return call is { Module: null, DynamicRemote: false }
+                && !owner.IsDeclaredNative(signature) && localFunctions.TryGetValue(signature, out var producer)
+                && producer.Clauses.All(row => BooleanExit(row.Body));
+
+            bool BooleanExit(Expr expression) => expression switch
+            {
+                Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True or ErlangBooleanAtoms.False } } => true,
+                Expr.Sequence { Items: [.., var last] } => BooleanExit(last),
+                Expr.Case choice => choice.Clauses.All(row => BooleanExit(row.Body)),
+                _ => HasProvenBooleanResult(expression)
+            };
         }
 
         private void EmitSpawnPidTest(int register, int failure)
@@ -451,13 +705,13 @@ internal sealed partial class BeamModuleCompiler
                     Expr.Receive
                         {
                             Clauses: [
-                            {
-                                Guard: null, Patterns: [Pattern.Tuple
                                 {
-                                    Items: [
+                                    Guard: null, Patterns: [Pattern.Tuple
+                                    {
+                                        Items: [
                             Pattern.Literal { Value: Atom tag }, Pattern.Variable expected, var discard]
-                                }], Body: Expr.Literal
-                            }],
+                                    }], Body: Expr.Literal
+                                }],
                             Timeout: Expr.Literal { Value: Integer timeout }, After: Expr.Sequence expired
                         },
                     Expr.Binary

@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=fun_paths,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+R={r,true,1},Fail=fun(_)->error(unexpected) end,
+true=M:start(R,1,1.0,Fail),true=M:start(R,{true,yes},none,Fail),
+no=M:start(R,{true,no},none,fun(_)->false end),true=M:start(R,x,y,fun(T)->T=:=R end),
+try M:start(R,{bad,yes},none,Fail) of _->halt(2) catch error:{badarg,bad}->ok end,
+try M:start(other,x,y,Fail) of _->halt(3) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

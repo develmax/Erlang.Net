@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
 Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2314-delayed-record-reads/README.md).
 
 Continue with pubkey_ocsp tuple dispatch among 11 candidates. [Validation](validation/part-2313-closed-guard-directions/README.md).

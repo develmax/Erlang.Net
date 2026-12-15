@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2315 retains badarg for an unknown left operand. Only a proven boolean return can skip that edge. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
 Part 2314 retains the producer on a failed pair match and the unmodified selector on a case failure. [Validation](validation/part-2314-delayed-record-reads/README.md).
 
 Part 2313 requires all callers to constrain the guard column. A reconstructed pair can reuse its original register when the tag and payload agree. [Validation](validation/part-2313-closed-guard-directions/README.md).

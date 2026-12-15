@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2315 reached 1435/1649 normalized functions. Whole files remain 37/48 and 32/32 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2315-sibling-closure-lists/README.md).
+
 Part 2314 reached 1433/1649 normalized functions. Whole files remain 37/48 and 50/50 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2314-delayed-record-reads/README.md).
 
 Part 2313 reached 1430/1649 normalized functions. Whole files remain 37/48 and 225/225 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2313-closed-guard-directions/README.md).
