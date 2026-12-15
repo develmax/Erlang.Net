@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2355 checks branch order and live argument preservation. [Validation](validation/part-2355-column-branches/README.md).
+
 Part 2354 checks record tests, constant exits and key lookup. [Validation](validation/part-2354-record-selector/README.md).
 
 Part 2353 checks shared tag results and distinct failure exits. [Validation](validation/part-2353-tag-returns/README.md).

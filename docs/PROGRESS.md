@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2355 matched 1503/1649 normalized functions, 40/48 files plus 104/104 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2355-column-branches/README.md).
+
 Part 2354 matched 1502/1649 normalized functions, 40/48 files plus 104/104 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2354-record-selector/README.md).
 
 Part 2353 matched 1500/1649 normalized functions, 40/48 files plus 142/142 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2353-tag-returns/README.md).

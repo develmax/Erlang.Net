@@ -6,6 +6,163 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitColumnBranches(FunctionDefinition function, int failure)
+        {
+            var rows = function.Clauses;
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || rows.Count is not (3 or 4) || rows.Any(row => row.Guard is not null))
+            {
+                return false;
+            }
+
+            // A single tagged product can expose both columns before matching.
+            // Every retry must accept the same shape and discard the carrier.
+            bool projected = function.Arity == 1;
+            Atom? tag = null;
+            int width = 0;
+            var patterns = new Erlang.Pattern[rows.Count][];
+            for (int index = 0; index < rows.Count; index++)
+            {
+                if (!projected)
+                {
+                    patterns[index] = rows[index].Patterns.ToArray();
+                    continue;
+                }
+
+                if (rows[index].Patterns is not [Pattern.Tuple tuple] || !HasTupleTag(tuple, out var key)
+                    || index != 0 && (width != tuple.Items.Count || !key.Equals(tag)))
+                {
+                    return false;
+                }
+
+                tag = key;
+                width = tuple.Items.Count;
+                patterns[index] = tuple.Items.Skip(1).ToArray();
+            }
+
+            int[] columns = Enumerable.Range(0, patterns[0].Length)
+                .Where(i => patterns.Any(row => row[i] is not Erlang.Pattern.Variable)).ToArray();
+            if (columns is not [var left, var right]
+                || patterns[0][left] is not Pattern.Literal { Value: Atom atom }
+                || patterns[1][left] is not Pattern.Literal { Value: Atom retry } || !atom.Equals(retry)
+                || patterns.Skip(2).Any(row => row[left] is not Erlang.Pattern.Variable)
+                || patterns[1][right] is not Erlang.Pattern.Variable || patterns[^1][right] is not Erlang.Pattern.Variable
+                || projected && patterns.Any(row => row.Where((_, i) => i != left && i != right).Any(p => !IsWildcard(p))))
+            {
+                return false;
+            }
+
+            int first = projected ? 1 : left;
+            int second = projected ? 0 : right;
+            var branches = new List<(TerminalCaseBranch Plan, bool Frame)>();
+            for (int index = 0; index < rows.Count; index++)
+            {
+                var row = patterns[index];
+                if ((index == 0 || index == 2 && rows.Count == 4)
+                    && row[right] is not Erlang.Pattern.Literal { Value: Atom }
+                    && !(row[right] is Pattern.Tuple nested && HasTupleTag(nested, out _)
+                        && nested.Items.Skip(1).All(IsWildcard)))
+                {
+                    return false;
+                }
+
+                // Keep physical argument numbers even when a column is constant.
+                string[] parameters = projected ? [Binding(row[right]), Binding(row[left])] : row.Select(Binding).ToArray();
+                Expr body = rows[index].Body;
+                Expr result = body is Expr.Sequence { Items: [.., var last] } ? last : body;
+                if (result is not Expr.Call { Arguments: [_, Expr.List or Expr.Literal] }
+                    || !HasDistinctTerminalBindings(parameters)
+                    || LowerTerminalCaseArm(null, body, parameters) is not { Tail: true } arm
+                    || !projected && !arm.RequiresFrame
+                    || AllocateTerminalCaseRegisters(arm, parameters) is not { } branch)
+                {
+                    return false;
+                }
+
+                branches.Add((branch, arm.RequiresFrame));
+            }
+
+            if (projected)
+            {
+                if (!HasProvenRecordInput(
+                    function,
+                    0,
+                    tag!.Name,
+                    width
+                ))
+                {
+                    EmitDetailRecordTest(
+                        0,
+                        width,
+                        tag,
+                        failure
+                    );
+                }
+
+                owner.EmitTuplePart(0, left + 1, first);
+                owner.EmitTuplePart(0, right + 1, second);
+            }
+
+            // Match the common prefix once. Failure of the second test
+            // enters its own variable row, never the next outer group.
+            int inner = Label();
+            int outer = Label();
+            owner.EmitAtomTest(
+                first,
+                atom.Name,
+                outer,
+                projected ? 0 : ReadAtomEntryType(function, first)
+            );
+            EmitGroup(0, inner);
+            Mark(outer);
+            EmitGroup(2, rows.Count == 4 ? Label() : null);
+
+            return true;
+
+            static string Binding(Erlang.Pattern pattern) =>
+                pattern is Pattern.Variable variable ? variable.Name : VariableScopeNames.Wildcard;
+
+            void EmitGroup(int start, int? next)
+            {
+                if (next is int miss)
+                {
+                    if (patterns[start][right] is Pattern.Tuple shape)
+                    {
+                        HasTupleTag(shape, out var nestedTag);
+                        EmitDetailRecordTest(
+                            second,
+                            shape.Items.Count,
+                            nestedTag,
+                            miss
+                        );
+                    }
+                    else if (patterns[start][right] is Pattern.Literal { Value: Atom literal })
+                    {
+                        int type = projected ? 0 : ReadAtomEntryType(function, second);
+                        if (!projected && type == 0
+                            && owner.ReadStructuralEntryAtoms((function.Name, function.Arity), second) is { Count: > 0 })
+                        {
+                            type = AtomTypeBits;
+                        }
+
+                        owner.EmitAtomTest(
+                            second,
+                            literal.Name,
+                            miss,
+                            type
+                        );
+                    }
+
+                    EmitTerminalCaseArm(branches[start].Plan, branches[start].Frame);
+                    Mark(miss);
+                    start++;
+                }
+
+                EmitTerminalCaseArm(branches[start].Plan, branches[start].Frame);
+            }
+        }
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure

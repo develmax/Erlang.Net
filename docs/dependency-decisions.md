@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2355 reuses record proofs and terminal case frames following Apache-2.0 OTP beam_core_to_ssa and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2355-column-branches/README.md).
+
 Part 2354 reuses record proofs and literal dispatch following Apache-2.0 OTP beam_core_to_ssa and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2354-record-selector/README.md).
 
 Part 2353 reuses the shared-return pass following Apache-2.0 OTP beam_jump share_1 and eliminate_fallthroughs. No new dependency. [Validation](validation/part-2353-tag-returns/README.md).

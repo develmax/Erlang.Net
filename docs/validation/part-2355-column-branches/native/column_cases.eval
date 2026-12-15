@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=column_cases,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+lists:foreach(fun({Name,Loc,Expected})->
+  P={pair,Name,Loc},Expected=lists:flatten(M:show(P)),Expected=lists:flatten(M:begin_call(P)) end,
+ [{none,{none,z},"empty"},{none,loc,"loc"},{a,{none,z},"a"},{a,b,"ab"}]),
+other=M:open(bad),other=M:open({pair,a,b}),empty=M:open({pair,none,{none,z}}),
+try M:show({wrong,a,b}) of _->error(accepted) catch error:function_clause->ok end,
+T=erlang:phash2(12),
+lists:foreach(fun({A,C,Expected})->Expected=M:route(key,A,C,12,val) end,
+ [{raw,short,io_lib:format("~p",[{wrapped,T}])},{raw,other,io_lib:format("~p~p~p",[T,key,val])},
+  {pretty,short,io_lib:format("~p",[{T,key,val}])}]),
+io:format("ok~n"),halt().
