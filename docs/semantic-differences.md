@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2388. check_proc_code/4, cpc_sched_kill/2 and cpc_sched_kill_waiting/1 now agree. [Validation](validation/part-2388-counted-queue/README.md).
+
 Part 2387. Both cpc_list_rm/2 and cpc_handle_down/2 agree. [Validation](validation/part-2387-field-proofs/README.md).
 
 Part 2386. Both do_test_hard_purge/4 and do_test_soft_purge/4 agree. [Validation](validation/part-2386-notified-products/README.md).

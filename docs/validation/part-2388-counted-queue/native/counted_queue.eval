@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=counted_queue,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P=self(),put(limit,9),{q,[],0,4,[],false}=M:init([],n,true,P),
+put(limit,1),{q,[A],1,1,[P],true}=M:init([P,P],n,false,P),true=is_reference(A),true=demonitor(A),P=get(started),
+put(limit,0),{q,[D],1,0,[],true}=M:init([P|{advance,[]}],n,true,P),true=demonitor(D),
+{q,[],0,0,[],false}=M:init({advance,[]},n,true,P),
+io:format("ok~n"),halt().
