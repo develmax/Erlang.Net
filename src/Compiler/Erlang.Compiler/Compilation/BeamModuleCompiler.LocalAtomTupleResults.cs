@@ -37,15 +37,32 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
-        // Track a closed atom / tagged tuple union through private parameters.
-        // A binding in the straight-line prefix is usable only after its match.
-        // Stop at exports, escaped fun references, shadowing and cycles.
         private bool ProvesChoiceInput(
             FunctionDefinition target,
             int column,
             Atom alternative,
             Atom? tag
         )
+        {
+            return AllPrivateSources(target, column, IsChoice);
+
+            bool IsChoice(Expr.Call call) =>
+                call is { Module: null, DynamicRemote: false }
+                && localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var producer)
+                && HasClosedLocalAtomTupleResult(call, alternative)
+                && (tag is null || owner.ReadClosedTaggedCallResult(
+                    producer,
+                    2,
+                    tag.Name,
+                    localFunctions,
+                    allowAtom: true
+                ) == LocalAtomOrTupleType);
+        }
+
+        // Follow straight-line producer bindings and forwarded parameters.
+        // A binding is usable only after its match. Reject open uses,
+        // escaped fun references, shadowed calls and cycles.
+        private bool AllPrivateSources(FunctionDefinition target, int column, Func<Expr.Call, bool> accept)
         {
             var active = new HashSet<(string Name, int Arity, int Column)>();
             var proven = new HashSet<(string Name, int Arity, int Column)>();
@@ -81,7 +98,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (argument is Expr.Call direct)
                 {
-                    return IsChoice(direct);
+                    return accept(direct);
                 }
 
                 if (argument is not Expr.Variable variable)
@@ -118,25 +135,13 @@ internal sealed partial class BeamModuleCompiler
                         if (item is Expr.Match { Pattern: Pattern.Variable bound, Value: Expr.Call producer }
                             && bound.Name == variable.Name)
                         {
-                            return IsChoice(producer);
+                            return accept(producer);
                         }
                     }
 
                     return false;
                 }
             }
-
-            bool IsChoice(Expr.Call call) =>
-                call is { Module: null, DynamicRemote: false }
-                && localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var producer)
-                && HasClosedLocalAtomTupleResult(call, alternative)
-                && (tag is null || owner.ReadClosedTaggedCallResult(
-                    producer,
-                    2,
-                    tag.Name,
-                    localFunctions,
-                    allowAtom: true
-                ) == LocalAtomOrTupleType);
         }
 
         private bool TryEmitChoiceProjection(FunctionDefinition function)

@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=diameter_sync,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+T=ets:new(pool,[set]),S={state,0,0,none,T},F=fun(A) -> {reply,Value,S}=M:handle_call(A,from,S),Value end,
+0=F({pending,k}),false=F({carp,k}),[]=F({pids,k}),[]=F(queues),
+Self=self(),Q=queue:from_list([{Self,make_ref()}]),true=ets:insert(T,{k,{1,Q}}),
+1=F({pending,k}),{value,Self}=F({carp,k}),[Self]=F({pids,k}),[k]=F(queues),
+{reply,rejected,S}=M:handle_call({request,call,k,ignored,0,0},from,S),
+true=ets:insert(T,{k,malformed}),
+{'EXIT',{function_clause,_}}=(catch F({pending,k})),
+true=ets:insert(T,{k,{1,queue:from_list([bad])}}),
+{'EXIT',{{badmatch,bad},_}}=(catch F({carp,k})),
+io:format("ok~n"),halt().

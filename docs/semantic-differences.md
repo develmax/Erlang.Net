@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2251 requires a closed incoming pair proof before removing timer tuple checks. [Validation](validation/part-2251-deferred-transfers/README.md).
+
 Part 2250 retains checks for exported consumers and producers with another tuple tag. [Validation](validation/part-2250-closed-result-edges/README.md).
 
 Part 2249 requires a binary or a single proven tuple shape for simplifying guarded result tests. [Validation](validation/part-2249-binary-state-choices/README.md).

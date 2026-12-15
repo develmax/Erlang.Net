@@ -14708,6 +14708,79 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDeferredCalls = "Deferred pairs must retain exact receive matching and preserve the failure of a partial projection.";
+
+    private static void VerifyDeferredCalls()
+    {
+        const string source = """
+            -module(deferred_calls).
+            -export([issue/2,revoke/2,dispatch/2,remove/2]).
+            issue(_,off=No) -> No;
+            issue(Ref,Ms) ->
+                Message={Ref,wake},
+                Token=erlang:send_after(Ms,self(),Message),
+                {Token,Message}.
+            revoke(Pair,Time) ->
+                Result=issue(Pair,Time),
+                cancel(Result).
+            cancel(off=No) -> No;
+            cancel({Timer,Message}) ->
+                clear(Message,erlang:cancel_timer(Timer)).
+            clear(Message,false) ->
+                ok=receive Message -> ok after 20 -> missing end;
+            clear(_,_) -> ok.
+            dispatch({sync,P},R) -> gen_server:reply(P,R);
+            dispatch(async,_) -> done.
+            remove(Key,Queue) -> walk(Key,queue:new(),Queue).
+            walk(Key,Front,Queue) ->
+                {{value,Item},Back}=queue:out(Queue),
+                step(Key,Item,Front,Back).
+            step(Key,{Key,_},Front,Back) ->
+                queue:join(Front,Back);
+            step(Key,Item,Front,Back) ->
+                walk(Key,queue:in(Item,Front),Back).
+            """;
+        const string selection = """
+            -module(bound_selection).
+            -export([take/2]).
+            take(Needle,wait) ->
+                ready=receive Needle -> ready after 15 -> empty end;
+            take(_,_) -> bypass.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(selection, "bound_selection.erl"));
+        if (Body("take").Count(op => Opcode(op) == ExactEqualTest) != 2
+            || Body("take").Count(op => Opcode(op) == BadMatch) != 1)
+        {
+            throw new InvalidOperationException(WrongDeferredCalls);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source, "deferred_calls.erl"));
+        if (Value(Items(Body("issue").First(op => Opcode(op) == AllocateHeap), "Operands").First()) != 1
+            || Body("cancel").Any(op => Opcode(op) == TestArity)
+            || Body("clear").Count(op => Opcode(op) == ExactEqualTest) != 2
+            || Body("dispatch").Any(op => Opcode(op) == Allocate)
+            || Body("step").TakeWhile(op => Opcode(op) != TestArity).Any(op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongDeferredCalls);
+        }
+
+        var exposed = source.Replace("issue/2,", "issue/2,cancel/1,", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(exposed, "deferred_calls.erl"));
+        if (!Body("cancel").Any(op => Opcode(op) == TestArity))
+        {
+            throw new InvalidOperationException(WrongDeferredCalls);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongChoiceDomain = "Only closed calls can drop checks for the tag and arity of a producer result.";
 
     private static void VerifyChoiceDomain()
@@ -16598,6 +16671,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyStateRows();
         VerifyPacketChoices();
         VerifyChoiceDomain();
+        VerifyDeferredCalls();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

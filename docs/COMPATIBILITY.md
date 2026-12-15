@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2251 checks timer and queue behavior in a fixture and ETS lookups on diameter_sync. Its complete image still differs. [Validation](validation/part-2251-deferred-transfers/README.md).
+
 Part 2250 checks ETS lookups and queue operations on diameter_sync. Its complete image still differs. [Validation](validation/part-2250-closed-result-edges/README.md).
 
 Part 2249 matches tls_record_1_3 in all bytes with 21/21 normalized functions and local record probes. [Validation](validation/part-2249-binary-state-choices/README.md).

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2251 reached 1286/1649 normalized functions. Whole files remain 29/48 and 324/324 controls. Part 2249 measured 831/850 independently. [Validation](validation/part-2251-deferred-transfers/README.md).
+
 Part 2250 reached 1280/1649 normalized functions. Whole files remain 29/48 and 601/601 controls. Part 2249 measured 831/850 independently. [Validation](validation/part-2250-closed-result-edges/README.md).
 
 Part 2249 reached 1269/1649 normalized functions. Whole files reached 29/48 and 802/802 controls, 831/850 overall. The other 516 remain outside this run. [Validation](validation/part-2249-binary-state-choices/README.md).
