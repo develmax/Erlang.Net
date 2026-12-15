@@ -14814,6 +14814,71 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongScanNames = "Coalesce disjoint numeric guard paths and retain the whole input on unconsumed cursor edges.";
+
+    private static void VerifyScanNames()
+    {
+        const string source = """
+            -module(scan_names).
+            -export([read/2,tail/3,skip/3]).
+            read(S,N) -> first(S,[],N).
+            first([C|S],A,N) when C>=97,C=<122 -> tail(S,[C|A],N);
+            first([C|S],A,N) when C>=65,C=<90 -> tail(S,[C|A],N);
+            first([C|S],A,N) when C>=192,C=<255,C=/=215,C=/=247 -> tail(S,[C|A],N);
+            first([95|S],A,N) -> tail(S,[95|A],N);
+            first([63|S],A,N) -> tail(S,[63|A],N);
+            first([32|_],_,N) -> reject(N,bad);
+            first([9|_],_,N) -> reject(N,bad);
+            first([10|_],_,N) -> reject(N,bad);
+            first([C|_],A,N) -> reject(N,{bad,[C|A]});
+            first([],_,N) -> reject(N,bad).
+            tail([C|S],A,N) when C>=97,C=<122 -> tail(S,[C|A],N);
+            tail([C|S],A,N) when C>=65,C=<90 -> tail(S,[C|A],N);
+            tail([C|S],A,N) when C>=48,C=<57 -> tail(S,[C|A],N);
+            tail([C|S],A,N) when C>=192,C=<255,C=/=215,C=/=247 -> tail(S,[C|A],N);
+            tail([95|S],A,N) -> tail(S,[95|A],N);
+            tail([32|S],A,N) -> skip(S,A,N);
+            tail([9|S],A,N) -> skip(S,A,N);
+            tail([10|S],A,N) -> skip(S,A,N+1);
+            tail([125|_]=S,A,N) -> done(S,A,N);
+            tail([C|_],A,N) -> reject(N,{bad,[C|A]});
+            tail([],_,N) -> reject(N,short).
+            skip([32|S],A,N) -> skip(S,A,N);
+            skip([9|S],A,N) -> skip(S,A,N);
+            skip([10|S],A,N) -> skip(S,A,N+1);
+            skip([_|_]=S,A,N) -> done(S,A,N);
+            skip([],_,N) -> reject(N,short).
+            done(S,A,N) -> {N,A,S}.
+            reject(N,R) -> throw({N,R}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "scan_names.erl"));
+        var first = Body("first");
+        var tail = Body("tail");
+        var skip = Body("skip");
+        if (first.Count(i => Opcode(i) == SelectValue) != 2 || tail.Count(i => Opcode(i) == SelectValue) != 2
+            || skip.Count(i => Opcode(i) == SelectValue) != 1 || first.Count(i => Opcode(i) == PutList) != 2
+            || tail.Count(i => Opcode(i) == PutList) != 3 || skip.Any(i => Opcode(i) == Allocate))
+        {
+            throw new InvalidOperationException(WrongScanNames);
+        }
+
+        var open = source.Replace("read/2,", "read/2,first/3,", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(open, "scan_names.erl"));
+        if (Body("first").Count(i => Opcode(i) == PutList) < 3)
+        {
+            throw new InvalidOperationException(WrongScanNames);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongStateDispatch = "Retain distinct record update and callback failure edges across state dispatch.";
 
     private static void VerifyStateDispatch()
@@ -18848,6 +18913,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLookupResult();
         VerifyCheckedInit();
         VerifyStateDispatch();
+        VerifyScanNames();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

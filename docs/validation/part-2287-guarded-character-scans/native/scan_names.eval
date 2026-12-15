@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=scan_names,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{2,"_1A","x"}=M:read("A1_ \t\nx",1),{1,"?","}"}=M:read("?}",1),
+{2,[],[125]}=M:skip([10,32,125],[],1),
+{1,{bad,[215]}}=(catch M:read([215,125],1)),{1,{bad,[247]}}=(catch M:read([247,125],1)),
+{1,[215.0],[125]}=M:read([215.0,125],1),{1,short}=(catch M:read("A",1)),
+{1,bad}=(catch M:read(" ",1)),{1,{bad,[atom]}}=(catch M:read([atom],1)),
+try M:skip([10],[],bad) of _->halt(5) catch error:badarith->ok end,io:format("ok~n"),halt().

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2287 joins equivalent guard outcomes and uses exact exclusions only for exact inequality. A retained cursor alias keeps the original list live. [Validation](validation/part-2287-guarded-character-scans/README.md).
+
 Part 2286 schedules projections and state updates by reply shape. Only proven product paths may use the typed receiver. Distinct match errors preserve the triggering expression. [Validation](validation/part-2286-state-dispatch/README.md).
 
 Part 2285 ends protection before validating the reply and reuses the expired handler slot. Only the successful PID guard supplies a typed update. [Validation](validation/part-2285-protected-record-updates/README.md).
