@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2349 retains early reads for independent arguments without an existing stack home. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
 Part 2348 keeps a field before closure creation when it is captured. [Validation](validation/part-2348-delayed-call-fields/README.md).
 
 Part 2347 retains the failure edge for an unknown short-circuit right operand. [Validation](validation/part-2347-projected-closure-inputs/README.md).

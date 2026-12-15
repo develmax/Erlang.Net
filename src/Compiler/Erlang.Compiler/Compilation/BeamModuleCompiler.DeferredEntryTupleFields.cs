@@ -48,12 +48,12 @@ internal sealed partial class BeamModuleCompiler
             if (late.Length == 1)
             {
                 int target = Region(firstAndLast[late[0].Value].First);
-                bool carrierLivesAcrossCall = target < calls.Length
-                    && firstAndLast.TryGetValue(carrier, out var retained) && retained.Last > calls[target];
-                // A single delayed field can retain a large tuple across a
-                // recursive call. Admit it when the tuple still needs a home
-                // after the destination block, or the intervening calls meet
-                // OTP's erlang-module recursion heuristic.
+                // beam_ssa_opt:is_on_stack starts at the original definition.
+                // A direct use after the first X clobber already requires a
+                // stack home, even when the field is read after the last call.
+                // The new field reads have not been inserted into this map.
+                bool carrierLivesAcrossCall = firstAndLast.TryGetValue(carrier, out var retained)
+                    && retained.Last > calls[0];
                 if (!carrierLivesAcrossCall && arm.Calls.Take(target).Any(call => call.Module != ErlangModuleNames.Module))
                 {
                     return null;

@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=alias_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+T={entry,other,client},V={client,erlang:phash2(T),term_to_binary(T)},V=M:pack(T),V=M:keep(T),
+W={client,erlang:phash2(other),term_to_binary(other)},W=M:isolated(T),
+U={client,erlang:phash2(T)},U=M:unpack(T),
+try M:pack({other,x,y}) of _->error(accepted) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

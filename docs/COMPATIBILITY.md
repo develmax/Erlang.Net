@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2349 checks field reads from a tuple retained by a later call. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
 Part 2348 checks delayed argument projections through constructors and callbacks. [Validation](validation/part-2348-delayed-call-fields/README.md).
 
 Part 2347 checks projection after calls and equivalent boolean branches for list construction. [Validation](validation/part-2347-projected-closure-inputs/README.md).

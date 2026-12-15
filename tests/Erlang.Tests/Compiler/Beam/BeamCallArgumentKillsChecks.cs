@@ -16355,6 +16355,55 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongAliasFields = "A tuple retained across a call should supply its field directly to the later constructor.";
+
+    private static void VerifyAliasFields()
+    {
+        const string source = """
+            -module(alias_fields).
+            -export([pack/1,keep/1,isolated/1,unpack/1]).
+            pack({entry,_,Client}=Info) ->
+                collect([Client,first(Info),second(Info)]).
+            keep({entry,_,Client}=Info) ->
+                {Client,first(Info),second(Info)}.
+            isolated({entry,Subject,Client}) ->
+                {Client,first(Subject),second(Subject)}.
+            unpack({entry,_,Client}=Info) ->
+                {Client,first(Info)}.
+            first(I) -> erlang:phash2(I).
+            second(I) -> erlang:term_to_binary(I).
+            collect(Items) -> list_to_tuple(Items).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "alias_fields.erl"));
+        foreach (string function in new[] { "keep", "pack" })
+        {
+            var body = Body(function);
+            int read = Array.FindIndex(body, i => Opcode(i) == GetTupleElement);
+            if (read < 0 || read <= Array.FindLastIndex(body, i => Opcode(i) == TestHeap)
+                || body.Any(i => Opcode(i) == Swap)
+                || Value(Items(body[read], "Operands").First()) != 1
+                || Value(Items(body[read], "Operands").Last()) != 1)
+            {
+                throw new InvalidOperationException(WrongAliasFields);
+            }
+        }
+
+        if (Body("isolated").Count(i => Opcode(i) == GetTupleElement) != 2
+            || !Body("isolated").Any(i => Opcode(i) == Swap))
+        {
+            throw new InvalidOperationException(WrongAliasFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongReturnedRecord = "A returned record must keep the result exchange before trimming the producer frame.";
 
     private static void VerifyReturnedRecord()
@@ -22407,6 +22456,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyAliasFields();
         VerifyReturnedRecord();
         VerifyLateFields();
         VerifyCaptureOrder();

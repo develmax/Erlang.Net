@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2349 matched 1493/1649 normalized functions, 40/48 files plus 136/136 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
 Part 2348 matched 1492/1649 normalized functions, 40/48 files plus 54/54 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2348-delayed-call-fields/README.md).
 
 Part 2347 matched 1490/1649 normalized functions, 40/48 files plus 30/30 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2347-projected-closure-inputs/README.md).

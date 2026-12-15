@@ -1,5 +1,7 @@
 # Next steps
 
+Check the single-call tuple result case and nested generator scopes. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
+
 Check private list spines and projection lifetimes. [Validation](validation/part-2348-delayed-call-fields/README.md).
 
 Check private list spines and projection lifetimes. [Validation](validation/part-2347-projected-closure-inputs/README.md).
