@@ -14141,9 +14141,9 @@ internal sealed partial class BeamModuleCompiler
                     (clause.Body is Expr.Sequence sequence ? sequence.Items[^1] : clause.Body),
                     decision
                 )) == true;
-            if (!inputPrepared && guardFailure is null)
+            if (guardFailure is null)
             {
-                decision = RewriteExhaustiveLocalCase(decision);
+                decision = RewriteExhaustiveLocalCase(decision, inputPrepared);
             }
 
             if (!inputPrepared && guardFailure is null && destinations is null && exports is null
@@ -14302,7 +14302,10 @@ internal sealed partial class BeamModuleCompiler
             Expr.Binary { Operator: ErlangOperators.OrElse } disjunction =>
                 IsTotalTypeGuard(disjunction.Left) && CanTestCaseGuardInX0(disjunction.Right),
             Expr.Binary comparison when GuardComparisonOpcode(comparison) != 0 =>
-                comparison.Left is Expr.Variable or Expr.Literal && comparison.Right is Expr.Variable or Expr.Literal,
+                comparison.Left is Expr.Variable or Expr.Literal && comparison.Right is Expr.Variable or Expr.Literal
+                || comparison.Operator is ErlangOperators.NumericEqual or ErlangOperators.ExactEqual
+                    && (comparison.Left is Expr.Variable && IsNilExpression(comparison.Right)
+                        || comparison.Right is Expr.Variable && IsNilExpression(comparison.Left)),
             _ => IsTotalTypeGuard(guard)
         };
 

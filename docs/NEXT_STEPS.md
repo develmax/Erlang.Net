@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with branch lifetimes and surviving call inputs across the eight remaining candidates. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
 Continue with frame width and delayed projections across calls in eight candidates. [Validation](validation/part-2339-independent-tail-fields/README.md).
 
 Continue with tuple field extraction order and delayed projections across calls in eight candidates. [Validation](validation/part-2338-record-callers/README.md).

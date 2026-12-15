@@ -1,0 +1,26 @@
+~ select_by_keylen/4
+{label,1}
+{line,[{location,[112,117,98,107,101,121,95,115,115,104,46,101,114,108],61}]}
+{func_info,{atom,pubkey_ssh},{atom,select_by_keylen},4}
+{label,2}
+{test,is_nonempty_list,{f,4},[{x,3}]}
+{get_list,{x,3},{x,4},{x,5}}
+{test,is_tuple,{f,4},[{x,4}]}
+{test,test_arity,{f,4},[{x,4},2]}
+{get_tuple_element,{x,4},0,{x,6}}
+{test,is_lt,{f,3},[{x,6},{x,0}]}
+{move,{x,5},{x,3}}
+{call_only,4,{pubkey_ssh,select_by_keylen,4}}
+{label,3}
+{test,is_ge,{f,4},[{x,2},{x,6}]}
+{allocate,0,6}
+{move,{x,5},{x,3}}
+{line,[{location,[112,117,98,107,101,121,95,115,115,104,46,101,114,108],64}]}
+{call,5,{pubkey_ssh,select_by_keylen,5}}
+{test_heap,3,1}
+{put_tuple2,{x,0},{list,[{atom,ok},{x,0}]}}
+{deallocate,0}
+return
+{label,4}
+{move,{literal,{error,no_group_found}},{x,0}}
+return

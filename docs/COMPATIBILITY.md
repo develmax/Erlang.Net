@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2340 handles private and external tail exits before allocation, covered boolean guards and a checked list argument copied on either side of allocation. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
 Part 2339 schedules independent tuple fields before tail argument permutation. [Validation](validation/part-2339-independent-tail-fields/README.md).
 
 Part 2338 follows record shapes through private cycles and requires agreement across normal and exceptional returns. [Validation](validation/part-2338-record-callers/README.md).

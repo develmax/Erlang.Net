@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2340 preserves failure for partial guards and unknown selectors. The failed nil test leaves hd fallible. [Validation](validation/part-2340-frameless-guard-inputs/README.md).
+
 Part 2339 keeps existing checks and excludes dependent reads, intervening labels and live temporaries. [Validation](validation/part-2339-independent-tail-fields/README.md).
 
 Part 2338 retains checks for a changed record tag, a conflicting handler return or an escaped target. [Validation](validation/part-2338-record-callers/README.md).

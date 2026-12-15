@@ -412,7 +412,8 @@ internal sealed partial class BeamModuleCompiler
         && ownership.Uses.Count == 1
         && ownership.Owners[allocation - entry] == UnframedOwner
         && Enumerable.Range(entry, allocation - entry).Any(index =>
-            body[index].Definition.Opcode == Return && ownership.Owners[index - entry] == UnframedOwner);
+            ownership.Owners[index - entry] == UnframedOwner
+            && body[index].Definition.Opcode is Return or TailLocalCall or TailExternalCall);
 
     private static bool IsUnframedEntryProjection(BeamInstruction instruction) =>
         instruction.Definition.Opcode is GetTupleElement or GetList or GetHead or GetTail

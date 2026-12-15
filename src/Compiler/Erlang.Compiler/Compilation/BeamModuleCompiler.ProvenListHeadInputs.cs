@@ -222,4 +222,73 @@ internal sealed partial class BeamModuleCompiler
             BeamCompactWriter.Write(output, tag, (int)register.Value);
         }
     }
+
+    private byte[]? AnnotateHeadsAfterNilFailure(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || !code.Span.Contains(IsNil)
+            || !atoms.TryGetValue(AutoImportNames.Hd, out int hd)
+            || !atoms.TryGetValue(ErlangModuleNames.Module, out int erlang)
+            || !imports.TryGetValue((erlang, hd, 1), out int imported)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        int head = emittedImports?[imported] ?? imported;
+        BeamProjectionFlow? flow = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 0; index < body.Count; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: BifOne,
+                    Operands: [
+                    { Kind: BeamOperandParameters.Failure }, var operation,
+                    { Kind: BeamOperandParameters.X or BeamOperandParameters.Y, TypeIndex: null } source, _]
+                }
+                || operation.Value != head || !(flow ??= new BeamProjectionFlow(body)).FollowsFailedNilTest(index, source))
+            {
+                continue;
+            }
+
+            // Only nil is excluded. Preserve the error edge of hd on a
+            // non-list, even when the final argument load was eliminated.
+            const int headInput = 2;
+            copied = AnnotateRegisterInput(
+                code,
+                output,
+                copied,
+                body[index],
+                headInput,
+                NonNilTypeBits
+            );
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
+    private sealed partial class BeamProjectionFlow
+    {
+        internal bool FollowsFailedNilTest(int index, BeamOperand source)
+        {
+            while (index > 0 && body[index - 1].Definition.Opcode == Line)
+            {
+                index--;
+            }
+
+            return index > 0 && body[index - 1] is { Definition.Opcode: Label, Operands: [var label] }
+                && predecessors[index - 1] is [int test] && test < index - 1
+                && body[test] is { Definition.Opcode: IsNil, Operands: [var failure, var value] }
+                && failure.Value == label.Value && test + 1 != index - 1
+                && SameProjectionRegister(source, value);
+        }
+    }
 }

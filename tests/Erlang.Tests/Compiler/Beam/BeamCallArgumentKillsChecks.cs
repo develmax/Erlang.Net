@@ -16355,6 +16355,67 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongBranchInputs = "Only a successful boolean call with complete coverage can discard its case failure and selector spill.";
+
+    private static void VerifyBranchInputs()
+    {
+        const string source = """
+            -module(branch_inputs).
+            -export([select/2,check/1,open/2,guarded/2]).
+            select([],B) -> select([0],B);
+            select(A,[]) -> select(A,[0]);
+            select(A,B) ->
+                L = ordsets:intersection(ordsets:from_list(A),ordsets:from_list(B)),
+                case lists:member(key,L) of
+                    true -> found;
+                    false when L == [] -> none;
+                    false -> hd(L)
+                end.
+            check(L) ->
+                case lists:prefix([key],L) of
+                    false -> miss;
+                    true when L == [key] -> one;
+                    true -> many
+                end.
+            open(F,L) ->
+                case F(L) of
+                    true -> ok;
+                    false when L == [] -> empty;
+                    false -> no
+                end.
+            guarded(L,Flag) ->
+                case lists:member(key,L) of
+                    true when Flag -> yes;
+                    false when L == [] -> empty;
+                    false -> no
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_inputs.erl"));
+        var select = Body("select");
+        if (select.Any(i => Opcode(i) == CaseEnd)
+            || select.Count(i => Opcode(i) == ExactEqualTest) != 1
+            || !select.Any(i => Opcode(i) == Swap)
+            || !select.Where(i => Opcode(i) == BifOne)
+                .Select(i => Items(i, "Operands").ElementAt(2))
+                .Any(input => input.GetType().GetProperty("TypeIndex")!.GetValue(input) is int)
+            || !select.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1)
+            || Body("check").Any(i => Opcode(i) == CaseEnd)
+            || !Body("guarded").Any(i => Opcode(i) == CaseEnd)
+            || !Body("open").Any(i => Opcode(i) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongBranchInputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongFieldOrder = "Independent tail projections must keep their input registers until the final argument permutation.";
 
     private static void VerifyFieldOrder()
@@ -21976,6 +22037,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyBranchInputs();
         VerifyFieldOrder();
         VerifyRecordCycles();
         VerifyTransformCalls();

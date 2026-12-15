@@ -1919,6 +1919,7 @@ internal sealed partial class BeamModuleCompiler(
         code = ScheduleClosedCallProjections(code, ref labelCount);
         code = SinkRecordPairProjection(code, labelCount) ?? code;
         code = TransferUpdatedRecords(code, labelCount, freshOnly: true) ?? code;
+        code = AnnotateHeadsAfterNilFailure(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

@@ -4,9 +4,31 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
-        private Expr.Case RewriteExhaustiveLocalCase(Expr.Case decision)
+        private Expr.Case RewriteExhaustiveLocalCase(Expr.Case decision, bool inputPrepared)
         {
-            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
+            // Only successful returns reach the case. Once an unguarded
+            // boolean alternative fails, the opposite atom is known on
+            // every remaining guard edge. Guard order is still significant.
+            if (decision.Clauses is [{ Guard: null, Patterns: [Pattern.Literal { Value: Atom first }] }, .., { Guard: null }]
+                && decision.Clauses.Count > 2 && first.Name is ErlangBooleanAtoms.True or ErlangBooleanAtoms.False
+                && decision.Value is Expr.Call && HasProvenBooleanResult(decision.Value)
+                && owner.receiveScratchRegisters is null)
+            {
+                string other = first.Name == ErlangBooleanAtoms.True ? ErlangBooleanAtoms.False : ErlangBooleanAtoms.True;
+                if (decision.Clauses.Skip(1).All(branch =>
+                    branch.Patterns is [Pattern.Literal { Value: Atom value }] && value.Name == other))
+                {
+                    var branches = decision.Clauses.ToArray();
+                    for (int index = 1; index < branches.Length; index++)
+                    {
+                        branches[index] = branches[index] with { Patterns = [new Pattern.Variable(VariableScopeNames.Wildcard)] };
+                    }
+
+                    return decision with { Clauses = branches };
+                }
+            }
+
+            if (inputPrepared || !owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
                 || owner.OnLoadFunction is not null || owner.SourceModule?.DeclaredNifs is { Count: > 0 }
                 || decision.Value is not Expr.Call { Module: null, DynamicRemote: false } selector
                 || owner.ResolvesErlangBif(selector) || owner.receiveScratchRegisters is not null

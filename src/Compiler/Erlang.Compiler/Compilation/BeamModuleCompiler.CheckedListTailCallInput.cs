@@ -292,14 +292,19 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            // Frame placement can precede the final argument copy. In that
+            // order the heap scan must also cover the temporary tail.
+            bool framedCopy = body[split + 9].Definition.Opcode == Allocate;
+            int move = split + (framedCopy ? 10 : 9);
+            int allocation = split + (framedCopy ? 9 : 10);
             if (body[split + 8] is not { Definition.Opcode: IsGreaterOrEqual, Operands: [var rejected, var limit, var high] }
                 || rejected != outside || (!SameProjectionRegister(high, field) || limit.Kind != BeamOperandParameters.X || limit.Value >= list.Value)
-                || body[split + 9] is not { Definition.Opcode: Move, Operands: [var secondTail, var secondArg] }
+                || body[move] is not { Definition.Opcode: Move, Operands: [var secondTail, var secondArg] }
                 || secondTail != tail || secondArg != list
-                || body[split + 10] is not { Definition.Opcode: Allocate, Operands: [{ Value.IsZero: true }, var live] }
-                || live.Value != tail.Value || body[split + 11].Definition.Opcode != Line
+                || body[allocation] is not { Definition.Opcode: Allocate, Operands: [{ Value.IsZero: true }, var live] }
+                || live.Value != tail.Value + (framedCopy ? 1 : 0) || body[split + 11].Definition.Opcode != Line
                 || body[split + 12] is not { Definition.Opcode: LocalCall, Operands: [var callArity, _] }
-                || callArity.Value != live.Value)
+                || callArity.Value != tail.Value)
             {
                 continue;
             }
@@ -336,7 +341,10 @@ internal sealed partial class BeamModuleCompiler
             BeamCompactWriter.Write(output, LabelTag, rejected.Value);
             WriteMapJoinOperand(output, info is null ? limit : annotateBound?.Invoke(info, limit) ?? limit);
             WriteMapJoinOperand(output, high with { Value = tail.Value });
-            copied = body[split + 10].Offset;
+            output.WriteByte(Allocate);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, callArity.Value);
+            copied = body[split + 11].Offset;
             split += 12;
 
         }
