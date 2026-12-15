@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with diameter_dist routing and binary splitting among 16 candidates. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
 Continue with diameter_dist dispatch and routing among 16 candidates. [Validation](validation/part-2273-captured-reductions/README.md).
 
 Continue with the next release candidates including diameter_dist and ct_gen_conn. [Validation](validation/part-2272-variant-continuations/README.md).

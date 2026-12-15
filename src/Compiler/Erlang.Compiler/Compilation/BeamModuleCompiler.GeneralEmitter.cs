@@ -1991,6 +1991,8 @@ internal sealed partial class BeamModuleCompiler
             if (TryEmitMappedConstructors(function, owner.nextLabel - 2)
                 || TryEmitTaggedHistory(function)
                 || TryEmitCheckedActionPaths(function, owner.nextLabel - 2)
+                || TryEmitTupleApplyAlternatives(function)
+                || TryEmitSharedListLookup(function)
                 || TryEmitComputedConsArgument(function)
                 || TryEmitCapturedListReduction(function)
                 || TryEmitOptionalListLookup(function)

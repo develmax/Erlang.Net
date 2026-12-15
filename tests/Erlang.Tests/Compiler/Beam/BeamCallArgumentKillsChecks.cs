@@ -14774,6 +14774,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongListApplyAlternatives = "Tuple dispatch and list lookup must retain the live item only across the predicate.";
+
+    private static void VerifyListApplyAlternatives()
+    {
+        const string source = """
+            -module(argument_routes).
+            -export([relay/3,select/2]).
+            relay(false, _, _) -> ignored;
+            relay(Node, Item, {M,F,A}) ->
+                apply(M,F,[Node,service,run,[Item]|A]);
+            relay(Node, Item, Opts) ->
+                spawn_opt(Node,service,run,[Item],Opts).
+            select([Key,_,_,Value],#{allow := Keys}) ->
+                lists:member(Key,Keys) andalso resolve(Value);
+            select([_,_,_,Value],_) ->
+                resolve(Value);
+            select(_,_) -> false.
+            resolve(X) -> {ok,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "argument_routes.erl"));
+        var relay = Body("relay");
+        var select = Body("select");
+        if (relay.Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || relay.Count(i => Opcode(i) == Swap) != 2
+            || select.Count(i => Opcode(i) == IsNonemptyList) != 4
+            || !select.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1))
+        {
+            throw new InvalidOperationException(WrongListApplyAlternatives);
+        }
+
+        var bounded = source.Replace("select/2]", "enter/2]", StringComparison.Ordinal)
+            + "\nenter(T,M) -> select(make(T),M).\n"
+            + "make(false) -> false; make(T) -> [k,b,c,x|case T of [] -> T; _ -> [] end].";
+        code = Code(CodeGeneration.CompileBeamModule(bounded, "argument_routes.erl"));
+        var operand = Items(Body("select").Single(i => Opcode(i) == IsNil), "Operands").Last();
+        if (operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is not int)
+        {
+            throw new InvalidOperationException(WrongListApplyAlternatives);
+        }
+
+        var nested = source.Replace("[_,_,_,Value]", "[_,_,flag,Value]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(nested, "argument_routes.erl"));
+        if (Body("select").Count(i => Opcode(i) == IsNonemptyList) == 4
+            && Body("select").Count(i => Opcode(i) == ExactEqualTest) < 2)
+        {
+            throw new InvalidOperationException(WrongListApplyAlternatives);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCapturedReductions = "List alternatives must reach their reduction and lookup with only live captures.";
 
     private static void VerifyCapturedReductions()
@@ -18087,6 +18145,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyReceiveRoutes();
         VerifyVariantContinuations();
         VerifyCapturedReductions();
+        VerifyListApplyAlternatives();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

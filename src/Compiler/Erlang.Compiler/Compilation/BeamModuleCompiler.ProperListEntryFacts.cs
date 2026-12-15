@@ -494,6 +494,12 @@ internal sealed partial class BeamModuleCompiler
         internal int ReadProjectionType((string Name, int Arity) signature, int argument) =>
             ReadEntryArgument(signature, argument)?.ProjectionType ?? 0;
 
+        // After is_nonempty_list succeeds, non-list alternatives (for
+        // example a failed lookup) no longer affect the type of the tail.
+        internal bool ProvesProperConsAlternative((string Name, int Arity) signature, int argument) =>
+            ReadEntryArgument(signature, argument) is { } input
+            && (input.Possible & Shape.Cons) == Shape.ProperCons;
+
         internal bool Proves((string Name, int Arity) signature, int argument, bool nonempty) =>
             ReadEntryArgument(signature, argument) is { } input && input != Fact.Unreachable
             && (input.Possible & ~(nonempty ? Shape.Cons : Shape.ProperList)) == 0;
@@ -620,6 +626,15 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Fact argument = index < arguments.Count ? arguments[index] : Fact.Unknown;
                     Bind(clause.Patterns[index], argument, scope);
+                }
+
+                // The case variable is also the matched value. On this
+                // edge a returned selector contributes [] to the result
+                // even if the input tail had an unknown termination.
+                if (trackAlternatives && selector is not null && clause.Patterns is [var selected]
+                    && IsEmptyListPattern(selected))
+                {
+                    scope[selector.Name] = Fact.EmptyList;
                 }
 
                 if (selector is not null && clause.Patterns is [var pattern] && MatchesMap(pattern))

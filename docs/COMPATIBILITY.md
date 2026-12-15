@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2274 aligns diameter_dist dispatch/3 and node_of_session_id/2. The complete image still differs. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
 Part 2273 aligns diameter_dist hash/2, hash/3, its callback and choose/3. The complete image still differs. [Validation](validation/part-2273-captured-reductions/README.md).
 
 Part 2272 aligns eunit_server server_command/3. The complete eunit_server image now matches. [Validation](validation/part-2272-variant-continuations/README.md).

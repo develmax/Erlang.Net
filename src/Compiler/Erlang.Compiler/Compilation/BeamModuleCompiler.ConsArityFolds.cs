@@ -580,6 +580,200 @@ internal sealed partial class BeamModuleCompiler
             EmitTailLocal(entry, 2, frame);
         }
 
+        private bool TryEmitTupleApplyAlternatives(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom stop }, Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                        Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Literal result
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable value, Erlang.Pattern.Tuple
+                    {
+                        Items: [Erlang.Pattern.Variable module, Erlang.Pattern.Variable name, Erlang.Pattern.Variable extra]
+                    }],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable m, Expr.Variable f, Expr.List
+                        {
+                            Items: [Expr.Variable first, Expr.Literal one, Expr.Literal two,
+                            Expr.List { Items: [Expr.Variable item], Tail: null }], Tail: Expr.Variable rest
+                        }]
+                    } apply
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input, Erlang.Pattern.Variable payload, Erlang.Pattern.Variable options],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable target, Expr.Literal left, Expr.Literal right,
+                        Expr.List { Items: [Expr.Variable single], Tail: null }, Expr.Variable last]
+                    } fallback
+                }]
+                || !DistinctBindings(
+                    key,
+                    value,
+                    module,
+                    name,
+                    extra
+                ) || !DistinctBindings(input, payload, options)
+                || m.Name != module.Name || f.Name != name.Name || first.Name != key.Name
+                || item.Name != value.Name || rest.Name != extra.Name || !IsApplyBif(apply)
+                || target.Name != input.Name || single.Name != payload.Name || last.Name != options.Name
+                || !TryResolveOrdinaryCallTarget(fallback, out _))
+            {
+                return false;
+            }
+
+            int tuple = Label();
+            int other = Label();
+            owner.Op(ExactEqualTest, LabelTag, tuple);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(stop);
+            owner.EmitConstant(result.Value, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(tuple);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                3,
+                other
+            );
+
+            // Split the tuple projection around the cons chain. Only the
+            // tail must be available before constructing the argument list.
+            EmitOwnedRecordHeap(5 * ConsHeapWords, 3);
+            owner.EmitTuplePart(2, 2, 3);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 3, 1);
+            EmitBranchCons(() => owner.LiteralOperand(two.Value), 1, 1);
+            EmitBranchCons(() => owner.LiteralOperand(one.Value), 1, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), 1, 0);
+            owner.EmitTuplePart(2, 0, 1);
+            owner.EmitTuplePart(2, 1, 2);
+            owner.Op(Swap, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            EmitPreparedTail(apply, location);
+            Mark(other);
+            EmitOwnedRecordHeap(ConsHeapWords, 3);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 3);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                4
+            );
+            owner.EmitConstant(right.Value, 2);
+            owner.EmitConstant(left.Value, 1);
+            EmitPreparedTail(fallback, CallLocation(apply, location));
+
+            return true;
+        }
+
+        private bool TryEmitSharedListLookup(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List { Items: var elements, Tail: null }, MapPattern
+                    {
+                        Fields: [{ Key: Expr.Literal { Value: Atom field }, Value: Erlang.Pattern.Variable collection }]
+                    }],
+                    Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.AndAlso,
+                        Left: Expr.Call { Module: ListModuleNames.Module, Function: ListModuleNames.Member, DynamicRemote: false } member,
+                        Right: Expr.Call present
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List { Items: var fallback, Tail: null },
+                        Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Call absent
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                        Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Literal other
+                }]
+                || elements.Count < 2 || elements.Count != fallback.Count
+                || elements[0] is not Erlang.Pattern.Variable key || elements[^1] is not Erlang.Pattern.Variable saved
+                || fallback[^1] is not Erlang.Pattern.Variable value || IsWildcard(value)
+                || !elements.Skip(1).SkipLast(1).All(IsWildcard) || !fallback.SkipLast(1).All(IsWildcard)
+                || !DistinctBindings(key, saved, collection) || !MatchesVariables(member.Arguments, key, collection)
+                || !MatchesVariables(present.Arguments, saved) || !MatchesVariables(absent.Arguments, value)
+                || !HasOrdinaryClosedTryTarget(present) || !HasOrdinaryClosedTryTarget(absent))
+            {
+                return false;
+            }
+
+            int miss = Label();
+            int skip = Label();
+            int reject = Label();
+            // Match the common list spine once. Only the two used heads
+            // survive, and only the last one is live across the predicate.
+            owner.EmitNonemptyList(0, reject);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            for (int i = 1; i < elements.Count - 1; i++)
+            {
+                owner.EmitNonemptyList(0, reject);
+                owner.Op(GetTail, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.EmitNonemptyList(0, reject);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                0
+            );
+            owner.Op(IsNil, LabelTag, reject);
+            if (owner.ReadResultAlternatives()?.ProvesProperConsAlternative((function.Name, function.Arity), 0) == true)
+            {
+                owner.EmitTypedRegister(0, ProperListTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+            owner.Op(IsMap, LabelTag, skip);
+            owner.Operand(XRegisterTag, 1);
+            EmitKnownMapFields(
+                XRegisterTag,
+                1,
+                skip,
+                (field, XRegisterTag, 1)
+            );
+            EmitFrameAllocation(4, 1);
+            SaveOutgoingX(3, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            var at = EmitBranchCall(member, location);
+            owner.Op(ExactEqualTest, LabelTag, miss);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(Term.A(ErlangBooleanAtoms.True));
+            ReloadOutgoingY(0, 0);
+            EmitBranchTail(present, 1, at);
+            Mark(miss);
+            owner.EmitConstant(Term.A(ErlangBooleanAtoms.False), 0);
+            owner.EmitFrameReturn(1);
+            Mark(skip);
+            owner.MoveToX0(XRegisterTag, 3);
+            EmitPreparedTail(absent, at);
+            Mark(reject);
+            owner.EmitConstant(other.Value, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitCapturedListReduction(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null

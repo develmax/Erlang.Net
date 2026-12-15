@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2274 projects only the required heads along a common list prefix and keeps the final element alive across the membership predicate. [Validation](validation/part-2274-list-apply-alternatives/README.md).
+
 Part 2273 keeps the key and list across the producer call, discards both after constructing the callback and requires closed caller evidence before removing a cons test. [Validation](validation/part-2273-captured-reductions/README.md).
 
 Part 2272 partitions tuple arities before frame allocation, preserving the original selector for the catch-all. A protected read and the later update each retain their own badrecord location. [Validation](validation/part-2272-variant-continuations/README.md).
