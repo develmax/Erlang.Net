@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=checked_carrier,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+R=[{info,{name,data}}],{false,R,none}=M:go(R,#{policy=>reject}),N=node(),{N,R,none}=M:go(R,#{policy=>here}),
+{direct,R,yes}=M:go(R,#{hit=>direct,policy=>reject,mode=>yes}),
+{{{data,no},name,data},R,none}=M:go(R,#{}),
+try M:go(R,#{policy=>{missing_dispatch,f,[]}}) of _->halt(2) catch error:undef:St->[{missing_dispatch,f,[{data,no},name,data],_}|_]=St end,
+try M:go([],#{}) of _->halt(3) catch error:{badmatch,undefined}->ok end,io:format("ok~n"),halt().

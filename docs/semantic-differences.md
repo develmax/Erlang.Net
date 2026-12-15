@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2276 removes tuple tests in closed consumers only when all incoming paths check the same alias. Escaped targets retain failure paths. [Validation](validation/part-2276-checked-carriers/README.md).
+
 Part 2275 delays the product until after recursion while preserving conversion order. A direct badmatch needs no temporary slot if the normal successor overwrites it immediately. [Validation](validation/part-2275-delayed-input-products/README.md).
 
 Part 2274 projects only the required heads along a common list prefix and keeps the final element alive across the membership predicate. [Validation](validation/part-2274-list-apply-alternatives/README.md).

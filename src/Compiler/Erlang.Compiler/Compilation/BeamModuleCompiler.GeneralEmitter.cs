@@ -1993,6 +1993,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitCheckedActionPaths(function, owner.nextLabel - 2)
                 || TryEmitTupleApplyAlternatives(function)
                 || TryEmitSharedListLookup(function)
+                || TryEmitCheckedCarrierPipeline(function)
+                || TryEmitCheckedCarrierChoices(function)
                 || TryEmitComputedConsArgument(function)
                 || TryEmitCapturedListReduction(function)
                 || TryEmitOptionalListLookup(function)

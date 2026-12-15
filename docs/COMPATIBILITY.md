@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2276 aligns diameter_dist route_session/2 and default/4. The complete image still differs. [Validation](validation/part-2276-checked-carriers/README.md).
+
 Part 2275 aligns diameter_dist init/1 and its mapper. The complete image still differs. [Validation](validation/part-2275-delayed-input-products/README.md).
 
 Part 2274 aligns diameter_dist dispatch/3 and node_of_session_id/2. The complete image still differs. [Validation](validation/part-2274-list-apply-alternatives/README.md).

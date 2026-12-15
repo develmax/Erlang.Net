@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with diameter_dist counted tails and binary scanning among 16 candidates. [Validation](validation/part-2276-checked-carriers/README.md).
+
 Continue with diameter_dist routing and binary splitting among 16 candidates. [Validation](validation/part-2275-delayed-input-products/README.md).
 
 Continue with diameter_dist routing and binary splitting among 16 candidates. [Validation](validation/part-2274-list-apply-alternatives/README.md).
