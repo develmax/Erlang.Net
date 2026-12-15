@@ -47,6 +47,46 @@ internal sealed partial class BeamModuleCompiler
             or GetTupleElement or GetHead or GetTail or RemoveMessage or FloatMove or FloatConvert or Swap or MakeFun
         || next.Definition.Opcode is PutMapAssoc or PutMapExact && next.Operands[0].Kind == BeamOperandParameters.Failure;
 
+    // beam_jump:classify_labels/3 assigns a monotonically increasing
+    // region number at each handler boundary. A shared label has the
+    // set of all incoming regions, not the region of its physical block.
+    private static Dictionary<int, HashSet<int>> ReadLineScopes(
+        IReadOnlyList<BeamInstruction> body, int start, int end)
+    {
+        var scopes = new Dictionary<int, HashSet<int>>();
+        int region = 0;
+        for (int index = start; index < end; index++)
+        {
+            var instruction = body[index];
+            byte opcode = instruction.Definition.Opcode;
+            if (opcode is TryEnter or CatchEnter or CatchEnd or TryEnd or TryCase or TryCaseEnd)
+            {
+                region++;
+            }
+
+            // Local calls name a function entry, not a branch target.
+            if (opcode is Label or LocalCall or TailLocalCall or TailLocalCallWithFrame)
+            {
+                continue;
+            }
+            foreach (var target in instruction.Operands)
+            {
+                if (target.Kind != BeamOperandParameters.Label || target.Value.IsZero)
+                {
+                    continue;
+                }
+                int label = (int)target.Value;
+                if (!scopes.TryGetValue(label, out var incoming))
+                {
+                    scopes[label] = incoming = [];
+                }
+                incoming.Add(region);
+            }
+        }
+
+        return scopes;
+    }
+
     private ReadOnlyMemory<byte> RemoveRepeatedLines(ReadOnlyMemory<byte> code, int labelCount) =>
         RemoveRepeatedCodeLocations(code, labelCount, removeCallLocations: true);
 
@@ -114,24 +154,28 @@ internal sealed partial class BeamModuleCompiler
             // beam_jump adds the label's incoming exception scopes only to
             // lines still outside the block. beam_z compares the annotated
             // locations before beam_asm drops the scope from the line table.
-            var targets = hasHandler
-                ? body.Skip(start).Take(end - start).SelectMany(instruction => instruction.Operands)
-                    .Where(operand => operand.Kind == BeamOperandParameters.Label)
-                    .Select(operand => operand.Value).ToHashSet()
-                : null;
-            bool hasScope = false;
-            bool previousScoped = false;
+            // Only the trailing exception blocks already have their final
+            // order. A normal continuation may be threaded or moved later.
+            int suffix = hasHandler ? FindTrailingExceptionBlocks(body, start, end) : end;
+            var scopes = hasHandler ? ReadLineScopes(body, start, end) : null;
+            HashSet<int>? currentScope = null;
+            HashSet<int>? previousScope = null;
             int? previousLine = null;
             for (int index = start; index < end; index++)
             {
                 BeamInstruction instruction = body[index];
                 byte opcode = instruction.Definition.Opcode;
-                if (opcode is DebugLine or ExecutableLine || hasHandler && opcode is Label or FunctionInfo)
+                if (opcode is DebugLine or ExecutableLine || hasHandler && opcode == FunctionInfo)
                 {
                     previousLine = null;
-                    if (opcode == Label)
+                    previousScope = null;
+                }
+                else if (opcode == Label && scopes is not null)
+                {
+                    currentScope = scopes.GetValueOrDefault((int)instruction.Operands[0].Value);
+                    if (index <= suffix || currentScope is null || previousScope is null)
                     {
-                        hasScope = targets?.Contains(instruction.Operands[0].Value) == true;
+                        previousLine = null;
                     }
                 }
                 else if (opcode == Line)
@@ -142,8 +186,11 @@ internal sealed partial class BeamModuleCompiler
                         || removeCallLocations && !hasHandler && !hasExecutionMarkers && index + 1 < end
                             && (body[index + 1].Definition.Opcode is TailLocalCall or TailLocalCallWithFrame
                                 || safeImports.Count > 0 && CanDropSafeCallLine(body, index + 1, safeImports));
-                    bool scoped = hasScope && index + 1 < end && !EmbedsSourceLocation(body[index + 1]);
-                    if (redundantCallLine || (removeCallLocations || !hasHandler) && line == previousLine && scoped == previousScoped)
+                    var scope = currentScope is not null && index + 1 < end && !EmbedsSourceLocation(body[index + 1])
+                        ? currentScope : null;
+                    bool sameScope = scope == previousScope
+                        || scope is not null && previousScope is not null && scope.SetEquals(previousScope);
+                    if (redundantCallLine || (removeCallLocations || !hasHandler) && line == previousLine && sameScope)
                     {
                         output.Write(code.Span[copied..instruction.Offset]);
                         copied = body[index + 1].Offset;
@@ -154,7 +201,7 @@ internal sealed partial class BeamModuleCompiler
                     if (!redundantCallLine)
                     {
                         previousLine = line;
-                        previousScoped = scoped;
+                        previousScope = scope;
                     }
                 }
             }

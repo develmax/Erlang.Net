@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2272 aligns eunit_server server_command/3. The complete eunit_server image now matches. [Validation](validation/part-2272-variant-continuations/README.md).
+
 Part 2271 aligns eunit_server main/1. The complete image still differs. [Validation](validation/part-2271-receive-route-columns/README.md).
 
 Part 2270 aligns eunit_server server_start/2. The complete image still differs. [Validation](validation/part-2270-protected-tail-entry/README.md).

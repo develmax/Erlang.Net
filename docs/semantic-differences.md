@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2272 partitions tuple arities before frame allocation, preserving the original selector for the catch-all. A protected read and the later update each retain their own badrecord location. [Validation](validation/part-2272-variant-continuations/README.md).
+
 Part 2271 keeps the message available until a row commits, including failure of a guard on a saved record. A proven boolean predicate permits a two-way branch. [Validation](validation/part-2271-receive-route-columns/README.md).
 
 Part 2270 keeps the handler active only for the protected call. A failed result test outside the handler preserves try_clause. [Validation](validation/part-2270-protected-tail-entry/README.md).

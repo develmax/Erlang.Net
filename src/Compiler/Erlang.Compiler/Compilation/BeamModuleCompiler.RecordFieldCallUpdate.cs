@@ -462,6 +462,484 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // A variant column can be selected before opening any branch
+        // frame. Only project the common payload before a multi-tag switch.
+        // Delay all writes until every row has a plan and the fallback can
+        // still consume the unmodified selector.
+        private bool TryEmitVariantContinuations(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Arity != 3 || function.Clauses.Count < 4
+                || function.Clauses[^1] is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable dest, Pattern.Variable selector, Pattern.Variable initial],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Call
+                        {
+                            Arguments: [Expr.Variable address, Expr.Tuple
+                            {
+                                Items: [Expr.Literal outer,
+                            Expr.Tuple { Items: [Expr.Literal inner, Expr.Variable original] }]
+                            }]
+                        } reply,
+                        Expr.Call last]
+                    }
+                }
+                || !DistinctBindings(dest, selector, initial) || dest.Name != address.Name || selector.Name != original.Name
+                || !MatchesVariables(last.Arguments, initial) || !HasOrdinaryClosedTryTarget(reply) || !HasOrdinaryClosedTryTarget(last))
+            {
+                return false;
+            }
+
+            var rows = new Dictionary<(int Width, Atom Tag), Func<bool, Action>>();
+            var errors = new List<Action<int>>();
+            var cold = new List<int>();
+            Func<Action>? atom = null;
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Pattern.Variable peer, var pattern, Pattern.Variable state],
+                        Body: Expr.Sequence sequence
+                    } || !DistinctBindings(peer, state))
+                {
+                    return false;
+                }
+
+                if (pattern is Pattern.Literal { Value: Atom literal })
+                {
+                    if (atom is not null || PlanProtectedVariant(
+                        sequence,
+                        peer,
+                        state,
+                        literal,
+                        errors,
+                        cold
+                    ) is not { } plan)
+                    {
+                        return false;
+                    }
+
+                    atom = plan;
+                    continue;
+                }
+
+                if (pattern is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable payload, ..] } tuple
+                    || !DistinctBindings(peer, payload, state)
+                    || tuple.Items.Skip(2).Any(item => !IsWildcard(item)
+                        && !(item is Pattern.Variable unused && DistinctBindings(
+                            peer,
+                            payload,
+                            state,
+                            unused
+                        )
+                            && !LocalFunctionEntries.Walk(sequence).OfType<Expr.Variable>().Any(use => use.Name == unused.Name)))
+                    || tuple.Items.Skip(2).OfType<Pattern.Variable>().Where(v => !IsWildcard(v))
+                        .GroupBy(v => v.Name).Any(group => group.Count() != 1))
+                {
+                    return false;
+                }
+
+                var emit = PlanVariantEffect(
+                    sequence,
+                    peer,
+                    state,
+                    payload
+                )
+                    ?? PlanVariantChoice(
+                        sequence,
+                        peer,
+                        state,
+                        payload,
+                        errors,
+                        cold
+                    );
+                if (emit is null || !rows.TryAdd((tuple.Items.Count, tag), emit))
+                {
+                    return false;
+                }
+            }
+
+            if (atom is null || rows.Keys.Select(k => k.Width).Distinct().Count() < 2)
+            {
+                return false;
+            }
+
+            var tables = rows.GroupBy(row => row.Key.Width).OrderByDescending(group => group.Key).Select(group =>
+            {
+                int entry = Label();
+                bool shared = group.Count() > 1;
+                var arms = group.OrderByDescending(row => row.Key.Tag, AtomDispatchOrder)
+                    .Select(row => (row.Key.Tag, Target: shared ? Label() : entry, Emit: row.Value(shared))).ToArray();
+
+                return (Width: group.Key, Entry: entry, Arms: arms);
+            }).ToArray();
+            int scalar = Label();
+            var emitAtom = atom();
+            int fallback = Label();
+            cold.Add(fallback);
+            foreach (var _ in errors)
+            {
+                cold.Add(Label());
+            }
+
+            owner.EmitTupleArityDispatch(
+                fallback,
+                tables.Reverse().Select(t => (t.Width, t.Entry)).ToArray(),
+                register: 1,
+                typeFailure: scalar
+            );
+            foreach (var table in tables)
+            {
+                Mark(table.Entry);
+                owner.EmitTuplePart(1, 0, 3);
+                if (table.Arms.Length == 1)
+                {
+                    owner.EmitAtomTest(3, table.Arms[0].Tag.Name, fallback);
+                    table.Arms[0].Emit();
+                    continue;
+                }
+
+                owner.EmitTuplePart(1, 1, 4);
+                EmitAtomMatrixSelection(3, fallback, table.Arms.Reverse().Select(arm => (arm.Tag, arm.Target)));
+                foreach (var arm in table.Arms)
+                {
+                    Mark(arm.Target);
+                    arm.Emit();
+                }
+            }
+
+            Mark(scalar);
+            emitAtom();
+            Mark(fallback);
+            EmitFrameAllocation(3, 1, 6);
+            SaveOutgoingX(2, 0);
+            foreach (var tag in new[] { inner, outer })
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                owner.LiteralOperand(tag.Value);
+                owner.Operand(XRegisterTag, 1);
+            }
+            EmitReplyContinuation(reply, last, location);
+            for (int i = 0; i < errors.Count; i++)
+            {
+                errors[i](cold[i + 1]);
+            }
+
+            return true;
+        }
+
+        private void EmitReplyContinuation(Expr.Call reply, Expr.Call last, BeamSourceLocation previous)
+        {
+            EmitBranchCall(reply, previous);
+            ReloadOutgoingY(0, 0);
+            EmitTerminalCallTail(
+                last,
+                null,
+                true,
+                1
+            );
+        }
+
+        private Func<bool, Action>? PlanVariantEffect(
+            Expr.Sequence sequence,
+            Pattern.Variable peer,
+            Pattern.Variable state,
+            Pattern.Variable payload
+        )
+        {
+            if (sequence.Items is not [
+                Expr.Match { Pattern: Pattern.Variable next, Value: Expr.Call effect },
+                Expr.Call { Arguments: [Expr.Variable recipient, Expr.Literal constant] } reply,
+                Expr.Call last]
+                || !DistinctBindings(
+                    peer,
+                    state,
+                    payload,
+                    next
+                ) || recipient.Name != peer.Name
+                || !MatchesVariables(effect.Arguments, payload, state) || !MatchesVariables(last.Arguments, next)
+                || !TryResolveOrdinaryCallTarget(effect, out _) || !HasOrdinaryClosedTryTarget(reply) || !HasOrdinaryClosedTryTarget(last))
+            {
+                return null;
+            }
+
+            return shared => () =>
+            {
+                EmitFrameAllocation(shared ? 5 : 3, 1);
+                SaveOutgoingX(0, 0);
+                if (!shared)
+                {
+                    owner.EmitTuplePart(1, 1, 0);
+                }
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+                if (shared)
+                {
+                    owner.MoveToX0(XRegisterTag, 4);
+                }
+                var at = EmitBranchCall(effect, location);
+                owner.Op(Swap, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitConstant(constant.Value, 1);
+                EmitReplyContinuation(reply, last, at);
+            };
+        }
+
+        private Func<bool, Action>? PlanVariantChoice(
+            Expr.Sequence sequence,
+            Pattern.Variable peer,
+            Pattern.Variable state,
+            Pattern.Variable payload,
+            List<Action<int>> errors,
+            List<int> cold
+        )
+        {
+            if (sequence.Items is not [
+                Expr.Match
+                {
+                    Pattern: Pattern.Variable token, Value: Expr.Call
+                    { Function: AutoImportNames.MakeRef, Arguments: [], DynamicRemote: false } create
+                },
+                Expr.Match
+                {
+                    Pattern: Pattern.Variable next, Value: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Literal option, Expr.RecordAccess { Value: Expr.Variable input } access] } test,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Call yes },
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }], Body: Expr.Call no }]
+                    }
+                },
+                Expr.Call { Arguments: [Expr.Variable recipient, Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable result] }] } reply,
+                Expr.Call last]
+                || !DistinctBindings(
+                    peer,
+                    state,
+                    payload,
+                    token,
+                    next
+                ) || input.Name != payload.Name || token.Name != result.Name
+                || recipient.Name != peer.Name || !owner.ResolvesErlangBif(create) || !TryResolveOrdinaryCallTarget(test, out _)
+                || !MatchesVariables(
+                    yes.Arguments,
+                    payload,
+                    peer,
+                    token,
+                    state
+                ) || !MatchesVariables(
+                    no.Arguments,
+                    payload,
+                    peer,
+                    token,
+                    state
+                )
+                || !MatchesVariables(last.Arguments, next) || !HasOrdinaryClosedTryTarget(yes) || !HasOrdinaryClosedTryTarget(no)
+                || !HasOrdinaryClosedTryTarget(reply) || !HasOrdinaryClosedTryTarget(last))
+            {
+                return null;
+            }
+
+            return shared =>
+            {
+                int positive = Label();
+                int negative = Label();
+                int join = Label();
+                var at = CallLocation(test, location);
+                int unexpected = errors.Count + 1;
+                errors.Add(label => EmitBooleanCaseFailure(label, at));
+                int bad = errors.Count + 1;
+                errors.Add(label =>
+                {
+                    Mark(label);
+                    EmitSavedRecordFailure(access, 1);
+                });
+
+                return () =>
+                {
+                    EmitFrameAllocation(shared ? 5 : 3, 4);
+                    owner.EmitSlotKills([0]);
+                    if (!shared)
+                    {
+                        owner.EmitTuplePart(1, 1, 4);
+                    }
+                    SaveOutgoingX(4, 1);
+                    SaveOutgoingX(2, 2);
+                    SaveOutgoingX(0, 3);
+                    Call(create.Module, create.Function, 0);
+                    SaveOutgoingX(0, 0);
+                    owner.EmitRecordTest(
+                        cold[bad],
+                        YRegisterTag,
+                        1,
+                        Term.A(access.Name),
+                        access.Arity
+                    );
+                    EmitSavedRecordField(1, access.Index, 1);
+                    owner.EmitConstant(option.Value, 0);
+                    EmitBranchCall(test, location);
+                    EmitBooleanSelector(positive, negative, cold[unexpected]);
+                    EmitChoice(yes);
+                    JumpTo(join);
+                    Mark(negative);
+                    EmitChoice(no);
+                    Mark(join);
+                    EmitOwnedRecordHeap(3, 0);
+                    EmitMessagePair(tag, YRegisterTag, 0);
+                    ReloadOutgoingY(3, 0);
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        2,
+                        YRegisterTag,
+                        3
+                    );
+                    EmitRangeTrim(3, 1);
+                    EmitReplyContinuation(reply, last, owner.lastEmittedLine);
+                };
+
+                void EmitChoice(Expr.Call selected)
+                {
+                    ReloadOutgoingY(0, 2);
+                    ReloadOutgoingY(2, 3);
+                    ReloadOutgoingY(3, 1);
+                    ReloadOutgoingY(1, 0);
+                    owner.EmitSlotKills([1, 2]);
+                    EmitBranchCall(selected, at);
+                    SaveOutgoingX(0, 2);
+                }
+            };
+        }
+
+        private Func<Action>? PlanProtectedVariant(
+            Expr.Sequence sequence,
+            Pattern.Variable peer,
+            Pattern.Variable state,
+            Atom literal,
+            List<Action<int>> errors,
+            List<int> cold
+        )
+        {
+            if (sequence.Items is not [
+                Expr.Call { Arguments: [Expr.Variable recipient, var value] } reply,
+                Expr.Try
+                {
+                    After: null, Clauses.Count: 0,
+                    Body: Expr.Call { DynamicRemote: false, Arguments: [Expr.RecordAccess { Value: Expr.Variable source } access] } effect,
+                    Catches: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom kind },
+                        Pattern.Literal { Value: Atom reason }, var stack]
+                            }], Body: Expr.Literal
+                        }]
+                },
+                Expr.Call
+                {
+                    Arguments: [Expr.RecordUpdate
+                    {
+                        Value: Expr.Variable saved,
+                        Fields: [{ Value: Expr.Literal replacement } field]
+                    } update]
+                } last]
+                || !IsWildcard(stack) || peer.Name != recipient.Name || state.Name != source.Name || state.Name != saved.Name
+                || !AttributeLiteral.TryNormalizeConstant(value, out var response)
+                || !HasOrdinaryClosedTryTarget(reply) || !HasOrdinaryClosedTryTarget(last)
+                || !TryResolveOrdinaryCallTarget(effect, out _)
+                    && !(effect.Function == AutoImportNames.Unregister && owner.ResolvesErlangBif(effect)))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int caught = Label();
+                int join = Label();
+                int rethrow = Label();
+                int invalidRead = errors.Count + 1;
+                errors.Add(label =>
+                {
+                    Mark(label);
+                    EmitSavedRecordFailure(access, 0);
+                });
+                int invalidUpdate = errors.Count + 1;
+                errors.Add(label =>
+                {
+                    Mark(label);
+                    if (update.FailureSourceLine > 0)
+                    {
+                        owner.EmitLine(new(update.FailureSourceFile ?? location.File, update.FailureSourceLine));
+                    }
+                    owner.Op(BadRecord, YRegisterTag, 0);
+                });
+
+                return () =>
+                {
+                    owner.EmitAtomTest(1, literal.Name, cold[0]);
+                    EmitFrameAllocation(3, 2);
+                    owner.EmitSlotKills([1]);
+                    SaveOutgoingX(2, 0);
+                    owner.EmitConstant(response, 1);
+                    var previous = EmitBranchCall(reply, location);
+                    owner.Op(TryEnter, YRegisterTag, 1);
+                    owner.Operand(LabelTag, caught);
+                    owner.EmitRecordTest(
+                        cold[invalidRead],
+                        YRegisterTag,
+                        0,
+                        Term.A(access.Name),
+                        access.Arity
+                    );
+                    EmitSavedRecordField(0, access.Index, 0);
+                    EmitBranchCall(effect, previous);
+                    owner.Op(TryEnd, YRegisterTag, 1);
+                    JumpTo(join);
+                    Mark(caught);
+                    owner.Op(TryCase, YRegisterTag, 1);
+                    owner.EmitAtomTest(
+                        0,
+                        kind.Name,
+                        rethrow,
+                        AtomTypeBits
+                    );
+                    owner.EmitAtomTest(1, reason.Name, rethrow);
+                    Mark(join);
+                    // A caught error does not establish the record shape
+                    // on every predecessor. Check the update independently.
+                    owner.EmitRecordTest(
+                        cold[invalidUpdate],
+                        YRegisterTag,
+                        0,
+                        Term.A(update.Name),
+                        update.Arity
+                    );
+                    EmitOwnedRecordHeap(update.Arity + 1, 0);
+                    EmitOwnedRecordUpdate(
+                        update.Arity,
+                        YRegisterTag,
+                        0,
+                        0,
+                        [(field.Index, 0, 0, replacement.Value)]
+                    );
+                    EmitTerminalCallTail(
+                        last,
+                        null,
+                        true,
+                        2
+                    );
+                    Mark(rethrow);
+                    owner.Op(Raise, XRegisterTag, 2);
+                    owner.Operand(XRegisterTag, 1);
+                };
+            };
+        }
+
         // A pair whose first component is either an atom or a tagged
         // product has disjoint first-column constructors. Keep the entire
         // selector in X0 until all tests that can raise case_clause finish.
