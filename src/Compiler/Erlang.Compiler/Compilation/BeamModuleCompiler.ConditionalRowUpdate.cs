@@ -42,50 +42,292 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        // A fold may skip the reducer entirely. Prove the initial record
+        // and every successful step before removing the match on its result.
+        private bool ProducesRecord(Expr.Call call, string tag, int size)
+        {
+            if (!HasOrdinaryClosedTryTarget(call))
+            {
+                return false;
+            }
+
+            var producer = localFunctions[(call.Function, call.Arguments.Count)];
+            if (HasProvenRecordInput(
+                producer,
+                -1,
+                tag,
+                size
+            ))
+            {
+                return true;
+            }
+
+            return producer.Clauses is [
+            {
+                Patterns: [_, AliasPattern alias],
+                Body: Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.FoldLeft or ListModuleNames.FoldRight,
+                    DynamicRemote: false,
+                    Arguments: [Expr.FunctionReference { Arity: 2 } step, Expr.Variable initial, _]
+                }
+            }]
+                && ReadEventState(alias, out var seed, out var fields) && seed.Name == initial.Name
+                && fields.Count == size && fields[0] is Erlang.Pattern.Literal { Value: Atom name } && name.Name == tag
+                && localFunctions.TryGetValue((step.Name, 2), out var reducer)
+                && HasProvenRecordInput(
+                    reducer,
+                    -1,
+                    tag,
+                    size
+                );
+        }
+
+        private bool TryEmitGuardedRecordReply(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second,
+                            Erlang.Pattern.Variable third, Erlang.Pattern.Variable last],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Tuple pattern,
+                                Value: Expr.Match
+                                {
+                                    Pattern: Erlang.Pattern.Variable carrier,
+                                    Value: Expr.Call { Arguments: [Expr.Variable source, Expr.RecordConstruction { Wildcard: null } seed] } produce
+                                }
+                            },
+                            Expr.Case
+                            {
+                                Value: Expr.Call { Arguments: [Expr.Variable lookup, Expr.Variable a, Expr.Variable b] } query,
+                                Clauses: [
+                                {
+                                    Patterns: [AliasPattern alias],
+                                    Guard: Expr.RecordAccess { Value: Expr.Variable positive } flag,
+                                    Body: Expr.Sequence { Items: [Expr.Call effect, Expr.Variable kept] }
+                                },
+                                {
+                                    Patterns: [Erlang.Pattern.Tuple
+                                    {
+                                        Items: [
+                                            Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable payload]
+                                    }],
+                                    Guard: Expr.Unary
+                                    {
+                                        Operator: ErlangOperators.Not,
+                                        Operand: Expr.RecordAccess { Value: Expr.Variable negative } opposite
+                                    },
+                                    Body: Expr.Tuple { Items: [var outer, Expr.Tuple { Items: [var inner, Expr.Variable item] }] }
+                                },
+                                {
+                                    Patterns: [Erlang.Pattern.Literal { Value: Atom fallback }], Guard: null,
+                                    Body: Expr.Call { Arguments: [Expr.Variable forwarded] } tail
+                                }]
+                            }]
+                        }
+                    }]
+                || !DistinctBindings(
+                    first,
+                    second,
+                    third,
+                    last,
+                    carrier
+                )
+                || source.Name != last.Name || a.Name != first.Name || b.Name != third.Name
+                || positive.Name != carrier.Name || negative.Name != carrier.Name || forwarded.Name != carrier.Name
+                || flag.Index != opposite.Index || flag.Name != opposite.Name || flag.Arity != opposite.Arity
+                || flag.Arity != pattern.Items.Count || flag.Index < 1 || flag.Index >= flag.Arity
+                || !TryResolveOrdinaryCallTarget(query, out var target) || target is null or ErlangModuleNames.Module
+                || !HasOrdinaryClosedTryTarget(tail) || !TryResolveOrdinaryCallTarget(effect, out _)
+                || ReadConstantArguments(effect.Arguments) is not { Length: > 0 } constants || constants.Length >= FirstReservedXRegister
+                || !TryFoldSourceConstant(outer, out var wrapper) || !TryFoldSourceConstant(inner, out var reason)
+                || !ProducesRecord(produce, flag.Name, flag.Arity))
+            {
+                return false;
+            }
+
+            string[] names = [first.Name, second.Name, third.Name, last.Name];
+            var bound = new HashSet<string>(names, StringComparer.Ordinal) { carrier.Name };
+            if (ReadFreshRecordFields(pattern, bound, out var record) is not { Count: 1 } fields
+                || record.Name != flag.Name || !fields.TryGetValue(lookup.Name, out int column)
+                || !bound.Add(lookup.Name) || IsWildcard(payload) || bound.Contains(payload.Name) || item.Name != payload.Name
+                || !ReadEventState(alias, out var reply, out var parts) || !bound.Add(reply.Name) || IsWildcard(reply)
+                || kept.Name != reply.Name || parts is not [Erlang.Pattern.Literal { Value: Atom success }, Erlang.Pattern.Variable unused]
+                || !tag.Equals(success) || bound.Contains(unused.Name))
+            {
+                return false;
+            }
+
+            var elements = RecordExpressions.Create(seed).Items;
+            var inputs = new List<(int Register, Term? Constant)>();
+            foreach (var element in elements)
+            {
+                int x = element is Expr.Variable value ? Array.IndexOf(names, value.Name) : -1;
+                if (x >= 0)
+                {
+                    inputs.Add((x, null));
+                }
+                else if (TryFoldSourceConstant(element, out var literal))
+                {
+                    inputs.Add((-1, literal));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            // The two arguments live through the constructor. Each dies as
+            // the query is prepared, freeing slots for the record and result.
+            EmitFrameAllocation(function.Arity, 2, elements.Count + 1);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(0, 1);
+            owner.EmitTupleHeader(XRegisterTag, elements.Count, 1);
+            foreach (var input in inputs)
+            {
+                if (input.Constant is { } literal)
+                {
+                    owner.LiteralOperand(literal);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, input.Register);
+                }
+            }
+
+            owner.MoveToX0(XRegisterTag, 3);
+            var at = EmitBranchCall(produce, location);
+            owner.EmitTuplePart(0, column, 1);
+            ReloadOutgoingY(1, 3);
+            SaveOutgoingX(0, 1);
+            ReloadOutgoingY(0, 2);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                1
+            );
+            EmitFrameInitialization(0, 1);
+            at = EmitBranchCall(query, at);
+            SaveOutgoingX(0, 0);
+
+            int yes = Label();
+            int no = Label();
+            int scalar = Label();
+            int fail = Label();
+            owner.Op(IsTuple, LabelTag, scalar);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTaggedTuple, LabelTag, fail);
+            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(tag);
+            owner.EmitTuplePart(
+                1,
+                flag.Index,
+                0,
+                YRegisterTag
+            );
+            owner.EmitAtomSelection(
+                0,
+                fail,
+                ErlangBooleanAtoms.False,
+                no,
+                ErlangBooleanAtoms.True,
+                yes
+            );
+
+            Mark(yes);
+            for (int i = 1; i < constants.Length; i++)
+            {
+                owner.EmitConstant(constants[i], i);
+            }
+
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            EmitRangeTrim(1, 1);
+            owner.EmitConstant(constants[0], 0);
+            EmitBranchCall(effect, at);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+
+            Mark(no);
+            EmitOwnedRecordHeap(6, 0);
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                YRegisterTag
+            );
+            EmitCallbackPair(reason);
+            EmitCallbackPair(wrapper);
+            owner.EmitFrameReturn(2);
+
+            Mark(scalar);
+            owner.EmitAtomTest(0, fallback.Name, fail);
+            ReloadOutgoingY(1, 0);
+            EmitTailLocal(owner.LocalCallTarget(tail.Function, 1, entries[(tail.Function, 1)]), 1, 2);
+
+            Mark(fail);
+            owner.EmitLine(at);
+            owner.Op(CaseEnd, YRegisterTag, 0);
+
+            return true;
+        }
+
         private bool TryEmitConditionalRowUpdate(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [var pattern, Erlang.Pattern.Variable input],
-                    Body: Expr.Case
                     {
-                        Value: Expr.Call options, Clauses: [
+                        Guard: null, Patterns: [var pattern, Erlang.Pattern.Variable input],
+                        Body: Expr.Case
                         {
-                            Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable threshold, Erlang.Pattern.Variable list] }],
-                            Guard: Expr.GuardAlternatives
+                            Value: Expr.Call options, Clauses: [
                             {
-                                Items: [
-                                    Expr.Binary
+                                Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable threshold, Erlang.Pattern.Variable list] }],
+                                Guard: Expr.GuardAlternatives
                                 {
-                                    Operator: ErlangOperators.AndAlso, Left: var type, Right: Expr.Binary
-                                    { Operator: ErlangOperators.Greater, Left: Expr.Variable measured, Right: Expr.Literal { Value: Integer lower } }
-                                },
+                                    Items: [
+                                    Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.AndAlso, Left: var type, Right: Expr.Binary
+                                        { Operator: ErlangOperators.Greater, Left: Expr.Variable measured, Right: Expr.Literal { Value: Integer lower } }
+                                    },
                                     Expr.Binary { Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable tested, Right: var empty }]
-                            },
-                            Body: Expr.Sequence
-                            {
-                                Items: [
+                                },
+                                Body: Expr.Sequence
+                                {
+                                    Items: [
                                     Expr.Case { Value: Expr.Call { Arguments: [var option, Expr.Variable source] } enabled } branch,
                                     Expr.Match
-                                {
-                                    Pattern: Erlang.Pattern.Variable mapped, Value: Expr.Call
-                                    { Arguments: [Expr.Variable items, var configuration] } transform
-                                },
+                                    {
+                                        Pattern: Erlang.Pattern.Variable mapped, Value: Expr.Call
+                                        { Arguments: [Expr.Variable items, var configuration] } transform
+                                    },
                                     Expr.Tuple
-                                {
-                                    Items: [Expr.Literal { Value: Atom success }, Expr.RecordUpdate
-                                    { Value: Expr.Variable changed, Fields: [{ Index: var index, Value: Expr.Variable output }] } update]
-                                }]
-                            }
-                        },
-                        {
-                            Guard: null, Patterns: [Erlang.Pattern.Variable ignored],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom same }, Expr.Variable preserved] }
-                        }]
-                    }
-                }]
+                                    {
+                                        Items: [Expr.Literal { Value: Atom success }, Expr.RecordUpdate
+                                        { Value: Expr.Variable changed, Fields: [{ Index: var index, Value: Expr.Variable output }] } update]
+                                    }]
+                                }
+                            },
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Variable ignored],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom same }, Expr.Variable preserved] }
+                            }]
+                        }
+                    }]
                 || ReadEventRecord(pattern) is not { Alias: { } original, Fields.Count: 2 } row
                 || !DistinctBindings([input, original, threshold, list, mapped, .. row.Fields.Keys.Select(k => new Erlang.Pattern.Variable(k))])
                 || ignored.Name == input.Name || ignored.Name == original.Name || row.Fields.ContainsKey(ignored.Name)

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2284 reached 1368/1649 normalized functions. Whole files remain 33/48 and 429/429 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2284-guarded-replies/README.md).
+
 Part 2283 reached 1367/1649 normalized functions. Whole files remain 33/48 and 27/27 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2283-record-exits/README.md).
 
 Part 2282 reached 1365/1649 normalized functions. Whole files remain 33/48 and 135/135 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2282-protected-choices/README.md).

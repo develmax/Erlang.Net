@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with ct_gen_conn protected initialization, handle_info/2 and handle_call/3 among 15 candidates. [Validation](validation/part-2284-guarded-replies/README.md).
+
 Continue with ct_gen_conn guarded result dispatch and callback updates among 15 candidates. [Validation](validation/part-2283-record-exits/README.md).
 
 Continue with ct_gen_conn delayed record callback fields among 15 candidates. [Validation](validation/part-2282-protected-choices/README.md).

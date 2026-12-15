@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=lookup_result,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+K={n,a,k},put(K,{found,123}),{found,123}=M:check(a,d,k,{n,true}),{kept,match,[]}=erase(log),
+{error,{duplicate,123}}=M:check(a,d,k,{n,false}),undefined=get(log),
+try M:check(a,d,k,{n,invalid}) of _ -> halt(3) catch error:{case_clause,{found,123}}->ok end,
+put(K,false),{new,{ctx,k,n,a,d,true}}=M:check(a,d,k,{n,true}),put(K,other),
+try M:check(a,d,k,{n,true}) of _->halt(4) catch error:{case_clause,other}->ok end,io:format("ok~n"),halt().

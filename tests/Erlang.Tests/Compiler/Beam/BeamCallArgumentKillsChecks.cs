@@ -14814,6 +14814,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLookupResult = "Reuse dead input slots for the record and guarded reply without losing the case failure value.";
+
+    private static void VerifyLookupResult()
+    {
+        const string source = """
+            -module(lookup_result).
+            -export([check/4,find/3]).
+            -record(ctx,{key,name,address,data,enabled=true}).
+            check(Address,Data,Key,Options) ->
+                #ctx{name=Name} = C = make(Options,#ctx{key=Key,address=Address,data=Data}),
+                case ?MODULE:find(Name,Address,Key) of
+                    {found,_}=Hit when C#ctx.enabled ->
+                        note(kept,match,[]),
+                        Hit;
+                    {found,V} when not C#ctx.enabled ->
+                        {error,{duplicate,V}};
+                    false ->
+                        next(C)
+                end.
+            make({Name,Enabled},C) -> C#ctx{name=Name,enabled=Enabled}.
+            note(A,B,C) -> put(log,{A,B,C}).
+            next(C) -> {new,C}.
+            find(Name,Address,Key) -> get({Name,Address,Key}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "lookup_result.erl"));
+        var check = Body("check");
+        if (Value(Items(check.First(i => Opcode(i) == AllocateHeap), "Operands").First()) != 2
+            || check.Count(i => Opcode(i) == TrimFrame) != 1
+            || check.Count(i => Opcode(i) == CaseEnd) != 1
+            || check.Count(i => Opcode(i) == SelectValue) != 1)
+        {
+            throw new InvalidOperationException(WrongLookupResult);
+        }
+
+        var unknown = source.Replace("C#ctx{name=Name,enabled=Enabled}", "get({Name,Enabled,C})", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(unknown, "lookup_result.erl"));
+        if (Body("check").Count(i => Opcode(i) == IsTaggedTuple) < 2)
+        {
+            throw new InvalidOperationException(WrongLookupResult);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRecordExit = "Keep the record across effects and release the last projection into its dead input.";
 
     private static void VerifyRecordExit()
@@ -18646,6 +18697,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySignalChoices();
         VerifyProtectedChoices();
         VerifyRecordExit();
+        VerifyLookupResult();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
