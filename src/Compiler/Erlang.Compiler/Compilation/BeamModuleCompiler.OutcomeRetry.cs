@@ -68,8 +68,210 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitFrameReturn(frame);
         }
 
+        // Only normal returns of a local call enter the continuation.
+        // A final match proves its literal value on success. Every catch
+        // must independently prove the same alternative before we reuse it.
+        private Term? ReadRetryAlternative(Expr.Call call, Atom accepted)
+        {
+            if (call.Module is not null || call.DynamicRemote
+                || !localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var target)
+                || owner.IsDeclaredNative((target.Name, target.Arity)))
+            {
+                return null;
+            }
+
+            Term? rejected = null;
+            foreach (var clause in target.Clauses)
+            {
+                if (!Check(clause.Body))
+                {
+                    return null;
+                }
+            }
+
+            return rejected;
+
+            bool Check(Expr body)
+            {
+                switch (body)
+                {
+                    case Expr.Sequence { Items.Count: > 0 } sequence:
+                        return Check(sequence.Items[^1]);
+                    case Expr.Block block:
+                        return Check(block.Body);
+                    case Expr.Case choice:
+                        return choice.Clauses.All(row => Check(row.Body));
+                    case Expr.If branches:
+                        return branches.Clauses.All(row => Check(row.Body));
+                    case Expr.Try { Clauses.Count: 0, After: null } region:
+                        return Check(region.Body) && region.Catches.All(row => Check(row.Body));
+                    case Expr.Match { Pattern: Pattern.Literal matched }:
+                        return Record(matched.Value);
+                    default:
+                        return TryFoldSourceConstant(body, out var value) && Record(value);
+                }
+            }
+
+            bool Record(Term value)
+            {
+                if (value.Equals(accepted))
+                {
+                    return true;
+                }
+
+                rejected ??= value;
+
+                return value is TupleTerm && TermOrder.Compare(value, rejected, exact: true) == 0;
+            }
+        }
+
+        private bool TryEmitClassifiedRetry(FunctionDefinition function)
+        {
+            if (function.Arity != 2 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || recursiveClosure is not null || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, 2)) || !entries.TryGetValue((function.Name, 2), out int entry)
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable rest }, Pattern.Variable state],
+                    Body: Expr.Case { Value: Expr.Call { Module: null, DynamicRemote: false } classify } decision
+                },
+                { Guard: null, Patterns: [var nil, Pattern.Variable final], Body: Expr.Variable result }]
+                || !DistinctBindings(item, rest, state) || !DistinctBindings(final) || final.Name != result.Name
+                || !IsEmptyListPattern(nil) || !MatchesVariables(classify.Arguments, item)
+                || decision.Clauses.Count < 3)
+            {
+                return false;
+            }
+
+            var routes = new SortedDictionary<Atom, (Expr.Call? Step, Term? Alternative)>(AtomDispatchOrder);
+            Atom? accepted = null;
+            foreach (var arm in decision.Clauses)
+            {
+                if (arm is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom key }] } || routes.ContainsKey(key))
+                {
+                    return false;
+                }
+                if (arm.Body is Expr.Call { Module: null, DynamicRemote: false } skip && skip.Function == function.Name
+                    && MatchesVariables(skip.Arguments, rest, state))
+                {
+                    routes.Add(key, (null, null));
+                    continue;
+                }
+
+                if (arm.Body is not Expr.Case
+                    {
+                        Value: Expr.Call step, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom ok }], Body: Expr.Literal success },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable reason],
+                            Body: Expr.Call { Module: null, DynamicRemote: false } retry
+                        }]
+                    }
+                    || !DistinctBindings(
+                        item,
+                        rest,
+                        state,
+                        reason
+                    ) || !ok.Equals(success.Value)
+                    || !MatchesVariables(step.Arguments, item) || !TryResolveOrdinaryCallTarget(step, out _)
+                    || retry.Function != function.Name || !MatchesVariables(retry.Arguments, rest, reason)
+                    || accepted is not null && !accepted.Equals(ok))
+                {
+                    return false;
+                }
+
+                accepted = ok;
+                routes.Add(key, (step, ReadRetryAlternative(step, ok)));
+            }
+
+            // A proven finite domain permits the first sorted key to be the
+            // default edge. The final test falls through to the shared success.
+            var keys = routes.Keys.ToArray();
+            if (accepted is null || routes[keys[0]] is not { Step: not null, Alternative: null }
+                || !HasFiniteChoice(classify, keys))
+            {
+                return false;
+            }
+
+            int failure = owner.nextLabel - 2;
+            int empty = Label();
+            int done = Label();
+            int again = Label();
+            int[] destinations = keys.Select(_ => Label()).ToArray();
+            owner.EmitNonemptyList(0, empty);
+            EmitFrameAllocation(2, 3);
+            SaveOutgoingX(1, 2);
+            owner.EmitListParts(
+                0,
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            ReloadOutgoingY(1, 0);
+            var at = EmitBranchCall(classify, location);
+            owner.instructions.WriteByte(SelectValue);
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.EmitMembershipSelectTable(destinations[0], keys.Select((key, index) => ((Term)key, destinations[index])).Skip(1).ToArray());
+            for (int index = keys.Length - 1; index >= 0; index--)
+            {
+                Mark(destinations[index]);
+                var (step, alternative) = routes[keys[index]];
+                if (step is null)
+                {
+                    ReloadOutgoingY(2, 1);
+                    ReloadOutgoingY(0, 0);
+                    EmitTailLocal(entry, 2, 3);
+                    continue;
+                }
+
+                ReloadOutgoingY(1, 0);
+                owner.EmitSlotKills([1, 2]);
+                EmitBranchCall(step, at);
+                if (alternative is not null)
+                {
+                    owner.Op(ExactNotEqualTest, LabelTag, done);
+                    owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+                    owner.LiteralOperand(accepted);
+                    owner.EmitConstant(alternative, 1);
+                    ReloadOutgoingY(0, 0);
+                    EmitTailLocal(entry, 2, 3);
+                }
+                else
+                {
+                    EmitColumnComparison(0, accepted, again);
+                    if (index != 0)
+                    {
+                        JumpTo(done);
+                    }
+                }
+            }
+            Mark(done);
+            owner.EmitFrameReturn(3);
+            Mark(again);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitTailLocal(entry, 2, 3);
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitOutcomeRetry(FunctionDefinition function)
         {
+            if (TryEmitClassifiedRetry(function))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
                 {
                     Guard: null, Patterns: [

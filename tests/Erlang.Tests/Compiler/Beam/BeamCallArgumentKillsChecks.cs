@@ -16730,6 +16730,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetryRows = "Use the finite selector domain and keep the previous result only on the skip edge.";
+
+    private static void VerifyRetryRows()
+    {
+        const string source = """
+            -module(retry_rows).
+            -on_load(init/0).
+            -export([scan/2,class/1,step/1]).
+            scan([Row|Rows],Initial) ->
+                case select(Row) of
+                    miss -> scan(Rows,Initial);
+                    batch ->
+                        case many(Row) of
+                            done -> done;
+                            Err -> scan(Rows,Err)
+                        end;
+                    single ->
+                        case one(Row) of
+                            done -> done;
+                            Err -> scan(Rows,Err)
+                        end
+                end;
+            scan([],Initial) -> Initial.
+            init() -> ok.
+            select(Row) ->
+                case ?MODULE:class(Row) of
+                    none -> miss;
+                    a -> batch;
+                    b -> single
+                end.
+            many(Row) -> ?MODULE:step(Row).
+            one(Row) ->
+                try
+                    {ok,Value} = ?MODULE:step(Row),
+                    done = ?MODULE:step(Value)
+                catch _:_ -> {fail,wrong}
+                end.
+            class({Type,_}) -> Type.
+            step({_,Value}) -> Value;
+            step(Value) -> Value.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "retry_rows.erl"));
+        var body = Body("scan");
+        int frame = Array.FindIndex(body, op => Opcode(op) == Allocate);
+        if (frame < 0 || Array.FindIndex(body, op => Opcode(op) == GetList) <= frame
+            || !body.Any(op => Opcode(op) == ExactNotEqualTest)
+            || body.Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongRetryRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRetryRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24348,6 +24410,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedRecord();
         VerifySharedDispatch();
         VerifyWidthCases();
+        VerifyRetryRows();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

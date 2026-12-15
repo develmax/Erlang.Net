@@ -1,5 +1,7 @@
 # Next steps
 
+Audit guarded projection from stack frames and the map default continuation. [Validation](validation/part-2383-finite-retry/README.md).
+
 Track private return sets through recursive list dispatch. [Validation](validation/part-2382-length-continuations/README.md).
 
 Derive finite return sets across local calls before recursive list dispatch. [Validation](validation/part-2381-disjoint-payloads/README.md).

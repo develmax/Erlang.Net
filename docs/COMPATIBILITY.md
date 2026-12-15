@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2383 checks the following behavior. The fixture exercises skip, success, replacement, failed matches, an unknown classifier and an improper tail. The public path covers an empty list, a missing file, a non-certificate file and an empty directory. [Validation](validation/part-2383-finite-retry/README.md).
+
 Part 2382 checks the following behavior. The fixture covers prefix and suffix placement, equal lengths, integer conversion, excess width and a negative repeat count. The two public checks exercise logger handler startup and cleanup plus connection termination and file closing. [Validation](validation/part-2382-length-continuations/README.md).
 
 Part 2381 checks the following behavior. The fixture covers a shared record, rejected shapes, separate inner and outer case_clause errors, conditional results, distinct call arms and unmatched payloads. Public load/1 checks missing, non-certificate and directory paths. [Validation](validation/part-2381-disjoint-payloads/README.md).
