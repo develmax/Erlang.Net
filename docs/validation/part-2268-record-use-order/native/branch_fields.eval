@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=branch_fields,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+S={store,[{a,true},{cb,false}],[{"bc",true},{"yx",false},{"z",false}],[], "yx",undefined},
+true=M:check(a,S),true=M:check(cb,S),true=M:check("xy",S),false=M:check("z",S),
+try M:check(a,bad) of _->halt(3) catch error:{badrecord,bad}->ok end,
+try M:check(z,S) of _->halt(4) catch error:{badarg,undefined}->ok end,io:format("ok~n"),halt().

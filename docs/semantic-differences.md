@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2268 places record checks after earlier effects, preserves badarg for nonboolean results and drops the last saved field only after projection. [Validation](validation/part-2268-record-use-order/README.md).
+
 Part 2267 checks the entire nested shape before overwriting a case selector. Only a proven fresh producer on every emitted edge allows a destructive update. [Validation](validation/part-2267-nested-variant-rows/README.md).
 
 Part 2266 shares a continuation for a discarded guarded local call and atom fallback. Entry registers are used only before any prior effects. [Validation](validation/part-2266-guarded-effect-joins/README.md).

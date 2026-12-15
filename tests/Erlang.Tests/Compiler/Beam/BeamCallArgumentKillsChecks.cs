@@ -14774,6 +14774,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFieldUseOrder = "Record tests must follow earlier effects and dominate later projections.";
+
+    private static void VerifyFieldUseOrder()
+    {
+        const string source = """
+            -module(field_lifetime).
+            -export([run/4,check/2,check_earlier/2]).
+            -record(task,{a,b,options}).
+            -record(store,{a,b,items,c,d}).
+            run(Job,Peer,Ref,St) ->
+                Peer ! {started,Ref},
+                Order = proplists:get_value(order,Job#task.options,default),
+                effect(Job#task.a,Order,Job#task.b,Ref,Job#task.options),
+                St#store{items=dict:store(Ref,Peer,St#store.items)}.
+            effect(A,O,B,R,L) -> put(saved,{A,O,B,R,L}).
+            check(K,S) when is_atom(K) ->
+                lists:member(K,S#store.a) orelse
+                    check(atom_to_list(K),S);
+            check(K,S) ->
+                lists:member(lists:reverse(K),S#store.b) orelse
+                    compare(lists:reverse(S#store.c),K).
+            compare(A,B) -> A =:= B.
+            check_earlier(K,S) -> lists:reverse(K),S#store.a.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "field_lifetime.erl"));
+        var run = Body("run");
+        if (run.Count(i => Opcode(i) == BadRecord) != 2
+            || !run.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 3)
+            || Body("check").Count(i => Opcode(i) == BadRecord) != 2
+            || !Body("check_earlier").Any(i => Opcode(i) == BadRecord))
+        {
+            throw new InvalidOperationException(WrongFieldUseOrder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongNestedVariantRows = "Nested tuple columns must be checked before the carrier is consumed.";
 
     private static void VerifyNestedVariantRows()
@@ -17764,6 +17808,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyReceiveColumnLifetimes();
         VerifyGuardedEffectRoots();
         VerifyNestedVariantRows();
+        VerifyFieldUseOrder();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

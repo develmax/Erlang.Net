@@ -140,6 +140,328 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
+        // Split a first-argument type test before the allocation. Each
+        // arm of orelse owns a separate frame and its own exception sites.
+        // The true edges can share a return, but the false edges keep
+        // different live arguments for their nested tail calls.
+        private bool TryEmitRecordDisjunction(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [
+                {
+                    Guard: { } guard, Patterns: [Pattern.Variable key, Pattern.Variable state],
+                    Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.OrElse,
+                        Left: Expr.Call { Arguments: [Expr.Variable firstKey, Expr.RecordAccess left] } first,
+                        Right: Expr.Call { Arguments: [Expr.Call map, Expr.Variable saved] } pass
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable value, Pattern.Variable other],
+                    Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.OrElse,
+                        Left: Expr.Call { Arguments: [Expr.Call prepare, Expr.RecordAccess right] } second,
+                        Right: Expr.Call { Arguments: [Expr.Call { Arguments: [Expr.RecordAccess extra] } convert, Expr.Variable kept] } tail
+                    }
+                }]
+                || !DistinctBindings(key, state) || !DistinctBindings(value, other)
+                || !IsDirectStateBif(guard, AutoImportNames.IsAtom, key.Name)
+                || firstKey.Name != key.Name || !MatchesVariables(map.Arguments, key)
+                || !MatchesVariables(prepare.Arguments, value) || saved.Name != state.Name || kept.Name != value.Name
+                || left.Value is not Expr.Variable a || a.Name != state.Name
+                || right.Value is not Expr.Variable b || b.Name != other.Name
+                || extra.Value is not Expr.Variable c || c.Name != other.Name
+                || right.Name != extra.Name || right.Arity != extra.Arity
+                || !TryResolveOrdinaryCallTarget(first, out var firstModule)
+                || !TryResolveOrdinaryCallTarget(second, out var secondModule)
+                || !TryResolveOrdinaryCallTarget(map, out var mapModule)
+                || !TryResolveOrdinaryCallTarget(prepare, out _)
+                || !TryResolveOrdinaryCallTarget(convert, out _)
+                || !TryResolveOrdinaryCallTarget(pass, out var passModule)
+                || !TryResolveOrdinaryCallTarget(tail, out var tailModule))
+            {
+                return false;
+            }
+
+            bool firstBoolean = owner.HasBooleanCallResult(first, firstModule is null);
+            bool secondBoolean = owner.HasBooleanCallResult(second, secondModule is null);
+            int negative = firstBoolean ? 0 : Label();
+            int invalidFirst = firstBoolean ? 0 : Label();
+            int alternative = Label();
+            int success = Label();
+            int reject = Label();
+            int invalidSecond = secondBoolean ? 0 : Label();
+            int badInput = Label();
+            int badProjection = Label();
+
+            owner.Op(IsAtom, LabelTag, alternative);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitRecordTest(
+                badInput,
+                XRegisterTag,
+                1,
+                Term.A(left.Name),
+                left.Arity
+            );
+            SaveInputs();
+            owner.EmitTuplePart(1, left.Index, 1);
+            var tested = EmitBranchCall(first, location);
+            if (firstBoolean)
+            {
+                owner.Op(ExactNotEqualTest, LabelTag, success);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(Term.A(ErlangBooleanAtoms.True));
+            }
+            else
+            {
+                Select(negative, invalidFirst);
+                Mark(negative);
+            }
+
+            ReloadOutgoingY(1, 0);
+            bool relocate = mapModule is null || !BeamTrimBifs.IsPure(mapModule, map.Function, 1);
+            if (relocate)
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                EmitRangeTrim(1, 1);
+            }
+            else
+            {
+                owner.EmitSlotKills([1]);
+            }
+            var mapped = EmitBranchCall(map, tested);
+            ReloadOutgoingY(0, 1);
+            if (passModule is not null)
+            {
+                owner.EmitCallLine(pass, mapped);
+            }
+            EmitTerminalCallTail(
+                pass,
+                passModule,
+                true,
+                relocate ? 1 : 2
+            );
+            EmitInvalid(invalidFirst, tested);
+
+            Mark(alternative);
+            SaveInputs();
+            var before = EmitBranchCall(prepare, location);
+            owner.EmitRecordTest(
+                badProjection,
+                YRegisterTag,
+                0,
+                Term.A(right.Name),
+                right.Arity
+            );
+            EmitSavedRecordField(0, right.Index, 1);
+            var checkedAt = EmitBranchCall(second, before);
+            if (secondBoolean)
+            {
+                owner.EmitAtomTest(0, ErlangBooleanAtoms.True, reject);
+            }
+            else
+            {
+                Select(reject, invalidSecond);
+            }
+            Mark(success);
+            owner.EmitFrameReturn(2);
+            Mark(reject);
+            EmitSavedRecordField(0, extra.Index, 0);
+            EmitRangeTrim(1, 1);
+            var converted = EmitBranchCall(convert, checkedAt);
+            ReloadOutgoingY(0, 1);
+            if (tailModule is not null)
+            {
+                owner.EmitCallLine(tail, converted);
+            }
+            EmitTerminalCallTail(
+                tail,
+                tailModule,
+                true,
+                1
+            );
+            EmitInvalid(invalidSecond, checkedAt);
+            EmitProjectionRecordError(left, 1, badInput);
+            Mark(badProjection);
+            EmitSavedRecordFailure(right, 0);
+
+            return true;
+
+            void SaveInputs()
+            {
+                EmitFrameAllocation(2, 2);
+                SaveOutgoingX(1, 0);
+                SaveOutgoingX(0, 1);
+            }
+
+            void Select(int no, int error)
+            {
+                owner.EmitAtomSelection(
+                    0,
+                    error,
+                    ErlangBooleanAtoms.False,
+                    no,
+                    ErlangBooleanAtoms.True,
+                    success
+                );
+            }
+
+            void EmitInvalid(int label, BeamSourceLocation at)
+            {
+                if (label == 0)
+                {
+                    return;
+                }
+                Mark(label);
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitProtectedPair(AtomTag, owner.Intern(ErlangErrorReasons.BadArgument));
+                owner.EmitLine(at);
+                owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Error, 1));
+                owner.Operand(BeamWire.UnsignedTag, 2);
+            }
+        }
+
+        // The send precedes the first record access. Retain both records
+        // until their own checks and last reads, independently of each other.
+        private bool TryEmitSentRecordProjections(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable peer, Pattern.Variable key, Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send, Left: Expr.Variable to,
+                            Right: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable sent] }
+                        } send,
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable result,
+                            Value: Expr.Call { Arguments: [Expr.Literal option, Expr.RecordAccess read, Expr.Literal fallback] } inspect
+                        },
+                    Expr.Call effect,
+                    Expr.RecordUpdate
+                        {
+                            Value: Expr.Variable saved, Fields: [
+                            { Value: Expr.Call { Arguments: [Expr.Variable k, Expr.Variable p, Expr.RecordAccess current] } store } field]
+                        } update]
+                    }
+                }] || !DistinctBindings(
+                    input,
+                    peer,
+                    key,
+                    state,
+                    result
+                )
+                || to.Name != peer.Name || sent.Name != key.Name
+                || read.Value is not Expr.Variable first || first.Name != input.Name
+                || saved.Name != state.Name || k.Name != key.Name || p.Name != peer.Name
+                || current.Value is not Expr.Variable second || second.Name != state.Name
+                || current.Name != update.Name || current.Arity != update.Arity
+                || !TryResolveOrdinaryCallTarget(inspect, out _) || !TryResolveOrdinaryCallTarget(effect, out _)
+                || !TryResolveOrdinaryCallTarget(store, out _) || effect.Arguments.Count >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            var projections = new SortedDictionary<int, int>();
+            int liveResult = -1;
+            int liveKey = -1;
+            for (int index = 0; index < effect.Arguments.Count; index++)
+            {
+                switch (effect.Arguments[index])
+                {
+                    case Expr.RecordAccess { Value: Expr.Variable source } projection
+                        when source.Name == input.Name && projection.Name == read.Name && projection.Arity == read.Arity
+                        && projections.TryAdd(projection.Index, index):
+                        break;
+                    case Expr.Variable variable when variable.Name == result.Name && liveResult < 0:
+                        liveResult = index;
+                        break;
+                    case Expr.Variable variable when variable.Name == key.Name && liveKey < 0:
+                        liveKey = index;
+                        break;
+                    default:
+                        return false;
+                }
+            }
+
+            if (liveResult <= 0 || liveKey <= 0)
+            {
+                return false;
+            }
+
+            int invalidState = Label();
+            int invalidInput = Label();
+            EmitFrameAllocation(function.Arity, function.Arity, 3);
+            for (int slot = 0; slot < function.Arity; slot++)
+            {
+                SaveOutgoingX(function.Arity - slot - 1, slot);
+            }
+            EmitMessagePair(tag, XRegisterTag, 2);
+            ReloadOutgoingY(2, 0);
+            EmitMessageSource(send, location);
+
+            owner.EmitRecordTest(
+                invalidInput,
+                YRegisterTag,
+                3,
+                Term.A(read.Name),
+                read.Arity
+            );
+            EmitSavedRecordField(3, read.Index, 1);
+            owner.EmitConstant(fallback.Value, 2);
+            owner.EmitConstant(option.Value, 0);
+            var inspected = EmitBranchCall(inspect, owner.lastEmittedLine);
+            foreach (var (index, register) in projections)
+            {
+                EmitSavedRecordField(3, index, register == 0 ? liveResult : register);
+            }
+            ReloadOutgoingY(1, liveKey);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, liveResult);
+            owner.EmitSlotKills([3]);
+            var applied = EmitBranchCall(effect, inspected);
+
+            owner.EmitRecordTest(
+                invalidState,
+                YRegisterTag,
+                0,
+                Term.A(current.Name),
+                current.Arity
+            );
+            EmitSavedRecordField(0, current.Index, 2);
+            ReloadOutgoingY(2, 1);
+            ReloadOutgoingY(1, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                3
+            );
+            EmitRangeTrim(3, 1);
+            EmitBranchCall(store, applied);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitSavedRecordUpdate(update.Arity, field.Index);
+            owner.EmitFrameReturn(1);
+
+            Mark(invalidState);
+            EmitSavedRecordFailure(current, 0);
+            Mark(invalidInput);
+            EmitSavedRecordFailure(read, 3);
+
+            return true;
+        }
+
         // A pair whose first component is either an atom or a tagged
         // product has disjoint first-column constructors. Keep the entire
         // selector in X0 until all tests that can raise case_clause finish.
@@ -541,12 +863,12 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Value: Expr.Variable state,
                     Fields: [
-                    {
-                        Index: var field, Value: Expr.Call
                         {
-                            Arguments: [Expr.Tuple payload, Expr.RecordAccess { Value: Expr.Variable record } access]
-                        } insert
-                    }]
+                            Index: var field, Value: Expr.Call
+                            {
+                                Arguments: [Expr.Tuple payload, Expr.RecordAccess { Value: Expr.Variable record } access]
+                            } insert
+                        }]
                 } || source.Name != state.Name || source.Name != record.Name
                 || initial.Name != update.Name || initial.Arity != update.Arity
                 || access.Name != update.Name || access.Arity != update.Arity
