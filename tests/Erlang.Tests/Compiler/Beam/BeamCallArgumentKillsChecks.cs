@@ -14814,6 +14814,82 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCachedRecord = "Keep the record through the lookup and project its map only after the counter is stored.";
+
+    private static void VerifyCachedRecord()
+    {
+        const string source = """
+            -module(key_cache).
+            -export([run/3, fresh/2]).
+            -record(cache,{entries=#{},seen=[],temp=none}).
+            run(Kind,Parts,M) -> lookup(Kind,Parts,#cache{entries=M}).
+            lookup(Kind,Parts,#cache{entries=Map}=State) ->
+                case key(Parts,[],Kind,8) of
+                    {ok,K} ->
+                        case Map of
+                            #{K:=pending} -> create(K,State);
+                            #{K:=V} -> {V,State};
+                            #{} -> error
+                        end;
+                    error -> error
+                end.
+            key([H|T],A,K,N) when N>0 -> key(T,[H|A],K,N-1);
+            key([],A,K,_) -> {ok,[K|A]};
+            key(_,_,_,_) -> error.
+            create(K,#cache{entries=M}=State) ->
+                Counter=get(sequence),
+                Name=list_to_atom("id" ++ integer_to_list(Counter)),
+                put(sequence,Counter+1),
+                {Name,State#cache{entries=maps:put(K,Name,M)}}.
+            fresh(K,#cache{entries=M}=State) ->
+                Counter=get(sequence),
+                Name=list_to_atom("var" ++ integer_to_list(Counter)),
+                put(sequence,Counter+1),
+                {Name,State#cache{entries=maps:put(K,Name,M)}}.
+            """;
+        var directory = Directory.CreateTempSubdirectory("key_cache_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "key_cache.erl");
+            File.WriteAllText(path, source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
+            );
+            var code = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+            var lookup = Body("lookup");
+            var create = Body("create");
+            var fresh = Body("fresh");
+            if (lookup.Count(i => Opcode(i) == GetMapElements) != 1
+                || lookup.Count(i => Opcode(i) == IsMap) != 1
+                || !lookup.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1)
+                || create.Any(i => Opcode(i) == IsTaggedTuple) || !fresh.Any(i => Opcode(i) == IsTaggedTuple)
+                || !create.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 3)
+                || create.TakeWhile(i => Opcode(i) != GetTupleElement).Count(i => Opcode(i) == ExternalCall) != 3
+                || !fresh.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").Last()) == 2))
+            {
+                throw new InvalidOperationException(WrongCachedRecord);
+            }
+
+            object[] Body(string name)
+            {
+                var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+                int first = (int)Property(fn, "FirstInstructionIndex");
+                int end = (int)Property(fn, "EndInstructionIndex");
+
+                return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     private const string WrongFoldRemainder = "Use the mapfold pair only after the call, preserving the untrusted input and failed size match.";
 
     private static void VerifyFoldRemainder()
@@ -19600,6 +19676,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyStateProducts();
         VerifyUniqueAccumulator();
         VerifyFoldRemainder();
+        VerifyCachedRecord();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

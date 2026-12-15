@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=sys_core_alias,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Empty=cerl:c_module(cerl:c_atom(sample),[],[]),{ok,Empty,[]}=M:module(Empty,[]),
+V=cerl:c_var(x),F=cerl:c_fname(run,1),Tuple=cerl:c_tuple([cerl:c_atom(ok),V]),
+Arg=cerl:c_var(input),Body=cerl:c_case(Arg,[cerl:c_clause([Tuple],Tuple)]),
+Mod=cerl:c_module(cerl:c_atom(sample),[F],[{F,cerl:c_fun([Arg],Body)}]),
+{ok,Out,[]}=M:module(Mod,[]),io:format("~p~n",[Out]),halt().

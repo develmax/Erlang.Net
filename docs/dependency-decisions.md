@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2298 reuses closed result proofs, dictionary access, arithmetic, tuple and map emitters against Apache-2.0 OTP beam_ssa_type, beam_ssa_opt, beam_ssa_pre_codegen and beam_trim. No dependency change. [Validation](validation/part-2298-record-map-lifetimes/README.md).
+
 Part 2297 reuses cardinality checks, callback operands and trim emission against Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_opt and beam_trim. No dependency change. [Validation](validation/part-2297-fold-remainder/README.md).
 
 Part 2296 reuses map operations, closure allocation and record ownership analysis against Apache-2.0 OTP sys_core_fold, beam_call_types, beam_ssa_type and beam_ssa_destructive_update. No dependency change. [Validation](validation/part-2296-map-fold-edges/README.md).

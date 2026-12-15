@@ -145,6 +145,320 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitCarriedMapValue(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || !owner.CoreMapCallsEnabled
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable key, var alias],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match { Pattern: Erlang.Pattern.Variable counter, Value: var lookup },
+                        Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.Variable name,
+                                Value: Expr.Call
+                                {
+                                    Function: AutoImportNames.ListToAtom, Arguments: [
+                                Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Append, Left: Expr.Literal prefix,
+                                        Right: Expr.Call
+                                        {
+                                            Function: AutoImportNames.IntegerToList,
+                                            Arguments: [Expr.Variable number]
+                                        } format
+                                    }
+                            ]
+                                } convert
+                            },
+                        Expr.Call
+                            {
+                                Function: AutoImportNames.Put, Arguments: [Expr.Literal slot,
+                            Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Plus, Left: Expr.Variable prior,
+                                    Right: Expr.Literal { Value: Integer delta }
+                                } add]
+                            } store,
+                        Expr.Tuple
+                            {
+                                Items: [Expr.Variable returned,
+                            Expr.RecordUpdate
+                                {
+                                    Fields: [
+                                    {
+                                        Value: Expr.Call
+                                        {
+                                            Module: MapModuleNames.Module, Function: MapModuleNames.Put, DynamicRemote: false,
+                                            Arguments: [Expr.Variable index, Expr.Variable inserted, Expr.Variable table]
+                                        } put
+                                    } changed]
+                                } update]
+                            }
+                    ]
+                        }
+                    }]
+                || ReadDispatchState(alias, 1) is not { Value: null } state
+                || !DistinctBindings(key, counter, name) || state.Has(key.Name) || state.Has(counter.Name) || state.Has(name.Name)
+                || !state.IsUpdate(update) || state.Index(table) != changed.Index || key.Name != index.Name
+                || name.Name != inserted.Name || returned.Name != name.Name || number.Name != counter.Name || prior.Name != counter.Name
+                || ReadStaticDictionaryKey(lookup) is not { } source || !slot.Value.Equals(source)
+                || !owner.ResolvesErlangBif(format) || !owner.ResolvesErlangBif(convert) || !owner.ResolvesErlangBif(store))
+            {
+                return false;
+            }
+
+            var heads = new Stack<Term>();
+            Term tail = prefix.Value;
+            while (tail is Cons cell)
+            {
+                heads.Push(cell.Head);
+                tail = cell.Tail;
+            }
+            if (tail is not Nil || heads.Count == 0)
+            {
+                return false;
+            }
+
+            if (!HasProvenRecordInput(
+                function,
+                1,
+                update.Name,
+                update.Arity
+            ))
+            {
+                EmitStateShape(state, failure, 1);
+            }
+
+            // The counter is consumed by the addition. Its slot then carries
+            // the converted value, while the record outlives both calls.
+            EmitFrameAllocation(2, 3);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.EmitDictionaryLookup(0, source, destinationTag: YRegisterTag);
+            ReloadOutgoingY(0, 0);
+            var at = EmitBranchCall(format, location);
+            EmitOwnedRecordHeap(ConsHeapWords * heads.Count, 1);
+            foreach (var head in heads)
+            {
+                EmitBranchCons(() => owner.LiteralOperand(head), 0, 0);
+            }
+            at = EmitBranchCall(convert, at);
+            owner.EmitArithmeticLine(add.SourceLine, ref at);
+            EmitCheckedArithmetic(add.Operator, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.LiteralOperand(delta);
+            owner.Operand(XRegisterTag, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitConstant(source, 0);
+            at = EmitBranchCall(store, at);
+
+            owner.EmitTuplePart(
+                1,
+                changed.Index,
+                2,
+                YRegisterTag
+            );
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(2, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(1, 2);
+            EmitBranchCall(put, at);
+            EmitOwnedRecordHeap(update.Arity + 1 + 3, 1);
+            EmitStackRecordUpdate(
+                update.Arity,
+                0,
+                true,
+                (changed.Index, XRegisterTag, 0, MapTypeBits)
+            );
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
+        private bool TryEmitSharedRecordLookup(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second, var alias],
+                        Body: Expr.Case
+                        {
+                            Value: Expr.Call query, Clauses: [
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                {
+                                    Items: [
+                                Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable key]
+                                }],
+                                Body: Expr.Case
+                                {
+                                    Value: Expr.Variable table, Clauses: [
+                                    {
+                                        Guard: null, Patterns: [MapPattern
+                                        {
+                                            Fields: [
+                                                { Key: Expr.Variable probe, Value: Erlang.Pattern.Literal marker }]
+                                        }],
+                                        Body: Expr.Call
+                                        {
+                                            Module: null, DynamicRemote: false,
+                                            Arguments: [Expr.Variable requested, Expr.Variable stateArg]
+                                        } create
+                                    },
+                                    {
+                                        Guard: null, Patterns: [MapPattern
+                                        {
+                                            Fields: [
+                                                { Key: Expr.Variable repeated, Value: Erlang.Pattern.Variable value }]
+                                        }],
+                                        Body: Expr.Tuple { Items: [Expr.Variable result, Expr.Variable unchanged] }
+                                    },
+                                    { Guard: null, Patterns: [MapPattern { Fields.Count: 0 }], Body: Expr.Literal missing }
+                            ]
+                                } lookup
+                            },
+                            { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom other }], Body: Expr.Literal fallback }
+                    ]
+                        }
+                    }]
+                || ReadDispatchState(alias, 1) is not { Value: null } state || state.Index(table) < 1
+                || !DistinctBindings(
+                    first,
+                    second,
+                    key,
+                    value
+                )
+                || state.Has(first.Name) || state.Has(second.Name) || state.Has(key.Name) || state.Has(value.Name)
+                || probe.Name != key.Name || repeated.Name != key.Name || requested.Name != key.Name
+                || stateArg.Name != state.Name || unchanged.Name != state.Name || result.Name != value.Name
+                || !missing.Value.Equals(fallback.Value) || !HasOrdinaryClosedTryTarget(create)
+                || ReadEntryCall(query, [first.Name, second.Name]) is not { } selector
+                || !HasClosedLocalAtomTupleResult(query, other) || !HasExactAtomOrTaggedTupleResult(selector, tag, 2))
+            {
+                return false;
+            }
+
+            if (!HasProvenRecordInput(
+                function,
+                2,
+                state.Record.Tag.Name,
+                state.Record.Count
+            ))
+            {
+                EmitStateShape(state, failure, 2);
+            }
+
+            // Both map patterns use the same key. The first test is a
+            // value refinement. Only the absent edge joins the outer fallback.
+            int present = Label();
+            int absent = Label();
+            int invalid = Label();
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(2, 0);
+            if (query.Arguments is [Expr.Variable left, var seed, Expr.Variable right, var bound]
+                && left.Name == second.Name && right.Name == first.Name
+                && TryFoldSourceConstant(seed, out var initial) && TryFoldSourceConstant(bound, out var limit))
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    2
+                );
+                owner.EmitConstant(limit, 3);
+                owner.MoveToX0(XRegisterTag, 1);
+                owner.EmitConstant(initial, 1);
+                EmitBranchCall(query, location);
+            }
+            else
+            {
+                EmitEntryCall(selector);
+            }
+            EmitTakeTest(absent);
+            owner.EmitTuplePart(
+                0,
+                state.Index(table),
+                1,
+                YRegisterTag
+            );
+            EmitMapTypeTest(1, invalid);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(GetMapElements, LabelTag, absent);
+            owner.EmitTypedRegister(1, MapTypeBits);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            if (OnlyConsPayloads(query))
+            {
+                owner.EmitTypedRegister(0, ConsTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+            owner.Operand(XRegisterTag, 1);
+            EmitExactInput(1, marker.Value, present);
+            ReloadOutgoingY(0, 1);
+            EmitTailLocal(entries[(create.Function, 2)], 2, 1);
+
+            Mark(present);
+            EmitOwnedRecordHeap(3, 2);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            Mark(absent);
+            owner.EmitConstant(fallback.Value, 0);
+            owner.EmitFrameReturn(1);
+            Mark(invalid);
+            owner.EmitLine(CaseSourceLocation(lookup) ?? location);
+            owner.Op(CaseEnd, XRegisterTag, 1);
+
+            return true;
+        }
+
+        private bool OnlyConsPayloads(Expr.Call root)
+        {
+            var visited = new HashSet<(string, int)>();
+            bool found = false;
+
+            return Visit(root) && found;
+
+            bool Visit(Expr expression)
+            {
+                switch (expression)
+                {
+                    case Expr.Literal { Value: Atom }:
+                        return true;
+                    case Expr.Tuple { Items: [_, Expr.List { Items.Count: > 0 } or Expr.Literal { Value: Cons }] }:
+                        found = true;
+
+                        return true;
+                    case Expr.Case choice:
+                        return choice.Clauses.All(row => Visit(row.Body));
+                    case Expr.Sequence { Items: [.., var result] }:
+                        return Visit(result);
+                    case Expr.Call { Module: null, DynamicRemote: false } call:
+                        var key = (call.Function, call.Arguments.Count);
+
+                        return !owner.IsDeclaredNative(key) && localFunctions.TryGetValue(key, out var target)
+                            && (!visited.Add(key) || target.Clauses.All(row => Visit(row.Body)));
+                    default:
+                        return false;
+                }
+            }
+        }
+
         private bool TryEmitRecordDefaultChoice(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
@@ -1197,31 +1511,31 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable line, Erlang.Pattern.Variable defs,
-                        Erlang.Pattern.Variable env, Erlang.Pattern.Variable acc],
-                    Body: Expr.Sequence
                     {
-                        Items: [
-                        Expr.Match
+                        Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable line, Erlang.Pattern.Variable defs,
+                        Erlang.Pattern.Variable env, Erlang.Pattern.Variable acc],
+                        Body: Expr.Sequence
                         {
-                            Pattern: Erlang.Pattern.Tuple
+                            Items: [
+                        Expr.Match
                             {
-                                Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable first,
+                                Pattern: Erlang.Pattern.Tuple
+                                {
+                                    Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable first,
                             Erlang.Pattern.Variable start]
-                            }, Value: Expr.Call parse
-                        },
+                                }, Value: Expr.Call parse
+                            },
                         Expr.Match
-                        {
-                            Pattern: Erlang.Pattern.Tuple
                             {
-                                Items: [Erlang.Pattern.Variable value, Erlang.Pattern.Variable rest,
+                                Pattern: Erlang.Pattern.Tuple
+                                {
+                                    Items: [Erlang.Pattern.Variable value, Erlang.Pattern.Variable rest,
                             Erlang.Pattern.Variable end]
-                            }, Value: Expr.Call read
-                        },
+                                }, Value: Expr.Call read
+                            },
                         Expr.Match { Pattern: Erlang.Pattern.Variable updated, Value: Expr.Call combine }, Expr.Call tail]
-                    }
-                }]
+                        }
+                    }]
                 || !DistinctBindings(
                     source,
                     line,
@@ -1559,17 +1873,17 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
-                    {
-                        Guard: null, Patterns: [
+                {
+                    Guard: null, Patterns: [
                     Erlang.Pattern.Variable key, Erlang.Pattern.Variable input, Erlang.Pattern.Variable context,
                     Erlang.Pattern.Variable table, Erlang.Pattern.Variable record, Erlang.Pattern.Variable acc],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                         Expr.Match { Pattern: Erlang.Pattern.Variable previous, Value: Expr.RecordAccess access },
                         Expr.Case { Value: Expr.Call test } decision]
-                        }
-                    }]
+                    }
+                }]
                 || !ReadsField(access, record) || !MatchesVariables(test.Arguments, key, previous)
                 || !ReadBooleanBranches(decision, out var yes, out var no)
                 || yes is not Expr.Call

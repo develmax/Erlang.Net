@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2298 reached 1398/1649 normalized functions. Whole files remain 35/48 and 23/23 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2298-record-map-lifetimes/README.md).
+
 Part 2297 reached 1396/1649 normalized functions. Whole files remain 35/48 and 30/30 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2297-fold-remainder/README.md).
 
 Part 2296 reached 1395/1649 normalized functions. Whole files remain 35/48 and 16/16 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2296-map-fold-edges/README.md).

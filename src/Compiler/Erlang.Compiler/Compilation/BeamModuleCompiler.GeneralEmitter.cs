@@ -623,6 +623,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitPartitionedReplies(function)
                     || TryEmitRecordTransferCleanup(function, failure)
                     || TryEmitConditionalRecordUpdate(function, failure)
+                    || TryEmitSharedRecordLookup(function, failure)
+                    || TryEmitCarriedMapValue(function, failure)
                     || TryEmitCheckedMapFold(function)
                     || TryEmitCheckedMapInsertion(function)
                     || TryEmitIndependentRecordFold(function, failure)
