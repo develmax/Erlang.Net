@@ -17599,6 +17599,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedText = "Release tuple slots on their last projection and trim the append chain.";
+
+    private static void VerifyProjectedText()
+    {
+        const string source = """
+            -module(projected_text).
+            -export([format/1]).
+            format(N) when is_integer(N) ->
+                R = N rem 10,
+                D = N div 10,
+                {{A,B,C},{J,K,L}} = parse(source(D)),
+                erlang:put(result,
+                    integer_to_list(A) ++ "-" ++
+                    next(B,1) ++ "-" ++
+                    next(C,2) ++ " " ++
+                    next(J,3) ++ ":" ++
+                    next(K,4) ++ ":" ++
+                    next(L,5) ++ "." ++
+                    next(R,6) ++ "!").
+            source(D) -> put(divided,D),get(input).
+            parse(T) -> put(seen,T),T.
+            next(X,N) -> put(step,N),integer_to_list(X).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_text.erl"));
+        var body = Body("format");
+        if (body.Count(op => Opcode(op) == Swap) != 1
+            || body.Count(op => Opcode(op) == TrimFrame) != 3
+            || body.Count(op => Opcode(op) == PutList) != 6
+            || body.Count(op => Opcode(op) == TestArity) != 3)
+        {
+            throw new InvalidOperationException(WrongProjectedText);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedText);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25232,6 +25276,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMailboxMaps();
         VerifyRoutedMaps();
         VerifyUnpackFields();
+        VerifyProjectedText();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

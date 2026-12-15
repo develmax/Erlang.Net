@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2398. display_date/1 now agrees. [Validation](validation/part-2398-tuple-append/README.md).
+
 Part 2397. The recursive closure in replay_buffer/1 now agrees. [Validation](validation/part-2397-recursive-map-fields/README.md).
 
 Part 2396. do_log/1 now agrees. [Validation](validation/part-2396-nested-map-defaults/README.md).

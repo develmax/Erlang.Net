@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=projected_text,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+put(input,{{1,2,3},{4,5,6}}),undefined=M:format(-78),-7=get(divided),6=get(step),"1-2-3 4:5:6.-8!"=get(result),
+put(input,{{1,2,3},bad}),{'EXIT',{{badmatch,{{1,2,3},bad}},_}}=(catch M:format(12)),1=get(divided),
+put(input,{{1,2,bad},{4,5,6}}),{'EXIT',{badarg,_}}=(catch M:format(0)),2=get(step),
+{'EXIT',{function_clause,_}}=(catch M:format(no)),io:format("ok~n"),halt().
