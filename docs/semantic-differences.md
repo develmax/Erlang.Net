@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2353 shares matching return blocks after an arity dispatch. [Validation](validation/part-2353-tag-returns/README.md).
+
 Part 2352 delays tuple projection and assigns simultaneous list spills in definition order. [Validation](validation/part-2352-live-projections/README.md).
 
 Part 2351 shares tail projections across literal and wildcard singleton heads. [Validation](validation/part-2351-cons-branches/README.md).

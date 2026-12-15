@@ -16355,6 +16355,59 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongTagReturns = "Only identical tuple tag returns may share a continuation across arity branches.";
+
+    private static void VerifyTagReturns()
+    {
+        const string source = """
+            -module(tag_returns).
+            -export([mixed/1,plain/1,distinct/1,protected/1]).
+            mixed(missing) -> missing;
+            mixed(empty) -> empty;
+            mixed({down,_}) -> down;
+            mixed({denied,_}) -> denied;
+            mixed({denied,_,_}) -> denied.
+            plain({down,_}) -> down;
+            plain({denied,_}) -> denied;
+            plain({denied,_,_}) -> denied.
+            distinct({down,_}) -> down;
+            distinct({denied,_}) -> denied;
+            distinct({denied,_,_}) -> refused.
+            protected(X) ->
+                try plain(X) of V -> V catch error:function_clause -> missing end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tag_returns.erl"));
+        if (!SharesTagReturn(Body("plain")) || !SharesTagReturn(Body("mixed"))
+            || Body("distinct").Any(i => Opcode(i) == Jump))
+        {
+            throw new InvalidOperationException(WrongTagReturns);
+        }
+
+        static bool SharesTagReturn(object[] instructions)
+        {
+            int jump = Array.FindIndex(instructions, i => Opcode(i) == Jump);
+            if (jump <= 0 || Opcode(instructions[jump - 1]) != ExactEqualTest)
+            {
+                return false;
+            }
+            var tag = Value(Items(instructions[jump - 1], "Operands").Last());
+            var target = Value(Items(instructions[jump], "Operands").Single());
+            int label = Array.FindIndex(instructions, i => Opcode(i) == Label && Value(Items(i, "Operands").Single()) == target);
+
+            return label > jump && label + 2 < instructions.Length && Opcode(instructions[label + 1]) == Move
+                && Value(Items(instructions[label + 1], "Operands").First()) == tag && Opcode(instructions[label + 2]) == Return;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongLiveCells = "List cells and tuple fields must retain their live source across independent calls.";
 
     private static void VerifyLiveCells()
@@ -22597,6 +22650,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyTagReturns();
         VerifyLiveCells();
         VerifySpineProof();
         VerifyFirstUse();

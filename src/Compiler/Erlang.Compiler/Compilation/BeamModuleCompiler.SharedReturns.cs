@@ -833,11 +833,44 @@ internal sealed partial class BeamModuleCompiler
     {
         var unprotected = UnprotectedReturnLabels(body, start, end);
         var returns = new Dictionary<string, int>(StringComparer.Ordinal);
+        bool shareTagExits = unprotected is null && body.Skip(start).Take(end - start)
+            .Any(instruction => instruction.Definition.Opcode == SelectTupleArity);
         // OTP beam_jump:share_1 chooses the last occurrence of a sequence.
         for (int index = end - 2; index > start; index--)
         {
             if (body[index] is not { Definition.Opcode: Label, Operands: [var entry] })
             {
+                // A one-key selection becomes an exact test. Its successful
+                // edge has no explicit label in the direct emitter, but is
+                // a separate basic block in OTP before jump sharing.
+                if (shareTagExits && returns.Count != 0 && index + 3 < end
+                    && body[index - 1] is { Definition.Opcode: GetTupleElement, Operands: [_, _, var field] }
+                    && body[index] is { Definition.Opcode: ExactEqualTest, Operands: [_, var tested, _] }
+                    && tested == field && body[index + 1] is
+                    {
+                        Definition.Opcode: Move,
+                        Operands: [
+                        { Kind: BeamOperandParameters.Atom },
+                        { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true }
+                        ]
+                    }
+                    && body[index + 2].Definition.Opcode == Return)
+                {
+                    int first = body[index + 1].Offset;
+                    int after = body[index + 3].Offset;
+                    string suffix = Convert.ToHexString(code.Span[first..after]);
+                    if (returns.TryGetValue(suffix, out int destination))
+                    {
+                        edits.Add(new(
+                            first,
+                            after,
+                            LabelTag,
+                            destination,
+                            IsJump: true
+                        ));
+                    }
+                }
+
                 continue;
             }
 

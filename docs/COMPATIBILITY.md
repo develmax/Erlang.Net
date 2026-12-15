@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2353 checks shared tag results and distinct failure exits. [Validation](validation/part-2353-tag-returns/README.md).
+
 Part 2352 checks side-effect ordering and tuple-field lifetimes in closures. [Validation](validation/part-2352-live-projections/README.md).
 
 Part 2351 checks cons and nil failure edges across retries and a fold. [Validation](validation/part-2351-cons-branches/README.md).
