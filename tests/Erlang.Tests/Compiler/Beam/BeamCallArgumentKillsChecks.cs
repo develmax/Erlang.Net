@@ -15789,9 +15789,48 @@ internal static class BeamCallArgumentKillsChecks
         if (!walk.Any(i => Opcode(i) == SelectTupleArity)
             || walk.Any(i => Opcode(i) is ExactEqualTest or IsTuple)
             || walk.Count(i => Opcode(i) == GetTupleElement) != 5
-            || !other.Any(i => Opcode(i) == ExactEqualTest))
+            || other.Count(i => Opcode(i) == ExactEqualTest) != 1)
         {
             throw new InvalidOperationException(WrongTaggedContinuations);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongShiftCursor = "Validate the first mask before allocating and rotate the live recursive arguments without a spill slot.";
+
+    private static void VerifyShiftCursor()
+    {
+        const string source = """
+            -module(shift_cursor).
+            -export([take/4]).
+            take(P,S,0,Acc) ->
+                {lists:reverse(Acc),S,P};
+            take(3,[_|S],N,Acc) ->
+                take(0,S,N,Acc);
+            take(P,[H|T],N,Acc) ->
+                Next = [flag(H band 4)|Acc],
+                take(P+1,[((H bsl 1) band 7)|T],N-1,Next);
+            take(P,S,N,Acc) ->
+                exit({short,{P,S,N,Acc}}).
+            flag(0) -> low;
+            flag(4) -> high.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "shift_cursor.erl"));
+        var take = Body("take", 4);
+        int mask = Array.FindIndex(take, i => Opcode(i) == GcBifTwo);
+        int frame = Array.FindLastIndex(take, i => Opcode(i) == Allocate);
+        if (mask < 0 || frame <= mask || Value(Items(take[frame], "Operands").First()) != 5
+            || take.Count(i => Opcode(i) == Swap) != 3 || take.Count(i => Opcode(i) == GetList) != 1)
+        {
+            throw new InvalidOperationException(WrongShiftCursor);
         }
 
         object[] Body(string name, int arity)
@@ -21228,6 +21267,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLevelValue();
         VerifyIndexFields();
         VerifyCaughtSelection();
+        VerifyShiftCursor();
         VerifyTaggedContinuations();
         VerifyDigits();
         VerifySelectedPath();

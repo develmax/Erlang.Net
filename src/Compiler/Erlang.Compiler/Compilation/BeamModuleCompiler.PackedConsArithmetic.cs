@@ -619,6 +619,212 @@ internal sealed partial class BeamModuleCompiler
                 || size.Module is null && owner.ResolvesErlangBif(size) && !entries.ContainsKey((size.Function, 1)));
         }
 
+        // Keep the source list available on the failure edge. Once a
+        // non-empty input is proved, reuse its register for the tail.
+        // Checking the head before the call limits the frame to the
+        // values live across that call.
+        private bool TryEmitMaskedListCursor(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.Variable position, Erlang.Pattern.Variable input, Erlang.Pattern.Literal { Value: Integer end }, Erlang.Pattern.Variable acc],
+                    Body: Expr.Tuple
+                    {
+                        Items: [
+                            Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Reverse,
+                            DynamicRemote: false, Arguments: [Expr.Variable reverseInput]
+                        } reverse,
+                            Expr.Variable rest, Expr.Variable finalPosition]
+                    }
+                },
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.Literal { Value: Integer boundary }, Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Variable unused], Tail: Erlang.Pattern.Variable remaining
+                    }, Erlang.Pattern.Variable total, Erlang.Pattern.Variable buffer],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Literal { Value: Integer reset }, Expr.Variable after,
+                        Expr.Variable size, Expr.Variable state]
+                    } skip
+                },
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.Variable index, Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable tail
+                    }, Erlang.Pattern.Variable count, Erlang.Pattern.Variable saved],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable next, Value: Expr.List
+                            {
+                                Items: [Expr.Call
+                                {
+                                    Arguments: [Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.BitwiseAnd, Left: Expr.Variable first, Right: Expr.Literal { Value: Integer mask }
+                                    } check]
+                                } project], Tail: Expr.Variable previous
+                            }
+                        },
+                            Expr.Call
+                        {
+                            Arguments: [Expr.Binary increment,
+                                Expr.List { Items: [Expr.Binary update], Tail: Expr.Variable suffix },
+                                Expr.Binary decrement, Expr.Variable result]
+                        } recur]
+                    }
+                },
+                {
+                    Guard: null,
+                    Body: Expr.Call
+                    {
+                        Function: AutoImportNames.Exit, Arguments: [
+                        Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Tuple detail] }]
+                    } exit
+                } fallback]
+                || !DistinctBindings(position, input, acc) || reverseInput.Name != acc.Name || rest.Name != input.Name
+                || finalPosition.Name != position.Name || !DistinctBindings(remaining, total, buffer)
+                || !IsWildcard(unused) && !DistinctBindings(
+                    unused,
+                    remaining,
+                    total,
+                    buffer
+                )
+                || after.Name != remaining.Name || size.Name != total.Name || state.Name != buffer.Name
+                || !DistinctBindings(
+                    index,
+                    head,
+                    tail,
+                    count,
+                    saved,
+                    next
+                ) || first.Name != head.Name
+                || previous.Name != saved.Name || suffix.Name != tail.Name || result.Name != next.Name
+                || !HasOrdinaryClosedTryTarget(project) || !HasOrdinaryClosedTryTarget(recur) || !HasOrdinaryClosedTryTarget(skip)
+                || skip.Function != function.Name || recur.Function != function.Name || !owner.ResolvesErlangBif(exit)
+                || !HasUnconditionalParameters(fallback) || !MatchesVariables(detail.Items, fallback.Patterns.Cast<Erlang.Pattern.Variable>().ToArray()))
+            {
+                return false;
+            }
+
+            var inputs = new Dictionary<string, int>(StringComparer.Ordinal)
+            {
+                [next.Name] = 0,
+                [index.Name] = 1,
+                [head.Name] = 2,
+                [count.Name] = 3
+            };
+            var slots = new Dictionary<int, int> { [1] = 4, [2] = 0, [3] = 3 };
+            var facts = new Dictionary<int, PairFacts> { [2] = PairFacts.Integer };
+            var plan = PlanRegisterArithmetic(
+                [result, increment, update, decrement],
+                inputs,
+                inputs.Count,
+                true,
+                facts,
+                slots,
+                true
+            );
+            if (plan is null || plan.Outputs.Where((operand, i) => operand.Register != i || operand.RegisterTag != XRegisterTag).Any())
+            {
+                return false;
+            }
+
+            int consume = Label();
+            int projectHead = Label();
+            int failed = Label();
+            EmitColumnComparison(2, end, consume);
+            EmitFrameAllocation(function.Arity, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            owner.MoveToX0(XRegisterTag, 3);
+            EmitBranchCall(reverse, location);
+            EmitOwnedRecordHeap(4, 1);
+            owner.EmitTagMatchTuple(
+                0,
+                (XRegisterTag, 0),
+                (YRegisterTag, 0),
+                (YRegisterTag, 1)
+            );
+            owner.EmitFrameReturn(2);
+
+            Mark(consume);
+            EmitColumnComparison(0, boundary, projectHead);
+            owner.EmitNonemptyList(1, failed);
+            owner.Op(GetTail, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitConstant(reset, 0);
+            int entry = owner.LocalCallTarget(function.Name, function.Arity, entries[(function.Name, function.Arity)]);
+            EmitTailLocal(entry, function.Arity, null);
+
+            Mark(projectHead);
+            owner.EmitNonemptyList(1, failed);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                4,
+                XRegisterTag,
+                1
+            );
+            var at = location;
+            owner.EmitArithmeticLine(check.SourceLine, ref at);
+            EmitCheckedArithmetic(check.Operator, 5);
+            owner.Operand(XRegisterTag, 4);
+            owner.LiteralOperand(mask);
+            owner.Operand(XRegisterTag, 5);
+            EmitFrameAllocation(6, 5);
+            SaveOutgoingX(4, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(3, 2);
+            SaveOutgoingX(2, 3);
+            SaveOutgoingX(0, 4);
+            owner.MoveToX0(XRegisterTag, 5);
+            at = EmitBranchCall(project, at);
+            EmitOwnedRecordHeap(2, 1);
+            EmitFormatCons(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                2,
+                0
+            );
+            EmitRegisterArithmetic(plan, at);
+            EmitOwnedRecordHeap(2, 4);
+            EmitFormatCons(
+                XRegisterTag,
+                2,
+                YRegisterTag,
+                1,
+                2
+            );
+            owner.EmitArgumentMoves([(0, 1), (1, 2), (2, 3), (3, 0)], []);
+            EmitTailLocal(entry, function.Arity, 5);
+
+            Mark(failed);
+            EmitOwnedRecordHeap(8, function.Arity);
+            owner.EmitTagMatchTuple(
+                0,
+                (XRegisterTag, 0),
+                (XRegisterTag, 1),
+                (XRegisterTag, 2),
+                (XRegisterTag, 3)
+            );
+            owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(tag.Name)), (XRegisterTag, 0));
+            owner.EmitCallLine(exit, location);
+            owner.Op(TailExternalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, exit.Function, 1));
+
+            return true;
+        }
+
         private bool TryEmitMaskedList(FunctionDefinition function)
         {
             if (function.Clauses is not [

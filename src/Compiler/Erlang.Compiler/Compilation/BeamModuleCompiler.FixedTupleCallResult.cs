@@ -73,7 +73,10 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
-            if (!HasTupleResult([read], null, requiredTags: tags))
+            // A second tag at one size must not invalidate proofs for
+            // unrelated sizes. Preserve the original tuple on failure.
+            var returned = new HashSet<(int Arity, Atom Tag)>();
+            if (!HasTupleResult([read], null, returned: returned))
             {
                 return false;
             }
@@ -95,6 +98,15 @@ internal sealed partial class BeamModuleCompiler
             foreach (var (arm, start) in schedule)
             {
                 Mark(start);
+                var tag = tags[arm.Width];
+                if (returned.Any(pair => pair.Arity == arm.Width && !pair.Tag.Equals(tag)))
+                {
+                    owner.EmitTuplePart(0, 0, 1);
+                    owner.Op(ExactEqualTest, LabelTag, invalid);
+                    owner.EmitTypedRegister(1, AtomTypeBits);
+                    owner.LiteralOperand(tag);
+                }
+
                 arm.Emit();
             }
 
@@ -169,7 +181,7 @@ internal sealed partial class BeamModuleCompiler
             int? arity,
             bool requireAtomTag = false,
             HashSet<Atom>? tags = null,
-            IReadOnlyDictionary<int, Atom>? requiredTags = null
+            HashSet<(int Arity, Atom Tag)>? returned = null
         )
         {
             var visited = new HashSet<(string Name, int Arity)>();
@@ -180,10 +192,14 @@ internal sealed partial class BeamModuleCompiler
                 switch (expression)
                 {
                     case Expr.Tuple tuple when arity is null || tuple.Items.Count == arity:
-                        if (requiredTags is not null && (tuple.Items is not [Expr.Literal { Value: Atom tag }, ..]
-                            || !requiredTags.TryGetValue(tuple.Items.Count, out var expected) || !expected.Equals(tag)))
+                        if (returned is not null)
                         {
-                            return false;
+                            if (tuple.Items is not [Expr.Literal { Value: Atom tag }, ..])
+                            {
+                                return false;
+                            }
+
+                            returned.Add((tuple.Items.Count, tag));
                         }
 
                         if (requireAtomTag && (tuple.Items.Count == 0 || !IsAtomTag(tuple.Items[0])))
@@ -204,10 +220,14 @@ internal sealed partial class BeamModuleCompiler
                         hasTuple = true;
                         break;
                     case Expr.Literal { Value: TupleTerm tupleValue } when arity is null || tupleValue.Items.Count == arity:
-                        if (requiredTags is not null && (tupleValue.Items is not [Atom constant, ..]
-                            || !requiredTags.TryGetValue(tupleValue.Items.Count, out var known) || !known.Equals(constant)))
+                        if (returned is not null)
                         {
-                            return false;
+                            if (tupleValue.Items is not [Atom constant, ..])
+                            {
+                                return false;
+                            }
+
+                            returned.Add((tupleValue.Items.Count, constant));
                         }
 
                         if (requireAtomTag && tupleValue.Items is not [Atom, ..])
@@ -264,7 +284,7 @@ internal sealed partial class BeamModuleCompiler
                         PushClauses(conditional.Clauses);
                         break;
                     case Expr.Call { Function: AutoImportNames.ListToTuple, Arguments.Count: 1 } conversion
-                        when arity is null && !requireAtomTag && requiredTags is null && owner.ResolvesErlangBif(conversion):
+                        when arity is null && !requireAtomTag && returned is null && owner.ResolvesErlangBif(conversion):
                         // Failure does not return. No particular arity follows from successful conversion.
                         hasTuple = true;
                         break;

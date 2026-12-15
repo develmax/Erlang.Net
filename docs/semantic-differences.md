@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2326 checks the mask before allocating. A conflicting tag invalidates its own size proof only. [Validation](validation/part-2326-masked-list-cursors/README.md).
+
 Part 2325 retains tag checks when any successful producer can return a different tag of the same arity. [Validation](validation/part-2325-tagged-list-continuations/README.md).
 
 Part 2324 projects the caught reason after the tag test. The normal arm keeps X0 intact. [Validation](validation/part-2324-caught-reason-selection/README.md).
