@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2271 reuses the arity dispatch, atom selection, predicate analysis and receive writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2271-receive-route-columns/README.md).
+
 Part 2270 reuses the alias analysis, checked entry types, try frames and message generation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2270-protected-tail-entry/README.md).
 
 Part 2269 reuses the closure allocation, capture analysis, atom selection and private call proofs against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type, beam_core_to_ssa and beam_ssa_codegen. No dependency change. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).

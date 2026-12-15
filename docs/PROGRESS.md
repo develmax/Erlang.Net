@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2271 reached 1340/1649 normalized functions. Whole files remain 31/48 and 49/49 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2271-receive-route-columns/README.md).
+
 Part 2270 reached 1339/1649 normalized functions. Whole files remain 31/48 and 135/135 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2270-protected-tail-entry/README.md).
 
 Part 2269 reached 1338/1649 normalized functions. Whole files remain 31/48 and 42/42 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with independent command arms and protected record calls among 17 candidates. [Validation](validation/part-2271-receive-route-columns/README.md).
+
 Continue with receive selection and independent command arms among 17 candidates. [Validation](validation/part-2270-protected-tail-entry/README.md).
 
 Continue with conditional registration, exception edges and receive continuations among 17 candidates. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).

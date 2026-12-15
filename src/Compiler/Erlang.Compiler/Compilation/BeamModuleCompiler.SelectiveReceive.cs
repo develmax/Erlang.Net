@@ -10,6 +10,287 @@ internal sealed partial class BeamModuleCompiler
         private const string HibernateFunction = "hibernate";
         private Expr.Call? preparedReceiveCall;
 
+        // Partition disjoint tuple arities and then literal tags. Within
+        // one tag keep source order: a failed guard must see the original
+        // message and reach the next row before retrying the mailbox.
+        private bool TryEmitReceiveRoutes(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable state],
+                        Body: Expr.Receive { Timeout: null, After: null } receive
+                    }] || IsWildcard(state))
+            {
+                return false;
+            }
+
+            var triples = new Dictionary<Atom, List<Clause>>();
+            Clause? pair = null;
+            foreach (var row in receive.Clauses)
+            {
+                if (row.Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple])
+                {
+                    return false;
+                }
+
+                if (tuple.Items.Count == 2 && pair is null)
+                {
+                    pair = row;
+                }
+                else if (tuple.Items.Count == 3)
+                {
+                    if (!triples.TryGetValue(tag, out var group))
+                    {
+                        triples[tag] = group = [];
+                    }
+                    group.Add(row);
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            var arms = triples.OrderByDescending(entry => entry.Key, AtomDispatchOrder)
+                .Select(entry => (entry.Key, Emit: PlanTripleRoute(entry.Value, state))).ToArray();
+            if (arms.Length < 2 || arms.Any(arm => arm.Emit is null)
+                || pair is null || PlanNestedRoute(pair, state) is not { } emitNested)
+            {
+                return false;
+            }
+
+            int scan = Label();
+            int wide = Label();
+            var targets = arms.Select(arm => (arm.Key, Target: Label(), Next: Label())).ToArray();
+            int narrow = Label();
+            int fallback = Label();
+            int next = Label();
+            int wait = Label();
+            EmitFrameAllocation(1, 2);
+            owner.EmitSlotKills([0]);
+            SaveOutgoingX(0, 1);
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitTupleArityGuardSelection();
+            Mark(wide);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            EmitAtomMatrixSelection(1, next, targets.Reverse().Select(item => (item.Key, item.Target)));
+            for (int i = 0; i < arms.Length; i++)
+            {
+                Mark(targets[i].Target);
+                arms[i].Emit!(targets[i].Next);
+            }
+            Mark(narrow);
+            emitNested(next, fallback);
+            EmitWaitEdges(scan, next, wait);
+
+            return true;
+
+            void EmitTupleArityGuardSelection()
+            {
+                owner.Op(IsTuple, LabelTag, next);
+                owner.Operand(XRegisterTag, 0);
+                EmitTwoArities(
+                    2,
+                    narrow,
+                    3,
+                    wide,
+                    next
+                );
+            }
+        }
+
+        private Action<int>? PlanTripleRoute(IReadOnlyList<Clause> rows, Pattern.Variable state)
+        {
+            if (rows is not [{ Patterns: [Pattern.Tuple { Items: [_, var key, var ignored] }] } head,
+                { Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Variable field, var other] }] } rest]
+                || !DistinctBindings(state, field))
+            {
+                return null;
+            }
+
+            if (head.Guard is null && key is Pattern.Literal literal
+                && head.Body is Expr.Call { Arguments: [Expr.Call first] } direct
+                && rest.Body is Expr.Call { Arguments: [Expr.Call second] } general
+                && MatchesVariables(first.Arguments, state) && MatchesVariables(second.Arguments, field, state)
+                && HasOrdinaryClosedTryTarget(direct) && HasOrdinaryClosedTryTarget(general)
+                && TryResolveOrdinaryCallTarget(first, out _) && TryResolveOrdinaryCallTarget(second, out _)
+                && IsUnused(ignored, [state], head.Body) && IsUnused(other, [state, field], rest.Body))
+            {
+                return next =>
+                {
+                    owner.Op(ExactEqualTest, LabelTag, next);
+                    owner.Operand(XRegisterTag, 2);
+                    owner.LiteralOperand(literal.Value);
+                    owner.instructions.WriteByte(RemoveMessage);
+                    ReloadOutgoingY(1, 0);
+                    EmitRangeTrim(2, 0);
+                    EmitBranchCall(first, location);
+                    EmitTerminalCallTail(
+                        direct,
+                        null,
+                        true,
+                        0
+                    );
+                    Mark(next);
+                    owner.MoveToX0(XRegisterTag, 2);
+                    owner.instructions.WriteByte(RemoveMessage);
+                    ReloadOutgoingY(1, 1);
+                    EmitRangeTrim(2, 0);
+                    EmitBranchCall(second, location);
+                    EmitTerminalCallTail(
+                        general,
+                        null,
+                        true,
+                        0
+                    );
+                };
+            }
+
+            if (head.Guard is Expr.RecordAccess { Value: Expr.Variable record } flag && record.Name == state.Name
+                && key is Pattern.Variable peer && DistinctBindings(state, peer)
+                && IsUnused(ignored, [state, peer], head.Body)
+                && head.Body is Expr.Binary
+                {
+                    Operator: ErlangOperators.Send, Left: Expr.Variable to,
+                    Right: Expr.Tuple { Items: [Expr.Call self, Expr.Literal tag] }
+                } send
+                && to.Name == peer.Name && IsReceiverSelf(self)
+                && other is Pattern.Variable payload && DistinctBindings(state, field, payload)
+                && rest.Body is Expr.Call forward && HasOrdinaryClosedTryTarget(forward)
+                && MatchesVariables(
+                    forward.Arguments,
+                    field,
+                    payload,
+                    state
+                ))
+            {
+                return next =>
+                {
+                    owner.EmitRecordTest(
+                        next,
+                        YRegisterTag,
+                        1,
+                        Term.A(flag.Name),
+                        flag.Arity
+                    );
+                    EmitSavedRecordField(1, flag.Index, 1);
+                    owner.EmitAtomTest(1, ErlangBooleanAtoms.True, next);
+                    EmitOwnedRecordHeap(3, 3);
+                    owner.MoveToX0(XRegisterTag, 2);
+                    owner.instructions.WriteByte(RemoveMessage);
+                    EmitReceiverSelf(1);
+                    owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                    owner.Operand(XRegisterTag, 1);
+                    owner.LiteralOperand(tag.Value);
+                    EmitMessageSource(send, location);
+                    owner.EmitFrameReturn(2);
+
+                    Mark(next);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        2,
+                        XRegisterTag,
+                        1
+                    );
+                    owner.instructions.WriteByte(RemoveMessage);
+                    owner.EmitTuplePart(0, 2, 0);
+                    ReloadOutgoingY(1, 2);
+                    owner.Op(Swap, XRegisterTag, 0);
+                    owner.Operand(XRegisterTag, 1);
+                    EmitTerminalCallTail(
+                        forward,
+                        null,
+                        true,
+                        2
+                    );
+                };
+            }
+
+            return null;
+
+            static bool IsUnused(Pattern pattern, Pattern.Variable[] inputs, Expr body) =>
+                IsWildcard(pattern) || pattern is Pattern.Variable name && DistinctBindings([.. inputs, name])
+                    && !LocalFunctionEntries.Walk(body).OfType<Expr.Variable>().Any(use => use.Name == name.Name);
+        }
+
+        private Action<int, int>? PlanNestedRoute(Clause clause, Pattern.Variable state)
+        {
+            if (clause is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom key },
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable value, var ignored] }]
+                    }],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call predicate, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }],
+                            Body: Expr.Call { Arguments: [Expr.Call { Arguments: [Expr.Call self, Expr.Variable captured, Expr.Variable source] } produce] } yes
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }],
+                            Body: Expr.Call no
+                        }]
+                    }
+                }
+                || !DistinctBindings(state, value)
+                || !IsWildcard(ignored) && !(ignored is Pattern.Variable unused && DistinctBindings(state, value, unused))
+                || !MatchesVariables(predicate.Arguments, value, state) || !ReturnsCheckedBoolean(predicate)
+                || !TryResolveOrdinaryCallTarget(predicate, out _)
+                || !IsReceiverSelf(self) || captured.Name != value.Name || source.Name != state.Name
+                || !MatchesVariables(no.Arguments, state) || !HasOrdinaryClosedTryTarget(yes)
+                || !HasOrdinaryClosedTryTarget(no) || !TryResolveOrdinaryCallTarget(produce, out _))
+            {
+                return null;
+            }
+
+            return (next, fallback) =>
+            {
+                owner.EmitTuplePart(0, 0, 1);
+                owner.EmitTuplePart(0, 1, 0);
+                owner.EmitAtomTest(1, key.Name, next);
+                EmitDetailRecordTest(
+                    0,
+                    3,
+                    tag,
+                    next
+                );
+                owner.instructions.WriteByte(RemoveMessage);
+                owner.Op(GetTupleElement, XRegisterTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.Operand(YRegisterTag, 0);
+                ReloadOutgoingY(1, 1);
+                ReloadOutgoingY(0, 0);
+                var tested = EmitBranchCall(predicate, location);
+                owner.EmitAtomTest(0, ErlangBooleanAtoms.True, fallback);
+                EmitReceiverSelf(0);
+                ReloadOutgoingY(0, 1);
+                ReloadOutgoingY(1, 2);
+                EmitRangeTrim(2, 0);
+                EmitBranchCall(produce, tested);
+                EmitTerminalCallTail(
+                    yes,
+                    null,
+                    true,
+                    0
+                );
+                Mark(fallback);
+                ReloadOutgoingY(1, 0);
+                EmitTerminalCallTail(
+                    no,
+                    null,
+                    true,
+                    2
+                );
+            };
+        }
+
         private bool TryEmitLiteralTimeoutReceive(FunctionDefinition function)
         {
             if (function.Clauses is not [

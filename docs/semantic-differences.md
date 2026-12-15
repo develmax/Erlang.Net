@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2271 keeps the message available until a row commits, including failure of a guard on a saved record. A proven boolean predicate permits a two-way branch. [Validation](validation/part-2271-receive-route-columns/README.md).
+
 Part 2270 keeps the handler active only for the protected call. A failed result test outside the handler preserves try_clause. [Validation](validation/part-2270-protected-tail-entry/README.md).
 
 Part 2269 reuses a dead capture slot for the spawned PID, retains the recipient across both exits and applies integer guard refinement only with proven seeds and a decrement back edge. [Validation](validation/part-2269-spawn-wait-lifetimes/README.md).

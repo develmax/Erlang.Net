@@ -1909,6 +1909,7 @@ internal sealed partial class BeamModuleCompiler
                     || function.Arity == 3 && TryEmitDepthComparison(function, failure)
                     || TryEmitCapturedSpawnWait(function)
                     || TryEmitRetryingSpawn(function)
+                    || TryEmitReceiveRoutes(function)
                     || TryEmitProtectedIdentity(function)
                     || TryEmitSpawnTickets(function)
                     || TryEmitMonitoredNotification(function)

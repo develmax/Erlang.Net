@@ -14774,6 +14774,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReceiveRoutes = "Receive tags share projections until guard failure selects the fallback row.";
+
+    private static void VerifyReceiveRoutes()
+    {
+        const string source = """
+            -module(mail_routes).
+            -export([loop/1]).
+            -record(ctx,{off,other}).
+            loop(S) ->
+                receive
+                    {sent, quick, _} -> finish(quick(S));
+                    {sent, Ref, _} -> finish(resolve(Ref,S));
+                    {ask, Sender, _} when S#ctx.off -> Sender ! {self(),closed};
+                    {ask, Sender, Q} -> route(Sender,Q,S);
+                    {notice,{ready,Key,_}} ->
+                        case wanted(Key,S) of
+                            true -> finish(add(self(),Key,S));
+                            false -> finish(S)
+                        end
+                end.
+            quick(S) -> {fast,S}.
+            resolve(R,S) -> {R,S}.
+            route(P,Q,S) -> {P,Q,S}.
+            wanted(K,_) -> put(checked,K),K =:= hit.
+            add(P,K,S) -> {P,K,S}.
+            finish(X) -> {finished,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "mail_routes.erl"));
+        var loop = Body("loop");
+        if (Value(Items(loop.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || loop.Count(i => Opcode(i) == TrimFrame) != 3
+            || !loop.Any(i => Opcode(i) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongReceiveRoutes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProtectedIdentity = "The unprotected tail must bypass the try frame and preserve the catch continuation.";
 
     private static void VerifyProtectedIdentity()
@@ -17914,6 +17960,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFieldUseOrder();
         VerifySpawnWaitLifetimes();
         VerifyProtectedIdentity();
+        VerifyReceiveRoutes();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
