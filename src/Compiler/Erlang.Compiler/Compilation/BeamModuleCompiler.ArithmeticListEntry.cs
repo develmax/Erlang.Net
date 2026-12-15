@@ -8,6 +8,187 @@ internal sealed partial class BeamModuleCompiler
     {
         // A branch that reconstructs the same cons can return its input.
         // Keep the source list intact while dispatching on the head.
+        // A length comparison can be narrowed to an integer comparison
+        // only on the parameter proven to originate from length/1. The
+        // other numeric guard still admits positive fractions and 0.0
+        // must not satisfy a literal integer pattern.
+        private bool TryEmitBoundedOffsetRows(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Patterns: [Erlang.Pattern.Variable x, Erlang.Pattern.Variable y, Erlang.Pattern.Literal { Value: Integer last }],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Greater, Left: Expr.Variable sign, Right: Expr.Literal { Value: Integer lower }
+                    }
+                } positive,
+                {
+                    Patterns: [Erlang.Pattern.Variable first, Erlang.Pattern.Literal { Value: Integer zero },
+                        Erlang.Pattern.Literal { Value: Integer end }],
+                    Guard: null
+                } origin,
+                {
+                    Patterns: [Erlang.Pattern.Variable a, Erlang.Pattern.Variable b, Erlang.Pattern.Variable rest],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Greater, Left: Expr.Variable length, Right: Expr.Literal { Value: Integer limit }
+                    }
+                } other]
+                || !last.Value.IsZero || !lower.Value.IsZero || !zero.Value.IsZero || !end.Value.IsZero || !limit.Value.IsZero
+                || !DistinctBindings(x, y) || IsWildcard(first) || !DistinctBindings(a, b, rest)
+                || sign.Name != y.Name || length.Name != rest.Name
+                || PlanOffset(
+                    positive.Body,
+                    x.Name,
+                    y.Name,
+                    true
+                ) is not { } emitPositive
+                || PlanOffset(
+                    origin.Body,
+                    first.Name,
+                    null,
+                    false
+                ) is not { } emitOrigin
+                || PlanOffset(
+                    other.Body,
+                    a.Name,
+                    b.Name,
+                    false
+                ) is not { } emitOther
+                || !HasForwardedEntryFact(function, 2, IsLength)
+                || !HasForwardedEntryFact(function, 0, IsNumber)
+                || !HasForwardedEntryFact(function, 1, IsNumber))
+            {
+                return false;
+            }
+
+            int more = Label();
+            int notPositive = Label();
+            int failed = Label();
+            owner.Op(ExactEqualTest, LabelTag, more);
+            owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                0,
+                ListLengthTypeMaximum
+            );
+            owner.LiteralOperand(last);
+            owner.Op(IsLess, LabelTag, notPositive);
+            owner.LiteralOperand(lower);
+            owner.EmitTypedRegister(1, NumberTypeBits);
+            emitPositive();
+            Mark(notPositive);
+            owner.Op(ExactEqualTest, LabelTag, more);
+            owner.EmitTypedRegister(
+                1,
+                NumberTypeBits,
+                null,
+                0
+            );
+            owner.LiteralOperand(zero);
+            emitOrigin();
+            Mark(more);
+            owner.Op(IsGreaterOrEqual, LabelTag, failed);
+            owner.EmitTypedRegister(
+                2,
+                IntegerTypeBits,
+                0,
+                ListLengthTypeMaximum
+            );
+            owner.LiteralOperand(new Integer(limit.Value + 1));
+            emitOther();
+            Mark(failed);
+            owner.EmitConstant(end, 2);
+            JumpTo(failure);
+
+            return true;
+
+            bool IsLength(Expr expression) => expression is Expr.Call
+            {
+                Function: AutoImportNames.Length, Arguments.Count: 1
+            } call && owner.ResolvesErlangBif(call);
+
+            static bool IsNumber(Expr expression) => expression is Expr.Binary
+            {
+                Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply
+            } or Expr.Literal { Value: Integer or FloatTerm };
+
+            Action? PlanOffset(
+                Expr body,
+                string input,
+                string? addend,
+                bool positiveOnly
+            )
+            {
+                if (body is not Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom tag }, Expr.List { Items: [var term], Tail: null }]
+                    })
+                {
+                    return null;
+                }
+
+                Expr.Binary? sum = null;
+                if (addend is not null)
+                {
+                    if (term is not Expr.Binary { Operator: ErlangOperators.Plus, Right: Expr.Variable rhs } addition
+                        || rhs.Name != addend)
+                    {
+                        return null;
+                    }
+
+                    sum = addition;
+                    term = addition.Left;
+                }
+
+                if (term is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus, Left: Expr.Literal { Value: Integer bias }, Right: Expr.Variable value
+                    } initial || value.Name != input)
+                {
+                    return null;
+                }
+
+                return () =>
+                {
+                    var at = location;
+                    if (!bias.Value.IsZero)
+                    {
+                        StartSum(initial, sum is null ? 1 : 2);
+                        owner.LiteralOperand(bias);
+                        owner.Operand(XRegisterTag, 0);
+                    }
+
+                    if (sum is not null)
+                    {
+                        StartSum(sum, 2);
+                        owner.EmitTypedRegister(1, NumberTypeBits, positiveOnly ? 0 : null);
+                        owner.Operand(XRegisterTag, 0);
+                    }
+
+                    EmitOwnedRecordHeap(5, 1);
+                    EmitFormatCons(
+                        XRegisterTag,
+                        0,
+                        null,
+                        0,
+                        0
+                    );
+                    owner.EmitTagMatchTuple(0, (AtomTag, owner.Intern(tag.Name)), (XRegisterTag, 0));
+                    owner.instructions.WriteByte(Return);
+
+                    void StartSum(Expr.Binary expression, int live)
+                    {
+                        owner.EmitArithmeticLine(expression.SourceLine, ref at);
+                        owner.Op(GcBifTwo, LabelTag, 0);
+                        owner.Operand(BeamWire.UnsignedTag, live);
+                        owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, expression.Operator, 2));
+                        owner.EmitTypedRegister(0, NumberTypeBits);
+                    }
+                };
+            }
+        }
+
         private bool TryEmitLiteralHeadShift(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
@@ -326,12 +507,25 @@ internal sealed partial class BeamModuleCompiler
         // Solve the closed incoming edges together. A recursive edge
         // carries a position or adds a proven length. A projected position
         // is admissible only when every normal exit returns that sum.
-        private bool HasMeasuredPosition(FunctionDefinition function)
+        private bool HasMeasuredPosition(FunctionDefinition function) =>
+            HasForwardedEntryFact(
+                function,
+                3,
+                value => value is Expr.Literal { Value: Integer number } && number.Value.Sign >= 0,
+                measured: true
+            );
+
+        private bool HasForwardedEntryFact(
+            FunctionDefinition function,
+            int argument,
+            Func<Expr, bool> seed,
+            bool measured = false
+        )
         {
             var visited = new HashSet<(string Name, int Arity, int Index)>();
             bool seeded = false;
 
-            return Visit(function, 3) && seeded;
+            return Visit(function, argument) && seeded;
 
             bool Visit(FunctionDefinition target, int index)
             {
@@ -350,19 +544,19 @@ internal sealed partial class BeamModuleCompiler
                     target.Arity,
                     (caller, call) =>
                 {
-                    if (call.Arguments[index] is Expr.Literal { Value: Integer number } && number.Value.Sign >= 0)
+                    if (seed(call.Arguments[index]))
                     {
                         seeded = true;
 
                         return true;
                     }
 
-                    if (index == 3 && ReadMeasuredLoop(caller) is { } loop && ReferenceEquals(call, loop.Recur))
+                    if (measured && index == 3 && ReadMeasuredLoop(caller) is { } loop && ReferenceEquals(call, loop.Recur))
                     {
                         return true;
                     }
 
-                    if (call.Arguments[index] is not Expr.Variable input
+                    if (call.Arguments[index] is not Expr.Variable input || input.Name == VariableScopeNames.Wildcard
                         || caller.Clauses.FirstOrDefault(row => HasUnshadowedInvocation(row, call)) is not { } clause)
                     {
                         return false;
@@ -376,7 +570,7 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
 
-                    return clause.Body is Expr.Sequence
+                    return measured && clause.Body is Expr.Sequence
                     {
                         Items: [
                                 Expr.Match

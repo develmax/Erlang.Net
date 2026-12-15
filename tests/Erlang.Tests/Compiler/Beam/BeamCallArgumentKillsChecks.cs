@@ -15571,6 +15571,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLevelValue = "Propagate length bounds through local forwarding calls and keep the exact zero check for a numeric input.";
+
+    private static void VerifyLevelValue()
+    {
+        const string source = """
+            -module(level_value).
+            -export([start/4]).
+            start(Kind,N,L,R) ->
+                forward(Kind,N,L-N,length(R)).
+            forward(a,N,M,K) -> a(N-1,M,K);
+            forward(b,N,M,K) -> b(N-1,M,K).
+            a(X,Y,0) when Y > 0 -> {done,[64+X+Y]};
+            a(X,0,0) -> {done,[0+X]};
+            a(X,Y,N) when N > 0 -> {more,[0+X+Y]}.
+            b(X,Y,0) when Y > 0 -> {done,[192+X+Y]};
+            b(X,0,0) -> {done,[128+X]};
+            b(X,Y,N) when N > 0 -> {more,[128+X+Y]}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "level_value.erl"));
+        var first = Body("a", 3);
+        var second = Body("b", 3);
+        if (first.Any(i => Opcode(i) == Allocate)
+            || first.Count(i => Opcode(i) == ExactEqualTest) != 2
+            || second.Count(i => Opcode(i) == ExactEqualTest) != 2
+            || second.Count(i => Opcode(i) == PutList) != 3
+            || first.Count(i => Opcode(i) == PutList) != 3)
+        {
+            throw new InvalidOperationException(WrongLevelValue);
+        }
+
+        var external = source.Replace("start/4", "start/4,a/3");
+        code = Code(CodeGeneration.CompileBeamModule(external, "level_value.erl"));
+        if (Body("a", 3).Select(Opcode).SequenceEqual(first.Select(Opcode)))
+        {
+            throw new InvalidOperationException(WrongLevelValue);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20992,6 +21039,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyEventText();
         VerifyMatchRows();
         VerifyListOffsets();
+        VerifyLevelValue();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

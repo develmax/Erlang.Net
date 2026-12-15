@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2321 only narrows a positive length to an inclusive integer lower bound. Other numeric inputs retain strict comparisons and integer zero patterns. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
+
 Part 2320 restricts position bounds to closed entry paths with a nonnegative seed. Open calls still accept arbitrary terms. [Validation](validation/part-2320-measured-list-offsets/README.md).
 
 Part 2319 retains eager side effects even if the first boolean is false. Failed head patterns skip a row, while a checked field access can throw. [Validation](validation/part-2319-eager-predicate-loops/README.md).

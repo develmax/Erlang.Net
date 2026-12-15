@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=level_value,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{done,[64]}=M:start(a,0,1,[]),{done,[128]}=M:start(b,1,1,[]),
+{more,[3]}=M:start(a,2,4,[x]),{more,[131]}=M:start(b,2,4,[x]),
+{done,[193]}=M:start(b,1,2,[]),
+try M:start(a,2,1,[]) of _->halt(1) catch error:function_clause->ok end,
+try M:start(a,1,1.0,[]) of _->halt(2) catch error:function_clause->ok end,
+io:format("ok~n"),halt().

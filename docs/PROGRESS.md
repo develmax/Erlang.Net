@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2321 reached 1446/1649 normalized functions. Whole files remain 38/48 and 56/56 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2321-forwarded-length-bounds/README.md).
+
 Part 2320 reached 1444/1649 normalized functions. Whole files remain 38/48 and 72/72 controls. Part 2319 measured 840/850 separately. [Validation](validation/part-2320-measured-list-offsets/README.md).
 
 Part 2319 reached 1440/1649 normalized functions. Whole files reached 38/48 plus 802/802 controls, 840/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2319-eager-predicate-loops/README.md).
