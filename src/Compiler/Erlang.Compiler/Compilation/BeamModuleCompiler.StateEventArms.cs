@@ -68,6 +68,83 @@ internal sealed partial class BeamModuleCompiler
             ) : null;
         }
 
+        private bool TryEmitNestedRecordAlternatives(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                { Guard: null, Patterns: [var initial], Body: Expr.Variable same },
+                {
+                    Guard: null, Patterns: [AliasPattern alias],
+                    Body: Expr.RecordUpdate { Value: Expr.Variable source, Fields: [{ Value: Expr.Variable assigned } field] } update
+                },
+                { Guard: null, Patterns: [var raw], Body: Expr.Variable unwrapped }]
+                || ReadDispatchState(initial, 0) is not { Value: { } atom } state || state.Name != same.Name
+                || !TryReadPatternAlias(alias, out var record, out var shape) || !DistinctBindings(record)
+                || source.Name != record.Name || assigned.Name == record.Name || field.Index != state.Flag
+                || update.Name != state.Record.Tag.Name || update.Arity != state.Record.Count
+                || ReadAlternative(shape, assigned) is not { } replace || ReadAlternative(raw, unwrapped) is not { } extract
+                || replace.Equals(extract))
+            {
+                return false;
+            }
+
+            int change = Label();
+            int result = Label();
+            int scalar = Label();
+            EmitStateShape(state, failure, 0);
+            owner.EmitTuplePart(0, state.Flag, 1);
+            owner.Op(IsTuple, LabelTag, scalar);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(TestArity, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(1, 0, 2);
+            owner.EmitTuplePart(1, 1, 1);
+            owner.EmitMembershipSelect(
+                2,
+                failure,
+                new[] { (replace, change), (extract, result) }
+                .OrderBy(item => item.Item1, AtomDispatchOrder).Select(item => ((Term)item.Item1, item.Item2))
+            );
+
+            Mark(change);
+            EmitOwnedRecordHeap(update.Arity + 1, 2);
+            EmitOwnedRecordUpdate(
+                update.Arity,
+                XRegisterTag,
+                0,
+                0,
+                [(state.Flag, XRegisterTag, 1, null)]
+            );
+            owner.instructions.WriteByte(Return);
+            Mark(result);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(scalar);
+            EmitExactInput(1, atom, failure);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            Atom? ReadAlternative(Erlang.Pattern pattern, Expr.Variable bound)
+            {
+                if (pattern is not Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom name }, ..] } tuple
+                    || !name.Equals(state.Record.Tag) || tuple.Items.Count != state.Record.Count
+                    || tuple.Items.Where((_, index) => index != 0 && index != state.Flag).Any(p => !IsEffectWildcard(p))
+                    || tuple.Items[state.Flag] is not Erlang.Pattern.Tuple
+                    {
+                        Items: [
+                        Erlang.Pattern.Literal { Value: Atom key }, Erlang.Pattern.Variable value]
+                    }
+                    || IsWildcard(value) || value.Name != bound.Name)
+                {
+                    return null;
+                }
+
+                return key;
+            }
+        }
+
         private sealed record StateInvocation(
             Expr.Call Call,
             Atom Member,
@@ -968,31 +1045,31 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable line, Erlang.Pattern.Variable defs,
-                        Erlang.Pattern.Variable env, Erlang.Pattern.Variable acc],
-                    Body: Expr.Sequence
                     {
-                        Items: [
-                        Expr.Match
+                        Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable line, Erlang.Pattern.Variable defs,
+                        Erlang.Pattern.Variable env, Erlang.Pattern.Variable acc],
+                        Body: Expr.Sequence
                         {
-                            Pattern: Erlang.Pattern.Tuple
+                            Items: [
+                        Expr.Match
                             {
-                                Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable first,
+                                Pattern: Erlang.Pattern.Tuple
+                                {
+                                    Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable first,
                             Erlang.Pattern.Variable start]
-                            }, Value: Expr.Call parse
-                        },
+                                }, Value: Expr.Call parse
+                            },
                         Expr.Match
-                        {
-                            Pattern: Erlang.Pattern.Tuple
                             {
-                                Items: [Erlang.Pattern.Variable value, Erlang.Pattern.Variable rest,
+                                Pattern: Erlang.Pattern.Tuple
+                                {
+                                    Items: [Erlang.Pattern.Variable value, Erlang.Pattern.Variable rest,
                             Erlang.Pattern.Variable end]
-                            }, Value: Expr.Call read
-                        },
+                                }, Value: Expr.Call read
+                            },
                         Expr.Match { Pattern: Erlang.Pattern.Variable updated, Value: Expr.Call combine }, Expr.Call tail]
-                    }
-                }]
+                        }
+                    }]
                 || !DistinctBindings(
                     source,
                     line,
@@ -1330,17 +1407,17 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [
+                    {
+                        Guard: null, Patterns: [
                     Erlang.Pattern.Variable key, Erlang.Pattern.Variable input, Erlang.Pattern.Variable context,
                     Erlang.Pattern.Variable table, Erlang.Pattern.Variable record, Erlang.Pattern.Variable acc],
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                         Expr.Match { Pattern: Erlang.Pattern.Variable previous, Value: Expr.RecordAccess access },
                         Expr.Case { Value: Expr.Call test } decision]
-                    }
-                }]
+                        }
+                    }]
                 || !ReadsField(access, record) || !MatchesVariables(test.Arguments, key, previous)
                 || !ReadBooleanBranches(decision, out var yes, out var no)
                 || yes is not Expr.Call

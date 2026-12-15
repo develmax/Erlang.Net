@@ -6,6 +6,286 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private static bool IsMapTake(Expr.Call call) =>
+            call is { Module: MapModuleNames.Module, Function: MapModuleNames.Take, DynamicRemote: false, Arguments.Count: 2 };
+
+        private void EmitTakeTest(int missing)
+        {
+            owner.Op(IsTuple, LabelTag, missing);
+            owner.EmitTypedRegister(0, LocalAtomOrTupleType);
+        }
+
+        private bool TryEmitFilteredTake(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || !owner.CoreMapCallsEnabled || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable key], Tail: Erlang.Pattern.Variable tail },
+                        Erlang.Pattern.Variable map, Erlang.Pattern.Variable acc],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call take, Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple
+                            {
+                                Items: [Erlang.Pattern.Literal marker,
+                            Erlang.Pattern.Variable rest]
+                            }], Body: Expr.Call skip
+                        },
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple
+                            {
+                                Items: [Erlang.Pattern.Variable found,
+                            Erlang.Pattern.Variable next]
+                            }], Body: Expr.Call
+                            {
+                                Arguments: [
+                                Expr.Variable remaining, Expr.Variable reduced, Expr.List
+                                {
+                                    Items: [Expr.Tuple { Items: var elements }], Tail: Expr.Variable saved
+                                }]
+                            } keep
+                        }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [var nil, Erlang.Pattern.Variable result, Erlang.Pattern.Variable output],
+                    Body: Expr.Tuple { Items: var pair }
+                }]
+                || !IsMapTake(take) || !MatchesVariables(take.Arguments, key, map)
+                || !DistinctBindings(
+                    key,
+                    tail,
+                    map,
+                    acc,
+                    rest
+                ) || !DistinctBindings(
+                    key,
+                    tail,
+                    map,
+                    acc,
+                    found,
+                    next
+                )
+                || !HasOrdinaryClosedTryTarget(skip) || !HasOrdinaryClosedTryTarget(keep)
+                || !MatchesVariables(
+                    skip.Arguments,
+                    tail,
+                    rest,
+                    acc
+                )
+                || remaining.Name != tail.Name || reduced.Name != next.Name || saved.Name != acc.Name
+                || !MatchesVariables(elements, key, found) || !IsEmptyListPattern(nil)
+                || !DistinctBindings(result, output) || !MatchesVariables(pair, result, output))
+            {
+                return false;
+            }
+
+            // maps:take/2 raises on a bad map. The sole non-tuple value
+            // reaching the case failure is the missing-key atom.
+            int collect = Label();
+            int empty = Label();
+            int missing = Label();
+            owner.EmitNonemptyList(0, empty);
+            EmitFrameAllocation(3, 3);
+            SaveOutgoingX(2, 2);
+            owner.EmitListParts(
+                0,
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            ReloadOutgoingY(1, 0);
+            EmitBranchCall(take, location);
+            EmitTakeTest(missing);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitExactInput(1, marker.Value, collect);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(2, 2);
+            ReloadOutgoingY(0, 0);
+            EmitTerminalCallTail(
+                skip,
+                null,
+                true,
+                3
+            );
+
+            Mark(collect);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 2);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(XRegisterTag, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitTerminalCallTail(
+                keep,
+                null,
+                true,
+                3
+            );
+
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            EmitOwnedRecordHeap(3, 3);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.instructions.WriteByte(Return);
+
+            Mark(missing);
+            owner.instructions.WriteByte(CaseEnd);
+            owner.LiteralOperand(Term.A(MapResultAtoms.Error));
+
+            return true;
+        }
+
+        private bool TryEmitSharedTakeFailure(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || !owner.CoreMapCallsEnabled || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [.., Erlang.Pattern.Variable context,
+                    Erlang.Pattern.Variable value, Erlang.Pattern.Variable map],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call query, Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple
+                            {
+                                Items: [Erlang.Pattern.Literal { Value: Atom tag },
+                            Erlang.Pattern.Variable key]
+                            }],
+                            Body: Expr.Case
+                            {
+                                Value: Expr.Call take, Clauses: [
+                                {
+                                    Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                    {
+                                        Items: [Erlang.Pattern.Variable payload,
+                                Erlang.Pattern.Variable rest]
+                                    }], Body: Expr.Sequence
+                                    {
+                                        Items: [
+                                    Expr.Match { Pattern: Erlang.Pattern.Variable transformed, Value: Expr.Call convert },
+                                    Expr.Tuple { Items: [Expr.Call build, Expr.Variable retained] }]
+                                    }
+                                },
+                                {
+                                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom { Name: MapResultAtoms.Error } }],
+                                    Body: Expr.Tuple { Items: var inner }
+                                }]
+                            }
+                        },
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom other }],
+                            Body: Expr.Tuple { Items: var outer }
+                        }]
+                    }
+                } row]
+                || !IndependentVariables(row.Patterns) || row.Patterns.Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings([.. row.Patterns.Cast<Erlang.Pattern.Variable>(), key, payload, rest, transformed])
+                || !MatchesVariables(inner, value, map) || !MatchesVariables(outer, value, map)
+                || !IsMapTake(take) || !MatchesVariables(take.Arguments, key, map) || retained.Name != rest.Name
+                || !MatchesVariables(convert.Arguments, context, payload)
+                || !MatchesVariables(
+                    build.Arguments,
+                    context,
+                    transformed,
+                    value
+                )
+                || !TryResolveOrdinaryCallTarget(convert, out _) || !TryResolveOrdinaryCallTarget(build, out _)
+                || ReadEntryCall(query, row.Patterns.Cast<Erlang.Pattern.Variable>().Select(p => p.Name).ToArray()) is not { } selector
+                || !HasClosedLocalAtomTupleResult(query, other) || !HasExactAtomOrTaggedTupleResult(selector, tag, 2))
+            {
+                return false;
+            }
+
+            // Neither failure path consumes the saved map. Only a proven
+            // pair may replace its slot with the remainder.
+            int missing = Label();
+            EmitFrameAllocation(function.Arity, 3);
+            for (int slot = 0; slot < 3; slot++)
+            {
+                SaveOutgoingX(function.Arity - 1 - slot, slot);
+            }
+            EmitEntryCall(selector);
+            EmitTakeTest(missing);
+            owner.EmitTuplePart(0, 1, 0);
+            ReloadOutgoingY(0, 1);
+            var at = EmitBranchCall(take, CallLocation(query, location));
+            EmitTakeTest(missing);
+            owner.EmitTuplePart(0, 0, 1);
+            EmitSavedTupleField(
+                XRegisterTag,
+                0,
+                1,
+                0
+            );
+            ReloadOutgoingY(2, 0);
+            at = EmitBranchCall(convert, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(1, 2);
+            ReloadOutgoingY(2, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(2, 1);
+            EmitBranchCall(build, at);
+            ReturnPair(
+                XRegisterTag,
+                0,
+                1,
+                1
+            );
+
+            Mark(missing);
+            ReturnPair(
+                YRegisterTag,
+                1,
+                0,
+                3
+            );
+
+            return true;
+
+            void ReturnPair(
+                int sourceTag,
+                int source,
+                int live,
+                int frame
+            )
+            {
+                EmitOwnedRecordHeap(3, live);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(sourceTag, source);
+                owner.Operand(YRegisterTag, 0);
+                owner.EmitFrameReturn(frame);
+            }
+        }
+
         private sealed record TaggedTakeRow(
             Atom Tag,
             Expr.Call Take,
@@ -300,8 +580,7 @@ internal sealed partial class BeamModuleCompiler
             // maps:take/2 either raises, returns error, or returns
             // {Value,Map}. Its second element needs no badmap edge.
             int missing = Label();
-            owner.Op(IsTuple, LabelTag, missing);
-            owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+            EmitTakeTest(missing);
             if (row.Cardinality is null)
             {
                 EmitOwnedRecordHeap(5, 1);

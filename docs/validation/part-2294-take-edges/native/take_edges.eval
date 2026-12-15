@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=take_edges,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{#{},[{b,7}]}=M:pop([a,b],#{a=>none,b=>7}),try M:drop([a],#{},[]) of _->halt(3) catch error:{case_clause,error}->ok end,
+try M:drop([a],not_map,[]) of _->halt(4) catch error:{badmap,not_map}->ok end,
+{#{name:=v},#{}}=M:bind(true,k,name,#{},#{k=>[{name,v}]}),{d,#{}}=M:bind(true,k,c,d,#{}),{d,none}=M:bind(false,k,c,d,none),
+{box,1,empty}=M:unwrap({box,1,empty}),{box,2,x}=M:unwrap({box,2,{save,x}}),y=M:unwrap({box,3,{give,y}}),
+try M:unwrap({box,1,{give}}) of _->halt(5) catch error:function_clause->ok end,io:format("ok~n"),halt().

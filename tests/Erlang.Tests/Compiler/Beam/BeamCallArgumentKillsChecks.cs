@@ -14814,6 +14814,67 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTakeEdges = "Share proven take alternatives and retain failures for opaque calls and unequal record shapes.";
+
+    private static void VerifyTakeEdges()
+    {
+        const string source = """
+            -module(take_edges).
+            -export([drop/3,bind/5,unwrap/1,pop/2]).
+            -record(box,{items,marker}).
+            pop(K,M) -> drop(K,M,[]).
+            drop([K|T],M,A) ->
+                case maps:take(K,M) of
+                    {none,N} -> drop(T,N,A);
+                    {V,N} -> drop(T,N,[{K,V}|A])
+                end;
+            drop([],M,A) -> {M,A}.
+            bind(A,B,C,D,M) ->
+                case pick(A,B) of
+                    {yes,K} ->
+                        case maps:take(K,M) of
+                            {V,N} ->
+                                R=proplists:get_value(C,V),
+                                {maps:put(C,R,D),N};
+                            error -> {D,M}
+                        end;
+                    no -> {D,M}
+                end.
+            pick(true,B) -> {yes,B};
+            pick(_,_) -> no.
+            unwrap(#box{marker=empty}=S) -> S;
+            unwrap(#box{marker={save,V}}=S) -> S#box{marker=V};
+            unwrap(#box{marker={give,V}}) -> V.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "take_edges.erl"));
+        var drop = Body("drop");
+        var bind = Body("bind");
+        var unwrap = Body("unwrap");
+        if (drop.Any(i => Opcode(i) == TestArity) || drop.Count(i => Opcode(i) == CaseEnd) != 1
+            || Value(Items(drop.First(i => Opcode(i) == Allocate), "Operands").First()) != 3
+            || bind.Count(i => Opcode(i) == IsTuple) != 2 || bind.Any(i => Opcode(i) is TestArity or CaseEnd)
+            || unwrap.Count(i => Opcode(i) == SelectValue) != 1 || unwrap.Any(i => Opcode(i) == Allocate))
+        {
+            throw new InvalidOperationException(WrongTakeEdges);
+        }
+
+        var changed = source.Replace("maps:take", "service:take", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "take_edges.erl"));
+        if (!Body("drop").Any(i => Opcode(i) == TestArity) || !Body("bind").Any(i => Opcode(i) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongTakeEdges);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongBoundCalls = "Inline bounded calls with immutable operands and retain the named callback and recursive worker.";
 
     private static void VerifyBoundCalls()
@@ -19316,6 +19377,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackTable();
         VerifyJoinedPaths();
         VerifyBoundCalls();
+        VerifyTakeEdges();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

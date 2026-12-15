@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2294 reuses entry argument moves, tuple result analysis and record tests against Apache-2.0 OTP beam_call_types, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2294-take-edges/README.md).
+
 Part 2293 reuses BeamTargetedInlining, RecordExpressions and closed result analysis against Apache-2.0 OTP cerl_inline, erl_expand_records, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2293-release-inlining/README.md).
 
 Part 2292 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2292-joined-projections/README.md).

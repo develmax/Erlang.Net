@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2294 uses the exact pair or error result of maps:take/2 only for direct calls. Invalid maps still raise. [Validation](validation/part-2294-take-edges/README.md).
+
 Part 2293 expands bounded linear call templates and constructors with nullary default calls. Unknown tuple producers retain their checks. [Validation](validation/part-2293-release-inlining/README.md).
 
 Part 2292 retains the second pair across effects and eliminates accumulator slots only with a closed empty-input proof. [Validation](validation/part-2292-joined-projections/README.md).
