@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with edoc_macros caught macros and list construction among 14 candidates. [Validation](validation/part-2288-nested-character-scans/README.md).
+
 Continue with edoc_macros cursor content and macro expansion among 14 candidates. [Validation](validation/part-2287-guarded-character-scans/README.md).
 
 Continue with edoc_macros and sys_core_alias among 14 candidates. [Validation](validation/part-2286-state-dispatch/README.md).

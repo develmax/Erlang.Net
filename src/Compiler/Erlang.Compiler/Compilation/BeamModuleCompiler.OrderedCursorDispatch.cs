@@ -6,6 +6,376 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record PrefixTransfer(
+            Integer? First,
+            Integer? Second,
+            int Accumulator,
+            Integer?[] Prepend,
+            int Counter,
+            Expr.Binary? Step,
+            Expr.Call Tail
+        );
+
+        private PrefixTransfer? ReadPrefixTransfer(Clause row)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [
+                    Erlang.Pattern.List { Items: [var head, ..], Tail: Erlang.Pattern.Variable tail } list, ..],
+                    Body: Expr.Call { Arguments: [Expr.Variable remainder, ..] } call
+                }
+                || !HasOrdinaryClosedTryTarget(call) || call.Arguments.Count != row.Patterns.Count
+                || list.Items.Count > 2 || tail.Name != remainder.Name || IsWildcard(tail)
+                || !IndependentVariables(row.Patterns.Skip(1), tail))
+            {
+                return null;
+            }
+
+            Erlang.Pattern.Variable? alias = null;
+            if (head is AliasPattern binding)
+            {
+                if (!TryReadPatternAlias(binding, out alias, out head) || head is not Erlang.Pattern.Literal)
+                {
+                    return null;
+                }
+            }
+
+            Integer? first = null;
+            if (head is Erlang.Pattern.Literal { Value: Integer key })
+            {
+                first = key;
+            }
+            else if (head is Erlang.Pattern.Variable input)
+            {
+                alias = input;
+            }
+            else
+            {
+                return null;
+            }
+
+            if (alias is not null && (IsWildcard(alias) || !IndependentVariables(row.Patterns.Skip(1), tail, alias)))
+            {
+                return null;
+            }
+
+            Integer? second = null;
+            if (list.Items.Count == 2)
+            {
+                if (first is null || list.Items[1] is not Erlang.Pattern.Literal { Value: Integer next })
+                {
+                    return null;
+                }
+                second = next;
+            }
+
+            var items = new List<Integer?>();
+            Expr.Binary? step = null;
+            int accumulator = -1;
+            int counter = -1;
+            for (int i = 1; i < row.Patterns.Count; i++)
+            {
+                if (row.Patterns[i] is not Erlang.Pattern.Variable arg || IsWildcard(arg))
+                {
+                    return null;
+                }
+
+                switch (call.Arguments[i])
+                {
+                    case Expr.Variable value when value.Name == arg.Name:
+                        break;
+                    case Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus, Left: Expr.Variable prior,
+                        Right: Expr.Literal { Value: Integer }
+                    } change when step is null && prior.Name == arg.Name:
+                        step = change;
+                        counter = i;
+                        break;
+                    case Expr.List { Items.Count: 1 or 2, Tail: Expr.Variable original } cons
+                        when accumulator < 0 && original.Name == arg.Name:
+                        accumulator = i;
+                        foreach (var item in cons.Items)
+                        {
+                            if (item is Expr.Literal { Value: Integer literal })
+                            {
+                                items.Add(literal);
+                            }
+                            else if (item is Expr.Variable element && element.Name == alias?.Name)
+                            {
+                                items.Add(first);
+                            }
+                            else
+                            {
+                                return null;
+                            }
+                        }
+                        break;
+                    default:
+                        return null;
+                }
+            }
+
+            return new(
+                first,
+                second,
+                accumulator,
+                items.ToArray(),
+                counter,
+                step,
+                call
+            );
+        }
+
+        private sealed record PrefixReturn(Integer Key, Integer Sentinel, Expr.Call Convert);
+
+        private PrefixReturn? ReadPrefixReturn(Clause row)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Literal { Value: Integer key }],
+                        Tail: Erlang.Pattern.Variable tail
+                    }, Erlang.Pattern.Variable acc, Erlang.Pattern.Variable count,
+                        Erlang.Pattern.Literal { Value: Integer sentinel }],
+                    Body: Expr.Tuple { Items: [Expr.Call convert, Expr.Variable rest, Expr.Variable line] }
+                }
+                || !DistinctBindings(tail, acc, count) || rest.Name != tail.Name || line.Name != count.Name
+                || !MatchesVariables(convert.Arguments, acc) || !TryResolveOrdinaryCallTarget(convert, out _))
+            {
+                return null;
+            }
+
+            return new(key, sentinel, convert);
+        }
+
+        private void EmitPrefixReturn(PrefixReturn exit, int alternate)
+        {
+            owner.Op(ExactEqualTest, LabelTag, alternate);
+            owner.EmitTypedRegister(3, IntegerTypeBits);
+            owner.LiteralOperand(exit.Sentinel);
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(0, 0);
+            SaveOutgoingX(2, 1);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitBranchCall(exit.Convert, location);
+            EmitOwnedRecordHeap(4, 1);
+            owner.EmitTupleHeader(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(YRegisterTag, 1);
+            owner.EmitFrameReturn(2);
+            Mark(alternate);
+        }
+
+        private bool TryEmitNestedCharacterScan(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity + 3 >= FirstReservedXRegister
+                || function.Clauses is not [_, _, .., var any, { Guard: null, Patterns: [var nil, ..] } empty]
+                || !IsEmptyListPattern(nil) || !IndependentVariables(empty.Patterns.Skip(1))
+                || ReadPrefixTransfer(any) is not { First: null, Prepend: [null], Step: null } general)
+            {
+                return false;
+            }
+
+            int width = function.Arity;
+            int accumulator = general.Accumulator;
+            var groups = new Dictionary<Integer, List<PrefixTransfer>>();
+            PrefixReturn? exit = null;
+            foreach (var row in function.Clauses.SkipLast(2))
+            {
+                if (ReadPrefixTransfer(row) is not { First: { } first } action)
+                {
+                    if (exit is not null || ReadPrefixReturn(row) is not { } terminal || groups.ContainsKey(terminal.Key))
+                    {
+                        return false;
+                    }
+
+                    exit = terminal;
+                    continue;
+                }
+
+                if (!groups.TryGetValue(first, out var group))
+                {
+                    group = [];
+                    groups.Add(first, group);
+                }
+
+                // Only disjoint second keys can be reordered. A whole-head
+                // alternative would have to precede or follow this column.
+                if (group.Any(old => old.Second is null || action.Second is null || old.Second.Equals(action.Second))
+                    || action.Accumulator >= 0 && action.Accumulator != accumulator
+                    || action.Second is null && (action.Prepend.Length > 1 || action.Prepend.Any(x => x is null)))
+                {
+                    return false;
+                }
+                group.Add(action);
+            }
+
+            if (groups.Count < 2 || groups.Values.Any(g => g.Count == 2) || !groups.Values.Any(g => g.Count > 1))
+            {
+                return false;
+            }
+
+            Expr.Call? thrown = null;
+            if (exit is not null)
+            {
+                if (accumulator != 1 || !groups.TryGetValue(exit.Key, out var alternatives) || alternatives is not [{ Second: null }]
+                    || empty.Body is not Expr.Call { Function: AutoImportNames.Throw, Arguments: [Expr.Literal] } stop
+                    || !owner.ResolvesErlangBif(stop) || !HasOnlyLocalCalls(
+                        function,
+                        width,
+                        (caller, call) =>
+                        call.Arguments[3] is Expr.Literal { Value: Integer } ||
+                        caller.Name == function.Name && caller.Arity == width
+                        && (ReferenceEquals(call, general.Tail) || groups.Values.SelectMany(g => g).Any(action => ReferenceEquals(call, action.Tail)))
+                    ))
+                {
+                    return false;
+                }
+
+                // Induction over the closed callers: the depth starts at an
+                // integer and can only be forwarded or changed by an integer.
+                thrown = ReadStackFreeThrow(stop, requireCallerHandler: true) ?? stop;
+            }
+            else if (empty.Body is not Expr.Variable output || empty.Patterns[accumulator] is not Erlang.Pattern.Variable result
+                || IsWildcard(result) || output.Name != result.Name)
+            {
+                return false;
+            }
+
+            int head = width;
+            int secondKey = head + 1;
+            int remainder = secondKey + 1;
+            var rows = groups.OrderByDescending(p => p.Key.Value).Select(p =>
+                (Key: p.Key, Start: Label(), Alternate: exit is not null && p.Key.Equals(exit.Key) ? Label() : 0,
+                 Arms: p.Value.OrderByDescending(t => t.Second?.Value).Select(t => (Plan: t, Target: p.Value.Count == 1 ? 0 : Label())).ToArray())).ToArray();
+            int fallback = Label();
+            int end = Label();
+            owner.EmitNonemptyList(0, end);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                head,
+                XRegisterTag,
+                0
+            );
+            owner.EmitMembershipSelect(head, fallback, rows.Reverse().Select(p => ((Term)p.Key, p.Start)));
+            foreach (var row in rows)
+            {
+                Mark(row.Start);
+                if (row.Alternate != 0)
+                {
+                    EmitPrefixReturn(exit!, row.Alternate);
+                }
+
+                if (row.Arms[0].Plan.Second is not null)
+                {
+                    // Keep X0 on a second-key miss. Only the matching arm
+                    // consumes the second cell and transfers its tail.
+                    owner.EmitNonemptyList(0, fallback);
+                    owner.EmitListParts(
+                        0,
+                        XRegisterTag,
+                        secondKey,
+                        XRegisterTag,
+                        remainder
+                    );
+                    if (row.Arms.Length == 1)
+                    {
+                        EmitExactInput(secondKey, row.Arms[0].Plan.Second!, fallback);
+                    }
+                    else
+                    {
+                        owner.EmitMembershipSelect(secondKey, fallback, row.Arms.Reverse().Select(a => ((Term)a.Plan.Second!, a.Target)));
+                    }
+                }
+
+                foreach (var arm in row.Arms)
+                {
+                    if (arm.Target != 0)
+                    {
+                        Mark(arm.Target);
+                    }
+                    Transfer(arm.Plan);
+                }
+            }
+
+            Mark(fallback);
+            Transfer(general);
+            Mark(end);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            if (thrown is null)
+            {
+                owner.MoveToX0(XRegisterTag, accumulator);
+                owner.instructions.WriteByte(BeamEmissionFormat.Return);
+            }
+            else
+            {
+                var constants = ReadConstantArguments(thrown.Arguments)!;
+                for (int i = 1; i < constants.Length; i++)
+                {
+                    owner.EmitConstant(constants[i], i);
+                }
+                owner.EmitConstant(constants[0], 0);
+                EmitPreparedTail(thrown, location);
+            }
+
+            return true;
+
+            void Transfer(PrefixTransfer transfer)
+            {
+                int live = transfer.First is null ? head + 1 : transfer.Second is null ? width : remainder + 1;
+                if (transfer.Step is { } step)
+                {
+                    var at = location;
+                    owner.EmitArithmeticLine(step.SourceLine, ref at);
+                    EmitCheckedArithmetic(step.Operator, live);
+                    if (exit is not null && transfer.Counter == 3)
+                    {
+                        owner.EmitTypedRegister(transfer.Counter, IntegerTypeBits);
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, transfer.Counter);
+                    }
+                    owner.LiteralOperand(((Expr.Literal)step.Right).Value);
+                    owner.Operand(XRegisterTag, transfer.Counter);
+                }
+
+                if (transfer.Prepend.Length > 0)
+                {
+                    EmitOwnedRecordHeap(ConsHeapWords * transfer.Prepend.Length, live);
+                    int tail = accumulator;
+                    for (int i = transfer.Prepend.Length - 1; i >= 0; i--)
+                    {
+                        int destination = i == 0 ? accumulator : 0;
+                        var item = transfer.Prepend[i];
+                        EmitBranchCons(() =>
+                        {
+                            if (item is null)
+                            {
+                                owner.Operand(XRegisterTag, head);
+                            }
+                            else
+                            {
+                                owner.LiteralOperand(item);
+                            }
+                        }, tail, destination);
+                        tail = destination;
+                    }
+                }
+
+                if (transfer.Second is not null)
+                {
+                    owner.MoveToX0(XRegisterTag, remainder);
+                }
+
+                EmitPreparedTail(transfer.Tail, location);
+            }
+        }
+
         private sealed record CursorTransferPrefix(Integer Key, Expr.Call Call, CursorBand? Range);
         private sealed record CursorTransfer(
             CursorBand Primary,

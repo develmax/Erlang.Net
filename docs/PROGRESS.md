@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2288 reached 1376/1649 normalized functions. Whole files remain 34/48 and 260/260 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2288-nested-character-scans/README.md).
+
 Part 2287 reached 1374/1649 normalized functions. Whole files remain 34/48 and 260/260 controls. Part 2286 measured 836/850 separately. [Validation](validation/part-2287-guarded-character-scans/README.md).
 
 Part 2286 reached 1371/1649 normalized functions. Whole files reached 34/48 plus 802/802 controls, 836/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2286-state-dispatch/README.md).

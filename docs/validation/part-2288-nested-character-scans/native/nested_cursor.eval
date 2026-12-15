@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=nested_cursor,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+"!)("=M:decode("!(!)!!",1),{[],2,unused,none,"\nx"}=M:decode("x\n(!",1),
+{"a(!b)c!)\n","tail",3}=M:body("a(!b)c!)\n)tail",2),
+short=(catch M:body("(!)",1)),try M:body("\n)",bad) of _->halt(3) catch error:badarith ->ok end,
+io:format("ok~n"),halt().

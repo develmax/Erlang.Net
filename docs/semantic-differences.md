@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2288 consumes the second list element only on success. Integer depth annotations require a closed set of integer seeds and arithmetic updates. [Validation](validation/part-2288-nested-character-scans/README.md).
+
 Part 2287 joins equivalent guard outcomes and uses exact exclusions only for exact inequality. A retained cursor alias keeps the original list live. [Validation](validation/part-2287-guarded-character-scans/README.md).
 
 Part 2286 schedules projections and state updates by reply shape. Only proven product paths may use the typed receiver. Distinct match errors preserve the triggering expression. [Validation](validation/part-2286-state-dispatch/README.md).

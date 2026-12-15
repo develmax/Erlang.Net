@@ -14814,6 +14814,60 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedCursor = "Retain the unconsumed tail on a second-key miss and type only closed integer counters.";
+
+    private static void VerifyNestedCursor()
+    {
+        const string source = """
+            -module(nested_cursor).
+            -export([decode/2,body/2,walk/5]).
+            decode(S,L) -> walk(S,L,unused,none,[]).
+            walk([33,33|T],L,D,S,A) -> walk(T,L,D,S,[33|A]);
+            walk([33,40|T],L,D,S,A) -> walk(T,L,D,S,[40|A]);
+            walk([33,41|T],L,D,S,A) -> walk(T,L,D,S,[41|A]);
+            walk([40,33|T],L,D,S,A) -> finish(T,L,D,S,A);
+            walk([10=C|T],L,D,S,A) -> walk(T,L+1,D,S,[C|A]);
+            walk([C|T],L,D,S,A) -> walk(T,L,D,S,[C|A]);
+            walk([],_,_,_,A) -> A.
+            finish(T,L,D,S,A) -> {T,L,D,S,A}.
+            body(T,L) -> scan(T,[],L,0).
+            scan([33,33|T],A,L,N) -> scan(T,[33,33|A],L,N);
+            scan([33,41|T],A,L,N) -> scan(T,[41,33|A],L,N);
+            scan([33,40|T],A,L,N) -> scan(T,[40,33|A],L,N);
+            scan([40,33|T],A,L,N) -> scan(T,[33,40|A],L,N+1);
+            scan([41|T],A,L,0) -> {lists:reverse(A),T,L};
+            scan([41|T],A,L,N) -> scan(T,[41|A],L,N-1);
+            scan([10=C|T],A,L,N) -> scan(T,[C|A],L+1,N);
+            scan([C|T],A,L,N) -> scan(T,[C|A],L,N);
+            scan([],_,_,_) -> throw(short).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "nested_cursor.erl"));
+        var walk = Body("walk");
+        var scan = Body("scan");
+        if (walk.Count(i => Opcode(i) == SelectValue) != 2 || scan.Count(i => Opcode(i) == SelectValue) != 2
+            || walk.Count(i => Opcode(i) == GetList) != 3 || scan.Count(i => Opcode(i) == GetList) != 3
+            || scan.Count(i => Opcode(i) == Allocate) != 1 || walk.Any(i => Opcode(i) == Allocate))
+        {
+            throw new InvalidOperationException(WrongNestedCursor);
+        }
+
+        var changed = source.Replace("walk([33,41|T],L,D,S,A) ->", "walk([33,41|T],L,D,S,A) when is_pid(L) ->", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(changed, "nested_cursor.erl"));
+        if (Body("walk").All(i => Opcode(i) != IsPid))
+        {
+            throw new InvalidOperationException(WrongNestedCursor);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongScanNames = "Coalesce disjoint numeric guard paths and retain the whole input on unconsumed cursor edges.";
 
     private static void VerifyScanNames()
@@ -18914,6 +18968,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedInit();
         VerifyStateDispatch();
         VerifyScanNames();
+        VerifyNestedCursor();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

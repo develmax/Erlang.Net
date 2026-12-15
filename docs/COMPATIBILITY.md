@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2288 aligns edoc_macros expand/5 and macro_content/4. The complete image still differs. [Validation](validation/part-2288-nested-character-scans/README.md).
+
 Part 2287 aligns edoc_macros macro_name/3, macro_name_1/3 and macro_name_2/3. The complete image still differs. [Validation](validation/part-2287-guarded-character-scans/README.md).
 
 Part 2286 aligns ct_gen_conn handle_call/3 and handle_info/2. All 38 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2286-state-dispatch/README.md).
