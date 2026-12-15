@@ -16355,6 +16355,73 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongMonitorColumns = "Validate map fields before the frame and bind a marker only when every accepted message proves the fresh reference.";
+
+    private static void VerifyMonitorColumns()
+    {
+        const string source = """
+            -module(map_watch).
+            -export([start/1,stop/1,late/1]).
+            start(#{mode:=auto}=Options) ->
+                Parent = self(),
+                case whereis(watcher_fixture) of
+                    undefined ->
+                        {Worker,Ref} = spawn_opt(fun() -> init(Parent) end,[monitor]),
+                        receive
+                            {'DOWN',Ref,process,Worker,Why} -> {failed,Why};
+                            {Worker,online} ->
+                                erlang:demonitor(Ref),
+                                {ready,Options}
+                        end;
+                    _ -> {error,busy}
+                end.
+            stop(#{mode:=auto}) ->
+                case whereis(watcher_fixture) of
+                    undefined -> idle;
+                    Pid ->
+                        Ref = erlang:monitor(process,Pid),
+                        Pid ! finish,
+                        receive {'DOWN',Ref,process,Pid,_} -> stopped end
+                end.
+            late(#{mode:=auto}) ->
+                case whereis(watcher_fixture) of
+                    undefined -> idle;
+                    Pid ->
+                        Ref = erlang:monitor(process,Pid),
+                        Pid ! finish,
+                        receive {'DOWN',Ref,process,Pid,_} -> stopped after 0 -> late end
+                end.
+            init(Parent) ->
+                register(watcher_fixture,self()),
+                Parent ! {self(),online},
+                receive finish -> ok end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "map_watch.erl"));
+        foreach (string name in new[] { "start", "stop", "late" })
+        {
+            var ops = Body(name);
+            int allocation = Array.FindIndex(ops, i => Opcode(i) == Allocate);
+            bool spawn = name == "start";
+            if (allocation < 0 || !ops.Take(allocation).Any(i => Opcode(i) == IsMap)
+                || Value(Items(ops[allocation], "Operands").First()) != (spawn ? 3 : 2)
+                || ops.Count(i => Opcode(i) == ReceiveMarkerReserve) != (spawn ? 0 : 1)
+                || ops.Count(i => Opcode(i) == ReceiveMarkerClear) != (spawn ? 0 : name == "stop" ? 1 : 2)
+                || ops.Count(i => Opcode(i) == RemoveMessage) != (spawn ? 2 : 1))
+            {
+                throw new InvalidOperationException(WrongMonitorColumns);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSendLifetime = "Keep a computed recipient through construction and retain tail arguments in their own frame slots.";
 
     private static void VerifySendLifetimes()
@@ -23861,6 +23928,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyMonitorColumns();
         VerifySendLifetimes();
         VerifyProductSend();
         VerifyReceiveProducts();

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2375 checks guarded process startup and monitored shutdown. [Validation](validation/part-2375-map-watch/README.md).
+
 Part 2374 checks self sends before tail calls and timed receives. [Validation](validation/part-2374-send-continuations/README.md).
 
 Part 2373 checks returning a state field after sending the other field to a saved recipient. [Validation](validation/part-2373-product-sends/README.md).

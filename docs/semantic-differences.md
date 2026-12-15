@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2375 requires the fresh reference on every successful receive path before skipping earlier messages. [Validation](validation/part-2375-map-watch/README.md).
+
 Part 2374 preserves the ordinary matcher when the reply field is already bound. [Validation](validation/part-2374-send-continuations/README.md).
 
 Part 2373 requires distinct message and result fields and an exhaustive proof of the pair returned by each producer. [Validation](validation/part-2373-product-sends/README.md).

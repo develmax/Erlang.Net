@@ -1,5 +1,7 @@
 # Next steps
 
+Check generator helpers and recursive list guards. [Validation](validation/part-2375-map-watch/README.md).
+
 Check record field guards and live fields across branch joins. [Validation](validation/part-2374-send-continuations/README.md).
 
 Check self sends with live tail inputs and timed receives. [Validation](validation/part-2373-product-sends/README.md).

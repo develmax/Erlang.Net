@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=map_watch,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Options=#{mode=>auto,kept=>1},idle=M:stop(Options),
+try M:start(#{mode=>manual}) of _->error(accepted) catch error:function_clause->ok end,
+try M:stop(no_map) of _->error(accepted) catch error:function_clause->ok end,
+{ready,Options}=M:start(Options),{error,busy}=M:start(Options),
+P=whereis(watcher_fixture),true=is_pid(P),Fake=make_ref(),self()!{'DOWN',Fake,process,P,old},
+stopped=M:stop(Options),receive {'DOWN',Fake,process,P,old}->ok after 0->error(lost) end,
+idle=M:stop(Options),idle=M:late(Options),io:format("ok~n"),halt().
