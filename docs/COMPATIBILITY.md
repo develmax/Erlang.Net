@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2346 checks live widths and result registers for nested shifts with bitwise operators. [Validation](validation/part-2346-bitwise-result-registers/README.md).
+
 Part 2345 applies checked integer bounds across distinct guard exits and orders record tests per argument. [Validation](validation/part-2345-guard-entry-order/README.md).
 
 Part 2344 reuses incoming tuple registers through consecutive stack spills and reads a saved tuple field before outgoing parallel copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).

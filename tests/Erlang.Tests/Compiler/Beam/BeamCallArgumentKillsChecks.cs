@@ -16355,6 +16355,42 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongBitTree = "Bitwise arithmetic must preserve repeated inputs and reuse dead registers after each operation.";
+
+    private static void VerifyBitTree()
+    {
+        const string source = """
+            -module(bit_tree).
+            -export([pack/4,combine/3,repeat/3,branch/2]).
+            pack(A,B,C,D) -> (A bsl 24) bor (B bsl 16) bor (C bsl 8) bor D.
+            combine(A,B,C) -> (A bsl 8) bxor (B bsl 3) bxor C.
+            repeat(A,B,C) -> (A bsl 2) bor (B bsl 1) bor (A band C).
+            branch(A,B) when is_integer(A) -> (A bsl 1) bor B;
+            branch(_,_) -> error.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "bit_tree.erl"));
+        var pack = Body("pack").Where(i => Opcode(i) == GcBifTwo).ToArray();
+        var repeat = Body("repeat").Where(i => Opcode(i) == GcBifTwo).ToArray();
+        if (pack.Length != 6 || pack.Any(i => Value(Items(i, "Operands").Skip(1).First()) != 4)
+            || !pack.Select(i => (int)Value(Items(i, "Operands").Last())).SequenceEqual([0, 1, 0, 1, 0, 0])
+            || !repeat.Select(i => (int)Value(Items(i, "Operands").Last())).SequenceEqual([3, 1, 1, 0, 0])
+            || !repeat.Select(i => (int)Value(Items(i, "Operands").Skip(1).First())).SequenceEqual([3, 4, 4, 3, 2])
+            || Body("combine").Any(i => Opcode(i) == Move)
+            || !Body("branch").Any(i => Opcode(i) == IsInteger))
+        {
+            throw new InvalidOperationException(WrongBitTree);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongGuardTail = "Integer guards and local tail exits must retain their distinct failure and line semantics.";
 
     private static void VerifyGuardTail()
@@ -22234,6 +22270,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyBitTree();
         VerifyGuardTail();
         VerifyFieldInputs();
         VerifySendRows();

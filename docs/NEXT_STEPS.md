@@ -1,5 +1,7 @@
 # Next steps
 
+Check Core free variable ordering and closed boolean arguments. [Validation](validation/part-2346-bitwise-result-registers/README.md).
+
 Check call return types and remaining stack copies. [Validation](validation/part-2345-guard-entry-order/README.md).
 
 Check source line elimination, call return types and remaining stack copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).

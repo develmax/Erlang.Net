@@ -514,12 +514,56 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // beam_ssa_pre_codegen releases intervals ending at the
+        // definition before choosing the lowest available X register.
+        // Keep repeated inputs live and type only successful results.
+        private bool TryEmitBitwiseTree(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || function.Arity == 0 || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [{ Guard: null, Body: Expr.Binary tree } clause]
+                || tree.Operator is not (ErlangOperators.BitwiseOr or ErlangOperators.BitwiseXor or ErlangOperators.BitwiseAnd)
+                || !HasUnconditionalParameters(clause)
+                || ReadArithmeticListInputs(clause, -1) is not { } inputs
+                || !LocalFunctionEntries.Walk(tree).All(node => node is Expr.Variable or Expr.Literal { Value: Integer }
+                    or Expr.Binary
+                {
+                    Operator: ErlangOperators.BitwiseOr or ErlangOperators.BitwiseXor or ErlangOperators.BitwiseAnd
+                            or ErlangOperators.ShiftLeft or ErlangOperators.ShiftRight
+                }))
+            {
+                return false;
+            }
+
+            if (PlanRegisterArithmetic(
+                [tree],
+                inputs,
+                function.Arity,
+                tail: true,
+                reuseLowestAvailable: true
+            ) is not { Steps.Count: >= 2, Outputs: [{ Register: 0, Constant: null }] } plan
+                || !plan.Steps.Any(step => step.Expression.Operator is ErlangOperators.ShiftLeft or ErlangOperators.ShiftRight))
+            {
+                return false;
+            }
+
+            EmitRegisterArithmetic(plan, location);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         // beam_ssa_pre_codegen:reserve_xregs/3. In straight-line tuple
         // producers, release the last reads before assigning a destination.
         // Constructors can follow all checked operations, but their inputs
         // remain live until the heap reservation.
         private bool TryEmitOrderedArithmeticProducts(FunctionDefinition function)
         {
+            if (TryEmitBitwiseTree(function))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity < 2
                 || function.Clauses is not [
                 { Patterns: [Erlang.Pattern.Variable a, Erlang.Pattern.Variable b, ..], Guard: null } same,
@@ -1821,11 +1865,11 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not
                 [
-                {
-                    Guard: null,
-                    Patterns: [Pattern.List { Items: var heads, Tail: Pattern.Variable tail }],
-                    Body: Expr.Sequence { Items: var body }
-                }
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.List { Items: var heads, Tail: Pattern.Variable tail }],
+                        Body: Expr.Sequence { Items: var body }
+                    }
                 ]
                 || heads.Count < 2 || heads.Count + 1 >= FirstReservedXRegister
                 || tail.Name == VariableScopeNames.Wildcard || body.Count != heads.Count + 1
