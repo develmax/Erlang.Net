@@ -1,5 +1,7 @@
 # Next steps
 
+Check the common catch continuations, caller input unions and resource cleanup. [Validation](validation/part-2367-indexed-conversion/README.md).
+
 Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2366-reversed-pairs/README.md).
 
 Check guarded command conversion, exception labels and shared tail calls. [Validation](validation/part-2365-prefix-columns/README.md).

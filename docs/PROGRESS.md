@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2367 matched 1526/1649 normalized functions, 40/48 files plus 4/4 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2367-indexed-conversion/README.md).
+
 Part 2366 matched 1524/1649 normalized functions, 40/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2366-reversed-pairs/README.md).
 
 Part 2365 matched 1522/1649 normalized functions, 40/48 files plus 17/17 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2365-prefix-columns/README.md).

@@ -219,7 +219,8 @@ internal sealed partial class BeamModuleCompiler
             bool PairsOnly,
             ClosedInputRange? Head,
             Atom? Alternate,
-            bool AlternateAtoms
+            bool AlternateAtoms,
+            Atom? SingleAtom
         );
 
         private ReplyFacts ReadProjectedReplyType(Expr.Call root, Atom tag)
@@ -231,6 +232,8 @@ internal sealed partial class BeamModuleCompiler
             bool bounded = true;
             bool closed = true;
             bool alternateAtoms = true;
+            bool unique = true;
+            Atom? single = null;
             Atom? alternate = null;
             ClosedInputRange? heads = null;
             var seen = new HashSet<(string, int)>();
@@ -253,7 +256,8 @@ internal sealed partial class BeamModuleCompiler
                 pairs,
                 pairs && bounded ? heads : null,
                 closed ? alternate : null,
-                alternateAtoms
+                alternateAtoms,
+                unique ? single : null
             );
 
             // The tag partitions the return set. Only a complete proof for
@@ -319,7 +323,9 @@ internal sealed partial class BeamModuleCompiler
             {
                 switch (value)
                 {
-                    case Expr.Literal { Value: Atom }:
+                    case Expr.Literal { Value: Atom atom }:
+                        single ??= atom;
+                        unique &= single.Equals(atom);
                         types |= AtomTypeBits;
                         break;
                     case Expr.Tuple tuple:
@@ -1687,13 +1693,13 @@ internal sealed partial class BeamModuleCompiler
                     }, false));
                 }
                 else if (rows is [
+                {
+                    Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
                     {
-                        Guard: null, Patterns: [_, Pattern.List list], Body: Expr.Tuple
-                        {
-                            Items: [
+                        Items: [
                     Expr.Literal { Value: Atom result }, var wrapped]
-                        }
-                    }]
+                    }
+                }]
                     && ReadPrefixProjection(list, wrapped) is { } projection)
                 {
                     arms.Add((selector, (miss, _) =>
@@ -1936,18 +1942,7 @@ internal sealed partial class BeamModuleCompiler
             int outside = Label();
             int done = Label();
             int invalid = Label();
-            owner.EmitNonemptyList(1, done);
-            owner.Op(GetList, XRegisterTag, 1);
-            owner.Operand(XRegisterTag, 3);
-            owner.Operand(XRegisterTag, 1);
-            owner.Op(IsTuple, LabelTag, invalid);
-            owner.Operand(XRegisterTag, 3);
-            owner.Op(TestArity, LabelTag, invalid);
-            owner.Operand(XRegisterTag, 3);
-            owner.Operand(BeamWire.UnsignedTag, 2);
-            owner.EmitTuplePart(3, 0, 4);
-            owner.Op(IsInteger, LabelTag, invalid);
-            owner.Operand(XRegisterTag, 4);
+            EmitPairHead(function.Arity, done, invalid);
             owner.EmitTuplePart(3, 1, 3);
             owner.Op(IsInteger, LabelTag, invalid);
             owner.Operand(XRegisterTag, 3);
@@ -1998,23 +1993,11 @@ internal sealed partial class BeamModuleCompiler
             owner.instructions.WriteByte(Return);
             Mark(done);
             owner.EmitNilTest(XRegisterTag, 1, invalid);
-            EmitFrameAllocation(3, 1);
-            SaveOutgoingX(0, 0);
-            owner.MoveToX0(XRegisterTag, 2);
-            EmitBranchCall(plan.Reverse, location);
-            owner.MoveRegister(
-                XRegisterTag,
-                0,
-                XRegisterTag,
-                1
-            );
-            owner.EmitConstant(plan.Seed, 2);
-            Load(0);
-            EmitTerminalCallTail(
+            EmitReversedTail(
+                function.Arity,
+                plan.Reverse,
                 plan.Finish,
-                null,
-                true,
-                1
+                plan.Seed
             );
             Mark(invalid);
             owner.EmitConstant(plan.Invalid, 0);
@@ -2226,9 +2209,552 @@ internal sealed partial class BeamModuleCompiler
         }
 
 
+        // OTP beam_ssa_type joins initial counter values at the recursive
+        // entry. Positive steps preserve the minimum, including after a
+        // successful conversion. A foreign or indirect edge invalidates it.
+        private long? IndexedFoldMinimum(FunctionDefinition function, params Expr.Call[] steps)
+        {
+            long? minimum = null;
+            if (!HasOnlyLocalCalls(function, function.Arity, Accepts))
+            {
+                return null;
+            }
+
+            return minimum;
+
+            bool Accepts(FunctionDefinition caller, Expr.Call edge)
+            {
+                if (steps.Any(step => ReferenceEquals(edge, step)))
+                {
+                    return true;
+                }
+
+                if (!ReadBound(edge.Arguments[2], out long seed)
+                    || function.Arity == 4 && (!AttributeLiteral.TryNormalizeConstant(edge.Arguments[3], out var list) || list is not Nil))
+                {
+                    return false;
+                }
+
+                minimum = minimum is { } previous ? Math.Min(previous, seed) : seed;
+
+                return true;
+            }
+        }
+
+        private static Atom? ErrorReasonWrapper(Clause handler, params Pattern.Variable[] bound)
+        {
+            if (handler is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom { Name: ErlangExceptionClasses.Error } },
+                        Pattern.Variable reason, Pattern.Variable stack]
+                    }],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable field] }
+                } || field.Name != reason.Name || IsWildcard(reason) || !IsWildcard(stack)
+                || bound.Any(p => p.Name == reason.Name))
+            {
+                return null;
+            }
+
+            return tag;
+        }
+
+        private void EmitErrorClassBranch(int token, int rethrow)
+        {
+            owner.Op(TryCase, YRegisterTag, token);
+            owner.Op(ExactEqualTest, LabelTag, rethrow);
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.LiteralOperand(Term.A(ErlangExceptionClasses.Error));
+        }
+
+        private void EmitCaughtReason(Atom tag, int frame, int rethrow)
+        {
+            EmitOwnedRecordHeap(3, 2);
+            EmitWrappingPair(tag, 1);
+            owner.EmitFrameReturn(frame);
+            Mark(rethrow);
+            owner.Op(Raise, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+        }
+
+        private sealed record IndexedStep(
+            Expr.Call Recur,
+            Expr.Binary Increment,
+            Expr.Bits Packet,
+            List<BinaryConstructionSegment> Segments
+        );
+
+        private IndexedStep? ReadIndexedStep(
+            FunctionDefinition function,
+            Clause row,
+            Expr.Call recur,
+            string payload
+        )
+        {
+            if (row.Patterns is not [Pattern.Variable id, Pattern.List
+                {
+                    Items: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Variable key, _]
+                    }], Tail: Pattern.Variable rest
+                }, Pattern.Variable index, Pattern.Variable list]
+                || recur.Function != function.Name || !HasOrdinaryClosedTryTarget(recur)
+                || recur.Arguments is not [Expr.Variable carrier, Expr.Variable next, Expr.Binary increment,
+                    Expr.List { Items: [Expr.Bits packet], Tail: Expr.Variable previous }]
+                || id.Name != carrier.Name || rest.Name != next.Name || list.Name != previous.Name
+                || !IsPositiveIncrement(increment, index.Name))
+            {
+                return null;
+            }
+
+            var segments = ReadBinaryConstruction(packet);
+            if (segments.Count == 0 || !segments.All(Valid))
+            {
+                return null;
+            }
+
+            return new(
+                recur,
+                increment,
+                packet,
+                segments
+            );
+
+            bool Valid(BinaryConstructionSegment segment) =>
+                segment.Bytes is not null
+                || segment is { Kind: BitSegmentTypes.Integer, Size: Expr.Literal { Value: Integer }, Value: Expr.Variable input }
+                    && input.Name == key.Name
+                || segment is
+                {
+                    Kind: BitSegmentTypes.Binary, Size: Expr.Literal { Value: Atom { Name: BitSizeAtoms.All } },
+                    Value: Expr.Variable suffix
+                } && suffix.Name == payload;
+        }
+
+        private sealed record IndexedProducer(
+            Expr.Call Reverse,
+            Expr.Call Finish,
+            Term Seed,
+            Term Invalid,
+            Atom Tag,
+            Term Reason,
+            ClosedInputRange Range,
+            IndexedStep Direct,
+            IndexedStep Converted,
+            Expr.Call Convert,
+            Atom Error,
+            long Minimum
+        );
+
+        private IndexedProducer? ReadIndexedProducer(FunctionDefinition function)
+        {
+            if (function.Arity != 4 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 4))
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable id, var nil, Pattern.Variable ignored, Pattern.Variable collected],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable carrier, Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                            Arguments: [Expr.Variable list]
+                        } reverse, var start]
+                    } finish
+                },
+                {
+                    Patterns: [Pattern.Variable first, Pattern.List
+                    {
+                        Items: [
+                            Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }], Tail: Pattern.Variable rest
+                    },
+                            Pattern.Variable counter, Pattern.Variable acc],
+                    Guard: { } entry, Body: Expr.If { Clauses: [var fast, var slow, var outside] }
+                } row, { Guard: null } miss]
+                || !IsEmptyListPattern(nil) || !DistinctBindings(id, collected) || carrier.Name != id.Name || collected.Name != list.Name
+                || ignored.Name == id.Name || ignored.Name == collected.Name
+                || !HasOrdinaryClosedTryTarget(finish) || !AttributeLiteral.TryNormalizeConstant(start, out var seed)
+                || !DistinctBindings(
+                    first,
+                    key,
+                    value,
+                    rest,
+                    counter,
+                    acc
+                ) || !IsDirectStateBif(entry, AutoImportNames.IsInteger, key.Name)
+                || !HasUnconditionalParameters(miss) || !AttributeLiteral.TryNormalizeConstant(miss.Body, out var invalid)
+                || fast is not { Guard: { } fastGuard, Body: Expr.Call direct }
+                || slow is not
+                {
+                    Guard: { } slowGuard, Body: Expr.Try
+                    {
+                        After: null, Body: Expr.Call
+                        {
+                            Arguments: [Expr.Variable arg], DynamicRemote: false
+                        } convert,
+                        Clauses: [{ Guard: null, Patterns: [Pattern.Variable binary], Body: Expr.Call converted }], Catches: [var handler]
+                    }
+                }
+                || arg.Name != value.Name || !owner.ResolvesErlangBif(convert) || convert.Function != AutoImportNames.IolistToBinary
+                || outside is not
+                {
+                    Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom tag },
+                    Expr.Tuple { Items: [Expr.Variable number, var reason] }]
+                    }
+                }
+                || counter.Name != number.Name || !AttributeLiteral.TryNormalizeConstant(reason, out var literal))
+            {
+                return null;
+            }
+
+            var tests = PredicateConjuncts(fastGuard).ToArray();
+            var bound = new[] { first, key, value, rest, counter, acc };
+            if (tests.Length != 4 || !ReadRequestRange(tests[..3], key.Name, out var range)
+                || !IsDirectStateBif(tests[3], AutoImportNames.IsBinary, value.Name)
+                || !ReadRequestRange(PredicateConjuncts(slowGuard).ToArray(), key.Name, out var alternate) || range != alternate
+                || IsWildcard(binary) || bound.Any(p => p.Name == binary.Name) || ErrorReasonWrapper(handler, bound) is not { } error
+                || ReadIndexedStep(
+                    function,
+                    row,
+                    direct,
+                    value.Name
+                ) is not { } raw
+                || ReadIndexedStep(
+                    function,
+                    row,
+                    converted,
+                    binary.Name
+                ) is not { } normalized
+                || IndexedFoldMinimum(function, direct, converted) is not { } minimum)
+            {
+                return null;
+            }
+
+            return new(
+                reverse,
+                finish,
+                seed,
+                invalid,
+                tag,
+                literal,
+                range,
+                raw,
+                normalized,
+                convert,
+                error,
+                minimum
+            );
+        }
+
+        private void EmitPairHead(int arity, int done, int invalid)
+        {
+            owner.EmitNonemptyList(1, done);
+            owner.Op(GetList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, arity);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(IsTuple, LabelTag, invalid);
+            owner.Operand(XRegisterTag, arity);
+            owner.Op(TestArity, LabelTag, invalid);
+            owner.Operand(XRegisterTag, arity);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(arity, 0, arity + 1);
+            owner.Op(IsInteger, LabelTag, invalid);
+            owner.Operand(XRegisterTag, arity + 1);
+        }
+
+        private void EmitReversedTail(
+            int arity,
+            Expr.Call reverse,
+            Expr.Call finish,
+            Term seed
+        )
+        {
+            EmitFrameAllocation(arity, 1);
+            SaveOutgoingX(0, 0);
+            owner.MoveToX0(XRegisterTag, arity - 1);
+            EmitBranchCall(reverse, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(seed, 2);
+            Load(0);
+            EmitTerminalCallTail(
+                finish,
+                null,
+                true,
+                1
+            );
+        }
+
+        private bool TryEmitIndexedProducer(FunctionDefinition function)
+        {
+            if (ReadIndexedProducer(function) is not { } plan)
+            {
+                return false;
+            }
+
+            int convert = Label();
+            int caught = Label();
+            int rethrow = Label();
+            int outside = Label();
+            int done = Label();
+            int invalid = Label();
+            EmitPairHead(function.Arity, done, invalid);
+            EmitRequestLower(5, plan.Range.Minimum, outside);
+            EmitRequestUpper(5, plan.Range, outside);
+            owner.EmitTuplePart(4, 1, 4);
+            owner.Op(IsBinary, LabelTag, convert);
+            owner.Operand(XRegisterTag, 4);
+            EmitStep(plan.Direct, false);
+
+            // Only the conversion is protected. The catch token is the
+            // highest slot. The key is consumed first on the success edge.
+            Mark(convert);
+            EmitFrameAllocation(6, 6);
+            SaveOutgoingX(5, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(3, 2);
+            SaveOutgoingX(2, 3);
+            SaveOutgoingX(0, 4);
+            owner.Op(TryEnter, YRegisterTag, 5);
+            owner.Operand(LabelTag, caught);
+            owner.MoveToX0(XRegisterTag, 4);
+            EmitBranchCall(plan.Convert, location);
+            owner.Op(TryEnd, YRegisterTag, 5);
+            EmitStep(plan.Converted, true);
+            Mark(caught);
+            EmitErrorClassBranch(5, rethrow);
+            EmitCaughtReason(plan.Error, 6, rethrow);
+
+            Mark(outside);
+            EmitOwnedRecordHeap(6, 3);
+            owner.EmitTupleHeader(XRegisterTag, 2, 0);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(plan.Reason);
+            EmitWrappingPair(plan.Tag, 0);
+            owner.instructions.WriteByte(Return);
+
+            Mark(done);
+            owner.EmitNilTest(XRegisterTag, 1, invalid);
+            EmitReversedTail(
+                function.Arity,
+                plan.Reverse,
+                plan.Finish,
+                plan.Seed
+            );
+            Mark(invalid);
+            owner.EmitConstant(plan.Invalid, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitStep(IndexedStep step, bool framed)
+            {
+                int tag = framed ? YRegisterTag : XRegisterTag;
+                int packet = framed ? 0 : 4;
+                EmitSeededIncrement(
+                    step.Increment,
+                    framed ? 1 : 6,
+                    tag,
+                    framed ? 3 : 2,
+                    framed ? 1 : 2,
+                    plan.Minimum
+                );
+                var at = owner.lastEmittedLine;
+                owner.EmitArithmeticLine(step.Packet.SourceLine, ref at);
+                owner.BeginBinaryConstruction(
+                    0,
+                    framed ? 2 : 6,
+                    BinaryConstructionResultUnit(step.Segments),
+                    packet,
+                    step.Segments.Count,
+                    ConsHeapWords
+                );
+                foreach (var segment in step.Segments)
+                {
+                    if (EmitBinaryConstructionSegment(segment))
+                    {
+                        continue;
+                    }
+
+                    if (segment.Kind == BitSegmentTypes.Integer)
+                    {
+                        owner.EmitTypedRegister(
+                            framed ? 0 : 5,
+                            IntegerTypeBits,
+                            plan.Range.Minimum,
+                            plan.Range.Maximum,
+                            tag
+                        );
+                    }
+                    else
+                    {
+                        owner.EmitMatchContext(packet);
+                    }
+
+                    owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+                }
+
+                owner.Op(PutList, XRegisterTag, packet);
+                owner.Operand(tag, framed ? 2 : 3);
+                owner.Operand(XRegisterTag, 3);
+                if (framed)
+                {
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        1,
+                        XRegisterTag,
+                        2
+                    );
+                    Load(1, 1);
+                    Load(4);
+                }
+
+                EmitTerminalCallTail(
+                    step.Recur,
+                    null,
+                    framed,
+                    framed ? 6 : 0
+                );
+            }
+        }
+
+        private bool TryEmitIndexedConsumer(FunctionDefinition function)
+        {
+            if (function.Arity != 3 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 3))
+                || function.Clauses is not [
+                { Guard: null, Patterns: [Pattern.Variable skipId, var nil, Pattern.Variable skipCount], Body: var complete },
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable id, Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable rest },
+                            Pattern.Variable index],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable carrier, Expr.Variable arg] } call,
+                        Clauses: [var success, var exceptional, var fallback]
+                    }
+                }]
+                || !IsEmptyListPattern(nil) || !IsWildcard(skipId) && skipId.Name == skipCount.Name
+                || !AttributeLiteral.TryNormalizeConstant(complete, out var doneValue)
+                || !DistinctBindings(
+                    id,
+                    item,
+                    rest,
+                    index
+                ) || id.Name != carrier.Name || item.Name != arg.Name
+                || !HasOrdinaryClosedTryTarget(call)
+                || success is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable ignored] }],
+                    Body: Expr.Call { Arguments: [Expr.Variable port, Expr.Variable next, Expr.Binary step] } recur
+                }
+                || recur.Function != function.Name || !HasOrdinaryClosedTryTarget(recur) || port.Name != id.Name || next.Name != rest.Name
+                || !IsPositiveIncrement(step, index.Name)
+                || exceptional is not { Guard: null, Patterns: [var special], Body: Expr.Variable identity }
+                || UnwrapTerminalPattern(special) is not (Pattern.Tuple
+                {
+                    Items: [Pattern.Literal { Value: Atom alternate },
+                    Pattern.Literal reason]
+                }, { } alias)
+                || identity.Name != alias || alias == VariableScopeNames.Wildcard || alternate.Equals(tag)
+                || fallback is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom key }, Pattern.Variable why] }],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom wrap }, Expr.Tuple { Items: [Expr.Variable number, Expr.Variable error] }] }
+                }
+                || !key.Equals(alternate) || number.Name != index.Name || why.Name != error.Name || IsWildcard(why))
+            {
+                return false;
+            }
+
+            var bound = new[] { id, item, rest, index };
+            if (bound.Any(p => p.Name == ignored.Name || p.Name == alias || p.Name == why.Name)
+                || IndexedFoldMinimum(function, recur) is not { } minimum
+                || !HasOnlyLocalCalls(
+                    function,
+                    function.Arity,
+                    (caller, edge) => ReferenceEquals(edge, recur)
+                    || ReadIndexedProducer(caller) is { } producer && ReferenceEquals(edge, producer.Finish)
+                ))
+            {
+                return false;
+            }
+
+            var facts = ReadProjectedReplyType(call, tag);
+            if (!alternate.Equals(facts.Alternate) || facts.SingleAtom is not { } unmatched)
+            {
+                return false;
+            }
+
+            int checkReason = Label();
+            int attachIndex = Label();
+            int done = Label();
+            int failed = Label();
+            owner.EmitNonemptyList(1, done);
+            EmitFrameAllocation(3, 3);
+            SaveOutgoingX(2, 1);
+            SaveOutgoingX(0, 2);
+            owner.Op(GetList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            var line = EmitBranchCall(call, location);
+            owner.Op(IsTuple, LabelTag, failed);
+            owner.EmitTypedRegister(0, facts.Type);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(ExactEqualTest, LabelTag, checkReason);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(tag);
+            EmitSeededIncrement(
+                step,
+                0,
+                YRegisterTag,
+                1,
+                2,
+                minimum
+            );
+            Load(0, 1);
+            Load(2);
+            EmitTerminalCallTail(
+                recur,
+                null,
+                true,
+                3
+            );
+            Mark(checkReason);
+            owner.EmitTuplePart(0, 1, 1);
+            owner.Op(ExactEqualTest, LabelTag, attachIndex);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(reason.Value);
+            owner.EmitFrameReturn(3);
+            Mark(attachIndex);
+            EmitOwnedRecordHeap(6, 2);
+            owner.EmitTupleHeader(XRegisterTag, 2, 0);
+            owner.Operand(YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 1);
+            EmitWrappingPair(wrap, 0);
+            owner.EmitFrameReturn(3);
+            Mark(done);
+            owner.EmitConstant(doneValue, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(failed);
+            owner.EmitLine(line);
+            owner.instructions.WriteByte(CaseEnd);
+            owner.LiteralOperand(unmatched);
+
+            return true;
+        }
+
         private bool TryEmitSingleColumnDispatch(FunctionDefinition function, int failure)
         {
-            if (CanUseEntryTypeFacts() && recursiveClosure is null && (TryEmitPairProducer(function) || TryEmitReversedPairs(function)))
+            if (CanUseEntryTypeFacts() && recursiveClosure is null && (TryEmitPairProducer(function) || TryEmitReversedPairs(function)
+                || TryEmitIndexedProducer(function) || TryEmitIndexedConsumer(function)))
             {
                 return true;
             }
