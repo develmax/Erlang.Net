@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2380. pubkey_os_cacerts:load_from_files/1, its callback and its lifted comprehension now agree. The callbacks in decode_result/1 and load_win32/0 also agree. [Validation](validation/part-2380-protected-append/README.md).
+
 Part 2379. pubkey_os_cacerts:load_from_file/1 and decode_result/1 now agree. [Validation](validation/part-2379-protected-sources/README.md).
 
 Part 2378. diameter_capx:try_it/1 and diameter_make:make/4 now agree. [Validation](validation/part-2378-protected-calls/README.md).

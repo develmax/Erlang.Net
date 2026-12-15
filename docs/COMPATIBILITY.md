@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2380 checks the following behavior. The fixture exercises empty lists, failed matches, an invalid list, skipped tags, failing conversions and nonempty tails. The second fixture checks conversion failure, function_clause, an observable fallback and an element error outside the catch. Public load/1 covers empty input, a missing file, a non-certificate file and a directory without usable certificates. [Validation](validation/part-2380-protected-append/README.md).
+
 Part 2379 checks the following behavior. The fixture checks both guard alternatives, rejected types, mismatched results, a raised exception and a callback failure. Public load/1 covers empty input, a missing file and a non-certificate file through string and binary paths. [Validation](validation/part-2379-protected-sources/README.md).
 
 Part 2378 checks the following behavior. The fixture covers success, an unexpected class, a mismatched reason, a stack-bearing error and an exported entry without a list proof. The public checks exercise make_caps/2 and codec/2 in return mode. [Validation](validation/part-2378-protected-calls/README.md).

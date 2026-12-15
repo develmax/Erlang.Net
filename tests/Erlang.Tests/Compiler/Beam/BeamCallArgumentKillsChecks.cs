@@ -16521,6 +16521,108 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedRows = "Lift the append tail through a protected generator and trim the projected record frame.";
+
+    private static void VerifyProtectedRows()
+    {
+        const string source = """
+            -module(protected_rows).
+            -export([run/1]).
+            -record(result,{n,values}).
+            run(Groups) ->
+                Append = fun(Group,Acc) ->
+                             try
+                                 {ok,Rows} = read(Group),
+                                 [#result{n=N,values=lists:duplicate(N,item)}
+                                  || {row,N,ready} <- lists:reverse(Rows)] ++ Acc
+                             catch _:_ -> Acc
+                             end
+                         end,
+                Result = lists:foldl(Append,[],Groups),
+                finish(Result).
+            read(Group) -> Group.
+            finish(Values) -> {done,Values}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_rows.erl"));
+        var run = Body("run");
+        var callback = Body("-run/1-fun-1-");
+        var mapper = Body("-run/1-lc$^0/1-0-");
+        if (!run.Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 0)
+            || !callback.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !mapper.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !mapper.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 1))
+        {
+            throw new InvalidOperationException(WrongProtectedRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProtectedRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProtectedRecord = "Project before entering try and end protection before building an infallible record.";
+
+    private static void VerifyProtectedRecord()
+    {
+        const string source = """
+            -module(protected_record).
+            -export([pairs/1,rows/1,notice/4]).
+            -record(output,{input,converted}).
+            pairs(Entries) ->
+                lists:foldl(fun({_Kind,N},Acc) ->
+                                    try
+                                        Values = lists:duplicate(N,item),
+                                        [#output{input=N,converted=Values}|Acc]
+                                    catch _:_ -> Acc
+                                    end
+                            end,[],Entries).
+            rows(Entries) ->
+                lists:foldl(fun({row,N,ready},Acc) ->
+                                    try
+                                        Values = lists:duplicate(N,item),
+                                        [#output{input=N,converted=Values}|Acc]
+                                    catch _:_ -> Acc
+                                    end;
+                               (Skipped,Acc) ->
+                                    case lists:member(enabled,[enabled]) of
+                                        true -> erlang:apply(?MODULE,notice,[location,level|["test",[element(1,Skipped)]]]);
+                                        false -> ok
+                                    end,
+                                    Acc
+                            end,[],Entries).
+            notice(_,_,_,[Type]) -> put(last,Type).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_record.erl"));
+        foreach (string name in new[] { "-pairs/1-fun-0-", "-rows/1-fun-0-" })
+        {
+            var body = Body(name);
+            int frame = Array.FindIndex(body, op => Opcode(op) == Allocate);
+            int end = Array.FindIndex(body, op => Opcode(op) == TryEnd);
+            int record = Array.FindIndex(body, op => Opcode(op) == PutTuple);
+            if (frame < 0 || Value(Items(body[frame], "Operands").First()) != 3
+                || end <= frame || record <= end)
+            {
+                throw new InvalidOperationException(WrongProtectedRecord);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProtectedRecord);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24135,6 +24237,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectionFrame();
         VerifyProtectedCalls();
         VerifyProtectedSources();
+        VerifyProtectedRows();
+        VerifyProtectedRecord();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

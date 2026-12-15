@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=protected_rows,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{done,[]}=M:run([]),{done,[]}=M:run([none,{ok,not_a_list},{ok,[{row,-1,ready}]}]),
+{done,[{result,2,[item,item]},{result,0,[]},{result,1,[item]}]}=M:run([{ok,[{row,1,ready}]},error,{ok,[{row,0,ready},bad,{row,4,ignored},{row,2,ready}]}]),
+io:format("ok~n"),halt().

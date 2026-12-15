@@ -1,5 +1,7 @@
 # Next steps
 
+Share nested record dispatch and preserve failure labels across tuple choices. [Validation](validation/part-2380-protected-append/README.md).
+
 Check captured accumulator tails in protected comprehensions. [Validation](validation/part-2379-protected-sources/README.md).
 
 Check record field lifetimes across protected continuations. [Validation](validation/part-2378-protected-calls/README.md).
