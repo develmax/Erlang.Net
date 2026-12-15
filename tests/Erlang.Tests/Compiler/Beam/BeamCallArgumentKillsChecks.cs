@@ -15300,7 +15300,7 @@ internal static class BeamCallArgumentKillsChecks
             prepare(name,N) -> term_to_binary(N);
             prepare(equal,{A,B}) -> A == B.
             wrap(key,V) -> V.
-            scan(_,_,_,[],_,_,_) -> {error,not_found};
+            scan(_A,_B,_C,[],_D,_E,_F) -> {error,not_found};
             scan(A,B,C,[H|T],D,E,F) ->
                 maybe
                     true ?= matches(D,H),
@@ -15431,6 +15431,74 @@ internal static class BeamCallArgumentKillsChecks
             || run.Count(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 1) != 4)
         {
             throw new InvalidOperationException(WrongEventText);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongMatchRows = "Retain both eager probe results and distinguish a malformed list head from a throwing record access.";
+
+    private static void VerifyMatchRows()
+    {
+        const string source = """
+            -module(match_rows).
+            -export([scan/4,choose/1,probe/2,equals/2]).
+            -record(item,{key,value,starts,ends,extra}).
+            -record(key,{algorithm,first,second,id}).
+            -record(algorithm,{name,extra}).
+            scan(_,_,_,[]) -> {error,missing};
+            scan(A,B,N,[#item{key=#key{algorithm=Alg}=K}=H|T]) ->
+                #item{starts=Start,ends=End}=H,
+                Mode=match_rows:choose(Alg#algorithm.name),
+                Same=N == K#key.id,
+                P=equal(match_rows:probe(Mode,A),K#key.first),
+                Q=equal(match_rows:probe(Mode,B),K#key.second),
+                case Same andalso P andalso Q andalso
+                    fresh(Start) == ok andalso valid(End) == ok of
+                    true -> {ok,H};
+                    false -> scan(A,B,N,T)
+                end;
+            scan(A,B,N,[_|T]) -> scan(A,B,N,T).
+            equal(X,Y) -> match_rows:equals(X,Y).
+            equals(_,bad) -> other;
+            equals(X,Y) -> X==Y.
+            choose(M) -> M.
+            probe(M,X) -> self() ! {M,X}, X.
+            fresh(yes) -> ok;
+            fresh(_) -> {error,old}.
+            valid(no) -> {error,early};
+            valid(_) -> ok.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "match_rows.erl"));
+        var run = Body("scan");
+        if (run.Count(i => Opcode(i) == SelectValue) != 2
+            || run.Count(i => Opcode(i) == Swap) != 1
+            || !run.Any(i => Opcode(i) == BadRecord && Value(Items(i, "Operands").Single()) == 6)
+            || !run.Any(i => Opcode(i) == TailLocalCallWithFrame)
+            || !run.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 8))
+        {
+            throw new InvalidOperationException(WrongMatchRows);
+        }
+
+        var named = source.Replace("scan(_,_,_,[])", "scan(_A,_B,_N,[])");
+        code = Code(CodeGeneration.CompileBeamModule(named, "match_rows.erl"));
+        if (!Body("scan").Select(Opcode).SequenceEqual(run.Select(Opcode)))
+        {
+            throw new InvalidOperationException(WrongMatchRows);
+        }
+
+        var pinned = named.Replace("scan(_A,_B,_N,[])", "scan(_A,_A,_N,[])");
+        code = Code(CodeGeneration.CompileBeamModule(pinned, "match_rows.erl"));
+        if (Body("scan").Select(Opcode).SequenceEqual(run.Select(Opcode)))
+        {
+            throw new InvalidOperationException(WrongMatchRows);
         }
 
         object[] Body(string name)
@@ -20862,6 +20930,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyScanChoices();
         VerifyCheckedFlow();
         VerifyEventText();
+        VerifyMatchRows();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

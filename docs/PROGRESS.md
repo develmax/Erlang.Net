@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2319 reached 1440/1649 normalized functions. Whole files reached 38/48 plus 802/802 controls, 840/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
 Part 2318 reached 1439/1649 normalized functions. Whole files remain 37/48 and 132/132 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
 
 Part 2317 reached 1438/1649 normalized functions. Whole files remain 37/48 and 121/121 controls. Part 2311 measured 839/850 separately. [Validation](validation/part-2317-nested-maybe-results/README.md).

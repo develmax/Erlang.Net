@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2319 retains eager side effects even if the first boolean is false. Failed head patterns skip a row, while a checked field access can throw. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
 Part 2318 does not reorder overlapping tuple arms and retains the distinction between a closed list and an unused tail. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
 
 Part 2317 only folds a failed match into a literal when all failing returns agree. An effectful argument precedes any subsequent record exception. [Validation](validation/part-2317-nested-maybe-results/README.md).

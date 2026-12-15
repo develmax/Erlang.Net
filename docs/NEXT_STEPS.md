@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared branch and call scheduling among 10 candidates. [Validation](validation/part-2319-eager-predicate-loops/README.md).
+
 Continue with pubkey_ocsp list traversal among 11 candidates. [Validation](validation/part-2318-tuple-list-dispatch/README.md).
 
 Continue with pubkey_ocsp list traversal and tuple selection among 11 candidates. [Validation](validation/part-2317-nested-maybe-results/README.md).

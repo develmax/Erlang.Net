@@ -45,15 +45,15 @@ internal sealed partial class BeamModuleCompiler
                     head = h.Name;
                     tail = t.Name;
                 }
-                else if (empty.Patterns[i] is not Erlang.Pattern.Variable unused || !IsWildcard(unused)
-                    || step.Patterns[i] is not Erlang.Pattern.Variable input || IsWildcard(input)
+                else if (step.Patterns[i] is not Erlang.Pattern.Variable input || IsWildcard(input)
                     || next.Name != input.Name || !fixedInputs.TryAdd(input.Name, i))
                 {
                     return false;
                 }
             }
 
-            if (head is null || tail is null || fixedInputs.ContainsKey(head) || fixedInputs.ContainsKey(tail))
+            if (head is null || tail is null || fixedInputs.ContainsKey(head) || fixedInputs.ContainsKey(tail)
+                || !HasUnconditionalParameters(empty with { Patterns = empty.Patterns.Where((_, i) => i != column).ToArray() }))
             {
                 return false;
             }
