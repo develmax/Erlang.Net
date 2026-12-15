@@ -1089,8 +1089,8 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
+                    {
+                        Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
                     Pattern.Variable data, Pattern.Variable extra], Body: Expr.Sequence
                     {
                         Items: [Expr.Match { Pattern: Pattern.Tuple tuple, Value: Expr.Variable origin } match, ..,
@@ -1116,7 +1116,7 @@ internal sealed partial class BeamModuleCompiler
                             }, ..]
                         } choice]
                     } sequence
-                }]
+                    }]
                 || sequence.Items.Skip(1).SkipLast(3).Any(item => item is not Expr.Literal)
                 || tuple.Items is not [Pattern.Literal { Value: Atom record }, ..]
                 || tuple.Items.Skip(1).Any(item => item is not Erlang.Pattern.Variable)
@@ -2397,6 +2397,113 @@ internal sealed partial class BeamModuleCompiler
                     slots
                 );
             }
+        }
+
+        // The two tagged arms share the projection after catch_end.
+        // Only the exceptional path needs the projected reason. Leave
+        // the untagged result in X0 for the normal tail call.
+        private bool TryEmitCaughtReasonSelection(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null,
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Catch { Operand: Expr.Call guarded },
+                        Clauses: [
+                        {
+                            Guard: null,
+                            Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Literal { Value: Atom key }] }],
+                            Body: Expr.Call { Function: AutoImportNames.Exit, Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom detail }, ..] } error] } special
+                        },
+                        {
+                            Guard: null,
+                            Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom same }, Pattern.Variable reason] }],
+                            Body: Expr.Call { Function: AutoImportNames.Exit } propagate
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable value], Body: Expr.Call success
+                        }]
+                    }
+                } row]
+                || !HasUnconditionalParameters(row) || !tag.Equals(same)
+                || !HasOrdinaryClosedTryTarget(guarded) || !HasOrdinaryClosedTryTarget(success)
+                || !owner.ResolvesErlangBif(special) || !owner.ResolvesErlangBif(propagate)
+                || IsWildcard(value) || IsWildcard(reason)
+                || !MatchesVariables(propagate.Arguments, reason) || !MatchesVariables(success.Arguments, value))
+            {
+                return false;
+            }
+
+            var parameters = row.Patterns.Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings(parameters) || !MatchesVariables(guarded.Arguments, parameters)
+                || parameters.Any(p => p.Name == reason.Name || p.Name == value.Name))
+            {
+                return false;
+            }
+
+            var saved = new List<int>();
+            foreach (var argument in error.Items.Skip(1))
+            {
+                if (argument is not Expr.Variable variable)
+                {
+                    return false;
+                }
+
+                int source = Array.FindIndex(parameters, p => p.Name == variable.Name);
+                if (source < 0)
+                {
+                    return false;
+                }
+
+                saved.Add(source);
+            }
+
+            if (saved.Count == 0)
+            {
+                return false;
+            }
+
+            var registers = saved.Distinct().OrderDescending().ToArray();
+            int token = registers.Length;
+            int frame = token + 1;
+            int handler = Label();
+            int forward = Label();
+            int normal = Label();
+            EmitFrameAllocation(function.Arity, frame);
+            for (int slot = 0; slot < token; slot++)
+            {
+                SaveOutgoingX(registers[slot], slot);
+            }
+
+            EnterCatch(token, handler);
+            EmitBranchCall(guarded, location);
+            EndCatch(token, handler);
+            EmitDetailRecordTest(
+                0,
+                2,
+                tag,
+                normal
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitColumnComparison(0, key, forward);
+            EmitOwnedRecordHeap(error.Items.Count + 1, 0);
+            var fields = new (int Tag, int Value)[error.Items.Count];
+            fields[0] = (AtomTag, owner.Intern(detail.Name));
+            for (int i = 0; i < saved.Count; i++)
+            {
+                fields[i + 1] = (YRegisterTag, Array.IndexOf(registers, saved[i]));
+            }
+
+            owner.EmitTagMatchTuple(0, fields);
+            EmitBranchTail(special with { Module = ErlangModuleNames.Module }, frame, location);
+            Mark(forward);
+            EmitBranchTail(propagate with { Module = ErlangModuleNames.Module }, frame, location);
+            Mark(normal);
+            int target = owner.LocalCallTarget(success.Function, 1, entries[(success.Function, 1)]);
+            EmitTailLocal(target, 1, frame);
+
+            return true;
         }
 
         private bool TryEmitEntryCatchResultDispatch(FunctionDefinition function)

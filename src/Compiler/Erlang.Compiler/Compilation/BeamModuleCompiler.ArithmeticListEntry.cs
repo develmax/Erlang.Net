@@ -774,7 +774,35 @@ internal sealed partial class BeamModuleCompiler
                 || call.Arguments[1] is Expr.Variable value && call.Arguments.Any(arg =>
                     arg is Expr.Binary { Operator: ErlangOperators.Minus, Right: Expr.Variable used } && value.Name == used.Name)
             );
-            bool proper = owner.HasProperListEntryFact((function.Name, function.Arity), 0);
+            // A sibling length/1 proves properness only for the same
+            // variable. A recursive cons arm preserves that proof by
+            // passing the tail. Do not seed the proof from a back edge.
+            bool measured = false;
+            bool proper = owner.HasProperListEntryFact((function.Name, function.Arity), 0)
+                || HasOnlyLocalCalls(
+                    function,
+                    function.Arity,
+                    (_, call) =>
+                {
+                    if (arms.Any(arm => !arm.Singleton && ReferenceEquals(arm.Target, call)))
+                    {
+                        return true;
+                    }
+
+                    if (call.Arguments[0] is not Expr.Variable input
+                        || !call.Arguments.Any(arg => arg is Expr.Call
+                        {
+                            Function: AutoImportNames.Length, Arguments: [Expr.Variable list]
+                        } length && list.Name == input.Name && owner.ResolvesErlangBif(length)))
+                    {
+                        return false;
+                    }
+
+                    measured = true;
+
+                    return true;
+                }
+                ) && measured;
             int tooShort = Label();
             int more = Label();
             int inspect = Label();
@@ -815,15 +843,7 @@ internal sealed partial class BeamModuleCompiler
             );
             var schedule = arms.OrderByDescending(arm => arm.Key.Value).Select(arm => (Arm: arm, Label: Label())).ToArray();
             int invalid = Label();
-            owner.Op(SelectValue, XRegisterTag, scratch);
-            owner.Operand(LabelTag, invalid);
-            owner.instructions.WriteByte(ExtendedListOperand);
-            owner.Operand(BeamWire.UnsignedTag, schedule.Length * 2);
-            foreach (var (arm, label) in schedule.Reverse())
-            {
-                owner.LiteralOperand(arm.Key);
-                owner.Operand(LabelTag, label);
-            }
+            EmitIntegerColumn(scratch, invalid, schedule.Select(item => (item.Arm.Key, item.Label)));
 
             foreach (var (arm, label) in schedule)
             {
@@ -1801,11 +1821,11 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not
                 [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.List { Items: var heads, Tail: Pattern.Variable tail }],
-                        Body: Expr.Sequence { Items: var body }
-                    }
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: var heads, Tail: Pattern.Variable tail }],
+                    Body: Expr.Sequence { Items: var body }
+                }
                 ]
                 || heads.Count < 2 || heads.Count + 1 >= FirstReservedXRegister
                 || tail.Name == VariableScopeNames.Wildcard || body.Count != heads.Count + 1

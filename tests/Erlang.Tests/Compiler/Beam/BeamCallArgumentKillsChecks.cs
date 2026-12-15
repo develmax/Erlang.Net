@@ -15688,7 +15688,8 @@ internal static class BeamCallArgumentKillsChecks
         var code = Code(CodeGeneration.CompileBeamModule(source, "digits.erl"));
         var scan = Body("scan", 4);
         var run = Body("run", 4);
-        if (scan.Count(i => Opcode(i) == SelectValue) != 1
+        if (scan.Any(i => Opcode(i) == IsNonemptyList)
+            || scan.Count(i => Opcode(i) == SelectValue) != 1
             || scan.Count(i => Opcode(i) == GetList) != 1
             || scan.Count(i => Opcode(i) == GcBifTwo) != 5
             || !run.Where(i => Opcode(i) == GcBifTwo)
@@ -15696,6 +15697,51 @@ internal static class BeamCallArgumentKillsChecks
                 .SequenceEqual([0, 0, 1, 1, 0]))
         {
             throw new InvalidOperationException(WrongDigits);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongCaughtSelection = "Project a caught reason once into the outgoing argument and keep the normal return path intact.";
+
+    private static void VerifyCaughtSelection()
+    {
+        const string source = """
+            -module(catch_select).
+            -export([wrap/3,retained/2]).
+            wrap(A,B,C) ->
+                case catch risky(A,B,C) of
+                    {'EXIT',missing} -> exit({args,A,B,C});
+                    {'EXIT',Reason} -> exit(Reason);
+                    Value -> finish(Value)
+                end.
+            retained(A,B) ->
+                case catch other(A,B) of
+                    {'EXIT',missing} -> exit({args,A,B});
+                    {'EXIT',Reason} -> exit(Reason);
+                    Value -> {Value,A}
+                end.
+            risky(fail,B,_) -> exit(B);
+            risky(A,B,C) -> {A,B,C}.
+            other(fail,B) -> exit(B);
+            other(A,B) -> {A,B}.
+            finish(X) -> {ok,X}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "catch_select.erl"));
+        var body = Body("wrap", 3);
+        var projections = body.Where(i => Opcode(i) == GetTupleElement).ToArray();
+        if (projections.Length != 1 || Value(Items(projections[0], "Operands").Last()) != 0
+            || !body.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 4)
+            || !Body("retained", 2).Any(i => Opcode(i) == PutTuple))
+        {
+            throw new InvalidOperationException(WrongCaughtSelection);
         }
 
         object[] Body(string name, int arity)
@@ -21131,6 +21177,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListOffsets();
         VerifyLevelValue();
         VerifyIndexFields();
+        VerifyCaughtSelection();
         VerifyDigits();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();

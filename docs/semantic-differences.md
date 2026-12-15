@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2324 projects the caught reason after the tag test. The normal arm keeps X0 intact. [Validation](validation/part-2324-caught-reason-selection/README.md).
+
 Part 2323 retains the original head on failed singleton tests. Ordered producers use exact equality before arithmetic ordering. [Validation](validation/part-2323-counted-head-selection/README.md).
 
 Part 2322 keeps errors on the first bitwise operation and only annotates later uses of its input as integers. [Validation](validation/part-2322-measured-call-arguments/README.md).

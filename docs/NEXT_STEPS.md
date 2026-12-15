@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2324-caught-reason-selection/README.md).
+
 Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2323-counted-head-selection/README.md).
 
 Continue with megaco_binary_term_id_gen catch exits among 10 candidates. [Validation](validation/part-2322-measured-call-arguments/README.md).
