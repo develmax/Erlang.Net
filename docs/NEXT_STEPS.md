@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with diameter_dist dispatch and routing among 16 candidates. [Validation](validation/part-2273-captured-reductions/README.md).
+
 Continue with the next release candidates including diameter_dist and ct_gen_conn. [Validation](validation/part-2272-variant-continuations/README.md).
 
 Continue with independent command arms and protected record calls among 17 candidates. [Validation](validation/part-2271-receive-route-columns/README.md).

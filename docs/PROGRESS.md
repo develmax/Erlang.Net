@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2273 reached 1345/1649 normalized functions. Whole files remain 32/48 and 378/378 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2273-captured-reductions/README.md).
+
 Part 2272 reached 1341/1649 normalized functions. Whole files reached 32/48 and 276/276 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2272-variant-continuations/README.md).
 
 Part 2271 reached 1340/1649 normalized functions. Whole files remain 31/48 and 49/49 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2271-receive-route-columns/README.md).

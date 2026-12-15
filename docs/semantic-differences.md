@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2273 keeps the key and list across the producer call, discards both after constructing the callback and requires closed caller evidence before removing a cons test. [Validation](validation/part-2273-captured-reductions/README.md).
+
 Part 2272 partitions tuple arities before frame allocation, preserving the original selector for the catch-all. A protected read and the later update each retain their own badrecord location. [Validation](validation/part-2272-variant-continuations/README.md).
 
 Part 2271 keeps the message available until a row commits, including failure of a guard on a saved record. A proven boolean predicate permits a two-way branch. [Validation](validation/part-2271-receive-route-columns/README.md).

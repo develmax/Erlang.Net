@@ -14774,6 +14774,67 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCapturedReductions = "List alternatives must reach their reduction and lookup with only live captures.";
+
+    private static void VerifyCapturedReductions()
+    {
+        const string source = """
+            -module(keyed_reduce).
+            -export([pick/2,route/3]).
+            pick(_, []) -> false;
+            pick(_, [V]) -> V;
+            pick(K, L) ->
+                H = erlang:phash2(K, 4096),
+                tl(lists:foldl(fun(V, Acc) ->
+                    step(H, [erlang:phash2({K,V},4096)|V], Acc)
+                end, false, L)).
+            step(X, [A|_]=L, [B|_]) when A =< X, X < B -> L;
+            step(X, [A|_], [B|_]=R) when B =< X, X < A -> R;
+            step(_, L, R) -> max(L,R).
+            route(K, V, _) ->
+                case false /= K andalso fetch(V) of
+                    [_|_] = Found -> pick(K,Found);
+                    _ -> node()
+                end.
+            fetch(crash) -> error(unwanted);
+            fetch(V) -> V.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "keyed_reduce.erl"));
+        var pick = Body("pick");
+        var route = Body("route");
+        if (!pick.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2)
+            || !route.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1)
+            || !route.Any(i => Opcode(i) == ExactNotEqualTest)
+            || Body("step").Count(i => Opcode(i) == IsNonemptyList) != 1
+            || !Body("-pick/2-fun-0-").Any(i => Opcode(i) == PutList && Value(Items(i, "Operands").Skip(1).First()) == 1))
+        {
+            throw new InvalidOperationException(WrongCapturedReductions);
+        }
+
+        var open = source.Replace("route/3]", "route/3,step/3]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(open, "keyed_reduce.erl"));
+        if (Body("step").Count(i => Opcode(i) == IsNonemptyList) < 2)
+        {
+            throw new InvalidOperationException(WrongCapturedReductions);
+        }
+
+        var dependent = source.Replace("false, L)).", "false, [H|L])).", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(dependent, "keyed_reduce.erl"));
+        if (Body("pick").Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2))
+        {
+            throw new InvalidOperationException(WrongCapturedReductions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongVariantContinuations = "Disjoint tuple arities must receive their own frames and exception edges.";
 
     private static void VerifyVariantContinuations()
@@ -18025,6 +18086,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedIdentity();
         VerifyReceiveRoutes();
         VerifyVariantContinuations();
+        VerifyCapturedReductions();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

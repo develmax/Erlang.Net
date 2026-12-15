@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=keyed_reduce,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+false=M:pick(k,[]),v=M:pick(k,[v]),N=node(),N=M:route(false,crash,[]),N=M:route(sid,[],[]),a=M:route(k,[a],[]),try M:route(ok,crash,[]) of _->halt(4) catch error:unwanted->ok end,
+Xs=[M:pick(K,[a,b,c,d,e]) || K<-lists:seq(1,120)],true=length(lists:usort(Xs))>1,
+io:format("~p~n",[Xs]),halt().

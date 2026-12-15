@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2273 reuses the call graph, closure writer, integer range and trim emitters against Apache-2.0 OTP beam_call_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2273-captured-reductions/README.md).
+
 Part 2272 reuses the arity dispatch, atom selection, record updates and exception writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_z. No dependency change. [Validation](validation/part-2272-variant-continuations/README.md).
 
 Part 2271 reuses the arity dispatch, atom selection, predicate analysis and receive writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2271-receive-route-columns/README.md).

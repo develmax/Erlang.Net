@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2273 aligns diameter_dist hash/2, hash/3, its callback and choose/3. The complete image still differs. [Validation](validation/part-2273-captured-reductions/README.md).
+
 Part 2272 aligns eunit_server server_command/3. The complete eunit_server image now matches. [Validation](validation/part-2272-variant-continuations/README.md).
 
 Part 2271 aligns eunit_server main/1. The complete image still differs. [Validation](validation/part-2271-receive-route-columns/README.md).
