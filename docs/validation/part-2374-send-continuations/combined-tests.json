@@ -1,0 +1,122 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/fresh-reference-receive-marker",
+      "Status": "Passed",
+      "Milliseconds": 6444
+    },
+    {
+      "Name": "compiler/beam/emits-immediate-selective-timeout",
+      "Status": "Passed",
+      "Milliseconds": 352
+    },
+    {
+      "Name": "compiler/beam/shares-accepted-receive-tails-across-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 727
+    },
+    {
+      "Name": "compiler/beam/checks-a-receive-literal-before-the-bound-field",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/constructs-a-tuple-message-directly-in-x1",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/beam/retains-register-operands-for-sends-and-selective-receive",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/rematerializes-closed-receivers-across-checked-effects",
+      "Status": "Passed",
+      "Milliseconds": 217
+    },
+    {
+      "Name": "compiler/beam/shares-checked-wx-receivers-across-integer-command-branches",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/shares-a-received-message-element-and-captures-the-current-message",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/clears-saved-roots-before-closed-protected-send",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/builds-protected-message-tuple-in-outgoing-x1",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/partitions-disjoint-message-tags-before-checked-state",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "compiler/beam/keeps-received-message-across-one-owned-try",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/stage-binary-call-receiver-while-saving-result",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/keeps-received-record-and-passive-reply-frames-independent",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/keeps-owned-entry-and-receive-payloads-in-pinned-registers",
+      "Status": "Passed",
+      "Milliseconds": 139
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 17219
+    },
+    {
+      "Name": "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/localizes-guarded-receive-recurrence-frames",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/preserves-wx-sizer-class-effects-and-shares-setter-receivers",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/shares-wx-receiver-and-index-checks-before-object-forwarding",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 24522
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2549
+    }
+  ],
+  "Passed": 23,
+  "Failed": 0,
+  "Partial": true
+}

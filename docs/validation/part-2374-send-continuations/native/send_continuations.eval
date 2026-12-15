@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=send_continuations,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P=self(),Old=group_leader(),Worker=spawn(fun()->receive {lookup,Pid}->Pid!{result,resolved} end,receive {lookup,_}->ok end,receive {lookup,_}->ok end end),
+true=group_leader(Worker,P),resolved=M:query(),expired=M:query(),self()!{result,no},expired=M:match(yes),true=group_leader(Old,P),receive {result,no}->ok after 0->error(lost) end,
+{P,s}=M:notify(P,s),receive {P,tick}->ok after 0->error(send) end,
+{P,val,hello}=M:nested(P,val,hello),receive {hello,P,val}->ok after 0->error(order) end,
+try M:notify(42,state) of _->error(accepted) catch error:badarg->ok end,io:format("ok~n"),halt().

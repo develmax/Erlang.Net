@@ -1,5 +1,7 @@
 # Next steps
 
+Check record field guards and live fields across branch joins. [Validation](validation/part-2374-send-continuations/README.md).
+
 Check self sends with live tail inputs and timed receives. [Validation](validation/part-2373-product-sends/README.md).
 
 Follow tuple results through message construction and a send before the final projection. [Validation](validation/part-2372-receive-product-returns/README.md).

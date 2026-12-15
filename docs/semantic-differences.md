@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2374 preserves the ordinary matcher when the reply field is already bound. [Validation](validation/part-2374-send-continuations/README.md).
+
 Part 2373 requires distinct message and result fields and an exhaustive proof of the pair returned by each producer. [Validation](validation/part-2373-product-sends/README.md).
 
 Part 2372 joins all normal receive exits, including timeout results. Mixed returns retain the checked match. [Validation](validation/part-2372-receive-product-returns/README.md).

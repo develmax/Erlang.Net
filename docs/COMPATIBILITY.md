@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2374 checks self sends before tail calls and timed receives. [Validation](validation/part-2374-send-continuations/README.md).
+
 Part 2373 checks returning a state field after sending the other field to a saved recipient. [Validation](validation/part-2373-product-sends/README.md).
 
 Part 2372 checks pair lifetimes across calls following recursive receive loops and timeout exits. [Validation](validation/part-2372-receive-product-returns/README.md).

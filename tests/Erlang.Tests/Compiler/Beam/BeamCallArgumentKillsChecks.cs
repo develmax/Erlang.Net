@@ -16355,6 +16355,65 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongSendLifetime = "Keep a computed recipient through construction and retain tail arguments in their own frame slots.";
+
+    private static void VerifySendLifetimes()
+    {
+        const string source = """
+            -module(send_continuations).
+            -export([query/0,notify/2,nested/3,match/1]).
+            query() ->
+                group_leader() ! {lookup,self()},
+                receive {result,Value} -> Value after 200 -> expired end.
+            notify(To,State) ->
+                To ! {self(),tick},
+                step(To,State).
+            nested(To,State,Tag) ->
+                To ! {Tag,self(),State},
+                follow(Tag,State,To).
+            step(To,S) -> {To,S}.
+            follow(Tag,S,To) -> {To,S,Tag}.
+            match(Expected) ->
+                group_leader() ! {lookup,self()},
+                receive {result,Expected} -> Expected after 0 -> expired end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "send_continuations.erl"));
+        var request = Body("query");
+        var bound = Body("match");
+        int remove = Array.FindIndex(request, i => Opcode(i) == RemoveMessage);
+        if (Value(Items(request.First(i => Opcode(i) == Allocate), "Operands").First()) != 0
+            || remove < 1 || Opcode(request[remove - 1]) != GetTupleElement
+            || Value(Items(request[remove - 1], "Operands").Last()) != 0
+            || !request.Any(i => Opcode(i) == WaitTimeout)
+            || !bound.Any(i => Opcode(i) == ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongSendLifetime);
+        }
+
+        foreach (string name in new[] { "notify", "nested" })
+        {
+            var ops = Body(name);
+            int send = Array.FindIndex(ops, i => Opcode(i) == Send);
+            var saves = ops.SkipWhile(i => Opcode(i) != AllocateHeap).Skip(1).TakeWhile(i => Opcode(i) == Move).ToArray();
+            if (send < 0 || saves.Length != (name == "notify" ? 2 : 3)
+                || Value(Items(saves[0], "Operands").Last()) != 0
+                || Value(Items(saves[0], "Operands").First()) != saves.Length - 1
+                || ops.Take(send).Count(i => Opcode(i) == Move) != saves.Length + 1)
+            {
+                throw new InvalidOperationException(WrongSendLifetime);
+            }
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProductSend = "Only keep send operands across a proven pair producer and project the outgoing state after send.";
 
     private static void VerifyProductSend()
@@ -23802,6 +23861,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifySendLifetimes();
         VerifyProductSend();
         VerifyReceiveProducts();
         VerifyProjectedReply();
