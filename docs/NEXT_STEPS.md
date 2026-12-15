@@ -1,5 +1,7 @@
 # Next steps
 
+Continue on 17 candidates with post-call values and linear constructor frame roots. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
 Continue on 17 candidates with call argument order, safe BIF lines and the live slots used for constructors. [Validation](validation/part-2258-terminal-lookups/README.md).
 
 Continue the 17 different candidates with shared list, guard and frame passes. Retain all 833 matches as controls for the broader gate. [Validation](validation/part-2257-offset-scans/README.md).

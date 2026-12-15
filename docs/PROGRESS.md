@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2259 reached 1319/1649 normalized functions. Whole files remain 31/48 and 7/7 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
 Part 2258 reached 1318/1649 normalized functions. Whole files remain 31/48 and 250/250 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2258-terminal-lookups/README.md).
 
 Part 2257 measured 833/850 whole files, including 31/48 candidates and 802/802 controls. New match xmerl_eventp. Normalized functions 1315/1649. 516 files outside this run. [Validation](validation/part-2257-offset-scans/README.md).

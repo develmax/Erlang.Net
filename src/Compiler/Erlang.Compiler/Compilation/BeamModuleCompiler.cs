@@ -1613,6 +1613,7 @@ internal sealed partial class BeamModuleCompiler(
         code = ProjectAliasedTupleGuardElements(code, labelCount) ?? code;
         code = OrderDisjointNilAndIntegerEntries(code, labelCount) ?? code;
         code = MoveColdBooleanCaseFailures(code, labelCount, mixedExitsOnly: true) ?? code;
+        code = OrderSavedConstructorInputs(code, labelCount) ?? code;
         code = ReorderFinalLineLocations(code, labelCount) ?? code;
         code = ReuseCheckedTupleAfterFieldEffect(code, labelCount) ?? code;
         code = ForwardNestedRecordUpdateRelay(code, labelCount) ?? code;

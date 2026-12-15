@@ -14774,6 +14774,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallConstructors = "Nonthrowing calls must preserve root order and the next throwing call location.";
+
+    private static void VerifyCallConstructors()
+    {
+        const string source = """
+            -module(live_calls).
+            -export([send/1,fold/2,short/0,safe/0,guarded/2,unsafe/1]).
+            send(Value) ->
+                deliver([node()|nodes()],key,Value),
+                ok.
+            deliver(List,Tag,Value) ->
+                self() ! {Tag,List,Value}.
+            fold(A,B) ->
+                combine(A,B,[self()|nodes()],limit).
+            combine(A,B,C,D) -> {A,B,C,D}.
+            short() ->
+                erlang:hd([node()|nodes()]).
+            safe() ->
+                consume({self(),registered()}).
+            consume({Pid,Names}) -> {Pid,is_list(Names)}.
+            guarded(X, Flag) ->
+                case Flag of
+                    true -> deliver([node()|nodes()],ready,X);
+                    false -> X
+                end.
+            unsafe(X) ->
+                lists:nth(X, [node()|nodes()]).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "live_calls.erl"));
+        var send = Body("send");
+        int trim = Array.FindIndex(send, i => Opcode(i) == TrimFrame);
+        if (trim < 0 || Opcode(send[trim + 1]) != Line
+            || Body("safe").Concat(Body("fold")).Any(i => Opcode(i) == Line)
+            || Body("unsafe").Count(i => Opcode(i) == Line) != 1
+            || !Body("unsafe").Zip(Body("unsafe").Skip(1))
+                .Any(pair => Opcode(pair.First) == Line && Opcode(pair.Second) == TailExternalCallWithFrame)
+            || Body("short").Any(i => Opcode(i) == PutList)
+            || new[] { "send", "fold", "unsafe" }.Any(name =>
+                Value(Items(Body(name).Single(i => Opcode(i) == BifZero), "Operands").Last()) != 0))
+        {
+            throw new InvalidOperationException(WrongCallConstructors);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongBranchValues = "Terminal lookups must test before allocating and keep the incoming map live across guard failure.";
 
     private static void VerifyBranchValues()
@@ -17298,6 +17351,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCallbackOptions();
         VerifyChunkScan();
         VerifyBranchValues();
+        VerifyCallConstructors();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

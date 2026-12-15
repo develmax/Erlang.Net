@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2259 moves a shared line past a safe call to the throwing operation and limits Y reordering to straight-line regions ending in full trim or exit. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
 Part 2258 keeps dictionary hits outside the miss frame and preserves the original map across failed projection guards. A missing maps:get/3 key uses the proven constant default. [Validation](validation/part-2258-terminal-lookups/README.md).
 
 Part 2257 requires binary producers on all private entry edges and integer-preserving offset recursion. Exported inputs retain guards. [Validation](validation/part-2257-offset-scans/README.md).

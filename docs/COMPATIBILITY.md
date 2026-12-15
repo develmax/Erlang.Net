@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2259 aligns diameter_dist abcast/1 and verifies five constructor paths. Conditional frames remain open. [Validation](validation/part-2259-saved-constructor-inputs/README.md).
+
 Part 2258 covers terminal dictionary and map lookups. Three more functions in diameter_dist match, its complete file still differs. [Validation](validation/part-2258-terminal-lookups/README.md).
 
 Part 2257 matches xmerl_eventp byte for byte. Windows ERTS checks cover stream and SAX input, including a document longer than two chunks. No new registered MFAs. [Validation](validation/part-2257-offset-scans/README.md).
