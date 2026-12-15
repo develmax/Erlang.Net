@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2254 retains the incoming cons if a fallback can observe it and uses an untyped comparison only for two proven return atoms. [Validation](validation/part-2254-guarded-streams/README.md).
+
 Part 2253 keeps replies sent before monitor creation eligible for selective receive. Require closed argument proofs to specialize private calls. [Validation](validation/part-2253-correlated-dispatch/README.md).
 
 Part 2252 requires numeric proof through private callers before adding a type to the counter. [Validation](validation/part-2252-counted-transfers/README.md).

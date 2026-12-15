@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 18 candidates with record access and continuation state. [Validation](validation/part-2254-guarded-streams/README.md).
+
 Continue the 18 different candidates with common guarded list scans and callback frames. Retain all 832 matches as controls for the broader gate. [Validation](validation/part-2253-correlated-dispatch/README.md).
 
 Continue with the remaining 19 candidates with callback and record state transitions. [Validation](validation/part-2252-counted-transfers/README.md).

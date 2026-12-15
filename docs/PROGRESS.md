@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2254 reached 1304/1649 normalized functions. Whole files remain 30/48 and 359/359 controls. Part 2253 measured 832/850 independently. [Validation](validation/part-2254-guarded-streams/README.md).
+
 Part 2253 measured 832/850 whole files, including 30/48 candidates and 802/802 controls. New match diameter_sync. Normalized functions 1297/1649. 516 files outside this run. [Validation](validation/part-2253-correlated-dispatch/README.md).
 
 Part 2252 reached 1290/1649 normalized functions. Whole files remain 29/48 and 271/271 controls. Part 2249 measured 831/850 independently. [Validation](validation/part-2252-counted-transfers/README.md).

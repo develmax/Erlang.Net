@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2254 checks option construction and callbacks on xmerl_eventp and an independent fixture. Its complete image still differs. [Validation](validation/part-2254-guarded-streams/README.md).
+
 Part 2253 matches diameter_sync byte for byte. Windows ERTS checks cover its callbacks and queue lifecycle. No new registered MFAs. [Validation](validation/part-2253-correlated-dispatch/README.md).
 
 Part 2252 checks dynamic application in a fixture and removal of queued requests on diameter_sync. Its complete image still differs. [Validation](validation/part-2252-counted-transfers/README.md).
