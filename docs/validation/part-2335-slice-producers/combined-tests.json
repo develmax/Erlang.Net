@@ -1,0 +1,62 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/inherits-proper-list-entry-facts-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 304
+    },
+    {
+      "Name": "compiler/beam/proper-list-proof-follows-only-tail",
+      "Status": "Passed",
+      "Milliseconds": 3596
+    },
+    {
+      "Name": "compiler/beam/list-result-keeps-proper-list-type",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/inferred-local-proper-list-result",
+      "Status": "Passed",
+      "Milliseconds": 281
+    },
+    {
+      "Name": "compiler/beam/case-arm-proper-list",
+      "Status": "Passed",
+      "Milliseconds": 204
+    },
+    {
+      "Name": "compiler/beam/retains-sorted-optional-decoder-remainders",
+      "Status": "Passed",
+      "Milliseconds": 1847
+    },
+    {
+      "Name": "compiler/beam/projects-pairs-after-sorting-a-proven-list",
+      "Status": "Passed",
+      "Milliseconds": 176
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 18215
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 22007
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2039
+    }
+  ],
+  "Passed": 11,
+  "Failed": 0,
+  "Partial": true
+}

@@ -16233,6 +16233,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSliceRows = "Allocate the slice carrier only after distance arithmetic and trim to the live list elements.";
+
+    private static void VerifySliceRows()
+    {
+        const string source = """
+            -module(slice_rows).
+            -export([split/2,transform/3,open/3]).
+            split(B,Offsets) -> cuts(B,0,Offsets).
+            cuts(B,N,[]) -> [binary:part(B,{N,byte_size(B)-N})];
+            cuts(B,N,[I|T]) -> [binary:part(B,{N,I-N})|cuts(B,I,T)].
+            transform(B,Spans,F) when is_function(F,1) -> ranges(B,Spans,F,0).
+            ranges(B,[],_,N) -> [binary:part(B,{N,byte_size(B)-N})];
+            ranges(B,[{A,L}|T],F,N) -> [binary:part(B,{N,A-N}),F(binary:part(B,{A,L}))|ranges(B,T,F,A+L)].
+            open(B,N,[]) -> [binary:part(B,{N,byte_size(B)-N})];
+            open(B,N,[I|T]) -> [binary:part(B,{N,I-N})|open(B,I,T)].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "slice_rows.erl"));
+        if (!Body("cuts", 3).Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2)
+            || !Body("open", 3).TakeWhile(i => Opcode(i) != AllocateHeap).Any(i => Opcode(i) == GcBifTwo)
+            || !Body("ranges", 4).Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 4))
+        {
+            throw new InvalidOperationException(WrongSliceRows);
+        }
+
+        if (!Body("cuts", 3).Any(i => Opcode(i) == IsNil))
+        {
+            throw new InvalidOperationException(WrongSliceRows);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("cuts(B,0,Offsets)", "cuts(B,0,lists:sort(Offsets))", StringComparison.Ordinal),
+            "slice_rows.erl"
+        ));
+        if (Body("cuts", 3).Any(i => Opcode(i) == IsNil) || !Body("open", 3).Any(i => Opcode(i) == IsNil))
+        {
+            throw new InvalidOperationException(WrongSliceRows);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21665,6 +21713,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBitsLoop();
         VerifyProtectedArgs();
         VerifyFoldBytes();
+        VerifySliceRows();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

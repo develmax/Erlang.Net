@@ -1262,6 +1262,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitForwardedLimits(function)
                     || TryEmitProjectedLimits(function)
                     || TryEmitExclusiveRecordFold(function, failure)
+                    || TryEmitSliceProducer(function, failure)
                     || TryEmitBinaryFold(function, failure)
                     || TryEmitProtectedAccumulator(function, failure)
                     || TryEmitRecursiveProduct(function)

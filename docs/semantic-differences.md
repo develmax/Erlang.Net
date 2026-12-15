@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2335 delays tuple projection until after callbacks and keeps the checked call when function arity is uncertain. [Validation](validation/part-2335-slice-producers/README.md).
+
 Part 2334 uses ordinary append for an externally reachable accumulator. A closed call graph with fresh seeds permits destructive update. [Validation](validation/part-2334-writable-binary-folds/README.md).
 
 Part 2333 keeps the exception reason live across list allocation until the error call. Nonmatching exceptions retain the original trace. [Validation](validation/part-2333-protected-arguments/README.md).

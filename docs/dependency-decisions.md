@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2335 reuses compiler callback proofs, tuple emission and frame code following OTP beam_types, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim under Apache-2.0. No dependency change. [Validation](validation/part-2335-slice-producers/README.md).
+
 Part 2334 reuses private caller analysis, bit segment emission and protected arguments following OTP beam_ssa_destructive_update and beam_ssa_codegen under Apache-2.0. No dependency change. [Validation](validation/part-2334-writable-binary-folds/README.md).
 
 Part 2333 reuses compiler term folding, protected calls, argument lists and frame code following OTP beam_ssa_pre_codegen and beam_ssa_codegen under Apache-2.0. No dependency change. [Validation](validation/part-2333-protected-arguments/README.md).
