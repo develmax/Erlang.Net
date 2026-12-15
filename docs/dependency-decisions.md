@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2246 reuses structural map analysis, tail argument ordering and map emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
 Part 2245 reuses structural map analysis, tail argument ordering and map emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2245-nested-map-transfers/README.md).
 
 Part 2244 reuses the existing AST rewrite and binding analysis against Apache-2.0 OTP sys_core_fold as references. No dependency change. [Validation](validation/part-2244-private-bindings/README.md).

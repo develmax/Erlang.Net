@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2246 checks accepted early data and threshold failures with local record round trips. The complete tls_record_1_3 image still differs. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
 Part 2245 checks threshold errors and nested map updates after a local call. The complete tls_record_1_3 image still differs. [Validation](validation/part-2245-nested-map-transfers/README.md).
 
 Part 2244 checks independently bound names and outer matches. The complete tls_record_1_3 image still differs. [Validation](validation/part-2244-private-bindings/README.md).

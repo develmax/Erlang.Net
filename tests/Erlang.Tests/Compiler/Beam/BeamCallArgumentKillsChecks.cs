@@ -14708,6 +14708,73 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongVariantMaps = "Only a proven tagged variant can bypass the tuple test before a state update.";
+
+    private static void VerifyVariantMaps()
+    {
+        const string source = """
+            -module(variant_maps).
+            -record(packet,{kind,payload,accepted=false}).
+            -export([run/5]).
+            run(#{state:=#{early:=_}=S}=Root,Limit,Seq,Data,Key) when is_binary(Data) ->
+                process(Root,S,Limit,Seq,Data,Key).
+            process(Root,#{early:=Early}=S,Limit,Seq,Data,Key) ->
+                case P = decode(Data) of
+                    #packet{kind=5,payload= <<42,_/binary>>} ->
+                        R1=Root#{state=>S#{seq=>Seq+1}},
+                        {P,R1};
+                    #packet{kind=7,payload=B} ->
+                        Rest = cost(Limit,B),
+                        if Rest < 0 -> {error,{limit,Rest}};
+                           true ->
+                               E1=Early#{remaining=>Rest},
+                               S1=S#{seq=>Seq+1,early=>E1,handle=>Key},
+                               R2=Root#{state=>S1},
+                               {P#packet{accepted=true},R2}
+                        end;
+                    #packet{kind=Kind} -> {error,{other,Kind}}
+                end.
+            cost(N,B) -> N-max(1,byte_size(B)).
+            decode(B) ->
+                Size=byte_size(B)-1,
+                case B of
+                    <<Raw:Size/binary,0:8>> -> decode(Raw);
+                    <<Raw:Size/binary,Type:8>> when Type =:= 7 orelse Type =:= 5 orelse Type =:= 9 ->
+                        case byte_size(Raw) > 3 of
+                            true -> {failed,{overflow,byte_size(Raw)}};
+                            false -> #packet{kind=Type,payload=Raw}
+                        end;
+                    _ -> {failed,empty}
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "variant_maps.erl"));
+        var process = Body("process");
+        if (Value(Items(process.First(op => Opcode(op) == Allocate), "Operands").First()) != 7
+            || process.Count(op => Opcode(op) == TestArity) != 1
+            || process.Count(op => Opcode(op) == SelectValue) != 1
+            || process.Count(op => Opcode(op) == CaseEnd) != 1
+            || process.Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongVariantMaps);
+        }
+
+        var ambiguous = source.Replace("{failed,empty}", "{failed,empty,0,0}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(ambiguous, "variant_maps.erl"));
+        if (!Body("process").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongVariantMaps);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongNestedTransfers = "Map destructuring must retain the exact update and check unproven roots.";
 
     private static void VerifyNestedTransfers()
@@ -16230,6 +16297,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySizedSuffix();
         VerifySharedSuffix();
         VerifyNestedTransfers();
+        VerifyVariantMaps();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -806,65 +806,87 @@ internal sealed partial class BeamModuleCompiler
         // Two clauses that extract the same dynamic prefix can share
         // their match context. The literal test keeps a separate failure
         // edge because it may still select the following guarded clause.
+        private sealed record MeasuredPrefixPlan(
+            Action Emit,
+            Expr.Tuple Packet,
+            int ErrorArity,
+            Term Rejected,
+            string Payload,
+            string Kind,
+            SortedSet<int> Accepted
+        );
+
         private bool TryEmitSharedMeasuredPrefix(FunctionDefinition function)
+        {
+            if (ReadSharedMeasuredPrefix(function) is not { } plan)
+            {
+                return false;
+            }
+
+            plan.Emit();
+
+            return true;
+        }
+
+        private MeasuredPrefixPlan? ReadSharedMeasuredPrefix(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable input],
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Guard: null, Patterns: [Pattern.Variable input],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                         Expr.Match
-                        {
-                            Pattern: Pattern.Variable width, Value: Expr.Binary
                             {
-                                Operator: ErlangOperators.Minus, Left: Expr.Call size,
-                                Right: Expr.Literal { Value: Integer { Value.IsOne: true } }
-                            } subtract
-                        },
+                                Pattern: Pattern.Variable width, Value: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Minus, Left: Expr.Call size,
+                                    Right: Expr.Literal { Value: Integer { Value.IsOne: true } }
+                                } subtract
+                            },
                         Expr.Case
-                        {
-                            Value: Expr.Variable source, Clauses: [
                             {
-                                Guard: null, Patterns: [BitPattern
+                                Value: Expr.Variable source, Clauses: [
                                 {
-                                    Segments: [
-                                    { Value: Pattern.Variable first, Specification: var leading },
-                                    { Value: Pattern.Literal { Value: Integer sentinel }, Specification: var marker }
-                            ]
-                                }], Body: Expr.Call recur
-                            },
-                            {
-                                Guard: { } guard, Patterns: [BitPattern
-                                {
-                                    Segments: [
-                                    { Value: Pattern.Variable prefix, Specification: var repeated },
-                                    { Value: Pattern.Variable kind, Specification: var field }
-                            ]
-                                }], Body: Expr.Case
-                                {
-                                    Value: Expr.Binary
+                                    Guard: null, Patterns: [BitPattern
                                     {
-                                        Operator: ErlangOperators.Greater, Left: Expr.Call measure,
-                                        Right: Expr.Literal { Value: Integer limit }
-                                    }, Clauses: [
-                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom yes }], Body: var overflow },
-                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom no }], Body: var packet }
+                                        Segments: [
+                                        { Value: Pattern.Variable first, Specification: var leading },
+                                        { Value: Pattern.Literal { Value: Integer sentinel }, Specification: var marker }
+                            ]
+                                    }], Body: Expr.Call recur
+                                },
+                                {
+                                    Guard: { } guard, Patterns: [BitPattern
+                                    {
+                                        Segments: [
+                                        { Value: Pattern.Variable prefix, Specification: var repeated },
+                                        { Value: Pattern.Variable kind, Specification: var field }
+                            ]
+                                    }], Body: Expr.Case
+                                    {
+                                        Value: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Greater, Left: Expr.Call measure,
+                                            Right: Expr.Literal { Value: Integer limit }
+                                        }, Clauses: [
+                                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom yes }], Body: var overflow },
+                                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom no }], Body: var packet }
                                 ]
-                                }
-                            },
-                            { Guard: null, Patterns: [Pattern.Variable fallback], Body: var other }
+                                    }
+                                },
+                                { Guard: null, Patterns: [Pattern.Variable fallback], Body: var other }
                         ]
-                        }
+                            }
                     ]
-                    }
-                }] || !DistinctBindings(input, width, first) || !DistinctBindings(
-                    input,
-                    width,
-                    prefix,
-                    kind
-                )
+                        }
+                    }] || !DistinctBindings(input, width, first) || !DistinctBindings(
+                        input,
+                        width,
+                        prefix,
+                        kind
+                    )
                 || !IsWildcard(fallback) && !DistinctBindings(input, width, fallback)
                 || source.Name != input.Name || !IsDirectStateBif(size, AutoImportNames.ByteSize, input.Name)
                 || !IsDirectStateBif(measure, AutoImportNames.ByteSize, prefix.Name)
@@ -881,162 +903,173 @@ internal sealed partial class BeamModuleCompiler
                 || success.Items.Any(value => value is Expr.Variable variable
                     ? variable.Name != prefix.Name && variable.Name != kind.Name : !TryFoldSourceConstant(value, out _)))
             {
-                return false;
+                return null;
             }
 
             var accepted = new SortedSet<int>();
             if (!ReadTests(guard) || accepted.Count < 2 || accepted.Contains((int)sentinel.Value))
             {
-                return false;
+                return null;
             }
 
-            int compare = Label();
-            int selected = Label();
-            int within = Label();
-            int reject = Label();
-            if (HasBinaryLocalArgument(
-                function,
-                recur,
-                trackGuardedBinaryInputs: true,
-                trackRemainders: true
-            ))
-            {
-                EmitStateByteSize(
-                    size,
-                    0,
-                    1,
-                    1
-                );
-            }
-            else
-            {
-                owner.EmitCallLine(size, location);
-                owner.GcArithmetic(
-                    GcBifOne,
-                    size.Function,
-                    1,
-                    1,
-                    (XRegisterTag, 0, 0)
-                );
-            }
+            return new MeasuredPrefixPlan(
+                Emit,
+                success,
+                failure.Items.Count,
+                rejected,
+                prefix.Name,
+                kind.Name,
+                accepted
+            );
 
-            var at = CallLocation(size, location);
-            owner.EmitArithmeticLine(subtract.SourceLine, ref at);
-            EmitCheckedArithmetic(subtract.Operator, 2);
-            owner.EmitTypedRegister(
-                1,
-                IntegerTypeBits,
-                0,
-                MaximumBitSize
-            );
-            owner.LiteralOperand(Term.I(1));
-            owner.Operand(XRegisterTag, 1);
-            EmitMeasuredPrefixMatch(
-                0,
-                1,
-                0,
-                1,
-                2,
-                2,
-                BitSyntaxDefaults.BinaryUnit,
-                1,
-                reject
-            );
-            const int atLeastOperands = 3;
-            const int integerOperands = 6;
-            EmitBitMatchHeader(
-                0,
-                reject,
-                atLeastOperands + integerOperands,
-                BitSyntaxDefaults.BinaryUnit,
-                BitSyntaxDefaults.BitStringUnit
-            );
-            EmitBitSegment(
-                field,
-                BitSyntaxDefaults.BinaryUnit,
-                2,
-                XRegisterTag,
-                2
-            );
-            owner.Op(ExactEqualTest, LabelTag, compare);
-            KindOperand();
-            owner.LiteralOperand(sentinel);
-            EmitBitMatchHeader(
-                0,
-                compare,
-                2,
-                0,
-                null
-            );
-            owner.MoveToX0(XRegisterTag, 1);
-            EmitTailLocal(owner.LocalCallTarget(function.Name, 1, entries[(function.Name, 1)]), 1, null);
-            Mark(compare);
-            EmitBitMatchHeader(
-                0,
-                reject,
-                2,
-                0,
-                null
-            );
-            owner.instructions.WriteByte(SelectValue);
-            KindOperand();
-            owner.Operand(LabelTag, reject);
-            owner.instructions.WriteByte(ExtendedListOperand);
-            owner.Operand(BeamWire.UnsignedTag, accepted.Count * 2);
-            foreach (int key in accepted)
+            void Emit()
             {
-                owner.LiteralOperand(Term.I(key));
-                owner.Operand(LabelTag, selected);
-            }
-
-            Mark(selected);
-            EmitStateByteSize(
-                measure,
-                1,
-                3,
-                0
-            );
-            owner.Op(IsGreaterOrEqual, LabelTag, within);
-            owner.EmitTypedRegister(
-                0,
-                IntegerTypeBits,
-                0,
-                MaximumBitSize
-            );
-            owner.LiteralOperand(Term.I((long)limit.Value + 1));
-            EmitOwnedRecordHeap(3 + failure.Items.Count + 1, 1);
-            owner.EmitTupleHeader(XRegisterTag, 2);
-            owner.LiteralOperand(error);
-            owner.Operand(XRegisterTag, 0);
-            owner.EmitTupleHeader(XRegisterTag, failure.Items.Count);
-            foreach (var value in fields)
-            {
-                owner.LiteralOperand(value);
-            }
-
-            owner.Operand(XRegisterTag, 0);
-            owner.instructions.WriteByte(Return);
-            Mark(within);
-            EmitOwnedRecordHeap(success.Items.Count + 1, 3);
-            owner.EmitTupleHeader(XRegisterTag, success.Items.Count);
-            foreach (var value in success.Items)
-            {
-                if (value is Expr.Variable variable)
+                int compare = Label();
+                int selected = Label();
+                int within = Label();
+                int reject = Label();
+                if (HasBinaryLocalArgument(
+                    function,
+                    recur,
+                    trackGuardedBinaryInputs: true,
+                    trackRemainders: true
+                ))
                 {
-                    owner.Operand(XRegisterTag, variable.Name == kind.Name ? 2 : 1);
+                    EmitStateByteSize(
+                        size,
+                        0,
+                        1,
+                        1
+                    );
                 }
                 else
                 {
-                    TryFoldSourceConstant(value, out var literal);
-                    owner.LiteralOperand(literal);
+                    owner.EmitCallLine(size, location);
+                    owner.GcArithmetic(
+                        GcBifOne,
+                        size.Function,
+                        1,
+                        1,
+                        (XRegisterTag, 0, 0)
+                    );
                 }
+
+                var at = CallLocation(size, location);
+                owner.EmitArithmeticLine(subtract.SourceLine, ref at);
+                EmitCheckedArithmetic(subtract.Operator, 2);
+                owner.EmitTypedRegister(
+                    1,
+                    IntegerTypeBits,
+                    0,
+                    MaximumBitSize
+                );
+                owner.LiteralOperand(Term.I(1));
+                owner.Operand(XRegisterTag, 1);
+                EmitMeasuredPrefixMatch(
+                    0,
+                    1,
+                    0,
+                    1,
+                    2,
+                    2,
+                    BitSyntaxDefaults.BinaryUnit,
+                    1,
+                    reject
+                );
+                const int atLeastOperands = 3;
+                const int integerOperands = 6;
+                EmitBitMatchHeader(
+                    0,
+                    reject,
+                    atLeastOperands + integerOperands,
+                    BitSyntaxDefaults.BinaryUnit,
+                    BitSyntaxDefaults.BitStringUnit
+                );
+                EmitBitSegment(
+                    field,
+                    BitSyntaxDefaults.BinaryUnit,
+                    2,
+                    XRegisterTag,
+                    2
+                );
+                owner.Op(ExactEqualTest, LabelTag, compare);
+                KindOperand();
+                owner.LiteralOperand(sentinel);
+                EmitBitMatchHeader(
+                    0,
+                    compare,
+                    2,
+                    0,
+                    null
+                );
+                owner.MoveToX0(XRegisterTag, 1);
+                EmitTailLocal(owner.LocalCallTarget(function.Name, 1, entries[(function.Name, 1)]), 1, null);
+                Mark(compare);
+                EmitBitMatchHeader(
+                    0,
+                    reject,
+                    2,
+                    0,
+                    null
+                );
+                owner.instructions.WriteByte(SelectValue);
+                KindOperand();
+                owner.Operand(LabelTag, reject);
+                owner.instructions.WriteByte(ExtendedListOperand);
+                owner.Operand(BeamWire.UnsignedTag, accepted.Count * 2);
+                foreach (int key in accepted)
+                {
+                    owner.LiteralOperand(Term.I(key));
+                    owner.Operand(LabelTag, selected);
+                }
+
+                Mark(selected);
+                EmitStateByteSize(
+                    measure,
+                    1,
+                    3,
+                    0
+                );
+                owner.Op(IsGreaterOrEqual, LabelTag, within);
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    0,
+                    MaximumBitSize
+                );
+                owner.LiteralOperand(Term.I((long)limit.Value + 1));
+                EmitOwnedRecordHeap(3 + failure.Items.Count + 1, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(error);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitTupleHeader(XRegisterTag, failure.Items.Count);
+                foreach (var value in fields)
+                {
+                    owner.LiteralOperand(value);
+                }
+
+                owner.Operand(XRegisterTag, 0);
+                owner.instructions.WriteByte(Return);
+                Mark(within);
+                EmitOwnedRecordHeap(success.Items.Count + 1, 3);
+                owner.EmitTupleHeader(XRegisterTag, success.Items.Count);
+                foreach (var value in success.Items)
+                {
+                    if (value is Expr.Variable variable)
+                    {
+                        owner.Operand(XRegisterTag, variable.Name == kind.Name ? 2 : 1);
+                    }
+                    else
+                    {
+                        TryFoldSourceConstant(value, out var literal);
+                        owner.LiteralOperand(literal);
+                    }
+                }
+
+                owner.instructions.WriteByte(Return);
+                Mark(reject);
+                owner.EmitLiteralReturn(rejected);
             }
-
-            owner.instructions.WriteByte(Return);
-            Mark(reject);
-            owner.EmitLiteralReturn(rejected);
-
-            return true;
 
             void KindOperand() => owner.EmitTypedRegister(
                 2,

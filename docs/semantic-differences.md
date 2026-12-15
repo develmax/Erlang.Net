@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2246 requires different tuple arities for the failure alternatives before removing a tag test. [Validation](validation/part-2246-variant-map-transfers/README.md).
+
 Part 2245 uses closed caller map evidence. The child map is checked after evaluating the local call. [Validation](validation/part-2245-nested-map-transfers/README.md).
 
 Part 2244 separates repeated local names in immediate effects. Outer bindings still require equality. [Validation](validation/part-2244-private-bindings/README.md).
