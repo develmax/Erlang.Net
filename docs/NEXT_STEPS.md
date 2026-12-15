@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with ct_gen_conn delayed record callback fields among 15 candidates. [Validation](validation/part-2282-protected-choices/README.md).
+
 Continue with ct_gen_conn protected call paths among 15 candidates. [Validation](validation/part-2281-signal-choices/README.md).
 
 Continue with ct_gen_conn forwarded monitor references and typed comparisons among 15 candidates. [Validation](validation/part-2280-monitored-return/README.md).

@@ -14814,6 +14814,69 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProtectedChoices = "Release dead try arguments per edge and keep unmatched replies outside the catch.";
+
+    private static void VerifyProtectedChoices()
+    {
+        const string source = """
+            -module(protected_choices).
+            -export([ask/3,open/1,strip/2]).
+            ask(P,M,T) ->
+                try gen_server:call(P,M,T) of
+                    V -> done(P,V,T)
+                catch
+                    exit:R -> {failed,{closed,P,strip(P,R)}}
+                end.
+            done(_,V,_) -> {done,V}.
+            open(Opts) ->
+                try proplists:get_value(reply,Opts,none) of
+                    {pass,_} = X -> X;
+                    {fail,R} -> {fail,clean(R)}
+                catch
+                    exit:R ->
+                        mark(a,b,[R]),
+                        {fail,{closed,R}}
+                end.
+            strip(P,{R,{gen_server,call,_}}) -> strip(P,R);
+            strip(P,timeout) ->
+                mark(t,delay,[P]),
+                put(P,late),
+                expired;
+            strip(_,R) -> clean(R).
+            clean({wrapper,V}) -> V;
+            clean(V) -> V.
+            mark(A,B,C) -> put(last,{A,B,C}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "protected_choices.erl"));
+        var ask = Body("ask");
+        var open = Body("open");
+        if (ask.Count(i => Opcode(i) == TrimFrame) != 1
+            || ask.Zip(ask.Skip(1)).Any(pair => Opcode(pair.First) == Line && Opcode(pair.Second) == TailLocalCallWithFrame)
+            || open.Count(i => Opcode(i) == TryCaseEnd) != 1
+            || open.Count(i => Opcode(i) == SelectValue) != 1
+            || Value(Items(open.First(i => Opcode(i) == Allocate), "Operands").First()) != 1
+            || Body("strip").Count(i => Opcode(i) == TrimFrame) != 1)
+        {
+            throw new InvalidOperationException(WrongProtectedChoices);
+        }
+
+        var observed = source.Replace("closed,P,strip(P,R)", "closed,P,strip(P,R),M", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(observed, "protected_choices.erl"));
+        if (Value(Items(Body("ask").First(i => Opcode(i) == Allocate), "Operands").First()) < 4)
+        {
+            throw new InvalidOperationException(WrongProtectedChoices);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSignalChoices = "Preserve forwarded monitor identities and clear only the completed branch.";
 
     private static void VerifySignalChoices()
@@ -18534,6 +18597,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOptionRows();
         VerifyMonitoredReturn();
         VerifySignalChoices();
+        VerifyProtectedChoices();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

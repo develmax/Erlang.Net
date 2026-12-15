@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2282 allocates for values live across try and trims dead inputs on the caught edge. Unmatched replies produce try_clause after try_end. [Validation](validation/part-2282-protected-choices/README.md).
+
 Part 2281 tracks the reference over a closed relay and clears it after the independent PID arm. The receive loop may not skip older PID messages. [Validation](validation/part-2281-signal-choices/README.md).
 
 Part 2280 uses the newly created monitor reference to skip stale messages only when the sole successful receive arm checks that reference. [Validation](validation/part-2280-monitored-return/README.md).

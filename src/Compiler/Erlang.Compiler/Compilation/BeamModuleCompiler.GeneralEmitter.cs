@@ -1249,6 +1249,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitStackReduction(function)
                     || TryEmitAliasedTransferTable(function)
                     || TryEmitMembershipFoldFailure(function)
+                    || TryEmitProtectedCallChoice(function) || TryEmitNestedReasonTail(function)
                     || TryEmitMonitorReplies(function)
                     || TryEmitCountedScanRetry(function)
                     || TryEmitRenderedTupleRows(function, failure)

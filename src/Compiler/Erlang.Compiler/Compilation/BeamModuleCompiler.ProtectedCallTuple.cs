@@ -6,6 +6,320 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitProtectedCallChoice(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: var inputs, Body: Expr.Try
+                        {
+                            After: null, Body: Expr.Call producer, Clauses: var success, Catches: [
+                                {
+                                    Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                    {
+                                        Items: [
+                            Erlang.Pattern.Literal { Value: Atom kind }, Erlang.Pattern.Variable reason, var stack]
+                                    }],
+                                    Body: var failure
+                                }]
+                        }
+                    }]
+                || !IsEffectWildcard(stack) || IsWildcard(reason) || !IndependentVariables(inputs, reason)
+                || !TryResolveOrdinaryCallTarget(producer, out var module) || module is null or ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            if (inputs is [Erlang.Pattern.Variable retained, Erlang.Pattern.Variable temporary, Erlang.Pattern.Variable context]
+                && MatchesVariables(
+                    producer.Arguments,
+                    retained,
+                    temporary,
+                    context
+                )
+                && success is [{ Guard: null, Patterns: [Erlang.Pattern.Variable value], Body: Expr.Call tail }]
+                && DistinctBindings(
+                    retained,
+                    temporary,
+                    context,
+                    value
+                )
+                && MatchesVariables(
+                    tail.Arguments,
+                    retained,
+                    value,
+                    context
+                ) && HasOrdinaryClosedTryTarget(tail)
+                && failure is Expr.Tuple result && LocalFunctionEntries.Walk(result).OfType<Expr.Call>().ToArray() is [var recover]
+                && MatchesVariables(recover.Arguments, retained, reason) && TryResolveOrdinaryCallTarget(recover, out _)
+                && ReadCallArgumentConstructions(
+                    [result],
+                    -1,
+                    new Dictionary<string, int> { [retained.Name] = 0 },
+                    inputs: new Dictionary<string, int>(),
+                    priorResult: recover
+                ) is { } fields)
+            {
+                // The middle input has no uses on either successor. The
+                // ordinary edge needs both other inputs, the catch only one.
+                int caught = Label();
+                int propagate = Label();
+                EmitFrameAllocation(3, 3);
+                SaveOutgoingX(2, 0);
+                SaveOutgoingX(0, 1);
+                Enter(2, caught);
+                var at = EmitBranchCall(producer, location);
+                owner.Op(TryEnd, YRegisterTag, 2);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                ReloadOutgoingY(0, 2);
+                ReloadOutgoingY(1, 0);
+                // The local tail edge cannot report a caller location.
+                int arity = tail.Arguments.Count;
+                EmitTailLocal(owner.LocalCallTarget(tail.Function, arity, entries[(tail.Function, arity)]), arity, 3);
+
+                Mark(caught);
+                EmitCaughtClass(2, kind, propagate);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    1,
+                    YRegisterTag,
+                    2
+                );
+                EmitRangeTrim(2, 1);
+                ReloadOutgoingY(0, 0);
+                EmitBranchCall(recover, at);
+                EmitCallArgumentConstructions(fields, -1);
+                owner.EmitFrameReturn(1);
+                EmitPropagatedCatch(propagate);
+
+                return true;
+            }
+
+            if (inputs is not [Erlang.Pattern.Variable input] || IsWildcard(input)
+                || producer.Arguments is not [var first, Expr.Variable forwarded, var third] || forwarded.Name != input.Name
+                || !TryFoldSourceConstant(first, out var prefix) || !TryFoldSourceConstant(third, out var suffix)
+                || success.Count < 2
+                || failure is not Expr.Sequence { Items: [Expr.Call report, Expr.Tuple error] }
+                || !ReadReportArguments(
+                    report,
+                    reason,
+                    out var a,
+                    out var b
+                )
+                || ReadCallArgumentConstructions(
+                    [error],
+                    -1,
+                    new Dictionary<string, int> { [reason.Name] = 0 },
+                    inputs: new Dictionary<string, int>()
+                ) is not { } failed)
+            {
+                return false;
+            }
+
+            var choices = new SortedDictionary<Atom, (Expr.Call? Transform, Atom? Tag)>(MapKeyOrder);
+            foreach (var row in success)
+            {
+                if (row.Guard is not null || row.Patterns is not [var pattern])
+                {
+                    return false;
+                }
+
+                if (pattern is AliasPattern alias && TryReadPatternAlias(alias, out var entire, out var shape)
+                    && shape is Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom keep }, var unused] }
+                    && IsEffectWildcard(unused) && DistinctBindings(input, entire)
+                    && row.Body is Expr.Variable returned && returned.Name == entire.Name && choices.TryAdd(keep, (null, null)))
+                {
+                    continue;
+                }
+
+                if (pattern is not Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom key }, Erlang.Pattern.Variable field] }
+                    || !DistinctBindings(input, field)
+                    || row.Body is not Expr.Tuple { Items: [Expr.Literal { Value: Atom label }, Expr.Call transform] }
+                    || !MatchesVariables(transform.Arguments, field) || !TryResolveOrdinaryCallTarget(transform, out _)
+                    || !choices.TryAdd(key, (transform, label)))
+                {
+                    return false;
+                }
+            }
+
+            var arms = choices.Reverse().Select(pair => (pair.Key, pair.Value, Target: Label())).ToArray();
+            int handler = Label();
+            int raise = Label();
+            int rejected = Label();
+            EmitFrameAllocation(1, 1);
+            Enter(0, handler);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(suffix, 2);
+            owner.EmitConstant(prefix, 0);
+            var source = EmitBranchCall(producer, location);
+            owner.Op(TryEnd, YRegisterTag, 0);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                rejected
+            );
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitMembershipSelect(1, rejected, arms.Reverse().Select(arm => ((Term)arm.Key, arm.Target)));
+            foreach (var arm in arms)
+            {
+                Mark(arm.Target);
+                if (arm.Value.Transform is { } transform)
+                {
+                    owner.EmitTuplePart(0, 1, 0);
+                    EmitBranchCall(transform, source);
+                    EmitTaggedRegisterResult(arm.Value.Tag!);
+                }
+
+                owner.EmitFrameReturn(1);
+            }
+
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, 0);
+            SaveOutgoingX(1, 0);
+            owner.EmitAtomTest(
+                0,
+                kind.Name,
+                raise,
+                AtomTypeBits
+            );
+            EmitOwnedRecordHeap(ConsHeapWords, 0);
+            EmitReportArguments(a, b, YRegisterTag);
+            EmitBranchCall(report, source);
+            EmitCallArgumentConstructions(failed, -1);
+            owner.EmitFrameReturn(1);
+            EmitPropagatedCatch(raise);
+            // An unmatched of clause is outside the protected region.
+            Mark(rejected);
+            owner.EmitLine(source);
+            owner.Op(TryCaseEnd, XRegisterTag, 0);
+
+            return true;
+
+            void Enter(int slot, int handlerLabel)
+            {
+                owner.Op(TryEnter, YRegisterTag, slot);
+                owner.Operand(LabelTag, handlerLabel);
+            }
+        }
+
+        private bool ReadReportArguments(
+            Expr.Call report,
+            Erlang.Pattern.Variable input,
+            out Term prefix,
+            out Term suffix
+        )
+        {
+            prefix = suffix = null!;
+
+            return report.Arguments is [var first, var second, Expr.List { Items: [Expr.Variable item], Tail: null }]
+                && item.Name == input.Name && TryResolveOrdinaryCallTarget(report, out _)
+                && TryFoldSourceConstant(first, out prefix) && TryFoldSourceConstant(second, out suffix);
+        }
+
+        private void EmitReportArguments(Term prefix, Term suffix, int tag)
+        {
+            EmitBranchCons(() => owner.Operand(tag, 0), null, 2);
+            owner.EmitConstant(suffix, 1);
+            owner.EmitConstant(prefix, 0);
+        }
+
+        private bool TryEmitNestedReasonTail(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable outer, Erlang.Pattern.Tuple
+                    {
+                        Items: [
+                        Erlang.Pattern.Variable inner, Erlang.Pattern.Tuple
+                        {
+                            Items: [
+                            Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Literal { Value: Atom kind }, var unused]
+                        }]
+                    }],
+                    Body: Expr.Call { Module: null, DynamicRemote: false } recur
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Literal { Value: Atom stop }],
+                    Body: Expr.Sequence
+                    {
+                        Items: [Expr.Call report,
+                            Expr.Call { Arguments: [Expr.Variable saved, var option] } effect, Expr.Literal done]
+                    }
+                },
+                { Guard: null, Patterns: [var ignored, Erlang.Pattern.Variable value], Body: Expr.Call finish }]
+                || !IsEffectWildcard(unused) || !IsEffectWildcard(ignored) || !DistinctBindings(outer, inner)
+                || !MatchesVariables(recur.Arguments, outer, inner) || recur.Function != function.Name
+                || !ReadReportArguments(
+                    report,
+                    key,
+                    out var prefix,
+                    out var suffix
+                )
+                || key.Name != saved.Name || !TryFoldSourceConstant(option, out var literal)
+                || !TryResolveOrdinaryCallTarget(effect, out _) || !HasOrdinaryClosedTryTarget(finish)
+                || !MatchesVariables(finish.Arguments, value))
+            {
+                return false;
+            }
+
+            // The literal alternative cannot match a tuple. Delay the
+            // destructive field projection until both nested tests pass.
+            int scalar = Label();
+            int fallback = Label();
+            owner.Op(IsTuple, LabelTag, scalar);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(TestArity, LabelTag, fallback);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(1, 1, 2);
+            EmitDetailRecordTest(
+                2,
+                3,
+                tag,
+                fallback
+            );
+            owner.EmitTuplePart(2, 1, 2);
+            owner.EmitAtomTest(2, kind.Name, fallback);
+            owner.EmitTuplePart(1, 0, 1);
+            EmitPreparedTail(recur, location);
+
+            Mark(scalar);
+            owner.EmitAtomTest(1, stop.Name, fallback);
+            EmitFrameAllocation(1, 1, ConsHeapWords);
+            SaveOutgoingX(0, 0);
+            EmitReportArguments(prefix, suffix, XRegisterTag);
+            var at = EmitBranchCall(report, location);
+            owner.EmitConstant(literal, 1);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 0);
+            EmitBranchCall(effect, at);
+            owner.EmitConstant(done.Value, 0);
+            owner.EmitFrameReturn();
+
+            Mark(fallback);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            EmitPreparedTail(finish, location);
+
+            return true;
+        }
+
         private bool TryEmitStacktraceConstructor(FunctionDefinition function)
         {
             if (recursiveClosure is not null || !CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
@@ -19,11 +333,11 @@ internal sealed partial class BeamModuleCompiler
                         Body: Expr.Call protectedCall, Clauses.Count: 0, After: null,
                         Catches:
                         [
-                            {
-                                Guard: null,
-                                Patterns: [Pattern.Tuple { Items: [Pattern.Variable kind, Pattern.Variable reason, Pattern.Variable trace] }],
-                                Body: Expr.Tuple result
-                            }
+                        {
+                            Guard: null,
+                            Patterns: [Pattern.Tuple { Items: [Pattern.Variable kind, Pattern.Variable reason, Pattern.Variable trace] }],
+                            Body: Expr.Tuple result
+                        }
                         ]
                     }
                 } clause
