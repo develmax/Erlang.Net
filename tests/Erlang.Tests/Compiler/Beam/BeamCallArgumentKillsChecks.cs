@@ -16047,6 +16047,35 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongInlineGenerators = "Visit explicit inline calls inside comprehension bodies and filters without removing ordinary callees.";
+
+    private static void VerifyInlineGenerators()
+    {
+        const string source = """
+            -module(inline_generators).
+            -compile({inline,[shift/1,keep/1]}).
+            -export([bytes/1,items/1,shifted/1]).
+            bytes(Bin) -> << <<(shift(X)):8>> || <<X>> <= Bin >>.
+            items(List) -> [shift(X) || X <- List, keep(X)].
+            shifted(X) -> shift(X).
+            shift(X) -> X+2.
+            keep(X) -> X > 1.
+            """;
+        var inlined = Names(source);
+        var ordinary = Names(source.Replace("-compile({inline,[shift/1,keep/1]}).", "", StringComparison.Ordinal));
+        if (inlined.Contains("shift") || inlined.Contains("keep") || !ordinary.Contains("shift") || !ordinary.Contains("keep"))
+        {
+            throw new InvalidOperationException(WrongInlineGenerators);
+        }
+
+        static HashSet<string> Names(string text)
+        {
+            var image = Code(CodeGeneration.CompileBeamModule(text, "inline_generators.erl"));
+
+            return Items(image, "Functions").Select(fn => (string)Property(fn, "Name")).ToHashSet(StringComparer.Ordinal);
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21475,6 +21504,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBitRows();
         VerifyAppendRows();
         VerifyZippedCatches();
+        VerifyInlineGenerators();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2331 reuses expression rewriting, fresh bindings and reachability following OTP sys_core_inline and cerl_trees under Apache-2.0. No dependency change. [Validation](validation/part-2331-inline-generators/README.md).
+
 Part 2330 reuses tuple arity dispatch, catch lowering and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2330-protected-zip-loops/README.md).
 
 Part 2329 reuses tuple arity dispatch, catch lowering and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2329-protected-cursor-joins/README.md).

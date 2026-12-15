@@ -630,9 +630,29 @@ internal static class BeamTargetedInlining
                 int? enclosingWeight = null;
                 rewritten = rewritten with
                 {
-                    Body = Rewrite(rewritten.Body, Inline),
-                    Guard = rewritten.Guard is { } guard ? Rewrite(guard, Inline) : null
+                    Body = Rewrite(rewritten.Body, Inline, rewriteScope: RewriteGeneratorScope),
+                    Guard = rewritten.Guard is { } guard ? Rewrite(guard, Inline, rewriteScope: RewriteGeneratorScope) : null
                 };
+
+                // sys_core_inline visits the generated loop and its qualifiers.
+                // Only explicitly selected callees participate in this pass.
+                // Reuse the normal operand bindings and the current recursion
+                // stack while keeping automatic heuristics outside this scope.
+                Expr? RewriteGeneratorScope(Expr expression)
+                {
+                    if (originalWeights.Count == 0 || expression is not
+                        (Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension))
+                    {
+                        return null;
+                    }
+
+                    return Rewrite(
+                        expression,
+                        node => node is Expr.Call { Module: null, DynamicRemote: false } call
+                            && originalWeights.ContainsKey((call.Function, call.Arguments.Count)) ? Inline(node) : node,
+                        rewriteComprehensions: true
+                    );
+                }
 
                 Expr Inline(Expr expression)
                 {
@@ -978,13 +998,13 @@ internal static class BeamTargetedInlining
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Variable parameter],
+                            Body: Expr.Call
                             {
-                                Guard: null, Patterns: [Pattern.Variable parameter],
-                                Body: Expr.Call
-                                {
-                                    Module: null, DynamicRemote: false, Arguments: [Expr.Variable outer, Expr.Variable item]
-                                } invoke
-                            }]
+                                Module: null, DynamicRemote: false, Arguments: [Expr.Variable outer, Expr.Variable item]
+                            } invoke
+                        }]
                     }, Expr.Variable source]
                 } || source.Name != input.Name || outer.Name != key.Name || parameter.Name == key.Name
                 || item.Name != parameter.Name || item.Name == VariableScopeNames.Wildcard
