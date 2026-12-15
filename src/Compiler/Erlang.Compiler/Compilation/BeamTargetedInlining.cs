@@ -369,6 +369,7 @@ internal static class BeamTargetedInlining
         var recursiveListDispatches = new Dictionary<(string, int), (string, int)>();
         var predicateAdapters = new Dictionary<(string, int), (string Name, int Arity)?>();
         var constructorTemplates = new HashSet<(string, int)>();
+        var defaultConstructors = new HashSet<(string, int)>();
         var recordAdapters = new HashSet<(string, int)>();
         ILookup<(string, int), (Clause Row, Expr.Call Call)>? recordAdapterSites = null;
         var releaseMapCallbacks = new HashSet<(string, int)>();
@@ -517,8 +518,12 @@ internal static class BeamTargetedInlining
                     {
                         recordAdapters.Add(signature);
                     }
-                    else if (IsRecordConstructorTemplate(function, candidate, size)
-                        || IsBoundedDefaultConstructor(function, candidate, size))
+                    else if (IsBoundedDefaultConstructor(function, candidate, size))
+                    {
+                        constructorTemplates.Add(signature);
+                        defaultConstructors.Add(signature);
+                    }
+                    else if (IsRecordConstructorTemplate(function, candidate, size))
                     {
                         constructorTemplates.Add(signature);
                     }
@@ -688,7 +693,10 @@ internal static class BeamTargetedInlining
                     for (int index = 0; index < operands.Length; index++)
                     {
                         Expr argument = local.Arguments[index];
-                        if (predicate || IsInlineOperand(argument, constructor)
+                        // A constructed actual precedes calls in record defaults.
+                        // Keep the binding so sinking cannot invert those events.
+                        bool beforeDefaults = defaultConstructors.Contains(targetKey) && !IsImmutableReleaseOperand(argument);
+                        if (predicate || !beforeDefaults && IsInlineOperand(argument, constructor)
                             || recordAdapters.Contains(targetKey) && IsVariableList(argument))
                         {
                             operands[index] = argument;

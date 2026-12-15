@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=state_products,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+D=#{x=>ok},{{bucket,D,Empty,empty},{{bucket,D,Empty,empty},[b,a]}}=M:start([a,b],D),true=sets:is_empty(Empty),
+Set=sets:from_list([x]),R={bucket,D,Set,path},{bucket,D,Set,{previous,path}}=M:choose(Empty,R),
+{bucket,#{},Empty,{resume,R}}=M:choose(Set,R),
+{bucket,#{},Empty,{resume,R}}=M:raw(Set,R),try M:choose(Empty,bad) of _->halt(3) catch error:function_clause->ok end,io:format("ok~n"),halt().

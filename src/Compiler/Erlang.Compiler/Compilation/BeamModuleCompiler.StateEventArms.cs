@@ -145,6 +145,158 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitRecordDefaultChoice(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable input, var alias],
+                        Body: Expr.Case { Value: Expr.Call { Arguments: [Expr.Variable argument, Expr.Variable field] } test } choice
+                    }]
+                || ReadDispatchState(alias, 1) is not { Value: null } state || state.Index(field) < 1
+                || IsWildcard(input) || state.Has(input.Name) || input.Name != argument.Name
+                || !TryResolveOrdinaryCallTarget(test, out _) || !ReadBooleanBranches(choice, out var yes, out var no)
+                || yes is not Expr.RecordUpdate
+                {
+                    Fields: [
+                    { Value: Expr.Tuple { Items: [var wrap, Expr.RecordAccess { Value: Expr.Variable parent } access] } } changed]
+                } update
+                || !state.IsUpdate(update) || parent.Name != state.Name || access.Name != update.Name || access.Arity != update.Arity
+                || access.Index != changed.Index || !TryFoldSourceConstant(wrap, out var tag))
+            {
+                return false;
+            }
+
+            // An actual argument is evaluated before entering the inlined
+            // constructor. A field expression stays in declaration order.
+            Erlang.Pattern.Variable? binding = null;
+            Expr? prepared = null;
+            if (no is Expr.Sequence { Items: [Expr.Match { Pattern: Erlang.Pattern.Variable variable, Value: var value }, var body] })
+            {
+                if (IsWildcard(variable) || state.Has(variable.Name) || variable.Name == input.Name)
+                {
+                    return false;
+                }
+
+                binding = variable;
+                prepared = value;
+                no = body;
+            }
+
+            if (no is not Expr.RecordConstruction { Wildcard: null } construction)
+            {
+                return false;
+            }
+
+            var fields = RecordExpressions.Create(construction).Items;
+            var constants = new Term?[fields.Count];
+            int pair = -1;
+            int result = -1;
+            Expr.Call? create = null;
+            Term? label = null;
+            for (int index = 0; index < fields.Count; index++)
+            {
+                var expression = fields[index];
+                if (expression is Expr.Call { Arguments.Count: 0 } call && create is null && TryResolveOrdinaryCallTarget(call, out _))
+                {
+                    create = call;
+                    result = index;
+                }
+                else if (TryFoldSourceConstant(expression, out var constant))
+                {
+                    constants[index] = constant;
+                }
+                else
+                {
+                    if (pair >= 0 || binding is not null && (expression is not Expr.Variable use || use.Name != binding.Name)
+                        || (prepared ?? expression) is not Expr.Tuple { Items: [var key, Expr.Variable baseRecord] }
+                        || baseRecord.Name != state.Name || !TryFoldSourceConstant(key, out label))
+                    {
+                        return false;
+                    }
+                    pair = index;
+                }
+            }
+
+            if (create is null || label is null)
+            {
+                return false;
+            }
+
+            int modify = Label();
+            int reset = Label();
+            int invalid = Label();
+            EmitStateShape(state, failure, 1);
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            owner.EmitTuplePart(1, state.Index(field), 1);
+            var at = EmitBranchCall(test, location);
+            EmitBooleanSelector(modify, reset, invalid);
+            EmitOwnedRecordHeap(update.Arity + 1 + 3, 0);
+            owner.EmitTuplePart(
+                0,
+                changed.Index,
+                0,
+                YRegisterTag
+            );
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(tag);
+            owner.Operand(XRegisterTag, 0);
+            EmitOwnedRecordUpdate(
+                update.Arity,
+                YRegisterTag,
+                0,
+                0,
+                [(changed.Index, XRegisterTag, 0, null)],
+                operandType: TupleTypeBits,
+                forceCopy: true
+            );
+            owner.EmitFrameReturn(1);
+
+            Mark(reset);
+            bool early = prepared is not null || pair < result;
+            if (early)
+            {
+                EmitOwnedRecordHeap(3, 0);
+                EmitPair(YRegisterTag, 0);
+            }
+
+            EmitBranchCall(create, at);
+            EmitOwnedRecordHeap(fields.Count + 1 + (early ? 0 : 3), 1);
+            if (!early)
+            {
+                EmitPair(XRegisterTag, 1);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, fields.Count);
+            for (int index = 0; index < fields.Count; index++)
+            {
+                if (index == pair)
+                {
+                    owner.Operand(early ? YRegisterTag : XRegisterTag, early ? 0 : 1);
+                }
+                else if (index == result)
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.LiteralOperand(constants[index]!);
+                }
+            }
+            owner.EmitFrameReturn(1);
+            EmitBooleanCaseFailure(invalid, CaseSourceLocation(choice));
+
+            return true;
+
+            void EmitPair(int destination, int register)
+            {
+                owner.EmitTupleHeader(destination, 2, register);
+                owner.LiteralOperand(label);
+                owner.Operand(YRegisterTag, 0);
+            }
+        }
+
         private sealed record StateInvocation(
             Expr.Call Call,
             Atom Member,
@@ -1045,31 +1197,31 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
                 || function.Clauses is not [
-                    {
-                        Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable line, Erlang.Pattern.Variable defs,
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable line, Erlang.Pattern.Variable defs,
                         Erlang.Pattern.Variable env, Erlang.Pattern.Variable acc],
-                        Body: Expr.Sequence
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
                         {
-                            Items: [
-                        Expr.Match
+                            Pattern: Erlang.Pattern.Tuple
                             {
-                                Pattern: Erlang.Pattern.Tuple
-                                {
-                                    Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable first,
+                                Items: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable first,
                             Erlang.Pattern.Variable start]
-                                }, Value: Expr.Call parse
-                            },
+                            }, Value: Expr.Call parse
+                        },
                         Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple
                             {
-                                Pattern: Erlang.Pattern.Tuple
-                                {
-                                    Items: [Erlang.Pattern.Variable value, Erlang.Pattern.Variable rest,
+                                Items: [Erlang.Pattern.Variable value, Erlang.Pattern.Variable rest,
                             Erlang.Pattern.Variable end]
-                                }, Value: Expr.Call read
-                            },
+                            }, Value: Expr.Call read
+                        },
                         Expr.Match { Pattern: Erlang.Pattern.Variable updated, Value: Expr.Call combine }, Expr.Call tail]
-                        }
-                    }]
+                    }
+                }]
                 || !DistinctBindings(
                     source,
                     line,

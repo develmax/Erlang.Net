@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2295 reached 1393/1649 normalized functions. Whole files remain 35/48 and 98/98 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2295-record-products/README.md).
+
 Part 2294 reached 1391/1649 normalized functions. Whole files remain 35/48 and 75/75 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2294-take-edges/README.md).
 
 Part 2293 removed 5 extra local functions. Normalized functions reached 1388/1649. Whole files remain 35/48 and 16/16 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2293-release-inlining/README.md).

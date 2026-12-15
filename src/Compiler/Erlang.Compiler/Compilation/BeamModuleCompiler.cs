@@ -1917,6 +1917,7 @@ internal sealed partial class BeamModuleCompiler(
 
         code = CompactConsSendInputs(code, labelCount) ?? code;
         code = ScheduleClosedCallProjections(code, ref labelCount);
+        code = SinkRecordPairProjection(code, labelCount) ?? code;
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

@@ -18,6 +18,102 @@ internal sealed partial class BeamModuleCompiler
         return rewritten;
     }
 
+    // When the carrier survives through an independent record update,
+    // the final tuple element can be read into the carrier itself. There
+    // must be no call, heap check or control-flow edge between those uses.
+    private byte[]? SinkRecordPairProjection(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(UpdateRecord)
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        var result = new BeamOperand(BeamOperandParameters.X, 0);
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int index = 1; index + 5 < body.Count; index++)
+        {
+            if (body[index - 1] is not { Definition.Opcode: TestHeap, Operands: [_, { Value.IsOne: true }] }
+                || body[index] is not { Definition.Opcode: GetTupleElement, Operands: [var source, _, var first] }
+                || source != result || first is not { Kind: BeamOperandParameters.X, TypeIndex: null } || first == result
+                || body[index + 1] is not { Definition.Opcode: GetTupleElement, Operands: [var other, var field, var second] } read
+                || other != result || second is not { Kind: BeamOperandParameters.X, TypeIndex: null } || second == result || second == first
+                || body[index + 2] is not
+                {
+                    Definition.Opcode: UpdateRecord, Operands: [
+                    { Kind: BeamOperandParameters.Atom } mode, var width, { Kind: BeamOperandParameters.Y } record,
+                    var destination, { Value: var count }, var position, var replacement]
+                }
+                || count != 2 || destination != result || replacement != first
+                || body[index + 3] is not { Definition.Opcode: PutTuple, Operands: [var tuple, _, var head, var tail] }
+                || tuple != result || head != result || tail != second
+                || body[index + 4].Definition.Opcode != Deallocate || body[index + 5].Definition.Opcode != Return)
+            {
+                continue;
+            }
+
+            output.Write(code.Span[copied..read.Offset]);
+            WriteProjectedRecordUpdate(
+                output,
+                mode,
+                width,
+                record,
+                first,
+                position
+            );
+
+            output.WriteByte(GetTupleElement);
+            WriteRegister(output, result);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, field.Value);
+            WriteRegister(output, result);
+            output.WriteByte(PutTuple);
+            WriteRegister(output, result);
+            output.WriteByte(ExtendedListOperand);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
+            WriteRegister(output, first);
+            WriteRegister(output, result);
+            copied = body[index + 4].Offset;
+            index += 5;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+    }
+
+    private static void WriteProjectedRecordUpdate(
+        Stream output,
+        BeamOperand mode,
+        BeamOperand width,
+        BeamOperand record,
+        BeamOperand value,
+        BeamOperand position
+    )
+    {
+        output.WriteByte(UpdateRecord);
+        BeamCompactWriter.Write(output, AtomTag, mode.Value);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, width.Value);
+        if (record.TypeIndex.HasValue)
+        {
+            output.WriteByte(ExtendedTypedRegisterOperand);
+        }
+        WriteRegister(output, record);
+        if (record.TypeIndex is int type)
+        {
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, type);
+        }
+        WriteRegister(output, value);
+        output.WriteByte(ExtendedListOperand);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, position.Value);
+        WriteRegister(output, value);
+    }
+
     private static byte[]? RewriteCheckedRecordUpdatePair(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
     {
         var x0 = new BeamOperand(BeamOperandParameters.X, 0);
@@ -127,25 +223,14 @@ internal sealed partial class BeamModuleCompiler
             );
             output.Write(code.Span[live..body[arity + 4].Offset]);
             WriteField(1, x0);
-            output.WriteByte(UpdateRecord);
-            BeamCompactWriter.Write(output, AtomTag, mode.Value);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, recordWidth.Value);
-            if (record.TypeIndex is not null)
-            {
-                output.WriteByte(ExtendedTypedRegisterOperand);
-            }
-
-            WriteRegister(output, record);
-            if (record.TypeIndex is int type)
-            {
-                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, type);
-            }
-
-            WriteRegister(output, x0);
-            output.WriteByte(ExtendedListOperand);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, fields);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, field.Value);
-            WriteRegister(output, x0);
+            WriteProjectedRecordUpdate(
+                output,
+                mode,
+                recordWidth,
+                record,
+                x0,
+                field
+            );
             WriteField(0, x1);
             output.WriteByte(Swap);
             WriteRegister(output, x0);

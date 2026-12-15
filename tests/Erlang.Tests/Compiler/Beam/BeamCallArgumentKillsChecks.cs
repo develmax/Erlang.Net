@@ -14814,6 +14814,76 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongStateProducts = "Keep argument construction before default calls and defer the surviving tuple field.";
+
+    private static void VerifyStateProducts()
+    {
+        const string source = """
+            -module(state_products).
+            -export([start/2,choose/2,raw/2]).
+            -record(bucket,{data=#{},seen=sets:new(),path=empty}).
+            start(Keys,D) -> S=#bucket{data=D}, {S,dispatch(Keys,S)}.
+            dispatch(Keys,#bucket{data=D}=State) ->
+                {D1,Items}=reduce(Keys,D,[]),
+                {State#bucket{data=D1},Items}.
+            reduce([K|T],D,A) -> reduce(T,D,[K|A]);
+            reduce([],D,A) -> {D,A}.
+            choose(Set,#bucket{seen=S}=B) ->
+                case sets:is_disjoint(Set,S) of
+                    true -> B#bucket{path={previous,B#bucket.path}};
+                    false -> create({resume,B})
+                end.
+            create(Label) -> #bucket{path=Label}.
+            raw(Set,#bucket{seen=S}=B) ->
+                case sets:is_disjoint(Set,S) of
+                    true -> B#bucket{path={previous,B#bucket.path}};
+                    false -> #bucket{path={resume,B}}
+                end.
+            """;
+        var directory = Directory.CreateTempSubdirectory("state_products_");
+        try
+        {
+            string path = Path.Combine(directory.FullName, "state_products.erl");
+            File.WriteAllText(path, source);
+            var profile = new BeamReleaseBuildProfile(
+                "10.0.6",
+                path,
+                directory.FullName,
+                [],
+                [],
+                RecordedCompileOptions: [Term.A(CompilerOptionNames.Inline)]
+            );
+            var code = Code(CodeGeneration.CompileBeamFile(path, buildProfile: profile));
+            var dispatch = Body("dispatch");
+            var choose = Body("choose");
+            var raw = Body("raw");
+            if (Array.FindIndex(dispatch, i => Opcode(i) == UpdateRecord) >= Array.FindLastIndex(dispatch, i => Opcode(i) == GetTupleElement)
+                || !dispatch.Any(i => Opcode(i) == UpdateRecord)
+                || Value(Items(choose.First(i => Opcode(i) == Allocate), "Operands").First()) != 1
+                || !ConstructsBeforeDefault(choose) || ConstructsBeforeDefault(raw))
+            {
+                throw new InvalidOperationException(WrongStateProducts);
+            }
+
+            static bool ConstructsBeforeDefault(object[] instructions) =>
+                instructions.SkipWhile(i => Opcode(i) != UpdateRecord).TakeWhile(i => Opcode(i) != ExternalCall)
+                    .Any(i => Opcode(i) == PutTuple);
+
+            object[] Body(string name)
+            {
+                var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+                int first = (int)Property(fn, "FirstInstructionIndex");
+                int end = (int)Property(fn, "EndInstructionIndex");
+
+                return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     private const string WrongTakeEdges = "Share proven take alternatives and retain failures for opaque calls and unequal record shapes.";
 
     private static void VerifyTakeEdges()
@@ -19378,6 +19448,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyJoinedPaths();
         VerifyBoundCalls();
         VerifyTakeEdges();
+        VerifyStateProducts();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
