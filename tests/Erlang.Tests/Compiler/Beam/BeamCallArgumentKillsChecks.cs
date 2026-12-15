@@ -14774,6 +14774,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedEffectRoots = "A guarded effect must share its continuation without retaining dead arguments.";
+
+    private static void VerifyGuardedEffectRoots()
+    {
+        const string source = """
+            -module(guarded_effects).
+            -export([lookup/2,stop/1,observe/2]).
+            lookup(P,X) -> dispatch(P,{get,X}).
+            stop(P) -> dispatch(P,stop).
+            dispatch(P,Cmd) ->
+                if is_atom(P), Cmd /= stop -> mark(P); true -> ok end,
+                if is_pid(P) -> finish(P,Cmd);
+                   true -> case whereis(P) of
+                               undefined -> {error,absent};
+                               Found -> finish(Found,Cmd)
+                           end
+                end.
+            mark(Name) -> put(marker,Name).
+            finish(P,Cmd) -> {P,Cmd}.
+            observe(P,Cmd) ->
+                mark(before),
+                if is_atom(P), Cmd /= stop -> mark(P); true -> ok end,
+                {P,Cmd}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_effects.erl"));
+        var dispatch = Body("dispatch");
+        var compare = dispatch.Single(i => Opcode(i) == ExactNotEqualTest);
+        if (dispatch.Any(i => Opcode(i) == Jump)
+            || (string)Property(Items(compare, "Operands").ElementAt(1), "Kind") != "x"
+            || !dispatch.Any(i => Opcode(i) == InitYRegisters)
+            || !Body("observe").Any(i => Opcode(i) == ExactNotEqualTest
+                && (string)Property(Items(i, "Operands").ElementAt(1), "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongGuardedEffectRoots);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongReceiveColumnLifetimes = "Receive pattern tests must precede implicit guards and preserve live fields.";
 
     private static void VerifyReceiveColumnLifetimes()
@@ -17657,6 +17703,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListColumns();
         VerifyTaggedPairLifetime();
         VerifyReceiveColumnLifetimes();
+        VerifyGuardedEffectRoots();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

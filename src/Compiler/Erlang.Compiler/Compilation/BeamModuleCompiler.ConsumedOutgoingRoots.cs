@@ -59,7 +59,9 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 flow ??= new BeamProjectionFlow(body);
-                if (flow.IsInitialized(setup, source) && flow.IsDead(call, source, allowBadRecordExit: true))
+                bool joined = flow.FollowsGuardedEffect(setup);
+                if (flow.IsInitialized(setup, source, allowFramePredicates: joined)
+                    && flow.IsDead(call, source, allowBadRecordExit: true))
                 {
                     sources.Add((int)source.Value);
                 }

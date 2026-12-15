@@ -69,14 +69,14 @@ internal sealed partial class BeamModuleCompiler
                 }
             }];
             bool detailTab = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match { Value: Expr.Call { Module: null } },
                 Expr.Match { Pattern: Pattern.Literal, Value: Expr.Call { Module: not null } }, Expr.Variable]
-                }
-            }]
+                    }
+                }]
                 || function.Clauses is [
                     {
                         Body: Expr.Sequence
@@ -95,22 +95,22 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }];
             bool mapDefaultCase = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                    }
-                }];
+                }
+            }];
             bool detailPage = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match, Expr.Call { Module: not null, Arguments: [Expr.Variable, Expr.Literal, Expr.Variable] }
             ]
-                    }
-                }] || function.Clauses is [
+                }
+            }] || function.Clauses is [
                 {
                     Body: Expr.Sequence
                     {
@@ -127,17 +127,17 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                    }
-                }];
+                        }
+                    }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
@@ -162,23 +162,23 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }];
             bool recordDetails = function.Clauses is [
-            {
-                Body: Expr.Case
                 {
-                    Clauses: [
+                    Body: Expr.Case
                     {
-                        Body: Expr.Sequence
+                        Clauses: [
                         {
-                            Items: [Expr.Match, Expr.Match
+                            Body: Expr.Sequence
                             {
-                                Value: Expr.Call
-                                { Arguments: [_, Expr.List { Items: [Expr.RecordAccess, _] }] }
-                            }, Expr.Tuple]
-                        }
-                    }, _
+                                Items: [Expr.Match, Expr.Match
+                                {
+                                    Value: Expr.Call
+                                    { Arguments: [_, Expr.List { Items: [Expr.RecordAccess, _] }] }
+                                }, Expr.Tuple]
+                            }
+                        }, _
             ]
-                }
-            }];
+                    }
+                }];
             bool collectionBody = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match { Pattern: Pattern.Tuple }, Expr.Call] } } tupleCall]
                 && ReadLocalBinding(tupleCall) is null
                 || function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.ListComprehension] } }]
@@ -385,18 +385,18 @@ internal sealed partial class BeamModuleCompiler
             && function.Arity == 4 && function.Clauses is [
             { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
         bool nestedResult = function.Arity == 2 && function.Clauses is [
+        {
+            Guard: null, Body: Expr.Case
             {
-                Guard: null, Body: Expr.Case
-                {
-                    Value: Expr.Call, Clauses: [
-                    { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
-                }
-            }];
+                Value: Expr.Call, Clauses: [
+                { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
+            }
+        }];
 
         bool intactList = function.Clauses is [
             { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
         bool nullaryRelay = function.Arity == 1 && !function.IsInlineFailure && function.Clauses is [
-        { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
+            { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
         if (!intactList && !nullaryRelay && !nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
@@ -3508,18 +3508,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -8988,14 +8988,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
+                                {
+                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Value: Pattern.Variable number, Specification:
-                                        {
-                                            Type: BitSegmentTypes.Integer,
-                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                            Size: Expr.Variable width
-                                        }
-                                    }]
+                                        Type: BitSegmentTypes.Integer,
+                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                        Size: Expr.Variable width
+                                    }
+                                }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result
@@ -11361,7 +11361,8 @@ internal sealed partial class BeamModuleCompiler
             int failure,
             Func<string, (long Lower, long Upper)?>? integerBounds = null,
             int? integerGuardRegister = null,
-            int? integerCapture = null
+            int? integerCapture = null,
+            FunctionDefinition? entryTypes = null
         )
         {
             if (guard is Expr.GuardAlternatives compoundAlternatives
@@ -11378,7 +11379,8 @@ internal sealed partial class BeamModuleCompiler
                     failure,
                     integerBounds,
                     integerGuardRegister,
-                    integerCapture
+                    integerCapture,
+                    entryTypes
                 );
 
                 int? checkedInteger = ReadEntryTypeGuard(clause, conjunction.Left) is { Opcode: IsInteger } integerType
@@ -11391,7 +11393,8 @@ internal sealed partial class BeamModuleCompiler
                         failure,
                         integerBounds,
                         checkedInteger,
-                        integerCapture
+                        integerCapture,
+                        entryTypes
                     )
                     : conjunction with { Left = left };
             }
@@ -11479,6 +11482,12 @@ internal sealed partial class BeamModuleCompiler
                     {
                         // An is_integer guard refines the same SSA value along its success edge.
                         owner.EmitTypedRegister(checkedRegister, IntegerTypeBits);
+                    }
+                    else if (entryTypes is not null && opcode is ExactEqualTest or ExactNotEqualTest
+                        && operand is Expr.Variable input && ArgumentRegister(clause, input.Name) is >= 0 and var source
+                        && ReadAtomOrTupleEntryType(entryTypes, source) is > 0 and var type)
+                    {
+                        owner.EmitTypedRegister(source, type);
                     }
                     else
                     {
@@ -17873,13 +17882,14 @@ internal sealed partial class BeamModuleCompiler
                 [
                 {
                     Guard: { } guard,
-                    Body: Expr.Call { Module: not null and not ErlangModuleNames.Module, DynamicRemote: false } call
+                    Body: Expr.Call { Module: not ErlangModuleNames.Module, DynamicRemote: false } call
                 },
                 {
                     Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
                     Body: Expr.Literal { Value: Atom }
                 }
                 ]
+                || call.Module is null && !entries.ContainsKey((call.Function, call.Arguments.Count))
                 || guard is Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } })
             {
                 return false;
@@ -17890,7 +17900,24 @@ internal sealed partial class BeamModuleCompiler
             int done = Label();
             var original = variables;
             variables = new(original, StringComparer.Ordinal);
-            Guard(guard, done);
+            if (call.Module is null && parentFunction is { Clauses: [var entry] } target
+                && entry.Guard is null && entry.Body is Expr.Sequence { Items: [var first, ..] }
+                && ReferenceEquals(first, expression) && HasUnconditionalParameters(entry)
+                && CanEmitSeparateEntryGuard(entry, guard))
+            {
+                // The frame copies have not clobbered the entry X registers.
+                // Keep the original arguments on the guard edge only.
+                EmitEntryGuardPrefix(
+                    entry,
+                    guard,
+                    done,
+                    entryTypes: target
+                );
+            }
+            else
+            {
+                Guard(guard, done);
+            }
             Expression(call);
             Mark(done);
             variables = original;

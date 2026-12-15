@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2266 aligns eunit_server command/2. The complete image still differs. [Validation](validation/part-2266-guarded-effect-joins/README.md).
+
 Part 2265 aligns eunit_server command_wait/3. The complete image still differs. [Validation](validation/part-2265-receive-columns/README.md).
 
 Part 2264 aligns eunit_server watch_regexp/3. The complete image still differs. [Validation](validation/part-2264-projected-pair-exits/README.md).

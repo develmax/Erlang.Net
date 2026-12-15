@@ -175,6 +175,23 @@ internal sealed partial class BeamModuleCompiler
         internal bool CanEliminate(int projection, int continuation, BeamOperand slot) =>
             IsDead(continuation, slot) && IsInitialized(projection, slot);
 
+        internal bool FollowsGuardedEffect(int setup)
+        {
+            if (setup < 1 || body[setup - 1].Definition.Opcode != Label)
+            {
+                return false;
+            }
+
+            // The guard on the shared continuation has a distinct
+            // failure block. The original argument may die in that
+            // block even though it remains live on the other branch.
+            return predecessors[setup - 1].Any(test => test >= 2
+                && IsEntryFramePredicate(body[test].Definition.Opcode)
+                && body[test - 1].Definition.Opcode == Label
+                && predecessors[test - 1].Count > 1
+                && body[test - 2].Definition.Opcode is LocalCall or ExternalCall);
+        }
+
         internal bool IsInitialized(
             int projection,
             BeamOperand slot,
