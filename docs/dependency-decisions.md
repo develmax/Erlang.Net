@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2238 reuses size BIF emission and checked projections with Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_ssa_type as references. No dependency change. [Validation](validation/part-2238-guarded-sizes/README.md).
+
 Part 2237 extends direct frame emission, tuple proofs and stack relocation against Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2237-measured-products/README.md).
 
 Part 2236 reuses list entry analysis, throw stack proofs and stack slot relocation against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_type and beam_ssa_codegen. No dependency change. [Validation](validation/part-2236-caught-list-folds/README.md).

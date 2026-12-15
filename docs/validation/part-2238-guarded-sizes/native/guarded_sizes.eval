@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=guarded_sizes,
+{module,M}=code:load_abs(filename:rootname(File)),
+{called,<<1>>,<<2>>}=M:equal(<<1>>,<<2>>),
+different=M:equal(<<>>,<<1>>),different=M:equal(bad,<<>>),
+{accepted,42}=M:check(<<1>>),{failure,no}=M:check(<<1,2,3>>),
+{failure,{oversize,4}}=M:check(<<1,2,3,4>>),
+{'EXIT',{{badrecord,bad},_}}=(catch M:check(<<0>>)),
+{'EXIT',{function_clause,_}}=(catch M:check(no)),
+io:format("ok~n"),halt().

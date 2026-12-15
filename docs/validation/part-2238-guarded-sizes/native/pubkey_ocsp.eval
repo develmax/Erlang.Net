@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=pubkey_ocsp,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{error,{ocsp_response_too_large,102401}}=M:decode_response(binary:copy(<<0>>,102401)),
+{'EXIT',{function_clause,_}}=(catch M:decode_response(nonbinary)),
+io:format("ok~n"),halt().

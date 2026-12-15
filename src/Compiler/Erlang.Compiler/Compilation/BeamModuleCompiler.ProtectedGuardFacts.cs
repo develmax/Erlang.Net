@@ -6,6 +6,195 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitSizeGuardedCall(FunctionDefinition function, int failure)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [
+                {
+                    Guard: Expr.Binary
+                    {
+                        Left: Expr.Call
+                        {
+                            Function: AutoImportNames.ByteSize or AutoImportNames.BitSize,
+                            DynamicRemote: false, Arguments: [Expr.Variable value]
+                        } measure
+                    } comparison
+                } row, var fallback]
+                || !HasUnconditionalParameters(row) || !owner.ResolvesErlangBif(measure))
+            {
+                return false;
+            }
+
+            int source = ArgumentRegister(row, value.Name);
+            if (source < 0 || function.Arity >= BeamOperandParameters.MaximumRegister)
+            {
+                return false;
+            }
+
+            // Both size BIFs use the failure edge. Their GC live sets
+            // include the original call arguments plus earlier results.
+            if (comparison is
+                {
+                    Operator: ErlangOperators.ExactEqual or ErlangOperators.NumericEqual,
+                    Right: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable second] } other
+                } && other.Function == measure.Function && owner.ResolvesErlangBif(other)
+                && ArgumentRegister(row, second.Name) is var right && right >= 0 && right != source
+                && row.Body is Expr.Call { Module: not null } call && TryResolveOrdinaryCallTarget(call, out _)
+                && MatchesVariables(call.Arguments, row.Patterns.Cast<Pattern.Variable>().ToArray())
+                && fallback.Guard is null && fallback.Patterns.All(p => IsWildcard(p))
+                && TryFoldSourceConstant(fallback.Body, out var rejected))
+            {
+                int next = Label();
+                int firstSize = function.Arity;
+                int secondSize = firstSize + 1;
+                Size(source, firstSize, next);
+                Size(right, secondSize, next);
+                owner.Op(ExactEqualTest, LabelTag, next);
+                SizeOperand(firstSize);
+                SizeOperand(secondSize);
+                owner.EmitCallLine(call, location);
+                owner.Op(TailExternalCall, BeamWire.UnsignedTag, call.Arguments.Count);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(call.Module, call.Function, call.Arguments.Count));
+                Mark(next);
+                owner.EmitLiteralReturn(rejected);
+
+                return true;
+            }
+
+            if (row.Patterns is not [Pattern.Variable input]
+                || comparison is not { Operator: ErlangOperators.LessOrEqual, Right: Expr.Literal { Value: Integer limit } }
+                || measure.Function != AutoImportNames.ByteSize
+                || row.Body is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Variable bound, Value: Expr.Call
+                        { Module: not null, Arguments: [Expr.Literal prefix, Expr.Variable argument] } decode
+                    },
+                    Expr.Case
+                    {
+                        Value: Expr.RecordAccess { Value: Expr.Variable record } selector, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom key }],
+                            Body: Expr.Call
+                            {
+                                Module: null, DynamicRemote: false, Arguments: [
+                                Expr.RecordAccess { Value: Expr.Variable same } payload]
+                            } consumer
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable reason],
+                            Body: Expr.Tuple { Items: [Expr.Literal error, Expr.Variable returned] }
+                        }
+                    ]
+                    }
+                ]
+                }
+                || !DistinctBindings(input, bound, reason) || argument.Name != input.Name
+                || !TryResolveOrdinaryCallTarget(decode, out _) || record.Name != bound.Name || same.Name != bound.Name
+                || selector.Name != payload.Name || selector.Arity != payload.Arity || selector.Index == payload.Index
+                || returned.Name != reason.Name || !entries.TryGetValue((consumer.Function, 1), out int entry)
+                || fallback is not
+                {
+                    Patterns: [Pattern.Variable large],
+                    Guard: Expr.Call { Function: AutoImportNames.IsBinary, Arguments: [Expr.Variable tested] } binary,
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal outer, Expr.Tuple
+                        {
+                            Items: [Expr.Literal inner,
+                        Expr.Call { Function: AutoImportNames.ByteSize, Arguments: [Expr.Variable last] } repeated]
+                        }]
+                    }
+                }
+                || IsWildcard(large) || large.Name != tested.Name || last.Name != large.Name
+                || !owner.ResolvesErlangBif(binary) || !owner.ResolvesErlangBif(repeated))
+            {
+                return false;
+            }
+
+            int invalid = Label();
+            int mismatch = Label();
+            int recordFailure = Label();
+            Size(source, 1, invalid);
+            owner.Op(IsGreaterOrEqual, LabelTag, invalid);
+            owner.LiteralOperand(limit);
+            SizeOperand(1);
+
+            // No argument survives the call. Keep only the continuation
+            // pointer and project the second field on the successful edge.
+            EmitFrameAllocation(function.Arity, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(prefix.Value, 0);
+            owner.EmitCallLine(decode, location);
+            Call(decode.Module, decode.Function, decode.Arguments.Count);
+            EmitDetailRecordTest(
+                0,
+                selector.Arity,
+                Term.A(selector.Name),
+                recordFailure
+            );
+            owner.EmitTuplePart(0, selector.Index, 1);
+            owner.EmitAtomTest(1, key.Name, mismatch);
+            owner.EmitTuplePart(0, payload.Index, 0);
+            EmitTailLocal(owner.LocalCallTarget(consumer.Function, 1, entry), 1, 0);
+
+            Mark(mismatch);
+            EmitOwnedRecordHeap(3, 2);
+            Wrap(error.Value, 1);
+            owner.EmitFrameReturn(0);
+
+            // Size can fail on a non-bitstring. The second clause has its
+            // own binary test and only that proof permits byte alignment.
+            Mark(invalid);
+            owner.Op(IsBinary, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            EmitStateByteSize(
+                repeated,
+                0,
+                1,
+                0
+            );
+            EmitOwnedRecordHeap(6, 1);
+            Wrap(inner.Value, 0);
+            Wrap(outer.Value, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(recordFailure);
+            owner.EmitLine(new(selector.PreprocessorFile ?? location.File, selector.SourceLine));
+            owner.Op(BadRecord, XRegisterTag, 0);
+
+            return true;
+
+            void Wrap(Term tag, int register)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(tag);
+                owner.Operand(XRegisterTag, register);
+            }
+
+            void Size(int register, int destination, int next)
+            {
+                owner.Op(GcBifOne, LabelTag, next);
+                owner.Operand(BeamWire.UnsignedTag, destination);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, measure.Function, 1));
+                owner.Operand(XRegisterTag, register);
+                owner.Operand(XRegisterTag, destination);
+            }
+
+            void SizeOperand(int register) => owner.EmitTypedRegister(
+                register,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+        }
+
         private sealed record ProtectedLengthGuard(
             Expr.Call Measure,
             Atom Category,

@@ -14708,6 +14708,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardSizes = "Size guards must keep both source registers and route failures before the call frame.";
+
+    private static void VerifyGuardSizes()
+    {
+        const string source = """
+            -module(guarded_sizes).
+            -export([equal/2,check/1,guarded/2,decode/2]).
+            -record(item,{status,payload}).
+            equal(A,B) when byte_size(A) =:= byte_size(B) -> guarded_sizes:guarded(A,B);
+            equal(_,_) -> different.
+            guarded(A,B) -> {called,A,B}.
+            check(B) when byte_size(B) =< 3 ->
+                R=guarded_sizes:decode(key,B),
+                case R#item.status of
+                    valid -> consume(R#item.payload);
+                    Reason -> {failure,Reason}
+                end;
+            check(B) when is_binary(B) -> {failure,{oversize,byte_size(B)}}.
+            decode(key,<<1>>) -> #item{status=valid,payload=42};
+            decode(key,<<0>>) -> bad;
+            decode(key,_) -> #item{status=no}.
+            consume(X) -> {accepted,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "guarded_sizes.erl"));
+        var equal = Body("equal");
+        var check = Body("check");
+        int frame = Array.FindIndex(check, op => Opcode(op) == Allocate);
+        if (equal.Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || equal.Count(op => Opcode(op) == GcBifOne) != 2
+            || frame <= 0 || !check.Take(frame).Any(op => Opcode(op) == GcBifOne)
+            || Value(Items(check[frame], "Operands").First()) != 0
+            || !check.Any(op => Opcode(op) == BadRecord))
+        {
+            throw new InvalidOperationException(WrongGuardSizes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongMeasuredProducts = "Split the measured alternatives and retain the original callback value across all diagnostics.";
 
     private static void VerifyMeasuredProducts()
@@ -15861,6 +15907,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedDispatch();
         VerifyCaughtFold();
         VerifyMeasuredProducts();
+        VerifyGuardSizes();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2238 retains the original arguments through size guard failures, including nonbinary inputs. [Validation](validation/part-2238-guarded-sizes/README.md).
+
 Part 2237 retains the original callback value through diagnostics and handles failed arithmetic guards on the second pair edge. [Validation](validation/part-2237-measured-products/README.md).
 
 Part 2236 uses a successful length guard to establish proper list input. A binary guard dominates byte_size and the index addition. [Validation](validation/part-2236-caught-list-folds/README.md).

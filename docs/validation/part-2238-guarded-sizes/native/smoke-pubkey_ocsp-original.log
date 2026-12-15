@@ -1,0 +1,9 @@
+pubkey_ocsp [{decode_response,1},
+             {find_single_response,3},
+             {get_acceptable_response_types_extn,0},
+             {get_nonce_extn,1},
+             {handle_trace,3},
+             {module_info,0},
+             {module_info,1},
+             {status,2},
+             {verify_response,5}]

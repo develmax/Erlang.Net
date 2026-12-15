@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2238 checks failed and oversized size guards. The complete pubkey_ocsp image still differs. [Validation](validation/part-2238-guarded-sizes/README.md).
+
 Part 2237 matches the complete megaco_messenger_misc release image, with focused ERTS checks on guarded selection and callback effects. [Validation](validation/part-2237-measured-products/README.md).
 
 Part 2236 checks list and counter proofs through a protected callback. megaco_messenger_misc still differs as a file. [Validation](validation/part-2236-caught-list-folds/README.md).
