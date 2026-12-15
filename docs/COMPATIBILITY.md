@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2345 applies checked integer bounds across distinct guard exits and orders record tests per argument. [Validation](validation/part-2345-guard-entry-order/README.md).
+
 Part 2344 reuses incoming tuple registers through consecutive stack spills and reads a saved tuple field before outgoing parallel copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
 
 Part 2343 retains send order in recursive list comprehensions while discarding unused output cells. [Validation](validation/part-2343-list-send-effects/README.md).

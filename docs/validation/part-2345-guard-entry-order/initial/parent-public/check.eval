@@ -1,0 +1,21 @@
+[File,Ram]=init:get_plain_arguments(),
+R=ram_file,code:unstick_mod(R),{ok,Bytes}=file:read_file(Ram),{module,R}=code:load_binary(R,Ram,Bytes),
+D={file_descriptor,R,undefined},
+lists:foreach(fun({S,T,N})->try R:copy(S,T,N) of _->error(accepted) catch error:function_clause->ok end end,
+ [{D,D,-1},{D,D,0.0},{D,D,-1.5},{bad,D,0},{D,bad,0},{setelement(2,D,other),D,1}]),
+{ok,Source}=R:open(<<1,2,3>>,[binary,read]),{ok,Dest}=R:open(<<>>,[binary,write,read]),
+{ok,0}=R:copy(Source,Dest,0),{ok,2}=R:copy(Source,Dest,2),{ok,1}=R:copy(Source,Dest,infinity),
+{ok,<<1,2,3>>}=R:get_file(Dest),ok=R:close(Source),ok=R:close(Dest),io:format("copy ok~n"), M=application_master,
+code:unstick_mod(M),{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+ok=application:load({application,local_probe,[{description,"local probe"},{vsn,"1"},{modules,[local_probe]},{registered,[]},{applications,[kernel,stdlib]},{mod,{local_probe,[self()]}}]}),
+ok=application:start(local_probe),
+receive {started,Child}->true=is_process_alive(Child) after 2500->error(no_start) end,
+ok=application:stop(local_probe),
+receive stopped->ok after 2500->error(no_stop) end,
+ok=application:unload(local_probe),
+Server=spawn(fun Loop()->receive
+ {get_child,Tag,From}->From ! {Tag,{self(),demo}},Loop();
+ {stop,Tag,From}->From ! {Tag,ok}
+end end),
+{Server,demo}=M:get_child(Server),ok=M:stop(Server),error=M:get_child(Server),
+io:format("calls ok~n"),halt().

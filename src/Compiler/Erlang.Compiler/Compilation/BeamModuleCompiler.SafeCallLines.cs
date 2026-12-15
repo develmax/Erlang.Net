@@ -274,7 +274,9 @@ internal sealed partial class BeamModuleCompiler
             BeamInstruction instruction = body[next];
             switch (instruction.Definition.Opcode)
             {
-                case Line or Return:
+                // beam_ssa_codegen:call_line(tail, local, _) emits no
+                // location. A local tail transfer cannot inherit this one.
+                case Line or Return or TailLocalCall or TailLocalCallWithFrame:
                     return true;
                 case Move or Swap or TestHeap or PutList or PutTuple or InitYRegisters or TrimFrame or Deallocate:
                     continue;

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2345 matched 1486/1649 normalized functions, 40/48 files plus 16/16 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2345-guard-entry-order/README.md).
+
 Part 2344 matched 1484/1649 normalized functions, 40/48 files plus 40/40 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
 
 Part 2343 matched 1483/1649 normalized functions, 40/48 files plus 51/51 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2343-list-send-effects/README.md).

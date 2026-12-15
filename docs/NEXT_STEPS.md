@@ -1,5 +1,7 @@
 # Next steps
 
+Check call return types and remaining stack copies. [Validation](validation/part-2345-guard-entry-order/README.md).
+
 Check source line elimination, call return types and remaining stack copies. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
 
 Check projected tuple continuations after the generated call and complex comprehension sources. [Validation](validation/part-2343-list-send-effects/README.md).

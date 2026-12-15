@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2345 reuses the safe BIF catalog, tagged tuple reader and integer type table following Apache-2.0 OTP beam_ssa_codegen, beam_jump and beam_core_to_ssa. No new dependency. [Validation](validation/part-2345-guard-entry-order/README.md).
+
 Part 2344 reuses decoded registers and the call argument scheduler following Apache-2.0 OTP beam_ssa_codegen prefer_xregs and setup_args. No new dependency. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
 
 Part 2343 reuses recursive list mapper extraction and generator exits following Apache-2.0 OTP v3_core and sys_core_fold. No new dependency. [Validation](validation/part-2343-list-send-effects/README.md).

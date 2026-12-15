@@ -16355,6 +16355,52 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongGuardTail = "Integer guards and local tail exits must retain their distinct failure and line semantics.";
+
+    private static void VerifyGuardTail()
+    {
+        const string source = """
+            -module(guard_tail).
+            -export([entries/0,fallible/0,copy/3,unchecked/1,pack/3]).
+            -record(fd,{module,data}).
+            entries() ->
+                count(processes(),self(),0).
+            count(Ps,P,N) ->
+                {lists:member(P,Ps),N}.
+            fallible() ->
+                erlang:hd(processes()).
+            copy(#fd{module=m}=S,#fd{module=m}=D,N) when is_integer(N),N>=0;is_atom(N) ->
+                ?MODULE:pack(S,D,N).
+            pack(S,D,N) -> [{S,D,N}].
+            unchecked(N) when N < 0 -> negative;
+            unchecked(_) -> other.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guard_tail.erl"));
+        var copy = Body("copy");
+        var entries = Body("entries");
+        int first = Array.FindIndex(copy, i => Opcode(i) == IsTaggedTuple);
+        int second = Array.FindLastIndex(copy, i => Opcode(i) == IsTaggedTuple);
+        if (first < 0 || second != first + 3 || Opcode(copy[first + 1]) != GetTupleElement
+            || Opcode(copy[first + 2]) != ExactEqualTest
+            || copy.Any(i => Opcode(i) == IsLess)
+            || !copy.Any(i => Opcode(i) == IsGreaterOrEqual && Value(Items(i, "Operands").Skip(1).First()) == -1)
+            || !Body("unchecked").Any(i => Opcode(i) == IsLess)
+            || entries.SkipWhile(i => Opcode(i) != Allocate).Any(i => Opcode(i) == Line)
+            || !Body("fallible").SkipWhile(i => Opcode(i) != Allocate).Any(i => Opcode(i) == Line))
+        {
+            throw new InvalidOperationException(WrongGuardTail);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongFieldInputs = "Use a surviving X copy only until the call and extract the field before loading a sibling argument.";
 
     private static void VerifyFieldInputs()
@@ -22188,6 +22234,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyGuardTail();
         VerifyFieldInputs();
         VerifySendRows();
         VerifyTupleLifetime();

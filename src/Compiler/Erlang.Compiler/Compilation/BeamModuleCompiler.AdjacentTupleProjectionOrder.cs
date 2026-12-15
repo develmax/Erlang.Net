@@ -4,6 +4,36 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private static bool CanInterleaveEntryFields(IReadOnlyList<BeamInstruction> body, int start)
+    {
+        if (start < 4 || start + 5 >= body.Count || body[start].Definition.Opcode != IsTaggedTuple
+            || body[start - 1].Definition.Opcode != Label
+            || body[start - 2] is not { Definition.Opcode: FunctionInfo, Operands: [_, _, var arity] })
+        {
+            return false;
+        }
+
+        int entry = start - 3;
+        if (body[entry].Definition.Opcode == Line)
+        {
+            entry--;
+        }
+
+        return body[entry] is { Definition.Opcode: Label, Operands: [var rejected] }
+            && body[start].Operands is [var failure, { Kind: BeamOperandParameters.X } left, _, _]
+            && failure.Value == rejected.Value && left.Value < arity.Value
+            && body[start + 1] is { Definition.Opcode: IsTaggedTuple, Operands: [var nextFailure, { Kind: BeamOperandParameters.X } right, _, _] }
+            && nextFailure == failure && right.Value < arity.Value && left.Value < right.Value
+            && body[start + 2] is { Definition.Opcode: GetTupleElement, Operands: [var first, _, { Kind: BeamOperandParameters.X } temporary] }
+            && first == left && temporary.Value >= arity.Value
+            && body[start + 3] is { Definition.Opcode: ExactEqualTest, Operands: [var firstFailure, var firstValue, { Kind: BeamOperandParameters.Atom }] }
+            && firstFailure == failure && firstValue == temporary
+            && body[start + 4] is { Definition.Opcode: GetTupleElement, Operands: [var second, _, var reused] }
+            && second == right && reused == temporary
+            && body[start + 5] is { Definition.Opcode: ExactEqualTest, Operands: [var secondFailure, var secondValue, { Kind: BeamOperandParameters.Atom }] }
+            && secondFailure == failure && secondValue == reused;
+    }
+
     private byte[]? OrderAdjacentTupleProjections(ReadOnlyMemory<byte> code, int labelCount)
     {
         IReadOnlyList<BeamInstruction> body;
@@ -27,6 +57,19 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int start = 0; start + 1 < body.Count; start++)
         {
+            // Match each argument column through its literal field
+            // before testing the next tuple. Both failures must reach
+            // func_info with all original argument registers intact.
+            if (SsaTypeInferenceEnabled && CanInterleaveEntryFields(body, start))
+            {
+                output.Write(code.Span[copied..body[start + 1].Offset]);
+                output.Write(code.Span[body[start + 2].Offset..body[start + 4].Offset]);
+                output.Write(code.Span[body[start + 1].Offset..body[start + 2].Offset]);
+                copied = body[start + 4].Offset;
+                start += 5;
+                continue;
+            }
+
             if (body[start] is not { Definition.Opcode: GetTupleElement, Operands: [var source, _, _] }
                 || !IsBareProjectionRegister(source))
             {

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2345 keeps unknown numeric operands and fallible line information intact. [Validation](validation/part-2345-guard-entry-order/README.md).
+
 Part 2344 preserves the stack source beyond the first call and stops at any unrelated instruction. [Validation](validation/part-2344-copied-tuple-arguments/README.md).
 
 Part 2343 distinguishes consumed and discarded sends. Strict patterns use their original mismatch path. [Validation](validation/part-2343-list-send-effects/README.md).
