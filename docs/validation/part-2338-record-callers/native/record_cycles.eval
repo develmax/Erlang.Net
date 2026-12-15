@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=record_cycles,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{ok,x}=M:run(x,5),{seen,changed}=M:route(x,true),{seen,x}=M:route(x,false),
+{ok,x}=M:unsafe(x,0),{open,y}=M:escape(y,true),F=M:expose(),{open,z}=F({cell,z,nil}),
+lists:foreach(fun(G)->try G() of _->error(accepted) catch error:function_clause->ok end end,
+[fun()->M:unsafe(x,3) end,fun()->M:escape(x,false) end,fun()->F({other,value,nil}) end]),
+io:format("ok~n"),halt().

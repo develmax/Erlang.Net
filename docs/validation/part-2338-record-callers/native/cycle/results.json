@@ -1,0 +1,30 @@
+[
+  {
+    "Key": "safe",
+    "Image": "beam_transitive_record_checks",
+    "Exit": 0,
+    "Output": "[{ok,value},{rejected,checked},{rejected,checked}]",
+    "Sha256": "9AFF3FACC8D405F5146AC5C29A12CD97B4D60EC80BED0211961FD32166A29CEA"
+  },
+  {
+    "Key": "safe",
+    "Image": "compiled",
+    "Exit": 0,
+    "Output": "[{ok,value},{rejected,checked},{rejected,checked}]",
+    "Sha256": "912C7240389B764A04D0FA2F917E6F1FE4909D015015AC4FFF2178F96921D13F"
+  },
+  {
+    "Key": "unsafe",
+    "Image": "beam_transitive_record_checks",
+    "Exit": 0,
+    "Output": "[{rejected,inspect},{rejected,checked},{rejected,checked}]",
+    "Sha256": "53F1AAA84FF5A3A36E31159DF2B43DE8DF4D5257560686F24FDC15CE0ED70172"
+  },
+  {
+    "Key": "unsafe",
+    "Image": "compiled",
+    "Exit": 0,
+    "Output": "[{rejected,inspect},{rejected,checked},{rejected,checked}]",
+    "Sha256": "78082191853C9251143D8D831D2D0187245D739029D39876FA39E9D4A4FE1A7B"
+  }
+]

@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=beam_transitive_record_checks,
+{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+F=fun(X)->try M:checked(X) of V->{ok,V} catch error:function_clause:Trace->[{M,Name,_,_}|_]=Trace,{rejected,Name} end end,
+io:format("~w~n",[[F({entry,value}),F({other,value}),F(invalid)]]),halt().

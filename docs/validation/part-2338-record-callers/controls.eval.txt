@@ -1,0 +1,8 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Checks=[true||{_,Ins}<-maps:values(Fn),{test,is_tagged_tuple,_,_}<-Ins],
+  Local=[true||{_,Ins}<-maps:values(Fn),I<-Ins,lists:member(Opcode(I),[call,call_only,call_last])],
+  case Checks=/=[] andalso Local=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().

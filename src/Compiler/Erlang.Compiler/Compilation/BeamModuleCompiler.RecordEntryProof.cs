@@ -3258,13 +3258,13 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable target, Fields: [
+                        {
+                            Value: Expr.Call
                             {
-                                Value: Expr.Call
-                                {
-                                    Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
-                                    Arguments: [Expr.Variable reversed]
-                                } finish
-                            }]
+                                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                                Arguments: [Expr.Variable reversed]
+                            } finish
+                        }]
                     } end
                 }
             ] || !DistinctBindings(
@@ -4254,6 +4254,15 @@ internal sealed partial class BeamModuleCompiler
                         return ProveValue(sequence.Items[^1], field, scope with { Prefix = [.. scope.Prefix, .. sequence.Items.SkipLast(1)] });
                     case Expr.Block block:
                         return ProveValue(block.Body, field, scope);
+                    case Expr.Try attempt:
+                        // Only returning arms contribute a value. A successful
+                        // after expression discards its result, and a throwing
+                        // one cannot reach the caller's continuation.
+                        bool normal = attempt.Clauses.Count == 0
+                            ? ProveValue(attempt.Body, field, scope)
+                            : attempt.Clauses.All(branch => ProveValue(branch.Body, field, scope));
+
+                        return normal && attempt.Catches.All(branch => ProveValue(branch.Body, field, scope));
                     case Expr.Case decision:
                         return decision.Clauses.All(branch => ProveValue(branch.Body, field, scope));
                     case Expr.If decision:

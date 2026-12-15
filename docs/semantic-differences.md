@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2338 retains checks for a changed record tag, a conflicting handler return or an escaped target. [Validation](validation/part-2338-record-callers/README.md).
+
 Part 2337 emits only the chosen closure, after the checks and calls supplying its environment. The public parser variant retains its dynamic checks. [Validation](validation/part-2337-selected-closures/README.md).
 
 Part 2336 keeps tuple shape checks at exported entries and only discards throw stacks when caller handlers cover the throw. [Validation](validation/part-2336-signed-slice-options/README.md).

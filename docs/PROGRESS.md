@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2338 matched 1477/1649 normalized functions. Files remain 40/48 plus 518/518 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2338-record-callers/README.md).
+
 Part 2337 matched binary.beam in full, 40/48 candidates and 802/802 controls. This measures 842/850 files. The remaining 516 files await remeasurement. [Validation](validation/part-2337-selected-closures/README.md).
 
 Part 2336 reached 45/46 matching functions in binary. Files remain 39/48 plus 162/162 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2336-signed-slice-options/README.md).

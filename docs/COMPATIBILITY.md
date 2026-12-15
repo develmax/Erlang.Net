@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2338 follows record shapes through private cycles and requires agreement across normal and exceptional returns. [Validation](validation/part-2338-record-callers/README.md).
+
 Part 2337 supports closure selection after a proved private option fold, with temporary roots below the saved arguments. [Validation](validation/part-2337-selected-closures/README.md).
 
 Part 2336 supports guard alternatives before signed slice calls and private tuple state updates. [Validation](validation/part-2336-signed-slice-options/README.md).
