@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2313 reuses finite atom flow, tuple return proof and arity dispatch against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
 Part 2312 reuses literal pattern analysis, type proofs and tuple projection helpers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2312-literal-record-fields/README.md).
 
 Part 2311 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_types:lub/2, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2311-record-stack-joins/README.md).

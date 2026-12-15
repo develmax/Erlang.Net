@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2313 requires all callers to constrain the guard column. A reconstructed pair can reuse its original register when the tag and payload agree. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
 Part 2312 tests a single complex literal as a unit and keeps selector projections available for the failure path. [Validation](validation/part-2312-literal-record-fields/README.md).
 
 Part 2311 keeps the original tail for a failed second match and stages both record updates before either side effect. The OTP identifier join includes reference in the encoded mask. [Validation](validation/part-2311-record-stack-joins/README.md).

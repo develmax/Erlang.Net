@@ -15113,6 +15113,58 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedOutputs = "Rebuild only changed tag layers and remove redundant alternatives only for closed input sets.";
+
+    private static void VerifyTaggedOutputs()
+    {
+        const string source = """
+            -module(tagged_outputs).
+            -export([box/2,low/2,high/2,open/3,inspect/1,emit/2]).
+            box({a,_},Details) -> {ok,Details};
+            box({c,R},_) -> {failed,{item,{other,R}}};
+            box({b,R},_) -> {failed,{item,{b,R}}}.
+            low(N,K) -> check(N,K,low).
+            high(N,K) -> check(N,K,high).
+            check(N,K,low) when K =< N -> ok;
+            check(N,K,high) when N =< K -> ok;
+            check(_,_,_) -> {error,range}.
+            open(N,K,low) when K =< N -> ok;
+            open(N,K,high) when N =< K -> ok;
+            open(_,_,_) -> {error,range}.
+            -record(whole,{a,b}).
+            -record(meta,{a,b,c}).
+            -record(part,{v}).
+            inspect(X) -> encode(make(X)).
+            make({#whole{}=T,skip}) -> T;
+            make({A,B}) -> {A,B}.
+            encode(Key=#whole{}) -> tagged_outputs:emit(main,Key);
+            encode({I,#meta{}}) when is_integer(I) -> tagged_outputs:emit(int,I);
+            encode({#part{v=V},_}) -> V.
+            emit(K,V) -> {K,V}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tagged_outputs.erl"));
+        var box = Body("box");
+        var check = Body("check");
+        var open = Body("open");
+        var encode = Body("encode");
+        if (box.Count(i => Opcode(i) == SelectValue) != 1 || box.Count(i => Opcode(i) == PutTuple) != 6
+            || check.Count(i => Opcode(i) == ExactEqualTest) != 1
+            || !open.Any(i => Opcode(i) == SelectValue || Opcode(i) == ExactEqualTest)
+            || !encode.Any(i => Opcode(i) == SelectTupleArity) || encode.Any(i => Opcode(i) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongTaggedOutputs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20526,6 +20578,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRoutedFields();
         VerifyRowStack();
         VerifyFieldKeys();
+        VerifyTaggedOutputs();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

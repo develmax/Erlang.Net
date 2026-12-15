@@ -549,6 +549,295 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // A branch can reconstruct its input pair under any number of
+        // constant tags. Keep X0 when the innermost constructor is identical.
+        private bool TryEmitTaggedResultColumns(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 2 || !CanEmitClosedTryTuple(function) || function.Clauses.Count < 3 || function.IsInlineFailure)
+            {
+                return false;
+            }
+
+            var branches = new List<(Atom Tag, Term[] Wrappers, bool Context, bool Reuse)>();
+            foreach (var clause in function.Clauses)
+            {
+                if (clause is not
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable item] }, Pattern.Variable context]
+                    }
+                    || branches.Any(row => row.Tag.Equals(tag)) || !IsWildcard(context) && context.Name == item.Name)
+                {
+                    return false;
+                }
+
+                var wrappers = new List<Term>();
+                Expr result = clause.Body;
+                while (result is Expr.Tuple { Items: [Expr.Literal prefix, var inner] })
+                {
+                    wrappers.Add(prefix.Value);
+                    result = inner;
+                }
+
+                if (wrappers.Count == 0 || result is not Expr.Variable output || output.Name == VariableScopeNames.Wildcard
+                    || output.Name != context.Name && output.Name != item.Name)
+                {
+                    return false;
+                }
+
+                bool useContext = output.Name == context.Name;
+                bool reuse = !useContext && wrappers[^1].Equals(tag);
+                if (reuse)
+                {
+                    wrappers.RemoveAt(wrappers.Count - 1);
+                }
+
+                branches.Add((tag, wrappers.ToArray(), useContext, reuse));
+            }
+
+            if (!branches.Any(row => row.Reuse))
+            {
+                return false;
+            }
+
+            branches.Sort((a, b) => TermOrder.Compare(a.Tag, b.Tag, exact: true));
+            var blocks = branches.AsEnumerable().Reverse().Select(row => (Row: row, Entry: Label())).ToArray();
+            owner.EmitTupleCheck(0, 2, failure);
+            owner.EmitTuplePart(0, 0, 2);
+            EmitAtomMatrixSelection(2, failure, blocks.Reverse().Select(block => (block.Row.Tag, block.Entry)));
+            foreach (var (row, entry) in blocks)
+            {
+                Mark(entry);
+                int register = row.Context ? 1 : 0;
+                if (row.Wrappers.Length > 0)
+                {
+                    EmitOwnedRecordHeap(3 * row.Wrappers.Length, register + 1);
+                }
+
+                if (!row.Reuse && !row.Context)
+                {
+                    owner.EmitTuplePart(0, 1, 0);
+                }
+
+                foreach (Term wrapper in row.Wrappers.Reverse())
+                {
+                    owner.EmitTupleHeader(XRegisterTag, 2);
+                    owner.LiteralOperand(wrapper);
+                    owner.Operand(XRegisterTag, register);
+                    register = 0;
+                }
+
+                owner.instructions.WriteByte(Return);
+            }
+
+            return true;
+        }
+
+        private bool TryEmitClosedComparisonDirections(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity != 3
+                || function.Clauses is not [var first, var second, { Guard: null } last]
+                || !HasUnconditionalParameters(last)
+                || Direction(first) is not { } a || Direction(second) is not { } b || a.Key.Equals(b.Key)
+                || !a.Result.Equals(b.Result) || !AttributeLiteral.TryNormalizeConstant(last.Body, out var fallback)
+                || ReadFiniteAtomArguments(function, 2, requireInferredAtomType: false) is not { Count: 2 } keys
+                || !keys.Contains(a.Key) || !keys.Contains(b.Key))
+            {
+                return false;
+            }
+
+            // A failed test on the first atom implies the second atom.
+            // Failure of its numeric guard instead goes straight to the
+            // catch-all, without evaluating the other direction.
+            int alternative = Label();
+            int success = Label();
+            int reject = Label();
+            owner.EmitAtomTest(2, a.Key.Name, alternative);
+            Compare(a.Left);
+            JumpTo(success);
+            Mark(alternative);
+            Compare(b.Left);
+            Mark(success);
+            owner.EmitLiteralReturn(a.Result);
+            Mark(reject);
+            owner.EmitLiteralReturn(fallback);
+
+            return true;
+
+            void Compare(int left)
+            {
+                owner.Op(IsGreaterOrEqual, LabelTag, reject);
+                owner.Operand(XRegisterTag, left);
+                owner.Operand(XRegisterTag, 1 - left);
+            }
+
+            static (Atom Key, int Left, Term Result)? Direction(Clause clause)
+            {
+                if (clause is not
+                    {
+                        Patterns: [Pattern.Variable x, Pattern.Variable y, Pattern.Literal { Value: Atom key }],
+                        Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.LessOrEqual or ErlangOperators.GreaterOrEqual,
+                            Left: Expr.Variable l, Right: Expr.Variable r
+                        } comparison
+                    }
+                    || !DistinctBindings(x, y)
+                    || !(l.Name == x.Name && r.Name == y.Name || l.Name == y.Name && r.Name == x.Name)
+                    || !AttributeLiteral.TryNormalizeConstant(clause.Body, out var value))
+                {
+                    return null;
+                }
+
+                bool reverse = comparison.Operator == ErlangOperators.LessOrEqual;
+
+                return (key, (l.Name == x.Name) == reverse ? 1 : 0, value);
+            }
+        }
+
+        private bool TryEmitTupleResultDispatch(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var shape],
+                    Body: Expr.Call { Arguments: [Expr.Literal first, Expr.Variable forwarded] } whole
+                },
+                {
+                    Guard: Expr.Call { DynamicRemote: false, Function: AutoImportNames.IsInteger } guard,
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable value, var options] }],
+                    Body: Expr.Call { Arguments: [Expr.Literal second, Expr.Variable integer] } convert
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [var tagged, Pattern.Variable ignored] }],
+                    Body: Expr.Variable result
+                }]
+                || ReadEventRecord(shape) is not { Count: > 2, Fields.Count: 0, Alias: { } alias } parent
+                || alias.Name != forwarded.Name || !TryResolveOrdinaryCallTarget(whole, out var fullModule)
+                || ReadEventRecord(options) is not { Fields.Count: 0, Alias: null } metadata
+                || IsWildcard(value) || !owner.ResolvesErlangBif(guard) || !MatchesVariables(guard.Arguments, value)
+                || integer.Name != value.Name || !TryResolveOrdinaryCallTarget(convert, out var module)
+                || ReadEventRecord(tagged) is not { Fields.Count: 1, Alias: null } child
+                || !child.Fields.TryGetValue(result.Name, out int field) || ignored.Name == result.Name
+                || !HasOnlyLocalCalls(function, 1, (_, site) => IsTupleProducer(site.Arguments[0])))
+            {
+                return false;
+            }
+
+            int record = Label();
+            int pair = Label();
+            int other = Label();
+            EmitTwoArities(
+                2,
+                pair,
+                parent.Count,
+                record,
+                failure
+            );
+            Mark(record);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitAtomTest(1, parent.Tag.Name, failure);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            Tail(first.Value, whole, fullModule);
+            Mark(pair);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            EmitDetailRecordTest(
+                2,
+                metadata.Count,
+                metadata.Tag,
+                other
+            );
+            owner.Op(IsInteger, LabelTag, other);
+            owner.Operand(XRegisterTag, 1);
+            Tail(second.Value, convert, module);
+            Mark(other);
+            EmitDetailRecordTest(
+                1,
+                child.Count,
+                child.Tag,
+                failure
+            );
+            owner.EmitTuplePart(1, field, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void Tail(Term literal, Expr.Call call, string? target)
+            {
+                owner.EmitConstant(literal, 0);
+                if (target is not null)
+                {
+                    owner.EmitCallLine(call, location);
+                }
+
+                EmitTerminalCallTail(
+                    call,
+                    target,
+                    false,
+                    0
+                );
+            }
+
+            bool IsTupleProducer(Expr input)
+            {
+                if (HasTupleResult([input], null))
+                {
+                    return true;
+                }
+
+                if (input is not Expr.Call { Module: null, DynamicRemote: false } call
+                    || !localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var producer)
+                    || owner.IsDeclaredNative((producer.Name, producer.Arity)))
+                {
+                    return false;
+                }
+
+                foreach (var clause in producer.Clauses)
+                {
+                    if (HasTupleResult([clause.Body], null)
+                        || clause.Body is Expr.Variable aliasResult
+                            && clause.Patterns.Any(p => AliasOfTuple(p, aliasResult.Name, parent.Count)))
+                    {
+                        continue;
+                    }
+
+                    if (clause.Body is not Expr.Sequence { Items: [.., Expr.Case decision] }
+                        || decision.Clauses.Any(arm => !HasTupleResult([arm.Body], null)
+                            && !ReturnsMatchedTuple(decision, arm)))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            static bool ReturnsMatchedTuple(Expr.Case choice, Clause arm)
+            {
+                if (choice.Value is not Expr.Tuple columns || arm.Patterns is not [Pattern.Tuple patterns]
+                    || columns.Items.Count != patterns.Items.Count || arm.Body is not Expr.Variable returned)
+                {
+                    return false;
+                }
+
+                for (int i = 0; i < columns.Items.Count; i++)
+                {
+                    if (columns.Items[i] is Expr.Variable variable && variable.Name == returned.Name
+                        && patterns.Items[i] is Pattern.Tuple)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
         private static Term? ReadClosedTuplePatternLiteral(Pattern pattern)
         {
             switch (pattern)

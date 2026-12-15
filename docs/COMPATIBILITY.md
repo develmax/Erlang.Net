@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2313 aligns more pubkey_ocsp functions. The complete image still differs. [Validation](validation/part-2313-closed-guard-directions/README.md).
+
 Part 2312 aligns more pubkey_ocsp functions. The complete image still differs. [Validation](validation/part-2312-literal-record-fields/README.md).
 
 Part 2311 aligns ttb_et collect_return_info/3. All 32 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2311-record-stack-joins/README.md).
