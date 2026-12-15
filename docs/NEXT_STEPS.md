@@ -1,5 +1,7 @@
 # Next steps
 
+Check writable binary seeds and receiving loops. [Validation](validation/part-2357-protected-values/README.md).
+
 Check intermediate values surviving calls and heap reservations. [Validation](validation/part-2356-guarded-inputs/README.md).
 
 Check guard exclusions and dynamic tail calls. [Validation](validation/part-2355-column-branches/README.md).

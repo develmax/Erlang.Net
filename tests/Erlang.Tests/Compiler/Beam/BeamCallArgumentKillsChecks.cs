@@ -16355,6 +16355,63 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongProtectedValues = "A protected identity return should preserve the catch slot and drop only exhaustive identity rows.";
+
+    private static void VerifyProtectedValues()
+    {
+        const string source = """
+            -module(protected_values).
+            -export([invoke/1,changed/1,strict/1]).
+            invoke(X) ->
+                Data = [start,X],
+                try perform(call,Data) of
+                    {ok,_}=Pair -> Pair;
+                    Other -> Other
+                catch error:Reason -> {failed,{reason,Reason}} end.
+            changed(X) ->
+                Data = [start,X],
+                try perform(call,Data) of
+                    {ok,V} -> V;
+                    Other -> Other
+                catch error:Reason -> {failed,{reason,Reason}} end.
+            strict(X) ->
+                Data = [start,X],
+                try perform(call,Data) of
+                    {ok,_}=Pair -> Pair
+                catch error:Reason -> {failed,{reason,Reason}} end.
+            perform(call,[_,boom]) -> error(oops);
+            perform(call,[_,raised]) -> throw(raised);
+            perform(call,[_,no]) -> no;
+            perform(call,[_,V]) -> {ok,V}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "protected_values.erl"));
+        string loaded = source.Replace("-export(", "-on_load(boot/0).\n-export(", StringComparison.Ordinal)
+            .Replace("invoke(X) ->", "boot() -> ok.\ninvoke(X) ->", StringComparison.Ordinal);
+        var onLoad = Code(CodeGeneration.CompileBeamModule(loaded, "protected_values.erl"));
+        var loadedFrame = Body("invoke", onLoad).Single(i => Opcode(i) == AllocateHeap);
+        if (Value(Items(loadedFrame, "Operands").First()) != 1)
+        {
+            throw new InvalidOperationException(WrongProtectedValues);
+        }
+
+        if (Value(Items(Body("invoke").Single(i => Opcode(i) == AllocateHeap), "Operands").First()) != 1
+            || Body("invoke").Any(i => Opcode(i) == IsTaggedTuple)
+            || !Body("changed").Any(i => Opcode(i) == GetTupleElement)
+            || !Body("strict").Any(i => Opcode(i) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongProtectedValues);
+        }
+
+        object[] Body(string name, object? image = null)
+        {
+            var fn = Items(image ?? code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(image ?? code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongGuardedForward = "Guard facts must hold on all incoming paths, and a terminal dynamic call needs no saved arguments.";
 
     private static void VerifyGuardedForward()
@@ -22809,6 +22866,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyProtectedValues();
         VerifyGuardedForward();
         VerifyColumnBranches();
         VerifyRecordSelector();

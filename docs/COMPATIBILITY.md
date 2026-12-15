@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2357 checks protected returns and rethrow behavior. [Validation](validation/part-2357-protected-values/README.md).
+
 Part 2356 checks type joins and register-only tail argument cycles. [Validation](validation/part-2356-guarded-inputs/README.md).
 
 Part 2355 checks branch order and live argument preservation. [Validation](validation/part-2355-column-branches/README.md).

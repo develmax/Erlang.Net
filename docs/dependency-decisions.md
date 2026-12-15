@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2357 reuses terminal construction plans following Apache-2.0 OTP beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2357-protected-values/README.md).
+
 Part 2356 reuses the entry fixed point and ordered moves following Apache-2.0 OTP beam_ssa_type and beam_ssa_codegen. No new dependency. [Validation](validation/part-2356-guarded-inputs/README.md).
 
 Part 2355 reuses record proofs and terminal case frames following Apache-2.0 OTP beam_core_to_ssa and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2355-column-branches/README.md).
