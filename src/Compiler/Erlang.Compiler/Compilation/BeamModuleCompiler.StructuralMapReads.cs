@@ -6,6 +6,634 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record StatePartition(
+            Atom Key,
+            Atom Tag,
+            int Arity,
+            Dictionary<string, int> Bindings,
+            int Test,
+            Term? Expected
+        );
+
+        private sealed record DerivedStateValue(
+            Expr.Call Measure,
+            Expr.Call Select,
+            Expr.Call Create,
+            Term Mode,
+            int Selector,
+            int Input,
+            Atom Destination
+        );
+
+        private sealed record StateWriteRow(
+            Term Discriminator,
+            Atom Parent,
+            Atom Counter,
+            Expr.Binary Advance,
+            Expr.Call Finish,
+            Term? Header,
+            Term Context,
+            StatePartition? Condition,
+            StatePartition? Payload = null,
+            Atom? Cached = null,
+            DerivedStateValue? Derived = null,
+            Expr.Call? Convert = null,
+            int First = 0,
+            int Last = 0
+        );
+
+        // A tag test establishes all the projection bounds. Refuse repeated
+        // variables and more than one constant equality in a partition.
+        private static StatePartition? ReadStatePartition(Atom key, Pattern.Tuple tuple, List<Pattern.Variable> bindings)
+        {
+            if (tuple.Items is not [Pattern.Literal { Value: Atom tag }, ..])
+            {
+                return null;
+            }
+
+            var fields = new Dictionary<string, int>(StringComparer.Ordinal);
+            int test = 0;
+            Term? expected = null;
+            for (int field = 1; field < tuple.Items.Count; field++)
+            {
+                var pattern = tuple.Items[field];
+                if (IsWildcard(pattern))
+                {
+                    continue;
+                }
+
+                if (pattern is Pattern.Variable variable)
+                {
+                    if (!fields.TryAdd(variable.Name, field))
+                    {
+                        return null;
+                    }
+
+                    bindings.Add(variable);
+                    continue;
+                }
+
+                if (expected is not null)
+                {
+                    return null;
+                }
+
+                test = field;
+                if (pattern is Pattern.Literal literal)
+                {
+                    expected = literal.Value;
+                }
+                else if (ReadBinaryLiteral(pattern) is { } bytes)
+                {
+                    expected = new BitString(bytes);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            return new(
+                key,
+                tag,
+                tuple.Items.Count,
+                fields,
+                test,
+                expected
+            );
+        }
+
+        private StateWriteRow? ReadStateWriteRow(Clause row)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [
+                        Pattern.Variable tag, Pattern.Variable data, Pattern.Literal discriminator, AliasPattern root]
+                }
+                || !TryReadPatternAlias(root, out var outer, out var shape)
+                || shape is not MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom parent }, Value: AliasPattern child }] }
+                || !TryReadPatternAlias(child, out var inner, out var tree) || tree is not MapPattern state)
+            {
+                return null;
+            }
+
+            IReadOnlyList<Expr> items = row.Body is Expr.Sequence sequence ? sequence.Items : [row.Body];
+            if (items is not [.., Expr.Tuple
+                {
+                    Items: [
+                Expr.Call { DynamicRemote: false, Arguments: [var header, var context, Expr.Variable result] } finish,
+                Expr.Map
+                    {
+                        Base: Expr.Variable basis, Fields: [
+                        {
+                            Exact: true, Key: Expr.Literal { Value: Atom destination },
+                            Value: Expr.Map
+                            {
+                                Base: Expr.Variable source, Fields: [
+                                {
+                                    Exact: true, Key: Expr.Literal { Value: Atom counter },
+                                    Value: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Plus, Left: Expr.Variable current, Right: Expr.Literal { Value: Integer }
+                                    } advance
+                                }, ..]
+                            } update
+                        }]
+                    }]
+                }]
+                || !parent.Equals(destination) || outer.Name != basis.Name || inner.Name != source.Name
+                || !TryFoldSourceConstant(context, out var metadata))
+            {
+                return null;
+            }
+
+            var bound = new List<Pattern.Variable> { tag, data, outer, inner };
+            var keys = new HashSet<Atom>();
+            StatePartition? condition = null;
+            StatePartition? payload = null;
+            Atom? cached = null;
+            string? handle = null;
+            foreach (var field in state.Fields)
+            {
+                if (field.Key is not Expr.Literal { Value: Atom key } || !keys.Add(key))
+                {
+                    return null;
+                }
+
+                if (field.Value is Pattern.Variable value)
+                {
+                    bound.Add(value);
+                    if (key.Equals(counter))
+                    {
+                        if (value.Name != current.Name)
+                        {
+                            return null;
+                        }
+                    }
+                    else if (cached is null)
+                    {
+                        cached = key;
+                        handle = value.Name;
+                    }
+                    else
+                    {
+                        return null;
+                    }
+                }
+                else if (!key.Equals(counter) && field.Value is Pattern.Tuple tuple
+                    && ReadStatePartition(key, tuple, bound) is { } partition)
+                {
+                    if (partition.Expected is null && payload is null)
+                    {
+                        payload = partition;
+                    }
+                    else if (partition.Expected is not null && condition is null)
+                    {
+                        condition = partition;
+                    }
+                    else
+                    {
+                        return null;
+                    }
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            if (!keys.Contains(counter) || !DistinctBindings(bound.ToArray()))
+            {
+                return null;
+            }
+
+            var plan = new StateWriteRow(
+                discriminator.Value,
+                parent,
+                counter,
+                advance,
+                finish,
+                null,
+                metadata,
+                condition
+            );
+            if (items.Count == 1)
+            {
+                return condition is not null && payload is null && cached is null && update.Fields.Count == 1
+                    && header is Expr.Variable input && input.Name == tag.Name && result.Name == data.Name ? plan : null;
+            }
+
+            if (payload is null || items is not [
+                Expr.Match { Pattern: Pattern.Variable list, Value: Expr.List { Tail: null } args },
+                ..,
+                Expr.Match
+                {
+                    Pattern: Pattern.Variable output, Value: Expr.Call
+                    {
+                        DynamicRemote: false, Arguments: [
+                            Expr.Variable resource, Expr.Variable packed, Expr.Variable index,
+                            Expr.Variable first, Expr.Variable last]
+                    } convert
+                }, _]
+                || !MatchesVariables(args.Items, data, tag) || packed.Name != list.Name || index.Name != current.Name
+                || !payload.Bindings.TryGetValue(first.Name, out int prefix)
+                || !payload.Bindings.TryGetValue(last.Name, out int suffix)
+                || output.Name != result.Name || !TryFoldSourceConstant(header, out var kind))
+            {
+                return null;
+            }
+
+            plan = plan with { Header = kind, Payload = payload, Convert = convert, First = prefix, Last = suffix };
+            if (items.Count == 3)
+            {
+                return condition is null && cached is not null && handle == resource.Name && update.Fields.Count == 1
+                    && DistinctBindings([.. bound, list, output]) ? plan with { Cached = cached } : null;
+            }
+
+            if (cached is not null || condition is null || items is not [
+                _,
+                Expr.Match
+                {
+                    Pattern: Pattern.Variable mode,
+                    Value: Expr.Call
+                    {
+                        DynamicRemote: false,
+                        Arguments: [
+                            Expr.Variable choice,
+                            Expr.Call { Function: AutoImportNames.ByteSize, Arguments: [Expr.Variable measured] } size]
+                    } select
+                },
+                Expr.Match
+                {
+                    Pattern: Pattern.Variable fresh,
+                    Value: Expr.Call
+                    {
+                        DynamicRemote: false,
+                        Arguments: [Expr.Variable selected, Expr.Variable inputKey, Expr.Variable length, var flag]
+                    } create
+                }, _, _]
+                || !condition.Bindings.TryGetValue(choice.Name, out int selector)
+                || !payload.Bindings.TryGetValue(measured.Name, out int part) || !owner.ResolvesErlangBif(size)
+                || selected.Name != mode.Name || inputKey.Name != measured.Name || length.Name != last.Name
+                || !TryFoldSourceConstant(flag, out var option) || resource.Name != fresh.Name
+                || update.Fields is not [_, { Exact: false, Key: Expr.Literal { Value: Atom add }, Value: Expr.Variable saved }]
+                || saved.Name != fresh.Name || add.Equals(counter) || !DistinctBindings([.. bound, list, mode, fresh, output]))
+            {
+                return null;
+            }
+
+            return plan with
+            {
+                Derived = new(
+                    size,
+                    select,
+                    create,
+                    option,
+                    selector,
+                    part,
+                    add
+                )
+            };
+        }
+
+        private bool TryEmitSharedStateWrites(FunctionDefinition function, int failure)
+        {
+            if (recursiveClosure is not null || function.Arity != 4 || function.Clauses.Count < 2
+                || !CanUseEntryTypeFacts() || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return false;
+            }
+
+            var rows = new List<StateWriteRow>();
+            foreach (var clause in function.Clauses)
+            {
+                if (ReadStateWriteRow(clause) is not { } row
+                    || rows.Count != 0 && (!rows[0].Parent.Equals(row.Parent) || !rows[0].Counter.Equals(row.Counter)
+                        || !rows[0].Discriminator.Equals(row.Discriminator)))
+                {
+                    return false;
+                }
+
+                rows.Add(row);
+            }
+
+            // The common literal column may be skipped only for a closed
+            // function with a proven singleton on every incoming edge.
+            var shared = rows[0];
+            if (!HasOnlyLocalCalls(function, function.Arity, SuppliesDiscriminator))
+            {
+                return false;
+            }
+
+            const int root = 3;
+            const int child = root + 1;
+            const int counter = child + 1;
+            EmitMapTest(root, failure);
+            EmitKnownMapFields(
+                XRegisterTag,
+                root,
+                failure,
+                (shared.Parent, XRegisterTag, child)
+            );
+            EmitMapTest(child, failure);
+            EmitKnownMapFields(
+                XRegisterTag,
+                child,
+                failure,
+                (shared.Counter, XRegisterTag, counter)
+            );
+            for (int index = 0; index < rows.Count; index++)
+            {
+                bool last = index + 1 == rows.Count;
+                int next = last ? failure : Label();
+                EmitStateWriteRow(
+                    rows[index],
+                    next,
+                    child,
+                    counter
+                );
+                if (!last)
+                {
+                    Mark(next);
+                }
+            }
+
+            return true;
+
+            bool SuppliesDiscriminator(FunctionDefinition caller, Expr.Call call)
+            {
+                if (TryFoldSourceConstant(call.Arguments[2], out var direct))
+                {
+                    return shared.Discriminator.Equals(direct);
+                }
+
+                return call.Arguments[2] is Expr.Variable argument && caller.Clauses.Any(clause =>
+                    clause.Body is Expr.Sequence
+                    {
+                        Items: [
+                        .., Expr.Match { Pattern: Pattern.Variable bound, Value: var source }, var tail]
+                    }
+                    && ReferenceEquals(call, tail) && bound.Name == argument.Name
+                    && TryFoldSourceConstant(source, out var value) && shared.Discriminator.Equals(value));
+            }
+        }
+
+        private void EmitStateWriteRow(
+            StateWriteRow row,
+            int failure,
+            int child,
+            int counter
+        )
+        {
+            var keys = new[] { row.Cached, row.Payload?.Key, row.Condition?.Key }.OfType<Atom>().OrderBy(k => k, MapKeyOrder).ToArray();
+
+            int Register(Atom key) => counter + 1 + Array.IndexOf(keys, key);
+            int live = counter + 1 + keys.Length;
+            EmitKnownMapFields(
+                XRegisterTag,
+                child,
+                failure,
+                keys.Select(key => (key, XRegisterTag, Register(key))).ToArray()
+            );
+            foreach (var part in new[] { row.Payload, row.Condition }.OfType<StatePartition>().OrderBy(p => p.Key, MapKeyOrder))
+            {
+                int source = Register(part.Key);
+                owner.EmitRecordTest(
+                    failure,
+                    XRegisterTag,
+                    source,
+                    part.Tag,
+                    part.Arity
+                );
+                if (part.Expected is not null)
+                {
+                    int target = row.Derived is null ? source : live;
+                    owner.EmitTuplePart(source, part.Test, target);
+                    owner.Op(ExactEqualTest, LabelTag, failure);
+                    owner.Operand(XRegisterTag, target);
+                    owner.LiteralOperand(part.Expected);
+                }
+            }
+
+            // The child, its counter and the parent survive the final call.
+            // A newly constructed resource survives as well, for insertion
+            // alongside the exact update. Do not allocate on a failed row.
+            const int baseFrame = 3;
+            const int twoCells = 4;
+            int frame = baseFrame;
+            var at = location;
+            if (row.Derived is { } derived)
+            {
+                int payload = Register(row.Payload!.Key);
+                EmitOwnedRecordHeap(twoCells, live);
+                owner.EmitTuplePart(payload, derived.Input, 2);
+                Pack(0);
+                at = EmitUntypedStateSize(
+                    derived.Measure,
+                    XRegisterTag,
+                    2,
+                    live
+                );
+                const int temporaries = 4;
+                EmitFrameAllocation(live, baseFrame + temporaries);
+                EmitFrameInitialization(0, 1);
+                SaveOutgoingX(0, 1);
+                SaveOutgoingX(2, 2);
+                SaveOutgoingX(payload, 3);
+                SaveState(temporaries);
+                owner.EmitTuplePart(Register(row.Condition!.Key), derived.Selector, 0);
+                at = EmitBranchCall(derived.Select, at);
+                EmitSavedStateField(3, row.Last, 0);
+                ReloadOutgoingY(0, 2);
+                owner.EmitConstant(derived.Mode, 3);
+                ReloadOutgoingY(2, 1);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    2
+                );
+                EmitRangeTrim(1, baseFrame + temporaries - 1);
+                at = EmitBranchCall(derived.Create, at);
+                EmitSavedRecordField(2, row.First, 3);
+                ReloadOutgoingY(0, 1);
+                ReloadOutgoingY(3, 2);
+                SaveOutgoingX(0, 2);
+                ReloadOutgoingY(1, 4);
+                frame++;
+                EmitRangeTrim(2, frame);
+            }
+            else if (row.Cached is { } existing)
+            {
+                int payload = Register(row.Payload!.Key);
+                EmitFrameAllocation(live, baseFrame, twoCells);
+                SaveState(0);
+                Pack(1);
+                owner.EmitTuplePart(payload, row.First, 3);
+                owner.EmitTuplePart(payload, row.Last, 4);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    counter,
+                    XRegisterTag,
+                    2
+                );
+                owner.MoveToX0(XRegisterTag, Register(existing));
+            }
+            else
+            {
+                EmitFrameAllocation(counter + 1, baseFrame);
+                SaveState(0);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    2
+                );
+                owner.EmitConstant(row.Context, 1);
+            }
+
+            if (row.Convert is { } convert)
+            {
+                at = EmitBranchCall(convert, at);
+                owner.EmitConstant(row.Context, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    2
+                );
+                owner.EmitConstant(row.Header!, 0);
+            }
+
+            at = EmitBranchCall(row.Finish, at);
+            EmitStateAdvance(row.Advance, frame - baseFrame, at);
+            int map = frame - 2;
+            int tag = YRegisterTag;
+            if (row.Derived is { } added)
+            {
+                EmitStatePut(
+                    false,
+                    tag,
+                    map,
+                    2,
+                    2,
+                    added.Destination,
+                    YRegisterTag,
+                    0
+                );
+                tag = XRegisterTag;
+                map = 2;
+            }
+
+            EmitStatePut(
+                true,
+                tag,
+                map,
+                row.Derived is null ? 2 : 3,
+                1,
+                row.Counter,
+                XRegisterTag,
+                1
+            );
+            EmitStatePut(
+                true,
+                YRegisterTag,
+                frame - 1,
+                2,
+                1,
+                row.Parent,
+                XRegisterTag,
+                1
+            );
+            EmitOwnedRecordHeap(3, 2);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitFrameReturn(frame);
+
+            void SaveState(int start)
+            {
+                SaveOutgoingX(counter, start);
+                SaveOutgoingX(child, start + 1);
+                SaveOutgoingX(child - 1, start + 2);
+            }
+
+            void Pack(int destination)
+            {
+                EmitFormatCons(
+                    XRegisterTag,
+                    0,
+                    null,
+                    0,
+                    0
+                );
+                EmitFormatCons(
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    0,
+                    destination
+                );
+            }
+        }
+
+        private void EmitStatePut(
+            bool exact,
+            int sourceTag,
+            int source,
+            int live,
+            int target,
+            Atom key,
+            int valueTag,
+            int value
+        )
+        {
+            EmitMapInstruction(
+                exact,
+                0,
+                source,
+                live,
+                1,
+                target,
+                sourceTag: sourceTag
+            );
+            owner.LiteralOperand(key);
+            owner.Operand(valueTag, value);
+        }
+
+        private void EmitStateAdvance(Expr.Binary operation, int slot, BeamSourceLocation previous)
+        {
+            owner.EmitArithmeticLine(operation.SourceLine, ref previous);
+            EmitCheckedArithmetic(operation.Operator, 1);
+            owner.Operand(YRegisterTag, slot);
+            owner.LiteralOperand(((Expr.Literal)operation.Right).Value);
+            owner.Operand(XRegisterTag, 1);
+        }
+
+        private BeamSourceLocation EmitUntypedStateSize(
+            Expr.Call size,
+            int tag,
+            int input,
+            int live
+        )
+        {
+            owner.EmitCallLine(size, location);
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, live);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, size.Function, 1));
+            owner.Operand(tag, input);
+            owner.Operand(XRegisterTag, 1);
+
+            return CallLocation(size, location);
+        }
+
+        private void EmitSavedStateField(int source, int field, int destination)
+        {
+            owner.Op(GetTupleElement, YRegisterTag, source);
+            owner.Operand(BeamWire.UnsignedTag, field);
+            owner.Operand(YRegisterTag, destination);
+        }
+
         private bool HasStructuralMapArgument(FunctionDefinition function, int argument) =>
             owner.HasMapEntryFact((function.Name, function.Arity), argument)
             || ProvesStructuralValue(function, argument, new MapShape());
@@ -109,7 +737,7 @@ internal sealed partial class BeamModuleCompiler
                             Pattern: Pattern.Variable changed, Value: Expr.Map
                             {
                                 Base: Expr.Variable child, Fields: [
-                                    { Exact: false, Key: Expr.Literal { Value: Atom key }, Value: Expr.Variable data }]
+                                { Exact: false, Key: Expr.Literal { Value: Atom key }, Value: Expr.Variable data }]
                             } inner
                         },
                             Expr.Match
@@ -331,7 +959,7 @@ internal sealed partial class BeamModuleCompiler
                                                 Exact: false, Key: Expr.Literal { Value: Atom branchKey }, Value: Expr.Map
                                                 {
                                                     Base: Expr.Variable source, Fields: [
-                                                        { Exact: false, Key: Expr.Literal { Value: Atom counter }, Value: Expr.Binary advance }]
+                                                    { Exact: false, Key: Expr.Literal { Value: Atom counter }, Value: Expr.Binary advance }]
                                                 }
                                             }
                                     ]

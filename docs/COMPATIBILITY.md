@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2248 checks nested state transitions with shared reads and separate call frames. The complete tls_record_1_3 image still differs. [Validation](validation/part-2248-shared-state-writes/README.md).
+
 Part 2247 checks normal, suppressed and caught effects with paired local probes. The complete tls_record_1_3 image still differs. [Validation](validation/part-2247-protected-effects/README.md).
 
 Part 2246 checks accepted early data and threshold failures with local record round trips. The complete tls_record_1_3 image still differs. [Validation](validation/part-2246-variant-map-transfers/README.md).

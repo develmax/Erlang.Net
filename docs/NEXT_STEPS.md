@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 20 candidates with record selection and nested binary alternatives. [Validation](validation/part-2248-shared-state-writes/README.md).
+
 Continue with the remaining 20 candidates with nested map selection and record state transitions. [Validation](validation/part-2247-protected-effects/README.md).
 
 Continue with the remaining 20 candidates and protected logging effects and remaining record state transitions. [Validation](validation/part-2246-variant-map-transfers/README.md).

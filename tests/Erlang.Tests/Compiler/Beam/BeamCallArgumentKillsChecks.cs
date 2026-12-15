@@ -14708,6 +14708,58 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongStateRows = "Nested map alternatives must share proven reads and preserve the failure edge of an open entry.";
+
+    private static void VerifyStateRows()
+    {
+        const string source = """
+            -module(state_rows).
+            -export([go/3,choose/2,fresh/4]).
+            go(T,D,S) -> Fixed=4, write(T,D,Fixed,S).
+            write(T,D,4,#{state:=#{cached:=C,number:=N,entry:={row,I,_,L}}=M}=S) ->
+                Args=[D,T],
+                Out=apply_row(C,Args,N,I,L),
+                {finish(done,{3,5},Out),S#{state:=M#{number:=N+2}}};
+            write(T,D,4,#{state:=#{entry:={row,I,K,L},number:=N,options:={policy,_,A,8}}=M}=S) ->
+                Args=[D,T],
+                Mode=?MODULE:choose(A,byte_size(K)),
+                C=?MODULE:fresh(Mode,K,L,true),
+                Out=apply_row(C,Args,N,I,L),
+                {finish(done,{3,5},Out),S#{state:=M#{number:=N+2,cached=>C}}};
+            write(T,D,4,#{state:=#{number:=N,options:={policy,<<1>>,_,_}}=M}=S) ->
+                {finish(T,{3,5},D),S#{state:=M#{number:=N+2}}}.
+            apply_row(C,Args,N,I,L) -> {C,Args,N,I,L}.
+            finish(T,V,D) -> {T,V,D}.
+            choose(A,B) -> {A,B}.
+            fresh(A,K,L,X) -> {A,K,L,X}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "state_rows.erl"));
+        var row = Body("write");
+        if (row.Count(op => Opcode(op) == GetMapElements) != 5
+            || row.Count(op => Opcode(op) == TrimFrame) != 2
+            || row.Count(op => Opcode(op) == PutMapExact) != 6
+            || row.Count(op => Opcode(op) == ExactEqualTest) != 2)
+        {
+            throw new InvalidOperationException(WrongStateRows);
+        }
+
+        var exposed = source.Replace("go/3,", "go/3,write/4,", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(exposed, "state_rows.erl"));
+        if (Body("write").Count(op => Opcode(op) == ExactEqualTest) < 3)
+        {
+            throw new InvalidOperationException(WrongStateRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProtectedEffects = "Protected calls must release dead arguments and keep conditional effects inside the selected edge.";
 
     private static void VerifyProtectedEffects()
@@ -16365,6 +16417,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedTransfers();
         VerifyVariantMaps();
         VerifyProtectedEffects();
+        VerifyStateRows();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

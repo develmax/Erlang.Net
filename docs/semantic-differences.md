@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2248 retains the discriminator test for an exported function and respects map failure order. [Validation](validation/part-2248-shared-state-writes/README.md).
+
 Part 2247 keeps the process query inside the effect branch and consumes the raw stack trace before retrieving the handler setting. [Validation](validation/part-2247-protected-effects/README.md).
 
 Part 2246 requires different tuple arities for the failure alternatives before removing a tag test. [Validation](validation/part-2246-variant-map-transfers/README.md).

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2248 reached 1268/1649 normalized functions. Whole files remain 28/48 and 56/56 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2248-shared-state-writes/README.md).
+
 Part 2247 reached 1267/1649 normalized functions. Whole files remain 28/48 and 347/347 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2247-protected-effects/README.md).
 
 Part 2246 reached 1266/1649 normalized functions. Whole files remain 28/48 and 44/44 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2246-variant-map-transfers/README.md).

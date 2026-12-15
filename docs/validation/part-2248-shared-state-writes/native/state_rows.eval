@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=state_rows,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Row={row,abc,<<1>>,3}, Opt={policy,<<1>>,green,8},
+State=#{number=>9,entry=>Row,options=>Opt},
+Handle={{green,1},<<1>>,3,true},
+{{done,{3,5},{Handle,[d,t],9,abc,3}},#{state:=#{cached:=Handle,number:=11}}}=M:go(t,d,#{state=>State}),
+{{done,{3,5},{old,[d,t],9,abc,3}},#{state:=#{cached:=old,number:=11}}}=M:go(t,d,#{state=>State#{cached=>old}}),
+{{t,{3,5},d},#{state:=#{number:=11}}}=M:go(t,d,#{state=>maps:remove(entry,State)}),
+{'EXIT',{function_clause,_}}=(catch M:go(t,d,#{})),
+{'EXIT',{badarg,_}}=(catch M:go(t,d,#{state=>State#{entry=>{row,abc,notbinary,3}}})),
+{'EXIT',{badarith,_}}=(catch M:go(t,d,#{state=>State#{number=>notnumber}})),
+io:format("ok~n"),halt().
