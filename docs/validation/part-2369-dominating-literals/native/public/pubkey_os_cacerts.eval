@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),persistent_term:put(M,[local]),[local]=M:get(),true=M:clear(),false=M:clear(),io:format("load and clear ok~n"),halt().

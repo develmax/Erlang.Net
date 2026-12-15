@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2369 leaves guard and pattern reads of bound literals intact. A managed diagnostic on two earlier matching kernel images reported invalid literal terms. [Validation](validation/part-2369-dominating-literals/README.md).
+
 Part 2368 retains the acquired value across request construction and reuses the expired try token for the failure result. [Validation](validation/part-2368-protected-resources/README.md).
 
 Part 2367 limits the protected region to conversion and preserves the counter across that call. [Validation](validation/part-2367-indexed-conversion/README.md).

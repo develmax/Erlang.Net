@@ -1,0 +1,15 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=bound_literals,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{["tail",ok],"tail"}=M:route(ok),"tail"=get(after_call),
+{["tail",ok],"tail!"}=M:route(ok),"tail!"=get(after_call),
+{error,bad,"tail"}=M:route(bad),bad=get(before),
+{12,a,undefined}=M:guarded(1,a),{11,b,1}=M:guarded(2,b),bad=M:guarded(1.0,x),2=get(number),
+yes=M:repeat(test,13),no=M:repeat(other,1),
+try M:repeat(test,12) of _->error(accepted) catch error:{badmatch,12}->ok end,
+same=M:check(13,13),other=M:check(12,13),other=M:check(13,13.0),
+42=(M:capture(true))(42),13=(M:capture(false))(42),
+13=M:arg(13,true),try M:arg(7,false) of _->error(accepted) catch error:{badmatch,7}->ok end,
+io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badmatch,13},[{bound_literals,arg,2,[{file,"artifacts/beam-local/part-2369/bound_literals.erl"},{line,35}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,try_clauses,10,[{file,"erl_eval.erl"},{line,1690}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2369/baseline-bound_literals-original.log.dump...done

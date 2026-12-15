@@ -1,5 +1,7 @@
 # Next steps
 
+Check remaining branch allocations and live tuple projections. [Validation](validation/part-2369-dominating-literals/README.md).
+
 Check the remaining shared frame and tuple dispatch groups. [Validation](validation/part-2368-protected-resources/README.md).
 
 Check the common catch continuations, caller input unions and resource cleanup. [Validation](validation/part-2367-indexed-conversion/README.md).
