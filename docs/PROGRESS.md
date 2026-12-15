@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2301 reached 1402/1649 normalized functions. Whole files remain 35/48 and 34/34 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2301-depth-walk/README.md).
+
 Part 2300 reached 1401/1649 normalized functions. Whole files remain 35/48 and 65/65 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2300-nested-state-fallback/README.md).
 
 Part 2299 reached 1400/1649 normalized functions. Whole files remain 35/48 and 22/22 controls. Part 2292 measured 837/850 separately. [Validation](validation/part-2299-recursive-record-visitors/README.md).

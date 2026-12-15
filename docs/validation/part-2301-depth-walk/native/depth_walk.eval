@@ -1,0 +1,5 @@
+[Path]=init:get_plain_arguments(),M=depth_walk,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+V={value,meta,1},L={link,m,V,x},{done,[root]}=M:walk(root,[]),{done,[root,[sub,[entry,1]],[entry,1]]}=M:walk(root,[L,{node,sub,[V]}]),
+rejected=M:walk(root,[unexpected]),rejected=M:walk(root,[{node,x,[invalid]}]),
+rejected=M:walk(root,[L,L,L]),{done,_}=M:walk(root,[V,V,V,V,V]),
+try M:walk(x,[V|bad]) of _->halt(4) catch error:function_clause->ok end,io:format("ok~n"),halt().

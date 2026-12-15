@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2301 reuses record parsing, tuple dispatch, typed arithmetic and boolean result proofs against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2301-depth-walk/README.md).
+
 Part 2300 reuses record proofs, arity selection, frame trimming and final instruction ownership checks against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_alias, beam_ssa_destructive_update and beam_trim. No dependency change. [Validation](validation/part-2300-nested-state-fallback/README.md).
 
 Part 2299 reuses event record parsing, tuple arity dispatch, call result proofs and closure allocation against Apache-2.0 OTP beam_core_to_ssa, beam_call_types, beam_ssa_opt, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2299-recursive-record-visitors/README.md).

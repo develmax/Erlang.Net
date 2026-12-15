@@ -14814,6 +14814,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDepthWalk = "Enter the recursive frame only on the general child and keep the original depth across both calls.";
+
+    private static void VerifyDepthWalk()
+    {
+        const string source = """
+            -module(depth_walk).
+            -export([walk/2]).
+            -record(link,{meta,target,info}).
+            -record(value,{meta,term}).
+            walk(Kind,Nodes) -> descend(Nodes,[],Kind,6).
+            descend(_,_,_,0) -> rejected;
+            descend([#link{target=X}|T],A,K,N) -> descend([X|T],A,K,N-1);
+            descend([#value{term=X}|T],A,K,N) -> descend(T,[[entry,X]|A],K,N-1);
+            descend([H|T],A,K,N) ->
+                case is_node(H) of
+                    true ->
+                        case descend(children(H),[],kind(H),N-1) of
+                            {done,Key} -> descend(T,[Key|A],K,N-1);
+                            rejected -> rejected
+                        end;
+                    false -> rejected
+                end;
+            descend([],A,K,_) -> {done,[K|A]}.
+            is_node({node,_,_}) -> true;
+            is_node(_) -> false.
+            children({node,_,C}) -> C.
+            kind({node,K,_}) -> K.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "depth_walk.erl"));
+        var walk = Body("descend");
+        if (!walk.Any(i => Opcode(i) == SelectTupleArity)
+            || !walk.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 5)
+            || walk.Count(i => Opcode(i) == GcBifTwo) != 4
+            || walk.Any(i => Opcode(i) == CaseEnd)
+            || Array.FindIndex(walk, i => Opcode(i) == SelectTupleArity) >= Array.FindIndex(walk, i => Opcode(i) == Allocate))
+        {
+            throw new InvalidOperationException(WrongDepthWalk);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRecordReturn = "Check nested state before allocating and preserve the fallback for the same outer tag.";
 
     private static void VerifyRecordReturn()
@@ -19793,6 +19842,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCachedRecord();
         VerifyTreeFold();
         VerifyRecordReturn();
+        VerifyDepthWalk();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
