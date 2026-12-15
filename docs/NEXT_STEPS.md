@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 20 candidates and shared binary match contexts. [Validation](validation/part-2241-measured-list-folds/README.md).
+
 Continue with the remaining 20 candidates and live tuple fields in loop continuations. [Validation](validation/part-2240-map-continuations/README.md).
 
 Continue with the remaining 20 candidates and binary construction from record fields. [Validation](validation/part-2239-clamped-sizes/README.md).

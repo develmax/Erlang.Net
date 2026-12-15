@@ -6,6 +6,124 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // Propagate singleton tuple fields into a fixed-width binary only
+        // for a closed parameter. The list tail still needs the original
+        // iodata after the size call, so retain it alongside the prefix.
+        private bool TryEmitMeasuredListHeader(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable prefix, Pattern.Tuple fields, Pattern.Variable payload],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match
+                            {
+                                Pattern: Pattern.Variable measured, Value: Expr.Call
+                                { DynamicRemote: false, Function: AutoImportNames.IolistSize, Arguments: [Expr.Variable input] } size
+                            },
+                        Expr.List { Items: [Expr.Bits bits, Expr.Variable data], Tail: null }
+                    ]
+                        }
+                    }] || !owner.ResolvesErlangBif(size) || payload.Name != input.Name || data.Name != payload.Name
+                || fields.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || !DistinctBindings([prefix, payload, measured, .. fields.Items.Cast<Pattern.Variable>()])
+                || bits.Segments.Count == 0 || bits.Segments.Any(s => s.Type != BitSegmentTypes.Integer
+                    || FixedSize(s) is not > 0 || s.Value is not Expr.Variable))
+            {
+                return false;
+            }
+
+            TupleTerm? fixedFields = null;
+            bool closed = owner.HasClosedEntryArgument(
+                function,
+                1,
+                localFunctions.Values.ToArray(),
+                value =>
+            {
+                if (!TryFoldSourceConstant(value, out var literal) || literal is not TupleTerm tuple
+                    || tuple.Items.Count != fields.Items.Count || tuple.Items.Any(item => item is not Integer))
+                {
+                    return false;
+                }
+
+                fixedFields ??= tuple;
+
+                return fixedFields.Equals(tuple);
+            }
+            );
+            if (!closed || fixedFields is null)
+            {
+                return false;
+            }
+
+            var constants = fields.Items.Cast<Pattern.Variable>()
+                .Select((field, index) => (field.Name, Value: fixedFields.Items[index]))
+                .ToDictionary(pair => pair.Name, pair => pair.Value, StringComparer.Ordinal);
+            var expanded = bits.Segments.Select(segment => constants.TryGetValue(((Expr.Variable)segment.Value).Name, out Term? value)
+                ? segment with { Value = new Expr.Literal(value) } : segment).ToArray();
+            var segments = ReadBinaryConstruction(new Expr.Bits(expanded));
+            if (segments.Any(s => s.Size is not Expr.Literal || s.Bytes is null
+                && (s.Value is not Expr.Variable value || value.Name != prefix.Name && value.Name != measured.Name)))
+            {
+                return false;
+            }
+
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(0, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            owner.EmitCallLine(size, location);
+            Call(ErlangModuleNames.Module, size.Function, 1);
+            var at = CallLocation(size, location);
+            owner.EmitArithmeticLine(bits.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                1,
+                BinaryConstructionResultUnit(segments),
+                0,
+                segments.Count,
+                heapWords: 4
+            );
+            foreach (var segment in segments)
+            {
+                if (EmitBinaryConstructionSegment(segment))
+                {
+                    continue;
+                }
+
+                if (((Expr.Variable)segment.Value).Name == measured.Name)
+                {
+                    owner.EmitTypedRegister(0, IntegerTypeBits, lower: 0);
+                }
+                else
+                {
+                    owner.Operand(YRegisterTag, 1);
+                }
+
+                owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+            }
+
+            EmitFormatCons(
+                YRegisterTag,
+                0,
+                null,
+                0,
+                1
+            );
+            EmitFormatCons(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1,
+                0
+            );
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
         // Project each field once, in tuple order. The last projection
         // can reuse the tuple register before building the binary argument.
         private bool TryEmitProjectedBitTail(FunctionDefinition function, int failure)

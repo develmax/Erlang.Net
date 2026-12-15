@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2241 checks plaintext header bytes and sequence numbers. The complete tls_record_1_3 image still differs. [Validation](validation/part-2241-measured-list-folds/README.md).
+
 Part 2240 checks map failure order before size calls. The complete tls_record_1_3 image still differs. [Validation](validation/part-2240-map-continuations/README.md).
 
 Part 2239 checks the public plaintext alert path and independent size arithmetic. The complete tls_record_1_3 image still differs. [Validation](validation/part-2239-clamped-sizes/README.md).

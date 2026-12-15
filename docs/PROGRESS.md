@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2241 reached 1262/1649 normalized functions. Whole files remain 28/48 and 82/82 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2241-measured-list-folds/README.md).
+
 Part 2240 reached 1260/1649 normalized functions. Whole files remain 28/48 and 66/66 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2240-map-continuations/README.md).
 
 Part 2239 reached 1257/1649 normalized functions. Whole files remain 28/48 and 31/31 controls. Part 2237 measured 830/850 independently. [Validation](validation/part-2239-clamped-sizes/README.md).
