@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2387 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2387-field-proofs/README.md).
+
 Part 2386 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2386-notified-products/README.md).
 
 Part 2385 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2385-fallback-lifetimes/README.md).

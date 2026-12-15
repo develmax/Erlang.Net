@@ -2350,6 +2350,518 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private enum FieldFact
+        {
+            Integer,
+            Reference,
+            ReferenceList,
+            ProperList
+        }
+
+        // A call cycle preserves the incoming fact only if every incoming
+        // edge supplies it, including initial constructors and catch exits.
+        // Track one projection at a time, without trusting a record tag to
+        // constrain the values stored in the other fields.
+        private bool HasProjectedInput(
+            FunctionDefinition function,
+            int position,
+            int? field,
+            FieldFact fact
+        )
+        {
+            var visited = new HashSet<(string, int, int, int?, FieldFact)>();
+            bool seeded = false;
+
+            return Input(
+                function,
+                position,
+                field,
+                fact
+            ) && seeded;
+
+            bool Input(
+                FunctionDefinition target,
+                int argument,
+                int? index,
+                FieldFact needed
+            )
+            {
+                if (owner.IsDeclaredNative((target.Name, target.Arity)))
+                {
+                    return false;
+                }
+
+                return !visited.Add((target.Name, target.Arity, argument, index, needed))
+                    || HasOnlyLocalCalls(
+                        target,
+                        target.Arity,
+                        (caller, call) =>
+                    {
+                        var clause = caller.Clauses.FirstOrDefault(row => HasUnshadowedInvocation(row, call));
+                        if (clause is null)
+                        {
+                            return false;
+                        }
+
+                        var prefix = new List<Expr>();
+                        foreach (var sequence in LocalFunctionEntries.Walk(clause.Body).OfType<Expr.Sequence>())
+                        {
+                            int at = Array.FindIndex(sequence.Items.ToArray(),
+                                step => LocalFunctionEntries.Walk(step).Any(nested => ReferenceEquals(nested, call)));
+                            if (at > 0)
+                            {
+                                prefix.AddRange(sequence.Items.Take(at));
+                            }
+                        }
+
+                        return Value(
+                            call.Arguments[argument],
+                            new(caller, clause, prefix),
+                            index,
+                            needed
+                        );
+                    }
+                    );
+            }
+
+            bool Value(
+                Expr node,
+                RecordProofScope scope,
+                int? index,
+                FieldFact needed
+            )
+            {
+                switch (node)
+                {
+                    case Expr.Variable variable:
+                        return Binding(
+                            variable.Name,
+                            scope,
+                            index,
+                            needed
+                        );
+                    case Expr.Sequence { Items: [.., var last] } sequence:
+                        return Value(
+                            last,
+                            scope with { Prefix = [.. scope.Prefix, .. sequence.Items.SkipLast(1)] },
+                            index,
+                            needed
+                        );
+                    case Expr.Block block:
+                        return Value(
+                            block.Body,
+                            scope,
+                            index,
+                            needed
+                        );
+                    case Expr.Case decision:
+                        return decision.Clauses.All(row => Value(
+                            row.Body,
+                            scope,
+                            index,
+                            needed
+                        ));
+                    case Expr.Try { Clauses.Count: 0 } region:
+                        return Value(
+                            region.Body,
+                            scope,
+                            index,
+                            needed
+                        )
+                            && region.Catches.All(row => Value(
+                                row.Body,
+                                scope,
+                                index,
+                                needed
+                            ));
+                    case Expr.RecordConstruction record when index.HasValue && record.Wildcard is null:
+                        return Value(
+                            RecordExpressions.Create(record),
+                            scope,
+                            index,
+                            needed
+                        );
+                    case Expr.Tuple tuple when index is int slot && slot < tuple.Items.Count:
+                        return Value(
+                            tuple.Items[slot],
+                            scope,
+                            null,
+                            needed
+                        );
+                    case Expr.RecordUpdate update when index is int offset && offset < update.Arity:
+                        var replacement = update.Fields.FirstOrDefault(part => part.Index == offset);
+
+                        return replacement is null ? Value(
+                            update.Value,
+                            scope,
+                            offset,
+                            needed
+                        )
+                            : Value(
+                                replacement.Value,
+                                scope,
+                                null,
+                                needed
+                            );
+                    case Expr.Call { Module: null, DynamicRemote: false } call
+                        when localFunctions.TryGetValue((call.Function, call.Arguments.Count), out var target):
+                        if (owner.IsDeclaredNative((target.Name, target.Arity)))
+                        {
+                            return false;
+                        }
+
+                        if (index is null && needed is FieldFact.ProperList or FieldFact.ReferenceList && ReadRemoval(target) is not null)
+                        {
+                            return Value(
+                                call.Arguments[1],
+                                scope,
+                                null,
+                                needed
+                            );
+                        }
+
+                        return !visited.Add((target.Name, target.Arity, -1, index, needed))
+                            || target.Clauses.All(row => Value(
+                                row.Body,
+                                new(target, row, []),
+                                index,
+                                needed
+                            ));
+                    case Expr.Call call when index is null && needed == FieldFact.Reference && owner.ResolvesErlangBif(call)
+                        && (call.Function, call.Arguments.Count) is (AutoImportNames.Monitor, 2) or (AutoImportNames.MakeRef, 0):
+                    case Expr.Literal { Value: Integer } when index is null && needed == FieldFact.Integer:
+                        seeded = true;
+
+                        return true;
+                    case Expr.Binary { Operator: ErlangOperators.Plus or ErlangOperators.Minus } binary
+                        when index is null && needed == FieldFact.Integer:
+                        return Value(
+                            binary.Left,
+                            scope,
+                            null,
+                            needed
+                        ) && Value(
+                            binary.Right,
+                            scope,
+                            null,
+                            needed
+                        );
+                    case Expr.List list when index is null && needed is FieldFact.ProperList or FieldFact.ReferenceList:
+                        if (needed == FieldFact.ReferenceList && !list.Items.All(item => Value(
+                            item,
+                            scope,
+                            null,
+                            FieldFact.Reference
+                        )))
+                        {
+                            return false;
+                        }
+
+                        if (list.Tail is not null)
+                        {
+                            return Value(
+                                list.Tail,
+                                scope,
+                                null,
+                                needed
+                            );
+                        }
+
+                        seeded = true;
+
+                        return true;
+                    case Expr.Literal { Value: Nil } when index is null && needed is FieldFact.ProperList or FieldFact.ReferenceList:
+                        seeded = true;
+
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+
+            bool Binding(
+                string name,
+                RecordProofScope scope,
+                int? index,
+                FieldFact needed
+            )
+            {
+                for (int cursor = scope.Prefix.Count - 1; cursor >= 0; cursor--)
+                {
+                    if (scope.Prefix[cursor] is Expr.Match { Pattern: Pattern.Variable bound } match && name == bound.Name)
+                    {
+                        return Value(
+                            match.Value,
+                            scope with { Prefix = scope.Prefix.Take(cursor).ToArray() },
+                            index,
+                            needed
+                        );
+                    }
+                }
+
+                for (int argument = 0; argument < scope.Clause.Patterns.Count; argument++)
+                {
+                    var pattern = scope.Clause.Patterns[argument];
+                    if (pattern is AliasPattern alias && TryReadPatternAlias(alias, out var whole, out var shape))
+                    {
+                        if (whole.Name == name)
+                        {
+                            return Input(
+                                scope.Function,
+                                argument,
+                                index,
+                                needed
+                            );
+                        }
+
+                        pattern = shape;
+                    }
+
+                    if (pattern is Pattern.Variable input && input.Name == name)
+                    {
+                        return Input(
+                            scope.Function,
+                            argument,
+                            index,
+                            needed
+                        );
+                    }
+
+                    if (index is null && pattern is Pattern.Tuple tuple)
+                    {
+                        int slot = Array.FindIndex(tuple.Items.ToArray(), item => item is Pattern.Variable variable && variable.Name == name);
+                        if (slot >= 0)
+                        {
+                            return Input(
+                                scope.Function,
+                                argument,
+                                slot,
+                                needed
+                            );
+                        }
+                    }
+
+                    if (index is null && needed is FieldFact.ProperList or FieldFact.ReferenceList
+                        && pattern is Pattern.List { Tail: Pattern.Variable tail } && tail.Name == name)
+                    {
+                        return Input(
+                            scope.Function,
+                            argument,
+                            null,
+                            needed
+                        );
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        private (Expr.Call Missing, Expr.Call Recur)? ReadRemoval(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                { Guard: null, Patterns: [Erlang.Pattern.Variable _, var nil], Body: Expr.Call { Function: AutoImportNames.Throw, Arguments.Count: 1 } missing },
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.List { Items: [Pattern.Variable same], Tail: Pattern.Variable tail }],
+                    Body: Expr.Variable result
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable target, Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest }],
+                    Body: Expr.List { Items: [Expr.Variable saved], Tail: Expr.Call { Module: null, DynamicRemote: false } recur }
+                }]
+                || !IsEmptyListPattern(nil) || !owner.ResolvesErlangBif(missing)
+                || key.Name != same.Name || tail.Name != result.Name || !DistinctBindings(key, tail)
+                || !DistinctBindings(target, head, rest) || head.Name != saved.Name
+                || recur.Function != function.Name || !MatchesVariables(recur.Arguments, target, rest))
+            {
+                return null;
+            }
+
+            return (missing, recur);
+        }
+
+        private bool TryEmitReferenceRemoval(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || ReadRemoval(function) is not { } plan
+                || ReadLiteralRaise(plan.Missing) is not { } failure
+                || !HasProjectedInput(
+                    function,
+                    1,
+                    null,
+                    FieldFact.ReferenceList
+                ))
+            {
+                return false;
+            }
+
+            int empty = Label();
+            int next = Label();
+            owner.EmitNonemptyList(1, empty);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            owner.Op(ExactEqualTest, LabelTag, next);
+            owner.EmitTypedRegister(2, ReferenceTypeBits);
+            owner.Operand(XRegisterTag, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(next);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(2, 0);
+            EmitBranchCall(plan.Recur, location);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(empty);
+            EmitLiteralRaise(failure, null);
+
+            return true;
+        }
+
+        private bool TryEmitProtectedListChange(FunctionDefinition function)
+        {
+            if (function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, AliasPattern alias], Body: Expr.Try
+                    {
+                        Clauses.Count: 0, After: null,
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match { Pattern: Pattern.Variable result, Value: Expr.Call { Module: null, DynamicRemote: false } change },
+                            Expr.Match
+                            {
+                                Pattern: Pattern.Variable changed, Value: Expr.RecordUpdate
+                                {
+                                    Value: Expr.Variable baseValue, Fields: [
+                                    { Value: Expr.Variable updated },
+                                    {
+                                        Value: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Minus or ErlangOperators.Plus,
+                                            Left: Expr.Variable previous, Right: Expr.Literal { Value: Integer delta }
+                                        } arithmetic
+                                    }]
+                                } update
+                            },
+                            Expr.Call finish]
+                        },
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [
+                            Pattern.Literal { Value: Atom exception }, Pattern.Literal reason, var stack]
+                                }], Body: Expr.Variable original
+                            }]
+                    }
+                }]
+                || !TryReadPatternAlias(alias, out var state, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] fields }
+                || update.Name != tag.Name || fields.Count != update.Arity || update.Arity >= RecordUpdateArityLimit
+                || state.Name != original.Name || state.Name != baseValue.Name || updated.Name != result.Name
+                || !IsWildcard(stack) || !MatchesVariables(finish.Arguments, changed) || !TryResolveOrdinaryCallTarget(finish, out _)
+                || !localFunctions.TryGetValue((change.Function, 2), out var worker)
+                || owner.IsDeclaredNative((worker.Name, worker.Arity)) || ReadRemoval(worker) is null)
+            {
+                return false;
+            }
+
+            int list = update.Fields[0].Index;
+            int count = update.Fields[1].Index;
+            if (list >= count || fields[list] is not Pattern.Variable items || fields[count] is not Pattern.Variable number
+                || !fields.Skip(1).Select((p, index) => index + 1 == list || index + 1 == count || IsWildcard(p)).All(valid => valid)
+                || !DistinctBindings(
+                    state,
+                    key,
+                    items,
+                    number,
+                    result,
+                    changed
+                )
+                || !MatchesVariables(change.Arguments, key, items) || previous.Name != number.Name
+                || !HasProvenRecordInput(
+                    function,
+                    1,
+                    tag.Name,
+                    fields.Count
+                )
+                || !HasProjectedInput(
+                    function,
+                    1,
+                    list,
+                    FieldFact.ProperList
+                )
+                || !HasProjectedInput(
+                    function,
+                    1,
+                    count,
+                    FieldFact.Integer
+                ))
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int propagate = Label();
+            owner.EmitTuplePart(1, list, 2);
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(1, 0);
+            owner.Op(TryEnter, YRegisterTag, 1);
+            owner.Operand(LabelTag, handler);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            var at = EmitBranchCall(change, location);
+            EmitSavedTuplePart(
+                0,
+                count,
+                XRegisterTag,
+                1
+            );
+            owner.EmitArithmeticLine(arithmetic.SourceLine, ref at);
+            EmitCheckedArithmetic(arithmetic.Operator, 2);
+            owner.EmitTypedRegister(1, IntegerTypeBits);
+            owner.LiteralOperand(delta);
+            owner.Operand(XRegisterTag, 1);
+            EmitOwnedRecordHeap(update.Arity + 1, 2);
+            EmitOwnedRecordUpdate(
+                update.Arity,
+                YRegisterTag,
+                0,
+                0,
+                [(list, XRegisterTag, 0, null), (count, XRegisterTag, 1, null)],
+                fieldTypes: new Dictionary<int, (int Type, long? Lower)>
+                {
+                    [list] = (ProperListTypeBits, null),
+                    [count] = (IntegerTypeBits, null)
+                }
+            );
+            EmitBranchCall(finish, at);
+            owner.Op(TryEnd, YRegisterTag, 1);
+            owner.EmitFrameReturn(2);
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, 1);
+            owner.Op(ExactEqualTest, LabelTag, propagate);
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.LiteralOperand(exception);
+            EmitColumnComparison(1, reason.Value, propagate);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(2);
+            Mark(propagate);
+            owner.Op(Raise, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+
+            return true;
+        }
+
         private bool TryEmitProjectedRecordBranches(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
@@ -2361,7 +2873,7 @@ internal sealed partial class BeamModuleCompiler
             return function.Arity switch
             {
                 1 => TryEmitProjectedMembershipChain(function) || TryEmitEmptyRecordForward(function),
-                2 => TryEmitProjectedRecordPipeline(function) || TryEmitRecordConsUpdates(function),
+                2 => TryEmitReferenceRemoval(function) || TryEmitProtectedListChange(function) || TryEmitProjectedRecordPipeline(function) || TryEmitRecordConsUpdates(function),
                 3 => TryEmitSavedListPrefixes(function) || TryEmitMappedListEffects(function) || TryEmitRecordScans(function),
                 _ => false
             };
@@ -3258,13 +3770,13 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable target, Fields: [
-                        {
-                            Value: Expr.Call
                             {
-                                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
-                                Arguments: [Expr.Variable reversed]
-                            } finish
-                        }]
+                                Value: Expr.Call
+                                {
+                                    Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                                    Arguments: [Expr.Variable reversed]
+                                } finish
+                            }]
                     } end
                 }
             ] || !DistinctBindings(

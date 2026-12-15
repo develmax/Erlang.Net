@@ -1,5 +1,7 @@
 # Next steps
 
+Use ownership and field facts before scheduling updates to counted queues. [Validation](validation/part-2387-field-proofs/README.md).
+
 Trace monitor references through lists in private record fields. [Validation](validation/part-2386-notified-products/README.md).
 
 Extend the proven pair continuation to callbacks between projection and the final consumer. [Validation](validation/part-2385-fallback-lifetimes/README.md).

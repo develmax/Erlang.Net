@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2387. Both cpc_list_rm/2 and cpc_handle_down/2 agree. [Validation](validation/part-2387-field-proofs/README.md).
+
 Part 2386. Both do_test_hard_purge/4 and do_test_soft_purge/4 agree. [Validation](validation/part-2386-notified-products/README.md).
 
 Part 2385. All 29 normalized functions of pubkey_os_cacerts now agree. [Validation](validation/part-2385-fallback-lifetimes/README.md).

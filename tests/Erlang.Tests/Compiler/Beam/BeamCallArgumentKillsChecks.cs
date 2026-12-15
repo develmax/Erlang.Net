@@ -17020,6 +17020,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReferenceQueue = "Prove the record field list before dropping the nil test and typing its head.";
+
+    private static void VerifyReferenceQueue()
+    {
+        const string source = """
+            -module(ref_queue).
+            -export([work/1,untrusted/2]).
+            -record(st,{items=[],count=0}).
+            work(Mode) ->
+                A = make_ref(),
+                B = make_ref(),
+                S = push(B,push(A,#st{})),
+                case Mode of
+                    hit -> remove(A,S);
+                    head -> remove(B,S);
+                    miss -> remove(not_a_ref,S)
+                end.
+            push(Value,#st{items=L,count=N}=S) ->
+                S#st{items=[Value|L],count=N+1}.
+            remove(V,#st{items=L,count=N}=Old) ->
+                try
+                    Result = delete(V,L),
+                    New = Old#st{items=Result,count=N-1},
+                    done(New)
+                catch
+                    throw:missing -> Old
+                end.
+            done(S) -> S.
+            delete(_,[]) -> throw(missing);
+            delete(V,[V|T]) -> T;
+            delete(V,[H|T]) -> [H|delete(V,T)].
+            untrusted(_,[]) -> throw(missing);
+            untrusted(V,[V|T]) -> T;
+            untrusted(V,[H|T]) -> [H|untrusted(V,T)].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "ref_queue.erl"));
+        var deletion = Body("delete");
+        var guarded = Body("remove");
+        if (deletion.Any(op => Opcode(op) == IsNil)
+            || !Body("untrusted").Any(op => Opcode(op) == IsNil)
+            || !Items(deletion.Single(op => Opcode(op) == ExactEqualTest), "Operands")
+                .Any(operand => operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int)
+            || Value(Items(guarded.First(op => Opcode(op) == Allocate), "Operands").First()) != 2)
+        {
+            throw new InvalidOperationException(WrongReferenceQueue);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongReferenceQueue);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24642,6 +24700,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectionMap();
         VerifyJoinedRetry();
         VerifyEffectPairs();
+        VerifyReferenceQueue();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
