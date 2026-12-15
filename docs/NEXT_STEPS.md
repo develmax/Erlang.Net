@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with the remaining 20 candidates and remaining multibranch call and map continuations. [Validation](validation/part-2243-shared-prefix/README.md).
+
 Continue with the remaining 20 candidates and common prefixes of alternative binary patterns. [Validation](validation/part-2242-dynamic-suffix/README.md).
 
 Continue with the remaining 20 candidates and shared binary match contexts. [Validation](validation/part-2241-measured-list-folds/README.md).

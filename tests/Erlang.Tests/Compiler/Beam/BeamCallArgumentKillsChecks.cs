@@ -14708,6 +14708,70 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedSuffix = "Shared binary clauses must use one prefix match and retain their separate failure tests.";
+
+    private static void VerifySharedSuffix()
+    {
+        const string source = """
+            -module(shared_suffix).
+            -export([run/1]).
+            -record(packet,{kind,body}).
+            run(Input) ->
+                case classify(Input) of
+                    {error,_}=Failure -> Failure;
+                    Binary -> decode(Binary)
+                end.
+            classify(B) when is_binary(B) -> B;
+            classify(_) -> {error,not_binary}.
+            decode(B) ->
+                Size=byte_size(B)-1,
+                case B of
+                    <<Raw:Size/binary,0:8>> -> decode(Raw);
+                    <<Raw:Size/binary,Type:8>> when Type =:= 7 orelse Type =:= 5 orelse Type =:= 9 ->
+                        case byte_size(Raw) > 3 of
+                            true -> {failed,{overflow,byte_size(Raw)}};
+                            false -> #packet{kind=Type,body=Raw}
+                        end;
+                    _ -> empty
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "shared_suffix.erl"));
+        var decode = Body("decode");
+        if (decode.Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || decode.Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
+            || decode.Count(op => Opcode(op) == GetBinarySegment) != 1
+            || decode.Count(op => Opcode(op) == BinaryMatch) != 3
+            || decode.Count(op => Opcode(op) == SelectValue) != 1
+            || decode.Count(op => Opcode(op) == GcBifOne) != 2
+            || !HasTypedSize(decode))
+        {
+            throw new InvalidOperationException(WrongSharedSuffix);
+        }
+
+        string partial = source.Replace("{error,_}=Failure", "{other,_}=Failure", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(partial, "shared_suffix.erl"));
+        if (HasTypedSize(Body("decode")))
+        {
+            throw new InvalidOperationException(WrongSharedSuffix);
+        }
+
+        static bool HasTypedSize(object[] body)
+        {
+            var operand = Items(body.First(op => Opcode(op) == GcBifOne), "Operands").ElementAt(3);
+
+            return operand.GetType().GetProperty("TypeIndex")!.GetValue(operand) is int;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSizedSuffix = "A checked dynamic suffix must keep the original match value and avoid a frame.";
 
     private static void VerifySizedSuffix()
@@ -16118,6 +16182,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDefaultTransfer();
         VerifyMeasuredPairs();
         VerifySizedSuffix();
+        VerifySharedSuffix();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

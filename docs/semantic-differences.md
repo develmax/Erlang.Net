@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2243 proves a binary remainder after earlier alternatives consume all competing tags. [Validation](validation/part-2243-shared-prefix/README.md).
+
 Part 2242 uses the bit_size success edge for a known match context. The input stays live for badmatch. [Validation](validation/part-2242-dynamic-suffix/README.md).
 
 Part 2241 keeps the original tuple check for an exposed parameter and the badmatch edge for unknown callback results. [Validation](validation/part-2241-measured-list-folds/README.md).

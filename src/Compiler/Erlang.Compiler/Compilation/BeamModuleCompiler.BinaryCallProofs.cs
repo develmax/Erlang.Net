@@ -13,7 +13,8 @@ internal sealed partial class BeamModuleCompiler
             bool trackGuardedBinaryInputs = false,
             bool trackBinaryConstructors = false,
             int inputIndex = 0,
-            bool trackTaggedResults = false
+            bool trackTaggedResults = false,
+            bool trackRemainders = false
         )
         {
             if (owner.ModuleOptimizationDisabled)
@@ -219,6 +220,12 @@ internal sealed partial class BeamModuleCompiler
                                         branchScope.Add(projected);
                                     }
 
+                                    if (trackRemainders && branch.Patterns is [Pattern.Variable candidate]
+                                        && !IsWildcard(candidate) && HasBinaryRemainder(decision, branch, entry))
+                                    {
+                                        branchScope.Add(candidate.Name);
+                                    }
+
                                     if (trackTaggedResults && branch.Patterns is [var expected])
                                     {
                                         AddBinaryResultFields(decision.Value, expected, branchScope);
@@ -417,6 +424,101 @@ internal sealed partial class BeamModuleCompiler
                     && segment.Value is Pattern.Variable { Name: not VariableScopeNames.Wildcard } capture)
                 {
                     binaries.Add(capture.Name);
+                }
+            }
+        }
+
+        // Once an unguarded tag test has consumed all non-binary
+        // alternatives of a producer, later arms inherit the binary fact.
+        // Catch results participate in the same join as normal returns.
+        private bool HasBinaryRemainder(Expr.Case decision, Clause branch, Clause? entry)
+        {
+            if (entry is null || decision.Value is not Expr.Call call || !HasOrdinaryClosedTryTarget(call)
+                || call.Arguments.Any(arg => arg is not (Expr.Variable or Expr.Literal)))
+            {
+                return false;
+            }
+
+            var excluded = new HashSet<(string Tag, int Arity)>();
+            foreach (Clause previous in decision.Clauses.TakeWhile(row => !ReferenceEquals(row, branch)))
+            {
+                if (previous.Guard is not null || previous.Patterns is not [var pattern])
+                {
+                    continue;
+                }
+
+                if (pattern is AliasPattern alias)
+                {
+                    if (!TryReadPatternAlias(alias, out var name, out var shape)
+                        || !FreshAlias(name.Name))
+                    {
+                        continue;
+                    }
+
+                    pattern = shape;
+                }
+
+                if (pattern is Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple
+                    && tuple.Items.Skip(1).All(IsWildcard))
+                {
+                    excluded.Add((tag.Name, tuple.Items.Count));
+                }
+            }
+
+            return excluded.Count != 0 && localFunctions[(call.Function, call.Arguments.Count)].Clauses.All(CheckBranch);
+
+            bool FreshAlias(string name)
+            {
+                if (entry.Patterns.Any(pattern => Semantics.Variables(pattern).Contains(name)))
+                {
+                    return false;
+                }
+
+                if (ReferenceEquals(entry.Body, decision))
+                {
+                    return true;
+                }
+
+                return entry.Body is Expr.Sequence { Items: [.., var final] } sequence
+                    && ReferenceEquals(final, decision)
+                    && sequence.Items.SkipLast(1).All(item => item is Expr.Match { Pattern: Pattern.Variable variable } binding
+                        && variable.Name != name && !LocalFunctionEntries.Walk(binding.Value).OfType<Expr.Match>()
+                            .Any(nested => Semantics.Variables(nested.Pattern).Contains(name)));
+            }
+
+            bool CheckBranch(Clause row)
+            {
+                if (row.Guard is not null && row.Body is Expr.Variable returned
+                    && PredicateConjuncts(row.Guard).OfType<Expr.Call>()
+                        .Any(test => IsDirectStateBif(test, AutoImportNames.IsBinary, returned.Name)))
+                {
+                    return true;
+                }
+
+                return CheckResult(row.Body);
+            }
+
+            bool CheckResult(Expr result)
+            {
+                switch (result)
+                {
+                    case Expr.Sequence { Items: [.., var last] }:
+                        return CheckResult(last);
+                    case Expr.Try attempt:
+                        return (attempt.Clauses.Count == 0 ? CheckResult(attempt.Body) : attempt.Clauses.All(CheckBranch))
+                            && attempt.Catches.All(CheckBranch);
+                    case Expr.Case selection:
+                        return selection.Clauses.All(CheckBranch);
+                    case Expr.RecordConstruction record:
+                        return CheckResult(RecordExpressions.Create(record));
+                    case Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, ..] } tuple:
+                        return excluded.Contains((tag.Name, tuple.Items.Count));
+                    case Expr.Literal { Value: TupleTerm { Items: [Atom name, ..] } literal }:
+                        return excluded.Contains((name.Name, literal.Items.Count));
+                    case Expr.Literal { Value: BitString { IsBinary: true } }:
+                        return true;
+                    default:
+                        return false;
                 }
             }
         }

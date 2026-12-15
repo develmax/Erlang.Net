@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=shared_suffix,
+code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+empty=M:run(<<>>),empty=M:run(<<0,0>>),
+empty=M:run(<<1,6,0>>),{error,not_binary}=M:run(bad),
+{packet,5,<<>>}=M:run(<<5>>),
+{packet,7,<<0,1,2>>}=M:run(<<0,1,2,7,0,0>>),
+{failed,{overflow,4}}=M:run(<<1,2,3,4,9>>),
+io:format("ok~n"),halt().

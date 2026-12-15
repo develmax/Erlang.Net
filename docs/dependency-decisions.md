@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2243 reuses binary entry facts and binary command emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2243-shared-prefix/README.md).
+
 Part 2242 reuses integer operand and binary command emission with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2242-dynamic-suffix/README.md).
 
 Part 2241 reuses closed argument and fixed tuple analysis with Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen as references. No dependency change. [Validation](validation/part-2241-measured-list-folds/README.md).
