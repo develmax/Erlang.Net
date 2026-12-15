@@ -14814,6 +14814,94 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongStateDispatch = "Retain distinct record update and callback failure edges across state dispatch.";
+
+    private static void VerifyStateDispatch()
+    {
+        const string source = """
+            -module(event_state).
+            -export([ask/3,notice/2,respond/2,respond/3]).
+            -record(ctx,{m,addr,renew,forward,old,id,data,server}).
+            ask(id,_,#ctx{id=P}=C) -> {reply,P,C};
+            ask(stop,_,C) -> {stop,normal,ok,C};
+            ask({again,{E,_,P,_}},_,#ctx{id=P}=C) -> {reply,wrap(E),C};
+            ask({again,{_,_,_,Msg}},_,#ctx{m=M,data=D}=C) ->
+                note(retry,run,[]),
+                {R,S}=M:respond(Msg,D),
+                {reply,R,C#ctx{data=S}};
+            ask(Msg,_,#ctx{old=true,m=M,data=D}=C) ->
+                {R,S}=M:respond(Msg,D),
+                {reply,R,C#ctx{data=S}};
+            ask(Msg,From,#ctx{m=M,data=D}=C) ->
+                case M:respond(Msg,From,D) of
+                    {reply,R,S} -> {reply,R,C#ctx{data=S}};
+                    {noreply,S} -> {noreply,C#ctx{data=S}};
+                    {stop,R,S} -> {stop,normal,R,C#ctx{data=S}}
+                end.
+            notice({lost,P,R},#ctx{renew=true,id=P,addr=A}=C) ->
+                note(lost,retry,[R,A]),
+                case renew(C) of
+                    {ok,Next,S} ->
+                        link(Next),
+                        put(next,Next),
+                        {noreply,C#ctx{id=Next,data=S}};
+                    Error ->
+                        note(fail,reason,[Error]),
+                        {stop,normal,C}
+                end;
+            notice({lost,P,R},#ctx{renew=false,id=P}=C) ->
+                note(closed,reason,[R]),
+                {stop,normal,C};
+            notice({lost,P,R},#ctx{server=P}=C) ->
+                {stop,{shutdown,R},C};
+            notice(Msg,#ctx{forward=true,m=M,data=D}=C) ->
+                case M:respond(Msg,D) of
+                    {noreply,S} -> {noreply,C#ctx{data=S}};
+                    {stop,S} -> {stop,normal,C#ctx{data=S}}
+                end;
+            notice(_,#ctx{}=C) -> {noreply,C}.
+            renew(#ctx{data=D}) -> get(D).
+            wrap({bad,_}=T) -> T;
+            wrap(E) -> {bad,E}.
+            note(A,B,C) -> put(log,{A,B,C}).
+            respond(broken,_) -> bad;
+            respond(M,D) -> {M,{M,D}}.
+            respond(stop2,F,D) -> {stop,F,D};
+            respond(M,F,D) -> {M,F,{M,D}}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "event_state.erl"));
+        var ask = Body("ask");
+        var notice = Body("notice");
+        if (ask.Count(i => Opcode(i) == UpdateRecord) != 5
+            || !ask.Zip(ask.Skip(1)).Any(pair => Opcode(pair.First) == TestArity && Opcode(pair.Second) == GetTupleElement
+                && Value(Items(pair.First, "Operands").Last()) == 4)
+            || ask.Count(i => Opcode(i) == BadMatch) != 2
+            || ask.Count(i => Opcode(i) == CaseEnd) != 1
+            || ask.Count(i => Opcode(i) == TrimFrame) != 1
+            || notice.Count(i => Opcode(i) == UpdateRecord) != 3
+            || notice.Count(i => Opcode(i) == TrimFrame) != 1
+            || notice.Count(i => Opcode(i) == CaseEnd) != 1)
+        {
+            throw new InvalidOperationException(WrongStateDispatch);
+        }
+
+        var guarded = source.Replace("ask(id,_,#ctx{id=P}=C) ->", "ask(id,_,#ctx{id=P}=C) when is_pid(P) ->", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(guarded, "event_state.erl"));
+        if (!Body("ask").Any(i => Opcode(i) == IsPid))
+        {
+            throw new InvalidOperationException(WrongStateDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedInit = "Separate the protected dynamic call from result validation and reuse the expired handler slot.";
 
     private static void VerifyCheckedInit()
@@ -18759,6 +18847,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRecordExit();
         VerifyLookupResult();
         VerifyCheckedInit();
+        VerifyStateDispatch();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2286 aligns ct_gen_conn handle_call/3 and handle_info/2. All 38 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2286-state-dispatch/README.md).
+
 Part 2285 aligns ct_gen_conn init/1. The complete image still differs. [Validation](validation/part-2285-protected-record-updates/README.md).
 
 Part 2284 aligns ct_gen_conn do_start/4. The complete image still differs. [Validation](validation/part-2284-guarded-replies/README.md).

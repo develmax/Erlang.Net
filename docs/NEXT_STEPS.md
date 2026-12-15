@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with edoc_macros and sys_core_alias among 14 candidates. [Validation](validation/part-2286-state-dispatch/README.md).
+
 Continue with ct_gen_conn handle_info/2 and handle_call/3 among 15 candidates. [Validation](validation/part-2285-protected-record-updates/README.md).
 
 Continue with ct_gen_conn protected initialization, handle_info/2 and handle_call/3 among 15 candidates. [Validation](validation/part-2284-guarded-replies/README.md).

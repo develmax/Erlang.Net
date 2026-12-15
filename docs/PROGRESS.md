@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2286 reached 1371/1649 normalized functions. Whole files reached 34/48 plus 802/802 controls, 836/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2286-state-dispatch/README.md).
+
 Part 2285 reached 1369/1649 normalized functions. Whole files remain 33/48 and 190/190 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2285-protected-record-updates/README.md).
 
 Part 2284 reached 1368/1649 normalized functions. Whole files remain 33/48 and 429/429 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2284-guarded-replies/README.md).

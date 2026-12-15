@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2286 schedules projections and state updates by reply shape. Only proven product paths may use the typed receiver. Distinct match errors preserve the triggering expression. [Validation](validation/part-2286-state-dispatch/README.md).
+
 Part 2285 ends protection before validating the reply and reuses the expired handler slot. Only the successful PID guard supplies a typed update. [Validation](validation/part-2285-protected-record-updates/README.md).
 
 Part 2284 preserves the failed case value when a record field is neither true nor false. Record fold proofs require the empty path and every successful reducer. [Validation](validation/part-2284-guarded-replies/README.md).

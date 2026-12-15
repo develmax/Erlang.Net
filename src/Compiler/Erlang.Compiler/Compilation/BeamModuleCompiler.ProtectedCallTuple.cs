@@ -59,7 +59,7 @@ internal sealed partial class BeamModuleCompiler
                 || !TryReadPatternAlias(alias, out var input, out var shape) || shape is not Erlang.Pattern.Tuple record
                 || IsWildcard(input) || input.Name != prior.Name || !IsEffectWildcard(trace) || tested.Name != kind.Name
                 || ReadRecordExit(record, invoke) is not { } plan || plan.Fields.Length < 3
-                || update.Name != plan.Tag.Name || update.Arity != record.Items.Count
+                || update.Name != plan.Tag.Name || update.Arity != record.Items.Count || update.Arity >= RecordUpdateArityLimit
                 || !IsUnaryEntryTest(guard, AutoImportNames.IsPid, pid) || !TryFoldSourceConstant(prefix, out var tag)
                 || !MatchesVariables(consume.Arguments, extra) || !IsOrdinaryEffect(consume)
                 || !TryResolveOrdinaryCallTarget(lookup, out _) || ReadConstantArguments(lookup.Arguments) is not { } constants
@@ -301,7 +301,8 @@ internal sealed partial class BeamModuleCompiler
 
         private List<Func<BeamSourceLocation, BeamSourceLocation>>? ReadProtectedRecordEffects(
             IEnumerable<Expr> expressions,
-            Erlang.Pattern.Variable? input
+            Erlang.Pattern.Variable? input,
+            int slot = 1
         )
         {
             var actions = new List<Func<BeamSourceLocation, BeamSourceLocation>>();
@@ -335,7 +336,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         if (literal is null)
                         {
-                            ReloadOutgoingY(1, register);
+                            ReloadOutgoingY(slot, register);
                         }
                         else
                         {

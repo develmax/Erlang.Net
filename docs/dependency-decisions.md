@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2286 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2286-state-dispatch/README.md).
+
 Part 2285 reuses field planning, protected calls, record updates and tuple arity selection against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2285-protected-record-updates/README.md).
 
 Part 2284 reuses the record result proof, field reader and constructor expansion against Apache-2.0 OTP lists, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2284-guarded-replies/README.md).
