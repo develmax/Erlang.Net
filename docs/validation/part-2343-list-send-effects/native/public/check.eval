@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(), M=application_master,
+code:unstick_mod(M),{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Server=spawn(fun Loop()->receive
+ {get_child,Tag,From}->From ! {Tag,{self(),demo}},Loop();
+ {stop,Tag,From}->From ! {Tag,ok}
+end end),
+{Server,demo}=M:get_child(Server),ok=M:stop(Server),error=M:get_child(Server),
+io:format("calls ok~n"),halt().

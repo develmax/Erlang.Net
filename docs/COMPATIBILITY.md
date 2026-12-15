@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2343 retains send order in recursive list comprehensions while discarding unused output cells. [Validation](validation/part-2343-list-send-effects/README.md).
+
 Part 2342 retains a checked tuple across linear calls and delays field reads until argument or pair construction. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
 
 Part 2341 applies private map proofs to entry projections and trims dead stack inputs after their final read. [Validation](validation/part-2341-recursive-map-inputs/README.md).

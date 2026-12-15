@@ -16355,6 +16355,39 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongSendRows = "Retain effects of discarded generators without constructing output cells.";
+
+    private static void VerifySendRows()
+    {
+        const string source = """
+            -module(send_rows).
+            -export([dispatch/1,collect/1,notify/1]).
+            dispatch(L) -> _ = [P ! {K,done} || {_,K,P} <- L], ok.
+            collect(L) -> [P ! {K,done} || {_,K,P} <- L].
+            notify(L) -> [P ! {K,ready} || {K,P} <- L], done.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "send_rows.erl"));
+        var collect = Body("-collect/1-lc$^0/1-0-");
+        if (!collect.Any(i => Opcode(i) == PutList)
+            || !collect.Any(i => Opcode(i) == AllocateHeap && Value(Items(i, "Operands").First()) == 1)
+            || new[] { "-dispatch/1-lc$^0/1-0-", "-notify/1-lc$^0/1-0-" }.Any(name =>
+                !Body(name).Any(i => Opcode(i) == TailLocalCallWithFrame)
+                || Body(name).Any(i => Opcode(i) == PutList)
+                || !Body(name).Any(i => Opcode(i) == TestArity)))
+        {
+            throw new InvalidOperationException(WrongSendRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTupleLifetime = "Delay checked tuple projections until the field is consumed across a call.";
 
     private static void VerifyTupleLifetime()
@@ -22117,6 +22150,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifySendRows();
         VerifyTupleLifetime();
         VerifyMapLoop();
         VerifyBranchInputs();

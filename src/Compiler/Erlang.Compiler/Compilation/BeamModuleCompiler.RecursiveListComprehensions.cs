@@ -1904,6 +1904,11 @@ internal sealed partial class BeamModuleCompiler
             return false;
         }
 
+        if (effect is Expr.Binary { Operator: ErlangOperators.Send } && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled)
+        {
+            return pattern is Pattern.Tuple && IsRecursiveListPattern(pattern);
+        }
+
         if (effect is Expr.Call { DynamicRemote: false } or Expr.Apply { Function: Expr.Variable })
         {
             return pattern is Pattern.Variable || pattern is Pattern.Tuple && IsRecursiveListPattern(pattern);
@@ -3506,6 +3511,131 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        // v3_core:lc_tq emits a recursive helper in both contexts.
+        // sys_core_fold discards the cons in effect context, never the
+        // send. Keep the tail in X0 on rejection and root it on success.
+        private bool TryEmitProjectedRowSend(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
+                || !function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Tuple row], Tail: Pattern.Variable tail }]
+                } first || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            bool discarded = first.Body is Expr.Sequence;
+            var operation = first.Body switch
+            {
+                Expr.Sequence { Items: [Expr.Binary effect, Expr.Call next] } => (effect, next),
+                Expr.List { Items: [Expr.Binary value], Tail: Expr.Call next } when function.RecursiveGenerator is not null => (value, next),
+                _ => default
+            };
+            if (operation.Item1 is not
+                {
+                    Operator: ErlangOperators.Send,
+                    Left: Expr.Variable receiver,
+                    Right: Expr.Tuple { Items: [Expr.Variable key, Expr.Literal payload] } message
+                } send || operation.Item2 is not { Module: null, Arguments: [Expr.Variable rest] } recurse
+                || recurse.Function != function.Name || rest.Name != tail.Name || receiver.Name == key.Name)
+            {
+                return false;
+            }
+
+            int target = -1;
+            int field = -1;
+            for (int index = 0; index < row.Items.Count; index++)
+            {
+                if (row.Items[index] is not Pattern.Variable variable)
+                {
+                    return false;
+                }
+
+                if (IsEffectWildcard(variable))
+                {
+                    continue;
+                }
+
+                if (variable.Name == receiver.Name && target < 0)
+                {
+                    target = index;
+                }
+                else if (variable.Name == key.Name && field < 0)
+                {
+                    field = index;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            if (field < 0 || target < 0)
+            {
+                return false;
+            }
+
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                1,
+                row.Items.Count,
+                skip
+            );
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, message.Items.Count + 1);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            SaveOutgoingX(0, 0);
+            owner.EmitTuplePart(1, field, 0);
+            owner.EmitTupleHeader(XRegisterTag, message.Items.Count);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(payload.Value);
+            owner.EmitTuplePart(1, target, 1);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            var current = location;
+            owner.EmitArithmeticLine(send.PreprocessorLine > 0 ? send.PreprocessorLine : send.SourceLine, ref current);
+            owner.instructions.WriteByte(Send);
+            if (discarded)
+            {
+                ReloadOutgoingY(0, 0);
+                owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, 1);
+                owner.Operand(LabelTag, entry);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+            }
+            else
+            {
+                owner.Op(Swap, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.Op(LocalCall, BeamWire.UnsignedTag, 1);
+                owner.Operand(LabelTag, entry);
+                owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.Op(PutList, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.EmitFrameReturn(1);
+            }
+
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 1);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitDiscardedRowCallback(FunctionDefinition function)
         {
             if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper

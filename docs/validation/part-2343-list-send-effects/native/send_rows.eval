@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=send_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),L=[{x,1,P},bad,{wrong,arity},{y,2,P}],ok=M:dispatch(L),
+Next=fun()->receive Msg->Msg after 0->none end end,{1,done}=Next(),{2,done}=Next(),none=Next(),
+done=M:notify([{a,P},{b,P},other]),{a,ready}=Next(),{b,ready}=Next(),
+[{1,done},{2,done}]=M:collect(L),{1,done}=Next(),{2,done}=Next(),
+try M:dispatch([{x,3,P}|bad]) of _->error(accepted) catch error:{bad_generator,bad}->ok end,
+{3,done}=Next(),try M:dispatch([{x,4,17},{x,5,P}]) of _->error(accepted) catch error:badarg->ok end,
+none=Next(),io:format("ok~n"),halt().

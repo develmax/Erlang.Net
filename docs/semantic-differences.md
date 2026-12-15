@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2343 distinguishes consumed and discarded sends. Strict patterns use their original mismatch path. [Validation](validation/part-2343-list-send-effects/README.md).
+
 Part 2342 handles linear tuple argument chains and returned pairs. Branches and protected regions are excluded from this rewrite. [Validation](validation/part-2342-tuple-projection-lifetimes/README.md).
 
 Part 2341 retains key failures and unknown map checks. The managed test decoder rejected an external fun literal accepted by ERTS. [Validation](validation/part-2341-recursive-map-inputs/README.md).
