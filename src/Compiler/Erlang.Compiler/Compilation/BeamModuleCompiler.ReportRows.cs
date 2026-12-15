@@ -6,6 +6,388 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record DispatchProjection(
+            Atom? Tag,
+            int Width,
+            int Field,
+            Expr.Call? Read,
+            Expr.Call? Tail
+        );
+
+        private bool TryEmitProjectedDispatchRows(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Arity != 3
+                || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses.Any(row => row.Guard is not null))
+                return false;
+
+            if (function.Clauses is [var first, var second])
+                return TryEmitMeasuredDispatch(first, second);
+
+            if (function.Clauses.Count < 5 || function.Clauses[^1] is not
+                {
+                    Patterns: [Erlang.Pattern.Variable request, Erlang.Pattern.Variable from, Erlang.Pattern.Variable ignored],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Call
+                        {
+                            Arguments: [Expr.Literal reason, Expr.Tuple
+                            {
+                                Items: [
+                            Expr.Literal context, Expr.Literal eventName, Expr.List { Tail: null } args]
+                            }]
+                        } report,
+                        Expr.Literal result]
+                    }
+                }
+                || !DistinctBindings(request, from) || !IsWildcard(ignored) && !DistinctBindings(request, from, ignored)
+                || !MatchesVariables(args.Items, request, from) || !TryResolveOrdinaryCallTarget(report, out _))
+                return false;
+
+            var products = new SortedDictionary<Atom, DispatchProjection>(MapKeyOrder);
+            var atoms = new SortedDictionary<Atom, DispatchProjection>(MapKeyOrder);
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (!IsWildcard(row.Patterns[1]))
+                    return false;
+
+                var state = row.Patterns[2];
+                if (row.Patterns[0] is Erlang.Pattern.Literal { Value: Atom atom }
+                    && state is Erlang.Pattern.Variable whole && !IsWildcard(whole)
+                    && row.Body is Expr.Variable identity && identity.Name == whole.Name)
+                {
+                    if (!atoms.TryAdd(atom, new(
+                        null,
+                        0,
+                        0,
+                        null,
+                        null
+                    )))
+                        return false;
+
+                    continue;
+                }
+
+                if (!ReadSingletonRecordPattern(
+                    state,
+                    out var tag,
+                    out int width,
+                    out int index,
+                    out var field
+                )
+                    || field is not Erlang.Pattern.Variable binding || IsWildcard(binding))
+                    return false;
+
+                if (row.Patterns[0] is Erlang.Pattern.Tuple
+                    {
+                        Items: [
+                        Erlang.Pattern.Literal { Value: Atom key }, Erlang.Pattern.Variable parameter]
+                    }
+                    && DistinctBindings(binding, parameter)
+                    && row.Body is Expr.Call { Module: null, Arguments: [Expr.Call read] } tail
+                    && MatchesVariables(read.Arguments, parameter, binding)
+                    && TryResolveOrdinaryCallTarget(read, out _)
+                    && TryResolveOrdinaryCallTarget(tail, out var module) && module is null)
+                {
+                    if (!products.TryAdd(key, new(
+                        tag,
+                        width,
+                        index,
+                        read,
+                        tail
+                    )))
+                        return false;
+                }
+                else if (row.Patterns[0] is Erlang.Pattern.Literal { Value: Atom code })
+                {
+                    var call = row.Body as Expr.Call;
+                    if (call is null ? row.Body is not Expr.Variable value || value.Name != binding.Name
+                        : !MatchesVariables(call.Arguments, binding) || !TryResolveOrdinaryCallTarget(call, out var target)
+                            || target != call.Module)
+                        return false;
+
+                    if (!atoms.TryAdd(code, new(
+                        tag,
+                        width,
+                        index,
+                        null,
+                        call
+                    )))
+                        return false;
+                }
+                else
+                    return false;
+            }
+
+            if (products.Count < 2 || atoms.Count < 2)
+                return false;
+
+            var pairs = products.Reverse().Select(p => (p.Key, p.Value, Entry: Label())).ToArray();
+            int scalar = Label();
+            var singles = atoms.Reverse().Select(p => (p.Key, p.Value, Entry: Label())).ToArray();
+            int other = Label();
+            owner.Op(IsTuple, LabelTag, scalar);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, other);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 3);
+            owner.EmitTuplePart(0, 1, 4);
+            owner.EmitMembershipSelect(3, other, pairs.Reverse().Select(p => ((Term)p.Key, p.Entry)));
+            foreach (var (_, row, entry) in pairs)
+            {
+                Mark(entry);
+                owner.EmitRecordTest(
+                    other,
+                    XRegisterTag,
+                    2,
+                    row.Tag!,
+                    row.Width
+                );
+                EmitFrameAllocation(5, 0);
+                owner.EmitTuplePart(2, row.Field, 1);
+                owner.MoveToX0(XRegisterTag, 4);
+                EmitBranchCall(row.Read!, location);
+                EmitTerminalCallTail(
+                    row.Tail!,
+                    null,
+                    true,
+                    0
+                );
+            }
+
+            Mark(scalar);
+            owner.EmitMembershipSelect(0, other, singles.Reverse().Select(p => ((Term)p.Key, p.Entry)));
+            foreach (var (_, row, entry) in singles)
+            {
+                Mark(entry);
+                if (row.Tag is { } tag)
+                {
+                    owner.EmitRecordTest(
+                        other,
+                        XRegisterTag,
+                        2,
+                        tag,
+                        row.Width
+                    );
+                    owner.EmitTuplePart(2, row.Field, 0);
+                }
+                else
+                    owner.MoveToX0(XRegisterTag, 2);
+
+                if (row.Tail is { } call)
+                {
+                    if (call.Module is not null)
+                        owner.EmitCallLine(call, location);
+
+                    EmitTerminalCallTail(
+                        call,
+                        call.Module,
+                        false,
+                        0
+                    );
+                }
+                else
+                    owner.instructions.WriteByte(Return);
+            }
+
+            Mark(other);
+            EmitDispatchReport(
+                reason,
+                context,
+                eventName,
+                report,
+                false
+            );
+            owner.EmitConstant(result.Value, 0);
+            owner.EmitFrameReturn();
+
+            return true;
+        }
+
+        private void EmitDispatchReport(
+            Expr.Literal reason,
+            Expr.Literal context,
+            Expr.Literal eventName,
+            Expr.Call report,
+            bool keepState
+        )
+        {
+            EmitFrameAllocation(2, keepState ? 1 : 0, keepState ? 6 : 8);
+            if (keepState)
+            {
+                SaveOutgoingX(1, 0);
+                EmitFormatCons(
+                    XRegisterTag,
+                    0,
+                    null,
+                    0,
+                    0
+                );
+            }
+            else
+            {
+                EmitFormatCons(
+                    XRegisterTag,
+                    1,
+                    null,
+                    0,
+                    1
+                );
+                EmitFormatCons(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1,
+                    0
+                );
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 3, 1);
+            owner.LiteralOperand(context.Value);
+            owner.LiteralOperand(eventName.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitConstant(reason.Value, 0);
+            EmitBranchCall(report, location);
+        }
+
+        private bool TryEmitMeasuredDispatch(Clause first, Clause second)
+        {
+            if (first is not
+                {
+                    Patterns: [Erlang.Pattern.Tuple product, Erlang.Pattern.Variable peer, AliasPattern alias],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable value, Value: Expr.Call
+                            {
+                                Arguments: [Expr.Variable key, Expr.Variable map]
+                            } read
+                        },
+                        Expr.Call
+                        {
+                            Arguments: [
+                            Expr.Binary { Operator: ErlangOperators.LessOrEqual, Left: Expr.Call size, Right: Expr.Variable limit },
+                            Expr.Variable kept, Expr.Tuple { Items: [Expr.Variable mode, Expr.Variable caller] },
+                            Expr.Variable original, Expr.Variable payload, Expr.Variable time, Expr.Variable whole]
+                        } next]
+                    }
+                }
+                || !TryReadPatternAlias(alias, out var state, out var shape)
+                || !ReadSingletonRecordPattern(
+                    shape,
+                    out var tag,
+                    out int width,
+                    out int field,
+                    out var projected
+                )
+                || projected is not Erlang.Pattern.Variable data || !DistinctBindings(
+                    data,
+                    state,
+                    peer,
+                    value
+                )
+                || ReadFreshRecordFields(product, [data.Name, state.Name, peer.Name, value.Name], out var request) is not { } fields
+                || !fields.TryGetValue(key.Name, out int keyField) || !fields.TryGetValue(limit.Name, out int boundField)
+                || !fields.TryGetValue(mode.Name, out int modeField) || !fields.TryGetValue(time.Name, out int timeField)
+                || !fields.TryGetValue(payload.Name, out int bodyField)
+                || map.Name != data.Name || original.Name != key.Name || kept.Name != value.Name
+                || caller.Name != peer.Name || whole.Name != state.Name || !MatchesVariables(size.Arguments, value)
+                || !TryResolveOrdinaryCallTarget(read, out _) || !TryResolveOrdinaryCallTarget(size, out var sizeModule)
+                || !TryResolveOrdinaryCallTarget(next, out var target) || target is not null
+                || second is not
+                {
+                    Patterns: [Erlang.Pattern.Variable arg, Erlang.Pattern.Variable sender, Erlang.Pattern.Variable current],
+                    Body: Expr.Tuple { Items: [Expr.Literal reply, Expr.Call fallback, Expr.Variable passed] }
+                }
+                || !DistinctBindings(arg, sender, current) || !MatchesVariables(
+                    fallback.Arguments,
+                    arg,
+                    sender,
+                    current
+                )
+                || passed.Name != current.Name || !TryResolveOrdinaryCallTarget(fallback, out _))
+                return false;
+
+            int other = Label();
+            owner.EmitRecordTest(
+                other,
+                XRegisterTag,
+                0,
+                request,
+                product.Items.Count
+            );
+            owner.EmitRecordTest(
+                other,
+                XRegisterTag,
+                2,
+                tag,
+                width
+            );
+            EmitFrameAllocation(3, 5);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(1, 3);
+            SaveOutgoingX(0, 4);
+            owner.EmitTuplePart(2, field, 1);
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, keyField);
+            owner.Operand(YRegisterTag, 1);
+            ReloadOutgoingY(1, 0);
+            var at = EmitBranchCall(read, location);
+            SaveOutgoingX(0, 0);
+            EmitBranchCall(size, at);
+            EmitOwnedRecordHeap(3, 1);
+            EmitSavedRecordField(4, modeField, 1);
+            EmitSavedRecordField(4, boundField, 2);
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.GreaterOrEqual, 2));
+            owner.Operand(XRegisterTag, 2);
+            if (sizeModule is null && localFunctions.TryGetValue((size.Function, 1), out var fn)
+                && !owner.IsDeclaredNative((size.Function, 1))
+                && fn.Clauses is [{ Body: Expr.Call { Function: AutoImportNames.Length, Arguments.Count: 1 } length }]
+                && owner.ResolvesErlangBif(length))
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    0,
+                    ListLengthTypeMaximum
+                );
+            else
+                owner.Operand(XRegisterTag, 0);
+
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 3);
+            EmitSavedRecordField(4, bodyField, 4);
+            EmitSavedRecordField(4, timeField, 5);
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(1, 3);
+            ReloadOutgoingY(2, 6);
+            EmitTerminalCallTail(
+                next,
+                null,
+                true,
+                5
+            );
+            Mark(other);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(2, 0);
+            EmitBranchCall(fallback, location);
+            EmitOwnedRecordHeap(4, 1);
+            owner.EmitTupleHeader(XRegisterTag, 3, 0);
+            owner.LiteralOperand(reply.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+
+            return true;
+        }
+
         private sealed record ReportColumn(Expr.Call Call, Term Format, Expr.Call? Size);
 
         private sealed record ReportRow(

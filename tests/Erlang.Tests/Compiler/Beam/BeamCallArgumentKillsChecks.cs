@@ -14708,6 +14708,141 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRequestFrame = "Correlated receives must scan early replies and retire slots after the last dependent call.";
+
+    private static void VerifyTimedRequest()
+    {
+        const string source = """
+            -module(timed_request).
+            -export([wait_for/3,start/2,finish/2,each/2]).
+            -record(box,{extra,n,active,names,tail}).
+            wait_for(Token,Work,Limit) ->
+                Timer=prepare(Token,Limit),
+                Ref=erlang:monitor(process,timed_request),
+                receive
+                    {Token,yes} ->
+                        release(Timer),
+                        erlang:demonitor(Ref,[flush]),
+                        {success,run(Work)};
+                    {Token,expired=T} -> T;
+                    {'DOWN',Ref,process,_Pid,_Reason}=Msg -> Msg
+                end.
+            prepare(X,Y) -> {X,Y}.
+            release(T) -> put(timer,T).
+            run(X) -> {ran,X}.
+            each(N,List) -> walk(fun(X) -> put(seen,X) end,N-2,List).
+            walk(_,0,_) -> done;
+            walk(F,N,L) ->
+                F(lists:last(L)),
+                walk(F,N-1,lists:droplast(L)).
+            start({P,K,X,Y},#box{}=Box) ->
+                add(X>=Y,Y,{P,X},K,X,Y,Box).
+            add(false,_,_,_,_,_,S) -> {denied,limit,S};
+            add(true,T,From,Name,Req,Delay,#box{n=N,active=A,names=B}=S) ->
+                R=make_ref(),
+                W=worker(R,Req,prepare(Delay,T)),
+                M=erlang:monitor(process,W),
+                {ok,S#box{n=N+2,active=put_item(M,{Name,convert(From)},A),names=put_item(Name,combine(T,{W,R}),B)}}.
+            worker(_,_,_) -> self().
+            put_item(K,V,D) -> maps:put(K,V,D).
+            combine(T,P) -> {T,P}.
+            convert({keep,_}=X) -> X;
+            convert({drop=D,From}) -> erlang:put(From,done),D.
+            finish({closed,R,worker,Pid,Reason},#box{n=N,active=A,names=B}=S) ->
+                {K,Who}=lookup(R,A),
+                notify(Who,run(Reason)),
+                S#box{n=N-2,active=maps:remove(R,A),names=done(lookup(K,B),Pid,Reason,K,B)};
+            finish(Msg,S) ->
+                erlang:put(warning,{bad,event,[Msg]}),
+                S.
+            notify(Who,Val) -> put(seen,{Who,Val}).
+            done(_,_,_,K,B) -> maps:remove(K,B).
+            lookup(K,D) -> maps:get(K,D).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "timed_request.erl"));
+        if (Body("wait_for").Count(op => Opcode(op) == ReceiveMarkerClear) != 3
+            || Body("wait_for").Any(op => Opcode(op) == ReceiveMarkerUse)
+            || !Body("wait_for").Any(op => Opcode(op) == SelectTupleArity)
+            || Body("add").Count(op => Opcode(op) == TrimFrame) != 3
+            || Body("finish").Count(op => Opcode(op) == TrimFrame) != 1
+            || Body("walk").Any(op => Opcode(op) is CallFun or CallFunTyped)
+            || !Body("walk").Any(op => Opcode(op) == TrimFrame)
+            || !Body("convert").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongRequestFrame);
+        }
+
+        var open = source.Replace("each/2]", "each/2,convert/1,walk/3]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(open, "timed_request.erl"));
+        if (!Body("convert").Any(op => Opcode(op) == TestArity)
+            || !Body("walk").Any(op => Opcode(op) is CallFun or CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongRequestFrame);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongProjectedDispatch = "Only distinct keys can share a dispatch table and a common report continuation.";
+
+    private static void VerifyProjectedDispatch()
+    {
+        const string source = """
+            -module(projected_dispatch).
+            -export([handle/3,warn/2]).
+            handle({job,T,K,V,Limit,Time},From,{state,_,_,D}=S) ->
+                R=read(K,D),
+                queue(size_of(R)=<Limit,R,{T,From},K,V,Time,S);
+            handle(Req,From,S) ->
+                {response,route(Req,From,S),S}.
+            route({check,K},_,{state,_,_,D}) -> size_of(read(K,D));
+            route(copy,_,S) -> S;
+            route(length,_,{state,X,_,_}) -> lists:reverse(X);
+            route({get,K},_,{state,_,_,D}) -> payload(read(K,D));
+            route(index,_,{state,_,N,_}) -> N;
+            route(keys,_,{state,_,_,D}) -> all(D);
+            route(Req,From,_) ->
+                ?MODULE:warn(unhandled,{event,request,[Req,From]}),
+                rejected.
+            queue(A,B,C,D,E,F,G) -> {A,B,C,D,E,F,G}.
+            read(K,D) -> maps:get(K,D,[]).
+            size_of(R) -> length(R).
+            payload(R) -> {found,R}.
+            all(D) -> maps:keys(D).
+            warn(A,B) -> put(warning,{A,B}).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "projected_dispatch.erl"));
+        if (Value(Items(Body("handle").First(op => Opcode(op) == Allocate), "Operands").First()) != 5
+            || Body("route").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("route").Count(op => Opcode(op) == TestArity) != 1)
+        {
+            throw new InvalidOperationException(WrongProjectedDispatch);
+        }
+
+        var duplicate = source.Replace("{get,K},_,{state,_,_,D}", "{check,K},_,{other,_,_,D}", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(duplicate, "projected_dispatch.erl"));
+        if (Body("route").Count(op => Opcode(op) == SelectValue) == 2)
+        {
+            throw new InvalidOperationException(WrongProjectedDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCountedTransfer = "Checked projection and arithmetic must run before forwarding the remaining queue.";
 
     private static void VerifyCountedTransfer()
@@ -16722,6 +16857,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyChoiceDomain();
         VerifyDeferredCalls();
         VerifyCountedTransfer();
+        VerifyProjectedDispatch();
+        VerifyTimedRequest();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

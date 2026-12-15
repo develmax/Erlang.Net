@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the 18 different candidates with common guarded list scans and callback frames. Retain all 832 matches as controls for the broader gate. [Validation](validation/part-2253-correlated-dispatch/README.md).
+
 Continue with the remaining 19 candidates with callback and record state transitions. [Validation](validation/part-2252-counted-transfers/README.md).
 
 Continue with the remaining 19 candidates with timer and callback control flow. [Validation](validation/part-2251-deferred-transfers/README.md).
