@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2311 aligns ttb_et collect_return_info/3. All 32 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2311-record-stack-joins/README.md).
+
 Part 2310 aligns ttb_et calltrace_filter/4. The complete image still differs. [Validation](validation/part-2310-record-callback-dispatch/README.md).
 
 Part 2309 aligns two ttb_et functions. The complete image still differs. [Validation](validation/part-2309-captured-receive-tails/README.md).

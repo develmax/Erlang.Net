@@ -237,7 +237,7 @@ internal sealed partial class BeamModuleCompiler
             if (plan.Remote)
             {
                 EmitUnaryGuardInstruction(AutoImportNames.Node, 0);
-                owner.EmitTypedRegister(endpoint, PidTypeBits | IdentifierPortTypeBit | ReferenceTypeBits, registerTag: YRegisterTag);
+                owner.EmitTypedRegister(endpoint, IdentifierTypeBits, registerTag: YRegisterTag);
                 owner.Operand(XRegisterTag, 1);
                 EmitFormatCons(
                     XRegisterTag,

@@ -1,0 +1,10 @@
+[Path]=init:get_plain_arguments(),M=row_stack,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+F=fun(E,D)->M:fold(E,D,self()) end, Pop=fun()->receive X->X after 100->error(empty) end end,
+D=dict:new(),D=F(other,D),O={row,k,open,[{key,prev}]},Z={row,k,done,[]},S={row,k,start,[{key,now},{fallback,alt}]},
+D=F(S,D),{row,k,start,[_,_,{result,absent}]}=Pop(),
+P=F(O,D),Q=F(Z,P),[Z,O]=dict:fetch(k,Q),
+[]=dict:fetch(k,F(S,Q)),{row,k,open,[{key,prev},{after_key,now}]}=Pop(),{row,k,done,[{before_key,prev}]}=Pop(),{row,k,start,[_,_,{result,prev}]}=Pop(),
+[]=dict:fetch(k,F(S,P)),{row,k,open,[_,{after_key,now}]}=Pop(),{row,k,start,[_,_,{result,prev}]}=Pop(),
+[invalid]=dict:fetch(k,F(S,F(Z,dict:store(k,[invalid],D)))),{row,k,done,[{before_key,alt}]}=Pop(),{row,k,start,[_,_,{result,alt}]}=Pop(),
+try F(S,F({row,k,done,bad},D)) of _->halt(2) catch error:badarg->ok end,
+io:format("ok~n"),halt().

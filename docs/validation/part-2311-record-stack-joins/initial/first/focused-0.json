@@ -1,0 +1,294 @@
+{
+  "Partial": true,
+  "SelectedCount": 47,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/admits-variable-list-heads-in-mixed-atom-record-entries",
+    "compiler/beam/checked-nested-list-payload-feeds-cons-in-registers",
+    "compiler/beam/checks-caught-list-heads-before-allocating-the-frame",
+    "compiler/beam/checks-list-head-record-before-owned-frame",
+    "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+    "compiler/beam/compares-a-closed-list-head-pattern-as-one-literal",
+    "compiler/beam/empty-record-update-preserves-check",
+    "compiler/beam/filters-proven-tuple-list-before-allocating",
+    "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+    "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+    "compiler/beam/forwards-a-terminal-cons-to-its-record-update",
+    "compiler/beam/forwards-checked-call-pair-across-record-update",
+    "compiler/beam/forwards-nested-record-update-between-owned-registers",
+    "compiler/beam/forwards-record-update-into-outgoing-call-argument",
+    "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+    "compiler/beam/frames-the-continuing-record-branch",
+    "compiler/beam/keeps-caught-list-head-in-its-outgoing-register",
+    "compiler/beam/keeps-closure-and-fused-append-helper-ordinals",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-nested-list-helper-in-lexical-owner",
+    "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+    "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+    "compiler/beam/lifts-comprehensions-with-bound-append-tails",
+    "compiler/beam/orders-appended-literal-tail-arguments",
+    "compiler/beam/orders-nested-list-generator-siblings",
+    "compiler/beam/ordinary-append-comprehension",
+    "compiler/beam/places-heap-before-frameless-list-head-return",
+    "compiler/beam/plans-deferred-tuple-list-arguments",
+    "compiler/beam/reallocates-owned-record-update-branches",
+    "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+    "compiler/beam/retains-only-the-needed-recursive-list-head",
+    "compiler/beam/reuses-checked-tuple-head-before-list-append",
+    "compiler/beam/reuses-matched-tuple-in-ordered-list-head",
+    "compiler/beam/schedules-an-independent-stack-field-before-a-list-head",
+    "compiler/beam/schedules-checked-tuple-list-projections",
+    "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+    "compiler/beam/shares-equivalent-tagged-list-head-continuations",
+    "compiler/beam/shortens-catch-after-proven-append-preparation",
+    "compiler/beam/stages-nested-append-constructors-after-prerequisites",
+    "compiler/beam/terminal-record-update-exact-x-roots",
+    "compiler/beam/tuple-list-generator-checks-before-recursing",
+    "compiler/beam/uses-binary-append-unit-floor",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+    "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+    "compiler/beam/uses-tuple-record-update-field-failure-location"
+  ],
+  "Passed": 47,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 4847
+    },
+    {
+      "Name": "compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 431
+    },
+    {
+      "Name": "compiler/beam/lifts-comprehensions-with-bound-append-tails",
+      "Status": "Passed",
+      "Milliseconds": 643
+    },
+    {
+      "Name": "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "compiler/beam/reallocates-owned-record-update-branches",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/beam/forwards-record-update-into-outgoing-call-argument",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+      "Status": "Passed",
+      "Milliseconds": 296
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 187
+    },
+    {
+      "Name": "compiler/beam/forwards-checked-call-pair-across-record-update",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/forwards-nested-record-update-between-owned-registers",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/keeps-nested-list-helper-in-lexical-owner",
+      "Status": "Passed",
+      "Milliseconds": 360
+    },
+    {
+      "Name": "compiler/beam/filters-proven-tuple-list-before-allocating",
+      "Status": "Passed",
+      "Milliseconds": 224
+    },
+    {
+      "Name": "compiler/beam/stages-nested-append-constructors-after-prerequisites",
+      "Status": "Passed",
+      "Milliseconds": 115
+    },
+    {
+      "Name": "compiler/beam/orders-nested-list-generator-siblings",
+      "Status": "Passed",
+      "Milliseconds": 550
+    },
+    {
+      "Name": "compiler/beam/checks-list-head-record-before-owned-frame",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/reuses-matched-tuple-in-ordered-list-head",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/beam/ordinary-append-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 327
+    },
+    {
+      "Name": "compiler/beam/keeps-closure-and-fused-append-helper-ordinals",
+      "Status": "Passed",
+      "Milliseconds": 185
+    },
+    {
+      "Name": "compiler/beam/compares-a-closed-list-head-pattern-as-one-literal",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/schedules-checked-tuple-list-projections",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/schedules-an-independent-stack-field-before-a-list-head",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/forwards-a-terminal-cons-to-its-record-update",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "compiler/beam/keeps-caught-list-head-in-its-outgoing-register",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "compiler/beam/shortens-catch-after-proven-append-preparation",
+      "Status": "Passed",
+      "Milliseconds": 143
+    },
+    {
+      "Name": "compiler/beam/plans-deferred-tuple-list-arguments",
+      "Status": "Passed",
+      "Milliseconds": 105
+    },
+    {
+      "Name": "compiler/beam/admits-variable-list-heads-in-mixed-atom-record-entries",
+      "Status": "Passed",
+      "Milliseconds": 146
+    },
+    {
+      "Name": "compiler/beam/terminal-record-update-exact-x-roots",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/empty-record-update-preserves-check",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/retains-only-the-needed-recursive-list-head",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/shares-equivalent-tagged-list-head-continuations",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/checked-nested-list-payload-feeds-cons-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/beam/lifts-checked-record-updates-in-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/reuses-checked-tuple-head-before-list-append",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/beam/places-heap-before-frameless-list-head-return",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/checks-caught-list-heads-before-allocating-the-frame",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 14285
+    },
+    {
+      "Name": "compiler/beam/uses-binary-append-unit-floor",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/orders-appended-literal-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/beam/frames-the-continuing-record-branch",
+      "Status": "Passed",
+      "Milliseconds": 30
+    }
+  ]
+}

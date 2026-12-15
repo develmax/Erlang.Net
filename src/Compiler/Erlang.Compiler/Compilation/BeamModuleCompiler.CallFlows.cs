@@ -10,6 +10,8 @@ internal sealed partial class BeamModuleCompiler
     private const int PidTypeBits = 0x0100;
     private const int PortTypeBits = 0x0200;
     private const int ReferenceTypeBits = 1 << 10;
+    // beam_types:lub/2 joins distinct identifier kinds to identifier.
+    private const int IdentifierTypeBits = PidTypeBits | PortTypeBits | ReferenceTypeBits;
     private const int FunTypeBits = 0x0010;
     private const int TypeUnitFlag = 1 << 15;
     private const int AnyTypeBits = 0x1fff;

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2311 reached 1422/1649 normalized functions. Whole files reached 37/48 plus 802/802 controls, 839/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2311-record-stack-joins/README.md).
+
 Part 2310 reached 1421/1649 normalized functions. Whole files remain 36/48 and 19/19 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2310-record-callback-dispatch/README.md).
 
 Part 2309 reached 1420/1649 normalized functions. Whole files remain 36/48 and 27/27 controls. Part 2303 measured 838/850 separately. [Validation](validation/part-2309-captured-receive-tails/README.md).

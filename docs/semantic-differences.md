@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2311 keeps the original tail for a failed second match and stages both record updates before either side effect. The OTP identifier join includes reference in the encoded mask. [Validation](validation/part-2311-record-stack-joins/README.md).
+
 Part 2310 preserves the whole lookup result on failed matches. Safe function calls depend on all incoming edges. [Validation](validation/part-2310-record-callback-dispatch/README.md).
 
 Part 2309 keeps the accepted payload after remove_message and validates the captured owner and the bound receive field. [Validation](validation/part-2309-captured-receive-tails/README.md).

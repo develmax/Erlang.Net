@@ -164,7 +164,7 @@ internal sealed partial class BeamModuleCompiler
             EmitOwnedRecordHeap(3, 1);
             owner.Op(BifOne, LabelTag, 0);
             owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Node, 1));
-            owner.EmitTypedRegister(0, PidTypeBits | PortTypeBits);
+            owner.EmitTypedRegister(0, IdentifierTypeBits);
             owner.Operand(XRegisterTag, 1);
             ReturnPair(0, 1);
             Mark(other);
@@ -975,6 +975,595 @@ internal sealed partial class BeamModuleCompiler
                     0
                 );
                 ReloadOutgoingY(callback, 2);
+            }
+        }
+
+        private sealed record AppendedField(Expr.Binary Append, Term Key, Pattern.Variable Result);
+
+        private static AppendedField? ReadAppendedField(
+            Expr step,
+            EventRecord shape,
+            int field,
+            Pattern.Variable record,
+            Pattern.Variable items,
+            Pattern.Variable value
+        )
+        {
+            if (step is not Expr.Match
+                {
+                    Pattern: Pattern.Variable result,
+                    Value: Expr.RecordUpdate
+                    {
+                        Value: Expr.Variable target,
+                        Fields: [
+                        {
+                            Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Append, Left: Expr.Variable list,
+                                Right: Expr.List { Tail: null, Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }] }
+                            } append
+                        } change]
+                    } update
+                }
+                || target.Name != record.Name || update.Name != shape.Tag.Name || update.Arity != shape.Count
+                || change.Index != field || list.Name != items.Name || item.Name != value.Name)
+            {
+                return null;
+            }
+
+            return new(append, key.Value, result);
+        }
+
+        private sealed record RecordStackBranch(
+            Atom Outer,
+            Atom[] Tags,
+            bool FromHead,
+            Expr.Call Compute,
+            AppendedField[] Changes,
+            Expr.Call[] Reports,
+            Expr.Call Store
+        );
+
+        private RecordStackBranch? ReadRecordStackBranch(
+            Clause clause,
+            EventRecord shape,
+            int selector,
+            int field,
+            Pattern.Variable key,
+            Pattern.Variable accumulator,
+            Pattern.Variable sink,
+            Pattern.Variable source,
+            Pattern.Variable mark
+        )
+        {
+            if (clause is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom outer }, Pattern.List { Tail: Pattern.Variable rest } list]
+                    }],
+                    Body: Expr.Sequence sequence
+                } || list.Items.Count is not (1 or 2) || sequence.Items.Count != list.Items.Count * 3 + 2)
+            {
+                return null;
+            }
+
+            var names = new List<Pattern.Variable> { shape.Alias!, key, accumulator, sink, source, mark, rest };
+            var rows = new List<Pattern.Variable>();
+            var tags = new List<Atom>();
+            foreach (var pattern in list.Items)
+            {
+                if (ReadSelectedRecordAlias(pattern, shape.Tag.Name, shape.Count) is not
+                    { Item: Pattern.Literal { Value: Atom tag } } selected || selected.Field != selector)
+                {
+                    return null;
+                }
+
+                tags.Add(tag);
+                names.Add(selected.State);
+                rows.Add(selected.State);
+            }
+
+            var steps = sequence.Items;
+            bool fromHead = steps[0] is Expr.Match { Value: Expr.RecordAccess };
+            if (!fromHead && rows.Count > 1
+                || steps[fromHead ? 1 : 0] is not Expr.Match { Pattern: Pattern.Variable value, Value: Expr.Call compute }
+                || !TryResolveOrdinaryCallTarget(compute, out _)
+                || steps[^1] is not Expr.Tuple { Items: [Expr.Variable returned, Expr.Call store] }
+                || !MatchesVariables(
+                    store.Arguments,
+                    key,
+                    rest,
+                    accumulator
+                ) || !TryResolveOrdinaryCallTarget(store, out _)
+                || returned.Name != value.Name)
+            {
+                return null;
+            }
+
+            names.Add(value);
+            var changes = new List<AppendedField>();
+            var reports = new List<Expr.Call>();
+            rows.Reverse();
+            for (int i = 0; i < rows.Count; i++)
+            {
+                bool useHead = fromHead && i == 0;
+                if (steps[useHead ? 0 : i * 2 + 1] is not Expr.Match
+                    {
+                        Pattern: Pattern.Variable items, Value: Expr.RecordAccess { Value: Expr.Variable input } read
+                    } || input.Name != rows[i].Name || read.Name != shape.Tag.Name || read.Arity != shape.Count || read.Index != field
+                    || i == 0 && !MatchesVariables(compute.Arguments, fromHead ? items : source)
+                    || ReadAppendedField(
+                        steps[2 * i + 2],
+                        shape,
+                        field,
+                        rows[i],
+                        items,
+                        useHead ? mark : value
+                    ) is not { } change
+                    || steps[rows.Count * 2 + 1 + i] is not Expr.Call report
+                    || !MatchesVariables(report.Arguments, sink, change.Result) || !TryResolveOrdinaryCallTarget(report, out _))
+                {
+                    return null;
+                }
+
+                names.Add(items);
+                names.Add(change.Result);
+                changes.Add(change);
+                reports.Add(report);
+            }
+
+            return DistinctBindings(names.ToArray())
+                ? new(
+                    outer,
+                    tags.ToArray(),
+                    fromHead,
+                    compute,
+                    changes.ToArray(),
+                    reports.ToArray(),
+                    store
+                )
+                : null;
+        }
+
+        private bool TryEmitRecordStackJoin(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: Expr.GuardAlternatives guard,
+                    Patterns: [var pushed, Pattern.Variable prior, Pattern.Variable ignored],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.Variable id, Expr.Fun
+                        {
+                            SelfName: null, Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Variable old],
+                                Body: Expr.List { Items: [Expr.Variable captured], Tail: Expr.Variable tail }
+                            }]
+                        } closure, Expr.List { Items: [Expr.Variable seed], Tail: null }, Expr.Variable passed]
+                    } push
+                },
+                {
+                    Guard: null, Patterns: [AliasPattern alias, Pattern.Variable acc, Pattern.Variable sink],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match { Pattern: Pattern.Variable mark, Value: Expr.Call { Arguments: [Expr.Variable values] } compute },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable selected, Pattern.Variable next] },
+                            Value: Expr.Case
+                            {
+                                Value: Expr.Call lookup, Clauses: [var both, var single, var other,
+                                {
+                                    Guard: null, Patterns: [Pattern.Variable discard],
+                                    Body: Expr.Tuple { Items: [Expr.Literal missing, Expr.Variable same] }
+                                }]
+                            }
+                        },
+                            var update, Expr.Call send, Expr.Variable returned]
+                    }
+                },
+                { Guard: null, Patterns: [_, Pattern.Variable unchanged, _], Body: Expr.Variable result } fallback]
+                || !HasUnconditionalParameters(fallback) || IsWildcard(unchanged) || unchanged.Name != result.Name
+                || ReadEventRecord(pushed) is not { Alias: { } original, Fields.Count: 2 } shape
+                || shape.Count >= RecordUpdateArityLimit || !shape.Fields.TryGetValue(id.Name, out int keyField)
+                || IsWildcard(prior) || prior.Name == original.Name || shape.Fields.ContainsKey(prior.Name)
+                || !IsWildcard(ignored) && (ignored.Name == prior.Name || ignored.Name == original.Name || shape.Fields.ContainsKey(ignored.Name))
+                || !DistinctBindings(old, original, prior) || shape.Fields.ContainsKey(old.Name)
+                || captured.Name != original.Name || old.Name != tail.Name || seed.Name != original.Name || passed.Name != prior.Name
+                || !TryResolveOrdinaryCallTarget(push, out var target)
+                || !TryReadPatternAlias(alias, out var record, out var matched)
+                || matched is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple
+                || !tag.Equals(shape.Tag) || tuple.Items.Count != shape.Count || tuple.Items[keyField] is not Pattern.Variable key
+                || !MatchesVariables(lookup.Arguments, key, acc) || !TryResolveOrdinaryCallTarget(lookup, out _)
+                || !TryResolveOrdinaryCallTarget(compute, out _) || !TryResolveOrdinaryCallTarget(send, out _)
+                || same.Name != acc.Name || returned.Name != next.Name)
+            {
+                return false;
+            }
+
+            var selector = shape.Fields.Single(p => p.Key != id.Name);
+            var keys = new List<Atom>();
+            if (!ReadAtomGuardKeys(guard, selector.Key, keys) || keys.Count < 2 || keys.Distinct().Count() != keys.Count
+                || tuple.Items[selector.Value] is not Pattern.Literal { Value: Atom kind } || keys.Contains(kind))
+            {
+                return false;
+            }
+
+            int field = 0;
+            for (int i = 1; i < shape.Count; i++)
+            {
+                if (i != keyField && i != selector.Value && !IsEffectWildcard(tuple.Items[i]))
+                {
+                    if (field != 0 || tuple.Items[i] is not Pattern.Variable item || item.Name != values.Name)
+                    {
+                        return false;
+                    }
+
+                    field = i;
+                }
+            }
+
+            if (field == 0 || tuple.Items[field] is not Pattern.Variable input
+                || ReadAppendedField(
+                    update,
+                    shape,
+                    field,
+                    record,
+                    input,
+                    selected
+                ) is not { } final
+                || !MatchesVariables(send.Arguments, sink, final.Result)
+                || !DistinctBindings(
+                    record,
+                    key,
+                    input,
+                    acc,
+                    sink,
+                    mark,
+                    selected,
+                    next,
+                    final.Result
+                )
+                || !IsWildcard(discard) && new[] { record, key, input, acc, sink, mark }.Any(v => v.Name == discard.Name))
+            {
+                return false;
+            }
+
+            var current = shape with { Alias = record };
+
+            RecordStackBranch? Read(Clause branch) =>
+                ReadRecordStackBranch(
+                    branch,
+                    current,
+                    selector.Value,
+                    field,
+                    key,
+                    acc,
+                    sink,
+                    input,
+                    mark
+                );
+
+            if (Read(both) is not { Tags.Length: 2, FromHead: true } pair
+                || Read(single) is not { Tags.Length: 1, FromHead: true } direct
+                || Read(other) is not { Tags.Length: 1, FromHead: false } indirect
+                || !pair.Outer.Equals(direct.Outer) || !pair.Outer.Equals(indirect.Outer)
+                || !pair.Tags[0].Equals(indirect.Tags[0]) || !pair.Tags[1].Equals(direct.Tags[0])
+                || pair.Tags[0].Equals(pair.Tags[1]))
+            {
+                return false;
+            }
+
+            // Clause selection emits the last distinct atom block first.
+            // Equal guard exits share the closure construction and tail call.
+            bool pushFirst = keys.All(atom => TermOrder.Compare(atom, kind, exact: true) > 0);
+            if (!pushFirst && keys.Any(atom => TermOrder.Compare(atom, kind, exact: true) > 0)
+                || TermOrder.Compare(pair.Tags[0], pair.Tags[1], exact: true) >= 0)
+            {
+                return false;
+            }
+
+            int pushedEntry = pushFirst ? Label() : 0;
+            int pop = Label();
+            int one = Label();
+            int two = Label();
+            int partial = Label();
+            int absent = Label();
+            int join = Label();
+            if (!pushFirst)
+            {
+                pushedEntry = Label();
+            }
+
+            int fail = Label();
+            var order = Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true));
+            EmitDetailRecordTest(
+                0,
+                shape.Count,
+                shape.Tag,
+                fail
+            );
+            owner.EmitTuplePart(0, keyField, 3);
+            owner.EmitTuplePart(0, selector.Value, 4);
+            EmitAtomMatrixSelection(4, fail, keys.Append(kind).Order(order).Select(atom => (atom, atom.Equals(kind) ? pop : pushedEntry)));
+            if (pushFirst)
+            {
+                EmitPush();
+            }
+
+            Mark(pop);
+            EmitFrameAllocation(4, 10);
+            EmitFrameInitialization(0, 5);
+            for (int x = 3; x >= 0; x--)
+            {
+                SaveOutgoingX(x, 9 - x);
+            }
+
+            owner.EmitTuplePart(
+                0,
+                field,
+                5,
+                outputTag: YRegisterTag
+            );
+            ReloadOutgoingY(5, 0);
+            var at = EmitBranchCall(compute, location);
+            ReloadOutgoingY(6, 2);
+            SaveOutgoingX(0, 4);
+            ReloadOutgoingY(8, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            at = EmitBranchCall(lookup, at);
+            EmitDetailRecordTest(
+                0,
+                2,
+                pair.Outer,
+                absent
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitStackHead(
+                XRegisterTag,
+                0,
+                3,
+                absent
+            );
+            EmitAtomMatrixSelection(0, absent, [(pair.Tags[0], two), (pair.Tags[1], one)]);
+            Mark(one);
+            EmitPop(direct);
+            Mark(two);
+            EmitStackHead(
+                YRegisterTag,
+                2,
+                1,
+                partial
+            );
+            owner.EmitAtomTest(0, pair.Tags[1].Name, partial);
+            EmitPop(pair);
+            Mark(partial);
+            EmitPop(indirect);
+            Mark(absent);
+            owner.EmitConstant(missing.Value, 0);
+            Mark(join);
+
+            // The join only needs the original record, the updated state,
+            // the sink and the pending list. Keep the state across delivery.
+            EmitOwnedRecordHeap(5, 1);
+            EmitSuffix(final.Key, 0, XRegisterTag);
+            ReloadOutgoingY(5, 0);
+            EmitRangeTrim(7, 3);
+            at = AppendItems(final, at);
+            EmitOwnedRecordHeap(shape.Count + 1, 1);
+            UpdateField(2, XRegisterTag, 1);
+            ReloadOutgoingY(0, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(2, 1);
+            EmitBranchCall(send, at);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+            if (!pushFirst)
+            {
+                EmitPush();
+            }
+
+            Mark(fail);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitPush()
+            {
+                Mark(pushedEntry);
+                owner.EmitClosureAllocation(3, 4, 1);
+                EmitGeneralClosure(
+                    closure,
+                    heapChecked: true,
+                    destination: 2,
+                    x0Capture: original.Name
+                );
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                owner.Op(Swap, XRegisterTag, 1);
+                owner.Operand(XRegisterTag, 3);
+                owner.Op(Swap, XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 1);
+                owner.Op(Swap, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 2);
+                if (target is not null)
+                {
+                    owner.EmitCallLine(push, location);
+                }
+
+                EmitTerminalCallTail(
+                    push,
+                    target,
+                    false,
+                    0
+                );
+            }
+
+            void EmitStackHead(
+                int tagType,
+                int register,
+                int head,
+                int failure
+            )
+            {
+                owner.Op(IsNonemptyList, LabelTag, failure);
+                owner.Operand(tagType, register);
+                owner.Op(GetList, tagType, register);
+                owner.Operand(YRegisterTag, head);
+                owner.Operand(YRegisterTag, head - 1);
+                owner.EmitRecordTest(
+                    failure,
+                    YRegisterTag,
+                    head,
+                    shape.Tag,
+                    shape.Count
+                );
+                owner.EmitTuplePart(
+                    head,
+                    selector.Value,
+                    0,
+                    YRegisterTag
+                );
+            }
+
+            void EmitSuffix(Term name, int slot, int registerTag)
+            {
+                int destination = registerTag == XRegisterTag ? 0 : 1;
+                owner.EmitTupleHeader(XRegisterTag, 2, destination);
+                owner.LiteralOperand(name);
+                owner.Operand(registerTag, slot);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, destination), null, 1);
+            }
+
+            BeamSourceLocation AppendItems(AppendedField change, BeamSourceLocation previous)
+            {
+                var line = EmitLocatedOperator(change.Append, previous);
+                EmitAppend();
+
+                return line;
+            }
+
+            void UpdateField(int sourceSlot, int tagType, int register)
+            {
+                EmitStackUpdateHeader(
+                    shape.Count,
+                    sourceSlot,
+                    register,
+                    false,
+                    1,
+                    tagType
+                );
+                owner.Operand(BeamWire.UnsignedTag, field + 1);
+                owner.EmitTypedRegister(0, ProperListTypeBits);
+            }
+
+            void EmitPop(RecordStackBranch branch)
+            {
+                bool doubleHead = branch.Changes.Length == 2;
+                int remaining = doubleHead ? 0 : 2;
+                BeamSourceLocation previous;
+                if (branch.FromHead)
+                {
+                    int listSlot = doubleHead ? 2 : 1;
+                    owner.EmitTuplePart(
+                        doubleHead ? 1 : 3,
+                        field,
+                        listSlot,
+                        YRegisterTag,
+                        YRegisterTag
+                    );
+                    ReloadOutgoingY(listSlot, 0);
+                    previous = EmitBranchCall(branch.Compute, at);
+                    EmitOwnedRecordHeap(5, 1);
+                    EmitSuffix(branch.Changes[0].Key, 4, YRegisterTag);
+                    SaveOutgoingX(0, 4);
+                    ReloadOutgoingY(listSlot, 0);
+                    owner.EmitSlotKills([listSlot]);
+                }
+                else
+                {
+                    owner.EmitSlotKills([4]);
+                    ReloadOutgoingY(5, 0);
+                    previous = EmitBranchCall(branch.Compute, at);
+                    EmitOwnedRecordHeap(5, 1);
+                    owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                    owner.LiteralOperand(branch.Changes[0].Key);
+                    owner.Operand(XRegisterTag, 0);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 1);
+                    owner.EmitTuplePart(
+                        3,
+                        field,
+                        2,
+                        YRegisterTag
+                    );
+                    SaveOutgoingX(0, 4);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        2,
+                        XRegisterTag,
+                        0
+                    );
+                }
+
+                previous = AppendItems(branch.Changes[0], previous);
+                if (doubleHead)
+                {
+                    EmitOwnedRecordHeap(shape.Count + 1 + 5, 1);
+                    UpdateField(1, YRegisterTag, 2);
+                    owner.EmitTupleHeader(XRegisterTag, 2);
+                    owner.LiteralOperand(branch.Changes[1].Key);
+                    owner.Operand(YRegisterTag, 4);
+                    EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 1);
+                    owner.EmitTuplePart(
+                        3,
+                        field,
+                        0,
+                        YRegisterTag
+                    );
+                    owner.EmitSlotKills([1]);
+                    previous = AppendItems(branch.Changes[1], previous);
+                }
+
+                EmitOwnedRecordHeap(shape.Count + 1, 1);
+                UpdateField(3, doubleHead ? YRegisterTag : XRegisterTag, doubleHead ? 3 : 1);
+                for (int i = 0; i < branch.Reports.Length; i++)
+                {
+                    if (doubleHead)
+                    {
+                        ReloadOutgoingY(2 + i, 1);
+                    }
+
+                    owner.EmitSlotKills([doubleHead ? 2 + i : 3]);
+                    ReloadOutgoingY(7, 0);
+                    previous = EmitBranchCall(branch.Reports[i], previous);
+                }
+
+                ReloadOutgoingY(remaining, 1);
+                ReloadOutgoingY(8, 2);
+                ReloadOutgoingY(6, 0);
+                owner.EmitSlotKills([remaining, 6, 8]);
+                EmitBranchCall(branch.Store, previous);
+                SaveOutgoingX(0, 8);
+                ReloadOutgoingY(4, 0);
+                JumpTo(join);
             }
         }
 

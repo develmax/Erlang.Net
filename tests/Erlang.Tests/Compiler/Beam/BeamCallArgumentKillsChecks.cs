@@ -14969,6 +14969,71 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRowStack = "Share the stack head match and retire branch temporaries before the common record continuation.";
+
+    private static void VerifyRowStack()
+    {
+        const string source = """
+            -module(row_stack).
+            -record(row,{key,kind,items}).
+            -export([fold/3,deliver/2]).
+            fold(#row{kind=T,key=K}=R,Acc,_Sink) when T==done;T==open ->
+                dict:update(K,fun(Old)->[R|Old] end,[R],Acc);
+            fold(#row{kind=start,key=K,items=L}=R,Acc,Sink) ->
+                Mark=read(L),
+                {Value,Next}=case dict:find(K,Acc) of
+                    {ok,[#row{kind=done}=D,#row{kind=open}=O|Tail]} ->
+                        OL=O#row.items,
+                        C=read(OL),
+                        U=O#row{items=OL++[{after_key,Mark}]},
+                        DL=D#row.items,
+                        V=D#row{items=DL++[{before_key,C}]},
+                        row_stack:deliver(Sink,U),
+                        row_stack:deliver(Sink,V),
+                        {C,dict:store(K,Tail,Acc)};
+                    {ok,[#row{kind=open}=O|Tail]} ->
+                        OL=O#row.items,
+                        C=read(OL),
+                        U=O#row{items=OL++[{after_key,Mark}]},
+                        row_stack:deliver(Sink,U),
+                        {C,dict:store(K,Tail,Acc)};
+                    {ok,[#row{kind=done}=D|Tail]} ->
+                        C=fallback(L),
+                        DL=D#row.items,
+                        V=D#row{items=DL++[{before_key,C}]},
+                        row_stack:deliver(Sink,V),
+                        {C,dict:store(K,Tail,Acc)};
+                    _ -> {absent,Acc}
+                end,
+                A=R#row{items=L++[{result,Value}]},
+                row_stack:deliver(Sink,A),
+                Next;
+            fold(_,Acc,_) -> Acc.
+            read(L) -> proplists:get_value(key,L).
+            fallback(L) -> proplists:get_value(fallback,L).
+            deliver(Pid,Item) -> Pid ! Item.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "row_stack.erl"));
+        var fold = Body("fold");
+        if (fold.Count(i => Opcode(i) == SelectValue) != 2
+            || fold.Count(i => Opcode(i) == GetList) != 2
+            || fold.Count(i => Opcode(i) == UpdateRecord) != 5
+            || fold.Count(i => Opcode(i) == TrimFrame) != 2
+            || !fold.Any(i => Opcode(i) == MakeFun))
+        {
+            throw new InvalidOperationException(WrongRowStack);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -14994,10 +15059,15 @@ internal static class BeamCallArgumentKillsChecks
                     {X,Y} -> {{X,missing},{Y,missing}}
                 end.
             """;
-        var code = Code(CodeGeneration.CompileBeamModule(source, "selected_views.erl"));
+        const int identifierBits = (1 << 8) | (1 << 9) | (1 << 10);
+        var image = CodeGeneration.CompileBeamModule(source, "selected_views.erl");
+        var code = Code(image);
         var part = Body("part");
         var format = Body("format");
-        if (part.Any(i => Opcode(i) == Allocate) || part.Count(i => Opcode(i) == TestArity) != 1
+        var identifier = Items(part.Single(i => Opcode(i) == BifOne), "Operands").ElementAt(2);
+        if (Property(identifier, "TypeIndex") is not int index
+            || BeamAdjacentNumericResultChecks.ReadOperandTypeBits(image, index) != identifierBits
+            || part.Any(i => Opcode(i) == Allocate) || part.Count(i => Opcode(i) == TestArity) != 1
             || !part.Any(i => Opcode(i) == IsPort) || !part.Any(i => Opcode(i) == IsPid)
             || format.Any(i => Opcode(i) == BadMatch || Opcode(i) == BadRecord)
             || format.Count(i => Opcode(i) == UpdateRecord) != 1)
@@ -20375,6 +20445,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySelectedViews();
         VerifySpawnWait();
         VerifyRoutedFields();
+        VerifyRowStack();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

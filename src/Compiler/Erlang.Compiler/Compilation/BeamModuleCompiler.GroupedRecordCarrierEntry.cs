@@ -846,13 +846,14 @@ internal sealed partial class BeamModuleCompiler
             int slot,
             int destination,
             bool reuse,
-            int count
+            int count,
+            int destinationTag = XRegisterTag
         )
         {
             owner.Op(UpdateRecord, AtomTag, owner.Intern(reuse ? "reuse" : "copy"));
             owner.Operand(BeamWire.UnsignedTag, width);
             owner.EmitTypedRegister(slot, TupleTypeBits, registerTag: YRegisterTag);
-            owner.Operand(XRegisterTag, destination);
+            owner.Operand(destinationTag, destination);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, count * 2);
         }
