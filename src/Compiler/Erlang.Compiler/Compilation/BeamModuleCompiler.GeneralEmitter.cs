@@ -1852,6 +1852,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitTaggedPrefixCalls(function)
                     || TryEmitPairedTupleChoices(function)
                     || TryEmitForwardedRecordFields(function)
+                    || TryEmitCallbackFieldSelection(function)
                     || TryEmitProjectedTupleReplacement(function)
                     || TryEmitNestedPayloadChoice(function)
                     || TryEmitIdentifierPair(function)

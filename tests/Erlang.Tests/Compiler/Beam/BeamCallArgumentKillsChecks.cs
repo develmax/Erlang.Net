@@ -14872,6 +14872,103 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRoutedFields = "Verify callback arity and tuple choices on every incoming edge before dispatching record updates.";
+
+    private static void VerifyRoutedFields()
+    {
+        const string source = """
+            -module(routed_fields).
+            -record(row,{left,right,kind,data}).
+            -export([apply_row/1,alternate/1,decorate/2,read/1,id/1]).
+            apply_row(R) ->
+                F=fun({M,N},V)->routed_fields:id({M,N,V}) end,
+                forward(R,F).
+            alternate(R) ->
+                F=fun({M,N},V)->routed_fields:id({V,N,M}) end,
+                forward(R,F).
+            forward(R,F) ->
+                choose(R,R#row.left,R#row.right,F).
+            choose(#row{kind=a}=R,L,H,F) ->
+                D=R#row.data,
+                K=routed_fields:read(D),
+                case lists:keysearch(alpha,1,D) of
+                    {value,{_,{_,_}=P}} ->
+                        {yes,R#row{kind=routed_fields:decorate(a,K),
+                                   left=F(P,L),
+                                   right=F(K,H)}};
+                    {value,{_,_}} ->
+                        {yes,R#row{kind=routed_fields:decorate(a,K),
+                                   left=F(K,L),
+                                   right=F(K,H)}}
+                end;
+            choose(#row{kind=b}=R,L,H,F) ->
+                D=R#row.data,
+                K=routed_fields:read(D),
+                case lists:keysearch(beta,1,D) of
+                    {value,{_,{_,_}=P}} ->
+                        {yes,R#row{kind=routed_fields:decorate(b,K),
+                                   left=F(K,L),
+                                   right=F(P,H)}};
+                    {value,{_,_}} ->
+                        {yes,R#row{kind=routed_fields:decorate(b,K),
+                                   left=F(K,L),
+                                   right=F(K,H)}}
+                end;
+            choose(#row{kind=c}=R,L,H,F) ->
+                D=R#row.data,
+                {value,{_,{_,_}=P}}=lists:keysearch(gamma,1,D),
+                case routed_fields:read(D) of
+                    {_,_}=K ->
+                        {yes,R#row{kind=routed_fields:decorate(c,K),
+                                   left=F(P,L),
+                                   right=F(K,H)}};
+                    none ->
+                        {yes,R#row{kind="unknown",
+                                   left=F(P,L),
+                                   right=F(P,H)}}
+                end;
+            choose(_,_,_,_) -> no.
+            decorate(T,K) -> {T,K}.
+            read(D) -> proplists:get_value(key,D,none).
+            id(V) -> V.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "routed_fields.erl"));
+        var choose = Body("choose");
+        if (choose.Count(i => Opcode(i) == SelectValue) != 1
+            || choose.Count(i => Opcode(i) == CallFunTyped) != 12
+            || choose.Count(i => Opcode(i) == UpdateRecord) != 6
+            || choose.Count(i => Opcode(i) == BadMatch) != 1
+            || choose.Count(i => Opcode(i) == CaseEnd) != 3)
+        {
+            throw new InvalidOperationException(WrongRoutedFields);
+        }
+
+        var checkedSource = source.Replace(
+            "choose(R,R#row.left,R#row.right,F).",
+            "{A,B}=pair(R#row.left,R#row.right), choose(R,A,B,F).")
+            + "\npair(A,B) -> {A,B}.\n";
+        code = Code(CodeGeneration.CompileBeamModule(checkedSource, "routed_fields.erl"));
+        if (Body("choose").Count(i => Opcode(i) == CallFunTyped) != 12)
+        {
+            throw new InvalidOperationException(WrongRoutedFields);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace("apply_row/1,", "choose/4,apply_row/1,"), "routed_fields.erl"));
+        if (Body("choose").Any(i => Opcode(i) == CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongRoutedFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20277,6 +20374,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKeyViews();
         VerifySelectedViews();
         VerifySpawnWait();
+        VerifyRoutedFields();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

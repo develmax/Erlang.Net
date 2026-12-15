@@ -51,6 +51,23 @@ internal sealed partial class BeamModuleCompiler
                         return false;
                     }
 
+                    // A successful top-level call evaluates all its arguments,
+                    // including record reads. Only follow the exact tail site,
+                    // never a call under a closure, branch or comprehension.
+                    if (row.Body is Expr.Sequence { Items: [.., var tail] } sequence && ReferenceEquals(tail, call)
+                        && sequence.Items.SkipLast(1).Any(step =>
+                        {
+                            var expression = step is Expr.Match match ? match.Value : step;
+
+                            return Checked(expression)
+                                || expression is Expr.Call { DynamicRemote: false } previous && previous.Arguments.Any(Checked);
+                        }))
+                    {
+                        proved = true;
+
+                        return true;
+                    }
+
                     if (call.Arguments.Any(Checked)
                         || LocalFunctionEntries.Walk(row.Body).OfType<Expr.Case>().Any(choice =>
                             (Checked(choice.Value) || choice.Value is Expr.Call { DynamicRemote: false } query
