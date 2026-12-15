@@ -1093,6 +1093,17 @@ internal sealed partial class BeamModuleCompiler
                         .Select(input => input.Source - removed).Distinct().Order().ToArray();
                 }
 
+                // The final projection can be the last read of a stack
+                // root even when none of the call arguments reads Y directly.
+                // Keep the root until the extraction and outgoing moves finish.
+                if (!tail && trim == 0 && pendingResult is null && delayed.Length != 0
+                    && slots.TryGetValue(carrier, out int tupleSlot) && tupleSlot >= removed
+                    && slotEnd[tupleSlot] < callPositions[calls.Count]
+                    && delayed.Any(projection => projection.InputTag == YRegisterTag && projection.Input == tupleSlot - removed))
+                {
+                    clearedArguments = (clearedArguments ?? []).Append(tupleSlot - removed).Distinct().Order().ToArray();
+                }
+
                 call = call with
                 {
                     SavedInputs = call.SavedInputs!.Select(input => (input.Destination, input.Source - removed)).ToList()

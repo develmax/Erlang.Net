@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2350 reuses the terminal planner following Apache-2.0 OTP beam_ssa_opt partition_deflocs, filter_deflocs and filter_gc_deflocs. No new dependency. [Validation](validation/part-2350-field-destinations/README.md).
+
 Part 2349 reuses the deferred tuple field planner following Apache-2.0 OTP beam_ssa_opt is_on_stack and filter_gc_deflocs. No new dependency. [Validation](validation/part-2349-retained-tuple-arguments/README.md).
 
 Part 2348 reuses RecordExpressions.Create with erl_expand_records record_inits field order, the terminal planner and BEAM reader following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2348-delayed-call-fields/README.md).

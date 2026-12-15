@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=erts_code_purger,
+{ok,B}=file:read_file(File),code:unstick_mod(M),{module,M}=code:load_binary(M,File,B),
+7=M:pending_purge_lambda(erlang,fun erlang:abs/1,[-7]),
+{a,2}=M:pending_purge_lambda(probe,fun(A,N)->{A,N} end,[a,2]),
+try M:pending_purge_lambda(probe,fun erlang:abs/1,[]) of _->error(accepted) catch error:{badarity,_}->ok end,
+true=M:soft_purge(never_loaded_test_module),
+io:format("lambda callbacks, arity failure, empty soft purge ok~n"),halt().

@@ -257,6 +257,7 @@ internal sealed partial class BeamModuleCompiler
                     null,
                     matched.Body,
                     parameters.ToArray(),
+                    lowerAppend: remaining is null,
                     // Expand records only inside outgoing arguments. A record
                     // returned by the function has its own result lifetimes.
                     expandProjectedRecords: remaining is null && matched.Body is Expr.Call

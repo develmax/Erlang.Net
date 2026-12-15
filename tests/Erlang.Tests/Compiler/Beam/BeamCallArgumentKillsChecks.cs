@@ -16355,6 +16355,50 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongFirstUse = "Projection placement must distinguish the first field use from a later use across a call.";
+
+    private static void VerifyFirstUse()
+    {
+        const string source = """
+            -module(first_use).
+            -export([finish/3,unpack/1,early/1,sequence/1]).
+            finish({info,_,_,_,Pending},New,Result) ->
+                {Result,Pending ++ reverse(New)}.
+            reverse(L) -> lists:reverse(L).
+            unpack({entry,_,Client}=Info) ->
+                {Client,first(Info)}.
+            early({entry,Subject,Client}) ->
+                {Client,first(Subject)}.
+            sequence({entry,Subject,Client}) ->
+                {Client,first(Subject),first(Client)}.
+            first(I) -> erlang:phash2(I).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "first_use.erl"));
+        var finish = Body("finish");
+        int projected = Array.FindIndex(finish, i => Opcode(i) == GetTupleElement);
+        if (projected <= 0 || projected + 2 >= finish.Length || Opcode(finish[projected + 1]) != Swap
+            || Opcode(finish[projected + 2]) != InitYRegisters || finish.Any(i => Opcode(i) == TrimFrame)
+            || Value(Items(finish[projected], "Operands").First()) != 1
+            || !Body("unpack").Any(i => Opcode(i) == GetTupleElement
+                && (string)Property(Items(i, "Operands").First(), "Kind") == "y")
+            || !Body("early").Any(i => Opcode(i) == GetTupleElement
+                && (string)Property(Items(i, "Operands").Last(), "Kind") == "y")
+            || !Body("sequence").Any(i => Opcode(i) == GetTupleElement
+                && (string)Property(Items(i, "Operands").Last(), "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongFirstUse);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongAliasFields = "A tuple retained across a call should supply its field directly to the later constructor.";
 
     private static void VerifyAliasFields()
@@ -22456,6 +22500,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyFirstUse();
         VerifyAliasFields();
         VerifyReturnedRecord();
         VerifyLateFields();
