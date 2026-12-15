@@ -14774,6 +14774,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReceiveColumnLifetimes = "Receive pattern tests must precede implicit guards and preserve live fields.";
+
+    private static void VerifyReceiveColumnLifetimes()
+    {
+        const string source = """
+            -module(inbox_columns).
+            -export([run/1,open/2]).
+            run(P) when is_pid(P) -> wait(P,0,none).
+            wait(P,T,R) ->
+                receive
+                    {P,X} -> X;
+                    {lost,R,worker,P,_Unused} -> {failed,reason}
+                after T -> wait(P,infinity,erlang:monitor(process,P))
+                end.
+            open(P,R) ->
+                receive
+                    {P,X} -> X;
+                    {lost,R,worker,P,Why} -> Why
+                after 0 -> missing
+                end.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "inbox_columns.erl"));
+        var wait = Body("wait");
+        var open = Body("open");
+        if (wait.Count(i => Opcode(i) == GetTupleElement) != 6
+            || open.Count(i => Opcode(i) == GetTupleElement) != 7
+            || wait.TakeWhile(i => Opcode(i) != ExactEqualTest).Count(i => Opcode(i) == GetTupleElement) != 4
+            || open.TakeWhile(i => Opcode(i) != ExactEqualTest).Count(i => Opcode(i) == GetTupleElement) != 4
+            || !wait.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").First()) == 2))
+        {
+            throw new InvalidOperationException(WrongReceiveColumnLifetimes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTaggedPairLifetime = "A consumed pair can supply the result register only after its last read.";
 
     private static void VerifyTaggedPairLifetime()
@@ -17613,6 +17656,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyStagedRecordUpdates();
         VerifyListColumns();
         VerifyTaggedPairLifetime();
+        VerifyReceiveColumnLifetimes();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

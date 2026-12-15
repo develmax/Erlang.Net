@@ -65,6 +65,44 @@ internal sealed partial class BeamModuleCompiler
                 }
             }
 
+            // The wait edge ends the lifetime of receive-only roots.
+            // In a straight-line timeout continuation the tail frame
+            // gives the exact width. Keep every slot read after setup.
+            if (setup >= 1 && body[setup].Definition.Opcode == ReceiveTimeout
+                && body[setup - 1].Definition.Opcode == WaitTimeout)
+            {
+                int end = call + 1;
+                var live = new HashSet<int>();
+                while (end < body.Count && body[end] is
+                    { Definition.Opcode: Move, Operands: [var input, { Kind: BeamOperandParameters.X }] })
+                {
+                    if (input.Kind == BeamOperandParameters.Y)
+                    {
+                        live.Add((int)input.Value);
+                    }
+                    end++;
+                }
+
+                if (end < body.Count && body[end] is
+                    { Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame, Operands: [_, _, var width] }
+                    && live.Count > 0)
+                {
+                    int prefix = live.Min();
+                    if (prefix > 0 && prefix + live.Count == width.Value)
+                    {
+                        sources.UnionWith(Enumerable.Range(0, prefix));
+                        // The last move to X0 may follow the kill if its
+                        // input survives. The trim solver remaps that input.
+                        if (afterSetup > setup + 1 && body[afterSetup - 1].Operands[1].Value.IsZero
+                            && (body[afterSetup - 1].Operands[0] is not { Kind: BeamOperandParameters.Y } last
+                                || !sources.Contains((int)last.Value)))
+                        {
+                            afterSetup--;
+                        }
+                    }
+                }
+            }
+
             BeamOperand? spine = null;
             while (setup > 0 && body[setup] is
                 {

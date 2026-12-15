@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2265 aligns eunit_server command_wait/3. The complete image still differs. [Validation](validation/part-2265-receive-columns/README.md).
+
 Part 2264 aligns eunit_server watch_regexp/3. The complete image still differs. [Validation](validation/part-2264-projected-pair-exits/README.md).
 
 Part 2263 aligns eunit_server match_any/2 and two dictionary list entry paths. Both files still differ. [Validation](validation/part-2263-list-column-lifetimes/README.md).

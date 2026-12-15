@@ -479,7 +479,15 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 BindSharedReceiveFields((Pattern.Tuple)clause.Patterns[0], clauseScratch, next);
                             }
-                            else if (!(terminal && receive.Clauses.Count == 1 && group.Label == 0
+                            else if (!(terminal && group.Label != 0 && group.Clauses.Count == 1
+                                && freshReferenceSlot is null && joined.Length == 0 && clauseScratch[message] == 0
+                                && TryEmitReceiveColumns(
+                                    receive,
+                                    clause,
+                                    resultField,
+                                    next
+                                ))
+                                && !(terminal && receive.Clauses.Count == 1 && group.Label == 0
                                 && TryEmitLiteralBeforeBoundReceiveCheck(
                                     clause,
                                     clauseScratch,
@@ -656,6 +664,131 @@ internal sealed partial class BeamModuleCompiler
             foreach (var (name, slot) in joined)
             {
                 variables.Add(name, slot);
+            }
+        }
+
+        // A variable already bound outside the receive becomes an implicit
+        // equality guard. The literal pattern columns are matched first.
+        // Sink the sole returned field to the successful edge, and omit
+        // unrelated fresh bindings only when the clause cannot export them.
+        private bool TryEmitReceiveColumns(
+            Expr.Receive receive,
+            Clause clause,
+            int? resultField,
+            int failure
+        )
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || clause.Patterns[0] is not Pattern.Tuple tuple || !IsFlatUnguardedReceiveTuple(clause)
+                || resultField is null && !AttributeLiteral.TryNormalizeConstant(clause.Body, out _))
+            {
+                return false;
+            }
+
+            var fields = new List<(int Index, Term? Literal, string? Binding)>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int index = 0; index < tuple.Items.Count; index++)
+            {
+                if (tuple.Items[index] is Pattern.Literal literal)
+                {
+                    fields.Add((index, literal.Value, null));
+                }
+                else if (tuple.Items[index] is Pattern.Variable variable && !IsWildcard(variable))
+                {
+                    if (!seen.Add(variable.Name) || deferredPairMembers.ContainsKey(variable.Name))
+                    {
+                        return false;
+                    }
+                    if (variables.ContainsKey(variable.Name))
+                    {
+                        fields.Add((index, null, variable.Name));
+                    }
+                }
+            }
+
+            if (!fields.Any(field => field.Binding is not null))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < fields.Count; i++)
+            {
+                owner.EmitTupleElement(fields[i].Index, Register(i));
+            }
+            foreach (int i in Enumerable.Range(0, fields.Count).OrderBy(i => fields[i].Literal is null))
+            {
+                owner.Op(ExactEqualTest, LabelTag, failure);
+                owner.Operand(XRegisterTag, Register(i));
+                if (fields[i].Literal is { } literal)
+                {
+                    owner.LiteralOperand(literal);
+                }
+                else
+                {
+                    string name = fields[i].Binding!;
+                    int type = ReadReceiveEntryType(receive, name);
+                    if (type == 0)
+                    {
+                        owner.Operand(YRegisterTag, variables[name]);
+                    }
+                    else
+                    {
+                        owner.EmitTypedRegister(variables[name], type, registerTag: YRegisterTag);
+                    }
+                }
+            }
+            if (resultField is int field)
+            {
+                owner.EmitTupleElement(field, 0);
+            }
+
+            return true;
+
+            int Register(int index) => resultField is null && index == fields.Count - 1 ? 0 : index + 1;
+        }
+
+        private int ReadReceiveEntryType(Expr.Receive receive, string name)
+        {
+            if (parentFunction is not { Clauses: [var entry] } target || !ReferenceEquals(entry.Body, receive)
+                || !HasUnconditionalParameters(entry) || owner.IsDeclaredNative((target.Name, target.Arity)))
+            {
+                return 0;
+            }
+
+            int index = Array.FindIndex(entry.Patterns.ToArray(), p => p is Pattern.Variable arg && arg.Name == name);
+            int types = 0;
+            if (index < 0 || !HasOnlyLocalCalls(target, target.Arity, Accept))
+            {
+                return 0;
+            }
+
+            return types;
+
+            bool Accept(FunctionDefinition caller, Expr.Call call)
+            {
+                switch (call.Arguments[index])
+                {
+                    case Expr.Literal { Value: Atom }:
+                        types |= AtomTypeBits;
+
+                        return true;
+                    case Expr.Call { DynamicRemote: false, Function: AutoImportNames.Monitor, Arguments.Count: 2 } monitor
+                        when owner.ResolvesErlangBif(monitor):
+                        types |= ReferenceTypeBits;
+
+                        return true;
+                    case Expr.Variable value when ReferenceEquals(caller, target):
+                        return ReferenceEquals(receive.After, call) && value.Name == name;
+                    case Expr.Variable value when caller.Clauses is [{ Guard: { } guard, Body: var body }]
+                        && (ReferenceEquals(body, call)
+                            || body is Expr.Sequence sequence && ReferenceEquals(sequence.Items[^1], call))
+                        && IsDirectStateBif(guard, AutoImportNames.IsPid, value.Name):
+                        types |= PidTypeBits;
+
+                        return true;
+                    default:
+                        return false;
+                }
             }
         }
 

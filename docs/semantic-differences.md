@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2265 keeps literal tests ahead of implicit equality guards, delays result extraction and releases dead Y slots only on the timeout continuation. [Validation](validation/part-2265-receive-columns/README.md).
+
 Part 2264 reuses the consumed carrier for nested tuple construction only when the projected register dies and the pair is no longer needed. [Validation](validation/part-2264-projected-pair-exits/README.md).
 
 Part 2263 retains the original list on rejection, substitutes a proven literal after the head test and saves the recursive tail directly. [Validation](validation/part-2263-list-column-lifetimes/README.md).
