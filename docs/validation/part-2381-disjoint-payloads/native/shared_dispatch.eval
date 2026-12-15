@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=shared_dispatch,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+C=fun(K,T)->M:classify({packet,{found,{item,v,K,0}},T}) end,
+first=C(first,bad),alternate=C(second,bad),first=C(other,true),alternate=C(other,false),
+missing=M:classify({packet,{absent,o},bad}),
+{'EXIT',{{case_clause,not_bool},_}}=(catch C(other,not_bool)),
+{'EXIT',{{case_clause,{found,bad}},_}}=(catch M:classify({packet,{found,bad},true})),
+put(choice,{group,alpha}),{aa,{problem,empty}}=M:choose(),
+put(choice,{group,gamma}),{bb,{problem,empty}}=M:choose(),
+put(choice,{other,ignored}),bb=M:choose(),
+put(choice,{group,unknown}),{problem,{unknown,{group,unknown}}}=M:choose(),
+put(choice,undefined),{problem,{unknown,undefined}}=M:choose(),
+io:format("ok~n"),halt().

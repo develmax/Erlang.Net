@@ -16623,6 +16623,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedDispatch = "Select distinct payloads once and share a single nested record test.";
+
+    private static void VerifySharedDispatch()
+    {
+        const string source = """
+            -module(shared_dispatch).
+            -export([classify/1,value/1,check/1,choose/0,read/0]).
+            -record(item,{version,kind,payload}).
+            classify(Input) ->
+                case ?MODULE:value(Input) of
+                    {found,#item{kind = first}} -> first;
+                    {found,#item{kind = second}} -> alternate;
+                    {found,#item{}} ->
+                        case ?MODULE:check(Input) of
+                            true -> first;
+                            false -> alternate
+                        end;
+                    {absent,_} -> missing
+                end.
+            value({packet,Value,_}) -> Value.
+            check({packet,_,Check}) -> Check.
+            choose() ->
+                Fallback = {problem,empty},
+                case ?MODULE:read() of
+                    {group, alpha} -> use(a(),Fallback);
+                    {group, beta} -> use(b(),Fallback);
+                    {group, gamma} -> use(b(),Fallback);
+                    {other, _} -> b();
+                    {group, fourth} -> a();
+                    Value -> {problem,{unknown,Value}}
+                end.
+            a() -> aa.
+            b() -> bb.
+            use(A,B) -> {A,B}.
+            read() -> get(choice).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "shared_dispatch.erl"));
+        if (Body("choose").Count(op => Opcode(op) == SelectValue) != 2
+            || Body("classify").Count(op => Opcode(op) == SelectValue) != 3
+            || Body("classify").Count(op => Opcode(op) == GetTupleElement) != 3
+            || Body("classify").TakeWhile(op => Opcode(op) != CaseEnd).Count(op => Opcode(op) == Return) != 4
+            || Opcode(Body("classify")[^1]) != CaseEnd)
+        {
+            throw new InvalidOperationException(WrongSharedDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSharedDispatch);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -24239,6 +24296,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedSources();
         VerifyProtectedRows();
         VerifyProtectedRecord();
+        VerifySharedDispatch();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -69,14 +69,14 @@ internal sealed partial class BeamModuleCompiler
                 }
             }];
             bool detailTab = function.Clauses is [
+            {
+                Body: Expr.Sequence
                 {
-                    Body: Expr.Sequence
-                    {
-                        Items: [
+                    Items: [
                 Expr.Match { Value: Expr.Call { Module: null } },
                 Expr.Match { Pattern: Pattern.Literal, Value: Expr.Call { Module: not null } }, Expr.Variable]
-                    }
-                }]
+                }
+            }]
                 || function.Clauses is [
                     {
                         Body: Expr.Sequence
@@ -95,22 +95,22 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }];
             bool mapDefaultCase = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match { Value: Expr.Call { Module: "maps", Function: "get" } }, Expr.Case]
-                }
-            }];
+                    }
+                }];
             bool detailPage = function.Clauses is [
-            {
-                Body: Expr.Sequence
                 {
-                    Items: [
+                    Body: Expr.Sequence
+                    {
+                        Items: [
                 Expr.Match, Expr.Call { Module: not null, Arguments: [Expr.Variable, Expr.Literal, Expr.Variable] }
             ]
-                }
-            }] || function.Clauses is [
+                    }
+                }] || function.Clauses is [
                 {
                     Body: Expr.Sequence
                     {
@@ -127,30 +127,30 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
+                {
+                    Body: Expr.Sequence
                     {
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                        }
-                    }];
+                    }
+                }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
             bool configuredTable = function.Clauses is [
-            {
-                Body: Expr.Case
                 {
-                    Clauses: [
-                    { Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, Expr.Match, Expr.Call] } },
-                    { Body: Expr.Call }, { Body: Expr.Call }
+                    Body: Expr.Case
+                    {
+                        Clauses: [
+                        { Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, Expr.Match, Expr.Call] } },
+                        { Body: Expr.Call }, { Body: Expr.Call }
             ]
-                }
-            }];
+                    }
+                }];
             bool taggedParser = function.Clauses is [
                 {
                     Body: Expr.Case
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-                {
-                    Patterns: [Pattern.Variable key],
-                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+            {
+                Patterns: [Pattern.Variable key],
+                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -381,23 +381,23 @@ internal sealed partial class BeamModuleCompiler
         bool closedSelector = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Clauses is [
+            {
+                Guard: null, Body: Expr.Sequence
                 {
-                    Guard: null, Body: Expr.Sequence
-                    {
-                        Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
-                    }
-                }];
+                    Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
+                }
+            }];
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
                 { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
         bool nestedResult = function.Arity == 2 && function.Clauses is [
-        {
-            Guard: null, Body: Expr.Case
             {
-                Value: Expr.Call, Clauses: [
-                { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
-            }
-        }];
+                Guard: null, Body: Expr.Case
+                {
+                    Value: Expr.Call, Clauses: [
+                    { Guard: Expr.Binary, Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } }, _]
+                }
+            }];
 
         bool intactList = function.Clauses is [
             { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
@@ -3621,18 +3621,18 @@ internal sealed partial class BeamModuleCompiler
                 && function is
                 {
                     Arity: 0, Clauses: [
-                    {
-                        Guard: null, Body: Expr.Sequence
                         {
-                            Items: [
+                            Guard: null, Body: Expr.Sequence
+                            {
+                                Items: [
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Call },
                         Expr.Match { Pattern: Pattern.Variable { }, Value: Expr.Case },
                         Expr.Call
                     ]
-                        }
-                    }]
+                            }
+                        }]
                 })
             {
                 // OTP reverses allocated Y registers within each frame. This sequence
@@ -4184,7 +4184,7 @@ internal sealed partial class BeamModuleCompiler
                             terminalAtomTails: true
                         )))
                     {
-                        EmitCase(
+                        bool completedCase = EmitCase(
                             foldedEntryCase ?? entryCallCase,
                             null,
                             inputPrepared: true,
@@ -4195,7 +4195,7 @@ internal sealed partial class BeamModuleCompiler
                                 && IsProperListProducer(firstCall!.Module, firstCall.Call.Function, firstCall.Call.Arguments.Count),
                             returningResult: foldedEntryCase is null
                         );
-                        if (foldedEntryCase is null)
+                        if (foldedEntryCase is null && !completedCase)
                         {
                             owner.EmitFrameReturn(frameSize);
                         }
@@ -4277,9 +4277,9 @@ internal sealed partial class BeamModuleCompiler
                     {
                         returnFrame = null;
                     }
-                    else
+                    else if (EmitReturnExpression(body, reuseCallSlots: true, terminalCase: true) && body is Expr.Case)
                     {
-                        EmitReturnExpression(body, reuseCallSlots: true, terminalCase: true);
+                        returnFrame = null;
                     }
                     if (returnFrame is int remainingFrame)
                     {
@@ -5954,9 +5954,9 @@ internal sealed partial class BeamModuleCompiler
                 return null;
             }
 
-            EmitReturnExpression(sequence.Items[^1], reuseCallSlots, terminalCase: true);
+            bool terminal = EmitReturnExpression(sequence.Items[^1], reuseCallSlots, terminalCase: true);
 
-            return frameSize;
+            return terminal && sequence.Items[^1] is Expr.Case ? null : frameSize;
         }
 
         private bool TryEmitCaseResultBinding(Expr.Sequence sequence, int index)
@@ -9101,14 +9101,14 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Segments:
                                 [
-                                {
-                                    Value: Pattern.Variable number, Specification:
                                     {
-                                        Type: BitSegmentTypes.Integer,
-                                        Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
-                                        Size: Expr.Variable width
-                                    }
-                                }]
+                                        Value: Pattern.Variable number, Specification:
+                                        {
+                                            Type: BitSegmentTypes.Integer,
+                                            Unit: BitSyntaxDefaults.BinaryUnit, Signed: true, Endian: BitByteOrders.Big,
+                                            Size: Expr.Variable width
+                                        }
+                                    }]
                             }, Value: Expr.Variable matched
                         } match,
                             Expr.Variable result
@@ -14130,7 +14130,7 @@ internal sealed partial class BeamModuleCompiler
                     && AttributeLiteral.TryNormalizeConstant(right, out Term otherLiteral) && literal.Equals(otherLiteral);
         }
 
-        private void EmitCase(
+        private bool EmitCase(
             Expr.Case decision,
             int? guardFailure,
             (int First, int Second)? destinations = null,
@@ -14163,7 +14163,7 @@ internal sealed partial class BeamModuleCompiler
                 && !returnResult && !returningResult && !terminalCase && !tailFallback
                 && ownedResult is null && TryEmitNilShortcutCase(decision))
             {
-                return;
+                return false;
             }
 
             if (!inputPrepared && guardFailure is null
@@ -14178,14 +14178,14 @@ internal sealed partial class BeamModuleCompiler
                     ownedResult: ownedResult
                 ))
             {
-                return;
+                return false;
             }
 
             if (exports is null && !inputPrepared && destinations is null && guardFailure is null && TryEmitSingletonUnwrap(decision))
             {
                 RecordOwnedCaseResult(ownedResult);
 
-                return;
+                return false;
             }
 
             if (guardFailure is null)
@@ -14218,7 +14218,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 checkedRecordBindings = incomingRecords;
 
-                return;
+                return false;
             }
 
             if (exports is null && destinations is null && guardFailure is null
@@ -14236,7 +14236,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 checkedRecordBindings = incomingRecords;
 
-                return;
+                return false;
             }
             bool testInX0 = savedInput is null && guardFailure is null
                 && decision.Clauses is [
@@ -14266,7 +14266,7 @@ internal sealed partial class BeamModuleCompiler
                 && ownedResult is null && !tailFallback && HasCoveredTaggedCallPair(decision);
             registerPatterns |= coveredTaggedPair;
             int? input = testInX0 || registerPatterns ? null : savedInput ?? Save();
-            EmitCaseClauses(
+            bool terminal = EmitCaseClauses(
                 mixedClauses ?? decision.Clauses,
                 input,
                 guardFailure,
@@ -14294,6 +14294,8 @@ internal sealed partial class BeamModuleCompiler
                 closedStringPair: closedStringPair
             );
             checkedRecordBindings = incomingRecords;
+
+            return terminal;
         }
 
         private bool CanTestCasePatternInX0(Clause clause) =>
@@ -14364,7 +14366,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (reuseCallSlots)
                 {
-                    EmitCase(
+                    bool terminal = EmitCase(
                         decision,
                         null,
                         reuseBranchSlots: true,
@@ -14374,7 +14376,7 @@ internal sealed partial class BeamModuleCompiler
 
                     checkedRecordBindings = incomingRecords;
 
-                    return false;
+                    return terminal;
                 }
                 if (TryEmitPreparedTupleCase(decision, reuseSelectorSlots: true))
                 {
@@ -14522,7 +14524,7 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private void EmitCaseClauses(
+        private bool EmitCaseClauses(
             IReadOnlyList<Clause> clauses,
             int? input,
             int? guardFailure = null,
@@ -14616,7 +14618,7 @@ internal sealed partial class BeamModuleCompiler
                 checkedRecordBindings = originalRecordBindings;
                 nextSlot = caseLimit;
 
-                return;
+                return false;
             }
 
             if (sourceDecision is not null && guardFailure is null && failureReason is null
@@ -14679,7 +14681,7 @@ internal sealed partial class BeamModuleCompiler
                     owner.EmitFrameReturn(frameSize);
                 }
 
-                return;
+                return false;
             }
 
 
@@ -14803,6 +14805,8 @@ internal sealed partial class BeamModuleCompiler
             int arityFallbackIndex = groupedClauses + (mixedTuplePartition ? 1 : 0);
             Dictionary<int, int>? localTupleTagTypes = null;
             bool tagKnown = false;
+            List<int>? payloadFailures = null;
+            int payloadReturn = 0;
             int sharedPayloadArm = -1;
             int sharedPayloadSlot = -1;
             string? sharedPayloadName = null;
@@ -14849,6 +14853,52 @@ internal sealed partial class BeamModuleCompiler
                 checkedRecordBindings = new(originalRecordBindings, StringComparer.Ordinal);
                 nextSlot = caseBase;
                 Clause clause = OmitUnusedCaseBindings(clauses[clauseIndex], exports, branchContinuation);
+                // A tag group already has a common arity and tag proof.
+                // Group the next disjoint column only if all keys are unique,
+                // no guards or bindings survive, and every body is terminal.
+                if (tagKnown && tagEntries.ContainsKey(clauseIndex) && registerPatterns && input is null
+                    && guardFailure is null && destinations is null && tupleInput is null
+                    && branchContinuation is null && joined.Length == 0 && ownedResult is null
+                    && owner.receiveScratchRegisters is null && recursiveClosure is null
+                    && !tailFallback && taggedPayload is null && mixedFailure == 0
+                    && owner.SsaTypeInferenceEnabled && !owner.ModuleOptimizationDisabled
+                    && (returningResult || terminalCase || returnResult) && sourceDecision?.Value is Expr.Call)
+                {
+                    int last = clauseIndex;
+                    while (last < groupedClauses && !groupEnds.Contains(last))
+                    {
+                        last++;
+                    }
+
+                    if (last < groupedClauses && arityFallbackIndex == clauses.Count
+                        && TryEmitRecordPayloadColumn(
+                            clauses,
+                            clauseIndex,
+                            last,
+                            arityFallback,
+                            ref payloadReturn,
+                            out int nestedFailure
+                        ))
+                    {
+                        (payloadFailures ??= []).Add(nestedFailure);
+                        clauseIndex = last;
+                        continue;
+                    }
+
+                    if (last < groupedClauses && last > clauseIndex
+                        && TryEmitDisjointPayloadColumn(
+                            clauses,
+                            clauseIndex,
+                            last,
+                            arityFallback
+                        ))
+                    {
+                        clauseIndex = last;
+                        caseLimit = Math.Max(caseLimit, nextSlot);
+                        continue;
+                    }
+                }
+
                 var taggedGuard = ownsTaggedGuard ? ReadCoveredTaggedPairGuard(clause.Guard) : null;
                 if (tupleInput is { } prepared && clause.Patterns[0] is Pattern.Tuple tuple)
                 {
@@ -15274,6 +15324,13 @@ internal sealed partial class BeamModuleCompiler
             }
             else if (arityFallback != 0 && arityFallbackIndex == clauses.Count)
             {
+                if (payloadFailures is not null)
+                {
+                    foreach (var rejected in payloadFailures)
+                    {
+                        EmitBooleanCaseFailure(rejected, null);
+                    }
+                }
                 Mark(arityFallback);
             }
 
@@ -15318,6 +15375,13 @@ internal sealed partial class BeamModuleCompiler
             if (end != 0)
             {
                 Mark(end);
+                // A terminal identity arm already owns the short return.
+                // Other exits can reuse it without creating a second epilogue
+                // beyond the case failures for beam_jump to share backwards.
+                if (payloadReturn != 0)
+                {
+                    JumpTo(payloadReturn);
+                }
             }
             variables = original;
             foreach (var (name, slot) in joined)
@@ -15325,10 +15389,12 @@ internal sealed partial class BeamModuleCompiler
                 variables.Add(name, slot);
             }
             nextSlot = caseLimit;
-            if (returnResult && end != 0)
+            if (returnResult && end != 0 && payloadReturn == 0)
             {
                 owner.EmitFrameReturn(frameSize);
             }
+
+            return payloadReturn != 0;
 
             int LocalTagType(int arity)
             {
@@ -15400,6 +15466,192 @@ internal sealed partial class BeamModuleCompiler
                 return tuple.Items.All(item => item is Pattern.Any { } or Pattern.Variable { Name: VariableScopeNames.Wildcard }
                     || item is Pattern.Variable variable && names.Add(variable.Name));
             }
+        }
+
+        private bool TryEmitDisjointPayloadColumn(
+            IReadOnlyList<Clause> clauses,
+            int start,
+            int last,
+            int failure
+        )
+        {
+            var actions = new SortedDictionary<Atom, Expr.Call>(AtomDispatchOrder);
+            for (int index = start; index <= last; index++)
+            {
+                if (clauses[index] is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Literal { Value: Atom key }] }],
+                        Body: Expr.Call { Module: null, DynamicRemote: false } target
+                    }
+                    || !entries.ContainsKey((target.Function, target.Arguments.Count))
+                    || !actions.TryAdd(key, target))
+                {
+                    return false;
+                }
+            }
+
+            var table = actions.Reverse().Select(pair => (Key: pair.Key, Body: pair.Value, Label: Label())).ToArray();
+            owner.EmitTuplePart(0, 1, 1);
+            owner.Op(SelectValue, XRegisterTag, 1);
+            owner.EmitMembershipSelectTable(failure, table.Reverse().Select(item => ((Term)item.Key, item.Label)).ToArray());
+            var saved = variables;
+            var bindings = checkedRecordBindings;
+            int initial = nextSlot;
+            int high = initial;
+            foreach (var branch in table)
+            {
+                Mark(branch.Label);
+                variables = new(saved, StringComparer.Ordinal);
+                checkedRecordBindings = new(bindings, StringComparer.Ordinal);
+                nextSlot = initial;
+                if (!TailLocal(branch.Body, reuseCallSlots: true, caseTail: true))
+                {
+                    Expression(branch.Body);
+                    owner.EmitFrameReturn(frameSize);
+                }
+                high = Math.Max(high, nextSlot);
+            }
+            variables = saved;
+            checkedRecordBindings = bindings;
+            nextSlot = high;
+
+            return true;
+        }
+
+        // In a group of tagged pairs the whole input is still in X0.
+        // Fail a shared record check on the original term. After it succeeds
+        // a complete default row makes it safe to replace X0 by the field.
+        private bool TryEmitRecordPayloadColumn(
+            IReadOnlyList<Clause> clauses,
+            int start,
+            int last,
+            int failure,
+            ref int payloadReturn,
+            out int caseError
+        )
+        {
+            caseError = 0;
+            if (last - start < 2 || clauses[last] is not
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } record] }],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable input] } test, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }], Body: Expr.Literal yes },
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } }], Body: Expr.Literal no }]
+                    }
+                }
+                || !record.Items.Skip(1).All(Unbound) || !TryResolveOrdinaryCallTarget(test, out _)
+                || !variables.TryGetValue(input.Name, out int slot) || slot < 0 || deferredPairMembers.Count != 0
+                || yes.Value is not Atom || no.Value is not Atom || yes.Value.Equals(no.Value))
+            {
+                return false;
+            }
+
+            int column = -1;
+            var choices = new SortedDictionary<Atom, Atom>(AtomDispatchOrder);
+            for (int index = start; index < last; index++)
+            {
+                if (clauses[index] is not
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple { Items: [_, Pattern.Tuple row] }],
+                        Body: Expr.Literal { Value: Atom value }
+                    }
+                    || row.Items.Count != record.Items.Count || row.Items[0] is not Pattern.Literal first || !first.Value.Equals(tag))
+                {
+                    return false;
+                }
+
+                int field = -1;
+                for (int i = 1; i < row.Items.Count; i++)
+                {
+                    if (Unbound(row.Items[i]))
+                    {
+                        continue;
+                    }
+
+                    if (field >= 0 || row.Items[i] is not Pattern.Literal { Value: Atom key } || !choices.TryAdd(key, value))
+                    {
+                        return false;
+                    }
+
+                    field = i;
+                }
+                if (field < 0 || column >= 0 && column != field)
+                {
+                    return false;
+                }
+                column = field;
+            }
+
+            int otherwise = Label();
+            int positive = Label();
+            int negative = Label();
+            caseError = Label();
+            var labels = new Dictionary<Atom, int>();
+            var arms = new List<(int Label, Atom Result, bool Identity)>();
+            foreach (var (key, value) in choices.Reverse())
+            {
+                bool identity = key.Equals(value);
+                if (!identity && (value.Equals(yes.Value) || value.Equals(no.Value)))
+                {
+                    labels.Add(key, value.Equals(yes.Value) ? positive : negative);
+                }
+                else
+                {
+                    int label = Label();
+                    labels.Add(key, label);
+                    arms.Add((label, value, identity));
+                }
+            }
+
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                tag,
+                record.Items.Count
+            );
+            owner.EmitTuplePart(1, column, 0);
+            owner.Op(SelectValue, XRegisterTag, 0);
+            owner.EmitMembershipSelectTable(otherwise, choices.Keys.Select(key => ((Term)key, labels[key])).ToArray());
+            foreach (var arm in arms)
+            {
+                Mark(arm.Label);
+                if (arm.Identity)
+                {
+                    payloadReturn = arm.Label;
+                }
+                else
+                {
+                    owner.EmitConstant(arm.Result, 0);
+                }
+                owner.EmitFrameReturn(frameSize);
+            }
+
+            Mark(otherwise);
+            Load(slot);
+            owner.EmitSlotKills([slot]);
+            EmitBranchCall(test, location);
+            owner.EmitAtomSelection(
+                0,
+                caseError,
+                ErlangBooleanAtoms.False,
+                negative,
+                ErlangBooleanAtoms.True,
+                positive
+            );
+            Mark(positive);
+            owner.EmitConstant(yes.Value, 0);
+            owner.EmitFrameReturn(frameSize);
+            Mark(negative);
+            owner.EmitConstant(no.Value, 0);
+            owner.EmitFrameReturn(frameSize);
+
+            return true;
+
+            static bool Unbound(Pattern item) => item is Pattern.Any || IsWildcard(item);
         }
 
         private Clause OmitUnusedCaseBindings(Clause clause, IReadOnlyList<string>? exports, Expr[]? continuation)
@@ -18189,24 +18441,24 @@ internal sealed partial class BeamModuleCompiler
                     ],
                     Catches:
                     [
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple
                         {
-                            Guard: null,
-                            Patterns: [Pattern.Tuple
-                            {
-                                Items:
+                            Items:
                                 [
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard },
                                     Pattern.Variable { Name: VariableScopeNames.Wildcard }
                                 ]
-                            }],
-                            Body: Expr.Call
-                            {
-                                Module: null,
-                                DynamicRemote: false,
-                                Arguments: [Expr.Variable caughtInput]
-                            } caught
-                        }
+                        }],
+                        Body: Expr.Call
+                        {
+                            Module: null,
+                            DynamicRemote: false,
+                            Arguments: [Expr.Variable caughtInput]
+                        } caught
+                    }
                     ]
                 }
                 || input.Name != caughtInput.Name
@@ -18367,15 +18619,15 @@ internal sealed partial class BeamModuleCompiler
                     After: null, Body: Expr.Call call,
                     Clauses: [{ Guard: null, Patterns: [Pattern.Variable success], Body: Expr.Tuple successful }],
                     Catches: [
-                    {
-                        Guard: null,
-                        Patterns: [Pattern.Tuple
                         {
-                            Items: [Pattern.Literal { Value: Atom exceptionClass },
+                            Guard: null,
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom exceptionClass },
                             Pattern.Variable reason, Pattern.Variable { Name: VariableScopeNames.Wildcard }]
-                        }],
-                        Body: Expr.Tuple caught
-                    }]
+                            }],
+                            Body: Expr.Tuple caught
+                        }]
                 })
             {
                 return false;

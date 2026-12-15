@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2381. pubkey_os_cacerts:dir_or_file/1 and load/0 now agree. [Validation](validation/part-2381-disjoint-payloads/README.md).
+
 Part 2380. pubkey_os_cacerts:load_from_files/1, its callback and its lifted comprehension now agree. The callbacks in decode_result/1 and load_win32/0 also agree. [Validation](validation/part-2380-protected-append/README.md).
 
 Part 2379. pubkey_os_cacerts:load_from_file/1 and decode_result/1 now agree. [Validation](validation/part-2379-protected-sources/README.md).

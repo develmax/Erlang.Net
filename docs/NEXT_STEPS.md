@@ -1,5 +1,7 @@
 # Next steps
 
+Derive finite return sets across local calls before recursive list dispatch. [Validation](validation/part-2381-disjoint-payloads/README.md).
+
 Share nested record dispatch and preserve failure labels across tuple choices. [Validation](validation/part-2380-protected-append/README.md).
 
 Check captured accumulator tails in protected comprehensions. [Validation](validation/part-2379-protected-sources/README.md).
