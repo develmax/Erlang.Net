@@ -15924,6 +15924,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaughtRows = "Delay the catch frame until both final-list exits fail and preserve the original case subject.";
+
+    private static void VerifyCaughtRows()
+    {
+        const string source = """
+            -module(caught_rows).
+            -export([split/4]).
+            split(_,[7],[],A) -> lists:reverse(A);
+            split(_,[X],[],A) -> exit({outer,{unused,X,A}});
+            split(_,Xs,[],A) -> exit({outer,{unused,Xs,A}});
+            split(P,Xs,[N|Ns],A) ->
+                case catch read(P,Xs,N,[]) of
+                    {V,Ys,Q} -> split(Q,Ys,Ns,[V|A]);
+                    {'EXIT',{outer,{U,R,T,B}}} ->
+                        exit({detail,{P,U,Xs,R,N,Ns,T,A,B}})
+                end.
+            read(P,[H|T],normal,[]) -> {H,T,P};
+            read(_,_,stop,[]) -> exit({outer,{a,b,c,d}});
+            read(_,_,_,_) -> unknown.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "caught_rows.erl"));
+        var scan = Body("split", 4);
+        if (scan.Count(i => Opcode(i) == SelectTupleArity) != 1
+            || scan.Count(i => Opcode(i) == CaseEnd) != 1
+            || !scan.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 6)
+            || scan.TakeWhile(i => Opcode(i) != Allocate).Count(i => Opcode(i) == IsNonemptyList) != 2)
+        {
+            throw new InvalidOperationException(WrongCaughtRows);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21351,6 +21391,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyShiftCursor();
         VerifyBitRows();
         VerifyAppendRows();
+        VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();
         VerifySelectedPath();

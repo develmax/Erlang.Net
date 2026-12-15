@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2329 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
 Part 2328 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2328-retained-tuple-appends/README.md).
 
 Part 2327 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2327-partitioned-cons-rows/README.md).

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2329 reuses tuple arity dispatch, catch lowering and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
 Part 2328 reuses tuple return analysis, register moves and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2328-retained-tuple-appends/README.md).
 
 Part 2327 reuses recursive call-site evidence, register arithmetic and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2327-partitioned-cons-rows/README.md).

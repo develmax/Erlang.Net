@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2329 retains the catch result in X0 until the last payload check so case_clause receives the full result. [Validation](validation/part-2329-protected-cursor-joins/README.md).
+
 Part 2328 retains the tuple across append only when every producer returns the required width. The original input is available to the failure clause. [Validation](validation/part-2328-retained-tuple-appends/README.md).
 
 Part 2327 retains the original list until the partition is selected. Only known boolean inputs allow the second mode to be implicit. [Validation](validation/part-2327-partitioned-cons-rows/README.md).
