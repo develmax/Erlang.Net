@@ -683,6 +683,260 @@ internal sealed partial class BeamModuleCompiler
                 ? ReadArgumentError(row, row.Body)
                 : null;
 
+        private sealed record SignedSliceArm(
+            Expr.Call Call,
+            Expr.Binary First,
+            Integer? Increment,
+            Action<int> Error
+        );
+
+        private bool TryEmitSignedSlices(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Arity != 3 || function.Clauses is not [
+                { Guard: Expr.GuardAlternatives { Items: var tests } } invalid,
+                {
+                    Patterns: [Erlang.Pattern.Variable source, Erlang.Pattern.Variable start, Erlang.Pattern.Literal { Value: Integer zero }],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.AndAlso,
+                        Left: Expr.Binary
+                        {
+                            Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable lower,
+                            Right: Expr.Literal { Value: Integer minimum }
+                        },
+                        Right: Expr.Binary
+                        {
+                            Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable upper,
+                            Right: Expr.Call { Function: AutoImportNames.ByteSize } measure
+                        }
+                    }
+                } empty,
+                var backwards,
+                var forwards,
+                var fallback
+            ] || tests.Count != function.Arity || !zero.Value.IsZero || !minimum.Value.IsZero
+                || !DistinctBindings(source, start) || start.Name != lower.Name || start.Name != upper.Name
+                || !owner.ResolvesErlangBif(measure) || !MatchesVariables(measure.Arguments, source)
+                || !IsNilExpression(empty.Body)
+                || ReadArgumentFallback(invalid with { Guard = null }) is not { } reject
+                || ReadArgumentFallback(fallback) is not { } bad
+                || ReadSignedSliceArm(backwards, true) is not { } negative
+                || ReadSignedSliceArm(forwards, false) is not { } positive)
+            {
+                return false;
+            }
+
+            string[] checks = [AutoImportNames.IsBinary, AutoImportNames.IsInteger, AutoImportNames.IsInteger];
+            for (int index = 0; index < checks.Length; index++)
+            {
+                if (tests[index] is not Expr.Unary { Operator: ErlangOperators.Not, Operand: var check }
+                    || invalid.Patterns[index] is not Erlang.Pattern.Variable input
+                    || !IsUnaryEntryTest(check, checks[index], input))
+                {
+                    return false;
+                }
+            }
+
+            int failed = Label();
+            int valid = Label();
+            int nonzero = Label();
+            int negativeHandler = Label();
+            int next = Label();
+            int positiveHandler = Label();
+            int propagate = Label();
+            int unmatched = Label();
+
+            // The three guard BIFs cannot fail or observe effects. Their
+            // negations are boolean values, with a shared rejecting exit.
+            for (int i = 0; i < checks.Length; i++)
+            {
+                int register = i + checks.Length;
+                owner.Op(BifOne, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, checks[i], 1));
+                owner.Operand(XRegisterTag, i);
+                owner.Operand(XRegisterTag, register);
+                owner.Op(BifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.ExactEqual, 2));
+                owner.EmitTypedRegister(register, AtomTypeBits);
+                owner.LiteralOperand(Term.A(ErlangBooleanAtoms.False));
+                owner.Operand(XRegisterTag, register);
+            }
+
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Or, 2));
+            owner.EmitTypedRegister(4, AtomTypeBits);
+            owner.EmitTypedRegister(5, AtomTypeBits);
+            owner.Operand(XRegisterTag, 4);
+            owner.EmitAtomTest(
+                3,
+                ErlangBooleanAtoms.False,
+                failed,
+                AtomTypeBits
+            );
+            owner.EmitAtomTest(
+                4,
+                ErlangBooleanAtoms.True,
+                valid,
+                AtomTypeBits
+            );
+            Mark(failed);
+            EmitArgumentError(reject, function.Arity, null);
+
+            Mark(valid);
+            owner.Op(ExactEqualTest, LabelTag, nonzero);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(zero);
+            owner.Op(IsGreaterOrEqual, LabelTag, nonzero);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(minimum);
+            EmitSizeInstruction(measure.Function, nonzero, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(IsGreaterOrEqual, LabelTag, nonzero);
+            owner.EmitTypedRegister(
+                3,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+            owner.EmitTypedRegister(1, AnyTypeBits, lower: 0);
+            owner.EmitLiteralReturn(Nil.Value);
+
+            Mark(nonzero);
+            owner.Op(IsLess, LabelTag, next);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(zero);
+            EmitSignedSliceArm(negative, negativeHandler, propagate);
+            Mark(next);
+            owner.Op(IsLess, LabelTag, unmatched);
+            owner.LiteralOperand(zero);
+            owner.EmitTypedRegister(2, AnyTypeBits, lower: 0);
+            EmitSignedSliceArm(positive, positiveHandler, propagate);
+
+            Mark(propagate);
+            owner.Op(Raise, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            Mark(unmatched);
+            EmitArgumentError(bad, function.Arity, null);
+
+            return true;
+        }
+
+        private SignedSliceArm? ReadSignedSliceArm(Clause row, bool backwards)
+        {
+            if (row is not
+                {
+                    Patterns: [Erlang.Pattern.Variable input, Erlang.Pattern.Variable offset, Erlang.Pattern.Variable length],
+                    Guard: Expr.Binary { Operator: var op, Left: Expr.Variable count, Right: Expr.Literal { Value: Integer boundary } },
+                    Body: Expr.Try
+                    {
+                        After: null, Clauses.Count: 0, Catches: [var handler],
+                        Body: Expr.Call
+                        {
+                            DynamicRemote: false, Arguments: [Expr.Variable subject,
+                        Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Variable start, Right: var increment } first,
+                        var last
+                    ]
+                        } call
+                    }
+                } || !DistinctBindings(input, offset, length) || !boundary.Value.IsZero || count.Name != length.Name
+                || op != (backwards ? ErlangOperators.Less : ErlangOperators.Greater)
+                || subject.Name != input.Name || start.Name != offset.Name
+                || !TryResolveOrdinaryCallTarget(call, out _) && !(call.Function == AutoImportNames.BinaryToList
+                    && owner.ResolvesErlangBif(call))
+                || ReadArgumentErrorArm(handler, [input, offset, length], false) is not { } error)
+            {
+                return null;
+            }
+
+            if (backwards)
+            {
+                if (increment is not Expr.Variable delta || delta.Name != length.Name
+                    || last is not Expr.Unary { Operator: ErlangOperators.Minus, Operand: Expr.Variable negated }
+                    || negated.Name != length.Name)
+                {
+                    return null;
+                }
+
+                return new SignedSliceArm(
+                    call,
+                    first,
+                    null,
+                    error
+                );
+            }
+
+            if (increment is not Expr.Literal { Value: Integer amount }
+                || last is not Expr.Binary
+                {
+                    Operator: ErlangOperators.Plus,
+                    Left: Expr.Variable position, Right: Expr.Variable size
+                }
+                || position.Name != offset.Name || size.Name != length.Name)
+            {
+                return null;
+            }
+
+            return new SignedSliceArm(
+                call,
+                first,
+                amount,
+                error
+            );
+        }
+
+        private void EmitSignedSliceArm(SignedSliceArm arm, int handler, int propagate)
+        {
+            const int token = 3;
+            const int frame = token + 1;
+            EmitBranchFrame(token, 0, 1);
+            owner.Op(TryEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, handler);
+            var at = location;
+            owner.EmitArithmeticLine(arm.First.SourceLine, ref at);
+            EmitCheckedArithmetic(ErlangOperators.Plus, token);
+            owner.Operand(XRegisterTag, 1);
+            if (arm.Increment is null)
+            {
+                owner.EmitTypedRegister(2, NumberTypeBits, upper: 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.Op(GcBifOne, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, token);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Minus, 1));
+                owner.EmitTypedRegister(2, NumberTypeBits, upper: 0);
+            }
+            else
+            {
+                owner.LiteralOperand(arm.Increment);
+                owner.Operand(XRegisterTag, 0);
+                EmitCheckedArithmetic(ErlangOperators.Plus, token);
+                owner.EmitTypedRegister(1, NumberTypeBits);
+                owner.EmitTypedRegister(2, AnyTypeBits, lower: 0);
+            }
+
+            owner.Operand(XRegisterTag, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(2, 0);
+            EmitBranchCall(arm.Call, location);
+            owner.Op(TryEnd, YRegisterTag, token);
+            owner.EmitFrameReturn(frame);
+
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, token);
+            owner.EmitAtomTest(
+                0,
+                ErlangExceptionClasses.Error,
+                propagate,
+                AtomTypeBits
+            );
+            arm.Error(propagate);
+        }
+
         private bool TryEmitProtectedArguments(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function)

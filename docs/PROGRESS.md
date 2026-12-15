@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2336 reached 45/46 matching functions in binary. Files remain 39/48 plus 162/162 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2336-signed-slice-options/README.md).
+
 Part 2335 reached 43/46 matching functions in binary. Files remain 39/48 plus 22/22 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2335-slice-producers/README.md).
 
 Part 2334 reached 41/46 matching functions in binary. Files remain 39/48 plus 6/6 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2334-writable-binary-folds/README.md).

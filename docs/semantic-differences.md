@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2336 keeps tuple shape checks at exported entries and only discards throw stacks when caller handlers cover the throw. [Validation](validation/part-2336-signed-slice-options/README.md).
+
 Part 2335 delays tuple projection until after callbacks and keeps the checked call when function arity is uncertain. [Validation](validation/part-2335-slice-producers/README.md).
 
 Part 2334 uses ordinary append for an externally reachable accumulator. A closed call graph with fresh seeds permits destructive update. [Validation](validation/part-2334-writable-binary-folds/README.md).

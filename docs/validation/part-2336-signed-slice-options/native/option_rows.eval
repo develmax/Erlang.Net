@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=option_rows,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{none,false,[]}=M:parse([]),{{1,2},true,4}=M:parse([{raw,3},flag,{pair,{1,2}},{raw,4}]),
+bad_option=(catch M:parse([{pair,bad}])),bad_option=(catch M:parse([bad])),bad_option=(catch M:parse([flag|bad])),io:format("ok~n"),halt().

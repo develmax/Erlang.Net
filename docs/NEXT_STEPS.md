@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with guarded closures and protected dispatch in the nine remaining candidates. [Validation](validation/part-2336-signed-slice-options/README.md).
+
 Continue with guarded signed slice lengths and option dispatch in the nine remaining candidates. [Validation](validation/part-2335-slice-producers/README.md).
 
 Continue with list cursors and slice construction in the nine remaining candidates. [Validation](validation/part-2334-writable-binary-folds/README.md).

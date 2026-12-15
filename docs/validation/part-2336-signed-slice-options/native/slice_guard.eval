@@ -1,0 +1,4 @@
+[Path]=init:get_plain_arguments(),M=slice_guard,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[]=M:take(<<>>,0,0),[]=M:take(<<1>>,1,0),[1,2]=M:take(<<1,2>>,0,2),[2,3]=M:take(<<1,2,3>>,3,-2),
+lists:foreach(fun(A)->try apply(M,take,A) of X->error({unexpected,X}) catch error:badarg:St -> [{M,take,A,_}|_]=St end end,
+[[bad,0,0],[<<1:1>>,0,0],[<<1>>,bad,0],[<<1>>,0,1.0],[<<1>>,2,0],[<<1>>,0,-1],[<<1>>,0,2]]),io:format("ok~n"),halt().

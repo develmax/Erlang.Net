@@ -1368,6 +1368,8 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitLengthExtremum(function, failure)
                     || TryEmitLengthDifference(function)
                     || TryEmitAugmentedTupleFold(function, failure)
+                    || TryEmitTupleOptionWrites(function)
+                    || TryEmitSignedSlices(function)
                     || TryEmitProtectedArguments(function)
                     || TryEmitGuardedArgumentModes(function)
                     || TryEmitMapContinuationRegions(function)

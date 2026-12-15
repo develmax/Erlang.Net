@@ -16281,6 +16281,72 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSliceGuard = "Preserve guard alternatives and share the propagation edge across signed slice arms.";
+
+    private static void VerifySliceGuard()
+    {
+        const string source = """
+            -module(slice_guard).
+            -export([take/3]).
+            -compile({inline,[fail/2,reject/1]}).
+            take(B,N,L) when not is_binary(B); not is_integer(N); not is_integer(L) ->
+                reject([B,N,L]);
+            take(B,N,0) when N >= 0, N =< byte_size(B) -> [];
+            take(B,N,L) when L < 0 ->
+                try take(B,N+L,-L)
+                catch error:R -> fail(R,[B,N,L]) end;
+            take(B,N,L) when L > 0 ->
+                try binary_to_list(B,N+1,N+L)
+                catch error:R -> fail(R,[B,N,L]) end;
+            take(B,N,L) -> reject([B,N,L]).
+            fail(R,Args) -> erlang:error(R,Args,[{error_info,#{module => erl_stdlib_errors}}]).
+            reject(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "slice_guard.erl"));
+        var take = Body("take", 3);
+        if (take.Count(i => Opcode(i) == Raise) != 1 || take.Count(i => Opcode(i) == Swap) != 2
+            || take.Count(i => Opcode(i) == TryCase) != 2
+            || take.TakeWhile(i => Opcode(i) != Allocate).Count(i => Opcode(i) == BifOne) != 3)
+        {
+            throw new InvalidOperationException(WrongSliceGuard);
+        }
+
+        const string options = """
+            -module(option_rows).
+            -export([parse/1]).
+            parse(L) -> scan(L,{none,false,[]}).
+            scan([],{A,B,C}) -> {A,B,C};
+            scan([{pair,{X,Y}}|T],{_,B,C}) -> scan(T,{{X,Y},B,C});
+            scan([flag|T],{A,_,C}) -> scan(T,{A,true,C});
+            scan([{raw,N}|T],{A,B,_}) -> scan(T,{A,B,N});
+            scan(_,_) -> throw(bad_option).
+            """;
+        code = Code(CodeGeneration.CompileBeamModule(options, "option_rows.erl"));
+        if (Body("scan", 2).Count(i => Opcode(i) == SelectValue) != 1
+            || Body("scan", 2).Any(i => Opcode(i) == Allocate))
+        {
+            throw new InvalidOperationException(WrongSliceGuard);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(
+            options.Replace("-export([parse", "-export([scan/2,parse", StringComparison.Ordinal),
+            "option_rows.erl"
+        ));
+        if (!Body("scan", 2).Any(i => Opcode(i) == IsTuple && Value(Items(i, "Operands").Last()) == 1))
+        {
+            throw new InvalidOperationException(WrongSliceGuard);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21714,6 +21780,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedArgs();
         VerifyFoldBytes();
         VerifySliceRows();
+        VerifySliceGuard();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

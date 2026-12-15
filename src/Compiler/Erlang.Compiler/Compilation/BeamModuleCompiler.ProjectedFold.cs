@@ -6,6 +6,230 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private sealed record TupleOptionWrite(
+            Atom Key,
+            int Slot,
+            int? TupleArity,
+            Term? Constant
+        );
+
+        // The state is a known-width tuple only when every initial call
+        // supplies one and every back edge replaces one field in that tuple.
+        private bool TryEmitTupleOptionWrites(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Arity != 2 || function.Clauses.Count < 5
+                || function.Clauses[0] is not
+                {
+                    Guard: null, Patterns: [var empty, Erlang.Pattern.Tuple initial],
+                    Body: Expr.Tuple identity
+                }
+                || !IsEmptyListPattern(empty) || initial.Items.Count < 2 || initial.Items.Count >= FirstReservedXRegister
+                || initial.Items.Any(p => p is not Erlang.Pattern.Variable)
+                || !DistinctBindings(initial.Items.Cast<Erlang.Pattern.Variable>().ToArray())
+                || !MatchesVariables(identity.Items, initial.Items.Cast<Erlang.Pattern.Variable>().ToArray())
+                || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [var any, var ignored],
+                    Body: Expr.Call { Function: AutoImportNames.Throw, Arguments: [var reason] } reject
+                }
+                || !IsEffectWildcard(any) || !IsEffectWildcard(ignored)
+                || !owner.ResolvesErlangBif(reject) || !TryFoldSourceConstant(reason, out var value))
+            {
+                return false;
+            }
+
+            int width = initial.Items.Count;
+            var tagged = new List<TupleOptionWrite>();
+            TupleOptionWrite? flag = null;
+            var edges = new HashSet<Expr.Call>(ReferenceEqualityComparer.Instance);
+            foreach (var row in function.Clauses.Skip(1).SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Guard: null,
+                        Patterns: [Erlang.Pattern.List { Items: [var option], Tail: Erlang.Pattern.Variable tail }, Erlang.Pattern.Tuple state],
+                        Body: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable rest, Expr.Tuple update] } call
+                    } || call.Function != function.Name || tail.Name != rest.Name || IsWildcard(tail)
+                    || state.Items.Count != width || update.Items.Count != width
+                    || state.Items.Any(p => p is not Erlang.Pattern.Variable)
+                    || !DistinctBindings([tail, .. state.Items.Cast<Erlang.Pattern.Variable>().Where(v => !IsWildcard(v))]))
+                {
+                    return false;
+                }
+
+                int changed = -1;
+                for (int i = 0; i < width; i++)
+                {
+                    if (update.Items[i] is Expr.Variable field && field.Name == ((Erlang.Pattern.Variable)state.Items[i]).Name)
+                    {
+                        continue;
+                    }
+
+                    if (changed != -1)
+                    {
+                        return false;
+                    }
+
+                    changed = i;
+                }
+
+                if (changed < 0)
+                {
+                    return false;
+                }
+
+                Expr replacement = update.Items[changed];
+                if (option is Erlang.Pattern.Literal { Value: Atom atom })
+                {
+                    if (flag is not null || !TryFoldSourceConstant(replacement, out var constant))
+                    {
+                        return false;
+                    }
+
+                    flag = new TupleOptionWrite(
+                        atom,
+                        changed,
+                        null,
+                        constant
+                    );
+                }
+                else if (option is Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom key }, var payload] }
+                    && tagged.All(item => !item.Key.Equals(key)))
+                {
+                    var scope = state.Items.Cast<Erlang.Pattern.Variable>().Where(v => !IsWildcard(v)).Append(tail);
+                    int? arity = null;
+                    if (payload is Erlang.Pattern.Tuple group && replacement is Expr.Tuple rebuilt
+                        && group.Items.All(p => p is Erlang.Pattern.Variable)
+                        && DistinctBindings([.. scope, .. group.Items.Cast<Erlang.Pattern.Variable>()])
+                        && MatchesVariables(rebuilt.Items, group.Items.Cast<Erlang.Pattern.Variable>().ToArray()))
+                    {
+                        arity = group.Items.Count;
+                    }
+                    else if (payload is not Erlang.Pattern.Variable variable || replacement is not Expr.Variable actual
+                        || !DistinctBindings([.. scope, variable]) || actual.Name != variable.Name)
+                    {
+                        return false;
+                    }
+
+                    tagged.Add(new TupleOptionWrite(
+                        key,
+                        changed,
+                        arity,
+                        null
+                    ));
+                }
+                else
+                {
+                    return false;
+                }
+
+                edges.Add(call);
+            }
+
+            bool seeded = false;
+            if (flag is null || tagged.Count < 2 || !HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (_, call) =>
+                {
+                    if (edges.Contains(call))
+                    {
+                        return true;
+                    }
+
+                    seeded = true;
+
+                    return call.Arguments[1] is Expr.Tuple tuple && tuple.Items.Count == width
+                        || call.Arguments[1] is Expr.Literal { Value: TupleTerm literal } && literal.Items.Count == width;
+                }
+            ) || !seeded)
+            {
+                return false;
+            }
+
+            int entry = entries[(function.Name, function.Arity)];
+            var choices = tagged.OrderByDescending(item => item.Key, AtomDispatchOrder)
+                .Select(item => (Option: item, Target: Label())).ToArray();
+            int untagged = Label();
+            int done = Label();
+            int invalid = Label();
+            owner.Op(IsNonemptyList, LabelTag, done);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTuple, LabelTag, untagged);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(TestArity, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(2, 0, 3);
+            owner.EmitTuplePart(2, 1, 2);
+            EmitAtomMatrixSelection(3, invalid, choices.Reverse().Select(choice => (choice.Option.Key, choice.Target)));
+            foreach (var choice in choices)
+            {
+                Mark(choice.Target);
+                if (choice.Option.TupleArity is int size)
+                {
+                    owner.EmitTupleCheck(2, size, invalid);
+                }
+
+                Replace(choice.Option);
+            }
+
+            Mark(untagged);
+            owner.EmitAtomTest(2, flag.Key.Name, invalid);
+            Replace(flag);
+            Mark(done);
+            owner.Op(IsNil, LabelTag, invalid);
+            owner.Operand(XRegisterTag, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(invalid);
+            if (ReadStackFreeThrow(reject, requireCallerHandler: true) is { } raise)
+            {
+                EmitLiteralRejection((raise, value), location);
+            }
+            else
+            {
+                owner.EmitConstant(value, 0);
+                EmitRegisterTailTarget(reject with { Module = ErlangModuleNames.Module }, 1, location);
+            }
+
+            return true;
+
+            void Replace(TupleOptionWrite write)
+            {
+                int next = write.Constant is null ? 3 : 2;
+                EmitOwnedRecordHeap(width + 1, next);
+                var registers = new int[width];
+                int last = write.Slot == width - 1 ? width - 2 : width - 1;
+                for (int i = 0; i < width; i++)
+                {
+                    if (i != write.Slot)
+                    {
+                        registers[i] = i == last ? 1 : next++;
+                        owner.EmitTuplePart(1, i, registers[i]);
+                    }
+                }
+
+                owner.EmitTupleHeader(XRegisterTag, width, 1);
+                for (int i = 0; i < width; i++)
+                {
+                    if (i == write.Slot && write.Constant is { } constant)
+                    {
+                        owner.LiteralOperand(constant);
+                    }
+                    else
+                    {
+                        owner.Operand(XRegisterTag, i == write.Slot ? 2 : registers[i]);
+                    }
+                }
+
+                EmitTailLocal(entry, function.Arity, null);
+            }
+        }
+
         private sealed record PairedOptions(Atom Tag, int Width, Expr.Binary Append);
 
         private PairedOptions? ReadPairedOptions(IReadOnlyList<Clause> rows)

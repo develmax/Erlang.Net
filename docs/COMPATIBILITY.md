@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2336 supports guard alternatives before signed slice calls and private tuple state updates. [Validation](validation/part-2336-signed-slice-options/README.md).
+
 Part 2335 supports position and pair cursors over binary slices with conservative entry facts. [Validation](validation/part-2335-slice-producers/README.md).
 
 Part 2334 supports register-only list folds into binary accumulators and a closed private seed under try. [Validation](validation/part-2334-writable-binary-folds/README.md).
