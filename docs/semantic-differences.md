@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2371 sinks only a fresh result projection. Repeated bindings, additional clauses or timeouts use existing paths. [Validation](validation/part-2371-projected-replies/README.md).
+
 Part 2370 requires a single entry, no intervening branch and a dead length after the operation. [Validation](validation/part-2370-measured-arguments/README.md).
 
 Part 2369 leaves guard and pattern reads of bound literals intact. A managed diagnostic on two earlier matching kernel images reported invalid literal terms. [Validation](validation/part-2369-dominating-literals/README.md).

@@ -1,0 +1,12 @@
+PowerShell exit -532462766
+An error has occurred that was not properly handled. Additional information is shown below. The PowerShell process will exit.
+Unhandled exception. System.OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown.
+   at System.Threading.Thread.StartCore()
+   at System.Threading.ThreadPool.EnsureWorkerRequested()
+   at System.Threading.ThreadPoolWorkQueue.Dispatch()
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
+   at System.Threading.Thread.StartCallback(Thread* pThread)
+
+GC: PER_HEAP_ISOLATED data members initialization failed
+GC heap initialization failed with error 0x80004005
+Failed to create CoreCLR, HRESULT: 0x80004005

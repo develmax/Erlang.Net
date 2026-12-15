@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2371 compares fresh-reference receives, including retention of earlier unmatched messages. [Validation](validation/part-2371-projected-replies/README.md).
+
 Part 2370 checks arithmetic on a transient length in the presence of a call frame. [Validation](validation/part-2370-measured-arguments/README.md).
 
 Part 2369 checks constant bindings across terminal case branches and guarded bodies. [Validation](validation/part-2369-dominating-literals/README.md).

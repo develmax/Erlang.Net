@@ -16355,6 +16355,63 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongProjectedReply = "Only delay an unbound reply field until after checking the reference.";
+
+    private static void VerifyProjectedReply()
+    {
+        const string source = """
+            -module(mailbox_projection).
+            -export([ask/1,combine/2,retain/1,unguarded/1]).
+            ask(Item) when is_atom(Item) ->
+                Ref = make_ref(),
+                fixture_worker ! {ask, Item, self(), Ref},
+                receive {done, ask, Reply, Ref} -> Reply end.
+            combine(K,V) ->
+                Ref = make_ref(),
+                fixture_worker ! {join, {K,V}, self(), Ref},
+                receive {done, join, Reply, Ref} -> Reply end.
+            retain(Item) ->
+                Ref = make_ref(),
+                fixture_worker ! {keep, Item, self(), Ref},
+                receive {done, keep, Item, Ref} -> Item end.
+            unguarded(Item) ->
+                Ref = make_ref(),
+                fixture_worker ! {loose, Item, self(), Ref},
+                receive {done, loose, Reply, _} -> Reply end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mailbox_projection.erl"));
+        foreach (string name in new[] { "ask", "combine" })
+        {
+            var ops = Body(name);
+            int clear = Array.FindIndex(ops, i => Opcode(i) == ReceiveMarkerClear);
+            int reserve = Array.FindIndex(ops, i => Opcode(i) == ReceiveMarkerReserve);
+            if (reserve < 0 || Value(Items(ops[reserve], "Operands").Single()) != 0
+                || Opcode(ops[reserve + 1]) != ExternalCall
+                || ops.Take(reserve).Any(i => Opcode(i) == InitYRegisters)
+                || clear < 0 || Opcode(ops[clear + 1]) != GetTupleElement || Opcode(ops[clear + 2]) != RemoveMessage
+                || Value(Items(ops[clear + 1], "Operands").Last()) != 0
+                || ops.TakeWhile(i => Opcode(i) != ExactEqualTest).Count(i => Opcode(i) == GetTupleElement) != 2)
+            {
+                throw new InvalidOperationException(WrongProjectedReply);
+            }
+        }
+
+        if (Body("unguarded").Any(i => Opcode(i) == ReceiveMarkerUse)
+            || Body("retain").SkipWhile(i => Opcode(i) != ReceiveMarkerClear).Any(i => Opcode(i) == GetTupleElement))
+        {
+            throw new InvalidOperationException(WrongProjectedReply);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongLengthCopies = "Keep a transient list length in X across arithmetic, retaining the slot when the length escapes.";
 
     private static void VerifyLengthCopies()
@@ -23623,6 +23680,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyProjectedReply();
         VerifyLengthCopies();
         VerifyBoundLiterals();
         VerifyResourcePaths();

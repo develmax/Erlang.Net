@@ -767,7 +767,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             if (owner.OnLoadFunction is null && !owner.IsDeclaredNative((function.Name, function.Arity))
-                && (TryEmitBoundedListPrefix(function, failure) || TryEmitProjectedGenerator(function)
+                && (TryEmitProjectedReply(function, failure) || TryEmitBoundedListPrefix(function, failure) || TryEmitProjectedGenerator(function)
                     || TryEmitSingletonMapperInput(function, failure)
                     || TryEmitSingletonMapperResult(function, failure)))
             {

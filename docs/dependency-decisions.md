@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2371 shares the direct send planner and existing wait edges following Apache-2.0 OTP beam_ssa_recv, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2371-projected-replies/README.md).
+
 Part 2370 reuses existing typed operands and frame writes following Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2370-measured-arguments/README.md).
 
 Part 2369 reuses AttributeLiteral, the compiler walk and existing substitution following Apache-2.0 OTP beam_ssa_opt and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2369-dominating-literals/README.md).

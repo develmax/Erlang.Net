@@ -369,16 +369,164 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private bool TryEmitFreshReferenceRegisterSend(
-            Expr.Call producer,
+        private bool TryEmitProjectedReply(FunctionDefinition function, int failure)
+        {
+            if (!owner.ReceiveOptimizationEnabled || function.Arity == 0
+                || function.Clauses is not [
+                {
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable reference,
+                            Value: Expr.Call { Function: AutoImportNames.MakeRef, Arguments: [], DynamicRemote: false } fresh
+                        },
+                    Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Literal { Value: Atom }, Right: Expr.Tuple request } send,
+                    Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } reply],
+                                    Body: Expr.Variable result
+                                }]
+                        }]
+                    }
+                } clause]
+                || !owner.ResolvesErlangBif(fresh) || clause.Patterns.Any(p => p is not AstPattern.Variable)
+                || !DistinctBindings([.. clause.Patterns.Cast<AstPattern.Variable>(), reference])
+                || !LocalFunctionEntries.Walk(request).OfType<Expr.Variable>().Any(v => v.Name == reference.Name))
+            {
+                return false;
+            }
+
+            var guard = ReadEntryTypeGuard(clause, clause.Guard);
+            if (clause.Guard is not null && guard is null)
+            {
+                return false;
+            }
+
+            // reserve_yregs assigns incoming values before the marker. All inputs
+            // must die in the request so the first slot can hold the reference.
+            int arity = function.Arity;
+            var saved = clause.Patterns.Cast<AstPattern.Variable>()
+                .Select((input, index) => (input.Name, Slot: arity - index))
+                .ToDictionary(p => p.Name, p => p.Slot, StringComparer.Ordinal);
+            if (saved.ContainsKey(result.Name) || result.Name == reference.Name
+                || saved.Keys.Except(LocalFunctionEntries.Walk(request).OfType<Expr.Variable>().Select(v => v.Name)).Any())
+            {
+                return false;
+            }
+
+            // Project the tested fields together. A fresh payload binding is the
+            // only field we may sink past marker_clear and still read from X0.
+            int payload = -1;
+            int token = -1;
+            var tests = new List<(int Index, Atom? Literal)>();
+            for (int index = 1; index < reply.Items.Count; index++)
+            {
+                switch (reply.Items[index])
+                {
+                    case Pattern.Literal { Value: Atom literal }:
+                        tests.Add((index, literal));
+                        break;
+                    case Pattern.Variable key when key.Name == reference.Name && token < 0:
+                        token = index;
+                        tests.Add((index, null));
+                        break;
+                    case Pattern.Variable value when value.Name == result.Name && payload < 0:
+                        payload = index;
+                        break;
+                    default:
+                        return false;
+                }
+            }
+
+            if (token < 0 || payload < 0 || tests.Count >= FirstReservedXRegister
+                || ReadFreshSend(reference.Name, send, saved) is not { } plan || plan.Construction.Loads.Count != 0)
+            {
+                return false;
+            }
+
+            if (guard is { } check)
+            {
+                owner.Op(check.Opcode, LabelTag, failure);
+                owner.Operand(XRegisterTag, check.Register);
+            }
+
+            EmitFrameAllocation(arity, arity + 1);
+            for (int slot = 1; slot <= arity; slot++)
+            {
+                SaveOutgoingX(arity - slot, slot);
+            }
+
+            EmitFreshRequest(
+                fresh,
+                plan,
+                0,
+                () =>
+            {
+                owner.Op(ReceiveMarkerBind, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                SaveOutgoingX(0, arity);
+                EmitFrameInitialization(0, arity);
+            }
+            );
+            EmitMessageSource(send, location);
+            int loop = Label();
+            int next = Label();
+            int wait = Label();
+            owner.Op(ReceiveMarkerUse, YRegisterTag, arity);
+            Mark(loop);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitRecordTest(
+                next,
+                XRegisterTag,
+                0,
+                tag,
+                reply.Items.Count
+            );
+            for (int i = 0; i < tests.Count; i++)
+            {
+                owner.EmitTuplePart(0, tests[i].Index, i + 1);
+            }
+
+            for (int i = 0; i < tests.Count; i++)
+            {
+                if (tests[i].Literal is { } atom)
+                {
+                    owner.EmitAtomTest(i + 1, atom.Name, next);
+                }
+                else
+                {
+                    EmitReceiveCompare(
+                        i + 1,
+                        arity,
+                        next,
+                        true
+                    );
+                }
+            }
+
+            owner.Op(ReceiveMarkerClear, YRegisterTag, arity);
+            owner.EmitTuplePart(0, payload, 0);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitFrameReturn(arity + 1);
+            EmitWaitEdges(loop, next, wait);
+
+            return true;
+        }
+
+        private (CallArgumentConstructions Construction, bool NeedsSelf)? ReadFreshSend(
             string reference,
             Expr.Binary send,
-            Expr.Receive receive
+            IReadOnlyDictionary<string, int> saved
         )
         {
             if (send.Right is not Expr.Tuple)
             {
-                return false;
+                return null;
             }
 
             // This operand is a temporary for the construction planner and cannot be a source binding.
@@ -396,56 +544,15 @@ internal sealed partial class BeamModuleCompiler
                 || ReadCallArgumentConstructions(
                     [destination, message],
                     result: -1,
-                    saved: variables,
+                    saved: saved,
                     inputs: inputs,
                     preserveX0: true
                 ) is not { } construction)
             {
-                return false;
+                return null;
             }
 
-            HashSet<string> readBindings = ReadFreshReceiveBindings(receive);
-            var retainedSlots = variables.Where(binding => readBindings.Contains(binding.Key))
-                .Select(binding => binding.Value).ToHashSet();
-            int[] deadSlots = variables.Values.Distinct().Where(slot => !retainedSlots.Contains(slot)).ToArray();
-            var finalSources = construction.Loads.Select(load => load.Source).ToHashSet();
-
-            int marker = Slot();
-            int referenceSlot = deadSlots.Where(slot => !finalSources.Contains(slot)).DefaultIfEmpty(marker).Max();
-            owner.Op(ReceiveMarkerReserve, YRegisterTag, marker);
-            Expression(producer);
-            owner.Op(TestHeap, BeamWire.UnsignedTag, construction.Constructions.Sum(item => item.HeapWords));
-            owner.Operand(BeamWire.UnsignedTag, 1);
-            if (needsSelf)
-            {
-                owner.Op(BifZero, BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Self, 0));
-                owner.Operand(XRegisterTag, 1);
-            }
-
-            EmitCallArgumentConstructions(
-                construction,
-                -1,
-                heapChecked: true,
-                afterConstruction: BindAndKeepReference
-            );
-            foreach (int slot in deadSlots.Where(finalSources.Contains))
-            {
-                owner.InitStackSlot(slot);
-            }
-
-            var sendLocation = location;
-            owner.EmitArithmeticLine(send.SourceLine, ref sendLocation);
-            owner.instructions.WriteByte(Send);
-
-            foreach (string discarded in variables.Keys.Where(name => !readBindings.Contains(name)).ToArray())
-            {
-                variables.Remove(discarded);
-            }
-
-            variables.Add(reference, referenceSlot);
-            EmitReceive(receive, terminal: true, freshReferenceSlot: referenceSlot);
-
-            return true;
+            return (construction, needsSelf);
 
             Expr? RegisterOperand(Expr value)
             {
@@ -475,6 +582,80 @@ internal sealed partial class BeamModuleCompiler
 
                 return value is Expr.Literal or Expr.Variable ? value : null;
             }
+        }
+
+        private void EmitFreshRequest(
+            Expr.Call producer,
+            (CallArgumentConstructions Construction, bool NeedsSelf) plan,
+            int marker,
+            Action bind
+        )
+        {
+            var construction = plan.Construction;
+            owner.Op(ReceiveMarkerReserve, YRegisterTag, marker);
+            // The planner has resolved erlang:make_ref/0. OTP call_line omits
+            // the source position for this nonthrowing BIF, but not for send.
+            Call(producer.Module, producer.Function, 0);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, construction.Constructions.Sum(item => item.HeapWords));
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            if (plan.NeedsSelf)
+            {
+                owner.Op(BifZero, BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Self, 0));
+                owner.Operand(XRegisterTag, 1);
+            }
+
+            EmitCallArgumentConstructions(
+                construction,
+                -1,
+                heapChecked: true,
+                afterConstruction: bind
+            );
+        }
+
+        private bool TryEmitFreshReferenceRegisterSend(
+            Expr.Call producer,
+            string reference,
+            Expr.Binary send,
+            Expr.Receive receive
+        )
+        {
+            if (ReadFreshSend(reference, send, variables) is not { } plan)
+            {
+                return false;
+            }
+
+            HashSet<string> readBindings = ReadFreshReceiveBindings(receive);
+            var retainedSlots = variables.Where(binding => readBindings.Contains(binding.Key))
+                .Select(binding => binding.Value).ToHashSet();
+            int[] deadSlots = variables.Values.Distinct().Where(slot => !retainedSlots.Contains(slot)).ToArray();
+            var finalSources = plan.Construction.Loads.Select(load => load.Source).ToHashSet();
+
+            int marker = Slot();
+            int referenceSlot = deadSlots.Where(slot => !finalSources.Contains(slot)).DefaultIfEmpty(marker).Max();
+            EmitFreshRequest(
+                producer,
+                plan,
+                marker,
+                BindAndKeepReference
+            );
+            foreach (int slot in deadSlots.Where(finalSources.Contains))
+            {
+                owner.InitStackSlot(slot);
+            }
+
+            var sendLocation = location;
+            owner.EmitArithmeticLine(send.SourceLine, ref sendLocation);
+            owner.instructions.WriteByte(Send);
+
+            foreach (string discarded in variables.Keys.Where(name => !readBindings.Contains(name)).ToArray())
+            {
+                variables.Remove(discarded);
+            }
+
+            variables.Add(reference, referenceSlot);
+            EmitReceive(receive, terminal: true, freshReferenceSlot: referenceSlot);
+
+            return true;
 
             void BindAndKeepReference()
             {
