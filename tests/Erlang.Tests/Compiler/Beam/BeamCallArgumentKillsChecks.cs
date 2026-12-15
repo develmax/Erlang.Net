@@ -15511,6 +15511,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongListOffsets = "Delay frames until a list scan chooses an exit and reuse the original cons on the literal branch.";
+
+    private static void VerifyListOffsets()
+    {
+        const string source = """
+            -module(list_offsets).
+            -export([shift/2,cut/3,walk/3,group/3]).
+            shift(_R,[0|T]) -> [0|T];
+            shift(R,[H|T]) -> [(H bsl R)|T].
+            cut(Type,0,_) -> [Type];
+            cut(Type,O,[H|T]) -> [H|cut(Type,O-1,T)].
+            walk(Type,Offset,IDs) -> walk(Type,Offset,IDs,0,[]).
+            walk(Type,Offset,[ID|IDs],Bp,Acc) ->
+                Sz = length(ID),
+                Left = Offset - Bp,
+                case Left >= Sz of
+                    true -> walk(Type,Offset,IDs,Bp+Sz,[ID|Acc]);
+                    false -> [cut(Type,Left,ID)|Acc]
+                end.
+            group(Type,Offset,IDs) -> group(Type,Offset,IDs,0,[]).
+            group(Type,Offset,[ID|IDs],Bp,Acc) ->
+                Sz = length(ID),
+                Left = Offset - Bp,
+                case Left > Sz of
+                    true -> group(Type,Offset,IDs,Bp+Sz,[ID|Acc]);
+                    false ->
+                        X=cut(Type,Left,ID),
+                        {[X|Acc],IDs,Bp+Sz}
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "list_offsets.erl"));
+        var shift = Body("shift", 2);
+        var walk = Body("walk", 5);
+        var group = Body("group", 5);
+        if (shift.Any(i => Opcode(i) == Allocate)
+            || shift.Count(i => Opcode(i) == GetList) != 1
+            || !walk.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1)
+            || !group.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 4)
+            || !walk.Any(i => Opcode(i) == GetList && Value(Items(i, "Operands").Last()) == 2))
+        {
+            throw new InvalidOperationException(WrongListOffsets);
+        }
+
+        var exported = source.Replace("walk/3,", "walk/5,walk/3,");
+        code = Code(CodeGeneration.CompileBeamModule(exported, "list_offsets.erl"));
+        if (Body("walk", 5).Select(Opcode).SequenceEqual(walk.Select(Opcode)))
+        {
+            throw new InvalidOperationException(WrongListOffsets);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -20931,6 +20991,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedFlow();
         VerifyEventText();
         VerifyMatchRows();
+        VerifyListOffsets();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

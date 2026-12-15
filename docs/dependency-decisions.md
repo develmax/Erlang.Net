@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2320 reuses ordinary call resolution and conditional branch emitters against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2320-measured-list-offsets/README.md).
+
 Part 2319 reuses ordered selectors, call argument construction and branch frames against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2319-eager-predicate-loops/README.md).
 
 Part 2318 reuses closed pattern folding, tagged selection and paired call results against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2318-tuple-list-dispatch/README.md).

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2320 aligns more megaco_binary_term_id_gen functions. The complete image still differs. [Validation](validation/part-2320-measured-list-offsets/README.md).
+
 Part 2319 aligns pubkey_ocsp match_single_response/4. All 34 functions and the complete image match. Only the documented behavior was exercised. [Validation](validation/part-2319-eager-predicate-loops/README.md).
 
 Part 2318 aligns more pubkey_ocsp functions. The complete image still differs. [Validation](validation/part-2318-tuple-list-dispatch/README.md).

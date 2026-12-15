@@ -1,0 +1,8 @@
+[Path]=init:get_plain_arguments(),M=list_offsets,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+[0|bad]=M:shift(none,[0|bad]),[16,f]=M:shift(3,[2,f]),
+try M:shift(0,[0.0]) of _->halt(2) catch error:badarith->ok end,
+L=[[a,b],[c,d],[e]],[[x],[a,b]]=M:walk(x,2,L),{[[a,b,x]],[[c,d],[e]],2}=M:group(x,2,L),
+{[[c,x],[a,b]],[[e]],4}=M:group(x,3,L),[a,x]=M:cut(x,1,[a]),
+try M:walk(x,4,[bad]) of _->halt(3) catch error:badarg->ok end,
+try M:cut(x,2,[a]) of _->halt(4) catch error:function_clause->ok end,
+io:format("ok~n"),halt().
