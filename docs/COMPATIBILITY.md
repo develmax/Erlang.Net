@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2393 checks the following behavior. The isolated fixture checks a matching guard, explicit rejection, invalid shapes, missing required fields, optional fallback and the side effects of both selected paths. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2393-nested-map-paths/README.md).
+
 Part 2392 checks the following behavior. The isolated fixture checks deferral, a wrong ticket, a side effect, a state update, both terminal modes and rejection. Public calls cover a missing module, invalid arguments and a pending lambda. No active code was purged. [Validation](validation/part-2392-recursive-mailbox/README.md).
 
 Part 2391 checks the following behavior. The isolated fixture checks both pair producers, a nested boolean, the argument cycle, an effect with unchanged state, seven rejected shapes or guards and absence of extra messages. Public calls cover a missing module, invalid arguments and a pending lambda. No active code was purged. [Validation](validation/part-2391-tagged-effects/README.md).

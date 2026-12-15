@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2393. log/2 and display_log/1 now agree. [Validation](validation/part-2393-nested-map-paths/README.md).
+
 Part 2392. cpc_receive/4 now agrees. All 29 normalized functions in erts_code_purger match. [Validation](validation/part-2392-recursive-mailbox/README.md).
 
 Part 2391. handle_request/2 now agrees. [Validation](validation/part-2391-tagged-effects/README.md).

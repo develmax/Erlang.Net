@@ -1,0 +1,96 @@
+{
+  "Partial": true,
+  "SelectedCount": 14,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-tuple-and-map-before-entering-owning-frame",
+    "compiler/beam/coalesces-checked-map-scratch-projections",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-literal-map-entry-and-tail-call-frameless",
+    "compiler/beam/keeps-single-key-map-leaf-projections-frameless",
+    "compiler/beam/lifts-map-generators-that-project-list-values",
+    "compiler/beam/lowers-static-map-aliases",
+    "compiler/beam/map-root-preserves-earlier-frame-compaction",
+    "compiler/beam/owns-map-iterator-fallback-frame",
+    "compiler/beam/prepared-boolean-case-orders-clause-and-failure-labels",
+    "compiler/beam/selects-terminal-negated-boolean-case-with-badarg",
+    "compiler/beam/shares-literal-map-case-projections",
+    "compiler/beam/uses-map-presence-for-unused-checked-key"
+  ],
+  "Passed": 14,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/map-root-preserves-earlier-frame-compaction",
+      "Status": "Passed",
+      "Milliseconds": 3627
+    },
+    {
+      "Name": "compiler/beam/keeps-single-key-map-leaf-projections-frameless",
+      "Status": "Passed",
+      "Milliseconds": 820
+    },
+    {
+      "Name": "compiler/beam/uses-map-presence-for-unused-checked-key",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/coalesces-checked-map-scratch-projections",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/beam/owns-map-iterator-fallback-frame",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/shares-literal-map-case-projections",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "compiler/beam/prepared-boolean-case-orders-clause-and-failure-labels",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/lifts-map-generators-that-project-list-values",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "compiler/beam/lowers-static-map-aliases",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/selects-terminal-negated-boolean-case-with-badarg",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-map-entry-and-tail-call-frameless",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "compiler/beam/checks-tuple-and-map-before-entering-owning-frame",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 19685
+    }
+  ]
+}

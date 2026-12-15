@@ -17382,6 +17382,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedDispatch = "Share nested map projections and delay the frame until the last rejecting guard.";
+
+    private static void VerifyNestedDispatch()
+    {
+        const string source = """
+            -module(nested_dispatch).
+            -export([filter/2,show/1]).
+            filter(#{outer:=#{inner:=#{kind:=item,mode:=Mode}}}=Obj,_Conf) when Mode =/= skip ->
+                case lists:member(allow,[allow]) of
+                    false -> ignored;
+                    true -> forward(Obj)
+                end;
+            filter(Obj,_Conf) ->
+                _=forward(Obj),
+                ignored.
+            forward(Obj) -> put(last,Obj),sent.
+            show(Obj) when is_map(Obj) -> route(Obj).
+            route(#{value:={entry,V},data:=#{id:=I,extra:=#{code:=C}}}) ->
+                mark(I),
+                deliver(C,V);
+            route(#{value:=V,data:=#{id:=I}}) ->
+                mark(I),
+                raw(V).
+            mark(I) -> put(id,I).
+            deliver(C,V) -> {C,V}.
+            raw(V) -> {raw,V}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_dispatch.erl"));
+        var filter = Body("filter");
+        var route = Body("route");
+        if (filter.Count(op => Opcode(op) == GetMapElements) != 3
+            || route.Count(op => Opcode(op) == GetMapElements) != 4
+            || route.Count(op => Opcode(op) == IsMap) != 2)
+        {
+            throw new InvalidOperationException(WrongNestedDispatch);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNestedDispatch);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25010,6 +25058,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNotifyWait();
         VerifyRoutedEffects();
         VerifyEventCursor();
+        VerifyNestedDispatch();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
