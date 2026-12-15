@@ -16355,6 +16355,69 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongReceiveProduct = "Project a proven returned pair only where its fields become live and check every timeout result.";
+
+    private static void VerifyReceiveProducts()
+    {
+        const string source = """
+            -module(reply_products).
+            -export([hold/2,split/2,mixed/2]).
+            hold(K,S) ->
+                case persistent_term:get(K, false) of
+                    false -> {{skip,none}, S};
+                    true ->
+                        {A,B} = work(queue:new(),K,hard,S),
+                        true = persistent_term:get(K, check),
+                        {{ok,A},B}
+                end.
+            split(K,S) ->
+                case persistent_term:get(K, false) of
+                    false -> {skip,S};
+                    true ->
+                        {A,B} = work(queue:new(),K,soft,S),
+                        {persistent_term:get(K,A),B}
+                end.
+            mixed(K,S) ->
+                case persistent_term:get(K, false) of
+                    false -> {skip,S};
+                    true ->
+                        {A,B} = open(queue:new(),K,soft,S),
+                        {persistent_term:get(K,A),B}
+                end.
+            work(Q,K,T,S) ->
+                receive
+                    again -> work(Q,K,T,S);
+                    {deliver,A} -> {A,S}
+                after 0 -> {T,S}
+                end.
+            open(_Q,_K,_T,S) ->
+                receive {deliver,A} -> {A,S} after 0 -> timeout end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "reply_products.erl"));
+        var deferred = Body("hold");
+        var split = Body("split");
+        var unknown = Body("mixed");
+        if (deferred.Concat(split).Any(i => Opcode(i) == IsTuple)
+            || !unknown.Any(i => Opcode(i) == IsTuple)
+            || Value(Items(deferred.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || Value(Items(split.First(i => Opcode(i) == Allocate), "Operands").First()) != 2
+            || deferred.Count(i => Opcode(i) == Swap) != 1
+            || deferred.Skip(Array.FindLastIndex(deferred, i => Opcode(i) == ExternalCall)).Count(i => Opcode(i) == GetTupleElement) != 2
+            || split.Take(Array.FindLastIndex(split, i => Opcode(i) == ExternalCall)).Count(i => Opcode(i) == GetTupleElement) != 2)
+        {
+            throw new InvalidOperationException(WrongReceiveProduct);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProjectedReply = "Only delay an unbound reply field until after checking the reference.";
 
     private static void VerifyProjectedReply()
@@ -23680,6 +23743,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyReceiveProducts();
         VerifyProjectedReply();
         VerifyLengthCopies();
         VerifyBoundLiterals();

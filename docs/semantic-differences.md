@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2372 joins all normal receive exits, including timeout results. Mixed returns retain the checked match. [Validation](validation/part-2372-receive-product-returns/README.md).
+
 Part 2371 sinks only a fresh result projection. Repeated bindings, additional clauses or timeouts use existing paths. [Validation](validation/part-2371-projected-replies/README.md).
 
 Part 2370 requires a single entry, no intervening branch and a dead length after the operation. [Validation](validation/part-2370-measured-arguments/README.md).

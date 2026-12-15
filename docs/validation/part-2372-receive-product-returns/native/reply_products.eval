@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=reply_products,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+K=make_ref(),{{skip,none},a}=M:hold(K,a),{skip,b}=M:split(K,b),
+persistent_term:put(K,true), self()!again,self()!{deliver,payload},{{ok,payload},v}=M:hold(K,v),
+{{ok,hard},t}=M:hold(K,t),{true,w}=M:split(K,w),
+try M:mixed(K,a) of _ -> error(no_error) catch error:{badmatch,timeout}->ok end,
+self()!{deliver,payload},{true,y}=M:mixed(K,y),
+persistent_term:put(K,other),try M:hold(K,no) of _ -> error(no_case) catch error:{case_clause,other}->ok end,
+io:format("ok~n"),halt().

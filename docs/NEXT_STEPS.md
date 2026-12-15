@@ -1,5 +1,7 @@
 # Next steps
 
+Follow tuple results through message construction and a send before the final projection. [Validation](validation/part-2372-receive-product-returns/README.md).
+
 Check frame sharing across tuple-returning calls and the remaining selective receives. [Validation](validation/part-2371-projected-replies/README.md).
 
 Check remaining branch allocations and live tuple projections. [Validation](validation/part-2370-measured-arguments/README.md).

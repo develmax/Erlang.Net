@@ -167,6 +167,212 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // In a boolean branch the bypass can still need an input that dies
+        // in the call on the other edge. Split their trim epochs at the branch.
+        private bool TryEmitBranchProduct(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable key, Erlang.Pattern.Variable state],
+                        Body: Expr.Case { Value: Expr.Call selector, Clauses.Count: 2 } choice
+                    }]
+                || !DistinctBindings(key, state)
+                || ReadEntryCall(selector, [key.Name, state.Name]) is not { } entry)
+            {
+                return false;
+            }
+
+            Expr? yes = null;
+            Expr? no = null;
+            foreach (var arm in choice.Clauses)
+            {
+                if (arm is not { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom discriminator }] })
+                {
+                    return false;
+                }
+
+                if (discriminator.Name == ErlangBooleanAtoms.True)
+                {
+                    yes = arm.Body;
+                }
+                else if (discriminator.Name == ErlangBooleanAtoms.False)
+                {
+                    no = arm.Body;
+                }
+            }
+
+            if (no is not Expr.Tuple { Items: [var fallback, Expr.Variable kept] } || kept.Name != state.Name
+                || !TryFoldSourceConstant(fallback, out var constant)
+                || yes is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second] },
+                        Value: Expr.Call { Arguments: [Expr.Call { Arguments: [], DynamicRemote: false } seed, ..] } call
+                    }, ..]
+                } branch
+                || !DistinctBindings(
+                    key,
+                    state,
+                    first,
+                    second
+                )
+                || !HasOrdinaryClosedTryTarget(call)
+                || seed.Module is null && !TryResolveOrdinaryCallTarget(seed, out _)
+                || ReadEntryCall(
+                    call,
+                    [],
+                    [state.Name, key.Name],
+                    preparedOperand: 0
+                ) is not { SavedInputs: { } loads } produce
+                || !loads.Any(load => load.Source == 0)
+                || !HasFixedTupleCallResult(call, 2))
+            {
+                return false;
+            }
+
+            // beam_ssa_opt sinks projections to their first use. Keep the
+            // product across an effect only if neither field feeds that call.
+            var empty = new Dictionary<string, int>(StringComparer.Ordinal);
+            CallArgumentConstructions? result;
+            Expr.Call consumer;
+            EntryCall? checkedCall;
+            Term? expected;
+            int consumed = -1;
+            if (branch.Items is [_, Expr.Match
+                {
+                    Pattern: Erlang.Pattern.Literal literal, Value: Expr.Call { Arguments: [Expr.Variable input, ..] } effect
+                }, Expr.Tuple returned]
+                && input.Name == key.Name && ReadEntryCall(effect, [key.Name]) is { } effectPlan
+                && effectPlan.Moves.Count == 0 && effectPlan.Constants.Count + 1 == effect.Arguments.Count)
+            {
+                consumer = effect;
+                checkedCall = effectPlan;
+                expected = literal.Value;
+                var fields = new Dictionary<string, int>(StringComparer.Ordinal) { [first.Name] = 0, [second.Name] = 1 };
+                result = ReadCallArgumentConstructions(
+                    [returned],
+                    -1,
+                    empty,
+                    inputs: fields
+                );
+            }
+            else if (branch.Items is [_, Expr.Tuple
+            {
+                Items: [Expr.Call
+                {
+                    Arguments: [Expr.Variable target, Expr.Variable operand]
+                } use, Expr.Variable survivor]
+            } output]
+                && target.Name == key.Name && TryResolveOrdinaryCallTarget(use, out _)
+                && (operand.Name == first.Name && survivor.Name == second.Name
+                    || operand.Name == second.Name && survivor.Name == first.Name))
+            {
+                consumer = use;
+                checkedCall = null;
+                expected = null;
+                consumed = operand.Name == first.Name ? 0 : 1;
+                var saved = new Dictionary<string, int>(StringComparer.Ordinal) { [survivor.Name] = 0 };
+                result = ReadCallArgumentConstructions(
+                    [output],
+                    -1,
+                    saved,
+                    inputs: empty,
+                    priorResult: use
+                );
+            }
+            else
+            {
+                return false;
+            }
+
+            if (result is null)
+            {
+                return false;
+            }
+
+            int success = Label();
+            int bypass = Label();
+            int mismatch = expected is null ? 0 : Label();
+            int invalid = Label();
+            EmitBranchFrame(function.Arity, 0);
+            EmitEntryCall(entry);
+            EmitBooleanSelector(success, bypass, invalid);
+            var at = EmitBranchCall(seed, CallLocation(selector, location));
+            EmitEntryCallArguments(produce);
+            foreach (var load in loads.OrderByDescending(load => load.Destination))
+            {
+                ReloadOutgoingY(load.Source, load.Destination);
+            }
+
+            if (expected is not null)
+            {
+                EmitRangeTrim(1, 1);
+            }
+            else
+            {
+                owner.InitStackSlot(0);
+            }
+
+            Call(call.Module, call.Function, call.Arguments.Count);
+            if (expected is not null)
+            {
+                owner.Op(Swap, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                EmitEntryCall(checkedCall!, at);
+                EmitColumnComparison(0, expected, mismatch);
+                EmitOwnedRecordHeap(result.Constructions.Sum(step => step.HeapWords), 0);
+                for (int index = 0; index < 2; index++)
+                {
+                    EmitSavedTuplePart(
+                        0,
+                        index,
+                        XRegisterTag,
+                        index
+                    );
+                }
+            }
+            else
+            {
+                owner.EmitTuplePart(0, consumed, 1);
+                owner.EmitTuplePart(
+                    0,
+                    1 - consumed,
+                    0,
+                    outputTag: YRegisterTag
+                );
+                ReloadOutgoingY(1, 0);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                EmitRangeTrim(1, 1);
+                EmitBranchCall(consumer, at);
+            }
+
+            EmitCallArgumentConstructions(result, -1, heapChecked: expected is not null);
+            owner.EmitFrameReturn(1);
+            Mark(bypass);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(constant);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(function.Arity);
+            if (expected is not null)
+            {
+                Mark(mismatch);
+                owner.Op(BadMatch, XRegisterTag, 0);
+            }
+
+            EmitBinaryCaseFailure(choice, invalid, 0);
+
+            return true;
+        }
+
         private bool HasFixedTupleCallResult(Expr.Call root, int arity) => HasFixedTupleResult([root], arity);
 
         internal bool HasFixedTupleResult(FunctionDefinition definition, int arity) =>
@@ -277,6 +483,16 @@ internal sealed partial class BeamModuleCompiler
                                     || pattern is AliasPattern alias && TryReadPatternAlias(alias, out var whole, out _)
                                         && whole.Name == value.Name && !IsWildcard(whole));
                             pending.Push(returnsSelector ? decision.Value : arm.Body);
+                        }
+
+                        break;
+                    case Expr.Receive receive:
+                        // Waiting and skipped messages have no normal result.
+                        // Every selected clause and the timeout body can return.
+                        PushClauses(receive.Clauses);
+                        if (receive.After is { } timeoutBody)
+                        {
+                            pending.Push(timeoutBody);
                         }
 
                         break;
