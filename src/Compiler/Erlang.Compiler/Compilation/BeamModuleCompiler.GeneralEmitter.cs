@@ -1995,6 +1995,8 @@ internal sealed partial class BeamModuleCompiler
                 || TryEmitSharedListLookup(function)
                 || TryEmitCheckedCarrierPipeline(function)
                 || TryEmitCheckedCarrierChoices(function)
+                || TryEmitAlignedLengthScan(function)
+                || TryEmitCountedListTail(function)
                 || TryEmitComputedConsArgument(function)
                 || TryEmitCapturedListReduction(function)
                 || TryEmitOptionalListLookup(function)

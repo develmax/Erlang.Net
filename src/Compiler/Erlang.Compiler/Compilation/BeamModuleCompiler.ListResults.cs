@@ -237,6 +237,192 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitCountedListTail(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Integer stop }, Erlang.Pattern.Variable last, var unused],
+                    Body: Expr.List { Items: [Expr.Variable terminal], Tail: null }
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable count, Erlang.Pattern.Variable data, Erlang.Pattern.Variable state],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: Erlang.Pattern.Variable tail },
+                            Value: Expr.Call read
+                        } match,
+                            Expr.List
+                        {
+                            Items: [Expr.Variable item], Tail: Expr.Case
+                            {
+                                Value: Expr.Variable rest, Clauses: [
+                                { Guard: null, Patterns: [var empty], Body: var nil },
+                                {
+                                    Guard: null, Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable part], Tail: null }],
+                                    Body: Expr.Call
+                                    {
+                                        Module: null, DynamicRemote: false, Arguments: [
+                                        Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Plus or ErlangOperators.Minus, Left: Expr.Variable index,
+                                            Right: Expr.Literal { Value: Integer stride }
+                                        } advance,
+                                        Expr.Variable next, Expr.Variable context]
+                                    } recurse
+                                }
+                            ]
+                            } choice
+                        }
+                        ]
+                    }
+                }
+                ]
+                || !IsEffectWildcard(unused) || terminal.Name != last.Name || !IsEmptyListPattern(empty)
+                || !DistinctBindings(
+                    count,
+                    data,
+                    state,
+                    head,
+                    tail,
+                    part
+                )
+                || !MatchesVariables(read.Arguments, data, state) || !TryResolveOrdinaryCallTarget(read, out _)
+                || item.Name != head.Name || rest.Name != tail.Name
+                || !IsNilExpression(nil) && !(nil is Expr.Variable returned && returned.Name == tail.Name)
+                || recurse.Function != function.Name || index.Name != count.Name || next.Name != part.Name || context.Name != state.Name
+                || !HasOnlyLocalCalls(function, function.Arity, (_, call) =>
+                    ReferenceEquals(call, recurse) || call.Arguments[0] is Expr.Literal { Value: Integer }))
+            {
+                return false;
+            }
+
+            // A literal forwarded unchanged at the back edge needs no slot.
+            Atom? invariant = null;
+            bool constant = HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (_, call) =>
+            {
+                if (ReferenceEquals(call, recurse))
+                {
+                    return true;
+                }
+                if (call.Arguments[2] is not Expr.Literal { Value: Atom atom })
+                {
+                    return false;
+                }
+
+                invariant ??= atom;
+
+                return invariant.Equals(atom);
+            }
+            ) && invariant is not null;
+            int frame = constant ? 2 : 3;
+            int counter = frame - 1;
+            int step = Label();
+            int done = Label();
+            int invalidTail = Label();
+            int invalidResult = Label();
+            owner.Op(ExactEqualTest, LabelTag, step);
+            owner.EmitTypedRegister(0, IntegerTypeBits);
+            owner.LiteralOperand(stop);
+            EmitOwnedRecordHeap(ConsHeapWords, 2);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 0);
+            owner.instructions.WriteByte(Return);
+
+            // Allocate on the call edge only. The second input dies here.
+            Mark(step);
+            EmitFrameAllocation(frame, frame);
+            EmitFrameInitialization(0, 1);
+            if (!constant)
+            {
+                SaveOutgoingX(2, 1);
+            }
+
+            SaveOutgoingX(0, counter);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            if (constant)
+            {
+                owner.EmitConstant(invariant!, 1);
+            }
+            else
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    1
+                );
+            }
+
+            var at = EmitBranchCall(read, location);
+            owner.Op(IsNonemptyList, LabelTag, invalidResult);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+
+            // Keep the entire tail in X0 until both singleton checks succeed.
+            owner.Op(IsNonemptyList, LabelTag, done);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(IsNil, LabelTag, invalidTail);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitArithmeticLine(advance.SourceLine, ref at);
+            EmitCheckedArithmetic(advance.Operator, 2);
+            owner.EmitTypedRegister(counter, IntegerTypeBits, registerTag: YRegisterTag);
+            owner.LiteralOperand(stride);
+            owner.Operand(XRegisterTag, 0);
+            if (constant)
+            {
+                owner.EmitConstant(invariant!, 2);
+            }
+            else
+            {
+                ReloadOutgoingY(1, 2);
+            }
+
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                counter
+            );
+            EmitRangeTrim(counter, 1);
+            EmitBranchCall(recurse, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+
+            Mark(done);
+            owner.Op(IsNil, LabelTag, invalidTail);
+            owner.Operand(XRegisterTag, 0);
+            EmitOwnedRecordHeap(ConsHeapWords, 0);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), null, 0);
+            owner.EmitFrameReturn(frame);
+            EmitBinaryCaseFailure(choice, invalidTail, 0);
+            Mark(invalidResult);
+            EmitAccumulatorMatchFailure(
+                match,
+                read,
+                XRegisterTag,
+                0
+            );
+
+            return true;
+        }
+
         private bool TryEmitResultListLoop(FunctionDefinition function, int failure)
         {
             if (recursiveClosure is not null || owner.receiveScratchRegisters is not null || !owner.SsaTypeInferenceEnabled

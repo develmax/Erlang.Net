@@ -14774,6 +14774,81 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCountedTails = "Trim counted cons tails and restore binary aliases before each variable sized read.";
+
+    private static void VerifyCountedTails()
+    {
+        const string source = """
+            -module(counted_tails).
+            -export([parts/2,read/2,probe/1]).
+            read(B,N) -> scan(input(B),limit(N)).
+            input(<<_:1/binary,B/binary>>) -> B;
+            input(_) -> false.
+            finish(Data) -> parts(Data,<<";">>).
+            limit(N) when is_integer(N) -> N;
+            limit(_) -> all.
+            scan(_,0) -> false;
+            scan(<<42:16,0:1,_:7,L:16,_/binary>>=B,_) when L >= 5 ->
+                case B of
+                    <<Chunk:L/binary,_/binary>> ->
+                        <<_:5/binary,Data/binary>> = Chunk,
+                        finish(Data);
+                    _ -> false
+                end;
+            scan(<<_:24,L:16,_/binary>>=B,N) when L >= 5 ->
+                Pad = (4 - (L rem 4)) rem 4,
+                case B of
+                    <<_:L/binary,_:Pad/binary,T/binary>> ->
+                        scan(T,if N == all -> N; true -> N-1 end);
+                    _ -> false
+                end;
+            scan(_,_) -> false.
+            probe(B) -> take(2,B,ok).
+            take(0,B,_) -> [B];
+            take(N,B,P) ->
+                [H|T] = produce(B,P),
+                [H | case T of [] -> []; [R] -> take(N-1,R,P) end].
+            produce(B,_) -> B.
+            parts(B,P) -> loop(3,B,P).
+            loop(0,B,_) -> [B];
+            loop(N,B,P) ->
+                [H|T] = binary:split(B,P),
+                [H | case T of
+                    [] -> T;
+                    [R] -> loop(N-1,R,P)
+                end].
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "counted_tails.erl"));
+        var scan = Body("scan");
+        var loop = Body("loop");
+        if (loop.Count(i => Opcode(i) == TrimFrame) != 1
+            || Value(Items(Body("take").Single(i => Opcode(i) == TrimFrame), "Operands").First()) != 1
+            || Value(Items(loop.Single(i => Opcode(i) == TrimFrame), "Operands").First()) != 2
+            || !loop.Any(i => Opcode(i) == CaseEnd) || !loop.Any(i => Opcode(i) == BadMatch)
+            || scan.Any(i => Opcode(i) is Allocate or AllocateHeap)
+            || scan.Count(i => Opcode(i) == SetBinaryPosition) != 3
+            || scan.Count(i => Opcode(i) == SkipBinaryBits) != 2)
+        {
+            throw new InvalidOperationException(WrongCountedTails);
+        }
+
+        var escaped = source.Replace("probe/1]", "probe/1,scan/2]", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(escaped, "counted_tails.erl"));
+        if (Body("scan").Count(i => Opcode(i) == SkipBinaryBits) == 2)
+        {
+            throw new InvalidOperationException(WrongCountedTails);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCheckedCarriers = "Use checked carriers only on proven edges and trim the dead arguments before the consumer.";
 
     private static void VerifyCheckedCarriers()
@@ -18247,6 +18322,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListApplyAlternatives();
         VerifyDelayedInputProducts();
         VerifyCheckedCarriers();
+        VerifyCountedTails();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

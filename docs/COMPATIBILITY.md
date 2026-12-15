@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2277 aligns diameter_dist session_id/2 and split/3. The complete image still differs. [Validation](validation/part-2277-counted-tails/README.md).
+
 Part 2276 aligns diameter_dist route_session/2 and default/4. The complete image still differs. [Validation](validation/part-2276-checked-carriers/README.md).
 
 Part 2275 aligns diameter_dist init/1 and its mapper. The complete image still differs. [Validation](validation/part-2275-delayed-input-products/README.md).

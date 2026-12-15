@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2277 reached 1353/1649 normalized functions. Whole files remain 32/48 and 195/195 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2277-counted-tails/README.md).
+
 Part 2276 reached 1351/1649 normalized functions. Whole files remain 32/48 and 49/49 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2276-checked-carriers/README.md).
 
 Part 2275 reached 1349/1649 normalized functions. Whole files remain 32/48 and 162/162 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2275-delayed-input-products/README.md).
