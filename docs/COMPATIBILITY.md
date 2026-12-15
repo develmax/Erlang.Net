@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2264 aligns eunit_server watch_regexp/3. The complete image still differs. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
 Part 2263 aligns eunit_server match_any/2 and two dictionary list entry paths. Both files still differ. [Validation](validation/part-2263-list-column-lifetimes/README.md).
 
 Part 2262 aligns two queue updates in eunit_server. The complete image still differs. [Validation](validation/part-2262-shared-record-continuations/README.md).

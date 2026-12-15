@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2264 reuses the tuple projection and cold failure writers against Apache-2.0 OTP beam_ssa_pre_codegen, beam_ssa_codegen and beam_jump. No dependency change. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
 Part 2263 reuses the list, closure and frame writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2263-list-column-lifetimes/README.md).
 
 Part 2262 reuses the record test, tuple projection, frame trim and record update writers against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No dependency change. [Validation](validation/part-2262-shared-record-continuations/README.md).

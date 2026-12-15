@@ -1,0 +1,3 @@
+[Path]=init:get_plain_arguments(),M=tagged_payload,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+{a,{submit,{key,p},b}}=M:convert(a,[{k,p}],b),{error,x}=M:convert(a,[{error,x}],b),{a,{submit,{key,p},b,{k,p}}}=M:keep(a,[{k,p}],b),
+try M:convert(a,[other],b) of _->halt(1) catch error:{case_clause,other}->ok end,io:format("ok~n"),halt().

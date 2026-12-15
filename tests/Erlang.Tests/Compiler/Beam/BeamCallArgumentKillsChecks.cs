@@ -14774,6 +14774,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTaggedPairLifetime = "A consumed pair can supply the result register only after its last read.";
+
+    private static void VerifyTaggedPairLifetime()
+    {
+        const string source = """
+            -module(tagged_payload).
+            -export([convert/3,keep/3]).
+            convert(Dest,Input,Opts) ->
+                case decode(Input, [key]) of
+                    {k,P} -> submit(Dest,{submit,{key,P},Opts});
+                    {error,_}=Error -> Error
+                end.
+            keep(Dest,Input,Opts) ->
+                case decode(Input, [key]) of
+                    {k,P}=Pair -> submit(Dest,{submit,{key,P},Opts,Pair});
+                    {error,_}=Error -> Error
+                end.
+            decode(Input,_) -> erlang:hd(Input).
+            submit(Dest,Payload) -> {Dest,Payload}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "tagged_payload.erl"));
+        var convert = Body("convert");
+        if (Opcode(convert[^1]) != CaseEnd || !convert.Any(i => Opcode(i) == GetTupleElement
+                && Value(Items(i, "Operands").ElementAt(1)) == 1 && Value(Items(i, "Operands").Last()) == 0)
+            || !Body("keep").Any(i => Opcode(i) == GetTupleElement
+                && Value(Items(i, "Operands").ElementAt(1)) == 1 && Value(Items(i, "Operands").Last()) == 1))
+        {
+            throw new InvalidOperationException(WrongTaggedPairLifetime);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongListColumns = "List tests must keep the failure input and save only the live tail and context.";
 
     private static void VerifyListColumns()
@@ -17572,6 +17612,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRoutedFieldUpdates();
         VerifyStagedRecordUpdates();
         VerifyListColumns();
+        VerifyTaggedPairLifetime();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

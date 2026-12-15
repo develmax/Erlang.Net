@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2264 reached 1329/1649 normalized functions. Whole files remain 31/48 and 228/228 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
 Part 2263 reached 1328/1649 normalized functions. Whole files remain 31/48 and 310/310 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2263-list-column-lifetimes/README.md).
 
 Part 2262 reached 1325/1649 normalized functions. Whole files remain 31/48 and 76/76 controls. Part 2257 measured 833/850 separately. [Validation](validation/part-2262-shared-record-continuations/README.md).

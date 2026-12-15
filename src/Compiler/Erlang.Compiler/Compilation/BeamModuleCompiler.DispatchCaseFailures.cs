@@ -78,7 +78,7 @@ internal sealed partial class BeamModuleCompiler
         int[]? PlanStandaloneCaseFailure(int coldStart, int coldEnd)
         {
             if (coldStart <= lastSelection || coldStart <= start + 1
-                || body[coldStart - 1].Definition.Opcode != Return
+                || body[coldStart - 1].Definition.Opcode is not (Return or TailLocalCallWithFrame or TailExternalCallWithFrame)
                 || coldEnd != coldStart + 1
                 || coldEnd + 4 != end
                 || body[coldEnd + 1] is not { Definition.Opcode: Label, Operands: [var passthrough] }

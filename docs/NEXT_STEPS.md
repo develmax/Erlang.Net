@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with selective receive and timeout paths among 17 candidates. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
 Continue with projected pair results and case failures on branching paths among 17 candidates. [Validation](validation/part-2263-list-column-lifetimes/README.md).
 
 Continue with list matching and tagged call results on branching paths among 17 candidates. [Validation](validation/part-2262-shared-record-continuations/README.md).

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2264 reuses the consumed carrier for nested tuple construction only when the projected register dies and the pair is no longer needed. [Validation](validation/part-2264-projected-pair-exits/README.md).
+
 Part 2263 retains the original list on rejection, substitutes a proven literal after the head test and saves the recursive tail directly. [Validation](validation/part-2263-list-column-lifetimes/README.md).
 
 Part 2262 keeps a record proof across calls when the binding is unchanged. The final queue update retains a single Y slot. [Validation](validation/part-2262-shared-record-continuations/README.md).
