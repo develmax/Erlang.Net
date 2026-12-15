@@ -16355,6 +16355,44 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
+
+    private static void VerifyRowGenerators()
+    {
+        const string source = """
+            -module(nested_rows).
+            -export([apply_rows/1,strict_rows/1]).
+            apply_rows(Groups) ->
+                lists:map(fun({_,Rows}) ->
+                              [lists:flatten(X) || {_,{Items,_}} <- Rows, {X,_} <- Items]
+                          end,Groups).
+            strict_rows(Groups) ->
+                lists:map(fun({_,Rows}) ->
+                              [lists:flatten(X) || {_,{Items,_}} <- Rows, {X,_} <:- Items]
+                          end,Groups).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_rows.erl"));
+        var outer = Body("-apply_rows/1-lc$^0/1-1-");
+        var inner = Body("-apply_rows/1-lc$^1/1-2-");
+        if (!outer.Any(op => Opcode(op) == Swap)
+            || outer.Any(op => Opcode(op) == Allocate)
+            || !inner.Any(op => Opcode(op) == TrimFrame)
+            || !inner.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2))
+        {
+            throw new InvalidOperationException(WrongRowGenerators);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRowGenerators);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongMonitorColumns = "Validate map fields before the frame and bind a marker only when every accepted message proves the fresh reference.";
 
     private static void VerifyMonitorColumns()
@@ -23928,6 +23966,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
         VerifyProductSend();

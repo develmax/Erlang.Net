@@ -1,5 +1,7 @@
 # Next steps
 
+Move the frame below early returns after BIF projections. [Validation](validation/part-2376-nested-rows/README.md).
+
 Check generator helpers and recursive list guards. [Validation](validation/part-2375-map-watch/README.md).
 
 Check record field guards and live fields across branch joins. [Validation](validation/part-2374-send-continuations/README.md).

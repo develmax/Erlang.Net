@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2376 checks the following behavior. Generator mismatches skip rows. Improper inputs still raise bad_generator and strict mismatches still raise badmatch. The public terminate/2 check closes two open file handles and rejects an improper list. [Validation](validation/part-2376-nested-rows/README.md).
+
 Part 2375 checks guarded process startup and monitored shutdown. [Validation](validation/part-2375-map-watch/README.md).
 
 Part 2374 checks self sends before tail calls and timed receives. [Validation](validation/part-2374-send-continuations/README.md).

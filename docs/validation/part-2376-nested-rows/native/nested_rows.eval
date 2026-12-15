@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=nested_rows,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+G=[{g,[skip,{k,bad},{k,{[{["one"],1},ignore,{["two"],2}],a}},{k,{[{["three"],3}],b}}]},{g,[]}],
+[["one","two","three"],[]]=M:apply_rows(G),
+try M:apply_rows([{g,improper}]) of _->error(accepted) catch error:{bad_generator,improper}->ok end,
+try M:apply_rows([{g,[{a,{[bad|improper],b}}]}]) of _->error(accepted) catch error:{bad_generator,improper}->ok end,
+try M:strict_rows(G) of _->error(accepted) catch error:{badmatch,ignore}->ok end,
+io:format("ok~n"),halt().
