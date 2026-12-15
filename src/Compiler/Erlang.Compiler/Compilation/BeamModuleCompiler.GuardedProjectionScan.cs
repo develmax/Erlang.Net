@@ -248,6 +248,267 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private static Cons? ReadSelectorPrefix(Erlang.Pattern pattern)
+        {
+            if (pattern is Erlang.Pattern.Literal { Value: Cons value })
+                return value;
+
+            if (pattern is not Erlang.Pattern.List { Tail: null } list || list.Items.Any(p => p is not Erlang.Pattern.Literal))
+                return null;
+
+            return Cons.From(list.Items.Cast<Erlang.Pattern.Literal>().Select(p => p.Value)) as Cons;
+        }
+
+        private bool TryEmitPrefixRecordChoice(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input, Erlang.Pattern.Variable state],
+                    Body: Expr.Sequence { Items: [Expr.Match, Expr.Match, Expr.Match, ..] } body
+                }]
+                || SkipIgnoredLiterals(body) is not Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match { Pattern: Erlang.Pattern.Variable parts, Value: Expr.Call split },
+                    Expr.Match { Pattern: Erlang.Pattern.Variable name, Value: Expr.Call last },
+                    Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Variable full,
+                        Value: Expr.Case
+                        {
+                            Value: Expr.Variable selector, Clauses: [
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.List { Items: [var root, var ignored], Tail: { } more }],
+                                Body: Expr.Variable direct
+                            },
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.List { Items: [var prefix, Erlang.Pattern.Variable relative], Tail: null }],
+                                Body: Expr.Call { Arguments: [Expr.RecordAccess baseDir, Expr.Variable suffix] } join
+                            },
+                            {
+                                Guard: null, Patterns: [var fallback], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.RecordAccess defaultDir, Expr.Variable original]
+                                } combine
+                            }]
+                        }
+                    },
+                    Expr.Match
+                    {
+                        Pattern: Erlang.Pattern.Variable path, Value: Expr.Call
+                        {
+                            Arguments: [Expr.RecordAccess search, Expr.Variable key, Expr.Variable candidate]
+                        } locate
+                    },
+                    Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable resolved, var settings] } open, Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable handle] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                Expr.Match { Pattern: Erlang.Pattern.Variable rest, Value: Expr.Call get },
+                                Expr.Match
+                                {
+                                    Pattern: Erlang.Pattern.Variable next, Value: Expr.Call
+                                    {
+                                        Arguments: [
+                                    Expr.List
+                                        {
+                                            Items: [Expr.Tuple { Items: [var initial, Expr.Variable selected, Expr.Variable resource] }],
+                                            Tail: Expr.Variable tail
+                                        }, Expr.Variable current]
+                                    } save
+                                },
+                                Expr.Tuple { Items: [Expr.Literal ok, var data, Expr.Variable updated] }]
+                            }
+                        },
+                        { Guard: null, Patterns: [Erlang.Pattern.Variable error], Body: var rejected }]
+                    }]
+                }
+                || SkipIgnoredLiterals(rejected) is not Expr.Tuple { Items: [Expr.Literal missing, var reason, Expr.Variable retained] }
+                || !DistinctBindings(
+                    input,
+                    state,
+                    parts,
+                    name,
+                    full,
+                    path,
+                    handle,
+                    rest,
+                    next
+                )
+                || !DistinctBindings(
+                    input,
+                    state,
+                    parts,
+                    name,
+                    relative
+                )
+                || !IndependentVariables(
+                    [error],
+                    input,
+                    state,
+                    parts,
+                    name,
+                    full,
+                    path
+                )
+                || !IsWildcard(ignored) || !IsWildcard(more) || !IsWildcard(fallback)
+                || !MatchesVariables(split.Arguments, input) || !MatchesVariables(last.Arguments, parts)
+                || selector.Name != parts.Name || direct.Name != input.Name || relative.Name != suffix.Name || original.Name != input.Name
+                || key.Name != name.Name || candidate.Name != full.Name || resolved.Name != path.Name
+                || !MatchesVariables(get.Arguments, state) || selected.Name != path.Name || resource.Name != handle.Name
+                || rest.Name != tail.Name || state.Name != current.Name || updated.Name != next.Name || retained.Name != state.Name
+                || new[] { baseDir, defaultDir, search }.Any(field => field.Value is not Expr.Variable v || v.Name != state.Name)
+                || new[] { split, last, join, combine, locate, open, get, save }.Any(call => !TryResolveOrdinaryCallTarget(call, out _))
+                || ReadSelectorPrefix(root) is not { Head: Integer first, Tail: Nil }
+                || ReadSelectorPrefix(prefix) is not { Head: Integer second, Tail: Cons remaining }
+                || first.Value >= second.Value || !TryFoldSourceConstant(settings, out var flags)
+                || !TryFoldSourceConstant(data, out var result) || !TryFoldSourceConstant(reason, out var absent))
+                return false;
+
+            Term seed;
+            if (initial is Expr.Call { Function: AutoImportNames.ListToBinary, Arguments: [var bytes] } convert
+                && owner.ResolvesErlangBif(convert) && TryFoldSourceConstant(bytes, out var element) && element is Nil)
+                seed = new BitString([]);
+            else if (!TryFoldSourceConstant(initial, out seed))
+                return false;
+
+            int named = Label();
+            int absolute = Label();
+            int other = Label();
+            int shared = Label();
+            int failed = Label();
+            int badPrefix = Label();
+            int badSearch = Label();
+            int badDefault = Label();
+            EmitFrameAllocation(2, 4);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            var at = EmitBranchCall(split, location);
+            SaveOutgoingX(0, 1);
+            at = EmitBranchCall(last, at);
+            SaveOutgoingX(0, 0);
+            owner.Op(IsNonemptyList, LabelTag, other);
+            owner.Operand(YRegisterTag, 1);
+            owner.Op(GetList, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitNonemptyList(0, other);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            owner.EmitMembershipSelect(2, other, [((Term)first, absolute), (second, named)]);
+            Mark(named);
+            EmitExactInput(0, remaining, other);
+            owner.EmitNonemptyList(1, other);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitNilTest(XRegisterTag, 1, other);
+            Project(baseDir, badPrefix, 1);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitSlotKills([1, 3]);
+            EmitBranchCall(join, at);
+            owner.Op(Jump, LabelTag, shared);
+            Mark(absolute);
+            owner.EmitNilTest(XRegisterTag, 0, other);
+            owner.EmitNonemptyList(1, other);
+            ReloadOutgoingY(3, 0);
+            owner.Op(Jump, LabelTag, shared);
+            Mark(other);
+            Project(defaultDir, badDefault, 0);
+            ReloadOutgoingY(3, 1);
+            owner.EmitSlotKills([1, 3]);
+            EmitBranchCall(combine, at);
+            Mark(shared);
+            Project(search, badSearch, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.MoveToX0(XRegisterTag, 1);
+            ReloadOutgoingY(0, 1);
+            EmitFrameInitialization(0, 1);
+            at = EmitBranchCall(locate, at);
+            SaveOutgoingX(0, 3);
+            owner.EmitConstant(flags, 1);
+            at = EmitBranchCall(open, at);
+            SaveOutgoingX(0, 1);
+            owner.EmitRecordTest(
+                failed,
+                XRegisterTag,
+                0,
+                tag,
+                2
+            );
+            ReloadOutgoingY(2, 0);
+            at = EmitBranchCall(get, at);
+            EmitOwnedRecordHeap(4 + ConsHeapWords, 1);
+            EmitSavedRecordField(1, 1, 1);
+            owner.EmitTupleHeader(XRegisterTag, 3, 1);
+            owner.LiteralOperand(seed);
+            owner.Operand(YRegisterTag, 3);
+            owner.Operand(XRegisterTag, 1);
+            EmitFormatCons(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0,
+                0
+            );
+            ReloadOutgoingY(2, 1);
+            EmitRangeTrim(4, 0);
+            EmitBranchCall(save, at);
+            EmitOwnedRecordHeap(4, 1);
+            owner.EmitTupleHeader(XRegisterTag, 3, 0);
+            owner.LiteralOperand(ok.Value);
+            owner.LiteralOperand(result);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn();
+            Mark(failed);
+            EmitOwnedRecordHeap(4, 0);
+            owner.EmitTupleHeader(XRegisterTag, 3, 0);
+            owner.LiteralOperand(missing.Value);
+            owner.LiteralOperand(absent);
+            owner.Operand(YRegisterTag, 2);
+            owner.EmitFrameReturn(4);
+            Mark(badPrefix);
+            EmitSavedRecordFailure(baseDir, 2);
+            Mark(badSearch);
+            EmitSavedRecordFailure(search, 2);
+            Mark(badDefault);
+            EmitSavedRecordFailure(defaultDir, 2);
+
+            return true;
+
+            void Project(Expr.RecordAccess field, int failure, int destination)
+            {
+                owner.EmitRecordTest(
+                    failure,
+                    YRegisterTag,
+                    2,
+                    Term.A(field.Name),
+                    field.Arity
+                );
+                EmitSavedRecordField(2, field.Index, destination);
+            }
+        }
+
         private bool TryEmitProjectedCandidate(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
@@ -1161,45 +1422,45 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
                 || recursiveClosure is { CaptureCount: > 0 } or { SelfName: not null }
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable entity, Erlang.Pattern.Variable state],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Erlang.Pattern.Variable entity, Erlang.Pattern.Variable state],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Match { Pattern: Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable methods, Erlang.Pattern.Variable arg] }, Value: Expr.Call read },
                         Expr.Case
+                        {
+                            Value: Expr.Variable input, Clauses: [
                             {
-                                Value: Expr.Variable input, Clauses: [
+                                Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom ignore }, ..] fields }],
+                                Body: Expr.Tuple { Items: [var empty, Expr.Variable original] }
+                            },
+                            {
+                                Guard: null, Patterns: [var other], Body: Expr.Case
                                 {
-                                    Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom ignore }, ..] fields }],
-                                    Body: Expr.Tuple { Items: [var empty, Expr.Variable original] }
-                                },
-                                {
-                                    Guard: null, Patterns: [var other], Body: Expr.Case
+                                    Value: Expr.Call invoke, Clauses: [
                                     {
-                                        Value: Expr.Call invoke, Clauses: [
+                                        Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom error }, Erlang.Pattern.Variable reason] }],
+                                        Body: Expr.Call
                                         {
-                                            Guard: null, Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Literal { Value: Atom error }, Erlang.Pattern.Variable reason] }],
-                                            Body: Expr.Call
+                                            Function: AutoImportNames.Throw, Arguments: [Expr.Tuple
                                             {
-                                                Function: AutoImportNames.Throw, Arguments: [Expr.Tuple
-                                                {
-                                                    Items: [Expr.Literal exception, Expr.Variable why]
-                                                }]
-                                            } raise
-                                        },
+                                                Items: [Expr.Literal exception, Expr.Variable why]
+                                            }]
+                                        } raise
+                                    },
+                                    {
+                                        Guard: null, Patterns: [Erlang.Pattern.Variable result], Body: Expr.Tuple
                                         {
-                                            Guard: null, Patterns: [Erlang.Pattern.Variable result], Body: Expr.Tuple
-                                            {
-                                                Items: [
+                                            Items: [
                                     Expr.Variable kept, Expr.Call { Arguments: [Expr.Tuple pair, Expr.Variable initial] } update]
-                                            }
-                                        }]
-                                    }
-                                }]
+                                        }
+                                    }]
+                                }
                             }]
-                        }
-                    }]
+                        }]
+                    }
+                }]
                 || !DistinctBindings(
                     entity,
                     state,

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue the 17 different candidates with shared list, guard and frame passes. Retain all 833 matches as controls for the broader gate. [Validation](validation/part-2257-offset-scans/README.md).
+
 Continue with the remaining 18 candidates with binary splitting and continuation effects. [Validation](validation/part-2256-callback-options/README.md).
 
 Continue with the remaining 18 candidates with binary splitting and callback options. [Validation](validation/part-2255-continuation-rows/README.md).

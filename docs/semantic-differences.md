@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2257 requires binary producers on all private entry edges and integer-preserving offset recursion. Exported inputs retain guards. [Validation](validation/part-2257-offset-scans/README.md).
+
 Part 2256 preserves the list tail through tuple allocation and rejects unproven captures. [Validation](validation/part-2256-callback-options/README.md).
 
 Part 2255 retains the entire case selector until all list and tuple checks succeed and compares atom names by value. [Validation](validation/part-2255-continuation-rows/README.md).

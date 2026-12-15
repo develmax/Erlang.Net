@@ -14708,6 +14708,137 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSelectedPath = "The selector and each failing record access must retain their own inputs.";
+
+    private static void VerifySelectedPath()
+    {
+        const string source = """
+            -module(selected_path).
+            -export([resolve/2,split/1,locate/3,open/2,get_state/1,save/2]).
+            -record(box,{base,dirs,unused}).
+            resolve(Input,S) ->
+                Parts=?MODULE:split(Input),
+                Name=lists:last(Parts),
+                Full=case Parts of
+                    ["!",_|_] -> Input;
+                    ["prefix",Tail] -> filename:join(S#box.base,Tail);
+                    _ -> filename:join(S#box.base,Input)
+                end,
+                Path=?MODULE:locate(S#box.dirs,Name,Full),
+                case ?MODULE:open(Path,[read]) of
+                    {found,Value} ->
+                        Prev=?MODULE:get_state(S),
+                        Next=?MODULE:save([{list_to_binary([]),Path,Value}|Prev],S),
+                        {result,{parts,[]},Next};
+                    _Missing -> {result,missing,S}
+                end.
+            split("one") -> ["!","x"];
+            split("two") -> ["prefix","tail"];
+            split(X) -> [X].
+            locate(D,N,F) -> {D,N,F}.
+            open({_, "missing", _},_) -> error;
+            open(_,_) -> {found,good}.
+            get_state(_) -> [].
+            save(X,S) -> {X,S}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "selected_path.erl"));
+        if (Body("resolve").Count(op => Opcode(op) == SelectValue) != 1
+            || Body("resolve").Count(op => Opcode(op) == BadRecord) != 3
+            || !Body("resolve").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 4))
+        {
+            throw new InvalidOperationException(WrongSelectedPath);
+        }
+
+        var ignored = source.Replace("    case ?MODULE:open", "    ignored, case ?MODULE:open", StringComparison.Ordinal)
+            .Replace("_Missing ->", "_Missing -> unused,", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(ignored, "selected_path.erl"));
+        if (Body("resolve").Count(op => Opcode(op) == SelectValue) != 1)
+        {
+            throw new InvalidOperationException(WrongSelectedPath);
+        }
+
+        var duplicate = source.Replace("prefix", "!refix", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(duplicate, "selected_path.erl"));
+        if (Body("resolve").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongSelectedPath);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongChunkScan = "Binary offset scans require a proven binary seed and a live cursor.";
+
+    private static void VerifyChunkScan()
+    {
+        const string source = """
+            -module(chunk_scan).
+            -export([read/7,chunk/3,release/1,update/2]).
+            read(F,G,SoFar,Handle,Name,Rest,S) ->
+                case ?MODULE:chunk(Handle,Name,SoFar) of
+                    {part,Bin} ->
+                        split(list_to_binary([SoFar,Bin]),F,G,Handle,Name,Rest,S);
+                    finished ->
+                        ok=?MODULE:release(Handle),
+                        Next=?MODULE:update([{Name,finished}|Rest],S),
+                        F(binary_to_list(SoFar),Next);
+                    Error -> exit(Error)
+                end.
+            split(B,F,G,H,N,R,S) when is_binary(B) ->
+                search(byte_size(B)-1,B,F,G,H,N,R,S).
+            search(0,B,F,G,H,N,R,S) ->
+                read(F,G,B,H,N,R,S);
+            search(Size,B,F,G,H,N,R,S) ->
+                case B of
+                    <<_Skipped:Size/binary, X/integer, Tail/binary>> when X==44; X==59; X==32 ->
+                        {Part,_}=split_binary(B,Size+1),
+                        Next=?MODULE:update([{Tail,N,H}|R],S),
+                        F(binary_to_list(Part),Next);
+                    _ -> search(Size-1,B,F,G,H,N,R,S)
+                end.
+            chunk(H,_,_) ->
+                case get(H) of
+                    [V|T] -> put(H,T),V;
+                    _ -> finished
+                end.
+            release(fail) -> bad;
+            release(_) -> ok.
+            update(Items,S) -> {Items,S}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "chunk_scan.erl"));
+        if (Body("read").Count(op => Opcode(op) == TrimFrame) != 2
+            || Body("split").Any(op => Opcode(op) == IsBinary)
+            || Body("search").Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
+            || Body("search").Count(op => Opcode(op) == SkipBinaryBits) != 1)
+        {
+            throw new InvalidOperationException(WrongChunkScan);
+        }
+
+        var exposed = source.Replace("[read/7", "[split/7,search/8,read/7", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(exposed, "chunk_scan.erl"));
+        if (!Body("split").Any(op => Opcode(op) == IsBinary)
+            || Body("search").Any(op => Opcode(op) == StartBinaryMatchKnown))
+        {
+            throw new InvalidOperationException(WrongChunkScan);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongCallbackOptions = "Option tuples may reuse only dead registers and must preserve previous closures.";
 
     private static void VerifyCallbackOptions()
@@ -17088,6 +17219,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedStream();
         VerifyContinuationRows();
         VerifyCallbackOptions();
+        VerifyChunkScan();
+        VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();
         VerifyCheckedListInputs();

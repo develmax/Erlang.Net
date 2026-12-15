@@ -1,0 +1,11 @@
+{error,beam_disasm,
+    {internal,
+        {function_clause,
+            [{beam_disasm,resolve_bs_match_commands,[...],...},
+             {beam_disasm,resolve_bs_match_commands,...},
+             {beam_disasm,...},
+             {...}|...]}}}
+{error,badfile}
+=ERROR REPORT==== 15-Dec-2026::06:04:52.474000 ===
+beam\beam_load.c(436): Error loading function xmerl_eventp:find_good_split/8: op bs_skip_bits2: Stjd:
+  invalid opcode

@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=chunk_scan,
+{module,M}=code:load_abs(filename:rootname(File)),
+F=fun(Value,S)->{Value,S} end,
+put(h,[{part,<<"ab;c,def">>}]),
+{"ab;c,",{[{<<"def">>,name,h}],s}}=M:read(F,g,<<>>,h,name,[],s),
+put(h,[{part,<<"cd">>},{part,<<";f">>}]),
+{"abcd;",{[{<<"f">>,name,h}],s}}=M:read(F,g,<<"ab">>,h,name,[],s),
+put(h,[{part,<<" z">>}]),
+{" z",{[{name,finished}],s}}=M:read(F,g,<<>>,h,name,[],s),
+{'EXIT',{{badmatch,bad},_}}=(catch M:read(F,g,<<>>,fail,name,[],s)),
+put(h,[invalid]),{'EXIT',invalid}=(catch M:read(F,g,<<>>,h,name,[],s)),
+put(h,[{part,broken}]),{'EXIT',{badarg,_}}=(catch M:read(F,g,<<>>,h,name,[],s)),
+io:format("ok~n"),halt().
