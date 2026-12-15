@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with ct_gen_conn forwarded monitor references and typed comparisons among 15 candidates. [Validation](validation/part-2280-monitored-return/README.md).
+
 Continue with ct_gen_conn monitor and reply flows among 15 candidates. [Validation](validation/part-2279-option-rows/README.md).
 
 Continue with ct_gen_conn record updates and guard folding among 15 candidates. [Validation](validation/part-2278-tagged-effects/README.md).

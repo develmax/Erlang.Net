@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2280 uses the newly created monitor reference to skip stale messages only when the sole successful receive arm checks that reference. [Validation](validation/part-2280-monitored-return/README.md).
+
 Part 2279 selects command tags before testing the record. Missing tags still hit function_clause and invalid records keep per-arm failure locations. [Validation](validation/part-2279-option-rows/README.md).
 
 Part 2278 reuses a dying tuple register when every fallback ignores the carrier. An effect chain may have only one ordinary nested call per step. Multiple simultaneous results remain on the general path. [Validation](validation/part-2278-tagged-effects/README.md).

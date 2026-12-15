@@ -14774,6 +14774,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMonitoredReturn = "Use a receive marker only when every accepted message matches the fresh monitor reference.";
+
+    private static void VerifyMonitoredReturn()
+    {
+        const string source = """
+            -module(monitored_return).
+            -export([deliver/3]).
+            deliver(A,B,here = C) -> make(A,B,C);
+            deliver(A,B,C) ->
+                {_, Ref} = spawn_monitor(fun() -> exit(make(A,B,C)) end),
+                receive {'DOWN',Ref,process,_,Value} -> Value end.
+            make(X,Y,Z) -> {X,Y,Z}.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "monitored_return.erl"));
+        var receive = Body("deliver");
+        var operations = receive.Select(Opcode).Where(op =>
+            op is ReceiveMarkerReserve or ReceiveMarkerBind or ReceiveMarkerUse or LoopReceive or ReceiveMarkerClear or RemoveMessage);
+        if (!operations.SequenceEqual([ReceiveMarkerReserve, ReceiveMarkerBind, ReceiveMarkerUse, LoopReceive, ReceiveMarkerClear, RemoveMessage])
+            || receive.Any(i => Opcode(i) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongMonitoredReturn);
+        }
+
+        var open = source.Replace("Value end.", "Value; other -> skipped end.", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(open, "monitored_return.erl"));
+        if (Body("deliver").Any(i => Opcode(i) == ReceiveMarkerUse))
+        {
+            throw new InvalidOperationException(WrongMonitoredReturn);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongOptionRows = "Check the target after selecting the key and keep constant guards outside call frames.";
 
     private static void VerifyOptionRows()
@@ -18429,6 +18469,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCountedTails();
         VerifyTaggedUpdates();
         VerifyOptionRows();
+        VerifyMonitoredReturn();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

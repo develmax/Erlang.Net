@@ -186,17 +186,164 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(Wait, LabelTag, scan);
         }
 
-        private bool TryEmitMonitorReplies(FunctionDefinition function)
+        private bool TryEmitMonitorResult(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || !owner.ReceiveOptimizationEnabled || recursiveClosure is not null
-                || owner.receiveScratchRegisters is not null || function.IsInlineFailure || function.Clauses is not [
+                || owner.receiveScratchRegisters is not null || function.IsInlineFailure
+                || function.Clauses.Count is not (1 or 2) || function.Clauses[^1] is not
                 {
                     Guard: null, Patterns: var parameters, Body: Expr.Sequence
                     {
                         Items: [
-                        Expr.Match first, var second, Expr.Receive receive]
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Tuple { Items: [var unused, Erlang.Pattern.Variable reference] },
+                            Value: Expr.Call
+                            {
+                                DynamicRemote: false, Function: AutoImportNames.SpawnMonitor, Arguments: [
+                                Expr.Fun { SelfName: null, Clauses: [{ Patterns: [], Guard: null }] } closure]
+                            } spawn
+                        },
+                        Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                                {
+                                    Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                    {
+                                        Items: [
+                                Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable token,
+                                Erlang.Pattern.Literal { Value: Atom kind }, var ignored,
+                                Erlang.Pattern.Variable payload]
+                                    }], Body: Expr.Variable returned
+                                }
+                        ]
+                        }
+                    ]
                     }
-                }]
+                }
+                || !IsEffectWildcard(unused) || !IsEffectWildcard(ignored) || !owner.ResolvesErlangBif(spawn)
+                || token.Name != reference.Name || returned.Name != payload.Name
+                || parameters.Any(p => p is not Erlang.Pattern.Variable))
+            {
+                return false;
+            }
+
+            var inputs = parameters.Cast<Erlang.Pattern.Variable>().ToArray();
+            if (!DistinctBindings([.. inputs, reference, payload]))
+            {
+                return false;
+            }
+
+            if (function.Clauses.Count == 2)
+            {
+                var first = function.Clauses[0];
+                if (first.Guard is not null || first.Body is not Expr.Call tail || !HasOrdinaryClosedTryTarget(tail)
+                    || first.Patterns.Count(p => p is AliasPattern) != 1)
+                {
+                    return false;
+                }
+
+                int index = Array.FindIndex(first.Patterns.ToArray(), p => p is AliasPattern);
+                if (!TryReadPatternAlias((AliasPattern)first.Patterns[index], out var value, out var test)
+                    || test is not Erlang.Pattern.Literal { Value: Atom key })
+                {
+                    return false;
+                }
+
+                var names = first.Patterns.Select((p, i) => i == index ? value : p).OfType<Erlang.Pattern.Variable>().ToArray();
+                if (names.Length != inputs.Length || !DistinctBindings(names) || !MatchesVariables(tail.Arguments, names))
+                {
+                    return false;
+                }
+
+                int fallback = Label();
+                owner.EmitAtomTest(index, key.Name, fallback);
+                EmitPreparedTail(tail, location);
+                Mark(fallback);
+            }
+
+            var registers = inputs.Select((input, index) => (input.Name, index))
+                .ToDictionary(item => item.Name, item => item.index, StringComparer.Ordinal);
+            var bindings = inputs.ToDictionary(input => input.Name, _ => (Term)Nil.Value, StringComparer.Ordinal);
+            int words = ClosureCaptures.Capture(closure, bindings).Count;
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(words, inputs.Length, 1);
+            EmitFrameInitialization(0, 1);
+            EmitMonitorClosure(closure, registers);
+
+            // Every successful path must compare the reference returned
+            // by spawn_monitor. Unrelated messages stay in the mailbox.
+            owner.Op(ReceiveMarkerReserve, YRegisterTag, 1);
+            EmitBranchCall(spawn with { Module = ErlangModuleNames.Module }, location);
+            EmitSavedTupleField(
+                XRegisterTag,
+                0,
+                1,
+                0
+            );
+            owner.Op(ReceiveMarkerBind, YRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Op(ReceiveMarkerUse, YRegisterTag, 0);
+            int scan = Label();
+            int skip = Label();
+            int wait = Label();
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            EmitDetailRecordTest(
+                0,
+                5,
+                tag,
+                skip
+            );
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitTuplePart(0, 2, 2);
+            owner.EmitAtomTest(2, kind.Name, skip);
+            owner.Op(ExactEqualTest, LabelTag, skip);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitTypedRegister(0, ReferenceTypeBits, registerTag: YRegisterTag);
+            owner.Op(ReceiveMarkerClear, YRegisterTag, 0);
+            owner.EmitTuplePart(0, 4, 0);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitFrameReturn(2);
+            Mark(skip);
+            owner.Op(LoopReceiveEnd, LabelTag, scan);
+            Mark(wait);
+            owner.Op(Wait, LabelTag, scan);
+
+            return true;
+        }
+
+        private void EmitMonitorClosure(Expr.Fun closure, Dictionary<string, int> registers)
+        {
+            var previous = entryCaptureOrder;
+            try
+            {
+                entryCaptureOrder = registers;
+                EmitGeneralClosure(closure, heapChecked: true, captureRegisters: registers);
+            }
+            finally
+            {
+                entryCaptureOrder = previous;
+            }
+        }
+
+        private bool TryEmitMonitorReplies(FunctionDefinition function)
+        {
+            if (TryEmitMonitorResult(function))
+            {
+                return true;
+            }
+
+            if (!CanUseEntryTypeFacts() || !owner.ReceiveOptimizationEnabled || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || function.IsInlineFailure || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: var parameters, Body: Expr.Sequence
+                        {
+                            Items: [
+                        Expr.Match first, var second, Expr.Receive receive]
+                        }
+                    }]
                 || parameters.Any(p => p is not Erlang.Pattern.Variable))
             {
                 return false;
@@ -285,16 +432,7 @@ internal sealed partial class BeamModuleCompiler
             EmitReceiverSelf(inputs.Length);
             var registers = inputs.Append(parent).Select((v, i) => (v.Name, i))
                 .ToDictionary(pair => pair.Name, pair => pair.i, StringComparer.Ordinal);
-            var previous = entryCaptureOrder;
-            try
-            {
-                entryCaptureOrder = registers;
-                EmitGeneralClosure(closure, heapChecked: true, captureRegisters: registers);
-            }
-            finally
-            {
-                entryCaptureOrder = previous;
-            }
+            EmitMonitorClosure(closure, registers);
 
             owner.Op(ReceiveMarkerReserve, YRegisterTag, 2);
             EmitBranchCall(spawn with { Module = ErlangModuleNames.Module }, location);

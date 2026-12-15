@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2280 reached 1358/1649 normalized functions. Whole files remain 33/48 and 342/342 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2280-monitored-return/README.md).
+
 Part 2279 reached 1357/1649 normalized functions. Whole files remain 33/48 and 315/315 controls. Part 2278 measured 835/850 separately. [Validation](validation/part-2279-option-rows/README.md).
 
 Part 2278 reached 1355/1649 normalized functions. Whole files reached 33/48 plus 802/802 controls, 835/850 on one compiler. Another 516 release files were outside this run. [Validation](validation/part-2278-tagged-effects/README.md).
