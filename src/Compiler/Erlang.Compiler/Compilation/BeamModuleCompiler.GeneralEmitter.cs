@@ -263,6 +263,7 @@ internal sealed partial class BeamModuleCompiler
                 && !function.IsClosedListMapper && !emptyScan && nestedGenerator is null
                 && !callbackProducts.ContainsKey((function.Name, function.Arity))
                 && !mappedEffects.ContainsKey((function.Name, function.Arity))
+                && !blockLoops.ContainsKey((function.Name, function.Arity))
                 && !segmentLoops.ContainsKey((function.Name, function.Arity))
                 && !projectedSpines.ContainsKey((function.Name, function.Arity))
                 && !pairLoops.ContainsKey((function.Name, function.Arity))
@@ -289,6 +290,11 @@ internal sealed partial class BeamModuleCompiler
 
             planner.emptyComprehensionScans.UnionWith(emptyComprehensionScans);
             planner.callbackPairSources.UnionWith(callbackPairSources);
+            if (blockLoops.TryGetValue((function.Name, function.Arity), out var blockLayout))
+            {
+                planner.blockLoops.Add((function.Name, function.Arity), blockLayout);
+            }
+
             if (segmentLoops.TryGetValue((function.Name, function.Arity), out var segmentLayout))
             {
                 planner.segmentLoops.Add((function.Name, function.Arity), segmentLayout);
@@ -383,7 +389,7 @@ internal sealed partial class BeamModuleCompiler
                 }];
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
-            { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
+                { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
         bool nestedResult = function.Arity == 2 && function.Clauses is [
         {
             Guard: null, Body: Expr.Case
@@ -589,6 +595,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitProtectedZipProducer(function)
                     || TryEmitCountedHeadSelection(function, failure)
                     || TryEmitOrderedArithmeticProducts(function)
+                    || TryEmitBlockLoop(function)
                     || TryEmitSegmentLoops(function, failure)
                     || TryEmitBinaryAliasForward(function, failure)
                     || TryEmitTaggedListProducts(function)

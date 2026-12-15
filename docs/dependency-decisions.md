@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2332 reuses compiler term folding, size operations, match commands and frame code following OTP v3_core, beam_ssa_bc_size, beam_ssa_bsm and beam_ssa_destructive_update under Apache-2.0. No dependency change. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
 Part 2331 reuses expression rewriting, fresh bindings and reachability following OTP sys_core_inline and cerl_trees under Apache-2.0. No dependency change. [Validation](validation/part-2331-inline-generators/README.md).
 
 Part 2330 reuses tuple arity dispatch, catch lowering and heap reservation against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2330-protected-zip-loops/README.md).

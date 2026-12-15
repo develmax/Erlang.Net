@@ -4,6 +4,693 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private sealed record BlockLookup(
+        Expr.Call Call,
+        TupleTerm Table,
+        int Type,
+        long Lower,
+        long Upper,
+        int Width
+    );
+
+    private sealed record BlockLoop(
+        string Helper,
+        string Finish,
+        Expr.Call Measure,
+        int Divisor,
+        BitPattern Generator,
+        BlockLookup[] Fields,
+        BlockLookup Last,
+        int Unit,
+        int AppendLine,
+        BeamSourceLocation LoopLine,
+        bool CheckAlignment,
+        (long Low, long High)? Offset
+    );
+
+    private readonly Dictionary<(string Name, int Arity), BlockLoop> blockLoops = [];
+
+    private sealed partial class GeneralEmitter
+    {
+        // v3_core lifts the generator with a cursor and a writable accumulator.
+        // beam_ssa_bsm and destructive_update also need every incoming edge
+        // of the continuation, including references escaping as local funs.
+        internal static (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)?
+            ExtractBlockLoop(
+                BeamModuleCompiler compiler,
+                FunctionDefinition function,
+                BeamSourceLocation location,
+                HashSet<(string Name, int Arity)> declared,
+                IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> definitions
+            )
+        {
+            var parent = (function.Name, function.Arity);
+            if (compiler.ModuleOptimizationDisabled || !compiler.SsaTypeInferenceEnabled || compiler.OnLoadFunction != null
+                || function.Arity is not (1 or 2) || !Closed(parent)
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable arg, ..],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: BitPattern
+                            {
+                                Segments: [
+                                {
+                                    Value: Erlang.Pattern.Variable block, Specification:
+                                    {
+                                        Type: BitSegmentTypes.Binary, Unit: var stride,
+                                        Size: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.IntegerDivide,
+                                            Left: Expr.Call
+                                            {
+                                                Function: AutoImportNames.BitSize or AutoImportNames.ByteSize,
+                                                Arguments: [Expr.Variable measured]
+                                            } measure,
+                                            Right: Expr.Literal { Value: Integer divisor }
+                                        }
+                                    }
+                                },
+                                {
+                                    Value: Erlang.Pattern.Variable rest, Specification:
+                                    {
+                                        Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit, Size: null
+                                    }
+                                }
+                            ]
+                            },
+                            Value: Expr.Variable subject
+                        } split,
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable result,
+                            Value: Expr.BinaryComprehension
+                            {
+                                Body: Expr.Bits output,
+                                Qualifiers: [ComprehensionQualifier.BinaryGenerator
+                                {
+                                    Strict: false, Source: Expr.Variable source, Pattern: var pattern
+                                }]
+                            }
+                        } build,
+                        Expr.Call
+                        {
+                            Module: null, DynamicRemote: false,
+                            Arguments: [Expr.Variable remainder, .., Expr.Variable product]
+                        } finish
+                    ]
+                    } sequence
+                } clause]
+                || !compiler.ResolvesErlangBif(measure) || arg.Name != measured.Name || arg.Name != subject.Name
+                || block.Name != source.Name || rest.Name != remainder.Name || result.Name != product.Name
+                || stride != pattern.Segments.Count * BitSyntaxDefaults.BinaryUnit || !System.Numerics.BitOperations.IsPow2(stride)
+                || divisor.Value != (measure.Function == AutoImportNames.BitSize ? stride : pattern.Segments.Count)
+                || output.Segments.Count != pattern.Segments.Count
+                || finish.Arguments.Count != function.Arity + 1
+                || !definitions.TryGetValue((finish.Function, finish.Arguments.Count), out var consumer)
+                || !Closed((consumer.Name, consumer.Arity)) || consumer.Name == function.Name
+                || consumer.Clauses is not [
+                {
+                    Guard: null, Patterns: [BitPattern
+                    {
+                        Segments: [
+                        var item,
+                        {
+                            Value: Erlang.Pattern.Variable tail, Specification:
+                            {
+                                Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit, Size: null
+                            }
+                        }
+                    ]
+                    }, .., Erlang.Pattern.Variable acc],
+                    Body: Expr.Call
+                    {
+                        Module: null, DynamicRemote: false,
+                        Arguments: [Expr.Variable next, .., Expr.Bits
+                        {
+                            Segments: [
+                            { Type: BitSegmentTypes.Binary, Value: Expr.Variable prefix, Size: null, Unit: var unit },
+                            var final
+                        ]
+                        } append]
+                    } recur
+                } step,
+                {
+                    Guard: null, Patterns: [BitPattern { Segments.Count: 0 }, .., Erlang.Pattern.Variable empty],
+                    Body: Expr.Variable returned
+                } stop
+                ]
+                || recur.Function != consumer.Name || recur.Arguments.Count != consumer.Arity
+                || next.Name != tail.Name || prefix.Name != acc.Name || returned.Name != empty.Name
+                || IsWildcard(empty) || stop.Patterns.Skip(1).Any(p => p is not Erlang.Pattern.Variable)
+                || !Unique(stop.Patterns.Skip(1).Cast<Erlang.Pattern.Variable>().Where(p => !IsWildcard(p))))
+            {
+                return null;
+            }
+
+            Erlang.Pattern.Variable? capture = null;
+            Erlang.Pattern.Variable? forwarded = null;
+            if (function.Arity == 2)
+            {
+                capture = clause.Patterns[1] as Erlang.Pattern.Variable;
+                forwarded = step.Patterns[1] as Erlang.Pattern.Variable;
+                if (capture is null || forwarded is null
+                    || finish.Arguments[1] is not Expr.Variable sent || sent.Name != capture.Name
+                    || recur.Arguments[1] is not Expr.Variable again || again.Name != forwarded.Name)
+                {
+                    return null;
+                }
+            }
+
+            if (!Unique([arg, block, rest, result, capture]) || !Unique([tail, acc, forwarded, item.Value as Erlang.Pattern.Variable])
+                || pattern.Segments.Any(s => s.Value is not Erlang.Pattern.Variable)
+                || !Unique(pattern.Segments.Select(s => (Erlang.Pattern.Variable)s.Value).Append(capture))
+                || ReadLookup(item, final, forwarded) is not { } last || unit < 1 || last.Width % unit != 0)
+            {
+                return null;
+            }
+
+            var fields = new BlockLookup[pattern.Segments.Count];
+            for (int i = 0; i < fields.Length; i++)
+            {
+                if (ReadLookup(pattern.Segments[i], output.Segments[i], capture) is not { } field)
+                {
+                    return null;
+                }
+
+                fields[i] = field;
+            }
+
+            int width = fields.Sum(f => f.Width);
+            if (width % BitSyntaxDefaults.BinaryUnit != 0 || width % unit != 0)
+            {
+                return null;
+            }
+
+            bool aligned = true;
+            bool called = false;
+            var offsets = new List<long>();
+            foreach (var definition in definitions.Values)
+            {
+                foreach (var row in definition.Clauses)
+                {
+                    foreach (var node in LocalFunctionEntries.ClauseExpressions([row]).SelectMany(LocalFunctionEntries.Walk))
+                    {
+                        if (node is Expr.FunctionReference reference
+                            && ((reference.Name, reference.Arity) == parent
+                                || (reference.Name, reference.Arity) == (consumer.Name, consumer.Arity)))
+                        {
+                            return null;
+                        }
+
+                        if (node is not Expr.Call { Module: null, DynamicRemote: false } call)
+                        {
+                            continue;
+                        }
+
+                        var target = (call.Function, call.Arguments.Count);
+                        if (target == (consumer.Name, consumer.Arity)
+                            && !ReferenceEquals(call, finish) && !ReferenceEquals(call, recur))
+                        {
+                            return null;
+                        }
+
+                        if (target != parent)
+                        {
+                            continue;
+                        }
+
+                        // byte_size accepts a partial last byte. It proves matchability,
+                        // but the binary suffix still needs a unit test and rollback.
+                        if (call.Arguments[0] is not Expr.Variable data
+                            || !row.Patterns.Any(p => p is Erlang.Pattern.Variable input && input.Name == data.Name)
+                            || !ReferenceEquals(call, row.Body) && !(row.Body is Expr.Try attempt && ReferenceEquals(call, attempt.Body)))
+                        {
+                            return null;
+                        }
+
+                        if (row.Guard is Expr.Call { Function: AutoImportNames.IsBinary, Arguments: [Expr.Variable binary] } test
+                            && compiler.ResolvesErlangBif(test) && binary.Name == data.Name)
+                        {
+                            called = true;
+                        }
+                        else if (row.Guard is Expr.Binary
+                        {
+                            Operator: ErlangOperators.ExactEqual, Left: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Remainder, Left: Expr.Call
+                                {
+                                    Function: AutoImportNames.ByteSize, Arguments: [Expr.Variable bytes]
+                                } size
+                            }
+                        } && compiler.ResolvesErlangBif(size) && bytes.Name == data.Name)
+                        {
+                            called = true;
+                            aligned = false;
+                        }
+                        else
+                        {
+                            return null;
+                        }
+
+                        if (capture is not null)
+                        {
+                            if (call.Arguments[1] is not Expr.Literal { Value: Integer value }
+                                || value.Value < int.MinValue || value.Value > int.MaxValue)
+                            {
+                                return null;
+                            }
+
+                            offsets.Add((long)value.Value);
+                        }
+                    }
+                }
+            }
+
+            if (!called || !aligned && capture is not null)
+            {
+                return null;
+            }
+
+            string helper = GeneratedComprehensionNames.Function(
+                function.Name,
+                function.Arity,
+                GeneratedComprehensionNames.Binary,
+                0,
+                WritableBinaryListHelperArity,
+                0
+            );
+            if (!declared.Add((helper, consumer.Arity)))
+            {
+                return null;
+            }
+
+            var line = new BeamSourceLocation(output.PreprocessorFile ?? location.File, output.SourceLine);
+            var plan = new BlockLoop(
+                helper,
+                consumer.Name,
+                measure,
+                (int)divisor.Value,
+                pattern,
+                fields,
+                last,
+                unit,
+                append.SourceLine,
+                line,
+                !aligned,
+                capture is null ? null : (offsets.Min(), offsets.Max())
+            );
+            compiler.blockLoops.Add(parent, plan);
+            compiler.blockLoops.Add((consumer.Name, consumer.Arity), plan);
+            compiler.blockLoops.Add((helper, consumer.Arity), plan);
+            compiler.recursiveDefinitionOrder.Add(parent, [(helper, consumer.Arity)]);
+
+            var arguments = new List<Expr> { source, new Expr.Bits([]) };
+            var cursor = new Erlang.Pattern.Variable("$block_cursor");
+            var buffer = new Erlang.Pattern.Variable("$block_buffer");
+            var suffix = new BitPatternSegment(cursor, new BitSegment(
+                new Expr.Variable(cursor.Name),
+                null,
+                BitSegmentTypes.Binary,
+                BitSyntaxDefaults.BitStringUnit
+            ));
+            var scan = new BitPattern([.. pattern.Segments, suffix]);
+            var parameters = new List<Erlang.Pattern> { scan, buffer };
+            var end = new List<Erlang.Pattern> { new Erlang.Pattern.Variable(VariableScopeNames.Wildcard), buffer };
+            var first = new BitSegment(
+                new Expr.Variable(buffer.Name),
+                null,
+                BitSegmentTypes.Binary,
+                BitSyntaxDefaults.BitStringUnit
+            );
+            var repeat = new List<Expr> { suffix.Specification.Value, output with { Segments = [first, .. output.Segments] } };
+            if (capture is not null)
+            {
+                arguments.Add(new Expr.Variable(capture.Name));
+                parameters.Add(capture);
+                repeat.Add(new Expr.Variable(capture.Name));
+                end.Add(new Erlang.Pattern.Variable(VariableScopeNames.Wildcard));
+            }
+
+            var lifted = new FunctionDefinition(helper, consumer.Arity, [
+                new Clause(parameters, null, new Expr.Call(null, helper, repeat)),
+                new Clause(end, null, first.Value)
+            ]);
+            var callLoop = build with { Value = new Expr.Call(null, helper, arguments) };
+            var body = sequence with { Items = [split, callLoop, finish] };
+
+            return (function with { Clauses = [clause with { Body = body }] }, [(lifted, line)]);
+
+            bool Closed((string Name, int Arity) key) =>
+                !compiler.exportedFunctions.Contains(key) && !compiler.IsDeclaredNative(key)
+                && !compiler.blockLoops.ContainsKey(key);
+
+            static bool Unique(IEnumerable<Erlang.Pattern.Variable?> names)
+            {
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+
+                return names.All(v => v is null || !IsWildcard(v) && seen.Add(v.Name));
+            }
+
+            BlockLookup? ReadLookup(BitPatternSegment input, BitSegment segment, Erlang.Pattern.Variable? offset)
+            {
+                if (input.Value is not Erlang.Pattern.Variable variable || !IsWritableIntegerSegment(input.Specification)
+                    || FixedSize(input.Specification) != BitSyntaxDefaults.IntegerWidth || !IsWritableIntegerSegment(segment)
+                    || FixedSize(segment) is not (> 0 and <= BeamBinaryNames.MaximumUnit)
+                    || segment.Value is not Expr.Call { Function: AutoImportNames.Element, Arguments: [var index, var tuple] } lookup
+                    || !compiler.ResolvesErlangBif(lookup) || !TryFoldSourceConstant(tuple, out var literal)
+                    || literal is not TupleTerm table || table.Items.Any(v => v is not (Integer or Atom)))
+                {
+                    return null;
+                }
+
+                if (offset is not null)
+                {
+                    if (index is not Expr.Binary { Operator: ErlangOperators.Plus, Left: var left, Right: Expr.Variable add }
+                        || add.Name != offset.Name)
+                    {
+                        return null;
+                    }
+
+                    index = left;
+                }
+
+                var numbers = table.Items.OfType<Integer>().Select(i => i.Value).ToArray();
+                if (index is not Expr.Variable key || key.Name != variable.Name || numbers.Length == 0
+                    || numbers.Min() < int.MinValue || numbers.Max() > int.MaxValue)
+                {
+                    return null;
+                }
+
+                int type = IntegerTypeBits | (numbers.Length == table.Items.Count ? 0 : AtomTypeBits);
+
+                return new BlockLookup(
+                    lookup,
+                    table,
+                    type,
+                    (long)numbers.Min(),
+                    (long)numbers.Max(),
+                    FixedSize(segment)!.Value
+                );
+            }
+        }
+
+        private bool TryEmitBlockLoop(FunctionDefinition function)
+        {
+            var key = (function.Name, function.Arity);
+            if (!owner.blockLoops.TryGetValue(key, out var plan))
+            {
+                return false;
+            }
+
+            if (function.Name == plan.Helper || key == (plan.Finish, plan.Offset is null ? 2 : 3))
+            {
+                EmitBlockIteration(
+                    plan,
+                    function.Name == plan.Helper,
+                    function.Arity,
+                    entries[key]
+                );
+            }
+            else
+            {
+                EmitBlockSplit(plan, function.Arity);
+            }
+
+            return true;
+        }
+
+        private void StartBlockContext(int live, bool resume)
+        {
+            owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern(resume ? ResumeMatchContext : BeamBinaryNames.NoFail));
+            owner.Operand(BeamWire.UnsignedTag, live);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+        }
+
+        private void EmitBlockSplit(BlockLoop plan, int arity)
+        {
+            int failed = Label();
+            int stride = plan.Fields.Length * BitSyntaxDefaults.BinaryUnit;
+            int chunk = arity + (plan.CheckAlignment ? 1 : 0);
+            int roots = chunk + 1;
+            StartBlockContext(arity, false);
+            if (plan.CheckAlignment)
+            {
+                EmitCursorPosition(0, arity, arity);
+            }
+
+            owner.EmitCallLine(plan.Measure, location);
+            EmitSizeInstruction(plan.Measure.Function, 0, chunk);
+            owner.EmitMatchContext(0);
+            owner.Operand(XRegisterTag, chunk);
+            EmitCheckedArithmetic(ErlangOperators.IntegerDivide, roots);
+            owner.EmitTypedRegister(
+                chunk,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+            owner.LiteralOperand(Term.I(plan.Divisor));
+            owner.Operand(XRegisterTag, chunk);
+            owner.Op(GetBinarySegment, LabelTag, failed);
+            owner.EmitMatchContext(0);
+            owner.Operand(BeamWire.UnsignedTag, roots);
+            owner.EmitTypedRegister(
+                chunk,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize / plan.Divisor
+            );
+            owner.Operand(BeamWire.UnsignedTag, stride);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+            owner.Operand(XRegisterTag, chunk);
+            if (plan.CheckAlignment)
+            {
+                EmitByteAlignedTail(0, failed);
+            }
+
+            int frame = arity + 1;
+            EmitFrameAllocation(roots, frame);
+            SaveOutgoingX(chunk, 0);
+            SaveOutgoingX(0, 1);
+            if (plan.Offset is not null)
+            {
+                SaveOutgoingX(1, 2);
+            }
+
+            // beam_ssa_bc_size: a complete input block always contributes
+            // an integral number of bytes. Only the split prefix is counted.
+            owner.EmitLine(default);
+            EmitSizeInstruction(AutoImportNames.BitSize, 0, roots);
+            owner.EmitMatchContext(chunk);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitWritableCapacityOperation(
+                ErlangOperators.ShiftRight,
+                System.Numerics.BitOperations.Log2((uint)stride),
+                0,
+                MaximumBitSize
+            );
+            int bytes = plan.Fields.Sum(field => field.Width) / BitSyntaxDefaults.BinaryUnit;
+            if (bytes != 1)
+            {
+                owner.EmitWritableCapacityOperation(
+                    ErlangOperators.Multiply,
+                    bytes,
+                    0,
+                    MaximumBitSize / stride
+                );
+            }
+
+            owner.instructions.WriteByte(InitializeWritableBinary);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            if (plan.Offset is not null)
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    2,
+                    XRegisterTag,
+                    2
+                );
+            }
+
+            owner.MoveToX0(YRegisterTag, 0);
+            EmitRangeTrim(1, arity);
+            owner.EmitLine(plan.LoopLine);
+            owner.EmitFieldCall(frame, entries[(plan.Helper, frame)]);
+            if (plan.Offset is not null)
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    1,
+                    XRegisterTag,
+                    1
+                );
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                arity
+            );
+            owner.MoveToX0(YRegisterTag, 0);
+            EmitTailLocal(entries[(plan.Finish, frame)], frame, arity);
+
+            Mark(failed);
+            if (plan.CheckAlignment)
+            {
+                EmitCursorRestore(
+                    0,
+                    arity,
+                    0,
+                    1
+                );
+            }
+            else
+            {
+                owner.Op(GetBinaryTail, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+            }
+
+            owner.EmitLine(CallLocation(plan.Measure, location));
+            owner.Op(BadMatch, XRegisterTag, 0);
+        }
+
+        private const int MatchEnsureOperands = 3;
+        private const int MatchIntegerOperands = 6;
+
+        private void EmitBlockIteration(
+            BlockLoop plan,
+            bool lifted,
+            int arity,
+            int entry
+        )
+        {
+            BlockLookup[] fields = lifted ? plan.Fields : [plan.Last];
+            int done = Label();
+            int live = arity + fields.Length;
+            int accumulator = lifted ? 1 : arity - 1;
+            StartBlockContext(arity, !lifted);
+            EmitBitMatchHeader(
+                0,
+                done,
+                MatchEnsureOperands + fields.Length * MatchIntegerOperands,
+                fields.Length * BitSyntaxDefaults.BinaryUnit,
+                BitSyntaxDefaults.BitStringUnit
+            );
+            for (int i = 0; i < fields.Length; i++)
+            {
+                int register = arity + i;
+                EmitBitSegment(
+                    plan.Generator.Segments[i].Specification,
+                    BitSyntaxDefaults.IntegerWidth,
+                    register,
+                    XRegisterTag,
+                    register
+                );
+            }
+
+            var at = location;
+            for (int i = 0; i < fields.Length; i++)
+            {
+                var field = fields[i];
+                int register = arity + i;
+                owner.EmitCallLine(field.Call, at);
+                at = CallLocation(field.Call, at);
+                long low = byte.MinValue;
+                long high = byte.MaxValue;
+                if (plan.Offset is { } offset)
+                {
+                    EmitCheckedArithmetic(ErlangOperators.Plus, live);
+                    owner.EmitTypedRegister(
+                        register,
+                        IntegerTypeBits,
+                        low,
+                        high
+                    );
+                    owner.EmitTypedRegister(
+                        lifted ? 2 : 1,
+                        IntegerTypeBits,
+                        offset.Low,
+                        offset.High
+                    );
+                    owner.Operand(XRegisterTag, register);
+                    low += offset.Low;
+                    high += offset.High;
+                }
+
+                owner.Op(BifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Element, 2));
+                owner.EmitTypedRegister(
+                    register,
+                    IntegerTypeBits,
+                    low,
+                    high
+                );
+                owner.LiteralOperand(field.Table);
+                owner.Operand(XRegisterTag, register);
+            }
+
+            owner.EmitArithmeticLine(lifted ? plan.LoopLine.Line : plan.AppendLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                live,
+                fields.Sum(field => field.Width),
+                accumulator,
+                fields.Length + 1
+            );
+            if (lifted)
+            {
+                owner.EmitWritableBinaryAccumulator(XRegisterTag);
+            }
+            else
+            {
+                owner.EmitBinarySegmentPrefix(
+                    BinaryPrivateAppendSegment,
+                    1,
+                    plan.Unit,
+                    BitByteOrders.Big
+                );
+                owner.EmitTypedRegister(accumulator, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+                owner.LiteralOperand(Term.A(BitSizeAtoms.All));
+            }
+
+            for (int i = 0; i < fields.Length; i++)
+            {
+                var field = fields[i];
+                owner.EmitBinarySegmentPrefix(
+                    BitSegmentTypes.Integer,
+                    i + 2,
+                    BitSyntaxDefaults.NumericUnit,
+                    BitByteOrders.Big
+                );
+                owner.EmitTypedRegister(
+                    arity + i,
+                    field.Type,
+                    field.Lower,
+                    field.Upper
+                );
+                owner.LiteralOperand(Term.I(field.Width));
+            }
+
+            EmitTailLocal(entry, arity, null);
+            Mark(done);
+            owner.MoveToX0(XRegisterTag, accumulator);
+            owner.instructions.WriteByte(Return);
+        }
+
+    }
+
     private sealed record SegmentLoops(
         Atom Read,
         Atom Write,

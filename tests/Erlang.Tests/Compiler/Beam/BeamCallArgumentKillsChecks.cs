@@ -16076,6 +16076,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBitsLoop = "Lift fixed binary generators and resume only a closed remainder loop.";
+
+    private static void VerifyBitsLoop()
+    {
+        const string source = """
+            -module(bits_loop).
+            -export([run/1,convert/2,escape/2]).
+            run(D) when is_binary(D) -> blocks(D).
+            blocks(D) ->
+                <<Chunk:(bit_size(D) div 16)/binary-unit:16, Tail/binary>> = D,
+                Out = << <<(element(A,{7,8,9})):8,(element(B,{7,8,9})):8>> || <<A,B>> <= Chunk >>,
+                finish(Tail, Out).
+            finish(<<A,R/binary>>, Acc) ->
+                finish(R, <<Acc/binary,(element(A,{7,8,9})):8>>);
+            finish(<<>>, Acc) -> Acc.
+            convert(D,a) when is_binary(D) -> pairs(D,1);
+            convert(D,b) when is_binary(D) -> pairs(D,3).
+            pairs(D,K) ->
+                <<Chunk:(byte_size(D) div 2)/binary-unit:16, Tail/binary>> = D,
+                Out = << <<(element(A+K,{2,3,4,5})):16,(element(B+K,{2,3,4,5})):16>> || <<A,B>> <= Chunk >>,
+                rest(Tail,K,Out).
+            rest(<<A,R/binary>>,K,Acc) ->
+                rest(R,K,<<Acc/binary,(element(A+K,{2,3,4,5})):16>>);
+            rest(<<>>,_,Acc) -> Acc.
+            escape(<<A,R/binary>>, Acc) ->
+                escape(R, <<Acc/binary,(element(A,{7,8,9})):8>>);
+            escape(<<>>, Acc) -> Acc.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "bits_loop.erl"));
+        var names = Items(code, "Functions").Select(fn => (string)Property(fn, "Name")).ToHashSet(StringComparer.Ordinal);
+        if (!names.Contains("-blocks/1-lbc$^0/2-0-") || !names.Contains("-pairs/2-lbc$^0/2-0-")
+            || !Body("blocks", 1).Any(i => Opcode(i) == InitializeWritableBinary)
+            || !Body("finish", 2).Any(i => Opcode(i) == StartBinaryMatchKnown)
+            || !Body("rest", 3).Any(i => Opcode(i) == StartBinaryMatchKnown)
+            || Body("escape", 2).Any(i => Opcode(i) == StartBinaryMatchKnown))
+        {
+            throw new InvalidOperationException(WrongBitsLoop);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21505,6 +21554,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyAppendRows();
         VerifyZippedCatches();
         VerifyInlineGenerators();
+        VerifyBitsLoop();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

@@ -90,6 +90,13 @@ internal sealed partial class BeamModuleCompiler
                     declared,
                     localFunctions
                 )
+                ?? GeneralEmitter.ExtractBlockLoop(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
                 ?? GeneralEmitter.ExtractSegmentLoops(
                     this,
                     function,

@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with argument retention on protected errors and guarded dispatch in the nine remaining candidates. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
 Continue with binary generator lifting and bitstring append planning in the nine remaining candidates. [Validation](validation/part-2331-inline-generators/README.md).
 
 Continue with shared branch scheduling among 9 candidates. [Validation](validation/part-2330-protected-zip-loops/README.md).

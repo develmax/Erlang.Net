@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2332 supports fixed-width byte lookups, a captured integer offset and a private remainder consumer under closed call-site proofs. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
 Part 2331 covers explicit inlining inside comprehensions. binary still differs in 18 reference functions. [Validation](validation/part-2331-inline-generators/README.md).
 
 Part 2330 aligns all 37 megaco_binary_term_id_gen functions and the full file. Behavior evidence covers the reported examples. [Validation](validation/part-2330-protected-zip-loops/README.md).

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2332 distinguishes proven binary input from a successful byte_size guard. The latter requires suffix alignment and restoration on failure. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
 Part 2331 preserves ordinary calls inside generators when an explicit inline target is absent. [Validation](validation/part-2331-inline-generators/README.md).
 
 Part 2330 tests the paired cons pattern before the residual length guards. Catch arguments include the checked subtraction and the length call. [Validation](validation/part-2330-protected-zip-loops/README.md).

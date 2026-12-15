@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2332 reached 34/46 matching functions in binary. Files remain 39/48 plus 8/8 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2332-fixed-binary-generators/README.md).
+
 Part 2331 eliminated 16 residual calls in binary. Matching files remain 39/48 plus 29/29 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2331-inline-generators/README.md).
 
 Part 2330 reached 1458/1649 normalized functions. Whole files reached 39/48 and 802/802 controls, 841/850. Another 516 paths were outside this measurement. Part 2319 measured 840/850 separately. [Validation](validation/part-2330-protected-zip-loops/README.md).
