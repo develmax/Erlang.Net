@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2285 reuses field planning, protected calls, record updates and tuple arity selection against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2285-protected-record-updates/README.md).
+
 Part 2284 reuses the record result proof, field reader and constructor expansion against Apache-2.0 OTP lists, beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2284-guarded-replies/README.md).
 
 Part 2283 reuses the record proof, parallel move scheduler and fixed apply planner against Apache-2.0 OTP beam_core_to_ssa, beam_ssa_opt, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No dependency change. [Validation](validation/part-2283-record-exits/README.md).

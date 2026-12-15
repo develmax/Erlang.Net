@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2285 ends protection before validating the reply and reuses the expired handler slot. Only the successful PID guard supplies a typed update. [Validation](validation/part-2285-protected-record-updates/README.md).
+
 Part 2284 preserves the failed case value when a record field is neither true nor false. Record fold proofs require the empty path and every successful reducer. [Validation](validation/part-2284-guarded-replies/README.md).
 
 Part 2283 sinks tuple projections to their first use and reuses the dead input for the last projection. Exported entries retain shape checks. [Validation](validation/part-2283-record-exits/README.md).

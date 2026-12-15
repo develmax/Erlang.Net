@@ -14814,6 +14814,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedInit = "Separate the protected dynamic call from result validation and reuse the expired handler slot.";
+
+    private static void VerifyCheckedInit()
+    {
+        const string source = """
+            -module(checked_init).
+            -export([start/1,build/3]).
+            -record(ctx,{m,key,addr,arg,pid,state,server}).
+            start(#ctx{m=M,key=Key,addr=A,arg=Input}=C) ->
+                process_flag(trap_exit,true),
+                setup(),
+                put(ready,false),
+                try M:build(Key,A,Input) of
+                    {ok,P,S} when is_pid(P) ->
+                        link(P),
+                        put(child,P),
+                        Server=whereis(init_server),
+                        link(Server),
+                        save(Key,A,M,self()),
+                        {done,C#ctx{pid=P,state=S,server=Server}};
+                    {err,R} -> {stop,{failure,R}}
+                catch
+                    Class:R when Class /= error -> {stop,{failure,R}}
+                end.
+            setup() -> put(ready,true).
+            save(K,A,M,P) -> put(saved,{K,A,M,P}).
+            build(_,_,raise) -> error(problem);
+            build(_,_,quit) -> exit(closed);
+            build(_,_,V) -> V.
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(source, "checked_init.erl"));
+        var body = Body("start");
+        if (Value(Items(body.First(i => Opcode(i) == Allocate), "Operands").First()) != 7
+            || body.Count(i => Opcode(i) == TrimFrame) != 1
+            || body.Count(i => Opcode(i) == TryCaseEnd) != 1
+            || body.Count(i => Opcode(i) == Raise) != 1
+            || body.Count(i => Opcode(i) == UpdateRecord) != 1
+            || !body.Any(i => Opcode(i) == TryEnd)
+            || Array.FindIndex(body, i => Opcode(i) == TryEnd) >= Array.FindIndex(body, i => Opcode(i) == IsPid))
+        {
+            throw new InvalidOperationException(WrongCheckedInit);
+        }
+
+        var different = source.Replace("is_pid(P)", "is_atom(P)", StringComparison.Ordinal);
+        code = Code(CodeGeneration.CompileBeamModule(different, "checked_init.erl"));
+        if (Body("start").Any(i => Opcode(i) == IsPid))
+        {
+            throw new InvalidOperationException(WrongCheckedInit);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").First(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongLookupResult = "Reuse dead input slots for the record and guarded reply without losing the case failure value.";
 
     private static void VerifyLookupResult()
@@ -18698,6 +18758,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProtectedChoices();
         VerifyRecordExit();
         VerifyLookupResult();
+        VerifyCheckedInit();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

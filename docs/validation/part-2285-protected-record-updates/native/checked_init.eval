@@ -1,0 +1,7 @@
+[Path]=init:get_plain_arguments(),M=checked_init,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+P=self(),true=register(init_server,P),Run=fun(V)->M:start({ctx,M,key,addr,V,none,none,none}) end,
+{done,{ctx,M,key,addr,_,P,data,P}}=Run({ok,P,data}),P=get(child),{key,addr,M,P}=get(saved),false=get(ready),
+{stop,{failure,closed}}=Run(quit),{stop,{failure,why}}=Run({err,why}),
+try Run(raise) of _->halt(2) catch error:problem -> ok end,
+try Run({ok,invalid,state}) of _->halt(3) catch error:{try_clause,{ok,invalid,state}}->ok end,
+try M:start(bad) of _->halt(4) catch error:function_clause->ok end,io:format("ok~n"),halt().

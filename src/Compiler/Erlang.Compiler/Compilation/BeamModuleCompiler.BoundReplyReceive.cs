@@ -457,17 +457,7 @@ internal sealed partial class BeamModuleCompiler
             );
 
             Mark(tuple);
-            owner.Op(IsTuple, LabelTag, other);
-            owner.Operand(XRegisterTag, 0);
-            owner.instructions.WriteByte(SelectTupleArity);
-            owner.EmitTypedRegister(0, TupleTypeBits);
-            owner.Operand(LabelTag, other);
-            owner.instructions.WriteByte(ExtendedListOperand);
-            owner.Operand(BeamWire.UnsignedTag, 4);
-            owner.Operand(BeamWire.UnsignedTag, 2);
-            owner.Operand(LabelTag, pair);
-            owner.Operand(BeamWire.UnsignedTag, 3);
-            owner.Operand(LabelTag, triple);
+            EmitPairOrTripleDispatch(other, pair, triple);
             Mark(triple);
             owner.EmitTuplePart(0, 0, 1);
             owner.EmitTuplePart(0, 1, 2);
