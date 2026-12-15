@@ -14814,6 +14814,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordReturn = "Check nested state before allocating and preserve the fallback for the same outer tag.";
+
+    private static void VerifyRecordReturn()
+    {
+        const string source = """
+            -module(record_return).
+            -export([post/2]).
+            -record(branch,{info,value,group,rest}).
+            -record(leaf,{info,value,tail}).
+            -record(label,{info,value,tag,extra}).
+            -record(state,{map=#{},seen=[],data=none}).
+            post(#branch{}=Node,#state{data={previous,Original,Keys,V,T}}=S) ->
+                {S1,Values}=take(Keys,S),
+                Changed=apply_values(Original,Values),
+                S2=restore(S1#state{seen=V,data=T}),
+                {Node#branch{value=Changed},S2};
+            post(#branch{}=Node,S) -> {Node,restore(S)};
+            post(#label{}=Node,S) -> {Node,restore(S)};
+            post(#leaf{}=Node,S) -> {Node,restore(S)};
+            post(Node,S) -> {Node,S}.
+            take(Keys,#state{map=M}=S) -> {S#state{map=maps:without(Keys,M)},maps:with(Keys,M)}.
+            apply_values(A,B) -> maps:merge(A,B).
+            restore(#state{data=none}=S) -> S;
+            restore(#state{data={saved,T}}=S) -> S#state{data=T}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "record_return.erl"));
+        var post = Body("post");
+        if (post.Count(i => Opcode(i) == IsTaggedTuple) != 2
+            || post.Count(i => Opcode(i) == UpdateRecord) != 2
+            || post.Any(i => Opcode(i) == BadMatch)
+            || !post.Any(i => Opcode(i) == TrimFrame && Value(Items(i, "Operands").Last()) == 2))
+        {
+            throw new InvalidOperationException(WrongRecordReturn);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongTreeFold = "Share only common projections across distinct tags and keep the original children through recursive mapfold.";
 
     private static void VerifyTreeFold()
@@ -14929,7 +14974,9 @@ internal static class BeamCallArgumentKillsChecks
             var lookup = Body("lookup");
             var create = Body("create");
             var fresh = Body("fresh");
-            if (lookup.Count(i => Opcode(i) == GetMapElements) != 1
+            var atoms = Items(Property(code, "Structure"), "Atoms").Cast<string>().ToArray();
+            if (Hint(create) != "inplace" || Hint(fresh) != "reuse"
+                || lookup.Count(i => Opcode(i) == GetMapElements) != 1
                 || lookup.Count(i => Opcode(i) == IsMap) != 1
                 || !lookup.Any(i => Opcode(i) == Allocate && Value(Items(i, "Operands").First()) == 1)
                 || create.Any(i => Opcode(i) == IsTaggedTuple) || !fresh.Any(i => Opcode(i) == IsTaggedTuple)
@@ -14939,6 +14986,8 @@ internal static class BeamCallArgumentKillsChecks
             {
                 throw new InvalidOperationException(WrongCachedRecord);
             }
+
+            string Hint(object[] body) => atoms[(int)Value(Items(body.Single(i => Opcode(i) == UpdateRecord), "Operands").First())];
 
             object[] Body(string name)
             {
@@ -19743,6 +19792,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldRemainder();
         VerifyCachedRecord();
         VerifyTreeFold();
+        VerifyRecordReturn();
         VerifySelectedPath();
         VerifyCombinedFailureOrder();
         VerifyDelayedRecordArguments();

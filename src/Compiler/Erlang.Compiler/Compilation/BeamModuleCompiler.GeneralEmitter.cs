@@ -1843,6 +1843,7 @@ internal sealed partial class BeamModuleCompiler
                     || TryEmitSelectedListCalls(function)
                     || function.Arity == 3 && TryEmitCommandReplies(function)
                     || function.Arity is 4 or 5 && TryEmitEventRecordCounters(function)
+                    || TryEmitRecordRestoration(function)
                     || TryEmitRecordVisitor(function)
                     || TryEmitCallbackMatrix(function)
                     || TryEmitEventConstructors(function, failure)

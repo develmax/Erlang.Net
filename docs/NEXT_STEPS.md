@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with sys_core_alias pre/2, def/1 and ntk_1/4 among 13 candidates. [Validation](validation/part-2300-nested-state-fallback/README.md).
+
 Continue with sys_core_alias nested alias states and protected continuations among 13 candidates. [Validation](validation/part-2299-recursive-record-visitors/README.md).
 
 Continue with sys_core_alias recursive pattern key walks and protected continuations among 13 candidates. [Validation](validation/part-2298-record-map-lifetimes/README.md).

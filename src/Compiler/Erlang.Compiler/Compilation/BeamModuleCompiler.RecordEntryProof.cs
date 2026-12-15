@@ -4152,7 +4152,8 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlySet<(string Name, int Arity)> exports,
             IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions,
             Func<(string Name, int Arity), bool> native,
-            Func<Expr.Call, bool> resolvesBif
+            Func<Expr.Call, bool> resolvesBif,
+            int? resultField = null
         )
         {
             var active = new HashSet<(string Function, int Arity, int? Parameter, int? Field)>();
@@ -4161,7 +4162,7 @@ internal sealed partial class BeamModuleCompiler
             // so a failed dependency aborts the whole proof, including cycles.
             var provenParameters = new HashSet<(string Function, int Arity, int Parameter)>();
 
-            return input < 0 ? ProveResult(function, null) : ProveParameter(function, input);
+            return input < 0 ? ProveResult(function, resultField) : ProveParameter(function, input);
 
             bool ProveParameter(FunctionDefinition target, int parameter)
             {

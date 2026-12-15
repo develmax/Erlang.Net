@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),M=record_return,{ok,B}=file:read_file(Path),{module,M}=code:load_binary(M,Path,B),
+Node={branch,meta,x,y,z},S={state,#{a=>1,b=>2},[],{previous,#{z=>0},[a],old,{saved,restored}}},
+{{branch,meta,#{a:=1,z:=0},y,z},{state,#{b:=2},old,restored}}=M:post(Node,S),
+{Node,{state,#{},[],none}}=M:post(Node,{state,#{},[],{saved,none}}),
+{other,S}=M:post(other,S),{{leaf,a,b},bad}=M:post({leaf,a,b},bad),
+try M:post(Node,bad) of _->halt(3) catch error:function_clause->ok end,io:format("ok~n"),halt().

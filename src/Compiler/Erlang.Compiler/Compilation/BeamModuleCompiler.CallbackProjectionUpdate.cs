@@ -4,7 +4,8 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
-    private readonly HashSet<(string Name, int Arity)> freshRecordFolds = [];
+    private readonly HashSet<(string Name, int Arity)> freshRecordConsumers = [];
+    private readonly HashSet<(string Name, int Arity)> recordRelays = [];
     private readonly HashSet<(string Name, int Arity)> transferredRecordFolds = [];
     private readonly HashSet<(string Name, int Arity)> transferredRecordTails = [];
 
@@ -13,7 +14,7 @@ internal sealed partial class BeamModuleCompiler
     // or retain its input. Verify every emitted edge before changing hints.
     private byte[]? TransferUpdatedRecords(ReadOnlyMemory<byte> code, int labelCount, bool freshOnly = false)
     {
-        if ((freshOnly ? freshRecordFolds.Count == 0 : transferredRecordFolds.Count == 0 && transferredRecordTails.Count == 0)
+        if ((freshOnly ? freshRecordConsumers.Count == 0 : transferredRecordFolds.Count == 0 && transferredRecordTails.Count == 0)
             || !atoms.TryGetValue(ReuseRecordUpdateHint, out int reuse)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
@@ -21,7 +22,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var patches = new SortedDictionary<int, string>();
-        var candidates = freshOnly ? freshRecordFolds : transferredRecordFolds.Concat(transferredRecordTails);
+        var candidates = freshOnly ? freshRecordConsumers : transferredRecordFolds.Concat(transferredRecordTails);
         foreach (var (name, arity) in candidates)
         {
             if (!atoms.TryGetValue(name, out int atom))
@@ -54,8 +55,13 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 bool tail = transferredRecordTails.Contains((name, arity));
+                int exit = update + 1;
+                if (freshOnly && body[exit].Definition.Opcode == PutTuple)
+                {
+                    exit++;
+                }
                 if (tail ? !TransfersUpdatedTuple(body, update)
-                    : body[update + 1].Definition.Opcode != Deallocate || body[update + 2].Definition.Opcode != Return)
+                    : exit + 1 >= body.Count || body[exit].Definition.Opcode != Deallocate || body[exit + 1].Definition.Opcode != Return)
                 {
                     continue;
                 }
@@ -78,6 +84,12 @@ internal sealed partial class BeamModuleCompiler
                             Definition.Opcode: PutTuple,
                             Operands: [{ Kind: BeamOperandParameters.X } destination, var size, ..]
                         } && size.Value == width.Value && destination.Value == (freshOnly ? arity - 1 : 0))
+                    {
+                        fresh = true;
+                        continue;
+                    }
+
+                    if (freshOnly && IsFreshRelay(body, call, (int)width.Value))
                     {
                         fresh = true;
                         continue;
@@ -127,6 +139,59 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    // The lookup keeps its record private in Y0 until the tail edge.
+    // An indirect call or a shared input at any predecessor rules out inplace.
+    private bool IsFreshRelay(IReadOnlyList<BeamInstruction> body, int call, int width)
+    {
+        if (recordRelays.Count == 0 || call < 2 || body[call].Definition.Opcode != TailLocalCallWithFrame
+            || body[call - 1] is not
+            {
+                Definition.Opcode: Move, Operands: [
+                { Kind: BeamOperandParameters.Y, Value.IsZero: true },
+                { Kind: BeamOperandParameters.X, Value.IsOne: true }]
+            })
+        {
+            return false;
+        }
+
+        int info = call - 2;
+        while (info >= 0 && body[info].Definition.Opcode != FunctionInfo)
+        {
+            info--;
+        }
+        if (info < 0 || body[info].Operands is not [_, var function, var arity]
+            || body[info + 1] is not { Definition.Opcode: Label, Operands: [var entry] }
+            || !recordRelays.Any(relay => relay.Arity == arity.Value
+                && atoms.TryGetValue(relay.Name, out int atom) && function.Value == atom))
+        {
+            return false;
+        }
+
+        bool found = false;
+        for (int index = 1; index < body.Count; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: LocalCall or TailLocalCall or TailLocalCallWithFrame,
+                    Operands: [_, var target, ..]
+                } || target.Value != entry.Value)
+            {
+                continue;
+            }
+
+            if (body[index - 1] is not
+                {
+                    Definition.Opcode: PutTuple, Operands: [{ Kind: BeamOperandParameters.X } result, var size, ..]
+                } || result.Value != arity.Value - 1 || size.Value != width)
+            {
+                return false;
+            }
+            found = true;
+        }
+
+        return found;
     }
 
     private static bool TransfersUpdatedTuple(IReadOnlyList<BeamInstruction> body, int update)
@@ -686,7 +751,7 @@ internal sealed partial class BeamModuleCompiler
                 // The parameter proof excludes exports and indirect calls.
                 // Check the final instructions at every direct call. A new
                 // tuple built straight into the argument has no other owner.
-                owner.freshRecordFolds.Add((function.Name, function.Arity));
+                owner.freshRecordConsumers.Add((function.Name, function.Arity));
             }
 
             owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
