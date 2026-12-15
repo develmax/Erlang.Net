@@ -1,5 +1,7 @@
 # Next steps
 
+Check intermediate values surviving calls and heap reservations. [Validation](validation/part-2356-guarded-inputs/README.md).
+
 Check guard exclusions and dynamic tail calls. [Validation](validation/part-2355-column-branches/README.md).
 
 Check multi-generator recursion and closure ordering. [Validation](validation/part-2354-record-selector/README.md).

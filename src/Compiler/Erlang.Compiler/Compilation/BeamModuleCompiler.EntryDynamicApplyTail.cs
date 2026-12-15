@@ -1172,6 +1172,92 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitGuardedDynamicTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                { Guard: Expr.GuardAlternatives { Items: [Expr.Binary first, Expr.Binary second] }, Body: var body } match,
+                { Guard: null, Body: Expr.Call tail } fallback]
+                || !HasUnconditionalParameters(match) || !HasUnconditionalParameters(fallback)
+                || !AttributeLiteral.TryNormalizeConstant(body, out var result)
+                || ReadFixedApply(tail) is not { } apply)
+            {
+                return false;
+            }
+
+            // Equality with [] is exact even under ==. Its failure removes
+            // nil from the input type on the next guard alternative.
+            int tested = ReadEquality(first, out var empty);
+            if (tested < 0 || empty is not Nil || ReadEquality(second, out var other) != tested
+                || other is not (BitString or Atom))
+            {
+                return false;
+            }
+
+            string[] parameters = fallback.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToArray();
+            Expr[] operands = [.. apply.Arguments, apply.Module, apply.Function];
+            var moves = new List<(int Destination, int Source)>();
+            var constants = new List<(int Destination, Term Value)>();
+            int live = 0;
+            for (int destination = 0; destination < operands.Length; destination++)
+            {
+                if (operands[destination] is Expr.Variable variable
+                    && Array.IndexOf(parameters, variable.Name) is >= 0 and var source)
+                {
+                    live = Math.Max(live, source + 1);
+                    if (source != destination)
+                    {
+                        moves.Add((destination, source));
+                    }
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(operands[destination], out var constant))
+                {
+                    constants.Add((destination, constant));
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            int success = Label();
+            int retry = Label();
+            owner.Op(ExactNotEqualTest, LabelTag, success);
+            owner.Operand(XRegisterTag, tested);
+            owner.LiteralOperand(empty);
+            owner.Op(ExactEqualTest, LabelTag, retry);
+            owner.EmitTypedRegister(tested, NonNilTypeBits);
+            owner.LiteralOperand(other);
+            Mark(success);
+            owner.EmitConstant(result, 0);
+            owner.instructions.WriteByte(Return);
+
+            Mark(retry);
+            EmitFrameAllocation(live, 0);
+            owner.EmitOrderedTailMoves(moves, constants);
+            owner.EmitCallLine(tail, location);
+            owner.Op(TailDynamicApply, BeamWire.UnsignedTag, apply.Arguments.Count);
+            owner.Operand(BeamWire.UnsignedTag, 0);
+
+            return true;
+
+            int ReadEquality(Expr.Binary comparison, out Term? value)
+            {
+                value = null;
+                if (comparison.Operator is not (ErlangOperators.ExactEqual or ErlangOperators.NumericEqual)
+                    || comparison.Left is not Expr.Variable input
+                    || !AttributeLiteral.TryNormalizeConstant(comparison.Right, out var literal))
+                {
+                    return -1;
+                }
+
+                value = literal;
+
+                return Array.FindIndex(match.Patterns.ToArray(), p => p is Pattern.Variable variable && variable.Name == input.Name);
+            }
+        }
+
         private bool TryEmitEntryDynamicApplyTail(Clause clause)
         {
             if (TryEmitCheckedRecordApplyTail(clause))

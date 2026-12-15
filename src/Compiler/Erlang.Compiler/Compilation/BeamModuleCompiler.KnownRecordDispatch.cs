@@ -141,7 +141,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         int type = projected ? 0 : ReadAtomEntryType(function, second);
                         if (!projected && type == 0
-                            && owner.ReadStructuralEntryAtoms((function.Name, function.Arity), second) is { Count: > 0 })
+                            && owner.HasGuardedAtomInput((function.Name, function.Arity), second))
                         {
                             type = AtomTypeBits;
                         }

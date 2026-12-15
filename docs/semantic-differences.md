@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2356 propagates atom guards through record aliases and updates. [Validation](validation/part-2356-guarded-inputs/README.md).
+
 Part 2355 splits ordered literal prefixes before planning terminal calls. [Validation](validation/part-2355-column-branches/README.md).
 
 Part 2354 reuses the dead carrier register for a checked field. [Validation](validation/part-2354-record-selector/README.md).

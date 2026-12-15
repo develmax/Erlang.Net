@@ -236,6 +236,33 @@ internal sealed partial class BeamModuleCompiler
 
     private ProperListEntryFacts? properListEntryFacts;
     private ProperListEntryFacts? listResultEntryFacts;
+    private ProperListEntryFacts? guardedFieldFacts;
+
+    private bool HasGuardedAtomInput((string Name, int Arity) signature, int argument)
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasGuardedAtomInput(signature, argument);
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 } || exportedFunctions.Contains(signature))
+        {
+            return false;
+        }
+
+        guardedFieldFacts ??= new ProperListEntryFacts(
+            this,
+            properListSourceFunctions,
+            exportedFunctions,
+            includeListResults: false,
+            includeAtomDomains: true,
+            trackGuardedFields: true
+        );
+
+        return guardedFieldFacts.ReadOnlyAtoms(signature, argument) is { Count: > 0 };
+    }
+
     private ProperListEntryFacts? structuralAtomEntryFacts;
     private BeamModuleCompiler? listResultFactSource;
 
@@ -442,6 +469,7 @@ internal sealed partial class BeamModuleCompiler
         private readonly BeamModuleCompiler owner;
         private readonly bool includeListResults;
         private readonly bool includeAtomDomains;
+        private readonly bool trackGuardedFields;
         private readonly bool trackCapturedAtoms;
         private readonly bool trackAlternatives;
         private readonly bool trackPairSpines;
@@ -468,7 +496,8 @@ internal sealed partial class BeamModuleCompiler
             bool trackProjectionTypes = false,
             bool trackOutcomeRows = false,
             bool trackCapturedAtoms = false,
-            bool trackConsBranches = false
+            bool trackConsBranches = false,
+            bool trackGuardedFields = false
         )
         {
             this.owner = owner;
@@ -480,6 +509,7 @@ internal sealed partial class BeamModuleCompiler
             this.trackOutcomeRows = trackOutcomeRows;
             this.trackCapturedAtoms = trackCapturedAtoms;
             this.trackConsBranches = trackConsBranches;
+            this.trackGuardedFields = trackGuardedFields;
             this.functions = functions;
             this.exports = exports.ToHashSet();
             var escaped = functions.Values.SelectMany(function => LocalFunctionEntries.ClauseExpressions(function.Clauses))
@@ -688,6 +718,19 @@ internal sealed partial class BeamModuleCompiler
                 {
                     Read(guard, new(scope, StringComparer.Ordinal));
                     RefineSuccessfulGuard(guard, scope);
+                }
+
+                if (trackGuardedFields)
+                {
+                    for (int index = 0; index < clause.Patterns.Count && index < arguments.Count; index++)
+                    {
+                        RefineTaggedFields(
+                            clause.Patterns[index],
+                            arguments[index],
+                            clause.Guard,
+                            scope
+                        );
+                    }
                 }
 
                 result = Join(result, Read(clause.Body, scope));
@@ -1273,6 +1316,59 @@ internal sealed partial class BeamModuleCompiler
                 {
                     AddCall((call.Function, call.Arguments.Count), UnknownArguments(call.Arguments.Count));
                 }
+            }
+        }
+
+        private static void RefineTaggedFields(
+            Pattern parameter,
+            Fact original,
+            Expr? guard,
+            Dictionary<string, Fact> scope
+        )
+        {
+            // The successful match binds both names to the same immutable
+            // product. An equality on a projection also refines its alias.
+            var (product, carrier) = parameter switch
+            {
+                AliasPattern { Left: Pattern.Tuple left, Right: Pattern.Variable right } => (left, right.Name),
+                AliasPattern { Left: Pattern.Variable left, Right: Pattern.Tuple right } => (right, left.Name),
+                Pattern.Tuple direct => (direct, (string?)null),
+                _ => (null, null)
+            };
+            if (product is not { Items: [Pattern.Literal { Value: Atom tag }, ..] })
+            {
+                return;
+            }
+
+            int arity = product.Items.Count;
+            var fields = original.RecordAtoms is { } source && source.Matches(tag.Name, arity)
+                ? source.Fields.ToArray()
+                : new AtomDomain?[arity];
+            for (int index = 1; index < arity; index++)
+            {
+                if (product.Items[index] is not Pattern.Variable { Name: not VariableScopeNames.Wildcard } field)
+                {
+                    continue;
+                }
+
+                // Require every guard alternative to constrain this same
+                // variable to an atom. A partial match proves nothing.
+                var keys = new List<Atom>();
+                if (guard is not null && GeneralEmitter.ReadAtomGuardKeys(guard, field.Name, keys)
+                    && keys.Count is > 0 and <= MaximumFiniteAtomSetSize)
+                {
+                    fields[index] = new AtomDomain(keys.Distinct().OrderBy(atom => atom.Name, StringComparer.Ordinal).ToArray());
+                }
+
+                if (fields[index] is { } domain)
+                {
+                    scope[field.Name] = new Fact(Shape.NonList, Atoms: domain);
+                }
+            }
+
+            if (carrier is not null && carrier != VariableScopeNames.Wildcard)
+            {
+                scope[carrier] = new Fact(Shape.NonList, RecordAtoms: RecordAtomFields.Create(tag.Name, fields));
             }
         }
 

@@ -16355,6 +16355,57 @@ internal static class BeamCallArgumentKillsChecks
 
     private const string WrongTransformCalls = "Share saved arguments and emit selected closures directly into the consumer register.";
 
+    private const string WrongGuardedForward = "Guard facts must hold on all incoming paths, and a terminal dynamic call needs no saved arguments.";
+
+    private static void VerifyGuardedForward()
+    {
+        const string source = """
+            -module(guarded_forward).
+            -export([send/2,choose/2,dispatch/3,join/2]).
+            -record(meta,{value,flag}).
+            send(#meta{flag=F}=M,C) when F==start;F==stop -> relay(M,C);
+            send(M,C) -> relay(M#meta{flag=stop},C).
+            relay(#meta{flag=F},C) -> route(C,F).
+            route(raw,start) -> io_lib:format("~p",[wrap(1)]);
+            route(raw,_) -> io_lib:format("~p",[wrap(2)]);
+            route(_,_) -> io_lib:format("~p",[wrap(3)]).
+            choose(#meta{flag=F}=M,C) when F==start; F==42 -> mixed(M,C);
+            choose(M,C) -> mixed(M#meta{flag=stop},C).
+            mixed(#meta{flag=F},C) -> loose(C,F).
+            loose(raw,start) -> io_lib:format("~p",[wrap(4)]);
+            loose(raw,_) -> io_lib:format("~p",[wrap(5)]);
+            loose(_,_) -> io_lib:format("~p",[wrap(6)]).
+            wrap(X) -> {status,X}.
+            dispatch(_,_,V) when V == []; V == <<>> -> [];
+            dispatch(M,L,V) -> M:join(L,V).
+            join(L,V) -> {L,V}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guarded_forward.erl"));
+        if (!TypedInput("route") || TypedInput("loose") || !TypedInput("dispatch")
+            || Body("dispatch").Count(i => Opcode(i) == Swap) != 2
+            || Value(Items(Body("dispatch").Single(i => Opcode(i) == TailDynamicApply), "Operands").Last()) != 0)
+        {
+            throw new InvalidOperationException(WrongGuardedForward);
+        }
+
+        bool TypedInput(string name)
+        {
+            var test = Body(name).Last(i => Opcode(i) == ExactEqualTest);
+            var input = Items(test, "Operands").ElementAt(1);
+
+            return input.GetType().GetProperty("TypeIndex")!.GetValue(input) is int;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongColumnBranches = "Ordered column branches must preserve outer failure edges and allocate only surviving operands.";
 
     private static void VerifyColumnBranches()
@@ -22758,6 +22809,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldBytes();
         VerifySliceRows();
         VerifySliceGuard();
+        VerifyGuardedForward();
         VerifyColumnBranches();
         VerifyRecordSelector();
         VerifyTagReturns();

@@ -1900,7 +1900,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private static bool ReadAtomGuardKeys(Expr guard, string input, List<Atom> keys)
+        internal static bool ReadAtomGuardKeys(Expr guard, string input, List<Atom> keys)
         {
             if (guard is Expr.GuardAlternatives alternatives)
             {
