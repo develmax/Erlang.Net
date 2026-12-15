@@ -1,0 +1,86 @@
+{
+  "base": "bc1e178dda7bc7fbc2c10a64dee9e24fd520b63f",
+  "sources": [
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+    "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedAccumulator.cs"
+  ],
+  "changes": {
+    ".github/workflows/nif-pending-native.yml": {
+      "before": "71D1FDB30D6189CCD4167D6583D3EF10EC19FCFCB7C258993BB3A146004B6476",
+      "after": "A9F74DF2F12F0575CA832B4D50EEAAA4620E1DDF08EB23064F2C5004804510E6",
+      "dependencies": [
+        "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json"
+      ]
+    },
+    ".github/workflows/nif-reallocation-native.yml": {
+      "before": "6F27F186EEFBC04DBEAB8488E7EA7DADFD93A1D2CA5D4FA2A0702B1009386FB4",
+      "after": "ACFC061BDC504674410A1964C135BC10A3AD6460581435B8BAB1EB50F913215D",
+      "dependencies": [
+        "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json"
+      ]
+    },
+    ".github/workflows/nif-upgrade-integrated.yml": {
+      "before": "028249061DA42567CAE4DE1667FBEAE83A6AC0BFAC22DEB907794FD0A8E98C4C",
+      "after": "352605E4A56287151A26EEADD3FF82D66AF02F44DD34EB0E61FE647B6F9C2B99",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+      ]
+    },
+    "tools/Native/Erlang.NifIntegratedObservations/inputs.json": {
+      "before": "180F378BF1BF0AD5C5F86A34B86E56D3B502D72B55BB0328AA4FFE642A091572",
+      "after": "D8F19DC9F45FE2F68E6694E65BAD4D308971B2B815E7724A2BD2DC0B8D1B7D38",
+      "dependencies": [
+        "tools/Native/Erlang.NifResource529Observations/source-plan.json"
+      ]
+    },
+    "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json": {
+      "before": "740F43EC0F424FF6916B2F6C0F75B766FC6F9F4BCAC5AC53C58EB7751E9BDF61",
+      "after": "384CEFF6AE835A72986DD03E09CA012C8BA051B064DBFA8F4A3B2B546219B52E",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json",
+        "tools/Native/Erlang.NifResource529Observations/source-plan.json",
+        "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedAccumulator.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifPrivateData557Observations/source-plan.json": {
+      "before": "7C0DB58331CA75395ACCF281705100294B0F2EA3F41B34180819E209D7EBAECB",
+      "after": "DB1BB202CBF0EDC282289D12496DE5CDDB8811E38B2652AD6BE236259AD60F35",
+      "dependencies": [
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedAccumulator.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifReallocationObservations/SOURCE-PLAN.json": {
+      "before": "77DFFCFE9BA179677DF3A6D02899DFBFC6AEDD311899D5FC319D52413F7BD893",
+      "after": "5140DADDC990ACDF55928D853BCD167E2BA36FAA3BFB64E0B53E9F79F77A7CFA",
+      "dependencies": [
+        ".github/workflows/nif-pending-native.yml",
+        "tools/Native/Erlang.NifPendingVarargsObservations/reviewed-source-plan.json",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedAccumulator.cs"
+      ]
+    },
+    "tools/Native/Erlang.NifResource529Observations/source-plan.json": {
+      "before": "D613503E533E3C0279EBCFF367C314CE1334B87DC34BEDC7302CA1827B95B316",
+      "after": "5E1CC5997B87CA93E3E2F4AF6B9278272FC141EBB0B5916A8101DD60B262CFBF",
+      "dependencies": [
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.GeneralEmitter.cs",
+        "src/Compiler/Erlang.Compiler/Compilation/BeamModuleCompiler.ProtectedAccumulator.cs"
+      ]
+    },
+    "tools/Runtime/Erlang.OwnedGuest506Observations/source-plan.json": {
+      "before": "8817029CE0109F88C699315D6DF25875609ED615B1BFFA1FF732325016912E0F",
+      "after": "DBFBAA42FDFA2AC0A677B986F3BF4D3E63455CBAEE1486D23849CAFD62FE5486",
+      "dependencies": [
+        "tools/Native/Erlang.NifIntegratedObservations/inputs.json"
+      ]
+    }
+  }
+}

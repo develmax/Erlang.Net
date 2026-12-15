@@ -16180,6 +16180,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFoldBytes = "Keep private writable folds in registers and preserve externally owned accumulators.";
+
+    private static void VerifyFoldBytes()
+    {
+        const string source = """
+            -module(fold_bytes).
+            -export([merge/2,external/3]).
+            -compile({inline,[reject/1]}).
+            merge([],S) when is_binary(S) -> <<>>;
+            merge([X],S) when is_binary(X), is_binary(S) -> X;
+            merge([X|Xs]=All,S) when is_binary(S) ->
+                try
+                    Init = <<>>,
+                    build(Xs,S,<<Init/binary,X/binary>>)
+                catch
+                    error:_ -> reject([All,S])
+                end;
+            merge(L,S) -> reject([L,S]).
+            build([],_,Out) -> Out;
+            build([X|Xs],S,Out) -> build(Xs,S,<<Out/binary,S/binary,X/binary>>).
+            external([],_,Out) -> Out;
+            external([X|Xs],S,Out) -> external(Xs,S,<<Out/binary,S/binary,X/binary>>).
+            reject(Args) -> erlang:error(badarg,Args,[{error_info,#{module => erl_stdlib_errors}}]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "fold_bytes.erl"));
+        if (!Body("merge", 2).Any(i => Opcode(i) == InitializeWritableBinary)
+            || Body("build", 3).Any(i => Opcode(i) == Allocate)
+            || !Body("build", 3).Any(i => Opcode(i) == TailLocalCall)
+            || Body("external", 3).Any(i => Opcode(i) == InitializeWritableBinary))
+        {
+            throw new InvalidOperationException(WrongFoldBytes);
+        }
+
+        var exposed = Code(CodeGeneration.CompileBeamModule(
+            source.Replace("-export([merge", "-export([build/3,merge", StringComparison.Ordinal),
+            "fold_bytes.erl"
+        ));
+        if (!Items(Property(code, "Structure"), "Atoms").Cast<string>().Contains("private_append")
+            || Items(Property(exposed, "Structure"), "Atoms").Cast<string>().Contains("private_append"))
+        {
+            throw new InvalidOperationException(WrongFoldBytes);
+        }
+
+        object[] Body(string name, int arity)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name && (int)Property(item, "Arity") == arity);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSelectedViews = "Keep identifier guards and check pair projections only when their shape is not proven.";
 
     private static void VerifySelectedViews()
@@ -21611,6 +21664,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyInlineGenerators();
         VerifyBitsLoop();
         VerifyProtectedArgs();
+        VerifyFoldBytes();
         VerifyCaughtRows();
         VerifyTaggedContinuations();
         VerifyDigits();

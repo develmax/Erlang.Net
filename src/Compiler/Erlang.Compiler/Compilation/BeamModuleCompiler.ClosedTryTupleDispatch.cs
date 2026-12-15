@@ -895,7 +895,12 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        private void EmitArgumentError(ArgumentError error, int arity, int? frame)
+        private void EmitArgumentError(
+            ArgumentError error,
+            int arity,
+            int? frame,
+            int firstSlot = 0
+        )
         {
             // beam_ssa_codegen builds the list backwards. A live reason occupies
             // X1 until the final call, so use dead X0 and break the move cycle.
@@ -910,7 +915,7 @@ internal sealed partial class BeamModuleCompiler
                 int destination = forward ? 0 : frame.HasValue ? (index == 0 ? 1 : 0) : Math.Max(1, index);
                 EmitFormatCons(
                     frame.HasValue ? YRegisterTag : XRegisterTag,
-                    frame.HasValue ? slot : index,
+                    frame.HasValue ? firstSlot + slot : index,
                     tailTag,
                     tail,
                     destination

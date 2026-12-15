@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2334 reached 41/46 matching functions in binary. Files remain 39/48 plus 6/6 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
 Part 2333 reached 39/46 matching functions in binary. Files remain 39/48 plus 70/70 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2333-protected-arguments/README.md).
 
 Part 2332 reached 34/46 matching functions in binary. Files remain 39/48 plus 8/8 controls. Part 2330 measured 841/850 separately. [Validation](validation/part-2332-fixed-binary-generators/README.md).

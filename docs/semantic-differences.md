@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2334 uses ordinary append for an externally reachable accumulator. A closed call graph with fresh seeds permits destructive update. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
 Part 2333 keeps the exception reason live across list allocation until the error call. Nonmatching exceptions retain the original trace. [Validation](validation/part-2333-protected-arguments/README.md).
 
 Part 2332 distinguishes proven binary input from a successful byte_size guard. The latter requires suffix alignment and restoration on failure. [Validation](validation/part-2332-fixed-binary-generators/README.md).

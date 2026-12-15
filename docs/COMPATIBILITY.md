@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2334 supports register-only list folds into binary accumulators and a closed private seed under try. [Validation](validation/part-2334-writable-binary-folds/README.md).
+
 Part 2333 supports protected calls preserving the original arguments, tuple reconstruction, literal call suffixes and guarded mode dispatch. [Validation](validation/part-2333-protected-arguments/README.md).
 
 Part 2332 supports fixed-width byte lookups, a captured integer offset and a private remainder consumer under closed call-site proofs. [Validation](validation/part-2332-fixed-binary-generators/README.md).
