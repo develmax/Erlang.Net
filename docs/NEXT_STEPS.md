@@ -1,5 +1,7 @@
 # Next steps
 
+Examine common saved inputs across guarded calls. [Validation](validation/part-2500-prefix-result/README.md).
+
 Examine register ordering at the next captured accumulator call. [Validation](validation/part-2499-nested-predicate/README.md).
 
 Review spills created by nested tuple checks in private closures. [Validation](validation/part-2498-nested-reference/README.md).

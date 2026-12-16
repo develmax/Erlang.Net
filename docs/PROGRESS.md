@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2500 matched 478/679 normalized functions, 4/24 files plus 850/850 controls. The 850 controls from Part 2438 were recompiled on the same compiler as these 24 candidates. [Validation](validation/part-2500-prefix-result/README.md).
+
 Part 2499 matched 477/679 normalized functions, 4/24 files plus 226/226 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2499-nested-predicate/README.md).
 
 Part 2498 matched 476/679 normalized functions, 4/24 files plus 11/11 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2498-nested-reference/README.md).

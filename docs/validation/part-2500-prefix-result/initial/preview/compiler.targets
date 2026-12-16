@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CheckedListPrefixes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CheckedListPrefixes.cs" Link="Compilation/BeamModuleCompiler.CheckedListPrefixes.cs" />
+  </ItemGroup>
+</Project>

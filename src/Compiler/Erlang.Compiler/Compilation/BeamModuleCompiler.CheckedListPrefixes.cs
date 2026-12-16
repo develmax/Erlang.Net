@@ -134,8 +134,81 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
+        private bool TryEmitCallPrefixSuffix(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || owner.OnLoadFunction is not null
+                || recursiveClosure is { SelfName: not null } or { GuardFailure: not null }
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: var arguments,
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match
+                            {
+                                Pattern: Erlang.Pattern.List
+                                {
+                                    Items: { Count: > 0 } prefix,
+                                    Tail: Erlang.Pattern.Variable suffix
+                                },
+                                Value: Expr.Call call
+                            } match,
+                            Expr.Variable result]
+                        }
+                    }]
+                || result.Name != suffix.Name || arguments.Any(arg => arg is not Erlang.Pattern.Variable)
+                || prefix.Any(item => item is not Erlang.Pattern.Literal { Value: Atom or Integer }))
+            {
+                return false;
+            }
+
+            var inputs = arguments.Cast<Erlang.Pattern.Variable>().ToArray();
+            if (!DistinctBindings([.. inputs, suffix])
+                || ReadEntryCall(call, inputs.Select(input => input.Name).ToArray()) is not { } entry)
+            {
+                return false;
+            }
+
+            // Only the return address crosses the call. Keep its result in X0 for
+            // every badmatch edge, including a mismatch on the final head.
+            int failed = Label();
+            owner.Op(Allocate, BeamWire.UnsignedTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, function.Arity);
+            EmitEntryCall(entry);
+            int list = 0;
+            foreach (Erlang.Pattern.Literal head in prefix)
+            {
+                owner.EmitNonemptyList(list, failed);
+                owner.EmitListParts(
+                    list,
+                    XRegisterTag,
+                    1,
+                    XRegisterTag,
+                    2
+                );
+                EmitGuardedResultEquality(1, head.Value, failed);
+                list = 2;
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                list,
+                XRegisterTag,
+                0
+            );
+            owner.EmitFrameReturn();
+            EmitBinaryDetailBadMatch(failed, match, call);
+
+            return true;
+        }
+
         private bool TryEmitCheckedListPrefixes(FunctionDefinition function, int failure)
         {
+            if (TryEmitCallPrefixSuffix(function))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
                 _, _, ..,
                 {

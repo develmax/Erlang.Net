@@ -22403,6 +22403,38 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPrefixResult = "Keep the entire call result for prefix failures and return the suffix from a volatile register.";
+
+    private static void VerifyPrefixResult()
+    {
+        const string source = """
+            -module(prefix_result).
+            -export([run/1,keep/1]).
+            run(L) -> lists:map(fun(X) -> "ab_" ++ Tail = filename:rootname(X), Tail end,L).
+            keep(X) -> [a,Tag|Rest] = erlang:hd(X), {Tag,Rest}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "prefix_result.erl"));
+        var body = Body("-run/1-fun-0-");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || body.Count(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 2) != 3
+            || body.Count(op => Opcode(op) == ExactEqualTest) != 3
+            || body.Any(op => Opcode(op) == InitYRegisters)
+            || !Body("keep").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongPrefixResult);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongPrefixResult);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30139,6 +30171,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedPrefix();
         VerifyNestedReference();
         VerifyNestedPredicate();
+        VerifyPrefixResult();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

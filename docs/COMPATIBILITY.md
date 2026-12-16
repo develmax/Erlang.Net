@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2500 checks the following behavior. Paired ERTS calls cover successful suffixes, short lists, individual head mismatches and a separate binding in a mixed pattern. Public callbacks cover exit handling and error paths. [Validation](validation/part-2500-prefix-result/README.md).
+
 Part 2499 checks the following behavior. Paired ERTS calls cover strict numeric inequality, rejection of inner and outer patterns, and unequal repeated variables. Public callbacks cover code change and invalid init. [Validation](validation/part-2499-nested-predicate/README.md).
 
 Part 2498 checks the following behavior. Paired ERTS calls exercise immediate and recursive results, badmatch and case_clause. The public probes cover empty preparation and malformed selective decode configuration. [Validation](validation/part-2498-nested-reference/README.md).

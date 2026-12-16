@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=prefix_result,{module,M}=code:load_abs(filename:rootname(File)),
+["foo",[]]=M:run(["ab_foo.erl","ab_.beam"]),
+lists:foreach(fun(V)->{'EXIT',{{badmatch,V},_}}=(catch M:run([V++".erl"])) end,["ab","a","ax_y","xy","abX"]),
+{b,[c]}=M:keep([[a,b,c]]),{'EXIT',{{badmatch,[a]},_}}=(catch M:keep([[a]])),
+io:format("ok~n"),halt().
