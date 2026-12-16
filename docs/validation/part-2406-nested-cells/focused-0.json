@@ -1,0 +1,138 @@
+{
+  "Partial": true,
+  "SelectedCount": 21,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-nested-list-payload-feeds-cons-in-registers",
+    "compiler/beam/coalesces-adjacent-binary-construction-strings",
+    "compiler/beam/cons-tuple-head-follows-call-tail",
+    "compiler/beam/defers-safe-recursive-cons-head",
+    "compiler/beam/dispatches-wx-tuple-constructor-alternatives",
+    "compiler/beam/groups-checked-cons-head-dispatch-by-arity-and-tag",
+    "compiler/beam/infers-binary-construction-result-unit",
+    "compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-nested-list-helper-in-lexical-owner",
+    "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+    "compiler/beam/lifts-nested-tuple-alias-list-generators",
+    "compiler/beam/orders-nested-list-generator-siblings",
+    "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+    "compiler/beam/retains-a-checked-cons-head-through-field-conversion",
+    "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+    "compiler/beam/shares-closed-cons-guard-and-exact-equality-fallback",
+    "compiler/beam/shares-plain-cons-guards-before-allocation",
+    "compiler/beam/stages-pure-cons-heads-after-tail-call",
+    "compiler/beam/stages-pure-cons-heads-in-general-branches",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers"
+  ],
+  "Passed": 21,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/cons-tuple-head-follows-call-tail",
+      "Status": "Passed",
+      "Milliseconds": 6434
+    },
+    {
+      "Name": "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 166
+    },
+    {
+      "Name": "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "compiler/beam/groups-checked-cons-head-dispatch-by-arity-and-tag",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/keeps-nested-list-helper-in-lexical-owner",
+      "Status": "Passed",
+      "Milliseconds": 320
+    },
+    {
+      "Name": "compiler/beam/coalesces-adjacent-binary-construction-strings",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/orders-nested-list-generator-siblings",
+      "Status": "Passed",
+      "Milliseconds": 577
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-after-tail-call",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-in-general-branches",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "compiler/beam/defers-safe-recursive-cons-head",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/shares-closed-cons-guard-and-exact-equality-fallback",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/retains-a-checked-cons-head-through-field-conversion",
+      "Status": "Passed",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "compiler/beam/checked-nested-list-payload-feeds-cons-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 21296
+    },
+    {
+      "Name": "compiler/beam/shares-plain-cons-guards-before-allocation",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/infers-binary-construction-result-unit",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/dispatches-wx-tuple-constructor-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 118
+    }
+  ]
+}

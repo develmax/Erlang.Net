@@ -1,5 +1,7 @@
 # Next steps
 
+Check closure lifetimes across a nested call with a literal seed. [Validation](validation/part-2406-nested-cells/README.md).
+
 Check dispatch over nested cons and binary heads. [Validation](validation/part-2405-membership-projection/README.md).
 
 Check capture placement and protected projections in the enclosing fold. [Validation](validation/part-2404-difference-dispatch/README.md).

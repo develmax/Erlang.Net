@@ -17914,6 +17914,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedCells = "Keep the outer list tail live through binary and cons head alternatives without a frame.";
+
+    private static void VerifyNestedCells()
+    {
+        const string source = """
+            -module(nested_cells).
+            -export([check/1]).
+            check(Input) -> scan([Input]).
+            scan([<<B,R/binary>>|Xs]) -> scan([B,R|Xs]);
+            scan([[X|Y]|Xs]) -> scan([X,Y|Xs]);
+            scan([B|_]) when 7 == B; 12 == B -> blocked;
+            scan([_|Xs]) -> scan(Xs);
+            scan([]) -> clear.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_cells.erl"));
+        var body = Body("scan");
+        if (body.Any(op => Opcode(op) == Allocate)
+            || body.Count(op => Opcode(op) == StartBinaryMatch) != 1
+            || body.Count(op => Opcode(op) == PutList) != 4)
+        {
+            throw new InvalidOperationException(WrongNestedCells);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNestedCells);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25555,6 +25589,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKeyedLists();
         VerifyListCarry();
         VerifyMembershipRows();
+        VerifyNestedCells();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

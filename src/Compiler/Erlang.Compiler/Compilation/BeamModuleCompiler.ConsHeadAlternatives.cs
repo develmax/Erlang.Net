@@ -8,7 +8,7 @@ internal sealed partial class BeamModuleCompiler
     {
         private bool TryEmitConsHeadAlternatives(FunctionDefinition function, int functionInfo)
         {
-            if (TryEmitConsHeadLiteralDispatch(function, functionInfo))
+            if (TryEmitNestedCellScan(function, functionInfo) || TryEmitConsHeadLiteralDispatch(function, functionInfo))
             {
                 return true;
             }
@@ -52,7 +52,7 @@ internal sealed partial class BeamModuleCompiler
             string[] parameters = cons.Patterns.Select((pattern, index) => index == input
                 ? tail.Name : ((Erlang.Pattern.Variable)pattern).Name).ToArray();
             var keys = new List<(Term Value, bool Exact)>();
-            if (!ReadKeys(guard) || keys.Count < 2
+            if (!ReadConsHeadKeys(guard, head.Name, keys) || keys.Count < 2
                 || ReadEntryCall(call, parameters, allowControlTransfer: true) is not { } target)
             {
                 return false;
@@ -80,18 +80,12 @@ internal sealed partial class BeamModuleCompiler
                 owner.Operand(XRegisterTag, headRegister);
             }
 
-            for (int index = 0; index < keys.Count; index++)
-            {
-                var (value, exact) = keys[index];
-                bool last = index == keys.Count - 1;
-                byte opcode = exact
-                    ? last ? ExactEqualTest : ExactNotEqualTest
-                    : last ? NumericEqualTest : NumericNotEqualTest;
-                owner.Op(opcode, LabelTag, last ? failure : success);
-                owner.Operand(XRegisterTag, headRegister);
-                owner.LiteralOperand(value);
-            }
-
+            EmitConsHeadKeys(
+                keys,
+                headRegister,
+                success,
+                failure
+            );
             Mark(success);
             EmitRegisterTailCall(target);
             Mark(failure);
@@ -107,6 +101,31 @@ internal sealed partial class BeamModuleCompiler
             owner.instructions.WriteByte(Return);
 
             return true;
+        }
+
+        private void EmitConsHeadKeys(
+            List<(Term Value, bool Exact)> keys,
+            int headRegister,
+            int success,
+            int failure
+        )
+        {
+            for (int index = 0; index < keys.Count; index++)
+            {
+                var (value, exact) = keys[index];
+                bool last = index == keys.Count - 1;
+                byte opcode = exact
+                    ? last ? ExactEqualTest : ExactNotEqualTest
+                    : last ? NumericEqualTest : NumericNotEqualTest;
+                owner.Op(opcode, LabelTag, last ? failure : success);
+                owner.Operand(XRegisterTag, headRegister);
+                owner.LiteralOperand(value);
+            }
+        }
+
+        private static bool ReadConsHeadKeys(Expr guard, string name, List<(Term Value, bool Exact)> keys)
+        {
+            return ReadKeys(guard);
 
             bool ReadKeys(Expr expression)
             {
@@ -126,8 +145,8 @@ internal sealed partial class BeamModuleCompiler
                     return false;
                 }
 
-                Expr? constant = left is Expr.Variable tested && tested.Name == head.Name ? right
-                    : right is Expr.Variable other && other.Name == head.Name ? left : null;
+                Expr? constant = left is Expr.Variable tested && tested.Name == name ? right
+                    : right is Expr.Variable other && other.Name == name ? left : null;
                 if (constant is null || !AttributeLiteral.TryNormalizeConstant(constant, out Term value)
                     || value is not (Atom or Integer))
                 {
@@ -137,6 +156,162 @@ internal sealed partial class BeamModuleCompiler
                 keys.Add((value, comparison.Operator == ErlangOperators.ExactEqual));
 
                 return true;
+            }
+        }
+
+        private bool TryEmitNestedCellScan(FunctionDefinition function, int failure)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [BitPattern
+                        {
+                            Segments: [
+                            { Value: Erlang.Pattern.Variable octet, Specification: var size },
+                            { Value: Erlang.Pattern.Variable remainder, Specification: var bytes }]
+                        }],
+                        Tail: Erlang.Pattern.Variable outer
+                    }], Body: Expr.Call binary
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable first], Tail: Erlang.Pattern.Variable rest }],
+                        Tail: Erlang.Pattern.Variable tail
+                    }], Body: Expr.Call nested
+                },
+                {
+                    Guard: { } guard, Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head], Tail: { } skip }],
+                    Body: var stopped
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.List { Items: [var unused], Tail: Erlang.Pattern.Variable next }],
+                    Body: Expr.Call retry
+                },
+                { Guard: null, Patterns: [var nil], Body: var done }]
+                || !IsByte(size) || !HasBinaryRemainder(bytes) || !IsEffectWildcard(skip) || !IsEffectWildcard(unused)
+                || IsWildcard(head) || IsWildcard(next) || !IsEmptyListPattern(nil)
+                || !TryFoldSourceConstant(stopped, out var match) || !TryFoldSourceConstant(done, out var empty)
+                || !Splice(
+                    binary,
+                    octet,
+                    remainder,
+                    outer
+                )
+                || !Splice(
+                    nested,
+                    first,
+                    rest,
+                    tail
+                )
+                || retry.DynamicRemote || retry.Module is not null || retry.Function != function.Name
+                || !MatchesVariables(retry.Arguments, next) || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            var keys = new List<(Term Value, bool Exact)>();
+            if (!ReadConsHeadKeys(guard, head.Name, keys) || keys.Count < 2)
+            {
+                return false;
+            }
+
+            // Prepending a pair or continuing with the tail preserves a
+            // proper list. Unknown seeds still require a nil test on exit.
+            bool proper = HasOnlyLocalCalls(
+                function,
+                1,
+                (_, call) =>
+                ReferenceEquals(call, binary) || ReferenceEquals(call, nested) || ReferenceEquals(call, retry)
+                || call.Arguments[0] is Expr.List { Tail: null }
+            );
+            int end = Label();
+            int cons = Label();
+            int scalar = Label();
+            int accepted = Label();
+            int advance = Label();
+            owner.EmitNonemptyList(0, end);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+
+            // Failing to start a match admits a cons. Once the input is a
+            // bitstring, a failed width check can skip the cons alternative.
+            owner.Op(StartBinaryMatch, LabelTag, cons);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(XRegisterTag, 2);
+            EmitBitMatchHeader(
+                2,
+                scalar,
+                13,
+                ByteMatrixWidth,
+                ByteMatrixWidth
+            );
+            EmitBitSegment(
+                size,
+                ByteMatrixWidth,
+                3,
+                XRegisterTag,
+                1
+            );
+            EmitByteTailOperands(3, 2);
+            EmitOwnedRecordHeap(2 * ConsHeapWords, 3);
+            Prepend(1, 2);
+
+            Mark(cons);
+            owner.EmitNonemptyList(1, scalar);
+            EmitOwnedRecordHeap(2 * ConsHeapWords, 2);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                1
+            );
+            Prepend(2, 1);
+
+            Mark(scalar);
+            EmitConsHeadKeys(
+                keys,
+                1,
+                accepted,
+                advance
+            );
+            Mark(accepted);
+            owner.EmitLiteralReturn(match);
+            Mark(advance);
+            EmitTailLocal(entry, 1, null);
+            Mark(end);
+            if (!proper)
+            {
+                owner.EmitNilTest(XRegisterTag, 0, failure);
+            }
+            owner.EmitLiteralReturn(empty);
+
+            return true;
+
+            bool Splice(
+                Expr.Call call,
+                Erlang.Pattern.Variable a,
+                Erlang.Pattern.Variable b,
+                Erlang.Pattern.Variable c
+            ) =>
+                !call.DynamicRemote && call.Module is null && call.Function == function.Name && DistinctBindings(a, b, c)
+                && call.Arguments is [Expr.List { Items: [Expr.Variable x, Expr.Variable y], Tail: Expr.Variable z }]
+                && x.Name == a.Name && y.Name == b.Name && z.Name == c.Name;
+
+            void Prepend(int a, int b)
+            {
+                EmitBranchCons(() => owner.Operand(XRegisterTag, b), 0, 0);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, a), 0, 0);
+                EmitTailLocal(entry, 1, null);
             }
         }
 

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2406 checks the following behavior. The fixture checks nested lists, improper inner tails, binary and unaligned bitstrings, numeric equality and empty cells. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2406-nested-cells/README.md).
+
 Part 2405 checks the following behavior. The fixture checks both filter outcomes, skipped shapes, empty and invalid sources, a malformed membership argument and a nonboolean result of a different call. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2405-membership-projection/README.md).
 
 Part 2404 checks the following behavior. The fixture covers subtraction with empty and nonempty results, a bad input, an unavailable module and an empty source. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2404-difference-dispatch/README.md).
