@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2461 checks the following behavior. The fixture covers shared arguments, an optional field, failed generators and effect order. Windows ERTS exercises map fields, definitions with and without a type and local declarations. [Validation](validation/part-2461-mapped-sequences/README.md).
+
 Part 2460 checks the following behavior. The fixture covers direct and mapped calls, nested record success and fallback, errors and effect ordering. Windows ERTS checks argument names, lists, unions, tuples and a local definition. [Validation](validation/part-2460-projected-products/README.md).
 
 Part 2459 checks the following behavior. The fixture and Windows ERTS exercise all optional field paths, nested recursive transfers, missing tags, invalid arities and non-tuples. [Validation](validation/part-2459-column-tails/README.md).

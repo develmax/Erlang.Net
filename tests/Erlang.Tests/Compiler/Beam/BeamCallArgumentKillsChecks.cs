@@ -20585,6 +20585,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMappedSequences = "Trim saved arguments only after the last mapped call has consumed them.";
+
+    private static void VerifyMappedSequences()
+    {
+        const string source = """
+            -module(mapped_sequences).
+            -export([run/3]).
+            run({attr,_,A,X,Y},Env,Opts) ->
+                {field,[{k,A}],[wrap(X,Env,Opts),wrap(Y,Env,Opts)]};
+            run({tree,N,As,undefined,Ds},Env,Opts) ->
+                {root,[wrap(N,Env,Opts),{args,apply_many(fun pack/3,As,Env,Opts)}|apply_many(fun wrap/3,Ds,Env,Opts)]};
+            run({tree,N,As,T,Ds},Env,Opts) ->
+                {root,[wrap(N,Env,Opts),{args,apply_many(fun pack/3,As,Env,Opts)},pack(T,Env,Opts)|apply_many(fun wrap/3,Ds,Env,Opts)]};
+            run({none,_},_,_) -> none.
+            apply_many(F,Xs,Env,Opts) -> [F(X,Env,Opts) || X <- Xs].
+            wrap(V,Env,Opts) -> put(last,V), {V,Env,Opts}.
+            pack(V,Env,Opts) -> put(last,V), {p,V,Env,Opts}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mapped_sequences.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 3
+            || body.Count(op => Opcode(op) == Allocate) != 3
+            || body.Count(op => Opcode(op) == SelectValue) != 1)
+        {
+            throw new InvalidOperationException(WrongMappedSequences);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMappedSequences);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28282,6 +28320,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySavedProducts();
         VerifyColumnTails();
         VerifyProjectedProducts();
+        VerifyMappedSequences();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

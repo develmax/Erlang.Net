@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=mapped_sequences,{module,M}=code:load_abs(filename:rootname(File)),
+Run=fun(T)->M:run(T,a,b) end,none=Run({none,0}),
+{field,[{k,tag}],[{x,a,b},{y,a,b}]}=Run({attr,0,tag,x,y}),y=erase(last),
+{root,[{n,a,b},{args,[{p,x,a,b}]},{d,a,b}]}=Run({tree,n,[x],undefined,[d]}),d=erase(last),
+{root,[{n,a,b},{args,[]},{p,t,a,b}]}=Run({tree,n,[],t,[]}),t=erase(last),
+{'EXIT',{{bad_generator,wrong},_}}=(catch Run({tree,n,wrong,t,[later]})),n=erase(last),
+{'EXIT',{function_clause,_}}=(catch Run({attr,x,y})),
+io:format("ok~n"),halt().

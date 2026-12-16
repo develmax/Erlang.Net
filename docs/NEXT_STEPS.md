@@ -1,5 +1,7 @@
 # Next steps
 
+Plan four-element record alternatives and their checked joins. [Validation](validation/part-2461-mapped-sequences/README.md).
+
 Schedule the larger record alternatives with shared projected arguments. [Validation](validation/part-2460-projected-products/README.md).
 
 Schedule nested constructor calls under each tag of the wide record matrix. [Validation](validation/part-2459-column-tails/README.md).
