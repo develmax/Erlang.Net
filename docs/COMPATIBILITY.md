@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2405 checks the following behavior. The fixture checks both filter outcomes, skipped shapes, empty and invalid sources, a malformed membership argument and a nonboolean result of a different call. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2405-membership-projection/README.md).
+
 Part 2404 checks the following behavior. The fixture covers subtraction with empty and nonempty results, a bad input, an unavailable module and an empty source. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2404-difference-dispatch/README.md).
 
 Part 2403 checks the following behavior. The fixture checks both append orders, missing and existing keys, a guard shortcut, and failure when an integer lookup finds a float key. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2403-key-append/README.md).

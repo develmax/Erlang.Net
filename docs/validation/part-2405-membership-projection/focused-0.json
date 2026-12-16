@@ -1,0 +1,102 @@
+{
+  "Partial": true,
+  "SelectedCount": 15,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/filters-proven-tuple-list-before-allocating",
+    "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+    "compiler/beam/groups-consecutive-exact-atom-membership-tests",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+    "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+    "compiler/beam/lifts-nested-tuple-alias-list-generators",
+    "compiler/beam/lifts-relaxed-tuple-generator-aliases",
+    "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+    "compiler/beam/matches-tuple-outer-list-generators",
+    "compiler/beam/propagates-pair-and-list-types-through-private-membership-entries",
+    "compiler/beam/proven-tuple-option-and-result-generators",
+    "compiler/beam/reuses-a-forked-call-slot-and-direct-filter-bindings",
+    "compiler/beam/shares-one-tuple-projection-in-list-filter",
+    "compiler/beam/tuple-list-generator-checks-before-recursing"
+  ],
+  "Passed": 15,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+      "Status": "Passed",
+      "Milliseconds": 4688
+    },
+    {
+      "Name": "compiler/beam/lifts-relaxed-tuple-generator-aliases",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+      "Status": "Passed",
+      "Milliseconds": 318
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "compiler/beam/propagates-pair-and-list-types-through-private-membership-entries",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "compiler/beam/filters-proven-tuple-list-before-allocating",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "compiler/beam/matches-tuple-outer-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+      "Status": "Passed",
+      "Milliseconds": 117
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/proven-tuple-option-and-result-generators",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/groups-consecutive-exact-atom-membership-tests",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 24654
+    },
+    {
+      "Name": "compiler/beam/reuses-a-forked-call-slot-and-direct-filter-bindings",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/shares-one-tuple-projection-in-list-filter",
+      "Status": "Passed",
+      "Milliseconds": 80
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Next steps
 
+Check dispatch over nested cons and binary heads. [Validation](validation/part-2405-membership-projection/README.md).
+
 Check capture placement and protected projections in the enclosing fold. [Validation](validation/part-2404-difference-dispatch/README.md).
 
 Check list subtraction and capture order across dynamic calls. [Validation](validation/part-2403-key-append/README.md).

@@ -17884,6 +17884,36 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMembershipRows = "Remove only the proven boolean filter exit and keep the projected result through recursion.";
+
+    private static void VerifyMembershipRows()
+    {
+        const string source = """
+            -module(membership_rows).
+            -export([keys/1,unknown/1]).
+            keys(Rows) -> [K || {K,_,Flags} <- Rows, lists:member(enabled,Flags)].
+            unknown(Rows) -> [K || {K,_,Flags} <- Rows, erlang:get(Flags)].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "membership_rows.erl"));
+        var body = Body("-keys/1-lc$^0/1-0-");
+        if (body.Any(op => Opcode(op) == SelectValue)
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("-unknown/1-lc$^0/1-0-").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongMembershipRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMembershipRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25524,6 +25554,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySingletonRows();
         VerifyKeyedLists();
         VerifyListCarry();
+        VerifyMembershipRows();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2405. The imports/2 generator now agrees. [Validation](validation/part-2405-membership-projection/README.md).
+
 Part 2404. vid/4 now agrees. [Validation](validation/part-2404-difference-dispatch/README.md).
 
 Part 2403. merge/3 and v/4 agree. [Validation](validation/part-2403-key-append/README.md).

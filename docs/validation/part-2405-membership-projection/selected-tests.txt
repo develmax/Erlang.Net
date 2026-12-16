@@ -1,0 +1,17 @@
+compiler/beam/filters-proven-tuple-list-before-allocating
+compiler/beam/flat-tuple-list-generator-constructs-after-recursion
+compiler/beam/groups-consecutive-exact-atom-membership-tests
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/lifts-list-generators-with-adjacent-guard-filters
+compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters
+compiler/beam/lifts-nested-tuple-alias-list-generators
+compiler/beam/lifts-relaxed-tuple-generator-aliases
+compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers
+compiler/beam/matches-tuple-outer-list-generators
+compiler/beam/propagates-pair-and-list-types-through-private-membership-entries
+compiler/beam/proven-tuple-option-and-result-generators
+compiler/beam/reuses-a-forked-call-slot-and-direct-filter-bindings
+compiler/beam/shares-one-tuple-projection-in-list-filter
+compiler/beam/tuple-list-generator-checks-before-recursing
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

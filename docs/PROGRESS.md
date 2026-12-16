@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2405 matched 1597/1649 normalized functions, 44/48 files plus 68/68 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2405-membership-projection/README.md).
+
 Part 2404 matched 1596/1649 normalized functions, 44/48 files plus 22/22 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2404-difference-dispatch/README.md).
 
 Part 2403 matched 1595/1649 normalized functions, 44/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2403-key-append/README.md).

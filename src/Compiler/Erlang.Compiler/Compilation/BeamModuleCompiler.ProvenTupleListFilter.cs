@@ -130,8 +130,102 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitTupleMembershipFilter(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || !function.IsRecursiveListMapper
+                || function.IsStrictRecursiveListMapper || function.Arity != 1 || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Tuple tuple] }],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.Member, DynamicRemote: false,
+                            Arguments: [var needle, Expr.Variable list]
+                        } test,
+                        Clauses: [{ Body: Expr.List { Items: [Expr.Variable result], Tail: Expr.Call next } }, _, _]
+                    }
+                }
+                || next.Function != function.Name || result.Name == list.Name || !TryFoldSourceConstant(needle, out var constant)
+                || tuple.Items.Any(item => item is not Erlang.Pattern.Variable and not Erlang.Pattern.Any)
+                || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            var fields = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int index = 0; index < tuple.Items.Count; index++)
+            {
+                if (tuple.Items[index] is Pattern.Variable variable && !IsWildcard(variable)
+                    && !fields.TryAdd(variable.Name, index))
+                {
+                    return false;
+                }
+            }
+            if (!fields.TryGetValue(result.Name, out int projected) || !fields.TryGetValue(list.Name, out int argument))
+            {
+                return false;
+            }
+
+            int empty = Label();
+            int skip = Label();
+            int rejected = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitTupleCheck(1, tuple.Items.Count, skip);
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(0, 1);
+            EmitSavedTupleField(
+                XRegisterTag,
+                1,
+                projected,
+                0
+            );
+            owner.EmitTuplePart(1, argument, 1);
+            owner.EmitConstant(constant, 0);
+            var at = EmitBranchCall(test, location);
+
+            // lists:member/2 can fail, but every normal return is boolean.
+            // A malformed generator row skips the call and the frame.
+            EmitColumnComparison(0, Term.A(ErlangBooleanAtoms.True), rejected);
+            ReloadOutgoingY(1, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            EmitRangeTrim(1, 1);
+            if (at != location)
+            {
+                owner.EmitLine(location);
+            }
+            owner.EmitRecursiveCons(entry, 1);
+
+            Mark(rejected);
+            ReloadOutgoingY(1, 0);
+            EmitTailLocal(entry, 1, 2);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, rejectedRegister: 1);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitProvenTupleListFilter(FunctionDefinition function)
         {
+            if (TryEmitTupleMembershipFilter(function))
+            {
+                return true;
+            }
+
             if (!function.HasProvenRecursiveTupleFilterInput || !function.IsRecursiveListMapper || function.Arity != 1
                 || function.Clauses[0] is not
                 {
