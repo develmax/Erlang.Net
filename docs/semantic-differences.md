@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
+
 Part 2528. 36 tagged selections and the five remaining binary prefix loops now agree across the three modules. The negative open/1 fixture still differs in instructions. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
 
 Part 2527. 81 more functions now agree across all three modules. Five loops still require proof through the first member of a pair. [Validation](validation/part-2527-cursor-inputs/README.md).

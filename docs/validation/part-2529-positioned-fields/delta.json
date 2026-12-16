@@ -1,0 +1,106 @@
+{
+  "megaco_per_media_gateway_control_v1": {
+    "total": 493,
+    "equal": 289,
+    "old": 277,
+    "gained": [
+      "dec_AuthData/1",
+      "dec_DigitMapName/1",
+      "dec_ErrorCode/1",
+      "dec_EventName/1",
+      "dec_Name/1",
+      "dec_PathName/1",
+      "dec_PkgdName/1",
+      "dec_SecurityParmIndex/1",
+      "dec_SequenceNum/1",
+      "dec_SignalName/1",
+      "dec_StreamID/1",
+      "dec_WildcardField/1"
+    ],
+    "lost": [],
+    "changed": [
+      "dec_AuthData/1",
+      "dec_DigitMapName/1",
+      "dec_ErrorCode/1",
+      "dec_EventName/1",
+      "dec_Name/1",
+      "dec_PathName/1",
+      "dec_PkgdName/1",
+      "dec_SecurityParmIndex/1",
+      "dec_SequenceNum/1",
+      "dec_SignalName/1",
+      "dec_StreamID/1",
+      "dec_WildcardField/1"
+    ]
+  },
+  "megaco_per_media_gateway_control_v2": {
+    "total": 564,
+    "equal": 328,
+    "old": 316,
+    "gained": [
+      "dec_AuthData/1",
+      "dec_DigitMapName/1",
+      "dec_ErrorCode/1",
+      "dec_EventName/1",
+      "dec_Name/1",
+      "dec_PathName/1",
+      "dec_PkgdName/1",
+      "dec_SecurityParmIndex/1",
+      "dec_SequenceNum/1",
+      "dec_SignalName/1",
+      "dec_StreamID/1",
+      "dec_WildcardField/1"
+    ],
+    "lost": [],
+    "changed": [
+      "dec_AuthData/1",
+      "dec_DigitMapName/1",
+      "dec_ErrorCode/1",
+      "dec_EventName/1",
+      "dec_Name/1",
+      "dec_PathName/1",
+      "dec_PkgdName/1",
+      "dec_SecurityParmIndex/1",
+      "dec_SequenceNum/1",
+      "dec_SignalName/1",
+      "dec_StreamID/1",
+      "dec_WildcardField/1"
+    ]
+  },
+  "megaco_per_media_gateway_control_v3": {
+    "total": 599,
+    "equal": 344,
+    "old": 331,
+    "gained": [
+      "dec_AuthData/1",
+      "dec_DigitMapName/1",
+      "dec_ErrorCode/1",
+      "dec_EventName/1",
+      "dec_Name/1",
+      "dec_PathName/1",
+      "dec_PkgdName/1",
+      "dec_SecurityParmIndex/1",
+      "dec_SegmentNumber/1",
+      "dec_SequenceNum/1",
+      "dec_SignalName/1",
+      "dec_StreamID/1",
+      "dec_WildcardField/1"
+    ],
+    "lost": [],
+    "changed": [
+      "dec_AuthData/1",
+      "dec_DigitMapName/1",
+      "dec_ErrorCode/1",
+      "dec_EventName/1",
+      "dec_Name/1",
+      "dec_PathName/1",
+      "dec_PkgdName/1",
+      "dec_SecurityParmIndex/1",
+      "dec_SegmentNumber/1",
+      "dec_SequenceNum/1",
+      "dec_SignalName/1",
+      "dec_StreamID/1",
+      "dec_WildcardField/1"
+    ]
+  }
+}

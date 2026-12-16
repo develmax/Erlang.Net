@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
+
 Part 2528 checks the following behavior. The isolated fixture checks source and reverse operand order, non-atomic guards, effects, and both failures. The expanded cursor test includes a mixed return alternative. Public calls check enc_Command tags, invalid commands and enc_ServiceChangeResult, plus the earlier binary length and fragmentation checks. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
 
 Part 2527 checks the following behavior. The isolated fixture compares a binary tail forwarded by a private wrapper against an open parameter. Public checks cover dec_AmmRequest, dec_TerminationID and short reads plus the earlier length and fragmentation checks. [Validation](validation/part-2527-cursor-inputs/README.md).

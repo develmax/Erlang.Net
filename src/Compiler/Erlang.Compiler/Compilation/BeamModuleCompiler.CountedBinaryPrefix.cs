@@ -1079,9 +1079,362 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        // A failed field match reports the subject of that particular
+        // match. Preserve the subject itself or save its cursor position
+        // before consuming any of it. A conversion only needs the tail.
+        private bool TryEmitPositionedFieldPair(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [{ Guard: null, Patterns: [Pattern.Variable input], Body: var body }])
+            {
+                return false;
+            }
+
+            if (body is Expr.Block block)
+            {
+                body = block.Body;
+            }
+
+            if (body is not Expr.Sequence { Items: [.., Expr.Tuple { Items: [Expr.Variable first, Expr.Variable last] }] } sequence)
+            {
+                return false;
+            }
+
+            var steps = sequence.Items;
+            int index = steps.Count - 2;
+            Expr.Call? convert = null;
+            var bindings = new List<Pattern.Variable> { input };
+            string expected = first.Name;
+            if (index >= 0 && steps[index] is Expr.Match
+                {
+                    Pattern: Pattern.Variable output,
+                    Value: Expr.Call { Arguments: [Expr.Variable argument] } apply
+                } && output.Name == expected && TryResolveOrdinaryCallTarget(apply, out _))
+            {
+                convert = apply;
+                expected = argument.Name;
+                bindings.Add(output);
+                index--;
+            }
+
+            if (index < 0 || steps[index] is not Expr.Match
+                {
+                    Pattern: BitPattern { Segments: [.., var field, var tail] } bits,
+                    Value: Expr.Variable subject
+                } match || field.Value is not Pattern.Variable value || value.Name != expected
+                || tail is not
+                {
+                    Value: Pattern.Variable suffix,
+                    Specification: { Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BitStringUnit, Size: null }
+                } || suffix.Name != last.Name
+                || field.Specification is not
+                {
+                    Type: BitSegmentTypes.Binary or BitSegmentTypes.Integer, Unit: > 0,
+                    IsStringLiteral: false, Signed: false, Endian: BitByteOrders.Big
+                } segment)
+            {
+                return false;
+            }
+
+            bindings.Add(value);
+            bindings.Add(suffix);
+            Expr.Call? measure = null;
+            Expr.Binary? alignment = null;
+            Integer? mask = null;
+            if (bits.Segments.Count == 3 && bits.Segments[0] is
+                {
+                    Value: Pattern.Variable { Name: VariableScopeNames.Wildcard },
+                    Specification:
+                    {
+                        Type: BitSegmentTypes.Integer, Unit: BitSyntaxDefaults.NumericUnit,
+                        Size: Expr.Variable skip, IsStringLiteral: false
+                    }
+                } && index > 0 && steps[index - 1] is Expr.Match
+                {
+                    Pattern: Pattern.Variable pad,
+                    Value: Expr.Binary
+                    {
+                        Operator: ErlangOperators.BitwiseAnd,
+                        Left: Expr.Call { Function: AutoImportNames.BitSize, Arguments: [Expr.Variable measured] } size,
+                        Right: Expr.Literal { Value: Integer limit }
+                    } operation
+                } && measured.Name == subject.Name && skip.Name == pad.Name && owner.ResolvesErlangBif(size)
+                && limit.Value >= 0 && limit.Value <= MaximumBitSize)
+            {
+                bindings.Add(pad);
+                measure = size;
+                alignment = operation;
+                mask = limit;
+                index--;
+            }
+            else if (bits.Segments.Count != 2)
+            {
+                return false;
+            }
+
+            if (index == 0 && (measure is not null || convert is not null) && subject.Name == input.Name && FixedSize(segment) is int width && width > 0
+                && DistinctBindings(bindings.ToArray()))
+            {
+                EmitPositionedFieldPair(
+                    match,
+                    segment,
+                    width,
+                    convert,
+                    measure,
+                    alignment,
+                    mask,
+                    null
+                );
+
+                return true;
+            }
+
+            if (index != 2 || measure is null || convert is null || segment.Type != BitSegmentTypes.Binary
+                || segment.Size is not Expr.Variable count || steps[0] is not Expr.Match
+                {
+                    Pattern: BitPattern { Segments: [var header, var rest] }, Value: Expr.Variable initial
+                } prefix || initial.Name != input.Name || header.Value is not Pattern.Variable number
+                || ReadCursorBitWidth(header) is not int lengthBits || rest is not
+                {
+                    Value: Pattern.Variable cursor,
+                    Specification: { Type: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BitStringUnit, Size: null }
+                } || cursor.Name != subject.Name || steps[1] is not Expr.Match
+                {
+                    Pattern: Pattern.Variable length, Value: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus, Left: Expr.Variable raw, Right: Expr.Literal { Value: Integer delta }
+                    } addition
+                } || raw.Name != number.Name || length.Name != count.Name || delta.Value <= 0
+                || delta.Value > MaximumBitSize - (1L << lengthBits)
+                || !DistinctBindings([.. bindings, number, cursor, length]))
+            {
+                return false;
+            }
+
+            EmitPositionedFieldPair(
+                match,
+                segment,
+                lengthBits,
+                convert,
+                measure,
+                alignment,
+                mask,
+                (prefix, header.Specification, addition, delta)
+            );
+
+            return true;
+        }
+
+        private void EmitPositionedFieldPair(
+            Expr.Match field,
+            BitSegment segment,
+            int width,
+            Expr.Call? convert,
+            Expr.Call? measure,
+            Expr.Binary? alignment,
+            Integer? mask,
+            (Expr.Match Match, BitSegment Header, Expr.Binary Add, Integer Delta)? prefix
+        )
+        {
+            bool positioned = prefix.HasValue || measure is null;
+            int context = positioned ? 1 : 2;
+            int live = context + 1;
+            int failed = Label();
+            int shortPrefix = prefix.HasValue ? Label() : failed;
+            int invalid = positioned ? Label() : failed;
+            var at = location;
+            if (positioned)
+            {
+                EmitBitMatchStart(context, invalid);
+                SavePosition(0);
+            }
+
+            if (prefix is { } start)
+            {
+                EmitBitMatchHeader(
+                    context,
+                    shortPrefix,
+                    9,
+                    width,
+                    BitSyntaxDefaults.BitStringUnit
+                );
+                EmitBitSegment(
+                    start.Header,
+                    width,
+                    live,
+                    XRegisterTag,
+                    0
+                );
+                SavePosition(2);
+                owner.EmitArithmeticLine(start.Add.SourceLine, ref at);
+                EmitCheckedArithmetic(start.Add.Operator, 3);
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    0,
+                    (1L << width) - 1
+                );
+                owner.LiteralOperand(start.Delta);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            if (measure is not null)
+            {
+                int scratch = positioned ? 3 : 1;
+                owner.EmitCallLine(measure, at);
+                at = CallLocation(measure, at);
+                EmitSizeInstruction(measure.Function, 0, scratch);
+                if (positioned)
+                {
+                    owner.EmitMatchContext(context);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+
+                owner.Operand(XRegisterTag, scratch);
+                owner.EmitArithmeticLine(alignment!.SourceLine, ref at);
+                EmitCheckedArithmetic(alignment.Operator, scratch + 1);
+                owner.EmitTypedRegister(
+                    scratch,
+                    IntegerTypeBits,
+                    0,
+                    MaximumBitSize
+                );
+                owner.LiteralOperand(mask!);
+                owner.Operand(XRegisterTag, scratch);
+                if (!positioned)
+                {
+                    owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern("no_fail"));
+                    owner.Operand(BeamWire.UnsignedTag, scratch + 1);
+                    owner.Operand(XRegisterTag, 0);
+                    owner.Operand(XRegisterTag, context);
+                }
+
+                owner.Op(SkipBinaryBits, LabelTag, failed);
+                owner.Operand(XRegisterTag, context);
+                owner.EmitTypedRegister(
+                    scratch,
+                    IntegerTypeBits,
+                    0,
+                    (long)mask!.Value
+                );
+                owner.Operand(BeamWire.UnsignedTag, BitSyntaxDefaults.BitStringUnit);
+                owner.Operand(BeamWire.UnsignedTag, 0);
+            }
+
+            if (prefix is { } sized)
+            {
+                long minimum = (long)sized.Delta.Value;
+                owner.Op(GetBinarySegment, LabelTag, failed);
+                owner.EmitMatchContext(context);
+                owner.Operand(BeamWire.UnsignedTag, 3);
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    minimum,
+                    minimum + (1L << width) - 1
+                );
+                owner.Operand(BeamWire.UnsignedTag, segment.Unit);
+                owner.Operand(BeamWire.UnsignedTag, 0);
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                EmitBitMatchHeader(
+                    context,
+                    failed,
+                    convert is null ? 13 : 9,
+                    checked(width * segment.Unit),
+                    BitSyntaxDefaults.BitStringUnit
+                );
+                EmitBitSegment(
+                    segment,
+                    width,
+                    live,
+                    XRegisterTag,
+                    0
+                );
+            }
+
+            if (convert is null)
+            {
+                EmitByteTailOperands(live, 1, BitSyntaxDefaults.BitStringUnit);
+                EmitOwnedRecordHeap(3, 2);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                owner.instructions.WriteByte(Return);
+            }
+            else
+            {
+                EmitFrameAllocation(live, 1);
+                EmitFrameInitialization(0, 1);
+                ReadTail(YRegisterTag);
+                EmitBranchCall(convert, at);
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(YRegisterTag, 0);
+                owner.EmitFrameReturn(1);
+            }
+
+            Mark(failed);
+            if (positioned)
+            {
+                RestorePosition(prefix.HasValue ? 2 : 0);
+            }
+
+            Fail(field);
+            if (prefix is { } original)
+            {
+                Mark(shortPrefix);
+                RestorePosition(0);
+                Fail(original.Match);
+            }
+
+            if (positioned)
+            {
+                Mark(invalid);
+                owner.Op(BadMatch, XRegisterTag, 0);
+            }
+
+            void SavePosition(int register)
+            {
+                owner.Op(GetBinaryPosition, XRegisterTag, context);
+                owner.Operand(XRegisterTag, register);
+                owner.Operand(BeamWire.UnsignedTag, live);
+            }
+
+            void ReadTail(int tag)
+            {
+                owner.Op(GetBinaryTail, XRegisterTag, context);
+                owner.Operand(tag, 0);
+                owner.Operand(BeamWire.UnsignedTag, live);
+            }
+
+            void RestorePosition(int register)
+            {
+                owner.Op(SetBinaryPosition, XRegisterTag, context);
+                owner.Operand(XRegisterTag, register);
+                ReadTail(XRegisterTag);
+            }
+
+            void Fail(Expr.Match match)
+            {
+                if (match.SourceLine > 0)
+                {
+                    owner.EmitLine(new BeamSourceLocation(match.PreprocessorFile ?? location.File, match.SourceLine));
+                }
+
+                owner.Op(BadMatch, XRegisterTag, 0);
+            }
+        }
+
         private bool TryEmitCountedBinaryPrefix(FunctionDefinition function)
         {
-            if (TryEmitPrefixFold(function))
+            if (TryEmitPositionedFieldPair(function) || TryEmitPrefixFold(function))
             {
                 return true;
             }

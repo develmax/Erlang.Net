@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2529 matched 961/1656 normalized functions, 0/3 files plus 28/28 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2529-positioned-fields/README.md).
+
 Part 2528 matched 924/1656 normalized functions, 0/3 files plus 165/165 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
 
 Part 2527 matched 883/1656 normalized functions, 0/3 files plus 4/4 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2527-cursor-inputs/README.md).

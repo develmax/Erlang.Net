@@ -23727,6 +23727,64 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBinaryFields = "Retain the original cursor until the last fallible field read and allocate only for conversion.";
+
+    private static void VerifyBinaryFields()
+    {
+        const string source = """
+            -module(binary_fields).
+            -export([run/1,word/1,plain/1,sized/1,again/1]).
+            run(B) ->
+             begin
+              P=bit_size(B) band 7,
+              <<_:P,H:3/binary,T/bitstring>>=B,
+              V=binary_to_list(H),
+              {V,T}
+             end.
+            word(B) ->
+             P=bit_size(B) band 7,
+             <<_:P,H:2/unsigned-unit:8,T/bitstring>>=B,
+             {H,T}.
+            plain(B) ->
+             <<H:2/binary,T/bitstring>>=B,
+             V=binary_to_list(H),
+             {V,T}.
+            sized(B) ->
+             <<N:3,T/bitstring>>=B,
+             Size=N+2,
+             P=bit_size(T) band 7,
+             <<_:P,H:Size/binary,R/bitstring>>=T,
+             V=binary_to_list(H),
+             {V,R}.
+            again(B) ->
+             P=bit_size(B) band 7,
+             <<_:P,H:2/binary,T/bitstring>>=B,
+             V=binary_to_list(H),
+             {V,T,B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "binary_fields.erl"));
+        var body = Body("run");
+        if (Value(Items(body.Single(op => Opcode(op) == Allocate), "Operands").First()) != 1
+            || body.Any(op => Opcode(op) == GetBinarySegment)
+            || Body("word").Any(op => Opcode(op) == Allocate)
+            || !Body("plain").Any(op => Opcode(op) == SetBinaryPosition)
+            || Body("sized").Count(op => Opcode(op) == SetBinaryPosition) != 2
+            || !Body("again").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongBinaryFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBinaryFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31493,6 +31551,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPrefixReader();
         VerifyCursorInput();
         VerifyTaggedPrefix();
+        VerifyBinaryFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
