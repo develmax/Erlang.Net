@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=field_sequence,{module,M}=code:load_abs(filename:rootname(File)),
+[header,{first,foo},bar]=M:run({a,foo,bar}),foo=get(first),bar=get(last),
+[{first,zz},yy]=M:other({x,yy,unused,zz}),[{first,x},x]=M:overlap({a,x}),
+[{first,a}|{{v,a,b},[b]}]=M:checked({v,a,b}),
+erase(first),erase(last),{'EXIT',{badarg,_}}=catch M:run(none),undefined=get(first),
+{'EXIT',{badarg,_}}=catch M:run({a,yes}),yes=get(first),undefined=get(last),
+{'EXIT',{stop,_}}=catch M:run({a,abort}),io:format("ok~n"),halt().

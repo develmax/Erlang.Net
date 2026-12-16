@@ -23464,6 +23464,74 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongReversedShape = "Preserve nonempty list projections through reverse in a union with tuples and atoms.";
+
+    private static void VerifyReversedShape()
+    {
+        const string source = """
+            -module(reverse_shape).
+            -export([input/2]).
+            input(pair,X) -> pick({X,ok});
+            input(atom,_) -> pick(stop);
+            input(list,X) -> pick(lists:reverse([X])).
+            pick({Tag,_}) -> Tag;
+            pick({_,_,V}) -> V.
+            """;
+        const int atomConsTuple = (1 << 0) | (1 << 2) | (1 << 11);
+        var image = CodeGeneration.CompileBeamModule(source, "reverse_shape.erl");
+        var test = Items(Code(image), "Instructions").Single(item => Opcode(item) == IsTuple);
+        var input = Items(test, "Operands").Last();
+        if (Property(input, "TypeIndex") is not int index
+            || BeamAdjacentNumericResultChecks.ReadOperandTypeBits(image, index) != atomConsTuple)
+        {
+            throw new InvalidOperationException(WrongReversedShape);
+        }
+    }
+
+    private const string WrongFieldSequence = "Reuse the tuple slot after its final projection and keep the live result across the second call.";
+
+    private static void VerifyFieldSequence()
+    {
+        const string source = """
+            -module(field_sequence).
+            -export([run/1,other/1,overlap/1,checked/1]).
+            run(V) -> [header,
+             begin A=element(2,V),first(A) end |
+             begin B=element(3,V),last(B) end].
+            other(V) -> [begin A=element(4,V), first(A) end |
+             begin B=element(2,V), last(B) end].
+            overlap(V) -> [begin A=element(2,V), first(A) end |
+             begin B=element(2,V), last(B) end].
+            checked(V) -> [begin A=element(2,V),first(A) end |
+             begin B=element(3,V),{V,last(B)} end].
+            first(abort) -> error(stop);
+            first(X) -> put(first,X),{first,X}.
+            last(X) -> put(last,X),[X].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "field_sequence.erl"));
+        var body = Body("run");
+        if (Value(Items(body.Single(op => Opcode(op) == Allocate), "Operands").First()) != 1
+            || body.Any(op => Opcode(op) == TrimFrame)
+            || body.Count(op => Opcode(op) == LocalCall) != 2
+            || !Body("other").Any(op => Opcode(op) == GetTupleElement)
+            || !Body("overlap").Any(op => Opcode(op) == GetTupleElement)
+            || Body("checked").Count(op => Opcode(op) == LocalCall) != 2
+            || Value(Items(Body("checked").Single(op => Opcode(op) == Allocate), "Operands").First()) != 2)
+        {
+            throw new InvalidOperationException(WrongFieldSequence);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongFieldSequence);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31225,6 +31293,8 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLoopExits();
         VerifyLoopLines();
         VerifyLoopSources();
+        VerifyReversedShape();
+        VerifyFieldSequence();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

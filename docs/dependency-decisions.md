@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2525 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types, beam_ssa_type (simplify), beam_ssa_pre_codegen (place_frames, find_yregs, reserve_yregs, linear_scan) and beam_ssa_codegen (setup_args). No new dependency. [Validation](validation/part-2525-field-sequence/README.md).
+
 Part 2524 reuses the C# register and control flow planners following Apache-2.0 OTP beam_call_types (types, copy_list), beam_ssa_type (simplify), beam_jump. No new dependency. [Validation](validation/part-2524-producer-spines/README.md).
 
 Part 2523 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_codegen, beam_jump (remove_unused_labels), beam_clean. No new dependency. [Validation](validation/part-2523-terminal-mapper-lines/README.md).

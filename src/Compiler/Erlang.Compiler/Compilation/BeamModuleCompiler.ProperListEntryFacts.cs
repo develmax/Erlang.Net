@@ -1235,16 +1235,6 @@ internal sealed partial class BeamModuleCompiler
                 return new Fact(Shape.ProperList, Elements: (0, MaximumAtomCharacter));
             }
 
-            // Successful conversion constrains the result only. Do not feed
-            // this fact back into the input or into the mapped elements.
-            if (includeListResults && !includeAtomDomains && !call.DynamicRemote && arguments.Length == 1
-                && (IsProperListGeneratorCall(call)
-                    || call.Function is AutoImportNames.TupleToList or AutoImportNames.BinaryToList
-                        && (call.Module ?? owner.ResolveExternalModule(call.Function, 1)) == ErlangModuleNames.Module))
-            {
-                return new Fact(Shape.ProperList);
-            }
-
             if (trackOutcomeRows && call is
                 {
                     DynamicRemote: false, Module: MapModuleNames.Module, Function: MapModuleNames.ToList, Arguments.Count: 1
@@ -1281,6 +1271,16 @@ internal sealed partial class BeamModuleCompiler
                 // reverse/1 reaches its caller only on a proper list. Its result
                 // preserves the empty/nonempty distinction and the element union.
                 return reversed.Intersect(Shape.ProperList);
+            }
+
+            // Successful conversion constrains the result only. Do not feed
+            // this fact back into the input or into the mapped elements.
+            if (includeListResults && !includeAtomDomains && !call.DynamicRemote && arguments.Length == 1
+                && (IsProperListGeneratorCall(call)
+                    || call.Function is AutoImportNames.TupleToList or AutoImportNames.BinaryToList
+                        && (call.Module ?? owner.ResolveExternalModule(call.Function, 1)) == ErlangModuleNames.Module))
+            {
+                return new Fact(Shape.ProperList);
             }
 
             if (includeAtomDomains && includeListResults && !call.DynamicRemote && call.Module == ListModuleNames.Module)

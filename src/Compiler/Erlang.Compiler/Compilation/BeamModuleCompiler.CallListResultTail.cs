@@ -4435,6 +4435,165 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // Each call consumes a field of the same tuple. The first element/2
+        // can fail before allocation. Only its normal edge proves a lower
+        // bound for subsequent reads, even across a clobbering call.
+        private bool TryEmitTupleFieldCallList(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.List { Items.Count: > 0 } list
+                }] || IsWildcard(input))
+            {
+                return false;
+            }
+
+            var names = new HashSet<string>(StringComparer.Ordinal) { input.Name };
+            var prefix = new List<Term>();
+            var calls = new List<(Expr.Call Read, int Index, Expr.Call Apply)>();
+            foreach (var item in list.Items)
+            {
+                if (calls.Count == 0 && AttributeLiteral.TryNormalizeConstant(item, out var value))
+                {
+                    prefix.Add(value);
+                }
+                else if (!ReadField(item))
+                {
+                    return false;
+                }
+            }
+
+            bool proper = list.Tail is null || IsNilExpression(list.Tail);
+            if (!proper && !ReadField(list.Tail!) || calls.Count < 2 || calls.Count >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            // beam_ssa_pre_codegen reserves one interval per result that
+            // crosses a call. The input dies before the penultimate result
+            // needs a Y register, so those two intervals share the high slot.
+            int slots = calls.Count - 1;
+            int source = slots - 1;
+            int minimum = 0;
+            var at = location;
+            for (int i = 0; i < calls.Count; i++)
+            {
+                var (read, index, apply) = calls[i];
+                if (index <= minimum)
+                {
+                    owner.EmitTuplePart(
+                        source,
+                        index - 1,
+                        1,
+                        YRegisterTag
+                    );
+                }
+                else
+                {
+                    owner.EmitCallLine(read, at);
+                    owner.Op(BifTwo, LabelTag, 0);
+                    owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Element, 2));
+                    owner.LiteralOperand(Term.I(index));
+                    if (i == 0)
+                    {
+                        owner.Operand(XRegisterTag, 0);
+                    }
+                    else
+                    {
+                        owner.EmitTypedRegister(source, TupleTypeBits, registerTag: YRegisterTag);
+                    }
+
+                    owner.Operand(XRegisterTag, 1);
+                    at = CallLocation(read, at);
+                    minimum = index;
+                }
+
+                if (i == 0)
+                {
+                    EmitFrameAllocation(2, slots);
+                    EmitFrameInitialization(0, source);
+                    SaveOutgoingX(0, source);
+                }
+                else
+                {
+                    SaveOutgoingX(0, ResultSlot(i - 1));
+                }
+
+                owner.MoveToX0(XRegisterTag, 1);
+                at = EmitBranchCall(apply, at);
+            }
+
+            EmitOwnedRecordHeap(checked(list.Items.Count * ConsHeapWords), 1);
+            if (proper)
+            {
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            }
+
+            for (int i = slots - 1; i >= 0; i--)
+            {
+                int slot = ResultSlot(i);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, slot), 0, 0);
+            }
+
+            for (int i = prefix.Count - 1; i >= 0; i--)
+            {
+                var literal = prefix[i];
+                EmitBranchCons(() => owner.LiteralOperand(literal), 0, 0);
+            }
+
+            owner.EmitFrameReturn(slots);
+
+            return true;
+
+            int ResultSlot(int i) => i == slots - 1 ? source : source - 1 - i;
+
+            bool ReadField(Expr expression)
+            {
+                while (expression is Expr.Block block)
+                {
+                    expression = block.Body;
+                }
+
+                Expr.Call read;
+                Expr.Call apply;
+                if (expression is Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call access },
+                            Expr.Call { Arguments: [Expr.Variable forwarded] } consumer
+                        ]
+                    } && !IsWildcard(binding) && names.Add(binding.Name) && forwarded.Name == binding.Name)
+                {
+                    read = access;
+                    apply = consumer;
+                }
+                else if (expression is Expr.Call { Arguments: [Expr.Call direct] } outer)
+                {
+                    read = direct;
+                    apply = outer;
+                }
+                else
+                {
+                    return false;
+                }
+
+                if (read is not
+                    {
+                        Function: AutoImportNames.Element,
+                        Arguments: [Expr.Literal { Value: Integer position }, Expr.Variable tuple]
+                    } || tuple.Name != input.Name || position.Value <= 0 || position.Value > int.MaxValue
+                    || !owner.ResolvesErlangBif(read) || !TryResolveOrdinaryCallTarget(apply, out _))
+                {
+                    return false;
+                }
+
+                calls.Add((read, (int)position.Value, apply));
+
+                return true;
+            }
+        }
+
         private bool TryEmitClosedListCalls(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
@@ -4447,7 +4606,8 @@ internal sealed partial class BeamModuleCompiler
             return function.Arity switch
             {
                 1 => TryEmitListResultDispatch(function) || TryEmitByteListArms(function) || recursiveClosure is null &&
-                    (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
+                    (TryEmitTupleFieldCallList(function) || TryEmitConsCallArms(function, failure)
+                        || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
                 2 when recursiveClosure is null => TryEmitUnaryMapperCall(function) || TryEmitDeferredMapperList(function)
                     || TryEmitProjectedListArms(function, failure)
                     || TryEmitProjectedConsArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),

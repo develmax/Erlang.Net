@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect checked projections and binary conversion tails in the remaining encoders. [Validation](validation/part-2525-field-sequence/README.md).
+
 Inspect remaining nil edges from tuple and record field patterns. [Validation](validation/part-2524-producer-spines/README.md).
 
 Propagate successful producer list proofs to complex callers. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
