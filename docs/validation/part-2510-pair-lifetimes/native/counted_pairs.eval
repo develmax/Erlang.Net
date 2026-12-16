@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=counted_pairs,{module,M}=code:load_abs(filename:rootname(File)),
+{[b,a],[c]}=M:run(2,[a,b,c]),{[],foo}=M:run(0,foo),
+{[a],[]}=M:untyped(1,[a]),
+{'EXIT',{badarith,_}}=catch M:untyped(no,[a]),
+{'EXIT',{function_clause,_}}=catch M:untyped(no,[]),
+{'EXIT',{{badmatch,empty},_}}=catch M:checked(1,[]),io:format("ok~n"),halt().

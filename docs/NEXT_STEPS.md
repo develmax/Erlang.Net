@@ -1,5 +1,7 @@
 # Next steps
 
+Check integer guard facts and frame aliasing at subsequent uses. [Validation](validation/part-2510-pair-lifetimes/README.md).
+
 Use the fresh census to prioritize frame lifetime proofs. [Validation](validation/part-2509-guard-chains/README.md).
 
 Inspect redundant frame slots on adjacent calls. [Validation](validation/part-2508-projected-list/README.md).
