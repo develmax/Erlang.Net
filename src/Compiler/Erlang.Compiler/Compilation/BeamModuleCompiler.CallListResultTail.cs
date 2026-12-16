@@ -3699,10 +3699,8 @@ internal sealed partial class BeamModuleCompiler
         }
 
         private sealed record LengthListArm(
-            long Limit,
+            LengthField Field,
             Term[] Prefix,
-            Expr.Bits? Binary,
-            List<BinaryConstructionSegment>? Segments,
             Expr.Call Tail
         );
 
@@ -3791,38 +3789,13 @@ internal sealed partial class BeamModuleCompiler
                     return false;
                 }
 
-                List<BinaryConstructionSegment>? segments = null;
-                Expr.Bits? binary = list.Items[^1] as Expr.Bits;
-                if (binary is not null)
-                {
-                    if (binary.Segments.Count == 0 || binary.Segments.Any(segment =>
-                        segment.Type != BitSegmentTypes.Integer || FixedSize(segment) is not > 0
-                        || segment.Value is not (Expr.Literal { Value: Integer } or Expr.Variable)))
-                    {
-                        return false;
-                    }
-
-                    segments = ReadBinaryConstruction(binary);
-                    if (segments.Count == 0 || segments.Any(segment => segment.Size is not Expr.Literal
-                        || segment.Bytes is null && segment.Value is not Expr.Literal { Value: Integer }
-                            && (segment.Value is not Expr.Variable read || read.Name != length.Name)))
-                    {
-                        return false;
-                    }
-                }
-                else if (list.Items[^1] is not Expr.Variable size || size.Name != length.Name)
+                if (ReadLengthField(list.Items[^1], length, (long)limit.Value) is not { } field)
                 {
                     return false;
                 }
 
-                lower = (long)limit.Value;
-                arms.Add(new(
-                    lower,
-                    prefix,
-                    binary,
-                    segments,
-                    map with { Module = module }
-                ));
+                lower = field.Limit;
+                arms.Add(new(field, prefix, map with { Module = module }));
             }
 
             owner.EmitCallLine(measure, location);
@@ -3835,17 +3808,10 @@ internal sealed partial class BeamModuleCompiler
             foreach (var arm in arms)
             {
                 int next = Label();
-                owner.Op(IsGreaterOrEqual, LabelTag, next);
-                owner.LiteralOperand(Term.I(arm.Limit - 1));
-                owner.EmitTypedRegister(
-                    1,
-                    IntegerTypeBits,
-                    lower,
-                    ListLengthTypeMaximum
-                );
+                EmitLengthLimit(arm.Field.Limit, lower, next);
                 EmitLengthListArm(arm, lower, CallLocation(measure, location));
                 Mark(next);
-                lower = arm.Limit;
+                lower = arm.Field.Limit;
             }
 
             // The final arm is a tail transfer. Neither the list nor its
@@ -3860,6 +3826,76 @@ internal sealed partial class BeamModuleCompiler
 
         private void EmitLengthListArm(LengthListArm arm, long lower, BeamSourceLocation at)
         {
+            EmitLengthField(
+                arm.Field,
+                lower,
+                ref at,
+                0
+            );
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            EmitBranchCall(arm.Tail, at);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, (arm.Prefix.Length + 1) * ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            foreach (var value in arm.Prefix.Reverse())
+            {
+                EmitBranchCons(() => owner.LiteralOperand(value), 0, 0);
+            }
+
+            owner.EmitFrameReturn(1);
+        }
+
+        private sealed record LengthField(long Limit, Expr.Bits? Binary, List<BinaryConstructionSegment>? Segments);
+
+        private LengthField? ReadLengthField(Expr item, Pattern.Variable length, long limit)
+        {
+            List<BinaryConstructionSegment>? segments = null;
+            Expr.Bits? binary = item as Expr.Bits;
+            if (binary is not null)
+            {
+                if (binary.Segments.Count == 0 || binary.Segments.Any(segment =>
+                    segment.Type != BitSegmentTypes.Integer || FixedSize(segment) is not > 0
+                    || segment.Value is not (Expr.Literal { Value: Integer } or Expr.Variable)))
+                {
+                    return null;
+                }
+
+                segments = ReadBinaryConstruction(binary);
+                if (segments.Count == 0 || segments.Any(segment => segment.Size is not Expr.Literal
+                    || segment.Bytes is null && segment.Value is not Expr.Literal { Value: Integer }
+                        && (segment.Value is not Expr.Variable read || read.Name != length.Name)))
+                {
+                    return null;
+                }
+            }
+            else if (item is not Expr.Variable size || size.Name != length.Name)
+            {
+                return null;
+            }
+
+            return new LengthField(limit, binary, segments);
+        }
+
+        private void EmitLengthLimit(long limit, long lower, int next)
+        {
+            owner.Op(IsGreaterOrEqual, LabelTag, next);
+            owner.LiteralOperand(Term.I(limit - 1));
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                lower,
+                ListLengthTypeMaximum
+            );
+        }
+
+        private void EmitLengthField(
+            LengthField arm,
+            long lower,
+            ref BeamSourceLocation at,
+            int heapWords
+        )
+        {
             if (arm.Segments is { } segments)
             {
                 owner.EmitArithmeticLine(arm.Binary!.SourceLine, ref at);
@@ -3868,7 +3904,8 @@ internal sealed partial class BeamModuleCompiler
                     2,
                     BinaryConstructionResultUnit(segments),
                     1,
-                    segments.Count
+                    segments.Count,
+                    heapWords
                 );
                 foreach (var segment in segments)
                 {
@@ -3894,19 +3931,254 @@ internal sealed partial class BeamModuleCompiler
                     owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
                 }
             }
+        }
 
-            EmitFrameAllocation(2, 1);
-            SaveOutgoingX(1, 0);
-            EmitBranchCall(arm.Tail, at);
-            owner.Op(TestHeap, BeamWire.UnsignedTag, (arm.Prefix.Length + 1) * ConsHeapWords);
-            owner.Operand(BeamWire.UnsignedTag, 1);
-            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
-            foreach (var value in arm.Prefix.Reverse())
+        private sealed record ByteListArm(
+            LengthField Field,
+            Term?[] Items
+        );
+
+        private bool TryEmitByteListArms(FunctionDefinition function)
+        {
+            Pattern.Variable input;
+            Expr body;
+            Expr.Call? recur = null;
+            if (function.Clauses is [{ Guard: null, Patterns: [Pattern.Variable variable] } single])
             {
-                EmitBranchCons(() => owner.LiteralOperand(value), 0, 0);
+                input = variable;
+                body = single.Body;
+            }
+            else if (function.Clauses is [
+            {
+                Guard: null,
+                Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest }],
+                Body: Expr.List
+                {
+                    Items: [var step],
+                    Tail: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable next] } again
+                }
+            },
+            {
+                Guard: null, Patterns: [Pattern.Variable last], Body: Expr.Variable result
+            }]
+                && function.IsRecursiveListMapper && DistinctBindings(head, rest)
+                && again.Function == function.Name && next.Name == rest.Name
+                && last.Name == result.Name && !IsWildcard(last))
+            {
+                input = head;
+                body = step;
+                recur = again;
+            }
+            else
+            {
+                return false;
             }
 
+            if (body is Expr.Block block)
+            {
+                body = block.Body;
+            }
+
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Variable bytes,
+                        Value: Expr.Call
+                        {
+                            DynamicRemote: false,
+                            Function: AutoImportNames.ListToBinary or AutoImportNames.IolistToBinary,
+                            Arguments: [Expr.Variable source]
+                        } convert
+                    },
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Variable size,
+                        Value: Expr.Call
+                        {
+                            DynamicRemote: false, Function: AutoImportNames.ByteSize,
+                            Arguments: [Expr.Variable binary]
+                        } measure
+                    },
+                        Expr.If { Clauses: var rows }
+                    ]
+                }
+                || !DistinctBindings(input, bytes, size)
+                || recur is { Arguments: [Expr.Variable pending] } && (pending.Name == bytes.Name || pending.Name == size.Name)
+                || source.Name != input.Name || binary.Name != bytes.Name
+                || !owner.ResolvesErlangBif(convert) || !owner.ResolvesErlangBif(measure)
+                || rows.Count < 2 || rows[^1] is not
+                {
+                    Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } },
+                    Body: Expr.List
+                    {
+                        Items: var prefix,
+                        Tail: Expr.Call { Arguments: [Expr.Variable data, Expr.Literal argument] } fallback
+                    }
+                }
+                || data.Name != bytes.Name || !TryResolveOrdinaryCallTarget(fallback, out var module)
+                || ReadConstantArguments(prefix) is not { Length: > 0 } constants)
+            {
+                return false;
+            }
+
+            var arms = new List<ByteListArm>();
+            long lower = 0;
+            foreach (var row in rows.SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Less, Left: Expr.Variable read,
+                            Right: Expr.Literal { Value: Integer limit }
+                        },
+                        Body: Expr.List { Items: var items, Tail: Expr.Variable tail }
+                    }
+                    || read.Name != size.Name || tail.Name != bytes.Name
+                    || limit.Value <= lower || limit.Value > ListLengthTypeMaximum)
+                {
+                    return false;
+                }
+
+                var values = new Term?[items.Count];
+                LengthField? field = null;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    if (TryFoldSourceConstant(items[i], out var value))
+                    {
+                        values[i] = value;
+                    }
+                    else if (field is not null || (field = ReadLengthField(items[i], size, (long)limit.Value)) is null)
+                    {
+                        return false;
+                    }
+                }
+
+                if (field is null)
+                {
+                    return false;
+                }
+
+                arms.Add(new(field, values));
+                lower = field.Limit;
+            }
+
+            int done = recur is null ? 0 : Label();
+            int join = recur is null ? 0 : Label();
+            if (recur is null)
+            {
+                EmitFrameAllocation(1, 0);
+            }
+            else
+            {
+                // Keep the remaining input live while the body evaluates.
+                // The result slot is uninitialized until a branch completes.
+                owner.EmitNonemptyList(0, done);
+                EmitFrameAllocation(1, 2);
+                EmitFrameInitialization(0, 1);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+            }
+
+            var previous = EmitBranchCall(convert with { Module = ErlangModuleNames.Module }, location);
+            owner.EmitCallLine(measure, previous);
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.ByteSize, 1));
+            owner.EmitTypedRegister(0, MatchableTypeBits);
+            owner.Operand(XRegisterTag, 1);
+            var measured = CallLocation(measure, previous);
+            lower = 0;
+            foreach (var arm in arms)
+            {
+                int next = Label();
+                EmitLengthLimit(arm.Field.Limit, lower, next);
+                var at = measured;
+                int words = ConsHeapWords * arm.Items.Length;
+                if (arm.Field.Segments is null)
+                {
+                    owner.Op(TestHeap, BeamWire.UnsignedTag, words);
+                    owner.Operand(BeamWire.UnsignedTag, 2);
+                }
+                else
+                {
+                    EmitLengthField(
+                        arm.Field,
+                        lower,
+                        ref at,
+                        words
+                    );
+                }
+
+                foreach (var item in arm.Items.Reverse())
+                {
+                    if (item is null)
+                    {
+                        EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+                    }
+                    else
+                    {
+                        EmitBranchCons(() => owner.LiteralOperand(item), 0, 0);
+                    }
+                }
+
+                if (recur is null)
+                {
+                    owner.EmitFrameReturn(0);
+                }
+                else
+                {
+                    SaveOutgoingX(0, 0);
+                    owner.Op(Jump, LabelTag, join);
+                }
+
+                Mark(next);
+                lower = arm.Field.Limit;
+            }
+
+            owner.EmitConstant(argument.Value, 1);
+            EmitBranchCall(fallback with { Module = module }, measured);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords * constants.Length);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            foreach (var item in constants.Reverse())
+            {
+                EmitBranchCons(() => owner.LiteralOperand(item), 0, 0);
+            }
+
+            if (recur is null)
+            {
+                owner.EmitFrameReturn(0);
+
+                return true;
+            }
+
+            SaveOutgoingX(0, 0);
+            Mark(join);
+            ReloadOutgoingY(1, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            TrimConsumedInput(1);
+            owner.EmitLine(location);
+            Call(null, recur.Function, 1);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
             owner.EmitFrameReturn(1);
+            Mark(done);
+            owner.instructions.WriteByte(Return);
+
+            return true;
         }
 
         private bool TryEmitClosedListCalls(FunctionDefinition function, int failure)
@@ -3920,7 +4192,7 @@ internal sealed partial class BeamModuleCompiler
 
             return function.Arity switch
             {
-                1 => TryEmitListResultDispatch(function) || recursiveClosure is null &&
+                1 => TryEmitListResultDispatch(function) || TryEmitByteListArms(function) || recursiveClosure is null &&
                     (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
                 2 when recursiveClosure is null => TryEmitProjectedListArms(function, failure)
                     || TryEmitProjectedConsArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2517 matched 758/1656 normalized functions, 0/3 files plus 1/1 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2517-byte-arms/README.md).
+
 Part 2516 matched 737/1656 normalized functions, 0/3 files plus 41/41 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2516-length-arms/README.md).
 
 Part 2515 matched 622/1656 normalized functions, 0/3 files plus 143/143 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2515-length-paths/README.md).

@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=byte_arms,{module,M}=code:load_abs(filename:rootname(File)),
+[tiny,0|<<>>]=M:run([]),[tiny,2|<<"ab">>]=M:run(["a",98]),
+[larger,<<83>>|<<"abc">>]=M:run("abc"),
+Big=lists:duplicate(16,65),B=list_to_binary(Big),[big|{B,7}]=M:run(Big),
+{3,[[tiny,1,sep|<<"a">>],[larger,<<83>>,sep|<<"abc">>],[big|{B,7}]]}=M:many([<<"a">>,"abc",Big]),
+{'EXIT',{badarg,_}}=catch M:run(<<>>),{'EXIT',{badarg,_}}=catch M:many([[256]]),
+io:format("ok~n"),halt().

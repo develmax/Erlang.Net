@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect fixed size and range-checked conversion branches. [Validation](validation/part-2517-byte-arms/README.md).
+
 Inspect unmatched binary length and fragment branches. [Validation](validation/part-2516-length-arms/README.md).
 
 Track continuation slots and length ranges through guarded arms. [Validation](validation/part-2515-length-paths/README.md).

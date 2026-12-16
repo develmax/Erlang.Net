@@ -23119,6 +23119,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongByteArms = "Keep the converted binary live in X and trim the continuation after the length branches.";
+
+    private static void VerifyByteArms()
+    {
+        const string source = """
+            -module(byte_arms).
+            -export([run/1,many/1]).
+            run(V) ->
+                B = list_to_binary(V),
+                N = byte_size(B),
+                if N < 3 -> [tiny,N|B];
+                   N < 16 -> [larger,<<5:4,N:4>>|B];
+                   true -> [big|send(B,7)]
+                end.
+            many(Vs) ->
+                N = length(Vs),
+                {N,[begin
+                    B = iolist_to_binary(V),
+                    L = byte_size(B),
+                    if L < 3 -> [tiny,L,sep|B];
+                       L < 16 -> [larger,<<5:4,L:4>>,sep|B];
+                       true -> [big|send(B,7)]
+                    end
+                end || V <- Vs]}.
+            send(B,A) -> {B,A}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "byte_arms.erl"));
+        var body = Body("run");
+        if (!body.Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0])
+            || !Body("-many/1-lc$^0/1-0-").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([2])
+            || Body("-many/1-lc$^0/1-0-").Count(op => Opcode(op) == TrimFrame) != 1)
+        {
+            throw new InvalidOperationException(WrongByteArms);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongByteArms);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30872,6 +30918,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchCells();
         VerifyLengthPath();
         VerifyLengthArms();
+        VerifyByteArms();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

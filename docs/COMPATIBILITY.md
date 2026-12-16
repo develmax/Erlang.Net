@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2517 checks the following behavior. The isolated fixture uses different widths and bounds and checks invalid input. Both images of each release module exercised enc_ErrorText and enc_Value with mixed byte lists, nested binary data, short and extended lengths, a 16384-byte fragment and invalid octets. The prior enc_StatisticsDescriptor boundary checks also ran. [Validation](validation/part-2517-byte-arms/README.md).
+
 Part 2516 checks the following behavior. The isolated fixture uses different widths and bounds and checks the exceptional input. Both images of each release module encoded lists of sizes 0, 1, 127, 128, 16383 and 16384, including the closure fallback, and rejected an improper input. [Validation](validation/part-2516-length-arms/README.md).
 
 Part 2515 checks the following behavior. The isolated fixture covers two conditional tails, a generator inside a call argument, badarg at length and bad_generator on a sibling without a successful length. Both images of each release module encoded empty, one, 127 and 128 item lists and rejected an improper input. [Validation](validation/part-2515-length-paths/README.md).
