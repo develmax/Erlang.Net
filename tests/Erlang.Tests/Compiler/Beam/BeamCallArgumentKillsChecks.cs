@@ -21578,6 +21578,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCarriedMapping = "Reuse the saved first argument for a mapped head and delay its restoration across trim for wider recursive calls.";
+
+    private static void VerifyCarriedMapping()
+    {
+        const string source = """
+            -module(carried_mapping).
+            -export([run/2,init/1,three/3,four/4,five/5]).
+            run(K,[X|T]) -> [map(K,X) | run(K,T)];
+            run(_,[]) -> [];
+            run(_,Bad) -> fail({invalid,Bad}).
+            init(L) when is_list(L) -> loop(1,2,3,L).
+            loop(_,_,_,[]) -> [];
+            loop(A,B,C,[X|T]) -> [map(A,B,C,X) | loop(A,B,C,T)].
+            three(_,_,[]) -> [];
+            three(A,B,[X|T]) -> [map(A,B,X) | three(A,B,T)].
+            four(_,_,_,[]) -> [];
+            four(A,B,C,[X|T]) -> [map(A,B,C,X) | four(A,B,C,T)].
+            five(_,_,_,_,[]) -> [];
+            five(A,B,C,D,[X|T]) -> [map(A,B,C,D,X) | five(A,B,C,D,T)].
+            map(K,X) -> put(last,X),{K,X}.
+            map(A,B,X) -> {A,B,X}.
+            map(A,B,C,X) -> {A,B,C,X}.
+            map(A,B,C,D,X) -> {A,B,C,D,X}.
+            fail(V) -> error(V).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "carried_mapping.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Swap)
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || new[] { "three", "four", "five" }.Any(name => Body(name).Any(op => Opcode(op) == Swap)
+                || !Body(name).SkipWhile(op => Opcode(op) != TrimFrame).Skip(1).Take(1).Any(op => Opcode(op) == Move)))
+        {
+            throw new InvalidOperationException(WrongCarriedMapping);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCarriedMapping);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29294,6 +29340,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBifProducts();
         VerifyBranchResults();
         VerifyProjectedTrim();
+        VerifyCarriedMapping();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

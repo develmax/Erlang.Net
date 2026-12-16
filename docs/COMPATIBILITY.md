@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2480 checks the following behavior. The fixture checks two to five arguments, improper tails, side effects, ordinary failure and a separate rejection handler. Windows ERTS checks HTTP dispatch and selective decoding errors without external I/O. [Validation](validation/part-2480-carried-mapping/README.md).
+
 Part 2479 checks the following behavior. The fixture checks the positive and negative arms, a result retained over the next call, invalid input and a failing match. Windows ERTS checks public HTTP callback paths without opening a network connection. [Validation](validation/part-2479-projected-trim/README.md).
 
 Part 2478 checks the following behavior. The fixture checks call order, the constant and dynamic branches, exact numeric patterns and an additional retained input. Public callback checks execute cdv_wx without a GUI. Private path construction is compared by instructions and the fixture. [Validation](validation/part-2478-branch-results/README.md).

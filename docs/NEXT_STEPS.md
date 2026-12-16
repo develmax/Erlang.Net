@@ -1,5 +1,7 @@
 # Next steps
 
+Preserve joined constant results directly in an owned frame. [Validation](validation/part-2480-carried-mapping/README.md).
+
 Share repeated guard proofs before frame placement. [Validation](validation/part-2479-projected-trim/README.md).
 
 Advance the last trim across a checked projection with a stack-free failure. [Validation](validation/part-2478-branch-results/README.md).

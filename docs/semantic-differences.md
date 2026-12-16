@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2480. body/4 selective_decode1/2 now match in the normalized comparison. [Validation](validation/part-2480-carried-mapping/README.md).
+
 Part 2479. footer/2 now matches in the normalized comparison. [Validation](validation/part-2479-projected-trim/README.md).
 
 Part 2478. get_internal_help_doc/1 now matches in the normalized comparison. [Validation](validation/part-2478-branch-results/README.md).

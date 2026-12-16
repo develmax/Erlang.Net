@@ -2598,7 +2598,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -4306,9 +4306,185 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitCarriedListMapping(FunctionDefinition function)
+        {
+            int width = function.Arity;
+            int last = width - 1;
+            if (width < 2 || width >= FirstReservedXRegister || width >= BeamWire.MaximumArity
+                || !CanUseEntryTypeFacts() || recursiveClosure is not null || function.IsInlineFailure
+                || owner.IsDeclaredNative((function.Name, width)) || !entries.TryGetValue((function.Name, width), out int entry)
+                || function.Clauses is not [var a, var b, ..] || function.Clauses.Count > 3)
+            {
+                return false;
+            }
+
+            var (zero, step) = IsEmptyListPattern(a.Patterns[last]) ? (a, b) : (b, a);
+            if (zero.Guard is not null || !IsEmptyListPattern(zero.Patterns[last])
+                || !IndependentVariables(zero.Patterns.Take(last))
+                || !TryFoldSourceConstant(zero.Body, out var endValue) || endValue is not Nil
+                || step is not
+                {
+                    Guard: null,
+                    Patterns: [.., Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Call { DynamicRemote: false, Module: null } map],
+                        Tail: Expr.Call { DynamicRemote: false, Module: null } recur
+                    }
+                }
+                || !IndependentVariables(step.Patterns.Take(last), head, tail)
+                || step.Patterns.Take(last).Any(IsWildcard) || IsWildcard(head) || IsWildcard(tail)
+                || recur.Function != function.Name || map.Function == function.Name || !entries.ContainsKey((map.Function, width)))
+            {
+                return false;
+            }
+
+            var carried = step.Patterns.Take(last).Cast<Pattern.Variable>().ToArray();
+            if (!MatchesVariables(map.Arguments, [.. carried, head]) || !MatchesVariables(recur.Arguments, [.. carried, tail]))
+            {
+                return false;
+            }
+
+            Expr.Call? reject = null;
+            Atom? reason = null;
+            if (function.Clauses.Count == 3)
+            {
+                if (function.Clauses[2] is not
+                    {
+                        Guard: null, Patterns: [.., Pattern.Variable bad],
+                        Body: Expr.Call
+                        {
+                            DynamicRemote: false, Module: null,
+                            Arguments: [Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable argument] }]
+                        } error
+                    } fallback
+                    || !IndependentVariables(fallback.Patterns) || IsWildcard(bad)
+                    || argument.Name != bad.Name || !entries.ContainsKey((error.Function, 1)))
+                {
+                    return false;
+                }
+
+                reject = error;
+                reason = tag;
+            }
+
+            int functionInfo = owner.nextLabel - 2;
+            int empty = Label();
+            bool proper = reject is null && (HasProperListEntry(function, last, followForwarding: true)
+                || HasSortedMappingSeed(function, recur, last));
+            owner.EmitNonemptyList(last, empty);
+            EmitFrameAllocation(width, width);
+            for (int i = 1; i < width; i++)
+            {
+                SaveOutgoingX(last - i, i);
+            }
+            owner.EmitListParts(
+                last,
+                XRegisterTag,
+                last,
+                YRegisterTag,
+                0
+            );
+            var at = EmitBranchCall(map, location);
+
+            // With a single carried input the result and X0 form a two-way exchange.
+            // Additional live arguments require that X0 be restored after the trim.
+            for (int i = 1; i < last; i++)
+            {
+                ReloadOutgoingY(i, last - i);
+            }
+            if (last == 1)
+            {
+                owner.Op(Swap, YRegisterTag, last);
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                ReloadOutgoingY(last, width);
+                SaveOutgoingX(0, last);
+            }
+            ReloadOutgoingY(0, last);
+            EmitRangeTrim(last, 1);
+            if (last != 1)
+            {
+                owner.MoveToX0(XRegisterTag, width);
+            }
+            owner.EmitCallLine(recur, at);
+            owner.EmitRecursiveCons(entry, width);
+            Mark(empty);
+            int failure = reject is null ? functionInfo : Label();
+            if (!proper)
+            {
+                owner.EmitNilTest(XRegisterTag, last, failure);
+            }
+            owner.EmitConstant(endValue, 0);
+            owner.instructions.WriteByte(Return);
+            if (reject is not null)
+            {
+                Mark(failure);
+                EmitOwnedRecordHeap(3, width);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(reason!);
+                owner.Operand(XRegisterTag, last);
+                EmitTailLocal(entries[(reject.Function, 1)], 1, null);
+            }
+
+            return true;
+        }
+
+        private bool HasSortedMappingSeed(FunctionDefinition function, Expr.Call recur, int parameter)
+        {
+            bool seeded = false;
+
+            return HasOnlyLocalCalls(
+                function,
+                function.Arity,
+                (caller, call) =>
+            {
+                if (ReferenceEquals(call, recur))
+                {
+                    return true;
+                }
+
+                if (call.Arguments[parameter] is not Expr.Variable input)
+                {
+                    return false;
+                }
+
+                foreach (var clause in caller.Clauses)
+                {
+                    foreach (var node in LocalFunctionEntries.Walk(clause.Body))
+                    {
+                        if (node is not Expr.Sequence
+                            {
+                                Items: [.., Expr.Match
+                                {
+                                    Pattern: Pattern.Variable sorted,
+                                    Value: Expr.Call { Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Sort, Arguments.Count: 1 }
+                                }, Expr.Tuple product]
+                            } || sorted.Name != input.Name)
+                        {
+                            continue;
+                        }
+
+                        if (product.Items.Any(item => ReferenceEquals(item, call)
+                            || item is Expr.List list && list.Items.Any(member => ReferenceEquals(member, call))))
+                        {
+                            seeded = true;
+
+                            return true;
+                        }
+                    }
+                }
+
+                return false;
+            }
+            ) && seeded;
+        }
+
         private bool TryEmitMappedCallFrame(FunctionDefinition function)
         {
-            if (TryEmitMappedPairList(function))
+            if (TryEmitCarriedListMapping(function) || TryEmitMappedPairList(function))
             {
                 return true;
             }
