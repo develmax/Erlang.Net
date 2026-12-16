@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=terminal_fields,{module,M}=code:load_abs(filename:rootname(File)),
+{result,{problem,bad,no,undefined}}=M:run(<<0>>),<<2>>=M:run(<<2>>),
+{'EXIT',{bad,_}}=(catch M:run(<<1>>)),{'EXIT',{function_clause,_}}=(catch M:run(bad)),
+put(lookup,{ok,42}),[start,{item,left,42,[]},{item,right,42,[]}]=M:defaults([start]),
+{'EXIT',{badarg,_}}=(catch M:defaults(no)),put(lookup,no),{'EXIT',{{badmatch,no},_}}=(catch M:defaults([])),
+[{{key,a},1},{{key,b},2}]=M:pairs([a,1,b,2]),b=erase(last),
+{'EXIT',{function_clause,_}}=(catch M:pairs([x])),undefined=erase(last),
+{'EXIT',{function_clause,_}}=(catch M:pairs([z,1|oops])),z=erase(last),
+io:format("ok~n"),halt().

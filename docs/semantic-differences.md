@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2467. add_default_callbacks/1, decode_msg/1 and decode_options/1 now match in the normalized comparison. [Validation](validation/part-2467-terminal-fields/README.md).
+
 Part 2466. code_character/1 and int16_to_hex/1 now match in the normalized comparison. [Validation](validation/part-2466-divided-ranges/README.md).
 
 Part 2465. decode_error_code/1, encode_error_code/1 now match in the normalized comparison. [Validation](validation/part-2465-guarded-codes/README.md).

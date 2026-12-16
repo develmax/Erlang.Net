@@ -20920,6 +20920,56 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTerminalFields = "Keep caught reasons and projected values in registers through the last product and preserve short list failure.";
+
+    private static void VerifyTerminalFields()
+    {
+        const string source = """
+            -module(terminal_fields).
+            -export([run/1,defaults/1,pairs/1]).
+            -record(problem,{type=bad,text,extra}).
+            -record(result,{error}).
+            -record(item,{id,compiled,opts=[]}).
+            run(B) when is_binary(B) ->
+                try parse(B)
+                catch throw:Reason -> #result{error=#problem{text=Reason}} end.
+            parse(<<0>>) -> throw(no);
+            parse(<<1>>) -> error(bad);
+            parse(B) -> B.
+            defaults(Items) ->
+                Seed = [],
+                {ok, Value} = lookup(Seed),
+                First = #item{id=left,compiled=Value},
+                Last = #item{id=right,compiled=Value},
+                Items ++ [First,Last].
+            lookup([]) -> get(lookup).
+            pairs([Key,Val|Rest]) -> [{convert(Key),Val}|pairs(Rest)];
+            pairs([]) -> [].
+            convert(Key) -> put(last,Key),{key,Key}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "terminal_fields.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == TryEnter) != 1
+            || body.Count(op => Opcode(op) == Move) != 0
+            || !Body("defaults").Any(op => Opcode(op) == BadMatch)
+            || Body("defaults").Count(op => Opcode(op) == Move) > 3
+            || Body("pairs").Any(op => Opcode(op) == TrimFrame)
+            || !Body("pairs").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongTerminalFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTerminalFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28623,6 +28673,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOffsetArgument();
         VerifyGuardedCodes();
         VerifyDividedRanges();
+        VerifyTerminalFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

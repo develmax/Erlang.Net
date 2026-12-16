@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2467 checks the following behavior. The fixture checks success, rethrow, mismatched records, append failure, odd lists, improper tails and effect order. Windows ERTS checks configuration defaults, option acknowledgements and decoder errors. [Validation](validation/part-2467-terminal-fields/README.md).
+
 Part 2466 checks the following behavior. The fixture sweeps 4098 inputs, two masks, two divisors, open and escaped functions, negative and floating values and arithmetic failure. Windows ERTS formats eight-field host values including alphabetic digits and zero fields. [Validation](validation/part-2466-divided-ranges/README.md).
 
 Part 2465 checks the following behavior. The fixture checks every byte, a wider input, open calls, strict integer checks and both failure edges. Paired Windows ERTS calls round-trip known codes, unknown codes and the maximum through the public message functions and check exceptions for invalid terms. [Validation](validation/part-2465-guarded-codes/README.md).

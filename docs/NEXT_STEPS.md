@@ -1,5 +1,7 @@
 # Next steps
 
+Compare compound dictionary decisions and shared failure continuations. [Validation](validation/part-2467-terminal-fields/README.md).
+
 Propagate bounded integer facts to the next dispatch and reuse the expression planner. [Validation](validation/part-2466-divided-ranges/README.md).
 
 Propagate integer intervals through masking, division and remainder. [Validation](validation/part-2465-guarded-codes/README.md).

@@ -1,0 +1,15 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=tftp_lib,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun({Int,Code})->Bytes = <<0,5,Int:16,"sample",0>>,Msg=M:decode_msg(Bytes),
+{tftp_msg_error,Code,"sample",_}=Msg,Bytes=iolist_to_binary(M:encode_msg(Msg)) end,
+[{0,undef},{1,enoent},{2,eacces},{3,enospc},{4,badop},{5,badblk},{6,eexist},{7,baduser},{8,badopt},{9,9},{65535,65535}]),
+lists:foreach(fun(X)->{'EXIT',{{case_clause,X},_}}=(catch M:encode_msg({tftp_msg_error,X,"bad",undefined})) end,[wrong,-1,65536,1.0]),
+{tftp_msg_oack,[{"key","Value"},{"other","2"}]}=M:decode_msg(<<0,6,"KEY",0,"Value",0,"Other",0,"2",0>>),
+{tftp_decode_error,{tftp_msg_error,undef,_,_}}=M:decode_msg(<<0,99>>),
+{'EXIT',{function_clause,_}}=(catch M:decode_msg(wrong)),
+C=M:parse_config([{host,{127,0,0,1}}]),config=element(1,C),
+[[{callback,[],R,tftp_file,[],_,_},{callback,[],R,tftp_binary,[],_,_}]]=[L||L=[{callback,_,_,_,_,_,_}|_]<-tuple_to_list(C)],
+io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{badmatch,{tftp_msg_oack,[{"key","value"},{"other","2"}]}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net/artifacts/beam-local/part-2467/next-probe/oracle.dump...done
