@@ -18374,6 +18374,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGroupUpdate = "Keep a checked record and delay construction across pair update calls.";
+
+    private static void VerifyGroupUpdate()
+    {
+        const string source = """
+            -module(group_update).
+            -export([run/3]).
+            -record(store,{ver,entries=[],mode}).
+            run(Key,[{A,{B,Arg}}|Tail],Store=#store{entries=Rows}) ->
+                case decode(Arg,[]) of
+                    {value,Data} ->
+                        Old=proplists:get_value(Key,Rows,[]),
+                        Next=[{Key,[{A,{B,Data}}|Old]}|proplists:delete(Key,Rows)],
+                        run(Key,Tail,Store#store{entries=Next});
+                    Failure -> Failure
+                end;
+            run(_,[],State) -> {done,State}.
+            decode([Item|Items],Acc) -> decode(Items,[Item|Acc]);
+            decode([],Acc) -> {value,lists:reverse(Acc)};
+            decode(Other,_) -> {unknown,Other}.
+            """;
+        foreach (var variant in new[] { source, source.Replace("run(_,[]", "run(_Unused,[]", StringComparison.Ordinal) })
+        {
+            var code = Code(CodeGeneration.CompileBeamModule(variant, "group_update.erl"));
+            var body = Body(code);
+            int check = Array.FindIndex(body, op => Opcode(op) == IsTaggedTuple);
+            if (check < 0 || body.Take(check).Count(op => Opcode(op) == GetTupleElement) != 3
+                || body.Any(op => Opcode(op) == BadRecord)
+                || body.Count(op => Opcode(op) == UpdateRecord) != 1
+                || body.Count(op => Opcode(op) == TestHeap) != 2)
+            {
+                throw new InvalidOperationException(WrongGroupUpdate);
+            }
+        }
+
+        static object[] Body(object code)
+        {
+            const string name = "run";
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGroupUpdate);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26026,6 +26073,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleMapper();
         VerifyNestedLookup();
         VerifyPairAccumulator();
+        VerifyGroupUpdate();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

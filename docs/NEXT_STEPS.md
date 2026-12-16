@@ -1,5 +1,7 @@
 # Next steps
 
+Check finite input domains before dropping a repeated literal test. [Validation](validation/part-2416-grouped-record-fold/README.md).
+
 Check delayed record updates with nested pair inputs. [Validation](validation/part-2415-pair-accumulator/README.md).
 
 Check guarded tuple selection and ordered formatting calls. [Validation](validation/part-2414-nested-lookups/README.md).

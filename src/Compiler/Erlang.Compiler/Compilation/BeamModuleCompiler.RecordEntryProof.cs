@@ -6877,8 +6877,198 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitGroupedFieldFold(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
+                || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.List
+                    {
+                        Items: [Pattern.Tuple
+                        {
+                            Items: [Pattern.Variable first, Pattern.Tuple
+                            {
+                                Items: [Pattern.Variable second, Pattern.Variable argument]
+                            }]
+                        }], Tail: Pattern.Variable tail
+                    }, var shape],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable input, var seed] } step,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable payload] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [Expr.Match { Pattern: Pattern.Variable previous, Value: Expr.Call read },
+                                        Expr.Match
+                                {
+                                    Pattern: Pattern.Variable next, Value: Expr.List
+                                    {
+                                        Items: [Expr.Tuple group], Tail: Expr.Call drop
+                                    }
+                                }, Expr.Call
+                                {
+                                    Module: null, DynamicRemote: false, Arguments: [
+                                            Expr.Variable original, Expr.Variable rest, Expr.RecordUpdate
+                                    {
+                                        Value: Expr.Variable source, Fields: [{ Index: var index, Value: Expr.Variable replacement }]
+                                    } update
+                                        ]
+                                } recur]
+                            }
+                        },
+                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable passthrough }
+                            ]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [var ignored, Pattern.Literal { Value: Nil } or Pattern.List { Items.Count: 0, Tail: null }, Pattern.Variable result],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom done }, Expr.Variable final] }
+                }
+                ]
+                || !(IsEffectWildcard(ignored) || ignored is Pattern.Variable unused && unused.Name != result.Name)
+                || !DistinctBindings(result) || result.Name != final.Name
+                || ReadEventRecord(shape) is not { Alias: { } state, Fields.Count: 1 } record
+                || update.Name != record.Tag.Name || update.Arity != record.Count || source.Name != state.Name
+                || read.Arguments is not [Expr.Variable lookup, Expr.Variable rows, var defaultValue]
+                || lookup.Name != key.Name || !record.Fields.TryGetValue(rows.Name, out var field) || field != index
+                || !DistinctBindings(
+                    key,
+                    first,
+                    second,
+                    argument,
+                    tail,
+                    state,
+                    payload,
+                    previous,
+                    next,
+                    other
+                )
+                || new[] { key, first, second, argument, tail, payload, previous, next, other }.Any(item => item.Name == rows.Name)
+                || input.Name != argument.Name || other.Name != passthrough.Name
+                || drop.Arguments is not [Expr.Variable removed, Expr.Variable list] || removed.Name != key.Name || list.Name != rows.Name
+                || recur.Function != function.Name || original.Name != key.Name || rest.Name != tail.Name || replacement.Name != next.Name
+                || group.Items is not [Expr.Variable groupKey, Expr.List { Items: [Expr.Tuple row], Tail: Expr.Variable old }]
+                || groupKey.Name != key.Name || old.Name != previous.Name || row.Items is not [Expr.Variable outer, Expr.Tuple pair]
+                || outer.Name != first.Name || !MatchesVariables(pair.Items, second, payload)
+                || !TryFoldSourceConstant(seed, out var initial) || !TryFoldSourceConstant(defaultValue, out var empty)
+                || !TryResolveOrdinaryCallTarget(step, out var producer) || !HasFixedTupleCallResult(step, 2)
+                || !TryResolveOrdinaryCallTarget(read, out var reader) || !TryResolveOrdinaryCallTarget(drop, out var delete)
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            int fail = owner.nextLabel - 2;
+            int rejected = Label();
+            int end = Label();
+            owner.EmitNonemptyList(1, end);
+            owner.EmitListParts(
+                1,
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                4
+            );
+            EmitTupleArityGuard(3, 2, fail);
+            owner.EmitTuplePart(3, 0, 5);
+            owner.EmitTuplePart(3, 1, 3);
+            EmitTupleArityGuard(3, 2, fail);
+            owner.frameEntryTupleReads.Add((entry, 3, 0, 6));
+            owner.EmitTuplePart(3, 0, 6);
+            EmitDetailRecordTest(
+                2,
+                record.Count,
+                record.Tag,
+                fail
+            );
+            EmitFrameAllocation(7, 7);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(6, 2);
+            SaveOutgoingX(5, 3);
+            SaveOutgoingX(4, 4);
+            SaveOutgoingX(2, 5);
+            SaveOutgoingX(0, 6);
+            owner.EmitTuplePart(3, 1, 0);
+            owner.EmitConstant(initial, 1);
+            var produced = EmitBranchCall(step with { Module = producer }, location);
+            SaveOutgoingX(0, 1);
+            EmitDetailRecordTest(
+                0,
+                2,
+                tag,
+                rejected,
+                TupleTypeBits
+            );
+
+            // Preserve the selector until the last call. A failed tag test
+            // returns it unchanged. The record is live for the final copy.
+            EmitSavedTuplePart(
+                5,
+                field,
+                YRegisterTag,
+                0
+            );
+            ReloadOutgoingY(0, 1);
+            owner.EmitConstant(empty, 2);
+            ReloadOutgoingY(6, 0);
+            var fetched = EmitBranchCall(read with { Module = reader }, produced);
+            ReloadOutgoingY(0, 1);
+            ReloadOutgoingY(6, 2);
+            SaveOutgoingX(0, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitBranchCall(drop with { Module = delete }, fetched);
+
+            // Only pure constructors move past the tail call expression.
+            // One reservation covers the spine, its pairs and the record.
+            const int pairWords = 3;
+            int heap = 3 * pairWords + 2 * ConsHeapWords + record.Count + 1;
+            EmitOwnedRecordHeap(heap, 1);
+            EmitSavedRecordField(1, 1, 1);
+            EmitPair(2);
+            EmitPair(3);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitPair(6);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitStackRecordUpdateTo(
+                record.Count,
+                5,
+                2,
+                false,
+                (field, XRegisterTag, 0, ConsTypeBits)
+            );
+            ReloadOutgoingY(4, 1);
+            ReloadOutgoingY(6, 0);
+            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, function.Arity);
+            owner.Operand(LabelTag, entry);
+            owner.Operand(BeamWire.UnsignedTag, 7);
+
+            Mark(rejected);
+            owner.EmitFrameReturn(7);
+            Mark(end);
+            owner.EmitNilTest(XRegisterTag, 1, fail);
+            EmitOwnedRecordHeap(pairWords, function.Arity);
+            EmitTaggedValue(done, 2, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitPair(int slot) => owner.EmitTagMatchTuple(1, (YRegisterTag, slot), (XRegisterTag, 1));
+        }
+
         private bool TryEmitForwardedRecordUpdate(FunctionDefinition function)
         {
+            if (TryEmitGroupedFieldFold(function))
+            {
+                return true;
+            }
+
             if (TryEmitConditionalForward(function) || TryEmitLookupFieldPair(function))
             {
                 return true;

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2416. open_files/3 now matches in the normalized comparison. [Validation](validation/part-2416-grouped-record-fold/README.md).
+
 Part 2415. do_open_files/2 now matches in the normalized comparison. [Validation](validation/part-2415-pair-accumulator/README.md).
 
 Part 2414. The nested lookup now agrees. [Validation](validation/part-2414-nested-lookups/README.md).
