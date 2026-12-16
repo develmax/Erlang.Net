@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2468 checks the following behavior. The fixture checks duplicate keys, numeric exactness, missing keys, bad lists, nested arity mismatch, rejection and fallback for both a closure and an ordinary function. Windows ERTS checks replacement and configuration options. [Validation](validation/part-2468-shared-key-guards/README.md).
+
 Part 2467 checks the following behavior. The fixture checks success, rethrow, mismatched records, append failure, odd lists, improper tails and effect order. Windows ERTS checks configuration defaults, option acknowledgements and decoder errors. [Validation](validation/part-2467-terminal-fields/README.md).
 
 Part 2466 checks the following behavior. The fixture sweeps 4098 inputs, two masks, two divisors, open and escaped functions, negative and floating values and arithmetic failure. Windows ERTS formats eight-field host values including alphabetic digits and zero fields. [Validation](validation/part-2466-divided-ranges/README.md).

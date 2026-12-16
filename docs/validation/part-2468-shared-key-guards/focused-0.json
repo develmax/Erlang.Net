@@ -1,0 +1,198 @@
+{
+  "Partial": true,
+  "SelectedCount": 31,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+    "compiler/beam/coalesces-tuple-shape-and-dead-tag-checks",
+    "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+    "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+    "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+    "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+    "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+    "compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test",
+    "compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keyfind-result-typed-tuple-test",
+    "compiler/beam/partitions-keyfind-tuple-before-false-with-bound-key",
+    "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+    "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+    "compiler/beam/reuses-dead-entry-tuple-register-across-arity-retry",
+    "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+    "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+    "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+    "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+    "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+    "compiler/beam/shares-a-repeated-tuple-tag-at-an-owned-retry",
+    "compiler/beam/shares-a-tuple-field-across-tag-arms",
+    "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+    "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+    "compiler/beam/shortens-isolated-tuple-arity-failures",
+    "compiler/beam/sinks-checked-tuple-fields-through-guards",
+    "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+    "compiler/beam/uses-dominating-record-guard-for-field-access",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame"
+  ],
+  "Passed": 31,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 221
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 4223
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-tuple-fields-through-guards",
+      "Status": "Passed",
+      "Milliseconds": 250
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 133
+    },
+    {
+      "Name": "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/keyfind-result-typed-tuple-test",
+      "Status": "Passed",
+      "Milliseconds": 189
+    },
+    {
+      "Name": "compiler/beam/keeps-captured-fallback-input-through-tuple-arity-switch",
+      "Status": "Passed",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "compiler/beam/partitions-tagged-state-inside-tuple-arity",
+      "Status": "Passed",
+      "Milliseconds": 163
+    },
+    {
+      "Name": "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+      "Status": "Passed",
+      "Milliseconds": 366
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+      "Status": "Passed",
+      "Milliseconds": 247
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/coalesces-tuple-shape-and-dead-tag-checks",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/partitions-keyfind-tuple-before-false-with-bound-key",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/reuses-dead-entry-tuple-register-across-arity-retry",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/beam/joins-protected-record-guard-alternatives-before-tail",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/shares-a-tuple-field-across-tag-arms",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/defers-checked-record-fields-through-guards-to-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+      "Status": "Passed",
+      "Milliseconds": 113
+    },
+    {
+      "Name": "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/retained-record-projections-and-proven-tagged-replies",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 20153
+    },
+    {
+      "Name": "compiler/beam/shortens-isolated-tuple-arity-failures",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/shares-a-repeated-tuple-tag-at-an-owned-retry",
+      "Status": "Passed",
+      "Milliseconds": 24
+    }
+  ]
+}

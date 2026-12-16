@@ -110,6 +110,224 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // As in beam_kernel_to_ssa, group tuple rows before testing a
+        // disjoint atom. Keep the scrutinee until all shape tests succeed.
+        private bool TryEmitSharedLookupReplacement(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable value, Pattern.Variable list],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable k, Expr.Literal position, Expr.Variable items] } lookup,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Literal { Value: Atom missing }],
+                            Body: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Append, Left: Expr.Variable prefix,
+                                Right: Expr.List { Tail: null, Items: [Expr.Tuple added] }
+                            } append
+                        },
+                        {
+                            Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom tag },
+                            Pattern.Tuple { Items: [var ignored, Pattern.Variable old] }]
+                            }],
+                            Guard: Expr.Binary { Operator: ErlangOperators.ExactEqual, Left: Expr.Variable previous, Right: Expr.Variable expected },
+                            Body: Expr.Variable original
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom other },
+                            Pattern.Tuple { Items: [var first, var second] }]
+                            }],
+                            Body: Expr.Call { Arguments: [Expr.Variable k2, Expr.Literal index, Expr.Variable rest, Expr.Tuple replacement] } replace
+                        }]
+                    }
+                }]
+                || !DistinctBindings(
+                    key,
+                    value,
+                    list,
+                    old
+                ) || !IsEffectWildcard(ignored)
+                || !IsEffectWildcard(first) || !IsEffectWildcard(second) || tag.Name != other.Name
+                || k.Name != key.Name || k2.Name != key.Name || items.Name != list.Name || rest.Name != list.Name
+                || original.Name != list.Name || prefix.Name != list.Name || previous.Name != old.Name || expected.Name != value.Name
+                || !MatchesVariables(added.Items, key, value) || !MatchesVariables(replacement.Items, key, value)
+                || !BindActionCall(ref lookup) || lookup.Module is null || !BindActionCall(ref replace) || replace.Module is null)
+            {
+                return false;
+            }
+
+            int update = Label();
+            int notTuple = Label();
+            int fail = Label();
+            EmitFrameAllocation(3, 3);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.EmitConstant(position.Value, 1);
+            var at = EmitBranchCall(lookup, location);
+            owner.Op(IsTuple, LabelTag, notTuple);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(IsTaggedTuple, LabelTag, fail);
+            owner.EmitTypedRegister(0, TupleTypeBits);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.LiteralOperand(tag);
+            owner.EmitTuplePart(0, 1, 1);
+            EmitTupleArityGuard(1, 2, fail);
+
+            // The second row is unconditional, so X0 is dead on either
+            // outcome of the equality test and can hold the inner field.
+            owner.EmitTuplePart(1, 1, 0);
+            owner.Op(ExactEqualTest, LabelTag, update);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 1);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(3);
+
+            Mark(update);
+            EmitOwnedRecordHeap(3, 0);
+            EmitPair(3);
+            owner.EmitConstant(index.Value, 1);
+            ReloadOutgoingY(0, 2);
+            ReloadOutgoingY(2, 0);
+            owner.EmitCallLine(replace, at);
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 4);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(replace.Module, replace.Function, 4));
+            owner.Operand(BeamWire.UnsignedTag, 3);
+
+            Mark(notTuple);
+            owner.EmitAtomTest(0, missing.Name, fail);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 0);
+            EmitPair(0);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 1);
+            ReloadOutgoingY(0, 0);
+            var end = at;
+            owner.EmitArithmeticLine(append.SourceLine, ref end);
+            EmitAppendTail(3);
+
+            Mark(fail);
+            owner.EmitLine(at);
+            owner.Op(CaseEnd, XRegisterTag, 0);
+
+            return true;
+
+            void EmitPair(int destination)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2, destination);
+                owner.Operand(YRegisterTag, 2);
+                owner.Operand(YRegisterTag, 1);
+            }
+        }
+
+        // Delay the second projection until the guard commits to the row.
+        // On failure both arguments are still in their entry registers.
+        private bool TryEmitGuardedPairFold(FunctionDefinition function)
+        {
+            if (recursiveClosure is not (null or { SelfName: null, CaptureCount: 0 })
+                || function.Clauses is not [
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }, Pattern.Variable state],
+                    Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom skip }
+                    }, Body: Expr.Call tail
+                },
+                {
+                    Patterns: [Pattern.Variable item, Pattern.Variable acc], Guard: { } guard,
+                    Body: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Append, Left: Expr.Variable prefix,
+                        Right: Expr.List { Tail: null, Items: [Expr.Variable next] }
+                    } append
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable bad, var unused],
+                    Body: Expr.Call { Function: AutoImportNames.Exit, DynamicRemote: false, Arguments: [var reason] } error
+                }]
+                || !DistinctBindings(key, value, state) || !DistinctBindings(item, acc) || IsWildcard(bad)
+                || !(IsEffectWildcard(unused) || unused is Pattern.Variable ignored && ignored.Name != bad.Name)
+                || tested.Name != key.Name || !MatchesVariables(
+                    tail.Arguments,
+                    key,
+                    value,
+                    state
+                ) || !BindActionCall(ref tail)
+                || prefix.Name != acc.Name || next.Name != item.Name || !owner.ResolvesErlangBif(error))
+            {
+                return false;
+            }
+
+            var excluded = new SortedSet<Atom>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var test in PredicateConjuncts(guard))
+            {
+                if (test is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                        Left: Expr.Variable input, Right: Expr.Literal { Value: Atom atom }
+                    }
+                    || input.Name != item.Name || !excluded.Add(atom))
+                {
+                    return false;
+                }
+            }
+
+            var tags = new Stack<Atom>();
+            while (reason is Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, var nested] })
+            {
+                tags.Push(tag);
+                reason = nested;
+            }
+
+            if (excluded.Count < 2 || reason is not Expr.List { Tail: null, Items: [Expr.Variable rejected] } || rejected.Name != bad.Name)
+            {
+                return false;
+            }
+
+            int miss = Label();
+            int reject = Label();
+            int extend = Label();
+            EmitTupleArityGuard(0, 2, miss);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.Op(ExactNotEqualTest, LabelTag, miss);
+            owner.Operand(XRegisterTag, 2);
+            owner.LiteralOperand(skip);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitOrderedTailMoves([(0, 2), (1, 0), (2, 1)], []);
+            EmitPreparedTail(tail, location);
+
+            Mark(miss);
+            owner.EmitMembershipSelect(0, extend, excluded.Select(atom => ((Term)atom, reject)));
+            Mark(reject);
+            EmitOwnedRecordHeap(ConsHeapWords + 3 * tags.Count, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            foreach (var wrapper in tags)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(wrapper);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            EmitPreparedTail(error with { Module = ErlangModuleNames.Module }, location);
+            Mark(extend);
+            EmitOwnedRecordHeap(ConsHeapWords, 2);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            var previous = location;
+            owner.EmitArithmeticLine(append.SourceLine, ref previous);
+            owner.Op(TailExternalCall, BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Append, 2));
+
+            return true;
+        }
+
         private bool TryEmitClosedCallbackDefaults(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
@@ -118,7 +336,8 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (function.Arity == 2 && TryEmitExclusionFold(function))
+            if (function.Arity == 2 && (TryEmitGuardedPairFold(function) || TryEmitExclusionFold(function))
+                || function.Arity == 3 && recursiveClosure is null && TryEmitSharedLookupReplacement(function))
             {
                 return true;
             }
@@ -1013,14 +1232,14 @@ internal sealed partial class BeamModuleCompiler
                     Function: Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable input],
-                            Body: Expr.Binary
                             {
-                                Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
-                                Left: Expr.Variable variable
-                            } operation
-                        }]
+                                Guard: null, Patterns: [Pattern.Variable input],
+                                Body: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                                    Left: Expr.Variable variable
+                                } operation
+                            }]
                     } fun
                 } apply
                 || IsWildcard(input) || input.Name != variable.Name

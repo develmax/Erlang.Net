@@ -1,5 +1,7 @@
 # Next steps
 
+Schedule ordered projection series and release tuple storage at the last read. [Validation](validation/part-2468-shared-key-guards/README.md).
+
 Compare compound dictionary decisions and shared failure continuations. [Validation](validation/part-2467-terminal-fields/README.md).
 
 Propagate bounded integer facts to the next dispatch and reuse the expression planner. [Validation](validation/part-2466-divided-ranges/README.md).

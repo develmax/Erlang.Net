@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2468. replace_val/3 '-do_parse_config/2-fun-0-'/2 now match in the normalized comparison. [Validation](validation/part-2468-shared-key-guards/README.md).
+
 Part 2467. add_default_callbacks/1, decode_msg/1 and decode_options/1 now match in the normalized comparison. [Validation](validation/part-2467-terminal-fields/README.md).
 
 Part 2466. code_character/1 and int16_to_hex/1 now match in the normalized comparison. [Validation](validation/part-2466-divided-ranges/README.md).

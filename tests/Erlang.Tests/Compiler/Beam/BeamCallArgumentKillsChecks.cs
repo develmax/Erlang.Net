@@ -20970,6 +20970,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKeyedActions = "Share tag and arity checks while keeping the case value live and the accumulator unchanged on retry.";
+
+    private static void VerifyKeyedActions()
+    {
+        const string source = """
+            -module(keyed_actions).
+            -export([run/3, fold/2, step/2]).
+            run(K,V,Xs) ->
+                case lists:keysearch(K,1,Xs) of
+                    false -> Xs ++ [{K,V}];
+                    {value,{_,Old}} when Old =:= V -> Xs;
+                    {value,{_,_}} -> lists:keyreplace(K,1,Xs,{K,V})
+                end.
+            fold(Values,Initial) ->
+                Action = fun({Key,Value},Acc) when Key /= skip -> run(Key,Value,Acc);
+                            (Value,Acc) when Value /= reserved, Value /= unsupported -> Acc ++ [Value];
+                            (Value,_) -> exit({invalid,{item,[Value]}})
+                         end,
+                lists:foldl(Action,Initial,Values).
+            step({Key,Value},Acc) when Key /= skip -> run(Key,Value,Acc);
+            step(Value,Acc) when Value /= reserved, Value /= unsupported -> Acc ++ [Value];
+            step(Value,_) -> exit({invalid,{item,[Value]}}).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "keyed_actions.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == IsTaggedTuple) != 1
+            || !body.Any(op => Opcode(op) == CaseEnd)
+            || Body("step").Count(op => Opcode(op) == Swap) != 3
+            || !Body("step").Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongKeyedActions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongKeyedActions);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28674,6 +28718,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedCodes();
         VerifyDividedRanges();
         VerifyTerminalFields();
+        VerifyKeyedActions();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

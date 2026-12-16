@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=keyed_actions,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{k,1},{k,2}], L=M:run(k,1,L),[{k,1.0},{k,2}]=M:run(k,1.0,L),[{k,1},{k,2},{a,3}]=M:run(a,3,L),
+{'EXIT',{{case_clause,{value,{k,1,2}}},_}}=(catch M:run(k,0,[{k,1,2}])),
+{'EXIT',{badarg,_}}=(catch M:run(k,0,wrong)),
+Vs=[a,{skip,1},{x,1},{x,2},{odd,1,2}],R=[a,{skip,1},{x,2},{odd,1,2}],
+R=M:fold(Vs,[]),R=lists:foldl(fun M:step/2,[],Vs),
+lists:foreach(fun(V)->{'EXIT',{invalid,{item,[V]}}}=(catch M:fold([V],[])),{'EXIT',{invalid,{item,[V]}}}=(catch M:step(V,[])) end,[reserved,unsupported]),
+io:format("ok~n"),halt().
