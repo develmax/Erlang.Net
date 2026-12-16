@@ -1089,8 +1089,8 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
+                    {
+                        Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
                     Pattern.Variable data, Pattern.Variable extra], Body: Expr.Sequence
                     {
                         Items: [Expr.Match { Pattern: Pattern.Tuple tuple, Value: Expr.Variable origin } match, ..,
@@ -1116,7 +1116,7 @@ internal sealed partial class BeamModuleCompiler
                             }, ..]
                         } choice]
                     } sequence
-                }]
+                    }]
                 || sequence.Items.Skip(1).SkipLast(3).Any(item => item is not Expr.Literal)
                 || tuple.Items is not [Pattern.Literal { Value: Atom record }, ..]
                 || tuple.Items.Skip(1).Any(item => item is not Erlang.Pattern.Variable)
@@ -2651,12 +2651,12 @@ internal sealed partial class BeamModuleCompiler
                                 Expr.RecordUpdate
                                     {
                                         Value: Expr.Variable record, Fields: [
-                                        {
-                                            Index: var index, Value: Expr.List
                                             {
-                                                Items: [Expr.Tuple request], Tail: Expr.Variable prior
-                                            }
-                                        }]
+                                                Index: var index, Value: Expr.List
+                                                {
+                                                    Items: [Expr.Tuple request], Tail: Expr.Variable prior
+                                                }
+                                            }]
                                     } update]
                                 }
                             },
@@ -3242,6 +3242,250 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+
+        private bool TryEmitWrappedRecordOptions(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable carrier, Pattern.Variable from, Pattern.Variable extra],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Call { Arguments: [Expr.Literal option, Expr.Literal setting] } effect,
+                    Expr.Match { Pattern: Pattern.Variable data, Value: Expr.RecordAccess { Value: Expr.Variable input } outer },
+                    Expr.Case
+                        {
+                            Value: Expr.Tuple
+                            {
+                                Items: [Expr.RecordAccess { Value: Expr.Variable first } mode,
+                        Expr.RecordAccess { Value: Expr.Variable second } descriptor]
+                            },
+                            Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom disabled }, var unused] }],
+                                Body: Expr.Call simple
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [Pattern.Variable p,
+                                Pattern.Tuple
+                                    {
+                                        Items: [Pattern.Literal { Value: Atom wrapper },
+                                    Pattern.List { Items: [Pattern.Variable left, Pattern.Variable right], Tail: null }]
+                                    }]
+                                }],
+                                Body: Expr.Call wrapped
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [Pattern.Variable q,
+                                Pattern.Tuple { Items: [Pattern.Variable a, Pattern.Variable b] }]
+                                }], Body: Expr.Call direct
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable phase, Pattern.Variable value] }],
+                                Body: Expr.Binary { Operator: ErlangOperators.Send, Left: Expr.Variable recipient, Right: Expr.Tuple payload } notify
+                            }
+                        ]
+                        }
+                ]
+                    }
+                }] || !IsOrdinaryEffect(effect) || !IsEffectWildcard(unused)
+                || !DistinctBindings(
+                    key,
+                    carrier,
+                    from,
+                    extra,
+                    data,
+                    p,
+                    left,
+                    right
+                ) || !DistinctBindings(
+                    key,
+                    carrier,
+                    from,
+                    extra,
+                    data,
+                    q,
+                    a,
+                    b
+                )
+                || !DistinctBindings(
+                    key,
+                    carrier,
+                    from,
+                    extra,
+                    data,
+                    phase,
+                    value
+                )
+                || carrier.Name != input.Name || data.Name != first.Name || data.Name != second.Name
+                || mode.Name != descriptor.Name || mode.Arity != descriptor.Arity || mode.Index == descriptor.Index
+                || !HasOrdinaryClosedTryTarget(simple) || !MatchesVariables(
+                    simple.Arguments,
+                    key,
+                    from,
+                    extra,
+                    data
+                )
+                || !HasOrdinaryClosedTryTarget(wrapped) || !HasOrdinaryClosedTryTarget(direct)
+                || Field(
+                    wrapped,
+                    left,
+                    right,
+                    p
+                ) is not { } name || Field(
+                    direct,
+                    a,
+                    b,
+                    q
+                ) is not { } other
+                || from.Name != recipient.Name
+                || ReadCallArgumentConstructions(
+                    [recipient, payload],
+                    -1,
+                    new Dictionary<string, int> { [key.Name] = 3, [carrier.Name] = 2, [from.Name] = 1, [extra.Name] = 0 },
+                    inputs: new Dictionary<string, int> { [phase.Name] = 1, [value.Name] = 2, [data.Name] = 0 }
+                ) is not { } message)
+            {
+                return false;
+            }
+
+            int inspect = Label();
+            int pair = Label();
+            int fallback = Label();
+            int innerFailure = Label();
+            int outerFailure = Label();
+            EmitFrameAllocation(4, 4);
+            for (int i = 0; i < 4; i++)
+            {
+                SaveOutgoingX(3 - i, i);
+            }
+
+            owner.EmitConstant(setting.Value, 1);
+            owner.EmitConstant(option.Value, 0);
+            var at = EmitBranchCall(effect, location);
+            owner.EmitRecordTest(
+                outerFailure,
+                YRegisterTag,
+                2,
+                Term.A(outer.Name),
+                outer.Arity
+            );
+            EmitSavedRecordField(2, outer.Index, 0);
+            EmitDetailRecordTest(
+                0,
+                mode.Arity,
+                Term.A(mode.Name),
+                innerFailure
+            );
+            owner.EmitTuplePart(0, mode.Index, 1);
+            owner.EmitAtomTest(1, disabled.Name, inspect);
+            ReloadOutgoingY(0, 2);
+            ReloadOutgoingY(1, 1);
+            CopyColumnX(0, 3);
+            ReloadOutgoingY(3, 0);
+            Finish(simple, 4);
+
+            // Keep the original pair intact while checking the exact length
+            // of the wrapped list. Any failed cell check takes the pair arm.
+            Mark(inspect);
+            owner.EmitTuplePart(0, descriptor.Index, 2);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                2,
+                fallback
+            );
+            owner.EmitTuplePart(2, 0, 3);
+            owner.EmitTuplePart(2, 1, 2);
+            owner.EmitAtomTest(3, wrapper.Name, pair);
+            owner.EmitNonemptyList(2, pair);
+            owner.EmitListParts(
+                2,
+                XRegisterTag,
+                4,
+                XRegisterTag,
+                5
+            );
+            owner.EmitNonemptyList(5, pair);
+            owner.EmitListParts(
+                5,
+                XRegisterTag,
+                6,
+                XRegisterTag,
+                5
+            );
+            owner.EmitNilTest(XRegisterTag, 5, pair);
+            Build(wrapped, name, true);
+            Mark(pair);
+            Build(direct, other, false);
+            Mark(fallback);
+            EmitCallArgumentConstructions(message, -1);
+            owner.EmitArithmeticLine(notify.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+            owner.EmitFrameReturn(4);
+            EmitColumnRecordFailure(
+                innerFailure,
+                mode,
+                XRegisterTag,
+                0
+            );
+            EmitColumnRecordFailure(
+                outerFailure,
+                outer,
+                YRegisterTag,
+                2
+            );
+
+            return true;
+
+            Expr.RecordAccess? Field(
+                Expr.Call call,
+                Pattern.Variable x,
+                Pattern.Variable y,
+                Pattern.Variable z
+            ) =>
+                call.Arguments is [_, _, _, _, _, _, Expr.List { Items: [Expr.RecordAccess { Value: Expr.Variable record } field], Tail: null }]
+                    && MatchesVariables(
+                        call.Arguments.Take(6).ToArray(),
+                        key,
+                        from,
+                        extra,
+                        x,
+                        y,
+                        z
+                    )
+                    && record.Name == data.Name && field.Name == mode.Name && field.Arity == mode.Arity ? field : null;
+
+            void Build(Expr.Call tail, Expr.RecordAccess access, bool unpack)
+            {
+                EmitOwnedRecordHeap(ConsHeapWords, unpack ? 7 : 4);
+                owner.EmitTuplePart(0, access.Index, 0);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, unpack ? 0 : 6);
+                if (unpack)
+                {
+                    CopyColumnX(4, 3);
+                }
+
+                CopyColumnX(unpack ? 6 : 2, 4);
+                ReloadOutgoingY(0, 2);
+                CopyColumnX(1, 5);
+                ReloadOutgoingY(1, 1);
+                if (unpack)
+                {
+                    CopyColumnX(0, 6);
+                }
+
+                ReloadOutgoingY(3, 0);
+                Finish(tail, 7);
+            }
+
+            void Finish(Expr.Call tail, int width) => EmitTailLocal(owner.LocalCallTarget(tail.Function, width, entries[(tail.Function, width)]), width, 4);
+        }
+
         private bool TryEmitWrappedCatchChoice(FunctionDefinition function)
         {
             if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
@@ -3258,6 +3502,12 @@ internal sealed partial class BeamModuleCompiler
 
             if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
                 && TryEmitPendingReplyDispatch(function))
+            {
+                return true;
+            }
+
+            if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && TryEmitWrappedRecordOptions(function))
             {
                 return true;
             }

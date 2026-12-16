@@ -1,5 +1,7 @@
 # Next steps
 
+Project the saved callback result after its success notification. [Validation](validation/part-2435-wrapped-options/README.md).
+
 Share nested record projections before tail dispatch. [Validation](validation/part-2434-typed-mail/README.md).
 
 Follow the integer record field across recursive mailbox handlers. [Validation](validation/part-2433-pending-answers/README.md).

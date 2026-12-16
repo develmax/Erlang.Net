@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2435 matched 1646/1649 normalized functions, 47/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2435-wrapped-options/README.md).
+
 Part 2434 matched 1645/1649 normalized functions, 47/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2434-typed-mail/README.md).
 
 Part 2433 matched 1644/1649 normalized functions, 47/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2433-pending-answers/README.md).

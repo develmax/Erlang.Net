@@ -19303,6 +19303,47 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongWrappedOptions = "Check nested record carriers before sharing the list and pair alternatives.";
+
+    private static void VerifyWrappedOptions()
+    {
+        const string source = """
+            -module(wrapped_options).
+            -record(config,{name,mode,handler}).
+            -record(box,{config}).
+            -export([run/4]).
+            run(T,S,F,Type) ->
+                process_flag(trap_exit,true),
+                D=S#box.config,
+                case {D#config.mode,D#config.handler} of
+                    {off,_} -> simple(T,F,Type,D);
+                    {P,{wrapper,[M,A]}} -> invoke(T,F,Type,M,A,P,[D#config.name]);
+                    {P,{M,A}} -> invoke(T,F,Type,M,A,P,[D#config.name]);
+                    {P,M} -> F ! {T,{failed,{keys,{{handler,M},{mode,P}}}}}
+                end.
+            simple(T,F,Type,D) -> {T,F,Type,D}.
+            invoke(T,F,Type,M,A,P,L) -> {T,F,Type,M,A,P,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "wrapped_options.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == BadRecord) != 2
+            || body.Count(op => Opcode(op) == GetList) != 2
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4))
+        {
+            throw new InvalidOperationException(WrongWrappedOptions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongWrappedOptions);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26974,6 +27015,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCountedVisits();
         VerifyPendingAnswers();
         VerifyTypedMail();
+        VerifyWrappedOptions();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
