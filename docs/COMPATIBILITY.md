@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2474 checks the following behavior. The fixture checks success, selector failures, effects before protected calls, stack argument order and metadata. Windows ERTS checks session creation and teardown, process tracing and invalid targets with error information. [Validation](validation/part-2474-inherited-errors/README.md).
+
 Part 2473 checks the following behavior. The fixture checks distinct aliases, numeric exactness, malformed lists, repeated keys and invalid records. Windows ERTS checks valid options, rejection, limits, debug values, pair replacement, UDP option folds and callback configuration. [Validation](validation/part-2473-record-options/README.md).
 
 Part 2472 checks the following behavior. The fixture checks distinct prefix and payload widths, empty and extra bytes, short lists, effects in source order and an open input. Windows ERTS checks all six message variants and malformed inputs. [Validation](validation/part-2472-binary-columns/README.md).

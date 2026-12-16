@@ -1,5 +1,7 @@
 # Next steps
 
+Defer single-use tuple fields past the branch that selects a dynamic module call. [Validation](validation/part-2474-inherited-errors/README.md).
+
 Re-rank the remaining candidate functions by their earliest common difference. [Validation](validation/part-2473-record-options/README.md).
 
 Factor guarded option folds with shared failure and record update tails. [Validation](validation/part-2472-binary-columns/README.md).

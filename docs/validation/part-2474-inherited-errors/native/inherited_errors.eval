@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=inherited_errors,{module,M}=code:load_abs(filename:rootname(File)),
+[b,c]=M:run([a,b,c],2,2),z=M:one([z]),[a]=M:prefix([a],1,1),1=get(marker),
+{a,start,c,d}=M:select(a,left,c,d),d=get(marker),
+{'EXIT',{invalid,[{M,select,[a,no,c,e],Meta}|_]}}=(catch M:select(a,no,c,e)),
+{error_info,#{module:=demo_error}}=lists:keyfind(error_info,1,Meta),e=get(marker),
+{'EXIT',{function_clause,[{M,one,[[]],Meta2}|_]}}=(catch M:one([])),
+{error_info,#{module:=demo_error}}=lists:keyfind(error_info,1,Meta2),
+io:format("ok~n"),halt().

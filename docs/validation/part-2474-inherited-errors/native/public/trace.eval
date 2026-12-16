@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=trace,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+L=M:session_info(all),true=is_list(L),
+S=M:session_create(probe,self(),[]),
+try
+ {flags,[]}=M:info(S,self(),flags),
+ 1=M:process(S,self(),true,[call]),1=M:process(S,self(),false,[call]),
+ lists:foreach(fun({F,Args})->{'EXIT',{badarg,[{M,F,Args,Meta}|_]}}=(catch apply(M,F,Args)),
+ {error_info,#{module:=erl_kernel_errors}}=lists:keyfind(error_info,1,Meta) end,
+ [{process,[S,invalid,true,[]]},{port,[S,invalid,true,[]]},{info,[S,self(),invalid]},{send,[S,invalid,[]]},{recv,[S,invalid,[]]},{function,[S,invalid,true,[]]},{session_destroy,[invalid]}])
+after M:session_destroy(S) end,
+io:format("ok~n"),halt().
