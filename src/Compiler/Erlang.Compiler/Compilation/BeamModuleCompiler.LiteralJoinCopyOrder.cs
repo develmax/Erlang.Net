@@ -17,7 +17,44 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int join = 3; join < body.Count; join++)
         {
-            if (body[join].Definition.Opcode != Label
+            if (body[join].Offset < copied)
+            {
+                continue;
+            }
+
+            // Lower a literal phi to its stack home on both incoming edges.
+            // X0 must die before its value can be observed on the continuation.
+            if (join + 2 < body.Count && body[join].Definition.Opcode == Label
+                && body[join + 1] is
+                {
+                    Definition.Opcode: Move, Operands:
+                    [{ Kind: BeamOperandParameters.X, Value.IsZero: true, TypeIndex: null } result,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } slot]
+                }
+                && body[join + 2] is { Definition.Opcode: Move, Operands: [var source, var target] }
+                && target == result && IsSwapRegister(source) && !SameProjectionRegister(source, result)
+                && (flow ??= new BeamProjectionFlow(body)).OtherJoinInput(join) is int input
+                && body[input].Offset >= copied
+                && body[input] is { Definition.Opcode: Move, Operands: [var taken, var takenResult] }
+                && body[join - 1] is { Definition.Opcode: Move, Operands: [var fallthrough, var fallthroughResult] }
+                && takenResult == result && fallthroughResult == result
+                && IsJoinLiteral(taken) && IsJoinLiteral(fallthrough))
+            {
+                output.Write(code.Span[copied..body[input].Offset]);
+                output.WriteByte(Move);
+                WriteTupleJoinOperand(output, taken);
+                WriteRegister(output, slot);
+                output.Write(code.Span[body[input + 1].Offset..body[join - 1].Offset]);
+                output.WriteByte(Move);
+                WriteTupleJoinOperand(output, fallthrough);
+                WriteRegister(output, slot);
+                output.Write(code.Span[body[join].Offset..body[join + 1].Offset]);
+                copied = body[join + 2].Offset;
+                continue;
+            }
+
+            if (body[join - 2].Offset < copied
+                || body[join].Definition.Opcode != Label
                 || body[join - 2] is not
                 { Definition.Opcode: Move, Operands: [var left, { Kind: BeamOperandParameters.Y, TypeIndex: null } first] }
                 || body[join - 1] is not
@@ -59,6 +96,21 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class BeamProjectionFlow
     {
+        internal int? OtherJoinInput(int join)
+        {
+            if (predecessors[join].Count != 2 || !predecessors[join].Contains(join - 1))
+            {
+                return null;
+            }
+
+            int jump = predecessors[join][0] == join - 1 ? predecessors[join][1] : predecessors[join][0];
+
+            return jump >= 1 && jump < join - 2 && body[jump].Definition.Opcode == Jump
+                && predecessors[jump].Count == 1 && predecessors[jump][0] == jump - 1
+                ? jump - 1
+                : null;
+        }
+
         internal bool HasReversedRegisterJoinCopies(int join, BeamOperand first, BeamOperand second)
         {
             if (!IsProjectionFlowTest(body[join - 3].Definition.Opcode)

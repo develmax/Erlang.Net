@@ -1,5 +1,7 @@
 # Next steps
 
+Reuse the consumed generator register on tuple filters. [Validation](validation/part-2481-joined-choices/README.md).
+
 Preserve joined constant results directly in an owned frame. [Validation](validation/part-2480-carried-mapping/README.md).
 
 Share repeated guard proofs before frame placement. [Validation](validation/part-2479-projected-trim/README.md).

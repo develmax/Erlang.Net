@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.LiteralJoinCopyOrder.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.LiteralJoinCopyOrder.cs" Link="Compilation/BeamModuleCompiler.LiteralJoinCopyOrder.cs" />
+  </ItemGroup>
+</Project>

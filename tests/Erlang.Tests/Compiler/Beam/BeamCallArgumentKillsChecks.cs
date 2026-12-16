@@ -21624,6 +21624,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongJoinedChoices = "Assign literal choices directly to the stack only if every predecessor defines the result and the register is dead.";
+
+    private static void VerifyJoinedChoices()
+    {
+        const string source = """
+            -module(joined_choices).
+            -export([run/2,live/2]).
+            run(K,V) ->
+                Ref = setup(K,V),
+                Result = case read_ref(Ref) of
+                             11 -> accepted;
+                             _ -> rejected
+                         end,
+                finish(Ref),
+                Result.
+            live(K,V) ->
+                Ref = setup(K,V),
+                Result = case read_ref(Ref) of 11 -> accepted; _ -> rejected end,
+                put(Result,Ref),
+                Result.
+            setup(K,V) -> put(K,V),K.
+            read_ref(Ref) -> get(Ref).
+            finish(Ref) -> erase(Ref).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "joined_choices.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == Move
+                && (string)Property(Items(op, "Operands").First(), "Kind") == "atom"
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "y") != 2
+            || !Body("live").Any(op => Opcode(op) == Move
+                && (string)Property(Items(op, "Operands").First(), "Kind") == "y"
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "x"
+                && Value(Items(op, "Operands").Last()) == 1))
+        {
+            throw new InvalidOperationException(WrongJoinedChoices);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongJoinedChoices);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29341,6 +29389,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchResults();
         VerifyProjectedTrim();
         VerifyCarriedMapping();
+        VerifyJoinedChoices();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

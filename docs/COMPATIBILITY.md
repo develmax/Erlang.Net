@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2481 checks the following behavior. The fixture checks the two choices, cleanup and a sibling that consumes the result for a side effect. Windows ERTS checks text conversion and invalid input without opening a window. [Validation](validation/part-2481-joined-choices/README.md).
+
 Part 2480 checks the following behavior. The fixture checks two to five arguments, improper tails, side effects, ordinary failure and a separate rejection handler. Windows ERTS checks HTTP dispatch and selective decoding errors without external I/O. [Validation](validation/part-2480-carried-mapping/README.md).
 
 Part 2479 checks the following behavior. The fixture checks the positive and negative arms, a result retained over the next call, invalid input and a failing match. Windows ERTS checks public HTTP callback paths without opening a network connection. [Validation](validation/part-2479-projected-trim/README.md).
