@@ -451,26 +451,38 @@ internal sealed partial class BeamModuleCompiler
                 selector++;
             }
 
-            if (selector >= use || body[selector] is not
-                {
-                    Definition.Opcode: SelectValue,
-                    Operands: [var result, var fallback, ..]
-                } || !IsBareX0(result))
+            if (selector >= use)
             {
                 return false;
             }
 
-            // The selected operand's only use belongs to this straight-line
-            // arm. Other entries could observe a different field definition.
+            // Heap checks and closure creation do not split the block.
+            // FindDeferredTupleUse rules out a captured field, and the
+            // stability scan rejects an overwritten tuple or cleared field.
             int arm = use - 1;
-            while (arm > selector && body[arm].Definition.Opcode is (Line or Move or GetTupleElement or InitYRegisters))
+            while (arm > selector && body[arm].Definition.Opcode is
+                (Line or Move or GetTupleElement or InitYRegisters or TestHeap or MakeFun))
             {
                 arm--;
             }
 
-            if (arm <= selector || body[arm] is not { Definition.Opcode: Label, Operands: [var label] }
-                || label.Value == fallback.Value || !body[selector].Operands.Skip(2).Any(operand =>
-                    operand.Kind == BeamOperandParameters.Label && operand.Value == label.Value))
+            if (arm <= selector || body[arm] is not { Definition.Opcode: Label, Operands: [var label] })
+            {
+                return false;
+            }
+
+            // A two-way selection can already have become a comparison
+            // against the return register by the time the frame is planned.
+            bool selected = body[selector] switch
+            {
+                { Definition.Opcode: SelectValue, Operands: [var result, var fallback, ..] } select =>
+                    IsBareX0(result) && label.Value != fallback.Value && select.Operands.Skip(2).Any(operand =>
+                        operand.Kind == BeamOperandParameters.Label && operand.Value == label.Value),
+                { Definition.Opcode: ExactEqualTest or ExactNotEqualTest, Operands: [var failure, var result, _] } =>
+                    IsBareX0(result) && failure.Value == label.Value,
+                _ => false
+            };
+            if (!selected)
             {
                 return false;
             }

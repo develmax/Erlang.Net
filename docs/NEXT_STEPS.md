@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect shared tuple reads and guard fallbacks. [Validation](validation/part-2502-branch-reader/README.md).
+
 Examine record field projection and result inference. [Validation](validation/part-2501-lifted-bindings/README.md).
 
 Examine common saved inputs across guarded calls. [Validation](validation/part-2500-prefix-result/README.md).

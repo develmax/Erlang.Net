@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.DeferredTupleReads.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.DeferredTupleReads.cs" Link="Compilation/BeamModuleCompiler.DeferredTupleReads.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.StackFrameTrimming.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.StackFrameTrimming.cs" Link="Compilation/BeamModuleCompiler.StackFrameTrimming.cs" />
+  </ItemGroup>
+</Project>

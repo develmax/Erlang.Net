@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=branch_reader,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{k,one},{k,two}], Q=queue:from_list(L), E=queue:new(),
+{stop,{state,done,unchanged,true}}=M:run({state,done,unchanged,false}),
+undefined=get(k),{wait,{state,open,E,true}}=M:run({state,open,Q,false}),two=erase(k),
+L=M:keep({state,open,Q,true}),[]=M:keep({state,done,invalid,true}),
+{'EXIT',{function_clause,_}}=(catch M:run(bad)),io:format("ok~n"),halt().

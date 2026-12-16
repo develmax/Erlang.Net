@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2502. do_close/1 now matches in the normalized comparison. [Validation](validation/part-2502-branch-reader/README.md).
+
 Part 2501. '-create_buttons/2-fun-5-'/3 now matches in the normalized comparison. [Validation](validation/part-2501-lifted-bindings/README.md).
 
 Part 2500. '-init/1-fun-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2500-prefix-result/README.md).

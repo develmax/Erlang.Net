@@ -125,6 +125,7 @@ internal sealed partial class BeamModuleCompiler
             bool useStrictCost = currentOpcode == TailExternalCallWithFrame
                 && IsPureImport((int)body[end].Operands[1].Value);
             int candidate = -1;
+            int redundantClear = -1;
             int drop = 0;
             List<(int Source, int Destination, bool Copy)>? moves = null;
             for (; start >= 0; start--)
@@ -151,6 +152,26 @@ internal sealed partial class BeamModuleCompiler
                     && !IsSafeTrimTest(instruction, safeFailures))
                 {
                     break;
+                }
+
+                // setup_args kills a saved callback after the move into X0.
+                // The direct emitter may already have elided its init_yregs.
+                // Recover the boundary only when the linear suffix proves the
+                // low slot completely unused and a higher slot still live.
+                if (opcode == Move && hasCall && !beforeListRelease && eligibleInitializations is null
+                    && !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && frame.Value > 1
+                    && live.Count > 0 && IsConsumedBranchCallback(body, start, end)
+                    && TryRetireCallbackSlot(
+                        body,
+                        start,
+                        end,
+                        out int clear
+                    ))
+                {
+                    candidate = start;
+                    redundantClear = clear;
+                    drop = 1;
+                    moves = [];
                 }
 
                 if (opcode == InitYRegisters && hasCall
@@ -193,6 +214,7 @@ internal sealed partial class BeamModuleCompiler
                                 && remainingKills == 0 && relocations.All(move => move.Copy)))
                         {
                             candidate = start;
+                            redundantClear = -1;
                             drop = trim;
                             moves = [.. relocations];
                         }
@@ -258,9 +280,12 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                output.Write(code.Span[copied..body[candidate].Offset]);
+                int boundary = body[candidate].Definition.Opcode == Move ? candidate + 1 : candidate;
+                output.Write(code.Span[copied..body[boundary].Offset]);
             }
+
             int[] retained = body[candidate].Operands.Skip(1)
+                .Where(slot => slot.Kind == BeamOperandParameters.Y)
                 .Where(slot => slot.Value >= drop && moves.All(move => !move.Copy || move.Destination != slot.Value))
                 .Select(slot => (int)slot.Value)
                 .Concat(moves.Where(move => !move.Copy).Select(move => move.Destination))
@@ -308,6 +333,13 @@ internal sealed partial class BeamModuleCompiler
             while (stackIndex < stackOperands.Count && stackOperands[stackIndex].Start < body[end].Offset)
             {
                 var (offset, operandEnd, slot) = stackOperands[stackIndex++];
+                if (redundantClear >= 0 && offset >= body[redundantClear].Offset && offset < body[redundantClear + 1].Offset)
+                {
+                    output.Write(code.Span[copied..body[redundantClear].Offset]);
+                    copied = body[redundantClear + 1].Offset;
+                    continue;
+                }
+
                 output.Write(code.Span[copied..offset]);
                 int mapped = slot < drop ? moves.First(move => move.Source == slot).Destination : slot;
                 BeamCompactWriter.Write(output, YRegisterTag, mapped - drop);
@@ -349,6 +381,73 @@ internal sealed partial class BeamModuleCompiler
 
             return BeamTrimBifs.IsPure(atomNames[import.Module - 1], atomNames[import.Function - 1], import.Arity);
         }
+    }
+
+    private static bool TryRetireCallbackSlot(
+        IReadOnlyList<BeamInstruction> body,
+        int load,
+        int end,
+        out int clear
+    )
+    {
+        // A later singleton clear before a heap check is redundant once
+        // the stack has been trimmed. Any other use keeps the slot.
+        clear = -1;
+        for (int index = load + 1; index < end; index++)
+        {
+            BeamInstruction current = body[index];
+            if (!current.Operands.Any(operand => operand is { Kind: BeamOperandParameters.Y, Value.IsZero: true }))
+            {
+                continue;
+            }
+
+            if (clear >= 0 || current is not { Definition.Opcode: InitYRegisters, Operands: [_, { Kind: BeamOperandParameters.Y, Value.IsZero: true }] })
+            {
+                return false;
+            }
+
+            clear = index;
+        }
+
+        return true;
+    }
+
+    private static bool IsConsumedBranchCallback(IReadOnlyList<BeamInstruction> body, int load, int end)
+    {
+        if (load < 5 || body[load] is not
+            {
+                Operands: [{ Kind: BeamOperandParameters.Y, Value.IsZero: true } saved, var target]
+            } || !IsBareX0(target)
+            || !IsTrimRegisterMove(
+                body[load - 1],
+                BeamOperandParameters.X,
+                0,
+                BeamOperandParameters.X,
+                1
+            ) || body[load - 2].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return false;
+        }
+
+        int read = load - 3;
+        while (read > 0 && body[read].Definition.Opcode == Line)
+        {
+            read--;
+        }
+
+        int call = load + 1;
+        while (call < end && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        return read > 0 && body[read - 1] is { Definition.Opcode: MakeFun, Operands: [_, var callback, ..] }
+            && callback == saved && body[read] is
+            {
+                Definition.Opcode: GetTupleElement,
+                Operands: [{ Kind: BeamOperandParameters.Y, Value.Sign: > 0 }, _, var result]
+            } && IsBareX0(result) && call < end && body[call] is
+            { Definition.Opcode: LocalCall or ExternalCall, Operands: [var arity, _] } && arity.Value >= 2;
     }
 
     private static bool IsConsumedConstructorList(IReadOnlyList<BeamInstruction> body, int clear, int end)
