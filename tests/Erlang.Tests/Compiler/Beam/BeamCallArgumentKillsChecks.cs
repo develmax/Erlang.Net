@@ -18518,6 +18518,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetainedChoice = "Delay retained reply fields and compact only the dead frame prefix across result calls.";
+
+    private static void VerifyRetainedChoice()
+    {
+        const string source = """
+            -module(retained_choice).
+            -export([run/6]).
+            -record(entry,{name,action}).
+            -record(config,{items,style}).
+            run(R=#entry{},K,C=#config{},A,B,D) -> handle(R,K,C,A,B,D).
+            handle(R,K,#config{style=S}=C,A,B,D) ->
+                case query(R,K,C) of
+                    {ignore,_,_} -> ok;
+                    {Type,Dest,Fd} ->
+                        case convert(A,Type,B) of
+                            [] when R#entry.action==left; R#entry.action==right -> ok;
+                            Text ->
+                                Str = if Type==key, Dest==primary -> "first"; true -> "second" end,
+                                pack(Fd,Str,[header(A,Type,S,D),title(Type,S,R),Text])
+                        end
+                end.
+            query(_,K,C) -> case C#config.items of [] -> {ignore,primary,none}; [F] -> {K,primary,F}; [F|_] -> {K,other,F} end.
+            convert(_,_,B) -> B.
+            header(A,T,S,D) -> {A,T,S,D}.
+            title(T,S,R) -> {T,S,R}.
+            pack(Fd,Str,List) -> {Fd,Str,List}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "retained_choice.erl"));
+        var body = Body("handle");
+        if (body.Any(op => Opcode(op) == CaseEnd)
+            || body.Count(op => Opcode(op) == TrimFrame) != 2
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 8))
+        {
+            throw new InvalidOperationException(WrongRetainedChoice);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRetainedChoice);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26173,6 +26220,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGroupUpdate();
         VerifyFiniteProjection();
         VerifyGuardExclusion();
+        VerifyRetainedChoice();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -1,5 +1,7 @@
 # Next steps
 
+Share the retained column choice with guarded record forwarding. [Validation](validation/part-2419-retained-columns/README.md).
+
 Check retained tuple fields and conditional format selection. [Validation](validation/part-2418-excluded-columns/README.md).
 
 Use the return type of a local selector to eliminate unreachable tuple arms. [Validation](validation/part-2417-finite-projection/README.md).
