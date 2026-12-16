@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2533 reuses the C# field-call list planner following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2533-conditional-fields/README.md).
+Part 2534 reuses the C# field-call list planner following Apache-2.0 OTP beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2534-sized-fields/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

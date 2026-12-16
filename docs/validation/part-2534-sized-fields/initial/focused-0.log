@@ -1,0 +1,114 @@
+{"Partial":true,"SelectedCount":101,"TotalCount":10718}
+PASS compiler/beam/keeps-live-binary-context-across-adjacent-field-reads
+PASS compiler/beam/singleton-return-tuple-keeps-calls
+PASS compiler/beam/in-place-tuple-projection-keeps-heap-roots
+PASS compiler/beam/cons-tuple-head-follows-call-tail
+PASS compiler/beam/duplicates-terminal-tuples-into-case-call-predecessors
+PASS compiler/beam/compacts-the-frame-after-a-terminal-list-match-relay
+PASS compiler/beam/places-zero-slot-frames-only-on-calling-paths
+PASS compiler/beam/uses-tuple-record-update-field-failure-location
+PASS compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame
+PASS compiler/beam/localizes-a-checked-record-frame-to-its-call
+PASS compiler/beam/closed-atom-list-tail
+PASS compiler/beam/sinks-checked-tuple-fields-through-guards
+PASS compiler/beam/guarded-call-tuple-projection
+PASS compiler/beam/private-tuple-call-result
+PASS compiler/beam/checked-list-decoder-tail
+PASS compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call
+PASS compiler/beam/lifts-flat-tuple-record-list-results
+PASS compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures
+PASS compiler/beam/lifts-list-siblings-in-tuple-record-field-order
+PASS compiler/beam/lifts-list-siblings-through-literal-tuple-choices
+PASS compiler/beam/list-tail-keeps-first-source-annotation
+PASS compiler/beam/removes-overwritten-tuple-projections
+PASS compiler/beam/removes-dead-list-heads-before-allocating-call-frames
+PASS compiler/beam/flat-tuple-list-generator-constructs-after-recursion
+PASS compiler/beam/sinks-checked-tuple-fields-into-constructor-continuations
+PASS compiler/beam/delays-the-frame-past-a-terminal-list-match-failure
+PASS compiler/beam/tagged-list-generator-keeps-matched-tuple
+PASS compiler/beam/tuple-list-generator-checks-before-recursing
+PASS compiler/beam/conditional-list-generator-uses-own-recursion
+PASS compiler/beam/discarded-binary-tuple-binds-fields-directly
+PASS compiler/beam/proper-list-proof-follows-only-tail
+PASS compiler/beam/list-converted-measured-tail
+PASS compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs
+PASS compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction
+PASS compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result
+PASS compiler/beam/keeps-tagged-tuples-live-until-the-selected-field-is-needed
+PASS compiler/beam/keeps-a-closed-list-callback-in-registers
+PASS compiler/beam/shares-checked-tuple-projection-on-exclusive-fallback
+PASS compiler/beam/prefers-live-x-in-copied-tuple-check-and-projection
+PASS compiler/beam/uses-zero-slot-frame-for-single-returning-call
+PASS compiler/beam/filters-proven-tuple-list-before-allocating
+PASS compiler/beam/orders-checked-entry-frame-roots-and-delays-call-result-copies
+PASS compiler/beam/matches-tuple-outer-list-generators
+PASS compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls
+PASS compiler/beam/reuses-matched-tuple-in-ordered-list-head
+PASS compiler/beam/stores-proven-entry-tuple-field-in-frame
+PASS compiler/beam/reuses-checked-retry-frame-for-the-whole-call-result
+PASS compiler/beam/reuses-a-checked-tuple-for-its-terminal-field-equality
+PASS compiler/beam/elides-a-covered-frame-clear-between-ordinary-calls
+PASS compiler/beam/roots-terminal-list-tail-before-returned-pair-fields
+PASS compiler/beam/lifts-nested-tuple-alias-list-generators
+PASS compiler/beam/schedules-checked-tuple-list-projections
+PASS compiler/beam/schedules-an-independent-list-projection-before-saving-a-call-result
+PASS compiler/beam/shares-a-tuple-field-across-tag-arms
+PASS compiler/beam/sinks-dead-tuple-fields-to-owned-call-arguments
+PASS compiler/beam/streams-checked-tuple-fields-through-tail-call-guards
+PASS compiler/beam/keeps-a-checked-list-tail-in-its-outgoing-argument
+PASS compiler/beam/keeps-singleton-tuple-list-returns-unframed
+PASS compiler/beam/places-owned-list-retries-after-checked-calls
+PASS compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call
+PASS compiler/beam/sinks-paired-tuple-fields-to-bitwise-operations
+PASS compiler/beam/reuses-a-checked-tuple-after-its-field-is-passed-to-an-effect
+PASS compiler/beam/reuses-a-consumed-tuple-carrier-through-a-calling-continuation
+PASS compiler/beam/types-a-private-product-of-a-captured-list-length
+PASS compiler/beam/keeps-call-only-grouped-tuple-fields-in-x
+PASS compiler/beam/plans-deferred-tuple-list-arguments
+PASS compiler/beam/shares-tuple-projections-before-tagged-entry-frames
+PASS compiler/beam/keeps-nonfailing-tuple-construction-outside-protected-calls
+PASS compiler/beam/shares-checked-tuple-fields-across-tag-dispatch
+PASS compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers
+PASS compiler/beam/omits-unused-tuple-projections-in-mixed-entry-patterns
+PASS compiler/beam/reuses-selected-tuple-after-call-effects
+PASS compiler/beam/skips-proven-binary-length-payload
+PASS compiler/beam/shares-private-binary-length-prefix
+PASS compiler/beam/trim-nested-tuple-return-after-call-arguments
+PASS compiler/beam/keeps-proven-fixed-binary-fields-in-entry-registers
+PASS compiler/beam/keeps-checked-handler-tuples-until-field-use
+PASS compiler/beam/tuple-join-fields-feed-options-without-intermediate-tuple
+PASS compiler/beam/lifts-strict-tuple-aliases-and-independent-list-siblings
+PASS compiler/beam/empty-list-fast-arm-precedes-terminal-call-list-frame
+PASS compiler/beam/preserves-entry-slot-order-before-an-in-frame-call-result
+PASS compiler/beam/reuses-checked-tuple-head-before-list-append
+PASS compiler/beam/projects-checked-entry-list-directly-into-call-frame
+PASS compiler/beam/places-heap-before-frameless-list-head-return
+PASS compiler/beam/lifts-list-generators-from-checked-record-fields
+PASS compiler/beam/shares-checked-nested-tuple-terminal-fields
+PASS compiler/beam/shares-prefix-for-disjoint-proper-list-lengths
+PASS compiler/beam/reuses-a-terminal-tuple-projection-without-losing-fallback
+PASS compiler/beam/shares-tagged-list-tests-and-terminal-tuple-values
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.IO.InvalidDataException: Invalid generic BEAM opcode or operand boundary
+   at Erlang.BeamInstructionReader.Scalar(BeamCompactValue raw, Int32 atomCount, Int32 labelCount) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 176
+   at Erlang.BeamInstructionReader.ReadOperands(BeamCodeHeader code, Int32 atomCount, Int32 literalCount, Action`3 recordLabelOperand, Action`3 recordStackOperand, Action`3 recordAtomOperand) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 120
+   at Erlang.BeamInstructionReader.Read(BeamCodeHeader code, Int32 atomCount, Int32 literalCount, Action`3 recordLabelOperand, Action`3 recordStackOperand) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 14
+   at Erlang.BeamInstructionReader.Read(BeamStructure structure) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamInstructionReader.cs:line 6
+   at Erlang.BeamLinkedCodeReader.Read(BeamStructure structure) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamLinkedCodeReader.cs:line 11
+   at Erlang.BeamModule.Prepare(ReadOnlyMemory`1 bytes, BeamDependencySelection dependencies) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamModule.cs:line 47
+   at Erlang.BeamModule.Prepare(ReadOnlyMemory`1 bytes) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Runtime\Erlang.Runtime.Core\Execution\Beam\BeamModule.cs:line 41
+   at Erlang.Tests.BeamBinaryHostAccess.Code(Byte[] image) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\Binary\BeamBinaryHostAccess.cs:line 61
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyCheckedOctets() in D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\beam-parity-local-20261216\part-2535\preview\BeamCallArgumentKillsChecks.cs:line 23892
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in D:\Distr\Work\Codex\Erlang.Net\Erlang.Net\artifacts\beam-parity-local-20261216\part-2535\preview\BeamCallArgumentKillsChecks.cs:line 31774
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+PASS compiler/beam/orders-independent-tuple-projections
+PASS compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail
+PASS compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count
+PASS compiler/beam/projects-retained-record-list-tails-after-the-call
+PASS compiler/beam/schedules-ground-list-call-choices-and-retains-the-owner
+PASS compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame
+PASS compiler/beam/tuple-tail-switch-shares-identical-external-calls
+PASS compiler/beam/owns-apply-frame-after-list-and-tuple-entry
+PASS compiler/beam/shares-one-tuple-projection-in-list-filter
+PASS compiler/beam/sinks-independent-checked-tuple-fields-through-terminal-heap-reservation
+PASS compiler/beam/retains-a-tuple-field-on-exclusive-literal-and-nil-retries
+100/101 passed

@@ -1481,10 +1481,10 @@ internal sealed partial class BeamModuleCompiler
                         {
                             Clauses: [], After: null,
                             Catches: [
-                            {
-                                Guard: null, Patterns: [Pattern.Tuple { Items: [Erlang.Pattern.Variable, Erlang.Pattern.Variable, Erlang.Pattern.Variable] } caught],
-                                Body: var recover
-                            }],
+                                {
+                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Erlang.Pattern.Variable, Erlang.Pattern.Variable, Erlang.Pattern.Variable] } caught],
+                                    Body: var recover
+                                }],
                             Body: Expr.Sequence
                             {
                                 Items: [
@@ -2652,40 +2652,40 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable map],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable map],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Match
+                        {
+                            Pattern: Pattern.Variable alternatives, Value: Expr.Case
                             {
-                                Pattern: Pattern.Variable alternatives, Value: Expr.Case
-                                {
-                                    Value: Expr.Call selector, Clauses: [
-                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
-                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
-                                } choice
-                            },
+                                Value: Expr.Call selector, Clauses: [
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
+                            } choice
+                        },
                         Expr.Match { Pattern: Pattern.Variable option, Value: Expr.Call get },
                         Expr.Binary
+                        {
+                            Operator: ErlangOperators.Append,
+                            Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
+                            Right: Expr.ListComprehension
                             {
-                                Operator: ErlangOperators.Append,
-                                Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
-                                Right: Expr.ListComprehension
+                                Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
+                                Qualifiers: [ComprehensionQualifier.Filter
                                 {
-                                    Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
-                                    Qualifiers: [ComprehensionQualifier.Filter
+                                    Expression: Expr.Binary
                                     {
-                                        Expression: Expr.Binary
-                                        {
-                                            Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
-                                            Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
-                                        }
-                                    }]
-                                }
-                            }]
-                        }
-                    }]
+                                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
+                                    }
+                                }]
+                            }
+                        }]
+                    }
+                }]
                 || !DistinctBindings(map, alternatives, option) || a.Name == b.Name || tail.Name != alternatives.Name
                 || item.Name != option.Name || tested.Name != option.Name
                 || !IsBoundMapRead(selector, map.Name) || !IsBoundMapRead(get, map.Name) || !IsBoundMapRead(read, map.Name)
@@ -4131,6 +4131,19 @@ internal sealed partial class BeamModuleCompiler
             return new LengthField(limit, binary, segments);
         }
 
+        private BeamSourceLocation EmitConvertedByteSize(Expr.Call convert, Expr.Call measure, BeamSourceLocation at)
+        {
+            var previous = EmitBranchCall(convert with { Module = ErlangModuleNames.Module }, at);
+            owner.EmitCallLine(measure, previous);
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.ByteSize, 1));
+            owner.EmitTypedRegister(0, MatchableTypeBits);
+            owner.Operand(XRegisterTag, 1);
+
+            return CallLocation(measure, previous);
+        }
+
         private void EmitLengthLimit(long limit, long lower, int next)
         {
             owner.Op(IsGreaterOrEqual, LabelTag, next);
@@ -4341,14 +4354,7 @@ internal sealed partial class BeamModuleCompiler
                 );
             }
 
-            var previous = EmitBranchCall(convert with { Module = ErlangModuleNames.Module }, location);
-            owner.EmitCallLine(measure, previous);
-            owner.Op(GcBifOne, LabelTag, 0);
-            owner.Operand(BeamWire.UnsignedTag, 1);
-            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.ByteSize, 1));
-            owner.EmitTypedRegister(0, MatchableTypeBits);
-            owner.Operand(XRegisterTag, 1);
-            var measured = CallLocation(measure, previous);
+            var measured = EmitConvertedByteSize(convert, measure, location);
             lower = 0;
             foreach (var arm in arms)
             {
@@ -4463,7 +4469,30 @@ internal sealed partial class BeamModuleCompiler
                 && IsNilExpression(suffix.Equal) && suffix.Other is Expr.Call terminal
                 && MatchesVariables(terminal.Arguments, suffix.Field) && TryResolveOrdinaryCallTarget(terminal, out _))
             {
-                foreach (var item in list.Items.Skip(1))
+                int first = 1;
+                while (first < list.Items.Count && AttributeLiteral.TryNormalizeConstant(list.Items[first], out var literal))
+                {
+                    prefix.Add(literal);
+                    first++;
+                }
+
+                if (first == list.Items.Count)
+                {
+                    return false;
+                }
+
+                var sized = ReadSizedField(list.Items[first]);
+                if (sized is { } checkedField)
+                {
+                    if (checkedField.Index > flag.Position)
+                    {
+                        return false;
+                    }
+
+                    first++;
+                }
+
+                foreach (var item in list.Items.Skip(first))
                 {
                     if (!ReadField(item) || calls[^1].Index > flag.Position)
                     {
@@ -4471,7 +4500,12 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                int width = list.Items.Count;
+                // Literals are materialized only by put_list. A checked binary
+                // must survive until after the tail call, even on its own.
+                // With no later producer the binary cannot share the
+                // tuple's slot until the suffix has been projected.
+                int resultSlots = Math.Max(1, calls.Count);
+                int width = resultSlots + (sized.HasValue ? 2 : 1);
                 int tupleSlot = width - 1;
                 int flagSlot = tupleSlot - 1;
                 int alternative = Label();
@@ -4496,7 +4530,34 @@ internal sealed partial class BeamModuleCompiler
                 // Keep the source in X0 for the first argument. At each
                 // subsequent call project before saving the previous result.
                 var marker = CallLocation(flag.Read, location);
-                owner.EmitTuplePart(0, calls[0].Index - 1, 0);
+                int failed = 0;
+                if (sized is { } field)
+                {
+                    failed = Label();
+                    owner.EmitTuplePart(0, field.Index - 1, 0);
+                    marker = EmitConvertedByteSize(field.Convert, field.Measure, marker);
+                    SaveOutgoingX(0, 0);
+                    owner.Op(ExactEqualTest, LabelTag, failed);
+                    owner.EmitTypedRegister(
+                        1,
+                        IntegerTypeBits,
+                        0,
+                        OtpSizeUpperBound
+                    );
+                    owner.LiteralOperand(field.Length);
+                    int next = calls.Count == 0 ? suffix.Position : calls[0].Index;
+                    owner.EmitTuplePart(
+                        tupleSlot,
+                        next - 1,
+                        0,
+                        YRegisterTag
+                    );
+                }
+                else
+                {
+                    owner.EmitTuplePart(0, calls[0].Index - 1, 0);
+                }
+
                 for (int i = 0; i < calls.Count; i++)
                 {
                     marker = EmitBranchCall(calls[i].Apply, marker);
@@ -4516,12 +4577,39 @@ internal sealed partial class BeamModuleCompiler
 
                 // The final projection kills the tuple. Its slot can now
                 // hold the last result on both sides of the tail decision.
-                EmitExactInput(1, suffix.Key, present);
+                bool trim = calls.Count == 0;
+                EmitExactInput(trim ? 0 : 1, suffix.Key, present);
                 BuildList(false);
                 Mark(present);
-                owner.MoveToX0(XRegisterTag, 1);
+                if (trim)
+                {
+                    // Only the saved binary and flag cross this call. The
+                    // tuple is dead, so the lowest slot can move into it.
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        0,
+                        YRegisterTag,
+                        tupleSlot
+                    );
+                    EmitRangeTrim(1, width - 1);
+                }
+                else
+                {
+                    owner.MoveToX0(XRegisterTag, 1);
+                }
+
                 EmitBranchCall(terminal, marker);
                 BuildList(true);
+                if (sized is { Check: var check })
+                {
+                    Mark(failed);
+                    if (check.SourceLine > 0)
+                    {
+                        owner.EmitLine(new BeamSourceLocation(check.PreprocessorFile ?? location.File, check.SourceLine));
+                    }
+
+                    owner.instructions.WriteByte(IfEnd);
+                }
 
                 return true;
 
@@ -4536,7 +4624,7 @@ internal sealed partial class BeamModuleCompiler
 
                 void BuildList(bool hasTail)
                 {
-                    EmitOwnedRecordHeap(checked(width * ConsHeapWords), hasTail ? 1 : 0);
+                    EmitOwnedRecordHeap(checked(list.Items.Count * ConsHeapWords), hasTail ? 1 : 0);
                     int? rest = hasTail ? 0 : null;
                     for (int i = calls.Count - 1; i >= 0; i--)
                     {
@@ -4545,8 +4633,21 @@ internal sealed partial class BeamModuleCompiler
                         rest = 0;
                     }
 
-                    EmitBranchCons(() => owner.Operand(YRegisterTag, flagSlot), 0, 0);
-                    owner.EmitFrameReturn(width);
+                    int removed = hasTail && trim ? 1 : 0;
+                    if (sized.HasValue)
+                    {
+                        int binarySlot = removed == 0 ? 0 : tupleSlot - removed;
+                        EmitBranchCons(() => owner.Operand(YRegisterTag, binarySlot), rest, 0);
+                    }
+
+                    for (int i = prefix.Count - 1; i >= 0; i--)
+                    {
+                        var constant = prefix[i];
+                        EmitBranchCons(() => owner.LiteralOperand(constant), 0, 0);
+                    }
+
+                    EmitBranchCons(() => owner.Operand(YRegisterTag, flagSlot - removed), 0, 0);
+                    owner.EmitFrameReturn(width - removed);
                 }
             }
 
@@ -4683,6 +4784,70 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 return (read, field, (int)index.Value, check.Key, yes, no);
+            }
+
+            (int Index, Expr.Call Convert, Expr.Call Measure, Integer Length, Expr.If Check)? ReadSizedField(Expr value)
+            {
+                while (value is Expr.Block block)
+                {
+                    value = block.Body;
+                }
+
+                if (value is not Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable field,
+                            Value: Expr.Call
+                            {
+                                Function: AutoImportNames.Element,
+                                Arguments: [Expr.Literal { Value: Integer index }, Expr.Variable tuple]
+                            } access
+                        },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable data,
+                            Value: Expr.Call
+                            {
+                                DynamicRemote: false,
+                                Function: AutoImportNames.IolistToBinary or AutoImportNames.ListToBinary,
+                                Arguments: [Expr.Variable source]
+                            } convert
+                        },
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable size,
+                            Value: Expr.Call
+                            {
+                                DynamicRemote: false, Function: AutoImportNames.ByteSize,
+                                Arguments: [Expr.Variable binary]
+                            } measure
+                        },
+                            Expr.If
+                        {
+                            Clauses: [
+                                {
+                                    Guard: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.ExactEqual, Left: Expr.Variable count,
+                                        Right: Expr.Literal { Value: Integer length }
+                                    },
+                                    Body: Expr.Variable result
+                                }]
+                        } check
+                        ]
+                    }
+                    || tuple.Name != input.Name || index.Value <= 0 || index.Value > int.MaxValue
+                    || source.Name != field.Name || binary.Name != data.Name || count.Name != size.Name || result.Name != data.Name
+                    || !DistinctBindings(field, data, size) || length.Value < 0 || length.Value > OtpSizeUpperBound
+                    || !owner.ResolvesErlangBif(access) || !owner.ResolvesErlangBif(convert) || !owner.ResolvesErlangBif(measure)
+                    || !names.Add(field.Name) || !names.Add(data.Name) || !names.Add(size.Name))
+                {
+                    return null;
+                }
+
+                return ((int)index.Value, convert, measure, length, check);
             }
 
             bool ReadField(Expr expression)

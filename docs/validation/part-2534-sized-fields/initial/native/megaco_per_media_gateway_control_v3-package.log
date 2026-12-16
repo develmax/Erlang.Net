@@ -1,0 +1,15 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+A=M:enc_StatisticsParameter({'StatisticsParameter',[1,2,3,4],asn1_NOVALUE}),
+B=M:enc_StatisticsParameter({'StatisticsParameter',<<1,2,3,4>>,[]}),
+C=M:enc_PropertyParm({'PropertyParm',[1,2,3,4],[],asn1_NOVALUE}),
+D=M:enc_EventParameter({'EventParameter',[1,2],[],asn1_NOVALUE}),
+E=M:enc_SigParameter({'SigParameter',[1,2],[],asn1_NOVALUE}),
+{'EXIT',{badarg,_}}=catch M:enc_PropertyParm({bad,bad,[],asn1_NOVALUE}),
+{'EXIT',{if_clause,_}}=catch M:enc_EventParameter({bad,[],bad,asn1_NOVALUE}),
+io:format("~w~n",[{A,B,C,D,E}]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{error,badfile}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2535/native/megaco_per_media_gateway_control_v3-package.log.dump...done

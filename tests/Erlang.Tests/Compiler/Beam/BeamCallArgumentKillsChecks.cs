@@ -23868,6 +23868,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedOctets = "Retain converted bytes across guarded calls and trim on the selected edge.";
+
+    private static void VerifyCheckedOctets()
+    {
+        const string source = """
+            -module(checked_octets).
+            -export([simple/1,more/1,rejected/1]).
+            simple(T) ->
+                [begin A=element(3,T), if A =:= none -> absent; true -> present end end, before,
+                 begin B=element(2,T), C=iolist_to_binary(B), D=byte_size(C), if D =:= 2 -> C end end |
+                 begin E=element(3,T), if E =:= none -> []; true -> lists:reverse(E) end end].
+            more(T) ->
+                [begin A=element(4,T), if A =:= none -> absent; true -> present end end,
+                 begin B=element(2,T), C=iolist_to_binary(B), D=byte_size(C), if D =:= 1 -> C end end,
+                 begin E=element(3,T), lists:reverse(E) end |
+                 begin F=element(4,T), if F =:= none -> []; true -> lists:reverse(F) end end].
+            rejected(T) ->
+                [begin A=element(3,T), if A =:= none -> absent; true -> present end end,
+                 begin B=element(2,T), C=iolist_to_binary(B), D=byte_size(C), if D =:= 1 -> B end end |
+                 begin E=element(3,T), if E =:= none -> []; true -> lists:reverse(E) end end].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_octets.erl"));
+        if (!Body("simple").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("simple").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 2)
+            || !Body("more").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("more").Count(op => Opcode(op) == GetTupleElement) != 3
+            || Body("rejected").Count(op => Opcode(op) == BifTwo) < 2)
+        {
+            throw new InvalidOperationException(WrongCheckedOctets);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCheckedOctets);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongProjectedFlags = "Use successful element bounds across a flag choice and drop only proven tuple checks.";
 
     private static void VerifyProjectedFlags()
@@ -31730,6 +31772,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBinaryFields();
         VerifyDeferredPayload();
         VerifyLocalRows();
+        VerifyCheckedOctets();
         VerifyProjectedFlags();
         VerifySortedFields();
         VerifyRowGenerators();

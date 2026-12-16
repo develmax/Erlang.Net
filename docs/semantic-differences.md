@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2533. 15 additional encoding helpers agree across the three PER versions. No whole BEAM gains or losses. [Validation](validation/part-2533-conditional-fields/README.md).
+Part 2534. 12 additional encoding helpers agree across the three PER versions. No whole BEAM gains or losses. [Validation](validation/part-2534-sized-fields/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

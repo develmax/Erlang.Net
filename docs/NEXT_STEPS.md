@@ -1,6 +1,6 @@
 # Next steps
 
-Trace the byte_size and bit-range proofs for checked binary fields in the remaining choices. [Validation](validation/part-2533-conditional-fields/README.md).
+Check unsigned integer guard paths at bitstring tails, including exit reasons and operand liveness. [Validation](validation/part-2534-sized-fields/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
