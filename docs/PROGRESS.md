@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2493 matched 470/679 normalized functions, 4/24 files plus 208/208 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2493-retained-apply/README.md).
+
 Part 2492 matched 469/679 normalized functions, 4/24 files plus 174/174 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2492-retained-builder/README.md).
 
 Part 2491 matched 467/679 normalized functions, 4/24 files plus 145/145 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2491-branch-effects/README.md).

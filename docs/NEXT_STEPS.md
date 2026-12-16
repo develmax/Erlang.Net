@@ -1,5 +1,7 @@
 # Next steps
 
+Review long-lived input ordering across direct calls and closures. [Validation](validation/part-2493-retained-apply/README.md).
+
 Continue with shared preparation of call and apply results. [Validation](validation/part-2492-retained-builder/README.md).
 
 Inspect retained results used by the final effect call. [Validation](validation/part-2491-branch-effects/README.md).

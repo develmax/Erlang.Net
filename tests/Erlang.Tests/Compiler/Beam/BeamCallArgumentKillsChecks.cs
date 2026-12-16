@@ -22143,6 +22143,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetainedApply = "Preserve the apply result through a parallel exchange and a one-slot trim only when it is returned.";
+
+    private static void VerifyRetainedApply()
+    {
+        const string source = """
+            -module(retained_apply).
+            -export([run/4,keep/4,produce/2,store/4]).
+            run(A,B,M,V) ->
+                R = M:produce(A,V),
+                ?MODULE:store(A,R,B,[]),
+                R.
+            keep(A,B,M,V) ->
+                R = M:produce(A,V),
+                ?MODULE:store(A,R,B,[]),
+                B.
+            produce(A,V) -> {A,V}.
+            store(A,R,B,T) -> put(last,{A,R,B,T}).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "retained_apply.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Swap)
+            || !body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 1)
+            || !Body("keep").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 1)
+            || Body("keep").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongRetainedApply);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRetainedApply);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29872,6 +29911,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedConversion();
         VerifyBranchEffects();
         VerifyRetainedBuilder();
+        VerifyRetainedApply();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

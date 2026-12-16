@@ -110,6 +110,18 @@ internal sealed partial class BeamModuleCompiler
             producer++;
         }
 
+        if (body[producer].Definition.Opcode == DynamicApply)
+        {
+            return TryRetainDynamicResult(
+                code,
+                body,
+                producer,
+                release,
+                output,
+                ref copied
+            );
+        }
+
         if (producer + 8 >= release || body[producer].Definition.Opcode is not (LocalCall or ExternalCall))
         {
             return false;
@@ -210,20 +222,9 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (body[last].Definition.Opcode == ExternalCall)
+            if (!CanRelocateAcrossPackedCall(body[last]))
             {
-                int index = (int)body[last].Operands[1].Value;
-                var import = imports.FirstOrDefault(item => (emittedImports?[item.Value] ?? item.Value) == index).Key;
-                if (import.Module <= 0 || import.Function <= 0)
-                {
-                    return false;
-                }
-
-                var names = atoms.OrderBy(item => item.Value).Select(item => item.Key).ToArray();
-                if (BeamTrimBifs.IsPure(names[import.Module - 1], names[import.Function - 1], import.Arity))
-                {
-                    return false;
-                }
+                return false;
             }
         }
         else if (last != release || body[last].Definition.Opcode is not (TailExternalCallWithFrame or TailLocalCallWithFrame))
@@ -279,6 +280,124 @@ internal sealed partial class BeamModuleCompiler
             }
 
             return index;
+        }
+    }
+
+    private bool CanRelocateAcrossPackedCall(BeamInstruction call)
+    {
+        if (call.Definition.Opcode != ExternalCall)
+        {
+            return call.Definition.Opcode == LocalCall;
+        }
+
+        int index = (int)call.Operands[1].Value;
+        var import = imports.FirstOrDefault(item => (emittedImports?[item.Value] ?? item.Value) == index).Key;
+        if (import.Module <= 0 || import.Function <= 0)
+        {
+            return false;
+        }
+
+        var names = atoms.OrderBy(item => item.Value).Select(item => item.Key).ToArray();
+
+        return !BeamTrimBifs.IsPure(names[import.Module - 1], names[import.Function - 1], import.Arity);
+    }
+
+    private bool TryRetainDynamicResult(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int producer,
+        int release,
+        MemoryStream output,
+        ref int copied
+    )
+    {
+        int call = release - 2;
+        if (producer + 4 > call || body[release].Definition.Opcode != Deallocate
+            || body[call] is not { Definition.Opcode: LocalCall or ExternalCall, Operands: [var arity, _] }
+            || arity.Value < 3)
+        {
+            return false;
+        }
+
+        BeamOperand x0 = new(BeamOperandParameters.X, 0);
+        BeamOperand x1 = new(BeamOperandParameters.X, 1);
+        BeamOperand y0 = new(BeamOperandParameters.Y, 0);
+        BeamOperand y1 = new(BeamOperandParameters.Y, 1);
+        int start = producer + 1;
+        bool original = IsMove(body[start], x0, x1);
+        int argument = original ? start + 1 : start;
+        if (!IsMove(body[call + 1], y0, x0)
+            || body[argument] is not
+            {
+                Definition.Opcode: Move,
+                Operands: [var source, { Kind: BeamOperandParameters.X, TypeIndex: null } register]
+            } || source != y0 || register.Value < 2 || register.Value >= arity.Value
+            || (original ? !CanRelocateAcrossPackedCall(body[call])
+                : !IsMove(body[start + 1], x0, y0) || !IsMove(body[start + 2], y0, x1)))
+        {
+            return false;
+        }
+
+        int independent = start + (original ? 2 : 3);
+        int load = independent;
+        while (load < call && body[load] is
+            { Definition.Opcode: Move, Operands: [var constant, { Kind: BeamOperandParameters.X } destination] }
+            && (IsFrameCopyLiteral(constant) || constant.Kind == BeamOperandParameters.Nil)
+            && destination.Value > 1 && destination.Value < arity.Value && destination != register)
+        {
+            load++;
+        }
+
+        if (load >= call || !IsMove(body[load], y1, x0)
+            || !Enumerable.Range(load + 1, call - load - 1).All(i => body[i].Definition.Opcode == Line))
+        {
+            return false;
+        }
+
+        // Assign the long-lived value to the upper slot. When the dynamic
+        // result survives, X1 first holds the old owner, closing the parallel
+        // copy with a swap. Otherwise preserve the original low root.
+        output.Write(code.Span[copied..body[start].Offset]);
+        if (!original)
+        {
+            MoveRegister(y1, x1);
+            MoveRegister(x0, y1);
+        }
+
+        MoveRegister(y0, register);
+        if (original)
+        {
+            MoveRegister(x0, x1);
+        }
+
+        output.Write(code.Span[body[independent].Offset..body[load].Offset]);
+        if (original)
+        {
+            MoveRegister(y1, x0);
+            MoveRegister(y0, y1);
+        }
+        else
+        {
+            output.WriteByte(Swap);
+            WriteRegister(output, x0);
+            WriteRegister(output, x1);
+        }
+
+        output.WriteByte(TrimFrame);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+        output.Write(code.Span[body[load + 1].Offset..body[release].Offset]);
+        output.WriteByte(Deallocate);
+        BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+        copied = body[release + 1].Offset;
+
+        return true;
+
+        void MoveRegister(BeamOperand from, BeamOperand to)
+        {
+            output.WriteByte(Move);
+            WriteRegister(output, from);
+            WriteRegister(output, to);
         }
     }
 
