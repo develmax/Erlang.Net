@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=singleton_choice,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{tag,[3]}=M:pair({tag,3},[]),{tag,a}=M:pair({tag,[a]},unwrap),{x,[a]}=M:pair({x,[a]},unwrap),
+{tag,[a,b]}=M:pair({tag,[a,b]},unwrap),{tag,[3|a]}=M:pair({tag,[3|a]},unwrap),
+{q,k,[2],y,z}=M:fields({q,k,2,y,z},[]),{q,k,2,y,z}=M:fields({q,k,[2],y,z},unwrap),
+{q,k,[a],y,z}=M:fields({q,k,[a],y,z},unwrap),[{tag,[3]},x]=M:fields([{tag,3},x],[]),
+x=M:fields(x,[]),[]=M:fields([],unwrap),io:format("ok~n"),halt().

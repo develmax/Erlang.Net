@@ -56,11 +56,224 @@ internal sealed partial class BeamModuleCompiler
             return EmitBranchCall(binding.Call, previous);
         }
 
+        private sealed record SingletonColumn(
+            int Arity,
+            int Index,
+            Atom? Tag,
+            bool CheckItem
+        );
+
+        // For a pair rebuilt from its literal key, propagate that key
+        // through the alias. For a wider tuple the original argument
+        // must survive the nonempty, singleton and element tests.
+        private SingletonColumn? ReadSingletonColumn(Clause clause, bool wrap)
+        {
+            if (clause.Patterns is not [var pattern, _])
+            {
+                return null;
+            }
+
+            Erlang.Pattern.Tuple tuple;
+            Expr value;
+            int index;
+            Atom? tag = null;
+            if (pattern is Erlang.Pattern.Tuple { Items: [AliasPattern key, _] } pair
+                && TryReadPatternAlias(key, out var variable, out var literal)
+                && literal is Erlang.Pattern.Literal { Value: Atom atom }
+                && clause.Body is Expr.Tuple { Items: [Expr.Variable result, var item] }
+                && variable.Name == result.Name && !IsWildcard(variable))
+            {
+                index = 1;
+                tuple = pair;
+                tag = atom;
+                value = item;
+            }
+            else if (pattern is AliasPattern root && TryReadPatternAlias(root, out var input, out var shape)
+                && shape is Erlang.Pattern.Tuple fields && !IsWildcard(input)
+                && clause.Body is Expr.Call
+                {
+                    Function: AutoImportNames.Setelement,
+                    Arguments: [Expr.Literal { Value: Integer position }, Expr.Variable previous, var replacement]
+                } call
+                && owner.ResolvesErlangBif(call) && previous.Name == input.Name
+                && position.Value > 0 && position.Value <= fields.Items.Count)
+            {
+                index = (int)position.Value - 1;
+                tuple = fields;
+                value = replacement;
+                for (int i = 0; i < fields.Items.Count; i++)
+                {
+                    if (i != index && !IsEffectWildcard(fields.Items[i]))
+                    {
+                        return null;
+                    }
+                }
+            }
+            else
+            {
+                return null;
+            }
+
+            if (!HasIndependentInputs(clause, out _))
+            {
+                return null;
+            }
+
+            var field = tuple.Items[index];
+            if (wrap)
+            {
+                if (value is not Expr.List { Items: [var only], Tail: null })
+                {
+                    return null;
+                }
+                value = only;
+            }
+            else
+            {
+                if (field is not Erlang.Pattern.List { Items: [var only], Tail: null })
+                {
+                    return null;
+                }
+                field = only;
+            }
+
+            if (field is not Erlang.Pattern.Variable element || IsWildcard(element)
+                || value is not Expr.Variable read || read.Name != element.Name
+                || (wrap || clause.Guard is not null) && (clause.Guard is not { } guard
+                    || !IsUnaryEntryTest(guard, AutoImportNames.IsInteger, element)))
+            {
+                return null;
+            }
+
+            return new(
+                tuple.Items.Count,
+                index,
+                tag,
+                clause.Guard is not null
+            );
+        }
+
+        private bool TryEmitSingletonAlternatives(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
+                || function.IsInlineFailure || function.Arity != 2 || function.Clauses.Count is not (3 or 4)
+                || function.Clauses[^1] is not { Guard: null, Patterns: [Erlang.Pattern.Variable original, var ignored], Body: Expr.Variable same }
+                || original.Name != same.Name || !DistinctBindings(original)
+                || !(IsEffectWildcard(ignored) || ignored is Erlang.Pattern.Variable other && other.Name != original.Name)
+                || !IsEmptyListPattern(function.Clauses[0].Patterns[1])
+                || function.Clauses[1].Patterns[1] is not Erlang.Pattern.Literal { Value: Atom mode }
+                || ReadSingletonColumn(function.Clauses[0], true) is not { } column
+                || ReadSingletonColumn(function.Clauses[1], false) is not { } singleton
+                || (singleton with { CheckItem = true }) != column || column.Tag is null && !singleton.CheckItem)
+            {
+                return false;
+            }
+
+            if (function.Clauses.Count == 4)
+            {
+                if (function.Clauses[2] is not { Guard: null, Patterns: [AliasPattern alias, Erlang.Pattern.Variable option], Body: Expr.Call map }
+                    || !TryReadPatternAlias(alias, out var input, out var list)
+                    || list is not Erlang.Pattern.List { Items: [var head], Tail: { } rest }
+                    || !IsEffectWildcard(head) || !IsEffectWildcard(rest) || !DistinctBindings(input, option)
+                    || !MatchesVariables(map.Arguments, input, option) || !HasOrdinaryClosedTryTarget(map))
+                {
+                    return false;
+                }
+
+                int tuple = Label();
+                owner.EmitNonemptyList(0, tuple);
+                EmitTerminalCallTail(
+                    map,
+                    null,
+                    false,
+                    0
+                );
+                Mark(tuple);
+            }
+
+            int unwrap = Label();
+            int finish = Label();
+            if (column.Tag is { } tag)
+            {
+                EmitDetailRecordTest(
+                    0,
+                    column.Arity,
+                    tag,
+                    finish
+                );
+            }
+            else
+            {
+                EmitTupleArityGuard(0, column.Arity, finish);
+            }
+
+            owner.EmitTuplePart(0, column.Index, 2);
+            owner.EmitNilTest(XRegisterTag, 1, unwrap);
+            owner.Op(IsInteger, LabelTag, unwrap);
+            owner.Operand(XRegisterTag, 2);
+            int words = column.Arity + 1;
+            EmitOwnedRecordHeap(words + ConsHeapWords, 3);
+            int destination = column.Tag is null ? 1 : 0;
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 2), null, destination);
+            EmitResult(destination, ConsTypeBits);
+
+            Mark(unwrap);
+            owner.EmitNonemptyList(2, finish);
+            owner.EmitListParts(
+                2,
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                2
+            );
+            owner.EmitNilTest(XRegisterTag, 2, finish);
+            EmitColumnComparison(1, mode, finish);
+            if (singleton.CheckItem)
+            {
+                owner.Op(IsInteger, LabelTag, finish);
+                owner.Operand(XRegisterTag, 3);
+            }
+            EmitOwnedRecordHeap(words, 4);
+            EmitResult(3, IntegerTypeBits);
+            Mark(finish);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitResult(int register, int type)
+            {
+                if (column.Tag is { } key)
+                {
+                    EmitTaggedValue(key, register, 0);
+                }
+                else
+                {
+                    // A successful integer test makes the new cons
+                    // disjoint from the old field in the wrapping arm.
+                    string hint = type == ConsTypeBits ? RecordCopyHint : ReuseRecordUpdateHint;
+                    owner.Op(UpdateRecord, AtomTag, owner.Intern(hint));
+                    owner.Operand(BeamWire.UnsignedTag, column.Arity);
+                    owner.EmitTypedRegister(0, TupleTypeBits);
+                    owner.Operand(XRegisterTag, 0);
+                    owner.instructions.WriteByte(ExtendedListOperand);
+                    owner.Operand(BeamWire.UnsignedTag, 2);
+                    owner.Operand(BeamWire.UnsignedTag, column.Index + 1);
+                    owner.EmitTypedRegister(register, type);
+                }
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
         private bool TryEmitAliasedOptions(FunctionDefinition function, int failure)
         {
             if (recursiveClosure is not null)
             {
                 return false;
+            }
+
+            if (TryEmitSingletonAlternatives(function))
+            {
+                return true;
             }
 
             if (function.Arity == 1)

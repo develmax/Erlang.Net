@@ -18712,6 +18712,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSingletonConversion = "Share tuple tests across singleton alternatives and retain guarded conversion failure.";
+
+    private static void VerifySingletonConversion()
+    {
+        const string source = """
+            -module(singleton_choice).
+            -export([pair/2,fields/2]).
+            pair({tag=K,N},[]) when is_integer(N) -> {K,[N]};
+            pair({tag=K,[N]},unwrap) -> {K,N};
+            pair(T,_) -> T.
+            fields({_,_,N,_,_}=Row,[]) when is_integer(N) -> setelement(3,Row,[N]);
+            fields({_,_,[N],_,_}=Row,unwrap) when is_integer(N) -> setelement(3,Row,N);
+            fields([_|_]=Rows,K) -> [pair(T,K) || T <- Rows];
+            fields(T,_) -> T.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "singleton_choice.erl"));
+        var body = Body("pair");
+        if (body.Count(op => Opcode(op) == IsTaggedTuple) != 1
+            || Body("fields").Count(op => Opcode(op) == UpdateRecord) != 2
+            || Body("fields").Count(op => Opcode(op) == IsInteger) != 2)
+        {
+            throw new InvalidOperationException(WrongSingletonConversion);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSingletonConversion);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26371,6 +26406,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGatedRowUpdate();
         VerifyEventMatrix();
         VerifyLiftedDefinitionOrder();
+        VerifySingletonConversion();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
