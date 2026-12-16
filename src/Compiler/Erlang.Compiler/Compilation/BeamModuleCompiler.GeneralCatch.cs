@@ -1089,8 +1089,8 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
+                    {
+                        Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
                     Pattern.Variable data, Pattern.Variable extra], Body: Expr.Sequence
                     {
                         Items: [Expr.Match { Pattern: Pattern.Tuple tuple, Value: Expr.Variable origin } match, ..,
@@ -1116,7 +1116,7 @@ internal sealed partial class BeamModuleCompiler
                             }, ..]
                         } choice]
                     } sequence
-                }]
+                    }]
                 || sequence.Items.Skip(1).SkipLast(3).Any(item => item is not Expr.Literal)
                 || tuple.Items is not [Pattern.Literal { Value: Atom record }, ..]
                 || tuple.Items.Skip(1).Any(item => item is not Erlang.Pattern.Variable)
@@ -2123,34 +2123,436 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private bool TryEmitWrappedCatchChoice(FunctionDefinition function)
+        private sealed record CaughtProductArm(Atom Tag, Term? Test, CallArgumentConstructions Build);
+
+        // Split the tuple column by arity before selecting by tag. A
+        // rejected tag must leave the complete value available in X0.
+        // Extract the payload once when every pair arm inspects it.
+        private bool TryEmitCaughtProducts(FunctionDefinition function)
         {
-            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
-                || function.Clauses is not [
+            if (function.Clauses is not [
                 {
-                    Guard: null, Patterns: var args,
+                    Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable module, Pattern.Variable right],
                     Body: Expr.Case
                     {
-                        Value: Expr.Catch { Operand: Expr.Tuple { Items: [Expr.Literal { Value: Atom wrapped }, Expr.Call invoke] } },
-                        Clauses: [
-                        {
-                            Guard: null, Patterns: [Erlang.Pattern.Tuple
-                            {
-                                Items: [
-                                        Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable item]
-                            }], Body: var result
-                        },
-                        {
-                            Guard: null, Patterns: [Erlang.Pattern.Tuple
-                            {
-                                Items: [
-                                        Erlang.Pattern.Literal { Value: Atom other }, Erlang.Pattern.Variable value]
-                            }], Body: Expr.Call propagate
-                        },
-                        { Guard: null, Patterns: [var alternative], Body: var action },
-                        { Guard: null, Patterns: [Erlang.Pattern.Variable unhandled], Body: Expr.Call rethrow }]
+                        Value: Expr.Catch { Operand: Expr.Call invoke },
+                        Clauses: [.., { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Tuple fallback }] arms
                     }
                 }]
+                || !DistinctBindings(
+                    left,
+                    module,
+                    right,
+                    other
+                ) || arms.Count < 5
+                || ReadColumnApply(invoke, module) is not { } apply || !MatchesVariables(apply.Args, left, right))
+            {
+                return false;
+            }
+
+            var saved = new Dictionary<string, int> { [left.Name] = 2, [module.Name] = 1, [right.Name] = 0 };
+            var results = new List<CaughtProductArm>();
+            Atom? identity = null;
+            foreach (Clause arm in arms.SkipLast(1))
+            {
+                if (arm is not { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } pattern], Body: Expr.Tuple value })
+                {
+                    return false;
+                }
+                if (pattern.Items.Count == 3 && pattern.Items[1] is Pattern.Variable a && pattern.Items[2] is Pattern.Variable b
+                    && identity is null && DistinctBindings(
+                        left,
+                        module,
+                        right,
+                        a,
+                        b
+                    ) && ReturnsMatchedValue(pattern, value))
+                {
+                    identity = tag;
+                    continue;
+                }
+
+                var inputs = new Dictionary<string, int>();
+                Term? test = null;
+                if (pattern.Items.Count != 2 || results.Any(row => row.Tag.Equals(tag)))
+                {
+                    return false;
+                }
+                if (pattern.Items[1] is Pattern.Variable variable && DistinctBindings(
+                    left,
+                    module,
+                    right,
+                    variable
+                ))
+                {
+                    inputs.Add(variable.Name, 2);
+                }
+                else if (pattern.Items[1] is Pattern.Literal literal)
+                {
+                    test = literal.Value;
+                }
+                else
+                {
+                    return false;
+                }
+
+                if (ReadCallArgumentConstructions(
+                    [value],
+                    -1,
+                    saved,
+                    inputs: inputs
+                ) is not { } build || test is null && build.Live != 3)
+                {
+                    return false;
+                }
+                results.Add(new(tag, test, build));
+            }
+
+            if (identity is null || ReadCallArgumentConstructions(
+                [fallback],
+                -1,
+                saved,
+                inputs: new Dictionary<string, int> { [other.Name] = 0 }
+            ) is not { } reject)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int triple = Label();
+            int pair = Label();
+            int miss = Label();
+            EmitFrameAllocation(3, 4);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            EnterCatch(3, handler);
+            owner.EmitConstant(apply.Method, 3);
+            owner.Op(Swap, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            EmitPreparedApply(
+                invoke,
+                2,
+                null,
+                location
+            );
+            EndCatch(3, handler);
+            owner.EmitTupleArityDispatch(miss, [(2, pair), (3, triple)]);
+            Mark(triple);
+            owner.EmitTuplePart(0, 0, 1);
+            EmitColumnComparison(1, identity, miss);
+            owner.EmitFrameReturn(4);
+            Mark(pair);
+            EmitMailboxFields(2, keepMessage: true);
+            var columns = results.OrderBy(r => r.Tag, Comparer<Atom>.Create(AtomDispatchOrder.Compare))
+                .Select(row => (Row: row, Target: Label())).ToArray();
+            owner.Op(SelectValue, XRegisterTag, 1);
+            owner.EmitMembershipSelectTable(miss, columns.Select(col => ((Term)col.Row.Tag, col.Target)).ToArray());
+            foreach (var (row, target) in columns.Reverse())
+            {
+                Mark(target);
+                if (row.Test is { } test)
+                {
+                    EmitColumnComparison(2, test, miss);
+                }
+                EmitCallArgumentConstructions(row.Build, -1);
+                owner.EmitFrameReturn(4);
+            }
+            Mark(miss);
+            EmitCallArgumentConstructions(reject, -1);
+            owner.EmitFrameReturn(4);
+
+            return true;
+        }
+
+        // A caught call produces the notification as well as the value
+        // returned by the continuation. Keep that value in the consumed
+        // catch slot instead of spilling all original arguments.
+        private bool TryEmitCaughtNotification(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.Variable tag, Pattern.Variable to, Pattern.Variable a, Pattern.Variable b, Pattern.Variable c,
+                    Pattern.Variable d, Pattern.Variable e],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Catch { Operand: Expr.Call invoke },
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom ok }, Pattern.Variable pid, Pattern.Variable state] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Send, Left: Expr.Variable recipient,
+                                    Right: Expr.Tuple
+                                    {
+                                        Items: [Expr.Variable token, Expr.Tuple
+                                        {
+                                            Items: [Expr.Literal reply, Expr.Call { Function: AutoImportNames.Self, Arguments: [], DynamicRemote: false } self]
+                                        }]
+                                    }
+                                } send,
+                            Expr.Call loop]
+                            }
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable other],
+                            Body: Expr.Binary
+                            {
+                                Operator: ErlangOperators.Send, Left: Expr.Variable target,
+                                Right: Expr.Tuple { Items: [Expr.Variable key, Expr.Variable result] }
+                            } propagate
+                        }]
+                    }
+                }]
+                || !DistinctBindings(
+                    tag,
+                    to,
+                    a,
+                    b,
+                    c,
+                    d,
+                    e,
+                    pid,
+                    state
+                ) || !DistinctBindings(
+                    tag,
+                    to,
+                    a,
+                    b,
+                    c,
+                    d,
+                    e,
+                    other
+                )
+                || !MatchesVariables(
+                    invoke.Arguments,
+                    a,
+                    b,
+                    c,
+                    d,
+                    e
+                ) || !HasOrdinaryClosedTryTarget(invoke)
+                || !MatchesVariables(
+                    loop.Arguments,
+                    to,
+                    pid,
+                    b,
+                    state
+                ) || !HasOrdinaryClosedTryTarget(loop)
+                || !owner.ResolvesErlangBif(self) || to.Name != recipient.Name || target.Name != to.Name
+                || key.Name != tag.Name || token.Name != tag.Name || result.Name != other.Name)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int fail = Label();
+            EmitFrameAllocation(7, 4);
+            SaveOutgoingX(3, 0);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            EnterCatch(3, handler);
+            CopyColumnX(3, 1);
+            CopyColumnX(5, 3);
+            CopyColumnX(2, 0);
+            CopyColumnX(4, 2);
+            CopyColumnX(6, 4);
+            var at = EmitBranchCall(invoke, location);
+            EndCatch(3, handler);
+            SaveOutgoingX(0, 3);
+            owner.Op(IsTaggedTuple, LabelTag, fail);
+            owner.Operand(YRegisterTag, 3);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.LiteralOperand(ok);
+            EmitOwnedRecordHeap(6, 0);
+            EmitReceiverSelf(0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(reply.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            var live = new Dictionary<string, int> { [b.Name] = 0, [to.Name] = 1, [state.Name] = 3 };
+            int frame = CompactCallSlots(live, 4);
+            ReloadOutgoingY(live[to.Name], 0);
+            owner.EmitArithmeticLine(send.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+            EmitSavedRecordField(live[state.Name], 1, 1);
+            EmitSavedRecordField(live[state.Name], 2, 3);
+            ReloadOutgoingY(live[b.Name], 2);
+            ReloadOutgoingY(live[to.Name], 0);
+            EmitTailLocal(owner.LocalCallTarget(loop.Function, 4, entries[(loop.Function, 4)]), 4, frame);
+            Mark(fail);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(YRegisterTag, 3);
+            ReloadOutgoingY(1, 0);
+            owner.EmitArithmeticLine(propagate.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+            owner.EmitFrameReturn(4);
+
+            return true;
+        }
+
+        private bool TryEmitRetainedProduct(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable type, Pattern.Variable module, Pattern.Variable argument, Pattern.Variable first, Pattern.Variable last],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call open,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable item, Pattern.Variable value] } pattern],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Call { DynamicRemote: false, Function: AutoImportNames.Link } link,
+                            Expr.Case
+                                {
+                                    Value: Expr.Call invoke,
+                                    Clauses: [
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom accepted }], Body: Expr.Tuple rebuilt },
+                                    {
+                                        Guard: null, Patterns: [Pattern.Variable error],
+                                        Body: Expr.Sequence
+                                        {
+                                            Items: [Expr.Call { DynamicRemote: false, Function: AutoImportNames.Unlink } unlink, Expr.Variable result]
+                                        }
+                                    }]
+                                }]
+                            }
+                        },
+                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable same }]
+                    }
+                }]
+                || !DistinctBindings(
+                    type,
+                    module,
+                    argument,
+                    first,
+                    last,
+                    item,
+                    value,
+                    error
+                )
+                || !DistinctBindings(
+                    type,
+                    module,
+                    argument,
+                    first,
+                    last,
+                    other
+                ) || same.Name != other.Name || result.Name != error.Name
+                || !MatchesVariables(
+                    open.Arguments,
+                    type,
+                    module,
+                    argument
+                ) || !HasOrdinaryClosedTryTarget(open)
+                || !MatchesVariables(link.Arguments, item) || !owner.ResolvesErlangBif(link)
+                || !MatchesVariables(
+                    invoke.Arguments,
+                    first,
+                    type,
+                    last
+                ) || !TryResolveOrdinaryCallTarget(invoke, out _)
+                || !MatchesVariables(unlink.Arguments, item) || !owner.ResolvesErlangBif(unlink)
+                || !ReturnsMatchedValue(pattern, rebuilt)
+                || !localFunctions[(open.Function, 3)].Clauses.All(arm => TaggedAtArity(arm.Body)))
+            {
+                return false;
+            }
+
+            int otherResult = Label();
+            int failure = Label();
+            EmitFrameAllocation(5, 5);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(4, 2);
+            SaveOutgoingX(3, 3);
+            SaveOutgoingX(0, 4);
+            var at = EmitBranchCall(open, location);
+            SaveOutgoingX(0, 1);
+            owner.Op(TestArity, LabelTag, otherResult);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 3);
+            owner.Op(GetTupleElement, XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            ReloadOutgoingY(0, 0);
+            at = EmitBranchCall(link, at);
+            ReloadOutgoingY(2, 2);
+            ReloadOutgoingY(4, 1);
+            ReloadOutgoingY(3, 0);
+            EmitFrameInitialization(2, 5);
+            at = EmitBranchCall(invoke, at);
+            SaveOutgoingX(0, 4);
+            EmitColumnComparison(0, accepted, failure);
+            ReloadOutgoingY(1, 0);
+            owner.EmitFrameReturn(5);
+            Mark(failure);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(4, 1);
+            EmitBranchCall(unlink, at);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(otherResult);
+            owner.EmitFrameReturn(5);
+
+            return true;
+
+            // Arity alone discriminates the desired tag only if the
+            // producer returns tuples on every normal edge.
+            bool TaggedAtArity(Expr expression) => expression switch
+            {
+                Expr.Tuple tuple => tuple.Items.Count != pattern.Items.Count
+                    || tuple.Items[0] is Expr.Literal { Value: Atom name } && name.Equals(tag),
+                Expr.Case choice => choice.Clauses.All(arm => TaggedAtArity(arm.Body)),
+                Expr.Sequence { Items: [.., var final] } => TaggedAtArity(final),
+                _ => owner.IsKnownNonreturningLocalResult(expression)
+            };
+        }
+
+        private bool TryEmitWrappedCatchChoice(FunctionDefinition function)
+        {
+            if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && (TryEmitCaughtProducts(function) || TryEmitRetainedProduct(function) || TryEmitCaughtNotification(function)))
+            {
+                return true;
+            }
+
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: var args,
+                        Body: Expr.Case
+                        {
+                            Value: Expr.Catch { Operand: Expr.Tuple { Items: [Expr.Literal { Value: Atom wrapped }, Expr.Call invoke] } },
+                            Clauses: [
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                {
+                                    Items: [
+                                        Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable item]
+                                }], Body: var result
+                            },
+                            {
+                                Guard: null, Patterns: [Erlang.Pattern.Tuple
+                                {
+                                    Items: [
+                                        Erlang.Pattern.Literal { Value: Atom other }, Erlang.Pattern.Variable value]
+                                }], Body: Expr.Call propagate
+                            },
+                            { Guard: null, Patterns: [var alternative], Body: var action },
+                            { Guard: null, Patterns: [Erlang.Pattern.Variable unhandled], Body: Expr.Call rethrow }]
+                        }
+                    }]
                 || args.Count == 0 || args.Any(p => p is not Erlang.Pattern.Variable) || !wrapped.Equals(tag)
                 || AtomDispatchOrder.Compare(tag, other) <= 0 || !TryResolveOrdinaryCallTarget(invoke, out _)
                 || !MatchesVariables(propagate.Arguments, value) || !TryResolveOrdinaryCallTarget(propagate, out var rejected, true)

@@ -1,5 +1,7 @@
 # Next steps
 
+Check protected dynamic error reports and record field receivers. [Validation](validation/part-2430-caught-groups/README.md).
+
 Check caught callbacks and the lifetime of retained state. [Validation](validation/part-2429-dual-marker/README.md).
 
 Check the marker lifetime for two different correlation references. [Validation](validation/part-2428-mail-columns/README.md).

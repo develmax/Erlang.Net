@@ -19049,6 +19049,63 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaughtGroups = "Retain caught tuple projections across dispatch and callback exits.";
+
+    private static void VerifyCaughtGroups()
+    {
+        const string source = """
+            -module(caught_groups).
+            -export([run/7,acquire/5,open/3,begin_op/2,effect/3]).
+            run(Tag,From,T,M,A,P,L) ->
+                case catch acquire(T,M,A,P,L) of
+                    {ready,Pid,State} ->
+                        From ! {Tag,{ready,self()}},
+                        loop(From,Pid,M,State);
+                    E -> From ! {Tag,E}
+                end.
+            loop(F,P,M,S) -> {F,P,M,S}.
+            acquire(T,M,A,P,L) ->
+                case open(T,M,A) of
+                    {ready,Pid,State} ->
+                        link(Pid),
+                        case caught_groups:effect(P,T,L) of
+                            pass -> {ready,Pid,State};
+                            E -> unlink(Pid),E
+                        end;
+                    Err -> Err
+                end.
+            open(T,M,A) ->
+                case catch M:begin_op(T,A) of
+                    {ready,Pid} -> {ready,Pid,[]};
+                    {ready,Pid,S} -> {ready,Pid,S};
+                    {bad,R} -> {bad,{R,{M,begin_op,[T,A]}}};
+                    {'EXIT',normal} -> {bad,{{'EXIT',normal},{M,begin_op,[T,A]}}};
+                    Other -> {bad,{wrong,{{M,begin_op,[T,A]},Other}}}
+                end.
+            begin_op(stop,_) -> exit(normal);
+            begin_op(_,X) -> X.
+            effect(X,_,_) -> X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "caught_groups.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4)
+            || Body("acquire").Any(op => Opcode(op) == IsTaggedTuple)
+            || Body("open").Count(op => Opcode(op) == GetTupleElement) != 3)
+        {
+            throw new InvalidOperationException(WrongCaughtGroups);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCaughtGroups);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26715,6 +26772,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldColumns();
         VerifyMailColumns();
         VerifyDualMarker();
+        VerifyCaughtGroups();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

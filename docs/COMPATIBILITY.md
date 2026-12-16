@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2430 checks the following behavior. Exercise two tuple arities, a thrown exit, unexpected return, linked callback success, cleanup and both notification paths. Separately check get_child/1 and stop/1 in fresh VMs. [Validation](validation/part-2430-caught-groups/README.md).
+
 Part 2429 checks the following behavior. Both isolated processes respond to requests and exercise the dead process path. The independent fixture preserves unrelated messages and checks for stray DOWN notifications after cancellation. [Validation](validation/part-2429-dual-marker/README.md).
 
 Part 2428 checks the following behavior. Exercise a spawned reply, failed element test, state replacement, forwarded message and stop. Independently load both application_master images and call get_child/1 and stop/1 with a responding and a dead process. [Validation](validation/part-2428-mail-columns/README.md).

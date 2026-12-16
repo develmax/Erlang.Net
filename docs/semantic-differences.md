@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2430. start_it_new/7 start_supervisor/3 start_the_app/5 now matches in the normalized comparison. [Validation](validation/part-2430-caught-groups/README.md).
+
 Part 2429. call/2 now matches in the normalized comparison. [Validation](validation/part-2429-dual-marker/README.md).
 
 Part 2428. init_loop/4 start_it/2 terminate_loop/2 now matches in the normalized comparison. [Validation](validation/part-2428-mail-columns/README.md).
