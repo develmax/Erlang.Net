@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2452 matched 403/679 normalized functions, 1/24 files plus 31/31 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2452-tuple-list-omission/README.md).
+
 Part 2451 matched 402/679 normalized functions, 1/24 files plus 127/127 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2451-list-products/README.md).
 
 Part 2450 matched 401/679 normalized functions, 0/24 files plus 38/38 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2450-arity-products/README.md).

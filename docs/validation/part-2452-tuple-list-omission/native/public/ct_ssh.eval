@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=ct_ssh,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ok=logger:set_primary_config(level,none),
+{Dead,Ref}=spawn_monitor(fun()->ok end),receive {'DOWN',Ref,process,Dead,_}->ok end,
+1=erlang:trace_pattern({M,mod,1},[{'_',[],[{return_trace}]}],[local]),
+lists:foreach(fun({Cmd,Expected})->
+ P=spawn(fun()->receive go->catch M:handle_msg(Cmd,{state,Dead,sftp,local}) end end),
+ 1=erlang:trace(P,true,[call]),P!go,
+ receive {trace,P,return_from,{M,mod,1},Expected}->ok after 2500->exit(no_return) end
+end,[{{read_file,Dead,<<"name">>},{read_file,<<"name">>}},{{read,Dead,handle,31},{read,handle,31}}]),
+io:format("ok~n"),halt().

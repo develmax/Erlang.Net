@@ -20154,6 +20154,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTupleSlice = "Keep the full tuple conversion on failure and extract only the live tail.";
+
+    private static void VerifyTupleSlice()
+    {
+        const string source = """
+            -module(tuple_slice).
+            -export([run/1,many/1,open/1,escape/0]).
+            many({k0,_,_}=T) -> broad(T);
+            many({k1,_,_}=T) -> broad(T);
+            many({k2,_,_}=T) -> broad(T);
+            many({k3,_,_}=T) -> broad(T);
+            many({k4,_,_}=T) -> broad(T);
+            many({k5,_,_}=T) -> broad(T);
+            many({k6,_,_}=T) -> broad(T);
+            many({k7,_,_}=T) -> broad(T);
+            many({k8,_,_}=T) -> broad(T);
+            many({k9,_,_}=T) -> broad(T);
+            many({k10,_,_}=T) -> broad(T);
+            many({k11,_,_}=T) -> broad(T);
+            many({k12,_,_}=T) -> broad(T);
+            many({k13,_,_}=T) -> broad(T).
+            broad(T) ->
+                [H,_Gone|R]=tuple_to_list(T),
+                list_to_tuple([H|R]).
+            run({a,_}=T) -> slice(T);
+            run({b,_,_}=T) -> slice(T);
+            run({c,_,_,_}=T) -> slice(T).
+            slice(T) ->
+                [H,_Gone|R]=tuple_to_list(T),
+                list_to_tuple([H|R]).
+            open(T) ->
+                [H,_Gone|R]=tuple_to_list(T),
+                list_to_tuple([H|R]).
+            escape() -> fun indirect/1.
+            indirect(T) ->
+                [H,_Gone|R]=tuple_to_list(T),
+                list_to_tuple([H|R]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tuple_slice.erl"));
+        var body = Body("broad");
+        if (body.Count(op => Opcode(op) == IsNonemptyList) != 1
+            || !body.Any(op => Opcode(op) == GetTail)
+            || new[] { "slice", "open", "indirect" }.Any(name =>
+                Body(name).Count(op => Opcode(op) == IsNonemptyList) != 2
+                || !Body(name).Any(op => Opcode(op) == GetTail)))
+        {
+            throw new InvalidOperationException(WrongTupleSlice);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTupleSlice);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27842,6 +27902,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyEffectResults();
         VerifyTupleRoutes();
         VerifyListProducts();
+        VerifyTupleSlice();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

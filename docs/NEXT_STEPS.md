@@ -1,5 +1,7 @@
 # Next steps
 
+Group repeated tagged options and prove accumulator survival through the callback. [Validation](validation/part-2452-tuple-list-omission/README.md).
+
 Compare the next closest module and preserve any remaining chunk differences. [Validation](validation/part-2451-list-products/README.md).
 
 Use caller proofs of nonempty proper lists to schedule tagged record construction. [Validation](validation/part-2450-arity-products/README.md).

@@ -6,9 +6,129 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // beam_types:jts_records/4 keeps small sets of record alternatives.
+        // tuple_to_list/1 only returns a proven cons for a single tuple type
+        // whose lower bound on the arity is positive.
+        private bool ConvertsNonemptyTuple(FunctionDefinition function)
+        {
+            const int tupleSetLimit = 12;
+            var records = new HashSet<(int, Atom)>();
+            bool general = false;
+            if (!HasOnlyLocalCalls(function, 1, Check))
+            {
+                return false;
+            }
+
+            return general || records.Count == 1 || records.Count > tupleSetLimit;
+
+            bool Check(FunctionDefinition caller, Expr.Call call)
+            {
+                if (call.Arguments is not [Expr.Variable argument])
+                {
+                    return false;
+                }
+
+                foreach (Clause row in caller.Clauses)
+                {
+                    if (!ContainsDirectUse(row.Body, call))
+                    {
+                        continue;
+                    }
+
+                    foreach (var pattern in row.Patterns)
+                    {
+                        if (pattern is not AliasPattern alias || !TryReadPatternAlias(alias, out var variable, out var shape)
+                            || IsWildcard(variable) || variable.Name != argument.Name
+                            || shape is not Pattern.Tuple { Items.Count: > 0 } tuple)
+                        {
+                            continue;
+                        }
+
+                        if (HasTupleTag(tuple, out var tag))
+                        {
+                            records.Add((tuple.Items.Count, tag));
+                        }
+                        else
+                        {
+                            general = true;
+                        }
+
+                        return true;
+                    }
+
+                    return false;
+                }
+
+                return false;
+            }
+        }
+
+        private bool TryEmitTupleListOmission(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity))
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable input],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match
+                            {
+                                Pattern: Pattern.List { Items: [Pattern.Variable head, Pattern.Variable skipped], Tail: Pattern.Variable rest },
+                                Value: Expr.Call { DynamicRemote: false, Function: AutoImportNames.TupleToList, Arguments: [Expr.Variable source] } unpack
+                            } match,
+                            Expr.Call
+                            {
+                                DynamicRemote: false, Function: AutoImportNames.ListToTuple, Arguments: [
+                                Expr.List { Items: [Expr.Variable first], Tail: Expr.Variable suffix }
+                            ]
+                            } pack
+                        ]
+                        }
+                    }]
+                || !DistinctBindings(input, head, rest) || !IsWildcard(skipped) && !DistinctBindings(
+                    input,
+                    head,
+                    rest,
+                    skipped
+                )
+                || source.Name != input.Name || first.Name != head.Name || suffix.Name != rest.Name
+                || !owner.ResolvesErlangBif(unpack) || !owner.ResolvesErlangBif(pack))
+            {
+                return false;
+            }
+
+            bool cons = ConvertsNonemptyTuple(function);
+            int failure = Label();
+            EmitFrameAllocation(1, 0);
+            var at = EmitBranchCall(unpack with { Module = ErlangModuleNames.Module }, location);
+            if (!cons)
+            {
+                EmitProjectionTest(IsNonemptyList, 0, failure);
+            }
+
+            EmitProductCellRead(0, 1, 2);
+            EmitProjectionTest(IsNonemptyList, 2, failure);
+            EmitOwnedRecordHeap(ConsHeapWords, 3);
+            owner.Op(GetTail, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.instructions.WriteByte(PutList);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitBranchTail(pack with { Module = ErlangModuleNames.Module }, 0, at);
+
+            Mark(failure);
+            owner.EmitLine(match.SourceLine == 0 ? at : new BeamSourceLocation(match.PreprocessorFile, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
         private bool TryEmitClosedTupleInputForwarding(FunctionDefinition function)
         {
-            if (TryEmitPrivateTupleChoice(function))
+            if (TryEmitTupleListOmission(function) || TryEmitPrivateTupleChoice(function))
             {
                 return true;
             }
