@@ -1,5 +1,7 @@
 # Next steps
 
+Check guarded tuple selection and ordered formatting calls. [Validation](validation/part-2414-nested-lookups/README.md).
+
 Check nested lookup continuations and shared case results. [Validation](validation/part-2413-mapped-pairs/README.md).
 
 Rank allocations around nested report and error calls. [Validation](validation/part-2412-projected-fields/README.md).

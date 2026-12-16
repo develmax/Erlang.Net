@@ -1,0 +1,157 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+      "Status": "Passed",
+      "Milliseconds": 4512
+    },
+    {
+      "Name": "compiler/beam/lifts-relaxed-list-pattern-generators",
+      "Status": "Passed",
+      "Milliseconds": 220
+    },
+    {
+      "Name": "compiler/beam/lifts-constructed-list-generator-inputs",
+      "Status": "Passed",
+      "Milliseconds": 207
+    },
+    {
+      "Name": "compiler/beam/lifts-strict-list-generators-with-ordered-siblings",
+      "Status": "Passed",
+      "Milliseconds": 219
+    },
+    {
+      "Name": "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+      "Status": "Passed",
+      "Milliseconds": 216
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "compiler/beam/lifts-single-strict-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "compiler/beam/conditional-list-generator-uses-own-recursion",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper",
+      "Status": "Passed",
+      "Milliseconds": 234
+    },
+    {
+      "Name": "compiler/beam/proves-bound-list-inputs-before-effect-mappers",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-immediate-and-captured-values",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/threads-two-list-generators-through-owned-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 154
+    },
+    {
+      "Name": "compiler/beam/orders-nested-list-generator-siblings",
+      "Status": "Passed",
+      "Milliseconds": 275
+    },
+    {
+      "Name": "compiler/beam/matches-tuple-outer-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/lifts-list-mappers-with-closed-bitstring-operands",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/lifts-map-generators-that-project-list-values",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "compiler/beam/fuses-a-literal-tail-into-a-list-mapper",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/beam/reserves-a-map-generator-before-a-list-helper",
+      "Status": "Passed",
+      "Milliseconds": 324
+    },
+    {
+      "Name": "compiler/beam/list-generator-error-line",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/calls-proven-closed-list-mapper-directly",
+      "Status": "Passed",
+      "Milliseconds": 216
+    },
+    {
+      "Name": "compiler/beam/lifts-ordinary-second-list-generators-with-owned-continuations",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-from-checked-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/keeps-guarded-comprehension-failure-frames",
+      "Status": "Passed",
+      "Milliseconds": 231
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 16210
+    },
+    {
+      "Name": "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 20186
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2111
+    }
+  ],
+  "Passed": 30,
+  "Failed": 0,
+  "Partial": true
+}

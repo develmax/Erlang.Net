@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2414 checks the following behavior. The fixture checks a selected pair, two shared fallback paths, the outer miss, malformed records and case failure. The exported variant retains both record checks. Public events exercise the file and silent destinations. [Validation](validation/part-2414-nested-lookups/README.md).
+
 Part 2413 checks the following behavior. A fixture exercises both argument permutations, improper input and nonmatching rows. Public error_report handling through an IO server verifies formatted output and omission of a non-pair element. [Validation](validation/part-2413-mapped-pairs/README.md).
 
 Part 2412 checks the following behavior. The fixture checks both arities, unproven public calls, invalid inner shapes and a throwing consumer. Public handle_event calls exercise both header layouts through an Erlang IO server and verify the emitted text shape. [Validation](validation/part-2412-projected-fields/README.md).

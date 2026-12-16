@@ -18287,6 +18287,58 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedLookup = "Share fallback values and preserve case failures across nested record lookups.";
+
+    private static void VerifyNestedLookup()
+    {
+        const string source = """
+            -module(nested_lookup).
+            -export([run/3,open/3]).
+            -record(info,{id,key}).
+            -record(cfg,{entries=[],base}).
+            run(R=#info{},K,C) -> route(R,K,C).
+            route(R,K,C) ->
+                case proplists:get_value(K,C#cfg.entries) of
+                    undefined -> {skip,default,C#cfg.base};
+                    Rows ->
+                        case proplists:get_value(R#info.key,Rows) of
+                            {skip,_} -> {skip,default,K};
+                            {Kind,Value} -> {Kind,chosen,join(R,Value)};
+                            undefined -> {skip,default,K}
+                        end
+                end.
+            open(R,K,C) ->
+                case proplists:get_value(K,C#cfg.entries) of
+                    undefined -> {skip,default,C#cfg.base};
+                    Rows ->
+                        case proplists:get_value(R#info.key,Rows) of
+                            {skip,_} -> {skip,default,K};
+                            {Kind,Value} -> {Kind,chosen,join(R,Value)};
+                            undefined -> {skip,default,K}
+                        end
+                end.
+            join(R,V) -> {R,V}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_lookup.erl"));
+        var body = Body("route");
+        if (body.Count(op => Opcode(op) == BadRecord) != 1
+            || Body("open").Count(op => Opcode(op) == BadRecord) != 2
+            || !body.Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongNestedLookup);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNestedLookup);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25937,6 +25989,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRowUpdates();
         VerifyProjectedFields();
         VerifyTupleMapper();
+        VerifyNestedLookup();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
