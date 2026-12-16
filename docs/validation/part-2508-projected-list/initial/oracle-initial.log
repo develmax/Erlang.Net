@@ -1,0 +1,33 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=snmpm_usm,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+snmpm_stats_table=ets:new(snmpm_stats_table,[named_table]),
+true=ets:insert(snmpm_stats_table,[{K,0}||K<-[snmpInASNParseErrs,usmStatsUnsupportedSecLevels,usmStatsNotInTimeWindows,usmStatsUnknownUserNames,usmStatsUnknownEngineIDs,usmStatsWrongDigests,usmStatsDecryptionErrors]]),
+[ok,ok,ok,ok,ok,ok]=M:init(),
+{error,{parseError,_},[]}=(catch M:process_incoming_msg([],[],[],0)),
+[{snmpInASNParseErrs,1}]=ets:lookup(snmpm_stats_table,snmpInASNParseErrs),
+snmpm_config_table=ets:new(snmpm_config_table,[named_table]),
+true=ets:insert(snmpm_config_table,[{engine_id,"local"},{snmp_engine_base,snmp_misc:now(sec)}]),
+Db=snmpm_config_db,{ok,Db}=dets:open_file(Db,[{file,os:getenv("ERL_CRASH_DUMP")++".dets"}]),
+try
+ ok=dets:insert(Db,{snmp_engine_boots,7}),
+ Msg={message,'version-3',{v3_hdr,1,4096,[0],3,[],undefined},[48,0]},
+ Data={"user",usmNoAuthProtocol,[],usmNoPrivProtocol,[]},
+ Raw=M:generate_outgoing_msg(Msg,"local","user",Data,0),
+ [48|_]=Raw,{message,'version-3',{v3_hdr,1,4096,[0],3,Security,_},[48,0]}=snmp_pdus:dec_message_only(Raw),
+ {usmSecurityParameters,"local",7,_,"user",[],[]}=snmp_pdus:dec_usm_security_parameters(Security),
+ Bad=catch M:generate_outgoing_msg(Msg,"local","user",Data,1),
+ {error,unSupportedSecurityLevel}=Bad,
+ snmpm_counter_table=ets:new(snmpm_counter_table,[named_table]),
+ true=ets:insert(snmpm_counter_table,[{usm_des_salt,16#12345677},{usm_aes_salt,16#0102030405060707}]),
+ Send=fun(Protocol,Expected) ->
+   Options={"user",usmHMACSHAAuthProtocol,lists:seq(1,20),Protocol,lists:seq(1,16)},
+   Packet=M:generate_outgoing_msg(Msg,"local","user",Options,3),
+   {message,'version-3',{v3_hdr,1,4096,[0],3,Sec,_},_}=snmp_pdus:dec_message_only(Packet),
+   {usmSecurityParameters,"local",7,_,"user",_,Expected}=snmp_pdus:dec_usm_security_parameters(Sec)
+ end,
+ Send(usmAesCfb128Protocol,[1,2,3,4,5,6,7,8]),
+ Send(usmDESPrivProtocol,[0,0,0,7,18,52,86,120])
+after dets:close(Db) end,io:format("ok~n"),halt().
+
+Runtime terminating during boot ({{nocatch,{error,encryptionError}},[{snmpm_usm,error,1,[{file,"snmpm_usm.erl"},{line,548}]},{snmpm_usm,generate_outgoing_msg,5,[{file,"snmpm_usm.erl"},{line,396}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{erl_eval,try_clauses,10,[{file,"erl_eval.erl"},{line,1690}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2508/next-probe/oracle.dump...done

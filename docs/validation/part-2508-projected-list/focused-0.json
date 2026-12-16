@@ -1,0 +1,240 @@
+{
+  "Partial": true,
+  "SelectedCount": 38,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checks-caught-list-heads-before-allocating-the-frame",
+    "compiler/beam/checks-list-head-record-before-owned-frame",
+    "compiler/beam/counted-mask-accumulator",
+    "compiler/beam/empty-list-fast-arm-precedes-terminal-call-list-frame",
+    "compiler/beam/finite-integer-ranges-from-masks-shifts-and-addition",
+    "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+    "compiler/beam/guard-negative-mask-keeps-integer-proof",
+    "compiler/beam/guarded-mask-accumulator-entry",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-protected-list-construction-result-in-x0",
+    "compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic",
+    "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+    "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+    "compiler/beam/lifts-list-helpers-through-mixed-constructors",
+    "compiler/beam/localizes-a-checked-list-guard-frame",
+    "compiler/beam/orders-independent-arguments-around-a-retained-call-result",
+    "compiler/beam/orders-saved-call-results-and-list-construction",
+    "compiler/beam/packs-the-terminal-header-list-heap",
+    "compiler/beam/plans-checked-bif-tail-operands-with-live-inputs",
+    "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+    "compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear",
+    "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+    "compiler/beam/projects-retained-record-list-tails-after-the-call",
+    "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+    "compiler/beam/reserves-the-projected-list-return-heap-once",
+    "compiler/beam/retains-integer-pair-fields-at-recursive-counter-entries",
+    "compiler/beam/selects-local-function-references-by-exact-integer-guards",
+    "compiler/beam/shares-fixed-list-spine-before-terminal-arm-frames",
+    "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+    "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+    "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+    "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+    "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+    "compiler/beam/sinks-paired-tuple-fields-to-bitwise-operations",
+    "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+    "compiler/beam/trims-owned-branch-with-one-retained-result",
+    "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+    "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table"
+  ],
+  "Passed": 38,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-protected-list-construction-result-in-x0",
+      "Status": "Passed",
+      "Milliseconds": 1977
+    },
+    {
+      "Name": "compiler/beam/orders-independent-arguments-around-a-retained-call-result",
+      "Status": "Passed",
+      "Milliseconds": 12
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-list-guard-frame",
+      "Status": "Passed",
+      "Milliseconds": 7344
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-through-mixed-constructors",
+      "Status": "Passed",
+      "Milliseconds": 796
+    },
+    {
+      "Name": "compiler/beam/removes-dead-list-heads-before-allocating-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+      "Status": "Passed",
+      "Milliseconds": 320
+    },
+    {
+      "Name": "compiler/beam/trims-owned-branch-with-one-retained-result",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/finite-integer-ranges-from-masks-shifts-and-addition",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "compiler/beam/guarded-mask-accumulator-entry",
+      "Status": "Passed",
+      "Milliseconds": 148
+    },
+    {
+      "Name": "compiler/beam/counted-mask-accumulator",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "compiler/beam/keeps-the-shared-list-entry-outside-calling-nil-construction",
+      "Status": "Passed",
+      "Milliseconds": 219
+    },
+    {
+      "Name": "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/checks-list-head-record-before-owned-frame",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/shares-fixed-list-spine-before-terminal-arm-frames",
+      "Status": "Passed",
+      "Milliseconds": 212
+    },
+    {
+      "Name": "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/keeps-singleton-tuple-list-returns-unframed",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/sinks-a-retained-tuple-field-past-a-recursive-list-call",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail",
+      "Status": "Passed",
+      "Milliseconds": 132
+    },
+    {
+      "Name": "compiler/beam/sinks-paired-tuple-fields-to-bitwise-operations",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/retains-integer-pair-fields-at-recursive-counter-entries",
+      "Status": "Passed",
+      "Milliseconds": 211
+    },
+    {
+      "Name": "compiler/beam/selects-local-function-references-by-exact-integer-guards",
+      "Status": "Passed",
+      "Milliseconds": 124
+    },
+    {
+      "Name": "compiler/beam/plans-checked-bif-tail-operands-with-live-inputs",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/keeps-raw-payload-cursor-through-integer-width-arithmetic",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/empty-list-fast-arm-precedes-terminal-call-list-frame",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/beam/projects-checked-entry-list-directly-into-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/checks-caught-list-heads-before-allocating-the-frame",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/packs-the-terminal-header-list-heap",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/reserves-the-projected-list-return-heap-once",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 28516
+    },
+    {
+      "Name": "compiler/beam/projects-retained-record-list-tails-after-the-call",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/orders-saved-call-results-and-list-construction",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/singleton-record-tail-reuses-list-and-constructor-registers",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/guard-negative-mask-keeps-integer-proof",
+      "Status": "Passed",
+      "Milliseconds": 10
+    }
+  ]
+}

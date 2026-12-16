@@ -1145,8 +1145,161 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitProjectedCallList(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Body: Expr.Sequence
+                    { Items: [Expr.Match, .., Expr.List { Tail: null } list] } sequence
+                } clause]
+                || !HasUnconditionalParameters(clause) || list.Items.Count < 2
+                || list.Items.Count >= FirstReservedXRegister || function.Arity >= FirstReservedXRegister
+                || sequence.Items.Count - 1 > list.Items.Count)
+            {
+                return false;
+            }
+
+            var parameters = clause.Patterns.Cast<Pattern.Variable>().Select(input => input.Name).ToArray();
+            var producers = new List<EntryCall>();
+            var sources = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var item in sequence.Items.SkipLast(1))
+            {
+                if (item is not Expr.Match { Pattern: Pattern.Variable binding, Value: Expr.Call call }
+                    || IsWildcard(binding) || parameters.Contains(binding.Name, StringComparer.Ordinal)
+                    || !sources.TryAdd(binding.Name, producers.Count)
+                    || ReadEntryCall(call, producers.Count == 0 ? parameters : []) is not { } producer)
+                {
+                    return false;
+                }
+
+                producers.Add(producer);
+            }
+
+            int slots = producers.Count - 1;
+            var projections = new List<(int Source, Expr.Binary? Shift, long Count, Expr.Binary Mask, long Bits)>();
+            int[] lastRead = Enumerable.Repeat(-1, producers.Count).ToArray();
+            bool retain = list.Items[^1] is Expr.Variable final
+                && sources.TryGetValue(final.Name, out int returned) && returned == slots;
+            foreach (var item in list.Items.Take(list.Items.Count - (retain ? 1 : 0)))
+            {
+                if (item is not Expr.Binary { Operator: ErlangOperators.BitwiseAnd } mask
+                    || !ReadBound(mask.Right, out long bits) || bits <= 0 || bits > OtpSizeUpperBound)
+                {
+                    return false;
+                }
+
+                var shift = mask.Left as Expr.Binary;
+                long count = 0;
+                if (shift is not null && (shift.Operator != ErlangOperators.ShiftRight
+                        || !ReadBound(shift.Right, out count) || count <= 0 || count > OtpSizeUpperBound)
+                    || (shift?.Left ?? mask.Left) is not Expr.Variable input
+                    || !sources.TryGetValue(input.Name, out int source))
+                {
+                    return false;
+                }
+
+                lastRead[source] = projections.Count;
+                projections.Add((source, shift, count, mask, bits));
+            }
+
+            if (lastRead.Any(position => position < 0))
+            {
+                return false;
+            }
+
+            // Only earlier results cross a call. Allocate those slots in
+            // reverse definition order, leaving the final result in X0.
+            EmitFrameAllocation(EntryCallLiveCount(producers[0], parameters), slots);
+            EmitFrameInitialization(0, slots);
+            var previous = location;
+            for (int index = 0; index < producers.Count; index++)
+            {
+                var producer = producers[index];
+                EmitEntryCall(producer, previous);
+                previous = CallLocation(producer.Call, previous);
+                if (index < slots)
+                {
+                    SaveOutgoingX(0, slots - index - 1);
+                }
+            }
+
+            // Emit the partial operations left to right. Integer facts become
+            // available only after the first successful operation on a value.
+            var proven = new bool[producers.Count];
+            int live = 1;
+            var results = new List<int>();
+            foreach (var (source, shift, count, mask, bits) in projections)
+            {
+                bool inX = source == slots;
+                int destination = inX && !retain && lastRead[source] == results.Count ? 0 : live;
+                int register = inX ? 0 : slots - source - 1;
+                int tag = inX ? XRegisterTag : YRegisterTag;
+                if (shift is not null)
+                {
+                    Project(shift, count);
+                    register = destination;
+                    tag = XRegisterTag;
+                }
+
+                Project(mask, bits);
+                results.Add(destination);
+
+                void Project(Expr.Binary operation, long operand)
+                {
+                    owner.EmitArithmeticLine(operation.SourceLine, ref previous);
+                    EmitCheckedArithmetic(operation.Operator, live);
+                    if (proven[source])
+                    {
+                        owner.EmitTypedRegister(
+                            register,
+                            IntegerTypeBits,
+                            registerTag: tag
+                        );
+                    }
+                    else
+                    {
+                        owner.Operand(tag, register);
+                    }
+
+                    owner.Operand(BeamWire.IntegerTag, operand);
+                    owner.Operand(XRegisterTag, destination);
+                    proven[source] = true;
+                    live = Math.Max(live, destination + 1);
+                }
+            }
+
+            if (retain)
+            {
+                results.Add(0);
+            }
+
+            // Each cons frees both inputs. Reuse the lowest expired X slot.
+            EmitOwnedRecordHeap(ConsHeapWords * results.Count, live);
+            int tail = results[^1];
+            owner.Op(PutList, XRegisterTag, tail);
+            owner.Operand(AtomTag, NilAtomIndex);
+            owner.Operand(XRegisterTag, tail);
+            for (int index = results.Count - 2; index >= 0; index--)
+            {
+                int head = results[index];
+                owner.Op(PutList, XRegisterTag, head);
+                owner.Operand(XRegisterTag, tail);
+                tail = Math.Min(head, tail);
+                owner.Operand(XRegisterTag, tail);
+            }
+
+            owner.EmitFrameReturn(slots);
+
+            return true;
+        }
+
         private bool TryEmitMaskedList(FunctionDefinition function)
         {
+            if (TryEmitProjectedCallList(function))
+            {
+                return true;
+            }
+
             if (function.Clauses is not [
                 {
                     Guard: null, Patterns: [Pattern.Variable input], Body: Expr.List

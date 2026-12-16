@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect redundant frame slots on adjacent calls. [Validation](validation/part-2508-projected-list/README.md).
+
 Review shared projections and live record arguments. [Validation](validation/part-2507-discarded-protection/README.md).
 
 Explore remaining stack slot order dependencies. [Validation](validation/part-2506-call-result-join/README.md).

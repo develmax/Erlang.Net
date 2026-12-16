@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2508 checks the following behavior. The local fixture checks two producer orders, a retained unmasked source, a negative input and badarith. In isolated ERTS VMs, local return traces verify the two private projections reached via generate_outgoing_msg/5. Both AES messages decoded with the expected parameters. Both DES attempts reached the correct projected bytes and returned encryptionError. DES encryption success is not claimed. [Validation](validation/part-2508-projected-list/README.md).
+
 Part 2507 checks the following behavior. Paired ERTS calls check success, failure, a retained effect, an invalid tag and observed exits. Both public terminate calls reject the invalid state and reach the second effect despite an invalid first receiver. Neither probe opens a window. Successful updates on freshly constructed records and badrecord on unknown inputs are checked separately. [Validation](validation/part-2507-discarded-protection/README.md).
 
 Part 2506 checks the following behavior. Both ERTS images exercise four ordinary calls, a rejected selector including the source line and a repeated variable mismatch. The public probe decodes a locally encoded SNMP message and checks the unsupported level path in an isolated VM. [Validation](validation/part-2506-call-result-join/README.md).

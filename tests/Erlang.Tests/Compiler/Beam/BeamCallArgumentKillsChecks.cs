@@ -22761,6 +22761,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBitParts = "Keep masked values and live sources in registers across heap tests and spill only values crossing calls.";
+
+    private static void VerifyBitParts()
+    {
+        const string source = """
+            -module(bit_parts).
+            -export([run/0,dual/0,keep/0]).
+            run() ->
+                X=next(a),
+                [(X bsr 10) band 31, (X bsr 5) band 31, X band 31].
+            dual() ->
+                A=next(a),
+                B=next(b),
+                [(B bsr 8) band 255,B band 255,(A bsr 4) band 15,A band 15].
+            keep() ->
+                X=next(a),
+                [(X bsr 8) band 255,X band 255,X].
+            next(Key) -> put(order,[Key|get(order)]), get(Key).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "bit_parts.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || body.Count(op => Opcode(op) == GcBifTwo) != 5
+            || !Body("dual").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("dual").Where(op => Opcode(op) == GcBifTwo)
+                .Select(op => Value(Items(op, "Operands").ElementAt(1))).SequenceEqual([1, 2, 2, 2, 3, 3])
+            || !Body("keep").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || !Body("keep").Where(op => Opcode(op) == GcBifTwo)
+                .Select(op => Value(Items(op, "Operands").Last())).SequenceEqual([1, 1, 2]))
+        {
+            throw new InvalidOperationException(WrongBitParts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBitParts);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30505,6 +30549,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySharedPair();
         VerifyBranchConsumer();
         VerifyDiscardGuard();
+        VerifyBitParts();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
