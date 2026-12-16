@@ -21465,6 +21465,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBifProducts = "Keep the live tail and tuple input in registers around non-allocating BIF results and protect aliases.";
+
+    private static void VerifyBifProducts()
+    {
+        const string source = """
+            -module(bif_products).
+            -export([run/2,make/0,keep/1,read/3]).
+            run(T,A) -> [element(1,T)|A].
+            make() -> fun(T,A) -> [element(2,T)|A] end.
+            keep(T) -> [element(1,T)|T].
+            read({value,K},_,S) -> {yes,get(K),S};
+            read(_,_,S) -> {no,missing,S}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "bif_products.erl"));
+        var body = Body("run");
+        if (body.Any(op => Opcode(op) == Allocate)
+            || !body.Any(op => Opcode(op) == PutList)
+            || Body("-make/0-fun-0-").Any(op => Opcode(op) == Allocate)
+            || Body("read").Any(op => Opcode(op) == Allocate)
+            || Value(Items(Body("keep").First(op => Opcode(op) == PutList), "Operands").First()) != 1)
+        {
+            throw new InvalidOperationException(WrongBifProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBifProducts);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29178,6 +29213,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyInheritedErrors();
         VerifyKeyedModules();
         VerifyRetainedListArguments();
+        VerifyBifProducts();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

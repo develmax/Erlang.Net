@@ -1,5 +1,7 @@
 # Next steps
 
+Coalesce non-overlapping stack values on adjacent calls and preserve argument evaluation order. [Validation](validation/part-2477-bif-products/README.md).
+
 Track immediate BIF results through tuple and list construction without a redundant frame. [Validation](validation/part-2476-retained-list-arguments/README.md).
 
 Share proved tag and key tests across rows with the same result. [Validation](validation/part-2475-keyed-modules/README.md).

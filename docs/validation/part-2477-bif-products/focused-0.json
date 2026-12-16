@@ -1,0 +1,210 @@
+{
+  "Partial": true,
+  "SelectedCount": 33,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/allocates-core-lambda-identities-from-cons-tail",
+    "compiler/beam/call-result-bif-keeps-register",
+    "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+    "compiler/beam/cons-tuple-head-follows-call-tail",
+    "compiler/beam/defers-safe-recursive-cons-head",
+    "compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail",
+    "compiler/beam/forward-zero-bif-argument-through-literal-moves",
+    "compiler/beam/forwards-arithmetic-destination-through-a-cons-heap-check",
+    "compiler/beam/forwards-bif-result-into-call-argument",
+    "compiler/beam/forwards-root-entry-cons-to-local-tail-call",
+    "compiler/beam/groups-checked-cons-head-dispatch-by-arity-and-tag",
+    "compiler/beam/guard-bif-leaf-removes-unused-frame",
+    "compiler/beam/in-place-tuple-projection-keeps-heap-roots",
+    "compiler/beam/keeps-a-checked-cons-tail-in-the-call-frame",
+    "compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap",
+    "compiler/beam/keeps-gc-bif-in-final-call-argument",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-unconditional-leaf-head-bif-frameless",
+    "compiler/beam/lifts-case-list-elements-from-proven-lexical-scope",
+    "compiler/beam/lifts-sequential-list-comprehension-elements-with-lexical-bindings",
+    "compiler/beam/list-conversion-types-its-successful-bif-consumer",
+    "compiler/beam/orders-one-register-and-constant-tail-arguments",
+    "compiler/beam/packs-the-terminal-header-list-heap",
+    "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+    "compiler/beam/reserves-the-projected-list-return-heap-once",
+    "compiler/beam/retains-a-checked-cons-head-through-field-conversion",
+    "compiler/beam/retains-a-joined-value-as-the-cons-heap-root",
+    "compiler/beam/reuses-cons-tail-scratch-before-a-single-frame-trim",
+    "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+    "compiler/beam/shares-projected-tuple-construction-tails",
+    "compiler/beam/sinks-independent-checked-tuple-fields-through-terminal-heap-reservation",
+    "compiler/beam/stages-pure-cons-heads-after-tail-call",
+    "compiler/beam/stages-pure-cons-heads-in-general-branches"
+  ],
+  "Passed": 33,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/in-place-tuple-projection-keeps-heap-roots",
+      "Status": "Passed",
+      "Milliseconds": 3852
+    },
+    {
+      "Name": "compiler/beam/cons-tuple-head-follows-call-tail",
+      "Status": "Passed",
+      "Milliseconds": 1077
+    },
+    {
+      "Name": "compiler/beam/list-conversion-types-its-successful-bif-consumer",
+      "Status": "Passed",
+      "Milliseconds": 194
+    },
+    {
+      "Name": "compiler/beam/coalesces-record-update-and-construction-heap-checks",
+      "Status": "Passed",
+      "Milliseconds": 135
+    },
+    {
+      "Name": "compiler/beam/reuses-cons-tail-scratch-before-a-single-frame-trim",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/shared-cons-head-partitions-disjoint-tuple-arities",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "compiler/beam/guard-bif-leaf-removes-unused-frame",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/groups-checked-cons-head-dispatch-by-arity-and-tag",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/keeps-unconditional-leaf-head-bif-frameless",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/shares-projected-tuple-construction-tails",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-after-tail-call",
+      "Status": "Passed",
+      "Milliseconds": 157
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-in-general-branches",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/partitions-distinct-literal-cons-head-tags-before-owned-frames",
+      "Status": "Passed",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "compiler/beam/allocates-core-lambda-identities-from-cons-tail",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/defers-safe-recursive-cons-head",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/keeps-gc-bif-in-final-call-argument",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/retains-a-joined-value-as-the-cons-heap-root",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/keeps-a-returned-pair-live-through-terminal-construction-heap",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/forwards-arithmetic-destination-through-a-cons-heap-check",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/retains-a-checked-cons-head-through-field-conversion",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "compiler/beam/forward-zero-bif-argument-through-literal-moves",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/forwards-bif-result-into-call-argument",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/beam/lifts-case-list-elements-from-proven-lexical-scope",
+      "Status": "Passed",
+      "Milliseconds": 173
+    },
+    {
+      "Name": "compiler/beam/lifts-sequential-list-comprehension-elements-with-lexical-bindings",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/orders-one-register-and-constant-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/packs-the-terminal-header-list-heap",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/beam/reserves-the-projected-list-return-heap-once",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 26771
+    },
+    {
+      "Name": "compiler/beam/forwards-root-entry-cons-to-local-tail-call",
+      "Status": "Passed",
+      "Milliseconds": 96
+    },
+    {
+      "Name": "compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-cons-tail-in-the-call-frame",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/sinks-independent-checked-tuple-fields-through-terminal-heap-reservation",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/call-result-bif-keeps-register",
+      "Status": "Passed",
+      "Milliseconds": 319
+    }
+  ]
+}

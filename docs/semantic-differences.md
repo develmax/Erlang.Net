@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2477. '-handle_call/3-fun-0-'/2 handle_call/3 now match in the normalized comparison. [Validation](validation/part-2477-bif-products/README.md).
+
 Part 2476. handle_call/3 handle_info/2 '-init/1-fun-4-'/1 now match in the normalized comparison. [Validation](validation/part-2476-retained-list-arguments/README.md).
 
 Part 2475. ensure_tracer_module_loaded/2 now matches in the normalized comparison. [Validation](validation/part-2475-keyed-modules/README.md).

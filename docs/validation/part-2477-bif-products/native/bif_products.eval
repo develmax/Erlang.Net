@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=bif_products,{module,M}=code:load_abs(filename:rootname(File)),
+[key|improper]=M:run({key},improper),[val]= (M:make())({key,val},[]),
+[key|{key,val}]=M:keep({key,val}),{'EXIT',{badarg,_}}=(catch M:run({},[])),
+put(needle,12),{yes,12,kept}=M:read({value,needle},self(),kept),
+{no,missing,kept}=M:read({value},self(),kept),{no,missing,kept}=M:read({other,key},other,kept),io:format("ok~n"),halt().

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2477 checks the following behavior. The fixture checks distinct and shared inputs, a lifted closure, improper tails, failing tuple access and the tag fallback. Windows ERTS checks an isolated ETS fold and dictionary lookup including missing values and mismatched tags. [Validation](validation/part-2477-bif-products/README.md).
+
 Part 2476 checks the following behavior. The fixture checks call results, list construction and an overwritten X0 that must be reloaded after a call. Windows ERTS checks exit messages and error stacks on invalid state without starting the GUI. Paired calls also check cdv_wx attribute access, sudoku_gui callback results and tls_handshake argument rejection. No GUI or network was started. Five additional functions lost redundant moves but still differ. [Validation](validation/part-2476-retained-list-arguments/README.md).
 
 Part 2475 checks the following behavior. The fixture checks distinct and unknown keys, non-atom receivers, improper tails, exact numeric equality and the self argument of a missing callback. Windows ERTS checks setup failure before the protected call, skipping already loaded receivers, session teardown and inherited error metadata. [Validation](validation/part-2475-keyed-modules/README.md).

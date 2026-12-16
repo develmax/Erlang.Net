@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2477 matched 450/679 normalized functions, 4/24 files plus 73/73 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2477-bif-products/README.md).
+
 Part 2476 matched 448/679 normalized functions, 4/24 files plus 67/67 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2476-retained-list-arguments/README.md).
 
 Part 2475 matched 445/679 normalized functions, 4/24 files plus 23/23 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2475-keyed-modules/README.md).
