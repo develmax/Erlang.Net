@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=projected_prefix,{module,M}=code:load_abs(filename:rootname(File)),
+{row,one,"prefix: abc"}=M:run({row,one,<<"abc">>}),{row,two,"prefix: 42"}=M:open({row,two,42}),
+{'EXIT',{{badrecord,bad},_}}=(catch M:open(bad)),
+{'EXIT',{function_clause,_}}=(catch M:run(bad)),io:format("ok~n"),halt().

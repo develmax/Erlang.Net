@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect repeated tuple proofs at recursive branch joins. [Validation](validation/part-2497-projected-prefix/README.md).
+
 Review propagation of list results into record updates. [Validation](validation/part-2496-caught-payload/README.md).
 
 Review record and tuple field lifetimes at remaining call boundaries. [Validation](validation/part-2495-mapped-suffix/README.md).

@@ -22291,6 +22291,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedPrefix = "Keep the projected call result in X1 and retain the record check when callers do not prove the tag.";
+
+    private static void VerifyProjectedPrefix()
+    {
+        const string source = """
+            -module(projected_prefix).
+            -export([run/1,open/1]).
+            -record(row,{key,value}).
+            run(R=#row{}) -> change(R).
+            change(R) ->
+                X = render(R#row.value),
+                R#row{value="prefix: " ++ X}.
+            open(R) ->
+                X = render(R#row.value),
+                R#row{value="prefix: " ++ X}.
+            render(B) when is_binary(B) -> binary_to_list(B);
+            render(T) -> lists:flatten(io_lib:format("~p",[T])).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_prefix.erl"));
+        var body = Body("change");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || body.Any(op => Opcode(op) is TrimFrame or BadRecord)
+            || !Body("open").Any(op => Opcode(op) == BadRecord)
+            || !body.Any(op => Opcode(op) == UpdateRecord)
+            || Body("open").Any(op => Opcode(op) == Move && Value(Items(op, "Operands").Last()) == 2))
+        {
+            throw new InvalidOperationException(WrongProjectedPrefix);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedPrefix);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30024,6 +30064,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCheckedGenerator();
         VerifyMappedSuffix();
         VerifyCaughtPayload();
+        VerifyProjectedPrefix();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

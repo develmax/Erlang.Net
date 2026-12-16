@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2497 checks the following behavior. Paired ERTS calls cover a checked private call, the open record check, binary and numeric inputs, function_clause and badrecord. The public calls exercise the event filter. [Validation](validation/part-2497-projected-prefix/README.md).
+
 Part 2496 checks the following behavior. Paired ERTS calls cover successful formatting, a failed conversion followed by recovery, a binary fast arm and a surviving input on both exits. Public checks exercise the event filter. [Validation](validation/part-2496-caught-payload/README.md).
 
 Part 2495 checks the following behavior. Paired ERTS checks verify ordering, empty input, an improper generator after an effect and a dynamic tail that needs a separate capture. The public probe exercises the event filter. [Validation](validation/part-2495-mapped-suffix/README.md).

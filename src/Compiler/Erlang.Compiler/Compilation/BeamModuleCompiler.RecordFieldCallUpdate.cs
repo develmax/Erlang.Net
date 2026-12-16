@@ -1786,17 +1786,26 @@ internal sealed partial class BeamModuleCompiler
             int index,
             int sourceSlot = 0,
             int valueRegister = 0,
-            int destination = 0
+            int destination = 0,
+            bool fresh = false,
+            bool properList = false
         )
         {
-            owner.Op(UpdateRecord, AtomTag, owner.Intern(arity < RecordUpdateArityLimit ? "reuse" : "copy"));
+            owner.Op(UpdateRecord, AtomTag, owner.Intern(!fresh && arity < RecordUpdateArityLimit ? "reuse" : "copy"));
             owner.Operand(BeamWire.UnsignedTag, arity);
             owner.EmitTypedRegister(sourceSlot, TupleTypeBits, registerTag: YRegisterTag);
             owner.Operand(XRegisterTag, destination);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, 2);
             owner.Operand(BeamWire.UnsignedTag, index + 1);
-            owner.Operand(XRegisterTag, valueRegister);
+            if (properList)
+            {
+                owner.EmitTypedRegister(valueRegister, ProperListTypeBits);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, valueRegister);
+            }
         }
 
         private bool TryEmitDeferredRecordFieldCall(FunctionDefinition function)
@@ -2264,8 +2273,115 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitFrameReturn(1);
         }
 
+        private bool TryEmitPrefixedRecordField(FunctionDefinition function)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || function.Clauses is not
+                [
+                {
+                    Patterns: [Pattern.Variable input], Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable value,
+                            Value: Expr.Call
+                            {
+                                Module: null, DynamicRemote: false,
+                                Arguments: [Expr.RecordAccess { Value: Expr.Variable record } access]
+                            } convert
+                        },
+                            Expr.RecordUpdate { Value: Expr.Variable target, Fields: [var field] } update
+                        ]
+                    }
+                }] || !DistinctBindings(input, value) || record.Name != input.Name || target.Name != input.Name
+                || update.Name != access.Name || update.Arity != access.Arity || field.Index != access.Index
+                || field.Value is not Expr.Binary
+                {
+                    Operator: ErlangOperators.Append, Left: Expr.Literal { Value: Cons prefix }, Right: Expr.Variable suffix
+                } append || suffix.Name != value.Name
+                || !localFunctions.TryGetValue((convert.Function, 1), out var mapper)
+                || owner.IsDeclaredNative((convert.Function, 1)) || !entries.ContainsKey((convert.Function, 1)))
+            {
+                return false;
+            }
+
+            // A successful append is proper only if its right operand is.
+            // Keep the type proof separate from the fresh-result copy hint.
+            bool proper = mapper.Clauses.All(clause =>
+                clause.Body is Expr.Call
+                {
+                    DynamicRemote: false, Function: AutoImportNames.BinaryToList, Arguments.Count: 1
+                } binary && owner.ResolvesErlangBif(binary)
+                || ProvesProperListReturn(
+                    clause.Body,
+                    [(convert.Function, 1)],
+                    includeFlatten: true,
+                    includeCons: true
+                ));
+
+            bool proven = HasProvenRecordInput(
+                function,
+                0,
+                access.Name,
+                access.Arity
+            );
+            int bad = 0;
+            if (!proven)
+            {
+                bad = Label();
+                EmitDetailRecordTest(
+                    0,
+                    access.Arity,
+                    new Atom(access.Name),
+                    bad
+                );
+            }
+
+            EmitFrameAllocation(1, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            owner.EmitTuplePart(0, access.Index, 0);
+            var previous = EmitBranchCall(convert, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(prefix, 0);
+            EmitBranchCall(FoldAppendCall(append), previous);
+            EmitOwnedRecordHeap(update.Arity + 1, 1);
+            EmitSavedRecordUpdate(
+                update.Arity,
+                field.Index,
+                fresh: true,
+                properList: proper
+            );
+            owner.EmitFrameReturn(1);
+            if (!proven)
+            {
+                Mark(bad);
+                if (access.SourceLine > 0)
+                {
+                    owner.EmitLine(new BeamSourceLocation(access.PreprocessorFile ?? location.File, access.SourceLine));
+                }
+                owner.Op(BadRecord, XRegisterTag, 0);
+            }
+
+            return true;
+        }
+
         private bool TryEmitRecordFieldCallUpdate(FunctionDefinition function)
         {
+            if (TryEmitPrefixedRecordField(function))
+            {
+                return true;
+            }
+
             if (function.Clauses is not [
                 {
                     Guard: null, Patterns: [

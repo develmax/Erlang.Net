@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2497 matched 475/679 normalized functions, 4/24 files plus 66/66 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2497-projected-prefix/README.md).
+
 Part 2496 matched 474/679 normalized functions, 4/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2496-caught-payload/README.md).
 
 Part 2495 matched 473/679 normalized functions, 4/24 files plus 165/165 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2495-mapped-suffix/README.md).
