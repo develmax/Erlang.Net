@@ -17948,6 +17948,38 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSavedClosure = "Keep only the closure live across collection evaluation and rematerialize the literal seed.";
+
+    private static void VerifySavedClosure()
+    {
+        const string source = """
+            -module(saved_closure).
+            -export([run/3]).
+            run(X,L,Z) ->
+                result(lists:foldl(fun(I,A) -> [combine(X,L,Z,I)|A] end, [], items(L))).
+            combine(X,L,Z,I) -> {X,L,Z,I}.
+            items(L) -> lists:reverse(L).
+            result(L) -> {ok,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "saved_closure.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || body.Count(op => Opcode(op) == TrimFrame) != 1)
+        {
+            throw new InvalidOperationException(WrongSavedClosure);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSavedClosure);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25590,6 +25622,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListCarry();
         VerifyMembershipRows();
         VerifyNestedCells();
+        VerifySavedClosure();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

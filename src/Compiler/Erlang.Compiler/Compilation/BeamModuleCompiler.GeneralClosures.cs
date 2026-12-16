@@ -368,17 +368,17 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
                 || function.IsInlineFailure || parentFunction is null || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Match { Pattern: Pattern.Variable first, Value: Expr.Call { Arguments: [Expr.Variable a] } leftCall },
                         Expr.Match { Pattern: Pattern.Variable second, Value: Expr.Call { Arguments: [Expr.Variable b] } rightCall },
                         Expr.Call { Arguments: [Expr.Fun { SelfName: null } callback, var seed, Expr.Variable items] } tail
                     ]
-                        }
-                    }]
+                    }
+                }]
                 || !ReadOnlyField(tuple, out int field, out var tag) || tuple.Items[field] is not Pattern.Variable projected
                 || !DistinctBindings(
                     left,
@@ -1615,8 +1615,77 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitRetainedClosureWithSeed(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || function.Arity >= FirstReservedXRegister
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [
+                {
+                    Guard: null,
+                    Body: Expr.Call
+                    {
+                        DynamicRemote: false, Module: null, Arguments: [Expr.Call
+                        {
+                            DynamicRemote: false, Module: not null, Arguments: [
+                                    Expr.Fun { SelfName: null } closure,
+                                    var seed,
+                                    Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable argument] } collect]
+                        } reduce]
+                    } finish
+                } clause]
+                || !HasUnconditionalParameters(clause) || !HasOrdinaryClosedTryTarget(finish)
+                || !TryFoldSourceConstant(seed, out var initial)
+                || !TryResolveOrdinaryCallTarget(collect, out _) || !TryResolveOrdinaryCallTarget(reduce, out _))
+            {
+                return false;
+            }
+
+            var scope = clause.Patterns.Cast<Pattern.Variable>().ToArray();
+            int input = Array.FindIndex(scope, item => item.Name == argument.Name);
+            if (input < 0 || scope.Any(IsWildcard) || !DistinctBindings(scope))
+            {
+                return false;
+            }
+
+            var registers = scope.Select((parameter, index) => (parameter.Name, index))
+                .ToDictionary(item => item.Name, item => item.index, StringComparer.Ordinal);
+            int captures = ClosureCaptures.Capture(closure, scope.ToDictionary(v => v.Name, _ => (Term)Nil.Value, StringComparer.Ordinal)).Count;
+            // Only the closure survives the call. A constant has no effects
+            // and is materialized directly in its final argument register.
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
+            owner.EmitClosureHeap(captures, function.Arity, 1);
+            EmitGeneralClosure(
+                closure,
+                heapChecked: true,
+                destinationTag: YRegisterTag,
+                captureRegisters: registers
+            );
+            if (input != 0)
+            {
+                owner.MoveToX0(XRegisterTag, input);
+            }
+            var at = EmitBranchCall(collect, location);
+            owner.EmitConstant(initial, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 0);
+            EmitBranchCall(reduce, at);
+            EmitTailLocal(owner.LocalCallTarget(finish.Function, 1, entries[(finish.Function, 1)]), 1, 0);
+
+            return true;
+        }
+
         private bool TryEmitBoundClosureArgumentTail(FunctionDefinition function)
         {
+            if (TryEmitRetainedClosureWithSeed(function))
+            {
+                return true;
+            }
+
             // Propagate a single-use binding before assigning registers.
             // The original fun remains visible to the result type decision
             // below. At the instruction level the annotation is already lost.

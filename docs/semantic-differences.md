@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2407. make/3 now agrees. [Validation](validation/part-2407-saved-closure/README.md).
+
 Part 2406. is_path/1 now agrees. [Validation](validation/part-2406-nested-cells/README.md).
 
 Part 2405. The imports/2 generator now agrees. [Validation](validation/part-2405-membership-projection/README.md).
