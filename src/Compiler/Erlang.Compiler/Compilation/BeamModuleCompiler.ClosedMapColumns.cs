@@ -6,6 +6,121 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitDisjointCollectionRows(FunctionDefinition function)
+        {
+            if (variables.Count != 0 || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [MapPattern { Fields: [{ Key: Expr.Literal { Value: Atom key }, Value: Erlang.Pattern.Variable field }] }],
+                    Body: Expr.Call mapCall
+                },
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable head, var last], Tail: null }],
+                    Body: Expr.Call listCall
+                },
+                { Guard: null, Patterns: [AliasPattern alias], Body: Expr.Case decision },
+                { Guard: null, Patterns: [Erlang.Pattern.Variable rest], Body: Expr.Call fallback }]
+                || !TryReadPatternAlias(alias, out var list, out var shape)
+                || shape is not Erlang.Pattern.List { Items: [var first], Tail: { } tail }
+                || !IsWildcard(first) || !IsWildcard(tail) || IsWildcard(list) || IsWildcard(rest)
+                || !IsEmptyListPattern(last) || !IsProjectionCall(mapCall, field) || !IsProjectionCall(listCall, head)
+                || !IsProjectionCall(fallback, rest)
+                || decision.Value is not Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.All, DynamicRemote: false,
+                    Arguments: [Expr.Fun { SelfName: null } predicate, Expr.Variable source]
+                } test || source.Name != list.Name || !HasClosureInputs(predicate, [list])
+                || !ReadBooleanBranches(decision, out var positive, out var negative)
+                || negative is not Expr.Call { Module: { } module } reject || !IsProjectionCall(reject, list)
+                || positive is not Expr.Sequence
+                {
+                    Items: [Expr.Call { DynamicRemote: false, Module: not null } effect,
+                        Expr.Call
+                    {
+                        DynamicRemote: false, Module: not null,
+                        Arguments: [Expr.Fun { SelfName: null } action, Expr.Variable items]
+                    } consume]
+                }
+                || items.Name != list.Name || !HasClosureInputs(action, [list]))
+            {
+                return false;
+            }
+
+            var constants = new Term[effect.Arguments.Count];
+            for (int i = 0; i < constants.Length; i++)
+            {
+                if (!TryFoldSourceConstant(effect.Arguments[i], out var value))
+                {
+                    return false;
+                }
+                constants[i] = value;
+            }
+
+            // Cons and map constructors cannot overlap. Preserve X0 for a
+            // failed suffix test and for the default row on a missing key.
+            int maps = Label();
+            int general = Label();
+            int alternate = Label();
+            int other = Label();
+            owner.EmitNonemptyList(0, maps);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            EmitColumnComparison(2, Term.List(Nil.Value), general);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitPreparedTail(listCall, location);
+
+            // Only the predicate path needs a frame. Its input is the only
+            // value live across the predicate and the successful effect.
+            Mark(general);
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 1);
+            owner.EmitClosureHeap(0, 1, 1);
+            SaveOutgoingX(0, 0);
+            EmitGeneralClosure(predicate, heapChecked: true);
+            ReloadOutgoingY(0, 1);
+            var at = EmitBranchCall(test, location);
+            EmitColumnComparison(0, Term.A(ErlangBooleanAtoms.True), alternate);
+            for (int i = constants.Length - 1; i >= 0; i--)
+            {
+                owner.EmitConstant(constants[i], i);
+            }
+            var after = EmitBranchCall(effect, at);
+            owner.EmitClosureAllocation(0, 0, 1);
+            EmitGeneralClosure(action, heapChecked: true);
+            ReloadOutgoingY(0, 1);
+            EmitClosedAtomTail(consume, 1, after);
+
+            Mark(alternate);
+            ReloadOutgoingY(0, 0);
+            owner.EmitCallLine(reject, at);
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(module, reject.Function, 1));
+            owner.Operand(BeamWire.UnsignedTag, 1);
+
+            Mark(maps);
+            EmitCheckedMapRead(
+                0,
+                key,
+                1,
+                other
+            );
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitPreparedTail(mapCall, location);
+            Mark(other);
+            EmitPreparedTail(fallback, location);
+
+            return true;
+
+            bool IsProjectionCall(Expr.Call call, Erlang.Pattern.Variable binding) =>
+                !call.DynamicRemote && !IsWildcard(binding) && MatchesVariables(call.Arguments, binding)
+                && (call.Module is not null || entries.ContainsKey((call.Function, 1)));
+        }
+
         private bool TryEmitMapPrefixChoice(FunctionDefinition function, int failure)
         {
             if (function.Clauses is not [
@@ -30,7 +145,7 @@ internal sealed partial class BeamModuleCompiler
                     Key: Expr.Literal { Value: Atom mapKey }, Value: MapPattern
                     {
                         Fields: [
-                        { Key: Expr.Literal { Value: Atom shared }, Value: Erlang.Pattern.Variable id }]
+                            { Key: Expr.Literal { Value: Atom shared }, Value: Erlang.Pattern.Variable id }]
                     }
                 }
                 || common.Fields.FirstOrDefault(field => field.Value is Erlang.Pattern.Variable) is not
@@ -738,7 +853,7 @@ internal sealed partial class BeamModuleCompiler
                     Exact: false, Key: Expr.Literal { Value: Atom extra }, Value: Expr.Map
                     {
                         Base: null, Fields: [
-                        { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
+                            { Exact: false, Key: Expr.Literal { Value: Atom stamp }, Value: Expr.Call { Arguments.Count: 0 } read }]
                     }
                 }
                 || result.Fields.FirstOrDefault(field => field.Value is Expr.Tuple) is not
@@ -1153,7 +1268,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (!function.IsInlineFailure && (TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function) || TryEmitMapMailbox(function) || TryEmitNestedMapDefault(function)))
+            if (!function.IsInlineFailure && (TryEmitDisjointCollectionRows(function) || TryEmitMapPrefixChoice(function, failure) || TryEmitGuardedMapPath(function) || TryEmitCountedMapUpdate(function, failure) || TryEmitProjectedMapSingleton(function) || TryEmitMapMailbox(function) || TryEmitNestedMapDefault(function)))
             {
                 return true;
             }

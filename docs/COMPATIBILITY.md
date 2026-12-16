@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2399 checks the following behavior. The fixture covers recursive projection, the literal tail, both predicate exits, an improper list, the default and effects. Public calls exercise three log shapes and the handler lifecycle. [Validation](validation/part-2399-collection-dispatch/README.md).
+
 Part 2398 checks the following behavior. The isolated fixture checks a negative remainder, a malformed nested tuple, a conversion failure with prior effects and a failed guard. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2398-tuple-append/README.md).
 
 Part 2397 checks the following behavior. The isolated fixture checks multiple wrappers, raw values, missing siblings and a non-map argument. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2397-recursive-map-fields/README.md).

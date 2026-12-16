@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=grouped_visits,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+ok=M:visit(#{inside=>[[{first,1},{second,2}],[]]}),active=get(state),1=get(first),2=get(second),
+[a,b]=binary_to_term(M:visit([a,b])),[]=binary_to_term(M:visit([])),other=binary_to_term(M:visit(other)),
+{'EXIT',{_,_}}=(catch M:visit([{first,5}|bad])),1=get(first),
+io:format("ok~n"),halt().

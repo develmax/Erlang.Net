@@ -1,5 +1,7 @@
 # Next steps
 
+Check tuple dispatch across protected conversion and list report paths. [Validation](validation/part-2399-collection-dispatch/README.md).
+
 Check tuple dispatch across protected conversion and list report paths. [Validation](validation/part-2398-tuple-append/README.md).
 
 Trace live tuple projections through the append chain. [Validation](validation/part-2397-recursive-map-fields/README.md).

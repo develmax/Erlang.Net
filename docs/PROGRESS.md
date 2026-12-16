@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2399 matched 1584/1649 normalized functions, 43/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2399-collection-dispatch/README.md).
+
 Part 2398 matched 1583/1649 normalized functions, 43/48 files plus 83/83 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2398-tuple-append/README.md).
 
 Part 2397 matched 1582/1649 normalized functions, 43/48 files plus 23/23 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2397-recursive-map-fields/README.md).

@@ -17643,6 +17643,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGroupedVisits = "Dispatch disjoint list and map rows before allocating the closure frame.";
+
+    private static void VerifyGroupedVisits()
+    {
+        const string source = """
+            -module(grouped_visits).
+            -export([visit/1]).
+            visit(#{inside:=X}) -> visit(X);
+            visit([X,[]]) -> visit(X);
+            visit(L=[_|_]) ->
+                case lists:all(fun({K,_V}) -> is_atom(K); (_) -> false end,L) of
+                    true ->
+                        erlang:put(state,active),
+                        lists:foreach(fun({K,V}) -> erlang:put(K,V) end,L);
+                    false ->
+                        erlang:term_to_binary(L)
+                end;
+            visit(X) -> erlang:term_to_binary(X).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "grouped_visits.erl"));
+        var body = Body("visit");
+        if (body.Count(op => Opcode(op) == GetMapElements) != 1
+            || body.Count(op => Opcode(op) == AllocateHeap) != 1
+            || body.Count(op => Opcode(op) == IsMap) != 1)
+        {
+            throw new InvalidOperationException(WrongGroupedVisits);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGroupedVisits);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25277,6 +25316,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRoutedMaps();
         VerifyUnpackFields();
         VerifyProjectedText();
+        VerifyGroupedVisits();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
