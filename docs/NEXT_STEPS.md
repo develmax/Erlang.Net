@@ -1,5 +1,7 @@
 # Next steps
 
+Propagate binary tail and list element facts across private recursion. [Validation](validation/part-2469-projected-series/README.md).
+
 Schedule ordered projection series and release tuple storage at the last read. [Validation](validation/part-2468-shared-key-guards/README.md).
 
 Compare compound dictionary decisions and shared failure continuations. [Validation](validation/part-2467-terminal-fields/README.md).

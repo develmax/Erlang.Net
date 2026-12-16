@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=projected_series,{module,M}=code:load_abs(filename:rootname(File)),
+[] = M:run([]),[a|b]=M:run([a|b]), [b,mark,a]=M:run({a,b}),
+put(seen,[]),[{ok,c},right,{ok,b},left,{ok,a}]=M:run({a,b,c}),[c,b,a]=get(seen),
+put(seen,[]),[{ok,a},{ok,b},{ok,c},{ok,d}]=M:run({a,b,c,d}),[a,b,c,d]=get(seen),
+put(seen,[]),{'EXIT',{stopped,_}}=(catch M:run({first,stop,last})),[stop,first]=get(seen),
+lists:foreach(fun(V)->{'EXIT',{{case_clause,V},_}}=(catch M:run(V)) end,[{},a,1,{x}]),
+io:format("ok~n"),halt().

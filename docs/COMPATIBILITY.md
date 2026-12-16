@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2469 checks the following behavior. The fixture checks permuted fields, observable call order, interrupted evaluation, malformed tuples, list identity and a frame-free row. Windows ERTS checks both address widths, zero fields, improper lists and unmatched tuple sizes. [Validation](validation/part-2469-projected-series/README.md).
+
 Part 2468 checks the following behavior. The fixture checks duplicate keys, numeric exactness, missing keys, bad lists, nested arity mismatch, rejection and fallback for both a closure and an ordinary function. Windows ERTS checks replacement and configuration options. [Validation](validation/part-2468-shared-key-guards/README.md).
 
 Part 2467 checks the following behavior. The fixture checks success, rethrow, mismatched records, append failure, odd lists, improper tails and effect order. Windows ERTS checks configuration defaults, option acknowledgements and decoder errors. [Validation](validation/part-2467-terminal-fields/README.md).

@@ -110,7 +110,7 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        // As in beam_kernel_to_ssa, group tuple rows before testing a
+        // As in beam_core_to_ssa, group tuple rows before testing a
         // disjoint atom. Keep the scrutinee until all shape tests succeed.
         private bool TryEmitSharedLookupReplacement(FunctionDefinition function)
         {

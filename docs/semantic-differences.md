@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2469. host_to_string/1 now matches in the normalized comparison. [Validation](validation/part-2469-projected-series/README.md).
+
 Part 2468. replace_val/3 '-do_parse_config/2-fun-0-'/2 now match in the normalized comparison. [Validation](validation/part-2468-shared-key-guards/README.md).
 
 Part 2467. add_default_callbacks/1, decode_msg/1 and decode_options/1 now match in the normalized comparison. [Validation](validation/part-2467-terminal-fields/README.md).

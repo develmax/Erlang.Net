@@ -21014,6 +21014,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedSeries = "Select the tuple width first and reuse the tuple slot for the penultimate result after the final projection.";
+
+    private static void VerifyProjectedSeries()
+    {
+        const string source = """
+            -module(projected_series).
+            -export([run/1, field/1]).
+            run(X) ->
+                case X of
+                    L when is_list(L) -> L;
+                    {A,B} -> lists:reverse([A, mark, B]);
+                    {A,B,C} -> lists:reverse([field(A), left, field(B), right, field(C)]);
+                    {A,B,C,D} -> lists:reverse([field(D),field(C),field(B),field(A)])
+                end.
+            field(V) ->
+                put(seen,[V|get(seen)]),
+                case V of stop -> error(stopped); _ -> {ok,V} end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_series.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == SelectTupleArity)
+            || body.Count(op => Opcode(op) == Allocate) != 2
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !body.Any(op => Opcode(op) == CaseEnd))
+        {
+            throw new InvalidOperationException(WrongProjectedSeries);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedSeries);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28719,6 +28759,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDividedRanges();
         VerifyTerminalFields();
         VerifyKeyedActions();
+        VerifyProjectedSeries();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

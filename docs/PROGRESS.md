@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2469 matched 430/679 normalized functions, 2/24 files plus 126/126 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2469-projected-series/README.md).
+
 Part 2468 matched 429/679 normalized functions, 2/24 files plus 61/61 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2468-shared-key-guards/README.md).
 
 Part 2467 matched 427/679 normalized functions, 2/24 files plus 139/139 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2467-terminal-fields/README.md).
