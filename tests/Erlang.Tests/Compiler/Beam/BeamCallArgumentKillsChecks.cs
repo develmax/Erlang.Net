@@ -19166,6 +19166,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCountedVisits = "Keep the list tail in X0 and prove pid and counter types through recursion.";
+
+    private static void VerifyCountedVisits()
+    {
+        const string source = """
+            -module(counted_visits).
+            -export([run/1]).
+            run(L) -> visit(L,self(),0).
+            visit([Me|T],Me,N) -> visit(T,Me,N);
+            visit([P|T],Me,N) ->
+                case query(P,owner) of
+                    {owner,Me} ->
+                        notify(P,valid),
+                        visit(T,Me,N+1);
+                    _ -> visit(T,Me,N)
+                end;
+            visit([],_,0) -> none;
+            visit([],_,_) -> complete().
+            complete() -> done.
+            query(P,_) -> P.
+            notify(P,T) -> self() ! {T,P}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "counted_visits.erl"));
+        var body = Body("visit");
+        if (body.Count(op => Opcode(op) == GetList) != 1
+            || body.Count(op => Opcode(op) == IsNil) != 1
+            || !body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 1))
+        {
+            throw new InvalidOperationException(WrongCountedVisits);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCountedVisits);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26834,6 +26876,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDualMarker();
         VerifyCaughtGroups();
         VerifyRetainedRoutes();
+        VerifyCountedVisits();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

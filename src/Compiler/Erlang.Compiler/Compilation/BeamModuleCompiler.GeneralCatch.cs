@@ -2869,10 +2869,179 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+
+        private bool TryEmitCountedTraversal(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable first], Tail: Pattern.Variable rest },
+                        Pattern.Variable repeated, Pattern.Variable prior],
+                    Body: Expr.Call skip
+                },
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable tail },
+                        Pattern.Variable key, Pattern.Variable count],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable subject, Expr.Literal property] } query,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable field] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                    Expr.Call { Arguments: [Expr.Variable target, Expr.Literal eventValue] } effect,
+                                    Expr.Call
+                                {
+                                    Arguments: [Expr.Variable next, Expr.Variable forwarded,
+                                        Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Plus, Left: Expr.Variable current,
+                                        Right: Expr.Literal { Value: Integer step }
+                                    } increment]
+                                } advance]
+                            }
+                        },
+                        { Guard: null, Patterns: [var any], Body: Expr.Call keep }]
+                    }
+                },
+                { Guard: null, Patterns: [var empty, var ignored, Pattern.Literal { Value: Integer zero }], Body: Expr.Literal result },
+                { Guard: null, Patterns: [var end, var unused, var final], Body: Expr.Call { Arguments: [] } finish }]
+                || !IsEmptyListPattern(empty) || !IsEmptyListPattern(end) || !zero.Value.IsZero
+                || !IsEffectWildcard(any) || !IsEffectWildcard(ignored) || !IsEffectWildcard(unused) || !IsEffectWildcard(final)
+                || !DistinctBindings(first, rest, prior) || first.Name != repeated.Name || !MatchesVariables(
+                    skip.Arguments,
+                    rest,
+                    first,
+                    prior
+                )
+                || !DistinctBindings(
+                    item,
+                    tail,
+                    key,
+                    count
+                ) || !MatchesVariables(
+                    keep.Arguments,
+                    tail,
+                    key,
+                    count
+                )
+                || subject.Name != item.Name || field.Name != key.Name || target.Name != item.Name
+                || next.Name != tail.Name || forwarded.Name != key.Name || current.Name != count.Name || step.Value.Sign <= 0
+                || !HasOrdinaryClosedTryTarget(finish)
+                || !(TryResolveOrdinaryCallTarget(query, out _) || query.Function == AutoImportNames.ProcessInfo && !query.DynamicRemote && owner.ResolvesErlangBif(query))
+                || !(TryResolveOrdinaryCallTarget(effect, out _) || effect.Function == AutoImportNames.Exit && !effect.DynamicRemote && owner.ResolvesErlangBif(effect))
+                || !Recursive(skip) || !Recursive(advance) || !Recursive(keep))
+            {
+                return false;
+            }
+
+            // The two unchanged edges preserve both facts. Only the matched edge adds a positive step.
+            bool seeded = false;
+            if (!HasOnlyLocalCalls(
+                function,
+                3,
+                (_, call) =>
+            {
+                if (ReferenceEquals(call, skip) || ReferenceEquals(call, advance) || ReferenceEquals(call, keep))
+                {
+                    return true;
+                }
+
+                seeded = true;
+
+                return call.Arguments[1] is Expr.Call self && IsReceiverSelf(self)
+                    && call.Arguments[2] is Expr.Literal { Value: Integer seed } && seed.Value.IsZero;
+            }
+            ) || !seeded)
+            {
+                return false;
+            }
+
+            int inspect = Label();
+            int resume = Label();
+            int exhausted = Label();
+            int nonzero = Label();
+            int entry = owner.LocalCallTarget(function.Name, 3, entries[(function.Name, 3)]);
+            owner.EmitNonemptyList(0, exhausted);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                0
+            );
+            owner.Op(ExactEqualTest, LabelTag, inspect);
+            owner.EmitTypedRegister(1, PidTypeBits);
+            owner.Operand(XRegisterTag, 3);
+            EmitTailLocal(entry, 3, null);
+
+            Mark(inspect);
+            EmitFrameAllocation(4, 4);
+            SaveOutgoingX(3, 0);
+            SaveOutgoingX(0, 1);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(1, 3);
+            owner.EmitConstant(property.Value, 1);
+            CopyColumnX(3, 0);
+            var at = EmitBranchCall(query, location);
+            EmitDetailRecordTest(
+                0,
+                2,
+                tag,
+                resume
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            owner.Op(ExactEqualTest, LabelTag, resume);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTypedRegister(3, PidTypeBits, registerTag: YRegisterTag);
+            owner.EmitConstant(eventValue.Value, 1);
+            ReloadOutgoingY(0, 0);
+            EmitRangeTrim(1, 3);
+            EmitBranchCall(effect, at);
+            EmitSeededIncrement(
+                increment,
+                0,
+                YRegisterTag,
+                1,
+                2,
+                0
+            );
+            ReloadOutgoingY(2, 1);
+            ReloadOutgoingY(0, 0);
+            EmitTailLocal(entry, 3, 3);
+
+            Mark(resume);
+            ReloadOutgoingY(2, 2);
+            ReloadOutgoingY(3, 1);
+            ReloadOutgoingY(1, 0);
+            EmitTailLocal(entry, 3, 4);
+
+            Mark(exhausted);
+            owner.EmitNilTest(XRegisterTag, 0, failure);
+            owner.Op(ExactEqualTest, LabelTag, nonzero);
+            owner.EmitTypedRegister(2, IntegerTypeBits, 0);
+            owner.LiteralOperand(zero);
+            owner.EmitConstant(result.Value, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(nonzero);
+            EmitPreparedTail(finish, location);
+
+            return true;
+
+            bool Recursive(Expr.Call call) => call.Function == function.Name && call.Arguments.Count == 3 && HasOrdinaryClosedTryTarget(call);
+        }
+
         private bool TryEmitWrappedCatchChoice(FunctionDefinition function)
         {
             if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
                 && (TryEmitGuardedRecordRelay(function) || TryEmitDeferredQueueUpdate(function) || TryEmitReportingFallback(function)))
+            {
+                return true;
+            }
+
+            if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && TryEmitCountedTraversal(function, owner.nextLabel - 2))
             {
                 return true;
             }

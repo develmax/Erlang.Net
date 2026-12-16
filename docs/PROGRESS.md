@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2432 matched 1643/1649 normalized functions, 47/48 files plus 12/12 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2432-visit-counters/README.md).
+
 Part 2431 matched 1642/1649 normalized functions, 47/48 files plus 6/6 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2431-retained-routes/README.md).
 
 Part 2430 matched 1639/1649 normalized functions, 47/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2430-caught-groups/README.md).

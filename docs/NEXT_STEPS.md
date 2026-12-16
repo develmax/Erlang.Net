@@ -1,5 +1,7 @@
 # Next steps
 
+Check shared tuple dispatch and the original failing value across a reply. [Validation](validation/part-2432-visit-counters/README.md).
+
 Check the list traversal counter and the receive loop joins. [Validation](validation/part-2431-retained-routes/README.md).
 
 Check protected dynamic error reports and record field receivers. [Validation](validation/part-2430-caught-groups/README.md).

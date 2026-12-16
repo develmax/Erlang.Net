@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2432 checks the following behavior. Check empty, skipped, repeated, matched and improper lists, message count and the final branch. [Validation](validation/part-2432-visit-counters/README.md).
+
 Part 2431 checks the following behavior. Compare successful, missing and failed methods including the exact report, a registered fallback, a live and dead recipient. Check both public request paths with separate VM images. [Validation](validation/part-2431-retained-routes/README.md).
 
 Part 2430 checks the following behavior. Exercise two tuple arities, a thrown exit, unexpected return, linked callback success, cleanup and both notification paths. Separately check get_child/1 and stop/1 in fresh VMs. [Validation](validation/part-2430-caught-groups/README.md).
