@@ -20048,6 +20048,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTupleRoutes = "Keep one frame for the producer and share field loads across equal tuple arities.";
+
+    private static void VerifyTupleRoutes()
+    {
+        const string source = """
+            -module(tuple_routes).
+            -export([run/2]).
+            -record(report,{time,info}).
+            run(_K, E) when is_record(E,report) -> pass;
+            run(K,T) ->
+                Stamp=erlang:now(),
+                case T of
+                    {entry,Id,A,B} -> emit(K,T,Stamp,Stamp,Id,A,[B]);
+                    {entry,Id,A,B,C} -> emit(K,T,Stamp,Stamp,Id,A,[B,C]);
+                    {timed,Id,A,B,S} -> emit(K,T,Stamp,S,Id,A,[B]);
+                    {timed,Id,A,B,C,S} -> emit(K,T,Stamp,S,Id,A,[B,C]);
+                    {brief,X,Y} -> summary(T,Stamp,Stamp,X,Y);
+                    {brief,X,Y,S} -> summary(T,Stamp,S,X,Y);
+                    {skipped,N} ->
+                        Level=4,
+                        {ok,#report{time=Stamp,info=[{level,Level},{skipped,N}]}};
+                    _ -> erlang:put(missing,[failed,T]), false
+                end.
+            emit(K,T,A,B,I,X,Y) -> {K,T,A,B,I,X,Y}.
+            summary(T,A,B,X,Y) -> {T,A,B,X,Y}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tuple_routes.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == SelectTupleArity)
+            || body.Count(op => Opcode(op) == TailLocalCallWithFrame) != 6
+            || !body.Any(op => Opcode(op) == TestHeap && Value(Items(op, "Operands").First()) == 11)
+            || body.Count(op => Opcode(op) == TrimFrame) != 1)
+        {
+            throw new InvalidOperationException(WrongTupleRoutes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTupleRoutes);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27734,6 +27781,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaseProducts();
         VerifyTaggedProducts();
         VerifyEffectResults();
+        VerifyTupleRoutes();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

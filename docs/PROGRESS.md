@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2450 matched 401/679 normalized functions, 0/24 files plus 38/38 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2450-arity-products/README.md).
+
 Part 2449 matched 400/679 normalized functions, 0/24 files plus 6/6 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2449-tail-success/README.md).
 
 Part 2448 matched 399/679 normalized functions, 0/24 files plus 95/95 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2448-tagged-products/README.md).

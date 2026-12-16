@@ -126,14 +126,326 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record ReusedPair(Atom Tag, string Field, string Context);
+
+        // Group disjoint tags by arity before choosing where projections belong.
+        // The producer precedes every test of the case, including bad inputs.
+        private bool TryEmitSavedProductDispatch(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                { Patterns: [Pattern.Variable skip, Pattern.Variable seen], Guard: { } guard, Body: Expr.Literal early },
+                {
+                    Guard: null, Patterns: [Pattern.Variable context, Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match { Pattern: Pattern.Variable output, Value: Expr.Call { Arguments.Count: 0 } producer },
+                        Expr.Case { Value: Expr.Variable tested, Clauses: var arms }
+                    ]
+                    }
+                }]
+                || !DistinctBindings(skip, seen) || owner.ReadRecordTest(guard) is not { } record || record.Value is not Expr.Variable checkedValue
+                || checkedValue.Name != seen.Name || !DistinctBindings(context, input, output) || tested.Name != input.Name
+                || producer is not { Module: not null, DynamicRemote: false } || IsImmediateBif(producer)
+                || arms is not [_, _, ..,
+                {
+                    Guard: null, Patterns: [var other], Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Call { Arguments: [var prefix, Expr.List { Tail: null, Items: [_, .., Expr.Variable subject] } list] } effect,
+                    var result
+                ]
+                    }
+                }]
+                || !IsWildcard(other) || subject.Name != input.Name || !TryResolveOrdinaryCallTarget(effect, out var module)
+                || !AttributeLiteral.TryNormalizeConstant(prefix, out var argument)
+                || !AttributeLiteral.TryNormalizeConstant(result, out var answer)
+                || ReadProductConstants(list.Items.SkipLast(1)) is not { } constants)
+            {
+                return false;
+            }
+
+            var groups = new SortedDictionary<int, SortedDictionary<Atom, (Pattern.Tuple Tuple, Expr Body)>>();
+            foreach (var arm in arms.SkipLast(1))
+            {
+                if (arm is not { Guard: null, Patterns: [Pattern.Tuple tuple] }
+                    || !HasTupleTag(tuple, out var tag) || tuple.Items.Count >= BeamWire.MaximumArity
+                    || tuple.Items.Skip(1).Any(field => field is not Erlang.Pattern.Variable)
+                    || !DistinctBindings([context, input, output, .. tuple.Items.Skip(1).Cast<Pattern.Variable>()]))
+                {
+                    return false;
+                }
+
+                int width = tuple.Items.Count;
+                if (!groups.TryGetValue(width, out var rows))
+                {
+                    rows = new(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+                    groups.Add(width, rows);
+                }
+                if (!rows.TryAdd(tag, (tuple, arm.Body)))
+                {
+                    return false;
+                }
+            }
+
+            if (groups.Count < 3)
+            {
+                return false;
+            }
+
+            var branches = new List<(int Width, List<(Atom Key, Action Body)> Rows)>();
+            foreach (var (width, rows) in groups.Reverse())
+            {
+                var run = new List<(Atom, Action)>();
+                foreach (var (key, row) in rows.Reverse())
+                {
+                    var fields = row.Tuple.Items.Skip(1).Cast<Pattern.Variable>().ToArray();
+                    if (row.Body is Expr.Call call && PlanProjectedTail(
+                        call,
+                        fields,
+                        context,
+                        input,
+                        output,
+                        rows.Count > 1,
+                        producer
+                    ) is { } tail)
+                    {
+                        run.Add((key, tail));
+                    }
+                    else if (row.Body is Expr.Sequence body && rows.Count == 1 && fields.Length == 1
+                        && PlanBoundProducts(
+                            [(output, 0)],
+                            body,
+                            input.Name,
+                            new ReusedPair(key, fields[0].Name, context.Name)
+                        ) is { } build)
+                    {
+                        run.Add((key, build));
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+
+                branches.Add((width, run));
+            }
+
+            int start = Label();
+            var targets = branches.Select(branch =>
+                (branch.Width, Label: Label(), Rows: branch.Rows.Select(row =>
+                    (row.Key, Label: branch.Rows.Count > 1 ? Label() : 0, row.Body)).ToArray())).ToArray();
+            int fallback = Label();
+            owner.EmitRecordTest(
+                start,
+                XRegisterTag,
+                1,
+                record.Name,
+                record.Arity
+            );
+            owner.EmitConstant(early.Value, 0);
+            owner.instructions.WriteByte(Return);
+
+            Mark(start);
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            var at = EmitBranchCall(producer, location);
+            owner.EmitTupleArityDispatch(
+                fallback,
+                targets.Reverse().Select(item => (item.Width, item.Label)).ToArray(),
+                0,
+                YRegisterTag
+            );
+            foreach (var (width, label, rows) in targets)
+            {
+                Mark(label);
+                owner.EmitTuplePart(
+                    0,
+                    0,
+                    1,
+                    YRegisterTag
+                );
+                if (rows.Length == 1)
+                {
+                    owner.EmitAtomTest(1, rows[0].Key.Name, fallback);
+                    rows[0].Body();
+
+                    continue;
+                }
+
+                for (int i = 1; i < width; i++)
+                {
+                    owner.EmitTuplePart(
+                        0,
+                        i,
+                        i + 1,
+                        YRegisterTag
+                    );
+                }
+
+                owner.EmitMembershipSelect(1, fallback, rows.Reverse().Select(row => ((Term)row.Key, row.Label)));
+                foreach (var row in rows)
+                {
+                    Mark(row.Label);
+                    row.Body();
+                }
+            }
+
+            Mark(fallback);
+            EmitOwnedRecordHeap(list.Items.Count * ConsHeapWords, 0);
+            EmitProductFallback(
+                constants,
+                argument,
+                answer,
+                effect,
+                module,
+                at,
+                true
+            );
+
+            return true;
+        }
+
+        // With one tag, sink fields to their consuming instruction. A shared
+        // successor instead gets the dense projection vector for its arity.
+        private Action? PlanProjectedTail(
+            Expr.Call call,
+            Pattern.Variable[] fields,
+            Pattern.Variable context,
+            Pattern.Variable input,
+            Pattern.Variable output,
+            bool shared,
+            Expr.Call producer
+        )
+        {
+            if (!HasOrdinaryClosedTryTarget(call) || call.Arguments.Count == 0 || call.Arguments.Count >= FirstReservedXRegister)
+            {
+                return null;
+            }
+
+            int last = call.Arguments.Count - 1;
+            var list = call.Arguments[last] as Expr.List;
+            if (list is not null && list is not { Tail: null, Items.Count: 1 or 2 })
+            {
+                return null;
+            }
+
+            int Field(Expr e) => e is Expr.Variable v ? Array.FindIndex(fields, field => field.Name == v.Name) + 1 : 0;
+
+            var packed = list?.Items.Select(Field).ToArray() ?? [];
+            var x = new List<(int Destination, int Source)>();
+            var y = new List<(int Destination, int Source)>();
+            var projections = new List<(int Field, int Destination)>();
+            for (int i = 0; i < call.Arguments.Count - (list is null ? 0 : 1); i++)
+            {
+                if (call.Arguments[i] is not Expr.Variable operand)
+                {
+                    return null;
+                }
+                if (operand.Name == context.Name || operand.Name == input.Name)
+                {
+                    y.Add((i, operand.Name == input.Name ? 0 : 1));
+                }
+                else if (operand.Name == output.Name)
+                {
+                    x.Add((i, 0));
+                }
+                else if (Field(operand) > 0)
+                {
+                    int field = Field(operand);
+                    if (!shared)
+                    {
+                        projections.Add((field, i));
+                    }
+                    else if (i != field + 1)
+                    {
+                        x.Add((i, field + 1));
+                    }
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            // X0 still holds the result. A shared projection must survive
+            // construction of the last argument until parallel copies run.
+            if (x.Any(move => move.Destination == move.Source) || packed.Contains(0) || !x.Any(move => move.Source == 0)
+                || projections.Any(item => item.Destination == 0)
+                || list is not null && (last == 0 || x.Any(move => move.Source == last))
+                || fields.Length + 2 >= FirstReservedXRegister)
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                if (packed.Length > 0)
+                {
+                    EmitOwnedRecordHeap(packed.Length * ConsHeapWords, shared ? fields.Length + 2 : 1);
+                    if (!shared)
+                    {
+                        for (int i = 0; i < packed.Length; i++)
+                        {
+                            owner.EmitTuplePart(
+                                0,
+                                packed[i],
+                                i + 1,
+                                YRegisterTag
+                            );
+                        }
+                    }
+
+                    int tail = shared ? 1 : packed.Length;
+                    for (int i = packed.Length - 1; i >= 0; i--)
+                    {
+                        owner.instructions.WriteByte(PutList);
+                        owner.Operand(XRegisterTag, shared ? packed[i] + 1 : i + 1);
+                        if (i == packed.Length - 1)
+                        {
+                            owner.LiteralOperand(Nil.Value);
+                        }
+                        else
+                        {
+                            owner.Operand(XRegisterTag, tail);
+                        }
+                        owner.Operand(XRegisterTag, i == 0 ? last : tail);
+                    }
+                }
+
+                foreach (var item in projections.OrderBy(item => item.Field))
+                {
+                    owner.EmitTuplePart(
+                        0,
+                        item.Field,
+                        item.Destination,
+                        YRegisterTag
+                    );
+                }
+
+                owner.EmitOrderedTailMoves(x, [], y);
+                EmitBranchTail(call, 2, CallLocation(producer, location));
+            };
+        }
+
         // The failure edge must not depend on the destructured argument.
         // Keep the original tuple intact through the common arity check.
         private bool TryEmitTaggedProducts(FunctionDefinition function)
         {
             if (function.Arity < 2 || !CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
-                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
-                || function.Clauses is not [
-                    { Guard: null, Patterns: var parameters, Body: Expr.Case { Value: Expr.Variable subject, Clauses: var arms } }]
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure)
+            {
+                return false;
+            }
+
+            if (function.Arity == 2 && TryEmitSavedProductDispatch(function))
+            {
+                return true;
+            }
+
+            if (function.Clauses is not [
+                { Guard: null, Patterns: var parameters, Body: Expr.Case { Value: Expr.Variable subject, Clauses: var arms } }]
                 || parameters.Any(item => item is not Erlang.Pattern.Variable)
                 || !DistinctBindings(parameters.Cast<Erlang.Pattern.Variable>().ToArray())
                 || parameters[^1] is not Erlang.Pattern.Variable source || source.Name != subject.Name
@@ -216,8 +528,31 @@ internal sealed partial class BeamModuleCompiler
 
             Mark(fallback);
             EmitFrameAllocation(1, 0, list.Items.Count * ConsHeapWords);
+            EmitProductFallback(
+                constants,
+                argument,
+                answer,
+                effect,
+                module,
+                location,
+                false
+            );
+
+            return true;
+        }
+
+        private void EmitProductFallback(
+            Term[] constants,
+            Term argument,
+            Term answer,
+            Expr.Call effect,
+            string? module,
+            BeamSourceLocation at,
+            bool saved
+        )
+        {
             owner.instructions.WriteByte(PutList);
-            owner.Operand(XRegisterTag, 0);
+            owner.Operand(saved ? YRegisterTag : XRegisterTag, 0);
             owner.LiteralOperand(Nil.Value);
             owner.Operand(XRegisterTag, 0);
             for (int i = constants.Length - 1; i >= 0; i--)
@@ -228,17 +563,20 @@ internal sealed partial class BeamModuleCompiler
                 owner.Operand(XRegisterTag, i == 0 ? 1 : 0);
             }
 
+            if (saved)
+            {
+                EmitRangeTrim(2, 0);
+            }
+
             owner.EmitConstant(argument, 0);
             EmitEntryCall(new EntryCall(
                 effect,
                 module,
                 [],
                 []
-            ));
+            ), at);
             owner.EmitConstant(answer, 0);
             owner.EmitFrameReturn(0);
-
-            return true;
         }
 
         private Action? PlanProductRegion(
@@ -262,8 +600,14 @@ internal sealed partial class BeamModuleCompiler
             return PlanBoundProducts(projected, body, null);
         }
 
-        private Action? PlanBoundProducts(List<(Pattern, int)> projected, Expr.Sequence body, string? consumed)
+        private Action? PlanBoundProducts(
+            List<(Pattern, int)> projected,
+            Expr.Sequence body,
+            string? consumed,
+            ReusedPair? reuse = null
+        )
         {
+            var originalPair = reuse is null ? null : new ProductValue { Y = 0 };
             var atoms = new Dictionary<Atom, ProductValue>();
             var bindings = new Dictionary<string, ProductValue>(StringComparer.Ordinal);
             var inputs = new List<ProductValue>();
@@ -272,7 +616,7 @@ internal sealed partial class BeamModuleCompiler
 
             bool Bind(Pattern target, ProductValue? value) =>
                 value is not null && target is Erlang.Pattern.Variable name && !IsWildcard(name)
-                && name.Name != consumed && bindings.TryAdd(name.Name, value);
+                && name.Name != consumed && name.Name != reuse?.Field && name.Name != reuse?.Context && bindings.TryAdd(name.Name, value);
 
             bool Input(Pattern name, int x)
             {
@@ -312,6 +656,15 @@ internal sealed partial class BeamModuleCompiler
 
             ProductValue? Pure(Expr expression)
             {
+                if (reuse is not null && expression is Expr.Tuple
+                    {
+                        Items: [
+                    Expr.Literal { Value: Atom tag }, Expr.Variable field]
+                    }
+                    && tag.Equals(reuse.Tag) && field.Name == reuse.Field)
+                {
+                    return originalPair;
+                }
                 if (expression is Expr.Variable variable)
                 {
                     return bindings.GetValueOrDefault(variable.Name);
@@ -503,10 +856,10 @@ internal sealed partial class BeamModuleCompiler
             }
             output.Last = nodes.Count;
 
-            return consumed is null && nodes.All(item => item.Words > 0) ? null : ScheduleProductRegion(inputs, nodes);
+            return consumed is null && nodes.All(item => item.Words > 0) ? null : ScheduleProductRegion(inputs, nodes, reuse is not null);
         }
 
-        private Action? ScheduleProductRegion(List<ProductValue> inputs, List<ProductValue> nodes)
+        private Action? ScheduleProductRegion(List<ProductValue> inputs, List<ProductValue> nodes, bool framed)
         {
             int firstCall = nodes.FindIndex(item => item.Call is not null);
             int allocate = nodes.FindIndex(item => item.Arithmetic is null);
@@ -717,7 +1070,11 @@ internal sealed partial class BeamModuleCompiler
                     }
                 }
 
-                if (pure)
+                if (framed)
+                {
+                    owner.EmitFrameReturn(2);
+                }
+                else if (pure)
                 {
                     owner.instructions.WriteByte(Return);
                 }

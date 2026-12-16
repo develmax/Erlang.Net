@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=tuple_routes,{module,M}=code:load_abs(filename:rootname(File)),
+pass=M:run(ignore,{report,t,k}),{ok,{report,{_,_,_},[{level,4},{skipped,n}]}}=M:run(k,{skipped,n}),
+lists:foreach(fun({T,L})->{k,T,S,S,id,x,L}=M:run(k,T) end,[{{entry,id,x,y},[y]},{{entry,id,x,y,z},[y,z]}]),
+lists:foreach(fun({T,L})->{k,T,{_,_,_},stamp,id,x,L}=M:run(k,T) end,[{{timed,id,x,y,stamp},[y]},{{timed,id,x,y,z,stamp},[y,z]}]),
+{{brief,x,y},A,A,x,y}=M:run(k,{brief,x,y}),{{brief,x,y,s},{_,_,_},s,x,y}=M:run(k,{brief,x,y,s}),
+lists:foreach(fun(X)->false=M:run(k,X),[failed,X]=erase(missing) end,[wrong,{}, {bad,x},{entry},{timed,id,x,y},{brief,x,y,s,t}]),
+io:format("ok~n"),halt().
