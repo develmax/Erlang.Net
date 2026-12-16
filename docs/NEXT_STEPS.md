@@ -1,5 +1,7 @@
 # Next steps
 
+Check call sequences with a shared tuple input. [Validation](validation/part-2425-guarded-callbacks/README.md).
+
 Check guard partitioning, exception handlers and tail fun arguments. [Validation](validation/part-2424-remote-columns/README.md).
 
 Check dynamic remote argument ordering. [Validation](validation/part-2423-singleton-alternatives/README.md).

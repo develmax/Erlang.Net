@@ -510,12 +510,240 @@ internal sealed partial class BeamModuleCompiler
             && edge.Arguments[0] is Expr.Variable input && input.Name == pairs.Name
             && ReadFixedApply(final) is { } apply && apply.Arguments.Any(arg => ReferenceEquals(arg, edge));
 
+        private CallArgumentConstructions? ReadGuardedThrow(Expr.Call call, Dictionary<string, int> inputs) =>
+            call is { DynamicRemote: false, Function: AutoImportNames.Throw, Arguments: [Expr.Tuple] }
+            && owner.ResolvesErlangBif(call)
+                ? ReadCallArgumentConstructions(
+                    call.Arguments,
+                    result: -1,
+                    saved: new Dictionary<string, int>(),
+                    inputs: inputs
+                ) : null;
+
+        // Try owns one Y slot. The handler consumes the class and reason
+        // in X0 and X1. Do not move the trace out of X2 until all the
+        // pattern tests have succeeded, so raise can use the original trace.
+        private bool TryEmitGuardedRethrow(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Try
+                    {
+                        Body: Expr.Call invoke, Clauses: [], After: null,
+                        Catches: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom kind }, AliasPattern alias, var trace] }],
+                                Body: Expr.Call rethrow
+                            }]
+                    }
+                }]
+                || !TryReadPatternAlias(alias, out var reason, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] } tuple
+                || !tuple.Items.Skip(1).All(IsEffectWildcard) || !IsEffectWildcard(trace)
+                || !DistinctBindings(input, reason) || !MatchesVariables(invoke.Arguments, input)
+                || !TryResolveOrdinaryCallTarget(invoke, out _)
+                || ReadGuardedThrow(rethrow, new() { [reason.Name] = 1 }) is not { } plan)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int propagate = Label();
+            EmitFrameAllocation(1, 1);
+            owner.Op(TryEnter, YRegisterTag, 0);
+            owner.Operand(LabelTag, handler);
+            EmitBranchCall(invoke, location);
+            owner.Op(TryEnd, YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+            EmitMatchedExceptionClass(
+                handler,
+                0,
+                kind,
+                propagate
+            );
+            EmitDetailRecordTest(
+                1,
+                tuple.Items.Count,
+                tag,
+                propagate
+            );
+            EmitCallArgumentConstructions(plan, -1);
+            EmitBranchTail(rethrow, 1, location);
+            EmitUncaughtException(propagate);
+
+            return true;
+        }
+
+        private Action? ReadListCallbackTail(Expr.Call call, Pattern.Variable input, int register)
+        {
+            if (call.Arguments is not [var value, Expr.Variable list] || list.Name != input.Name
+                || !TryResolveOrdinaryCallTarget(call, out _) || IsWildcard(input))
+            {
+                return null;
+            }
+
+            Action create;
+            if (value is Expr.FunctionReference reference && entries.TryGetValue((reference.Name, reference.Arity), out int entry))
+            {
+                create = () => owner.EmitDeclaredFunctionReference(reference, entry, 0);
+            }
+            else if (value is Expr.Fun { SelfName: null } closure && register == 0 && HasClosureInputs(closure, [input]))
+            {
+                create = () => EmitGeneralClosure(closure, heapChecked: true);
+            }
+            else
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                owner.EmitClosureAllocation(0, register + 1, 1);
+                if (register == 0)
+                {
+                    CopyColumnX(0, 1);
+                }
+                create();
+                EmitPreparedTail(call, location);
+            };
+        }
+
+        private bool TryEmitGuardedListTail(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                { Patterns: [Pattern.Variable list], Guard: var listGuard, Body: Expr.Call callback },
+                {
+                    Patterns: [Pattern.Variable row], Guard: var tupleGuard, Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.List { Tail: Pattern.Variable tail } pattern, Value: Expr.Call convert } match,
+                    Expr.Call finish]
+                    }
+                }]
+                || !IsUnaryEntryTest(listGuard, AutoImportNames.IsList, list)
+                || !IsUnaryEntryTest(tupleGuard, AutoImportNames.IsTuple, row)
+                || !DistinctBindings(row, tail) || pattern.Items.Count == 0
+                || pattern.Items.Any(item => item is not Erlang.Pattern.Variable && !IsEffectWildcard(item))
+                || !DistinctBindings([row, tail, .. pattern.Items.OfType<Pattern.Variable>().Where(v => !IsWildcard(v))])
+                || convert.Function != AutoImportNames.TupleToList || convert.DynamicRemote || !owner.ResolvesErlangBif(convert)
+                || !MatchesVariables(convert.Arguments, row) || !MatchesVariables(finish.Arguments, tail)
+                || !TryResolveOrdinaryCallTarget(finish, out _) || ReadListCallbackTail(callback, list, 0) is not { } emit)
+            {
+                return false;
+            }
+
+            int next = Label();
+            int bad = Label();
+            EmitProjectionTest(IsList, 0, next);
+            emit();
+            Mark(next);
+            EmitProjectionTest(IsTuple, 0, failure);
+            EmitFrameAllocation(1, 0);
+            var at = EmitBranchCall(convert, location);
+            for (int i = 0; i < pattern.Items.Count; i++)
+            {
+                int cursor = i == 0 ? 0 : 1;
+                owner.EmitNonemptyList(cursor, bad);
+                owner.Op(GetTail, XRegisterTag, cursor);
+                owner.Operand(XRegisterTag, i + 1 == pattern.Items.Count ? 0 : 1);
+            }
+            EmitBranchTail(finish, 0, at);
+            EmitBinaryDetailBadMatch(bad, match, convert);
+
+            return true;
+        }
+
+        // Group equal guard exits, but keep the list callback's failure edge
+        // ahead of the later guard group. No argument survives a tail call.
+        private bool TryEmitAtomCallbackGroups(FunctionDefinition function)
+        {
+            var passthrough = new List<Atom>();
+            var wrap = new List<Atom>();
+            if (function.Clauses is not [
+                { Patterns: [Pattern.Variable key, Pattern.Variable value], Guard: { } first, Body: Expr.Variable same },
+                { Patterns: [Pattern.Literal { Value: Atom special }, Pattern.Variable list], Guard: var check, Body: Expr.Call callback },
+                { Patterns: [Pattern.Variable name, Pattern.Variable item], Guard: { } second, Body: Expr.List { Items: [Expr.Variable inner], Tail: null } },
+                { Patterns: [var ignored, Pattern.Variable other], Guard: var final, Body: Expr.Variable keep },
+                { Patterns: [Pattern.Variable left, Pattern.Variable right], Guard: null, Body: Expr.Call reject }]
+                || !DistinctBindings(key, value) || same.Name != value.Name || !ReadAtomGuardKeys(first, key.Name, passthrough)
+                || !IsUnaryEntryTest(check, AutoImportNames.IsList, list)
+                || !DistinctBindings(name, item) || inner.Name != item.Name || !ReadAtomGuardKeys(second, name.Name, wrap)
+                || !IsEffectWildcard(ignored) || keep.Name != other.Name || IsWildcard(other)
+                || !IsUnaryEntryTest(final, AutoImportNames.IsList, other) || !DistinctBindings(left, right)
+                || passthrough.Count < 2 || wrap.Count < 2
+                || passthrough.Append(special).Concat(wrap).Distinct().Count() != passthrough.Count + 1 + wrap.Count
+                || ReadListCallbackTail(callback, list, 1) is not { } emit
+                || ReadGuardedThrow(reject, new() { [left.Name] = 0, [right.Name] = 1 }) is not { } plan)
+            {
+                return false;
+            }
+
+            int next = Label();
+            int mapped = Label();
+            int identity = Label();
+            int otherwise = Label();
+            int singleton = Label();
+            int invalid = Label();
+            var order = Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true));
+            var columns = passthrough.Append(special).Order(order).ToArray();
+            owner.Op(SelectValue, XRegisterTag, 0);
+            owner.EmitMembershipSelectTable(next, columns.Select(atom => ((Term)atom, atom.Equals(special) ? mapped : identity)).ToArray());
+            if (columns[0].Equals(special))
+            {
+                EmitIdentity();
+                EmitMapped();
+            }
+            else
+            {
+                EmitMapped();
+                EmitIdentity();
+            }
+
+            Mark(next);
+            owner.Op(SelectValue, XRegisterTag, 0);
+            owner.EmitMembershipSelectTable(otherwise, wrap.Order(order).Select(atom => ((Term)atom, singleton)).ToArray());
+            Mark(singleton);
+            EmitOwnedRecordHeap(ConsHeapWords, 2);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(otherwise);
+            EmitProjectionTest(IsList, 1, invalid);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+            Mark(invalid);
+            EmitCallArgumentConstructions(plan, -1);
+            EmitPreparedTail(reject, location);
+
+            return true;
+
+            void EmitIdentity()
+            {
+                Mark(identity);
+                owner.MoveToX0(XRegisterTag, 1);
+                owner.instructions.WriteByte(Return);
+            }
+
+            void EmitMapped()
+            {
+                Mark(mapped);
+                EmitProjectionTest(IsList, 1, next);
+                emit();
+            }
+        }
+
         private bool TryEmitCallWrapperPaths(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 return false;
+            }
+
+            if (CanEmitClosedTryTuple(function) && !function.IsInlineFailure
+                && (TryEmitGuardedRethrow(function) || TryEmitGuardedListTail(function, failure) || TryEmitAtomCallbackGroups(function)))
+            {
+                return true;
             }
 
             if (TryEmitRemoteColumns(function, failure))
@@ -909,12 +1137,12 @@ internal sealed partial class BeamModuleCompiler
                         } submit]
                     },
                     Catches: [
+                    {
+                        Guard: null, Patterns: [Pattern.Tuple
                         {
-                            Guard: null, Patterns: [Pattern.Tuple
-                            {
-                                Items: [Pattern.Literal { Value: Atom kind }, Pattern.Literal { Value: Atom reason }, var stack]
-                            }], Body: var recovery
-                        }]
+                            Items: [Pattern.Literal { Value: Atom kind }, Pattern.Literal { Value: Atom reason }, var stack]
+                        }], Body: var recovery
+                    }]
                 }
                 || list.Items.Count != clause.Patterns.Count || !IsWildcard(stack)
                 || !IsWrapperConversion(convert) || !TryResolveOrdinaryCallTarget(submit, out _)

@@ -18803,6 +18803,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedContinuations = "Place frames only on protected and non-tail paths after atom guards.";
+
+    private static void VerifyGuardedContinuations()
+    {
+        const string source = """
+            -module(guarded_continuations).
+            -export([run/2,paths/1,guarded/1]).
+            run(K,V) when K==b; K==d; K==z -> V;
+            run(c,L) when is_list(L) -> lists:map(fun guarded/1,L);
+            run(K,V) when K==a; K==y -> [V];
+            run(_,L) when is_list(L) -> L;
+            run(K,V) -> throw({{oops},{{invalid,{K,V}}}}).
+            guarded(X) ->
+              try read(X)
+              catch error:{badkey,_}=T -> throw({{bad},{T}})
+              end.
+            paths(Vs) when is_list(Vs) ->
+              lists:flatmap(fun({x,_}) -> []; ({_,L}) -> L end,Vs);
+            paths(X) when is_tuple(X) ->
+              [_A,_B|Rest]=tuple_to_list(X),
+              lists:append(Rest).
+            read(X) -> maps:get(key,X).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guarded_continuations.erl"));
+        var body = Body("run");
+        if (body.Any(op => Opcode(op) == Allocate || Opcode(op) == AllocateHeap)
+            || !Body("guarded").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("paths").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0))
+        {
+            throw new InvalidOperationException(WrongGuardedContinuations);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGuardedContinuations);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26464,6 +26507,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLiftedDefinitionOrder();
         VerifySingletonConversion();
         VerifyRemoteColumns();
+        VerifyGuardedContinuations();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

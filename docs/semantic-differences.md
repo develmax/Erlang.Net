@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2425. cap/2 ipaddr/1 vsa_apps/1 now matches in the normalized comparison. [Validation](validation/part-2425-guarded-callbacks/README.md).
+
 Part 2424. '-bCER/2-lc$^0/1-0-'/2 bCER/2 capx_to_caps/2 cea_from_cer/2 map/3 now matches in the normalized comparison. [Validation](validation/part-2424-remote-columns/README.md).
 
 Part 2423. vid/2 vsa/2 now matches in the normalized comparison. [Validation](validation/part-2423-singleton-alternatives/README.md).
