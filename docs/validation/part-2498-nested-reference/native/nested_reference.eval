@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=nested_reference,{module,M}=code:load_abs(filename:rootname(File)),
+C={node,stop,ok},C=M:run(a,C),C=M:run(a,{node,{next,none,b,C},unused}),
+{'EXIT',{{case_clause,other},_}}=(catch M:run(a,other)),
+{'EXIT',{{badmatch,missing},_}}=(catch M:run(missing,C)),io:format("ok~n"),halt().

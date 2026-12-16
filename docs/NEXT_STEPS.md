@@ -1,5 +1,7 @@
 # Next steps
 
+Review spills created by nested tuple checks in private closures. [Validation](validation/part-2498-nested-reference/README.md).
+
 Inspect repeated tuple proofs at recursive branch joins. [Validation](validation/part-2497-projected-prefix/README.md).
 
 Review propagation of list results into record updates. [Validation](validation/part-2496-caught-payload/README.md).

@@ -22331,6 +22331,47 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedReference = "Separate failure of the outer tag from the selected-field retry and keep the surviving result in X0.";
+
+    private static void VerifyNestedReference()
+    {
+        const string source = """
+            -module(nested_reference).
+            -export([run/2,fetch/2]).
+            -record(box,{id,content}).
+            -record(node,{link,data}).
+            -record(next,{meta,key,value}).
+            run(A,B) ->
+                #box{content=C} = ?MODULE:fetch(A,B),
+                case C of
+                    #node{link=#next{key=K,value=V}} -> run(K,V);
+                    #node{} -> C
+                end.
+            fetch(missing,_) -> missing;
+            fetch(A,B) -> #box{id=A,content=B}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_reference.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0)
+            || body.Count(op => Opcode(op) == IsTaggedTuple) != 3
+            || !body.Any(op => Opcode(op) == BadMatch)
+            || !body.Any(op => Opcode(op) == CaseEnd)
+            || body.Any(op => Opcode(op) == InitYRegisters))
+        {
+            throw new InvalidOperationException(WrongNestedReference);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNestedReference);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30065,6 +30106,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMappedSuffix();
         VerifyCaughtPayload();
         VerifyProjectedPrefix();
+        VerifyNestedReference();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

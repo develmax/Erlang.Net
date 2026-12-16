@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CheckedNestedTupleRetry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CheckedNestedTupleRetry.cs" Link="Compilation/BeamModuleCompiler.CheckedNestedTupleRetry.cs" />
+  </ItemGroup>
+</Project>

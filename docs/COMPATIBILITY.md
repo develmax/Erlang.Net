@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2498 checks the following behavior. Paired ERTS calls exercise immediate and recursive results, badmatch and case_clause. The public probes cover empty preparation and malformed selective decode configuration. [Validation](validation/part-2498-nested-reference/README.md).
+
 Part 2497 checks the following behavior. Paired ERTS calls cover a checked private call, the open record check, binary and numeric inputs, function_clause and badrecord. The public calls exercise the event filter. [Validation](validation/part-2497-projected-prefix/README.md).
 
 Part 2496 checks the following behavior. Paired ERTS calls cover successful formatting, a failed conversion followed by recovery, a binary fast arm and a surviving input on both exits. Public checks exercise the event filter. [Validation](validation/part-2496-caught-payload/README.md).
