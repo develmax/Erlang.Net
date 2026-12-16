@@ -1,0 +1,1518 @@
+[
+  {
+    "group": "allocate -> allocate",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 142,
+    "modules": 8,
+    "entries": {
+      "demo": [
+        "init/1"
+      ],
+      "erl_prettypr": [
+        "'-unfold_function_names/1-fun-0-'/1",
+        "append_clause_body/4",
+        "lay/2",
+        "lay_2/2",
+        "lay_clauses/3",
+        "lay_error_info/2",
+        "lay_native_record_name/2",
+        "lay_type_application/3",
+        "lay_type_assoc/3",
+        "make_if_clause/4"
+      ],
+      "erl_syntax": [
+        "'-attribute_arguments/1-lc$^0/1-0-'/2",
+        "'-concrete/1-lc$^0/1-0-'/1",
+        "'-unfold_function_names/2-fun-0-'/2",
+        "'-unfold_variable_names/2-lc$^0/1-0-'/2",
+        "attribute_arguments/1",
+        "binary_field_body/1",
+        "binary_field_types/1",
+        "clause_guard/1",
+        "cons/2",
+        "fold_binary_field_type/1",
+        "fold_function_name/1",
+        "fun_expr_clauses/1",
+        "function_type_arguments/1",
+        "implicit_fun_name/1",
+        "is_leaf/1",
+        "is_literal_binary_field_type/1",
+        "list_tail/1",
+        "map_type_fields/1",
+        "record_access_type/1",
+        "record_expr_type/1",
+        "revert_forms/1",
+        "revert_function_type/1",
+        "revert_list/1",
+        "revert_record_access/1",
+        "revert_record_expr/1",
+        "revert_type_application/1",
+        "subtrees/1",
+        "tuple_type_elements/1",
+        "type_application_arguments/1",
+        "type_application_name/1",
+        "type_union_types/1"
+      ],
+      "observer_lib": [
+        "'-add_scroll_entries/2-fun-2-'/4",
+        "calc_last/2",
+        "colors/1",
+        "create_status_bar/1",
+        "display_progress_dialog/3",
+        "display_yes_no_dialog/1",
+        "ensure_last_is_dot/1",
+        "finish_progress/1",
+        "link_entry/2",
+        "make_obsbin/2",
+        "parse_string/1",
+        "progress_dialog_new/3",
+        "progress_loop/4",
+        "report_progress/1",
+        "user_term_multiline/3"
+      ],
+      "observer_traceoptions_wx": [
+        "'-ttb_file_options/3-fun-2-'/8",
+        "check_selector/2",
+        "create_styled_txtctrl/1",
+        "ensure_last_is_dot/1",
+        "filter_listbox_data/4",
+        "function_selector/3",
+        "ms_from_string/1",
+        "port_trace/2",
+        "process_trace/2"
+      ],
+      "snmp_view_based_acm_mib": [
+        "'-externalize_next/2-fun-0-'/2",
+        "'-read_vacm_config_files/1-fun-4-'/1",
+        "check_vacm/1",
+        "do_get_next/2",
+        "do_get_vacmAccessTable/2",
+        "do_reconfigure/1",
+        "do_vacmAccessTable_set/2",
+        "gc_tabs/0",
+        "next/3",
+        "read_vacm_config_files/1",
+        "vacmAccessTable/1",
+        "vacmSecurityToGroupTable/1",
+        "vacmViewTreeFamilyTable/1"
+      ],
+      "ssl_config": [
+        "'-opt_certs/3-fun-0-'/4",
+        "'-prio_ecdsa/2-fun-2-'/5",
+        "'-validate_cert_keys_pems/2-fun-0-'/2",
+        "'-validate_versions/2-fun-0-'/2",
+        "'-validate_versions/2-fun-2-'/2",
+        "dh_file/2",
+        "disable_insecure_fallback/2",
+        "get_opt_bin/4",
+        "get_opt_bool/4",
+        "get_opt_fun/5",
+        "get_opt_int/6",
+        "get_opt_list/4",
+        "get_opt_map/4",
+        "handle_cipher_option/2",
+        "handle_dh_file/2",
+        "handle_eccs_option/1",
+        "handle_hashsigns_option/2",
+        "handle_legacy_cert_opt/3",
+        "handle_legacy_key_opt/3",
+        "handle_options/5",
+        "handle_possible_legacy_key_password/2",
+        "handle_signature_algorithms_option/2",
+        "handle_supported_groups_option/1",
+        "mldsa_priv_key_dec/3",
+        "opt_crl/3",
+        "opt_extend_keyusage/2",
+        "opt_handshake/3",
+        "opt_identity/3",
+        "opt_keep_secrets/2",
+        "opt_old_certs/4",
+        "opt_policies/2",
+        "opt_protocol_versions/3",
+        "opt_verify_fun/3",
+        "pre_1_3_session_opts/1",
+        "prio_ecdsa/2",
+        "prio_eddsa/1",
+        "prio_mldsa/1",
+        "prio_slhdsa/1",
+        "prioritize_groups/2",
+        "split_options/2",
+        "tuple_to_map/1",
+        "update_options/3"
+      ],
+      "zip": [
+        "cd_file_header_to_file_info/3",
+        "check_dir_level/1",
+        "do_list_dir/2",
+        "do_openzip_open/2",
+        "do_t/2",
+        "do_zip/3",
+        "encode_extra/5",
+        "encode_extra_extended_timestamp/1",
+        "get_cd_loop/6",
+        "get_central_dir/4",
+        "get_filename_extra/4",
+        "get_filename_extra_comment/5",
+        "get_list_dir_options/2",
+        "local_file_header_from_info_method_name/6",
+        "put_central_dir/4",
+        "pwrite_iolist/3",
+        "raw_file_info_public/5",
+        "sanitize_filename/1",
+        "server_loop/2",
+        "time_to_string/1",
+        "update_extra_fields/3"
+      ]
+    }
+  },
+  {
+    "group": "test -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 69,
+    "modules": 8,
+    "entries": {
+      "demo": [
+        "handle_event/2"
+      ],
+      "erl_prettypr": [
+        "is_last_and_before_empty_line/3",
+        "is_subtype/2",
+        "lay_clause_expressions/2",
+        "seq/4",
+        "split_string_1/4",
+        "split_string_3/4"
+      ],
+      "erl_syntax": [
+        "abstract/1",
+        "add_ann/2",
+        "add_postcomments/2",
+        "add_precomments/2",
+        "get_attrs/1",
+        "record_expr/3",
+        "remove_comments/1",
+        "revert/1",
+        "set_ann/2",
+        "set_attrs/2",
+        "set_com/2",
+        "set_pos/2",
+        "set_postcomments/2",
+        "set_precomments/2"
+      ],
+      "observer_lib": [
+        "'-interval_dialog/4-fun-0-'/3",
+        "create_box/2",
+        "create_menu/5",
+        "mix/3",
+        "start_timer/2",
+        "to_str/1"
+      ],
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-fun-3-'/5",
+        "'-module_selector/2-fun-3-'/3",
+        "'-ms_names/1-fun-0-'/1",
+        "'-select_matchspec/4-fun-3-'/7"
+      ],
+      "snmp_view_based_acm_mib": [
+        "'-externalize_get/3-fun-0-'/2",
+        "check_mask/1",
+        "spx/3"
+      ],
+      "ssl_config": [
+        "'-prio_rsa_pss/1-fun-0-'/2",
+        "'-validate_certs_or_anon_ciphers/3-fun-0-'/1",
+        "'-validate_protocols/3-fun-0-'/2",
+        "'-validate_use_srtp/1-fun-0-'/1",
+        "assert_client_only/2",
+        "assert_server_only/2",
+        "format_ocsp_params/1",
+        "get_opt/4",
+        "group_pairs/1",
+        "handle_cert_file/2",
+        "handle_key_file/2",
+        "handle_possible_version_change/4",
+        "init/2",
+        "init_certificate_file/2",
+        "init_certificates/2",
+        "init_private_key/3",
+        "opt_sni/3",
+        "opt_stapling/3",
+        "private_key/1",
+        "set_opt_int/6",
+        "set_opt_list/4",
+        "using_curve/3",
+        "validate_use_srtp/1"
+      ],
+      "zip": [
+        "append_bins/2",
+        "do_openzip_get/1",
+        "do_openzip_get/2",
+        "encode_extra_zip64/3",
+        "find_eocd/1",
+        "get_zip_input/1",
+        "put_z_file/10",
+        "raw_file_info_etc/5",
+        "raw_short_print_info_etc/5",
+        "update_extended_timestamp/2",
+        "update_unix3/2",
+        "update_zip64/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> test",
+    "investigate": "v3_kernel and beam_ssa_type: decision and input proofs",
+    "functions": 82,
+    "modules": 7,
+    "entries": {
+      "erl_prettypr": [
+        "lay_string_1/3",
+        "make_fun_clause_head/3",
+        "tidy_float/1",
+        "tidy_float_1/1",
+        "tidy_float_2/1"
+      ],
+      "erl_syntax": [
+        "'-concrete/1-lc$^1/1-1-'/1",
+        "binary_field_size/1",
+        "compact_list/1",
+        "get_ann/1",
+        "get_com/1",
+        "get_pos/1",
+        "get_postcomments/1",
+        "get_precomments/1",
+        "has_comments/1",
+        "list/2",
+        "list_suffix/1",
+        "maybe_expr_body/1",
+        "meta/1",
+        "receive_expr_clauses/1",
+        "revert_forms_1/1",
+        "type/1"
+      ],
+      "observer_lib": [
+        "'-create_box/2-fun-4-'/4",
+        "'-create_box/2-lc$^3/1-4-'/2",
+        "'-get_max_width/2-fun-0-'/3",
+        "create_menu_item/3",
+        "fill_info/3",
+        "get_value/3",
+        "stop_timer/1",
+        "timer_config/1",
+        "to_link/1",
+        "update_info/2",
+        "update_info2/2"
+      ],
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-fun-6-'/4",
+        "'-check_selector/2-fun-8-'/4",
+        "'-parse_function_names/1-lc$^0/1-0-'/1",
+        "'-port_trace/2-lc$^1/1-1-'/1",
+        "'-process_trace/2-fun-4-'/1",
+        "'-trace_pattern/4-lc$^0/1-0-'/2"
+      ],
+      "snmp_view_based_acm_mib": [
+        "octet2bits/1"
+      ],
+      "ssl_config": [
+        "'-binary_cipher_suites/2-lc$^2/1-3-'/2",
+        "'-ciphers_for_version/3-lc$^0/1-0-'/2",
+        "'-convert_verify_fun/0-fun-0-'/3",
+        "'-none_verify_fun/0-fun-0-'/3",
+        "'-opt_psk_groups/4-lc$^0/1-0-'/2",
+        "all_suites/1",
+        "assert_version_dep/4",
+        "binary_cipher_suites/2",
+        "get_ticket_lifetime/0",
+        "group_pairs/2",
+        "handle_cb_info/1",
+        "handle_option_format/2",
+        "make_next_protocol_selector/1",
+        "opt_psk_groups/4",
+        "session_cb_init_args/1",
+        "set_opt_new/5",
+        "tls_validate_version_gap/1",
+        "validate_filename/2",
+        "validate_policy_opts/1",
+        "validate_updated_versions/2",
+        "verify_use_tickets/2"
+      ],
+      "zip": [
+        "'-foldl/3-fun-3-'/4",
+        "binary_io/2",
+        "file_header_ctime_to_datetime/1",
+        "file_io/2",
+        "find_eocd64/5",
+        "foldl/3",
+        "get_comp_method/4",
+        "get_filename/2",
+        "get_list_dir_opt/2",
+        "get_openzip_opt/2",
+        "get_sync/2",
+        "get_unzip_opt/2",
+        "get_z_files/5",
+        "get_zip_opt/2",
+        "heuristic_to_string/1",
+        "keep_old_file/2",
+        "put_eocd/6",
+        "put_z_files/6",
+        "raw_long_print_info_etc/5",
+        "raw_name_only/5",
+        "request/3",
+        "skip_bin/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 27,
+    "modules": 7,
+    "entries": {
+      "erl_prettypr": [
+        "lay_bit_types/2",
+        "stack_comments/2"
+      ],
+      "erl_syntax": [
+        "'-revert_list/1-fun-0-'/2"
+      ],
+      "observer_lib": [
+        "'-add_scroll_entries/2-fun-0-'/4",
+        "progress_handler/5"
+      ],
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-fun-2-'/3",
+        "'-check_selector/2-fun-4-'/5",
+        "'-module_selector/2-fun-1-'/4",
+        "'-select_matchspec/4-fun-0-'/8",
+        "'-select_matchspec/4-fun-1-'/8",
+        "'-ttb_file_options/3-fun-3-'/5",
+        "'-ttb_file_options/3-fun-4-'/4",
+        "get_label/1",
+        "output/2",
+        "select_matchspec/4",
+        "ttb_file_options/3"
+      ],
+      "snmp_view_based_acm_mib": [
+        "configure/1",
+        "get/3",
+        "init_tabs/3"
+      ],
+      "ssl_config": [
+        "'-emulated_options/4-fun-0-'/3",
+        "cert_file_error/1",
+        "get_opt_pos_int/4",
+        "handle_key/4",
+        "handle_options/3",
+        "validate_anon_ciphers/2"
+      ],
+      "zip": [
+        "'-fun_and_1/2-fun-0-'/3",
+        "print_header/5"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> get_tuple_element",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 21,
+    "modules": 6,
+    "entries": {
+      "erl_syntax": [
+        "fold_try_clause/1",
+        "is_atom/2",
+        "is_char/2",
+        "is_integer/2",
+        "is_string/2",
+        "unfold_binary_field_type/2",
+        "unfold_try_clause/1"
+      ],
+      "observer_lib": [
+        "link_entry2/3",
+        "scroll_size/1"
+      ],
+      "observer_traceoptions_wx": [
+        "'-filter_listbox_data/4-fun-2-'/3"
+      ],
+      "snmp_view_based_acm_mib": [
+        "ch_row/2",
+        "make_access_entry/1"
+      ],
+      "ssl_config": [
+        "'-opt_sni/3-fun-0-'/1",
+        "application_atom/2",
+        "application_int/2",
+        "application_list/2",
+        "unambiguous_path/1"
+      ],
+      "zip": [
+        "'-get_unzip_opt/2-fun-2-'/1",
+        "'-openzip_tt/1-fun-0-'/1",
+        "encode_extra_uid_gid/1",
+        "openzip_get_crc32/2"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 9,
+    "modules": 6,
+    "entries": {
+      "erl_prettypr": [
+        "layout/2"
+      ],
+      "erl_syntax": [
+        "revert_function/1"
+      ],
+      "observer_lib": [
+        "interval_dialog/4"
+      ],
+      "observer_traceoptions_wx": [
+        "edit_ms/3",
+        "get_file/1"
+      ],
+      "ssl_config": [
+        "do_handle_cert_file/2",
+        "get_opt_of/5"
+      ],
+      "zip": [
+        "add_cwd/2",
+        "do_unzip/2"
+      ]
+    }
+  },
+  {
+    "group": "label -> absent",
+    "investigate": "inspect first divergent instruction",
+    "functions": 32,
+    "modules": 5,
+    "entries": {
+      "erl_syntax": [
+        "'-abstract/1-lc$^0/1-0-'/1",
+        "'-abstract/1-lc$^1/1-1-'/1",
+        "'-abstract/1-lc$^2/1-2-'/2"
+      ],
+      "observer_lib": [
+        "'-add_scroll_entries/2-lc$^1/1-0-'/2"
+      ],
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-inlined-5-'/2",
+        "'-check_selector/2-lc$^0/1-0-'/2",
+        "'-check_selector/2-lc$^5/1-4-'/3",
+        "'-check_selector/2-lc$^7/1-6-'/3",
+        "'-filter_listbox_data/4-inlined-2-'/2",
+        "'-filter_listbox_data/4-lc$^0/1-0-'/2",
+        "'-filter_listbox_data/4-lc$^1/1-1-'/1",
+        "'-function_selector/3-lc$^0/1-0-'/1",
+        "'-process_trace/2-inlined-2-'/2",
+        "'-process_trace/2-inlined-3-'/2",
+        "'-process_trace/2-lc$^0/1-0-'/2",
+        "'-process_trace/2-lc$^1/1-1-'/2",
+        "'-process_trace/2-lc$^5/1-4-'/2",
+        "'-select_matchspec/4-lc$^4/1-1-'/2",
+        "'-ttb_file_options/3-lc$^0/1-0-'/2",
+        "'-ttb_file_options/3-lc$^1/1-1-'/2"
+      ],
+      "snmp_view_based_acm_mib": [
+        "'-read_vacm_config_files/1-lc$^1/1-0-'/1",
+        "'-read_vacm_config_files/1-lc$^2/1-1-'/1",
+        "'-read_vacm_config_files/1-lc$^3/1-2-'/1"
+      ],
+      "ssl_config": [
+        "'-opt_sni/3-lc$^1/1-0-'/2",
+        "'-prio_ecdsa/2-lc$^0/1-0-'/1",
+        "'-prio_ecdsa/2-lc$^1/1-1-'/1",
+        "'-prio_eddsa/1-lc$^0/1-0-'/1",
+        "'-prio_mldsa/1-lc$^0/1-0-'/1",
+        "'-prio_slhdsa/1-lc$^0/1-0-'/1",
+        "'-update_options/3-lc$^0/1-0-'/2",
+        "'-validate_versions/2-lc$^1/1-0-'/2",
+        "'-validate_versions/2-lc$^3/1-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 17,
+    "modules": 5,
+    "entries": {
+      "erl_prettypr": [
+        "lay_string/2",
+        "maybe_parentheses/3"
+      ],
+      "erl_syntax": [
+        "add_postcomments_1/2",
+        "add_precomments_1/2",
+        "set_postcomments_1/2",
+        "set_precomments_1/2"
+      ],
+      "observer_lib": [
+        "is_darkmode/1"
+      ],
+      "ssl_config": [
+        "file_error/2",
+        "handle_trace/3"
+      ],
+      "zip": [
+        "'-file_name_search/2-fun-0-'/2",
+        "cd_file_header_from_lh_pos_and_extra/3",
+        "cd_file_header_to_bin/1",
+        "dos_date_time_from_datetime/1",
+        "eocd64_to_bin/1",
+        "eocd_to_bin/1",
+        "local_file_header_to_bin/1",
+        "local_file_header_to_file_info/3"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 13,
+    "modules": 5,
+    "entries": {
+      "observer_lib": [
+        "user_term/3"
+      ],
+      "observer_traceoptions_wx": [
+        "add_and_select/3"
+      ],
+      "snmp_view_based_acm_mib": [
+        "add_access/8",
+        "add_sec2group/3",
+        "add_view_tree_fam/4"
+      ],
+      "ssl_config": [
+        "'-make_next_protocol_selector/1-fun-1-'/3",
+        "'-make_next_protocol_selector/1-fun-3-'/3",
+        "validate_certs_or_anon_ciphers/3",
+        "warn_override/5"
+      ],
+      "zip": [
+        "'-get_z_file/11-fun-0-'/4",
+        "file_name_search/2",
+        "get_unzip_options/2",
+        "get_zip_options/2"
+      ]
+    }
+  },
+  {
+    "group": "line -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 13,
+    "modules": 5,
+    "entries": {
+      "erl_prettypr": [
+        "attribute_type/1"
+      ],
+      "erl_syntax": [
+        "attribute_name/1",
+        "concrete/1",
+        "function_name/1",
+        "infix_expr_operator/1",
+        "list_prefix/1",
+        "named_fun_expr_name/1",
+        "prefix_expr_operator/1",
+        "record_index_expr_type/1",
+        "user_type_application_name/1"
+      ],
+      "observer_lib": [
+        "html_window/2"
+      ],
+      "observer_traceoptions_wx": [
+        "module_selector/2"
+      ],
+      "ssl_config": [
+        "process_options/3"
+      ]
+    }
+  },
+  {
+    "group": "test -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 9,
+    "modules": 5,
+    "entries": {
+      "erl_syntax": [
+        "receive_expr/3"
+      ],
+      "observer_lib": [
+        "'-create_box/2-fun-0-'/4"
+      ],
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-fun-1-'/4"
+      ],
+      "ssl_config": [
+        "'-prio_dsa/1-fun-0-'/2",
+        "'-prio_rsa/1-fun-0-'/2",
+        "init_cert_key_pair/2"
+      ],
+      "zip": [
+        "'-update_extra_fields/3-fun-0-'/4",
+        "file_header_atime_to_datetime/1",
+        "file_header_mtime_to_datetime/1"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 15,
+    "modules": 4,
+    "entries": {
+      "erl_syntax": [
+        "is_literal/1",
+        "is_literal_map_field/1",
+        "is_proper_list/1",
+        "list_length/2",
+        "revert_implicit_fun/1"
+      ],
+      "snmp_view_based_acm_mib": [
+        "vacmAccessTable/3",
+        "vacmSecurityToGroupTable/3",
+        "vacmViewSpinLock/1",
+        "vacmViewTreeFamilyTable/3",
+        "verify_vacmAccessTable_col/2",
+        "verify_vacmSecurityToGroupTable_col/2",
+        "verify_vacmViewTreeFamilyTable_col/2"
+      ],
+      "ssl_config": [
+        "check_key_algo_version_dep/2"
+      ],
+      "zip": [
+        "get_z_data/8",
+        "os_id_to_atom/1"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 11,
+    "modules": 4,
+    "entries": {
+      "erl_prettypr": [
+        "append_guard/3"
+      ],
+      "observer_lib": [
+        "'-display_info/3-fun-0-'/3",
+        "add_box/6",
+        "create_attrs/1",
+        "progress_dialog_destroy/1",
+        "progress_dialog_pulse/1",
+        "progress_dialog_update/2",
+        "update_scroll_boxes/2"
+      ],
+      "ssl_config": [
+        "prio_params_1/2"
+      ],
+      "zip": [
+        "cd_file_header_extra_from_lh_and_pos/3",
+        "check_valid_location/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 8,
+    "modules": 3,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "'-create_styled_txtctrl/1-lc$^1/1-1-'/2",
+        "'-ms_names/1-lc$^1/1-1-'/2",
+        "parse_function_names/2"
+      ],
+      "snmp_view_based_acm_mib": [
+        "mk_key/1"
+      ],
+      "zip": [
+        "'-file_io/2-lc$^0/1-0-'/2",
+        "flush_and_reverse/3",
+        "lists_foreach/2",
+        "put_cd_files_loop/5"
+      ]
+    }
+  },
+  {
+    "group": "call_fun2 -> call_fun",
+    "investigate": "inspect first divergent instruction",
+    "functions": 8,
+    "modules": 3,
+    "entries": {
+      "observer_lib": [
+        "'-add_entries/5-lc$^1/1-0-'/2",
+        "'-add_entries/5-lc$^2/1-1-'/2",
+        "'-add_entries/5-lc$^4/1-2-'/2",
+        "'-create_box/2-lc$^1/1-3-'/2",
+        "'-create_box/2-lc$^5/1-1-'/2"
+      ],
+      "snmp_view_based_acm_mib": [
+        "'-externalize_get/3-lc$^1/1-1-'/2",
+        "'-externalize_next/2-lc$^1/1-0-'/2"
+      ],
+      "ssl_config": [
+        "'-emulated_options/4-lc$^1/1-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> test",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 7,
+    "modules": 3,
+    "entries": {
+      "erl_syntax": [
+        "make_tree/2"
+      ],
+      "observer_lib": [
+        "add_entries/5",
+        "setup_timer/2"
+      ],
+      "ssl_config": [
+        "get_internal_active_n/1",
+        "init_diffie_hellman/3",
+        "role_error/3",
+        "validate_versions/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_tuple_element",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 6,
+    "modules": 3,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "'-function_selector/3-lc$^1/1-1-'/2",
+        "'-ms_from_string/1-lc$^0/1-0-'/1"
+      ],
+      "snmp_view_based_acm_mib": [
+        "verify_vacmAccessTable_cols/2",
+        "verify_vacmViewTreeFamilyTable_cols/2"
+      ],
+      "zip": [
+        "openzip_close/1",
+        "openzip_list_dir/1"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 6,
+    "modules": 3,
+    "entries": {
+      "observer_lib": [
+        "create_menus/3"
+      ],
+      "snmp_view_based_acm_mib": [
+        "externalize_next/2",
+        "init_vacm_mnesia/0"
+      ],
+      "zip": [
+        "get_openzip_options/1",
+        "t/1",
+        "tt/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> test",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 5,
+    "modules": 3,
+    "entries": {
+      "observer_lib": [
+        "link_entry2/4"
+      ],
+      "ssl_config": [
+        "opt_signature_algs_valid/3"
+      ],
+      "zip": [
+        "get_z_file/11",
+        "zip_t/1",
+        "zip_tt/1"
+      ]
+    }
+  },
+  {
+    "group": "gc_bif -> gc_bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 5,
+    "modules": 3,
+    "entries": {
+      "erl_prettypr": [
+        "spaces/1"
+      ],
+      "snmp_view_based_acm_mib": [
+        "'-do_get_next/2-fun-1-'/3",
+        "'-vacmAccessTable/3-fun-0-'/2"
+      ],
+      "zip": [
+        "binary_to_chars/2",
+        "get_end_of_central_dir/4"
+      ]
+    }
+  },
+  {
+    "group": "line -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 7,
+    "modules": 2,
+    "entries": {
+      "snmp_view_based_acm_mib": [
+        "'-vacmAccessTable/1-fun-0-'/2",
+        "'-vacmSecurityToGroupTable/1-fun-0-'/2",
+        "'-vacmViewTreeFamilyTable/1-fun-0-'/2",
+        "imask2emask/2",
+        "vacmViewSpinLock/2"
+      ],
+      "zip": [
+        "dos_date_time_to_datetime/2",
+        "get_percent/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 5,
+    "modules": 2,
+    "entries": {
+      "demo": [
+        "load_example/2"
+      ],
+      "zip": [
+        "copy_data_loop/6",
+        "get_z_data_loop/8",
+        "put_z_data_loop/8",
+        "zip_open/2"
+      ]
+    }
+  },
+  {
+    "group": "make_fun3 -> make_fun3",
+    "investigate": "inspect first divergent instruction",
+    "functions": 5,
+    "modules": 2,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "ms_names/1"
+      ],
+      "zip": [
+        "encode_string/1",
+        "get_input/1",
+        "openzip_t/1",
+        "openzip_tt/1"
+      ]
+    }
+  },
+  {
+    "group": "bif -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "ssl_config": [
+        "'-is_dtls_configured/1-fun-0-'/1"
+      ],
+      "zip": [
+        "zip_close/1",
+        "zip_get/1",
+        "zip_list_dir/1"
+      ]
+    }
+  },
+  {
+    "group": "swap -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "erl_prettypr": [
+        "best/2",
+        "format/2"
+      ],
+      "erl_syntax": [
+        "list_elements/2",
+        "revert_binary_field/1"
+      ]
+    }
+  },
+  {
+    "group": "test -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "erl_syntax": [
+        "is_literal_binary_field/1"
+      ],
+      "ssl_config": [
+        "map_log_level/1",
+        "option_error/3",
+        "validate_protocols/3"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> allocate",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "erl_syntax": [
+        "revert_attribute_1/4"
+      ],
+      "ssl_config": [
+        "emulated_options/4",
+        "session_cb_opts/1"
+      ]
+    }
+  },
+  {
+    "group": "bif -> bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "ssl_config": [
+        "'-update_options/3-fun-1-'/2"
+      ],
+      "zip": [
+        "'-encode_string/1-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "call_fun2 -> call_fun2",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "erl_syntax": [
+        "'-unfold_function_names/2-lc$^1/1-1-'/2"
+      ],
+      "observer_lib": [
+        "'-display_info/3-lc$^1/1-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "ssl_config": [
+        "filter_for_versions/2"
+      ],
+      "zip": [
+        "cdl_1/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "erl_syntax": [
+        "revert_clause/1"
+      ],
+      "snmp_view_based_acm_mib": [
+        "get_table/1"
+      ]
+    }
+  },
+  {
+    "group": "select_tuple_arity -> select_tuple_arity",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "observer_lib": [
+        "get_box_info/1"
+      ],
+      "ssl_config": [
+        "check_key/1"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> move",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "erl_syntax": [
+        "meta_1/1"
+      ],
+      "observer_traceoptions_wx": [
+        "check_box/2"
+      ]
+    }
+  },
+  {
+    "group": "get_map_elements -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 26,
+    "modules": 1,
+    "entries": {
+      "ssl_config": [
+        "check_key_legacy_version_dep/2",
+        "ecdsa_support/1",
+        "handle_psk/2",
+        "handle_srp/3",
+        "handle_user_lookup/2",
+        "opt_alpn/3",
+        "opt_cacerts/3",
+        "opt_certs/3",
+        "opt_client/3",
+        "opt_mitigation/3",
+        "opt_renegotiate/3",
+        "opt_reuse_sessions/3",
+        "opt_server/3",
+        "opt_signature_algs/3",
+        "opt_signature_algs_not_valid/2",
+        "opt_supported_groups/3",
+        "opt_tickets/3",
+        "opt_use_srtp/3",
+        "opt_verification/3",
+        "opt_versions/3",
+        "valid_signature_algs_cert/3",
+        "validate_cacerts_pem/2",
+        "validate_cert_keys_pems/2",
+        "validate_dh_pem/2",
+        "validate_present_pem_files/2",
+        "validate_server_cert_opts/2"
+      ]
+    }
+  },
+  {
+    "group": "absent -> label",
+    "investigate": "inspect first divergent instruction",
+    "functions": 4,
+    "modules": 1,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-inlined-0-'/2",
+        "'-filter_listbox_data/4-inlined-0-'/2",
+        "'-process_trace/2-inlined-0-'/2",
+        "'-process_trace/2-inlined-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "bs_start_match4 -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 4,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "cd_file_header_from_bin/1",
+        "local_file_header_from_bin/1",
+        "parse_extra/1",
+        "update_extended_timestamp/4"
+      ]
+    }
+  },
+  {
+    "group": "get_map_elements -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "ssl_config": [
+        "init_cacerts/2",
+        "init_certs_keys/2",
+        "valid_signature_algs/4"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "get_postcomments_1/1",
+        "get_precomments_1/1",
+        "unfold_record_field/1"
+      ]
+    }
+  },
+  {
+    "group": "line -> line",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "'-check_selector/2-inlined-1-'/2",
+        "'-check_selector/2-inlined-2-'/2",
+        "'-check_selector/2-inlined-3-'/2"
+      ]
+    }
+  },
+  {
+    "group": "gc_bif -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "pwrite_binary/3",
+        "skip_z_data_descriptor/3"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> get_list",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "snmp_view_based_acm_mib": [
+        "init_sec2group_table/1",
+        "init_view_table/1"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "erl_prettypr": [
+        "vertical/1",
+        "vertical_sep/2"
+      ]
+    }
+  },
+  {
+    "group": "put_list -> put_list",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "'-process_trace/2-fun-2-'/5",
+        "'-process_trace/2-fun-3-'/5"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_hd",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ssl_config": [
+        "ciphers_for_version/3"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> get_tuple_element",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmp_view_based_acm_mib": [
+        "verify_vacmSecurityToGroupTable_cols/2"
+      ]
+    }
+  },
+  {
+    "group": "bif -> call_ext_only",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "observer_lib": [
+        "'-to_str/1-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "bs_create_bin -> bs_create_bin",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "encode_extra_header/2"
+      ]
+    }
+  },
+  {
+    "group": "call -> call_fun2",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_prettypr": [
+        "'-unfold_function_names/1-lc$^1/1-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "deallocate -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_prettypr": [
+        "stack_comment_lines/1"
+      ]
+    }
+  },
+  {
+    "group": "gc_bif -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmp_view_based_acm_mib": [
+        "make_access_key/4"
+      ]
+    }
+  },
+  {
+    "group": "get_hd -> get_hd",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "record_type_name/1"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_prettypr": [
+        "split_string_2/4"
+      ]
+    }
+  },
+  {
+    "group": "get_tl -> bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "two_d/1"
+      ]
+    }
+  },
+  {
+    "group": "get_tl -> get_tl",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "record_type_fields/1"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> line",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ssl_config": [
+        "handle_options/4"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "'-foldl/3-fun-2-'/2"
+      ]
+    }
+  },
+  {
+    "group": "line -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmp_view_based_acm_mib": [
+        "'-do_get_next/2-fun-0-'/3"
+      ]
+    }
+  },
+  {
+    "group": "loop_rec -> loop_rec",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "get_checked/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "clause/3"
+      ]
+    }
+  },
+  {
+    "group": "move -> jump",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "'-revert_clause_disjunction/1-lc$^0/1-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "move -> make_fun3",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_prettypr": [
+        "dodge_macros/1"
+      ]
+    }
+  },
+  {
+    "group": "recv_marker_reserve -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "observer_lib": [
+        "sync_destroy_progress_dialog/0"
+      ]
+    }
+  },
+  {
+    "group": "select_tuple_arity -> allocate",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "'-do_list_dir/2-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "swap -> swap",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "'-ttb_file_options/3-fun-6-'/5"
+      ]
+    }
+  },
+  {
+    "group": "test -> bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "zip": [
+        "'-get_comp_method/4-fun-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> get_tuple_element",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "unfold_record_field_1/1"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "observer_lib": [
+        "add_scroll_entries/2"
+      ]
+    }
+  },
+  {
+    "group": "trim -> call",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_syntax": [
+        "abstract_tail/2"
+      ]
+    }
+  },
+  {
+    "group": "trim -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_prettypr": [
+        "'-dodge_macros/1-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "trim -> move",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ssl_config": [
+        "handle_option_cb_info/2"
+      ]
+    }
+  },
+  {
+    "group": "try -> try",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "observer_traceoptions_wx": [
+        "trace_pattern/4"
+      ]
+    }
+  }
+]

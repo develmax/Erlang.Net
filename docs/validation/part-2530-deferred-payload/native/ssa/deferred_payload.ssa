@@ -1,0 +1,160 @@
+module deferred_payload.
+exports [{keep,2},{module_info,0},{module_info,1},{run,2}].
+attributes [].
+
+%% deferred_payload.erl:3
+%% Counter = 29
+function `deferred_payload`:`run`(_0, _1) {
+0:
+  _25 = bif:is_tuple _1
+  br _25, ^25, ^15
+
+25:
+  _26 = bif:tuple_size _1
+  _27 = bif:'=:=' _26, `2`
+  br _27, ^24, ^15
+
+24:
+  _8 = get_tuple_element _1, `0`
+  _7 = get_tuple_element _1, `1`
+  _23 = bif:'=:=' _8, `ready`
+  br _23, ^22, ^15
+
+22:
+  %% deferred_payload.erl:4
+  _9 = call (`other`:`go`/2), _0, `before`
+  _16 = succeeded:body _9
+  br _16, ^16, ^1
+
+16:
+  %% deferred_payload.erl:5
+  _2 = bs_create_bin `append`, `[8,{segment,1}]`, _7, `all`, `integer`, `[1,{segment,2}]`, `7`, `8`
+  _17 = succeeded:body _2
+  br _17, ^17, ^1
+
+17:
+  %% deferred_payload.erl:5
+  _10 = call (`erlang`:`put`/2), _0, _2
+  _18 = succeeded:body _10
+  br _18, ^18, ^1
+
+18:
+  %% deferred_payload.erl:6
+  Name = call (`erlang`:`atom_to_list`/1), _0
+  _19 = succeeded:body Name
+  br _19, ^19, ^1
+
+19:
+  %% deferred_payload.erl:7
+  _4 = call (`lists`:`reverse`/1), Name
+  _20 = succeeded:body _4
+  br _20, ^20, ^1
+
+20:
+  %% deferred_payload.erl:7
+  _11 = call (`erlang`:`put`/2), _0, _4
+  _21 = succeeded:body _11
+  br _21, ^21, ^1
+
+21:
+  ret _0
+
+15:
+  %% deferred_payload.erl:3
+  %% Anno: #{inlined => {'-inlined-run/2-',2}}
+  _12 = match_fail `function_clause`, _0, _1
+  _28 = succeeded:body _12
+  br _28, ^28, ^1
+
+28:
+  ret _12
+
+1:
+  _13 = call (`erlang`:`error`/1), `badarg`
+  ret _13
+}
+
+%% deferred_payload.erl:9
+%% Counter = 24
+function `deferred_payload`:`keep`(_0, _1) {
+0:
+  _20 = bif:is_tuple _1
+  br _20, ^20, ^13
+
+20:
+  _21 = bif:tuple_size _1
+  _22 = bif:'=:=' _21, `2`
+  br _22, ^19, ^13
+
+19:
+  _6 = get_tuple_element _1, `0`
+  _5 = get_tuple_element _1, `1`
+  _18 = bif:'=:=' _6, `ready`
+  br _18, ^17, ^13
+
+17:
+  %% deferred_payload.erl:10
+  _7 = call (`other`:`go`/2), _0, `before`
+  _14 = succeeded:body _7
+  br _14, ^14, ^1
+
+14:
+  %% deferred_payload.erl:11
+  _2 = bs_create_bin `append`, `[8,{segment,1}]`, _5, `all`, `integer`, `[1,{segment,2}]`, `7`, `8`
+  _15 = succeeded:body _2
+  br _15, ^15, ^1
+
+15:
+  %% deferred_payload.erl:11
+  _8 = call (`erlang`:`put`/2), _0, _2
+  _16 = succeeded:body _8
+  br _16, ^16, ^1
+
+16:
+  _9 = put_tuple _0, _5
+  ret _9
+
+13:
+  %% deferred_payload.erl:9
+  %% Anno: #{inlined => {'-inlined-keep/2-',2}}
+  _10 = match_fail `function_clause`, _0, _1
+  _23 = succeeded:body _10
+  br _23, ^23, ^1
+
+23:
+  ret _10
+
+1:
+  _11 = call (`erlang`:`error`/1), `badarg`
+  ret _11
+}
+
+%% Counter = 6
+function `deferred_payload`:`module_info`() {
+0:
+  _2 = call (`erlang`:`get_module_info`/1), `deferred_payload`
+  _5 = succeeded:body _2
+  br _5, ^5, ^1
+
+5:
+  ret _2
+
+1:
+  _3 = call (`erlang`:`error`/1), `badarg`
+  ret _3
+}
+
+%% Counter = 6
+function `deferred_payload`:`module_info`(_0) {
+0:
+  _2 = call (`erlang`:`get_module_info`/2), `deferred_payload`, _0
+  _5 = succeeded:body _2
+  br _5, ^5, ^1
+
+5:
+  ret _2
+
+1:
+  _3 = call (`erlang`:`error`/1), `badarg`
+  ret _3
+}

@@ -1,5 +1,7 @@
 # Next steps
 
+Examine related multi-field projections and list prefixes before calls. [Validation](validation/part-2530-deferred-payload/README.md).
+
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 
 Inspect the remaining mixed choice arms and extension paths. [Validation](validation/part-2528-tagged-prefix-calls/README.md).

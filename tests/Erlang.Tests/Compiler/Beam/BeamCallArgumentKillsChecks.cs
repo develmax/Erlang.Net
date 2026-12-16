@@ -23785,6 +23785,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDeferredPayload = "Delay the only tuple read through a call and release the carrier after building its final argument.";
+
+    private static void VerifyDeferredPayload()
+    {
+        const string source = """
+            -module(deferred_payload).
+            -export([run/2,keep/2]).
+            run(Key,{ready,Data}) ->
+                put(Key,before),
+                put(Key,<<Data/binary,7>>),
+                Name=atom_to_list(Key),
+                put(Key,lists:reverse(Name)),
+                Key.
+            keep(Key,{ready,Data}) ->
+                put(Key,before),
+                put(Key,<<Data/binary,7>>),
+                {Key,Data}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "deferred_payload.erl"));
+        var body = Body("run");
+        if (Array.FindIndex(body, op => Opcode(op) == GetTupleElement) < Array.FindIndex(body, op => Opcode(op) == ExternalCall)
+            || !body.Any(op => Opcode(op) == TrimFrame)
+            || !Body("keep").Any(op => Opcode(op) == GetTupleElement))
+        {
+            throw new InvalidOperationException(WrongDeferredPayload);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDeferredPayload);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31552,6 +31590,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCursorInput();
         VerifyTaggedPrefix();
         VerifyBinaryFields();
+        VerifyDeferredPayload();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
