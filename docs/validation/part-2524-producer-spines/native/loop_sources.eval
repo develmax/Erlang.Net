@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=loop_sources,{module,M}=code:load_abs(filename:rootname(File)),
+[{y,b},{y,a}]=M:run([a,b]),[]=M:run([]),[{y,[a|bad]}]=M:run([[a|bad]]),
+[{y,a}]=M:either(true,[a]),{'EXIT',{{bad_generator,tail},_}}=catch M:either(false,[a|tail]),
+{'EXIT',{{bad_generator,bad},_}}=catch M:open(bad),
+{'EXIT',{function_clause,_}}=catch M:run(bad),io:format("ok~n"),halt().

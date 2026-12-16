@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2524 matched 990/2280 normalized functions, 0/16 files plus 142/142 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2524-producer-spines/README.md).
+
 Part 2523 matched 985/2280 normalized functions, 0/16 files plus 135/135 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
 
 Part 2522 matched 976/2280 normalized functions, 0/16 files plus 142/142 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2522-generator-exits/README.md).

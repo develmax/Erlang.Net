@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2524. 5 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2524-producer-spines/README.md).
+
 Part 2523. 9 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
 
 Part 2522. 14 complete functions now agree in the sixteen-module scope. 75 generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2522-generator-exits/README.md).

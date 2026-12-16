@@ -1,0 +1,1 @@
+[File]=init:get_plain_arguments(),M=closure_site,{module,M}=code:load_abs(filename:rootname(File)),[3,2]=(M:delayed(k))(2),[]=(M:loose(k))(2),[3]=(M:loose({2,b}))(1),{'EXIT',{{bad_generator,bad},_}}=catch (M:bad(bad))(1),io:format("ok~n"),halt().

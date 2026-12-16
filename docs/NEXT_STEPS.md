@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining nil edges from tuple and record field patterns. [Validation](validation/part-2524-producer-spines/README.md).
+
 Propagate successful producer list proofs to complex callers. [Validation](validation/part-2523-terminal-mapper-lines/README.md).
 
 Check the location attached to remaining error blocks before dropping their labels. [Validation](validation/part-2522-generator-exits/README.md).

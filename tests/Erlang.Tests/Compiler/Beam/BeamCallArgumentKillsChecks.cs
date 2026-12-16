@@ -2084,7 +2084,9 @@ internal static class BeamCallArgumentKillsChecks
         object code = Code(CodeGeneration.CompileBeamModule(source, "closure_site.erl"));
         if (Body("-delayed/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
             || !Body("-delayed/1-lc$^0/1-0-").Any(item => Opcode(item) == Swap)
-            || !Body("-loose/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
+            || Body("-loose/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
+            || !Body("-loose/1-lc$^0/1-0-").Any(item => Opcode(item) == IsTuple)
+            || !Body("-loose/1-lc$^0/1-0-").Any(item => Opcode(item) == TestArity)
             || !Body("-bad/1-lc$^0/1-0-").Any(item => Opcode(item) == IsNil)
             || !Body("-report/3-lc$^0/1-0-").Any(item => Opcode(item) == TrimFrame)
             || !Body("walk").Any(item => Opcode(item) == GetList)
@@ -23420,6 +23422,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLoopSources = "Use successful producer results for private generator inputs and keep mixed or open spines checked.";
+
+    private static void VerifyLoopSources()
+    {
+        const string source = """
+            -module(loop_sources).
+            -export([run/1,open/1,either/2,tuple/1,binary/1,keys/1,suffix/2]).
+            run(Xs) -> project(produce(Xs)).
+            produce(Xs) -> lists:reverse(Xs).
+            project(Ys) -> [pair(Y) || Y <- Ys].
+            pair(Y) -> {y,Y}.
+            open(Xs) -> [pair(X) || X <- Xs].
+            either(true,Xs) -> mixed(produce(Xs));
+            either(false,Xs) -> mixed(Xs).
+            mixed(Xs) -> [pair(X) || X <- Xs].
+            tuple(T) -> project(tuple_to_list(T)).
+            binary(B) -> project(binary_to_list(B)).
+            keys(M) -> project(maps:keys(M)).
+            suffix(Xs,T) -> appended(lists:reverse(Xs,T)).
+            appended(Xs) -> [pair(X) || X <- Xs].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "loop_sources.erl"));
+        var body = Body("-project/1-lc$^0/1-0-");
+        if (body.Any(op => Opcode(op) is IsNil or TailExternalCall)
+            || !Body("-open/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-appended/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-mixed/1-lc$^0/1-0-").Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongLoopSources);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLoopSources);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31180,6 +31224,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedMapper();
         VerifyLoopExits();
         VerifyLoopLines();
+        VerifyLoopSources();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

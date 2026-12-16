@@ -284,7 +284,12 @@ internal sealed partial class BeamModuleCompiler
     private BeamModuleCompiler? listResultFactSource;
 
     private bool HasProperListEntryFact((string Name, int Arity) signature, int argument) =>
-        HasLocalListEntryFact(signature, argument, nonempty: false);
+        HasLocalListEntryFact(signature, argument, nonempty: false)
+        || argument == 0 && properListSourceFunctions is not null
+            && properListSourceFunctions.TryGetValue(signature, out var function)
+            && function.HasNilTerminatedMapperResult && (function.IsRecursiveListMapper || function.IsClosedListMapper)
+            && !exportedFunctions.Contains(signature)
+            && HasListEntryFactWithCallResults(signature, argument);
 
     private bool HasNonemptyListEntryFact((string Name, int Arity) signature, int argument) =>
         HasLocalListEntryFact(signature, argument, nonempty: true);
@@ -1228,6 +1233,16 @@ internal sealed partial class BeamModuleCompiler
                 && (call.Module ?? owner.ResolveExternalModule(call.Function, 1)) == ErlangModuleNames.Module)
             {
                 return new Fact(Shape.ProperList, Elements: (0, MaximumAtomCharacter));
+            }
+
+            // Successful conversion constrains the result only. Do not feed
+            // this fact back into the input or into the mapped elements.
+            if (includeListResults && !includeAtomDomains && !call.DynamicRemote && arguments.Length == 1
+                && (IsProperListGeneratorCall(call)
+                    || call.Function is AutoImportNames.TupleToList or AutoImportNames.BinaryToList
+                        && (call.Module ?? owner.ResolveExternalModule(call.Function, 1)) == ErlangModuleNames.Module))
+            {
+                return new Fact(Shape.ProperList);
             }
 
             if (trackOutcomeRows && call is
