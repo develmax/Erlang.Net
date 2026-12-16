@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=proven_tails,{module,M}=code:load_abs(filename:rootname(File)),
+{<<>>,[a],[]}=M:run(<<1>>),{<<4>>,[b,c],[]}=M:run(<<2,4>>),
+[c,b,a]=M:combine([a,b,c]),[]=M:combine([]),F=M:escaped(),
+lists:foreach(fun(G)->
+ {<<>>,[],[]}=G(<<>>,[]),
+ {'EXIT',{function_clause,_}}=(catch G(<<1:1>>,[])),
+ {'EXIT',{function_clause,_}}=(catch G(<<>>,wrong))
+ end,[F,fun M:public/2,fun M:mixed/2]),io:format("ok~n"),halt().

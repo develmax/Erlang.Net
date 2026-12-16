@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=asn1ct_partial_decode,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ok=M:prepare([],sample),<<"type missing does not exist">>=iolist_to_binary(M:format_error({undefined_type,missing})),
+asn1_db:dbstart([]),
+try
+ asn1_db:dbnew(sample,ber,false),
+ Setup=fun(Name,Tags)->T={type,Tags,{'SEQUENCE',false,false,undefined,[]},[],[],no},
+ asn1_db:dbput(sample,Name,{typedef,false,1,Name,T}) end,
+ Tag={tag,'UNIVERSAL',16,'IMPLICIT',32},Setup(empty,[]),Setup(one,[Tag]),Setup(two,[Tag,Tag]),
+ ok=M:prepare([{selective_decode,{sample,[{a,[empty]},{b,[one]},{c,[two]}]}}],sample),
+ [{a,[]},{b,[{chosen,B}]},{c,[{chosen,B},{chosen,B}]}]=asn1ct:read_config_data(partial_decode)
+after asn1_db:dbstop() end,
+io:format("ok~n"),halt().

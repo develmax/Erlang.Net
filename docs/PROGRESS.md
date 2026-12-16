@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2445 matched 394/679 normalized functions, 0/24 files plus 48/48 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2445-proven-tail-guards/README.md).
+
 Part 2444 matched 392/679 normalized functions, 0/24 files plus 29/29 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2444-arm-constants/README.md).
 
 Part 2443 matched 391/679 normalized functions, 0/24 files plus 20/20 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2443-predicate-references/README.md).

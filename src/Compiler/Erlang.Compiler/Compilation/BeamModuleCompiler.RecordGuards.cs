@@ -31,9 +31,60 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitProvenTailGuards(FunctionDefinition function)
+        {
+            var signature = (function.Name, function.Arity);
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative(signature) || owner.exportedFunctions.Contains(signature)
+                || function.Clauses is not [{ Guard: { } guard, Body: Expr.Call tail } row] || !HasUnconditionalParameters(row)
+                || tail.Arguments.Count < function.Arity || tail.Arguments.Count >= FirstReservedXRegister
+                || !MatchesVariables(tail.Arguments.Take(function.Arity).ToArray(), row.Patterns.Cast<Pattern.Variable>().ToArray())
+                || !TryResolveOrdinaryCallTarget(tail, out string? module) || module == ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            var suffix = new List<(int Destination, Term Value)>();
+            for (int index = function.Arity; index < tail.Arguments.Count; index++)
+            {
+                if (!AttributeLiteral.TryNormalizeConstant(tail.Arguments[index], out Term value))
+                {
+                    return false;
+                }
+
+                suffix.Add((index, value));
+            }
+
+            // A guard does not prove its own precondition. Join every caller's
+            // successful input facts before removing the function_clause edge.
+            foreach (Expr condition in PredicateConjuncts(guard))
+            {
+                if (ReadEntryTypeGuard(row, condition) is not (var test, var input))
+                {
+                    return false;
+                }
+
+                bool proved = test switch
+                {
+                    IsBinary => HasBinaryLocalArgument(function, null, inputIndex: input),
+                    IsList => owner.HasProperTailInput(signature, input),
+                    _ => false
+                };
+                if (!proved)
+                {
+                    return false;
+                }
+            }
+
+            owner.EmitOrderedTailMoves([], suffix);
+            EmitPreparedTail(tail with { Module = module }, location);
+
+            return true;
+        }
+
         private bool TryEmitGuardedLocalForward(FunctionDefinition function)
         {
-            if (TryEmitGuardedTupleMembershipForward(function))
+            if (TryEmitProvenTailGuards(function) || TryEmitGuardedTupleMembershipForward(function))
             {
                 return true;
             }

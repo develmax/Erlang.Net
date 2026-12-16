@@ -76,6 +76,23 @@ internal sealed partial class BeamModuleCompiler
         {
             return false;
         }
+
+        return HasProperTailInput(signature, input);
+    }
+
+    private bool HasProperTailInput((string Name, int Arity) signature, int input)
+    {
+        if (layoutProbeSource is not null)
+        {
+            return layoutProbeSource.HasProperTailInput(signature, input);
+        }
+
+        if (properListSourceFunctions is null || !SsaTypeInferenceEnabled || ModuleOptimizationDisabled
+            || OnLoadFunction is not null || sourceModule?.DeclaredNifs is { Count: > 0 } || exportedFunctions.Contains(signature))
+        {
+            return false;
+        }
+
         projectedListEntries ??= new ProperListEntryFacts(
             this,
             properListSourceFunctions,

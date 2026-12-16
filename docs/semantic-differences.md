@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2445. concat_tags/2 decode_strings/2 now match in the normalized comparison. [Validation](validation/part-2445-proven-tail-guards/README.md).
+
 Part 2444. ensure_started/0 now matches in the normalized comparison. [Validation](validation/part-2444-arm-constants/README.md).
 
 Part 2443. arg_descs/1 arg_name/1 arg_names/1 is_desc/1 is_name/1 range_desc/1 now match in the normalized comparison. [Validation](validation/part-2443-predicate-references/README.md).

@@ -19777,6 +19777,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProvenTails = "Eliminate private list and binary guards only when every incoming path proves their type.";
+
+    private static void VerifyProvenTails()
+    {
+        const string source = """
+            -module(proven_tails).
+            -export([run/1,combine/1,mixed/2,public/2,escaped/0]).
+            run(B) ->
+                case B of
+                    <<1,T/binary>> -> forward(T,[a]);
+                    <<2,T/binary>> -> forward(T,[b,c])
+                end.
+            forward(B,L) when is_binary(B),is_list(L) -> pack(B,L,[]).
+            pack(B,L,A) -> {B,L,A}.
+            combine(X) ->
+                V=make(X),
+                rev(V,[]).
+            make([]) -> [];
+            make([H|T]) -> [H] ++ make(T).
+            rev(L,T) when is_list(L) -> lists:reverse(L,T).
+            mixed(B,L) -> uncertain(B,L).
+            uncertain(B,L) when is_binary(B),is_list(L) -> pack(B,L,[]).
+            public(B,L) when is_binary(B),is_list(L) -> pack(B,L,[]).
+            escaped() -> fun private/2.
+            private(B,L) when is_binary(B),is_list(L) -> pack(B,L,[]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "proven_tails.erl"));
+        var body = Body("forward");
+        if (body.Any(op => Opcode(op) is IsBinary or IsList)
+            || Body("rev").Any(op => Opcode(op) == IsList)
+            || !Body("public").Any(op => Opcode(op) == IsBinary)
+            || !Body("private").Any(op => Opcode(op) == IsList)
+            || !Body("uncertain").Any(op => Opcode(op) == IsList))
+        {
+            throw new InvalidOperationException(WrongProvenTails);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProvenTails);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27458,6 +27506,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySharedColumns();
         VerifyDirectPredicate();
         VerifyArmConstants();
+        VerifyProvenTails();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
