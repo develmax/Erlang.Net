@@ -20307,6 +20307,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMappedCaptures = "Keep the generator tail live across projected calls and prove callback arity before using a typed apply.";
+
+    private static void VerifyMappedCaptures()
+    {
+        const string source = """
+            -module(mapped_captures).
+            -export([run/3,wide/4,other/3,via/3,via_alt/3,dynamic/4,static_map/1]).
+            run(Xs,A,B) -> [combine(element(2,X),A,B) || X <- Xs].
+            wide(Xs,A,B,C) -> [combine(element(1,X),A,B,C) || X <- Xs].
+            other(Xs,A,B) -> [combine(element(2,X),B,A) || X <- Xs].
+            combine(X,A,B) -> put(seen,X), {X,A,B}.
+            combine(X,A,B,C) -> {X,A,B,C}.
+            via(Xs,A,B) -> apply_all(fun combine/3,Xs,A,B).
+            via_alt(Xs,A,B) -> apply_all(fun reverse/3,Xs,A,B).
+            reverse(X,A,B) -> {B,A,X}.
+            apply_all(F,Xs,A,B) -> [F(X,A,B) || X <- Xs].
+            dynamic(F,Xs,A,B) -> [F(X,A,B) || X <- Xs].
+            static_map(Xs) ->
+                F = fun(a) -> "first"; (X) -> X end,
+                unicode:characters_to_list([F(C) || C <- Xs]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mapped_captures.erl"));
+        var body = Body("-run/3-lc$^0/1-0-");
+        var direct = Body("-static_map/1-lc$^1/1-0-");
+        if (direct.Count(op => Opcode(op) == LocalCall) != 2
+            || !body.Any(op => Opcode(op) == BifTwo)
+            || Array.FindIndex(body, op => Opcode(op) == BifTwo) >= Array.FindIndex(body, op => Opcode(op) == Allocate)
+            || !Body("-wide/4-lc$^0/1-0-").Any(op => Opcode(op) == TrimFrame)
+            || !Body("-apply_all/4-lc$^0/1-0-").Any(op => Opcode(op) == CallFunTyped)
+            || Body("-dynamic/4-lc$^0/1-0-").Any(op => Opcode(op) == CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongMappedCaptures);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMappedCaptures);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27998,6 +28043,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleSlice();
         VerifyTagOptions();
         VerifyProjectedCalls();
+        VerifyMappedCaptures();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

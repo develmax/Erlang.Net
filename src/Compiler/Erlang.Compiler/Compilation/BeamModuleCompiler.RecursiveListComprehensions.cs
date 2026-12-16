@@ -1375,7 +1375,7 @@ internal sealed partial class BeamModuleCompiler
                 [
                     Pattern.Tuple { Items: [Pattern.Literal { Value: Atom } or Pattern.Variable, _] },
                     ..
-                ] || clause.Patterns.Skip(1).Any(pattern => pattern is not Pattern.Variable))
+                ] || clause.Patterns.Skip(1).Any(pattern => pattern is not Erlang.Pattern.Variable))
             {
                 return false;
             }
@@ -2598,7 +2598,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -4324,121 +4324,220 @@ internal sealed partial class BeamModuleCompiler
                 return TryEmitOrderedTupleGuards(function, plan, entry);
             }
 
-            if (function.Clauses[0].Patterns is not [_, Pattern.Variable capture])
+            if (generator.Pattern is Pattern.Tuple row)
+            {
+                return function.Clauses[0].Patterns is [_, Pattern.Variable capture]
+                    && TryEmitCheckedRowCall(
+                        function,
+                        entry,
+                        row,
+                        capture.Name,
+                        mapped
+                    );
+            }
+
+            return TryEmitMappedCaptureCall(
+                function,
+                generator,
+                mapped,
+                entry
+            );
+        }
+
+        private bool TryEmitMappedCaptureCall(
+            FunctionDefinition function,
+            ComprehensionQualifier.Generator generator,
+            Expr mapped,
+            int entry
+        )
+        {
+            int width = function.Arity;
+            if (width < 2 || width >= FirstReservedXRegister || width >= BeamWire.MaximumArity
+                || generator.Pattern is not Pattern.Variable input || IsWildcard(input)
+                || function.Clauses[0].Patterns.Skip(1).Any(pattern => pattern is not Erlang.Pattern.Variable))
             {
                 return false;
             }
 
-            if (generator.Pattern is Pattern.Tuple row)
+            var captures = function.Clauses[0].Patterns.Skip(1).Cast<Pattern.Variable>().ToArray();
+            if (!DistinctBindings([input, .. captures]))
             {
-                return TryEmitCheckedRowCall(
-                    function,
-                    entry,
-                    row,
-                    capture.Name,
-                    mapped
-                );
+                return false;
             }
 
-            if (generator.Pattern is not Pattern.Variable input || input.Name == VariableScopeNames.Wildcard
-                || mapped is not Expr.Call
+            int empty;
+            BeamSourceLocation target;
+            if (mapped is Expr.Call
                 {
                     DynamicRemote: false, Module: null,
                     Arguments: [Expr.Call
                     {
                         Module: null or ErlangModuleNames.Module, DynamicRemote: false, Function: AutoImportNames.Element,
                         Arguments: [Expr.Literal { Value: Integer position }, Expr.Variable source]
-                    } projection, Expr.Variable second]
-                } call || source.Name != input.Name || second.Name != capture.Name
-                || position.Value.Sign <= 0 || position.Value > int.MaxValue
-                || !owner.ResolvesErlangBif(projection) || !entries.ContainsKey((call.Function, 2)))
+                    } projection, ..]
+                } call && source.Name == input.Name && call.Arguments.Count == width
+                && position.Value.Sign > 0 && position.Value <= int.MaxValue
+                && owner.ResolvesErlangBif(projection) && entries.ContainsKey((call.Function, width)))
+            {
+                bool exchange = captures.Length == 2 && MatchesVariables(call.Arguments.Skip(1).ToArray(), captures[1], captures[0]);
+                if (!exchange && !MatchesVariables(call.Arguments.Skip(1).ToArray(), captures))
+                {
+                    return false;
+                }
+
+                // The BIF may raise before entering the call block. Keep the list
+                // tail in X0 and use its former head register for the result.
+                empty = Label();
+                owner.EmitNonemptyList(0, empty);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    width,
+                    XRegisterTag,
+                    0
+                );
+                var current = CallLocation(projection, location);
+                if (current != location)
+                {
+                    owner.EmitLine(current);
+                }
+
+                owner.Op(BifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, projection.Function, 2));
+                owner.Operand(BeamWire.IntegerTag, (int)position.Value);
+                owner.Operand(XRegisterTag, width);
+                owner.Operand(XRegisterTag, width);
+                EmitFrameAllocation(width + 1, width);
+                SaveOutgoingX(0, 0);
+                SaveMappedCaptures(width);
+                if (exchange)
+                {
+                    owner.Op(Swap, XRegisterTag, 2);
+                    owner.Operand(XRegisterTag, 1);
+                }
+
+                owner.MoveToX0(XRegisterTag, width);
+                target = CallLocation(call, current);
+                if (target != current)
+                {
+                    owner.EmitLine(target);
+                }
+
+                Call(null, call.Function, width);
+            }
+            // A sole callback capture already has a direct closure mapper.
+            else if (captures.Length > 1
+                && mapped is Expr.Apply { Function: Expr.Variable callback, Arguments: [Expr.Variable head, ..] } apply
+                && callback.Name == captures[0].Name && head.Name == input.Name
+                && MatchesVariables(apply.Arguments.Skip(1).ToArray(), captures[1..]))
+            {
+                int arity = apply.Arguments.Count;
+                bool safe = HasMappedCallbackArity(function, callback, arity);
+                empty = Label();
+                owner.EmitNonemptyList(0, empty);
+                EmitFrameAllocation(width, width);
+                SaveMappedCaptures(width);
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    0
+                );
+
+                // Rotate the callback behind its arguments without a temporary.
+                for (int index = arity - 1; index > 1; index--)
+                {
+                    owner.Op(Swap, XRegisterTag, arity);
+                    owner.Operand(XRegisterTag, index);
+                }
+                if (arity > 1)
+                {
+                    owner.Op(Swap, XRegisterTag, 1);
+                    owner.Operand(XRegisterTag, arity);
+                }
+
+                target = apply.SourceLine == 0 ? location : new BeamSourceLocation(location.File, apply.SourceLine);
+                if (target != location)
+                {
+                    owner.EmitLine(target);
+                }
+
+                if (safe)
+                {
+                    owner.Op(CallFunTyped, AtomTag, owner.Intern(SafeFunctionCallAtom));
+                    owner.Operand(BeamWire.UnsignedTag, arity);
+                    owner.EmitTypedRegister(arity, FunTypeBits);
+                }
+                else
+                {
+                    owner.Op(CallFun, BeamWire.UnsignedTag, arity);
+                }
+            }
+            else
             {
                 return false;
             }
 
-            // Keep the potentially failing BIF before the frame. Only the
-            // remaining list and the forwarded argument live across the call.
-            int empty = Label();
-            owner.EmitNonemptyList(0, empty);
-            owner.EmitListParts(
-                0,
-                XRegisterTag,
-                2,
-                XRegisterTag,
-                0
-            );
-            var current = CallLocation(projection, location);
-            if (current != location)
+            // Preserve the tail in a spare X register. Recycle the first
+            // capture slot for the mapped head immediately after its last read.
+            ReloadOutgoingY(0, width);
+            for (int index = width - 2; index > 0; index--)
             {
-                owner.EmitLine(current);
+                ReloadOutgoingY(width - index, index);
+            }
+            if (width == 2)
+            {
+                ReloadOutgoingY(1, 1);
             }
 
-            owner.Op(BifTwo, LabelTag, 0);
-            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, projection.Function, 2));
-            owner.Operand(BeamWire.IntegerTag, (int)position.Value);
-            owner.Operand(XRegisterTag, 2);
-            owner.Operand(XRegisterTag, 2);
-            EmitFrameAllocation(3, 2);
-            owner.MoveRegister(
-                XRegisterTag,
-                0,
-                YRegisterTag,
-                0
-            );
-            owner.MoveRegister(
-                XRegisterTag,
-                1,
-                YRegisterTag,
-                1
-            );
-            owner.MoveRegister(
-                XRegisterTag,
-                2,
-                XRegisterTag,
-                0
-            );
-            var target = CallLocation(call, current);
-            if (target != current)
+            SaveOutgoingX(0, width - 1);
+            if (width > 2)
             {
-                owner.EmitLine(target);
+                ReloadOutgoingY(1, width - 1);
             }
 
-            Call(null, call.Function, 2);
-            owner.MoveRegister(
-                YRegisterTag,
-                0,
-                XRegisterTag,
-                2
-            );
-            owner.MoveRegister(
-                YRegisterTag,
-                1,
-                XRegisterTag,
-                1
-            );
-            owner.MoveRegister(
-                XRegisterTag,
-                0,
-                YRegisterTag,
-                1
-            );
-            owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
-            owner.Operand(BeamWire.UnsignedTag, 1);
-            owner.MoveRegister(
-                XRegisterTag,
-                2,
-                XRegisterTag,
-                0
-            );
+            EmitRangeTrim(width - 1, 1);
+            owner.MoveToX0(XRegisterTag, width);
             if (target != location)
             {
                 owner.EmitLine(location);
             }
 
-            owner.EmitRecursiveCons(entry, function.Arity);
+            owner.EmitRecursiveCons(entry, width);
             EmitRecursiveListMappingEnd(function, empty);
 
             return true;
+        }
+
+        private void SaveMappedCaptures(int width)
+        {
+            for (int index = width - 1; index > 0; index--)
+            {
+                SaveOutgoingX(index, width - index);
+            }
+        }
+
+        private bool HasMappedCallbackArity(FunctionDefinition helper, Expr.Variable callback, int arity)
+        {
+            foreach (var parent in localFunctions.Values)
+            {
+                if (parent.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause)
+                    || MappingName(parent.Name, parent.Arity) != helper.Name
+                    || !(ReferenceEquals(clause.Body, helper.RecursiveGenerator)
+                        || clause.Body is Expr.Call { Module: null, DynamicRemote: false, Arguments: [_, Expr.Variable first, ..] } call
+                        && call.Function == helper.Name && first.Name == callback.Name))
+                {
+                    continue;
+                }
+
+                int index = Array.FindIndex(clause.Patterns.ToArray(),
+                    pattern => pattern is Pattern.Variable parameter && parameter.Name == callback.Name);
+
+                return index >= 0 && ReadClosedArgumentFact(parent, index, ReadFunctionArgument)?.Arity == arity;
+            }
+
+            return false;
         }
 
         private bool TryEmitCheckedRowCall(

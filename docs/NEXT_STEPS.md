@@ -1,5 +1,7 @@
 # Next steps
 
+Propagate callback return facts to the recursive list consumers. [Validation](validation/part-2455-mapped-captures/README.md).
+
 Analyze the remaining multi-call and receive branches. [Validation](validation/part-2454-projected-calls/README.md).
 
 Inspect remaining copies and stack slots on checked effect paths. [Validation](validation/part-2453-excluded-keys/README.md).
