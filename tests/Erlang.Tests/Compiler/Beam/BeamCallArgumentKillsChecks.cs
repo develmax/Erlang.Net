@@ -18951,6 +18951,66 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMailColumns = "Keep receive cursors in X0 and avoid saving self across a spawn.";
+
+    private static void VerifyMailColumns()
+    {
+        const string source = """
+            -module(mail_columns).
+            -export([run/2,send/4,stop/2]).
+            run(State,Type) ->
+                R=make_ref(),
+                P=spawn_link(mail_columns,send,[R,State,self(),Type]),
+                loop(P,R,State,Type).
+            send(R,S,From,T) -> From ! {R,{S,T}}.
+            loop(P,R,S,T) ->
+                receive
+                    X when element(1,X) =:= trace ->
+                        _=log(X,S),
+                        loop(P,R,S,T);
+                    {R,V} -> V;
+                    {gone,P,E} -> {failed,E};
+                    {kind,From} ->
+                        From ! {info,T},
+                        loop(P,R,S,T);
+                    M ->
+                        U=update(M,S),
+                        loop(P,R,U,T)
+                end.
+            stop(P,S) ->
+                receive
+                    X when element(1,X) =:= trace ->
+                        _=log(X,S),
+                        stop(P,S);
+                    {gone,P,_} -> done;
+                    M ->
+                        U=update(M,S),
+                        stop(P,U)
+                end.
+            log(X,S) -> S ! {log,X}.
+            update({set,S},_) -> S;
+            update(_,S) -> S.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mail_columns.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("stop").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("loop").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4))
+        {
+            throw new InvalidOperationException(WrongMailColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMailColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26615,6 +26675,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedContinuations();
         VerifyJoinedColumns();
         VerifyFoldColumns();
+        VerifyMailColumns();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

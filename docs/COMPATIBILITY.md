@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2428 checks the following behavior. Exercise a spawned reply, failed element test, state replacement, forwarded message and stop. Independently load both application_master images and call get_child/1 and stop/1 with a responding and a dead process. [Validation](validation/part-2428-mail-columns/README.md).
+
 Part 2427 checks the following behavior. Compare make_caps/2 with both a successful update and duplicate key failure. Exercise build_CER/2 with both RFC dictionaries and round-trip the request and answer through recv_CER/3 and recv_CEA/3. Independent checks include a non-map input, numeric equality, missing rows and an empty tuple. [Validation](validation/part-2427-fold-columns/README.md).
 
 Part 2426 checks the following behavior. A second record arity tests both lifetime shapes and a result longer than one item, plus invalid input, empty and singleton paths. Exercise both dictionary representations through build_CER/2. [Validation](validation/part-2426-joined-columns/README.md).

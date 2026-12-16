@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2428. init_loop/4 start_it/2 terminate_loop/2 now matches in the normalized comparison. [Validation](validation/part-2428-mail-columns/README.md).
+
 Part 2427. ca/4 mk_caps/2 set_cap/2 now matches in the normalized comparison. [Validation](validation/part-2427-fold-columns/README.md).
 
 Part 2426. build_CEA/5 rCEA/3 rCER/3 now matches in the normalized comparison. [Validation](validation/part-2426-joined-columns/README.md).

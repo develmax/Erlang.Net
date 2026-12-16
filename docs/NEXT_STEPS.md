@@ -1,5 +1,7 @@
 # Next steps
 
+Check the marker lifetime for two different correlation references. [Validation](validation/part-2428-mail-columns/README.md).
+
 Check receive markers and forwarded requests. [Validation](validation/part-2427-fold-columns/README.md).
 
 Check accumulator shape and field lifetime across folds. [Validation](validation/part-2426-joined-columns/README.md).

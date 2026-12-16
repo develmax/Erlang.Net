@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=mail_columns,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Self=self(),Self!noise,
+{Self,x}=M:run(Self,x),Self!{set,Self},Self!{gone,other,skip},Self!{trace,2},Self!{gone,Self,end_tag},
+done=M:stop(Self,initial),receive {log,{trace,2}}->ok after 1000->error(tail) end,
+io:format("ok~n"),halt().
