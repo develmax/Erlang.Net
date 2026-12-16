@@ -20214,6 +20214,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTagOptions = "Share the tuple test across constant exclusions and the accumulator call.";
+
+    private static void VerifyTagOptions()
+    {
+        const string source = """
+            -module(tag_options).
+            -export([run/1,step/2]).
+            run(Items) ->
+                lists:foldl(fun({alpha,_},A)->A;
+                               ({beta,_},A)->A;
+                               ({gamma,_},A)->A;
+                               (P={K,_},A)->case lists:keymember(K,1,A) of true->A; false->[P|A] end;
+                               (_,A)->A
+                            end,[],Items).
+            step({red,_},A)->A;
+            step({green,_},A)->A;
+            step({blue,_},A)->A;
+            step(P={K,_},A)->case lists:keymember(K,1,A) of true->A; false->[P|A] end;
+            step(_,A)->A.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tag_options.erl"));
+        var body = Body("-run/1-fun-0-");
+        if (!body.Any(op => Opcode(op) == SelectValue)
+            || body.Count(op => Opcode(op) == GetTupleElement) != 1
+            || Body("step").Count(op => Opcode(op) == GetTupleElement) != 1)
+        {
+            throw new InvalidOperationException(WrongTagOptions);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTagOptions);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27903,6 +27943,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleRoutes();
         VerifyListProducts();
         VerifyTupleSlice();
+        VerifyTagOptions();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

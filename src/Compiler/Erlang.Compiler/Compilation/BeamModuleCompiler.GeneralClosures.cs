@@ -23,12 +23,104 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        // Share the type and arity tests of the key column. A shape mismatch
+        // reaches the default row, while only an unknown key needs the call.
+        private bool TryEmitExclusionFold(FunctionDefinition function)
+        {
+            if (recursiveClosure is not (null or { SelfName: null, CaptureCount: 0 })
+                || function.Clauses is not [_, _, _, ..,
+                {
+                    Guard: null, Patterns: [AliasPattern alias, Pattern.Variable state],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Module: ListModuleNames.Module, Function: ListModuleNames.KeyMember, DynamicRemote: false,
+                            Arguments: [Expr.Variable needle, Expr.Literal { Value: Integer position }, Expr.Variable items]
+                        } member
+                    } choose
+                },
+                { Guard: null, Patterns: [var ignored, Pattern.Variable fallback], Body: Expr.Variable original }]
+                || !IsWildcard(ignored) || IsWildcard(fallback) || original.Name != fallback.Name
+                || !TryReadPatternAlias(alias, out var whole, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Variable key, var unused] }
+                || !IsWildcard(unused) || !DistinctBindings(whole, key, state)
+                || needle.Name != key.Name || items.Name != state.Name
+                || !ReadBooleanBranches(choose, out var whenFound, out var whenMissing)
+                || whenFound is not Expr.Variable kept || kept.Name != state.Name
+                || whenMissing is not Expr.List { Items: [Expr.Variable add], Tail: Expr.Variable rest }
+                || add.Name != whole.Name || rest.Name != state.Name)
+            {
+                return false;
+            }
+
+            var excluded = new SortedSet<Atom>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var row in function.Clauses.SkipLast(2))
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [
+                            Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, var skip] },
+                            Pattern.Variable acc], Body: Expr.Variable result
+                    }
+                    || !IsWildcard(skip) || IsWildcard(acc) || result.Name != acc.Name || !excluded.Add(tag))
+                {
+                    return false;
+                }
+            }
+
+            int check = Label();
+            int prepend = Label();
+            int unchanged = Label();
+            EmitTupleArityGuard(0, 2, unchanged);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.EmitMembershipSelect(2, check, excluded.Select(tag => ((Term)tag, unchanged)));
+
+            Mark(check);
+            EmitFrameAllocation(3, 2);
+            int tupleSlot = recursiveClosure is null ? 1 : 0;
+            int stateSlot = 1 - tupleSlot;
+            SaveOutgoingX(tupleSlot, 0);
+            SaveOutgoingX(stateSlot, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.EmitConstant(position, 1);
+            EmitBranchCall(member, location);
+            owner.EmitAtomTest(0, ErlangBooleanAtoms.True, prepend);
+            ReloadOutgoingY(stateSlot, 0);
+            owner.EmitFrameReturn(2);
+
+            Mark(prepend);
+            EmitOwnedRecordHeap(ConsHeapWords, 0);
+            owner.instructions.WriteByte(PutList);
+            owner.Operand(YRegisterTag, tupleSlot);
+            owner.Operand(YRegisterTag, stateSlot);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+
+            Mark(unchanged);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitClosedCallbackDefaults(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || function.IsInlineFailure
                 || owner.IsDeclaredNative((function.Name, function.Arity)))
             {
                 return false;
+            }
+
+            if (function.Arity == 2 && TryEmitExclusionFold(function))
+            {
+                return true;
             }
 
             if (recursiveClosure is { GuardFailure: not null, SelfName: null, CaptureCount: 1 })

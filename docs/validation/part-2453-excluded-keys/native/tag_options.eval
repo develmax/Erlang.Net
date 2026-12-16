@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=tag_options,{module,M}=code:load_abs(filename:rootname(File)),
+[{1,first},{k,val}]=M:run([alpha,{beta,1},{gamma,t},{alpha,ignored},{k,val},{k,other},{1,first},{1.0,second},{bad},{bad,a,b}]),
+lists:foreach(fun(T)->kept=M:step(T,kept) end,[{red,1},{green,2},{blue,x},other,{red},{x,y,z}]),
+[{ok,first}]=M:step({ok,next},[{ok,first}]),[{a,2},{b,1}]=M:step({a,2},[{b,1}]),
+{'EXIT',{badarg,_}}=(catch M:step({a,1},bad)),io:format("ok~n"),halt().

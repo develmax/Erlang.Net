@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining copies and stack slots on checked effect paths. [Validation](validation/part-2453-excluded-keys/README.md).
+
 Group repeated tagged options and prove accumulator survival through the callback. [Validation](validation/part-2452-tuple-list-omission/README.md).
 
 Compare the next closest module and preserve any remaining chunk differences. [Validation](validation/part-2451-list-products/README.md).

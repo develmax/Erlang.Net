@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2453 checks the following behavior. Both images test duplicate keys, numeric equality, malformed rows, excluded keys, bad accumulators, a named function and a closure. ERTS return tracing on a local-only unsupported connection type checks all callback results without making a connection. [Validation](validation/part-2453-excluded-keys/README.md).
+
 Part 2452 checks the following behavior. Both images exercise three and fourteen tuple tags, an exported function and an escaped function. Badmatch values retain the original list and invalid tuple inputs still raise badarg. Local ERTS return tracing checks the private transformation from the public message callback using a terminated local process. No SSH connection is opened. [Validation](validation/part-2452-tuple-list-omission/README.md).
 
 Part 2451 checks the following behavior. Both images check single and double element products, nested alternatives, guard failure, mixed integer and float equality, fallback effects and the original badmatch values. A separate open path rejects empty, improper and non-list inputs. Public event calls check both nested tags, the excluded sentinel and both list lengths. [Validation](validation/part-2451-list-products/README.md).
