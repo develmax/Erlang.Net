@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2417 matched 1612/1649 normalized functions, 45/48 files plus 13/13 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2417-finite-projection/README.md).
+
 Part 2416 matched 1611/1649 normalized functions, 45/48 files plus 10/10 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2416-grouped-record-fold/README.md).
 
 Part 2415 matched 1610/1649 normalized functions, 45/48 files plus 40/40 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2415-pair-accumulator/README.md).

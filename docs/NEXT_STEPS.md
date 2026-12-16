@@ -1,5 +1,7 @@
 # Next steps
 
+Use the return type of a local selector to eliminate unreachable tuple arms. [Validation](validation/part-2417-finite-projection/README.md).
+
 Check finite input domains before dropping a repeated literal test. [Validation](validation/part-2416-grouped-record-fold/README.md).
 
 Check delayed record updates with nested pair inputs. [Validation](validation/part-2415-pair-accumulator/README.md).

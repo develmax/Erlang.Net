@@ -6,8 +6,139 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private IReadOnlySet<Atom>? ReadClosedProjectionKeys(FunctionDefinition function, int column)
+        {
+            var signature = (function.Name, function.Arity);
+            var source = owner.layoutProbeSource ?? owner;
+
+            return ReadFiniteAtomArguments(function, column, admitGuardFacts: true)
+                ?? (source.HasGuardedAtomInput(signature, column)
+                    ? source.guardedFieldFacts?.ReadOnlyAtoms(signature, column)
+                    : null);
+        }
+
+        // A guard may narrow the second column independently of the
+        // discriminator. Only a closed pair permits the second arm to
+        // accept the complement of the first without another test.
+        private bool TryEmitClosedProjectionChoice(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
+                || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                { Guard: null, Patterns: [Pattern.Literal { Value: Atom tag }, Pattern.Literal { Value: Atom simple }, var ignored], Body: var immediate },
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom same }, Pattern.Literal { Value: Atom complex }, var shape],
+                    Body: Expr.Call { Arguments: [var prefix, Expr.List { Tail: null, Items: [Expr.Variable field, Expr.Call first, Expr.Call second] }] } consume
+                },
+                {
+                    Guard: null, Patterns: [var left, var right, Pattern.Variable input], Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match { Pattern: Pattern.Variable bound, Value: Expr.Call { Arguments: [var before, Expr.Call prepare, var after] } transform },
+                        Expr.Call { Arguments: [var fallback, Expr.List { Tail: null, Items: [Expr.Variable output] }] } alternative
+                    ]
+                    }
+                }
+                ]
+                || !tag.Equals(same) || simple.Equals(complex)
+                || !(IsEffectWildcard(ignored) || ignored is Pattern.Variable)
+                || !IsEffectWildcard(left) || !IsEffectWildcard(right) || !DistinctBindings(input, bound)
+                || !MatchesVariables(prepare.Arguments, input) || output.Name != bound.Name
+                || ReadEventRecord(shape) is not { Alias: { } record, Fields.Count: 1 } row
+                || !row.Fields.TryGetValue(field.Name, out int position)
+                || !MatchesVariables(first.Arguments, record) || !MatchesVariables(second.Arguments, record)
+                || !TryFoldSourceConstant(immediate, out var literal) || !TryFoldSourceConstant(prefix, out var intro)
+                || !TryFoldSourceConstant(before, out var start) || !TryFoldSourceConstant(after, out var stop)
+                || !TryFoldSourceConstant(fallback, out var other)
+                || !TryResolveOrdinaryCallTarget(first, out var one) || !TryResolveOrdinaryCallTarget(second, out var two)
+                || !TryResolveOrdinaryCallTarget(consume, out var target) || !TryResolveOrdinaryCallTarget(prepare, out var initial)
+                || !TryResolveOrdinaryCallTarget(transform, out var next) || !TryResolveOrdinaryCallTarget(alternative, out var final)
+                || !HasCheckedRecordEdge(
+                    function,
+                    2,
+                    row.Tag.Name,
+                    row.Count
+                )
+                || ReadClosedProjectionKeys(function, 1) is not { } keys
+                || !keys.SetEquals([simple, complex]))
+            {
+                return false;
+            }
+
+            int low = Label();
+            int remaining = Label();
+            EmitColumnComparison(0, tag, remaining);
+            bool simpleFirst = AtomDispatchOrder.Compare(simple, complex) > 0;
+            EmitColumnComparison(1, simpleFirst ? simple : complex, low);
+            EmitChoice(simpleFirst);
+            Mark(low);
+            EmitChoice(!simpleFirst);
+            Mark(remaining);
+            EmitFrameAllocation(function.Arity, 0);
+            owner.MoveToX0(XRegisterTag, 2);
+            var at = EmitBranchCall(prepare with { Module = initial }, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(stop, 2);
+            owner.EmitConstant(start, 0);
+            at = EmitBranchCall(transform with { Module = next }, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 1);
+            owner.EmitConstant(other, 0);
+            EmitPreparedFrameTail(new EntryCall(
+                alternative,
+                final,
+                [],
+                []
+            ), at, 0);
+
+            return true;
+
+            void EmitChoice(bool direct)
+            {
+                if (direct)
+                {
+                    owner.EmitLiteralReturn(literal);
+
+                    return;
+                }
+
+                // The argument itself is already live through both calls.
+                // Its proven field is safe to read after the reservation.
+                EmitFrameAllocation(function.Arity, 2);
+                EmitFrameInitialization(0, 1);
+                SaveOutgoingX(2, 1);
+                owner.MoveToX0(XRegisterTag, 2);
+                var previous = EmitBranchCall(first with { Module = one }, location);
+                SaveOutgoingX(0, 0);
+                ReloadOutgoingY(1, 0);
+                previous = EmitBranchCall(second with { Module = two }, previous);
+                EmitOwnedRecordHeap(3 * ConsHeapWords, 1);
+                EmitSavedRecordField(1, position, 1);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 1);
+                owner.EmitConstant(intro, 0);
+                EmitPreparedFrameTail(new EntryCall(
+                    consume,
+                    target,
+                    [],
+                    []
+                ), previous, 2);
+            }
+        }
+
         private bool TryEmitDominatingRecordReads(FunctionDefinition function)
         {
+            if (TryEmitClosedProjectionChoice(function))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [{ Guard: null } clause] || !HasUnconditionalParameters(clause))

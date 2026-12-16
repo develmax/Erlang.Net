@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2417. format_title/3 now matches in the normalized comparison. [Validation](validation/part-2417-finite-projection/README.md).
+
 Part 2416. open_files/3 now matches in the normalized comparison. [Validation](validation/part-2416-grouped-record-fold/README.md).
 
 Part 2415. do_open_files/2 now matches in the normalized comparison. [Validation](validation/part-2415-pair-accumulator/README.md).

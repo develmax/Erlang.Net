@@ -18421,6 +18421,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFiniteProjection = "Pursue a proven two-way atom choice before allocating a record projection.";
+
+    private static void VerifyFiniteProjection()
+    {
+        const string source = """
+            -module(finite_projection).
+            -export([run/3,open/3]).
+            -record(row,{key,data}).
+            run(A,B,R=#row{}) when B==brief; B==long -> choose(A,B,R).
+            choose(target,brief,_) -> "";
+            choose(target,long,#row{data=D}=R) ->
+                io_lib:format("~p ~p ~p",[D,first(R),last(R)]);
+            choose(_,_,R) ->
+                T = wrap(6,show(R),63),
+                io_lib:format("~p",[T]).
+            open(target,brief,_) -> "";
+            open(target,long,#row{data=D}=R) ->
+                io_lib:format("~p ~p ~p",[D,first(R),last(R)]);
+            open(_,_,R) ->
+                T = wrap(6,show(R),63),
+                io_lib:format("~p",[T]).
+            first(R) -> element(2,R).
+            last(R) -> element(3,R).
+            show(R) -> R.
+            wrap(A,B,C) -> {A,B,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "finite_projection.erl"));
+        var body = Body("choose");
+        if (body.Any(op => Opcode(op) == IsTaggedTuple)
+            || !Body("open").Any(op => Opcode(op) == IsTaggedTuple)
+            || body.Any(op => Opcode(op) == TrimFrame)
+            || body.Count(op => Opcode(op) == Allocate) != 2)
+        {
+            throw new InvalidOperationException(WrongFiniteProjection);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongFiniteProjection);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26074,6 +26121,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedLookup();
         VerifyPairAccumulator();
         VerifyGroupUpdate();
+        VerifyFiniteProjection();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
