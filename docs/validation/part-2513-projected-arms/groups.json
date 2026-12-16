@@ -1,0 +1,1442 @@
+[
+  {
+    "group": "allocate -> allocate",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 182,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "'-enc_Message_messageBody_transactions/2-lc$^0/1-0-'/2",
+        "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+        "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+        "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2",
+        "enc_ActionReply/2",
+        "enc_AmmRequest/2",
+        "enc_DigitMapValue/2",
+        "enc_Message/2",
+        "enc_MuxDescriptor/2",
+        "enc_NotifyReply/2",
+        "enc_ObservedEvent/2",
+        "enc_ObservedEventsDescriptor/2",
+        "enc_PackagesItem/2",
+        "enc_PropertyParm/2",
+        "enc_QUOTED_STRING/2",
+        "enc_RequestedEvent/2",
+        "enc_SecondRequestedEvent/2",
+        "enc_SeqSigList/2",
+        "enc_ServiceChangeReply/2",
+        "enc_ServiceChangeRequest/2",
+        "enc_Signal/2",
+        "enc_StreamDescriptor/2",
+        "enc_SubtractRequest/2",
+        "enc_TimeNotation/2",
+        "enc_TransactionAck/2",
+        "enc_TransactionRequest/2",
+        "enc_eventSpec/2",
+        "enc_sigOther/2",
+        "encode_action_requests/2",
+        "encode_transaction/2",
+        "get_lo_bits/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "'-enc_Message_messageBody_transactions/2-lc$^0/1-0-'/2",
+        "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+        "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+        "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+        "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2",
+        "enc_ActionReply/2",
+        "enc_AmmRequest/2",
+        "enc_DigitMapValue/2",
+        "enc_IndAudEventBufferDescriptor/2",
+        "enc_Message/2",
+        "enc_MuxDescriptor/2",
+        "enc_NotifyReply/2",
+        "enc_ObservedEvent/2",
+        "enc_ObservedEventsDescriptor/2",
+        "enc_PackagesItem/2",
+        "enc_PropertyParm/2",
+        "enc_QUOTED_STRING/2",
+        "enc_RequestedEvent/2",
+        "enc_SecondRequestedEvent/2",
+        "enc_SeqSigList/2",
+        "enc_ServiceChangeReply/2",
+        "enc_ServiceChangeRequest/2",
+        "enc_Signal/2",
+        "enc_StreamDescriptor/2",
+        "enc_SubtractRequest/2",
+        "enc_TimeNotation/2",
+        "enc_TransactionAck/2",
+        "enc_TransactionRequest/2",
+        "enc_eventSpec/2",
+        "enc_sigOther/2",
+        "encode_action_requests/2",
+        "encode_transaction/2",
+        "get_lo_bits/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "'-enc_Message_messageBody_transactions/2-lc$^0/1-0-'/2",
+        "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+        "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+        "'-enc_contextAttrDescriptor/3-lc$^0/1-0-'/2",
+        "'-enc_contextIdList/2-lc$^0/1-0-'/2",
+        "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+        "'-enc_observedEvents/2-lc$^0/1-0-'/2",
+        "enc_AmmRequest/2",
+        "enc_DigitMapValue/2",
+        "enc_Message/2",
+        "enc_MuxDescriptor/2",
+        "enc_PackagesItem/2",
+        "enc_PropertyParm/2",
+        "enc_QUOTED_STRING/2",
+        "enc_SeqSigList/2",
+        "enc_Signal/2",
+        "enc_StreamDescriptor/2",
+        "enc_TimeNotation/2",
+        "enc_TransactionAck/2",
+        "enc_TransactionRequest/2",
+        "enc_contextIdList/2",
+        "enc_embedFirst/3",
+        "enc_sigOther/2",
+        "encode_action_requests/2",
+        "encode_transaction/2",
+        "get_lo_bits/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "'-enc_Message_messageBody_transactions/2-lc$^0/1-0-'/2",
+        "enc_AmmRequest/2",
+        "enc_DigitMapValue/2",
+        "enc_Message/2",
+        "enc_MuxDescriptor/2",
+        "enc_NotifyReply/2",
+        "enc_NotifyRequest/2",
+        "enc_ObservedEvent/2",
+        "enc_ObservedEventsDescriptor/2",
+        "enc_PackagesItem/2",
+        "enc_PropertyParm/2",
+        "enc_QUOTED_STRING/2",
+        "enc_RequestedEvent/2",
+        "enc_SecondRequestedEvent/2",
+        "enc_SeqSigList/2",
+        "enc_ServiceChangeReply/2",
+        "enc_ServiceChangeRequest/2",
+        "enc_Signal/2",
+        "enc_StreamDescriptor/2",
+        "enc_SubtractRequest/2",
+        "enc_TimeNotation/2",
+        "enc_TransactionAck/2",
+        "enc_TransactionPending/2",
+        "enc_TransactionRequest/2",
+        "enc_eventSpec/2",
+        "enc_sigOther/2",
+        "encode_action_requests/2",
+        "encode_transaction/2",
+        "get_lo_bits/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "'-enc_Message_messageBody_transactions/2-lc$^0/1-0-'/2",
+        "enc_AmmRequest/2",
+        "enc_DigitMapValue/2",
+        "enc_IndAudSeqSigList/2",
+        "enc_IndAudStreamDescriptor/2",
+        "enc_Message/2",
+        "enc_MuxDescriptor/2",
+        "enc_NotifyReply/2",
+        "enc_NotifyRequest/2",
+        "enc_ObservedEvent/2",
+        "enc_ObservedEventsDescriptor/2",
+        "enc_PackagesItem/2",
+        "enc_PropertyParm/2",
+        "enc_QUOTED_STRING/2",
+        "enc_RequestedEvent/2",
+        "enc_SecondRequestedEvent/2",
+        "enc_SeqSigList/2",
+        "enc_ServiceChangeReply/2",
+        "enc_ServiceChangeRequest/2",
+        "enc_Signal/2",
+        "enc_StreamDescriptor/2",
+        "enc_SubtractRequest/2",
+        "enc_TimeNotation/2",
+        "enc_TransactionAck/2",
+        "enc_TransactionPending/2",
+        "enc_TransactionRequest/2",
+        "enc_eventSpec/2",
+        "enc_sigOther/2",
+        "encode_action_requests/2",
+        "encode_transaction/2",
+        "get_lo_bits/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "'-enc_Message_messageBody_transactions/2-lc$^0/1-0-'/2",
+        "enc_AmmRequest/2",
+        "enc_DigitMapValue/2",
+        "enc_IndAudStreamDescriptor/2",
+        "enc_Message/2",
+        "enc_MuxDescriptor/2",
+        "enc_ObservedEventsDescriptor/2",
+        "enc_PackagesItem/2",
+        "enc_PropertyParm/2",
+        "enc_QUOTED_STRING/2",
+        "enc_SeqSigList/2",
+        "enc_ServiceChangeRequest/2",
+        "enc_Signal/2",
+        "enc_StreamDescriptor/2",
+        "enc_TimeNotation/2",
+        "enc_TransactionAck/2",
+        "enc_TransactionPending/2",
+        "enc_TransactionRequest/2",
+        "enc_embedFirst/3",
+        "enc_sigOther/2",
+        "encode_action_requests/2",
+        "encode_transaction/2",
+        "get_lo_bits/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> test",
+    "investigate": "v3_kernel and beam_ssa_type: decision and input proofs",
+    "functions": 160,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "decompose_ContextRequest/1",
+        "decompose_requestedActions/1",
+        "decompose_secondRequestedActions/1",
+        "decompose_streams/1",
+        "do_enc_list/5",
+        "enc_AuditReturnParameter/2",
+        "enc_AuthenticationHeader/2",
+        "enc_Command/2",
+        "enc_CommandReply/2",
+        "enc_EventDM/2",
+        "enc_EventsDescriptor/2",
+        "enc_MId/2",
+        "enc_Message_messageBody/2",
+        "enc_Message_messageBody_transactions/2",
+        "enc_SignalRequest/2",
+        "enc_SignalsDescriptor/2",
+        "enc_TerminationAudit/2",
+        "enc_TerminationIDList1/2",
+        "enc_Transaction/2",
+        "enc_TransactionPending/2",
+        "enc_TransactionReply_transactionResult/2",
+        "enc_embedFirst/3",
+        "enc_opt_brackets/2",
+        "hex4/1",
+        "verify_count/3"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "decompose_ContextRequest/1",
+        "decompose_requestedActions/1",
+        "decompose_secondRequestedActions/1",
+        "decompose_streams/1",
+        "do_enc_list/5",
+        "enc_AuditReturnParameter/2",
+        "enc_AuthenticationHeader/2",
+        "enc_Command/2",
+        "enc_CommandReply/2",
+        "enc_EventBufferDescriptor/2",
+        "enc_EventDM/2",
+        "enc_EventsDescriptor/2",
+        "enc_IndAudEventBufferDescriptor_eventSpec/2",
+        "enc_MId/2",
+        "enc_Message_messageBody/2",
+        "enc_Message_messageBody_transactions/2",
+        "enc_SignalRequest/2",
+        "enc_SignalsDescriptor/2",
+        "enc_TerminationAudit/2",
+        "enc_TerminationIDList1/2",
+        "enc_Transaction/2",
+        "enc_TransactionPending/2",
+        "enc_TransactionReply_transactionResult/2",
+        "enc_embedFirst/3",
+        "enc_opt_brackets/2",
+        "hex4/1",
+        "verify_count/3"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "decompose_requestedActions/1",
+        "decompose_secondRequestedActions/1",
+        "decompose_streams/1",
+        "do_enc_ActionReply/4",
+        "do_enc_list/5",
+        "enc_AuditReturnParameter/2",
+        "enc_AuthenticationHeader/2",
+        "enc_Command/2",
+        "enc_CommandReply/2",
+        "enc_ContextAttrAuditRequest/2",
+        "enc_ContextAttrAuditRequest_selectLogic/2",
+        "enc_ContextRequest/2",
+        "enc_ContextRequest_contextList/2",
+        "enc_ContextRequest_contextProp/2",
+        "enc_ContextRequest_topologyReq/2",
+        "enc_EventDM/2",
+        "enc_IndAudEventBufferDescriptor_eventSpec/2",
+        "enc_MId/2",
+        "enc_Message_messageBody/2",
+        "enc_Message_messageBody_transactions/2",
+        "enc_RequestedEvent/2",
+        "enc_SecondRequestedEvent/2",
+        "enc_SignalRequest/2",
+        "enc_SignalsDescriptor/2",
+        "enc_StatisticsDescriptor/2",
+        "enc_Transaction/2",
+        "enc_TransactionPending/2",
+        "enc_TransactionReply_transactionResult/2",
+        "enc_opt_brackets/2",
+        "hex4/1",
+        "verify_count/3"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "decompose_ContextRequest/1",
+        "decompose_requestedActions/1",
+        "decompose_secondRequestedActions/1",
+        "decompose_streams/1",
+        "do_enc_list/5",
+        "enc_AuditReturnParameter/2",
+        "enc_AuthenticationHeader/2",
+        "enc_Command/2",
+        "enc_CommandReply/2",
+        "enc_EventDM/2",
+        "enc_EventsDescriptor/2",
+        "enc_MId/2",
+        "enc_Message_messageBody/2",
+        "enc_Message_messageBody_transactions/2",
+        "enc_SignalRequest/2",
+        "enc_SignalsDescriptor/2",
+        "enc_TerminationAudit/2",
+        "enc_TerminationIDList1/2",
+        "enc_Transaction/2",
+        "enc_TransactionReply_transactionResult/2",
+        "enc_embedFirst/3",
+        "hex4/1",
+        "verify_count/3"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "decompose_ContextRequest/1",
+        "decompose_requestedActions/1",
+        "decompose_secondRequestedActions/1",
+        "decompose_streams/1",
+        "do_enc_list/5",
+        "enc_AuditReturnParameter/2",
+        "enc_AuthenticationHeader/2",
+        "enc_Command/2",
+        "enc_CommandReply/2",
+        "enc_EventBufferDescriptor/2",
+        "enc_EventDM/2",
+        "enc_EventsDescriptor/2",
+        "enc_IndAudEventBufferDescriptor_eventSpec/2",
+        "enc_MId/2",
+        "enc_Message_messageBody/2",
+        "enc_Message_messageBody_transactions/2",
+        "enc_SignalRequest/2",
+        "enc_SignalsDescriptor/2",
+        "enc_TerminationAudit/2",
+        "enc_TerminationIDList1/2",
+        "enc_Transaction/2",
+        "enc_TransactionReply_transactionResult/2",
+        "enc_embedFirst/3",
+        "hex4/1",
+        "verify_count/3"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "decompose_requestedActions/1",
+        "decompose_secondRequestedActions/1",
+        "decompose_streams/1",
+        "do_enc_ActionReply/4",
+        "do_enc_list/5",
+        "enc_AuditReturnParameter/2",
+        "enc_AuthenticationHeader/2",
+        "enc_Command/2",
+        "enc_CommandReply/2",
+        "enc_ContextAttrAuditRequest/2",
+        "enc_ContextAttrAuditRequest_selectLogic/2",
+        "enc_ContextRequest/2",
+        "enc_ContextRequest_contextList/2",
+        "enc_ContextRequest_contextProp/2",
+        "enc_ContextRequest_topologyReq/2",
+        "enc_EventDM/2",
+        "enc_IndAudEventBufferDescriptor_eventSpec/2",
+        "enc_MId/2",
+        "enc_Message_messageBody/2",
+        "enc_Message_messageBody_transactions/2",
+        "enc_RequestedEvent/2",
+        "enc_SecondRequestedEvent/2",
+        "enc_SignalRequest/2",
+        "enc_SignalsDescriptor/2",
+        "enc_StatisticsDescriptor/2",
+        "enc_Transaction/2",
+        "enc_TransactionReply_transactionResult/2",
+        "hex4/1",
+        "verify_count/3"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 121,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_AmmsReply/2",
+        "enc_CommandRequest/2",
+        "enc_IP4Address/2",
+        "enc_IP6Address/2",
+        "enc_LocalControlDescriptor/2",
+        "enc_LocalRemoteDescriptor/2",
+        "enc_PropertyGroupParm/2",
+        "enc_ServiceChangeAddress/2",
+        "enc_ServiceChangeResult/2",
+        "enc_StatisticsParameter/2",
+        "enc_auditOther/2",
+        "enc_embedWithSig/2",
+        "enc_eventOther/2",
+        "enc_serviceChangeReason/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_AmmsReply/2",
+        "enc_AuditDescriptor/2",
+        "enc_CommandRequest/2",
+        "enc_IP4Address/2",
+        "enc_IP6Address/2",
+        "enc_IndAudEventsDescriptor/2",
+        "enc_IndAudMediaDescriptor/2",
+        "enc_IndAudTerminationStateDescriptor/2",
+        "enc_LocalControlDescriptor/2",
+        "enc_LocalRemoteDescriptor/2",
+        "enc_PropertyGroupParm/2",
+        "enc_ServiceChangeAddress/2",
+        "enc_ServiceChangeResult/2",
+        "enc_StatisticsParameter/2",
+        "enc_TopologyRequest1/2",
+        "enc_auditOther/2",
+        "enc_embedWithSig/2",
+        "enc_eventOther/2",
+        "enc_serviceChangeReason/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_AmmsReply/2",
+        "enc_AuditDescriptor/2",
+        "enc_AuditRequest/2",
+        "enc_CommandRequest/2",
+        "enc_EventsDescriptor/2",
+        "enc_IP4Address/2",
+        "enc_IP6Address/2",
+        "enc_IndAudLocalControlDescriptor/2",
+        "enc_IndAudMediaDescriptor/2",
+        "enc_IndAudSignal/2",
+        "enc_IndAudTerminationStateDescriptor/2",
+        "enc_LocalControlDescriptor/2",
+        "enc_LocalRemoteDescriptor/2",
+        "enc_NotifyRequest/2",
+        "enc_ObservedEvent/2",
+        "enc_PropertyGroupParm/2",
+        "enc_ServiceChangeAddress/2",
+        "enc_ServiceChangeResult/2",
+        "enc_StatisticsParameter/2",
+        "enc_TermListAuditResult/2",
+        "enc_TopologyRequest1/2",
+        "enc_auditOther/2",
+        "enc_embedWithSig/2",
+        "enc_eventOther/2",
+        "enc_eventSpec/2",
+        "enc_serviceChangeReason/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_AmmsReply/2",
+        "enc_CommandRequest/2",
+        "enc_IP4Address/2",
+        "enc_IP6Address/2",
+        "enc_LocalControlDescriptor/2",
+        "enc_LocalRemoteDescriptor/2",
+        "enc_PropertyGroupParm/2",
+        "enc_ServiceChangeAddress/2",
+        "enc_ServiceChangeResult/2",
+        "enc_StatisticsParameter/2",
+        "enc_auditOther/2",
+        "enc_embedWithSig/2",
+        "enc_eventOther/2",
+        "enc_serviceChangeReason/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_AmmsReply/2",
+        "enc_AuditDescriptor/2",
+        "enc_CommandRequest/2",
+        "enc_IP4Address/2",
+        "enc_IP6Address/2",
+        "enc_IndAudEventsDescriptor/2",
+        "enc_IndAudMediaDescriptor/2",
+        "enc_IndAudTerminationStateDescriptor/2",
+        "enc_LocalControlDescriptor/2",
+        "enc_LocalRemoteDescriptor/2",
+        "enc_PropertyGroupParm/2",
+        "enc_ServiceChangeAddress/2",
+        "enc_ServiceChangeResult/2",
+        "enc_StatisticsParameter/2",
+        "enc_TopologyRequest1/2",
+        "enc_auditOther/2",
+        "enc_embedWithSig/2",
+        "enc_eventOther/2",
+        "enc_serviceChangeReason/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_AmmsReply/2",
+        "enc_AuditDescriptor/2",
+        "enc_AuditRequest/2",
+        "enc_CommandRequest/2",
+        "enc_EventsDescriptor/2",
+        "enc_IP4Address/2",
+        "enc_IP6Address/2",
+        "enc_IndAudLocalControlDescriptor/2",
+        "enc_IndAudMediaDescriptor/2",
+        "enc_IndAudSeqSigList/2",
+        "enc_IndAudSignal/2",
+        "enc_IndAudTerminationStateDescriptor/2",
+        "enc_LocalControlDescriptor/2",
+        "enc_LocalRemoteDescriptor/2",
+        "enc_NotifyReply/2",
+        "enc_NotifyRequest/2",
+        "enc_ObservedEvent/2",
+        "enc_PropertyGroupParm/2",
+        "enc_ServiceChangeAddress/2",
+        "enc_ServiceChangeResult/2",
+        "enc_StatisticsParameter/2",
+        "enc_SubtractRequest/2",
+        "enc_TermListAuditResult/2",
+        "enc_TopologyRequest1/2",
+        "enc_auditOther/2",
+        "enc_embedWithSig/2",
+        "enc_eventOther/2",
+        "enc_eventSpec/2",
+        "enc_serviceChangeReason/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 120,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "do_enc_ActionReply/4",
+        "do_enc_HEXDIG/6",
+        "enc_ActionRequest/2",
+        "enc_DigitMapDescriptor/2",
+        "enc_EventBufferDescriptor/2",
+        "enc_ModemDescriptor/2",
+        "enc_PackagesDescriptor/2",
+        "enc_PkgdName/2",
+        "enc_PropertyGroup/3",
+        "enc_StatisticsDescriptor/2",
+        "enc_TerminationIDListN/2",
+        "enc_TransactionReply/2",
+        "enc_TransactionReply_transactionResult_actionReplies/2",
+        "enc_TransactionRequest_actions/2",
+        "enc_propertyParmValues/3",
+        "encode_action_reply/2",
+        "encode_action_request/2",
+        "encode_command_request/2",
+        "encode_message/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "do_enc_ActionReply/4",
+        "do_enc_HEXDIG/6",
+        "enc_ActionRequest/2",
+        "enc_DigitMapDescriptor/2",
+        "enc_IndAudMediaDescriptor_multiStream/2",
+        "enc_PackagesDescriptor/2",
+        "enc_PkgdName/2",
+        "enc_PropertyGroup/3",
+        "enc_StatisticsDescriptor/2",
+        "enc_TerminationIDListN/2",
+        "enc_TransactionReply/2",
+        "enc_TransactionReply_transactionResult_actionReplies/2",
+        "enc_TransactionRequest_actions/2",
+        "enc_propertyParmValues/3",
+        "encode_action_reply/2",
+        "encode_action_request/2",
+        "encode_command_request/2",
+        "encode_message/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "do_enc_HEXDIG/6",
+        "enc_ActionReply/2",
+        "enc_ActionRequest/2",
+        "enc_DigitMapDescriptor/2",
+        "enc_EventBufferDescriptor/2",
+        "enc_PackagesDescriptor/2",
+        "enc_PkgdName/2",
+        "enc_PropertyGroup/3",
+        "enc_RegulatedEmbeddedDescriptor/2",
+        "enc_SegmentReply/2",
+        "enc_ServiceChangeMethod/2",
+        "enc_TerminationAudit/2",
+        "enc_TerminationIDList/2",
+        "enc_TransactionReply/2",
+        "enc_TransactionReply_transactionResult_actionReplies/2",
+        "enc_TransactionRequest_actions/2",
+        "enc_contextAttrDescriptor/3",
+        "enc_propertyParmValues/3",
+        "enc_termIDList/2",
+        "encode_action_reply/2",
+        "encode_action_request/2",
+        "encode_command_request/2",
+        "encode_message/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "do_enc_ActionReply/4",
+        "do_enc_HEXDIG/6",
+        "enc_ActionRequest/2",
+        "enc_DigitMapDescriptor/2",
+        "enc_EventBufferDescriptor/2",
+        "enc_ModemDescriptor/2",
+        "enc_PackagesDescriptor/2",
+        "enc_PkgdName/2",
+        "enc_PropertyGroup/3",
+        "enc_StatisticsDescriptor/2",
+        "enc_TerminationIDListN/2",
+        "enc_TransactionReply/2",
+        "enc_TransactionReply_transactionResult_actionReplies/2",
+        "enc_TransactionRequest_actions/2",
+        "enc_propertyParmValues/3",
+        "encode_action_reply/2",
+        "encode_action_request/2",
+        "encode_command_request/2",
+        "encode_message/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "do_enc_ActionReply/4",
+        "do_enc_HEXDIG/6",
+        "enc_ActionRequest/2",
+        "enc_DigitMapDescriptor/2",
+        "enc_IndAudMediaDescriptor_multiStream/2",
+        "enc_PackagesDescriptor/2",
+        "enc_PkgdName/2",
+        "enc_PropertyGroup/3",
+        "enc_StatisticsDescriptor/2",
+        "enc_TerminationIDListN/2",
+        "enc_TransactionReply/2",
+        "enc_TransactionReply_transactionResult_actionReplies/2",
+        "enc_TransactionRequest_actions/2",
+        "enc_propertyParmValues/3",
+        "encode_action_reply/2",
+        "encode_action_request/2",
+        "encode_command_request/2",
+        "encode_message/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "do_enc_HEXDIG/6",
+        "enc_ActionReply/2",
+        "enc_ActionRequest/2",
+        "enc_DigitMapDescriptor/2",
+        "enc_EventBufferDescriptor/2",
+        "enc_PackagesDescriptor/2",
+        "enc_PkgdName/2",
+        "enc_PropertyGroup/3",
+        "enc_RegulatedEmbeddedDescriptor/2",
+        "enc_SegmentReply/2",
+        "enc_ServiceChangeMethod/2",
+        "enc_TerminationAudit/2",
+        "enc_TerminationIDList/2",
+        "enc_TransactionReply/2",
+        "enc_TransactionReply_transactionResult_actionReplies/2",
+        "enc_TransactionRequest_actions/2",
+        "enc_contextAttrDescriptor/3",
+        "enc_propertyParmValues/3",
+        "enc_termIDList/2",
+        "encode_action_reply/2",
+        "encode_action_request/2",
+        "encode_command_request/2",
+        "encode_message/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 39,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_TopologyRequest/2",
+        "enc_notifyCompletion/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_TopologyRequest/2",
+        "enc_notifyCompletion/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_IndAudMediaDescriptor_multiStream/2",
+        "enc_IndAudPropertyParm/2",
+        "enc_IndAudStreamParms/2",
+        "enc_MediaDescriptor/2",
+        "enc_TopologyRequest/2",
+        "enc_notifyCompletion/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_ContextAttrAuditRequest/2",
+        "enc_MediaDescriptor/2",
+        "enc_ServiceChangeParm/2",
+        "enc_TerminationStateDescriptor/2",
+        "enc_TopologyRequest/2",
+        "enc_TopologyRequest1/2",
+        "enc_embedNoSig/2",
+        "enc_embeddedSignalsDescriptor/2",
+        "enc_notifyCompletion/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_ContextAttrAuditRequest/2",
+        "enc_IndAudLocalControlDescriptor/2",
+        "enc_IndAudSignalsDescriptor/2",
+        "enc_MediaDescriptor/2",
+        "enc_ServiceChangeParm/2",
+        "enc_TerminationStateDescriptor/2",
+        "enc_TopologyRequest/2",
+        "enc_embedNoSig/2",
+        "enc_embeddedSignalsDescriptor/2",
+        "enc_notifyCompletion/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_IndAudMediaDescriptor_multiStream/2",
+        "enc_IndAudPropertyParm/2",
+        "enc_IndAudStreamParms/2",
+        "enc_MediaDescriptor/2",
+        "enc_ServiceChangeParm/2",
+        "enc_TerminationStateDescriptor/2",
+        "enc_TopologyRequest/2",
+        "enc_embedNoSig/2",
+        "enc_embedSig/2",
+        "enc_notifyCompletion/2"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> get_tuple_element",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 29,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_AuditDescriptor/2",
+        "enc_EmptyDescriptors/2",
+        "enc_ServiceChangeProfile/2",
+        "enc_embedNoSig/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_EmptyDescriptors/2",
+        "enc_IndAudPackagesDescriptor/2",
+        "enc_IndAudSeqSigList/2",
+        "enc_IndAudStreamDescriptor/2",
+        "enc_ServiceChangeProfile/2",
+        "enc_embedNoSig/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_EmptyDescriptors/2",
+        "enc_IndAudEventBufferDescriptor/2",
+        "enc_IndAudEventsDescriptor/2",
+        "enc_IndAudPackagesDescriptor/2",
+        "enc_IndAudStreamDescriptor/2",
+        "enc_ObservedEventsDescriptor/2",
+        "enc_ServiceChangeProfile/2",
+        "enc_ServiceChangeReply/2",
+        "enc_ServiceChangeRequest/2",
+        "enc_embedNoSig/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_AuditDescriptor/2",
+        "enc_EmptyDescriptors/2",
+        "enc_ServiceChangeProfile/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_EmptyDescriptors/2",
+        "enc_ServiceChangeProfile/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_EmptyDescriptors/2",
+        "enc_IndAudEventsDescriptor/2",
+        "enc_ServiceChangeProfile/2",
+        "enc_ServiceChangeReply/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 28,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_list/4"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_list/4"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_list/4"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+        "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+        "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2",
+        "enc_list/4"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+        "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+        "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+        "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2",
+        "enc_list/4"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+        "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+        "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+        "'-enc_contextAttrDescriptor/3-lc$^0/1-0-'/2",
+        "'-enc_contextIdList/2-lc$^0/1-0-'/2",
+        "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+        "'-enc_observedEvents/2-lc$^0/1-0-'/2",
+        "enc_list/4"
+      ]
+    }
+  },
+  {
+    "group": "move -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 26,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_Value/2",
+        "enc_integer/4",
+        "enc_observedEventsDescriptors/2",
+        "enc_version/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_Value/2",
+        "enc_integer/4",
+        "enc_observedEventsDescriptors/2",
+        "enc_version/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_Value/2",
+        "enc_integer/4",
+        "enc_observedEvents/2",
+        "enc_version/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_ActionReply/2",
+        "enc_Value/2",
+        "enc_integer/4",
+        "enc_observedEventsDescriptors/2",
+        "enc_version/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_ActionReply/2",
+        "enc_Value/2",
+        "enc_integer/4",
+        "enc_observedEventsDescriptors/2",
+        "enc_version/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_Value/2",
+        "enc_integer/4",
+        "enc_observedEvents/2",
+        "enc_version/2"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> allocate",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 26,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_AuditReply/2",
+        "enc_ContextID/2",
+        "enc_ModemType/2",
+        "enc_MuxType/2",
+        "enc_SignalType/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_AuditReply/2",
+        "enc_ContextID/2",
+        "enc_MuxType/2",
+        "enc_SignalType/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_AuditReply/2",
+        "enc_ContextID/2",
+        "enc_MuxType/2",
+        "enc_SignalType/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_AuditReply/2",
+        "enc_ContextID/2",
+        "enc_ModemType/2",
+        "enc_MuxType/2",
+        "enc_SignalType/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_AuditReply/2",
+        "enc_ContextID/2",
+        "enc_MuxType/2",
+        "enc_SignalType/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_AuditReply/2",
+        "enc_ContextID/2",
+        "enc_MuxType/2",
+        "enc_SignalType/2"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> test",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 24,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_ServiceChangeMethod/2",
+        "enc_StreamMode/2",
+        "enc_eventBufferControl/2",
+        "enc_serviceState/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_ServiceChangeMethod/2",
+        "enc_StreamMode/2",
+        "enc_eventBufferControl/2",
+        "enc_serviceState/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_SignalDirection/2",
+        "enc_StreamMode/2",
+        "enc_eventBufferControl/2",
+        "enc_serviceState/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_ServiceChangeMethod/2",
+        "enc_StreamMode/2",
+        "enc_eventBufferControl/2",
+        "enc_serviceState/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_ServiceChangeMethod/2",
+        "enc_StreamMode/2",
+        "enc_eventBufferControl/2",
+        "enc_serviceState/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_SignalDirection/2",
+        "enc_StreamMode/2",
+        "enc_eventBufferControl/2",
+        "enc_serviceState/2"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 22,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_auditReturnItem/2",
+        "enc_reservedGroupMode/2",
+        "enc_reservedValueMode/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_auditReturnItem/2",
+        "enc_reservedGroupMode/2",
+        "enc_reservedValueMode/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_TopologyDirection/2",
+        "enc_auditReturnItem/2",
+        "enc_iepsValue/2",
+        "enc_reservedGroupMode/2",
+        "enc_reservedValueMode/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_auditReturnItem/2",
+        "enc_reservedGroupMode/2",
+        "enc_reservedValueMode/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_auditReturnItem/2",
+        "enc_reservedGroupMode/2",
+        "enc_reservedValueMode/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_TopologyDirection/2",
+        "enc_auditReturnItem/2",
+        "enc_iepsValue/2",
+        "enc_reservedGroupMode/2",
+        "enc_reservedValueMode/2"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 18,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_IP6Address_address2/5",
+        "enc_TransactionResponseAck/2",
+        "enc_hex4/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_IP6Address_address2/5",
+        "enc_TransactionResponseAck/2",
+        "enc_hex4/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_IP6Address_address2/5",
+        "enc_TransactionResponseAck/2",
+        "enc_hex4/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_IP6Address_address2/5",
+        "enc_TransactionResponseAck/2",
+        "enc_hex4/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_IP6Address_address2/5",
+        "enc_TransactionResponseAck/2",
+        "enc_hex4/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_IP6Address_address2/5",
+        "enc_TransactionResponseAck/2",
+        "enc_hex4/2"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 18,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "decompose_StreamParms/1",
+        "enc_ServiceChangeResParm/2",
+        "enc_TerminationID/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "decompose_StreamParms/1",
+        "enc_ServiceChangeResParm/2",
+        "enc_TerminationID/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "decompose_StreamParms/1",
+        "enc_ServiceChangeResParm/2",
+        "enc_TerminationID/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "decompose_StreamParms/1",
+        "enc_ServiceChangeResParm/2",
+        "enc_TerminationID/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "decompose_StreamParms/1",
+        "enc_ServiceChangeResParm/2",
+        "enc_TerminationID/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "decompose_StreamParms/1",
+        "enc_ServiceChangeResParm/2",
+        "enc_TerminationID/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 17,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_IP6Address_address/2",
+        "quoted_string_count/4"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_IP6Address_address/2",
+        "quoted_string_count/4"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_IP6Address_address/2",
+        "enc_ammDescriptor/2",
+        "quoted_string_count/4"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_IP6Address_address/2",
+        "enc_opt_brackets/2",
+        "quoted_string_count/4"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_IP6Address_address/2",
+        "enc_opt_brackets/2",
+        "quoted_string_count/4"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_IP6Address_address/2",
+        "enc_ammDescriptor/2",
+        "enc_opt_brackets/2",
+        "quoted_string_count/4"
+      ]
+    }
+  },
+  {
+    "group": "absent -> label",
+    "investigate": "inspect first divergent instruction",
+    "functions": 12,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "'-enc_ServiceChangeResult/2-fun-0-'/2",
+        "'-enc_TopologyRequest1/2-fun-0-'/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "'-enc_ServiceChangeResult/2-fun-0-'/2",
+        "'-enc_TopologyRequest1/2-fun-0-'/4",
+        "'-enc_TopologyRequest1/2-fun-1-'/5"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "'-enc_ServiceChangeResult/2-fun-0-'/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "'-enc_ServiceChangeResult/2-fun-0-'/2",
+        "'-enc_TopologyRequest1/2-fun-0-'/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "'-enc_ServiceChangeResult/2-fun-0-'/2",
+        "'-enc_TopologyRequest1/2-fun-0-'/4",
+        "'-enc_TopologyRequest1/2-fun-1-'/5"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "'-enc_ServiceChangeResult/2-fun-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 12,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_MegacoMessage/2",
+        "hexi/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_MegacoMessage/2",
+        "hexi/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_MegacoMessage/2",
+        "hexi/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_MegacoMessage/2",
+        "hexi/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_MegacoMessage/2",
+        "hexi/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_MegacoMessage/2",
+        "hexi/2"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 8,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "is_empty_DigitMapValue/1"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "is_empty_DigitMapValue/1"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_IndAudMediaDescriptor_streams/2",
+        "enc_notifyBehaviour/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "is_empty_DigitMapValue/1"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "is_empty_DigitMapValue/1"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_IndAudMediaDescriptor_streams/2",
+        "enc_notifyBehaviour/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> test",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 6,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_eventSpecs/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_eventSpecs/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_eventSpecs/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_eventSpecs/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_eventSpecs/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_eventSpecs/2"
+      ]
+    }
+  },
+  {
+    "group": "make_fun3 -> make_fun3",
+    "investigate": "inspect first divergent instruction",
+    "functions": 6,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_list/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_list/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_list/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_list/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_list/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_list/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> line",
+    "investigate": "inspect first divergent instruction",
+    "functions": 6,
+    "modules": 6,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "ones_mask/1"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "ones_mask/1"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "ones_mask/1"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "ones_mask/1"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "ones_mask/1"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "ones_mask/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 15,
+    "modules": 5,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_AuditRequest/2",
+        "enc_ContextAttrAuditRequest/2",
+        "enc_MediaDescriptor/2",
+        "enc_ServiceChangeParm/2",
+        "enc_TerminationStateDescriptor/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_AuditRequest/2",
+        "enc_ContextAttrAuditRequest/2",
+        "enc_IndAudLocalControlDescriptor/2",
+        "enc_MediaDescriptor/2",
+        "enc_ServiceChangeParm/2",
+        "enc_TerminationStateDescriptor/2"
+      ],
+      "megaco_compact_text_encoder_v3": [
+        "enc_ServiceChangeParm/2",
+        "enc_TerminationStateDescriptor/2"
+      ],
+      "megaco_pretty_text_encoder_v1": [
+        "enc_AuditRequest/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_AuditRequest/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 7,
+    "modules": 3,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_TopologyRequest1/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_IndAudEventBufferDescriptor/2",
+        "enc_IndAudPackagesDescriptor/2",
+        "enc_IndAudStatisticsDescriptor/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_IndAudEventBufferDescriptor/2",
+        "enc_IndAudPackagesDescriptor/2",
+        "enc_IndAudStatisticsDescriptor/2"
+      ]
+    }
+  },
+  {
+    "group": "put_list -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 6,
+    "modules": 3,
+    "entries": {
+      "megaco_pretty_text_encoder_v1": [
+        "enc_localDescriptor/2",
+        "enc_remoteDescriptor/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_localDescriptor/2",
+        "enc_remoteDescriptor/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_localDescriptor/2",
+        "enc_remoteDescriptor/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> test_heap",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 3,
+    "entries": {
+      "megaco_pretty_text_encoder_v1": [
+        "enc_immAckRequired/2"
+      ],
+      "megaco_pretty_text_encoder_v2": [
+        "enc_immAckRequired/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_immAckRequired/2"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 10,
+    "modules": 2,
+    "entries": {
+      "megaco_compact_text_encoder_v3": [
+        "enc_ContextAttrAuditRequest_selectemergency/2",
+        "enc_ContextAttrAuditRequest_selectiepscallind/2",
+        "enc_ContextAttrAuditRequest_selectpriority/2",
+        "enc_ContextRequest_iepscallind/2",
+        "enc_ContextRequest_priority/2"
+      ],
+      "megaco_pretty_text_encoder_v3": [
+        "enc_ContextAttrAuditRequest_selectemergency/2",
+        "enc_ContextAttrAuditRequest_selectiepscallind/2",
+        "enc_ContextAttrAuditRequest_selectpriority/2",
+        "enc_ContextRequest_iepscallind/2",
+        "enc_ContextRequest_priority/2"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "megaco_compact_text_encoder_v1": [
+        "enc_NotifyRequest/2"
+      ],
+      "megaco_compact_text_encoder_v2": [
+        "enc_NotifyRequest/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "megaco_pretty_text_encoder_v3": [
+        "enc_contextIdList/2"
+      ]
+    }
+  },
+  {
+    "group": "call_fun2 -> call_fun",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "megaco_pretty_text_encoder_v2": [
+        "test/1"
+      ]
+    }
+  },
+  {
+    "group": "put_list -> get_tuple_element",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "megaco_pretty_text_encoder_v2": [
+        "enc_IndAudStreamParms/2"
+      ]
+    }
+  }
+]

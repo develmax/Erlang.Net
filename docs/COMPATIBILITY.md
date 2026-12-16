@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2513 checks the following behavior. The isolated fixture checks the error edge, side effect order and extra literal arguments. All six text encoder pairs ran encode_message/2 with plain and port-qualified names, optional error text, preserved output bytes and a malformed message. [Validation](validation/part-2513-projected-arms/README.md).
+
 Part 2512 checks the following behavior. The isolated fixture checks a positional argument and tuple-bound callback, a branch-specific tuple match, a failure alternative and a direct capture with no tuple. Separate VMs loaded all eight release pairs. Public calls verify argument order for tls_socket, megaco and mnesia_index. [Validation](validation/part-2512-projection-captures/README.md).
 
 Part 2511 checks the following behavior. The isolated guard and closure tests include two rotation lengths, a computed argument that can fail and an undefined module. All eight image pairs load and return module information in isolated ERTS VMs. The extra callback fixture checks arguments on public tls_socket, megaco and mnesia_index paths. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).

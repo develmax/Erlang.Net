@@ -22958,6 +22958,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchFields = "Place frames below the shared tuple test and preserve only values used by later calls.";
+
+    private static void VerifyBranchFields()
+    {
+        const string source = """
+            -module(branch_fields).
+            -export([run/2,scaled/2]).
+            run({packet,X,none},Ctx) -> [start,first(X,Ctx),done];
+            run({packet,X,Y},Ctx) -> [start,first(X,Ctx),sep,second(Y,Ctx),done].
+            scaled({packet,X,none},Ctx) -> [first(X,Ctx,1,7),done];
+            scaled({packet,X,Y},Ctx) -> [first(X,Ctx,1,7),second(Y,Ctx)].
+            first(X,C) -> put(order,[first|get(order)]),{X,C}.
+            first(X,C,A,B) -> put(order,[first|get(order)]),{X,C,A,B}.
+            second(X,C) -> put(order,[second|get(order)]),{X,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_fields.erl"));
+        var body = Body("run");
+        if (!body.Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0, 2])
+            || body.Count(op => Opcode(op) == TrimFrame) != 1
+            || !Body("scaled").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0, 2]))
+        {
+            throw new InvalidOperationException(WrongBranchFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30707,6 +30742,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCountedPairs();
         VerifyDispatchCycles();
         VerifyCaptureOrigins();
+        VerifyBranchFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

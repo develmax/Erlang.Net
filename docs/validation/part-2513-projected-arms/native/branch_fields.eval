@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=branch_fields,{module,M}=code:load_abs(filename:rootname(File)),
+put(order,[]),[start,{a,c},done]=M:run({packet,a,none},c),[first]=erase(order),
+put(order,[]),[start,{a,c},sep,{b,c},done]=M:run({packet,a,b},c),[second,first]=erase(order),
+put(order,[]),[{x,c,1,7},{y,c}]=M:scaled({packet,x,y},c),[second,first]=erase(order),
+{'EXIT',{function_clause,_}}=catch M:run({other,a,b},c),undefined=get(order),
+io:format("ok~n"),halt().

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2513 matched 463/1377 normalized functions, 0/6 files plus 117/117 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2513-projected-arms/README.md).
+
 Part 2512 matched 352/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2512-projection-captures/README.md).
 
 Part 2511 matched 348/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining constructor lifetimes and branch sharing. [Validation](validation/part-2513-projected-arms/README.md).
+
 Check stack lifetime across straight-line calls and remaining branch-dependent entry guards. [Validation](validation/part-2512-projection-captures/README.md).
 
 Inspect remaining branch sharing and inferred entry types. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).

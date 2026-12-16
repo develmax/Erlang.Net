@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2513. 15 complete functions now agree across all six modules. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2513-projected-arms/README.md).
+
 Part 2512. Four lifted functions now match their reference instructions. The four enclosing functions still differ. The diagnostic includes 37 generated-only keys outside the reference denominator. [Validation](validation/part-2512-projection-captures/README.md).
 
 Part 2511. route/3 now matches in the normalized comparison. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
