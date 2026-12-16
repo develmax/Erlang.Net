@@ -1,0 +1,90 @@
+{
+  "Partial": true,
+  "SelectedCount": 13,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/groups-unary-binary-literal-clauses",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-list-suffixes-across-nested-pattern-failure",
+    "compiler/beam/keeps-live-binary-context-across-adjacent-field-reads",
+    "compiler/beam/resumes-private-binary-prefix-context",
+    "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+    "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+    "compiler/beam/shares-position-in-counted-binary-prefix",
+    "compiler/beam/shares-private-binary-length-prefix",
+    "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+    "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+    "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+    "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes"
+  ],
+  "Passed": 13,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/keeps-live-binary-context-across-adjacent-field-reads",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 4361
+    },
+    {
+      "Name": "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+      "Status": "Passed",
+      "Milliseconds": 521
+    },
+    {
+      "Name": "compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/beam/groups-unary-binary-literal-clauses",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/shares-position-in-counted-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 104
+    },
+    {
+      "Name": "compiler/beam/resumes-private-binary-prefix-context",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/shares-private-binary-length-prefix",
+      "Status": "Passed",
+      "Milliseconds": 136
+    },
+    {
+      "Name": "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/keeps-list-suffixes-across-nested-pattern-failure",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 26241
+    },
+    {
+      "Name": "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 27
+    }
+  ]
+}

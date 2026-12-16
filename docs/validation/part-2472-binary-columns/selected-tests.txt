@@ -1,0 +1,15 @@
+compiler/beam/groups-unary-binary-literal-clauses
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-list-suffixes-across-nested-pattern-failure
+compiler/beam/keeps-live-binary-context-across-adjacent-field-reads
+compiler/beam/resumes-private-binary-prefix-context
+compiler/beam/reuses-cursor-for-ordered-binary-list-prefix-retry
+compiler/beam/shares-list-entry-and-trims-timed-monitor-frame
+compiler/beam/shares-position-in-counted-binary-prefix
+compiler/beam/shares-private-binary-length-prefix
+compiler/beam/skips-guarded-binary-prefix-without-a-frame
+compiler/beam/threads-a-closed-binary-match-context-through-recursion
+compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals
+compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

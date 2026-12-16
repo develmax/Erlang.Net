@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2472. do_decode_msg/1 now matches in the normalized comparison. [Validation](validation/part-2472-binary-columns/README.md).
+
 Part 2471. encode_msg/1 now matches in the normalized comparison. [Validation](validation/part-2471-tagged-bits/README.md).
 
 Part 2470. decode_string/3 do_decode_strings/3 now match in the normalized comparison. [Validation](validation/part-2470-mode-scans/README.md).

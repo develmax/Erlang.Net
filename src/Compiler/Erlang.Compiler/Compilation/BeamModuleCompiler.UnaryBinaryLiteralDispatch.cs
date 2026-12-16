@@ -24,8 +24,456 @@ internal sealed partial class BeamModuleCompiler
             internal int LabelCount => Children.Sum(child => 1 + child.Node.LabelCount);
         }
 
+        // Each key owns its continuation. After matching a disjoint key a
+        // short payload can go directly to the wildcard without restoring
+        // the cursor or materializing the original input.
+        private bool TryEmitBinaryResultColumns(FunctionDefinition function)
+        {
+            if (function.Arity != 1 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 1))
+                || !CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Pattern.Variable input],
+                        Body: Expr.Case { Value: Expr.Variable value, Clauses: [_, _, .., { Guard: null, Patterns: [var ignored], Body: var otherwise }] } choice
+                    }]
+                || IsWildcard(input) || value.Name != input.Name || !IsEffectWildcard(ignored)
+                || ReadLiteralRaise(otherwise) is not { } reject)
+            {
+                return false;
+            }
+
+            var variants = new SortedDictionary<long, Action<int>>();
+            int width = 0;
+            BitPatternSegment? prefix = null;
+            foreach (var row in choice.Clauses.SkipLast(1))
+            {
+                if (row is not { Guard: null, Patterns: [BitPattern { Segments: [var key, _, ..] } pattern] }
+                    || key.Value is not Pattern.Literal { Value: Integer n }
+                    || !ReadUnsignedWidth(key.Specification, out int bits) || width != 0 && bits != width
+                    || n.Value < 0 || n.Value >= (1L << bits)
+                    || ReadBinaryResult(row.Body, input, pattern.Segments.Skip(1).ToArray()) is not { } emit
+                    || !variants.TryAdd((long)n.Value, emit))
+                {
+                    return false;
+                }
+
+                prefix = key;
+                width = bits;
+            }
+
+            if (prefix is null || !HasBinaryLocalArgument(function, null, trackGuardedBinaryInputs: true))
+            {
+                return false;
+            }
+
+            int fail = Label();
+            var labels = variants.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+            owner.Op(StartBinaryMatchKnown, AtomTag, owner.Intern("no_fail"));
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            EmitCursorExtract(
+                0,
+                fail,
+                prefix,
+                width,
+                1,
+                1
+            );
+            owner.EmitMembershipSelect(
+                1,
+                fail,
+                variants.Select(pair => ((Term)new Integer(pair.Key), labels[pair.Key])),
+                IntegerTypeBits,
+                (0, (1L << width) - 1)
+            );
+            foreach (var (key, emit) in variants.Reverse())
+            {
+                Mark(labels[key]);
+                emit(fail);
+            }
+
+            Mark(fail);
+            EmitLiteralRaise(reject, null);
+
+            return true;
+        }
+
+        private Action<int>? ReadBinaryResult(Expr body, Pattern.Variable input, BitPatternSegment[] parts)
+        {
+            if (parts.Length is < 1 or > 2)
+            {
+                return null;
+            }
+
+            var tail = ReadCursorByteTail(parts[^1]);
+            if (parts.Length == 1 && tail is not null)
+            {
+                if (!DistinctBindings(input, tail))
+                {
+                    return null;
+                }
+
+                return ReadSuffixResult(body, input, tail);
+            }
+
+            var segment = parts[0];
+            if (segment.Value is not Pattern.Variable counter || !DistinctBindings(input, counter)
+                || !ReadUnsignedWidth(segment.Specification, out int width)
+                || parts.Length == 2 && (tail is null || !DistinctBindings(input, counter, tail)))
+            {
+                return null;
+            }
+
+            if (ReadFoldTuple(body) is { } tuple && tuple.Items.Count == parts.Length + 1
+                && TryFoldSourceConstant(tuple.Items[0], out var tag)
+                && tuple.Items[1] is Expr.Variable field && field.Name == counter.Name
+                && (tail is null || tuple.Items[2] is Expr.Variable extra && extra.Name == tail.Name))
+            {
+                return fail =>
+                {
+                    EmitBitMatchHeader(
+                        0,
+                        fail,
+                        tail is null ? 8 : 13,
+                        width,
+                        tail is null ? null : BitSyntaxDefaults.NumericUnit
+                    );
+                    EmitBitSegment(
+                        segment.Specification,
+                        width,
+                        1,
+                        XRegisterTag,
+                        1
+                    );
+                    if (tail is not null)
+                    {
+                        EmitByteTailOperands(2, 0, BitSyntaxDefaults.NumericUnit);
+                    }
+
+                    EmitOwnedRecordHeap(tuple.Items.Count + 1, 2);
+                    owner.EmitTupleHeader(XRegisterTag, tuple.Items.Count);
+                    owner.LiteralOperand(tag);
+                    owner.Operand(XRegisterTag, 1);
+                    if (tail is not null)
+                    {
+                        owner.Operand(XRegisterTag, 0);
+                    }
+                    owner.instructions.WriteByte(Return);
+                };
+            }
+
+            return tail is null ? null : ReadCountedSuffixResult(
+                body,
+                input,
+                segment,
+                width,
+                counter,
+                tail
+            );
+        }
+
+        private Action<int>? ReadCountedSuffixResult(
+            Expr body,
+            Pattern.Variable input,
+            BitPatternSegment segment,
+            int width,
+            Pattern.Variable counter,
+            Pattern.Variable tail
+        )
+        {
+            if (body is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable bytes, var mode] } read,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: null }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [Expr.Match
+                            {
+                                Pattern: Pattern.Variable value,
+                                Value: Expr.Call { Arguments: [Expr.Variable id] } convert
+                            }, var final]
+                        }
+                    },
+                    { Guard: null, Patterns: [var ignored], Body: var otherwise }]
+                }
+                || ReadFoldTuple(final) is not { } result
+                || !DistinctBindings(
+                    input,
+                    counter,
+                    tail,
+                    item,
+                    value
+                ) || id.Name != counter.Name || bytes.Name != tail.Name
+                || !IsEffectWildcard(ignored) || ReadLiteralRaise(otherwise) is not { } reject
+                || !TryFoldSourceConstant(mode, out var options) || !BindActionCall(ref read) || !BindActionCall(ref convert)
+                || ReadSuffixProduct(
+                    result,
+                    value.Name,
+                    item.Name,
+                    null,
+                    null
+                ) is not { } product)
+            {
+                return null;
+            }
+
+            bool proper = HasSuffixListResult(read);
+
+            return fail =>
+            {
+                int bad = Label();
+                EmitCursorExtract(
+                    0,
+                    fail,
+                    segment,
+                    width,
+                    1,
+                    1
+                );
+                EmitFrameAllocation(2, 2);
+                EmitFrameInitialization(0, 1);
+                SaveOutgoingX(1, 1);
+                var at = ReadSuffix(read, options);
+                owner.EmitNonemptyList(0, bad);
+                owner.EmitListParts(
+                    0,
+                    YRegisterTag,
+                    0,
+                    XRegisterTag,
+                    0
+                );
+                owner.Op(IsNil, LabelTag, bad);
+                if (proper)
+                {
+                    owner.EmitTypedRegister(0, ProperListTypeBits);
+                }
+                else
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                ReloadOutgoingY(1, 0);
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    1
+                );
+                owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                EmitBranchCall(convert, at);
+                product();
+                owner.EmitFrameReturn(1);
+
+                Mark(bad);
+                EmitLiteralRaise(reject, 2);
+            };
+        }
+
+        private bool HasSuffixListResult(Expr.Call read)
+        {
+            if (DirectiveTarget(read) is not { Clauses: [{ Body: Expr.Call producer }] })
+            {
+                return false;
+            }
+
+            return producer is { DynamicRemote: false, Function: AutoImportNames.BinaryToList, Arguments.Count: 1 }
+                    && owner.ResolvesErlangBif(producer)
+                || DirectiveTarget(producer) is { } scan && ReadModeScan(scan) is { } plan
+                    && plan.Finish is { Module: ListModuleNames.Module, Function: ListModuleNames.Reverse };
+        }
+
+        private BeamSourceLocation ReadSuffix(Expr.Call read, Term options)
+        {
+            EmitScanSuffix(
+                0,
+                0,
+                1,
+                XRegisterTag
+            );
+            owner.EmitConstant(options, 1);
+
+            return EmitBranchCall(read, location);
+        }
+
+        private Action<int>? ReadSuffixResult(Expr body, Pattern.Variable input, Pattern.Variable tail)
+        {
+            if (body is Expr.Sequence
+                {
+                    Items: [
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Variable items,
+                        Value: Expr.Call { Arguments: [Expr.Variable source, var setting] } read
+                    },
+                    Expr.Match
+                    {
+                        Pattern: Pattern.Variable produced,
+                        Value: Expr.Call { Arguments: [Expr.Variable argument] } action
+                    },
+                    var output]
+                }
+                && ReadFoldTuple(output) is { } tuple
+                && DistinctBindings(
+                    input,
+                    tail,
+                    items,
+                    produced
+                ) && source.Name == tail.Name && argument.Name == items.Name
+                && TryFoldSourceConstant(setting, out var settings) && BindActionCall(ref read) && BindActionCall(ref action)
+                && ReadSuffixProduct(
+                    tuple,
+                    produced.Name,
+                    null,
+                    null,
+                    null
+                ) is { } terminal)
+            {
+                return _ =>
+                {
+                    EmitFrameAllocation(1, 0);
+                    var at = ReadSuffix(read, settings);
+                    EmitBranchCall(action, at);
+                    terminal();
+                    owner.EmitFrameReturn(0);
+                };
+            }
+
+            if (body is not Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable bytes, var mode] } parse,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable first, Pattern.Variable second], Tail: Pattern.Variable rest }],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
+                            Expr.Match { Pattern: Pattern.Variable extra, Value: Expr.Call { Arguments: [Expr.Variable suffix] } consume },
+                            var final]
+                        }
+                    },
+                    { Guard: null, Patterns: [Pattern.List { Items: [var head], Tail: { } unused }], Body: var incomplete },
+                    { Guard: null, Patterns: [var ignored], Body: var missing }]
+                }
+                || ReadFoldTuple(final) is not { } result
+                || !DistinctBindings(
+                    input,
+                    tail,
+                    first,
+                    second,
+                    rest,
+                    extra
+                ) || bytes.Name != tail.Name || suffix.Name != rest.Name
+                || !IsEffectWildcard(ignored) || !Unused(head) || !Unused(unused)
+                || head is Pattern.Variable h && unused is Pattern.Variable t && !IsWildcard(h) && h.Name == t.Name
+                || ReadLiteralRaise(incomplete) is not { } shortList || ReadLiteralRaise(missing) is not { } empty
+                || !TryFoldSourceConstant(mode, out var options) || !BindActionCall(ref parse) || !BindActionCall(ref consume)
+                || result.Items.OfType<Expr.Call>().ToArray() is not [Expr.Call { Arguments: [Expr.Variable field] } convert]
+                || field.Name != second.Name || !BindActionCall(ref convert)
+                || ReadSuffixProduct(
+                    result,
+                    null,
+                    extra.Name,
+                    first.Name,
+                    result.Items.OfType<Expr.Call>().Single()
+                ) is not { } product)
+            {
+                return null;
+            }
+
+            return _ =>
+            {
+                int one = Label();
+                int none = Label();
+                EmitFrameAllocation(1, 2);
+                EmitFrameInitialization(0, 2);
+                var at = ReadSuffix(parse, options);
+                owner.EmitNonemptyList(0, none);
+                owner.EmitListParts(
+                    0,
+                    YRegisterTag,
+                    1,
+                    XRegisterTag,
+                    0
+                );
+                owner.EmitNonemptyList(0, one);
+                owner.EmitListParts(
+                    0,
+                    YRegisterTag,
+                    0,
+                    XRegisterTag,
+                    0
+                );
+                at = EmitBranchCall(consume, at);
+                owner.Op(Swap, YRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                EmitBranchCall(convert, at);
+                product();
+                owner.EmitFrameReturn(2);
+
+                Mark(one);
+                EmitLiteralRaise(shortList, 2);
+                Mark(none);
+                EmitLiteralRaise(empty, 2);
+            };
+
+            bool Unused(Pattern pattern) => IsEffectWildcard(pattern)
+                || pattern is Pattern.Variable variable && variable.Name != input.Name && variable.Name != tail.Name;
+        }
+
+        private Action? ReadSuffixProduct(
+            Expr.Tuple tuple,
+            string? current,
+            string? saved,
+            string? earlier,
+            Expr.Call? projection
+        )
+        {
+            var fields = new List<Action>();
+            foreach (var item in tuple.Items)
+            {
+                if (ReferenceEquals(item, projection) || item is Expr.Variable result && result.Name == current)
+                {
+                    fields.Add(() => owner.Operand(XRegisterTag, 0));
+                }
+                else if (item is Expr.Variable field && field.Name == saved)
+                {
+                    fields.Add(() => owner.Operand(YRegisterTag, 0));
+                }
+                else if (item is Expr.Variable prior && prior.Name == earlier)
+                {
+                    fields.Add(() => owner.Operand(YRegisterTag, 1));
+                }
+                else if (TryFoldSourceConstant(item, out var constant))
+                {
+                    fields.Add(() => owner.LiteralOperand(constant));
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            return () =>
+            {
+                EmitOwnedRecordHeap(fields.Count + 1, 1);
+                owner.EmitTupleHeader(XRegisterTag, fields.Count);
+                foreach (var emit in fields)
+                {
+                    emit();
+                }
+            };
+        }
+
         private bool TryEmitUnaryBinaryLiteralDispatch(FunctionDefinition function)
         {
+            if (TryEmitBinaryResultColumns(function))
+            {
+                return true;
+            }
+
             if (function.Arity != 1 || function.Clauses.Count < 3)
             {
                 return false;

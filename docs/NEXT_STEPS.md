@@ -1,5 +1,7 @@
 # Next steps
 
+Factor guarded option folds with shared failure and record update tails. [Validation](validation/part-2472-binary-columns/README.md).
+
 Group fixed width binary prefixes before decoding branch suffixes. [Validation](validation/part-2471-tagged-bits/README.md).
 
 Carry proven integer ranges into binary construction in tagged branches. [Validation](validation/part-2470-mode-scans/README.md).

@@ -21168,6 +21168,74 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBinaryColumns = "Read the common prefix once and preserve exact tail checks and live fields through branch calls.";
+
+    private static void VerifyBinaryColumns()
+    {
+        const string source = """
+            -module(binary_columns).
+            -export([run/1,open/1]).
+            run(B) when is_binary(B) ->
+                try decode(B) catch throw:R -> {rejected,R} end.
+            decode(B) ->
+                case B of
+                    <<4:8,T/binary>> ->
+                        case fields(T,keep) of
+                            [A,B2|Rest] ->
+                                Extra = note(Rest),
+                                {row,left,A,note(B2),Extra,done};
+                            [_A|_B] -> throw(short);
+                            _ -> throw(empty)
+                        end;
+                    <<7:8,N:16,T/binary>> -> {trailing,N,T};
+                    <<9:8,N:16>> -> {exact,N};
+                    <<13:8,K:8,T/binary>> ->
+                        case fields(T,keep) of
+                            [A] ->
+                                C = note(K),
+                                {single,C,A,done};
+                            _ -> throw(wrong_size)
+                        end;
+                    <<21:8,T/binary>> ->
+                        L = fields(T,keep),
+                        Items = note(L),
+                        {all,Items};
+                    _ -> throw(invalid)
+                end.
+            fields(B,keep) -> binary_to_list(B).
+            note(X) ->
+                put(seen,[X|get(seen)]),
+                {noted,X}.
+            open(B) ->
+                case B of
+                    <<1:8,N:8>> -> {exact,N};
+                    <<3:8,N:8,T/binary>> -> {trailing,N,T};
+                    _ -> throw(invalid)
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "binary_columns.erl"));
+        var body = Body("decode");
+        if (body.Count(op => Opcode(op) == StartBinaryMatchKnown) != 1
+            || body.Count(op => Opcode(op) == SelectValue) != 1
+            || body.Count(op => Opcode(op) == BinaryMatch) != 4
+            || !body.Any(op => Opcode(op) == TrimFrame)
+            || !body.Any(op => Opcode(op) == Swap)
+            || Body("open").Any(op => Opcode(op) == StartBinaryMatchKnown))
+        {
+            throw new InvalidOperationException(WrongBinaryColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBinaryColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28876,6 +28944,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedSeries();
         VerifyModeScans();
         VerifyTaggedBits();
+        VerifyBinaryColumns();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
