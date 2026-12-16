@@ -6,8 +6,159 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitGuardedConsPrefix(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: AliasPattern nested }],
+                    Guard: Expr.Call { Function: AutoImportNames.IsTuple, Arguments: [Expr.Variable test] } guard,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Binary
+                        {
+                            Operator: ErlangOperators.OrElse, Left: var comparison,
+                            Right: Expr.Call
+                            {
+                                Module: ErlangModuleNames.Module, DynamicRemote: false, Function: AutoImportNames.Error,
+                                Arguments: [Expr.Tuple { Items: [var reason, Expr.Tuple { Items: [Expr.Variable bad, var expected] }] }]
+                            } error
+                        },
+                        Expr.Tuple { Items: [Expr.Tuple { Items: [var prefix, Expr.Variable cells] }, var suffix] }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [AliasPattern tagged],
+                    Body: Expr.Tuple { Items: [Expr.Variable pair, Expr.Variable field] }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable argument],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.List { Items: [Expr.Variable item], Tail: null }] } predicate
+                    } decision
+                }]
+                || !TryReadPatternAlias(nested, out var tail, out var list)
+                || list is not Pattern.List { Items: [Pattern.Variable second], Tail: var ignored }
+                || ignored is not (Erlang.Pattern.Any or Pattern.Variable { Name: VariableScopeNames.Wildcard })
+                || !DistinctBindings(head, tail, second) || !owner.ResolvesErlangBif(guard)
+                || test.Name != second.Name || bad.Name != head.Name || cells.Name != tail.Name
+                || !TryReadPatternAlias(tagged, out var whole, out var tuple)
+                || tuple is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable value] }
+                || !DistinctBindings(whole, value) || pair.Name != whole.Name || field.Name != value.Name
+                || !DistinctBindings(argument) || item.Name != argument.Name || !HasOrdinaryClosedTryTarget(predicate)
+                || !BooleanChain(predicate, []) || !ReadBooleanBranches(decision, out var yes, out var no)
+                || yes is not Expr.Tuple { Items: [Expr.Tuple { Items: [var wrap, Expr.Variable first] }, Expr.Variable last] }
+                || no is not Expr.Tuple { Items: [Expr.Variable other, var fallback] }
+                || first.Name != argument.Name || last.Name != argument.Name || other.Name != argument.Name
+                || !TryFoldSourceConstant(reason, out var errorTag)
+                || !TryFoldSourceConstant(expected, out var wanted)
+                || !TryFoldSourceConstant(prefix, out var data)
+                || !TryFoldSourceConstant(suffix, out var result)
+                || !TryFoldSourceConstant(wrap, out var wrapper)
+                || !TryFoldSourceConstant(fallback, out var alternative))
+            {
+                return false;
+            }
+
+            var keys = new List<(Term Value, bool Exact)>();
+            if (!ReadConsHeadKeys(comparison, head.Name, keys) || keys.Count != 1)
+            {
+                return false;
+            }
+
+            // Reject a cons by jumping past disjoint tuple rows. A failed
+            // comparison inside the selected body must raise instead.
+            int raise = Label();
+            int record = Label();
+            int otherwise = Label();
+            int negative = Label();
+            owner.EmitNonemptyList(0, record);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.EmitNonemptyList(2, otherwise);
+            owner.Op(GetHead, XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(IsTuple, LabelTag, otherwise);
+            owner.Operand(XRegisterTag, 3);
+            owner.Op(keys[0].Exact ? ExactEqualTest : NumericEqualTest, LabelTag, raise);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(keys[0].Value);
+            EmitOwnedRecordHeap(6, 3);
+            Wrap(data, XRegisterTag, 2);
+            AppendLiteral(XRegisterTag, 0, result);
+            owner.instructions.WriteByte(Return);
+
+            Mark(raise);
+            EmitOwnedRecordHeap(6, 2);
+            AppendLiteral(XRegisterTag, 1, wanted);
+            Wrap(errorTag, XRegisterTag, 0);
+            EmitPreparedTail(error, location);
+
+            Mark(record);
+            owner.EmitRecordTest(
+                otherwise,
+                XRegisterTag,
+                0,
+                tag,
+                2
+            );
+            EmitOwnedRecordHeap(3, 1);
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.instructions.WriteByte(Return);
+
+            // Only the catch-all row needs a continuation and a saved input.
+            Mark(otherwise);
+            EmitFrameAllocation(1, 1, 2);
+            SaveOutgoingX(0, 0);
+            EmitFormattingSingleton(XRegisterTag, 0);
+            EmitBranchCall(predicate, location);
+            owner.EmitAtomTest(0, ErlangBooleanAtoms.True, negative);
+            EmitOwnedRecordHeap(6, 0);
+            Wrap(wrapper, YRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitFrameReturn(1);
+
+            Mark(negative);
+            EmitOwnedRecordHeap(3, 0);
+            AppendLiteral(YRegisterTag, 0, alternative);
+            owner.EmitFrameReturn(1);
+
+            return true;
+
+            void Wrap(Term literal, int registerTag, int index)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.LiteralOperand(literal);
+                owner.Operand(registerTag, index);
+            }
+
+            void AppendLiteral(int registerTag, int index, Term literal)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(registerTag, index);
+                owner.LiteralOperand(literal);
+            }
+        }
+
         private bool TryEmitConsHeadAlternatives(FunctionDefinition function, int functionInfo)
         {
+            if (TryEmitGuardedConsPrefix(function))
+            {
+                return true;
+            }
+
             if (TryEmitNestedCellScan(function, functionInfo) || TryEmitConsHeadLiteralDispatch(function, functionInfo))
             {
                 return true;

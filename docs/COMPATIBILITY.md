@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2409 checks the following behavior. The fixture checks numeric equality with a float, missing and non-tuple cells, an error payload, a tagged pair and both predicate results. Public calls exercise parsing and flattening. [Validation](validation/part-2409-guarded-rows/README.md).
+
 Part 2408 checks the following behavior. The fixture covers both tags, unexpected selectors and an unproven producer with a failing match. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2408-pair-flow/README.md).
 
 Part 2407 checks the following behavior. The fixture checks captured values, empty input, ordering and exceptions. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2407-saved-closure/README.md).

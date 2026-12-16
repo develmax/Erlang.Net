@@ -18026,6 +18026,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedRows = "Sink the frame into the final row after disjoint structural guards.";
+
+    private static void VerifyGuardedRows()
+    {
+        const string source = """
+            -module(guarded_rows).
+            -export([run/1]).
+            run([V | [H|_] = Rest]) when is_tuple(H) ->
+                7 == V orelse erlang:error({wrong, {V,7}}),
+                {{data,Rest},fallback};
+            run({key,K}=T) -> {T,K};
+            run(X) ->
+                case scan([X]) of
+                    true -> {{key,X},X};
+                    false -> {X,fallback}
+                end.
+            scan([skip|_]) -> false;
+            scan([_|T]) -> scan(T);
+            scan([]) -> true.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guarded_rows.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || body.TakeWhile(op => Opcode(op) != AllocateHeap).Count(op => Opcode(op) == GetTupleElement) != 1)
+        {
+            throw new InvalidOperationException(WrongGuardedRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGuardedRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25670,6 +25709,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedCells();
         VerifySavedClosure();
         VerifyPairFlow();
+        VerifyGuardedRows();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

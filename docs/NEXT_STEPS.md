@@ -1,5 +1,7 @@
 # Next steps
 
+Check capture order and the lifetime of call operands across list subtraction. [Validation](validation/part-2409-guarded-rows/README.md).
+
 Sink frames into fallback branches after guarded list and tagged tuple rows. [Validation](validation/part-2408-pair-flow/README.md).
 
 Split transient and live tuple projections before a tagged dispatch. [Validation](validation/part-2407-saved-closure/README.md).

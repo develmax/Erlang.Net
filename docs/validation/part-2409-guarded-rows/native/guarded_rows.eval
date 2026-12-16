@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=guarded_rows,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{{data,[{}]},fallback}=M:run([7.0,{}]),{{key,k},k}=M:run({key,k}),{skip,fallback}=M:run(skip),
+{{key,[1,x]},[1,x]}=M:run([1,x]),{{key,[1]},[1]}=M:run([1]),
+{'EXIT',{{wrong,{8,7}},_}}=(catch M:run([8,{}])),io:format("ok~n"),halt().
