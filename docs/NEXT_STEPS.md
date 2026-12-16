@@ -1,5 +1,7 @@
 # Next steps
 
+Reduce frame demand across interleaved effect calls and tuple choices. [Validation](validation/part-2447-constructor-runs/README.md).
+
 Inspect remaining list and tagged dispatch joins. [Validation](validation/part-2446-tuple-inputs/README.md).
 
 Follow projected values and recursive call inputs on the remaining candidate paths. [Validation](validation/part-2445-proven-tail-guards/README.md).

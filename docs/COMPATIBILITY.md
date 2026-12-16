@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2447 checks the following behavior. Both images test literal, integer, wrong-type and exceptional results, including original function_clause arguments in the fixture. Public make_pattern/1 checks the complete nested trace specification. [Validation](validation/part-2447-constructor-runs/README.md).
+
 Part 2446 checks the following behavior. The fixture covers repeated variables, malformed inputs, unknown tags, exception reasons, original function_clause arguments and a use before the end of the sequence. Both et_selector images activate and clear tracing in isolated VMs on both module paths. [Validation](validation/part-2446-tuple-inputs/README.md).
 
 Part 2445 checks the following behavior. The fixture checks list-producing recursion and binary branches. Public, escaped and unconstrained cases still reject a partial byte and a non-list. Compare TFTP read, write, error, option acknowledgment and incomplete requests. The ASN.1 in-memory database exercises selective decoding with zero, one and two tags through prepare/2, plus error formatting. [Validation](validation/part-2445-proven-tail-guards/README.md).

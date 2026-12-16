@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=case_products,{module,M}=code:load_abs(filename:rootname(File)),
+{none,none}=M:run(none),{a,[]}=M:run({a,low}),{b,none}=M:run({b,none}),
+{c,[{[first,second],[],[]}]}=M:run({c,high}),{d,[{[first,second],[{lt,-3}],[]}]}=M:run({d,-3}),
+{'EXIT',{bad_value,3.5}}=(catch M:run({a,3.5})),
+lists:foreach(fun(X)->{'EXIT',{function_clause,[{M,run,[X],_}|_]}}=(catch M:run(X)) end,[a,{bad},{1,none},{bad,low,1}]),
+io:format("ok~n"),halt().

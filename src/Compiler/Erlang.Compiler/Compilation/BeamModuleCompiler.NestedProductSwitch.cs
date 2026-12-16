@@ -38,6 +38,198 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        private sealed record PairResult(Term? Literal, Stack<ConstructorStep> Steps, int Words);
+
+        private static PairResult? ReadPairResult(
+            Expr body,
+            string key,
+            string selector,
+            string? capture
+        )
+        {
+            var bindings = new Dictionary<string, (Term? Constant, ConstructorStep? Step)>(StringComparer.Ordinal);
+            if (capture is not null)
+            {
+                bindings.Add(capture, (null, null));
+            }
+
+            if (body is Expr.Sequence sequence)
+            {
+                foreach (Expr item in sequence.Items.SkipLast(1))
+                {
+                    if (item is not Expr.Match { Pattern: Pattern.Variable binding } match
+                        || IsWildcard(binding) || binding.Name == key || binding.Name == selector
+                        || !TryReadConstructor(match.Value, bindings, out var value) || !bindings.TryAdd(binding.Name, value))
+                    {
+                        return null;
+                    }
+                }
+
+                body = sequence.Items[^1];
+            }
+
+            if (body is not Expr.Tuple { Items: [Expr.Variable first, var second] }
+                || first.Name != key || !TryReadConstructor(second, bindings, out var result))
+            {
+                return null;
+            }
+
+            var steps = new Stack<ConstructorStep>();
+            int words = 3;
+            for (ConstructorStep? step = result.Step; step is not null; step = step.Input)
+            {
+                steps.Push(step);
+                words = checked(words + step.HeapWords);
+            }
+
+            return new PairResult(result.Constant, steps, words);
+        }
+
+        private bool TryEmitPairConstructorSwitch(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Clauses is not [
+                { Guard: null, Patterns: [Pattern.Literal { Value: Atom scalar }], Body: var scalarResult },
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }], Guard: var guard,
+                    Body: Expr.Case { Value: Expr.Variable tested, Clauses: var rows }
+                }]
+                || !DistinctBindings(key, value) || tested.Name != value.Name
+                || !IsUnaryEntryTest(guard, AutoImportNames.IsAtom, key)
+                || !AttributeLiteral.TryNormalizeConstant(scalarResult, out Term constant)
+                || rows is not [_, ..,
+                {
+                    Guard: null, Patterns: [var any], Body: Expr.Call
+                    {
+                        DynamicRemote: false, Function: AutoImportNames.Exit or AutoImportNames.Throw,
+                        Arguments: [var reason]
+                    } reject
+                }]
+                || !IsWildcard(any) || !owner.ResolvesErlangBif(reject)
+                || !TryReadConstructor(reason, new Dictionary<string, (Term?, ConstructorStep?)> { [value.Name] = (null, null) },
+                    out var rejected) || rejected.Step is not { Input: null } error)
+            {
+                return false;
+            }
+
+            // A guard separates literal runs. Only reorder keys within a run.
+            var actions = new List<Action>();
+            var cases = new SortedDictionary<Atom, PairResult>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (Clause row in rows.SkipLast(1))
+            {
+                if (row is { Guard: null, Patterns: [Pattern.Literal { Value: Atom tag }] }
+                    && ReadPairResult(
+                        row.Body,
+                        key.Name,
+                        value.Name,
+                        null
+                    ) is { } literal && cases.TryAdd(tag, literal))
+                {
+                    continue;
+                }
+
+                if (row.Patterns is not [Pattern.Variable capture] || !DistinctBindings(key, value, capture)
+                    || !IsUnaryEntryTest(row.Guard, AutoImportNames.IsInteger, capture)
+                    || ReadPairResult(
+                        row.Body,
+                        key.Name,
+                        value.Name,
+                        capture.Name
+                    ) is not { } guarded)
+                {
+                    return false;
+                }
+
+                Flush();
+                actions.Add(() =>
+                {
+                    int next = Label();
+                    EmitProjectionTest(IsInteger, 0, next);
+                    EmitResult(guarded);
+                    Mark(next);
+                });
+            }
+
+            Flush();
+            int atom = Label();
+            owner.Op(IsTuple, LabelTag, atom);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 1);
+            EmitProjectionTest(IsAtom, 1, failure);
+            owner.EmitTuplePart(0, 1, 0);
+            foreach (Action action in actions)
+            {
+                action();
+            }
+
+            owner.Op(TestHeap, BeamWire.UnsignedTag, error.HeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitConstructorSteps([error], 0);
+            EmitPreparedTail(reject with { Module = ErlangModuleNames.Module }, location);
+
+            Mark(atom);
+            owner.EmitAtomTest(0, scalar.Name, failure);
+            owner.EmitConstant(constant, 0);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void Flush()
+            {
+                if (cases.Count == 0)
+                {
+                    return;
+                }
+
+                var run = cases.ToArray();
+                cases.Clear();
+                actions.Add(() =>
+                {
+                    if (run is [var single])
+                    {
+                        int miss = Label();
+                        owner.EmitAtomTest(0, single.Key.Name, miss);
+                        EmitResult(single.Value);
+                        Mark(miss);
+
+                        return;
+                    }
+
+                    var labels = run.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+                    int next = Label();
+                    owner.EmitMembershipSelect(0, next, run.Select(pair => ((Term)pair.Key, labels[pair.Key])));
+                    foreach (var (tag, result) in run.Reverse())
+                    {
+                        Mark(labels[tag]);
+                        EmitResult(result);
+                    }
+
+                    Mark(next);
+                });
+            }
+
+            void EmitResult(PairResult result)
+            {
+                owner.Op(TestHeap, BeamWire.UnsignedTag, result.Words);
+                owner.Operand(BeamWire.UnsignedTag, 2);
+                owner.EmitConstructorSteps(result.Steps, 0);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 1);
+                if (result.Literal is null)
+                {
+                    owner.Operand(XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.LiteralOperand(result.Literal);
+                }
+
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
         private sealed record PairPreamble(Expr.Call Call, Atom Tag, Atom Mode);
 
         // Both late case failures need the unmodified selector, whereas
@@ -45,6 +237,11 @@ internal sealed partial class BeamModuleCompiler
         // call. Save one tuple and sink its projections past the call.
         private bool TryEmitNestedProductSwitch(FunctionDefinition function, int failure)
         {
+            if (TryEmitPairConstructorSwitch(function, failure))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || function.Clauses is not [
                 { Guard: null, Patterns: [var prefix, Erlang.Pattern.Variable mode], Body: Expr.Case choice }, ..]
                 || ReadRetainedPrefix(prefix) is not { } plan || !DistinctBindings(plan.Tail, mode))

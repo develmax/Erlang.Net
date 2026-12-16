@@ -19883,6 +19883,47 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaseProducts = "Keep the tuple and selector registers live across pure case constructors with an exceptional fallback.";
+
+    private static void VerifyCaseProducts()
+    {
+        const string source = """
+            -module(case_products).
+            -export([run/1]).
+            run(none) -> {none,none};
+            run({Tag,X}) when is_atom(Tag) ->
+                case X of
+                    low -> {Tag,[]};
+                    high ->
+                        K=[first,second], B=[], V=[],
+                        {Tag,[{K,V,B}]};
+                    Number when is_integer(Number) ->
+                        K=[first,second], B=[], V=[{lt,Number}],
+                        {Tag,[{K,V,B}]};
+                    none -> {Tag,none};
+                    _ -> exit({bad_value,X})
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "case_products.erl"));
+        var body = Body("run");
+        if (body.Any(op => Opcode(op) is Allocate or AllocateHeap)
+            || !body.Any(op => Opcode(op) == SelectValue)
+            || body.Count(op => Opcode(op) == PutList) != 2)
+        {
+            throw new InvalidOperationException(WrongCaseProducts);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCaseProducts);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27566,6 +27607,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyArmConstants();
         VerifyProvenTails();
         VerifyTupleOrigin();
+        VerifyCaseProducts();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
