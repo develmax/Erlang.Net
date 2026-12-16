@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2496. term_to_string/1 now matches in the normalized comparison. [Validation](validation/part-2496-caught-payload/README.md).
+
 Part 2495. '-do_filter_contents/4-lc$^0/1-0-'/2 '-do_filter_contents/4-lc$^1/1-1-'/2 now match in the normalized comparison. [Validation](validation/part-2495-mapped-suffix/README.md).
 
 Part 2494. '-send_all/3-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2494-checked-generator/README.md).

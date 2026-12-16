@@ -1,0 +1,11 @@
+artifacts/beam-local/part-2496/next-probe/caught_payload.erl:5:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%    5|     case catch io_lib:format("~s",[V]) of
+%     |          ^
+
+artifacts/beam-local/part-2496/next-probe/caught_payload.erl:10:10: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   10|     case catch io_lib:format("~s",[V]) of
+%     |          ^

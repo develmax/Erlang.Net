@@ -22249,6 +22249,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaughtPayload = "Construct the safe cons before installing the catch and retire both roots only on the recovery call path.";
+
+    private static void VerifyCaughtPayload()
+    {
+        const string source = """
+            -module(caught_payload).
+            -export([run/1,keep/1]).
+            run(B) when is_binary(B) -> binary_to_list(B);
+            run(V) ->
+                case catch io_lib:format("~s",[V]) of
+                    {'EXIT',_} -> lists:flatten(io_lib:format("~p",[V]));
+                    S -> lists:flatten(S)
+                end.
+            keep(V) ->
+                case catch io_lib:format("~s",[V]) of
+                    {'EXIT',_} -> {failed,V};
+                    S -> {ok,V,S}
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "caught_payload.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == AllocateHeap)
+            || !body.Any(op => Opcode(op) == PutList)
+            || Array.FindIndex(body, op => Opcode(op) == PutList) >= Array.FindIndex(body, op => Opcode(op) == CatchEnter)
+            || !body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 0)
+            || !Body("keep").Any(op => Opcode(op) == AllocateHeap)
+            || Body("keep").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 0))
+        {
+            throw new InvalidOperationException(WrongCaughtPayload);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCaughtPayload);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29981,6 +30023,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetainedApply();
         VerifyCheckedGenerator();
         VerifyMappedSuffix();
+        VerifyCaughtPayload();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
