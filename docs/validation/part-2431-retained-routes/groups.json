@@ -1,0 +1,36 @@
+[
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "application_master": [
+        "loop_it/4",
+        "main_loop/2",
+        "start_it/4"
+      ]
+    }
+  },
+  {
+    "group": "beam_core_to_ssa guard order and failure labels",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "application_master": [
+        "handle_msg/2",
+        "init/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "application_master": [
+        "kill_all_procs_1/3",
+        "start_it_old/4"
+      ]
+    }
+  }
+]

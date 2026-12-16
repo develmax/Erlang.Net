@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2431. get_child_i/3 prep_stop/2 relay_to_group_leader/2 now match in the normalized comparison. The initial preview missed prep_stop because staged nested lists rejected variable heads. Use the existing guarded self and variable operand reader. [Validation](validation/part-2431-retained-routes/README.md).
+
 Part 2430. start_it_new/7 start_supervisor/3 start_the_app/5 now matches in the normalized comparison. [Validation](validation/part-2430-caught-groups/README.md).
 
 Part 2429. call/2 now matches in the normalized comparison. [Validation](validation/part-2429-dual-marker/README.md).

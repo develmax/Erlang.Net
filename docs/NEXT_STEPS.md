@@ -1,5 +1,7 @@
 # Next steps
 
+Check the list traversal counter and the receive loop joins. [Validation](validation/part-2431-retained-routes/README.md).
+
 Check protected dynamic error reports and record field receivers. [Validation](validation/part-2430-caught-groups/README.md).
 
 Check caught callbacks and the lifetime of retained state. [Validation](validation/part-2429-dual-marker/README.md).

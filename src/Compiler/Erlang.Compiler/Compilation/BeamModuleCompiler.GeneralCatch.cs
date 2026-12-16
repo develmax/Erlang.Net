@@ -2519,8 +2519,364 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        // A constant field guard dominates the fallback send. Preserve
+        // the message across the lookup only on the selected branch.
+        private bool TryEmitGuardedRecordRelay(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable message, Pattern.Variable state],
+                    Body: Expr.If
+                    {
+                        Clauses: [
+                        {
+                            Guard: Expr.Binary
+                            {
+                                Operator: ErlangOperators.ExactEqual,
+                                Left: Expr.RecordAccess { Value: Expr.Variable source } access,
+                                Right: Expr.Literal { Value: Atom fallback }
+                            },
+                            Body: Expr.Case
+                            {
+                                Value: Expr.Call { DynamicRemote: false, Function: AutoImportNames.Whereis, Arguments: [Expr.Literal name] } lookup,
+                                Clauses: [
+                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom missing }], Body: Expr.Binary first },
+                                {
+                                    Guard: null, Patterns: [Pattern.Variable pid], Body: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Send, Left: Expr.Variable to, Right: Expr.Variable payload
+                                    } other
+                                }]
+                            }
+                        },
+                        { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: Expr.Binary direct }]
+                    }
+                }]
+                || !DistinctBindings(message, state, pid) || source.Name != state.Name || pid.Name != to.Name || message.Name != payload.Name
+                || !owner.ResolvesErlangBif(lookup) || !SameSend(
+                    first,
+                    access,
+                    state,
+                    message
+                ) || !SameSend(
+                    direct,
+                    access,
+                    state,
+                    message
+                )
+                || !HasProvenRecordInput(
+                    function,
+                    1,
+                    access.Name,
+                    access.Arity
+                ))
+            {
+                return false;
+            }
+
+            int plain = Label();
+            int selected = Label();
+            owner.EmitTuplePart(1, access.Index, 1);
+            EmitColumnComparison(1, fallback, plain);
+            EmitFrameAllocation(1, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitConstant(name.Value, 0);
+            var at = EmitBranchCall(lookup, location);
+            EmitColumnComparison(0, missing, selected);
+            ReloadOutgoingY(0, 1);
+            owner.EmitConstant(fallback, 0);
+            SendResult(first, 1);
+            Mark(selected);
+            ReloadOutgoingY(0, 1);
+            SendResult(other, 1);
+            Mark(plain);
+            EmitFrameAllocation(2, 0);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            SendResult(direct, 0);
+
+            return true;
+
+            void SendResult(Expr.Binary operation, int frame)
+            {
+                owner.EmitArithmeticLine(operation.SourceLine, ref at);
+                owner.instructions.WriteByte(Send);
+                owner.EmitFrameReturn(frame);
+            }
+
+            static bool SameSend(
+                Expr.Binary operation,
+                Expr.RecordAccess field,
+                Pattern.Variable owner,
+                Pattern.Variable argument
+            ) => operation is
+            {
+                Operator: ErlangOperators.Send, Left: Expr.RecordAccess { Value: Expr.Variable record } target, Right: Expr.Variable item
+            } && record.Name == owner.Name && item.Name == argument.Name && target.Name == field.Name
+                && target.Index == field.Index && target.Arity == field.Arity;
+        }
+
+        private bool TryEmitDeferredQueueUpdate(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias, Pattern.Variable token, Pattern.Variable from],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable reference,
+                            Value: Expr.Call { Function: AutoImportNames.MakeRef, DynamicRemote: false, Arguments: [] } fresh
+                        },
+                    Expr.Case
+                        {
+                            Value: Expr.Call { Function: AutoImportNames.IsProcessAlive, DynamicRemote: false, Arguments: [Expr.Variable tested] } check,
+                            Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } yes }],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [
+                                Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Send, Left: Expr.Variable target,
+                                        Right: Expr.Tuple
+                                        {
+                                            Items: [
+                                        Expr.Call { Function: AutoImportNames.Self, DynamicRemote: false, Arguments: [] } self,
+                                        Expr.Literal key, Expr.Variable sent]
+                                        }
+                                    } notify,
+                                Expr.RecordUpdate
+                                    {
+                                        Value: Expr.Variable record, Fields: [
+                                            {
+                                                Index: var index, Value: Expr.List
+                                                {
+                                                    Items: [Expr.Tuple request], Tail: Expr.Variable prior
+                                                }
+                                            }]
+                                    } update]
+                                }
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } no }],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [
+                                Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Send, Left: Expr.Variable recipient,
+                                        Right: Expr.Tuple { Items: [Expr.Variable tag, Expr.Literal error] }
+                                    } reject,
+                                Expr.Variable original]
+                                }
+                            }]
+                        }]
+                    }
+                }] || !TryReadPatternAlias(alias, out var state, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom kind }, ..] } tuple
+                || !owner.ResolvesErlangBif(fresh) || !owner.ResolvesErlangBif(check) || !owner.ResolvesErlangBif(self)
+                || tag.Name != token.Name || recipient.Name != from.Name || original.Name != state.Name
+                || sent.Name != reference.Name || record.Name != state.Name || update.Name != kind.Name || update.Arity != tuple.Items.Count
+                || tested.Name != target.Name || !MatchesVariables(
+                    request.Items,
+                    reference,
+                    token,
+                    from
+                )
+                || tuple.Items[index] is not Pattern.Variable list || list.Name != prior.Name)
+            {
+                return false;
+            }
+
+            int field = -1;
+            for (int i = 1; i < tuple.Items.Count; i++)
+            {
+                if (i != index && !IsEffectWildcard(tuple.Items[i]))
+                {
+                    if (field != -1 || tuple.Items[i] is not Pattern.Variable pid || pid.Name != tested.Name
+                        || !DistinctBindings(
+                            state,
+                            token,
+                            from,
+                            reference,
+                            list,
+                            pid
+                        ))
+                    {
+                        return false;
+                    }
+                    field = i;
+                }
+            }
+            if (field < 0 || !HasProvenRecordInput(
+                function,
+                0,
+                kind.Name,
+                tuple.Items.Count
+            ))
+            {
+                return false;
+            }
+
+            int alive = Label();
+            int dead = Label();
+            int bad = Label();
+            EmitFrameAllocation(3, 5);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(2, 2);
+            SaveOutgoingX(1, 3);
+            SaveOutgoingX(0, 4);
+            Call(ErlangModuleNames.Module, fresh.Function, 0);
+            owner.Op(GetTupleElement, YRegisterTag, 4);
+            owner.Operand(BeamWire.UnsignedTag, field);
+            owner.Operand(YRegisterTag, 1);
+            SaveOutgoingX(0, 0);
+            ReloadOutgoingY(1, 0);
+            var at = EmitBranchCall(check, location);
+            owner.Op(SelectValue, XRegisterTag, 0);
+            owner.EmitMembershipSelectTable(bad, [(no, dead), (yes, alive)]);
+            Mark(alive);
+            EmitOwnedRecordHeap(4, 0);
+            EmitReceiverSelf(0);
+            owner.EmitTupleHeader(XRegisterTag, 3, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(key.Value);
+            owner.Operand(YRegisterTag, 0);
+            ReloadOutgoingY(1, 0);
+            var live = new Dictionary<string, int> { [reference.Name] = 0, [from.Name] = 2, [token.Name] = 3, [state.Name] = 4 };
+            int frame = CompactCallSlots(live, 5);
+            var previous = at;
+            owner.EmitArithmeticLine(notify.SourceLine, ref previous);
+            owner.instructions.WriteByte(Send);
+
+            // The queue field is needed only on the live edge, after send.
+            // A cons constructed from its old tail cannot equal that tail.
+            EmitOwnedRecordHeap(update.Arity + 1 + 4 + ConsHeapWords, 0);
+            EmitSavedRecordField(live[state.Name], index, 0);
+            owner.EmitTupleHeader(XRegisterTag, 3, 1);
+            owner.Operand(YRegisterTag, live[reference.Name]);
+            owner.Operand(YRegisterTag, live[token.Name]);
+            owner.Operand(YRegisterTag, live[from.Name]);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+            EmitStackRecordUpdate(
+                update.Arity,
+                live[state.Name],
+                false,
+                (index, XRegisterTag, 0, ConsTypeBits)
+            );
+            owner.EmitFrameReturn(frame);
+            Mark(dead);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 3);
+            owner.LiteralOperand(error.Value);
+            ReloadOutgoingY(2, 0);
+            EmitRangeTrim(4, 1);
+            owner.EmitArithmeticLine(reject.SourceLine, ref previous);
+            owner.instructions.WriteByte(Send);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(bad);
+            EmitCaseEnd(at);
+
+            return true;
+        }
+
+        private bool TryEmitReportingFallback(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable module, Pattern.Variable state],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Catch { Operand: Expr.Call invoke }, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple
+                            {
+                                Items: [
+                            Pattern.Literal { Value: Atom exit }, Pattern.Tuple { Items: [Pattern.Literal { Value: Atom kind }, var unused] }]
+                            }],
+                            Body: Expr.Variable retained
+                        },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom same }, Pattern.Variable reason] }],
+                            Body: Expr.Sequence { Items: [Expr.Call { Arguments: [Expr.List] } report, Expr.Variable returned] }
+                        },
+                        { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable identity }]
+                    }
+                }]
+                || !DistinctBindings(module, state, reason) || !DistinctBindings(module, state, other)
+                || identity.Name != other.Name || !exit.Equals(same) || !IsEffectWildcard(unused)
+                || retained.Name != state.Name || returned.Name != state.Name
+                || ReadColumnApply(invoke, module) is not { Args: [Expr.Variable input] } apply || input.Name != state.Name
+                || !TryResolveOrdinaryCallTarget(report, out _)
+                || ReadCallArgumentConstructions(
+                    report.Arguments,
+                    -1,
+                    new Dictionary<string, int> { [state.Name] = 0, [module.Name] = 1 },
+                    inputs: new Dictionary<string, int> { [reason.Name] = 0 },
+                    stageConsOperands: true,
+                    isSelf: IsReceiverSelf
+                ) is not { } plan)
+            {
+                return false;
+            }
+
+            int handler = Label();
+            int log = Label();
+            int success = Label();
+            EmitFrameAllocation(2, 3);
+            SaveOutgoingX(1, 0);
+            SaveOutgoingX(0, 1);
+            EnterCatch(2, handler);
+            owner.EmitConstant(apply.Method, 2);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            var at = EmitPreparedApply(
+                invoke,
+                1,
+                null,
+                location
+            );
+            EndCatch(2, handler);
+            EmitDetailRecordTest(
+                0,
+                2,
+                exit,
+                success
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitDetailRecordTest(
+                0,
+                2,
+                kind,
+                log
+            );
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(3);
+            Mark(log);
+            EmitCallArgumentConstructions(plan, -1);
+            CompactCallSlots(new Dictionary<string, int> { [state.Name] = 0 }, 3);
+            EmitBranchCall(report, at);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(success);
+            owner.EmitFrameReturn(3);
+
+            return true;
+        }
+
         private bool TryEmitWrappedCatchChoice(FunctionDefinition function)
         {
+            if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && (TryEmitGuardedRecordRelay(function) || TryEmitDeferredQueueUpdate(function) || TryEmitReportingFallback(function)))
+            {
+                return true;
+            }
+
             if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
                 && (TryEmitCaughtProducts(function) || TryEmitRetainedProduct(function) || TryEmitCaughtNotification(function)))
             {
