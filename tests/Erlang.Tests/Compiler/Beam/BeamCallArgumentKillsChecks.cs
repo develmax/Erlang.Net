@@ -19208,6 +19208,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPendingAnswers = "Preserve the whole unmatched result and release dead reply fields on each branch.";
+
+    private static void VerifyPendingAnswers()
+    {
+        const string source = """
+            -module(pending_answers).
+            -record(ctx,{items,pad}).
+            -export([run/2]).
+            run(M,Q) -> dispatch(M,#ctx{items=Q}).
+            dispatch({ask,T,F},S) -> request(S,T,F);
+            dispatch({done,T,F},S) ->
+                catch finish(closed,S),
+                F ! {T,ack},
+                exit(ended);
+            dispatch({answer,K,A,B},#ctx{items=Old}=S) ->
+                {value,{_,T,F},Rest} = lists:keytake(K,1,Old),
+                F ! {T,{A,B}},
+                S#ctx{items=Rest};
+            dispatch(_,S) -> S.
+            request(S,T,F) -> {T,F,S}.
+            finish(Why,_) -> exit(Why).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "pending_answers.erl"));
+        var body = Body("dispatch");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 2
+            || !body.Any(op => Opcode(op) == BadMatch && Value(Items(op, "Operands").First()) == 0)
+            || !body.Any(op => Opcode(op) == SelectValue))
+        {
+            throw new InvalidOperationException(WrongPendingAnswers);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongPendingAnswers);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26877,6 +26919,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtGroups();
         VerifyRetainedRoutes();
         VerifyCountedVisits();
+        VerifyPendingAnswers();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

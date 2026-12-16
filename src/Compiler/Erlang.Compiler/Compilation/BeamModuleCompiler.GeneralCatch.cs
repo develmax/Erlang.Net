@@ -1089,8 +1089,8 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                    {
-                        Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
+                {
+                    Guard: null, Patterns: [Pattern.Variable state, Pattern.Variable method,
                     Pattern.Variable data, Pattern.Variable extra], Body: Expr.Sequence
                     {
                         Items: [Expr.Match { Pattern: Pattern.Tuple tuple, Value: Expr.Variable origin } match, ..,
@@ -1116,7 +1116,7 @@ internal sealed partial class BeamModuleCompiler
                             }, ..]
                         } choice]
                     } sequence
-                    }]
+                }]
                 || sequence.Items.Skip(1).SkipLast(3).Any(item => item is not Expr.Literal)
                 || tuple.Items is not [Pattern.Literal { Value: Atom record }, ..]
                 || tuple.Items.Skip(1).Any(item => item is not Erlang.Pattern.Variable)
@@ -2651,12 +2651,12 @@ internal sealed partial class BeamModuleCompiler
                                 Expr.RecordUpdate
                                     {
                                         Value: Expr.Variable record, Fields: [
+                                        {
+                                            Index: var index, Value: Expr.List
                                             {
-                                                Index: var index, Value: Expr.List
-                                                {
-                                                    Items: [Expr.Tuple request], Tail: Expr.Variable prior
-                                                }
-                                            }]
+                                                Items: [Expr.Tuple request], Tail: Expr.Variable prior
+                                            }
+                                        }]
                                     } update]
                                 }
                             },
@@ -3032,6 +3032,216 @@ internal sealed partial class BeamModuleCompiler
             bool Recursive(Expr.Call call) => call.Function == function.Name && call.Arguments.Count == 3 && HasOrdinaryClosedTryTarget(call);
         }
 
+
+        private bool TryEmitPendingReplyDispatch(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom request }, Pattern.Variable key,
+                        Pattern.Variable client]
+                    }, Pattern.Variable input], Body: Expr.Call forward
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom close }, Pattern.Variable token,
+                        Pattern.Variable source]
+                    }, Pattern.Variable retained],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Catch { Operand: Expr.Call { Arguments: [Expr.Literal reason, Expr.Variable supplied] } stop },
+                        Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send, Left: Expr.Variable address,
+                            Right: Expr.Tuple { Items: [Expr.Variable sent, Expr.Literal ack] }
+                        } confirm,
+                        Expr.Call { Function: AutoImportNames.Exit, Arguments: [Expr.Literal code] } exit]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple
+                    {
+                        Items: [Pattern.Literal { Value: Atom answer },
+                        Pattern.Variable id, Pattern.Variable left, Pattern.Variable right]
+                    }, AliasPattern alias],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Tuple
+                            {
+                                Items: [Pattern.Literal { Value: Atom success },
+                            Pattern.Tuple { Items: [var any, Pattern.Variable tag, Pattern.Variable from] },
+                            Pattern.Variable remainder]
+                            },
+                            Value: Expr.Call { Arguments: [Expr.Variable selector, Expr.Literal position, Expr.Variable queue] } take
+                        },
+                        Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send, Left: Expr.Variable recipient,
+                            Right: Expr.Tuple { Items: [Expr.Variable correlation, Expr.Tuple pair] }
+                        } notify,
+                        Expr.RecordUpdate { Value: Expr.Variable record, Fields: [{ Index: var field, Value: Expr.Variable updated }] } update]
+                    }
+                },
+                { Guard: null, Patterns: [var other, Pattern.Variable original], Body: Expr.Variable result }]
+                || request.Equals(close) || !DistinctBindings(key, client, input) || !MatchesVariables(
+                    forward.Arguments,
+                    input,
+                    key,
+                    client
+                )
+                || !HasOrdinaryClosedTryTarget(forward) || !DistinctBindings(token, source, retained)
+                || supplied.Name != retained.Name || address.Name != source.Name || sent.Name != token.Name
+                || !HasOrdinaryClosedTryTarget(stop) || exit.DynamicRemote || !owner.ResolvesErlangBif(exit)
+                || !localFunctions[(stop.Function, 2)].Clauses.All(clause =>
+                    owner.IsKnownNonreturningLocalResult(clause.Body is Expr.Sequence sequence ? sequence.Items[^1] : clause.Body))
+                || !IsEffectWildcard(any) || !IsEffectWildcard(other) || original.Name != result.Name
+                || !TryReadPatternAlias(alias, out var state, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom kind }, ..] } tuple
+                || update.Arity != tuple.Items.Count || update.Name != kind.Name || record.Name != state.Name
+                || tuple.Items[field] is not Pattern.Variable list || list.Name != queue.Name || selector.Name != id.Name
+                || tuple.Items.Skip(1).Where((_, index) => index + 1 != field).Any(item => !IsEffectWildcard(item))
+                || !DistinctBindings(
+                    state,
+                    id,
+                    left,
+                    right,
+                    list,
+                    tag,
+                    from,
+                    remainder
+                )
+                || !TryResolveOrdinaryCallTarget(take, out _) || recipient.Name != from.Name || correlation.Name != tag.Name
+                || !MatchesVariables(pair.Items, left, right) || updated.Name != remainder.Name
+                || !HasProvenRecordInput(
+                    function,
+                    1,
+                    kind.Name,
+                    tuple.Items.Count
+                ))
+            {
+                return false;
+            }
+
+            int reply = Label();
+            int dispatch = Label();
+            int terminate = Label();
+            int handler = Label();
+            int route = Label();
+            int ignore = Label();
+            int mismatch = Label();
+            owner.EmitTupleArityDispatch(ignore, [(3, dispatch), (4, reply)]);
+            Mark(reply);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.EmitAtomTest(2, answer.Name, ignore);
+            EmitFrameAllocation(2, 3);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(1, 1);
+            SaveOutgoingX(0, 2);
+            owner.EmitTuplePart(1, field, 2);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitConstant(position.Value, 1);
+            var at = EmitBranchCall(take, location);
+
+            // Both failures report the entire value. Its last field is needed after send.
+            SaveOutgoingX(0, 0);
+            EmitDetailRecordTest(
+                0,
+                3,
+                success,
+                mismatch
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                3,
+                mismatch
+            );
+            EmitOwnedRecordHeap(6, 1);
+            EmitSavedRecordField(2, 2, 1);
+            EmitSavedRecordField(2, 3, 2);
+            owner.EmitTuplePart(0, 1, 3);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(XRegisterTag, 3);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitTuplePart(0, 2, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(1, 2);
+            owner.EmitArithmeticLine(notify.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+            EmitOwnedRecordHeap(update.Arity + 1, 0);
+            EmitSavedRecordField(1, 2, 0);
+            EmitStackRecordUpdate(
+                update.Arity,
+                0,
+                true,
+                (field, XRegisterTag, 0, 0)
+            );
+            owner.EmitFrameReturn(2);
+
+            Mark(dispatch);
+            owner.EmitTuplePart(0, 0, 2);
+            owner.EmitTuplePart(0, 1, 3);
+            owner.EmitTuplePart(0, 2, 0);
+            owner.Op(SelectValue, XRegisterTag, 2);
+            owner.EmitMembershipSelectTable(
+                ignore,
+                TermOrder.Compare(request, close, exact: true) < 0
+                ? [(request, route), (close, terminate)] : [(close, terminate), (request, route)]
+            );
+            Mark(terminate);
+            EmitFrameAllocation(4, 3);
+            SaveOutgoingX(3, 0);
+            SaveOutgoingX(0, 1);
+            owner.Op(TryEnter, YRegisterTag, 2);
+            owner.Operand(LabelTag, handler);
+            owner.EmitConstant(reason.Value, 0);
+            at = EmitBranchCall(stop, location);
+            Mark(handler);
+            owner.Op(TryCase, YRegisterTag, 2);
+            EmitOwnedRecordHeap(3, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.LiteralOperand(ack.Value);
+            ReloadOutgoingY(1, 0);
+            EmitRangeTrim(3, 0);
+            owner.EmitArithmeticLine(confirm.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+            owner.EmitConstant(code.Value, 0);
+            owner.EmitCallLine(exit, at);
+            owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, exit.Function, 1));
+            owner.Operand(BeamWire.UnsignedTag, 0);
+
+            Mark(route);
+            CopyColumnX(0, 2);
+            CopyColumnX(1, 0);
+            CopyColumnX(3, 1);
+            EmitPreparedTail(forward, location);
+            Mark(ignore);
+            CopyColumnX(1, 0);
+            owner.instructions.WriteByte(Return);
+            Mark(mismatch);
+            owner.EmitCallLine(take, owner.lastEmittedLine);
+            owner.Op(BadMatch, YRegisterTag, 0);
+
+            return true;
+        }
+
         private bool TryEmitWrappedCatchChoice(FunctionDefinition function)
         {
             if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
@@ -3042,6 +3252,12 @@ internal sealed partial class BeamModuleCompiler
 
             if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
                 && TryEmitCountedTraversal(function, owner.nextLabel - 2))
+            {
+                return true;
+            }
+
+            if (CanEmitClosedTryTuple(function) && CanUseEntryTypeFacts() && !function.IsInlineFailure && owner.receiveScratchRegisters is null
+                && TryEmitPendingReplyDispatch(function))
             {
                 return true;
             }

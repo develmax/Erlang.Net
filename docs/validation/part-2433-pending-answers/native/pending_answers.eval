@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=pending_answers,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),Q=[{a,t,S},{b,u,S}],C={ctx,Q,undefined},C=M:run(other,Q),C=M:run({other,1,2},Q),C=M:run({other,1,2,3},Q),
+{req,S,C}=M:run({ask,req,S},Q),
+{ctx,[{b,u,S}],undefined}=M:run({answer,a,x,y},Q),receive {t,{x,y}}->ok after 0->error(missing) end,
+{'EXIT',{{badmatch,false},_}}=(catch M:run({answer,c,x,y},Q)),
+{'EXIT',{{badmatch,{value,{a,t},[]}},_}}=(catch M:run({answer,a,x,y},[{a,t}])),
+{'EXIT',ended}=(catch M:run({done,z,S},Q)),receive {z,ack}->ok after 0->error(stopped) end,
+io:format("ok~n"),halt().

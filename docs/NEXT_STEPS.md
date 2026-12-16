@@ -1,5 +1,7 @@
 # Next steps
 
+Follow the integer record field across recursive mailbox handlers. [Validation](validation/part-2433-pending-answers/README.md).
+
 Check shared tuple dispatch and the original failing value across a reply. [Validation](validation/part-2432-visit-counters/README.md).
 
 Check the list traversal counter and the receive loop joins. [Validation](validation/part-2431-retained-routes/README.md).

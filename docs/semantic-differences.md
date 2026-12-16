@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2433. handle_msg/2 now matches in the normalized comparison. [Validation](validation/part-2433-pending-answers/README.md).
+
 Part 2432. kill_all_procs_1/3 now matches in the normalized comparison. [Validation](validation/part-2432-visit-counters/README.md).
 
 Part 2431. get_child_i/3 prep_stop/2 relay_to_group_leader/2 now match in the normalized comparison. The initial preview missed prep_stop because staged nested lists rejected variable heads. Use the existing guarded self and variable operand reader. [Validation](validation/part-2431-retained-routes/README.md).
