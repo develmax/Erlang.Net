@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2440 checks the following behavior. Check a list of returned pairs, reordered fields, a bound pattern and an unknown return with a badmatch. Exercise the header producer on values with whitespace and extra separators and on a malformed input. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
 Part 2439 checks the following behavior. Compare a singleton, a failed selector, two possible values, an exported entry and a captured function. Check the public session request against a local process with no network connection. [Validation](validation/part-2439-local-selector/README.md).
 
 Part 2438 checks the following behavior. Check successful publication, explicit error, two unexpected returns and the timing of the initial reply before an invalid record. [Validation](validation/part-2438-setup-delivery/README.md).

@@ -1,5 +1,7 @@
 # Next steps
 
+Measure additional eligible return shapes and branch continuations in the release queue. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
 Prioritize return-shape proofs and redundant tuple reconstruction across list folds. [Validation](validation/part-2439-local-selector/README.md).
 
 Rank the remaining release modules on the current compiler and keep the corpus gate open. [Validation](validation/part-2438-setup-delivery/README.md).

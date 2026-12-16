@@ -19554,6 +19554,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRebuiltPairs = "Reuse the matched product only when all fields retain their original positions and the call proves its width.";
+
+    private static void VerifyRebuiltPairs()
+    {
+        const string source = """
+            -module(rebuilt_pairs).
+            -export([run/2,swapped/2,checked/2,bound/2]).
+            run([], A) -> {done,A};
+            run([H|T], A) ->
+                {K,V} = split(H,[]),
+                run(T,[{K,V}|A]).
+            swapped([], A) -> A;
+            swapped([H|T], A) ->
+                {K,V}=split(H,[]),
+                swapped(T,[{V,K}|A]).
+            checked([], A) -> A;
+            checked([H|T], A) ->
+                {K,V}=unknown(H),
+                checked(T,[{K,V}|A]).
+            bound(K,H) ->
+                {K,V}=split(H,[]),
+                [{K,V}].
+            split(H,A) -> {H,A}.
+            unknown(X) -> X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "rebuilt_pairs.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || body.Any(op => Opcode(op) == GetTupleElement)
+            || !Body("swapped").Any(op => Opcode(op) == GetTupleElement)
+            || !Body("checked").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongRebuiltPairs);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRebuiltPairs);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27230,6 +27276,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyWatchedExit();
         VerifySetupDelivery();
         VerifyBranchConstants();
+        VerifyRebuiltPairs();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

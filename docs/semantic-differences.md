@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2440. handle_headers/2 now matches in the normalized comparison. [Validation](validation/part-2440-rebuilt-pairs/README.md).
+
 Part 2439. call/3 now matches in the normalized comparison. [Validation](validation/part-2439-local-selector/README.md).
 
 Part 2438. init/3 now matches in the normalized comparison. [Validation](validation/part-2438-setup-delivery/README.md).

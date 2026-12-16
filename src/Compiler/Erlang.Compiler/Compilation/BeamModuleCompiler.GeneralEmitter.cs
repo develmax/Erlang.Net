@@ -54,20 +54,20 @@ internal sealed partial class BeamModuleCompiler
                     or Expr.Tuple { Items: [Expr.Literal { Value: Atom }, Expr.Call] }
                     or Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Call });
             bool computedScalar = function.Clauses is [
-                {
-                    Body: Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Call }
-                or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
-                }];
-            bool optionDispatch = function.Clauses is [
             {
-                Body: Expr.Case
-                {
-                    Value: Expr.Call
-                    {
-                        Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
-                    }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
-                }
+                Body: Expr.Unary { Operator: ErlangOperators.Not, Operand: Expr.Call }
+                or Expr.Binary { Operator: ErlangOperators.Plus, Left: Expr.Literal, Right: Expr.Call }
             }];
+            bool optionDispatch = function.Clauses is [
+                {
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call
+                        {
+                            Module: not null, Arguments: [Expr.Literal, Expr.Variable, Expr.Literal]
+                        }, Clauses: [{ Patterns: [Pattern.Literal { Value: Atom }] }, { Patterns: [Pattern.Literal { Value: Atom }] }]
+                    }
+                }];
             bool detailTab = function.Clauses is [
             {
                 Body: Expr.Sequence
@@ -111,14 +111,14 @@ internal sealed partial class BeamModuleCompiler
             ]
                     }
                 }] || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                 Expr.Match, Expr.Match, Expr.Match { Value: Expr.Call { Arguments: [_, _, _, Expr.Call] } }, Expr.Call
             ]
-                    }
-                }];
+                        }
+                    }];
             bool interleavedCalls = function.Clauses is [
                 {
                     Patterns: [], Body: Expr.Sequence
@@ -127,17 +127,17 @@ internal sealed partial class BeamModuleCompiler
             bool matchCase = function.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match, Expr.Case] } } clause]
                 && ReadSignedWidth(clause) is null
                 || function.Clauses is [
-                {
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                     Expr.Match { Value: Expr.Call { Module: null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Match { Value: Expr.Call { Module: not null } },
                     Expr.Case
                 ]
-                    }
-                }];
+                        }
+                    }];
             bool nestedCase = function.Clauses is [{ Body: Expr.Case decision }]
                 && decision.Clauses.Any(branch => branch.Body is Expr.Case or Expr.Maybe
                     or Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, Expr.Case] });
@@ -214,10 +214,10 @@ internal sealed partial class BeamModuleCompiler
             bool recordPredicate = function.Clauses is [{ Body: var recordBody }] && ReadRecordTest(recordBody) is not null;
             bool numericComparison = function.Clauses is [{ Body: Expr.Binary binary }] && IsNumericEquality(binary);
             bool subtraction = function.Clauses is [
-                {
-                    Body: Expr.Binary { Operator: ErlangOperators.Minus }
+            {
+                Body: Expr.Binary { Operator: ErlangOperators.Minus }
                 or Expr.Unary { Operator: ErlangOperators.Minus, Operand: not Expr.Literal }
-                }];
+            }];
             bool functionReference = function.Clauses is [{ Body: Expr.Call or Expr.Tuple or Expr.List } referenceClause]
                 && LocalFunctionEntries.Walk(referenceClause.Body).Any(expression => expression is Expr.FunctionReference);
             bool conditional = function.Clauses is [{ Body: Expr.If or Expr.Block }]
@@ -243,10 +243,10 @@ internal sealed partial class BeamModuleCompiler
             bool selectiveReceive = function.Clauses.Any(clause =>
                 LocalFunctionEntries.Walk(clause.Body).Any(expression => expression is Expr.Receive));
             bool dictionaryAssertion = function.Clauses is [
-            {
-                Patterns: [Pattern.Variable key],
-                Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
-            }] && IsDictionaryLookup(lookup, key, placeholderEntries);
+                {
+                    Patterns: [Pattern.Variable key],
+                    Body: Expr.Sequence { Items: [Expr.Match { Value: var lookup }, _, _] }
+                }] && IsDictionaryLookup(lookup, key, placeholderEntries);
             bool guardedOption = function.Clauses is [{ Guard: null, Patterns: [], Body: var optionBody }]
                 && GeneralEmitter.ReadGuardedOption(optionBody, placeholderEntries) is { Success: Expr.Variable returned } option
                 && returned.Name == option.Value.Name && AttributeLiteral.TryNormalizeConstant(option.Fallback, out _);
@@ -381,12 +381,12 @@ internal sealed partial class BeamModuleCompiler
         bool closedSelector = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && !IsDeclaredNative((function.Name, function.Arity)) && !function.IsInlineFailure
             && function.Clauses is [
-            {
-                Guard: null, Body: Expr.Sequence
                 {
-                    Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
-                }
-            }];
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [Expr.Match { Value: Expr.Call { Module: null, Arguments: [Expr.Literal { Value: Atom }] } }, Expr.Call]
+                    }
+                }];
         bool checkedRange = !ModuleOptimizationDisabled && SsaTypeInferenceEnabled && OnLoadFunction is null
             && function.Arity == 4 && function.Clauses is [
                 { Guard: null, Body: Expr.Sequence { Items: [Expr.Call { Module: null, Arguments.Count: 3 }, Expr.Variable] } }];
@@ -402,7 +402,7 @@ internal sealed partial class BeamModuleCompiler
         bool intactList = function.Clauses is [
             { Guard: null, Patterns: [Pattern.List { Items.Count: > 0, Tail: null }], Body: Expr.Call or Expr.Sequence }];
         bool nullaryRelay = function.Arity == 1 && !function.IsInlineFailure && function.Clauses is [
-            { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
+        { Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Call { Arguments: [Expr.Call] } }, Expr.Match, Expr.Call] } }];
         if (!intactList && !nullaryRelay && !nestedResult && !checkedRange && !retainedList && !adjacent && !closedSelector && !GeneralEmitter.MayPlanOrderedAtoms(function)
             && !GeneralEmitter.MayPlanLiteralJoin(function))
         {
@@ -3107,6 +3107,71 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // A fresh destructure followed only by reconstruction of the same
+        // product is an identity. Keep the producer at its original location.
+        private FunctionDefinition FoldReassembledResults(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, function.Arity)))
+            {
+                return function;
+            }
+
+            Clause[]? rewritten = null;
+            for (int i = 0; i < function.Clauses.Count; i++)
+            {
+                var clause = function.Clauses[i];
+                if (clause.Body is not Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Tuple { Items: [Pattern.Variable first, ..] } product, Value: Expr.Call call } match,
+                    var continuation]
+                    } sequence
+                    || !HasOrdinaryClosedTryTarget(call)
+                    || product.Items.Any(item => item is not Pattern.Variable variable || IsWildcard(variable)))
+                {
+                    continue;
+                }
+
+                var names = product.Items.Cast<Pattern.Variable>().Select(variable => variable.Name).ToHashSet(StringComparer.Ordinal);
+                if (names.Count != product.Items.Count || clause.Patterns.SelectMany(Semantics.Variables).Any(names.Contains)
+                    || LocalFunctionEntries.Walk(call).SelectMany(NestedPatterns).SelectMany(Semantics.Variables).Any(names.Contains)
+                    || LocalFunctionEntries.Walk(continuation).Any(item =>
+                        item is not (Expr.Call { DynamicRemote: false } or Expr.Tuple or Expr.List or Expr.Literal or Expr.Variable)))
+                {
+                    continue;
+                }
+
+                bool reconstructed = false;
+                Expr result = BeamTargetedInlining.Rewrite(
+                    continuation,
+                    item =>
+                {
+                    if (item is not Expr.Tuple tuple || !ReturnsMatchedTuple(product, tuple))
+                    {
+                        return item;
+                    }
+
+                    reconstructed = true;
+
+                    return new Expr.Variable(first.Name);
+                }
+                );
+
+                // Any remaining direct read of a field needs its original
+                // binding. Count reads in the input before reusing a name.
+                if (!reconstructed || LocalFunctionEntries.Walk(continuation).OfType<Expr.Variable>().Count(v => names.Contains(v.Name))
+                    != product.Items.Count || !HasFixedTupleCallResult(call, product.Items.Count))
+                {
+                    continue;
+                }
+
+                rewritten ??= function.Clauses.ToArray();
+                rewritten[i] = clause with { Body = sequence with { Items = [match with { Pattern = first }, result] } };
+            }
+
+            return rewritten is null ? function : function with { Clauses = rewritten };
+        }
+
         private void EmitGeneralFunction(FunctionDefinition function, int? entryInfo = null)
         {
             int functionInfo = entryInfo ?? owner.nextLabel - 2;
@@ -3114,6 +3179,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 function = FoldLeadingCaseConstants(FoldLeadingDynamicModule(function));
                 function = FoldStraightSequenceConstants(function);
+                function = FoldReassembledResults(function);
                 function = FoldSingletonEntryCase(function);
                 function = FoldClosedEntryListPattern(function);
             }
