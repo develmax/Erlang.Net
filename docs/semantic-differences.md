@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2404. vid/4 now agrees. [Validation](validation/part-2404-difference-dispatch/README.md).
+
 Part 2403. merge/3 and v/4 agree. [Validation](validation/part-2403-key-append/README.md).
 
 Part 2402. The helper names and call sites in diameter_make were compared independently of the file result. [Validation](validation/part-2402-singleton-traversals/README.md).

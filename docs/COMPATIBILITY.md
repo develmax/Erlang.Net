@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2404 checks the following behavior. The fixture covers subtraction with empty and nonempty results, a bad input, an unavailable module and an empty source. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2404-difference-dispatch/README.md).
+
 Part 2403 checks the following behavior. The fixture checks both append orders, missing and existing keys, a guard shortcut, and failure when an integer lookup finds a float key. Public calls cover codec and flatten with and without inheritance. [Validation](validation/part-2403-key-append/README.md).
 
 Part 2402 checks the following behavior. The fixture checks disjoint rows, a dynamic source, filtering, skipped tuples, empty input and invalid generators. Public calls exercise parsing and flattening with and without an inherited dictionary. [Validation](validation/part-2402-singleton-traversals/README.md).

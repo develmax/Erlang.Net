@@ -228,8 +228,90 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool TryEmitListDifferenceDispatch(FunctionDefinition function)
+        {
+            int arity = function.Arity;
+            if (arity < 3 || arity >= FirstReservedXRegister || !CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || !CanUseEntryTypeFacts() || function.Clauses is not [
+                { Guard: null, Patterns: var empty, Body: Expr.Variable returned },
+                {
+                    Guard: null, Body: Expr.Call
+                    {
+                        Arguments: [Expr.Call
+                        {
+                            DynamicRemote: true, Arguments: [Expr.Variable receiver, Expr.Literal { Value: Atom member },
+                            Expr.List { Items.Count: 0, Tail: null }]
+                        } invoke, ..]
+                    } tail
+                } row]
+                || empty[^1] is not Pattern.Variable result || IsWildcard(result) || returned.Name != result.Name
+                || !HasUnconditionalParameters(row) || !HasOrdinaryClosedTryTarget(tail)
+                || tail.Arguments.Count != arity || row.Patterns[0] is not Pattern.Variable subject || subject.Name != receiver.Name)
+            {
+                return false;
+            }
+
+            int index = -1;
+            for (int i = 0; i < arity; i++)
+            {
+                if (i > 0 && (tail.Arguments[i] is not Expr.Variable arg
+                    || row.Patterns[i] is not Pattern.Variable binding || binding.Name != arg.Name || IsWildcard(binding)))
+                {
+                    return false;
+                }
+                if (i == arity - 1 || IsEffectWildcard(empty[i]))
+                {
+                    continue;
+                }
+                if (index >= 0 || !IsEmptyListPattern(empty[i]))
+                {
+                    return false;
+                }
+                index = i;
+            }
+
+            // A successful list subtraction always returns a proper list.
+            // An export, an escaped function reference or an unknown call
+            // site invalidates this type, even if one producer is known.
+            if (index <= 0 || !HasOnlyLocalCalls(function, arity, (_, call) =>
+                call.Arguments[index] is Expr.Binary { Operator: ErlangOperators.SubtractList }))
+            {
+                return false;
+            }
+
+            int apply = Label();
+            owner.Op(IsNil, LabelTag, apply);
+            owner.EmitTypedRegister(index, ProperListTypeBits);
+            owner.MoveToX0(XRegisterTag, arity - 1);
+            owner.instructions.WriteByte(Return);
+
+            Mark(apply);
+            int slots = arity - 1;
+            EmitFrameAllocation(arity, slots);
+            for (int i = slots; i > 0; i--)
+            {
+                SaveOutgoingX(i, slots - i);
+            }
+            owner.EmitConstant(member, 1);
+            owner.EmitCallLine(invoke, location);
+            owner.Op(DynamicApply, BeamWire.UnsignedTag, 0);
+            for (int i = slots; i > 0; i--)
+            {
+                ReloadOutgoingY(slots - i, i);
+            }
+            int entry = entries[(tail.Function, arity)];
+            EmitTailLocal(owner.LocalCallTarget(tail.Function, arity, entry), arity, slots);
+
+            return true;
+        }
+
         private bool TryEmitSubtractedRecordFold(FunctionDefinition function)
         {
+            if (owner.receiveScratchRegisters is null && TryEmitListDifferenceDispatch(function))
+            {
+                return true;
+            }
+
             if (owner.receiveScratchRegisters is not null || ReadSubtractedRecordFold(function) is not { } plan
                 || !HasOnlyLocalCalls(
                     function,

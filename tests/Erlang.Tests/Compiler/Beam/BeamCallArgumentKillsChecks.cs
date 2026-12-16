@@ -17848,6 +17848,42 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongListCarry = "Restore the high call arguments first after a dynamic producer of the leading argument.";
+
+    private static void VerifyListCarry()
+    {
+        const string source = """
+            -module(list_carry).
+            -export([run/3,source/0]).
+            run(Rows,Drop,Setting) ->
+                lists:foldl(fun({M,L},A) -> keep(M,L--Drop,Setting,A) end,[],Rows).
+            source() -> src.
+            keep(_,[],_,Acc) -> Acc;
+            keep(M,L,S,Acc) -> push(M:source(),L,S,Acc).
+            push(Name,Values,Flag,Acc) -> [{Name,Values,Flag}|Acc].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "list_carry.erl"));
+        var body = Body("keep");
+        int apply = Array.FindIndex(body, op => Opcode(op) == DynamicApply);
+        if (apply < 0 || apply + 3 >= body.Length
+            || Value(Items(body[apply + 1], "Operands").Last()) != 3
+            || Value(Items(body[apply + 2], "Operands").Last()) != 2
+            || Value(Items(body[apply + 3], "Operands").Last()) != 1)
+        {
+            throw new InvalidOperationException(WrongListCarry);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongListCarry);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25487,6 +25523,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTrackedModes();
         VerifySingletonRows();
         VerifyKeyedLists();
+        VerifyListCarry();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

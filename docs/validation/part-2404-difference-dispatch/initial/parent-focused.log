@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: Restore the high call arguments first after a dynamic producer of the leading argument.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyListCarry() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2404\preview\BeamCallArgumentKillsChecks.cs:line 17873
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\artifacts\beam-local\part-2404\preview\BeamCallArgumentKillsChecks.cs:line 25526
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed

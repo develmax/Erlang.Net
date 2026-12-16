@@ -1,0 +1,12 @@
+compiler/beam/delays-result-spills-after-checked-list-arguments
+compiler/beam/keeps-a-checked-list-tail-in-its-outgoing-argument
+compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/lifts-constructed-list-generator-inputs
+compiler/beam/plans-deferred-tuple-list-arguments
+compiler/beam/prefers-copied-list-inputs-in-x
+compiler/beam/proves-bound-list-inputs-before-effect-mappers
+compiler/beam/schedules-live-checked-pair-list-arguments
+compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

@@ -1,5 +1,7 @@
 # Next steps
 
+Check capture placement and protected projections in the enclosing fold. [Validation](validation/part-2404-difference-dispatch/README.md).
+
 Check list subtraction and capture order across dynamic calls. [Validation](validation/part-2403-key-append/README.md).
 
 Check the enclosing tuple and list dispatch after generator lifting. [Validation](validation/part-2402-singleton-traversals/README.md).
