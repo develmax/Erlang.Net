@@ -20783,6 +20783,78 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedCodes = "Drop only integer tests implied by every incoming field width and keep failure values.";
+
+    private static void VerifyGuardedCodes()
+    {
+        const string source = """
+            -module(guarded_codes).
+            -export([run/1,parse/1,open/1,short/1]).
+            run(Key) ->
+                case Key of
+                    red -> 1;
+                    blue -> 2;
+                    green -> 3;
+                    I when is_integer(I), I >= 0, I =< 255 -> I
+                end.
+            parse(Bytes) ->
+                case Bytes of
+                    <<9,K:8,Rest/binary>> ->
+                        case Rest of
+                            <<>> -> decode(K);
+                            _ -> error(trailing)
+                        end;
+                    _ -> error(invalid)
+                end.
+            decode(K) ->
+                case K of
+                    1 -> red;
+                    2 -> blue;
+                    3 -> green;
+                    K when is_integer(K), K >= 0, K =< 255 -> K;
+                    _ -> throw(invalid)
+                end.
+            open(K) ->
+                case K of
+                    1 -> red;
+                    2 -> blue;
+                    3 -> green;
+                    K when is_integer(K), K >= 0, K =< 255 -> K;
+                    _ -> throw(invalid)
+                end.
+            short(<<I:12>>) -> limited(I).
+            limited(K) ->
+                case K of
+                    1 -> red;
+                    2 -> blue;
+                    3 -> green;
+                    K when is_integer(K), K >= 0, K =< 255 -> K;
+                    _ -> throw(invalid)
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guarded_codes.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == IsGreaterOrEqual) != 2
+            || !body.Any(op => Opcode(op) == CaseEnd)
+            || Body("decode").Any(op => Opcode(op) is IsInteger or IsLess or IsGreaterOrEqual)
+            || Body("limited").Count(op => Opcode(op) == IsGreaterOrEqual) != 1
+            || !Body("open").Any(op => Opcode(op) == IsInteger)
+            || Body("open").Count(op => Opcode(op) == IsGreaterOrEqual) != 2)
+        {
+            throw new InvalidOperationException(WrongGuardedCodes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGuardedCodes);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28484,6 +28556,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchProducts();
         VerifyOutgoingValues();
         VerifyOffsetArgument();
+        VerifyGuardedCodes();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

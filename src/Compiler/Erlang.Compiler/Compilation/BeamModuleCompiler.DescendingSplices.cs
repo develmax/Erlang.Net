@@ -6,11 +6,218 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // A successful unsigned extraction bounds the value on the whole
+        // dominated path, including subsequent case arms. A nested function
+        // or generator may rebind the same name and must not contribute.
+        private (long Lower, long Upper)? ReadUnsignedArgumentBounds(FunctionDefinition function)
+        {
+            long upper = 0;
+            bool proven = HasOnlyLocalCalls(
+                function,
+                1,
+                (caller, call) =>
+            {
+                if (call.Arguments is not [Expr.Variable input] || owner.IsDeclaredNative((caller.Name, caller.Arity)))
+                {
+                    return false;
+                }
+
+                foreach (var clause in caller.Clauses)
+                {
+                    if (!HasUnshadowedInvocation(clause, call))
+                    {
+                        continue;
+                    }
+
+                    if (ReadSegment(clause))
+                    {
+                        return true;
+                    }
+
+                    foreach (var branch in LocalFunctionEntries.Walk(clause.Body).OfType<Expr.Case>())
+                    {
+                        if (branch.Clauses.Any(arm => HasUnshadowedInvocation(arm, call) && ReadSegment(arm)))
+                        {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                return false;
+
+                bool ReadSegment(Clause arm)
+                {
+                    foreach (var segment in arm.Patterns.OfType<BitPattern>().SelectMany(bits => bits.Segments))
+                    {
+                        if (segment.Value is Erlang.Pattern.Variable variable && variable.Name == input.Name
+                            && segment.Specification is { Type: BitSegmentTypes.Integer, Signed: false, IsStringLiteral: false } spec
+                            && FixedSize(spec) is int size && size > 0 && spec.Unit > 0 && size * spec.Unit < sizeof(long) * BitSyntaxDefaults.BinaryUnit - 1)
+                        {
+                            upper = Math.Max(upper, (1L << (size * spec.Unit)) - 1);
+
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+            }
+            );
+
+            return proven ? (0L, upper) : null;
+        }
+
+        // Factor disjoint literal keys before the range-checked identity.
+        // On the default edge only the tests not implied by every caller
+        // remain. Keep the explicit failure action distinct from case_clause.
+        private bool TryEmitGuardedIdentityTable(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null
+                || function.Clauses is not [
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Variable input],
+                        Body: Expr.Case { Value: Expr.Variable key, Clauses.Count: >= 3 } decision
+                    }]
+                || IsWildcard(input) || input.Name != key.Name)
+            {
+                return false;
+            }
+
+            var rows = decision.Clauses;
+            int index = rows.Count - 1;
+            Expr.Call? reject = null;
+            Term? reason = null;
+            if (rows[index] is
+                {
+                    Guard: null, Patterns: [var ignored], Body: Expr.Call
+                    {
+                        Function: AutoImportNames.Throw, Arguments: [var thrown], DynamicRemote: false
+                    } error
+                }
+                && IsEffectWildcard(ignored) && owner.ResolvesErlangBif(error)
+                && AttributeLiteral.TryNormalizeConstant(thrown, out reason))
+            {
+                reject = error with { Module = ErlangModuleNames.Module };
+                index--;
+            }
+
+            if (index < 2 || rows[index] is not
+                {
+                    Patterns: [Erlang.Pattern.Variable value],
+                    Guard: { } guard, Body: Expr.Variable returned
+                }
+                || IsWildcard(value) || returned.Name != value.Name
+                || PredicateConjuncts(guard).ToArray() is not [
+                    Expr.Call type,
+                    Expr.Binary { Operator: ErlangOperators.GreaterOrEqual, Left: Expr.Variable first, Right: var minimum },
+                    Expr.Binary { Operator: ErlangOperators.LessOrEqual, Left: Expr.Variable second, Right: var maximum }]
+                || !IsTypeCheck(type, AutoImportNames.IsInteger, value.Name) || first.Name != value.Name || second.Name != value.Name
+                || !ReadBound(minimum, out long low) || !ReadBound(maximum, out long high) || low > high)
+            {
+                return false;
+            }
+
+            var table = new SortedDictionary<Term, Term>(Comparer<Term>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var row in rows.Take(index))
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom or Integer } test],
+                        Body: Expr.Literal result
+                    } || !table.TryAdd(test.Value, result.Value))
+                {
+                    return false;
+                }
+            }
+
+            bool numbers = table.Keys.First() is Integer;
+            if (table.Keys.Any(term => (term is Integer) != numbers))
+            {
+                return false;
+            }
+
+            var bounds = numbers ? ReadUnsignedArgumentBounds(function) : null;
+            int next = Label();
+            int fail = Label();
+            var labels = table.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+            owner.EmitMembershipSelect(
+                0,
+                next,
+                table.Select(pair => (pair.Key, labels[pair.Key])),
+                bounds.HasValue ? IntegerTypeBits : 0,
+                bounds
+            );
+            foreach (var pair in table.Reverse())
+            {
+                Mark(labels[pair.Key]);
+                owner.EmitLiteralReturn(pair.Value);
+            }
+
+            Mark(next);
+            if (!bounds.HasValue)
+            {
+                owner.Op(IsInteger, LabelTag, fail);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            bool checkLower = bounds is null || bounds.Value.Lower < low;
+            bool checkUpper = bounds is null || bounds.Value.Upper > high;
+            if (checkLower)
+            {
+                owner.Op(IsGreaterOrEqual, LabelTag, fail);
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    bounds?.Lower,
+                    bounds?.Upper
+                );
+                owner.LiteralOperand(Term.I(low));
+            }
+
+            if (checkUpper)
+            {
+                owner.Op(IsGreaterOrEqual, LabelTag, fail);
+                owner.LiteralOperand(Term.I(high));
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    checkLower ? low : bounds?.Lower,
+                    bounds?.Upper
+                );
+            }
+
+            owner.instructions.WriteByte(Return);
+            if (checkLower || checkUpper)
+            {
+                Mark(fail);
+                if (reject is null)
+                {
+                    var at = location;
+                    owner.EmitArithmeticLine(decision.SourceLine, ref at);
+                    owner.Op(CaseEnd, XRegisterTag, 0);
+                }
+                else
+                {
+                    owner.EmitConstant(reason!, 0);
+                    EmitPreparedTail(reject, location);
+                }
+            }
+
+            return true;
+        }
+
         // Convert strict comparisons only after an integer guard. The
         // predecessor's failed lower bound refines the next range's upper
         // bound. An upper-bound miss cannot enter any later, lower range.
         private bool TryEmitGuardedIntegerRanges(FunctionDefinition function)
         {
+            if (TryEmitGuardedIdentityTable(function))
+            {
+                return true;
+            }
+
             if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
                 || function.Clauses is not [
                 {

@@ -1,5 +1,7 @@
 # Next steps
 
+Propagate integer intervals through masking, division and remainder. [Validation](validation/part-2465-guarded-codes/README.md).
+
 Extend caller facts to fixed-width binary extractions and masked arithmetic. [Validation](validation/part-2464-offset-argument/README.md).
 
 Extend caller facts to bounded arithmetic and delayed field tests. [Validation](validation/part-2463-outgoing-values/README.md).
