@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2460 checks the following behavior. The fixture covers direct and mapped calls, nested record success and fallback, errors and effect ordering. Windows ERTS checks argument names, lists, unions, tuples and a local definition. [Validation](validation/part-2460-projected-products/README.md).
+
 Part 2459 checks the following behavior. The fixture and Windows ERTS exercise all optional field paths, nested recursive transfers, missing tags, invalid arities and non-tuples. [Validation](validation/part-2459-column-tails/README.md).
 
 Part 2458 checks the following behavior. The fixture checks both outputs, evaluation order before badarg and the use of the original key in a related branch. Windows ERTS exercises named and unnamed arguments and tuple XML construction. [Validation](validation/part-2458-saved-products/README.md).

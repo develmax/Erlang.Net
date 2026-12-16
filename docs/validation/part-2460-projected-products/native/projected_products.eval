@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=projected_products,{module,M}=code:load_abs(filename:rootname(File)),
+Run=fun(T)->M:run(T,a,b) end,empty=Run({empty,0}),
+{entry,[{key,"abc"}],[]}=Run({leaf,0,abc}),{items,[{1,a,b},{2,a,b}]}=Run({many,x,[1,2]}),
+{item,[{x,a,b}]}=Run({single,y,x}),
+{result,[{number,[{value,"42"}],[]},{z,a,b}]}=Run({both,{nested,q,42},z}),undefined=erase(observed),
+{result,[{label,{empty,t}}],[empty,{2,a,b}]}=Run({both,{empty,t},2}),{empty,t}=erase(observed),
+{combo,[{x,a,b},{y,a,b}]}=Run({combined,x,[y]}),
+{'EXIT',{badarg,_}}=(catch Run({leaf,0,3})),
+{'EXIT',{function_clause,_}}=(catch Run({both,wrong,tag})),wrong=erase(observed),
+{'EXIT',{function_clause,_}}=(catch Run({unknown,x,y})),
+io:format("ok~n"),halt().

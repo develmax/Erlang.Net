@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2460. The three-element tuple partition in to_xml/3 matches after rebasing its internal labels. The complete function still differs. [Validation](validation/part-2460-projected-products/README.md).
+
 Part 2459. to_ref/1 now matches in the normalized comparison. [Validation](validation/part-2459-column-tails/README.md).
 
 Part 2458. wrap_utype/3 now matches in the normalized comparison. [Validation](validation/part-2458-saved-products/README.md).

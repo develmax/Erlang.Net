@@ -1,5 +1,7 @@
 # Next steps
 
+Schedule the larger record alternatives with shared projected arguments. [Validation](validation/part-2460-projected-products/README.md).
+
 Schedule nested constructor calls under each tag of the wide record matrix. [Validation](validation/part-2459-column-tails/README.md).
 
 Analyze forwarded fields at shared record dispatch joins. [Validation](validation/part-2458-saved-products/README.md).

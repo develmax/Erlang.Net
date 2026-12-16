@@ -22,6 +22,352 @@ internal sealed partial class BeamModuleCompiler
 
         private sealed record TerminalTupleBucket(Term Key, FlatTerminalBucket? Flat, NestedTerminalBucket? Nested);
 
+        // Once the arity is known, split disjoint tags before placing any
+        // frame. Keep the two projections live only in arms that consume them.
+        private bool TryEmitProjectedProducts(Dictionary<Term, List<Clause>> groups, int failure)
+        {
+            var plans = new List<(Atom Key, Action Body)>();
+            bool mapped = false;
+            foreach (var (key, rows) in groups)
+            {
+                if (key is not Atom tag)
+                {
+                    return false;
+                }
+
+                if (rows is [var flat] && ReadFlatTerminalBucket(flat, 0) is { } terminal)
+                {
+                    plans.Add((tag, () => EmitTerminalCaseArm(terminal.Body, terminal.RequiresFrame)));
+                    continue;
+                }
+
+                if (rows is [var row] && ReadMappedProduct(row) is { } single)
+                {
+                    plans.Add((tag, single));
+                    mapped = true;
+                    continue;
+                }
+
+                if (rows is not [var checkedRow, var plain] || PlanCheckedProducts(checkedRow, plain) is not { } pair)
+                {
+                    return false;
+                }
+
+                plans.Add((tag, pair));
+            }
+
+            if (!mapped || plans.Count < 2)
+            {
+                return false;
+            }
+
+            plans.Sort((a, b) => TermOrder.Compare(a.Key, b.Key, exact: true));
+            var labels = plans.Select(_ => Label()).Reverse().ToArray();
+            owner.EmitTuplePart(0, 0, 3);
+            owner.EmitTuplePart(0, 1, 4);
+            owner.EmitTuplePart(0, 2, 5);
+            owner.EmitMembershipSelect(3, failure, plans.Select((plan, index) => ((Term)plan.Key, labels[index])));
+            for (int index = plans.Count - 1; index >= 0; index--)
+            {
+                Mark(labels[index]);
+                plans[index].Body();
+            }
+
+            return true;
+        }
+
+        private Action? ReadMappedProduct(Clause row)
+        {
+            if (row is not
+                {
+                    Guard: null, Patterns: [
+                Erlang.Pattern.Tuple { Items: [_, var first, Erlang.Pattern.Variable data] }, Erlang.Pattern.Variable a, Erlang.Pattern.Variable b],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, var result] }
+                }
+                || !DistinctBindings(data, a, b))
+            {
+                return null;
+            }
+
+            Expr.Call? prefix = null;
+            if (result is Expr.List { Items: [Expr.Call head], Tail: Expr.Call tail })
+            {
+                if (first is not Erlang.Pattern.Variable input || !DistinctBindings(
+                    input,
+                    data,
+                    a,
+                    b
+                )
+                    || !MatchesVariables(
+                        head.Arguments,
+                        input,
+                        a,
+                        b
+                    ) || !BindColumnCall(ref head))
+                {
+                    return null;
+                }
+
+                prefix = head;
+                result = tail;
+            }
+            else if (!IsEffectWildcard(first))
+            {
+                return null;
+            }
+
+            if (result is not Expr.Call { Arguments: [Expr.FunctionReference reference, ..] } call
+                || !MatchesVariables(
+                    call.Arguments.Skip(1).ToArray(),
+                    data,
+                    a,
+                    b
+                )
+                || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
+                || !BindColumnCall(ref call))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                var at = location;
+                if (prefix is null)
+                {
+                    owner.Op(AllocateHeap, BeamWire.UnsignedTag, 0);
+                    owner.EmitClosureHeap(0, 6, 1);
+                    owner.EmitDeclaredFunctionReference(reference, entry, 0);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        2,
+                        XRegisterTag,
+                        3
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        1,
+                        XRegisterTag,
+                        2
+                    );
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        5,
+                        XRegisterTag,
+                        1
+                    );
+                }
+                else
+                {
+                    EmitSavedProductFields(false);
+                    at = EmitBranchCall(prefix, at);
+                    owner.EmitClosureAllocation(0, 1, 1);
+                    owner.EmitDeclaredFunctionReference(reference, entry, 1);
+                    ReloadOutgoingY(0, 4);
+                    ReloadOutgoingY(2, 2);
+                    SaveOutgoingX(0, 2);
+                    ReloadOutgoingY(1, 3);
+                    owner.MoveToX0(XRegisterTag, 1);
+                    owner.MoveRegister(
+                        XRegisterTag,
+                        4,
+                        XRegisterTag,
+                        1
+                    );
+                    EmitRangeTrim(2, 1);
+                }
+
+                EmitBranchCall(call, at);
+                EmitProjectedProductResult(
+                    tag,
+                    prefix is not null,
+                    false,
+                    null
+                );
+            };
+        }
+
+        private Action? PlanCheckedProducts(Clause checkedRow, Clause plain)
+        {
+            if (checkedRow is not
+                {
+                    Guard: null, Patterns: [
+                Erlang.Pattern.Tuple { Items: [_, AliasPattern alias, Erlang.Pattern.Variable tail] }, Erlang.Pattern.Variable a, Erlang.Pattern.Variable b],
+                    Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.List { Items: [Expr.Call left, Expr.Call right], Tail: null }] }
+                }
+                || !TryReadPatternAlias(alias, out var item, out var shape)
+                || shape is not Erlang.Pattern.Tuple nested || !HasTupleTag(nested, out var discriminator)
+                || !nested.Items.Skip(1).All(IsEffectWildcard) || !DistinctBindings(
+                    item,
+                    tail,
+                    a,
+                    b
+                )
+                || !MatchesVariables(
+                    left.Arguments,
+                    item,
+                    a,
+                    b
+                ) || !MatchesVariables(
+                    right.Arguments,
+                    tail,
+                    a,
+                    b
+                )
+                || !BindColumnCall(ref left) || !BindColumnCall(ref right)
+                || plain is not
+                {
+                    Guard: null, Patterns: [
+                    Erlang.Pattern.Tuple { Items: [_, Erlang.Pattern.Variable x, Erlang.Pattern.Variable y] }, Erlang.Pattern.Variable c, Erlang.Pattern.Variable d],
+                    Body: Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom other },
+                        Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal { Value: Atom label }, Expr.Call decorate] }], Tail: null },
+                        Expr.List { Items: [Expr.Call first, Expr.Call second], Tail: null }]
+                    }
+                }
+                || !DistinctBindings(
+                    x,
+                    y,
+                    c,
+                    d
+                ) || !MatchesVariables(decorate.Arguments, x)
+                || !MatchesVariables(
+                    first.Arguments,
+                    x,
+                    c,
+                    d
+                ) || !MatchesVariables(
+                    second.Arguments,
+                    y,
+                    c,
+                    d
+                )
+                || !BindColumnCall(ref decorate) || !BindColumnCall(ref first) || !BindColumnCall(ref second))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int fallback = Label();
+                owner.EmitRecordTest(
+                    fallback,
+                    XRegisterTag,
+                    4,
+                    discriminator,
+                    nested.Items.Count
+                );
+                EmitSavedProductFields(false);
+                var at = EmitBranchCall(left, location);
+                EmitRemainingProductCall(right, at, false);
+                EmitProjectedProductResult(
+                    tag,
+                    true,
+                    true,
+                    null
+                );
+
+                Mark(fallback);
+                EmitSavedProductFields(true);
+                at = EmitBranchCall(decorate, location);
+                ReloadOutgoingY(0, 3);
+                ReloadOutgoingY(3, 1);
+                SaveOutgoingX(0, 0);
+                ReloadOutgoingY(2, 2);
+                owner.MoveToX0(XRegisterTag, 3);
+                at = EmitBranchCall(first, at);
+                EmitRemainingProductCall(second, at, true);
+                EmitProjectedProductResult(
+                    other,
+                    true,
+                    true,
+                    label
+                );
+            };
+        }
+
+        private void EmitSavedProductFields(bool retainInput)
+        {
+            int offset = retainInput ? 1 : 0;
+            EmitFrameAllocation(6, 3 + offset);
+            if (retainInput)
+            {
+                SaveOutgoingX(4, 0);
+            }
+
+            SaveOutgoingX(5, offset);
+            SaveOutgoingX(2, offset + 1);
+            SaveOutgoingX(1, offset + 2);
+            owner.MoveToX0(XRegisterTag, 4);
+        }
+
+        private void EmitRemainingProductCall(Expr.Call call, BeamSourceLocation at, bool savedPrefix)
+        {
+            int offset = savedPrefix ? 1 : 0;
+            ReloadOutgoingY(offset, 3);
+            ReloadOutgoingY(offset + 2, 1);
+            SaveOutgoingX(0, offset + 2);
+            ReloadOutgoingY(offset + 1, 2);
+            if (savedPrefix)
+            {
+                owner.MoveRegister(
+                    YRegisterTag,
+                    0,
+                    YRegisterTag,
+                    2
+                );
+            }
+
+            EmitRangeTrim(2, offset + 1);
+            owner.MoveToX0(XRegisterTag, 3);
+            EmitBranchCall(call, at);
+        }
+
+        private void EmitProjectedProductResult(
+            Atom tag,
+            bool cons,
+            bool singleton,
+            Atom? label
+        )
+        {
+            int prefix = label is null ? 0 : 1;
+            int words = 3 + (cons ? ConsHeapWords : 0) + (singleton ? ConsHeapWords : 0)
+                + prefix * (1 + 3 + ConsHeapWords);
+            EmitOwnedRecordHeap(words, 1);
+            if (label is not null)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 2, 1);
+                owner.LiteralOperand(label);
+                owner.Operand(YRegisterTag, 0);
+                owner.Op(PutList, XRegisterTag, 1);
+                owner.LiteralOperand(Nil.Value);
+                owner.Operand(XRegisterTag, 1);
+            }
+
+            if (singleton)
+            {
+                owner.Op(PutList, XRegisterTag, 0);
+                owner.LiteralOperand(Nil.Value);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            if (cons)
+            {
+                owner.Op(PutList, YRegisterTag, prefix);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+            }
+
+            owner.EmitTupleHeader(XRegisterTag, 2 + prefix);
+            owner.LiteralOperand(tag);
+            if (label is not null)
+            {
+                owner.Operand(XRegisterTag, 1);
+            }
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(cons ? 1 + prefix : 0);
+        }
+
         private bool TryEmitTerminalTupleBuckets(
             Clause[] clauses,
             int input,
@@ -55,6 +401,16 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 rows.Add(clause);
+            }
+
+            if (input == 0 && first.Items.Count == 3 && firstClause.Patterns.Count == 3
+                && groups.Values.Sum(rows => rows.Count) == clauses.Length
+                && clauses.All(row => row.Patterns[0] is Pattern.Tuple)
+                && TryEmitProjectedProducts(groups, noMatch))
+            {
+                residual = [];
+
+                return true;
             }
 
             int incoming = clauses[0].Patterns.Count;
