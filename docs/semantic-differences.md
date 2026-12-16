@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2441. get_socket_opts/3 set_socket_opts/3 now match in the normalized comparison. [Validation](validation/part-2441-apply-frames/README.md).
+
 Part 2440. handle_headers/2 now matches in the normalized comparison. [Validation](validation/part-2440-rebuilt-pairs/README.md).
 
 Part 2439. call/3 now matches in the normalized comparison. [Validation](validation/part-2439-local-selector/README.md).

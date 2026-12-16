@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=dtls_packet_demux,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,S}=gen_udp:open(0,[{ip,{127,0,0,1}},{active,false}]),
+State=fun(C)->{state,undefined,undefined,S,{C},undefined,undefined,undefined,undefined,undefined,self(),true,false,undefined} end,
+try
+ lists:foreach(fun(C)->R=State(C),
+ {reply,ok,R}=M:handle_call({set_sock_opts,{[{active,false}],[]}},none,R),
+ {reply,{ok,[{active,false}]},R}=M:handle_call({get_sock_opts,{[active],[]}},none,R)
+ end,[gen_udp,inet]),
+ E=State(missing_callback),{reply,ok,E}=M:handle_call({set_sock_opts,{[],[]}},none,E),
+ {reply,{ok,[]},E}=M:handle_call({get_sock_opts,{[],[]}},none,E),
+ {'EXIT',{undef,_}}=(catch M:handle_call({get_sock_opts,{[active],[]}},none,E))
+after gen_udp:close(S) end,io:format("ok~n"),halt().

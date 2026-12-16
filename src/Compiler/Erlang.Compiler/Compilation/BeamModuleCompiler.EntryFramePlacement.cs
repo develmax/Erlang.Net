@@ -254,6 +254,18 @@ internal sealed partial class BeamModuleCompiler
                 );
             }
 
+            if (!closedListMatchesOnly && plan is null
+                && PlanEmptyApplyFrame(
+                    body,
+                    start,
+                    end,
+                    isFramelessExternalTail
+                ) is { } fork)
+            {
+                allocationIndex = fork.Allocation;
+                plan = fork.Placement;
+            }
+
             if (plan is { } placement)
             {
                 int allocation = body[allocationIndex].Offset;
@@ -409,6 +421,95 @@ internal sealed partial class BeamModuleCompiler
 
         bool IsTemporaryDead(int index, BeamOperand value) =>
             (flow ??= new BeamProjectionFlow(body)).IsBranchTemporaryDead(index, value);
+    }
+
+    // An empty frame preserves the return address for apply. A sibling
+    // static tail does not need it. Move setup across the read-only test
+    // only if its failure edge owns the dynamic branch.
+    private static (int Allocation, EntryFramePlacement Placement)? PlanEmptyApplyFrame(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int end,
+        Func<BeamInstruction, bool> canDiscard
+    )
+    {
+        for (int allocation = start; allocation + 5 < end; allocation++)
+        {
+            if (body[allocation] is not { Definition.Opcode: Allocate, Operands: [{ Value.IsZero: true }, var live] }
+                || body[allocation + 1] is not
+                {
+                    Definition.Opcode: ExactEqualTest or ExactNotEqualTest,
+                    Operands: [{ Kind: BeamOperandParameters.Label } miss, var left, var right]
+                }
+                || left.Kind == BeamOperandParameters.Y || right.Kind == BeamOperandParameters.Y)
+            {
+                continue;
+            }
+
+            int tail = SkipLines(allocation + 2);
+            if (tail + 2 >= end || body[tail] is not
+                {
+                    Definition.Opcode: TailExternalCallWithFrame or TailLocalCallWithFrame,
+                    Operands: [_, _, { Value.IsZero: true }]
+                } direct
+                || direct.Definition.Opcode == TailExternalCallWithFrame && !canDiscard(direct)
+                || body[tail + 1] is not { Definition.Opcode: Label, Operands: [var label] } || label.Value != miss.Value)
+            {
+                continue;
+            }
+
+            int target = tail + 2;
+            int apply = SkipLines(target);
+            while (apply < end && body[apply] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: not BeamOperandParameters.Y }, { Kind: BeamOperandParameters.X }]
+                })
+            {
+                apply = SkipLines(apply + 1);
+            }
+
+            if (apply >= end || body[apply] is not { Definition.Opcode: TailDynamicApply, Operands: [_, { Value.IsZero: true }] })
+            {
+                continue;
+            }
+
+            bool shared = false;
+            for (int index = start; index < end; index++)
+            {
+                if (index != allocation + 1 && index != tail + 1 && body[index].Operands.Any(operand =>
+                    operand.Kind == BeamOperandParameters.Label && operand.Value == miss.Value))
+                {
+                    shared = true;
+                    break;
+                }
+            }
+            if (shared)
+            {
+                continue;
+            }
+
+            return (allocation, new EntryFramePlacement(
+                allocation + 1,
+                [],
+                [tail],
+                new Dictionary<int, int> { [target] = (int)live.Value },
+                new Dictionary<int, int>(),
+                new Dictionary<int, (int Slot, int Register)[]>()
+            ));
+        }
+
+        return null;
+
+        int SkipLines(int index)
+        {
+            while (index < end && body[index].Definition.Opcode == Line)
+            {
+                index++;
+            }
+
+            return index;
+        }
     }
 
     private static EntryFramePlacement? PlanDiscardedEntryListHead(

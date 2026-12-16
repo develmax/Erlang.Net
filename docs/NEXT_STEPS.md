@@ -1,5 +1,7 @@
 # Next steps
 
+Compare selector ordering and repeated projections across multi-clause functions. [Validation](validation/part-2441-apply-frames/README.md).
+
 Measure additional eligible return shapes and branch continuations in the release queue. [Validation](validation/part-2440-rebuilt-pairs/README.md).
 
 Prioritize return-shape proofs and redundant tuple reconstruction across list folds. [Validation](validation/part-2439-local-selector/README.md).

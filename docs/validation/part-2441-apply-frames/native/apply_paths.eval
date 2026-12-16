@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=apply_paths,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+empty=M:run(ignored,[],bad),{ok,[]}=M:read(ignored,[],bad),[a,b]=M:run([a],[b],native),
+[b,a,c]=M:read([a,b],[c],reverse),{a,b}=M:run(a,b,M),{x,y}=M:read(x,y,M),
+{p,q}=M:guarded(p,q,M),p=get(last),{'EXIT',{undef,_}}=(catch M:run(a,b,missing_callback)),
+io:format("ok~n"),halt().

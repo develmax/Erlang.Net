@@ -19600,6 +19600,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongApplyPaths = "Keep the empty frame on the dynamic edge when a static sibling can tail call directly.";
+
+    private static void VerifyApplyPaths()
+    {
+        const string source = """
+            -module(apply_paths).
+            -export([run/3,read/3,combine/2,guarded/3]).
+            run(_,[],_) -> empty;
+            run(X,L,native) -> lists:append(X,L);
+            run(X,L,Cb) -> Cb:combine(X,L).
+            read(_,[],_) -> {ok,[]};
+            read(X,L,reverse) -> lists:reverse(X,L);
+            read(X,L,Cb) -> Cb:combine(X,L).
+            combine(X,Y) -> {X,Y}.
+            guarded(X,L,Cb) ->
+                K = save(X),
+                case Cb of
+                    native -> lists:append(K,L);
+                    _ -> Cb:combine(K,L)
+                end.
+            save(X) -> put(last,X),X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "apply_paths.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == TailExternalCall)
+            || !Body("read").Any(op => Opcode(op) == TailExternalCall)
+            || !Body("guarded").Any(op => Opcode(op) == TailExternalCallWithFrame)
+            || !body.Any(op => Opcode(op) == TailDynamicApply))
+        {
+            throw new InvalidOperationException(WrongApplyPaths);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongApplyPaths);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27277,6 +27320,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySetupDelivery();
         VerifyBranchConstants();
         VerifyRebuiltPairs();
+        VerifyApplyPaths();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
