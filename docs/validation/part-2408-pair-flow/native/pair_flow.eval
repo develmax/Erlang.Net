@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=pair_flow,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+P=#{a=>{ok,17},b=>{error,other},c=>invalid},
+{key,3,17}=M:run({item,key,a},P),{error,other}=M:run(b,P),
+{'EXIT',{{case_clause,invalid},_}}=(catch M:run(c,P)),
+{'EXIT',{{badmatch,wrong},_}}=(catch M:unknown(wrong,P)),
+io:format("ok~n"),halt().

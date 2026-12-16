@@ -13,8 +13,144 @@ internal sealed partial class BeamModuleCompiler
             (int Field, int Input)[] Checks
         );
 
+        private bool TryEmitPairFlow(Clause clause)
+        {
+            if (!owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled || owner.OnLoadFunction is not null
+                || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || clause is not
+                {
+                    Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable context],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable item, Pattern.Variable retained] },
+                            Value: Expr.Call { Arguments: [Expr.Variable source] } split
+                        },
+                        Expr.Case
+                        {
+                            Value: Expr.Call { Arguments: [Expr.Variable transient, Expr.Variable arg] } inspect,
+                            Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom accept }, Pattern.Variable payload] }],
+                                Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable saved, Expr.Call { Arguments: [Expr.Variable read] } adapt,
+                                        Expr.Variable value]
+                                } finish
+                            },
+                            { Guard: null, Patterns: [AliasPattern alias], Body: Expr.Variable returned }]
+                        } decision]
+                    }
+                }
+                || !TryReadPatternAlias(alias, out var whole, out var shape)
+                || shape is not Pattern.Tuple { Items: [Pattern.Literal { Value: Atom pass }, var ignored] }
+                || ignored is not (Erlang.Pattern.Any or Pattern.Variable { Name: VariableScopeNames.Wildcard })
+                || pass.Name == accept.Name || returned.Name != whole.Name
+                || !DistinctBindings(
+                    input,
+                    context,
+                    item,
+                    retained,
+                    payload,
+                    whole
+                )
+                || source.Name != input.Name || transient.Name != item.Name || arg.Name != context.Name
+                || saved.Name != retained.Name || read.Name != context.Name || value.Name != payload.Name
+                || !HasOrdinaryClosedTryTarget(split) || !HasOrdinaryClosedTryTarget(inspect)
+                || !HasOrdinaryClosedTryTarget(adapt) || !HasOrdinaryClosedTryTarget(finish)
+                || !ReturnsTuple(
+                    split,
+                    2,
+                    new(),
+                    exact: true
+                ))
+            {
+                return false;
+            }
+
+            // The first projection dies at the very next call. Only its sibling
+            // crosses the call, alongside the original context.
+            EmitFrameAllocation(2, 3);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(1, 2);
+            var at = EmitBranchCall(split, location);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(
+                0,
+                1,
+                1,
+                outputTag: YRegisterTag
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            ReloadOutgoingY(2, 1);
+            at = EmitBranchCall(inspect, at);
+
+            // Both arms require a pair. Keep X0 intact for the identity arm
+            // and for case_clause if the producer returns an unexpected term.
+            int consume = Label();
+            int identity = Label();
+            int failure = Label();
+            owner.Op(IsTuple, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(TestArity, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                outputTag: YRegisterTag
+            );
+            EmitLiteralBranches(
+                1,
+                failure,
+                (accept, consume),
+                (pass, identity)
+            );
+
+            Mark(consume);
+            ReloadOutgoingY(2, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(1, 2);
+            at = EmitBranchCall(adapt, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(1, 2);
+            ReloadOutgoingY(0, 0);
+            EmitBranchTail(finish, 2, at);
+
+            Mark(identity);
+            owner.EmitFrameReturn(3);
+            Mark(failure);
+            EmitCaseEnd(new BeamSourceLocation(decision.PreprocessorFile ?? location.File, decision.SourceLine));
+
+            return true;
+        }
+
         private bool TryEmitCallTupleCaseProjection(Clause clause)
         {
+            if (TryEmitPairFlow(clause))
+            {
+                return true;
+            }
+
             if (clause.Guard is not null || !HasUnconditionalParameters(clause)
                 || clause.Body is not Expr.Case { Value: Expr.Call producer, Clauses.Count: > 0 } decision)
             {

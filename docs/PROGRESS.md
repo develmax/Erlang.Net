@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2408 matched 1600/1649 normalized functions, 44/48 files plus 42/42 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2408-pair-flow/README.md).
+
 Part 2407 matched 1599/1649 normalized functions, 44/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2407-saved-closure/README.md).
 
 Part 2406 matched 1598/1649 normalized functions, 44/48 files plus 34/34 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2406-nested-cells/README.md).

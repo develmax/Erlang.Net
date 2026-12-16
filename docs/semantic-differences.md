@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2408. codec/2 now agrees. [Validation](validation/part-2408-pair-flow/README.md).
+
 Part 2407. make/3 now agrees. [Validation](validation/part-2407-saved-closure/README.md).
 
 Part 2406. is_path/1 now agrees. [Validation](validation/part-2406-nested-cells/README.md).

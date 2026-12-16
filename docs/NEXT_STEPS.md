@@ -1,5 +1,7 @@
 # Next steps
 
+Sink frames into fallback branches after guarded list and tagged tuple rows. [Validation](validation/part-2408-pair-flow/README.md).
+
 Split transient and live tuple projections before a tagged dispatch. [Validation](validation/part-2407-saved-closure/README.md).
 
 Check closure lifetimes across a nested call with a literal seed. [Validation](validation/part-2406-nested-cells/README.md).

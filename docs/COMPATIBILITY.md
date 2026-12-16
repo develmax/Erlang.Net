@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2408 checks the following behavior. The fixture covers both tags, unexpected selectors and an unproven producer with a failing match. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2408-pair-flow/README.md).
+
 Part 2407 checks the following behavior. The fixture checks captured values, empty input, ordering and exceptions. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2407-saved-closure/README.md).
 
 Part 2406 checks the following behavior. The fixture checks nested lists, improper inner tails, binary and unaligned bitstrings, numeric equality and empty cells. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2406-nested-cells/README.md).
