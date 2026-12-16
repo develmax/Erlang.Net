@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CallListResultTail.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CallListResultTail.cs" Link="Compilation/BeamModuleCompiler.CallListResultTail.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.OwnedListCallbacks.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.OwnedListCallbacks.cs" Link="Compilation/BeamModuleCompiler.OwnedListCallbacks.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.ListHeadSwap.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ListHeadSwap.cs" Link="Compilation/BeamModuleCompiler.ListHeadSwap.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.CapturedListHead.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CapturedListHead.cs" Link="Compilation/BeamModuleCompiler.CapturedListHead.cs" />
+  </ItemGroup>
+</Project>

@@ -3612,6 +3612,143 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        private bool HasOnlyUnaryListElements(FunctionDefinition function, Expr.Call recur)
+        {
+            // Trace the source through closed callers. A successful iteration
+            // transfers only the tail, so the proof holds inductively.
+            bool seeded = false;
+
+            return HasClosedRelayedInputs(function, 0, Accept) && seeded;
+
+            bool Accept(FunctionDefinition caller, Expr.Call site, int column)
+            {
+                if (ReferenceEquals(site, recur))
+                {
+                    return true;
+                }
+
+                if (IsNilExpression(site.Arguments[column]))
+                {
+                    seeded = true;
+
+                    return true;
+                }
+
+                if (site.Arguments[column] is not Expr.List { Tail: null } list)
+                {
+                    return false;
+                }
+
+                foreach (var item in list.Items)
+                {
+                    if (ReadFunctionArgument(item) is { Arity: 1 })
+                    {
+                        continue;
+                    }
+
+                    if (item is not Expr.Variable variable || variable.Name == VariableScopeNames.Wildcard
+                        || !caller.Clauses.Any(row => row.Body is Expr.Sequence sequence && HasUnshadowedInvocation(row, site)
+                            && sequence.Items.TakeWhile(value => !LocalFunctionEntries.Walk(value).Any(x => ReferenceEquals(x, site)))
+                                .Any(value => value is Expr.Match { Pattern: Pattern.Variable name, Value: var source }
+                                    && name.Name == variable.Name && ReadFunctionArgument(source) is { Arity: 1 })))
+                    {
+                        return false;
+                    }
+                }
+
+                seeded = true;
+
+                return true;
+            }
+        }
+
+        private bool TryEmitUnaryMapperCall(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.StaticListClosureTarget is not null || function.Clauses is not [
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable cursor }, Pattern.Variable captured],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Apply { Function: Expr.Variable target, Arguments: [Expr.Variable argument] } apply],
+                        Tail: Expr.Call { Module: null, DynamicRemote: false } recur
+                    }
+                }, ..
+            ]
+                || !DistinctBindings(head, cursor, captured)
+                || recur.Function != function.Name || !MatchesVariables(recur.Arguments, cursor, captured)
+                || !(function.Clauses is [_, { Guard: null, Patterns: [Pattern.Variable finish, _], Body: Expr.Variable returned }]
+                        && returned.Name == finish.Name && !IsWildcard(finish)
+                    || function.Clauses is [_, { Guard: null, Patterns: [var nil, _], Body: var empty }, { Guard: null, Body: Expr.Call }]
+                        && IsEmptyListPattern(nil) && ReadLocalSingletonArgument(empty) is Nil))
+            {
+                return false;
+            }
+
+            bool invokeHead = target.Name == head.Name && argument.Name == captured.Name;
+            if (!invokeHead && (target.Name != captured.Name || argument.Name != head.Name))
+            {
+                return false;
+            }
+
+            // The input cell dies at extraction. Only the cursor and capture
+            // cross the application. An unproven callback must keep call_fun
+            // so that badfun and badarity remain observable at this site.
+            int done = Label();
+            owner.EmitNonemptyList(0, done);
+            EmitFrameAllocation(2, 2);
+            SaveOutgoingX(1, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            if (invokeHead)
+            {
+                owner.Op(Swap, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+            }
+
+            var at = location;
+            owner.EmitArithmeticLine(apply.SourceLine, ref at);
+            bool proven = invokeHead && HasOnlyUnaryListElements(function, recur);
+            if (proven)
+            {
+                owner.Op(CallFunTyped, AtomTag, owner.Intern(SafeFunctionCallAtom));
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.EmitTypedRegister(1, FunTypeBits);
+            }
+            else
+            {
+                owner.Op(CallFun, BeamWire.UnsignedTag, 1);
+            }
+
+            RestoreListContinuation(null, false);
+            if (at != location)
+            {
+                owner.EmitLine(location);
+            }
+
+            Call(null, recur.Function, 2);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            if (proven)
+            {
+                Mark(done);
+                owner.instructions.WriteByte(Return);
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, done);
+            }
+
+            return true;
+        }
+
         private bool TryEmitDeferredMapperList(FunctionDefinition function)
         {
             if (!function.IsRecursiveListMapper || function.Clauses is not
@@ -4311,7 +4448,8 @@ internal sealed partial class BeamModuleCompiler
             {
                 1 => TryEmitListResultDispatch(function) || TryEmitByteListArms(function) || recursiveClosure is null &&
                     (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
-                2 when recursiveClosure is null => TryEmitDeferredMapperList(function) || TryEmitProjectedListArms(function, failure)
+                2 when recursiveClosure is null => TryEmitUnaryMapperCall(function) || TryEmitDeferredMapperList(function)
+                    || TryEmitProjectedListArms(function, failure)
                     || TryEmitProjectedConsArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),
                 _ => false
             };

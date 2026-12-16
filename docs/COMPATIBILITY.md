@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2519 checks the following behavior. The isolated fixture covers two callback positions, captured closures, callback order before bad_generator, badfun, badarity and the empty case. All eight module pairs executed module_info/1. Four also exercised syntax export attributes, formatting, mask expansion and an in-memory zip round trip. GUI and network operations were not tested. [Validation](validation/part-2519-mapper-calls/README.md).
+
 Part 2518 checks the following behavior. The isolated fixture covers an open context, nested prefix, closed constant, improper tail and side effects before failure. The release pairs exercised encode_message/2 with one, two, three and wrapped action replies and invalid input. [Validation](validation/part-2518-mapped-spine/README.md).
 
 Part 2517 checks the following behavior. The isolated fixture uses different widths and bounds and checks invalid input. Both images of each release module exercised enc_ErrorText and enc_Value with mixed byte lists, nested binary data, short and extended lengths, a 16384-byte fragment and invalid octets. The prior enc_StatisticsDescriptor boundary checks also ran. [Validation](validation/part-2517-byte-arms/README.md).

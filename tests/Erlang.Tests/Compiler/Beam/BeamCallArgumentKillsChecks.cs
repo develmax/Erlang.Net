@@ -23199,6 +23199,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMappedCall = "Keep only the cursor and capture across unary callback mapping and type only a proven closure.";
+
+    private static void VerifyMappedCall()
+    {
+        const string source = """
+            -module(mapped_call).
+            -export([run/2,closed/2,reverse/2,static_map/1,known/1]).
+            run(Vs,F) -> [F(X) || X <- Vs].
+            closed(Vs,Tag) ->
+                F = fun(X) -> {Tag,X} end,
+                [F(X) || X <- Vs].
+            reverse(Funs,A) -> [F(A) || F <- Funs].
+            static_map(Vs) ->
+                F = fun(X) -> {plain,X} end,
+                [F(X) || X <- Vs].
+            known(A) ->
+                F = fun(X) -> {a,X} end,
+                G = fun(X) -> {b,X} end,
+                known([F],A) ++ known([G],A) ++ known([],A).
+            known(Fs,A) -> [F(A) || F <- Fs].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mapped_call.erl"));
+
+        if (!Body("-run/2-lc$^0/1-0-").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([2])
+            || Body("-run/2-lc$^0/1-0-").Any(op => Opcode(op) == CallFunTyped)
+            || !Body("-reverse/2-lc$^0/1-0-").Any(op => Opcode(op) == Swap)
+            || Body("-static_map/1-lc$^1/1-0-").Count(op => Opcode(op) == LocalCall) != 2
+            || !Body("-known/2-lc$^0/1-0-").Any(op => Opcode(op) == CallFunTyped)
+            || Body("-known/2-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-closed/2-lc$^1/1-0-").Any(op => Opcode(op) == CallFunTyped))
+        {
+            throw new InvalidOperationException(WrongMappedCall);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMappedCall);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30954,6 +30999,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLengthArms();
         VerifyByteArms();
         VerifyMappedSpine();
+        VerifyMappedCall();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

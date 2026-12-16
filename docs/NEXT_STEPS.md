@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining binding proofs, including dynamically supplied lists of functions. [Validation](validation/part-2519-mapper-calls/README.md).
+
 Inspect closed callback proofs and recursive input type propagation. [Validation](validation/part-2518-mapped-spine/README.md).
 
 Inspect fixed size and range-checked conversion branches. [Validation](validation/part-2517-byte-arms/README.md).

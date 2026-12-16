@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2519. 1 complete function now agree in the eight-module scope. Four generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2519-mapper-calls/README.md).
+
 Part 2518. 28 complete functions now agree in the six-module scope. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2518-mapped-spine/README.md).
 
 Part 2517. 21 complete functions now agree across all three modules. [Validation](validation/part-2517-byte-arms/README.md).

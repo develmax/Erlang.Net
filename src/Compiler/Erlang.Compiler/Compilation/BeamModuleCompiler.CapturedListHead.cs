@@ -44,7 +44,8 @@ internal sealed partial class BeamModuleCompiler
                 transfer++;
             }
 
-            if (transfer + 1 == body.Count || body[transfer] is not { Definition.Opcode: Swap, Operands: [var first, var second] }
+            if (transfer + 1 == body.Count || IsCallbackExchange(body, transfer + 1)
+                || body[transfer] is not { Definition.Opcode: Swap, Operands: [var first, var second] }
                 || (first != input || second != argument) && (first != argument || second != input))
             {
                 continue;

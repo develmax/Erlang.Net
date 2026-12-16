@@ -16,25 +16,37 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int entry = 0; entry + 12 < body.Count; entry++)
         {
-            if (ReadOwnedListCallbackTarget(body, entry) is not { } closure)
+            int afterCall;
+            int closure;
+            if (ReadReturningCallback(body, entry) is { } mapped)
+            {
+                closure = mapped.Target;
+                output.Write(code.Span[copied..body[mapped.Call].Offset]);
+                afterCall = mapped.Call + 1;
+            }
+            else if (ReadOwnedListCallbackTarget(body, entry) is int effect)
+            {
+                closure = effect;
+                int list = entry + 2;
+                afterCall = entry + 8;
+                output.Write(code.Span[copied..body[list].Offset]);
+                output.WriteByte(Allocate);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
+                output.Write(code.Span[body[entry + 5].Offset..body[entry + 6].Offset]);
+                output.WriteByte(GetList);
+                BeamCompactWriter.Write(output, XRegisterTag, 0);
+                BeamCompactWriter.Write(output, XRegisterTag, 0);
+                BeamCompactWriter.Write(output, YRegisterTag, 0);
+
+                // beam_ssa_codegen's known-target call_fun2 registers the same lambda
+                // as make_fun3. beam_asm resolves both through the lambda table.
+            }
+            else
             {
                 continue;
             }
 
-            int list = entry + 2;
-            int afterCall = entry + 8;
-            output.Write(code.Span[copied..body[list].Offset]);
-            output.WriteByte(Allocate);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
-            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
-            output.Write(code.Span[body[entry + 5].Offset..body[entry + 6].Offset]);
-            output.WriteByte(GetList);
-            BeamCompactWriter.Write(output, XRegisterTag, 0);
-            BeamCompactWriter.Write(output, XRegisterTag, 0);
-            BeamCompactWriter.Write(output, YRegisterTag, 0);
-
-            // beam_ssa_codegen's known-target call_fun2 registers the same lambda
-            // as make_fun3. beam_asm resolves both through the lambda table.
             output.WriteByte(CallFunTyped);
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, closure);
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
@@ -184,17 +196,84 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        return ReadUniqueCallbackSource(body, label, entry + 10);
+    }
+
+    private (int Call, int Target)? ReadReturningCallback(
+        IReadOnlyList<BeamInstruction> body,
+        int entry
+    )
+    {
+        if (entry == 0 || body[entry - 1] is not { Definition.Opcode: FunctionInfo, Operands: [_, _, { Value: var arity }] }
+            || arity != 2 || body[entry] is not { Definition.Opcode: Label, Operands: [var label] }
+            || exports.Any(item => MapEmittedLabel(item.Entry) == label.Value)
+            || closures.Any(item => MapClosureEntryLabel(item.Entry) == label.Value))
+        {
+            return null;
+        }
+
+        BeamOperand x0 = new(BeamOperandParameters.X, 0);
+        BeamOperand x1 = new(BeamOperandParameters.X, 1);
+        BeamOperand x2 = new(BeamOperandParameters.X, 2);
+        BeamOperand y0 = new(BeamOperandParameters.Y, 0);
+        BeamOperand y1 = new(BeamOperandParameters.Y, 1);
+        if (body[entry + 1] is not { Definition.Opcode: IsNonemptyList, Operands: [_, var list] }
+            || list != x0
+            || body[entry + 2] is not { Definition.Opcode: Allocate, Operands: [{ Value: var size }, { Value: var live }] }
+            || size != 2 || live != 2 || !IsMove(body[entry + 3], x1, y1)
+            || body[entry + 4] is not { Definition.Opcode: GetList, Operands: [var input, var head, var tail] }
+            || input != x0 || head != x0 || tail != y0)
+        {
+            return null;
+        }
+
+        // Prove both incoming edges. The applicand is still the second
+        // parameter here, and recursion restores that exact value from Y1.
+        int call = entry + 5;
+        if (body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        if (body[call] is not { Definition.Opcode: CallFun, Operands: [{ Value.IsOne: true }] }
+            || !IsMove(body[call + 1], y0, x2) || !IsMove(body[call + 2], y1, x1)
+            || !IsMove(body[call + 3], x0, y1)
+            || body[call + 4] is not { Definition.Opcode: TrimFrame, Operands: [{ Value.IsOne: true }, { Value.IsOne: true }] }
+            || !IsMove(body[call + 5], x2, x0))
+        {
+            return null;
+        }
+
+        int self = call + 6;
+        if (body[self].Definition.Opcode == Line)
+        {
+            self++;
+        }
+
+        if (self >= body.Count || body[self] is not { Definition.Opcode: LocalCall, Operands: [var count, var next] }
+            || count.Value != 2 || next.Value != label.Value)
+        {
+            return null;
+        }
+
+        return ReadUniqueCallbackSource(body, label, self) is int target ? (call, target) : null;
+    }
+
+    private int? ReadUniqueCallbackSource(IReadOnlyList<BeamInstruction> body, BeamOperand label, int self)
+    {
+        BeamOperand x0 = new(BeamOperandParameters.X, 0);
+        BeamOperand x1 = new(BeamOperandParameters.X, 1);
         int caller = -1;
         for (int index = 0; index < body.Count; index++)
         {
-            if (index == entry + 10 || !body[index].Operands.Any(operand => operand.Value == label.Value
+            if (index == self || !body[index].Operands.Any(operand => operand.Value == label.Value
                 && operand.Kind is BeamOperandParameters.Label or BeamOperandParameters.Failure))
             {
                 continue;
             }
 
-            if (caller >= 0 || body[index] is not
-                { Definition.Opcode: LocalCall, Operands: [{ Value: var count }, var target] }
+            if (caller >= 0 || body[index].Definition.Opcode is not (LocalCall or TailLocalCall or TailLocalCallWithFrame)
+                || body[index].Operands is not [{ Value: var count }, var target, ..]
                 || count != 2 || target.Value != label.Value)
             {
                 return null;
