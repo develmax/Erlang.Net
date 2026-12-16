@@ -21500,6 +21500,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchResults = "Reuse an input slot only along an owned path with no remaining reads after passing the argument.";
+
+    private static void VerifyBranchResults()
+    {
+        const string source = """
+            -module(branch_results).
+            -export([run/1,keep/1]).
+            run(0) -> lists:append(seed(),item(0));
+            run(A) -> lists:append(seed(),item(A)).
+            keep(0) -> {lists:append(seed(),item(0)),0};
+            keep(A) -> {lists:append(seed(),item(A)),A}.
+            seed() -> put(order,seed),[first].
+            item(A) -> seed=erase(order),[A].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_results.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == Swap) != 1
+            || body.Where(op => Opcode(op) == Allocate).Any(op => Value(Items(op, "Operands").First()) != 1)
+            || Body("keep").Any(op => Opcode(op) == Swap))
+        {
+            throw new InvalidOperationException(WrongBranchResults);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchResults);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29214,6 +29248,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyKeyedModules();
         VerifyRetainedListArguments();
         VerifyBifProducts();
+        VerifyBranchResults();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
