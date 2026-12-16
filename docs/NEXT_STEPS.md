@@ -1,5 +1,7 @@
 # Next steps
 
+Order lifted functions across nested generator boundaries. [Validation](validation/part-2421-nested-envelopes/README.md).
+
 Check overlapping event rows, guard failure and evaluation order. [Validation](validation/part-2420-guarded-record-forward/README.md).
 
 Share the retained column choice with guarded record forwarding. [Validation](validation/part-2419-retained-columns/README.md).

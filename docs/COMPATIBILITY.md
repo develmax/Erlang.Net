@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2421 checks the following behavior. An independent module checks generation of all effect paths, local delivery, invalid node operands, unknown payloads and exact message order. The release probe covers updates, errors, state returns and formatted IO. Remote delivery across nodes was not exercised. [Validation](validation/part-2421-nested-envelopes/README.md).
+
 Part 2420 checks the following behavior. The fixture covers both accepted and rejected alternatives, malformed records, updated state and both choices for a retained field. Public calls cover raw and formatted events. [Validation](validation/part-2420-guarded-record-forward/README.md).
 
 Part 2419 checks the following behavior. The fixture covers early exits, both nil guards, nonempty and empty payloads, both format alternatives and malformed input. Public events exercise the IO destinations and ordered header output. [Validation](validation/part-2419-retained-columns/README.md).

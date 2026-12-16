@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2421. All 36 functions of ct_conn_log_h agree after normalization. The two nested generators precede their owning closure instead of following it. This changes AtU8, Code, FunT, LocT, Attr and Line. [Validation](validation/part-2421-nested-envelopes/README.md).
+
 Part 2420. write_report/5 now matches in the normalized comparison. [Validation](validation/part-2420-guarded-record-forward/README.md).
 
 Part 2419. write_report_with_header/6 now matches in the normalized comparison. [Validation](validation/part-2419-retained-columns/README.md).
