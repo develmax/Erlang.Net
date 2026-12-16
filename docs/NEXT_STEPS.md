@@ -1,5 +1,7 @@
 # Next steps
 
+Check retained tuple fields and conditional format selection. [Validation](validation/part-2418-excluded-columns/README.md).
+
 Use the return type of a local selector to eliminate unreachable tuple arms. [Validation](validation/part-2417-finite-projection/README.md).
 
 Check finite input domains before dropping a repeated literal test. [Validation](validation/part-2416-grouped-record-fold/README.md).

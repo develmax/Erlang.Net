@@ -18468,6 +18468,56 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardExclusion = "Exclude guarded tags only on the rejected edge and retain the selector on unknown returns.";
+
+    private static void VerifyGuardExclusion()
+    {
+        const string source = """
+            -module(guard_exclusion).
+            -export([run/5]).
+            -record(r,{id,name}).
+            run(Time,Info=#r{},Data,Key,Rows) -> route(Time,Info,Data,Key,Rows).
+            route(Time,#r{name=N}=Info,Data,Key,Rows) ->
+                Mode = verbose,
+                case get(Info,Key,Rows) of
+                    {Type,_,_} when Type==skip; Type==empty -> ok;
+                    {Type,Dest,Fd} ->
+                        Str = if Type == skip, Dest == brief -> "ignored"; true -> "~p ~p ~p" end,
+                        pack(Fd,Str,[head(N,Type,Mode,Time,extra),title(Type,Mode,Info),term(Type,Data)])
+                end.
+            get(_,K,R) -> case lists:member(K,R) of true -> {K,brief,field}; false -> {empty,none,other} end.
+            head(A,B,C,D,E) -> {A,B,C,D,E}.
+            title(A,B,C) -> {A,B,C}.
+            term(A,B) -> {A,B}.
+            pack(Fd,Format,Args) -> {Fd,Format,Args}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guard_exclusion.erl"));
+        var body = Body("route");
+        if (!body.Any(op => Opcode(op) == SelectValue)
+            || body.Any(op => Opcode(op) == CaseEnd)
+            || !body.Any(op => Opcode(op) == TrimFrame)
+            || body.Count(op => Opcode(op) == GetTupleElement) != 3)
+        {
+            throw new InvalidOperationException(WrongGuardExclusion);
+        }
+
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace("Type == skip", "Type == foo", StringComparison.Ordinal), "guard_exclusion.erl"));
+        if (Body("route").All(op => Opcode(op) != ExactEqualTest))
+        {
+            throw new InvalidOperationException(WrongGuardExclusion);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGuardExclusion);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26122,6 +26172,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPairAccumulator();
         VerifyGroupUpdate();
         VerifyFiniteProjection();
+        VerifyGuardExclusion();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2418 checks the following behavior. A fixture changes both tag values and the local tail, checks success, missing keys, an invalid input and both excluded tags. A separate compiler case keeps a reachable guard. Public events verify formatted error output. [Validation](validation/part-2418-excluded-columns/README.md).
+
 Part 2417 checks the following behavior. The fixture reverses the relative atom order and checks unexpected modes and malformed records on an exported version. Public IO events exercise both presentation paths. [Validation](validation/part-2417-finite-projection/README.md).
 
 Part 2416 checks the following behavior. The independent fixture moves the field and covers multiple updates, rejected input, malformed nested pairs, an invalid record and the unguarded empty case. Public events verify successful and failing updates. [Validation](validation/part-2416-grouped-record-fold/README.md).

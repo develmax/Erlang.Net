@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=guard_exclusion,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R={r,id,name},L=[skip,empty,foo],
+ok=M:run(time,R,body,skip,L),ok=M:run(time,R,body,empty,L),ok=M:run(time,R,body,miss,L),
+{field,"~p ~p ~p",[{name,foo,verbose,time,extra},{foo,verbose,R},{foo,body}]}=M:run(time,R,body,foo,L),
+{'EXIT',{function_clause,_}}=(catch M:run(time,bad,data,skip,L)),io:format("ok~n"),halt().
