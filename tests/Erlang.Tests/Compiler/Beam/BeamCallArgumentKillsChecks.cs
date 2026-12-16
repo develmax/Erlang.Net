@@ -18339,6 +18339,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongPairAccumulator = "Project pair inputs into the frame and share the payload read before tag selection.";
+
+    private static void VerifyPairAccumulator()
+    {
+        const string source = """
+            -module(pair_accum).
+            -export([run/2]).
+            run([{Key,Item}|Tail],Acc) ->
+                case proplists:get_value(Item,[{a,{a,1}},{b,{b,2}},{c,unknown}]) of
+                    {a,Value} -> run(Tail,[{Key,Value}|Acc]);
+                    {b,Reason} -> {failed,{bad_item,Item,Reason}}
+                end;
+            run([],Acc) -> {done,lists:reverse(Acc)}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "pair_accum.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == GetTupleElement) != 4
+            || body.Count(op => Opcode(op) == GetTupleElement && (string)Property(Items(op, "Operands").Last(), "Kind") == "y") != 2
+            || !body.Any(op => Opcode(op) == CaseEnd)
+            || Array.FindIndex(body, op => Opcode(op) == Allocate) >= Array.FindIndex(body, op => Opcode(op) == GetTupleElement))
+        {
+            throw new InvalidOperationException(WrongPairAccumulator);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongPairAccumulator);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25990,6 +26025,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedFields();
         VerifyTupleMapper();
         VerifyNestedLookup();
+        VerifyPairAccumulator();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

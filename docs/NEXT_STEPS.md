@@ -1,5 +1,7 @@
 # Next steps
 
+Check delayed record updates with nested pair inputs. [Validation](validation/part-2415-pair-accumulator/README.md).
+
 Check guarded tuple selection and ordered formatting calls. [Validation](validation/part-2414-nested-lookups/README.md).
 
 Check nested lookup continuations and shared case results. [Validation](validation/part-2413-mapped-pairs/README.md).

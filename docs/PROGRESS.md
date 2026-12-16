@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2415 matched 1610/1649 normalized functions, 45/48 files plus 40/40 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2415-pair-accumulator/README.md).
+
 Part 2414 matched 1609/1649 normalized functions, 45/48 files plus 7/7 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2414-nested-lookups/README.md).
 
 Part 2413 matched 1608/1649 normalized functions, 45/48 files plus 8/8 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2413-mapped-pairs/README.md).
