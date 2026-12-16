@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=list_products,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,{row,s,a,[{kind,one},{d,1},{x,a}]}}=M:run(k,s,a,one),
+{ok,{row,s,b,[{kind,two},{d,2},{a,a},{x,a}]}}=M:run(k,s,a,two,b),
+lists:foreach(fun(T)->{ok,{row,s,v,w}}=M:run(1,s,{1.0,T,[v,w]},nested) end,[alpha,beta]),
+lists:foreach(fun(H)->{ok,{row,s,H,[{kind,nested},{d,3},{h,H}]}}=M:run(none,s,H,nested) end,[{none,alpha,[v,w]},atom,{x,other,[]}]),
+{ok,{row,s,a,[{kind,nested},{d,4},{h,a},{t,b}]}}=M:run(k,s,a,nested,b),
+false=M:run(k,s,a,bad),[bad,s]=erase(last),
+{'EXIT',{{badmatch,[a]},_}}=(catch M:run(k,s,a,two)),
+{'EXIT',{{badmatch,[a,b]},_}}=(catch M:run(k,s,a,one,b)),
+lists:foreach(fun(X)->{'EXIT',{{badmatch,X},_}}=(catch M:open(k,s,a,one,X)) end,[[],x,[a|x]]),
+io:format("ok~n"),halt().

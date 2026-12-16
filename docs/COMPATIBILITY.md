@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2451 checks the following behavior. Both images check single and double element products, nested alternatives, guard failure, mixed integer and float equality, fallback effects and the original badmatch values. A separate open path rejects empty, improper and non-list inputs. Public event calls check both nested tags, the excluded sentinel and both list lengths. [Validation](validation/part-2451-list-products/README.md).
+
 Part 2450 checks the following behavior. The two images exercise the record shortcut, all routed tuple widths, both timestamp forms, field order, list lengths, reused pairs and fallback effects. Wrong tags and non-tuples take the fallback. [Validation](validation/part-2450-arity-products/README.md).
 
 Part 2449 checks the following behavior. Both images check effect ordering and exceptions, improper and empty lists, a variable return that cannot replace the continuation, and malformed input. Exercise tracing activation, clearing, recursion and bad patterns on separate ERTS instances. [Validation](validation/part-2449-tail-success/README.md).

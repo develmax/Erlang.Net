@@ -126,6 +126,346 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitListProducts(FunctionDefinition function)
+        {
+            if (function.Arity < 3 || function.Clauses is not [
+                { Guard: null, Patterns: var parameters, Body: Expr.Case { Value: Expr.Variable tested, Clauses: var arms } }]
+                || parameters.Any(item => item is not Erlang.Pattern.Variable)
+                || parameters[^1] is not Pattern.Variable values
+                || parameters[^2] is not Pattern.Variable selector || selector.Name != tested.Name
+                || arms is not [_, _, ..,
+                {
+                    Guard: null, Patterns: [var other], Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Call { Arguments: [var prefix, Expr.List { Tail: null, Items: [_, .., Expr.Variable report] } list] } effect,
+                    var result
+                ]
+                    }
+                }]
+                || !IsWildcard(other) || !TryResolveOrdinaryCallTarget(effect, out var module)
+                || !AttributeLiteral.TryNormalizeConstant(prefix, out var argument)
+                || !AttributeLiteral.TryNormalizeConstant(result, out var answer)
+                || ReadProductConstants(list.Items.SkipLast(1)) is not { } constants
+                || !HasOnlyLocalCalls(function, function.Arity, (_, call) =>
+                    call.Arguments[^1] is Expr.List { Tail: null, Items.Count: > 0 }))
+            {
+                return false;
+            }
+
+            var inputs = parameters.Cast<Pattern.Variable>().ToArray();
+            int reported = Array.FindIndex(inputs, item => item.Name == report.Name);
+            if (reported < 0 || !DistinctBindings(inputs))
+            {
+                return false;
+            }
+
+            int source = function.Arity - 1;
+            var branches = new SortedDictionary<Atom, (Action<int> Body, Expr Failure)>(
+                Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var row in arms.SkipLast(1))
+            {
+                if (row is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom key }] })
+                {
+                    return false;
+                }
+
+                var bind = new Expr.Match(selector, new Expr.Literal(key));
+                if (row.Body is Expr.Case nested && nested.Value is Expr.Variable v && v.Name == values.Name
+                    && PlanGuardedProducts(inputs, bind, nested) is { } nestedBody)
+                {
+                    if (!branches.TryAdd(key, (nestedBody, nested)))
+                    {
+                        return false;
+                    }
+
+                    continue;
+                }
+
+                if (row.Body is not Expr.Sequence
+                    {
+                        Items: [Expr.Match constant,
+                    Expr.Match
+                        {
+                            Pattern: Pattern.List { Tail: null, Items: { Count: 1 or 2 } fields },
+                            Value: Expr.Variable read
+                        } match, var product]
+                    }
+                    || read.Name != values.Name || constant.Pattern is not Pattern.Variable name
+                    || !AttributeLiteral.TryNormalizeConstant(constant.Value, out _)
+                    || fields.Any(item => item is not Erlang.Pattern.Variable)
+                    || !DistinctBindings([.. inputs, name, .. fields.Cast<Pattern.Variable>()]))
+                {
+                    return false;
+                }
+
+                var body = new Expr.Sequence([bind, constant, product]);
+                var args = LiveProductInputs(inputs, body);
+                if (args is null)
+                {
+                    return false;
+                }
+
+                int head = FreeProductRegister(args, source);
+                args.Add((fields[0], head));
+                int tail = FreeProductRegister(args, source);
+                int second = FreeProductRegister(args, source, tail);
+                if (second >= FirstReservedXRegister)
+                {
+                    return false;
+                }
+                if (fields.Count == 2)
+                {
+                    args.Add((fields[1], second));
+                }
+
+                if (PlanBoundProducts(args, body, values.Name) is not { } construct || !branches.TryAdd(key, (Emit, match)))
+                {
+                    return false;
+                }
+
+                void Emit(int failure)
+                {
+                    EmitProductCellRead(source, head, tail);
+                    if (fields.Count == 2)
+                    {
+                        EmitProjectionTest(IsNonemptyList, tail, failure);
+                        EmitProductCellRead(tail, second, tail);
+                    }
+
+                    owner.Op(IsNil, LabelTag, failure);
+                    owner.EmitTypedRegister(tail, ProperListTypeBits);
+                    construct();
+                }
+            }
+
+            int fallback = Label();
+            var labels = branches.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+            var errors = new List<(int Label, Expr Failure)>();
+            owner.EmitMembershipSelect(source - 1, fallback, branches.Select(pair => ((Term)pair.Key, labels[pair.Key])));
+            foreach (var (key, branch) in branches.Reverse())
+            {
+                Mark(labels[key]);
+                int failure = Label();
+                branch.Body(failure);
+                errors.Add((failure, branch.Failure));
+            }
+
+            Mark(fallback);
+            EmitFrameAllocation(reported + 1, 0, list.Items.Count * ConsHeapWords);
+            EmitProductFallback(
+                constants,
+                argument,
+                answer,
+                effect,
+                module,
+                location,
+                false,
+                reported
+            );
+            foreach (var (label, failure) in errors)
+            {
+                Mark(label);
+                owner.EmitLine(failure switch
+                {
+                    Expr.Match { SourceLine: > 0 } failed => new BeamSourceLocation(failed.PreprocessorFile, failed.SourceLine),
+                    Expr.Case { SourceLine: > 0 } decision => new BeamSourceLocation(decision.PreprocessorFile, decision.SourceLine),
+                    _ => location
+                });
+                owner.Op(failure is Expr.Case ? CaseEnd : BadMatch, XRegisterTag, source);
+            }
+
+            return true;
+        }
+
+        private static List<(Pattern, int)>? LiveProductInputs(Pattern.Variable[] inputs, params Expr[] expressions)
+        {
+            var reads = expressions.SelectMany(LocalFunctionEntries.Walk).OfType<Expr.Variable>().Select(v => v.Name).ToHashSet();
+            if (reads.Contains(inputs[^1].Name))
+            {
+                return null;
+            }
+
+            return inputs.SkipLast(2).Select((name, i) => ((Pattern)name, i)).Where(pair => reads.Contains(inputs[pair.i].Name)).ToList();
+        }
+
+        private static int FreeProductRegister(List<(Pattern, int)> live, int original, int reserved = -1)
+        {
+            int x = 0;
+            while (x == original || x == reserved || live.Any(pair => pair.Item2 == x))
+            {
+                x++;
+            }
+
+            return x;
+        }
+
+        private void EmitProductCellRead(int input, int head, int tail)
+        {
+            owner.Op(GetList, XRegisterTag, input);
+            owner.Operand(XRegisterTag, head);
+            owner.Operand(XRegisterTag, tail);
+        }
+
+        private static bool SameProductShape(Expr a, Expr b)
+        {
+            if (a is Expr.RecordConstruction { Wildcard: null } left)
+            {
+                a = RecordExpressions.Create(left);
+            }
+            if (b is Expr.RecordConstruction { Wildcard: null } right)
+            {
+                b = RecordExpressions.Create(right);
+            }
+
+            return (a, b) switch
+            {
+                (Expr.Variable x, Expr.Variable y) => x.Name == y.Name,
+                (Expr.Literal x, Expr.Literal y) => TermOrder.Compare(x.Value, y.Value, exact: true) == 0,
+                (Expr.Tuple x, Expr.Tuple y) => x.Items.Count == y.Items.Count
+                    && x.Items.Zip(y.Items, SameProductShape).All(equal => equal),
+                _ => false
+            };
+        }
+
+        private Action<int>? PlanGuardedProducts(Pattern.Variable[] inputs, Expr.Match bind, Expr.Case decision)
+        {
+            if (decision.Clauses is not [_, _, ..,
+                { Guard: null, Patterns: [Pattern.List { Tail: null, Items: [Pattern.Variable first] }], Body: Expr.Sequence one },
+                { Guard: null, Patterns: [Pattern.List { Tail: null, Items: [Pattern.Variable head, Pattern.Variable last] }], Body: Expr.Sequence two }]
+                || one.Items is not [Expr.Match { Pattern: Pattern.Variable a }, _]
+                || two.Items is not [Expr.Match { Pattern: Pattern.Variable b }, _]
+                || !DistinctBindings([.. inputs, a, first]) || !DistinctBindings([.. inputs, b, head, last]))
+            {
+                return null;
+            }
+
+            var tags = new SortedSet<Atom>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            Pattern.Variable[]? captures = null;
+            int compared = -1;
+            Atom? excluded = null;
+            Expr? result = null;
+            foreach (var row in decision.Clauses.SkipLast(2))
+            {
+                if (row is not
+                    {
+                        Patterns: [Pattern.List
+                        {
+                            Tail: null, Items: [Pattern.Tuple
+                            {
+                                Items: [
+                        Pattern.Variable member, Pattern.Literal { Value: Atom alternative },
+                        Pattern.List { Tail: null, Items: { Count: > 0 } fields }
+                    ]
+                            }]
+                        }],
+                        Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.AndAlso,
+                            Left: Expr.Binary { Operator: ErlangOperators.NumericEqual, Left: Expr.Variable left, Right: Expr.Variable right },
+                            Right: Expr.Binary
+                            {
+                                Operator: ErlangOperators.NumericNotEqual, Left: Expr.Variable value,
+                                Right: Expr.Literal { Value: Atom sentinel }
+                            }
+                        }
+                    } || !tags.Add(alternative) || left.Name != member.Name || right.Name != value.Name
+                    || fields.Any(field => field is not Erlang.Pattern.Variable)
+                    || !DistinctBindings([.. inputs, member, .. fields.Cast<Pattern.Variable>()]))
+                {
+                    return null;
+                }
+
+                int operand = Array.FindIndex(inputs, v => v.Name == value.Name);
+                if (operand < 0 || operand >= inputs.Length - 2
+                    || result is not null && (operand != compared || !sentinel.Equals(excluded)
+                        || !SameProductShape(row.Body, result)
+                        || !fields.Cast<Pattern.Variable>().Select(field => field.Name).SequenceEqual(captures!.Select(field => field.Name))))
+                {
+                    return null;
+                }
+
+                captures = fields.Cast<Pattern.Variable>().ToArray();
+                compared = operand;
+                excluded = sentinel;
+                result = row.Body;
+            }
+
+            if (result is null || captures is null || excluded is null
+                || LiveProductInputs(
+                    inputs,
+                    result,
+                    one,
+                    two
+                ) is not { } live)
+            {
+                return null;
+            }
+
+            int source = inputs.Length - 1;
+            var occupied = live.Append(((Pattern)inputs[compared], compared)).ToList();
+            int item = FreeProductRegister(occupied, source);
+            int tail = FreeProductRegister(occupied, source, item);
+            int temp = Math.Max(source, Math.Max(item, tail)) + 1;
+            if (temp + captures.Length >= FirstReservedXRegister)
+            {
+                return null;
+            }
+
+            var inner = live.Concat(captures.Select((v, i) => ((Pattern)v, temp + 1 + i))).ToList();
+            int extra = FreeProductRegister(live, source, item);
+            if (extra == tail)
+            {
+                extra = FreeProductRegister([.. live, (head, item)], source, tail);
+            }
+
+            if (PlanBoundProducts(inner, new Expr.Sequence([bind, result]), inputs[^1].Name) is not { } found
+                || PlanBoundProducts([.. live, (first, item)], new Expr.Sequence([bind, .. one.Items]), inputs[^1].Name) is not { } single
+                || PlanBoundProducts([.. live, (head, item), (last, extra)], new Expr.Sequence([bind, .. two.Items]), inputs[^1].Name) is not { } pair)
+            {
+                return null;
+            }
+
+            return failure =>
+            {
+                int test = Label();
+                int fallback = Label();
+                int singleton = Label();
+                EmitProductCellRead(source, item, tail);
+                EmitTupleArityGuard(item, 3, fallback);
+                owner.EmitTuplePart(item, 1, temp);
+                owner.EmitMembershipSelect(temp, fallback, tags.Select(tag => ((Term)tag, test)));
+                Mark(test);
+                owner.EmitTuplePart(item, 2, temp);
+                for (int i = 0; i < captures.Length; i++)
+                {
+                    EmitProjectionTest(IsNonemptyList, temp, fallback);
+                    EmitProductCellRead(temp, temp + i + 1, temp);
+                }
+
+                owner.EmitNilTest(XRegisterTag, temp, fallback);
+                owner.Op(IsNil, LabelTag, fallback);
+                owner.EmitTypedRegister(tail, ProperListTypeBits);
+                owner.EmitTuplePart(item, 0, temp);
+                owner.Op(NumericEqualTest, LabelTag, fallback);
+                owner.Operand(XRegisterTag, temp);
+                owner.Operand(XRegisterTag, compared);
+                owner.Op(ExactNotEqualTest, LabelTag, fallback);
+                owner.Operand(XRegisterTag, compared);
+                owner.LiteralOperand(excluded);
+                found();
+
+                Mark(fallback);
+                EmitProjectionTest(IsNonemptyList, tail, singleton);
+                EmitProductCellRead(tail, extra, tail);
+                owner.Op(IsNil, LabelTag, failure);
+                owner.EmitTypedRegister(tail, ProperListTypeBits);
+                pair();
+                Mark(singleton);
+                single();
+            };
+        }
+
         private sealed record ReusedPair(Atom Tag, string Field, string Context);
 
         // Group disjoint tags by arity before choosing where projections belong.
@@ -439,7 +779,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (function.Arity == 2 && TryEmitSavedProductDispatch(function))
+            if (TryEmitListProducts(function) || function.Arity == 2 && TryEmitSavedProductDispatch(function))
             {
                 return true;
             }
@@ -548,11 +888,12 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call effect,
             string? module,
             BeamSourceLocation at,
-            bool saved
+            bool saved,
+            int register = 0
         )
         {
             owner.instructions.WriteByte(PutList);
-            owner.Operand(saved ? YRegisterTag : XRegisterTag, 0);
+            owner.Operand(saved ? YRegisterTag : XRegisterTag, register);
             owner.LiteralOperand(Nil.Value);
             owner.Operand(XRegisterTag, 0);
             for (int i = constants.Length - 1; i >= 0; i--)

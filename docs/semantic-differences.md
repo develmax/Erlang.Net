@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2451. parse_event/7 now matches in the normalized comparison. [Validation](validation/part-2451-list-products/README.md).
+
 Part 2450. parse_event/2 now matches in the normalized comparison. [Validation](validation/part-2450-arity-products/README.md).
 
 Part 2449. change_pattern/1 now matches in the normalized comparison. [Validation](validation/part-2449-tail-success/README.md).
