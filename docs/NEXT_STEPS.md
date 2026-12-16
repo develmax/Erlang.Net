@@ -1,5 +1,7 @@
 # Next steps
 
+Check caught callbacks and the lifetime of retained state. [Validation](validation/part-2429-dual-marker/README.md).
+
 Check the marker lifetime for two different correlation references. [Validation](validation/part-2428-mail-columns/README.md).
 
 Check receive markers and forwarded requests. [Validation](validation/part-2427-fold-columns/README.md).

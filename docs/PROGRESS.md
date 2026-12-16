@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2429 matched 1636/1649 normalized functions, 47/48 files plus 3/3 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2429-dual-marker/README.md).
+
 Part 2428 matched 1635/1649 normalized functions, 47/48 files plus 21/21 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2428-mail-columns/README.md).
 
 Part 2427 matched 1632/1649 normalized functions, 47/48 files plus 9/9 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2427-fold-columns/README.md).

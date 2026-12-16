@@ -19011,6 +19011,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDualMarker = "Clear the monitor marker on both exits without skipping earlier replies.";
+
+    private static void VerifyDualMarker()
+    {
+        const string source = """
+            -module(dual_marker).
+            -export([run/2]).
+            run(Pid,Question) ->
+                Ticket=make_ref(),
+                Ref=erlang:monitor(process,Pid),
+                Pid ! {Question,Ticket,self()},
+                receive
+                    {'DOWN',Ref,process,_,_Why} -> unavailable;
+                    {Ticket,Result} ->
+                        erlang:demonitor(Ref,[flush]),
+                        Result
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "dual_marker.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == ReceiveMarkerReserve) != 1
+            || body.Count(op => Opcode(op) == ReceiveMarkerClear) != 2
+            || body.Any(op => Opcode(op) == ReceiveMarkerUse))
+        {
+            throw new InvalidOperationException(WrongDualMarker);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDualMarker);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26676,6 +26714,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyJoinedColumns();
         VerifyFoldColumns();
         VerifyMailColumns();
+        VerifyDualMarker();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

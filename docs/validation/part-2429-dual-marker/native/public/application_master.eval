@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=application_master,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+Self=self(),
+P=spawn(fun()->receive {get_child,T,F}->F!{T,{child,Self}} end,receive {stop,R,S}->S!{R,ok} end end),
+{child,Self}=M:get_child(P),ok=M:stop(P),
+Dead=spawn(fun()->ok end),Mon=monitor(process,Dead),receive {'DOWN',Mon,process,Dead,_}->ok end,
+error=M:get_child(Dead),
+io:format("ok~n"),halt().

@@ -79,7 +79,9 @@ internal sealed partial class BeamModuleCompiler
             EmitFrameInitialization(0, 1);
             SaveOutgoingX(1, 1);
             SaveOutgoingX(0, 2);
-            var at = EmitBranchCall(seed.Fresh, location);
+            // A resolved make_ref/0 cannot fail and does not own a line.
+            Call(ErlangModuleNames.Module, seed.Fresh.Function, 0);
+            var at = location;
             EmitOwnedRecordHeap(4 * ConsHeapWords, 1);
             EmitReceiverSelf(1);
             EmitBranchCons(() => owner.Operand(YRegisterTag, 1), null, 2);
@@ -231,6 +233,159 @@ internal sealed partial class BeamModuleCompiler
             EmitTailLocal(entry, width, width);
         }
 
+        private bool TryEmitIndependentMonitorReply(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable target, Pattern.Variable payload],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable ticket,
+                            Value: Expr.Call { DynamicRemote: false, Function: AutoImportNames.MakeRef, Arguments: [] } fresh
+                        },
+                    Expr.Match
+                        {
+                            Pattern: Pattern.Variable reference,
+                            Value: Expr.Call
+                            {
+                                DynamicRemote: false, Function: AutoImportNames.Monitor,
+                                Arguments: [Expr.Literal { Value: Atom kind }, Expr.Variable watched]
+                            } monitor
+                        },
+                    Expr.Binary
+                        {
+                            Operator: ErlangOperators.Send, Left: Expr.Variable recipient,
+                            Right: Expr.Tuple
+                            {
+                                Items: [
+                            Expr.Variable message, Expr.Variable sent,
+                            Expr.Call { DynamicRemote: false, Function: AutoImportNames.Self, Arguments: [] } self]
+                            }
+                        } send,
+                    Expr.Receive
+                        {
+                            Timeout: null, After: null, Clauses: [
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [
+                                Pattern.Literal { Value: Atom exit }, Pattern.Variable received,
+                                Pattern.Literal { Value: Atom type }, var ignored, Pattern.Variable detail]
+                                }],
+                                Body: Expr.Literal failure
+                            },
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable result] }],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [
+                                Expr.Call
+                                    {
+                                        DynamicRemote: false, Function: AutoImportNames.Demonitor, Arguments: [Expr.Variable cancel, var options]
+                                    } demonitor,
+                                Expr.Variable returned]
+                                }
+                            }]
+                        }]
+                    }
+                }] || !DistinctBindings(
+                    target,
+                    payload,
+                    ticket,
+                    reference,
+                    result
+                ) || !IsEffectWildcard(ignored)
+                || !IsWildcard(detail) && !DistinctBindings(
+                    target,
+                    payload,
+                    ticket,
+                    reference,
+                    detail
+                )
+                || !owner.ResolvesErlangBif(fresh) || !owner.ResolvesErlangBif(monitor)
+                || !owner.ResolvesErlangBif(self) || !owner.ResolvesErlangBif(demonitor)
+                || watched.Name != target.Name || recipient.Name != target.Name || message.Name != payload.Name
+                || ticket.Name != sent.Name || ticket.Name != key.Name || reference.Name != received.Name
+                || reference.Name != cancel.Name || result.Name != returned.Name || !TryFoldSourceConstant(options, out var flags))
+            {
+                return false;
+            }
+
+            // The monitor's marker is reserved before the call can enqueue
+            // its notification. The reply uses a separate, earlier reference.
+            // Do not use the monitor marker as a common scan starting point.
+            EmitFrameAllocation(2, 4);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(1, 2);
+            SaveOutgoingX(0, 3);
+            // A resolved make_ref/0 cannot fail and does not own a line.
+            Call(ErlangModuleNames.Module, fresh.Function, 0);
+            var at = location;
+            owner.Op(ReceiveMarkerReserve, YRegisterTag, 1);
+            SaveOutgoingX(0, 0);
+            ReloadOutgoingY(3, 1);
+            owner.EmitConstant(kind, 0);
+            at = EmitBranchCall(monitor, at);
+            EmitOwnedRecordHeap(4, 1);
+            EmitReceiverSelf(1);
+            owner.EmitTupleHeader(XRegisterTag, 3, 1);
+            owner.Operand(YRegisterTag, 2);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(ReceiveMarkerBind, YRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            ExchangeColumn(3);
+            EmitFrameInitialization(1, 3);
+            owner.EmitArithmeticLine(send.SourceLine, ref at);
+            owner.instructions.WriteByte(Send);
+
+            int scan = Label();
+            int wait = Label();
+            int rejected = Label();
+            int notification = Label();
+            int reply = Label();
+            Mark(scan);
+            owner.Op(LoopReceive, LabelTag, wait);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleArityDispatch(rejected, [(2, reply), (5, notification)]);
+            Mark(notification);
+            EmitMailboxFields(3);
+            EmitColumnComparison(1, exit, rejected);
+            EmitColumnComparison(0, type, rejected);
+            owner.Op(ExactEqualTest, LabelTag, rejected);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitTypedRegister(3, ReferenceTypeBits, registerTag: YRegisterTag);
+            owner.Op(ReceiveMarkerClear, YRegisterTag, 3);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitConstant(failure.Value, 0);
+            owner.EmitFrameReturn(4);
+
+            Mark(reply);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.Op(ExactEqualTest, LabelTag, rejected);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitTypedRegister(0, ReferenceTypeBits, registerTag: YRegisterTag);
+            SaveOutgoingX(0, 2);
+            owner.instructions.WriteByte(RemoveMessage);
+            owner.EmitConstant(flags, 1);
+            EmitRangeTrim(2, 2);
+            ReloadOutgoingY(1, 0);
+            EmitBranchCall(demonitor, at);
+            owner.Op(ReceiveMarkerClear, YRegisterTag, 1);
+            EmitSavedRecordField(0, 1, 0);
+            owner.EmitFrameReturn(2);
+
+            Mark(rejected);
+            owner.Op(LoopReceiveEnd, LabelTag, scan);
+            Mark(wait);
+            owner.Op(Wait, LabelTag, scan);
+
+            return true;
+        }
+
         private bool TryEmitMailboxColumns(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
@@ -238,6 +393,11 @@ internal sealed partial class BeamModuleCompiler
             {
                 return false;
             }
+            if (TryEmitIndependentMonitorReply(function))
+            {
+                return true;
+            }
+
             if (ReadSpawnedMailbox(function) is { } seed)
             {
                 EmitSpawnedMailbox(seed);
@@ -401,12 +561,12 @@ internal sealed partial class BeamModuleCompiler
                         {
                             Timeout: null, After: null, Clauses:
                             [
-                            {
-                                Guard: null,
-                                Patterns: [Pattern.Variable message],
-                                Body: Expr.Sequence
                                 {
-                                    Items:
+                                    Guard: null,
+                                    Patterns: [Pattern.Variable message],
+                                    Body: Expr.Sequence
+                                    {
+                                        Items:
                                         [
                                             Expr.Binary
                                         {
@@ -420,8 +580,8 @@ internal sealed partial class BeamModuleCompiler
                                             Arguments: [Expr.Variable retained]
                                         } tail
                                         ]
+                                    }
                                 }
-                            }
                             ]
                         }
                     }

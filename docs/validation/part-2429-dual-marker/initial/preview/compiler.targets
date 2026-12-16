@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ForwardReceivedMessageLoop.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ForwardReceivedMessageLoop.cs" Link="Compilation/BeamModuleCompiler.ForwardReceivedMessageLoop.cs" />
+  </ItemGroup>
+</Project>

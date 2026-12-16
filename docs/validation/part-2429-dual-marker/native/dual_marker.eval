@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=dual_marker,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+Self=self(),Self!{noise,1},Self!{'DOWN',make_ref(),process,Self,old},
+P=spawn(fun()->receive {ask,R,F}->F!{R,answer} end end),
+answer=M:run(P,ask),receive {noise,1}->ok after 0->error(noise) end,
+receive {'DOWN',_,process,Self,old}->ok after 0->error(old) end,
+Dead=spawn(fun()->ok end),Mon=monitor(process,Dead),receive {'DOWN',Mon,process,Dead,_}->ok end,
+unavailable=M:run(Dead,ask),receive {'DOWN',_,_,_,_}->error(extra) after 0->ok end,
+io:format("ok~n"),halt().
