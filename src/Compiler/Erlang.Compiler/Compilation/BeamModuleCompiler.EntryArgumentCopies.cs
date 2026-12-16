@@ -16,6 +16,7 @@ internal sealed partial class BeamModuleCompiler
         var (body, stackOperands) = decoded;
         var edits = new Dictionary<int, (int End, BeamOperand Source)>();
         BeamProjectionFlow? flow = null;
+        var forwarded = new HashSet<int>();
         for (int allocation = 0; allocation + 3 < body.Count; allocation++)
         {
             if (body[allocation] is not
@@ -62,6 +63,7 @@ internal sealed partial class BeamModuleCompiler
                 var constructors = uses.Where(pair => body[pair.Key].Definition.Opcode is PutList or PutTuple
                     && !body[pair.Key].Operands.Any(operand => operand.TypeIndex.HasValue
                         && SameProjectionRegister(operand, slot))).ToDictionary();
+                int previous = edits.Count;
                 RecordEntryArgumentUses(
                     body,
                     stackOperands,
@@ -69,6 +71,21 @@ internal sealed partial class BeamModuleCompiler
                     slot,
                     edits
                 );
+                if (edits.Count != previous)
+                {
+                    for (int info = allocation - 1; info >= 0; info--)
+                    {
+                        if (body[info].Definition.Opcode == FunctionInfo)
+                        {
+                            if (body[info + 1] is { Definition.Opcode: Label, Operands: [var entry] })
+                            {
+                                forwarded.Add((int)entry.Value);
+                            }
+
+                            break;
+                        }
+                    }
+                }
             }
 
             allocation = call;
@@ -90,7 +107,24 @@ internal sealed partial class BeamModuleCompiler
 
         output.Write(code.Span[copied..]);
 
-        return output.ToArray();
+        // Forwarding can retire the final use of the original spill.
+        // Recompute ownership on the rewritten code before dropping any
+        // roots, including the last slot of a non-tail calling frame.
+        byte[] rewritten = output.ToArray();
+        if (DecodeLateAtomicProjectionSlots(rewritten, labelCount) is not { } updated)
+        {
+            return rewritten;
+        }
+
+        var unused = ReadUnusedClosureFrameEntries(updated.Body, forwarded);
+
+        return unused.Count == 0 ? rewritten : RewriteDisjointFrames(
+            rewritten,
+            updated.Body,
+            updated.Item2,
+            atomicOnly: false,
+            entriesToCompact: unused
+        ) ?? rewritten;
     }
 
     private static byte[]? EliminateEntryArgumentCopies(

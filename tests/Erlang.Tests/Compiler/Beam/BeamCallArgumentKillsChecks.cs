@@ -21830,6 +21830,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDeadSpills = "Keep only argument spills read after dictionary lookup and list construction.";
+
+    private static void VerifyDeadSpills()
+    {
+        const string source = """
+            -module(dead_spills).
+            -export([run/5,live/5]).
+            run(skip,_,_,From,To) ->
+                erlang:put(get(key),[From,To]),
+                finish(skipped);
+            run(pair,A,B,_,_) -> keep(A,B);
+            run(rest,A,B,C,D) -> rest(A,B,C,D).
+            live(skip,_,_,From,To) ->
+                erlang:put(get(key),[From,To]),
+                finish(From);
+            live(pair,A,B,_,_) -> keep(A,B);
+            live(rest,A,B,C,D) -> rest(A,B,C,D).
+            finish(X) -> {done,X}.
+            keep(A,B) -> {A,B}.
+            rest(A,B,C,D) -> [A,B,C,D].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "dead_spills.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 0)
+            || !Body("live").Any(op => Opcode(op) == AllocateHeap && Value(Items(op, "Operands").First()) == 1)
+            || !Body("live").Any(op => Opcode(op) == Move
+                && (string)Property(Items(op, "Operands").First(), "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongDeadSpills);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDeadSpills);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29552,6 +29594,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifySavedListTests();
         VerifyProjectedReads();
         VerifyBranchLists();
+        VerifyDeadSpills();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

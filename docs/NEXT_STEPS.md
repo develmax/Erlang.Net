@@ -1,5 +1,7 @@
 # Next steps
 
+Sink checked tuple projections into the outgoing register after frame allocation. [Validation](validation/part-2486-dead-spills/README.md).
+
 Remove unused argument spills after heap scheduling. [Validation](validation/part-2485-branch-lists/README.md).
 
 Track proper list proofs through try branches and completed length checks. [Validation](validation/part-2484-projected-reads/README.md).
