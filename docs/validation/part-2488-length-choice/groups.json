@@ -1,0 +1,764 @@
+[
+  {
+    "group": "allocate -> allocate",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 54,
+    "modules": 19,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "get_referenced_type/2"
+      ],
+      "cdv_wx": [
+        "default_menus/0",
+        "init/1",
+        "load_dump/2",
+        "maybe_warn_filename/1",
+        "setup/1"
+      ],
+      "ct_cover": [
+        "add_nodes/1",
+        "get_spec_test/1"
+      ],
+      "ct_ssh": [
+        "connect/3",
+        "do_recv_response/5",
+        "init/3"
+      ],
+      "dbg_iserver": [
+        "'-handle_call/3-fun-2-'/4",
+        "'-handle_call/3-fun-3-'/4",
+        "'-handle_cast/2-fun-2-'/3"
+      ],
+      "dbg_wx_win": [
+        "entry/4",
+        "menu_name/2",
+        "verify/2"
+      ],
+      "demo": [
+        "'-init/1-fun-0-'/1",
+        "init/1",
+        "terminate/2"
+      ],
+      "dets_server": [
+        "'-pending_call/7-fun-0-'/7",
+        "do_open/5",
+        "handle_close/4",
+        "pid2name/1"
+      ],
+      "dtls_packet_demux": [
+        "call/2",
+        "do_close/1",
+        "handle_active_once/3",
+        "handle_datagram/3",
+        "setup_new_connection/5"
+      ],
+      "ex_webview": [
+        "create_buttons/2",
+        "create_pair/3"
+      ],
+      "httpd_response": [
+        "create_header/2",
+        "send_response_old/3",
+        "send_status/4"
+      ],
+      "megaco_filter": [
+        "'-do_filter_contents/4-lc$^0/1-0-'/2",
+        "'-do_filter_contents/4-lc$^1/1-1-'/2",
+        "do_string_to_term/3",
+        "filter/1",
+        "prepend_error/1"
+      ],
+      "mod_dir": [
+        "dir/3",
+        "format/2",
+        "format/4",
+        "header/2",
+        "icon/2"
+      ],
+      "snmpc_mib_to_hrl": [
+        "resolve/5"
+      ],
+      "snmpm_usm": [
+        "get_aes_salt/0",
+        "get_des_salt/0",
+        "is_auth/8",
+        "process_incoming_msg/4"
+      ],
+      "ssh_fsm_kexinit": [
+        "check_kex_strict/2"
+      ],
+      "sudoku_gui": [
+        "printout/4"
+      ],
+      "tls_handshake": [
+        "client_hello/11",
+        "encode_handshake/2"
+      ],
+      "xref_reader": [
+        "external_call/6"
+      ]
+    }
+  },
+  {
+    "group": "test -> test",
+    "investigate": "v3_kernel and beam_ssa_type: decision and input proofs",
+    "functions": 43,
+    "modules": 18,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "anonymous_dec_command/2",
+        "exclusive_decode_1/2",
+        "get_components/1"
+      ],
+      "cdv_wx": [
+        "get_active_pid/1"
+      ],
+      "ct_cover": [
+        "'-add_nodes/1-lc$^0/1-0-'/2",
+        "'-remove_excludes_and_dups/1-lc$^0/1-0-'/2",
+        "'-remove_nodes/1-lc$^0/1-0-'/2",
+        "analyse_files/5",
+        "collect_apps/2",
+        "files2mods1/1",
+        "get_files/5",
+        "test_files/2"
+      ],
+      "ct_ssh": [
+        "handle_msg/2"
+      ],
+      "dbg_iserver": [
+        "auto_attach/3",
+        "handle_call/3"
+      ],
+      "dbg_wx_win": [
+        "create_menu_item/5",
+        "delete_break/1"
+      ],
+      "dets_server": [
+        "handle_info/2",
+        "request/2"
+      ],
+      "dtls_packet_demux": [
+        "do_set_emulated_opts/2",
+        "emulated_opts_list/3",
+        "handle_call/3"
+      ],
+      "ex_webview": [
+        "button/2",
+        "handle_info/2",
+        "update_passive_boxes/2"
+      ],
+      "httpd_response": [
+        "split_header/2"
+      ],
+      "megaco_erl_dist_encoder_mc": [
+        "d/2",
+        "e/2"
+      ],
+      "megaco_filter": [
+        "pretty/2"
+      ],
+      "mod_dir": [
+        "icon/1"
+      ],
+      "snmpc_mib_to_hrl": [
+        "ins_mes/3",
+        "ins_types/3",
+        "insert_defvals2/2",
+        "insert_oids2/2",
+        "insert_range2/2"
+      ],
+      "ssh_fsm_kexinit": [
+        "check_msg_group/3"
+      ],
+      "sudoku_gui": [
+        "handle_info/2"
+      ],
+      "tls_handshake": [
+        "enc_handshake/2",
+        "get_signature_ext/3"
+      ],
+      "xref_reader": [
+        "clauses/4",
+        "form/2",
+        "fun_args/2",
+        "mod_fun/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 24,
+    "modules": 12,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "exclusive_decode_map/2",
+        "selective_decode2/2",
+        "selective_decode_command/3"
+      ],
+      "cdv_wx": [
+        "handle_event/2",
+        "handle_info/2"
+      ],
+      "dbg_iserver": [
+        "'-handle_cast/2-fun-1-'/2",
+        "handle_cast/2"
+      ],
+      "dbg_wx_win": [
+        "to_string/1",
+        "update_break/2"
+      ],
+      "demo": [
+        "handle_event/2"
+      ],
+      "dets_server": [
+        "handle_call/3"
+      ],
+      "httpd_response": [
+        "send_chunk/3",
+        "traverse_modules/2"
+      ],
+      "megaco_filter": [
+        "do_filter_actor/1",
+        "do_filter_contents/4",
+        "raw_filter/1"
+      ],
+      "ssh_fsm_kexinit": [
+        "handle_event/4"
+      ],
+      "sudoku_gui": [
+        "dialog/2",
+        "handle_event/2"
+      ],
+      "tls_handshake": [
+        "decode_handshake/3",
+        "get_tls_handshakes/4",
+        "get_tls_handshakes_aux/4",
+        "ocsp_nonce/1"
+      ],
+      "xref_reader": [
+        "expr/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 12,
+    "modules": 9,
+    "entries": {
+      "cdv_wx": [
+        "add_page/4",
+        "do_load_dump/2",
+        "erts_doc_dir/0"
+      ],
+      "ct_cover": [
+        "get_cover_opts/4"
+      ],
+      "dbg_iserver": [
+        "send_all/3"
+      ],
+      "dbg_wx_win": [
+        "'-create_menu_item/5-fun-2-'/6"
+      ],
+      "demo": [
+        "load_code/2"
+      ],
+      "dtls_packet_demux": [
+        "init/1"
+      ],
+      "ex_webview": [
+        "'-create_buttons/2-fun-5-'/3"
+      ],
+      "megaco_filter": [
+        "append_serial/2"
+      ],
+      "snmpm_usm": [
+        "authenticate_outgoing/5",
+        "encrypt/6"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 12,
+    "modules": 7,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "get_tag_command/2",
+        "get_tag_command/3"
+      ],
+      "ex_webview": [
+        "handle_event/2"
+      ],
+      "httpd_response": [
+        "generate_and_send_response/1",
+        "send_body/3",
+        "send_final_chunk/3",
+        "transform/1"
+      ],
+      "megaco_filter": [
+        "filter_actors/3"
+      ],
+      "ssh_fsm_kexinit": [
+        "ssh_dbg_format/2"
+      ],
+      "tls_handshake": [
+        "hello/4",
+        "hello/5"
+      ],
+      "xref_reader": [
+        "adjust_arity/2"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 7,
+    "modules": 6,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "exclusive_decode_2/3"
+      ],
+      "dets_server": [
+        "do_unlink/2"
+      ],
+      "dtls_packet_demux": [
+        "dispatch/4"
+      ],
+      "httpd_response": [
+        "send_response/3"
+      ],
+      "snmpc_mib_to_hrl": [
+        "convert/1",
+        "set_verbosity/2"
+      ],
+      "sudoku_gui": [
+        "init_printer/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 5,
+    "modules": 5,
+    "entries": {
+      "dbg_wx_win": [
+        "add_break/3"
+      ],
+      "demo": [
+        "load_example/2"
+      ],
+      "dets_server": [
+        "pending_call/7"
+      ],
+      "httpd_response": [
+        "send_header/3"
+      ],
+      "megaco_filter": [
+        "term_to_string/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 7,
+    "modules": 4,
+    "entries": {
+      "dbg_iserver": [
+        "'-handle_cast/2-fun-3-'/3"
+      ],
+      "dets_server": [
+        "'-handle_info/2-fun-1-'/2",
+        "do_internal_open/3",
+        "do_link/2"
+      ],
+      "snmpc_mib_to_hrl": [
+        "convert/3"
+      ],
+      "snmpm_usm": [
+        "authenticate_incoming/4",
+        "generate_outgoing_msg/5"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_tuple_element",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 4,
+    "modules": 4,
+    "entries": {
+      "cdv_wx": [
+        "handle_cast/2"
+      ],
+      "dbg_wx_win": [
+        "create_menus/4"
+      ],
+      "httpd_response": [
+        "add_default_headers/2"
+      ],
+      "snmpc_mib_to_hrl": [
+        "ins_enums/3"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> test",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "ct_cover": [
+        "files2mods/1",
+        "remove_excludes_and_dups/1"
+      ],
+      "dbg_iserver": [
+        "get_proc/2"
+      ],
+      "tls_handshake": [
+        "handle_client_hello_extensions/10"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> move",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 3,
+    "modules": 3,
+    "entries": {
+      "snmpc_mib_to_hrl": [
+        "compile/3"
+      ],
+      "sudoku_gui": [
+        "create_window/0"
+      ],
+      "xref_reader": [
+        "handle_call/5"
+      ]
+    }
+  },
+  {
+    "group": "test -> get_tuple_element",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 3,
+    "entries": {
+      "cdv_wx": [
+        "pid2panel/2"
+      ],
+      "dtls_packet_demux": [
+        "handle_cast/2"
+      ],
+      "megaco_filter": [
+        "pretty_error/1"
+      ]
+    }
+  },
+  {
+    "group": "test -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 3,
+    "entries": {
+      "dbg_wx_win": [
+        "motion/2"
+      ],
+      "ex_webview": [
+        "do_init/1"
+      ],
+      "httpd_response": [
+        "map_status_code/2"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> get_tuple_element",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 5,
+    "modules": 2,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "exclusive_decode/2"
+      ],
+      "xref_reader": [
+        "check_funarg/4",
+        "forms/2",
+        "funarg/2",
+        "term2list/3"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "dbg_iserver": [
+        "mapfilter/2"
+      ],
+      "demo": [
+        "'-create_subwindow/3-lc$^0/1-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "'-get_tag_command/3-lc$^2/1-0-'/4"
+      ],
+      "snmpc_mib_to_hrl": [
+        "insert_notifs2/2"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "ct_cover": [
+        "get_app_info/3"
+      ],
+      "xref_reader": [
+        "handle_call/6"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "snmpm_usm": [
+        "try_decrypt/5"
+      ],
+      "tls_handshake": [
+        "do_hello/7"
+      ]
+    }
+  },
+  {
+    "group": "gc_bif -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "exclusive_decode_choice_cs/3",
+        "exclusive_decode_command/3"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> get_list",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "dbg_iserver": [
+        "'-send_all/3-lc$^0/1-0-'/1",
+        "list_setelement/4"
+      ]
+    }
+  },
+  {
+    "group": "label -> absent",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "dbg_iserver": [
+        "'-handle_call/3-lc$^0/1-1-'/1",
+        "'-handle_call/3-lc$^1/1-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> jump",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "mod_dir": [
+        "do_dir/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> move",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "asn1ct_partial_decode": [
+        "prepare_item/2"
+      ]
+    }
+  },
+  {
+    "group": "bif -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dbg_iserver": [
+        "keyinsert/3"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "sudoku_gui": [
+        "init/1"
+      ]
+    }
+  },
+  {
+    "group": "get_map_elements -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "tls_handshake": [
+        "handle_client_hello/5"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dbg_iserver": [
+        "handle_info/2"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> line",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ex_webview": [
+        "create_passive_checkbox/2"
+      ]
+    }
+  },
+  {
+    "group": "put_tuple2 -> put_tuple2",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "sudoku_gui": [
+        "set_val/4"
+      ]
+    }
+  },
+  {
+    "group": "select_tuple_arity -> select_tuple_arity",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dtls_packet_demux": [
+        "handle_info/2"
+      ]
+    }
+  },
+  {
+    "group": "swap -> get_tuple_element",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "xref_reader": [
+        "eval_args/7"
+      ]
+    }
+  },
+  {
+    "group": "swap -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ex_webview": [
+        "create_button/2"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "megaco_filter": [
+        "start/1"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ct_cover": [
+        "remove_nodes/1"
+      ]
+    }
+  },
+  {
+    "group": "trim -> call_ext",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "demo": [
+        "find/1"
+      ]
+    }
+  },
+  {
+    "group": "trim -> line",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "demo": [
+        "format/3"
+      ]
+    }
+  },
+  {
+    "group": "trim -> move",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dbg_wx_win": [
+        "find_icon/1"
+      ]
+    }
+  }
+]

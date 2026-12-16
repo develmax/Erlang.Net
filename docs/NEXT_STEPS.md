@@ -1,5 +1,7 @@
 # Next steps
 
+Reuse the outgoing message register when tuple construction retires the last stack input. [Validation](validation/part-2488-length-choice/README.md).
+
 Keep the measured call result live through a guarded length comparison. [Validation](validation/part-2487-projected-calls/README.md).
 
 Sink checked tuple projections into the outgoing register after frame allocation. [Validation](validation/part-2486-dead-spills/README.md).

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2488 checks the following behavior. The synthetic fixture exercises equality at the boundary, longer input, an improper list and an append error. Windows ERTS filters a complete event without opening a trace viewer. [Validation](validation/part-2488-length-choice/README.md).
+
 Part 2487 checks the following behavior. The synthetic fixture exercises a local and an external call, a second live field, skipped rows and improper input. Windows ERTS checks code change and invalid input without opening a window. [Validation](validation/part-2487-projected-calls/README.md).
 
 Part 2486 checks the following behavior. The synthetic fixture exercises unused and retained spills, a dictionary lookup, a side effect and unselected branches. Windows ERTS checks SNMP initialization and parse error reporting. [Validation](validation/part-2486-dead-spills/README.md).

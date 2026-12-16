@@ -21906,6 +21906,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLengthChoice = "Keep the original length operand in X0 and preserve the failure label unless proper input is proven.";
+
+    private static void VerifyLengthChoice()
+    {
+        const string source = """
+            -module(length_choice).
+            -export([run/1,append/1,other/1]).
+            run(V) ->
+                L = value(V),
+                if length(L) > 3 ->
+                        lists:sublist(L,1,3) ++ [more];
+                   true -> L
+                end.
+            append(V) ->
+                L = value(V) ++ [tail],
+                if length(L) > 3 ->
+                        lists:sublist(L,1,3) ++ [more];
+                   true -> L
+                end.
+            other(V) ->
+                L = value(V),
+                if length(L) > 4 -> [long]; true -> [short] end.
+            value(V) -> get(V).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "length_choice.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == GcBifOne
+                && Value(Items(op, "Operands").First()) != 0
+                && Value(Items(op, "Operands").Last()) == 1)
+            || !Body("append").Any(op => Opcode(op) == GcBifOne
+                && Value(Items(op, "Operands").First()) == 0
+                && Value(Items(op, "Operands").Last()) == 1)
+            || !body.Any(op => Opcode(op) == IsGreaterOrEqual)
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0
+                && Value(Items(op, "Operands").Last()) == 1)
+            || !Body("append").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 0
+                && Value(Items(op, "Operands").Last()) == 1)
+            || Body("append").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) != 0))
+        {
+            throw new InvalidOperationException(WrongLengthChoice);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLengthChoice);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29630,6 +29683,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchLists();
         VerifyDeadSpills();
         VerifyUnaryProjectedCalls();
+        VerifyLengthChoice();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
