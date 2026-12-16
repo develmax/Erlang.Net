@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2411. Both record enrichment functions now agree. [Validation](validation/part-2411-record-aliases/README.md).
+
 Part 2410. The lifted fold callback and its parent now agree. [Validation](validation/part-2410-captured-difference/README.md).
 
 Part 2409. identify/1 now agrees. [Validation](validation/part-2409-guarded-rows/README.md).

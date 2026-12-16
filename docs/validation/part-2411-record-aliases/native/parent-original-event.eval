@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=ct_conn_log_h,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+ct_connections=ets:new(ct_connections,[named_table,{keypos,2}]),
+P=self(),S={state,[{P,[{down,{silent,[]}},{undefined,{silent,[]}}]}],none,none},
+I={conn_log,false,undefined,undefined,undefined,undefined,undefined,undefined},
+Run=fun(X)->M:handle_event({info_report,P,{P,X,[]}},S) end,
+{ok,S}=Run(I),true=ets:insert(ct_connections,{conn,P,id,addr,down}),{ok,S}=Run(I),
+true=ets:insert(ct_connections,{wrong,P,id,addr,down}),
+{'EXIT',{{case_clause,[{wrong,P,id,addr,down}]},_}}=(catch Run(I)),
+{ok,S}=Run(setelement(8,I,down)),{ok,S}=Run(bad),io:format("ok~n"),halt().

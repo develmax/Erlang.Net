@@ -18162,6 +18162,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRowUpdates = "Forward conditional record updates without a frame and retain checks on public inputs.";
+
+    private static void VerifyRowUpdates()
+    {
+        const string source = """
+            -module(row_updates).
+            -export([run/2,unsafe/2]).
+            -record(info,{state=idle,owner=undefined,spare,code=zero}).
+            -record(hit,{key,name,code}).
+            run(X,empty) -> assign(X,#info{});
+            run(X,{ok,Info=#info{}}) -> assign(X,Info).
+            assign(X,#info{owner=undefined}=R) -> forward(R#info{owner=X});
+            assign(_,R) -> forward(R).
+            unsafe(X,#info{owner=undefined}=R) -> keep(R#info{owner=X});
+            unsafe(_,R) -> keep(R).
+            keep(R) -> R.
+            forward(#info{owner=Id,code=zero}=R) ->
+                case ets:lookup(row_updates,Id) of
+                    [#hit{name=Name,code=Code}] -> R#info{spare=Name,code=Code};
+                    [] -> R
+                end;
+            forward(R) -> R.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "row_updates.erl"));
+        var body = Body("assign");
+        if (body.Any(op => Opcode(op) is Allocate or AllocateHeap or IsTaggedTuple)
+            || !body.Any(op => Opcode(op) == UpdateRecord)
+            || !Body("forward").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("unsafe").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongRowUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRowUpdates);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25809,6 +25853,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGuardedRows();
         VerifyFoldRows();
         VerifyCapturedDifference();
+        VerifyRowUpdates();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

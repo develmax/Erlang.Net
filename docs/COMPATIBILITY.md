@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2411 checks the following behavior. A synthetic module exercises a fresh record, an aliased record, wrong input tags, a missing key, a hit and an invalid lookup response. Public handle_event calls check ETS hit, miss, malformed tuple and bypass. [Validation](validation/part-2411-record-aliases/README.md).
+
 Part 2410 checks the following behavior. The second fixture checks a two-cell zipper, captured fold, named callback and bad_generator. The first fixture compares a lifted closure with an ordinary function, preserves multiplicities and checks badarg. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2410-captured-difference/README.md).
 
 Part 2409 checks the following behavior. The fixture checks numeric equality with a float, missing and non-tuple cells, an error payload, a tagged pair and both predicate results. Public calls exercise parsing and flattening. [Validation](validation/part-2409-guarded-rows/README.md).

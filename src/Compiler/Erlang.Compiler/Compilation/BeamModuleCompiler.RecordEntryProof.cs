@@ -5964,13 +5964,13 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.RecordUpdate
                     {
                         Value: Expr.Variable target, Fields: [
+                        {
+                            Value: Expr.Call
                             {
-                                Value: Expr.Call
-                                {
-                                    Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
-                                    Arguments: [Expr.Variable reversed]
-                                } finish
-                            }]
+                                Module: ListModuleNames.Module, Function: ListModuleNames.Reverse, DynamicRemote: false,
+                                Arguments: [Expr.Variable reversed]
+                            } finish
+                        }]
                     } end
                 }
             ] || !DistinctBindings(
@@ -6628,8 +6628,262 @@ internal sealed partial class BeamModuleCompiler
         // A successful dominating tuple match proves the incoming record across
         // local forwarding edges. Keep the update in the second outgoing X
         // register only when the original record dies at that update.
+        private bool TryEmitConditionalForward(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input, var alias],
+                    Body: Expr.Call
+                    {
+                        Arguments: [Expr.RecordUpdate
+                        {
+                            Value: Expr.Variable original, Fields: [{ Value: Expr.Variable incoming } change]
+                        } update]
+                    } applied
+                },
+                {
+                    Guard: null, Patterns: [var ignored, Pattern.Variable remaining],
+                    Body: Expr.Call { Arguments: [Expr.Variable unchanged] } fallback
+                }]
+                || !IsEffectWildcard(ignored) || IsWildcard(remaining)
+                || ReadSelectedRecordAlias(alias, update.Name, update.Arity) is not
+                { Item: Pattern.Literal { Value: Atom expected } } record
+                || !DistinctBindings(input, record.State) || incoming.Name != input.Name
+                || original.Name != record.State.Name || change.Index != record.Field
+                || unchanged.Name != remaining.Name || !HasOrdinaryClosedTryTarget(applied)
+                || !HasOrdinaryClosedTryTarget(fallback))
+            {
+                return false;
+            }
+
+            // Updating the selected field cannot fail once the tuple shape
+            // holds. A public entry still has to route non-records to fallback.
+            int next = Label();
+            if (!HasCheckedRecordEdge(
+                function,
+                1,
+                update.Name,
+                update.Arity
+            ))
+            {
+                owner.EmitRecordTest(
+                    next,
+                    XRegisterTag,
+                    1,
+                    Term.A(update.Name),
+                    update.Arity
+                );
+            }
+            owner.EmitTuplePart(1, record.Field, 2);
+            owner.EmitAtomTest(2, expected.Name, next);
+            EmitOwnedRecordHeap(update.Arity + 1, 2);
+            EmitOwnedRecordUpdate(
+                update.Arity,
+                XRegisterTag,
+                1,
+                0,
+                [(change.Index, XRegisterTag, 0, null)]
+            );
+            EmitPreparedTail(applied, location);
+            Mark(next);
+            owner.MoveToX0(XRegisterTag, 1);
+            EmitPreparedTail(fallback, location);
+
+            return true;
+        }
+
+        private static bool BindsNestedRecord(
+            Pattern pattern,
+            string name,
+            string tag,
+            int width
+        )
+        {
+            // A successful clause head establishes all component patterns,
+            // including aliases inside nested event tuples and list cells.
+            if (pattern is AliasPattern alias && TryReadPatternAlias(alias, out var binding, out var shape))
+            {
+                return binding.Name == name && shape is Pattern.Tuple record && record.Items.Count == width
+                        && HasTupleTag(record, out var key) && key.Name == tag
+                    || BindsNestedRecord(
+                        shape,
+                        name,
+                        tag,
+                        width
+                    );
+            }
+
+            return pattern switch
+            {
+                Pattern.Tuple tuple => tuple.Items.Any(item => BindsNestedRecord(
+                    item,
+                    name,
+                    tag,
+                    width
+                )),
+                Pattern.List list => list.Items.Any(item => BindsNestedRecord(
+                    item,
+                    name,
+                    tag,
+                    width
+                ))
+                    || list.Tail is { } tail && BindsNestedRecord(
+                        tail,
+                        name,
+                        tag,
+                        width
+                    ),
+                _ => false
+            };
+        }
+
+        private bool TryEmitLookupFieldPair(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [AliasPattern alias],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [var table, Expr.Variable key] } read,
+                        Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.List { Items: [Pattern.Tuple hit], Tail: null }],
+                            Body: Expr.RecordUpdate
+                            {
+                                Value: Expr.Variable original,
+                                Fields: [{ Value: Expr.Variable a } left, { Value: Expr.Variable b } right]
+                            } update
+                        },
+                        { Guard: null, Patterns: [var empty], Body: Expr.Variable kept }]
+                    } decision
+                },
+                { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable unchanged }]
+                || !TryReadPatternAlias(alias, out var input, out var shape) || shape is not Pattern.Tuple tuple
+                || !HasTupleTag(tuple, out var tag) || tag.Name != update.Name || tuple.Items.Count != update.Arity
+                || !HasTupleTag(hit, out var resultTag) || !DistinctBindings(
+                    input,
+                    new Pattern.Variable(key.Name),
+                    new Pattern.Variable(a.Name),
+                    new Pattern.Variable(b.Name)
+                )
+                || original.Name != input.Name || kept.Name != input.Name || IsWildcard(other) || unchanged.Name != other.Name
+                || ListEntryTest(empty) != IsNil || left.Index >= right.Index || !TryFoldSourceConstant(table, out var source)
+                || !TryResolveOrdinaryCallTarget(read, out _)
+                || !HasCheckedRecordEdge(
+                    function,
+                    0,
+                    tag.Name,
+                    tuple.Items.Count
+                ))
+            {
+                return false;
+            }
+
+            int selector = -1;
+            int argument = -1;
+            Atom? expected = null;
+            for (int i = 1; i < tuple.Items.Count; i++)
+            {
+                if (tuple.Items[i] is Pattern.Literal { Value: Atom literal } && expected is null)
+                {
+                    selector = i;
+                    expected = literal;
+                }
+                else if (tuple.Items[i] is Pattern.Variable variable && variable.Name == key.Name && argument < 0)
+                {
+                    argument = i;
+                }
+                else if (!IsEffectWildcard(tuple.Items[i]))
+                {
+                    return false;
+                }
+            }
+
+            int first = -1;
+            int second = -1;
+            for (int i = 1; i < hit.Items.Count; i++)
+            {
+                if (hit.Items[i] is Pattern.Variable lhs && lhs.Name == a.Name && first < 0)
+                {
+                    first = i;
+                }
+                else if (hit.Items[i] is Pattern.Variable rhs && rhs.Name == b.Name && second < 0)
+                {
+                    second = i;
+                }
+                else if (!IsEffectWildcard(hit.Items[i]))
+                {
+                    return false;
+                }
+            }
+            if (first < 0 || second <= first || expected is null || argument < 0)
+            {
+                return false;
+            }
+
+            // Demand the lookup key only on the selected edge. Preserve X0
+            // through all shape tests to report the original case value.
+            int miss = Label();
+            int bypass = Label();
+            int failure = Label();
+            owner.EmitTuplePart(0, selector, 1);
+            owner.EmitAtomTest(1, expected.Name, bypass);
+            EmitFrameAllocation(1, 1);
+            SaveOutgoingX(0, 0);
+            owner.EmitTuplePart(0, argument, 1);
+            owner.EmitConstant(source, 0);
+            var at = EmitBranchCall(read, location);
+            owner.EmitNonemptyList(0, miss);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.EmitRecordTest(
+                failure,
+                XRegisterTag,
+                1,
+                resultTag,
+                hit.Items.Count
+            );
+            owner.Op(IsNil, LabelTag, failure);
+            owner.Operand(XRegisterTag, 2);
+            EmitOwnedRecordHeap(update.Arity + 1, 2);
+            owner.EmitTuplePart(1, first, 0);
+            owner.EmitTuplePart(1, second, 1);
+            EmitOwnedRecordUpdate(
+                update.Arity,
+                YRegisterTag,
+                0,
+                0,
+                [(left.Index, XRegisterTag, 0, null), (right.Index, XRegisterTag, 1, null)]
+            );
+            owner.EmitFrameReturn(1);
+            Mark(miss);
+            owner.Op(IsNil, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(bypass);
+            owner.instructions.WriteByte(Return);
+            Mark(failure);
+            var site = new BeamSourceLocation(decision.PreprocessorFile ?? location.File, decision.SourceLine);
+            EmitCaseEnd(site.Line == 0 || site == at ? null : site);
+
+            return true;
+        }
+
         private bool TryEmitForwardedRecordUpdate(FunctionDefinition function)
         {
+            if (TryEmitConditionalForward(function) || TryEmitLookupFieldPair(function))
+            {
+                return true;
+            }
+
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
                 {
@@ -7026,10 +7280,12 @@ internal sealed partial class BeamModuleCompiler
                         return field is null && ProveParameter(scope.Function, index);
                     }
 
-                    if (field is null && pattern is AliasPattern alias
-                        && TryReadPatternAlias(alias, out var binding, out var shape) && binding.Name == name
-                        && shape is Pattern.Tuple tuple && tuple.Items.Count == recordArity
-                        && tuple.Items[0] is Pattern.Literal { Value: Atom tag } && tag.Name == recordName)
+                    if (field is null && BindsNestedRecord(
+                        pattern,
+                        name,
+                        recordName,
+                        recordArity
+                    ))
                     {
                         return true;
                     }

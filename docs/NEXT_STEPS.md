@@ -1,5 +1,7 @@
 # Next steps
 
+Use the same record shape proofs when selecting the report and error paths. [Validation](validation/part-2411-record-aliases/README.md).
+
 Rank remaining mismatches by shared allocation and lifetime requirements. [Validation](validation/part-2410-captured-difference/README.md).
 
 Check capture order and the lifetime of call operands across list subtraction. [Validation](validation/part-2409-guarded-rows/README.md).
