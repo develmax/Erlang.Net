@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=fold_columns,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+{row,{a,3},x,y}=M:run({row,1,x,y},[{a,2}]),
+{{bad},{{duplicate,a}}}=(catch M:run({row,1,x,y},[{a,2},{a,3}])),
+{{bad},{{duplicate,c}}}=(catch M:step({c,3},{[],not_map})),
+{'EXIT',{badarg,_}}=(catch M:run({},[])),
+R=[{item,2,ok},{item,10.0,num}],
+{true,2,ok,a}=M:find(2,R,[10],a),{true,2,ok,a}=M:find(2,R,[2],a),
+{true,10.0,num,a}=M:find(10.0,R,[],a),{false,2,ok,a}=M:find(2,R,[],a),
+{{missing},{{key,1}}}=(catch M:find(1,R,[10],a)),
+io:format("ok~n"),halt().

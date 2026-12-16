@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2427. ca/4 mk_caps/2 set_cap/2 now matches in the normalized comparison. [Validation](validation/part-2427-fold-columns/README.md).
+
 Part 2426. build_CEA/5 rCEA/3 rCER/3 now matches in the normalized comparison. [Validation](validation/part-2426-joined-columns/README.md).
 
 Part 2425. cap/2 ipaddr/1 vsa_apps/1 now matches in the normalized comparison. [Validation](validation/part-2425-guarded-callbacks/README.md).

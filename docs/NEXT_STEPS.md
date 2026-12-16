@@ -1,5 +1,7 @@
 # Next steps
 
+Check receive markers and forwarded requests. [Validation](validation/part-2427-fold-columns/README.md).
+
 Check accumulator shape and field lifetime across folds. [Validation](validation/part-2426-joined-columns/README.md).
 
 Check call sequences with a shared tuple input. [Validation](validation/part-2425-guarded-callbacks/README.md).

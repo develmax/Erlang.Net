@@ -18897,6 +18897,60 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFoldColumns = "Share the two accumulator registers and keep guards ahead of the frame.";
+
+    private static void VerifyFoldColumns()
+    {
+        const string source = """
+            -module(fold_columns).
+            -export([run/2,step/2,find/4,fields/2]).
+            run(Row,Ops) ->
+                Fields=fold_columns:fields(row,keys),
+                Defs=lists:zip(Fields,tl(tuple_to_list(Row))),
+                Unset=maps:from_list([{K,true} || K <- lists:droplast(Fields)]),
+                {Pairs,_}=lists:foldl(fun step/2,{Defs,Unset},Ops),
+                {row,_,_,_}=list_to_tuple([row|[V || {_,V} <- Pairs]]).
+            fields(row,keys) -> [a,b,c].
+            step({K,V},{Pairs,Unset}) ->
+                case Unset of
+                    #{K := true} ->
+                        {lists:keyreplace(K,1,Pairs,{K,tag(K,inc(V))}),maps:remove(K,Unset)};
+                    _ -> throw({{bad},{{duplicate,K}}})
+                end.
+            inc(N) -> N+1.
+            tag(K,V) -> {K,V}.
+            find(Id,Rows,Ids,A) ->
+                Any=lists:member(10,Ids),
+                {item,_,X}=lookup(Id,Rows),
+                join(Any orelse 10 == Id orelse lists:member(Id,Ids),Id,X,A).
+            lookup(Id,Rows) ->
+                case lists:keyfind(Id,2,Rows) of
+                    {item,_,_}=T -> T;
+                    false -> throw({{missing},{{key,Id}}})
+                end.
+            join(B,I,X,A) -> {B,I,X,A}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "fold_columns.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("step").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("step").Count(op => Opcode(op) == TrimFrame) != 2
+            || Body("find").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongFoldColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongFoldColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26560,6 +26614,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRemoteColumns();
         VerifyGuardedContinuations();
         VerifyJoinedColumns();
+        VerifyFoldColumns();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
