@@ -1,5 +1,7 @@
 # Next steps
 
+Group the remaining functions by the first divergent decision and caller facts. [Validation](validation/part-2462-branch-products/README.md).
+
 Plan four-element record alternatives and their checked joins. [Validation](validation/part-2461-mapped-sequences/README.md).
 
 Schedule the larger record alternatives with shared projected arguments. [Validation](validation/part-2460-projected-products/README.md).
