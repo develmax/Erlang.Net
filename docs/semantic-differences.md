@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2511. route/3 now matches in the normalized comparison. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
 Part 2510. The three versions gained 30, 35 and 37 normalized functions. [Validation](validation/part-2510-pair-lifetimes/README.md).
 
 Part 2509. The previous json worker crash is fixed. The 112-way run/1 selection table matches OTP. An initial report assertion compared all selections in the fixture and failed. The separate step/2 behavior control still lacks two boolean selections. See the retained disassemblies. json still differs as a whole file. [Validation](validation/part-2509-guard-chains/README.md).

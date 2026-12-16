@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2511 checks the following behavior. The isolated guard and closure tests include two rotation lengths, a computed argument that can fail and an undefined module. All eight image pairs load and return module information in isolated ERTS VMs. The extra callback fixture checks arguments on public tls_socket, megaco and mnesia_index paths. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
 Part 2510 checks the following behavior. The isolated fixture covers two items, an empty count, producer failure before subtraction, badarith, and a non-pair result. The public descriptor decoder tests cover zero, one and two entries, trailing bytes and truncated data in all three modules on separate Windows ERTS VMs. [Validation](validation/part-2510-pair-lifetimes/README.md).
 
 Part 2509 checks the following behavior. The isolated guard fixture checks exact integers against floats, both ends of a long selection, short-circuit evaluation, a nonboolean value and a map fallback. The two json images encode integers, atoms, plain and escaped ASCII, and decode strings and mixed lists. [Validation](validation/part-2509-guard-chains/README.md).

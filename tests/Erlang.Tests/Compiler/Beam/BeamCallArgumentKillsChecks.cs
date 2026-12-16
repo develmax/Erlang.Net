@@ -22884,6 +22884,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDispatchCycles = "Schedule cyclic dynamic tail arguments in X registers and release only the zero frame.";
+
+    private static void VerifyDispatchCycles()
+    {
+        const string source = """
+            -module(dispatch_cycles).
+            -export([run/2,route/3,dynamic/3,delayed/2,closure/2]).
+            run(internal,X) -> erlang:abs(X);
+            run(M,X) -> M:abs(X).
+            route(internal,A,B) -> lists:append(A,B);
+            route(M,A,B) -> M:append(A,B).
+            dynamic(M,F,A) -> M:F(A).
+            delayed(M,A) -> M:abs(erlang:hd(A)).
+            closure(M,A) -> fun() -> M:abs(A) end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "dispatch_cycles.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == Swap) != 1
+            || Body("route").Count(op => Opcode(op) == Swap) != 2
+            || !Body("route").Any(op => Opcode(op) == TailDynamicApply && Value(Items(op, "Operands").Last()) == 0))
+        {
+            throw new InvalidOperationException(WrongDispatchCycles);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDispatchCycles);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30631,6 +30666,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBitParts();
         VerifyBranchChain();
         VerifyCountedPairs();
+        VerifyDispatchCycles();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

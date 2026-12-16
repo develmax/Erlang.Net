@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2511 matched 348/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
 Part 2510 matched 418/1656 normalized functions, 0/3 files plus 20/20 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2510-pair-lifetimes/README.md).
 
 Part 2509 matched 488/679 normalized functions, 4/24 files plus 595/595 controls. Part 2507 inventory verified 854/1366 files, with 510 differences, a rejection and a process crash. Part 2509 compiled json separately. [Validation](validation/part-2509-guard-chains/README.md).

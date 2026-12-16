@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining branch sharing and inferred entry types. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
+
 Check integer guard facts and frame aliasing at subsequent uses. [Validation](validation/part-2510-pair-lifetimes/README.md).
 
 Use the fresh census to prioritize frame lifetime proofs. [Validation](validation/part-2509-guard-chains/README.md).

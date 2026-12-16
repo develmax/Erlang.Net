@@ -1,0 +1,25 @@
+~ '-foldl_core_transforms/3-anonymous-0-'/3
+{label,1}
+{line,[{location,[99,111,109,112,105,108,101,46,101,114,108],2248}]}
+{func_info,{atom,compile},{atom,'-foldl_core_transforms/3-anonymous-0-'},3}
+{label,2}
+{test,is_tagged_tuple,{f,3},[{x,1},14,{atom,compile}]}
+{allocate,0,3}
+{get_tuple_element,{x,1},8,{x,1}}
+{move,{atom,core_transform},{x,3}}
+{apply_last,2,0}
+{label,3}
+{badrecord,{x,1}}
+~ '-foldl_transform/3-anonymous-0-'/3
+{label,1}
+{line,[{location,[99,111,109,112,105,108,101,46,101,114,108],2176}]}
+{func_info,{atom,compile},{atom,'-foldl_transform/3-anonymous-0-'},3}
+{label,2}
+{test,is_tagged_tuple,{f,3},[{x,1},14,{atom,compile}]}
+{allocate,0,3}
+{get_tuple_element,{x,1},8,{x,1}}
+{move,{atom,parse_transform},{x,3}}
+{line,[{location,[99,111,109,112,105,108,101,46,101,114,108],2177}]}
+{apply_last,2,0}
+{label,3}
+{badrecord,{x,1}}

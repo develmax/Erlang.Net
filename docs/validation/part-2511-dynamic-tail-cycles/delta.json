@@ -1,0 +1,125 @@
+{
+  "compile": {
+    "total": 210,
+    "equal": 46,
+    "old": 44,
+    "gained": [
+      "'-foldl_core_transforms/3-anonymous-0-'/3",
+      "'-foldl_transform/3-anonymous-0-'/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-foldl_core_transforms/3-anonymous-0-'/3",
+      "'-foldl_transform/3-anonymous-0-'/3"
+    ]
+  },
+  "diameter_tcp": {
+    "total": 76,
+    "equal": 29,
+    "old": 24,
+    "gained": [
+      "getstat/2",
+      "peername/2",
+      "send/3",
+      "setopts/3",
+      "sockname/2"
+    ],
+    "lost": [],
+    "changed": [
+      "accept/2",
+      "getstat/2",
+      "peername/2",
+      "send/3",
+      "setopts/3",
+      "sockname/2"
+    ]
+  },
+  "eunit_data": {
+    "total": 95,
+    "equal": 32,
+    "old": 31,
+    "gained": [
+      "'-get_module_tests/2-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_module_tests/2-fun-0-'/2"
+    ]
+  },
+  "filelib": {
+    "total": 91,
+    "equal": 35,
+    "old": 33,
+    "gained": [
+      "eval_list_dir/2",
+      "eval_read_link_info/2"
+    ],
+    "lost": [],
+    "changed": [
+      "eval_list_dir/2",
+      "eval_read_file_info/2",
+      "eval_read_link_info/2"
+    ]
+  },
+  "megaco": {
+    "total": 107,
+    "equal": 86,
+    "old": 85,
+    "gained": [
+      "token_tag2string/3"
+    ],
+    "lost": [],
+    "changed": [
+      "token_tag2string/3"
+    ]
+  },
+  "mnesia_index": {
+    "total": 79,
+    "equal": 23,
+    "old": 23,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "'-index_vals_f/3-fun-0-'/5"
+    ]
+  },
+  "snmpm_server": {
+    "total": 183,
+    "equal": 69,
+    "old": 66,
+    "gained": [
+      "'-do_handle_inform/10-fun-0-'/4",
+      "'-do_handle_report/9-fun-0-'/4",
+      "'-do_handle_trap/9-fun-0-'/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_handle_inform/10-fun-0-'/4",
+      "'-do_handle_inform/10-fun-1-'/5",
+      "'-do_handle_report/9-fun-0-'/4",
+      "'-do_handle_report/9-fun-1-'/5",
+      "'-do_handle_trap/9-fun-0-'/4",
+      "'-do_handle_trap/9-fun-1-'/5"
+    ]
+  },
+  "tls_socket": {
+    "total": 55,
+    "equal": 28,
+    "old": 23,
+    "gained": [
+      "close/2",
+      "getstat/3",
+      "peername/2",
+      "port/2",
+      "sockname/2"
+    ],
+    "lost": [],
+    "changed": [
+      "close/2",
+      "getstat/3",
+      "peername/2",
+      "port/2",
+      "sockname/2"
+    ]
+  }
+}
