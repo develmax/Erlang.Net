@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2446 checks the following behavior. The fixture covers repeated variables, malformed inputs, unknown tags, exception reasons, original function_clause arguments and a use before the end of the sequence. Both et_selector images activate and clear tracing in isolated VMs on both module paths. [Validation](validation/part-2446-tuple-inputs/README.md).
+
 Part 2445 checks the following behavior. The fixture checks list-producing recursion and binary branches. Public, escaped and unconstrained cases still reject a partial byte and a non-list. Compare TFTP read, write, error, option acknowledgment and incomplete requests. The ASN.1 in-memory database exercises selective decoding with zero, one and two tags through prepare/2, plus error formatting. [Validation](validation/part-2445-proven-tail-guards/README.md).
 
 Part 2444 checks the following behavior. The fixture checks ordered calls, later reads of an earlier tuple, the skipped alternative and both earlier and repeated matches. Fresh Windows VMs check the DETS lazy supervisor and server startup and reuse via pid2name/1 and all/0. [Validation](validation/part-2444-arm-constants/README.md).

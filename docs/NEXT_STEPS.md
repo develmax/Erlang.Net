@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining list and tagged dispatch joins. [Validation](validation/part-2446-tuple-inputs/README.md).
+
 Follow projected values and recursive call inputs on the remaining candidate paths. [Validation](validation/part-2445-proven-tail-guards/README.md).
 
 Review remaining frame placement and value lifetimes across branches. [Validation](validation/part-2444-arm-constants/README.md).

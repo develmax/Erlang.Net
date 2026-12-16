@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=tuple_origin,{module,M}=code:load_abs(filename:rootname(File)),
+{ok,idle}=M:run(special,a),{ok,idle}=M:run(special,b),{k,new,7}=M:run(k,a),{{x,other,7},b}=M:run(x,b),
+{v,new,9}=M:forward(v,9),{19,new,3}=M:mixed({19,any,3}),{v,new,11}=M:public({v,old,11}),
+{'EXIT',{function_clause,_}}=(catch M:mixed({short})),{'EXIT',{function_clause,_}}=(catch M:public(bad)),
+done=M:later(other),
+ok=M:exit_with({good,one}),{'EXIT',bad_value}=(catch M:exit_with({bad,bad_value})),
+present=M:read({found,x,y}),reason=(catch M:read({missing,x,reason})),
+lists:foreach(fun(V)->{'EXIT',{function_clause,[{M,exit_with,[V],_}|_]}}=(catch M:exit_with(V)) end,[bad,{other,a},{bad,one,two}]),
+{'EXIT',{function_clause,_}}=(catch M:repeat({error,a,b})),{'EXIT',a}=(catch M:repeat({error,a,a})),
+io:format("ok~n"),halt().

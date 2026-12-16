@@ -861,6 +861,82 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitTaggedExitColumn(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
+                || function.Arity != 1 || function.Clauses.Count < 2)
+            {
+                return false;
+            }
+
+            int width = 0;
+            var arms = new SortedDictionary<Atom, Action>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            bool hasExit = false;
+            foreach (Clause row in function.Clauses)
+            {
+                if (row is not
+                    {
+                        Guard: null,
+                        Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, ..] fields }]
+                    }
+                    || fields.Count < 2 || width != 0 && fields.Count != width || arms.ContainsKey(tag)
+                    || !IndependentVariables(fields.Skip(1)))
+                {
+                    return false;
+                }
+
+                width = fields.Count;
+                if (AttributeLiteral.TryNormalizeConstant(row.Body, out Term result))
+                {
+                    arms.Add(tag, () =>
+                    {
+                        owner.EmitConstant(result, 0);
+                        owner.instructions.WriteByte(Return);
+                    });
+                    continue;
+                }
+
+                if (row.Body is not Expr.Call
+                    {
+                        DynamicRemote: false,
+                        Function: AutoImportNames.Exit or AutoImportNames.Throw, Arguments: [Expr.Variable reason]
+                    } call
+                    || !owner.ResolvesErlangBif(call)
+                    || fields.ToList().FindIndex(item => item is Pattern.Variable field
+                        && !IsWildcard(field) && field.Name == reason.Name) is not (> 0 and var index))
+                {
+                    return false;
+                }
+
+                hasExit = true;
+                arms.Add(tag, () =>
+                {
+                    owner.EmitTuplePart(0, index, 0);
+                    EmitPreparedTail(call with { Module = ErlangModuleNames.Module }, location);
+                });
+            }
+
+            if (!hasExit)
+            {
+                return false;
+            }
+
+            // The unmatched tag still needs the complete argument for function_clause.
+            // Select on the projection and read an exit reason only in its own block.
+            EmitTupleArityGuard(0, width, failure);
+            owner.EmitTuplePart(0, 0, 1);
+            var labels = arms.Keys.Reverse().ToDictionary(tag => tag, _ => Label());
+            owner.EmitMembershipSelect(1, failure, arms.Keys.Select(tag => ((Term)tag, labels[tag])));
+            foreach (var (tag, emit) in arms.Reverse())
+            {
+                Mark(labels[tag]);
+                emit();
+            }
+
+            return true;
+        }
+
         private bool TryEmitGroupedTupleEntry(FunctionDefinition function, int functionInfo)
         {
             if (function.Arity == 0 || function.Clauses.Count < 2)
@@ -901,7 +977,7 @@ internal sealed partial class BeamModuleCompiler
                 .OrderBy(group => group.Key).ToArray();
             if (groups.Length < 2)
             {
-                return false;
+                return fallback is null && atomArms.Length == 0 && TryEmitTaggedExitColumn(function, functionInfo);
             }
 
             if (input == 0 && atomArms.Length == 0 && (TryEmitGroupedTupleProjections(

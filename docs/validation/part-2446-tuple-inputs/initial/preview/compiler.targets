@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ClosedTupleInputForwarding.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ClosedTupleInputForwarding.cs" Link="Compilation/BeamModuleCompiler.ClosedTupleInputForwarding.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.GroupedTupleEntry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.GroupedTupleEntry.cs" Link="Compilation/BeamModuleCompiler.GroupedTupleEntry.cs" />
+  </ItemGroup>
+</Project>
