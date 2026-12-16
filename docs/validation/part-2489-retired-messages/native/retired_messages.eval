@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=retired_messages,{module,M}=code:load_abs(filename:rootname(File)),
+ok=M:run(1,a,context,self()),{1,a}=erase(context),receive {validate,1,a}->ok after 0->error(missing) end,
+2=M:keep(2,b,context,self()),{2,b}=erase(context),receive {validate,2,b}->ok after 0->error(missing) end,
+{'EXIT',{badarg,_}}=(catch M:run(3,c,context,42)),{3,c}=erase(context),io:format("ok~n"),halt().

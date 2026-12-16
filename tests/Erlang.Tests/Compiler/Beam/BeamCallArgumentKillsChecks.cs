@@ -21959,6 +21959,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetiredMessages = "Retire a reused message input after building the tuple only on a terminal send.";
+
+    private static void VerifyRetiredMessages()
+    {
+        const string source = """
+            -module(retired_messages).
+            -export([run/4,keep/4]).
+            run(K,V,Context,Pid) ->
+                record_event(Context,K,V),
+                Pid ! {validate,K,V},
+                ok.
+            keep(K,V,Context,Pid) ->
+                record_event(Context,K,V),
+                Pid ! {validate,K,V},
+                K.
+            record_event(C,K,V) -> put(C,{K,V}).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "retired_messages.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == PutTuple && Value(Items(op, "Operands").First()) == 1)
+            || !body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 0)
+            || !Body("keep").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 1)
+            || Body("keep").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 0))
+        {
+            throw new InvalidOperationException(WrongRetiredMessages);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRetiredMessages);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29684,6 +29722,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDeadSpills();
         VerifyUnaryProjectedCalls();
         VerifyLengthChoice();
+        VerifyRetiredMessages();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
