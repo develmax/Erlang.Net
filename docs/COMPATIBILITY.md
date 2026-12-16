@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2454 checks the following behavior. Both fixture images exercise the checked call, effects, exact matches against integer and float values, wrong records, unknown selectors and both selected branches. Public ERTS checks a terminated local handle, badrecord and case_clause without a network connection. [Validation](validation/part-2454-projected-calls/README.md).
+
 Part 2453 checks the following behavior. Both images test duplicate keys, numeric equality, malformed rows, excluded keys, bad accumulators, a named function and a closure. ERTS return tracing on a local-only unsupported connection type checks all callback results without making a connection. [Validation](validation/part-2453-excluded-keys/README.md).
 
 Part 2452 checks the following behavior. Both images exercise three and fourteen tuple tags, an exported function and an escaped function. Badmatch values retain the original list and invalid tuple inputs still raise badarg. Local ERTS return tracing checks the private transformation from the public message callback using a terminated local process. No SSH connection is opened. [Validation](validation/part-2452-tuple-list-omission/README.md).

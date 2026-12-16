@@ -20254,6 +20254,59 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedCalls = "Defer the field load until after the producer and allocate only after tag dispatch.";
+
+    private static void VerifyProjectedCalls()
+    {
+        const string source = """
+            -module(projected_calls).
+            -export([lookup/1,finish/2]).
+            -record(ctx,{id,mode,name}).
+            lookup(X) ->
+                case get_item(X) of
+                    {found,P} ->
+                        note(key(open,X), "opened", [P], 8),
+                        case value(P) of
+                            {bad,{closed,P,absent}} -> {bad,removed};
+                            Any -> Any
+                        end;
+                    Other -> Other
+                end.
+            finish(X,S) ->
+                case S#ctx.mode of
+                    left ->
+                        note(key(a,S#ctx.name),"left",[X],5),
+                        erlang:erase(X);
+                    right ->
+                        note(key(b,S#ctx.name),"right",[X],7),
+                        value(X)
+                end.
+            get_item(X) -> erlang:get(X).
+            value(X) -> erlang:get(X).
+            key(K,T) -> {K,T}.
+            note(Key,Format,Values,T) -> put(latest,{Key,Format,Values,T}).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_calls.erl"));
+        var body = Body("finish");
+        if (!body.Any(op => Opcode(op) == SelectValue)
+            || body.Count(op => Opcode(op) == Allocate) != 2
+            || !body.Any(op => Opcode(op) == BadRecord)
+            || Body("lookup").Count(op => Opcode(op) == Return) != 2)
+        {
+            throw new InvalidOperationException(WrongProjectedCalls);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedCalls);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27944,6 +27997,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyListProducts();
         VerifyTupleSlice();
         VerifyTagOptions();
+        VerifyProjectedCalls();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

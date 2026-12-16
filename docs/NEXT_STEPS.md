@@ -1,5 +1,7 @@
 # Next steps
 
+Analyze the remaining multi-call and receive branches. [Validation](validation/part-2454-projected-calls/README.md).
+
 Inspect remaining copies and stack slots on checked effect paths. [Validation](validation/part-2453-excluded-keys/README.md).
 
 Group repeated tagged options and prove accumulator survival through the callback. [Validation](validation/part-2452-tuple-list-omission/README.md).

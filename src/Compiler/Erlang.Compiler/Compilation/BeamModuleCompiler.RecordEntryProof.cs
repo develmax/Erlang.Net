@@ -1000,6 +1000,236 @@ internal sealed partial class BeamModuleCompiler
         }
 
 
+        private sealed record ProjectedCallSequence(
+            Expr.Call Producer,
+            Term Key,
+            Expr Argument,
+            Expr.Call Effect,
+            Term Second,
+            Term Fourth,
+            Expr.Call Next
+        );
+
+        private ProjectedCallSequence? ReadProjectedCalls(Expr expression, Expr.Call next, Pattern.Variable data)
+        {
+            if (expression is not Expr.Call
+                {
+                    Arguments: [
+                    Expr.Call { Arguments: [var key, var argument] } producer,
+                    var second,
+                    Expr.List { Items: [Expr.Variable item], Tail: null },
+                    var fourth
+                ]
+                } effect
+                || item.Name != data.Name || !MatchesVariables(next.Arguments, data)
+                || !TryResolveOrdinaryCallTarget(producer, out var firstModule)
+                || !TryResolveOrdinaryCallTarget(effect, out var effectModule)
+                || !TryResolveOrdinaryCallTarget(next, out var nextModule)
+                || !TryFoldSourceConstant(key, out var leading)
+                || !TryFoldSourceConstant(second, out var a)
+                || !TryFoldSourceConstant(fourth, out var b))
+            {
+                return null;
+            }
+
+            return new ProjectedCallSequence(
+                producer with { Module = firstModule },
+                leading,
+                argument,
+                effect with { Module = effectModule },
+                a,
+                b,
+                next with { Module = nextModule }
+            );
+        }
+
+        // The payload is needed both inside a cons and in the following call.
+        // When it comes from a match, preserve the checked tuple across the
+        // producer and recycle its argument slot only after the producer returns.
+        private BeamSourceLocation EmitProjectedCalls(ProjectedCallSequence steps, BeamSourceLocation at, bool delayed)
+        {
+            int slot = delayed ? 1 : 0;
+            owner.EmitConstant(steps.Key, 0);
+            at = EmitBranchCall(steps.Producer, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            if (delayed)
+            {
+                owner.EmitTuplePart(
+                    0,
+                    1,
+                    slot,
+                    YRegisterTag,
+                    YRegisterTag
+                );
+            }
+
+            owner.instructions.WriteByte(PutList);
+            owner.Operand(YRegisterTag, slot);
+            owner.LiteralOperand(Nil.Value);
+            owner.Operand(XRegisterTag, 2);
+            owner.EmitConstant(steps.Fourth, 3);
+            owner.EmitConstant(steps.Second, 1);
+            if (delayed)
+            {
+                owner.EmitSlotKills([0]);
+            }
+
+            at = EmitBranchCall(steps.Effect, at);
+            ReloadOutgoingY(slot, 0);
+
+            return at;
+        }
+
+        private bool TryEmitSelectedRecordCalls(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable data, Pattern.Variable record],
+                    Body: Expr.Case { Value: Expr.RecordAccess { Value: Expr.Variable subject } field, Clauses: { Count: >= 2 } arms } decision
+                }] || !DistinctBindings(data, record) || subject.Name != record.Name)
+            {
+                return false;
+            }
+
+            var branches = new SortedDictionary<Atom, ProjectedCallSequence>(Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true)));
+            foreach (var arm in arms)
+            {
+                if (arm is not
+                    {
+                        Patterns: [Pattern.Literal { Value: Atom key }], Guard: null,
+                        Body: Expr.Sequence { Items: [var effect, Expr.Call tail] }
+                    }
+                    || ReadProjectedCalls(effect, tail, data) is not { Argument: Expr.RecordAccess { Value: Expr.Variable source } read } steps
+                    || source.Name != record.Name || read.Arity != field.Arity || read.Name != field.Name
+                    || read.Index == field.Index || !branches.TryAdd(key, steps))
+                {
+                    return false;
+                }
+            }
+
+            var labels = branches.Reverse().ToDictionary(pair => pair.Key, _ => Label());
+            int missing = Label();
+            int bad = Label();
+            owner.EmitRecordTest(
+                bad,
+                XRegisterTag,
+                1,
+                Term.A(field.Name),
+                field.Arity
+            );
+            owner.EmitTuplePart(1, field.Index, 2);
+            owner.EmitMembershipSelect(2, missing, branches.Select(pair => ((Term)pair.Key, labels[pair.Key])));
+            foreach (var (key, steps) in branches.Reverse())
+            {
+                Mark(labels[key]);
+                EmitFrameAllocation(2, 1);
+                SaveOutgoingX(0, 0);
+                owner.EmitTuplePart(1, ((Expr.RecordAccess)steps.Argument).Index, 1);
+                var at = EmitProjectedCalls(steps, location, false);
+                EmitBranchTail(steps.Next, 1, at);
+            }
+
+            Mark(missing);
+            owner.EmitLine(decision.SourceLine == 0 ? location : new BeamSourceLocation(decision.PreprocessorFile, decision.SourceLine));
+            owner.Op(CaseEnd, XRegisterTag, 2);
+            Mark(bad);
+            owner.Op(BadRecord, XRegisterTag, 1);
+
+            return true;
+        }
+
+        private bool TryEmitCheckedResultCalls(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input], Body: Expr.Case
+                    {
+                        Value: Expr.Call lookup, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom success }, Pattern.Variable data] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [var effect, Expr.Case
+                                {
+                                    Value: Expr.Call check, Clauses: [
+                                    {
+                                        Guard: null, Patterns: [Pattern.Tuple
+                                        {
+                                            Items: [Pattern.Literal { Value: Atom outer },
+                                Pattern.Tuple
+                                            {
+                                                Items: [Pattern.Literal { Value: Atom inner }, Pattern.Variable bound,
+                                    Pattern.Literal { Value: Atom reason }]
+                                            }]
+                                        }], Body: var result
+                                    },
+                                    { Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Variable unchanged }
+                        ]
+                                }]
+                            }
+                        },
+                        { Guard: null, Patterns: [Pattern.Variable failed], Body: Expr.Variable propagate }
+                ]
+                    }
+                }]
+                || !DistinctBindings(input, data, other) || !DistinctBindings(input, failed)
+                || bound.Name != data.Name || unchanged.Name != other.Name || propagate.Name != failed.Name
+                || !MatchesVariables(lookup.Arguments, input) || !TryResolveOrdinaryCallTarget(lookup, out var module)
+                || ReadProjectedCalls(effect, check, data) is not { Argument: Expr.Variable key } steps || key.Name != input.Name
+                || !TryFoldSourceConstant(result, out var answer))
+            {
+                return false;
+            }
+
+            int unchangedResult = Label();
+            EmitFrameAllocation(1, 2);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(0, 1);
+            var at = EmitBranchCall(lookup with { Module = module }, location);
+            SaveOutgoingX(0, 0);
+            owner.EmitRecordTest(
+                unchangedResult,
+                XRegisterTag,
+                0,
+                success,
+                2
+            );
+            ReloadOutgoingY(1, 1);
+            owner.EmitSlotKills([1]);
+            at = EmitProjectedCalls(steps, at, true);
+            EmitBranchCall(steps.Next, at);
+
+            // The literal column precedes the equality with the outer binding.
+            // Leave X0 untouched until every check succeeds.
+            owner.EmitRecordTest(
+                unchangedResult,
+                XRegisterTag,
+                0,
+                outer,
+                2
+            );
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitRecordTest(
+                unchangedResult,
+                XRegisterTag,
+                1,
+                inner,
+                3
+            );
+            owner.EmitTuplePart(1, 2, 2);
+            owner.EmitAtomTest(2, reason.Name, unchangedResult);
+            owner.EmitTuplePart(1, 1, 1);
+            owner.Op(ExactEqualTest, LabelTag, unchangedResult);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 1);
+            owner.EmitConstant(answer, 0);
+            owner.EmitFrameReturn(2);
+            Mark(unchangedResult);
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
         private bool TryEmitProjectedEffects(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
@@ -1008,7 +1238,9 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            return TryEmitEffectCursor(function)
+            return TryEmitSelectedRecordCalls(function)
+                || TryEmitCheckedResultCalls(function)
+                || TryEmitEffectCursor(function)
                 || TryEmitReturningDiagnostic(function)
                 || TryEmitForwardedTupleEffect(function, failure)
                 || TryEmitProjectedEffectDispatch(function, failure);
@@ -3197,7 +3429,7 @@ internal sealed partial class BeamModuleCompiler
                 && early.Body is Expr.RecordUpdate
                 {
                     Value: Expr.Variable baseValue, Fields: [
-                        { Index: var queue, Value: Expr.List { Items: [Expr.Variable added], Tail: Expr.Variable previous } }]
+                    { Index: var queue, Value: Expr.List { Items: [Expr.Variable added], Tail: Expr.Variable previous } }]
                 } delay
                 && baseValue.Name == prior.Name && delay.Name == tag.Name && delay.Arity == fields.Count
                 && queue > count && before[queue] is Pattern.Variable queued && queued.Name == previous.Name

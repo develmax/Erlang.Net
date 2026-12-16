@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2454. disconnect/1 terminate/2 now match in the normalized comparison. [Validation](validation/part-2454-projected-calls/README.md).
+
 Part 2453. '-init/3-fun-0-'/2 now matches in the normalized comparison. [Validation](validation/part-2453-excluded-keys/README.md).
 
 Part 2452. mod/1 now matches in the normalized comparison. [Validation](validation/part-2452-tuple-list-omission/README.md).
