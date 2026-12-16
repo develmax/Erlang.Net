@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2459 matched 414/679 normalized functions, 1/24 files plus 31/31 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2459-column-tails/README.md).
+
 Part 2458 matched 413/679 normalized functions, 1/24 files plus 172/172 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2458-saved-products/README.md).
 
 Part 2457 matched 412/679 normalized functions, 1/24 files plus 15/15 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2457-record-replacements/README.md).

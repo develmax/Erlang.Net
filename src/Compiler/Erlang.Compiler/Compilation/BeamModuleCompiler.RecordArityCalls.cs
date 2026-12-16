@@ -173,12 +173,227 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private sealed record ColumnTail(
+            Atom Tag,
+            int Width,
+            int[] Fields,
+            int Empty,
+            Expr.Call Target
+        );
+
+        private ColumnTail? ReadColumnTail(Clause clause)
+        {
+            if (clause is not { Guard: null, Patterns: [Erlang.Pattern.Tuple row], Body: Expr.Call call }
+                || !HasTupleTag(row, out var tag) || !BindColumnCall(ref call)
+                || call.Arguments.Count is < 1 or > 3)
+            {
+                return null;
+            }
+
+            int empty = 0;
+            var names = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int index = 1; index < row.Items.Count; index++)
+            {
+                var pattern = row.Items[index];
+                if (IsEffectWildcard(pattern))
+                {
+                    continue;
+                }
+
+                if (empty == 0 && IsEmptyListPattern(pattern))
+                {
+                    empty = index;
+                }
+                else if (pattern is not Erlang.Pattern.Variable field || IsWildcard(field) || !names.TryAdd(field.Name, index))
+                {
+                    return null;
+                }
+            }
+
+            var fields = new List<int>();
+            foreach (var argument in call.Arguments)
+            {
+                if (argument is not Expr.Variable input || !names.Remove(input.Name, out int index))
+                {
+                    return null;
+                }
+                fields.Add(index);
+            }
+
+            return names.Count == 0 ? new ColumnTail(
+                tag,
+                row.Items.Count,
+                fields.ToArray(),
+                empty,
+                call
+            ) : null;
+        }
+
+        // In each arity partition a field common to all tags can be
+        // projected before dispatch. Delay other reads to their first use.
+        private bool TryEmitColumnTails(FunctionDefinition function, int failure)
+        {
+            if (function.Arity != 1 || function.IsInlineFailure || !CanUseEntryTypeFacts())
+            {
+                return false;
+            }
+
+            var rows = new List<ColumnTail>();
+            foreach (var clause in function.Clauses)
+            {
+                if (ReadColumnTail(clause) is not { } row)
+                {
+                    return false;
+                }
+                rows.Add(row);
+            }
+
+            var groups = rows.GroupBy(row => row.Width).OrderBy(group => group.Key).ToArray();
+            if (groups.Length < 2 || !groups.Any(group => group.Count() > 1))
+            {
+                return false;
+            }
+
+            var cases = new Dictionary<int, Action>();
+            var single = new Dictionary<int, ColumnTail>();
+            foreach (var group in groups)
+            {
+                if (group.Count() == 1 && group.First() is { Fields: [_], Empty: 0 } forward)
+                {
+                    single.Add(group.Key, forward);
+                }
+                else if (PlanColumnAlternatives(group.ToArray(), failure) is { } emit)
+                {
+                    cases.Add(group.Key, emit);
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            // Only local tail transfers lack a call-site line. Their complete
+            // continuation is identical when the projection and target agree.
+            var shared = single.Values.Where(row => row.Target.Module is null)
+                .GroupBy(row => (row.Fields[0], row.Target.Function))
+                .Where(group => group.Count() > 1)
+                .ToDictionary(group => group.Key, group => (Width: group.Min(row => row.Width), Join: Label()));
+            var arms = groups.Select(group => (Width: group.Key, Label: Label())).ToArray();
+            owner.EmitTupleArityDispatch(failure, arms);
+            foreach (var (width, label) in arms.Reverse())
+            {
+                Mark(label);
+                if (cases.TryGetValue(width, out var emit))
+                {
+                    emit();
+                    continue;
+                }
+
+                var row = single[width];
+                owner.EmitTuplePart(0, 0, 1);
+                owner.EmitAtomTest(1, row.Tag.Name, failure);
+                int field = row.Fields[0];
+                if (row.Target.Module is null && shared.TryGetValue((field, row.Target.Function), out var join))
+                {
+                    if (join.Width != width)
+                    {
+                        JumpTo(join.Join);
+                        continue;
+                    }
+                    Mark(join.Join);
+                }
+
+                owner.EmitTuplePart(0, field, 0);
+                EmitPreparedTail(row.Target, location);
+            }
+
+            return true;
+        }
+
+        private Action? PlanColumnAlternatives(ColumnTail[] rows, int failure)
+        {
+            var byTag = rows.GroupBy(row => row.Tag).OrderBy(group => group.Key,
+                Comparer<Atom>.Create((a, b) => TermOrder.Compare(a, b, exact: true))).ToArray();
+            if (byTag.Length < 2)
+            {
+                return null;
+            }
+
+            int common = 0;
+            foreach (var group in byTag)
+            {
+                int field;
+                if (group.ToArray() is [{ Fields: [var column], Empty: 0 }])
+                {
+                    field = column;
+                }
+                else if (group.ToArray() is [
+                { Fields: [var last], Empty: > 0 } one,
+                { Fields: [var middle, var end], Empty: > 0 } two,
+                { Fields: [var first, var next, var final], Empty: 0 }]
+                    && one.Empty == middle && two.Empty == first && last == end && last == final && next == middle)
+                {
+                    field = middle;
+                }
+                else
+                {
+                    return null;
+                }
+
+                if (common != 0 && common != field)
+                {
+                    return null;
+                }
+                common = field;
+            }
+
+            return () =>
+            {
+                var labels = byTag.Reverse().ToDictionary(group => group.Key, _ => Label());
+                owner.EmitTuplePart(0, 0, 1);
+                owner.EmitTuplePart(0, common, 2);
+                owner.EmitMembershipSelect(1, failure, byTag.Select(group => ((Term)group.Key, labels[group.Key])));
+                foreach (var group in byTag.Reverse())
+                {
+                    Mark(labels[group.Key]);
+                    var arms = group.ToArray();
+                    if (arms.Length == 1)
+                    {
+                        owner.MoveToX0(XRegisterTag, 2);
+                        EmitPreparedTail(arms[0].Target, location);
+                        continue;
+                    }
+
+                    int second = Label();
+                    int third = Label();
+                    owner.EmitTuplePart(0, arms[0].Fields[0], 1);
+                    owner.EmitNilTest(XRegisterTag, 2, second);
+                    owner.MoveToX0(XRegisterTag, 1);
+                    EmitPreparedTail(arms[0].Target, location);
+                    Mark(second);
+                    owner.EmitTuplePart(0, arms[1].Empty, 0);
+                    owner.EmitNilTest(XRegisterTag, 0, third);
+                    owner.MoveToX0(XRegisterTag, 2);
+                    EmitPreparedTail(arms[1].Target, location);
+                    Mark(third);
+                    owner.Op(Swap, XRegisterTag, 1);
+                    owner.Operand(XRegisterTag, 2);
+                    EmitPreparedTail(arms[2].Target, location);
+                }
+            };
+        }
+
         private bool TryEmitRecordArityCalls(FunctionDefinition function, int failure)
         {
             if (!CanEmitClosedTryTuple(function) || function.Clauses.Count < 2
                 || function.Arity >= FirstReservedXRegister)
             {
                 return false;
+            }
+
+            if (TryEmitColumnTails(function, failure))
+            {
+                return true;
             }
 
             var branches = new SortedDictionary<int, (Atom Tag, Action Emit)>();

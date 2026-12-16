@@ -20508,6 +20508,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongColumnTails = "Share equal tail calls across tuple arities and defer optional field loads to their owning branches.";
+
+    private static void VerifyColumnTails()
+    {
+        const string source = """
+            -module(column_tails).
+            -export([run/1]).
+            run({wide,X,_,_,_}) -> run(X);
+            run({narrow,X,_}) -> run(X);
+            run({step,_,X,_}) -> run(X);
+            run({key,_,[],N}) -> out(N);
+            run({key,[],M,N}) -> out(M,N);
+            run({key,A,M,N}) -> out(A,M,N).
+            out(N) -> {one,N}.
+            out(M,N) -> {two,M,N}.
+            out(A,M,N) -> {three,A,M,N}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "column_tails.erl"));
+        var body = Body("run");
+        if (body.Any(op => Opcode(op) == Allocate)
+            || !body.Any(op => Opcode(op) == SelectValue)
+            || !body.Any(op => Opcode(op) == Swap)
+            || body.Count(op => Opcode(op) == TailLocalCall) != 5)
+        {
+            throw new InvalidOperationException(WrongColumnTails);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongColumnTails);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28203,6 +28241,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPredicateScan();
         VerifyRecordUpdates();
         VerifySavedProducts();
+        VerifyColumnTails();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

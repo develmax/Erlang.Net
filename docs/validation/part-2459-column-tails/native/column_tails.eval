@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=column_tails,{module,M}=code:load_abs(filename:rootname(File)),
+{one,x}=M:run({key,a,[],x}),{one,y}=M:run({key,[],[],y}),
+{two,m,z}=M:run({narrow,{wide,{key,[],m,z},3,4,5},tag}),
+{three,p,q,r}=M:run({step,discard,{key,p,q,r},another}),
+lists:foreach(fun(Input)->{'EXIT',{function_clause,_}}=(catch M:run(Input)) end,[none,{key},{key,m,x},{unknown,1,2,3},{wide,1,2,3}]),
+io:format("ok~n"),halt().
