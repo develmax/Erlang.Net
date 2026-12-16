@@ -310,7 +310,7 @@ internal sealed partial class BeamModuleCompiler
             int step = Label();
             int advance = Label();
             owner.Op(ExactEqualTest, LabelTag, step);
-            owner.EmitTypedRegister(0, MatchableTypeBits);
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
             owner.LiteralOperand(new BitString([]));
             owner.MoveToX0(XRegisterTag, 2);
             EmitPreparedTail(plan.Finish, location);

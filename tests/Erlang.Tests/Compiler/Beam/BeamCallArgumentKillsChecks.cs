@@ -21054,6 +21054,7 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongScanUnit = "Keep the proven binary unit at the empty scan test across byte-aligned back edges.";
     private const string WrongModeScans = "Retain a match context only for private scans with nonempty mode seeds and materialize the tail at termination.";
 
     private static void VerifyModeScans()
@@ -21093,6 +21094,16 @@ internal static class BeamCallArgumentKillsChecks
             take(<<>>,_Mode,_Acc) -> throw(incomplete).
             """;
         var code = Code(CodeGeneration.CompileBeamModule(source, "mode_scans.erl"));
+        var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+        var types = Items(table, "Entries").ToArray();
+        var empty = Body("scan").First(op => Opcode(op) == ExactEqualTest);
+        var sourceOperand = Items(empty, "Operands").ElementAt(1);
+        if (Property(sourceOperand, "TypeIndex") is not int index
+            || (byte)Property(types[index], "SizeUnit") != BitSyntaxDefaults.BinaryUnit)
+        {
+            throw new InvalidOperationException(WrongScanUnit);
+        }
+
         var body = Body("read");
         if (!body.Any(op => Opcode(op) == StartBinaryMatchKnown)
             || !body.Any(op => Opcode(op) == GetBinaryTail)
@@ -21229,6 +21240,61 @@ internal static class BeamCallArgumentKillsChecks
         {
             var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
                 ?? throw new InvalidOperationException(WrongBinaryColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongOptionRecords = "Dispatch key rows before allocating and keep the original pair available on rejection.";
+
+    private static void VerifyOptionRecords()
+    {
+        const string source = """
+            -module(option_records).
+            -record(state,{a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q}).
+            -export([run/2]).
+            run([{K,V}|T], S) when is_record(S,state) ->
+                case K of
+                    flag ->
+                        case V of true -> run(T,S#state{a=V});
+                                  false -> run(T,S#state{a=V});
+                                  _ -> exit({invalid,{K,V}})
+                        end;
+                    size ->
+                        if V =:= any -> run(T,S#state{b=V});
+                           is_integer(V),V>0 -> run(T,S#state{b=V});
+                           true -> exit({invalid,{K,V}})
+                        end;
+                    kind ->
+                        if V =:= 0; V =:= small -> run(T,S#state{c=small});
+                           V =:= 1; V =:= large -> run(T,S#state{c=large});
+                           true -> exit({invalid,{K,V}})
+                        end;
+                    id ->
+                        if is_atom(V) -> run(T,S#state{d=V});
+                           true -> exit({invalid,{K,V}})
+                        end;
+                    _ -> exit({invalid,{K,V}})
+                end;
+            run([], S) when is_record(S,state) -> S;
+            run(Bad,S) when is_record(S,state) -> exit({invalid,Bad}).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "option_records.erl"));
+        var body = Body("run");
+        if (body.Any(op => Opcode(op) == Allocate || Opcode(op) == AllocateHeap)
+            || body.Count(op => Opcode(op) == SelectValue) != 2
+            || body.Count(op => Opcode(op) == UpdateRecord) != 7
+            || body.Count(op => Opcode(op) == IsTaggedTuple) != 3)
+        {
+            throw new InvalidOperationException(WrongOptionRecords);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongOptionRecords);
             int first = (int)Property(fn, "FirstInstructionIndex");
             int end = (int)Property(fn, "EndInstructionIndex");
 
@@ -28945,6 +29011,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyModeScans();
         VerifyTaggedBits();
         VerifyBinaryColumns();
+        VerifyOptionRecords();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

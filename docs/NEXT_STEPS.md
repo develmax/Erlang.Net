@@ -1,5 +1,7 @@
 # Next steps
 
+Re-rank the remaining candidate functions by their earliest common difference. [Validation](validation/part-2473-record-options/README.md).
+
 Factor guarded option folds with shared failure and record update tails. [Validation](validation/part-2472-binary-columns/README.md).
 
 Group fixed width binary prefixes before decoding branch suffixes. [Validation](validation/part-2471-tagged-bits/README.md).

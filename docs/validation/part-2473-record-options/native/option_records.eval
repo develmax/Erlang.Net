@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=option_records,{module,M}=code:load_abs(filename:rootname(File)),
+S=list_to_tuple([state|lists:duplicate(17,undefined)]),
+S=M:run([],S),R=M:run([{flag,true},{size,any},{kind,0},{id,example},{flag,false},{size,8}],S),
+[state,false,8,small,example|_]=tuple_to_list(R),
+large=element(4,M:run([{kind,large}],S)),
+lists:foreach(fun(V)->{'EXIT',{invalid,V}}=(catch M:run([V],S)) end,[{flag,1},{size,0},{size,1.0},{kind,0.0},{id,7},{unknown,true}]),
+{'EXIT',{invalid,[bad]}}=(catch M:run([bad],S)),{'EXIT',{invalid,bad}}=(catch M:run([{size,5}|bad],S)),
+{'EXIT',{function_clause,_}}=(catch M:run([{flag,true}],{})),
+io:format("ok~n"),halt().

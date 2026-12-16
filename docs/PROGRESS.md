@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2473 matched 435/679 normalized functions, 3/24 files plus 52/52 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2473-record-options/README.md).
+
 Part 2472 matched 434/679 normalized functions, 2/24 files plus 6/6 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2472-binary-columns/README.md).
 
 Part 2471 matched 433/679 normalized functions, 2/24 files plus 1/1 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2471-tagged-bits/README.md).
