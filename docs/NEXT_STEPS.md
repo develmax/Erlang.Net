@@ -1,5 +1,7 @@
 # Next steps
 
+Propagate bounded integer facts to the next dispatch and reuse the expression planner. [Validation](validation/part-2466-divided-ranges/README.md).
+
 Propagate integer intervals through masking, division and remainder. [Validation](validation/part-2465-guarded-codes/README.md).
 
 Extend caller facts to fixed-width binary extractions and masked arithmetic. [Validation](validation/part-2464-offset-argument/README.md).

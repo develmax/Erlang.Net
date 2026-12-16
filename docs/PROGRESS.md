@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2466 matched 424/679 normalized functions, 2/24 files plus 4/4 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2466-divided-ranges/README.md).
+
 Part 2465 matched 422/679 normalized functions, 2/24 files plus 9/9 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2465-guarded-codes/README.md).
 
 Part 2464 matched 420/679 normalized functions, 2/24 files plus 20/20 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2464-offset-argument/README.md).

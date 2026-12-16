@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2466. code_character/1 and int16_to_hex/1 now match in the normalized comparison. [Validation](validation/part-2466-divided-ranges/README.md).
+
 Part 2465. decode_error_code/1, encode_error_code/1 now match in the normalized comparison. [Validation](validation/part-2465-guarded-codes/README.md).
 
 Part 2464. create_flex_panel/2 now matches in the normalized comparison. [Validation](validation/part-2464-offset-argument/README.md).

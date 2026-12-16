@@ -20855,6 +20855,71 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDividedRanges = "Split proven quotient and remainder intervals before combining integer offsets.";
+
+    private static void VerifyDividedRanges()
+    {
+        const string source = """
+            -module(divided_ranges).
+            -export([run/1, direct/1, unknown/1, capture/0]).
+            run(I) ->
+                X = (I bsr 6) band 63,
+                Y = I band 63,
+                [emit(X div 8),emit(X rem 8),emit(Y div 8),emit(Y rem 8)].
+            emit(V) when V < 4 -> 40 + V;
+            emit(V) -> 90 + (V - 4).
+            direct(I) -> [alternate((I band 31) div 4),alternate((I band 15) rem 5)].
+            alternate(V) when V < 3 -> 10 + V;
+            alternate(V) -> 32 + (V - 3).
+            unknown(V) when V < 4 -> 40 + V;
+            unknown(V) -> 90 + (V - 4).
+            capture() -> fun escape/1.
+            escape(V) when V < 4 -> 40 + V;
+            escape(V) -> 90 + (V - 4).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "divided_ranges.erl"));
+        var body = Body("emit");
+        if (Body("run").Any(op => Opcode(op) == TrimFrame)
+            || Body("run").Count(op => Opcode(op) == GcBifTwo) != 7
+            || !Bounded(body, 3) || !Bounded(Body("alternate"), 2)
+            || Body("unknown").Any(op => Opcode(op) == IsGreaterOrEqual)
+            || Body("escape").Any(op => Opcode(op) == IsGreaterOrEqual))
+        {
+            throw new InvalidOperationException(WrongDividedRanges);
+        }
+
+        bool Bounded(object[] instructions, long split)
+        {
+            if (instructions.Count(op => Opcode(op) == IsGreaterOrEqual) != 1
+                || instructions.Count(op => Opcode(op) == GcBifTwo) != 2)
+            {
+                return false;
+            }
+
+            var table = Call(Type("BeamTypeTableReader"), "Read", Property(code, "Structure"));
+            var types = Items(table, "Entries").ToArray();
+            var operands = instructions.Where(op => Opcode(op) == GcBifTwo)
+                .Select(op => Items(op, "Operands").ElementAt(3)).ToArray();
+
+            return Property(operands[0], "TypeIndex") is int first
+                && Property(operands[1], "TypeIndex") is int second
+                && (long)Property(types[first], "Minimum") == 0
+                && (long)Property(types[first], "Maximum") == split
+                && (long)Property(types[second], "Minimum") == split + 1
+                && (long)Property(types[second], "Maximum") == 7;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDividedRanges);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28557,6 +28622,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOutgoingValues();
         VerifyOffsetArgument();
         VerifyGuardedCodes();
+        VerifyDividedRanges();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

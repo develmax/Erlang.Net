@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2466 checks the following behavior. The fixture sweeps 4098 inputs, two masks, two divisors, open and escaped functions, negative and floating values and arithmetic failure. Windows ERTS formats eight-field host values including alphabetic digits and zero fields. [Validation](validation/part-2466-divided-ranges/README.md).
+
 Part 2465 checks the following behavior. The fixture checks every byte, a wider input, open calls, strict integer checks and both failure edges. Paired Windows ERTS calls round-trip known codes, unknown codes and the maximum through the public message functions and check exceptions for invalid terms. [Validation](validation/part-2465-guarded-codes/README.md).
 
 Part 2464 checks the following behavior. The fixture checks distinct finite bounds on addition and subtraction, exported and escaped parameters, floating input and a failing arithmetic operation. The release module ran its code-change and termination callbacks without a graphical session. The private UI function was compared by disassembly only. [Validation](validation/part-2464-offset-argument/README.md).

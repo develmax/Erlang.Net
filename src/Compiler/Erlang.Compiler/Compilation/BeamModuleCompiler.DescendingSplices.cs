@@ -208,12 +208,309 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        // Multi-use masks survive a sequence of calls. Their intervals end
+        // at the last div/rem, before the previous X0 result needs a home.
+        // Allocate that result from the high end of the available Y slots.
+        private bool TryEmitMaskedCallList(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Clauses.Count is < 1 or > 2
+                || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable a, Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.BitwiseAnd, Left: Expr.Binary
+                                {
+                                    Operator: ErlangOperators.ShiftRight,
+                                    Left: Expr.Variable value, Right: Expr.Literal { Value: Integer amount }
+                                } shift, Right: var first
+                            } high
+                        },
+                        Expr.Match
+                        {
+                            Pattern: Erlang.Pattern.Variable b, Value: Expr.Binary
+                            {
+                                Operator: ErlangOperators.BitwiseAnd, Left: Expr.Variable same, Right: var second
+                            } low
+                        },
+                        Expr.List { Tail: null } list]
+                    }
+                }
+                || !DistinctBindings(input, a, b) || value.Name != input.Name || same.Name != input.Name
+                || !ReadBound(first, out long highMask) || highMask < 0 || !ReadBound(second, out long lowMask) || lowMask < 0
+                || list.Items.Count < 3 || list.Items.Count >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            var steps = new List<(Expr.Call Call, Expr.Binary Op, Integer Divisor, int Field)>();
+            int[] last = [-1, -1];
+            foreach (var item in list.Items)
+            {
+                if (item is not Expr.Call
+                    {
+                        Arguments: [Expr.Binary
+                        {
+                            Operator: ErlangOperators.IntegerDivide or ErlangOperators.Remainder,
+                            Left: Expr.Variable source, Right: Expr.Literal { Value: Integer divisor }
+                        } op]
+                    } call
+                    || !BindActionCall(ref call) || call.Module is not null || divisor.Value <= 0
+                    || source.Name != a.Name && source.Name != b.Name)
+                {
+                    return false;
+                }
+
+                int field = source.Name == a.Name ? 0 : 1;
+                last[field] = steps.Count;
+                steps.Add((call, op, divisor, field));
+            }
+
+            if (last.Any(position => position < 0))
+            {
+                return false;
+            }
+
+            if (function.Clauses.Count == 2)
+            {
+                if (function.Clauses[0] is not { Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Integer key }], Body: var terminal }
+                    || !AttributeLiteral.TryNormalizeConstant(terminal, out var output))
+                {
+                    return false;
+                }
+
+                int retry = Label();
+                owner.Op(ExactEqualTest, LabelTag, retry);
+                owner.Operand(XRegisterTag, 0);
+                owner.LiteralOperand(key);
+                owner.EmitLiteralReturn(output);
+                Mark(retry);
+            }
+
+            var at = location;
+            owner.EmitArithmeticLine(shift.SourceLine, ref at);
+            EmitCheckedArithmetic(shift.Operator, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(amount);
+            owner.Operand(XRegisterTag, 1);
+
+            int frame = steps.Count - 1;
+            EmitFrameAllocation(2, frame);
+            EmitFrameInitialization(0, frame);
+            int[] inputs = [frame - 1, frame - 2];
+            long[] masks = [highMask, lowMask];
+            for (int i = 0; i < inputs.Length; i++)
+            {
+                var mask = i == 0 ? high : low;
+                owner.EmitArithmeticLine(mask.SourceLine, ref at);
+                EmitCheckedArithmetic(mask.Operator, inputs.Length - i);
+                owner.EmitTypedRegister(inputs.Length - i - 1, IntegerTypeBits);
+                owner.LiteralOperand(Term.I(masks[i]));
+                owner.Operand(YRegisterTag, inputs[i]);
+            }
+
+            var free = new SortedSet<int>(Enumerable.Range(0, frame - inputs.Length));
+            var results = new List<int>();
+            for (int i = 0; i < steps.Count; i++)
+            {
+                var step = steps[i];
+                int source = inputs[step.Field];
+                int target = i == 0 ? 0 : 1;
+                owner.EmitArithmeticLine(step.Op.SourceLine, ref at);
+                EmitCheckedArithmetic(step.Op.Operator, target);
+                owner.EmitTypedRegister(
+                    source,
+                    IntegerTypeBits,
+                    0,
+                    masks[step.Field],
+                    registerTag: YRegisterTag
+                );
+                owner.LiteralOperand(step.Divisor);
+                owner.Operand(XRegisterTag, target);
+                if (last[step.Field] == i)
+                {
+                    free.Add(source);
+                }
+
+                if (i != 0)
+                {
+                    int slot = free.Max;
+                    free.Remove(slot);
+                    results.Add(slot);
+                    SaveOutgoingX(0, slot);
+                    owner.MoveToX0(XRegisterTag, target);
+                }
+
+                at = EmitBranchCall(step.Call, at);
+            }
+
+            EmitOwnedRecordHeap(steps.Count * ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            foreach (int slot in results.AsEnumerable().Reverse())
+            {
+                EmitBranchCons(() => owner.Operand(YRegisterTag, slot), 0, 0);
+            }
+
+            owner.EmitFrameReturn(frame);
+
+            return true;
+        }
+
+        // Join the intervals on the successful div/rem edges. A mask bounds
+        // its result even when the operand itself has no static type. A zero
+        // divisor and any unknown incoming edge stop the proof.
+        private long? ReadDividedArgumentLimit(FunctionDefinition function)
+        {
+            var key = (function.Name, function.Arity);
+            var calls = owner.atomCallSites ??= IndexAtomCallSites();
+            if (owner.exportedFunctions.Contains(key) || calls.Indirect.Contains(key)
+                || !calls.Direct.TryGetValue(key, out var sites))
+            {
+                return null;
+            }
+
+            long? limit = null;
+            foreach (var site in sites)
+            {
+                if (site.InNestedScope || owner.IsDeclaredNative((site.Caller.Name, site.Caller.Arity))
+                    || site.Call.Arguments is not [Expr.Binary
+                    {
+                        Operator: ErlangOperators.IntegerDivide or ErlangOperators.Remainder,
+                        Left: var source, Right: var divisor
+                    } operation]
+                    || !ReadBound(divisor, out long by) || by <= 0)
+                {
+                    return null;
+                }
+
+                var input = source is Expr.Variable variable ? FindPriorAtomBinding(site, variable.Name) : source;
+                if (input is not Expr.Binary { Operator: ErlangOperators.BitwiseAnd } mask
+                    || !ReadBound(mask.Right, out long max) && !ReadBound(mask.Left, out max) || max < 0)
+                {
+                    return null;
+                }
+
+                long upper = operation.Operator == ErlangOperators.IntegerDivide ? max / by : by - 1;
+                limit = Math.Max(limit ?? 0, upper);
+            }
+
+            return limit;
+        }
+
+        // Reassociate additions only after proving the source integral.
+        // On an open numeric domain rounding can make reassociation visible.
+        private bool TryEmitBoundedOffsets(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Clauses is not [
+                {
+                    Patterns: [Erlang.Pattern.Variable first], Guard: Expr.Binary
+                    {
+                        Operator: ErlangOperators.Less, Left: Expr.Variable test, Right: var bound
+                    }, Body: Expr.Binary left
+                },
+                { Patterns: [Erlang.Pattern.Variable second], Guard: null, Body: Expr.Binary right }]
+                || IsWildcard(first) || IsWildcard(second) || first.Name != test.Name
+                || !ReadBound(bound, out long threshold) || threshold <= 0
+                || ReadOffset(left, first.Name) is not { } lowOffset || ReadOffset(right, second.Name) is not { } highOffset
+                || ReadDividedArgumentLimit(function) is not long upper || threshold > upper)
+            {
+                return false;
+            }
+
+            int next = Label();
+            owner.Op(IsGreaterOrEqual, LabelTag, next);
+            owner.LiteralOperand(Term.I(threshold - 1));
+            owner.EmitTypedRegister(
+                0,
+                IntegerTypeBits,
+                0,
+                upper
+            );
+            EmitOffset(
+                left,
+                0,
+                threshold - 1,
+                lowOffset
+            );
+            Mark(next);
+            EmitOffset(
+                right,
+                threshold,
+                upper,
+                highOffset
+            );
+
+            return true;
+
+            void EmitOffset(
+                Expr.Binary expression,
+                long min,
+                long max,
+                long delta
+            )
+            {
+                var at = location;
+                owner.EmitArithmeticLine(expression.SourceLine, ref at);
+                owner.Op(GcBifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.Plus, 2));
+                owner.EmitTypedRegister(
+                    0,
+                    IntegerTypeBits,
+                    min,
+                    max
+                );
+                owner.LiteralOperand(Term.I(delta));
+                owner.Operand(XRegisterTag, 0);
+                owner.instructions.WriteByte(Return);
+            }
+
+            static long? ReadOffset(Expr expression, string name)
+            {
+                if (expression is Expr.Variable input && input.Name == name)
+                {
+                    return 0;
+                }
+
+                if (expression is not Expr.Binary { Operator: ErlangOperators.Plus or ErlangOperators.Minus } operation)
+                {
+                    return null;
+                }
+
+                var source = operation.Left;
+                if (!ReadBound(operation.Right, out long amount))
+                {
+                    if (operation.Operator != ErlangOperators.Plus || !ReadBound(operation.Left, out amount))
+                    {
+                        return null;
+                    }
+
+                    source = operation.Right;
+                }
+
+                if (ReadOffset(source, name) is not long initial)
+                {
+                    return null;
+                }
+
+                System.Numerics.BigInteger value = initial;
+                value = operation.Operator == ErlangOperators.Plus ? value + amount : value - amount;
+
+                return value >= long.MinValue && value <= long.MaxValue ? (long)value : null;
+            }
+        }
+
         // Convert strict comparisons only after an integer guard. The
         // predecessor's failed lower bound refines the next range's upper
         // bound. An upper-bound miss cannot enter any later, lower range.
         private bool TryEmitGuardedIntegerRanges(FunctionDefinition function)
         {
-            if (TryEmitGuardedIdentityTable(function))
+            if (TryEmitGuardedIdentityTable(function) || TryEmitBoundedOffsets(function) || TryEmitMaskedCallList(function))
             {
                 return true;
             }

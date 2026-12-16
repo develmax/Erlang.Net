@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=tftp_lib,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun({Int,Code})->Bytes = <<0,5,Int:16,"sample",0>>,Msg=M:decode_msg(Bytes),
+{tftp_msg_error,Code,"sample",_}=Msg,Bytes=iolist_to_binary(M:encode_msg(Msg)) end,
+[{0,undef},{1,enoent},{2,eacces},{3,enospc},{4,badop},{5,badblk},{6,eexist},{7,baduser},{8,badopt},{9,9},{65535,65535}]),
+lists:foreach(fun(X)->{'EXIT',{{case_clause,X},_}}=(catch M:encode_msg({tftp_msg_error,X,"bad",undefined})) end,[wrong,-1,65536,1.0]),
+"0001::0009::000A::000F::0010::00FF::ABCD::FFFF"=lists:flatten(M:host_to_string({1,9,10,15,16,255,43981,65535})),
+"0::0::0::0::0::0::0::0001"=lists:flatten(M:host_to_string({0,0,0,0,0,0,0,1})),
+io:format("ok~n"),halt().
