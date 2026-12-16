@@ -1,5 +1,7 @@
 # Next steps
 
+Track continuation slots and length ranges through guarded arms. [Validation](validation/part-2515-length-paths/README.md).
+
 Inspect selector lifetimes at joins with additional constructors. [Validation](validation/part-2514-cons-arms/README.md).
 
 Inspect remaining constructor lifetimes and branch sharing. [Validation](validation/part-2513-projected-arms/README.md).

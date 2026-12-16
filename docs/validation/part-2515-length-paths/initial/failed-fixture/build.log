@@ -1,0 +1,23 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/next-probe/length_path.erl:2:21: syntax error before: '/'
+%    2| -export([run/1,maybe/2,wrapped/1]).
+%     |                     ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/next-probe/length_path.erl:8:1: syntax error before: 'maybe'
+%    8| maybe(Flag,V) ->
+%     | ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/next-probe/length_path.erl:3:1: Warning: function run/1 is unused
+%    3| run(V) ->
+%     | ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/next-probe/length_path.erl:12:1: Warning: function wrapped/1 is unused
+%   12| wrapped(V) ->
+%     | ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/next-probe/length_path.erl:15:1: Warning: function pack/1 is unused
+%   15| pack(X) -> {item,X}.
+%     | ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/next-probe/length_path.erl:16:1: Warning: function send/2 is unused
+%   16| send(N,L) -> {N,L}.
+%     | ^

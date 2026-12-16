@@ -1,0 +1,327 @@
+{
+  "Tests": [
+    {
+      "Name": "compiler/beam/inherits-proper-list-entry-facts-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 709
+    },
+    {
+      "Name": "compiler/beam/lifts-comprehensions-with-bound-append-tails",
+      "Status": "Passed",
+      "Milliseconds": 9806
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-adjacent-guard-filters",
+      "Status": "Passed",
+      "Milliseconds": 818
+    },
+    {
+      "Name": "compiler/beam/localizes-a-checked-list-guard-frame",
+      "Status": "Passed",
+      "Milliseconds": 671
+    },
+    {
+      "Name": "compiler/beam/lifts-relaxed-list-pattern-generators",
+      "Status": "Passed",
+      "Milliseconds": 241
+    },
+    {
+      "Name": "compiler/beam/lifts-constructed-list-generator-inputs",
+      "Status": "Passed",
+      "Milliseconds": 254
+    },
+    {
+      "Name": "compiler/beam/lifts-strict-list-generators-with-ordered-siblings",
+      "Status": "Passed",
+      "Milliseconds": 345
+    },
+    {
+      "Name": "compiler/beam/lifts-relaxed-tuple-generator-aliases",
+      "Status": "Passed",
+      "Milliseconds": 152
+    },
+    {
+      "Name": "compiler/beam/flat-tuple-list-generator-constructs-after-recursion",
+      "Status": "Passed",
+      "Milliseconds": 414
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 192
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 210
+    },
+    {
+      "Name": "compiler/beam/lifts-single-strict-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 219
+    },
+    {
+      "Name": "compiler/beam/conditional-list-generator-uses-own-recursion",
+      "Status": "Passed",
+      "Milliseconds": 167
+    },
+    {
+      "Name": "compiler/beam/accumulated-pair-lengths-preserve-minimum",
+      "Status": "Passed",
+      "Milliseconds": 318
+    },
+    {
+      "Name": "compiler/beam/proper-list-proof-follows-only-tail",
+      "Status": "Passed",
+      "Milliseconds": 233
+    },
+    {
+      "Name": "compiler/beam/list-result-keeps-proper-list-type",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/length-numeric-entry",
+      "Status": "Passed",
+      "Milliseconds": 187
+    },
+    {
+      "Name": "compiler/beam/reserves-core-ordinals-for-map-generators",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper",
+      "Status": "Passed",
+      "Milliseconds": 248
+    },
+    {
+      "Name": "compiler/beam/proves-bound-list-inputs-before-effect-mappers",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/keeps-a-closed-mappers-input-in-an-outgoing-register",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-with-immediate-and-captured-values",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/threads-two-list-generators-through-owned-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 198
+    },
+    {
+      "Name": "compiler/beam/separates-singleton-generator-head-and-source-failure",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/orders-nested-list-generator-siblings",
+      "Status": "Passed",
+      "Milliseconds": 259
+    },
+    {
+      "Name": "compiler/beam/matches-tuple-outer-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/structured-cons-equality-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "compiler/beam/ordinary-append-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 230
+    },
+    {
+      "Name": "compiler/beam/leading-variable-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 131
+    },
+    {
+      "Name": "compiler/beam/literal-cons-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 202
+    },
+    {
+      "Name": "compiler/beam/inferred-local-proper-list-result",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/lifts-list-helpers-with-ordered-guard-and-expression-filters",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "compiler/beam/lifts-list-mappers-with-closed-bitstring-operands",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "compiler/beam/lifts-map-generators-that-project-list-values",
+      "Status": "Passed",
+      "Milliseconds": 138
+    },
+    {
+      "Name": "compiler/beam/fuses-a-literal-tail-into-a-list-mapper",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 156
+    },
+    {
+      "Name": "compiler/beam/keeps-a-computed-comprehension-tail-on-its-branch",
+      "Status": "Passed",
+      "Milliseconds": 82
+    },
+    {
+      "Name": "compiler/beam/reserves-a-map-generator-before-a-list-helper",
+      "Status": "Passed",
+      "Milliseconds": 315
+    },
+    {
+      "Name": "compiler/beam/constructor-comprehension-order",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "compiler/beam/case-arm-proper-list",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/list-generator-error-line",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/beam/skips-proven-binary-length-payload",
+      "Status": "Passed",
+      "Milliseconds": 169
+    },
+    {
+      "Name": "compiler/beam/shares-private-binary-length-prefix",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/retains-nonnegative-count-and-pair-length",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/joins-proven-lengths-after-repeated-optional-fields",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/calls-proven-closed-list-mapper-directly",
+      "Status": "Passed",
+      "Milliseconds": 191
+    },
+    {
+      "Name": "compiler/beam/proven-tuple-option-and-result-generators",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/lifts-ordinary-second-list-generators-with-owned-continuations",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "compiler/beam/lifts-sequential-list-comprehension-elements-with-lexical-bindings",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "compiler/beam/lifts-list-generators-from-checked-record-fields",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/shares-prefix-for-disjoint-proper-list-lengths",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/lowers-filtered-record-list-generators-to-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/keeps-guarded-comprehension-failure-frames",
+      "Status": "Passed",
+      "Milliseconds": 240
+    },
+    {
+      "Name": "compiler/beam/uses-joined-length-evidence-for-sequence-annotations",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 25336
+    },
+    {
+      "Name": "compiler/beam/types-both-operands-after-list-guards",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/folds-short-literal-appends-inside-list-mappers",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/retains-a-lifted-empty-generator-and-its-record-continuation",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/keeps-reverse-fold-length-types-proven-across-callers",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/beam/frames-static-wx-option-mappers-and-colour-overloads",
+      "Status": "Passed",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "compiler/beam/shares-one-tuple-projection-in-list-filter",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 23857
+    },
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 2489
+    }
+  ],
+  "Passed": 64,
+  "Failed": 0,
+  "Partial": true
+}

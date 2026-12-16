@@ -23035,6 +23035,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLengthPath = "Only eliminate the generator failure arm after length on every incoming path.";
+
+    private static void VerifyLengthPath()
+    {
+        const string source = """
+            -module(length_path).
+            -export([run/1,other_path/2,wrapped/1]).
+            run(V) ->
+                N = length(V),
+                if N < 3 -> [small,N|[pack(X) || X <- V]];
+                   true -> [large,N|[pack(X) || X <- V]]
+                end.
+            other_path(Flag,V) ->
+                if Flag -> [length(V)];
+                   true -> [other|[pack(X) || X <- V]]
+                end.
+            wrapped(V) ->
+                N = length(V),
+                send(N, [pack(X) || X <- V]).
+            pack(X) -> {item,X}.
+            send(N,L) -> {N,L}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "length_path.erl"));
+
+        if (Body("-run/1-lc$^0/1-0-").Any(i => Opcode(i) == IsNil)
+            || Body("-run/1-lc$^1/1-1-").Any(i => Opcode(i) == IsNil)
+            || Body("-wrapped/1-lc$^0/1-0-").Any(i => Opcode(i) == IsNil)
+            || !Body("-other_path/2-lc$^0/1-0-").Any(i => Opcode(i) == IsNil))
+        {
+            throw new InvalidOperationException(WrongLengthPath);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLengthPath);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30786,6 +30829,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaptureOrigins();
         VerifyBranchFields();
         VerifyBranchCells();
+        VerifyLengthPath();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -96,6 +96,19 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     break;
+                case Expr.If conditional when completedLength is not null:
+                    // The success edge of length/1 refines its input on every
+                    // dominated path. A failed guard can enter the next arm,
+                    // so only carry facts established before this decision.
+                    foreach (var arm in conditional.Clauses)
+                    {
+                        if (Visit(arm.Body, inherited) is bool result)
+                        {
+                            return result;
+                        }
+                    }
+
+                    break;
                 case Expr.Try attempt when completedLength is not null:
                     // Keep the protected expression and every success arm
                     // independent. No facts escape into catch or after.
@@ -137,17 +150,34 @@ internal sealed partial class BeamModuleCompiler
                     break;
                 case Expr.Block block:
                     return Visit(block.Body, inherited);
+                case Expr.Call { DynamicRemote: false } call when completedLength is not null:
+                    // Inherit facts at entry. Do not rely on any particular
+                    // operand order or transfer evidence between siblings.
+                    foreach (var argument in call.Arguments)
+                    {
+                        if (Visit(argument, inherited) is bool result)
+                        {
+                            return result;
+                        }
+                    }
+
+                    break;
                 case Expr.Call { DynamicRemote: false, Arguments: [var argument] } when walkAppendConsumer:
                     return Visit(argument, inherited);
                 case Expr.Binary { Operator: ErlangOperators.Append } append when walkAppendConsumer:
                     return Visit(append.Left, inherited) ?? Visit(append.Right, inherited);
-                case Expr.List list when walkAppendConsumer:
+                case Expr.List list when walkAppendConsumer || completedLength is not null:
                     foreach (var element in list.Items)
                     {
                         if (Visit(element, inherited) is bool resultList)
                         {
                             return resultList;
                         }
+                    }
+
+                    if (completedLength is not null && list.Tail is { } tail)
+                    {
+                        return Visit(tail, inherited);
                     }
 
                     break;

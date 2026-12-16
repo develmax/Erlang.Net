@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=length_path,{module,M}=code:load_abs(filename:rootname(File)),
+[small,0]=M:run([]),[small,1,{item,a}]=M:run([a]),
+[large,3,{item,a},{item,b},{item,c}]=M:run([a,b,c]),
+{2,[{item,a},{item,b}]}=M:wrapped([a,b]),
+{'EXIT',{badarg,_}}=catch M:run([a|oops]),
+{'EXIT',{{bad_generator,oops},_}}=catch M:other_path(false,[a|oops]),
+[other,{item,a}]=M:other_path(false,[a]),
+io:format("ok~n"),halt().
