@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2491 checks the following behavior. The synthetic fixture exercises both return paths, argument evaluation, the surviving result after an exchange, and a negative where the returned value remains live. Windows ERTS checks demo callbacks without opening a window. [Validation](validation/part-2491-branch-effects/README.md).
+
 Part 2490 checks the following behavior. Windows ERTS exercised integer, atom, empty, nonempty, conversion failure and default paths. The fixture checks that removing the empty arm does not narrow the list guard. [Validation](validation/part-2490-guarded-conversion/README.md).
 
 Part 2489 checks the following behavior. The synthetic fixture exercises send, payload, evaluation order, a bad destination and a live value after send. Windows ERTS checks code change and invalid input without opening a window. [Validation](validation/part-2489-retired-messages/README.md).

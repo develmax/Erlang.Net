@@ -1,0 +1,264 @@
+{
+  "Partial": true,
+  "SelectedCount": 42,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/advances-trim-over-a-cleared-prefix",
+    "compiler/beam/binary-argument-branch-frame",
+    "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+    "compiler/beam/checks-leading-foreign-optional-pair-before-trimming",
+    "compiler/beam/clears-a-consumed-slot-before-its-checked-result-reuses-it",
+    "compiler/beam/clears-consumed-arguments-inside-a-closed-catch",
+    "compiler/beam/clears-only-dead-stack-roots-after-projected-call-arguments",
+    "compiler/beam/compacts-an-owned-frame-beside-a-sibling-partial-trim",
+    "compiler/beam/compacts-dead-slots-across-an-owned-trim",
+    "compiler/beam/compacts-owned-frames-before-complete-trims",
+    "compiler/beam/compacts-single-retained-trim-beside-full-frame-branch",
+    "compiler/beam/dispatches-two-atom-alternatives-with-branch-owned-frames",
+    "compiler/beam/entry-values-after-frameless-branch-keep-owned-frame",
+    "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+    "compiler/beam/exchanges-call-result-before-redundant-single-slot-trim",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/load-surviving-x0-argument-after-frame-trim",
+    "compiler/beam/orders-trimmed-call-result-arguments",
+    "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+    "compiler/beam/private-branch-trims-dead-stack-slots",
+    "compiler/beam/protects-callback-option-calls-with-branch-local-frames",
+    "compiler/beam/removes-a-call-projection-slot-before-owned-trims",
+    "compiler/beam/reuses-a-consumed-tuple-carrier-through-a-calling-continuation",
+    "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+    "compiler/beam/reuses-cons-tail-scratch-before-a-single-frame-trim",
+    "compiler/beam/select-arithmetic-precedes-branch-frame",
+    "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+    "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+    "compiler/beam/trim-consumed-outgoing-root-before-terminal-call",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+    "compiler/beam/trims-a-terminal-cleanup-to-its-returned-status",
+    "compiler/beam/trims-an-owned-call-result-branch",
+    "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+    "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+    "compiler/beam/trims-owned-branch-with-one-retained-result",
+    "compiler/beam/trims-owned-return-arm-after-closed-catch",
+    "compiler/beam/trims-owned-terminal-construction-frames",
+    "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+    "compiler/beam/trims-the-final-retained-effect-call-slot",
+    "compiler/beam/types-saved-cons-fields-through-a-join-and-trim"
+  ],
+  "Passed": 42,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/compacts-an-owned-frame-beside-a-sibling-partial-trim",
+      "Status": "Passed",
+      "Milliseconds": 295
+    },
+    {
+      "Name": "compiler/beam/dispatches-two-atom-alternatives-with-branch-owned-frames",
+      "Status": "Passed",
+      "Milliseconds": 4718
+    },
+    {
+      "Name": "compiler/beam/trims-an-owned-call-result-branch",
+      "Status": "Passed",
+      "Milliseconds": 1324
+    },
+    {
+      "Name": "compiler/beam/binary-argument-branch-frame",
+      "Status": "Passed",
+      "Milliseconds": 234
+    },
+    {
+      "Name": "compiler/beam/reuses-cons-tail-scratch-before-a-single-frame-trim",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/exchanges-call-result-before-redundant-single-slot-trim",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/trims-owned-branch-with-one-retained-result",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/beam/private-branch-trims-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 145
+    },
+    {
+      "Name": "compiler/beam/entry-values-after-frameless-branch-keep-owned-frame",
+      "Status": "Passed",
+      "Milliseconds": 81
+    },
+    {
+      "Name": "compiler/beam/select-arithmetic-precedes-branch-frame",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/beam/preserves-shared-list-prefixes-and-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 160
+    },
+    {
+      "Name": "compiler/beam/shares-list-entry-and-trims-timed-monitor-frame",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 137
+    },
+    {
+      "Name": "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+      "Status": "Passed",
+      "Milliseconds": 103
+    },
+    {
+      "Name": "compiler/beam/protects-callback-option-calls-with-branch-local-frames",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/trims-the-final-retained-effect-call-slot",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/removes-a-call-projection-slot-before-owned-trims",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/advances-trim-over-a-cleared-prefix",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/compacts-dead-slots-across-an-owned-trim",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+      "Status": "Passed",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "compiler/beam/compacts-single-retained-trim-beside-full-frame-branch",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/clears-only-dead-stack-roots-after-projected-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/reuses-a-retired-record-slot-before-partial-trim",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/trims-a-terminal-cleanup-to-its-returned-status",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/reuses-a-consumed-tuple-carrier-through-a-calling-continuation",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/orders-trimmed-call-result-arguments",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/load-surviving-x0-argument-after-frame-trim",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/trim-consumed-outgoing-root-before-terminal-call",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/checks-leading-foreign-optional-pair-before-trimming",
+      "Status": "Passed",
+      "Milliseconds": 130
+    },
+    {
+      "Name": "compiler/beam/clears-consumed-arguments-inside-a-closed-catch",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/clears-a-consumed-slot-before-its-checked-result-reuses-it",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/beam/trims-owned-return-arm-after-closed-catch",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/compacts-owned-frames-before-complete-trims",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 23874
+    },
+    {
+      "Name": "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 189
+    }
+  ]
+}

@@ -22037,6 +22037,61 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchEffects = "Release the dead branch root before the effect and split an existing full trim at the last consumed argument.";
+
+    private static void VerifyBranchEffects()
+    {
+        const string source = """
+            -module(branch_effects).
+            -export([run/1,keep/1,format/3,lookup/1,record/2]).
+            run(K) ->
+                X = ?MODULE:lookup(K),
+                case X >= 0 of
+                    true ->
+                        Y = ?MODULE:record(K,X),
+                        ?MODULE:record(K,Y-1),
+                        true;
+                    false ->
+                        ?MODULE:record(skip,ignored),
+                        false
+                end.
+            keep(K) ->
+                X = ?MODULE:lookup(K),
+                case X >= 0 of
+                    true -> ?MODULE:record(K,X), K;
+                    false -> ?MODULE:record(skip,ignored), K
+                end.
+            format({log,Target},F,A) ->
+                ?MODULE:record(Target,io_lib:format(F,A)),
+                ok;
+            format(Opts,F,A) ->
+                Target = proplists:get_value(log,Opts),
+                ?MODULE:record(Target,io_lib:format(F,A)),
+                ok.
+            lookup(K) -> get(K).
+            record(K,V) -> put(last,{K,V}), V.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_effects.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 0) != 2
+            || Body("keep").Any(op => Opcode(op) == TrimFrame)
+            || Body("format").Count(op => Opcode(op) == TrimFrame) != 3
+            || !Body("format").Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 1))
+        {
+            throw new InvalidOperationException(WrongBranchEffects);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchEffects);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29764,6 +29819,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLengthChoice();
         VerifyRetiredMessages();
         VerifyGuardedConversion();
+        VerifyBranchEffects();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

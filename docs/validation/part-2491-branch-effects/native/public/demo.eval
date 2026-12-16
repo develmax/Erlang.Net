@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=demo,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+lists:foreach(fun(Why)->{noreply,kept}=M:handle_info({'EXIT',self(),Why},kept) end,[normal,shutdown,wx_deleted]),
+lists:foreach(fun({F,A})->{'EXIT',{_,Stack}}=(catch apply(M,F,A)),true=lists:any(fun({Mod,Fun,_,_})->Mod=:=M andalso Fun=:=F end,Stack) end,
+[{handle_call,[one,self(),bad]},{handle_info,[two,bad]},{handle_cast,[three,bad]}]),io:format("ok~n"),halt().

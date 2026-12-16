@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=branch_effects,{module,M}=code:load_abs(filename:rootname(File)),
+put(key,3),true=M:run(key),{key,2}=erase(last),key=M:keep(key),{key,3}=erase(last),
+put(key,-1),false=M:run(key),{skip,ignored}=erase(last),key=M:keep(key),{skip,ignored}=erase(last),
+lists:foreach(fun(O)->ok=M:format(O,"~p",[hi]),{out,R}=erase(last),"hi"=lists:flatten(R) end,[[{log,out}],{log,out}]),io:format("ok~n"),halt().
