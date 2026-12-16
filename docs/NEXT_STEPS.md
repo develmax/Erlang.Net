@@ -1,5 +1,7 @@
 # Next steps
 
+Check the enclosing tuple and list dispatch after generator lifting. [Validation](validation/part-2402-singleton-traversals/README.md).
+
 Check lowering and capture order for nested list generators and singleton sources. [Validation](validation/part-2401-timed-monitor/README.md).
 
 Check delayed monitor references and shared success exits across nested receive paths. [Validation](validation/part-2400-protected-pairs/README.md).

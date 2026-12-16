@@ -17770,6 +17770,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSingletonRows = "Lift nested traversals while preserving gaps for singleton generators and the parent closure.";
+
+    private static void VerifySingletonRows()
+    {
+        const string source = """
+            -module(singleton_rows).
+            -export([collect/2, pairs/0]).
+            pairs() -> [start, {rows,[{x,[a,b]},bad,{y,[c,d]}]}].
+            collect(Keys=[_,_], Dict) ->
+                [A,B]=[orddict:fetch(K, Dict) || K <- Keys],
+                {A,[V || {_,V} <- B]};
+            collect(Key, Rows) ->
+                [{Id,Filtered}
+                 || {Mod,Allowed} <- Rows,
+                    [_|D] <- [Mod:pairs()],
+                    {Id,All} <- orddict:fetch(Key,D),
+                    Pred <- [fun(A) -> lists:keymember(A,1,Allowed) end],
+                    [_|_] = Filtered <- [lists:filter(Pred,All)]].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "singleton_rows.erl"));
+        if (Body("-collect/2-lc$^3/1-0-").Count(op => Opcode(op) == GetTupleElement) != 2
+            || Body("-collect/2-lc$^5/1-1-").Count(op => Opcode(op) == AllocateHeap) != 1
+            || Body("-collect/2-lc$^0/1-2-").Length == 0
+            || Body("-collect/2-lc$^1/1-3-").Length == 0
+            || Body("-collect/2-fun-2-").Length == 0)
+        {
+            throw new InvalidOperationException(WrongSingletonRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSingletonRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25407,6 +25447,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyGroupedVisits();
         VerifyProtectedPairs();
         VerifyTrackedModes();
+        VerifySingletonRows();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

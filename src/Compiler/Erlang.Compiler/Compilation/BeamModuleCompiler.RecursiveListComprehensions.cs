@@ -103,6 +103,277 @@ internal sealed partial class BeamModuleCompiler
         }
     }
 
+    private sealed record SingletonTraversal(
+        FunctionDefinition Owner,
+        string Outer,
+        string Inner,
+        Expr.Call Produce,
+        Atom Member,
+        Expr.Call Read,
+        Expr.Fun Predicate,
+        string Capture,
+        Expr.Call Consume
+    );
+
+    private readonly Dictionary<(string, int), SingletonTraversal> singletonTraversals = [];
+
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)?
+        ExtractSingletonTraversals(FunctionDefinition function, BeamSourceLocation fallback, HashSet<(string Name, int Arity)> declared)
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || automaticCoreInlining || function.IsInlineFailure
+            || IsDeclaredNative((function.Name, function.Arity)) || function.Clauses.Count == 0
+            || function.Clauses.Any(c => c.Guard is not null)
+            || !HasUnconditionalParameters(function.Clauses[^1]))
+        {
+            return null;
+        }
+
+        var last = function.Clauses[^1];
+        var definitions = LocalFunctionEntries.Walk(last.Body)
+            .Where(node => node is Expr.ListComprehension or Expr.Fun or Expr.MapComprehension or Expr.BinaryComprehension).ToArray();
+        if (definitions is not [Expr.ListComprehension
+            {
+                Items: [Expr.Tuple { Items: [Expr.Variable value, Expr.Variable selected] } output],
+                Qualifiers: [
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Tuple { Items: [Pattern.Variable module, Pattern.Variable environment] } outerPair,
+                    Source: Expr.Variable source
+                } outer,
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.List { Items: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Tail: Pattern.Variable rest } split,
+                    Source: Expr.List
+                    {
+                        Tail: null, Items: [Expr.Call
+                        {
+                            DynamicRemote: true,
+                            Arguments: [Expr.Variable receiver, Expr.Literal { Value: Atom member }, Expr.List { Items.Count: 0, Tail: null }]
+                        } produce]
+                    }
+                },
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable items] } innerPair,
+                    Source: Expr.Call { Module: not null, DynamicRemote: false, Arguments: [Expr.Variable parameter, Expr.Variable arg] } read
+                } inner,
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: Pattern.Variable predicateName,
+                    Source: Expr.List { Tail: null, Items: [Expr.Fun { SelfName: null, Clauses: [{ Patterns: [Pattern.Variable], Guard: null }] } predicate] }
+                },
+                    ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: AliasPattern alias,
+                    Source: Expr.List
+                    {
+                        Tail: null, Items: [Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false,
+                            Arguments: [Expr.Variable callback, Expr.Variable collection]
+                        } consume]
+                    }
+                }]
+            } query, Expr.Fun lambda]
+            || !ReferenceEquals(lambda, predicate) || receiver.Name != module.Name || arg.Name != rest.Name
+            || value.Name != key.Name || collection.Name != items.Name || callback.Name != predicateName.Name
+            || !GeneralEmitter.ReadSingletonAlias(alias, selected.Name)
+            || ClosureCaptures.ReadListComprehensionBindings(last, query) is not { } visible
+            || !visible.Contains(source.Name) || !visible.Contains(parameter.Name))
+        {
+            return null;
+        }
+
+        string[] bindings = [module.Name, environment.Name, rest.Name, key.Name, items.Name, predicateName.Name, selected.Name];
+        if (bindings.Distinct(StringComparer.Ordinal).Count() != bindings.Length
+            || bindings.Any(name => name == VariableScopeNames.Wildcard || visible.Contains(name)))
+        {
+            return null;
+        }
+        var scope = visible.Concat(bindings.Take(5)).ToDictionary(name => name, _ => (Term)Nil.Value, StringComparer.Ordinal);
+        var captures = ClosureCaptures.Capture(predicate, scope);
+        if (captures.Count != 1 || !captures.ContainsKey(environment.Name))
+        {
+            return null;
+        }
+
+        // Source order numbers the fun before the generator letrecs.
+        // Core folds singleton generators into cases after numbering.
+        // SSA visits the default continuation before the constructor rows.
+        var helpers = new List<(FunctionDefinition Function, BeamSourceLocation Location)>();
+        var replacements = new Dictionary<Expr, Expr>(ReferenceEqualityComparer.Instance);
+        var order = new List<(string Name, int? Arity)>();
+        var failures = new List<(int Core, int Ssa)>();
+        int core = 0;
+        int ssa = 2;
+        foreach (var clause in function.Clauses.SkipLast(1))
+        {
+            var nodes = OrderedLocalDefinitions(clause.Body, ListComprehensionOrder.Core).ToArray();
+            if (nodes.Length != LocalFunctionEntries.Walk(clause.Body).Count(node => node is Expr.ListComprehension or Expr.Fun
+                or Expr.BinaryComprehension or Expr.MapComprehension))
+            {
+                return null;
+            }
+            foreach (var node in nodes)
+            {
+                if (node is Expr.Fun { SelfName: null } sibling)
+                {
+                    if (!HasUnconditionalExit(sibling))
+                    {
+                        failures.Add((core, ssa++));
+                    }
+                    replacements.Add(node, sibling with { CoreOrdinal = core });
+                    order.Add((AnonymousClosureName(function, core++), null));
+                    continue;
+                }
+                if (node is not Expr.ListComprehension
+                    {
+                        Items: [var mapped],
+                        Qualifiers: [ComprehensionQualifier.Generator { Strict: false, Source: Expr.Variable input } generator]
+                    } simple || ClosureCaptures.ReadListComprehensionBindings(clause, simple) is not { } bound
+                    || !bound.Contains(input.Name))
+                {
+                    return null;
+                }
+                Pattern.Variable[] free;
+                if (generator.Pattern is Pattern.Variable element && mapped is Expr.Call
+                    { Module: not null, DynamicRemote: false, Arguments: [Expr.Variable item, Expr.Variable saved] }
+                    && element.Name == item.Name && saved.Name != element.Name && bound.Contains(saved.Name))
+                {
+                    free = [new Pattern.Variable(saved.Name)];
+                }
+                else if (generator.Pattern is Pattern.Tuple tuple && tuple.Items.All(p => p is Pattern.Variable)
+                    && mapped is Expr.Variable projected && tuple.Items.OfType<Pattern.Variable>().Any(v => v.Name == projected.Name)
+                    && IsRecursiveListPattern(tuple))
+                {
+                    free = [];
+                }
+                else
+                {
+                    return null;
+                }
+
+                string name = Name(core++, ssa++);
+                var location = Site(generator);
+                var helper = BuildRecursiveMapping(
+                    name,
+                    generator.Pattern,
+                    mapped,
+                    free,
+                    invalidSourceLocation: location
+                ) with
+                { IsRecursiveListMapper = true, RecursiveGenerator = simple, HasProperListResult = true };
+                helpers.Add((helper, location));
+                order.Add((name, helper.Arity));
+                replacements.Add(
+                    node,
+                    new Expr.Call(null, name, [input, .. free.Select(v => new Expr.Variable(v.Name))])
+                    {
+                        SourceLine = location.Line,
+                        PreprocessorFile = location.File
+                    }
+                );
+            }
+        }
+
+        string outerName = Name(core + 1, 0);
+        string innerName = Name(core + 3, 1);
+        var first = Site(outer);
+        var second = Site(inner);
+        var carried = new Pattern.Variable(parameter.Name);
+        var remainder = new Pattern.Variable("@BeamOuterListRemainder");
+        var outerLoop = BuildRecursiveMapping(
+            outerName,
+            outerPair,
+            output,
+            [carried],
+            invalidSourceLocation: first
+        );
+        var innerLoop = BuildRecursiveMapping(
+            innerName,
+            innerPair,
+            output,
+            [carried, remainder, environment],
+            invalidSourceLocation: second
+        );
+        var outerRows = outerLoop.Clauses.ToArray();
+        var innerRows = innerLoop.Clauses.ToArray();
+        var recursive = (Expr.List)outerRows[0].Body;
+        var recur = (Expr.Call)recursive.Tail!;
+        var enter = new Expr.Call(null, innerName, [read, parameter, recur.Arguments[0], new Expr.Variable(environment.Name)]);
+        var skip = new Pattern.Variable(VariableScopeNames.Wildcard);
+        outerRows[0] = outerRows[0] with { Body = new Expr.Case(produce, [new([split], null, enter), new([skip], null, recur)]) };
+        var emit = (Expr.List)innerRows[0].Body;
+        var test = consume with { Arguments = [predicate with { CoreOrdinal = core }, collection] };
+        innerRows[0] = innerRows[0] with { Body = new Expr.Case(test, [new([alias], null, emit), new([skip], null, emit.Tail!)]) };
+        innerRows[^2] = innerRows[^2] with
+        {
+            Patterns = [innerRows[^2].Patterns[0], carried, remainder, skip],
+            Body = new Expr.Call(null, outerName, [new Expr.Variable(remainder.Name), parameter])
+        };
+        helpers.Add((innerLoop with { Clauses = innerRows }, second));
+        helpers.Add((outerLoop with { Clauses = outerRows }, first));
+        if (helpers.Any(h => declared.Contains((h.Function.Name, h.Function.Arity))))
+        {
+            return null;
+        }
+
+        replacements.Add(query, new Expr.Call(null, outerName, [source, parameter])
+        {
+            SourceLine = first.Line,
+            PreprocessorFile = first.File
+        });
+        var plan = new SingletonTraversal(
+            function,
+            outerName,
+            innerName,
+            produce,
+            member,
+            read,
+            predicate with { CoreOrdinal = core },
+            environment.Name,
+            consume
+        );
+        foreach (var (helper, _) in helpers)
+        {
+            declared.Add((helper.Name, helper.Arity));
+        }
+        singletonTraversals.Add((outerName, outerLoop.Arity), plan);
+        singletonTraversals.Add((innerName, innerLoop.Arity), plan);
+        order.Add((AnonymousClosureName(function, core), null));
+        order.Add((innerName, innerLoop.Arity));
+        order.Add((outerName, outerLoop.Arity));
+        recursiveDefinitionOrder.Add((function.Name, function.Arity), order.ToArray());
+        hasMixedRecursiveDefinitions = true;
+        foreach (var failure in failures)
+        {
+            recursiveClosureFailureOrdinals.Add((function.Name, function.Arity, failure.Core), failure.Ssa);
+        }
+        var parent = function with
+        {
+            Clauses = function.Clauses.Select(row => row with
+            {
+                Body = BeamTargetedInlining.Rewrite(
+                    row.Body,
+                    expression => expression,
+                    rewriteScope: expression => replacements.GetValueOrDefault(expression)
+                )
+            }).ToArray()
+        };
+
+        return (parent, helpers);
+
+        string Name(int ordinal, int position) => MappingName(
+            function.Name,
+            function.Arity,
+            ordinal,
+            position
+        );
+
+        BeamSourceLocation Site(ComprehensionQualifier.Generator generator) =>
+            new(generator.GeneratorFile ?? fallback.File, generator.GeneratorLine == 0 ? fallback.Line : generator.GeneratorLine);
+    }
+
     private const string PairedListAppendTail = "$list_generator_append_tail";
     private readonly Dictionary<(string Name, int Arity, int CoreOrdinal), int> recursiveClosureFailureOrdinals = [];
 
@@ -113,6 +384,11 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (ExtractSingletonTraversals(function, location, declared) is { } traversals)
+        {
+            return traversals;
+        }
+
         if (GeneralEmitter.ExtractMappedEffects(
             this,
             function,
@@ -2284,7 +2560,7 @@ internal sealed partial class BeamModuleCompiler
                                     Arguments: [Expr.Fun
                                     {
                                         SelfName: null, Clauses: [
-                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                                        { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
                             ]
                                     } lazy]
                                 } wrapItem],
@@ -2478,6 +2754,139 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        internal static bool ReadSingletonAlias(AliasPattern alias, string name) =>
+            TryReadPatternAlias(alias, out var binding, out var shape) && binding.Name == name
+            && shape is Pattern.List { Items: [var head], Tail: { } tail }
+            && IsEffectWildcard(head) && IsEffectWildcard(tail);
+
+        private void EmitSingletonTraversal(FunctionDefinition function, SingletonTraversal plan)
+        {
+            int outer = entries[(plan.Outer, 2)];
+            int inner = entries[(plan.Inner, 4)];
+            int empty = Label();
+            int invalid = Label();
+            int skip = Label();
+            int next = Label();
+            int arity = function.Arity;
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                arity,
+                XRegisterTag,
+                0
+            );
+            owner.EmitTupleCheck(arity, 2, skip);
+            if (function.Name == plan.Outer)
+            {
+                EmitFrameAllocation(3, 3);
+                SaveOutgoingX(0, 1);
+                SaveOutgoingX(1, 2);
+                owner.EmitTuplePart(2, 0, 0);
+                EmitSavedTupleField(
+                    XRegisterTag,
+                    2,
+                    1,
+                    0
+                );
+                owner.EmitConstant(plan.Member, 1);
+                owner.EmitCallLine(plan.Produce, location);
+                owner.Op(DynamicApply, BeamWire.UnsignedTag, 0);
+                owner.EmitNonemptyList(0, next);
+                owner.Op(GetTail, XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                ReloadOutgoingY(2, 0);
+                var at = EmitBranchCall(plan.Read, CallLocation(plan.Produce, location));
+                ReloadOutgoingY(0, 3);
+                ReloadOutgoingY(1, 2);
+                ReloadOutgoingY(2, 1);
+                EmitTailLocal(inner, 4, 3);
+                Mark(next);
+                ReloadOutgoingY(2, 1);
+                ReloadOutgoingY(1, 0);
+                EmitTailLocal(outer, 2, 3);
+                Mark(skip);
+                EmitTailLocal(outer, 2, null);
+                owner.EmitMappingEnd(empty, invalid, at == location ? null : location);
+
+                return;
+            }
+
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 6);
+            owner.EmitClosureHeap(1, 5, 1);
+            EmitFrameInitialization(0, 1);
+            SaveOutgoingX(0, 2);
+            SaveOutgoingX(3, 3);
+            SaveOutgoingX(2, 4);
+            SaveOutgoingX(1, 5);
+            EmitSavedTupleField(
+                XRegisterTag,
+                4,
+                0,
+                1
+            );
+            // The lifted fun still belongs to the original Erlang function.
+            var previous = parentFunction;
+            try
+            {
+                parentFunction = plan.Owner;
+                EmitMonitorClosure(plan.Predicate, new Dictionary<string, int>(StringComparer.Ordinal) { [plan.Capture] = 3 });
+            }
+            finally
+            {
+                parentFunction = previous;
+            }
+            owner.EmitTuplePart(4, 1, 1);
+            var after = EmitBranchCall(plan.Consume, location);
+            SaveOutgoingX(0, 0);
+            owner.EmitNonemptyList(0, next);
+            Reload();
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                5
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                4
+            );
+            EmitRangeTrim(4, 2);
+            if (after != location)
+            {
+                owner.EmitLine(location);
+            }
+            owner.EmitFieldCall(4, inner);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(YRegisterTag, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+            owner.EmitFrameReturn(2);
+
+            Mark(next);
+            Reload();
+            EmitTailLocal(inner, 4, 6);
+            Mark(skip);
+            EmitTailLocal(inner, 4, null);
+            Mark(empty);
+            owner.EmitNilTest(XRegisterTag, 0, invalid);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitTailLocal(outer, 2, null);
+            Mark(invalid);
+            owner.EmitListMappingError(1, 0, ErlangErrorReasons.BadGenerator);
+
+            void Reload()
+            {
+                ReloadOutgoingY(3, 3);
+                ReloadOutgoingY(4, 2);
+                ReloadOutgoingY(5, 1);
+                ReloadOutgoingY(2, 0);
+            }
+        }
+
         private bool TryEmitDelayedGenerators(FunctionDefinition function)
         {
             if (recursiveClosure is not null)
@@ -2487,6 +2896,13 @@ internal sealed partial class BeamModuleCompiler
 
             var source = owner.layoutProbeSource ?? owner;
             var signature = (function.Name, function.Arity);
+            if (source.singletonTraversals.TryGetValue(signature, out var traversal))
+            {
+                EmitSingletonTraversal(function, traversal);
+
+                return true;
+            }
+
             if (source.delayedGenerators.TryGetValue(signature, out var helper))
             {
                 EmitDelayedGenerator(helper);
