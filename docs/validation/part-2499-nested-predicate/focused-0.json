@@ -1,0 +1,450 @@
+{
+  "Partial": true,
+  "SelectedCount": 73,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/branch-owned-nested-records-after-atom-selection",
+    "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+    "compiler/beam/builds-nested-terminal-closure-tuples-in-dead-input-registers",
+    "compiler/beam/captures-a-cold-call-status-before-the-predicate",
+    "compiler/beam/checks-nested-record-before-allocating-branch",
+    "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+    "compiler/beam/closure-boolean-effect-arithmetic-continuation",
+    "compiler/beam/coalesces-tuple-shape-and-dead-tag-checks",
+    "compiler/beam/compacts-unused-slots-in-owned-closure-frames",
+    "compiler/beam/compares-the-whole-literal-before-returning-a-closure",
+    "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+    "compiler/beam/delays-a-zero-slot-frame-after-a-checked-tag-fallback",
+    "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+    "compiler/beam/dispatches-exhaustive-list-predicate-cases",
+    "compiler/beam/forwards-a-closure-call-result-to-checked-arguments",
+    "compiler/beam/forwards-closure-to-outgoing-register",
+    "compiler/beam/forwards-nested-record-update-between-owned-registers",
+    "compiler/beam/forwards-terminal-closures-without-a-frame",
+    "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+    "compiler/beam/inlines-isolated-immediate-effect-closures",
+    "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+    "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+    "compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test",
+    "compiler/beam/keeps-closure-and-fused-append-helper-ordinals",
+    "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+    "compiler/beam/keeps-source-order-for-guarded-closure-definitions",
+    "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+    "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+    "compiler/beam/lifts-nested-tuple-alias-list-generators",
+    "compiler/beam/nested-guard-tests-before-other-projections",
+    "compiler/beam/nested-record-effect-dispatch",
+    "compiler/beam/orders-clause-separated-list-helpers-and-closures",
+    "compiler/beam/orders-closed-nested-record-case-failures",
+    "compiler/beam/orders-guarded-closure-definitions-across-declared-references",
+    "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+    "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+    "compiler/beam/orders-straight-call-closure-captures-by-core-name",
+    "compiler/beam/places-zero-slot-frames-only-on-calling-paths",
+    "compiler/beam/preserves-the-selector-between-literal-closure-and-reference-runs",
+    "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+    "compiler/beam/replaces-only-proven-constant-closure-captures",
+    "compiler/beam/reserves-a-closed-closure-s-failure-ordinal",
+    "compiler/beam/retains-checked-nested-tuple-in-result-register",
+    "compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture",
+    "compiler/beam/returns-exact-predicate-values",
+    "compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call",
+    "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+    "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+    "compiler/beam/reuses-tail-register-for-bounded-list-predicate",
+    "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+    "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+    "compiler/beam/selects-single-arity-closures-and-checks-decoded-size-in-registers",
+    "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+    "compiler/beam/shares-a-repeated-tuple-tag-at-an-owned-retry",
+    "compiler/beam/shares-a-tuple-field-across-tag-arms",
+    "compiler/beam/shares-checked-nested-tuple-terminal-fields",
+    "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+    "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+    "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+    "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+    "compiler/beam/short-circuits-proven-list-predicate-results",
+    "compiler/beam/shortens-isolated-tuple-arity-failures",
+    "compiler/beam/sinks-checked-tuple-fields-through-guards",
+    "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/uses-tuple-record-update-field-failure-location",
+    "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+    "compiler/beam/uses-zero-slot-frame-for-single-returning-call"
+  ],
+  "Passed": 73,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/places-zero-slot-frames-only-on-calling-paths",
+      "Status": "Passed",
+      "Milliseconds": 242
+    },
+    {
+      "Name": "compiler/beam/keeps-nested-list-predicates-in-x-registers",
+      "Status": "Passed",
+      "Milliseconds": 3918
+    },
+    {
+      "Name": "compiler/beam/shares-a-checked-tuple-across-a-guard-retry",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 336
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 174
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-record-across-projection-and-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 800
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-record-projections-and-closure-arguments-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/sinks-checked-tuple-fields-through-guards",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/beam/reuses-a-checked-nested-tuple-for-an-effectful-call",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/beam/keeps-terminal-closure-captures-in-call-result-register",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-list-helpers-between-separate-tuple-owner-closures",
+      "Status": "Passed",
+      "Milliseconds": 184
+    },
+    {
+      "Name": "compiler/beam/delays-a-zero-slot-frame-after-a-checked-tag-fallback",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/forwards-nested-record-update-between-owned-registers",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-closed-nested-record-case-failures",
+      "Status": "Passed",
+      "Milliseconds": 118
+    },
+    {
+      "Name": "compiler/beam/orders-clause-separated-list-helpers-and-closures",
+      "Status": "Passed",
+      "Milliseconds": 106
+    },
+    {
+      "Name": "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/replaces-only-proven-constant-closure-captures",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/keeps-source-order-for-guarded-closure-definitions",
+      "Status": "Passed",
+      "Milliseconds": 107
+    },
+    {
+      "Name": "compiler/beam/reserves-a-closed-closure-s-failure-ordinal",
+      "Status": "Passed",
+      "Milliseconds": 179
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-constructor-and-closure-helpers",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/beam/compares-the-whole-literal-before-returning-a-closure",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/checks-only-tuple-type-after-closed-list-or-tagged-result",
+      "Status": "Passed",
+      "Milliseconds": 311
+    },
+    {
+      "Name": "compiler/beam/builds-nested-terminal-closure-tuples-in-dead-input-registers",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/beam/selects-nested-tuple-arity-before-branch-frames",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-for-single-returning-call",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls",
+      "Status": "Passed",
+      "Milliseconds": 187
+    },
+    {
+      "Name": "compiler/beam/checks-nested-record-before-allocating-branch",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/forwards-a-closure-call-result-to-checked-arguments",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/shares-uncaptured-closure-heap-with-retained-list",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/keeps-closure-and-fused-append-helper-ordinals",
+      "Status": "Passed",
+      "Milliseconds": 99
+    },
+    {
+      "Name": "compiler/beam/reuses-tail-register-for-bounded-list-predicate",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/lifts-nested-tuple-alias-list-generators",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/coalesces-tuple-shape-and-dead-tag-checks",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/retains-checked-nested-tuple-in-result-register",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/joins-two-protected-tuple-guard-values-in-source-order",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "compiler/beam/shares-checked-prefix-before-nested-tuple-retry",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/keeps-disjoint-map-and-tuple-guard-tails-frameless",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/shares-a-tuple-field-across-tag-arms",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/inlines-isolated-immediate-effect-closures",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/dispatches-exhaustive-list-predicate-cases",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/compacts-unused-slots-in-owned-closure-frames",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/orders-straight-call-closure-captures-by-core-name",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/beam/short-circuits-proven-list-predicate-results",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/forwards-closure-to-outgoing-register",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/keeps-a-checked-tuple-guard-fold-in-x",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/captures-a-cold-call-status-before-the-predicate",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/shares-tuple-projections-before-tagged-entry-frames",
+      "Status": "Passed",
+      "Milliseconds": 177
+    },
+    {
+      "Name": "compiler/beam/selects-disjoint-tuple-tags-before-arm-frames",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/shares-checked-tuple-fields-across-tag-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/beam/returns-exact-predicate-values",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/beam/branch-owned-nested-records-after-atom-selection",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+      "Status": "Passed",
+      "Milliseconds": 254
+    },
+    {
+      "Name": "compiler/beam/closure-boolean-effect-arithmetic-continuation",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/beam/dispatches-closed-atom-closure-tuples-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/forwards-tuple-aliases-after-a-shared-atom-guard",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/nested-record-effect-dispatch",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/beam/forwards-terminal-closures-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/beam/shares-checked-nested-tuple-terminal-fields",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 23322
+    },
+    {
+      "Name": "compiler/beam/shortens-isolated-tuple-arity-failures",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/beam/orders-guarded-closure-definitions-across-declared-references",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/beam/selects-single-arity-closures-and-checks-decoded-size-in-registers",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/beam/preserves-the-subject-for-a-captured-closure-fallback",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/preserves-the-selector-between-literal-closure-and-reference-runs",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/beam/branches-on-nested-literal-tuple-fields-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/beam/keeps-a-tuple-in-its-entry-register-during-a-tag-test",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/shares-a-repeated-tuple-tag-at-an-owned-retry",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/nested-guard-tests-before-other-projections",
+      "Status": "Passed",
+      "Milliseconds": 10
+    }
+  ]
+}

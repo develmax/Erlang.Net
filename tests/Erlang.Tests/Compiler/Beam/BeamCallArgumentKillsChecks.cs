@@ -22372,6 +22372,37 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongNestedPredicate = "Keep the closure input intact until every nested tuple guard and repeated binding have succeeded.";
+
+    private static void VerifyNestedPredicate()
+    {
+        const string source = """
+            -module(nested_predicate).
+            -export([run/2,keep/2]).
+            run(Rows,Key) -> lists:filter(fun({{X,_},_}) -> X =/= Key end,Rows).
+            keep(Rows,Key) -> lists:filter(fun({{X,X},_}) -> X =/= Key end,Rows).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "nested_predicate.erl"));
+        var body = Body("-run/2-fun-0-");
+        if (body.Any(op => Opcode(op) is Allocate or InitYRegisters)
+            || !body.Any(op => Opcode(op) == GetTupleElement && Value(Items(op, "Operands").Last()) == 2)
+            || !Body("-keep/2-fun-0-").Any(op => Opcode(op) == ExactEqualTest)
+            || Body("-keep/2-fun-0-").Any(op => Opcode(op) is Allocate or InitYRegisters))
+        {
+            throw new InvalidOperationException(WrongNestedPredicate);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongNestedPredicate);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30107,6 +30138,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCaughtPayload();
         VerifyProjectedPrefix();
         VerifyNestedReference();
+        VerifyNestedPredicate();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

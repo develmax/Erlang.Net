@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=nested_predicate,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{{1,x},a},{{2,y},b}],[{{2,y},b}]=M:run(L,1),L=M:run(L,1.0),
+{'EXIT',{function_clause,_}}=(catch M:run([{bad,x}],1)),
+{'EXIT',{function_clause,_}}=(catch M:run([bad],1)),
+{'EXIT',{function_clause,_}}=(catch M:keep(L,1)),io:format("ok~n"),halt().

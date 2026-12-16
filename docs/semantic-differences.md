@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2499. '-handle_cast/2-fun-1-'/2 now matches in the normalized comparison. [Validation](validation/part-2499-nested-predicate/README.md).
+
 Part 2498. get_referenced_type/2 now matches in the normalized comparison. [Validation](validation/part-2498-nested-reference/README.md).
 
 Part 2497. prepend_error/1 now matches in the normalized comparison. [Validation](validation/part-2497-projected-prefix/README.md).
