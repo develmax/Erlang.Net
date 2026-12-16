@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=record_updates,{module,M}=code:load_abs(filename:rootname(File)),
+R={item,[],key,tag},put(key,skip),R=M:run(R),
+put(key,{put,x}),{item,x,key,tag}=M:run(R),
+put(key,{put,[]}),R=M:convert(R),{'EXIT',{{case_clause,{put,[]}},_}}=(catch M:run(R)),
+other=M:run(other),{item,[],123,t}=M:run({item,[],123,t}),
+C={container,n,{item,m,[x,y],z},q},F=fun(X,Y)->{X,Y} end,
+{container,n,{item,m,[{x,1},{y,2}],z},q}=M:set(C,[1,2],F),
+{'EXIT',{function_clause,_}}=(catch M:set(C,[],F)),
+{'EXIT',{function_clause,_}}=(catch M:set({container,n,bad,q},[],F)),
+io:format("ok~n"),halt().

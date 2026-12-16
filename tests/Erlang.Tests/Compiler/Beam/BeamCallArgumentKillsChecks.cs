@@ -20418,6 +20418,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRecordUpdates = "Keep only live record aliases across a call and guard the replacement before updating.";
+
+    private static void VerifyRecordUpdates()
+    {
+        const string source = """
+            -module(record_updates).
+            -export([run/1,set/3,convert/1]).
+            -record(item,{mark=[],id,rest}).
+            -record(container,{name,child,other}).
+            run(#item{mark=[],id=K}=R) when is_atom(K) ->
+                case lookup(K) of
+                    skip -> R;
+                    {put,V} when is_atom(V) -> R#item{mark=V}
+                end;
+            run(Other) -> Other.
+            set(#container{child=#item{id=Rows}=Inner}=Outer, Values, F) ->
+                Join = fun (A,B) -> F(A,B) end,
+                Outer#container{child=Inner#item{id=lists:zipwith(Join,Rows,Values)}}.
+            convert(#item{mark=[],id=K}=R) when is_atom(K) ->
+                case lookup(K) of
+                    skip -> R;
+                    {put,V} -> R#item{mark=V}
+                end;
+            convert(Other) -> Other.
+            lookup(K) -> erlang:get(K).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "record_updates.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == Return) != 3
+            || !body.Any(op => Opcode(op) == IsTuple)
+            || !Body("set").Any(op => Opcode(op) == AllocateHeap)
+            || Body("set").Count(op => Opcode(op) == UpdateRecord) != 2)
+        {
+            throw new InvalidOperationException(WrongRecordUpdates);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRecordUpdates);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28111,6 +28158,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedCalls();
         VerifyMappedCaptures();
         VerifyPredicateScan();
+        VerifyRecordUpdates();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

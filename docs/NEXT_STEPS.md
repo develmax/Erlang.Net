@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect product construction and shared record tail decisions. [Validation](validation/part-2457-record-replacements/README.md).
+
 Inspect guarded record fallback and nested record updates. [Validation](validation/part-2456-predicate-scans/README.md).
 
 Propagate callback return facts to the recursive list consumers. [Validation](validation/part-2455-mapped-captures/README.md).
