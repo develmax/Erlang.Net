@@ -19643,6 +19643,44 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSharedColumns = "Share literal decision rows without losing the arguments of the fallback tail.";
+
+    private static void VerifySharedColumns()
+    {
+        const string source = """
+            -module(shared_columns).
+            -export([run/2,choose/2,fallback/2,reverse/2]).
+            run(plain,3) -> same;
+            run(custom,4) -> same;
+            run(K,V) -> shared_columns:fallback(K,V).
+            choose(on,"first") -> "yes";
+            choose(off,"second") -> "yes";
+            choose(_,_) -> [].
+            fallback(K,V) -> {K,V}.
+            reverse(k,2) -> yes;
+            reverse(v,3) -> yes;
+            reverse(K,V) -> shared_columns:fallback(V,K).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "shared_columns.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == SelectValue)
+            || !Body("choose").Any(op => Opcode(op) == SelectValue)
+            || !body.Any(op => Opcode(op) == TailExternalCall))
+        {
+            throw new InvalidOperationException(WrongSharedColumns);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSharedColumns);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27321,6 +27359,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchConstants();
         VerifyRebuiltPairs();
         VerifyApplyPaths();
+        VerifySharedColumns();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2442 matched 385/679 normalized functions, 0/24 files plus 4/4 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2442-shared-columns/README.md).
+
 Part 2441 matched 383/679 normalized functions, 0/24 files plus 10/10 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2441-apply-frames/README.md).
 
 Part 2440 matched 381/679 normalized functions, 0/24 files plus 5/5 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2440-rebuilt-pairs/README.md).

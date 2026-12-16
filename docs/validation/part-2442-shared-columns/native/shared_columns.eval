@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=shared_columns,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+same=M:run(plain,3),same=M:run(custom,4),{plain,4}=M:run(plain,4),{other,3}=M:run(other,3),
+"yes"=M:choose(on,"first"),"yes"=M:choose(off,"second"),[]=M:choose(on,"second"),[]=M:choose(on,[102|bad]),
+{1,k}=M:reverse(k,1),io:format("ok~n"),halt().

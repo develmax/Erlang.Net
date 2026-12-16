@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2442. get_connection/2 is_predefined/2 now match in the normalized comparison. [Validation](validation/part-2442-shared-columns/README.md).
+
 Part 2441. get_socket_opts/3 set_socket_opts/3 now match in the normalized comparison. [Validation](validation/part-2441-apply-frames/README.md).
 
 Part 2440. handle_headers/2 now matches in the normalized comparison. [Validation](validation/part-2440-rebuilt-pairs/README.md).

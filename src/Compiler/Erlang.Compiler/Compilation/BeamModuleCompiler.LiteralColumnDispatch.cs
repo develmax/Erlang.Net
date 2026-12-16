@@ -10,6 +10,7 @@ internal sealed partial class BeamModuleCompiler
 
         private abstract record LiteralColumnNode(int Identity);
         private sealed record LiteralColumnLeaf(int Identity, Term Result) : LiteralColumnNode(Identity);
+        private sealed record LiteralColumnTail(int Identity, Expr.Call Call) : LiteralColumnNode(Identity);
         private sealed record LiteralColumnSelect(
             int Identity,
             int Register,
@@ -21,7 +22,15 @@ internal sealed partial class BeamModuleCompiler
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity < 2
                 || function.Clauses is not [_, _, .., { Guard: null } fallback]
-                || !HasUnconditionalParameters(fallback) || !AttributeLiteral.TryNormalizeConstant(fallback.Body, out Term defaultResult))
+                || !HasUnconditionalParameters(fallback))
+            {
+                return false;
+            }
+
+            // All column tests preserve the entry registers on failure.
+            Expr.Call? forward = fallback.Body as Expr.Call;
+            if (forward is not null && (!MatchesVariables(forward.Arguments, fallback.Patterns.Cast<Pattern.Variable>().ToArray())
+                    || !TryResolveOrdinaryCallTarget(forward, out string? module) || module == ErlangModuleNames.Module))
             {
                 return false;
             }
@@ -45,6 +54,9 @@ internal sealed partial class BeamModuleCompiler
                         case Pattern.Literal { Value: Atom or Integer } literal when !sawVariable:
                             keys[index] = literal.Value;
                             break;
+                        case Pattern.Literal { Value: Cons or Nil } list when !sawVariable && index > 0:
+                            keys[index] = list.Value;
+                            break;
                         case Pattern.Variable variable
                             when variable.Name == VariableScopeNames.Wildcard || bindings.Add(variable.Name):
                             sawVariable = true;
@@ -66,7 +78,21 @@ internal sealed partial class BeamModuleCompiler
             var leaves = new Dictionary<Term, LiteralColumnLeaf>();
             var branches = new Dictionary<(int Register, int Failure, Term Edges), LiteralColumnSelect>();
             var termOrder = Comparer<Term>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
-            if (Build(0, rows, Leaf(defaultResult)) is not LiteralColumnSelect { Arms.Length: > 1 } root)
+            LiteralColumnNode otherwise;
+            if (forward is not null)
+            {
+                otherwise = new LiteralColumnTail(nextIdentity++, forward);
+            }
+            else if (AttributeLiteral.TryNormalizeConstant(fallback.Body, out Term defaultResult))
+            {
+                otherwise = Leaf(defaultResult);
+            }
+            else
+            {
+                return false;
+            }
+
+            if (Build(0, rows, otherwise) is not LiteralColumnSelect { Arms.Length: > 1 } root)
             {
                 return false;
             }
@@ -93,6 +119,12 @@ internal sealed partial class BeamModuleCompiler
                 {
                     owner.EmitConstant(leaf.Result, 0);
                     owner.instructions.WriteByte(Return);
+                    continue;
+                }
+
+                if (block is LiteralColumnTail tail)
+                {
+                    EmitPreparedTail(tail.Call, location);
                     continue;
                 }
 
@@ -139,7 +171,9 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 bool atoms = remaining[0].Keys[column] is Atom;
-                if (remaining.Any(row => atoms ? row.Keys[column] is not Atom : row.Keys[column] is not Integer))
+                // A single list key uses exact equality. Never emit a list jump table.
+                if (!(remaining.Count == 1 && remaining[0].Keys[column] is Cons or Nil)
+                    && remaining.Any(row => atoms ? row.Keys[column] is not Atom : row.Keys[column] is not Integer))
                 {
                     return null;
                 }
