@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2412 checks the following behavior. The fixture checks both arities, unproven public calls, invalid inner shapes and a throwing consumer. Public handle_event calls exercise both header layouts through an Erlang IO server and verify the emitted text shape. [Validation](validation/part-2412-projected-fields/README.md).
+
 Part 2411 checks the following behavior. A synthetic module exercises a fresh record, an aliased record, wrong input tags, a missing key, a hit and an invalid lookup response. Public handle_event calls check ETS hit, miss, malformed tuple and bypass. [Validation](validation/part-2411-record-aliases/README.md).
 
 Part 2410 checks the following behavior. The second fixture checks a two-cell zipper, captured fold, named callback and bad_generator. The first fixture compares a lifted closure with an ordinary function, preserves multiplicities and checks badarg. Public calls exercise parsing and flattening with and without inheritance. [Validation](validation/part-2410-captured-difference/README.md).

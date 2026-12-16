@@ -18206,6 +18206,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectionOrder = "Project the frame suffix alongside its sibling before validating nested fields.";
+    private const string WrongProjectedFields = "Retain aggregate inputs for deferred tuple projections and re-use slots at last use.";
+
+    private static void VerifyProjectedFields()
+    {
+        const string source = """
+            -module(projected_fields).
+            -export([run/1,run/3,open/1]).
+            run(T) -> parts(wrap(T)).
+            run(T,K,L) -> parts(wrap(T),K,L).
+            wrap({T,Last}) -> {T,Last}.
+            parts({{{A,B,C},{D,E,F}},G}) ->
+                deliver(row,[map(C),map(B),A,map(D),map(E),map(F),map(G)]).
+            parts({{{A,B,C},{D,E,F}},G},K,L) ->
+                Prefix=lists:reverse(atom_to_list(K) ++ L),
+                deliver(row,[Prefix,map(C),map(B),A,map(D),map(E),map(F),map(G)]).
+            open({{{A,B,C},{D,E,F}},G}) ->
+                deliver(row,[map(C),map(B),A,map(D),map(E),map(F),map(G)]).
+            deliver(K,Items) -> {K,Items}.
+            map(fail) -> erlang:error(selected);
+            map(X) -> {v,X}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_fields.erl"));
+        foreach (int arity in new[] { 1, 3 })
+        {
+            var ops = Body("parts", arity);
+            if (ops.TakeWhile(op => Opcode(op) != IsTuple).Count(op => Opcode(op) == GetTupleElement) != 2)
+            {
+                throw new InvalidOperationException(WrongProjectionOrder);
+            }
+        }
+        var body = Body("parts");
+        if (body.Count(op => Opcode(op) == IsTuple) != 3
+            || Body("open").Count(op => Opcode(op) == IsTuple) != 4
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 6)
+            || !Body("parts", 3).Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 7))
+        {
+            throw new InvalidOperationException(WrongProjectedFields);
+        }
+
+        object[] Body(string name, int arity = 1)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name && Convert.ToInt32(Property(item, "Arity")) == arity)
+                ?? throw new InvalidOperationException(WrongProjectedFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25854,6 +25905,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldRows();
         VerifyCapturedDifference();
         VerifyRowUpdates();
+        VerifyProjectedFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

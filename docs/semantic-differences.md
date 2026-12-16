@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2412. Both aggregate consumers now agree. [Validation](validation/part-2412-projected-fields/README.md).
+
 Part 2411. Both record enrichment functions now agree. [Validation](validation/part-2411-record-aliases/README.md).
 
 Part 2410. The lifted fold callback and its parent now agree. [Validation](validation/part-2410-captured-difference/README.md).

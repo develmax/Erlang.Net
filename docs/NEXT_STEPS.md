@@ -1,5 +1,7 @@
 # Next steps
 
+Rank allocations around nested report and error calls. [Validation](validation/part-2412-projected-fields/README.md).
+
 Use the same record shape proofs when selecting the report and error paths. [Validation](validation/part-2411-record-aliases/README.md).
 
 Rank remaining mismatches by shared allocation and lifetime requirements. [Validation](validation/part-2410-captured-difference/README.md).
