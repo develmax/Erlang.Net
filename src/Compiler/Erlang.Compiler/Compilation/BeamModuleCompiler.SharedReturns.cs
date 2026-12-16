@@ -499,6 +499,14 @@ internal sealed partial class BeamModuleCompiler
                 return (listLayout, Enumerable.Range(0, labelCount).ToArray(), 0);
             }
 
+            // Proving the nil alternative can remove the last incoming edge
+            // of a generator failure. Revisit reachability before finalizing
+            // label numbers, keeping any shared or fallthrough failure intact.
+            if (!shareReturns && SpecializeProvenListMatchFailures(code, body, atomNames) is { } specialized)
+            {
+                return (specialized, Enumerable.Range(0, labelCount).ToArray(), 0);
+            }
+
             return shareReturns ? null : OrderNestedEntryLabels(
                 code,
                 body,

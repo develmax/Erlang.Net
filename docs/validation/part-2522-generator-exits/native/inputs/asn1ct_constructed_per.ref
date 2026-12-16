@@ -1,0 +1,18 @@
+~ '-textual_order/1-lc$^0/1-0-'/1
+{label,1}
+{line,[{location,[97,115,110,49,99,116,95,99,111,110,115,116,114,117,99,116,101,100,95,112,101,114,46,101,114,108],553}]}
+{func_info,{atom,asn1ct_constructed_per},{atom,'-textual_order/1-lc$^0/1-0-'},1}
+{label,2}
+{test,is_nonempty_list,{f,3},[{x,0}]}
+{allocate,1,1}
+{get_list,{x,0},{y,0},{x,0}}
+{call,1,{asn1ct_constructed_per,'-textual_order/1-lc$^0/1-0-',1}}
+{test_heap,5,1}
+{get_tuple_element,{y,0},0,{x,1}}
+{get_tuple_element,{x,1},6,{x,1}}
+{put_tuple2,{x,1},{list,[{x,1},{y,0}]}}
+{put_list,{x,1},{x,0},{x,0}}
+{deallocate,1}
+return
+{label,3}
+return

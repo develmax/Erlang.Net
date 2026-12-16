@@ -23342,6 +23342,41 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLoopExits = "Prune unreferenced generator failures after proper input proofs and keep open inputs checked.";
+
+    private static void VerifyLoopExits()
+    {
+        const string source = """
+            -module(loop_exits).
+            -export([run/2,open/2,choose/2]).
+            run(Flag,X) -> choose1(Flag,[X,X]).
+            choose1(true,Xs) -> [erlang:abs(X) || X <- Xs];
+            choose1(false,Xs) -> [erlang:round(X) || X <- Xs].
+            open(Flag,Xs) -> choose(Flag,Xs).
+            choose(true,Xs) -> [erlang:abs(X) || X <- Xs];
+            choose(false,Xs) -> [erlang:round(X) || X <- Xs].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "loop_exits.erl"));
+        var body = Body("-choose1/2-lc$^0/1-0-");
+        if (body.Any(op => Opcode(op) == TailExternalCall)
+            || Body("-choose1/2-lc$^1/1-1-").Any(op => Opcode(op) == TailExternalCall)
+            || !Body("-choose/2-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-choose/2-lc$^1/1-1-").Any(op => Opcode(op) == TailExternalCall))
+        {
+            throw new InvalidOperationException(WrongLoopExits);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLoopExits);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31100,6 +31135,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyMappedCall();
         VerifyListFieldCursor();
         VerifyNestedMapper();
+        VerifyLoopExits();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

@@ -1,5 +1,7 @@
 # Next steps
 
+Check the location attached to remaining error blocks before dropping their labels. [Validation](validation/part-2522-generator-exits/README.md).
+
 Check the propagated proper-list result of the outer producer independently of the inner elements. [Validation](validation/part-2521-nested-mapper/README.md).
 
 Inspect repeated list tests and delayed tuple reads across guard exits. [Validation](validation/part-2520-projected-list-cursors/README.md).

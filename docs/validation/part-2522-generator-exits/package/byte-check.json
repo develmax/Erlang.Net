@@ -1,0 +1,130 @@
+[
+  {
+    "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_constructed_per.beam",
+    "Status": "Different",
+    "Reference": "06afb88a41e933d85390cc910e4c5d84bf7bd3d8234079d620b7e69bb61d6943",
+    "Generated": "9ad67df919fbf8571e53c3311584388788376f7c8334c7b862d1836ac6371290",
+    "OriginalBytes": 109496,
+    "GeneratedBytes": 112228
+  },
+  {
+    "Beam": "lib\\common_test-1.31.2\\ebin\\ct_release_test.beam",
+    "Status": "Different",
+    "Reference": "b23e9107f62f2d94be9b7b88ab7304d3877be188f7fa92d2f7ca28c06d98ec7c",
+    "Generated": "5ea46c77f3f5c299c0173fda8479a7f2a01e71e27a367fd01d0265bee9dbfb4b",
+    "OriginalBytes": 39004,
+    "GeneratedBytes": 40060
+  },
+  {
+    "Beam": "lib\\compiler-10.0.6\\ebin\\beam_validator.beam",
+    "Status": "Different",
+    "Reference": "136091b2031857f4ecb5db75eafcb61031178654fe5e3a83eef4e8eb95a46cf1",
+    "Generated": "c5a02f5f99b7bb372357005fb0b1fb69f4244f3953ce72cb00f46771ce7b0a0c",
+    "OriginalBytes": 151784,
+    "GeneratedBytes": 158028
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer.beam",
+    "Status": "Different",
+    "Reference": "22ece473ae0d46f8b696fce4484992eac2ad32ae853ec68d6f2f57b4ac25ee19",
+    "Generated": "4c8c4f1bffc9e0932adeabd4806073955ac4e33b9964dae189d80529b42de221",
+    "OriginalBytes": 59860,
+    "GeneratedBytes": 61556
+  },
+  {
+    "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_contracts.beam",
+    "Status": "Different",
+    "Reference": "0271ff65ebfc384c1ce0e8d3d74d1bd6ae64b93df01349a361e79484fbf9dbff",
+    "Generated": "b7ad4bc8d0182cbb083a987010a8e87eb623fe1f4a3825d0e1b18e0cb652d3fd",
+    "OriginalBytes": 53572,
+    "GeneratedBytes": 55212
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_dbg.beam",
+    "Status": "Different",
+    "Reference": "663aa0d611dfca4a284886374508f204d1a95cfeda7523bf59641bc139599c36",
+    "Generated": "9c7542fc7cdade37a2e4ce8531d365b8c1f1560b41f111576c966a3f4a989f74",
+    "OriginalBytes": 20732,
+    "GeneratedBytes": 20996
+  },
+  {
+    "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_info.beam",
+    "Status": "Different",
+    "Reference": "8415f9195f7af9b60ebcb786524f3f625a9286bafa8d9fe2e154f5914d46f2fa",
+    "Generated": "a5c6d43ee75170353946157bef358bd1fb305fec7f0fb037c44e22316de9fc72",
+    "OriginalBytes": 24964,
+    "GeneratedBytes": 25540
+  },
+  {
+    "Beam": "lib\\edoc-1.5\\ebin\\edoc_data.beam",
+    "Status": "Different",
+    "Reference": "ba1e240a96857054fce2649e74b1609450d6dd7b768351d2ce9fd81e62058bcc",
+    "Generated": "9eda784a8407b0cce5107e9b6590d46234776bebb0ea56275d91a805b0e7cb3b",
+    "OriginalBytes": 25548,
+    "GeneratedBytes": 26268
+  },
+  {
+    "Beam": "lib\\edoc-1.5\\ebin\\edoc_specs.beam",
+    "Status": "Different",
+    "Reference": "dc22717c0ce785d90c19a7211c3dad58c1cd0ad63423e5e1c2b02dc5295bc404",
+    "Generated": "fb7c8eab66c3f3cafd458af1b0d3ad00097253da8f20dbe979009d6aaad9a068",
+    "OriginalBytes": 37220,
+    "GeneratedBytes": 38576
+  },
+  {
+    "Beam": "lib\\mnesia-4.27\\ebin\\mnesia.beam",
+    "Status": "Different",
+    "Reference": "c07107d8d1e39c5eb60b07bec91c620b0163189aca7edaef0586a126d9d1bcab",
+    "Generated": "dadf7dba88dbf4205aa72b767beb802947e6316e17741047d1c7ecb3fa9c687d",
+    "OriginalBytes": 180548,
+    "GeneratedBytes": 184908
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\observer_port_wx.beam",
+    "Status": "Different",
+    "Reference": "3716419f3cc85f1cfa4b02abc340e2b72624682ce63660168046123b69341321",
+    "Generated": "712bcfbdacdabf2f0c44a004c453a11f53bd411e47fe503fd12f8cfbdbe45b6f",
+    "OriginalBytes": 40544,
+    "GeneratedBytes": 40916
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\observer_sock_wx.beam",
+    "Status": "Different",
+    "Reference": "b5759b693b7941dd4cbb3ceef8c45b24350a9f38605e8cb53156ec12bd5c98a6",
+    "Generated": "b002babd8c400b43ff5ee6f687f9f39cefe1682fabc5ec9a5ba505b1d78709eb",
+    "OriginalBytes": 40832,
+    "GeneratedBytes": 41620
+  },
+  {
+    "Beam": "lib\\observer-2.19\\ebin\\observer_traceoptions_wx.beam",
+    "Status": "Different",
+    "Reference": "9ff80830fbdfbb138babb405668e1a909ee143ef3e9c056727d1eecd65e53be3",
+    "Generated": "c1ad2694514649413adce004fd20026fa67f29671055be0e5c2faa69ea66b6a5",
+    "OriginalBytes": 58492,
+    "GeneratedBytes": 58760
+  },
+  {
+    "Beam": "lib\\snmp-5.20.5\\ebin\\snmpc_lib.beam",
+    "Status": "Different",
+    "Reference": "bc2d17741630b8434c82484c80be98ecb820a994b6cca524a8a68f127312165a",
+    "Generated": "07237026b1a9b7fd4a974d47d6f815183e5f4942683a397d2eab3f72ffcc9bbd",
+    "OriginalBytes": 88104,
+    "GeneratedBytes": 90960
+  },
+  {
+    "Beam": "lib\\stdlib-8.1\\ebin\\beam_lib.beam",
+    "Status": "Different",
+    "Reference": "07cb8742ce7016360914ddaafca4cd5ccccd97badd16c093e483318011531e14",
+    "Generated": "a72118627cbf72c1c38638abb76d6639d41c7287691ee11abe54769f766a1af5",
+    "OriginalBytes": 62780,
+    "GeneratedBytes": 64320
+  },
+  {
+    "Beam": "lib\\syntax_tools-4.1.1\\ebin\\erl_syntax.beam",
+    "Status": "Different",
+    "Reference": "49278e05805c1b5207a8b07cf3a77def9f30c2eed21c76eba8cc02bb9f887084",
+    "Generated": "c593373d2c3a9169f5fcb59b512d8a3d45cc4f7092b45c1680c009d5e1cd5527",
+    "OriginalBytes": 170688,
+    "GeneratedBytes": 173692
+  }
+]
