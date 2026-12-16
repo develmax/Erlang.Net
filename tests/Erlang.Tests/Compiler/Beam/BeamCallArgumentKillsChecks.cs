@@ -19986,6 +19986,68 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongEffectResults = "Use the proven success constant after checked calls without dropping effects or exceptions.";
+
+    private static void VerifyEffectResults()
+    {
+        const string source = """
+            -module(effect_results).
+            -export([run/1,other/1]).
+            run({Tag,Mode}) when is_atom(Tag) ->
+                Key={Tag,event,2},
+                case Mode of
+                    absent -> ignore;
+                    [] ->
+                        finish(log(Key)),
+                        finish(log(Key)),
+                        finish(log(done));
+                    Values when is_list(Values) ->
+                        finish(log(Key)),
+                        finish(log(Key,Mode)),
+                        finish(log(Key)),
+                        finish(log(Key,Mode)),
+                        finish(log(done));
+                    X -> run(convert({Tag,X}))
+                end,
+                saved.
+            log(T) -> put(latest,T), {ok,T}.
+            log({stop,_,_},_) -> {error,stop};
+            log(K,V) -> put(data,{K,V}), {ok,K}.
+            finish({ok,_}) -> saved;
+            finish({error,E}) -> exit(E).
+            convert({A,X}) -> {A,[X]}.
+            other({Tag,Mode}) when is_atom(Tag) ->
+                Key={Tag,event,2},
+                case Mode of
+                    absent -> ignore;
+                    [] -> wrong(log(Key)),wrong(log(Key)),wrong(log(done));
+                    Values when is_list(Values) -> wrong(log(Key)),wrong(log(Key,Mode)),wrong(log(done));
+                    X -> other(convert({Tag,X}))
+                end,
+                saved.
+            wrong({ok,X}) -> X;
+            wrong({error,_}) -> saved.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "effect_results.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == TailLocalCallWithFrame) != 3
+            || body.Count(op => Opcode(op) == TrimFrame) != 2
+            || Body("other").Count(op => Opcode(op) == TailLocalCallWithFrame) >= 3)
+        {
+            throw new InvalidOperationException(WrongEffectResults);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongEffectResults);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27671,6 +27733,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTupleOrigin();
         VerifyCaseProducts();
         VerifyTaggedProducts();
+        VerifyEffectResults();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

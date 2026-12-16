@@ -17,10 +17,135 @@ internal sealed partial class BeamModuleCompiler
             return function.Arity switch
             {
                 0 => TryEmitBoundMapResult(function) || TryEmitPreparedPairResult(function),
-                1 => TryEmitBoundClauseResults(function, failure) || TryEmitSelfFallback(function),
+                1 => TryEmitListEffects(function, failure) || TryEmitBoundClauseResults(function, failure) || TryEmitSelfFallback(function),
                 2 => TryEmitTagEffectRows(function) || TryEmitTupleTagGuard(function) || TryEmitRetainedTupleCalls(function, failure) || TryEmitFlagEffects(function),
                 _ => false
             };
+        }
+
+        // A discarded call is a tail call only if all normal exits already
+        // supply the value of the continuation. A raising branch has no value.
+        private SavedCallSequence? PlanConstantEffects(Expr body, string[] inputs, Atom expected)
+        {
+            if (body is not Expr.Sequence effects
+                || ReadStraightCalls(FlattenCallArguments(effects.Items), inputs) is not { Length: >= 2 } calls
+                || calls[^1].Call is not { Module: null, DynamicRemote: false } tail
+                || !HasOrdinaryClosedTryTarget(tail)
+                || !localFunctions[(tail.Function, tail.Arguments.Count)].Clauses.All(row =>
+                    owner.IsKnownNonreturningLocalResult(row.Body) || expected.Equals(ReadResult(row.Body))))
+            {
+                return null;
+            }
+
+            return ReadSavedCallSequence(
+                calls,
+                inputs,
+                null,
+                allowLinear: true
+            );
+        }
+
+        private bool TryEmitListEffects(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] }], Guard: var guard,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable product,
+                            Value: Expr.Tuple { Items: [Expr.Variable first, ..] } tuple
+                        },
+                        Expr.Case
+                        {
+                            Value: Expr.Variable tested, Clauses: [
+                            { Guard: null, Patterns: [Pattern.Literal { Value: Atom disabled }], Body: Expr.Literal },
+                            { Guard: null, Patterns: [var empty], Body: var clear },
+                            { Patterns: [Pattern.Variable list], Guard: var check, Body: var enable },
+                            {
+                                Guard: null, Patterns: [Pattern.Variable other], Body: Expr.Call
+                                {
+                                    Module: null, DynamicRemote: false, Arguments: [Expr.Call
+                                    {
+                                        Arguments: [Expr.Tuple { Items: [Expr.Variable tag, Expr.Variable input] }]
+                                    } convert]
+                                } recur
+                            }
+                        ]
+                        },
+                        Expr.Literal { Value: Atom result }
+                    ]
+                    }
+                }]
+                || !DistinctBindings(
+                    key,
+                    value,
+                    product,
+                    list
+                )
+                || !DistinctBindings(
+                    key,
+                    value,
+                    product,
+                    other
+                )
+                || !IsUnaryEntryTest(guard, AutoImportNames.IsAtom, key)
+                || !IsUnaryEntryTest(check, AutoImportNames.IsList, list)
+                || !IsEmptyListPattern(empty)
+                || first.Name != key.Name || tested.Name != value.Name || tag.Name != key.Name || input.Name != other.Name
+                || recur.Function != function.Name || !TryResolveOrdinaryCallTarget(convert, out var module)
+                || ReadProductConstants(tuple.Items.Skip(1)) is not { } suffix)
+            {
+                return false;
+            }
+
+            string[] inputs = [value.Name, key.Name, product.Name];
+            if (PlanConstantEffects(clear, inputs, result) is not { } onEmpty
+                || PlanConstantEffects(enable, inputs, result) is not { } onList)
+            {
+                return false;
+            }
+
+            int nonAtom = Label();
+            int rest = Label();
+            int fallback = Label();
+            EmitTupleArityGuard(0, 2, failure);
+            owner.EmitTuplePart(0, 0, 1);
+            EmitProjectionTest(IsAtom, 1, failure);
+            EmitOwnedRecordHeap(tuple.Items.Count + 1, 2);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitTupleHeader(XRegisterTag, tuple.Items.Count, 2);
+            owner.Operand(XRegisterTag, 1);
+            foreach (var item in suffix)
+            {
+                owner.LiteralOperand(item);
+            }
+
+            EmitProjectionTest(IsAtom, 0, nonAtom);
+            owner.Op(ExactEqualTest, LabelTag, rest);
+            owner.EmitTypedRegister(0, AtomTypeBits);
+            owner.LiteralOperand(disabled);
+            owner.EmitConstant(result, 0);
+            owner.instructions.WriteByte(Return);
+
+            Mark(nonAtom);
+            owner.EmitNilTest(XRegisterTag, 0, rest);
+            EmitSavedCallSequence(onEmpty);
+            Mark(rest);
+            EmitProjectionTest(IsNonemptyList, 0, fallback);
+            EmitSavedCallSequence(onList);
+
+            Mark(fallback);
+            EmitFrameAllocation(2, 0, 3);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            var at = EmitBranchCall(convert with { Module = module }, location);
+            EmitBranchTail(recur, 0, at);
+
+            return true;
         }
 
         private sealed record TagEffectCall(Expr.Call Call, CallArgumentConstructions Arguments, Expr.Call? Immediate);

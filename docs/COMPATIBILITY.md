@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2449 checks the following behavior. Both images check effect ordering and exceptions, improper and empty lists, a variable return that cannot replace the continuation, and malformed input. Exercise tracing activation, clearing, recursion and bad patterns on separate ERTS instances. [Validation](validation/part-2449-tail-success/README.md).
+
 Part 2448 checks the following behavior. Both images check all three alternatives, wrong input shapes, unknown tags and fallback effects. The fixture retains tests for bound fields, repeated names and guard failure. Public parse_event/2 checks the entire event record with both timestamp forms. [Validation](validation/part-2448-tagged-products/README.md).
 
 Part 2447 checks the following behavior. Both images test literal, integer, wrong-type and exceptional results, including original function_clause arguments in the fixture. Public make_pattern/1 checks the complete nested trace specification. [Validation](validation/part-2447-constructor-runs/README.md).

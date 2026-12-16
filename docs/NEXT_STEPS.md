@@ -1,5 +1,7 @@
 # Next steps
 
+Plan the remaining tuple arity groups after the first ordinary call. [Validation](validation/part-2449-tail-success/README.md).
+
 Extend continuation analysis to lists of calls with a common successful result. [Validation](validation/part-2448-tagged-products/README.md).
 
 Reduce frame demand across interleaved effect calls and tuple choices. [Validation](validation/part-2447-constructor-runs/README.md).
