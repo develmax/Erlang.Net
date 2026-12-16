@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2506 matched 485/679 normalized functions, 4/24 files plus 25/25 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2506-call-result-join/README.md).
+
 Part 2505 matched 484/679 normalized functions, 4/24 files plus 143/143 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2505-shared-fields/README.md).
 
 Part 2504 matched 482/679 normalized functions, 4/24 files plus 20/20 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2504-keyed-field/README.md).

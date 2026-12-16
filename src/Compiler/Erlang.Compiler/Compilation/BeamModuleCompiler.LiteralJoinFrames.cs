@@ -9,8 +9,122 @@ internal sealed partial class BeamModuleCompiler
         internal static bool MayPlanLiteralJoin(FunctionDefinition function) =>
             function.Clauses is [{ Guard: null, Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.Case }, _] } }];
 
+        private bool TryEmitCallResultJoin(FunctionDefinition function)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
+                || owner.receiveScratchRegisters is not null || function.Arity >= FirstReservedXRegister
+                || function.Clauses is not [
+                {
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable binding,
+                            Value: Expr.Case { Value: Expr.Call selector, Clauses.Count: >= 2 } decision
+                        },
+                        Expr.Call { Arguments: [Expr.Variable forwarded] } consumer]
+                    }
+                } clause]
+                || IsWildcard(binding) || binding.Name != forwarded.Name || !HasUnconditionalParameters(clause)
+                || IsBooleanCase(decision) && (HasProvenBooleanResult(selector) || IsExhaustiveLocalBooleanSelector(selector))
+                || !TryResolveOrdinaryCallTarget(consumer, out var module))
+            {
+                return false;
+            }
+
+            var parameters = clause.Patterns.Cast<Pattern.Variable>().Select(item => item.Name).ToArray();
+            if (parameters.Contains(binding.Name, StringComparer.Ordinal)
+                || ReadEntryCall(selector, parameters) is not { } producer)
+            {
+                return false;
+            }
+
+            var calls = new Dictionary<Atom, EntryCall>();
+            var live = new SortedSet<int>();
+            foreach (var arm in decision.Clauses)
+            {
+                if (arm is not { Guard: null, Patterns: [Pattern.Literal { Value: Atom key }], Body: Expr.Call call }
+                    || call.Arguments.Count >= FirstReservedXRegister
+                    || !call.Arguments.All(item => item is Expr.Variable)
+                    || ReadEntryCall(call, parameters) is not { } target || !calls.TryAdd(key, target))
+                {
+                    return false;
+                }
+
+                foreach (var argument in call.Arguments.Cast<Expr.Variable>())
+                {
+                    int source = Array.IndexOf(parameters, argument.Name);
+                    if (source < 0)
+                    {
+                        return false;
+                    }
+
+                    live.Add(source);
+                }
+            }
+
+            // Only the union of the normal successors' inputs survives the selector.
+            // At the join the consumer needs just the result in X0.
+            var slots = new Dictionary<int, int>();
+            EmitFrameAllocation(function.Arity, live.Count);
+            foreach (int source in live.Reverse())
+            {
+                SaveOutgoingX(source, slots.Count);
+                slots.Add(source, slots.Count);
+            }
+
+            EmitEntryCall(producer);
+            var ordered = calls.OrderBy(pair => pair.Key, Comparer<Atom>.Create(CompareAtoms)).ToArray();
+            int[] labels = ordered.Select(_ => Label()).Reverse().ToArray();
+            int join = Label();
+            int failure = Label();
+            owner.EmitMembershipSelect(0, failure, ordered.Select((pair, index) => ((Term)pair.Key, labels[index])));
+            var previous = CallLocation(selector, location);
+            for (int index = ordered.Length - 1; index >= 0; index--)
+            {
+                Mark(labels[index]);
+                var branch = ordered[index].Value;
+                var arguments = branch.Call.Arguments;
+                // beam_block:sort_moves preserves the last load into X0.
+                var loads = arguments.Cast<Expr.Variable>()
+                    .Select((item, destination) => (Slot: slots[Array.IndexOf(parameters, item.Name)], Destination: destination))
+                    .Reverse().OrderBy(load => load.Destination == 0 ? live.Count : load.Slot);
+                foreach (var load in loads)
+                {
+                    ReloadOutgoingY(load.Slot, load.Destination);
+                }
+
+                EmitFrameInitialization(0, live.Count);
+                MarkPlannedMapDefault(branch.Call, branch.Module);
+                owner.EmitCallLine(branch.Call, previous);
+                Call(branch.Module, branch.Call.Function, arguments.Count);
+                previous = CallLocation(branch.Call, previous);
+                if (index != 0)
+                {
+                    owner.Op(Jump, LabelTag, join);
+                }
+            }
+
+            Mark(join);
+            EmitPreparedFrameTail(new EntryCall(
+                consumer,
+                module,
+                [],
+                []
+            ), previous, live.Count);
+            EmitBooleanCaseFailure(failure, CaseSourceLocation(decision));
+
+            return true;
+        }
+
         internal bool TryEmitPlannedLiteralJoin(FunctionDefinition function)
         {
+            if (TryEmitCallResultJoin(function))
+            {
+                return true;
+            }
+
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null
                 || function.Clauses is not
                 [

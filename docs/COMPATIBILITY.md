@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2506 checks the following behavior. Both ERTS images exercise four ordinary calls, a rejected selector including the source line and a repeated variable mismatch. The public probe decodes a locally encoded SNMP message and checks the unsupported level path in an isolated VM. [Validation](validation/part-2506-call-result-join/README.md).
+
 Part 2505 checks the following behavior. Paired ERTS calls cover both decisions, an invalid tag and repeated bindings. Loopback socket probes verify the chunk terminator and closure on two disabled paths. A direct nested call and a single-use binding share this path, including the empty binary and nil fast paths and forwarding the original value on rejection. [Validation](validation/part-2505-shared-fields/README.md).
 
 Part 2504 checks the following behavior. Paired ERTS calls cover known and unknown atoms, list keys, rejected types and arities and a reversed result control. Loopback HTTP header probes cover built-in, custom atom and list headers with both protocol versions and connection modes. [Validation](validation/part-2504-keyed-field/README.md).

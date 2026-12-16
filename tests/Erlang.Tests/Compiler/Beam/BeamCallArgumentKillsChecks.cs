@@ -22654,6 +22654,62 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchConsumer = "Sort saved arguments by slot, clear all dead roots on both paths and attribute case failure to the selector.";
+
+    private static void VerifyBranchConsumer()
+    {
+        const string source = """
+            -module(branch_consumer).
+            -export([run/5,flip/5,repeated/5]).
+            run(A,B,C,D,X) ->
+                Val = case lists:last(X) of
+                    true -> four(D,C,A,B);
+                    false -> two(A,B)
+                end,
+                lists:reverse(Val).
+            flip(A,B,C,D,X) ->
+                Value = case lists:last(X) of
+                    first -> two(D,C);
+                    second -> four(B,A,D,C)
+                end,
+                lists:reverse(Value).
+            repeated(A,B,C,D,X) ->
+                A = case lists:last(X) of
+                    true -> four(D,C,A,B);
+                    false -> two(A,B)
+                end,
+                lists:reverse(A).
+            four(A,B,C,D) -> [A,B,C,D].
+            two(A,B) -> [A,B].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_consumer.erl"));
+        var body = Body("run");
+        if (!body.Where(op => Opcode(op) == Move).Skip(5).Take(4)
+                .Select(op => Value(Items(op, "Operands").First())).SequenceEqual([1, 2, 3, 0])
+            || !body.Where(op => Opcode(op) == InitYRegisters)
+                .Select(op => Value(Items(op, "Operands").Last())).SequenceEqual([3, 3])
+            || body.Where(op => Opcode(op) == Line).Select(op => Value(Items(op, "Operands").First())).Last()
+                != body.TakeWhile(op => Opcode(op) != SelectValue).Where(op => Opcode(op) == Line)
+                    .Select(op => Value(Items(op, "Operands").First())).Last()
+            || !Body("flip").Where(op => Opcode(op) == Move).Skip(5).Take(4)
+                .Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0, 1, 3, 2])
+            || !Body("repeated").Any(op => Opcode(op) == ExactNotEqualTest)
+            || !Body("repeated").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongBranchConsumer);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchConsumer);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30396,6 +30452,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchTrim();
         VerifyKeyedField();
         VerifySharedPair();
+        VerifyBranchConsumer();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

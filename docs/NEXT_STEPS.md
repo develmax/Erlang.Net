@@ -1,5 +1,7 @@
 # Next steps
 
+Explore remaining stack slot order dependencies. [Validation](validation/part-2506-call-result-join/README.md).
+
 Inspect caller facts on nested projections. [Validation](validation/part-2505-shared-fields/README.md).
 
 Check shared record projections before nested remote calls. [Validation](validation/part-2504-keyed-field/README.md).

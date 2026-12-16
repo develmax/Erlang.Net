@@ -1,0 +1,19 @@
+[File]=init:get_plain_arguments(),M=snmpm_usm,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+snmpm_stats_table=ets:new(snmpm_stats_table,[named_table]),
+true=ets:insert(snmpm_stats_table,[{K,0}||K<-[snmpInASNParseErrs,usmStatsUnsupportedSecLevels,usmStatsNotInTimeWindows,usmStatsUnknownUserNames,usmStatsUnknownEngineIDs,usmStatsWrongDigests,usmStatsDecryptionErrors]]),
+[ok,ok,ok,ok,ok,ok]=M:init(),
+{error,{parseError,_},[]}=(catch M:process_incoming_msg([],[],[],0)),
+[{snmpInASNParseErrs,1}]=ets:lookup(snmpm_stats_table,snmpInASNParseErrs),
+snmpm_config_table=ets:new(snmpm_config_table,[named_table]),
+true=ets:insert(snmpm_config_table,[{engine_id,"local"},{snmp_engine_base,snmp_misc:now(sec)}]),
+Db=snmpm_config_db,{ok,Db}=dets:open_file(Db,[{file,os:getenv("ERL_CRASH_DUMP")++".dets"}]),
+try
+ ok=dets:insert(Db,{snmp_engine_boots,7}),
+ Msg={message,'version-3',{v3_hdr,1,4096,[0],3,[],undefined},[48,0]},
+ Data={"user",usmNoAuthProtocol,[],usmNoPrivProtocol,[]},
+ Raw=M:generate_outgoing_msg(Msg,"local","user",Data,0),
+ [48|_]=Raw,{message,'version-3',{v3_hdr,1,4096,[0],3,Security,_},[48,0]}=snmp_pdus:dec_message_only(Raw),
+ {usmSecurityParameters,"local",7,_,"user",[],[]}=snmp_pdus:dec_usm_security_parameters(Security),
+ Bad=catch M:generate_outgoing_msg(Msg,"local","user",Data,1),
+ {error,unSupportedSecurityLevel}=Bad
+after dets:close(Db) end,io:format("ok~n"),halt().
