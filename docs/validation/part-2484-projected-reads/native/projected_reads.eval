@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=projected_reads,{module,M}=code:load_abs(filename:rootname(File)),
+put(one,1),[{one,1},{two,undefined}]=M:run([0,{one,ignored,x},{two,0,ok},{}]),
+[{1,one}]=M:reversed([no,{ignored,one}]),1=get(one),
+[{one,1},{one,undefined}]=M:other([{one,0},{one,1}]),undefined=get(one),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run([{one,0,0}|tail])),io:format("ok~n"),halt().

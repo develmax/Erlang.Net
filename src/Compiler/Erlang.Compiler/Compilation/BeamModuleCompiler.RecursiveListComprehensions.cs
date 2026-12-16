@@ -530,21 +530,21 @@ internal sealed partial class BeamModuleCompiler
             && mapper is
             {
                 SelfName: null, Clauses: [
+                {
+                    Guard: null, Patterns: [Pattern.Variable source],
+                    Body: Expr.Call
                     {
-                        Guard: null, Patterns: [Pattern.Variable source],
-                        Body: Expr.Call
+                        DynamicRemote: false, Arguments: [Expr.ListComprehension
                         {
-                            DynamicRemote: false, Arguments: [Expr.ListComprehension
+                            Items: [Expr.Tuple output],
+                            Qualifiers: [ComprehensionQualifier.Generator
                             {
-                                Items: [Expr.Tuple output],
-                                Qualifiers: [ComprehensionQualifier.Generator
-                                {
-                                    Strict: false,
-                                    Pattern: Pattern.Tuple fields, Source: Expr.Variable list
-                                }]
-                            } nested]
-                        }
-                    }]
+                                Strict: false,
+                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                            }]
+                        } nested]
+                    }
+                }]
             }
             && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
             && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
@@ -2633,13 +2633,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle
@@ -4245,6 +4245,82 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitProjectedDictionaryPair(FunctionDefinition function)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity != 1
+                || !function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || function.RecursiveGenerator is not
+                {
+                    Qualifiers: [ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple row }],
+                    Items: [Expr.Tuple { Items: [var first, var second] } pair]
+                }
+                || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            bool keyFirst = first is Expr.Variable;
+            if ((keyFirst ? first : second) is not Expr.Variable key
+                || (keyFirst ? second : first) is not Expr.Call
+                {
+                    DynamicRemote: false, Function: AutoImportNames.Get, Arguments: [Expr.Variable argument]
+                } read
+                || key.Name != argument.Name || !owner.ResolvesErlangBif(read)
+                || !IndependentVariables(row.Items))
+            {
+                return false;
+            }
+
+            int field = Array.FindIndex(row.Items.ToArray(), item => item is Pattern.Variable variable
+                && !IsWildcard(variable) && variable.Name == key.Name);
+            if (field < 0)
+            {
+                return false;
+            }
+
+            // The read must precede recursion. Only construction of the
+            // immutable pair can be sunk into the cons allocation.
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            EmitTupleArityGuard(1, row.Items.Count, skip);
+            EmitFrameAllocation(2, 2);
+            owner.EmitTuplePart(
+                1,
+                field,
+                1,
+                outputTag: YRegisterTag
+            );
+            owner.Op(BifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, read.Function, 1));
+            owner.Operand(YRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Op(LocalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(LabelTag, entry);
+            EmitOwnedRecordHeap(pair.Items.Count + 1 + ConsHeapWords, 1);
+            owner.EmitTupleHeader(XRegisterTag, pair.Items.Count, 1);
+            owner.Operand(YRegisterTag, keyFirst ? 1 : 0);
+            owner.Operand(YRegisterTag, keyFirst ? 0 : 1);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+
+            Mark(skip);
+            owner.Op(TailLocalCall, BeamWire.UnsignedTag, 1);
+            owner.Operand(LabelTag, entry);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitMappedPairList(FunctionDefinition function)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || function.Arity != 1
@@ -4484,7 +4560,8 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitMappedCallFrame(FunctionDefinition function)
         {
-            if (TryEmitCarriedListMapping(function) || TryEmitMappedPairList(function))
+            if (TryEmitCarriedListMapping(function) || TryEmitMappedPairList(function)
+                || TryEmitProjectedDictionaryPair(function))
             {
                 return true;
             }

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2484 checks the following behavior. The synthetic fixture exercises both field orders, repeated keys, skipped rows, improper input and an effectful erase/1 counterexample. Windows ERTS checks conversion and invalid input without opening a window. [Validation](validation/part-2484-projected-reads/README.md).
+
 Part 2483 checks the following behavior. The synthetic fixture exercises nil and nonempty outcomes, intervening calls and a bad generator. The SNMP probe compares independently generated headers from the installed SNMPv2 MIB including notifications. Other public calls exercise isolated callbacks, dispatch and errors. [Validation](validation/part-2483-saved-list-tests/README.md).
 
 Part 2482 checks the following behavior. The fixture exercises accepted and rejected rows, captured lists, guards, callbacks and malformed input. Windows ERTS generates a header from the installed SNMPv2 MIB and checks the notification section. The debugger checks exercise text conversion and invalid input without opening a window. [Validation](validation/part-2482-filtered-rows/README.md).

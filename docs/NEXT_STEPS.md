@@ -1,5 +1,7 @@
 # Next steps
 
+Track proper list proofs through try branches and completed length checks. [Validation](validation/part-2484-projected-reads/README.md).
+
 Move projected generator fields directly into their frame destinations. [Validation](validation/part-2483-saved-list-tests/README.md).
 
 Prefer an immediately available typed result on the empty-list test. [Validation](validation/part-2482-filtered-rows/README.md).

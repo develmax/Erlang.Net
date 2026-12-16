@@ -21749,6 +21749,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedReads = "Read projected dictionary keys before recursion and build each pair after the call.";
+
+    private static void VerifyProjectedReads()
+    {
+        const string source = """
+            -module(projected_reads).
+            -export([run/1,reversed/1,other/1]).
+            run(L) -> [{K,get(K)} || {K,_,_} <- L].
+            reversed(L) -> [{erlang:get(K),K} || {_,K} <- L].
+            other(L) -> [{K,erase(K)} || {K,_} <- L].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_reads.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == GetTupleElement
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "y")
+            || !Body("-reversed/1-lc$^0/1-0-").Any(op => Opcode(op) == BifOne
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "y")
+            || !body.Any(op => Opcode(op) == TestHeap && Value(Items(op, "Operands").First()) == 5)
+            || Body("-other/1-lc$^0/1-0-").Any(op => Opcode(op) == BifOne))
+        {
+            throw new InvalidOperationException(WrongProjectedReads);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedReads);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29469,6 +29503,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyJoinedChoices();
         VerifyFilteredRows();
         VerifySavedListTests();
+        VerifyProjectedReads();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
