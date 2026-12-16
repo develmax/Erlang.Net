@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2463 matched 419/679 normalized functions, 2/24 files plus 19/19 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2463-outgoing-values/README.md).
+
 Part 2462 matched 415/679 normalized functions, 2/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2462-branch-products/README.md).
 
 Part 2461 matched 414/679 normalized functions, 1/24 files plus 12/12 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2461-mapped-sequences/README.md).

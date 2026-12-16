@@ -1013,14 +1013,14 @@ internal sealed partial class BeamModuleCompiler
                     Function: Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [Pattern.Variable input],
+                            Body: Expr.Binary
                             {
-                                Guard: null, Patterns: [Pattern.Variable input],
-                                Body: Expr.Binary
-                                {
-                                    Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
-                                    Left: Expr.Variable variable
-                                } operation
-                            }]
+                                Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply,
+                                Left: Expr.Variable variable
+                            } operation
+                        }]
                     } fun
                 } apply
                 || IsWildcard(input) || input.Name != variable.Name
@@ -2177,9 +2177,195 @@ internal sealed partial class BeamModuleCompiler
             };
         }
 
+        // A named fun, a tuple of constants and non-failing BIFs, or a
+        // projection from a proven record introduces no intervening call.
+        // Keep the incoming arguments in X until the parallel tail shuffle.
+        private bool TryEmitOutgoingValues(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null
+                || function.Clauses is not [{ Guard: null } row] || !HasUnconditionalParameters(row)
+                || function.Arity < 1 || function.Arity >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            var inputs = row.Patterns.Cast<Erlang.Pattern.Variable>().ToArray();
+            if (row.Body is Expr.Sequence
+                {
+                    Items: [
+                Expr.Match { Pattern: Erlang.Pattern.Tuple tuple, Value: Expr.Variable source }, Expr.Call use]
+                })
+            {
+                return TryEmitProvenFieldArguments(
+                    function,
+                    inputs,
+                    tuple,
+                    source,
+                    use
+                );
+            }
+
+            if (row.Body is not Expr.Call call || call.Arguments.Count != inputs.Length + 1
+                || !BindActionCall(ref call) || call.Module == ErlangModuleNames.Module
+                || !DistinctBindings(inputs))
+            {
+                return false;
+            }
+
+            int free = inputs.Length;
+            int destination = 0;
+            while (destination < free && call.Arguments[destination] is Expr.Variable parameter
+                && parameter.Name == inputs[destination].Name)
+            {
+                destination++;
+            }
+
+            if (!MatchesVariables(call.Arguments.Skip(destination + 1).ToArray(), inputs.Skip(destination).ToArray()))
+            {
+                return false;
+            }
+
+            var extra = call.Arguments[destination];
+            if (extra is Expr.FunctionReference reference && destination > 0 && destination < free
+                && entries.TryGetValue((reference.Name, reference.Arity), out int entry))
+            {
+                owner.EmitClosureAllocation(0, free, 1);
+                owner.EmitDeclaredFunctionReference(reference, entry, free);
+            }
+            else if (destination != free || extra is Expr.RecordConstruction { Wildcard: not null }
+                || ExpandTuple(extra) is not { } product
+                || !TryEmitInvariantTupleArgument(product, free))
+            {
+                return false;
+            }
+
+            if (destination != free)
+            {
+                var moves = new List<(int Destination, int Source)> { (destination, free) };
+                for (int i = destination; i < free; i++)
+                {
+                    moves.Add((i + 1, i));
+                }
+
+                owner.EmitOrderedTailMoves(moves, []);
+            }
+
+            EmitPreparedTail(call, location);
+
+            return true;
+        }
+
+        private bool TryEmitInvariantTupleArgument(Expr.Tuple tuple, int destination)
+        {
+            var fields = new List<Term?>();
+            foreach (var value in tuple.Items)
+            {
+                if (value is Expr.Call { Function: AutoImportNames.Self, Arguments: [], DynamicRemote: false } self
+                    && owner.ResolvesErlangBif(self))
+                {
+                    fields.Add(null);
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(value, out var item))
+                {
+                    fields.Add(item);
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            if (!fields.Contains(null))
+            {
+                return false;
+            }
+
+            EmitOwnedRecordHeap(fields.Count + 1, destination);
+            EmitZeroGuardBif(AutoImportNames.Self, destination);
+            owner.EmitTupleHeader(XRegisterTag, fields.Count, destination);
+            foreach (var field in fields)
+            {
+                if (field is null)
+                {
+                    owner.Operand(XRegisterTag, destination);
+                }
+                else
+                {
+                    owner.LiteralOperand(field);
+                }
+            }
+
+            return true;
+        }
+
+        private bool TryEmitProvenFieldArguments(
+            FunctionDefinition function,
+            Erlang.Pattern.Variable[] inputs,
+            Erlang.Pattern.Tuple tuple,
+            Expr.Variable source,
+            Expr.Call call
+        )
+        {
+            if (ReadEventRecord(tuple) is not { Fields.Count: > 0 } record
+                || !BindActionCall(ref call) || call.Module == ErlangModuleNames.Module
+                || !DistinctBindings(inputs) || inputs.Any(v => record.Fields.ContainsKey(v.Name))
+                || inputs.Length + record.Fields.Count >= FirstReservedXRegister)
+            {
+                return false;
+            }
+
+            int basis = Array.FindIndex(inputs, parameter => parameter.Name == source.Name);
+            var arguments = call.Arguments.OfType<Expr.Variable>().Select(v => v.Name).ToArray();
+            if (basis < 0 || arguments.Length != call.Arguments.Count || arguments.Distinct(StringComparer.Ordinal).Count() != arguments.Length
+                || !record.Fields.Keys.All(arguments.Contains) || !HasProvenRecordInput(
+                    function,
+                    basis,
+                    record.Tag.Name,
+                    record.Count
+                ))
+            {
+                return false;
+            }
+
+            // The final extraction can consume the tuple if there is no
+            // later read. Otherwise keep its register in the permutation.
+            var registers = inputs.Select((v, i) => (v.Name, i)).ToDictionary(pair => pair.Name, pair => pair.i, StringComparer.Ordinal);
+            var fields = record.Fields.OrderBy(pair => pair.Value).ToArray();
+            bool retain = arguments.Contains(source.Name);
+            for (int i = 0; i < fields.Length; i++)
+            {
+                int target = !retain && i == fields.Length - 1 ? basis : inputs.Length + i;
+                registers.Add(fields[i].Key, target);
+            }
+
+            var moves = new List<(int Destination, int Source)>();
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                if (!registers.TryGetValue(arguments[i], out int register))
+                {
+                    return false;
+                }
+
+                if (register != i)
+                {
+                    moves.Add((i, register));
+                }
+            }
+
+            foreach (var field in fields)
+            {
+                owner.EmitTuplePart(basis, field.Value, registers[field.Key]);
+            }
+
+            owner.EmitOrderedTailMoves(moves, []);
+            EmitPreparedTail(call, location);
+
+            return true;
+        }
+
         private bool TryEmitBoundClosureArgumentTail(FunctionDefinition function)
         {
-            if (TryEmitFoldRows(function))
+            if (TryEmitOutgoingValues(function) || TryEmitFoldRows(function))
             {
                 return true;
             }
@@ -2321,12 +2507,12 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [var pattern], Body: Expr.Call
                     {
-                        Arguments: [var first, Expr.FunctionReference reference, ..]
-                    } call
-                }]
+                        Guard: null, Patterns: [var pattern], Body: Expr.Call
+                        {
+                            Arguments: [var first, Expr.FunctionReference reference, ..]
+                        } call
+                    }]
                 || call.Arguments.Count >= FirstReservedXRegister
                 || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
                 || !TryResolveOrdinaryCallTarget(call, out string? module) || module == ErlangModuleNames.Module)

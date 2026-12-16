@@ -1,5 +1,7 @@
 # Next steps
 
+Extend caller facts to bounded arithmetic and delayed field tests. [Validation](validation/part-2463-outgoing-values/README.md).
+
 Group the remaining functions by the first divergent decision and caller facts. [Validation](validation/part-2462-branch-products/README.md).
 
 Plan four-element record alternatives and their checked joins. [Validation](validation/part-2461-mapped-sequences/README.md).

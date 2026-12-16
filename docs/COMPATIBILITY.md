@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2463 checks the following behavior. The fixture covers a named fun between forwarded parameters, a process-owned tuple, retained and consumed records, a mismatched tag and a non-tuple. Public probes run in isolated VMs. The manager probe checks existing counters and malformed input. Private argument order is exercised by the fixture. The other public probes check process ownership, rejection of malformed options and an abstract syntax tree with a nested case. [Validation](validation/part-2463-outgoing-values/README.md).
+
 Part 2462 checks the following behavior. The fixture checks call effects, selector errors, malformed lengths, failed pair matches, nested record guards and all literal intersections. Paired Windows ERTS checks cover predefined and external types, malformed options, binary fields, ranges, function types, records and specifications. [Validation](validation/part-2462-branch-products/README.md).
 
 Part 2461 checks the following behavior. The fixture covers shared arguments, an optional field, failed generators and effect order. Windows ERTS exercises map fields, definitions with and without a type and local declarations. [Validation](validation/part-2461-mapped-sequences/README.md).

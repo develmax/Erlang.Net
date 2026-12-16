@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=outgoing_values,{module,M}=code:load_abs(filename:rootname(File)),
+{a,b,ready,c,d}=M:run(a,b,c,d),P=self(),{a,{opts,P,[start],3}}=M:setup(a),
+{x,y,x,{item,undefined,y,x,undefined}}=M:forward(x,y),
+{a,b,c,a,c}=M:decode(a,b,c),
+R={item,i,f,s,t},{x,f,s,R}=M:unknown(x,R),
+{'EXIT',{{badmatch,wrong},_}}=(catch M:unknown(x,wrong)),
+{'EXIT',{{badmatch,{bad,i,f,s,t}},_}}=(catch M:unknown(x,{bad,i,f,s,t})),
+io:format("ok~n"),halt().

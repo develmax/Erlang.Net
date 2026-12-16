@@ -20688,6 +20688,52 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongOutgoingValues = "Keep outgoing values in X registers and retain failure edges for unknown records.";
+
+    private static void VerifyOutgoingValues()
+    {
+        const string source = """
+            -module(outgoing_values).
+            -export([run/4, setup/1, forward/2, decode/3, unknown/2, collect/5]).
+            -record(opts,{owner=self(),initial=[start],limit=3}).
+            -record(item,{id,first,second,rest}).
+            run(A,B,C,D) -> ?MODULE:collect(A,B,fun result/0,C,D).
+            result() -> ready.
+            setup(A) -> deliver(A,#opts{}).
+            deliver(A,B) -> {A,B}.
+            forward(X,A) -> send_fields(X,#item{first=A,second=X}).
+            send_fields(X,R) -> #item{first=F,second=S}=R, assemble(X,F,S,R).
+            decode(A,B,C) -> unpack(A,#item{id=B,first=A,second=C,rest=B},C).
+            unpack(A,R,C) -> #item{first=F,second=S,rest=T}=R, assemble(A,T,C,F,S).
+            unknown(X,R) -> #item{first=F,second=S}=R, assemble(X,F,S,R).
+            assemble(A,B,C,D) -> {A,B,C,D}.
+            assemble(A,B,C,D,E) -> {A,B,C,D,E}.
+            collect(A,B,F,C,D) -> {A,B,F(),C,D}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "outgoing_values.erl"));
+        var body = Body("run");
+        if (body.Count(op => Opcode(op) == Swap) != 2
+            || !body.Any(op => Opcode(op) == TailExternalCall)
+            || Body("setup").Any(op => Opcode(op) == AllocateHeap)
+            || !Body("setup").Any(op => Opcode(op) == TailLocalCall)
+            || Body("send_fields").Count(op => Opcode(op) == Swap) != 2
+            || Body("unpack").Any(op => Opcode(op) == BadMatch)
+            || !Body("unknown").Any(op => Opcode(op) == BadMatch))
+        {
+            throw new InvalidOperationException(WrongOutgoingValues);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongOutgoingValues);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28387,6 +28433,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedProducts();
         VerifyMappedSequences();
         VerifyBranchProducts();
+        VerifyOutgoingValues();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
