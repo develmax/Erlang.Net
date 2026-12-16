@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2531. All seven module pairs loaded and ran module_info in Windows ERTS. Public checks exercised edoc_tags:tag_names/0 and two ASN.1 diagnostic formatters. The isolated fixture also checked badmap, bad_generator, skipped rows, duplicate use and empty lists. TLS sessions were not exercised. [Validation](validation/part-2531-sorted-fields/README.md).
+Part 2532. All seven module pairs loaded and ran module_info in Windows ERTS. Public checks exercised edoc_tags:tag_names/0 and two ASN.1 diagnostic formatters. The isolated fixture also checked sorted and reversed rows, mixed tuples, tag filtering, improper lists and empty results. TLS sessions were not exercised. [Validation](validation/part-2532-local-rows/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

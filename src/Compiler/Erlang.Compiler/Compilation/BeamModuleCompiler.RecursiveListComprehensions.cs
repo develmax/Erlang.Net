@@ -2209,11 +2209,11 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
-        if (source is Expr.Call
-            {
-                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
-                Arguments: [Expr.Call { Module: null, DynamicRemote: false } producer]
-            } && HasRecursiveTupleListResult(
+        // A direct local producer has the same success type as its
+        // output passed through a unary permutation. Preserve evaluation of
+        // the original call, including all effects and exceptional exits.
+        if (source is Expr.Call { DynamicRemote: false } producer
+            && HasRecursiveTupleListResult(
                 producer,
                 localFunctions,
                 arity,
@@ -2766,13 +2766,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Guard: null, Patterns: [], Body: Expr.Call
-                                {
-                                    Arguments: [Expr.Variable outside,
+                                Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                                } action
-                            }
+                            } action
+                        }
             ]
                     } singleton]
                 } wrapSingle

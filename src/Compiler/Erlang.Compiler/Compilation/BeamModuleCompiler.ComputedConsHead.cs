@@ -45,6 +45,28 @@ internal sealed partial class BeamModuleCompiler
                         }
                     }
                     break;
+                case Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
+                    DynamicRemote: false, Arguments: [var input]
+                }:
+                    work.Push(input);
+                    break;
+                // beam_call_types joins the copied left list with the entire
+                // right operand. In particular [] ++ Right can be improper.
+                // Require both branches to prove the same tuple shape.
+                case Expr.Binary { Operator: ErlangOperators.Append } append:
+                    work.Push(append.Right);
+                    work.Push(append.Left);
+                    break;
+                case Expr.Call
+                {
+                    Module: ListModuleNames.Module, Function: ListModuleNames.Append,
+                    DynamicRemote: false, Arguments: [var left, var right]
+                }:
+                    work.Push(right);
+                    work.Push(left);
+                    break;
                 case Expr.Sequence { Items: [.., var last] }:
                     work.Push(last);
                     break;

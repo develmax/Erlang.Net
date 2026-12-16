@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.ComputedConsHead.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.RecursiveListComprehensions.cs" Link="Compilation/BeamModuleCompiler.RecursiveListComprehensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ComputedConsHead.cs" Link="Compilation/BeamModuleCompiler.ComputedConsHead.cs" />
+  </ItemGroup>
+</Project>

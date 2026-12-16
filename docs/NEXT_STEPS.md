@@ -1,6 +1,6 @@
 # Next steps
 
-Trace element shape through local function results and tuple projections while keeping open callers conservative. [Validation](validation/part-2531-sorted-fields/README.md).
+Propagate tuple shapes through returned product fields and captured list accumulators. [Validation](validation/part-2532-local-rows/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

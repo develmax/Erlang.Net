@@ -23823,6 +23823,51 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLocalRows = "Require exact tuple constructors on every returning path from a local list producer.";
+
+    private static void VerifyLocalRows()
+    {
+        const string source = """
+            -module(local_rows).
+            -export([keys/0,run/1,mixed/1,bad/1,tagged/1]).
+            keys() -> [K || {K,_,_} <- table()].
+            table() ->
+                L=[1,2],
+                [{one,fun local/1,L},{two,none,L}].
+            local(X) -> abs(X).
+            run(Input) -> [V || {_,V} <- rows(Input)].
+            rows(skip) -> [];
+            rows(L) -> lists:sort(left(L)) ++ lists:reverse(right(L)).
+            left(L) -> [{a,X} || X <- L].
+            right(L) -> [{b,Y} || Y <- L].
+            mixed(X) -> [A || {A,_} <- uncertain(X)].
+            uncertain(ok) -> [{a,1}];
+            uncertain(_) -> [skip,{b,2},{c,3,4}].
+            bad(X) -> [A || {A,_} <- improper(X)].
+            improper(X) -> [{one,1}|X].
+            tagged(L) -> [V || {a,V} <- rows(L)].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "local_rows.erl"));
+        if (Body("-keys/0-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
+            || Body("-run/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
+            || !Body("-mixed/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
+            || !Body("-bad/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
+            || !Body("-tagged/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTaggedTuple))
+        {
+            throw new InvalidOperationException(WrongLocalRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLocalRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSortedFields = "Prove exact tuple elements independently of the proper spine through reordering and map enumeration.";
 
     private static void VerifySortedFields()
@@ -31635,6 +31680,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTaggedPrefix();
         VerifyBinaryFields();
         VerifyDeferredPayload();
+        VerifyLocalRows();
         VerifySortedFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();

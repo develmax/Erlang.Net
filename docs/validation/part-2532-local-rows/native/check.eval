@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+Result=case M of
+ edoc_tags -> A=M:tag_names(),[_|_]=A,A=[T||{T,_,_}<-M:tags()],A;
+ asn1ct_parser2 -> lists:flatten(M:format_error({syntax_error,token}));
+ asn1ct_check -> lists:flatten(M:format_error({already_defined,example,7}));
+ _ -> M
+end,
+io:format("~w~n",[Result]),halt().

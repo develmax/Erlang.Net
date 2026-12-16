@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2531. Five generated list helpers now agree in ASN.1 and TLS. Both mixed-row helpers in the fixture still differ. No complete BEAM files gained or lost. [Validation](validation/part-2531-sorted-fields/README.md).
+Part 2532. 2 more release functions matched. No complete BEAM files gained or lost. [Validation](validation/part-2532-local-rows/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 
