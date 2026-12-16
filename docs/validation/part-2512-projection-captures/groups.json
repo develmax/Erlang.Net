@@ -1,0 +1,1527 @@
+[
+  {
+    "group": "test -> test",
+    "investigate": "v3_kernel and beam_ssa_type: decision and input proofs",
+    "functions": 101,
+    "modules": 8,
+    "entries": {
+      "compile": [
+        "'-core_compile_directives/2-lc$^1/1-1-'/1",
+        "'-remove_doc_attributes/2-lc$^0/1-0-'/1",
+        "abstr_passes/1",
+        "clean_parse_transforms_1/2",
+        "collect_asm/2",
+        "diffable_label_map/4",
+        "encrypt/2",
+        "expand_opts/1",
+        "fold_comp/4",
+        "foldl_core_transforms/3",
+        "foldl_transform/3",
+        "help/1",
+        "ignore_tags/2",
+        "ignore_warning/2",
+        "keep_compile_option/2",
+        "lint_module/2",
+        "make_erl_options/1",
+        "outfile/3",
+        "parse_core/2",
+        "pre_defs/1",
+        "run_sub_passes_1/3",
+        "select_list_passes_1/3",
+        "select_passes/2",
+        "shorten_filename/1",
+        "test_any_inliner/1"
+      ],
+      "diameter_tcp": [
+        "accept/2",
+        "accept_peer/3",
+        "actions/3",
+        "get_port/1",
+        "handle_call/3",
+        "init/8",
+        "l/3",
+        "recv/2",
+        "send1/3",
+        "ssl_opts/1",
+        "t/2"
+      ],
+      "eunit_data": [
+        "'-data_test_/0-fun-11-'/1",
+        "'-data_test_/0-fun-17-'/1",
+        "'-data_test_/0-fun-19-'/1",
+        "'-data_test_/0-fun-21-'/1",
+        "'-data_test_/0-fun-23-'/1",
+        "'-data_test_/0-fun-25-'/0",
+        "'-data_test_/0-fun-32-'/0",
+        "'-data_test_/0-fun-36-'/1",
+        "'-data_test_/0-fun-5-'/0",
+        "'-data_test_/0-fun-7-'/0",
+        "'-data_test_/0-fun-9-'/0",
+        "'-get_directory_modules/1-lc$^0/1-0-'/2",
+        "'-lazy_gen/1-fun-1-'/1",
+        "get_file_tests/1",
+        "lookahead/2"
+      ],
+      "filelib": [
+        "'-do_wildcard_4/3-lc$^0/1-0-'/3",
+        "compile_wildcard_2/2",
+        "convert_escapes/1",
+        "do_alt/2",
+        "do_double_star/6",
+        "do_fold_files2/8",
+        "do_is_file/2",
+        "do_wildcard_1/2",
+        "ensure_path/1",
+        "is_literal_pattern/1",
+        "match_part/2",
+        "srp_path/4",
+        "try_dir_rules/3",
+        "wildcard/2",
+        "wrap_escapes/1"
+      ],
+      "megaco": [
+        "'-nc/1-lc$^0/1-0-'/1",
+        "'-ni/1-lc$^0/1-0-'/1",
+        "handle_trace/2",
+        "load/2"
+      ],
+      "mnesia_index": [
+        "'-add_index2/7-lc$^0/1-0-'/3",
+        "'-del_object_index3/7-lc$^0/1-0-'/2",
+        "'-read/5-lc$^0/1-0-'/3",
+        "add_index2/7",
+        "add_ram_index/3",
+        "del_object_index3/7",
+        "delete_transient_index/3",
+        "get_index_table/3",
+        "index_vals_f/3",
+        "init_disc_index/3",
+        "init_ext_index/5",
+        "pick_index/3"
+      ],
+      "snmpm_server": [
+        "cbp_ft/1",
+        "cbp_max/2",
+        "check_is_pure_oid/1",
+        "code_change/3",
+        "fix_vb_BITS/1",
+        "handle_cast/2",
+        "handle_info/2",
+        "handle_inform_response/5",
+        "handle_snmp_error/3",
+        "handle_snmp_inform/5",
+        "handle_snmp_pdu/4",
+        "handle_snmp_report/4",
+        "handle_snmp_report/6",
+        "oid2type/3"
+      ],
+      "tls_socket": [
+        "do_set_emulated_opts/2",
+        "emulated_options/3",
+        "handle_call/3",
+        "send/4",
+        "split_options/4"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> allocate",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 81,
+    "modules": 8,
+    "entries": {
+      "compile": [
+        "'-filter_warnings_1/2-lc$^0/1-0-'/2",
+        "'-internal_fun/2-anonymous-0-'/2",
+        "'-select_passes/2-anonymous-0-'/3",
+        "beam_asm/2",
+        "beam_consult_asm/2",
+        "beam_docs/2",
+        "beam_strip_types/2",
+        "beam_validator_1/3",
+        "comp_ret_err/1",
+        "comp_ret_ok/2",
+        "compile_directives_1/3",
+        "compile_info/3",
+        "consult_abstr/2",
+        "core/2",
+        "core_passes/1",
+        "core_to_ssa/2",
+        "debug_info/1",
+        "debug_info_chunk/1",
+        "diffable/2",
+        "do_compile/2",
+        "do_parse_module/2",
+        "do_src_listing/2",
+        "encrypt_debug_info/3",
+        "get_module_name_from_core/2",
+        "internal_comp/5",
+        "listing/3",
+        "makedep/2",
+        "makedep_add_header/6",
+        "messages_per_file/1",
+        "mpf/1",
+        "noenv_output_generated/1",
+        "save_binary_1/2",
+        "start_crypto/0",
+        "to_dis/2"
+      ],
+      "diameter_tcp": [
+        "gen_opts/1",
+        "info/3",
+        "portnr/2",
+        "resolve/2"
+      ],
+      "eunit_data": [
+        "echo_proc/0",
+        "objfile_module/1",
+        "parse_command_line/2"
+      ],
+      "filelib": [
+        "'-compile_alt/2-lc$^0/1-0-'/2",
+        "'-do_wildcard_4/3-lc$^1/1-1-'/2",
+        "compile_alt/2",
+        "compile_range/3",
+        "compile_wildcard/1",
+        "do_file_size/2",
+        "do_last_modified/2",
+        "get_search_rules/0",
+        "prepare_base/1",
+        "try_dir_rule/4",
+        "wildcard/1",
+        "wildcard/3"
+      ],
+      "megaco": [
+        "conn_info/1",
+        "enable_trace/2",
+        "info/0",
+        "ms1/0",
+        "os_info/0",
+        "user_info/1"
+      ],
+      "mnesia_index": [
+        "'-create_fun/3-fun-1-'/2",
+        "del_ixes/5"
+      ],
+      "snmpm_server": [
+        "agent_data/2",
+        "cancel_timer/1",
+        "cbproxy_stop/1",
+        "do_gc/2",
+        "do_handle_error/4",
+        "do_handle_snmp_trap/4",
+        "do_init/0",
+        "do_init_net_if/1",
+        "handle_netif_down/2",
+        "init/1",
+        "oid2type/2",
+        "proc_mem/1",
+        "send_get_next_request/7",
+        "send_set_request/7",
+        "server_info/3",
+        "type_of_oid/1",
+        "var_and_value_to_varbind/2"
+      ],
+      "tls_socket": [
+        "check_active_n/2",
+        "maybe_start_new_session_tracker/4",
+        "start_new_ticket_server/2"
+      ]
+    }
+  },
+  {
+    "group": "test -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 38,
+    "modules": 8,
+    "entries": {
+      "compile": [
+        "expand_opt/2",
+        "get_module_name_from_asm/2",
+        "passes_1/1",
+        "run_sub_passes/2"
+      ],
+      "diameter_tcp": [
+        "acc/2",
+        "init/7",
+        "m/2",
+        "start/3",
+        "transition/2"
+      ],
+      "eunit_data": [
+        "cmd_parse_read_quoted/3",
+        "cmd_parse_read_unquoted/2",
+        "objfile_test/1",
+        "parse/2",
+        "parse_function/1",
+        "parse_peer_args/1",
+        "parse_simple/1",
+        "push_order/3",
+        "push_timeout/3"
+      ],
+      "filelib": [
+        "compile_part/3",
+        "compile_wildcard_3/2",
+        "do_star/2",
+        "do_wildcard_3/4"
+      ],
+      "megaco": [
+        "find_file/2"
+      ],
+      "mnesia_index": [
+        "'-index_info/2-fun-0-'/2",
+        "dirty_match_object/3",
+        "tab2filename/2"
+      ],
+      "snmpm_server": [
+        "cbp_inc/4",
+        "cbproxy_loop/1",
+        "do_handle_pdu/5",
+        "handle_call/3",
+        "nis_init/2",
+        "nis_loop/1"
+      ],
+      "tls_socket": [
+        "getopts/3",
+        "inherit_tracker/4",
+        "server_max_early_data/1",
+        "session_id_tracker/2",
+        "session_tickets_tracker/5",
+        "setopts/3"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: frame placement and live slots",
+    "functions": 35,
+    "modules": 8,
+    "entries": {
+      "compile": [
+        "asm_passes/0",
+        "kernel_passes/0",
+        "standard_passes/0"
+      ],
+      "diameter_tcp": [
+        "addrs/2"
+      ],
+      "eunit_data": [
+        "'-data_test_/0-fun-15-'/2",
+        "'-data_test_/0-fun-27-'/0",
+        "'-data_test_/0-fun-30-'/1",
+        "lazy_test_/0",
+        "ping/1"
+      ],
+      "filelib": [
+        "add_local_search/1"
+      ],
+      "megaco": [
+        "try_load/2"
+      ],
+      "mnesia_index": [
+        "'-init_ext_index/5-fun-3-'/7",
+        "del_index_info/2",
+        "dirty_read2/3"
+      ],
+      "snmpm_server": [
+        "cbproxy_start/2",
+        "handle_agent/9",
+        "handle_async_get/6",
+        "handle_async_get_bulk/8",
+        "handle_async_get_next/6",
+        "handle_async_set/6",
+        "handle_cancel_async_request/3",
+        "handle_inform/10",
+        "handle_report/9",
+        "handle_sync_get/7",
+        "handle_sync_get_bulk/9",
+        "handle_sync_get_next/7",
+        "handle_sync_set/7",
+        "handle_sync_timeout/3",
+        "handle_trap/9",
+        "nis_info/1",
+        "nis_stop/1",
+        "send_get_bulk_request/9",
+        "terminate/2"
+      ],
+      "tls_socket": [
+        "start_tls_client_connection/7",
+        "start_tls_server_connection/6"
+      ]
+    }
+  },
+  {
+    "group": "move -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 24,
+    "modules": 8,
+    "entries": {
+      "compile": [
+        "'-make_ssa_check_pass/1-anonymous-0-'/3",
+        "'-run_sub_passes/2-anonymous-1-'/3",
+        "core_transforms/2",
+        "remove_file/2",
+        "run_tc/3",
+        "save_abstract_code/2",
+        "write_binary/3"
+      ],
+      "diameter_tcp": [
+        "setopts/2"
+      ],
+      "eunit_data": [
+        "'-parse/2-fun-10-'/2"
+      ],
+      "filelib": [
+        "do_fold_files1/7",
+        "exists/2",
+        "safe_relative_path/2",
+        "try_suffix_rules/3"
+      ],
+      "megaco": [
+        "format_timestamp/3"
+      ],
+      "mnesia_index": [
+        "'-dirty_read2/3-fun-0-'/4",
+        "'-init_ext_index/5-fun-2-'/6",
+        "add_index_info/3",
+        "del_index_table/3"
+      ],
+      "snmpm_server": [
+        "'-netif_down_inform_users/1-fun-0-'/2",
+        "cast/1",
+        "do_init_note_store/1",
+        "handle_error/6"
+      ],
+      "tls_socket": [
+        "emulated_socket_options/2",
+        "init/1"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> get_tuple_element",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 17,
+    "modules": 7,
+    "entries": {
+      "compile": [
+        "compile_options/1",
+        "core_lint_module/2",
+        "generate_key/1",
+        "listing/4",
+        "makedep_add_headers/7",
+        "run_tprof/5"
+      ],
+      "diameter_tcp": [
+        "split/1",
+        "up/4"
+      ],
+      "eunit_data": [
+        "'-extract_testfuns/4-fun-0-'/5",
+        "'-parse/2-fun-8-'/1"
+      ],
+      "filelib": [
+        "do_is_dir/2",
+        "do_is_regular/2"
+      ],
+      "mnesia_index": [
+        "init_index/2"
+      ],
+      "snmpm_server": [
+        "get_info/1"
+      ],
+      "tls_socket": [
+        "accept/3",
+        "handle_info/2",
+        "listen/3"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 18,
+    "modules": 6,
+    "entries": {
+      "compile": [
+        "add_default_base/2",
+        "diffable_fix_function/2",
+        "output_encoding/2",
+        "run_eprof/4",
+        "werror/1"
+      ],
+      "diameter_tcp": [
+        "flush/1",
+        "l/2",
+        "setopts/1",
+        "start_fragment_timer/1",
+        "tls_handshake/3"
+      ],
+      "eunit_data": [
+        "enter_context/3",
+        "iter_next/1",
+        "iter_prev/1"
+      ],
+      "mnesia_index": [
+        "'-del_index_info/2-fun-0-'/2",
+        "db_match_erase/2",
+        "db_put/2"
+      ],
+      "snmpm_server": [
+        "gct/2"
+      ],
+      "tls_socket": [
+        "connect/4"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 10,
+    "modules": 5,
+    "entries": {
+      "compile": [
+        "format_error_reason/1",
+        "internal/2",
+        "makedep_and_output/2",
+        "passes/2"
+      ],
+      "diameter_tcp": [
+        "'-ports/0-lc$^0/1-0-'/1",
+        "'-ports/1-lc$^0/1-0-'/2"
+      ],
+      "filelib": [
+        "try_suffix_rules/4"
+      ],
+      "megaco": [
+        "info/2"
+      ],
+      "mnesia_index": [
+        "del_object_index2/6",
+        "delete_index2/4"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 7,
+    "modules": 5,
+    "entries": {
+      "compile": [
+        "save_binary/2"
+      ],
+      "eunit_data": [
+        "extract_module_tests/3"
+      ],
+      "filelib": [
+        "do_wildcard/3"
+      ],
+      "mnesia_index": [
+        "read/5"
+      ],
+      "snmpm_server": [
+        "cbp_handle_callback/2",
+        "handle_snmp_error/5",
+        "register_user_monitor/4"
+      ]
+    }
+  },
+  {
+    "group": "test -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 6,
+    "modules": 5,
+    "entries": {
+      "compile": [
+        "report_warnings/1"
+      ],
+      "diameter_tcp": [
+        "cb/3"
+      ],
+      "mnesia_index": [
+        "init_indecies/3"
+      ],
+      "snmpm_server": [
+        "agent_data_item/2",
+        "is_started/0"
+      ],
+      "tls_socket": [
+        "update_active_n/2"
+      ]
+    }
+  },
+  {
+    "group": "absent -> label",
+    "investigate": "inspect first divergent instruction",
+    "functions": 38,
+    "modules": 4,
+    "entries": {
+      "compile": [
+        "'-cleanup_compile_options/1-anonymous-0-'/2",
+        "'-do_compile/2-fun-0-'/1",
+        "'-get_core_transforms/1-lc$^0/1-0-'/1",
+        "'-inc_paths/1-lc$^0/1-0-'/1",
+        "'-listing/3-fun-3-'/2",
+        "'-make_erl_options/1-fun-0-'/1",
+        "'-messages_per_file/1-fun-2-'/2",
+        "'-messages_per_file/1-fun-3-'/2",
+        "'-messages_per_file/1-fun-4-'/2",
+        "'-print_pass_times/2-fun-0-'/1",
+        "'-report_errors/1-fun-0-'/2",
+        "'-report_warnings/1-fun-0-'/3",
+        "'-report_warnings/1-fun-1-'/1",
+        "'-runner/1-fun-0-'/3",
+        "'-runner/1-fun-1-'/4",
+        "'-runner/1-fun-2-'/4",
+        "'-runner/1-fun-3-'/4",
+        "'-strip_columns/1-fun-0-'/1",
+        "'-transforms/1-lc$^0/1-0-'/1",
+        "cleanup_compile_options/1",
+        "ensure_deterministic/2",
+        "erlfile/3",
+        "get_core_transforms/1",
+        "inc_paths/1",
+        "internal_error/3",
+        "paranoid_absname/1",
+        "pre_load/0",
+        "rel2fam/1",
+        "tmpfile/1",
+        "transforms/1",
+        "with_columns/1"
+      ],
+      "diameter_tcp": [
+        "'-addrs/2-lc$^0/1-0-'/1",
+        "'-ssl_info/1-lc$^0/1-0-'/1"
+      ],
+      "eunit_data": [
+        "'-data_test_/0-fun-14-'/2",
+        "'-data_test_/0-fun-29-'/1",
+        "'-parse/2-inlined-0-'/1"
+      ],
+      "filelib": [
+        "'-add_local_search/1-fun-0-'/2",
+        "'-do_wildcard/3-lc$^0/1-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "label -> absent",
+    "investigate": "inspect first divergent instruction",
+    "functions": 34,
+    "modules": 4,
+    "entries": {
+      "compile": [
+        "'-core_transforms/2-lc$^0/1-0-'/1",
+        "'-debug_info_chunk/1-anonymous-0-'/2",
+        "'-do_compile/2-anonymous-0-'/1",
+        "'-do_parse_module/2-lc$^0/1-0-'/1",
+        "'-listing/3-anonymous-3-'/2",
+        "'-listing/3-lc$^0/1-0-'/1",
+        "'-listing/3-lc$^1/1-1-'/1",
+        "'-listing/3-lc$^2/1-2-'/2",
+        "'-make_erl_options/1-anonymous-1-'/1",
+        "'-make_erl_options/1-lc$^1/1-0-'/1",
+        "'-messages_per_file/1-anonymous-3-'/2",
+        "'-messages_per_file/1-anonymous-4-'/2",
+        "'-messages_per_file/1-anonymous-5-'/2",
+        "'-messages_per_file/1-lc$^0/1-0-'/1",
+        "'-messages_per_file/1-lc$^1/1-1-'/3",
+        "'-mpf/1-lc$^0/1-2-'/1",
+        "'-mpf/1-lc$^1/1-0-'/2",
+        "'-mpf/1-lc$^2/1-1-'/2",
+        "'-print_pass_times/2-anonymous-1-'/1",
+        "'-report_errors/1-anonymous-1-'/2",
+        "'-report_warnings/1-anonymous-2-'/3",
+        "'-report_warnings/1-anonymous-3-'/1",
+        "'-runner/1-anonymous-1-'/3",
+        "'-runner/1-anonymous-2-'/4",
+        "'-runner/1-anonymous-3-'/4",
+        "'-runner/1-anonymous-4-'/4",
+        "'-strip_columns/1-anonymous-1-'/1",
+        "'-strip_columns/1-lc$^1/1-0-'/2",
+        "'-transform_module/2-lc$^0/1-0-'/1"
+      ],
+      "eunit_data": [
+        "'-parse/2-inlined-2-'/1",
+        "'-parse/2-lc$^11/1-0-'/1"
+      ],
+      "filelib": [
+        "'-add_local_search/1-fun-0-'/1"
+      ],
+      "mnesia_index": [
+        "'-add_ram_index/3-lc$^1/1-0-'/3",
+        "'-create_fun/3-lc$^0/1-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> get_list",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 13,
+    "modules": 4,
+    "entries": {
+      "compile": [
+        "'-beam_strip_types/2-lc$^0/1-0-'/1",
+        "'-compile_directives/2-lc$^0/1-0-'/1",
+        "'-core_compile_directives/2-lc$^0/1-0-'/1",
+        "'-diffable/2-lc$^0/1-0-'/1",
+        "'-print_subpass_times/2-lc$^0/1-0-'/1"
+      ],
+      "eunit_data": [
+        "check_setup_list/2",
+        "next/2"
+      ],
+      "filelib": [
+        "'-keep_dir_search_rules/1-lc$^0/1-0-'/1",
+        "'-keep_suffix_search_rules/1-lc$^0/1-0-'/1",
+        "will_always_match/1"
+      ],
+      "mnesia_index": [
+        "'-add_index2/7-lc$^1/1-1-'/5",
+        "'-delete_index2/4-lc$^0/1-0-'/5",
+        "'-dirty_select/3-lc$^0/1-0-'/3"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 12,
+    "modules": 4,
+    "entries": {
+      "compile": [
+        "binary_passes/0",
+        "format_error_reason/3",
+        "make_ssa_check_pass/1",
+        "strip_columns/1"
+      ],
+      "diameter_tcp": [
+        "listener/2"
+      ],
+      "eunit_data": [
+        "'-data_test_/0-fun-13-'/1",
+        "data_test_/0",
+        "extract_testfuns/4",
+        "generator/0",
+        "lazy_gen/1"
+      ],
+      "megaco": [
+        "format_long_timestamp/1",
+        "format_short_timestamp/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_tuple_element",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 8,
+    "modules": 4,
+    "entries": {
+      "compile": [
+        "filter_warnings_1/2",
+        "metadata_add_features/2",
+        "print_times_1/2"
+      ],
+      "diameter_tcp": [
+        "'-accept/1-lc$^0/1-0-'/1"
+      ],
+      "eunit_data": [
+        "group/1"
+      ],
+      "mnesia_index": [
+        "'-index_positions/1-lc$^0/1-0-'/1",
+        "clear_index2/4",
+        "merge/4"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> test",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 7,
+    "modules": 4,
+    "entries": {
+      "megaco": [
+        "conn_info/2"
+      ],
+      "mnesia_index": [
+        "'-create_fun/3-fun-2-'/5"
+      ],
+      "snmpm_server": [
+        "handle_callback/3",
+        "handle_pdu/10",
+        "make_pdu/3"
+      ],
+      "tls_socket": [
+        "upgrade/4",
+        "validate_inet_option/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 4,
+    "modules": 4,
+    "entries": {
+      "compile": [
+        "any_obsolete_option/1"
+      ],
+      "filelib": [
+        "find_regular_file/1"
+      ],
+      "mnesia_index": [
+        "'-del_object_index2/6-lc$^0/1-0-'/2"
+      ],
+      "snmpm_server": [
+        "ensure_present/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 13,
+    "modules": 3,
+    "entries": {
+      "compile": [
+        "preprocess_asm_forms/1",
+        "test_core_inliner/1"
+      ],
+      "diameter_tcp": [
+        "info/1"
+      ],
+      "snmpm_server": [
+        "cbproxy_init/2",
+        "do_handle_agent/9",
+        "do_handle_inform/10",
+        "do_handle_report/9",
+        "do_handle_trap/9",
+        "gct_init/1",
+        "gct_start/1",
+        "handle_snmp_trap/4",
+        "nis_netif/2",
+        "nis_start/3"
+      ]
+    }
+  },
+  {
+    "group": "make_fun3 -> make_fun3",
+    "investigate": "inspect first divergent instruction",
+    "functions": 5,
+    "modules": 3,
+    "entries": {
+      "compile": [
+        "internal_fun/2",
+        "print_pass_times/2",
+        "report_errors/1"
+      ],
+      "eunit_data": [
+        "'-data_test_/0-fun-0-'/0"
+      ],
+      "snmpm_server": [
+        "'-netif_down_inform_users/1-fun-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "line -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "diameter_tcp": [
+        "acc/1",
+        "acc1/2"
+      ],
+      "megaco": [
+        "do_format_short_timestamp/2"
+      ],
+      "mnesia_index": [
+        "dirty_select/3"
+      ]
+    }
+  },
+  {
+    "group": "line -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "compile": [
+        "env_default_opts/0"
+      ],
+      "filelib": [
+        "compile_wildcard/2",
+        "srp_link/6"
+      ],
+      "snmpm_server": [
+        "cbp_ts/1"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "compile": [
+        "'-format_error_reason/3-anonymous-0-'/3",
+        "maybe_strip_columns/3"
+      ],
+      "filelib": [
+        "eval_read_file_info/2"
+      ],
+      "snmpm_server": [
+        "verbosity/2"
+      ]
+    }
+  },
+  {
+    "group": "select_tuple_arity -> test",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 3,
+    "modules": 3,
+    "entries": {
+      "compile": [
+        "parse_module/2"
+      ],
+      "diameter_tcp": [
+        "send/2"
+      ],
+      "filelib": [
+        "compile_join/2"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> allocate",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 3,
+    "modules": 3,
+    "entries": {
+      "compile": [
+        "pass/1"
+      ],
+      "diameter_tcp": [
+        "message/3"
+      ],
+      "snmpm_server": [
+        "make_pdu_impl/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> get_list",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 5,
+    "modules": 2,
+    "entries": {
+      "megaco": [
+        "'-find_file/2-lc$^0/1-0-'/2"
+      ],
+      "mnesia_index": [
+        "'-del_ixes/5-lc$^0/1-0-'/3",
+        "'-del_ixes/5-lc$^1/1-1-'/3",
+        "'-put_index_vals/4-lc$^0/1-0-'/3",
+        "'-put_index_vals/4-lc$^1/1-1-'/3"
+      ]
+    }
+  },
+  {
+    "group": "deallocate -> label",
+    "investigate": "inspect first divergent instruction",
+    "functions": 5,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "compile_abstr/3",
+        "compile_asm/3",
+        "compile_core/3"
+      ],
+      "snmpm_server": [
+        "handle_get_log_type/1",
+        "handle_set_log_type/2"
+      ]
+    }
+  },
+  {
+    "group": "call_fun2 -> call_fun",
+    "investigate": "inspect first divergent instruction",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "eunit_data": [
+        "'-parse/2-fun-0-'/2",
+        "'-parse/2-fun-1-'/3",
+        "'-parse/2-fun-6-'/2"
+      ],
+      "mnesia_index": [
+        "'-index_vals_f/3-fun-2-'/5"
+      ]
+    }
+  },
+  {
+    "group": "get_tuple_element -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "transform_module/2"
+      ],
+      "mnesia_index": [
+        "db_erase/2",
+        "db_get/2",
+        "db_select/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> test_heap",
+    "investigate": "inspect first divergent instruction",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "filelib": [
+        "badpattern/1",
+        "default_search_rules/0",
+        "erl_source_search_rules/0"
+      ],
+      "snmpm_server": [
+        "restart/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> allocate_heap",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "file/2",
+        "forms/2"
+      ],
+      "diameter_tcp": [
+        "start_link/1"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "filelib": [
+        "compile_charset1/2",
+        "do_exists/3"
+      ],
+      "snmpm_server": [
+        "'-handle_down_user_cleanup/1-fun-1-'/1"
+      ]
+    }
+  },
+  {
+    "group": "init_yregs -> move",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "deterministic_filename/1",
+        "makedep_output/2"
+      ],
+      "snmpm_server": [
+        "send_get_request/7"
+      ]
+    }
+  },
+  {
+    "group": "move -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "megaco": [
+        "nc/1",
+        "ni/1"
+      ],
+      "snmpm_server": [
+        "cbproxy_info/0"
+      ]
+    }
+  },
+  {
+    "group": "select_tuple_arity -> select_tuple_arity",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "format_error/1"
+      ],
+      "diameter_tcp": [
+        "handle_info/2",
+        "i/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> test",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "runner/1"
+      ],
+      "filelib": [
+        "srp_segment/4"
+      ]
+    }
+  },
+  {
+    "group": "line -> call",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "diameter_tcp": [
+        "'-i/1-lc$^0/1-0-'/2"
+      ],
+      "eunit_data": [
+        "'-get_directory_module_tests/1-lc$^1/1-1-'/1"
+      ]
+    }
+  },
+  {
+    "group": "move -> line",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "compile": [
+        "compile/3"
+      ],
+      "eunit_data": [
+        "'-objfile_test/1-fun-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "trim -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "eunit_data": [
+        "'-get_directory_module_tests/1-fun-0-'/2"
+      ],
+      "snmpm_server": [
+        "'-handle_call/3-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "deallocate -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "config_info/0",
+        "net_if_info/2",
+        "note_store_info/1"
+      ]
+    }
+  },
+  {
+    "group": "get_map_elements -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "cbp_handle_info/1",
+        "cbp_handle_stop/1",
+        "nis_handle_stop/1"
+      ]
+    }
+  },
+  {
+    "group": "line -> line",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "'-select_passes/2-anonymous-1-'/3",
+        "'-select_passes/2-anonymous-2-'/3",
+        "print_subpass_times/2"
+      ]
+    }
+  },
+  {
+    "group": "put_tuple2 -> put_tuple2",
+    "investigate": "inspect first divergent instruction",
+    "functions": 3,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "char_to_type/1",
+        "handle_down_requests_cleanup/1",
+        "handle_down_user_cleanup/1"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> test",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "alias2oid/2",
+        "cbp_fts/1"
+      ]
+    }
+  },
+  {
+    "group": "bif -> bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "mnesia_index": [
+        "'-add_ram_index/3-fun-2-'/5",
+        "'-index_vals_f/3-fun-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "move -> make_fun3",
+    "investigate": "inspect first divergent instruction",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "legalize_vars/2",
+        "src_listing/3"
+      ]
+    }
+  },
+  {
+    "group": "trim -> move",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "'-handle_callback/3-fun-0-'/3",
+        "flatten_oid/2"
+      ]
+    }
+  },
+  {
+    "group": "allocate -> line",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "select_cond/5"
+      ]
+    }
+  },
+  {
+    "group": "allocate_heap -> get_tuple_element",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "'-handle_down_user_cleanup/1-fun-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "bif -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "'-lazy_gen/1-fun-0-'/0"
+      ]
+    }
+  },
+  {
+    "group": "bif -> test_heap",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "diameter_tcp": [
+        "getr/1"
+      ]
+    }
+  },
+  {
+    "group": "call_only -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "'-data_test_/0-fun-12-'/1"
+      ]
+    }
+  },
+  {
+    "group": "gc_bif -> gc_bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "new_timeout/2"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> move",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "tls_socket": [
+        "socket/6"
+      ]
+    }
+  },
+  {
+    "group": "get_list -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "fix_first_pass/1"
+      ]
+    }
+  },
+  {
+    "group": "get_map_elements -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "nis_handle_info/1"
+      ]
+    }
+  },
+  {
+    "group": "label -> jump",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "handle_gc/1"
+      ]
+    }
+  },
+  {
+    "group": "make_fun3 -> get_tuple_element",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "mnesia_index": [
+        "ext_index_instances/1"
+      ]
+    }
+  },
+  {
+    "group": "move -> init_yregs",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "fold_comp_times/4"
+      ]
+    }
+  },
+  {
+    "group": "move -> try_end",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "get_module_tests/2"
+      ]
+    }
+  },
+  {
+    "group": "put_list -> get_tuple_element",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "iter_id/1"
+      ]
+    }
+  },
+  {
+    "group": "put_list -> move",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "tls_socket": [
+        "connect_error/5"
+      ]
+    }
+  },
+  {
+    "group": "return -> test",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "'-print_subpass_times/2-lc$^1/1-1-'/1"
+      ]
+    }
+  },
+  {
+    "group": "select_val -> get_tuple_element",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "diameter_tcp": [
+        "ipaddr/2"
+      ]
+    }
+  },
+  {
+    "group": "swap -> call_ext_only",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "'-cbproxy_loop/1-fun-0-'/3"
+      ]
+    }
+  },
+  {
+    "group": "swap -> swap",
+    "investigate": "beam_ssa_codegen and beam_block: operand scheduling",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "'-parse/2-fun-2-'/3"
+      ]
+    }
+  },
+  {
+    "group": "test -> bif",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "check_arity/3"
+      ]
+    }
+  },
+  {
+    "group": "test -> select_val",
+    "investigate": "v3_kernel and beam_jump: discrimination and sharing",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "effects_code_generation/1"
+      ]
+    }
+  },
+  {
+    "group": "test -> test_heap",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "diameter_tcp": [
+        "ssl_info/1"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> allocate",
+    "investigate": "beam_ssa_pre_codegen: allocation boundaries",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "compile": [
+        "test_old_inliner/1"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> get_tuple_element",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "mnesia_index": [
+        "'-ext_index_instances/1-fun-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "test_heap -> test_heap",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "eunit_data": [
+        "trivial_generator_test_/0"
+      ]
+    }
+  },
+  {
+    "group": "trim -> line",
+    "investigate": "beam_ssa_codegen and beam_trim: initialization and retirement",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmpm_server": [
+        "'-handle_down_requests_cleanup/1-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "try -> try",
+    "investigate": "inspect first divergent instruction",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "diameter_tcp": [
+        "portnr/1"
+      ]
+    }
+  }
+]

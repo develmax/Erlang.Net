@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2512 matched 352/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2512-projection-captures/README.md).
+
 Part 2511 matched 348/896 normalized functions, 0/8 files plus 32/32 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
 
 Part 2510 matched 418/1656 normalized functions, 0/3 files plus 20/20 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2510-pair-lifetimes/README.md).

@@ -22919,6 +22919,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCaptureOrigins = "Order positional captures before named tuple projections on lifted dynamic calls.";
+
+    private static void VerifyCaptureOrigins()
+    {
+        const string source = """
+            -module(capture_origins).
+            -export([run/2,route/4,plain/3]).
+            run(Tab,{Pos,M,F}) -> fun(Obj) -> M:F(Tab,Pos,Obj) end;
+            run(_,_) -> error.
+            route(Mod,Pair,Data,Mode) ->
+                {Work,Args}=case Mode of
+                    first -> {fun() -> Mod:append([Data],[Pair]) end,[]};
+                    second ->
+                        {Z,A}=Pair,
+                        {fun() -> Mod:append(Z,A,Data) end,[Z,A,Data]}
+                end,
+                {Work,Args}.
+            plain(Mod,Arg,Other) -> fun() -> Mod:append(Arg,Other) end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "capture_origins.erl"));
+        var body = Body("-run/2-fun-0-");
+        if (body.Count(op => Opcode(op) == Swap) != 3
+            || Body("-route/4-fun-1-").Count(op => Opcode(op) == Swap) != 2
+            || Body("-plain/3-fun-0-").Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongCaptureOrigins);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCaptureOrigins);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30667,6 +30706,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchChain();
         VerifyCountedPairs();
         VerifyDispatchCycles();
+        VerifyCaptureOrigins();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

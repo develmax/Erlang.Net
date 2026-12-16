@@ -1,0 +1,82 @@
+{
+  "compile": {
+    "total": 210,
+    "equal": 46,
+    "old": 46,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_tcp": {
+    "total": 76,
+    "equal": 29,
+    "old": 29,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_data": {
+    "total": 95,
+    "equal": 32,
+    "old": 32,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "filelib": {
+    "total": 91,
+    "equal": 35,
+    "old": 35,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco": {
+    "total": 107,
+    "equal": 86,
+    "old": 86,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mnesia_index": {
+    "total": 79,
+    "equal": 24,
+    "old": 23,
+    "gained": [
+      "'-index_vals_f/3-fun-0-'/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-index_vals_f/3-fun-0-'/5",
+      "index_vals_f/3"
+    ]
+  },
+  "snmpm_server": {
+    "total": 183,
+    "equal": 72,
+    "old": 69,
+    "gained": [
+      "'-do_handle_inform/10-fun-1-'/5",
+      "'-do_handle_report/9-fun-1-'/5",
+      "'-do_handle_trap/9-fun-1-'/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_handle_inform/10-fun-1-'/5",
+      "'-do_handle_report/9-fun-1-'/5",
+      "'-do_handle_trap/9-fun-1-'/5",
+      "do_handle_inform/10",
+      "do_handle_report/9",
+      "do_handle_trap/9"
+    ]
+  },
+  "tls_socket": {
+    "total": 55,
+    "equal": 28,
+    "old": 28,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

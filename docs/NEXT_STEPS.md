@@ -1,5 +1,7 @@
 # Next steps
 
+Check stack lifetime across straight-line calls and remaining branch-dependent entry guards. [Validation](validation/part-2512-projection-captures/README.md).
+
 Inspect remaining branch sharing and inferred entry types. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
 
 Check integer guard facts and frame aliasing at subsequent uses. [Validation](validation/part-2510-pair-lifetimes/README.md).

@@ -1360,6 +1360,108 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // In beam_core_to_ssa, match_clause obtains a fresh vector for
+        // each tuple constructor. new_vars prepends each fresh name. The
+        // ordered free-variable set therefore visits fields from right to
+        // left, after the surrounding parameters and earlier constructors.
+        private bool TryOrderProjectedCaptures(Expr.Fun closure, string[] captures)
+        {
+            if (!CanUseEntryTypeFacts() || captures.Length < 2 || parentFunction is not { } parent
+                || recursiveClosure is not null || closure.SelfName is not null
+                || closure.Clauses is not [{ Guard: null, Body: Expr.Call { DynamicRemote: true } }])
+            {
+                return false;
+            }
+
+            foreach (var row in parent.Clauses)
+            {
+                var origins = row.Patterns.OfType<Pattern.Variable>().Select(input => input.Name).ToList();
+                int positional = origins.Count;
+                foreach (var tuple in row.Patterns.OfType<Pattern.Tuple>())
+                {
+                    AppendFields(tuple, origins);
+                }
+
+                if (Find(row.Body, origins, positional))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+
+            static void AppendFields(Pattern.Tuple tuple, List<string> origins)
+            {
+                foreach (var field in tuple.Items.Reverse().OfType<Pattern.Variable>())
+                {
+                    origins.Add(field.Name);
+                }
+            }
+
+            bool Find(Expr expression, List<string> origins, int positional)
+            {
+                if (ReferenceEquals(expression, closure))
+                {
+                    if (!origins.Skip(positional).Any(captures.Contains))
+                    {
+                        return false;
+                    }
+
+                    var order = origins.Where(captures.Contains).ToArray();
+                    if (order.Length != captures.Length || order.Distinct(StringComparer.Ordinal).Count() != order.Length)
+                    {
+                        return false;
+                    }
+
+                    order.CopyTo(captures, 0);
+
+                    return true;
+                }
+
+                switch (expression)
+                {
+                    case Expr.Sequence sequence:
+                        var bound = new List<string>(origins);
+                        foreach (var item in sequence.Items)
+                        {
+                            if (Find(item, bound, positional))
+                            {
+                                return true;
+                            }
+
+                            if (item is Expr.Match { Pattern: Pattern.Tuple tuple, Value: Expr.Variable })
+                            {
+                                AppendFields(tuple, bound);
+                            }
+                        }
+
+                        return false;
+                    case Expr.Match match:
+                        return Find(match.Value, origins, positional);
+                    case Expr.Case decision:
+                        foreach (var branch in decision.Clauses)
+                        {
+                            var local = new List<string>(origins);
+                            foreach (var pattern in branch.Patterns.OfType<Pattern.Tuple>())
+                            {
+                                AppendFields(pattern, local);
+                            }
+
+                            if (Find(branch.Body, local, positional))
+                            {
+                                return true;
+                            }
+                        }
+
+                        return false;
+                    case Expr.Tuple product:
+                        return product.Items.Any(item => Find(item, origins, positional));
+                    default:
+                        return false;
+                }
+            }
+        }
+
         private void OrderInlineCallCaptures(Expr.Fun closure, string[] captures)
         {
             if (!CanUseEntryTypeFacts() || captures.Length < 2 || parentFunction is not { } parent
@@ -1405,17 +1507,17 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null || recursiveClosure is not null
                 || function.IsInlineFailure || parentFunction is null || owner.IsDeclaredNative((function.Name, function.Arity))
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
-                    Body: Expr.Sequence
                     {
-                        Items: [
+                        Guard: null, Patterns: [Pattern.Variable left, Pattern.Variable right, Pattern.Tuple tuple],
+                        Body: Expr.Sequence
+                        {
+                            Items: [
                         Expr.Match { Pattern: Pattern.Variable first, Value: Expr.Call { Arguments: [Expr.Variable a] } leftCall },
                         Expr.Match { Pattern: Pattern.Variable second, Value: Expr.Call { Arguments: [Expr.Variable b] } rightCall },
                         Expr.Call { Arguments: [Expr.Fun { SelfName: null } callback, var seed, Expr.Variable items] } tail
                     ]
-                    }
-                }]
+                        }
+                    }]
                 || !ReadOnlyField(tuple, out int field, out var tag) || tuple.Items[field] is not Pattern.Variable projected
                 || !DistinctBindings(
                     left,
@@ -3452,12 +3554,12 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [var pattern], Body: Expr.Call
                     {
-                        Arguments: [var first, Expr.FunctionReference reference, ..]
-                    } call
-                }]
+                        Guard: null, Patterns: [var pattern], Body: Expr.Call
+                        {
+                            Arguments: [var first, Expr.FunctionReference reference, ..]
+                        } call
+                    }]
                 || call.Arguments.Count >= FirstReservedXRegister
                 || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
                 || !TryResolveOrdinaryCallTarget(call, out string? module) || module == ErlangModuleNames.Module)
@@ -3667,7 +3769,10 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                OrderInlineCallCaptures(function, captures);
+                if (!TryOrderProjectedCaptures(function, captures))
+                {
+                    OrderInlineCallCaptures(function, captures);
+                }
             }
 
             int declaredArity = function.Clauses[0].Patterns.Count;

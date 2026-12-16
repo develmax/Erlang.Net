@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2512 checks the following behavior. The isolated fixture checks a positional argument and tuple-bound callback, a branch-specific tuple match, a failure alternative and a direct capture with no tuple. Separate VMs loaded all eight release pairs. Public calls verify argument order for tls_socket, megaco and mnesia_index. [Validation](validation/part-2512-projection-captures/README.md).
+
 Part 2511 checks the following behavior. The isolated guard and closure tests include two rotation lengths, a computed argument that can fail and an undefined module. All eight image pairs load and return module information in isolated ERTS VMs. The extra callback fixture checks arguments on public tls_socket, megaco and mnesia_index paths. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
 
 Part 2510 checks the following behavior. The isolated fixture covers two items, an empty count, producer failure before subtraction, badarith, and a non-pair result. The public descriptor decoder tests cover zero, one and two entries, trailing bytes and truncated data in all three modules on separate Windows ERTS VMs. [Validation](validation/part-2510-pair-lifetimes/README.md).

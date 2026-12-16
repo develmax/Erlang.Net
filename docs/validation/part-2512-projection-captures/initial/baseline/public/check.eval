@@ -1,0 +1,14 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+case M of
+ tls_socket ->
+   {port,left}=M:port(dispatch_peer,left),
+   {stats,right,[data]}=M:getstat(dispatch_peer,right,[data]),
+   {'EXIT',{undef,_}}=catch M:port(unavailable_module,left);
+ megaco ->
+   {sample,3}=M:token_tag2string(sample,dispatch_peer,3);
+ mnesia_index ->
+   F=M:index_vals_f(storage,tab,{pos,dispatch_peer,collect}),
+   {tab,pos,row}=F(row);
+ _ -> ok
+end,io:format("ok~n"),halt().

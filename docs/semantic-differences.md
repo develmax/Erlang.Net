@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2512. Four lifted functions now match their reference instructions. The four enclosing functions still differ. The diagnostic includes 37 generated-only keys outside the reference denominator. [Validation](validation/part-2512-projection-captures/README.md).
+
 Part 2511. route/3 now matches in the normalized comparison. [Validation](validation/part-2511-dynamic-tail-cycles/README.md).
 
 Part 2510. The three versions gained 30, 35 and 37 normalized functions. [Validation](validation/part-2510-pair-lifetimes/README.md).
