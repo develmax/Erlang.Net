@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.SortedMappedTupleInput.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.SortedMappedTupleInput.cs" Link="Compilation/BeamModuleCompiler.SortedMappedTupleInput.cs" />
+  </ItemGroup>
+</Project>

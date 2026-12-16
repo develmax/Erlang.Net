@@ -1,6 +1,6 @@
 # Compatibility overview
 
-Part 2530 checks the following behavior. Paired ERTS checks cover effects, repeat use, invalid tuples and a bad binary after the first effect. The OTP compiler SSA and assembly dumps also demonstrate sinking across an external call. All eight release modules ran module_info. Four also exercised attributes, formatting, mask expansion and an in-memory zip round trip. GUI calls were not exercised. [Validation](validation/part-2530-deferred-payload/README.md).
+Part 2531. All seven module pairs loaded and ran module_info in Windows ERTS. Public checks exercised edoc_tags:tag_names/0 and two ASN.1 diagnostic formatters. The isolated fixture also checked badmap, bad_generator, skipped rows, duplicate use and empty lists. TLS sessions were not exercised. [Validation](validation/part-2531-sorted-fields/README.md).
 
 Part 2529 checks the following behavior. The isolated fixture checks fixed-width and sized fields, padding, a reused source, a non-bitstring and short reads at both sites. Public checks cover dec_EventName, dec_Name, dec_ErrorCode and dec_AuthData, including truncated values and the earlier selection and fragmentation cases. [Validation](validation/part-2529-positioned-fields/README.md).
 

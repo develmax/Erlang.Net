@@ -1,6 +1,6 @@
 # Dependency and compatibility decisions
 
-Part 2530 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_opt (filter_deflocs, find_paths_to_check), beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2530-deferred-payload/README.md).
+Part 2531 reuses the C# generator projection and binding analysis following Apache-2.0 OTP beam_call_types, beam_ssa_type and beam_ssa_pre_codegen. No new dependency. [Validation](validation/part-2531-sorted-fields/README.md).
 
 Part 2529 reuses the C# register and control flow planners following Apache-2.0 OTP beam_ssa_bsm, beam_ssa_type, beam_ssa_pre_codegen and beam_ssa_codegen. No new dependency. [Validation](validation/part-2529-positioned-fields/README.md).
 

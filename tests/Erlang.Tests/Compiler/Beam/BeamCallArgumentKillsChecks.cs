@@ -23823,6 +23823,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSortedFields = "Prove exact tuple elements independently of the proper spine through reordering and map enumeration.";
+
+    private static void VerifySortedFields()
+    {
+        const string source = """
+            -module(sorted_fields).
+            -export([pairs/1,names/1,reuse/1,unknown/1,mixed/1,tags/0]).
+            pairs(L) ->
+                Pairs=[{B,A} || {A,B} <- L],
+                [X || {_,X} <- lists:sort(Pairs)].
+            names(M) -> [K || {K,_} <- maps:to_list(M)].
+            reuse(L) ->
+                R=[{Y,X} || {X,Y} <- L],
+                S=lists:sort(R),
+                [X || {_,X} <- S].
+            unknown(L) -> [X || {_,X} <- lists:sort(L)].
+            mixed(L) ->
+                S=[case Z of skip -> no; X -> {key,X} end || Z <- L],
+                [X || {_,X} <- lists:sort(S)].
+            tags() -> [X || {X,_,_} <- rows()].
+            rows() -> [{a,1,2},{b,3,4}].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "sorted_fields.erl"));
+        var body = Body("-pairs/1-lc$^1/1-1-");
+        if (body.Any(op => Opcode(op) == IsTuple)
+            || Body("-reuse/1-lc$^1/1-1-").Any(op => Opcode(op) == IsTuple)
+            || Body("-names/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple)
+            || !Body("-mixed/1-lc$^1/1-1-").Any(op => Opcode(op) == IsTuple)
+            || !Body("-unknown/1-lc$^0/1-0-").Any(op => Opcode(op) == IsTuple))
+        {
+            throw new InvalidOperationException(WrongSortedFields);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSortedFields);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31591,6 +31635,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTaggedPrefix();
         VerifyBinaryFields();
         VerifyDeferredPayload();
+        VerifySortedFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

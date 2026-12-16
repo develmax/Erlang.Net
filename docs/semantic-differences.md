@@ -1,6 +1,6 @@
 # Semantic differences
 
-Part 2530. The normalized instructions of demo:load_code/2 now match. Four additional generated-only keys are included in the ranking. The extra diagnostic change in ssl_config:group_pairs/1 is map printing order only. Both generated images have SHA-256 3ddfe2820eedfd1ba283c8af2afe5c56ca8b9706ae415753ca848e5329a112e9. The repeat-use negative control retains the live field and still differs in instructions. An initial diagnostic command supplied an unquoted S option and failed with unbound_var S in erl_eval. Quoting the atom produced the saved assembly. [Validation](validation/part-2530-deferred-payload/README.md).
+Part 2531. Five generated list helpers now agree in ASN.1 and TLS. Both mixed-row helpers in the fixture still differ. No complete BEAM files gained or lost. [Validation](validation/part-2531-sorted-fields/README.md).
 
 Part 2529. 37 more functions now agree across all three modules. The negative again/1 fixture with an additional result field keeps the original value and still differs in instructions. [Validation](validation/part-2529-positioned-fields/README.md).
 

@@ -1,6 +1,6 @@
 # Next steps
 
-Examine related multi-field projections and list prefixes before calls. [Validation](validation/part-2530-deferred-payload/README.md).
+Trace element shape through local function results and tuple projections while keeping open callers conservative. [Validation](validation/part-2531-sorted-fields/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

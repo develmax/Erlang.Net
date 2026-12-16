@@ -1,0 +1,58 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 7,
+  "Counts": {
+    "Different": 7
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_check.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_check.erl",
+      "Detail": "Original length 257528, generated length 270164. AtU8 13186-\u003E12814, Code 73621-\u003E88599, ImpT 1168-\u003E1180, ExpT 64-\u003E64, FunT 964-\u003E1012, LitT 9789-\u003E7787, LocT 5356-\u003E5212, Attr 39-\u003E39, Line 4315-\u003E4681, Type 338-\u003E89",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_constructed_per.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_constructed_per.erl",
+      "Detail": "Original length 109496, generated length 112228. AtU8 6929-\u003E6701, Code 29221-\u003E32304, ImpT 1048-\u003E1048, ExpT 124-\u003E124, FunT 1252-\u003E1252, LitT 5576-\u003E5660, LocT 2548-\u003E2452, Attr 39-\u003E39, Line 1692-\u003E1714, Type 186-\u003E54",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_parser2.beam",
+      "Status": "Different",
+      "Source": "lib\\asn1-5.5.2\\src\\asn1ct_parser2.erl",
+      "Detail": "Original length 92240, generated length 98728. AtU8 6310-\u003E6260, Code 26612-\u003E33104, ImpT 280-\u003E304, ExpT 52-\u003E52, FunT 1636-\u003E1660, LitT 1071-\u003E1071, LocT 2428-\u003E2404, Attr 39-\u003E39, Line 1173-\u003E1250, Type 74-\u003E24",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\beam_ssa_share.beam",
+      "Status": "Different",
+      "Source": "lib\\compiler-10.0.6\\src\\beam_ssa_share.erl",
+      "Detail": "Original length 17464, generated length 18520. AtU8 810-\u003E844, Code 4435-\u003E5493, ImpT 220-\u003E232, ExpT 52-\u003E52, LitT 191-\u003E142, LocT 256-\u003E256, Attr 39-\u003E39, Line 186-\u003E198, Type 32-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_cl.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_cl.erl",
+      "Detail": "Original length 46104, generated length 47444. AtU8 3288-\u003E3218, Code 10610-\u003E12035, ImpT 940-\u003E964, ExpT 64-\u003E64, FunT 292-\u003E292, LitT 1961-\u003E1961, LocT 1144-\u003E1120, Attr 39-\u003E39, Line 600-\u003E632, Type 64-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_tags.beam",
+      "Status": "Different",
+      "Source": "lib\\edoc-1.5\\src\\edoc_tags.erl",
+      "Detail": "Original length 27736, generated length 28288. AtU8 1422-\u003E1348, Code 6307-\u003E7314, ImpT 532-\u003E544, ExpT 148-\u003E148, FunT 244-\u003E244, LitT 1512-\u003E1323, LocT 448-\u003E412, Attr 88-\u003E88, Line 300-\u003E306, Type 192-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_handshake_1_3.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\tls_handshake_1_3.erl",
+      "Detail": "Original length 102240, generated length 107656. AtU8 6668-\u003E6685, Code 21224-\u003E26763, StrT 33-\u003E1, ImpT 1240-\u003E1276, ExpT 712-\u003E712, FunT 100-\u003E100, LitT 5488-\u003E5370, LocT 976-\u003E976, Attr 39-\u003E39, Line 1137-\u003E1164, Type 114-\u003E60",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

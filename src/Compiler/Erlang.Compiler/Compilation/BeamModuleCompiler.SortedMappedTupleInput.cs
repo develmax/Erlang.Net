@@ -10,6 +10,51 @@ internal sealed partial class BeamModuleCompiler
         Atom? tag
     )
     {
+        // beam_call_types copies the element type through unary sort and
+        // reverse. Follow only dominating bindings in this clause. A proper
+        // result alone says nothing about its elements or their tags.
+        if (comprehension.Qualifiers is [ComprehensionQualifier.Generator])
+        {
+            Expr producer = source;
+            var visited = new HashSet<string>(StringComparer.Ordinal);
+            while (true)
+            {
+                if (producer is Expr.Call
+                    {
+                        Module: ListModuleNames.Module, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
+                        DynamicRemote: false, Arguments: [var inner]
+                    })
+                {
+                    producer = inner;
+                    continue;
+                }
+
+                if (producer is Expr.Variable binding && visited.Add(binding.Name)
+                    && ReadDominatingComprehensionValue(parent, comprehension, binding.Name) is { } value)
+                {
+                    producer = value;
+                    continue;
+                }
+
+                break;
+            }
+
+            if (producer is Expr.Call
+                {
+                    Module: MapModuleNames.Module, Function: MapModuleNames.ToList, DynamicRemote: false, Arguments.Count: 1
+                })
+            {
+                // Every successful enumeration yields pairs, even when
+                // neither the keys nor the values have a known type.
+                return arity == 2 && tag is null;
+            }
+
+            if (producer is Expr.ListComprehension { Items: [var element] } && ReturnsRequestedTuple(element))
+            {
+                return true;
+            }
+        }
+
         if (source is not Expr.Call
             {
                 Module: "lists", Function: "sort", DynamicRemote: false, Arguments: [Expr.Variable input]
