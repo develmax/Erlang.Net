@@ -1,5 +1,7 @@
 # Next steps
 
+Examine record field projection and result inference. [Validation](validation/part-2501-lifted-bindings/README.md).
+
 Examine common saved inputs across guarded calls. [Validation](validation/part-2500-prefix-result/README.md).
 
 Examine register ordering at the next captured accumulator call. [Validation](validation/part-2499-nested-predicate/README.md).

@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=fold_capture,{module,M}=code:load_abs(filename:rootname(File)),
+#{x:={e,x},y:={e,y},z:=old}=M:run([x,y,x],#{z=>old},e),
+#{{e,x}:=x}=M:keep([x],#{},e),#{x:={e,x}}=M:plain(x,#{},e),absent=M:run([],absent,e),
+{'EXIT',{{badmap,absent},_}}=(catch M:run([x],absent,e)),io:format("ok~n"),halt().

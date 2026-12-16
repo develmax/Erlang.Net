@@ -31,6 +31,18 @@ internal sealed partial class BeamModuleCompiler
             (body, operands) = updated;
         }
 
+        if (OrderLiftedInputCopies(code, body) is { } ordered)
+        {
+            if (DecodeLateAtomicProjectionSlots(ordered, labelCount) is not { } reordered)
+            {
+                return null;
+            }
+
+            reassigned = ordered;
+            code = ordered;
+            (body, operands) = reordered;
+        }
+
         var unused = ReadUnusedClosureFrameEntries(body, entries);
         if (unused.Count == 0)
         {
@@ -44,6 +56,129 @@ internal sealed partial class BeamModuleCompiler
             atomicOnly: false,
             entriesToCompact: unused
         ) ?? reassigned;
+    }
+
+    private byte[]? OrderLiftedInputCopies(ReadOnlyMemory<byte> code, IReadOnlyList<BeamInstruction> body)
+    {
+        // v3_core:new_vars_1 builds formal arguments in reverse numeric
+        // order. reserve_yregs sorts the names before frame numbering
+        // reverses them. Captures do not follow the same positional rule.
+        var arities = new Dictionary<int, int>();
+        foreach (var closure in closures)
+        {
+            if (closure is { SelfName: null, GuardFailure: null, SourceLambda: not null })
+            {
+                arities[MapClosureEntryLabel(closure.Entry)] = closure.Arity - closure.CaptureCount;
+            }
+        }
+
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int first = 2; first + 6 < body.Count; first++)
+        {
+            if (body[first - 2].Definition.Opcode != FunctionInfo
+                || body[first - 1] is not { Definition.Opcode: Label, Operands: [var entry] }
+                || !arities.TryGetValue((int)entry.Value, out int formals)
+                || body[first] is not { Definition.Opcode: Allocate, Operands: [var width, _] }
+                || width.Value < 2 || width.Value > formals)
+            {
+                continue;
+            }
+
+            // Every slot is a formal saved exactly once, live across one
+            // call, then loaded exactly once into the final tail arguments.
+            int size = (int)width.Value;
+            int start = first + 1;
+            int index = start;
+            var saved = new List<int>();
+            while (index < body.Count && body[index] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } input,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } slot]
+                } && slot.Value == saved.Count && input.Value < formals)
+            {
+                saved.Add((int)input.Value);
+                index++;
+            }
+
+            if (saved.Count != size || saved.Distinct().Count() != size || saved.SequenceEqual(saved.Order()))
+            {
+                continue;
+            }
+
+            while (index < body.Count && (body[index].Definition.Opcode == Line
+                || body[index] is { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.X }, { Kind: BeamOperandParameters.X }] }))
+            {
+                index++;
+            }
+
+            if (index >= body.Count || body[index].Definition.Opcode is not (LocalCall or ExternalCall))
+            {
+                continue;
+            }
+
+            index++;
+            if (index < body.Count && body[index] is
+                { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true }, { Kind: BeamOperandParameters.X }] })
+            {
+                index++;
+            }
+
+            int loads = index;
+            var targets = new Dictionary<int, BeamOperand>();
+            while (index < body.Count && body[index] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } source,
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } destination]
+                } && source.Value < size && targets.TryAdd(saved[(int)source.Value], destination))
+            {
+                index++;
+            }
+
+            int tail = index;
+            if (tail < body.Count && body[tail].Definition.Opcode == Line)
+            {
+                tail++;
+            }
+
+            if (targets.Count != size || targets.Values.Distinct().Count() != size || tail >= body.Count
+                || body[tail] is not { Definition.Opcode: TailExternalCallWithFrame or TailLocalCallWithFrame, Operands: [_, _, var released] }
+                || released != width)
+            {
+                continue;
+            }
+
+            saved.Sort();
+            output.Write(code.Span[copied..body[start].Offset]);
+            for (int position = 0; position < size; position++)
+            {
+                output.WriteByte(Move);
+                WriteRegister(output, new BeamOperand(BeamOperandParameters.X, saved[position]));
+                WriteRegister(output, new BeamOperand(BeamOperandParameters.Y, position));
+            }
+
+            output.Write(code.Span[body[start + size].Offset..body[loads].Offset]);
+            foreach (int position in Enumerable.Range(0, size).OrderBy(i => IsBareX0(targets[saved[i]])))
+            {
+                output.WriteByte(Move);
+                WriteRegister(output, new BeamOperand(BeamOperandParameters.Y, position));
+                WriteRegister(output, targets[saved[position]]);
+            }
+
+            copied = body[index].Offset;
+            first = tail;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
     }
 
     private static byte[]? ReassignClosurePredicateSlots(

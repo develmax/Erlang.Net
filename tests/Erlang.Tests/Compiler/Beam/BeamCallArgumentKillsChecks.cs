@@ -22435,6 +22435,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFoldCapture = "Number saved fun inputs in lifted binding order and preserve the order of ordinary arguments.";
+
+    private static void VerifyFoldCapture()
+    {
+        const string source = """
+            -module(fold_capture).
+            -export([run/3,keep/3,plain/3]).
+            run(Items,Seed,Env) ->
+                lists:foldl(fun(Key,Map) -> maps:put(Key, pair(Env,Key), Map) end,Seed,Items).
+            keep(Items,Seed,Env) ->
+                lists:foldl(fun(Key,Map) -> maps:put(pair(Env,Key), Key, Map) end,Seed,Items).
+            plain(Key,Map,Env) -> maps:put(Key, pair(Env,Key), Map).
+            pair(Env,Key) -> {Env,Key}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "fold_capture.erl"));
+        if (!SavedInOrder("-run/3-fun-0-", 0, 1)
+            || !SavedInOrder("-keep/3-fun-0-", 0, 1)
+            || !SavedInOrder("plain", 1, 0))
+        {
+            throw new InvalidOperationException(WrongFoldCapture);
+        }
+
+        bool SavedInOrder(string name, int first, int second)
+        {
+            var saves = Body(name).Where(op => Opcode(op) == Move).Take(2).ToArray();
+
+            return saves.Length == 2 && Value(Items(saves[0], "Operands").First()) == first
+                && Value(Items(saves[0], "Operands").Last()) == 0
+                && Value(Items(saves[1], "Operands").First()) == second
+                && Value(Items(saves[1], "Operands").Last()) == 1;
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongFoldCapture);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30172,6 +30215,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyNestedReference();
         VerifyNestedPredicate();
         VerifyPrefixResult();
+        VerifyFoldCapture();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
