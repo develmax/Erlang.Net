@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2470. decode_string/3 do_decode_strings/3 now match in the normalized comparison. [Validation](validation/part-2470-mode-scans/README.md).
+
 Part 2469. host_to_string/1 now matches in the normalized comparison. [Validation](validation/part-2469-projected-series/README.md).
 
 Part 2468. replace_val/3 '-do_parse_config/2-fun-0-'/2 now match in the normalized comparison. [Validation](validation/part-2468-shared-key-guards/README.md).

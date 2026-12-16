@@ -1,0 +1,15 @@
+compiler/beam/dispatches-aliased-bit-values-without-consuming-the-list-tail
+compiler/beam/guarded-byte-groups-reuse-context-and-restore-on-error
+compiler/beam/joins-private-atom-and-tuple-selector-entry-types
+compiler/beam/keeps-fixed-list-binary-tail-arguments-in-registers
+compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+compiler/beam/keeps-live-binary-context-across-adjacent-field-reads
+compiler/beam/keeps-the-bit-list-tail-when-initializing-the-octet-count
+compiler/beam/private-atom-selector-moves-only-when-needed
+compiler/beam/private-atom-tail-relay-keeps-register-order
+compiler/beam/resumes-private-binary-prefix-context
+compiler/beam/shares-two-checked-map-fields-before-a-bitwise-tail
+compiler/beam/threads-a-closed-binary-match-context-through-recursion
+compiler/beam/types-a-private-product-of-a-captured-list-length
+compiler/beam/whole-module-matches-otp
+compiler/beam/protected-try-module-matches-otp

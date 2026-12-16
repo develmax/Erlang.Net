@@ -1,5 +1,7 @@
 # Next steps
 
+Carry proven integer ranges into binary construction in tagged branches. [Validation](validation/part-2470-mode-scans/README.md).
+
 Propagate binary tail and list element facts across private recursion. [Validation](validation/part-2469-projected-series/README.md).
 
 Schedule ordered projection series and release tuple storage at the last read. [Validation](validation/part-2468-shared-key-guards/README.md).

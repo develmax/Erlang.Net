@@ -21054,6 +21054,67 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongModeScans = "Retain a match context only for private scans with nonempty mode seeds and materialize the tail at termination.";
+
+    private static void VerifyModeScans()
+    {
+        const string source = """
+            -module(mode_scans).
+            -export([run/1,open/3]).
+            run(B) when is_binary(B) -> start(B,[raw,shift]).
+            start(B,Ms) when is_binary(B), is_list(Ms) -> scan(B,Ms,[]).
+            scan(<<>>,_Ms,Acc) -> lists:reverse(Acc);
+            scan(B,[M|Ms],Acc) ->
+                {Item,R} = read(B,M,[]),
+                if Ms =:= [] -> scan(R,[M],[Item|Acc]);
+                   true -> scan(R,Ms,[Item|Acc])
+                end.
+            read(<<V:8/integer,T/binary>>,Mode,Acc) ->
+                if V =:= 0 -> {lists:reverse(Acc),T};
+                   Mode =:= raw -> read(T,Mode,[V|Acc]);
+                   Mode =:= shift ->
+                        W = if V >= 48, V =< 57 -> V - 48; true -> V end,
+                        read(T,Mode,[W|Acc])
+                end;
+            read(<<>>,_Mode,_Acc) -> throw(incomplete).
+            open(<<>>,_Ms,Acc) -> lists:reverse(Acc);
+            open(B,[M|Ms],Acc) ->
+                {Item,R} = take(B,M,[]),
+                if Ms =:= [] -> open(R,[M],[Item|Acc]);
+                   true -> open(R,Ms,[Item|Acc])
+                end.
+            take(<<V:8/integer,T/binary>>,Mode,Acc) ->
+                if V =:= 0 -> {lists:reverse(Acc),T};
+                   Mode =:= raw -> take(T,Mode,[V|Acc]);
+                   Mode =:= shift ->
+                        W = if V >= 48, V =< 57 -> V - 48; true -> V end,
+                        take(T,Mode,[W|Acc])
+                end;
+            take(<<>>,_Mode,_Acc) -> throw(incomplete).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mode_scans.erl"));
+        var body = Body("read");
+        if (!body.Any(op => Opcode(op) == StartBinaryMatchKnown)
+            || !body.Any(op => Opcode(op) == GetBinaryTail)
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1)
+            || !Body("scan").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || Body("take").Any(op => Opcode(op) == StartBinaryMatchKnown)
+            || !Body("open").Any(op => Opcode(op) == StartBinaryMatch))
+        {
+            throw new InvalidOperationException(WrongModeScans);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongModeScans);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -28760,6 +28821,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyTerminalFields();
         VerifyKeyedActions();
         VerifyProjectedSeries();
+        VerifyModeScans();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
