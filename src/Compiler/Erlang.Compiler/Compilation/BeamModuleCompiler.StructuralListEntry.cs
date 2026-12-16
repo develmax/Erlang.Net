@@ -170,7 +170,10 @@ internal sealed partial class BeamModuleCompiler
                     Patterns = [.. lastCons.Patterns.Take(listInput), lastPattern.Items[0], rest,
                         .. lastCons.Patterns.Skip(listInput + 1)]
                 })
-                && (flatListGenerator || clauses.Skip(consCount).All(clause => ListEntryTest(clause.Patterns[listInput]) == IsNil));
+                // A failed generator goes straight to the non-cons block before get_list.
+                // All filtered cons rows end here or consume the tail on a retry edge.
+                && (flatListGenerator || function.RecursiveGenerator is not null
+                    || clauses.Skip(consCount).All(clause => ListEntryTest(clause.Patterns[listInput]) == IsNil));
             int head = arity;
             int tail = reuseTail ? listInput : arity + 1;
             bool needsTail = clauses.Take(consCount).Any(clause => !IsDiscarded(((Pattern.List)clause.Patterns[listInput]).Tail));

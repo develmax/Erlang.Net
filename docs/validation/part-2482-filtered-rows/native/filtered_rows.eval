@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=filtered_rows,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{row,key,4},ok,{key,3},{other,b,a},{row,b,no},{row,x,1}],A={row,key,4},B={row,b,no},C={row,x,1},
+[A,B,C]=M:run(L),[{3,key}]=M:read(L),[{A,L},{B,L},{C,L}]=M:keep(L),[4,1]=M:guarded(L),[]=M:run([]),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run([A,miss|tail])),io:format("ok~n"),halt().

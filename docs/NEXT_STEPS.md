@@ -1,5 +1,7 @@
 # Next steps
 
+Prefer an immediately available typed result on the empty-list test. [Validation](validation/part-2482-filtered-rows/README.md).
+
 Reuse the consumed generator register on tuple filters. [Validation](validation/part-2481-joined-choices/README.md).
 
 Preserve joined constant results directly in an owned frame. [Validation](validation/part-2480-carried-mapping/README.md).

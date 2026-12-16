@@ -21672,6 +21672,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongFilteredRows = "Reuse the consumed input on both filtered edges while preserving malformed generator failures.";
+
+    private static void VerifyFilteredRows()
+    {
+        const string source = """
+            -module(filtered_rows).
+            -export([run/1,read/1,keep/1,guarded/1]).
+            -record(row,{key,value}).
+            run(L) -> [R || R <- L,is_record(R,row)].
+            read(L) -> [copy(K,V) || {K,V} <- L].
+            keep(L) -> [{R,L} || R=#row{} <- L].
+            guarded(L) -> [V || #row{value=V} <- L,is_integer(V)].
+            copy(K,V) -> {V,K}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "filtered_rows.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 0)
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").Last()) == 2)
+            || !body.Any(op => Opcode(op) == IsNil))
+        {
+            throw new InvalidOperationException(WrongFilteredRows);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongFilteredRows);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29390,6 +29424,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedTrim();
         VerifyCarriedMapping();
         VerifyJoinedChoices();
+        VerifyFilteredRows();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
