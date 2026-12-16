@@ -21783,6 +21783,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchLists = "Transfer list facts into successful try branches and through completed length calls without changing failure edges.";
+
+    private static void VerifyBranchLists()
+    {
+        const string source = """
+            -module(branch_lists).
+            -export([run/1,unchecked/2,measured/2]).
+            -record(state,{rows}).
+            run(Key) ->
+                try id(Key) of
+                    K ->
+                        Items = [a,b,c],
+                        [erlang:put(K,I) || I <- Items],
+                        done
+                catch error:_ -> error end.
+            unchecked(Key,Items) ->
+                try id(Key) of
+                    K ->
+                        [erlang:put(K,I) || I <- Items],
+                        done
+                catch error:_ -> error end.
+            measured(L,S=#state{}) ->
+                put(size,length(L)),
+                S#state{rows=[id(I) || {I,_} <- L]}.
+            id(I) -> I.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_lists.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        if (body.Any(op => Opcode(op) == PutTuple)
+            || Body("-measured/2-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-unchecked/2-lc$^0/1-0-").Any(op => Opcode(op) == IsNil)
+            || !Body("-unchecked/2-lc$^0/1-0-").Any(op => Opcode(op) == PutTuple))
+        {
+            throw new InvalidOperationException(WrongBranchLists);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchLists);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29504,6 +29551,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFilteredRows();
         VerifySavedListTests();
         VerifyProjectedReads();
+        VerifyBranchLists();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

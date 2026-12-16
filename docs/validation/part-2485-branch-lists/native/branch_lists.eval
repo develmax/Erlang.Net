@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=branch_lists,{module,M}=code:load_abs(filename:rootname(File)),
+done=M:run(k),c=erase(k),done=M:unchecked(k,[1]),1=erase(k),
+{'EXIT',{{bad_generator,bad},_}}=(catch M:unchecked(k,[a|bad])),a=erase(k),
+{state,[3,5]}=M:measured([{3,a},skip,{5,b}],{state,nil}),3=erase(size),
+{'EXIT',{badarg,_}}=(catch M:measured([1|bad],{state,nil})),io:format("ok~n"),halt().

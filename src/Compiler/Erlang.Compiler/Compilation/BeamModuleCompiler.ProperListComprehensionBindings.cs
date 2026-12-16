@@ -2,20 +2,44 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
-    private static bool HasProperListBinding(Clause clause, Expr.ListComprehension comprehension, string name) =>
+    private bool HasProperListBinding(Clause clause, Expr.ListComprehension comprehension, string name) =>
         HasDominatingListBinding(
             clause,
             comprehension,
             name,
-            IsProperListValue
+            IsProperListValue,
+            completedLength: ProvesLengthOnReturn
         );
+
+    private bool ProvesLengthOnReturn(Expr expression, string name)
+    {
+        if (expression is Expr.Call
+            {
+                DynamicRemote: false, Function: AutoImportNames.Length, Arguments: [Expr.Variable input]
+            } measure && input.Name == name && ResolvesErlangBif(measure))
+        {
+            return true;
+        }
+
+        // Only walk strict operands. A completed call implies that all its
+        // arguments completed, unlike short-circuit tests and caught exits.
+        return expression switch
+        {
+            Expr.Match match => ProvesLengthOnReturn(match.Value, name),
+            Expr.Call { DynamicRemote: false } call => call.Arguments.Any(arg => ProvesLengthOnReturn(arg, name)),
+            Expr.Tuple tuple => tuple.Items.Any(item => ProvesLengthOnReturn(item, name)),
+            Expr.List list => list.Items.Any(item => ProvesLengthOnReturn(item, name)),
+            _ => false
+        };
+    }
 
     private static bool HasDominatingListBinding(
         Clause clause,
         Expr.ListComprehension comprehension,
         string name,
         Func<Expr, HashSet<string>, bool> accepts,
-        bool walkAppendConsumer = false
+        bool walkAppendConsumer = false,
+        Func<Expr, string, bool>? completedLength = null
     )
     {
         return name != VariableScopeNames.Wildcard && Visit(clause.Body, new HashSet<string>(StringComparer.Ordinal)) == true;
@@ -37,6 +61,11 @@ internal sealed partial class BeamModuleCompiler
                         if (Visit(item, proper) is bool result)
                         {
                             return result;
+                        }
+
+                        if (completedLength?.Invoke(item, name) == true)
+                        {
+                            proper.Add(name);
                         }
 
                         if (item is Expr.Match { Pattern: Pattern.Variable bound, Value: var value }
@@ -63,6 +92,33 @@ internal sealed partial class BeamModuleCompiler
                         if (Visit(arm.Body, inherited) is bool armResult)
                         {
                             return armResult;
+                        }
+                    }
+
+                    break;
+                case Expr.Try attempt when completedLength is not null:
+                    // Keep the protected expression and every success arm
+                    // independent. No facts escape into catch or after.
+                    if (Visit(attempt.Body, inherited) is bool protectedResult)
+                    {
+                        return protectedResult;
+                    }
+
+                    foreach (var arm in attempt.Clauses)
+                    {
+                        if (Visit(arm.Body, inherited) is bool success)
+                        {
+                            return success;
+                        }
+                    }
+
+                    break;
+                case Expr.RecordUpdate update when completedLength is not null:
+                    foreach (var field in update.Fields)
+                    {
+                        if (Visit(field.Value, inherited) is bool fieldResult)
+                        {
+                            return fieldResult;
                         }
                     }
 

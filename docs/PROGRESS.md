@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2485 matched 459/679 normalized functions, 4/24 files plus 152/152 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2485-branch-lists/README.md).
+
 Part 2484 matched 458/679 normalized functions, 4/24 files plus 51/51 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2484-projected-reads/README.md).
 
 Part 2483 matched 457/679 normalized functions, 4/24 files plus 370/370 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2483-saved-list-tests/README.md).
