@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=tls_handshake,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+undefined=M:ocsp_nonce(#{}),{'EXIT',{function_clause,_}}=(catch M:client_hello(host,0,undefined,#{},none,none,none,none,none,none,none)),io:format("ok~n"),halt().

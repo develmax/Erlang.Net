@@ -1,5 +1,7 @@
 # Next steps
 
+Track immediate BIF results through tuple and list construction without a redundant frame. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
 Share proved tag and key tests across rows with the same result. [Validation](validation/part-2475-keyed-modules/README.md).
 
 Defer single-use tuple fields past the branch that selects a dynamic module call. [Validation](validation/part-2474-inherited-errors/README.md).

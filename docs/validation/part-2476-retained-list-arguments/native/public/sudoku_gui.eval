@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=sudoku_gui,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{stop,{call,hello},kept}=M:handle_call(hello,self(),kept),{stop,not_yet_implemented,kept}=M:code_change(v1,v2,kept),io:format("ok~n"),halt().

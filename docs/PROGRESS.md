@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2476 matched 448/679 normalized functions, 4/24 files plus 67/67 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
 Part 2475 matched 445/679 normalized functions, 4/24 files plus 23/23 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2475-keyed-modules/README.md).
 
 Part 2474 matched 444/679 normalized functions, 3/24 files plus 14/14 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2474-inherited-errors/README.md).

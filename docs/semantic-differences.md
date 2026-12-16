@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2476. handle_call/3 handle_info/2 '-init/1-fun-4-'/1 now match in the normalized comparison. [Validation](validation/part-2476-retained-list-arguments/README.md).
+
 Part 2475. ensure_tracer_module_loaded/2 now matches in the normalized comparison. [Validation](validation/part-2475-keyed-modules/README.md).
 
 Part 2474. session_info/1 session_create/3 session_destroy/1 info/3 process/4 port/4 send/3 recv/3 function/4 now match in the normalized comparison. [Validation](validation/part-2474-inherited-errors/README.md).

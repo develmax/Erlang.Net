@@ -21414,6 +21414,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetainedListArguments = "Keep a live call result across literal setup and prefer the final argument register for a constructed list.";
+
+    private static void VerifyRetainedListArguments()
+    {
+        const string source = """
+            -module(saved_arguments).
+            -export([run/3,event/2,init/1,other/1,accept/3]).
+            run(M,_,S) ->
+                accept(S,"new ~p",[M]),
+                {reply,ok,S}.
+            event({signal,_,normal},S) -> {next,S};
+            event({signal,_,stop},S) -> {next,S};
+            event({signal,_,deleted},S) -> {next,S};
+            event(M,S) ->
+                accept(S,"msg ~p",[M]),
+                {next,S}.
+            accept(S,F,L) -> put(last,{S,F,L}).
+            init(A) ->
+                Value = lists:reverse(A),
+                store(Value,"value"),
+                Value.
+            other(A) ->
+                Value = lists:reverse(A),
+                store("key",Value),
+                Value.
+            store(K,V) -> put(K,V).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "saved_arguments.erl"));
+        var body = Body("run");
+        if (Value(Items(body.First(op => Opcode(op) == PutList), "Operands").Last()) != 2
+            || body.Count(op => Opcode(op) == Move) != 3
+            || Body("init").Count(op => Opcode(op) == Move) != 3
+            || Body("other").Count(op => Opcode(op) == Move) != 4
+            || !Body("event").Any(op => Opcode(op) == Move
+                && (string)Property(Items(op, "Operands").First(), "Kind") == "x"
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "x"))
+        {
+            throw new InvalidOperationException(WrongRetainedListArguments);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRetainedListArguments);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29126,6 +29177,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyOptionRecords();
         VerifyInheritedErrors();
         VerifyKeyedModules();
+        VerifyRetainedListArguments();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

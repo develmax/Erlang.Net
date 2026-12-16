@@ -1,0 +1,10 @@
+tls_handshake [{client_hello,11},
+               {decode_handshake,3},
+               {encode_handshake,2},
+               {get_signature_ext,3},
+               {get_tls_handshakes,4},
+               {hello,4},
+               {hello,5},
+               {module_info,0},
+               {module_info,1},
+               {ocsp_nonce,1}]
