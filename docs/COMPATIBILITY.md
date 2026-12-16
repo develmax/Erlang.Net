@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2400 checks the following behavior. The isolated fixture covers protected success, conversion failure, guarded map and unguarded fallback, list iteration and function_clause. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2400-protected-pairs/README.md).
+
 Part 2399 checks the following behavior. The fixture covers recursive projection, the literal tail, both predicate exits, an improper list, the default and effects. Public calls exercise three log shapes and the handler lifecycle. [Validation](validation/part-2399-collection-dispatch/README.md).
 
 Part 2398 checks the following behavior. The isolated fixture checks a negative remainder, a malformed nested tuple, a conversion failure with prior effects and a failed guard. Public calls cover three log shapes and the handler lifecycle. [Validation](validation/part-2398-tuple-append/README.md).

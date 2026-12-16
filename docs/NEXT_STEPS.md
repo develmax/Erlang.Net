@@ -1,5 +1,7 @@
 # Next steps
 
+Check delayed monitor references and shared success exits across nested receive paths. [Validation](validation/part-2400-protected-pairs/README.md).
+
 Check tuple dispatch across protected conversion and list report paths. [Validation](validation/part-2399-collection-dispatch/README.md).
 
 Check tuple dispatch across protected conversion and list report paths. [Validation](validation/part-2398-tuple-append/README.md).

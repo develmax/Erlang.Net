@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ClosedTryTupleDispatch.cs" Link="Compilation/BeamModuleCompiler.ClosedTryTupleDispatch.cs" />
+  </ItemGroup>
+</Project>

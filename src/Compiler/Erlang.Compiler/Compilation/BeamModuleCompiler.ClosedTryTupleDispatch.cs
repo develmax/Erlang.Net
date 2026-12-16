@@ -6,6 +6,240 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitPairColumnFrames(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses.Count < 3 || variables.Count != 0
+                || ReadPairListEffects(function.Clauses[^1], failure) is not { } otherwise)
+            {
+                return false;
+            }
+
+            // Plan each disjoint constructor before emitting any code. A
+            // failed list guard must still see the unmodified tuple in X0.
+            var arms = new Dictionary<Atom, Action>();
+            for (int i = 0; i < function.Clauses.Count - 1; i++)
+            {
+                var clause = function.Clauses[i];
+                if (!ReadPair(clause, out var key, out var field) || arms.ContainsKey(key))
+                {
+                    return false;
+                }
+
+                Action? emit;
+                if (clause.Guard is null)
+                {
+                    emit = ReadProtectedPairEffect(clause.Body, field);
+                }
+                else
+                {
+                    var next = function.Clauses[++i];
+                    if (!ReadPair(next, out var other, out var input) || !other.Equals(key) || next.Guard is not null)
+                    {
+                        return false;
+                    }
+
+                    emit = ReadGuardedPairEffect(
+                        clause,
+                        field,
+                        next.Body,
+                        input
+                    );
+                }
+
+                if (emit is null)
+                {
+                    return false;
+                }
+                arms.Add(key, emit);
+            }
+
+            if (arms.Count < 2)
+            {
+                return false;
+            }
+
+            owner.EmitTupleCheck(0, 2, failure);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 2);
+            int fallback = Label();
+            var labels = arms.Keys.ToDictionary(key => key, _ => Label());
+            EmitLiteralBranches(1, fallback, labels.Select(pair => ((Term)pair.Key, pair.Value)).ToArray());
+            foreach (var arm in arms.OrderByDescending(pair => pair.Key, Comparer<Atom>.Create(CompareAtoms)))
+            {
+                Mark(labels[arm.Key]);
+                arm.Value();
+            }
+            Mark(fallback);
+            otherwise();
+
+            return true;
+
+            static bool ReadPair(Clause row, out Atom key, out Erlang.Pattern.Variable field)
+            {
+                if (row.Patterns is [Erlang.Pattern.Tuple
+                    { Items: [Erlang.Pattern.Literal { Value: Atom tag }, Erlang.Pattern.Variable value] }]
+                    && !IsWildcard(value))
+                {
+                    key = tag;
+                    field = value;
+
+                    return true;
+                }
+
+                key = null!;
+                field = null!;
+
+                return false;
+            }
+        }
+
+        private Action? ReadGuardedPairEffect(
+            Clause clause,
+            Erlang.Pattern.Variable field,
+            Expr fallback,
+            Erlang.Pattern.Variable other
+        )
+        {
+            if (!IsUnaryEntryTest(clause.Guard, AutoImportNames.IsMap, field)
+                || clause.Body is not Expr.Call
+                {
+                    DynamicRemote: false, Module: null,
+                    Arguments: [Expr.Call { DynamicRemote: false, Module: not null } convert]
+                } outer
+                || !MatchesVariables(convert.Arguments, field) || !entries.TryGetValue((outer.Function, 1), out int entry)
+                || fallback is not Expr.Call { DynamicRemote: false, Module: null } direct
+                || !entries.ContainsKey((direct.Function, 1)) || !MatchesVariables(direct.Arguments, other))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int forward = Label();
+                owner.Op(IsMap, LabelTag, forward);
+                owner.Operand(XRegisterTag, 2);
+                EmitFrameAllocation(3, 0);
+                owner.MoveToX0(XRegisterTag, 2);
+                EmitBranchCall(convert, location);
+                EmitTailLocal(owner.LocalCallTarget(outer.Function, 1, entry), 1, 0);
+                Mark(forward);
+                owner.MoveToX0(XRegisterTag, 2);
+                EmitPreparedTail(direct, location);
+            };
+        }
+
+        private Action? ReadProtectedPairEffect(Expr body, Erlang.Pattern.Variable field)
+        {
+            if (body is not Expr.Try
+                {
+                    Body: Expr.Call { Module: not null, DynamicRemote: false } invoke,
+                    Clauses: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Variable result],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                            Expr.Call { Module: not null, DynamicRemote: false, Arguments: [var first, Expr.Variable output] } use,
+                            Expr.Call { Module: not null, DynamicRemote: false, Arguments: [var left, var right] } finish]
+                            }
+                        }]
+                } region
+                || !DistinctBindings(field, result) || !MatchesVariables(invoke.Arguments, field) || result.Name != output.Name
+                || ReadUnconditionalRecovery(region) is not { Module: { } module, DynamicRemote: false } recover
+                || !MatchesVariables(recover.Arguments, field) || !TryFoldSourceConstant(first, out var prefix)
+                || !TryFoldSourceConstant(left, out var a) || !TryFoldSourceConstant(right, out var b))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                int handler = Label();
+                EmitFrameAllocation(3, 2);
+                SaveOutgoingX(2, 0);
+                owner.Op(TryEnter, YRegisterTag, 1);
+                owner.Operand(LabelTag, handler);
+                owner.MoveToX0(XRegisterTag, 2);
+                var at = EmitBranchCall(invoke, location);
+                owner.Op(TryEnd, YRegisterTag, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                EmitRangeTrim(2, 0);
+                owner.EmitConstant(prefix, 0);
+                at = EmitBranchCall(use, at);
+                owner.EmitConstant(b, 1);
+                owner.EmitConstant(a, 0);
+                EmitClosedAtomTail(finish, 0, at);
+
+                Mark(handler);
+                owner.Op(TryCase, YRegisterTag, 1);
+                ReloadOutgoingY(0, 0);
+                owner.EmitCallLine(recover, location);
+                owner.Op(TailExternalCallWithFrame, BeamWire.UnsignedTag, 1);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(module, recover.Function, 1));
+                owner.Operand(BeamWire.UnsignedTag, 2);
+            };
+        }
+
+        private Action? ReadPairListEffects(Clause clause, int failure)
+        {
+            if (clause is not
+                {
+                    Patterns: [Erlang.Pattern.Tuple { Items: [Erlang.Pattern.Variable first, Erlang.Pattern.Variable second] }],
+                    Guard: Expr.Binary { Operator: ErlangOperators.AndAlso, Left: var left, Right: var right },
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false, Arguments: [var key,
+                            Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Variable input, Right: var suffix } append]
+                        } effect,
+                        Expr.Call { Module: null, DynamicRemote: false } visit, var result]
+                    }
+                }
+                || !DistinctBindings(first, second) || !IsUnaryEntryTest(left, AutoImportNames.IsList, first)
+                || !IsUnaryEntryTest(right, AutoImportNames.IsList, second) || input.Name != first.Name
+                || !MatchesVariables(visit.Arguments, second) || !entries.ContainsKey((visit.Function, 1))
+                || !TryFoldSourceConstant(key, out var prefix) || !TryFoldSourceConstant(suffix, out var end)
+                || !TryFoldSourceConstant(result, out var done))
+            {
+                return null;
+            }
+
+            return () =>
+            {
+                owner.Op(IsList, LabelTag, failure);
+                owner.Operand(XRegisterTag, 1);
+                owner.Op(IsList, LabelTag, failure);
+                owner.Operand(XRegisterTag, 2);
+                EmitFrameAllocation(3, 1);
+                SaveOutgoingX(2, 0);
+                owner.MoveToX0(XRegisterTag, 1);
+                owner.EmitConstant(end, 1);
+                var at = location;
+                owner.EmitArithmeticLine(append.SourceLine, ref at);
+                EmitAppend();
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(prefix, 0);
+                at = EmitBranchCall(effect, at);
+                ReloadOutgoingY(0, 0);
+                EmitRangeTrim(1, 0);
+                EmitBranchCall(visit, at);
+                owner.EmitConstant(done, 0);
+                owner.EmitFrameReturn(0);
+            };
+        }
+
         private bool TryEmitGuardedTransformPaths(FunctionDefinition function, int functionInfo)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || recursiveClosure is not null || owner.receiveScratchRegisters is not null
@@ -16,7 +250,7 @@ internal sealed partial class BeamModuleCompiler
 
             // These paths use only local pattern and liveness facts.
             // No assumptions about callers cross an on_load boundary.
-            if (function.Arity == 1 && (TryEmitCheckedProtectedInput(function, functionInfo)
+            if (function.Arity == 1 && (TryEmitPairColumnFrames(function, functionInfo) || TryEmitCheckedProtectedInput(function, functionInfo)
                 || TryEmitProtectedCallbackChain(function)))
             {
                 return true;
@@ -434,10 +668,10 @@ internal sealed partial class BeamModuleCompiler
             {
                 After: null,
                 Catches: [
-                    {
-                        Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var stack] }],
-                        Body: Expr.Call recovery
-                    }]
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var stack] }],
+                    Body: Expr.Call recovery
+                }]
             } && IsWildcard(kind) && IsWildcard(reason) && IsWildcard(stack) ? recovery : null;
 
         // Only parameters used by the handler must survive the protected
@@ -555,16 +789,16 @@ internal sealed partial class BeamModuleCompiler
                                 Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom success }, Expr.Variable output] }
                             }],
                         Catches: [
-                        {
-                            Guard: null, Patterns: [Pattern.Tuple
                             {
-                                Items: [
+                                Guard: null, Patterns: [Pattern.Tuple
+                                {
+                                    Items: [
                                         Pattern.Literal { Value: Atom kind },
                                         Pattern.Tuple { Items: [var key, Pattern.Tuple { Items: [Pattern.Variable reason] }] },
                                         var trace]
-                            }],
-                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom failure }, Expr.Variable problem] }
-                        }]
+                                }],
+                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom failure }, Expr.Variable problem] }
+                            }]
                     }
                 }]
                 || !DistinctBindings(head, rest, value) || !DistinctBindings(head, rest, reason)
@@ -662,10 +896,10 @@ internal sealed partial class BeamModuleCompiler
                                 Expr.Match { Pattern: Pattern.Literal expected, Value: Expr.Call consumer } accept]
                         },
                         Catches: [
-                        {
-                            Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var trace] }],
-                            Body: var rejected
-                        }]
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [var kind, var reason, var trace] }],
+                                Body: var rejected
+                            }]
                     }
                 }]
                 || !DistinctBindings(input, value) || !MatchesVariables(producer.Arguments, input)
@@ -838,10 +1072,10 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Body: Expr.Call invoke,
                         Clauses: [
-                        {
-                            Guard: null, Patterns: [Pattern.Variable rows],
-                            Body: Expr.Call { Module: null, DynamicRemote: false } process
-                        }]
+                            {
+                                Guard: null, Patterns: [Pattern.Variable rows],
+                                Body: Expr.Call { Module: null, DynamicRemote: false } process
+                            }]
                     } region
                 }]
                 || !DistinctBindings(receiver, rows) || !entries.ContainsKey((direct.Function, 0))
@@ -1349,14 +1583,14 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.Try
                     {
                         After: null, Clauses.Count: 0, Body: Expr.Call invoke, Catches: [
+                        {
+                            Guard: null, Patterns: [Erlang.Pattern.Tuple
                             {
-                                Guard: null, Patterns: [Erlang.Pattern.Tuple
-                                {
-                                    Items: [
+                                Items: [
                             Erlang.Pattern.Literal { Value: Atom kind }, var reason, var trace
                         ]
-                                }], Body: var recovery
-                            }]
+                            }], Body: var recovery
+                        }]
                     }
                 } row || !IsEffectWildcard(trace) || reason is not (Erlang.Pattern.Variable or Erlang.Pattern.Literal)
                 || !TryResolveOrdinaryCallTarget(invoke, out _)
