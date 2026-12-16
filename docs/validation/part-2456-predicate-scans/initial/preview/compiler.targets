@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.ClosedListCallback.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.ClosedListCallback.cs" Link="Compilation/BeamModuleCompiler.ClosedListCallback.cs" />
+  </ItemGroup>
+</Project>

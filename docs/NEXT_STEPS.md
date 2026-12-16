@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect guarded record fallback and nested record updates. [Validation](validation/part-2456-predicate-scans/README.md).
+
 Propagate callback return facts to the recursive list consumers. [Validation](validation/part-2455-mapped-captures/README.md).
 
 Analyze the remaining multi-call and receive branches. [Validation](validation/part-2454-projected-calls/README.md).

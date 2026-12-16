@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2456 matched 410/679 normalized functions, 1/24 files plus 108/108 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2456-predicate-scans/README.md).
+
 Part 2455 matched 408/679 normalized functions, 1/24 files plus 165/165 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2455-mapped-captures/README.md).
 
 Part 2454 matched 406/679 normalized functions, 1/24 files plus 131/131 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2454-projected-calls/README.md).

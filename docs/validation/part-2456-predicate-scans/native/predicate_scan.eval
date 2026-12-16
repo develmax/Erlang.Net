@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=predicate_scan,{module,M}=code:load_abs(filename:rootname(File)),
+Xs=[{a,[1,ok,"s"]},{b,[]}],[ok,default]=M:many(Xs,true,default),["s",none]=M:many(Xs,false,none),
+ok=M:one([1,ok|bad],default),default=M:one([1,2],default),
+[[1,new,c],[new],[2,new]]=M:replace([[1,b,c],[],[2]],new),
+{'EXIT',{function_clause,_}}=(catch M:one([1|bad],none)),
+{'EXIT',{{case_clause,unknown},_}}=(catch M:check([x])),
+{'EXIT',{{badfun,bad},_}}=(catch M:open([x],bad,none)),
+{'EXIT',{{case_clause,oops},_}}=(catch M:open([x],fun(_)->oops end,none)),
+io:format("ok~n"),halt().

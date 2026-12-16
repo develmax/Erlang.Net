@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2456. find/3 update/3 now match in the normalized comparison. [Validation](validation/part-2456-predicate-scans/README.md).
+
 Part 2455. '-arg_anns/3-lc$^0/1-0-'/3 '-map/4-lc$^0/1-0-'/4 now match in the normalized comparison. [Validation](validation/part-2455-mapped-captures/README.md).
 
 Part 2454. disconnect/1 terminate/2 now match in the normalized comparison. [Validation](validation/part-2454-projected-calls/README.md).

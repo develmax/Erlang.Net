@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2456 checks the following behavior. The fixture exercises multiple predicates, default values, a singleton callback in a closure, malformed tails, an external callback and a non-boolean result. Windows ERTS checks name and description selection, replacement and malformed lists. [Validation](validation/part-2456-predicate-scans/README.md).
+
 Part 2455 checks the following behavior. The fixture checks multiple capture counts, reversed operands, badarg, an improper generator, side effects and dynamic badfun and badarity. Windows ERTS exercises name and description lookup, malformed arguments and tuple XML generation. [Validation](validation/part-2455-mapped-captures/README.md).
 
 Part 2454 checks the following behavior. Both fixture images exercise the checked call, effects, exact matches against integer and float values, wrong records, unknown selectors and both selected branches. Public ERTS checks a terminated local handle, badrecord and case_clause without a network connection. [Validation](validation/part-2454-projected-calls/README.md).
