@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2444 checks the following behavior. The fixture checks ordered calls, later reads of an earlier tuple, the skipped alternative and both earlier and repeated matches. Fresh Windows VMs check the DETS lazy supervisor and server startup and reuse via pid2name/1 and all/0. [Validation](validation/part-2444-arm-constants/README.md).
+
 Part 2443 checks the following behavior. The fixture exercises projection, malformed tuples, repeated head variables, an improper list and a captured value. Both edoc_types images check names, descriptions, missing annotations and range failure classes. [Validation](validation/part-2443-predicate-references/README.md).
 
 Part 2442 checks the following behavior. The fixture covers matching, crossed and improper lists, fallback calls and swapped arguments. Both edoc_types images classify built-in and other types. Both httpd_response images exercise send_header/3 on loopback for both HTTP versions and connection flags. [Validation](validation/part-2442-shared-columns/README.md).

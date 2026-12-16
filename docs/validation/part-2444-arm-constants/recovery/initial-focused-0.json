@@ -1,0 +1,144 @@
+{
+  "Partial": true,
+  "SelectedCount": 22,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/closed-literal-bindings-cross-calls-as-literals",
+    "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+    "compiler/beam/flat-binding-constant",
+    "compiler/beam/folds-fresh-literal-bindings-in-terminal-case-arms",
+    "compiler/beam/forwards-joined-literal-through-exclusive-call-arms",
+    "compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback",
+    "compiler/beam/keeps-exact-catch-registers-with-literal-call-arguments",
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/keeps-literal-arguments-in-optional-record-calls",
+    "compiler/beam/keeps-literal-map-entry-and-tail-call-frameless",
+    "compiler/beam/orders-constant-arguments-after-dictionary-list-producers",
+    "compiler/beam/orders-one-register-and-constant-tail-arguments",
+    "compiler/beam/rematerializes-private-singletons-after-call-effects",
+    "compiler/beam/replaces-only-proven-constant-closure-captures",
+    "compiler/beam/reuses-selected-tuple-after-call-effects",
+    "compiler/beam/schedule-literal-call-with-spilled-result",
+    "compiler/beam/selects-constant-branches-with-an-identity-fallback",
+    "compiler/beam/shares-a-literal-fallback-across-a-shortcut-case",
+    "compiler/beam/shares-literal-map-case-projections",
+    "compiler/beam/signed-integer-literal-boundaries-match-otp",
+    "compiler/beam/substitutes-dominating-helper-constants",
+    "compiler/beam/switches-closed-remote-dispatch-with-constant-exit"
+  ],
+  "Passed": 22,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/closed-literal-bindings-cross-calls-as-literals",
+      "Status": "Passed",
+      "Milliseconds": 5077
+    },
+    {
+      "Name": "compiler/beam/shares-literal-map-case-projections",
+      "Status": "Passed",
+      "Milliseconds": 310
+    },
+    {
+      "Name": "compiler/beam/substitutes-dominating-helper-constants",
+      "Status": "Passed",
+      "Milliseconds": 639
+    },
+    {
+      "Name": "compiler/beam/folds-fresh-literal-bindings-in-terminal-case-arms",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/beam/selects-constant-branches-with-an-identity-fallback",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/signed-integer-literal-boundaries-match-otp",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/defers-the-nested-call-tuple-across-an-effect",
+      "Status": "Passed",
+      "Milliseconds": 121
+    },
+    {
+      "Name": "compiler/beam/replaces-only-proven-constant-closure-captures",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/forwards-joined-literal-through-exclusive-call-arms",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/orders-constant-arguments-after-dictionary-list-producers",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/shares-a-literal-fallback-across-a-shortcut-case",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-map-entry-and-tail-call-frameless",
+      "Status": "Passed",
+      "Milliseconds": 55
+    },
+    {
+      "Name": "compiler/beam/flat-binding-constant",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/reuses-selected-tuple-after-call-effects",
+      "Status": "Passed",
+      "Milliseconds": 83
+    },
+    {
+      "Name": "compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback",
+      "Status": "Passed",
+      "Milliseconds": 101
+    },
+    {
+      "Name": "compiler/beam/rematerializes-private-singletons-after-call-effects",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/schedule-literal-call-with-spilled-result",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/switches-closed-remote-dispatch-with-constant-exit",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/keeps-exact-catch-registers-with-literal-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 129
+    },
+    {
+      "Name": "compiler/beam/orders-one-register-and-constant-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/keeps-literal-arguments-in-optional-record-calls",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 18563
+    }
+  ]
+}

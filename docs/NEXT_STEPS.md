@@ -1,5 +1,7 @@
 # Next steps
 
+Review remaining frame placement and value lifetimes across branches. [Validation](validation/part-2444-arm-constants/README.md).
+
 Check the remaining record and list comprehension calls. [Validation](validation/part-2443-predicate-references/README.md).
 
 Reduce constructor dispatch differences in the next cohort. [Validation](validation/part-2442-shared-columns/README.md).

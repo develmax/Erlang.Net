@@ -1,0 +1,24 @@
+{"Partial":true,"SelectedCount":22,"TotalCount":10718}
+PASS compiler/beam/closed-literal-bindings-cross-calls-as-literals
+PASS compiler/beam/shares-literal-map-case-projections
+PASS compiler/beam/substitutes-dominating-helper-constants
+PASS compiler/beam/folds-fresh-literal-bindings-in-terminal-case-arms
+PASS compiler/beam/selects-constant-branches-with-an-identity-fallback
+PASS compiler/beam/signed-integer-literal-boundaries-match-otp
+PASS compiler/beam/defers-the-nested-call-tuple-across-an-effect
+PASS compiler/beam/replaces-only-proven-constant-closure-captures
+PASS compiler/beam/forwards-joined-literal-through-exclusive-call-arms
+PASS compiler/beam/orders-constant-arguments-after-dictionary-list-producers
+PASS compiler/beam/shares-a-literal-fallback-across-a-shortcut-case
+PASS compiler/beam/keeps-literal-map-entry-and-tail-call-frameless
+PASS compiler/beam/flat-binding-constant
+PASS compiler/beam/reuses-selected-tuple-after-call-effects
+PASS compiler/beam/groups-disjoint-entry-with-one-closed-literal-callback
+PASS compiler/beam/rematerializes-private-singletons-after-call-effects
+PASS compiler/beam/schedule-literal-call-with-spilled-result
+PASS compiler/beam/switches-closed-remote-dispatch-with-constant-exit
+PASS compiler/beam/keeps-exact-catch-registers-with-literal-call-arguments
+PASS compiler/beam/orders-one-register-and-constant-tail-arguments
+PASS compiler/beam/keeps-literal-arguments-in-optional-record-calls
+PASS compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots
+22/22 passed

@@ -19721,6 +19721,62 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongArmConstants = "Keep fresh branch literals out of Y slots without removing matches against existing values.";
+
+    private static void VerifyArmConstants()
+    {
+        const string source = """
+            -module(arm_constants).
+            -export([run/0,emit/2,bound/1,repeated/0]).
+            run() ->
+                case whereis(arm_constants_unused) of
+                    undefined ->
+                        X={first,[item]},
+                        _=arm_constants:emit(first,X),
+                        Y={last,X},
+                        _=arm_constants:emit(second,Y),
+                        done;
+                    _ -> skip
+                end.
+            emit(K,V) -> put(events,[{K,V}|get(events)]).
+            bound(X) ->
+                case whereis(arm_constants_unused) of
+                    undefined ->
+                        X={first,[item]},
+                        _=arm_constants:emit(first,X),
+                        done;
+                    _ -> skip
+                end.
+            repeated() ->
+                case whereis(arm_constants_unused) of
+                    undefined ->
+                        X={first,[item]},
+                        _=arm_constants:emit(first,X),
+                        X={different,[]},
+                        _=arm_constants:emit(second,X),
+                        done;
+                    _ -> skip
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "arm_constants.erl"));
+        var body = Body("run");
+        if (Value(Items(body.Single(op => Opcode(op) == Allocate), "Operands").First()) != 0
+            || body.Count(op => Opcode(op) == ExternalCall) != 3)
+        {
+            throw new InvalidOperationException(WrongArmConstants);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongArmConstants);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27401,6 +27457,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyApplyPaths();
         VerifySharedColumns();
         VerifyDirectPredicate();
+        VerifyArmConstants();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
