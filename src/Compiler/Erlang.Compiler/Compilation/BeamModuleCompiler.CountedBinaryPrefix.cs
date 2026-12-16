@@ -13,7 +13,8 @@ internal sealed partial class BeamModuleCompiler
         Unknown = 0,
         BitString = 1,
         PairWithBitStringTail = 2,
-        NoReturn = BitString | PairWithBitStringTail
+        PairWithBitStringHead = 4,
+        NoReturn = BitString | PairWithBitStringTail | PairWithBitStringHead
     }
 
     // Only successful returns contribute to a caller. Start recursive
@@ -138,9 +139,18 @@ internal sealed partial class BeamModuleCompiler
                     Bind(match.Pattern, value, scope);
 
                     return match.Pattern is BitPattern ? CursorFact.BitString : value;
-                case Expr.Tuple { Items: [_, var tail] }:
-                    return (Read(tail, scope) & CursorFact.BitString) != 0
-                        ? CursorFact.PairWithBitStringTail : CursorFact.Unknown;
+                case Expr.Tuple { Items: [var head, var tail] }:
+                    var fields = CursorFact.Unknown;
+                    if ((Read(head, scope) & CursorFact.BitString) != 0)
+                    {
+                        fields |= CursorFact.PairWithBitStringHead;
+                    }
+                    if ((Read(tail, scope) & CursorFact.BitString) != 0)
+                    {
+                        fields |= CursorFact.PairWithBitStringTail;
+                    }
+
+                    return fields;
                 case Expr.Case decision:
                     var subject = Read(decision.Value, scope);
                     var joined = CursorFact.NoReturn;
@@ -196,9 +206,16 @@ internal sealed partial class BeamModuleCompiler
                 case Pattern.Variable variable when variable.Name != VariableScopeNames.Wildcard:
                     scope[variable.Name] = value;
                     break;
-                case Pattern.Tuple { Items: [_, Pattern.Variable tail] }
-                    when (value & CursorFact.PairWithBitStringTail) != 0 && tail.Name != VariableScopeNames.Wildcard:
-                    scope[tail.Name] = CursorFact.BitString;
+                case Pattern.Tuple { Items: [var first, var second] }:
+                    if ((value & CursorFact.PairWithBitStringHead) != 0)
+                    {
+                        Bind(first, CursorFact.BitString, scope);
+                    }
+                    if ((value & CursorFact.PairWithBitStringTail) != 0)
+                    {
+                        Bind(second, CursorFact.BitString, scope);
+                    }
+
                     break;
                 case BitPattern bits:
                     foreach (var part in bits.Segments)

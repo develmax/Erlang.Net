@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Tests'">
+    <Compile Remove="Compiler/Beam/BeamCallArgumentKillsChecks.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamCallArgumentKillsChecks.cs" Link="Compiler/Beam/BeamCallArgumentKillsChecks.cs" />
+  </ItemGroup>
+</Project>

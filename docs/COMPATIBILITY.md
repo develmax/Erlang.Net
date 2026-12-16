@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2528 checks the following behavior. The isolated fixture checks source and reverse operand order, non-atomic guards, effects, and both failures. The expanded cursor test includes a mixed return alternative. Public calls check enc_Command tags, invalid commands and enc_ServiceChangeResult, plus the earlier binary length and fragmentation checks. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
+
 Part 2527 checks the following behavior. The isolated fixture compares a binary tail forwarded by a private wrapper against an open parameter. Public checks cover dec_AmmRequest, dec_TerminationID and short reads plus the earlier length and fragmentation checks. [Validation](validation/part-2527-cursor-inputs/README.md).
 
 Part 2526 checks the following behavior. Paired ERTS runs cover an empty list, padding, a two-byte length, a 16384-element fragment and truncated input. The public calls exercise dec_StatisticsDescriptor, dec_TerminationIDList and dec_Value. The isolated fixture includes a consumer with a non-pair exit. [Validation](validation/part-2526-binary-prefix-fold/README.md).

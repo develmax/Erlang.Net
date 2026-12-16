@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect the remaining mixed choice arms and extension paths. [Validation](validation/part-2528-tagged-prefix-calls/README.md).
+
 Inspect unproven return paths and binary match contexts. [Validation](validation/part-2527-cursor-inputs/README.md).
 
 Propagate bitstring entry proofs across the private wrappers. [Validation](validation/part-2526-binary-prefix-fold/README.md).

@@ -23632,18 +23632,94 @@ internal static class BeamCallArgumentKillsChecks
                    true -> {lists:reverse(Out),Rest}
                 end.
             """;
+        const string direct = "run(<<_:1,T/bitstring>>) -> relay(T).";
+        const string projected = "run(<<_:1,T/bitstring>>) -> {H,_}=parts(T),relay(H).\nparts(T) -> {T,ok}.";
+        const string mixed = "run(<<_:1,T/bitstring>>) -> {H,_}=parts(T),relay(H).\nparts(<<>>) -> {stop,ok}; parts(T) -> {T,ok}.";
         var code = Code(CodeGeneration.CompileBeamModule(source, "cursor_input.erl"));
-        var body = Body("scan");
-        if (Array.FindIndex(body, op => Opcode(op) == Allocate) >= Array.FindIndex(body, op => Opcode(op) == GcBifOne)
-            || Array.FindIndex(Body("plain"), op => Opcode(op) == Allocate) <= Array.FindIndex(Body("plain"), op => Opcode(op) == GcBifOne))
+        Check(expectedEarly: true);
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace(direct, projected), "cursor_input.erl"));
+        Check(expectedEarly: true);
+        code = Code(CodeGeneration.CompileBeamModule(source.Replace(direct, mixed), "cursor_input.erl"));
+        Check(expectedEarly: false);
+
+        void Check(bool expectedEarly)
         {
-            throw new InvalidOperationException(WrongCursorInput);
+            if (Early(Body("scan")) != expectedEarly || Early(Body("plain")))
+            {
+                throw new InvalidOperationException(WrongCursorInput);
+            }
+        }
+
+        static bool Early(object[] body)
+        {
+            int frame = Array.FindIndex(body, op => Opcode(op) == Allocate);
+            int size = Array.FindIndex(body, op => Opcode(op) == GcBifOne);
+            if (frame < 0 || size < 0)
+            {
+                throw new InvalidOperationException(WrongCursorInput);
+            }
+
+            return frame < size;
         }
 
         object[] Body(string name)
         {
             var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
                 ?? throw new InvalidOperationException(WrongCursorInput);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
+    private const string WrongTaggedPrefix = "Select the atom tag before allocating an empty call frame and retain both failures.";
+
+    private static void VerifyTaggedPrefix()
+    {
+        const string source = """
+            -module(tagged_prefix).
+            -export([run/1,duo/1,open/1]).
+            run(V) ->
+             {K,X}=V,
+             if K=:=gamma ->
+                [<<0:2>>|a(X)];
+                K=:=alpha ->
+                [<<1:2>>|b(X)];
+                K=:=beta ->
+                [<<2:2>>|c(X)]
+             end.
+            duo(V) ->
+             {K,X}=V,
+             if z=:=K -> [left|a(X)];
+                a=:=K -> [right|b(X)]
+             end.
+            open(V) ->
+             {K,X}=V,
+             if K=:=ok -> [ready|a(X)];
+                is_atom(K) -> [atom|b(X)]
+             end.
+            a(X) -> {a,X}.
+            b(X) -> [X].
+            c(X) -> put(last,X), X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tagged_prefix.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == SelectValue)
+            || body.Count(op => Opcode(op) == Allocate) != 3
+            || body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) != 0)
+            || !body.Any(op => Opcode(op) == BadMatch)
+            || !body.Any(op => Opcode(op) == IfEnd)
+            || !Body("duo").Any(op => Opcode(op) == SelectValue)
+            || !Body("open").Any(op => Opcode(op) == IfEnd))
+        {
+            throw new InvalidOperationException(WrongTaggedPrefix);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTaggedPrefix);
             int first = (int)Property(fn, "FirstInstructionIndex");
             int end = (int)Property(fn, "EndInstructionIndex");
 
@@ -31416,6 +31492,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFieldSequence();
         VerifyPrefixReader();
         VerifyCursorInput();
+        VerifyTaggedPrefix();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

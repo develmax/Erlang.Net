@@ -4594,6 +4594,94 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // The tuple match and the exhaustion of the if guards have
+        // different failure operands. Only a selected arm needs a frame.
+        private bool TryEmitAtomSelectedConsCalls(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Variable key, Pattern.Variable value] },
+                            Value: Expr.Variable source
+                        } unpack,
+                            Expr.If { Clauses.Count: >= 2 } choice
+                        ]
+                    }
+                }] || !DistinctBindings(input, key, value) || source.Name != input.Name)
+            {
+                return false;
+            }
+
+            var arms = new List<(Atom Tag, Term[] Prefix, Expr.Call Apply)>();
+            var keys = new HashSet<Atom>();
+            foreach (var row in choice.Clauses)
+            {
+                if (row.Guard is null || ReadSavedAtomEquality(row.Guard) is not { } equality
+                    || equality.Variable != key.Name || !keys.Add(equality.Key)
+                    || row.Body is not Expr.List { Items.Count: > 0, Tail: Expr.Call apply } list
+                    || !MatchesVariables(apply.Arguments, value) || !TryResolveOrdinaryCallTarget(apply, out _)
+                    || ReadConstantArguments(list.Items) is not { } prefix)
+                {
+                    return false;
+                }
+
+                arms.Add((equality.Key, prefix, apply));
+            }
+
+            // combine_eqs forms a switch. Its table is in term order and
+            // the success blocks are laid out in reverse postorder.
+            var ordered = arms.OrderByDescending(arm => arm.Tag, Comparer<Atom>.Create(CompareAtoms)).ToArray();
+            var labels = ordered.Select(arm => ((Term)arm.Tag, Label())).ToArray();
+            int exhausted = Label();
+            int invalid = Label();
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                2,
+                invalid
+            );
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            EmitLiteralBranches(1, exhausted, labels);
+            for (int i = 0; i < ordered.Length; i++)
+            {
+                var arm = ordered[i];
+                Mark(labels[i].Item2);
+                EmitFrameAllocation(1, 0);
+                EmitBranchCall(arm.Apply, location);
+                EmitOwnedRecordHeap(checked(arm.Prefix.Length * ConsHeapWords), 1);
+                for (int j = arm.Prefix.Length - 1; j >= 0; j--)
+                {
+                    var item = arm.Prefix[j];
+                    EmitBranchCons(() => owner.LiteralOperand(item), 0, 0);
+                }
+
+                owner.EmitFrameReturn(0);
+            }
+
+            Mark(exhausted);
+            if (choice.SourceLine > 0)
+            {
+                owner.EmitLine(new BeamSourceLocation(choice.PreprocessorFile ?? location.File, choice.SourceLine));
+            }
+
+            owner.instructions.WriteByte(IfEnd);
+            Mark(invalid);
+            if (unpack.SourceLine > 0)
+            {
+                owner.EmitLine(new BeamSourceLocation(unpack.PreprocessorFile ?? location.File, unpack.SourceLine));
+            }
+
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
         private bool TryEmitClosedListCalls(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
@@ -4606,7 +4694,8 @@ internal sealed partial class BeamModuleCompiler
             return function.Arity switch
             {
                 1 => TryEmitListResultDispatch(function) || TryEmitByteListArms(function) || recursiveClosure is null &&
-                    (TryEmitTupleFieldCallList(function) || TryEmitConsCallArms(function, failure)
+                    (TryEmitTupleFieldCallList(function) || TryEmitAtomSelectedConsCalls(function)
+                        || TryEmitConsCallArms(function, failure)
                         || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
                 2 when recursiveClosure is null => TryEmitUnaryMapperCall(function) || TryEmitDeferredMapperList(function)
                     || TryEmitProjectedListArms(function, failure)

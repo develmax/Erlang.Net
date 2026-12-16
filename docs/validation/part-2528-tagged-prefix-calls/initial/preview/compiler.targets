@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.CallListResultTail.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CallListResultTail.cs" Link="Compilation/BeamModuleCompiler.CallListResultTail.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.CountedBinaryPrefix.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.CountedBinaryPrefix.cs" Link="Compilation/BeamModuleCompiler.CountedBinaryPrefix.cs" />
+  </ItemGroup>
+</Project>
