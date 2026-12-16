@@ -1481,10 +1481,10 @@ internal sealed partial class BeamModuleCompiler
                         {
                             Clauses: [], After: null,
                             Catches: [
-                                {
-                                    Guard: null, Patterns: [Pattern.Tuple { Items: [Erlang.Pattern.Variable, Erlang.Pattern.Variable, Erlang.Pattern.Variable] } caught],
-                                    Body: var recover
-                                }],
+                            {
+                                Guard: null, Patterns: [Pattern.Tuple { Items: [Erlang.Pattern.Variable, Erlang.Pattern.Variable, Erlang.Pattern.Variable] } caught],
+                                Body: var recover
+                            }],
                             Body: Expr.Sequence
                             {
                                 Items: [
@@ -2271,23 +2271,23 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Sequence
                     {
-                        Guard: null, Patterns: [Pattern.Variable input],
-                        Body: Expr.Sequence
-                        {
-                            Items: [
+                        Items: [
                         Expr.Case { Value: Expr.Variable subject } choice,
                         Expr.Match { Pattern: MapPattern pattern, Value: Expr.Variable source } match,
                         Expr.Binary
+                        {
+                            Operator: ErlangOperators.OrElse, Left: Expr.Call
                             {
-                                Operator: ErlangOperators.OrElse, Left: Expr.Call
-                                {
-                                    Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
-                                    Arguments: [Expr.Variable tested, var members]
-                                } predicate, Right: Expr.Call reject
-                            }, _, .., Expr.Variable returned]
-                        } body
-                    }]
+                                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Member,
+                                Arguments: [Expr.Variable tested, var members]
+                            } predicate, Right: Expr.Call reject
+                        }, _, .., Expr.Variable returned]
+                    } body
+                }]
                 || input.Name != subject.Name || input.Name != source.Name || input.Name != returned.Name
                 || ReadAtomMapFields(pattern) is not { } fields || !DistinctBindings([input, .. fields.Select(f => f.Variable)])
                 || fields.Length != body.Items.Count - 3 || fields.All(f => f.Variable.Name != tested.Name)
@@ -4452,6 +4452,106 @@ internal sealed partial class BeamModuleCompiler
             var names = new HashSet<string>(StringComparer.Ordinal) { input.Name };
             var prefix = new List<Term>();
             var calls = new List<(Expr.Call Read, int Index, Expr.Call Apply)>();
+            // The successful element/2 at the first decision proves the
+            // minimum width on both outgoing edges. Do not hoist a later
+            // element failure or the conditional tail call above a producer.
+            if (list.Items.Count >= 2 && list.Items.Count < FirstReservedXRegister
+                && list.Tail is { } tail && ReadChoice(list.Items[0]) is { } flag
+                && ReadChoice(tail) is { } suffix && suffix.Position == flag.Position
+                && TryFoldSourceConstant(flag.Equal, out var equal)
+                && TryFoldSourceConstant(flag.Other, out var other)
+                && IsNilExpression(suffix.Equal) && suffix.Other is Expr.Call terminal
+                && MatchesVariables(terminal.Arguments, suffix.Field) && TryResolveOrdinaryCallTarget(terminal, out _))
+            {
+                foreach (var item in list.Items.Skip(1))
+                {
+                    if (!ReadField(item) || calls[^1].Index > flag.Position)
+                    {
+                        return false;
+                    }
+                }
+
+                int width = list.Items.Count;
+                int tupleSlot = width - 1;
+                int flagSlot = tupleSlot - 1;
+                int alternative = Label();
+                int ready = Label();
+                int present = Label();
+                owner.EmitCallLine(flag.Read, location);
+                owner.Op(BifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Element, 2));
+                owner.LiteralOperand(Term.I(flag.Position));
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 1);
+                EmitFrameAllocation(2, width);
+                EmitFrameInitialization(0, tupleSlot);
+                SaveOutgoingX(0, tupleSlot);
+                EmitExactInput(1, flag.Key, alternative);
+                StoreFlag(equal);
+                owner.Op(Jump, LabelTag, ready);
+                Mark(alternative);
+                StoreFlag(other);
+                Mark(ready);
+
+                // Keep the source in X0 for the first argument. At each
+                // subsequent call project before saving the previous result.
+                var marker = CallLocation(flag.Read, location);
+                owner.EmitTuplePart(0, calls[0].Index - 1, 0);
+                for (int i = 0; i < calls.Count; i++)
+                {
+                    marker = EmitBranchCall(calls[i].Apply, marker);
+                    int position = i + 1 < calls.Count ? calls[i + 1].Index : suffix.Position;
+                    owner.EmitTuplePart(
+                        tupleSlot,
+                        position - 1,
+                        1,
+                        YRegisterTag
+                    );
+                    SaveOutgoingX(0, SavedResult(i));
+                    if (i + 1 < calls.Count)
+                    {
+                        owner.MoveToX0(XRegisterTag, 1);
+                    }
+                }
+
+                // The final projection kills the tuple. Its slot can now
+                // hold the last result on both sides of the tail decision.
+                EmitExactInput(1, suffix.Key, present);
+                BuildList(false);
+                Mark(present);
+                owner.MoveToX0(XRegisterTag, 1);
+                EmitBranchCall(terminal, marker);
+                BuildList(true);
+
+                return true;
+
+                int SavedResult(int index) => index == calls.Count - 1 ? tupleSlot : flagSlot - 1 - index;
+
+                void StoreFlag(Term value)
+                {
+                    owner.instructions.WriteByte(Move);
+                    owner.LiteralOperand(value);
+                    owner.Operand(YRegisterTag, flagSlot);
+                }
+
+                void BuildList(bool hasTail)
+                {
+                    EmitOwnedRecordHeap(checked(width * ConsHeapWords), hasTail ? 1 : 0);
+                    int? rest = hasTail ? 0 : null;
+                    for (int i = calls.Count - 1; i >= 0; i--)
+                    {
+                        int slot = SavedResult(i);
+                        EmitBranchCons(() => owner.Operand(YRegisterTag, slot), rest, 0);
+                        rest = 0;
+                    }
+
+                    EmitBranchCons(() => owner.Operand(YRegisterTag, flagSlot), 0, 0);
+                    owner.EmitFrameReturn(width);
+                }
+            }
+
+            names.Clear();
+            names.Add(input.Name);
             foreach (var item in list.Items)
             {
                 if (calls.Count == 0 && AttributeLiteral.TryNormalizeConstant(item, out var value))
@@ -4547,6 +4647,43 @@ internal sealed partial class BeamModuleCompiler
             return true;
 
             int ResultSlot(int i) => i == slots - 1 ? source : source - 1 - i;
+
+            (Expr.Call Read, Pattern.Variable Field, int Position, Atom Key, Expr Equal, Expr Other)? ReadChoice(Expr value)
+            {
+                while (value is Expr.Block block)
+                {
+                    value = block.Body;
+                }
+
+                if (value is not Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable field, Value: Expr.Call
+                            {
+                                Function: AutoImportNames.Element,
+                                Arguments: [Expr.Literal { Value: Integer index }, Expr.Variable tuple]
+                            } read
+                        },
+                            Expr.If
+                        {
+                            Clauses: [
+                            { Guard: { } test, Body: var yes },
+                            { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }, Body: var no }
+                                ]
+                        }
+                        ]
+                    }
+                    || tuple.Name != input.Name || index.Value <= 0 || index.Value > int.MaxValue
+                    || IsWildcard(field) || !names.Add(field.Name) || !owner.ResolvesErlangBif(read)
+                    || ReadSavedAtomEquality(test) is not { } check || check.Variable != field.Name)
+                {
+                    return null;
+                }
+
+                return (read, field, (int)index.Value, check.Key, yes, no);
+            }
 
             bool ReadField(Expr expression)
             {

@@ -23868,6 +23868,55 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedFlags = "Use successful element bounds across a flag choice and drop only proven tuple checks.";
+
+    private static void VerifyProjectedFlags()
+    {
+        const string source = """
+            -module(projected_flags).
+            -export([run/1,two/1,open/1,different/1]).
+            run(T) ->
+                [begin A=element(3,T), if A =:= none -> <<0:1>>; true -> <<1:1>> end end,
+                 begin B=element(2,T), lists:reverse(B) end |
+                 begin C=element(3,T), if C =:= none -> []; true -> lists:reverse(C) end end].
+            two(T) ->
+                [begin A=element(4,T), if A =:= none -> absent; true -> present end end,
+                 begin B=element(2,T), lists:reverse(B) end,
+                 begin C=element(3,T), lists:reverse(C) end |
+                 begin D=element(4,T), if D =:= none -> []; true -> lists:reverse(D) end end].
+            open(T) ->
+                [begin A=element(2,T), if A =:= none -> absent; true -> present end end,
+                 begin B=element(3,T), lists:reverse(B) end |
+                 begin C=element(2,T), if C =:= none -> []; true -> lists:reverse(C) end end].
+            different(T) ->
+                [begin A=element(3,T), if A =:= none -> absent; true -> present end end,
+                 begin B=element(2,T), lists:reverse(B) end |
+                 begin C=element(4,T), if C =:= none -> []; true -> lists:reverse(C) end end].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_flags.erl"));
+        if (!Body("run").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || !Body("two").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 3)
+            || !Body("run").Any(op => Opcode(op) == InitYRegisters && Items(op, "Operands").Count() == 2)
+            || !Body("two").Any(op => Opcode(op) == InitYRegisters && Items(op, "Operands").Count() == 3)
+            || Body("run").Count(op => Opcode(op) == GetTupleElement) != 2
+            || Body("two").Count(op => Opcode(op) == GetTupleElement) != 3
+            || Body("open").Count(op => Opcode(op) == BifTwo) < 2
+            || Body("different").Count(op => Opcode(op) == BifTwo) < 2)
+        {
+            throw new InvalidOperationException(WrongProjectedFlags);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedFlags);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongSortedFields = "Prove exact tuple elements independently of the proper spine through reordering and map enumeration.";
 
     private static void VerifySortedFields()
@@ -31681,6 +31730,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBinaryFields();
         VerifyDeferredPayload();
         VerifyLocalRows();
+        VerifyProjectedFlags();
         VerifySortedFields();
         VerifyRowGenerators();
         VerifyMonitorColumns();

@@ -1,6 +1,6 @@
 # Next steps
 
-Propagate tuple shapes through returned product fields and captured list accumulators. [Validation](validation/part-2532-local-rows/README.md).
+Trace the byte_size and bit-range proofs for checked binary fields in the remaining choices. [Validation](validation/part-2533-conditional-fields/README.md).
 
 Inspect outstanding length-prefixed integer and octet paths. [Validation](validation/part-2529-positioned-fields/README.md).
 

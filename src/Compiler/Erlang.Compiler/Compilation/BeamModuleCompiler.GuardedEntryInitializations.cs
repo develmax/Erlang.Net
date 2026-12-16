@@ -86,6 +86,7 @@ internal sealed partial class BeamModuleCompiler
             var pending = new Stack<(int Index, bool Guarded)>();
             var seen = new HashSet<(int Index, bool Guarded)>();
             bool guardedDefinition = false;
+            Dictionary<int, int>? literalDefinitions = null;
             pending.Push((initial, false));
             while (pending.TryPop(out var state))
             {
@@ -143,6 +144,20 @@ internal sealed partial class BeamModuleCompiler
 
                 if (defines)
                 {
+                    // opt_alloc_def intersects SSA definitions at the first
+                    // scan points. Different literal copies feeding a join
+                    // can share a physical Y slot without a common definition.
+                    if (guarded && opcode == Move && IsFrameCopyLiteral(instruction.Operands[0])
+                        && index + 1 < end && body[index + 1].Definition.Opcode is Label or Jump)
+                    {
+                        int join = (int)body[index + 1].Operands[0].Value;
+                        literalDefinitions ??= [];
+                        if (!literalDefinitions.TryAdd(join, index) && literalDefinitions[join] != index)
+                        {
+                            return false;
+                        }
+                    }
+
                     guardedDefinition |= guarded;
                     continue;
                 }

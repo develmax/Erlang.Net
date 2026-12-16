@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+M=M:module_info(module),true=lists:member({module_info,1},M:module_info(exports)),
+A=M:enc_AmmsReply({'AmmsReply',[],asn1_NOVALUE}), [<<0:2>>,[align,0]]=A,
+B=M:enc_AmmsReply({'AmmsReply',[],[]}), [<<1:2>>,[align,0],align,0]=B,
+C=M:enc_NotifyReply({'NotifyReply',[],asn1_NOVALUE}),
+D=M:enc_ModemDescriptor({'ModemDescriptor',[],[],asn1_NOVALUE}),
+{'EXIT',{badarg,_}}=catch M:enc_AmmsReply({bad,bad}),
+{'EXIT',{badarg,_}}=catch M:enc_AmmsReply({bad,[],bad}),
+io:format("~w~n",[{A,B,C,D}]),halt().

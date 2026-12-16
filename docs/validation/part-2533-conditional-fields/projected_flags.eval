@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(), M=projected_flags,{module,M}=code:load_abs(filename:rootname(File)),
+[<<0:1>>,[2,1]]=M:run({r,[1,2],none}),[<<1:1>>,[],b,a]=M:run({r,[],[a,b]}),
+[present,[1],[2],b,a]=M:two({t,[1],[2],[a,b]}),[absent,[2],[3]]=M:two({r,[2],[3],none}),
+[absent,[]]=M:open({r,none,[]}),[absent,[],a]=M:different({t,[],none,[a]}),
+{'EXIT',{badarg,_}}=catch M:open({t,none}),
+{'EXIT',{badarg,_}}=catch M:run({t,bad}),
+{'EXIT',{function_clause,_}}=catch M:different({t,bad,none}),
+io:format("ok~n"),halt().
