@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2520 matched 610/1248 normalized functions, 0/8 files plus 20/20 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
 Part 2519 matched 593/1248 normalized functions, 0/8 files plus 18/18 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2519-mapper-calls/README.md).
 
 Part 2518 matched 506/1377 normalized functions, 0/6 files plus 7/7 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2518-mapped-spine/README.md).

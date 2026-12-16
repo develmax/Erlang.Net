@@ -23244,6 +23244,58 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongListFieldCursor = "Reuse the consumed list field for the next exact-length check while preserving fallback and alias inputs.";
+
+    private static void VerifyListFieldCursor()
+    {
+        const string source = """
+            -module(list_fields).
+            -export([first/1,second/1,retain/1,open/1]).
+            -record(pair,{left,right}).
+            first(T) ->
+                case unwrap(T) of
+                    {tag,_,[L,_]} -> L;
+                    V -> (data(V))#pair.left
+                end.
+            second(T) ->
+                case unwrap(T) of
+                    {tag,_,[_,R]} -> R;
+                    V -> (data(V))#pair.right
+                end.
+            retain(T) ->
+                case unwrap(T) of
+                    {tag,_,[H,H] = L} -> {H,L};
+                    V -> V
+                end.
+            open(T) ->
+                case unwrap(T) of
+                    {tag,_,[H|R]} -> {H,R};
+                    V -> V
+                end.
+            unwrap({wrapper,X}) -> X;
+            unwrap(X) -> X.
+            data({tag,_,_}) -> #pair{left=fallback,right=other};
+            data(X) -> X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "list_fields.erl"));
+        var body = Body("first");
+        if (!body.Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 1)
+            || !Body("second").Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 1))
+        {
+            throw new InvalidOperationException(WrongListFieldCursor);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongListFieldCursor);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31000,6 +31052,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyByteArms();
         VerifyMappedSpine();
         VerifyMappedCall();
+        VerifyListFieldCursor();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

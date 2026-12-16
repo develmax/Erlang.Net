@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=list_fields,{module,M}=code:load_abs(filename:rootname(File)),
+a=M:first({tag,foo,[a,b]}),b=M:second({wrapper,{tag,foo,[a,b]}}),
+ok=lists:foreach(fun(V)->fallback=M:first({tag,0,V}),other=M:second({tag,0,V}) end,[[],[a],[a,b,c],[a,b|tail],atom]),
+{x,[x,x]}=M:retain({tag,0,[x,x]}),{tag,0,[x,y]}=M:retain({tag,0,[x,y]}),
+{x,tail}=M:open({tag,0,[x|tail]}),{'EXIT',{{badrecord,bad},_}}=catch M:first(bad),
+io:format("ok~n"),halt().

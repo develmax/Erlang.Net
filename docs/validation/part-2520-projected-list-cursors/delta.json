@@ -1,0 +1,102 @@
+{
+  "demo": {
+    "total": 32,
+    "equal": 28,
+    "old": 28,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_prettypr": {
+    "total": 70,
+    "equal": 32,
+    "old": 32,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_syntax": {
+    "total": 464,
+    "equal": 345,
+    "old": 328,
+    "gained": [
+      "annotated_type_body/1",
+      "annotated_type_name/1",
+      "bitstring_type_m/1",
+      "bitstring_type_n/1",
+      "constrained_function_type_argument/1",
+      "constrained_function_type_body/1",
+      "constraint_argument/1",
+      "constraint_body/1",
+      "function_type_return/1",
+      "integer_range_type_high/1",
+      "integer_range_type_low/1",
+      "map_type_assoc_name/1",
+      "map_type_assoc_value/1",
+      "map_type_exact_name/1",
+      "map_type_exact_value/1",
+      "record_type_field_name/1",
+      "record_type_field_type/1"
+    ],
+    "lost": [],
+    "changed": [
+      "annotated_type_body/1",
+      "annotated_type_name/1",
+      "bitstring_type_m/1",
+      "bitstring_type_n/1",
+      "constrained_function_type_argument/1",
+      "constrained_function_type_body/1",
+      "constraint_argument/1",
+      "constraint_body/1",
+      "function_type_return/1",
+      "integer_range_type_high/1",
+      "integer_range_type_low/1",
+      "map_type_assoc_name/1",
+      "map_type_assoc_value/1",
+      "map_type_exact_name/1",
+      "map_type_exact_value/1",
+      "record_type_field_name/1",
+      "record_type_field_type/1"
+    ]
+  },
+  "observer_lib": {
+    "total": 99,
+    "equal": 36,
+    "old": 36,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "observer_traceoptions_wx": {
+    "total": 92,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_view_based_acm_mib": {
+    "total": 92,
+    "equal": 37,
+    "old": 37,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ssl_config": {
+    "total": 225,
+    "equal": 58,
+    "old": 58,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "zip": {
+    "total": 174,
+    "equal": 52,
+    "old": 52,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

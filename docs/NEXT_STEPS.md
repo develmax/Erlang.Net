@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect repeated list tests and delayed tuple reads across guard exits. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
 Inspect remaining binding proofs, including dynamically supplied lists of functions. [Validation](validation/part-2519-mapper-calls/README.md).
 
 Inspect closed callback proofs and recursive input type propagation. [Validation](validation/part-2518-mapped-spine/README.md).

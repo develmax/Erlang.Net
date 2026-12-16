@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2520 checks the following behavior. The isolated fixture covers both positions, record fallback, wrong list length, improper tails, alias retention, repeated variables and badrecord. The two field reads match after removing filename metadata. The alias and open-list controls retain different frame sizes but agree in execution. All eight module pairs executed module_info/1. Four also exercised annotation and range fields, syntax export attributes, formatting, mask expansion and an in-memory zip round trip. GUI and network operations were not tested. [Validation](validation/part-2520-projected-list-cursors/README.md).
+
 Part 2519 checks the following behavior. The isolated fixture covers two callback positions, captured closures, callback order before bad_generator, badfun, badarity and the empty case. All eight module pairs executed module_info/1. Four also exercised syntax export attributes, formatting, mask expansion and an in-memory zip round trip. GUI and network operations were not tested. [Validation](validation/part-2519-mapper-calls/README.md).
 
 Part 2518 checks the following behavior. The isolated fixture covers an open context, nested prefix, closed constant, improper tail and side effects before failure. The release pairs exercised encode_message/2 with one, two, three and wrapped action replies and invalid input. [Validation](validation/part-2518-mapped-spine/README.md).
