@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2479. footer/2 now matches in the normalized comparison. [Validation](validation/part-2479-projected-trim/README.md).
+
 Part 2478. get_internal_help_doc/1 now matches in the normalized comparison. [Validation](validation/part-2478-branch-results/README.md).
 
 Part 2477. '-handle_call/3-fun-0-'/2 handle_call/3 now match in the normalized comparison. [Validation](validation/part-2477-bif-products/README.md).

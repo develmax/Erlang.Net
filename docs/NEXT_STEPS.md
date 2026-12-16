@@ -1,5 +1,7 @@
 # Next steps
 
+Share repeated guard proofs before frame placement. [Validation](validation/part-2479-projected-trim/README.md).
+
 Advance the last trim across a checked projection with a stack-free failure. [Validation](validation/part-2478-branch-results/README.md).
 
 Coalesce non-overlapping stack values on adjacent calls and preserve argument evaluation order. [Validation](validation/part-2477-bif-products/README.md).

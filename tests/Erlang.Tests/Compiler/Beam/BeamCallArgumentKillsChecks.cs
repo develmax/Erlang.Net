@@ -21534,6 +21534,50 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongProjectedTrim = "Move the final trim ahead of a checked payload read only when the failure edge observes no stack slot.";
+
+    private static void VerifyProjectedTrim()
+    {
+        const string source = """
+            -module(projected_trim).
+            -export([run/2,keep/2]).
+            run(P,L) ->
+                case lists:member(read,L) of
+                    true ->
+                        {ok,Body}=fetch(P++[last]),
+                        [first]++binary_to_list(Body)++[last];
+                    false -> none
+                end.
+            keep(P,L) ->
+                case lists:member(read,L) of
+                    true ->
+                        {ok,Body}=fetch(P++[last]),
+                        {binary_to_list(Body),Body};
+                    false -> none
+                end.
+            fetch([bad,last]) -> missing;
+            fetch(L) -> put(last,L),{ok,<<42>>}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_trim.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == TrimFrame)
+            || Array.FindIndex(body, op => Opcode(op) == TrimFrame) >= Array.FindIndex(body, op => Opcode(op) == GetTupleElement)
+            || (string)Property(Items(Body("keep").First(op => Opcode(op) == GetTupleElement), "Operands").Last(), "Kind") != "y")
+        {
+            throw new InvalidOperationException(WrongProjectedTrim);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongProjectedTrim);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29249,6 +29293,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetainedListArguments();
         VerifyBifProducts();
         VerifyBranchResults();
+        VerifyProjectedTrim();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

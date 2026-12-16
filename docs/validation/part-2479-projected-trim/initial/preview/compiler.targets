@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.AdvancedOwnedPrefixTrims.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.AdvancedOwnedPrefixTrims.cs" Link="Compilation/BeamModuleCompiler.AdvancedOwnedPrefixTrims.cs" />
+  </ItemGroup>
+</Project>
