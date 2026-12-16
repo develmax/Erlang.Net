@@ -1,0 +1,22 @@
+[
+  {
+    "group": "beam_core_to_ssa guard order and failure labels",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "application_master": [
+        "init/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "application_master": [
+        "loop_it/4"
+      ]
+    }
+  }
+]

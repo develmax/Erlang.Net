@@ -1,5 +1,7 @@
 # Next steps
 
+Retain correlation fields through nested receives and discard caught callback values. [Validation](validation/part-2436-callback-replies/README.md).
+
 Project the saved callback result after its success notification. [Validation](validation/part-2435-wrapped-options/README.md).
 
 Share nested record projections before tail dispatch. [Validation](validation/part-2434-typed-mail/README.md).

@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Erlang.Compiler'">
+    <Compile Remove="Compilation/BeamModuleCompiler.GeneralCatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.GeneralCatch.cs" Link="Compilation/BeamModuleCompiler.GeneralCatch.cs" />
+    <Compile Remove="Compilation/BeamModuleCompiler.IndependentArgumentMoves.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BeamModuleCompiler.IndependentArgumentMoves.cs" Link="Compilation/BeamModuleCompiler.IndependentArgumentMoves.cs" />
+  </ItemGroup>
+</Project>

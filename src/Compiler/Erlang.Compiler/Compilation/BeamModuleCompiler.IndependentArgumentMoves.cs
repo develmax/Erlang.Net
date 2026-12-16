@@ -687,7 +687,7 @@ internal sealed partial class BeamModuleCompiler
                     order[index] = present[order[index]];
                 }
 
-                SortOutgoingStackLoads(body, order);
+                SortOutgoingStackLoads(body, order, originalSlots: ReadStackOrderBeforeSend(body, start - 1));
             }
 
             WriteMoves(start, end, order);
@@ -1273,6 +1273,48 @@ internal sealed partial class BeamModuleCompiler
         }
 
         return original[removed..];
+    }
+
+    // beam_block orders the stack reads before beam_trim moves live values.
+    // A discarded send can separate several such relocations from the tail.
+    private static int[]? ReadStackOrderBeforeSend(IReadOnlyList<BeamInstruction> body, int producer)
+    {
+        if (producer < 0 || body[producer].Definition.Opcode != Send)
+        {
+            return null;
+        }
+
+        int[]? slots = null;
+        for (int i = producer - 1; i >= 0; i--)
+        {
+            if (body[i].Definition.Opcode is Line or TestHeap or BifZero or PutTuple or LocalCall or ExternalCall or Move)
+            {
+                continue;
+            }
+            if (body[i] is not { Definition.Opcode: TrimFrame, Operands: [var removed, var remaining] }
+                || remaining.Value <= 0 || removed.Value <= 0 || remaining.Value + removed.Value > BeamOperandParameters.MaximumRegister)
+            {
+                break;
+            }
+
+            var prior = ReadStackOrderBeforeCall(body, i + 1)
+                ?? Enumerable.Range((int)removed.Value, (int)remaining.Value).ToArray();
+            if (slots is null)
+            {
+                slots = prior;
+            }
+            else
+            {
+                if (slots.Any(slot => slot >= prior.Length))
+                {
+                    return null;
+                }
+
+                slots = slots.Select(slot => prior[slot]).ToArray();
+            }
+        }
+
+        return slots;
     }
 
     private static int[]? ReadStackOrderBeforeCall(IReadOnlyList<BeamInstruction> body, int producer)

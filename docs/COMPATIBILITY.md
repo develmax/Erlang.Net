@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2436 checks the following behavior. Check both successes, a caught exit, an explicit error, an unexpected reply and a failed input pair match. [Validation](validation/part-2436-callback-replies/README.md).
+
 Part 2435 checks the following behavior. Check the early return, wrapped and ordinary options, long and improper lists, the fallback message and both badrecord values. [Validation](validation/part-2435-wrapped-options/README.md).
 
 Part 2434 checks the following behavior. Check ignored messages, relay and reply order, negative counts, parent, watched and timeout exits. [Validation](validation/part-2434-typed-mail/README.md).

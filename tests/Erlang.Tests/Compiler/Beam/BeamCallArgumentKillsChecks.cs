@@ -19344,6 +19344,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCallbackReplies = "Retain the whole dynamic reply until the last field is read and trim each success frame independently.";
+
+    private static void VerifyCallbackReplies()
+    {
+        const string source = """
+            -module(callback_replies).
+            -record(cfg,{action}).
+            -export([run/4,go/2]).
+            run(T,F,Type,V) -> enter(T,F,Type,#cfg{action=V}).
+            enter(T,F,Type,C) ->
+                {M,A}=C#cfg.action,
+                case catch M:go(Type,A) of
+                    {ready,P} ->
+                        link(P),
+                        F ! {T,{ready,self()}},
+                        carry(F,P,M,[]);
+                    {ready,P,S} ->
+                        link(P),
+                        F ! {T,{ready,self()}},
+                        carry(F,P,M,S);
+                    {'EXIT',closed} -> F ! {T,{failed,{{'EXIT',closed},{M,go,[Type,A]}}}};
+                    {failed,R} -> F ! {T,{failed,{R,{M,go,[Type,A]}}}};
+                    V -> F ! {T,{failed,{unexpected,{{M,go,[Type,A]},V}}}}
+                end.
+            carry(F,P,M,S) -> {F,P,M,S}.
+            go(_,closed) -> exit(closed);
+            go(_,X) -> X.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "callback_replies.erl"));
+        var body = Body("enter");
+        if (body.Count(op => Opcode(op) == TrimFrame) != 4
+            || body.Any(op => Opcode(op) == BadRecord)
+            || !body.Any(op => Opcode(op) == BadMatch && Value(Items(op, "Operands").First()) == 3))
+        {
+            throw new InvalidOperationException(WrongCallbackReplies);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCallbackReplies);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27016,6 +27064,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPendingAnswers();
         VerifyTypedMail();
         VerifyWrappedOptions();
+        VerifyCallbackReplies();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

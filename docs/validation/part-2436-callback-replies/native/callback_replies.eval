@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=callback_replies,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+S=self(),Run=fun(A)->M:run(t,S,mode,{M,A}) end,Check=fun(X)->receive X->ok after 0->error({missing,X}) end end,
+{S,S,M,[]}=Run({ready,S}),Check({t,{ready,S}}),
+{S,S,M,data}=Run({ready,S,data}),Check({t,{ready,S}}),
+lists:foreach(fun({A,Expected})->Expected=Run(A),Check(Expected) end,[
+{closed,{t,{failed,{{'EXIT',closed},{M,go,[mode,closed]}}}}},
+{{failed,why},{t,{failed,{why,{M,go,[mode,{failed,why}]}}}}},
+{bad,{t,{failed,{unexpected,{{M,go,[mode,bad]},bad}}}}}]),
+{'EXIT',{{badmatch,bad},_}}=(catch M:run(t,S,mode,bad)),
+io:format("ok~n"),halt().
