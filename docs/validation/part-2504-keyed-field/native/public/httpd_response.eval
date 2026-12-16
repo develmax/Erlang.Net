@@ -1,0 +1,18 @@
+[File]=init:get_plain_arguments(),M=httpd_response,{module,M}=code:load_abs(filename:rootname(File)),
+Opts=[binary,{active,false},{ip,{127,0,0,1}},{packet,http_bin}],
+{ok,L}=gen_tcp:listen(0,Opts),{ok,{Ip,Port}}=inet:sockname(L),
+{ok,C}=gen_tcp:connect(Ip,Port,Opts,1500),{ok,S}=gen_tcp:accept(L,1500),Db=ets:new(cfg,[]),
+try
+ lists:foreach(fun({V,K,Expected})->
+ R={mod,undefined,[],ip_comm,S,Db,"GET",[],"/",V,undefined,[],undefined,K},
+ ok=M:send_header(R,200,[{content_type,"text/plain"},{custom,"a"},{"Other","b"}]),
+ {ok,{http_response,_,200,_}}=gen_tcp:recv(C,0,1500),
+ Read=fun Read(Seen)->case gen_tcp:recv(C,0,1500) of
+ {ok,http_eoh}->Seen;
+ {ok,{http_header,_,'Connection',_,<<"close">>}}->Read(true);
+ {ok,{http_header,_,_,_,_}}->Read(Seen)
+ end end,
+ Expected=Read(false)
+ end,[{"HTTP/1.0",true,true},{"HTTP/1.1",false,true},{"HTTP/1.0",false,false},{"HTTP/1.1",true,false}])
+after ets:delete(Db),gen_tcp:close(C),gen_tcp:close(S),gen_tcp:close(L) end,
+io:format("ok~n"),halt().

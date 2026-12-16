@@ -1,5 +1,7 @@
 # Next steps
 
+Check shared record projections before nested remote calls. [Validation](validation/part-2504-keyed-field/README.md).
+
 Check surviving caller proof and record layouts. [Validation](validation/part-2503-alternative-kills/README.md).
 
 Inspect shared tuple reads and guard fallbacks. [Validation](validation/part-2502-branch-reader/README.md).

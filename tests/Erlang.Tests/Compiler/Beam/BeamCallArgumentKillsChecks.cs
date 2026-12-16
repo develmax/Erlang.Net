@@ -22570,6 +22570,45 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongKeyedField = "Preserve the tuple on guard fallback and allocate only in the converted key arm.";
+
+    private static void VerifyKeyedField()
+    {
+        const string source = """
+            -module(keyed_field).
+            -export([run/1,keep/1]).
+            run({aa,V}) -> {"a",V};
+            run({bb,V}) -> {"b",V};
+            run({cc,V}) -> {"c",V};
+            run({Key,V}) when is_atom(Key) -> {atom_to_list(Key),V};
+            run({Key,V}) when is_list(Key) -> {Key,V}.
+            keep({aa,V}) -> {"a",V};
+            keep({Key,V}) when is_atom(Key) -> {atom_to_list(Key),V};
+            keep({Key,V}) when is_list(Key) -> {V,Key}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "keyed_field.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == SelectValue)
+            || body.Count(op => Opcode(op) == GetTupleElement) != 2
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 1
+                && Value(Items(op, "Operands").Last()) == 3)
+            || !body.Any(op => Opcode(op) == Deallocate && Value(Items(op, "Operands").First()) == 1)
+            || Array.FindIndex(body, op => Opcode(op) == SelectValue) >= Array.FindIndex(body, op => Opcode(op) == Allocate))
+        {
+            throw new InvalidOperationException(WrongKeyedField);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongKeyedField);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30310,6 +30349,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFoldCapture();
         VerifyBranchReader();
         VerifyBranchTrim();
+        VerifyKeyedField();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

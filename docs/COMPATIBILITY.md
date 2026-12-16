@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2504 checks the following behavior. Paired ERTS calls cover known and unknown atoms, list keys, rejected types and arities and a reversed result control. Loopback HTTP header probes cover built-in, custom atom and list headers with both protocol versions and connection modes. [Validation](validation/part-2504-keyed-field/README.md).
+
 Part 2503 checks the following behavior. Paired ERTS calls cover both decisions and a control where the fallback still needs both slots. Public probes cover term formatting and a rejected window. [Validation](validation/part-2503-alternative-kills/README.md).
 
 Part 2502 checks the following behavior. Paired ERTS calls cover both decisions, ordered effects, malformed input, and a control where the tuple dies at the call. Public callbacks cover code change, termination and an invalid cast. [Validation](validation/part-2502-branch-reader/README.md).
