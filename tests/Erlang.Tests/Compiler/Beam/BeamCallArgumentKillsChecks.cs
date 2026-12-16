@@ -22215,6 +22215,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMappedSuffix = "Keep only the effectful mapped value across recursion and construct its constant tail after the call.";
+
+    private static void VerifyMappedSuffix()
+    {
+        const string source = """
+            -module(mapped_suffix).
+            -export([run/2,live/3]).
+            run(C,Rows) -> [[visit(C,R),done,42] || R <- Rows].
+            live(C,Rows,T) -> [[visit(C,R),T] || R <- Rows].
+            visit(C,R) ->
+                put(last,R),
+                {C,R}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mapped_suffix.erl"));
+        var body = Body("-run/2-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 2)
+            || body.Count(op => Opcode(op) == LocalCall) != 2
+            || Array.FindIndex(body, op => Opcode(op) == PutList) <= Array.FindLastIndex(body, op => Opcode(op) == LocalCall)
+            || !Body("-live/3-lc$^0/1-0-").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) >= 3))
+        {
+            throw new InvalidOperationException(WrongMappedSuffix);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMappedSuffix);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29946,6 +29980,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetainedBuilder();
         VerifyRetainedApply();
         VerifyCheckedGenerator();
+        VerifyMappedSuffix();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

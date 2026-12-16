@@ -2635,13 +2635,13 @@ internal sealed partial class BeamModuleCompiler
                     Arguments: [Expr.Fun
                     {
                         SelfName: null, Clauses: [
-                        {
-                            Guard: null, Patterns: [], Body: Expr.Call
                             {
-                                Arguments: [Expr.Variable outside,
+                                Guard: null, Patterns: [], Body: Expr.Call
+                                {
+                                    Arguments: [Expr.Variable outside,
                     Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
-                            } action
-                        }
+                                } action
+                            }
             ]
                     } singleton]
                 } wrapSingle
@@ -3824,15 +3824,29 @@ internal sealed partial class BeamModuleCompiler
                     Guard: null,
                     Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable { Name: "@BeamComprehensionTail" } },
                         Pattern.Variable capture],
-                    Body: Expr.List
-                    {
-                        Items: [Expr.Call
-                        {
-                            Module: null, DynamicRemote: false,
-                            Arguments: [Expr.Variable environment, Expr.Variable element]
-                        } mapped]
-                    }
-                }, ..]
+                    Body: Expr.List { Items: [var expression] }
+                }, ..])
+            {
+                return false;
+            }
+
+            // Keep the mapper's evaluation and failure before recursion.
+            // A closed literal tail has no effects or captured registers.
+            Term? suffix = null;
+            if (expression is Expr.List { Items: [Expr.Call first, ..] } list
+                && function.IsRecursiveListMapper && !function.IsStrictRecursiveListMapper
+                && function.RecursiveGenerator is { Qualifiers: [ComprehensionQualifier.Generator] }
+                && AttributeLiteral.TryNormalizeConstant(new Expr.List(list.Items.Skip(1).ToArray(), list.Tail), out Term rest))
+            {
+                suffix = rest;
+                expression = first;
+            }
+
+            if (expression is not Expr.Call
+                {
+                    Module: null, DynamicRemote: false,
+                    Arguments: [Expr.Variable environment, Expr.Variable element]
+                } mapped
                 || !DistinctBindings(item, capture)
                 || !(environment.Name == capture.Name && element.Name == item.Name
                     || environment.Name == item.Name && element.Name == capture.Name
@@ -3893,7 +3907,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 owner.EmitLine(location);
             }
-            owner.EmitRecursiveCons(recurse, 2);
+            owner.EmitRecursiveCons(recurse, 2, suffix: suffix);
             // Both the recursive call and a rejected generator refer to
             // the generator line. Only a distinct failure site needs a line.
             if (itemFirst && function.Clauses[^1].Body is Expr.Call failure

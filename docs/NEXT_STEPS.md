@@ -1,5 +1,7 @@
 # Next steps
 
+Review record and tuple field lifetimes at remaining call boundaries. [Validation](validation/part-2495-mapped-suffix/README.md).
+
 Inspect the remaining closure argument order and record proofs. [Validation](validation/part-2494-checked-generator/README.md).
 
 Review long-lived input ordering across direct calls and closures. [Validation](validation/part-2493-retained-apply/README.md).

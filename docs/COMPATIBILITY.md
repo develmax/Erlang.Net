@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2495 checks the following behavior. Paired ERTS checks verify ordering, empty input, an improper generator after an effect and a dynamic tail that needs a separate capture. The public probe exercises the event filter. [Validation](validation/part-2495-mapped-suffix/README.md).
+
 Part 2494 checks the following behavior. The paired ERTS fixture verifies the first invalid record wins over an invalid tail, an improper tail after valid records still fails and mismatching generator patterns skip rows. The public probes cover code change and invalid init. [Validation](validation/part-2494-checked-generator/README.md).
 
 Part 2493 checks the following behavior. Paired Windows ERTS checks captured the arguments and return value of each variant and confirmed undef precedes the second effect. The cdv_wx probe exercised callback handling without opening a window. [Validation](validation/part-2493-retained-apply/README.md).
