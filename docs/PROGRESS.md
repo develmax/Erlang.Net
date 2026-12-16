@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2503 matched 481/679 normalized functions, 4/24 files plus 364/364 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2503-alternative-kills/README.md).
+
 Part 2502 matched 480/679 normalized functions, 4/24 files plus 635/635 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2502-branch-reader/README.md).
 
 Part 2501 matched 479/679 normalized functions, 4/24 files plus 273/273 controls. Part 2438 measured 850/850 separately. [Validation](validation/part-2501-lifted-bindings/README.md).

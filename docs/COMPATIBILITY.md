@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2503 checks the following behavior. Paired ERTS calls cover both decisions and a control where the fallback still needs both slots. Public probes cover term formatting and a rejected window. [Validation](validation/part-2503-alternative-kills/README.md).
+
 Part 2502 checks the following behavior. Paired ERTS calls cover both decisions, ordered effects, malformed input, and a control where the tuple dies at the call. Public callbacks cover code change, termination and an invalid cast. [Validation](validation/part-2502-branch-reader/README.md).
 
 Part 2501 checks the following behavior. Paired ERTS calls cover two placements of the nested result, duplicate keys, an empty collection, a non-map failure and an ordinary function control. Public callbacks cover code change, termination and an invalid event. [Validation](validation/part-2501-lifted-bindings/README.md).

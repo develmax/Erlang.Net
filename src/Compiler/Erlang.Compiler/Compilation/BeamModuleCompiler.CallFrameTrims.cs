@@ -81,6 +81,7 @@ internal sealed partial class BeamModuleCompiler
                 }
                 else
                 {
+                    TrimSelectedContinuations(start, end);
                     TrimIndependentArms(start, end);
                 }
 
@@ -183,6 +184,94 @@ internal sealed partial class BeamModuleCompiler
             folded.Write(bytes.Span[written..]);
 
             return folded.ToArray();
+        }
+
+        void TrimSelectedContinuations(int start, int end)
+        {
+            if (start + 2 >= end || body[start + 1].Definition.Opcode is not (Allocate or AllocateHeap)
+                || body[start + 1].Operands[0].Value < 2)
+            {
+                return;
+            }
+
+            var safeFailures = new HashSet<int>();
+            for (int label = end - 2; label > start; label--)
+            {
+                if (body[label].Definition.Opcode != Label)
+                {
+                    continue;
+                }
+
+                int next = label + 1;
+                while (next < end && body[next].Definition.Opcode == Line)
+                {
+                    next++;
+                }
+
+                if (next < end && body[next].Definition.Opcode is (BadMatch or CaseEnd or BadRecord or IfEnd)
+                    && body[next].Operands.All(value => value.Kind != BeamOperandParameters.Y))
+                {
+                    safeFailures.Add((int)body[label].Operands[0].Value);
+                }
+            }
+
+            for (int exit = start + 1; exit + 1 < end; exit++)
+            {
+                if (body[exit] is not { Definition.Opcode: Deallocate, Operands: [var width] }
+                    || width.Value < 2 || width.Value != body[start + 1].Operands[0].Value
+                    || body[exit + 1].Definition.Opcode != Return)
+                {
+                    continue;
+                }
+
+                // Recheck the final suffix after the slot compactor and
+                // failure-block layout have removed temporary saves.
+                int entryLabel = exit - 1;
+                var live = new HashSet<int>();
+                while (entryLabel > start)
+                {
+                    BeamInstruction op = body[entryLabel];
+                    if (op.Operands.Any(value => value is { Kind: BeamOperandParameters.Y, Value.IsZero: true })
+                        || op.Definition.Opcode is not (Move or LocalCall or ExternalCall or Line or InitYRegisters)
+                            && !IsSafeTrimTest(op, safeFailures))
+                    {
+                        break;
+                    }
+
+                    TrackTrimLiveness(op, live);
+                    entryLabel--;
+                }
+
+                if (live.Count == 0 || !IsAlternativeCallEntry(
+                    body,
+                    entryLabel,
+                    exit,
+                    width
+                ) || ReadDisjointFrameOwnership(body, start, end) is not { } frames
+                    || frames.Owners[entryLabel - start] != start + 1 || frames.Owners[exit - start] != start + 1)
+                {
+                    continue;
+                }
+
+                int boundary = body[entryLabel + 1].Offset;
+                output.Write(code.Span[copied..boundary]);
+                output.WriteByte(TrimFrame);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, width.Value - 1);
+                copied = boundary;
+                int index = FirstStackOperandAtOrAfter(stackOperands, boundary);
+                while (index < stackOperands.Count && stackOperands[index].Start < body[exit].Offset)
+                {
+                    var (from, to, slot) = stackOperands[index++];
+                    output.Write(code.Span[copied..from]);
+                    BeamCompactWriter.Write(output, YRegisterTag, slot - 1);
+                    copied = to;
+                }
+
+                output.Write(code.Span[copied..(body[exit].Offset + 1)]);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, width.Value - 1);
+                copied = body[exit + 1].Offset;
+            }
         }
 
         void TrimIndependentArms(int start, int end)
@@ -721,6 +810,56 @@ internal sealed partial class BeamModuleCompiler
 
             return BeamTrimBifs.IsPure(atomNames[target.Module - 1], atomNames[target.Function - 1], target.Arity);
         }
+    }
+
+    private static bool IsAlternativeCallEntry(
+        IReadOnlyList<BeamInstruction> body,
+        int entry,
+        int end,
+        BeamOperand width
+    )
+    {
+        if (entry < 4 || entry + 2 >= end
+            || body[entry] is not { Definition.Opcode: Label, Operands: [var label] }
+            || body[entry - 1].Definition.Opcode != Return
+            || body[entry - 2] is not { Definition.Opcode: Deallocate, Operands: [var released] }
+            || released != width || !IsTrimRegisterMove(
+                body[entry - 3],
+                BeamOperandParameters.Y,
+                0,
+                BeamOperandParameters.X,
+                0
+            ) || body[entry + 1] is not { Definition.Opcode: Move, Operands: [var literal, var target] }
+            || !IsFrameCopyLiteral(literal) || !IsBareX0(target))
+        {
+            return false;
+        }
+
+        int call = entry + 2;
+        while (call < end && body[call].Definition.Opcode == Line)
+        {
+            call++;
+        }
+
+        if (call >= end || body[call].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return false;
+        }
+
+        int branch = entry - 4;
+        if (body[branch].Definition.Opcode == Label)
+        {
+            branch--;
+        }
+
+        if (branch < 0 || body[branch].Definition.Opcode is not (SelectValue or ExactEqualTest or ExactNotEqualTest))
+        {
+            return false;
+        }
+
+        var flow = new BeamProjectionFlow(body);
+
+        return flow.TryGetSingleForwardTarget(branch, (int)label.Value, out int only) && only == entry;
     }
 
     private static int FindSingleLiveBranchTrimSite(

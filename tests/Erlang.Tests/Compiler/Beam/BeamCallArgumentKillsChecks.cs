@@ -22520,6 +22520,56 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchTrim = "Discard the dead result slot only on the alternative branch and remap later saves.";
+
+    private static void VerifyBranchTrim()
+    {
+        const string source = """
+            -module(branch_trim).
+            -export([run/1,keep/1]).
+            run(L) ->
+                A = lists:reverse([a]),
+                B = lists:append(A,L),
+                case lists:member(b,B) of
+                    true -> B;
+                    false ->
+                        C = lists:reverse(lists:sort([b,a])),
+                        D = lists:append(C,L),
+                        true = lists:member(b,D),
+                        D
+                end.
+            keep(L) ->
+                B = lists:append([a],L),
+                case lists:member(b,B) of
+                    true -> B;
+                    false -> lists:append(lists:reverse(B),L)
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_trim.erl"));
+        var body = Body("run");
+        var other = Body("keep");
+        int trim = Array.FindIndex(other, op => Opcode(op) == TrimFrame);
+        if (!body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").First()) == 1
+                && Value(Items(op, "Operands").Last()) == 1)
+            || body.Count(op => Opcode(op) == Deallocate && Value(Items(op, "Operands").First()) == 1) != 1
+            || trim < 2 || Opcode(other[trim - 1]) != Move || Opcode(other[trim - 2]) != Move
+            || Value(Items(other[trim - 2], "Operands").First()) != 1
+            || Value(Items(other[trim - 1], "Operands").First()) != 0)
+        {
+            throw new InvalidOperationException(WrongBranchTrim);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchTrim);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30259,6 +30309,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyPrefixResult();
         VerifyFoldCapture();
         VerifyBranchReader();
+        VerifyBranchTrim();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

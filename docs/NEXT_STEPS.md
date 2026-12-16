@@ -1,5 +1,7 @@
 # Next steps
 
+Check surviving caller proof and record layouts. [Validation](validation/part-2503-alternative-kills/README.md).
+
 Inspect shared tuple reads and guard fallbacks. [Validation](validation/part-2502-branch-reader/README.md).
 
 Examine record field projection and result inference. [Validation](validation/part-2501-lifted-bindings/README.md).
