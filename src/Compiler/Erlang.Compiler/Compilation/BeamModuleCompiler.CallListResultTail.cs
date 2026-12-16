@@ -3528,14 +3528,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            // A direct relay preserves the incoming context. Every other
-            // invocation must prove the same literal before Y can be omitted.
-            Term? literal = null;
-            if (!HasClosedRelayedInputs(function, 1, Accept))
-            {
-                literal = null;
-            }
-
+            Term? literal = ReadRelayedListContext(function, relay);
             int other = tag is null && !empty ? failure : Label();
             owner.EmitNonemptyList(0, other);
             if (single is not null)
@@ -3590,6 +3583,15 @@ internal sealed partial class BeamModuleCompiler
             }
 
             return true;
+        }
+
+        private Term? ReadRelayedListContext(FunctionDefinition function, Expr.Call? relay)
+        {
+            // The caller has proved that the relay preserves the input.
+            // Every other incoming path must agree on one literal.
+            Term? literal = null;
+
+            return HasClosedRelayedInputs(function, 1, Accept) ? literal : null;
 
             bool Accept(FunctionDefinition caller, Expr.Call call, int column)
             {
@@ -3607,6 +3609,135 @@ internal sealed partial class BeamModuleCompiler
                 literal = value;
 
                 return true;
+            }
+        }
+
+        private bool TryEmitDeferredMapperList(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.Clauses is not
+                [
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable rest }, Pattern.Variable context],
+                    Guard: null,
+                    Body: Expr.List
+                    {
+                        Items: [Expr.List { Items: [var prefix, Expr.Call map], Tail: null }],
+                        Tail: Expr.Call { Module: null, DynamicRemote: false } recur
+                    }
+                }, ..
+                ]
+                || !DistinctBindings(head, rest, context) || recur.Function != function.Name
+                || !MatchesVariables(recur.Arguments, rest, context) || !MatchesVariables(map.Arguments, head, context)
+                || !TryResolveOrdinaryCallTarget(map, out var module)
+                || function.Clauses is not [
+                    _,
+                { Guard: null, Patterns: [var nil, _], Body: var empty },
+                { Guard: null, Body: Expr.Call }
+                ]
+                || !IsEmptyListPattern(nil) || ReadLocalSingletonArgument(empty) is not Nil)
+            {
+                return false;
+            }
+
+            // Only sink constructors with total operands. All effectful work
+            // stays before recursion, including any failure of the mapper.
+            Term[]? outer = null;
+            Term[]? inner = null;
+            if (!TryFoldSourceConstant(prefix, out var literal))
+            {
+                if (prefix is not Expr.List { Items.Count: >= 2, Tail: null } list
+                    || list.Items[^1] is not Expr.List { Items.Count: > 0, Tail: Expr.Variable capture } nested
+                    || capture.Name != context.Name
+                    || ReadConstantArguments(list.Items.SkipLast(1)) is not { } leading
+                    || ReadConstantArguments(nested.Items) is not { } trailing)
+                {
+                    return false;
+                }
+
+                outer = leading;
+                inner = trailing;
+            }
+
+            Term? known = outer is null ? ReadRelayedListContext(function, recur) : null;
+            int done = Label();
+            owner.EmitNonemptyList(0, done);
+            EmitFrameAllocation(2, known is null ? 2 : 1);
+            if (known is null)
+            {
+                SaveOutgoingX(1, 1);
+            }
+
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            var prior = EmitBranchCall(map with { Module = module }, location);
+            RestoreListContinuation(known, outer is not null);
+            EmitBranchCall(recur, prior);
+
+            int cells = outer is null ? 3 : 4 + outer.Length + inner!.Length;
+            owner.Op(TestHeap, BeamWire.UnsignedTag, cells * ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            if (outer is null)
+            {
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), null, 1);
+                EmitBranchCons(() => owner.LiteralOperand(literal!), 1, 1);
+            }
+            else
+            {
+                // Start with the innermost tail. The next two independent
+                // cons cells occupy distinct X registers until the join.
+                owner.instructions.WriteByte(PutList);
+                owner.LiteralOperand(inner![^1]);
+                owner.Operand(YRegisterTag, 1);
+                owner.Operand(XRegisterTag, 1);
+                for (int i = inner!.Length - 2; i >= 0; i--)
+                {
+                    EmitBranchCons(() => owner.LiteralOperand(inner![i]), 1, 1);
+                }
+
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 1), null, 1);
+                EmitBranchCons(() => owner.Operand(YRegisterTag, 0), null, 2);
+                foreach (var value in outer.Reverse())
+                {
+                    EmitBranchCons(() => owner.LiteralOperand(value), 1, 1);
+                }
+
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 2, 1);
+            }
+
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+            owner.EmitFrameReturn(outer is null ? 1 : 2);
+            EmitRecursiveListMappingEnd(function, done);
+
+            return true;
+        }
+
+        private void RestoreListContinuation(Term? knownContext, bool keepContext)
+        {
+            if (knownContext is null && !keepContext)
+            {
+                ReloadOutgoingY(0, 2);
+                ReloadOutgoingY(1, 1);
+                SaveOutgoingX(0, 1);
+                TrimConsumedInput(1);
+                owner.MoveToX0(XRegisterTag, 2);
+
+                return;
+            }
+
+            owner.Op(Swap, YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            if (knownContext is null)
+            {
+                ReloadOutgoingY(1, 1);
+            }
+            else
+            {
+                owner.EmitConstant(knownContext, 1);
             }
         }
 
@@ -3649,22 +3780,8 @@ internal sealed partial class BeamModuleCompiler
             var prior = EmitBranchCall(arm.First, location);
             if (arm.Second is { } second)
             {
-                if (knownContext is null)
-                {
-                    ReloadOutgoingY(0, 2);
-                    ReloadOutgoingY(1, 1);
-                    SaveOutgoingX(0, 1);
-                    TrimConsumedInput(1);
-                    owner.MoveToX0(XRegisterTag, 2);
-                    saved--;
-                }
-                else
-                {
-                    owner.Op(Swap, YRegisterTag, 0);
-                    owner.Operand(XRegisterTag, 0);
-                    owner.EmitConstant(knownContext, 1);
-                }
-
+                RestoreListContinuation(knownContext, false);
+                saved = 1;
                 EmitBranchCall(second, prior);
             }
 
@@ -4194,7 +4311,7 @@ internal sealed partial class BeamModuleCompiler
             {
                 1 => TryEmitListResultDispatch(function) || TryEmitByteListArms(function) || recursiveClosure is null &&
                     (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
-                2 when recursiveClosure is null => TryEmitProjectedListArms(function, failure)
+                2 when recursiveClosure is null => TryEmitDeferredMapperList(function) || TryEmitProjectedListArms(function, failure)
                     || TryEmitProjectedConsArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),
                 _ => false
             };

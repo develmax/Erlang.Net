@@ -1,0 +1,14 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+N=asn1_NOVALUE,
+V=lists:last(atom_to_list(M))-$0,
+F=fun(Items) ->
+ R={actionReplies,Items},
+ T=case V of 3 -> {'TransactionReply',765,N,R,N,N};_ -> {'TransactionReply',765,N,R} end,
+ Msg={'MegacoMessage',N,{'Message',V,{domainName,{'DomainName',"abc",N}},{transactions,[{transactionReply,T}]}}},
+ {ok,B}=M:encode_message([],Msg),true=is_binary(B),{_,_}=binary:match(B,<<"765">>),{_,_}=binary:match(B,<<"331">>),B end,
+E=case V of 3 -> N;_ -> {'ErrorDescriptor',410,"detail"} end,
+A={'ActionReply',331,E,N,[]},D={'ActionReply',442,E,N,[]},
+One=F([A]),Two=F([A,D]),Three=F([D,A,D]), Wrapped=F({'TransactionReply_transactionResult_actionReplies',[A,D]}),
+nomatch=binary:match(One,<<"442">>),{_,_}=binary:match(Two,<<"442">>),Two=Wrapped,true=byte_size(Three)>byte_size(Two),
+{error,bad_megaco_message}=M:encode_message([],wrong),
+io:format("~w ~w ~w~n",[One,Two,Three]),halt().

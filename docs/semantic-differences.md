@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2518. 28 complete functions now agree in the six-module scope. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2518-mapped-spine/README.md).
+
 Part 2517. 21 complete functions now agree across all three modules. [Validation](validation/part-2517-byte-arms/README.md).
 
 Part 2516. 115 complete functions now agree across all three modules. [Validation](validation/part-2516-length-arms/README.md).

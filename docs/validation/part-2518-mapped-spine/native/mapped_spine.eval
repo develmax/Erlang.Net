@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=mapped_spine,{module,M}=code:load_abs(filename:rootname(File)),
+put(order,[]),[[[tag,[prefix,c]],{a,[c]}],[[tag,[prefix,c]],{b,[c]}]]=M:run([a,b],[c]),[b,a]=erase(order),
+put(order,[]),[[sep,{a,context}]]=M:simple([a],context),[a]=erase(order),
+put(order,[]),[[[sep],{a,[]}]]=M:compact([a]),[a]=erase(order),
+put(order,[]),{'EXIT',{{bad_generator,tail},_}}=catch M:run([a|tail],ctx),[a]=erase(order),
+[]=M:run([],any),io:format("ok~n"),halt().

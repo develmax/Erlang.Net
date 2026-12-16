@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2518 checks the following behavior. The isolated fixture covers an open context, nested prefix, closed constant, improper tail and side effects before failure. The release pairs exercised encode_message/2 with one, two, three and wrapped action replies and invalid input. [Validation](validation/part-2518-mapped-spine/README.md).
+
 Part 2517 checks the following behavior. The isolated fixture uses different widths and bounds and checks invalid input. Both images of each release module exercised enc_ErrorText and enc_Value with mixed byte lists, nested binary data, short and extended lengths, a 16384-byte fragment and invalid octets. The prior enc_StatisticsDescriptor boundary checks also ran. [Validation](validation/part-2517-byte-arms/README.md).
 
 Part 2516 checks the following behavior. The isolated fixture uses different widths and bounds and checks the exceptional input. Both images of each release module encoded lists of sizes 0, 1, 127, 128, 16383 and 16384, including the closure fallback, and rejected an improper input. [Validation](validation/part-2516-length-arms/README.md).

@@ -23165,6 +23165,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongMappedSpine = "Construct the mapped cons spine after recursion while preserving only its live context.";
+
+    private static void VerifyMappedSpine()
+    {
+        const string source = """
+            -module(mapped_spine).
+            -export([run/2,simple/2,compact/1]).
+            run(Vs,C) -> [[[tag,[prefix|C]],pair(X,C)] || X <- Vs].
+            simple(Vs,C) -> [[sep,pair(X,C)] || X <- Vs].
+            compact(Vs) -> compact(Vs,[]).
+            compact(Vs,C) -> [[[sep],pair(X,C)] || X <- Vs].
+            pair(X,C) -> put(order,[X|get(order)]),{X,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "mapped_spine.erl"));
+
+        if (!Body("-run/2-lc$^0/1-0-").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([2])
+            || !Body("-compact/2-lc$^0/1-0-").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([1])
+            || Body("-simple/2-lc$^0/1-0-").Count(op => Opcode(op) == TrimFrame) != 1
+            || Body("-run/2-lc$^0/1-0-").Any(op => Opcode(op) == TrimFrame))
+        {
+            throw new InvalidOperationException(WrongMappedSpine);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongMappedSpine);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30919,6 +30953,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyLengthPath();
         VerifyLengthArms();
         VerifyByteArms();
+        VerifyMappedSpine();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

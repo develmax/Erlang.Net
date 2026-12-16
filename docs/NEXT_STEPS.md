@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect closed callback proofs and recursive input type propagation. [Validation](validation/part-2518-mapped-spine/README.md).
+
 Inspect fixed size and range-checked conversion branches. [Validation](validation/part-2517-byte-arms/README.md).
 
 Inspect unmatched binary length and fragment branches. [Validation](validation/part-2516-length-arms/README.md).

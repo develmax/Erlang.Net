@@ -1,0 +1,132 @@
+{
+  "megaco_compact_text_encoder_v1": {
+    "total": 200,
+    "equal": 68,
+    "old": 66,
+    "gained": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "megaco_compact_text_encoder_v2": {
+    "total": 224,
+    "equal": 85,
+    "old": 81,
+    "gained": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "megaco_compact_text_encoder_v3": {
+    "total": 264,
+    "equal": 105,
+    "old": 100,
+    "gained": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_contextAttrDescriptor/3-lc$^0/1-0-'/2",
+      "'-enc_contextIdList/2-lc$^0/1-0-'/2",
+      "'-enc_observedEvents/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_contextAttrDescriptor/3-lc$^0/1-0-'/2",
+      "'-enc_contextIdList/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEvents/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v1": {
+    "total": 200,
+    "equal": 67,
+    "old": 63,
+    "gained": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v2": {
+    "total": 225,
+    "equal": 81,
+    "old": 75,
+    "gained": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEventsDescriptors/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v3": {
+    "total": 264,
+    "equal": 100,
+    "old": 93,
+    "gained": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_contextAttrDescriptor/3-lc$^0/1-0-'/2",
+      "'-enc_contextIdList/2-lc$^0/1-0-'/2",
+      "'-enc_observedEvents/2-lc$^0/1-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-enc_TerminationAudit/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionReply_transactionResult_actionReplies/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionRequest_actions/2-lc$^0/1-0-'/2",
+      "'-enc_TransactionResponseAck/2-lc$^0/1-0-'/2",
+      "'-enc_auditPropertyToken/2-lc$^0/1-0-'/2",
+      "'-enc_contextAttrDescriptor/3-lc$^0/1-0-'/2",
+      "'-enc_contextIdList/2-lc$^0/1-0-'/2",
+      "'-enc_eventSpecs/2-lc$^0/1-0-'/2",
+      "'-enc_observedEvents/2-lc$^0/1-0-'/2"
+    ]
+  }
+}
