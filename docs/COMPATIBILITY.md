@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2422 checks the following behavior. Two independent callbacks use a different nested tuple path and exercise failure on an invalid generator source, skipped rows and ordered side effects. Public events verify formatted output, returned state and file updates. [Validation](validation/part-2422-projected-order/README.md).
+
 Part 2421 checks the following behavior. An independent module checks generation of all effect paths, local delivery, invalid node operands, unknown payloads and exact message order. The release probe covers updates, errors, state returns and formatted IO. Remote delivery across nodes was not exercised. [Validation](validation/part-2421-nested-envelopes/README.md).
 
 Part 2420 checks the following behavior. The fixture covers both accepted and rejected alternatives, malformed records, updated state and both choices for a retained field. Public calls cover raw and formatted events. [Validation](validation/part-2420-guarded-record-forward/README.md).

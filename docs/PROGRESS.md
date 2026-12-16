@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2422 matched 1616/1649 normalized functions, 46/48 files plus 43/43 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2422-projected-order/README.md).
+
 Part 2421 matched 1616/1649 normalized functions, 45/48 files plus 14/14 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2421-nested-envelopes/README.md).
 
 Part 2420 matched 1615/1649 normalized functions, 45/48 files plus 12/12 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2420-guarded-record-forward/README.md).

@@ -1,5 +1,7 @@
 # Dependency and compatibility decisions
 
+Part 2422 reuses the C# register and control flow planners following Apache-2.0 OTP v3_core, beam_core_to_ssa, beam_ssa_codegen and beam_asm. No new dependency. [Validation](validation/part-2422-projected-order/README.md).
+
 Part 2421 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_pre_codegen, beam_ssa_codegen, beam_jump and beam_trim. No new dependency. [Validation](validation/part-2421-nested-envelopes/README.md).
 
 Part 2420 reuses the C# register and control flow planners following Apache-2.0 OTP beam_core_to_ssa, beam_ssa_type, beam_ssa_pre_codegen, beam_ssa_codegen and beam_trim. No new dependency. [Validation](validation/part-2420-guarded-record-forward/README.md).

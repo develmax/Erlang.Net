@@ -18665,6 +18665,53 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLiftedDefinitionOrder = "Place a lifted closure before both generators and preserve the outer to inner order.";
+
+    private static void VerifyLiftedDefinitionOrder()
+    {
+        const string source = """
+            -module(closure_order).
+            -export([run/1,each/1]).
+            run(Groups) ->
+                lists:map(fun({_,Rows}) ->
+                              [lists:flatten(X) || {_,{Items,_}} <- Rows, {X,_} <- Items]
+                          end,Groups).
+            each(Groups) ->
+                lists:foreach(fun({_,Rows}) ->
+                              [erlang:display(X) || {_,{_,Items}} <- Rows, {_,X} <- Items]
+                          end,Groups),
+                done.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "closure_order.erl"));
+
+        int Position(string name)
+        {
+            var fn = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name);
+
+            return (int)Property(fn, "FirstInstructionIndex");
+        }
+
+        var body = Body("-run/1-lc$^0/1-1-");
+        if (!body.Any(op => Opcode(op) == Swap)
+            || Position("-run/1-fun-2-") >= Position("-run/1-lc$^0/1-1-")
+            || Position("-run/1-lc$^0/1-1-") >= Position("-run/1-lc$^1/1-2-")
+            || Position("-each/1-fun-2-") >= Position("-each/1-lc$^0/1-1-")
+            || Position("-each/1-lc$^0/1-1-") >= Position("-each/1-lc$^1/1-2-"))
+        {
+            throw new InvalidOperationException(WrongLiftedDefinitionOrder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLiftedDefinitionOrder);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26323,6 +26370,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetainedChoice();
         VerifyGatedRowUpdate();
         VerifyEventMatrix();
+        VerifyLiftedDefinitionOrder();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

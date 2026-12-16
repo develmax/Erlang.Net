@@ -131,7 +131,9 @@ internal sealed partial class BeamModuleCompiler
         nestedListGenerators.Add(innerName, plan);
         recursiveDefinitionOrder.Add(
             (function.Name, function.Arity),
-            [(AnonymousClosureName(function, 2), null), (outerName, 1), (innerName, 2)]
+            // The definition queue is drained in reverse. Emit the
+            // owning closure, then its outer and inner letrec helpers.
+            [(innerName, 2), (outerName, 1), (AnonymousClosureName(function, 2), null)]
         );
         hasMixedRecursiveDefinitions = true;
 

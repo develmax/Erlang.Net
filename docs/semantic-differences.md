@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2422. The order change is only visible before normalization. Both original and generated function orders are in initial/order-diagnostic.log. [Validation](validation/part-2422-projected-order/README.md).
+
 Part 2421. All 36 functions of ct_conn_log_h agree after normalization. The two nested generators precede their owning closure instead of following it. This changes AtU8, Code, FunT, LocT, Attr and Line. [Validation](validation/part-2421-nested-envelopes/README.md).
 
 Part 2420. write_report/5 now matches in the normalized comparison. [Validation](validation/part-2420-guarded-record-forward/README.md).

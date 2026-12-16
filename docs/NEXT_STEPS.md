@@ -1,5 +1,7 @@
 # Next steps
 
+Check shared singleton conversions in diameter_capx. [Validation](validation/part-2422-projected-order/README.md).
+
 Order lifted functions across nested generator boundaries. [Validation](validation/part-2421-nested-envelopes/README.md).
 
 Check overlapping event rows, guard failure and evaluation order. [Validation](validation/part-2420-guarded-record-forward/README.md).
