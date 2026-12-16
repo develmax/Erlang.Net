@@ -17722,6 +17722,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongTrackedModes = "Reuse the correlated reference across timeout and share only the common receive exit.";
+
+    private static void VerifyTrackedModes()
+    {
+        const string source = """
+            -module(tracked_modes).
+            -export([run/1]).
+            run(direct) -> handle(local,plain);
+            run(X) -> handle(remote,X).
+            handle(local,X) -> record_result(X), local;
+            handle(remote=Mode,X) ->
+                {P,R}=spawn_monitor(fun() -> worker(X) end),
+                receive
+                    {'DOWN',R,_,_,normal} -> Mode;
+                    {'DOWN',R,_,_,_Why} -> record_result(X), Mode
+                after 250 ->
+                    exit(P,kill),
+                    receive
+                        {'DOWN',R,_,_,normal} -> Mode;
+                        {'DOWN',R,_,_,_Why} -> record_result(X), local
+                    end
+                end.
+            worker(waiting) -> receive stop -> ok end;
+            worker(fail) -> exit(gone);
+            worker(_) -> ok.
+            record_result(X) -> erlang:put(recorded,X).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "tracked_modes.erl"));
+        var body = Body("handle");
+        if (body.Count(op => Opcode(op) == ReceiveMarkerUse) != 2
+            || body.Count(op => Opcode(op) == ReceiveMarkerReserve) != 1
+            || body.Count(op => Opcode(op) == ReceiveMarkerClear) != 3
+            || body.Count(op => Opcode(op) == TrimFrame) != 2)
+        {
+            throw new InvalidOperationException(WrongTrackedModes);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongTrackedModes);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -25358,6 +25406,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedText();
         VerifyGroupedVisits();
         VerifyProtectedPairs();
+        VerifyTrackedModes();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

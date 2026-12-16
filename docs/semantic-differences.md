@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2401. log_internal/2 now agrees. All 24 functions of logger_simple_h agree. [Validation](validation/part-2401-timed-monitor/README.md).
+
 Part 2400. display/1 now agrees. [Validation](validation/part-2400-protected-pairs/README.md).
 
 Part 2399. display_report/1 now agrees. [Validation](validation/part-2399-collection-dispatch/README.md).

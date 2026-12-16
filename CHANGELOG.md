@@ -285,4 +285,5 @@ Parts already covered by the main volumes retain their integrated records. The f
 - [0197.md](docs/changelog/0197.md) — parts 2349–2361
 - [0198.md](docs/changelog/0198.md) — parts 2362–2374
 - [0199.md](docs/changelog/0199.md) — parts 2375–2387
-- [0200.md](docs/changelog/0200.md) — parts 2388 onward
+- [0200.md](docs/changelog/0200.md) — parts 2388–2400
+- [0201.md](docs/changelog/0201.md) — parts 2401 onward
