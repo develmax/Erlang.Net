@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2420 checks the following behavior. The fixture covers both accepted and rejected alternatives, malformed records, updated state and both choices for a retained field. Public calls cover raw and formatted events. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
 Part 2419 checks the following behavior. The fixture covers early exits, both nil guards, nonempty and empty payloads, both format alternatives and malformed input. Public events exercise the IO destinations and ordered header output. [Validation](validation/part-2419-retained-columns/README.md).
 
 Part 2418 checks the following behavior. A fixture changes both tag values and the local tail, checks success, missing keys, an invalid input and both excluded tags. A separate compiler case keeps a reachable guard. Public events verify formatted error output. [Validation](validation/part-2418-excluded-columns/README.md).

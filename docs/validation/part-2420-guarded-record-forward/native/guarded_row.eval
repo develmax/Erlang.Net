@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=guarded_row,{ok,B}=file:read_file(File),{module,M}=code:load_binary(M,File,B),
+R={row,off,1,a},C={cfg,[],brief},S=setelement(2,R,on),
+{R,key,C,a,b,t}=M:run(t,R,b,key,C),
+{S,key,{cfg,[],long},a,b,t}=M:run(t,S,b,key,C),
+ok=M:run(t,R,b,key,[]),ok=M:run(t,R,b,ignore,[x]),
+{f,"first",[{a,key,b}]}=M:run(t,R,b,key,[x]),
+{f,"second",_}=M:run(t,R,b,key,[x,y]),
+{f,"second",_}=M:run(t,R,b,other,[x]),
+{f,"second",_}=M:run(t,R,b,key,{cfg,[],unknown}),
+{'EXIT',{{badrecord,wrong},_}}=(catch M:run(t,S,b,key,wrong)),
+{'EXIT',{function_clause,_}}=(catch M:run(t,bad,b,key,C)),io:format("ok~n"),halt().

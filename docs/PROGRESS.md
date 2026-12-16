@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2420 matched 1615/1649 normalized functions, 45/48 files plus 12/12 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
 Part 2419 matched 1614/1649 normalized functions, 45/48 files plus 5/5 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2419-retained-columns/README.md).
 
 Part 2418 matched 1613/1649 normalized functions, 45/48 files plus 1/1 controls. Part 2337 measured 842/850 separately. [Validation](validation/part-2418-excluded-columns/README.md).

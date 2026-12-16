@@ -1,5 +1,7 @@
 # Next steps
 
+Check overlapping event rows, guard failure and evaluation order. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
 Share the retained column choice with guarded record forwarding. [Validation](validation/part-2419-retained-columns/README.md).
 
 Check retained tuple fields and conditional format selection. [Validation](validation/part-2418-excluded-columns/README.md).

@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2420. write_report/5 now matches in the normalized comparison. [Validation](validation/part-2420-guarded-record-forward/README.md).
+
 Part 2419. write_report_with_header/6 now matches in the normalized comparison. [Validation](validation/part-2419-retained-columns/README.md).
 
 Part 2418. write_error/5 now matches in the normalized comparison. [Validation](validation/part-2418-excluded-columns/README.md).

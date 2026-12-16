@@ -90,63 +90,432 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // Factor the common record pattern while keeping guard failure
+        // separate from a failing update. The former tries the next row.
+        private bool TryEmitGatedFieldForward(FunctionDefinition function)
+        {
+            if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [
+                {
+                    Guard: { } guard, Patterns: [Pattern.Variable first, var shape, Pattern.Variable data, Pattern.Variable key, var config],
+                    Body: Expr.Call { Arguments: [_, _, _, Expr.Variable name, _, _] } forward
+                },
+                {
+                    Guard: null, Patterns: [var ignored, var retry, Pattern.Variable body, Pattern.Variable lookup, Pattern.Variable source],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call query, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom skip }, var a, var b] }], Body: var stop },
+                        {
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable kind, Pattern.Variable dest, Pattern.Variable receiver] }],
+                            Body: Expr.Sequence
+                            {
+                                Items: [
+                                  Expr.Match { Pattern: Pattern.Variable format, Value: var choice },
+                                  Expr.Call
+                                {
+                                    Arguments: [Expr.Variable target, Expr.Variable template, Expr.List
+                                    {
+                                        Tail: null, Items: [Expr.Call { Arguments: [Expr.Variable secondName, _, _] } convert]
+                                    }]
+                                } consume
+                              ]
+                            }
+                        }
+                        ]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Variable last, var final, Pattern.Variable item, Pattern.Variable id, Pattern.Variable previous],
+                    Body: Expr.Sequence
+                    {
+                        Items: [Expr.Match
+                        {
+                            Pattern: Pattern.Variable next,
+                            Value: Expr.RecordUpdate { Value: Expr.Variable basis, Fields: [{ Index: var field, Value: Expr.Literal { Value: Atom replacement } }] } update
+                        } assignment, Expr.Call { Arguments: [_, _, _, Expr.Variable lastName, _, _] } terminal]
+                    }
+                }
+                ]
+                || ReadEventRecord(final) is not { Alias: { } record, Fields.Count: 1 } row
+                || !row.Fields.TryGetValue(lastName.Name, out int projection)
+                || ReadEventRecord(config) is not { Alias: { } state, Fields.Count: 1 } settings
+                || settings.Tag.Name != update.Name || settings.Count != update.Arity || settings.Fields.Single().Value != field
+                || basis.Name != previous.Name || !IsEffectWildcard(a) || !IsEffectWildcard(b)
+                || !ReadPrefix(
+                    shape,
+                    name,
+                    out var left,
+                    out int position,
+                    out var gate
+                )
+                || !ReadPrefix(
+                    retry,
+                    secondName,
+                    out var right,
+                    out int otherPosition,
+                    out var same
+                )
+                || position != otherPosition || !gate.Equals(same)
+                || !DistinctBindings(
+                    first,
+                    left,
+                    data,
+                    key,
+                    state,
+                    new Pattern.Variable(name.Name),
+                    new Pattern.Variable(settings.Fields.Single().Key)
+                )
+                || !DistinctBindings(
+                    last,
+                    record,
+                    item,
+                    id,
+                    previous,
+                    next,
+                    new Pattern.Variable(lastName.Name)
+                )
+                || !MatchesVariables(
+                    forward.Arguments,
+                    left,
+                    key,
+                    state,
+                    new Pattern.Variable(name.Name),
+                    data,
+                    first
+                )
+                || !MatchesVariables(
+                    terminal.Arguments,
+                    record,
+                    id,
+                    next,
+                    new Pattern.Variable(lastName.Name),
+                    item,
+                    last
+                )
+                || !HasOrdinaryClosedTryTarget(forward) || !HasOrdinaryClosedTryTarget(terminal)
+                || !MatchesVariables(
+                    query.Arguments,
+                    right,
+                    lookup,
+                    source
+                ) || !HasAtomResultColumn(query, 3, 1)
+                || !MatchesVariables(
+                    convert.Arguments,
+                    new Pattern.Variable(secondName.Name),
+                    kind,
+                    body
+                )
+                || target.Name != receiver.Name || template.Name != format.Name || !TryFoldSourceConstant(stop, out var early)
+                || !ReadColumnChoice(
+                    choice,
+                    kind,
+                    dest,
+                    out var tag,
+                    out var column,
+                    out var yes,
+                    out var no
+                ) || tag.Equals(skip)
+                || !TryResolveOrdinaryCallTarget(convert, out var mapper) || !TryResolveOrdinaryCallTarget(consume, out var sink)
+                || !HasCheckedRecordEdge(
+                    function,
+                    1,
+                    row.Tag.Name,
+                    row.Count
+                ))
+            {
+                return false;
+            }
+
+            var bindings = new HashSet<string>();
+            if (!BindOnce(
+                bindings,
+                right,
+                body,
+                lookup,
+                source,
+                kind,
+                dest,
+                receiver,
+                format,
+                new Pattern.Variable(secondName.Name)
+            )
+                || !(IsEffectWildcard(ignored) || ignored is Pattern.Variable unused && bindings.Add(unused.Name)))
+            {
+                return false;
+            }
+
+            var keys = new List<Atom>();
+            if (!ReadAtomGuardKeys(guard, settings.Fields.Single().Key, keys) || keys.Count < 2 || keys.Distinct().Count() != keys.Count)
+            {
+                return false;
+            }
+
+            int direct = Label();
+            int retryRow = Label();
+            int high = Label();
+            int low = Label();
+            int fallback = Label();
+            int join = Label();
+            int change = Label();
+            int invalid = Label();
+            owner.EmitTuplePart(1, position, 5);
+            owner.EmitTuplePart(1, projection, 6);
+            EmitColumnComparison(5, gate, change);
+            EmitDetailRecordTest(
+                4,
+                settings.Count,
+                settings.Tag,
+                retryRow
+            );
+            owner.EmitTuplePart(4, field, 5);
+            owner.Op(SelectValue, XRegisterTag, 5);
+            owner.EmitMembershipSelectTable(retryRow, keys.Order(AtomDispatchOrder).Select(k => ((Term)k, direct)).ToArray());
+            Mark(direct);
+            Forward(forward);
+
+            Mark(retryRow);
+            EmitFrameAllocation(7, 4);
+            EmitFrameInitialization(0, 2);
+            SaveOutgoingX(6, 2);
+            SaveOutgoingX(2, 3);
+            owner.MoveRegister(
+                XRegisterTag,
+                4,
+                XRegisterTag,
+                2
+            );
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                3,
+                XRegisterTag,
+                1
+            );
+            var at = EmitBranchCall(query, location);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(
+                0,
+                2,
+                1,
+                outputTag: YRegisterTag
+            );
+            bool skipFirst = AtomDispatchOrder.Compare(skip, tag) > 0;
+            owner.EmitAtomSelection(
+                1,
+                fallback,
+                skipFirst ? tag.Name : skip.Name,
+                low,
+                skipFirst ? skip.Name : tag.Name,
+                high
+            );
+            Mark(high);
+            EmitChoice(skipFirst);
+            Mark(low);
+            EmitChoice(!skipFirst);
+            Mark(fallback);
+            owner.EmitConstant(no, 0, YRegisterTag);
+            Mark(join);
+            ReloadOutgoingY(3, 2);
+            ReloadOutgoingY(2, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                3
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            EmitRangeTrim(2, 2);
+            at = EmitBranchCall(convert with { Module = mapper }, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 2);
+            ReloadOutgoingY(1, 1);
+            ReloadOutgoingY(0, 0);
+            EmitPreparedFrameTail(new EntryCall(
+                consume,
+                sink,
+                [],
+                []
+            ), at, 2);
+
+            Mark(change);
+            EmitDetailRecordTest(
+                4,
+                settings.Count,
+                settings.Tag,
+                invalid
+            );
+            EmitOwnedRecordHeap(settings.Count + 1, 7);
+            owner.Op(UpdateRecord, AtomTag, owner.Intern(ReuseRecordUpdateHint));
+            owner.Operand(BeamWire.UnsignedTag, settings.Count);
+            owner.EmitTypedRegister(4, TupleTypeBits);
+            owner.Operand(XRegisterTag, 4);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, field + 1);
+            owner.LiteralOperand(replacement);
+            Forward(terminal);
+            Mark(invalid);
+            if (assignment.SourceLine > 0)
+            {
+                owner.EmitLine(new(assignment.PreprocessorFile ?? location.File, assignment.SourceLine));
+            }
+            owner.Op(BadRecord, XRegisterTag, 4);
+
+            return true;
+
+            bool ReadPrefix(
+                Pattern candidate,
+                Expr.Variable value,
+                out Pattern.Variable alias,
+                out int test,
+                out Atom literal
+            )
+            {
+                alias = null!;
+                test = 0;
+                literal = null!;
+                if (candidate is not AliasPattern binding || !TryReadPatternAlias(binding, out alias, out var inner)
+                    || inner is not Pattern.Tuple tuple || tuple.Items.Count != row.Count || !HasTupleTag(tuple, out var nameTag)
+                    || !nameTag.Equals(row.Tag) || tuple.Items[projection] is not Pattern.Variable variable || variable.Name != value.Name)
+                {
+                    return false;
+                }
+
+                for (int i = 1; i < tuple.Items.Count; i++)
+                {
+                    if (i == projection || IsEffectWildcard(tuple.Items[i]))
+                    {
+                        continue;
+                    }
+
+                    if (test != 0 || tuple.Items[i] is not Pattern.Literal { Value: Atom expected })
+                    {
+                        return false;
+                    }
+
+                    test = i;
+                    literal = expected;
+                }
+
+                return test != 0;
+            }
+
+            void Forward(Expr.Call call)
+            {
+                owner.Op(Swap, XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 4);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    5
+                );
+                owner.MoveToX0(XRegisterTag, 1);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    3,
+                    XRegisterTag,
+                    1
+                );
+                owner.MoveRegister(
+                    XRegisterTag,
+                    6,
+                    XRegisterTag,
+                    3
+                );
+                EmitTerminalCallTail(
+                    call,
+                    null,
+                    false,
+                    0
+                );
+            }
+
+            void EmitChoice(bool immediate)
+            {
+                if (immediate)
+                {
+                    owner.EmitConstant(early, 0);
+                    owner.EmitFrameReturn(4);
+
+                    return;
+                }
+
+                owner.EmitTuplePart(0, 1, 0);
+                owner.EmitAtomTest(
+                    0,
+                    column.Name,
+                    fallback,
+                    AtomTypeBits
+                );
+                owner.EmitConstant(yes, 0, YRegisterTag);
+                owner.Op(Jump, LabelTag, join);
+            }
+        }
+
         private bool TryEmitRetainedColumnChoice(FunctionDefinition function)
         {
             if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
                 || owner.receiveScratchRegisters is not null || function.Clauses is not [
-                    {
-                        Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable key, var shape,
+                {
+                    Guard: null, Patterns: [Pattern.Variable input, Pattern.Variable key, var shape,
                         Pattern.Variable context, Pattern.Variable data, Pattern.Variable time],
-                        Body: Expr.Case
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call query, Clauses: [
+                        { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom skip }, var a, var b] }], Body: var stop },
                         {
-                            Value: Expr.Call query, Clauses: [
-                            { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom skip }, var a, var b] }], Body: var stop },
+                            Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable kind, Pattern.Variable dest, Pattern.Variable receiver] }],
+                            Body: Expr.Case
                             {
-                                Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Variable kind, Pattern.Variable dest, Pattern.Variable receiver] }],
-                                Body: Expr.Case
+                                Value: Expr.Call convert, Clauses: [
                                 {
-                                    Value: Expr.Call convert, Clauses: [
+                                    Patterns: [Pattern.Literal { Value: Nil } or Pattern.List { Items.Count: 0, Tail: null }],
+                                    Guard: Expr.GuardAlternatives
                                     {
-                                        Patterns: [Pattern.Literal { Value: Nil } or Pattern.List { Items.Count: 0, Tail: null }],
-                                        Guard: Expr.GuardAlternatives
+                                        Items: [
+                                Expr.Binary
                                         {
-                                            Items: [
+                                            Operator: ErlangOperators.ExactEqual or ErlangOperators.NumericEqual,
+                                            Left: Expr.RecordAccess { Value: Expr.Variable root } access, Right: Expr.Literal { Value: Atom left }
+                                        },
                                 Expr.Binary
-                                            {
-                                                Operator: ErlangOperators.ExactEqual or ErlangOperators.NumericEqual,
-                                                Left: Expr.RecordAccess { Value: Expr.Variable root } access, Right: Expr.Literal { Value: Atom left }
-                                            },
-                                Expr.Binary
-                                            {
-                                                Operator: ErlangOperators.ExactEqual or ErlangOperators.NumericEqual,
-                                                Left: Expr.RecordAccess again, Right: Expr.Literal { Value: Atom right }
-                                            }
+                                        {
+                                            Operator: ErlangOperators.ExactEqual or ErlangOperators.NumericEqual,
+                                            Left: Expr.RecordAccess again, Right: Expr.Literal { Value: Atom right }
+                                        }
                               ]
-                                        }, Body: var ignored
-                                    },
+                                    }, Body: var ignored
+                                },
+                                {
+                                    Guard: null, Patterns: [Pattern.Variable result],
+                                    Body: Expr.Sequence
                                     {
-                                        Guard: null, Patterns: [Pattern.Variable result],
-                                        Body: Expr.Sequence
-                                        {
-                                            Items: [
+                                        Items: [
                                   Expr.Match { Pattern: Pattern.Variable format, Value: var choice },
                                   Expr.Call
+                                        {
+                                            Arguments: [Expr.Variable target, Expr.Variable template, Expr.List
                                             {
-                                                Arguments: [Expr.Variable target, Expr.Variable template, Expr.List
-                                                {
-                                                    Tail: null, Items: [Expr.Call { Arguments: [_, _, Expr.Variable field, _] } head,
+                                                Tail: null, Items: [Expr.Call { Arguments: [_, _, Expr.Variable field, _] } head,
                                           Expr.Call title, Expr.Variable text]
-                                                }]
-                                            } consume
+                                            }]
+                                        } consume
                               ]
-                                        }
                                     }
-                          ]
                                 }
+                          ]
                             }
-                    ]
                         }
-                    }]
+                    ]
+                    }
+                }]
                 || !IsEffectWildcard(a) || !IsEffectWildcard(b)
                 || ReadEventRecord(shape) is not { Alias: { } state, Fields.Count: 1 } row
                 || !row.Fields.TryGetValue(field.Name, out int position)
@@ -599,20 +968,20 @@ internal sealed partial class BeamModuleCompiler
         {
             if (!CanEmitClosedTryTuple(function) || !CanUseEntryTypeFacts() || function.IsInlineFailure
                 || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable input, Erlang.Pattern.Variable key, Erlang.Pattern.Variable context],
+                    Body: Expr.Case
                     {
-                        Guard: null, Patterns: [Erlang.Pattern.Variable input, Erlang.Pattern.Variable key, Erlang.Pattern.Variable context],
-                        Body: Expr.Case
+                        Value: Expr.Call { Arguments: [Expr.Variable lookupKey, Expr.RecordAccess { Value: Expr.Variable root } table] } query,
+                        Clauses: [
                         {
-                            Value: Expr.Call { Arguments: [Expr.Variable lookupKey, Expr.RecordAccess { Value: Expr.Variable root } table] } query,
-                            Clauses: [
-                            {
-                                Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom missing }],
-                                Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom initial }, Expr.Literal { Value: Atom mode }, Expr.RecordAccess value] }
-                            },
-                            { Guard: null, Patterns: [Erlang.Pattern.Variable rows], Body: Expr.Case decision }
+                            Guard: null, Patterns: [Erlang.Pattern.Literal { Value: Atom missing }],
+                            Body: Expr.Tuple { Items: [Expr.Literal { Value: Atom initial }, Expr.Literal { Value: Atom mode }, Expr.RecordAccess value] }
+                        },
+                        { Guard: null, Patterns: [Erlang.Pattern.Variable rows], Body: Expr.Case decision }
                         ]
-                        }
-                    }]
+                    }
+                }]
                 || lookupKey.Name != key.Name || root.Name != context.Name || !SameRecord(table, value)
                 || decision.Value is not Expr.Call
                 {
@@ -756,6 +1125,11 @@ internal sealed partial class BeamModuleCompiler
         // column has both a bound-value test and an absorbing variable arm.
         private bool TryEmitCheckedRecordLookup(FunctionDefinition function, int failure)
         {
+            if (TryEmitGatedFieldForward(function))
+            {
+                return true;
+            }
+
             if (TryEmitRetainedColumnChoice(function))
             {
                 return true;

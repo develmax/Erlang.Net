@@ -18565,6 +18565,54 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGatedRowUpdate = "Share the checked record prefix and preserve fallback on a failed guard.";
+
+    private static void VerifyGatedRowUpdate()
+    {
+        const string source = """
+            -module(guarded_row).
+            -export([run/5]).
+            -record(row,{enabled,id,kind}).
+            -record(cfg,{items,mode}).
+            run(T,R=#row{},B,K,C) -> route(T,R,B,K,C).
+            route(T,#row{enabled=off,kind=A}=R,B,K,#cfg{mode=M}=C) when M==long; M==brief ->
+                forward(R,K,C,A,B,T);
+            route(_,#row{enabled=off,kind=A}=R,B,K,C) ->
+                case query(R,K,C) of
+                    {ignore,_,_} -> ok;
+                    {Type,Dest,Fd} ->
+                        Str=if Type==key, Dest==primary -> "first"; true -> "second" end,
+                        pack(Fd,Str,[convert(A,Type,B)])
+                end;
+            route(T,#row{kind=A}=R,B,K,C0) ->
+                C=C0#cfg{mode=long},
+                forward(R,K,C,A,B,T).
+            query(_,K,C) -> case C of [] -> {ignore,primary,none}; [_] -> {K,primary,f}; _ -> {K,other,f} end.
+            convert(A,T,B) -> {A,T,B}.
+            pack(Fd,Str,List) -> {Fd,Str,List}.
+            forward(R,K,C,A,B,T) -> {R,K,C,A,B,T}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guarded_row.erl"));
+        var body = Body("route");
+        if (body.Any(op => Opcode(op) == CaseEnd)
+            || body.Count(op => Opcode(op) == SelectValue) != 2
+            || body.Count(op => Opcode(op) == BadRecord) != 1
+            || !body.Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) == 4))
+        {
+            throw new InvalidOperationException(WrongGatedRowUpdate);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGatedRowUpdate);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -26221,6 +26269,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyFiniteProjection();
         VerifyGuardExclusion();
         VerifyRetainedChoice();
+        VerifyGatedRowUpdate();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
