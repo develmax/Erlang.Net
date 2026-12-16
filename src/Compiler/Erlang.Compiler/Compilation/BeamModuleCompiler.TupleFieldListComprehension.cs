@@ -355,13 +355,18 @@ internal sealed partial class BeamModuleCompiler
                     Patterns: [Pattern.List { Items: [Pattern.Variable item] }],
                     Body: Expr.List { Items: [Expr.RecordAccess { Value: Expr.Variable source } access] }
                 },
-                { Body: Expr.Variable }
+                ..
                 ] || source.Name != item.Name || source.Name == VariableScopeNames.Wildcard
+                || function.Clauses is not [_, { Body: Expr.Variable }]
+                    && !(function.HasProperListResult && function.Clauses is
+                        [_, { Body: Expr.Literal { Value: Nil } }, { Body: Expr.Call }])
                 || !entries.TryGetValue((function.Name, 1), out int entry))
             {
                 return false;
             }
 
+            // The tag test must precede recursion even when the tail has
+            // no list proof. Only the now-infallible field read can sink.
             int empty = Label();
             int badRecord = Label();
             owner.EmitNonemptyList(0, empty);

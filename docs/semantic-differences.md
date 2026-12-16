@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2494. '-send_all/3-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2494-checked-generator/README.md).
+
 Part 2493. add_page/4 now matches in the normalized comparison. [Validation](validation/part-2493-retained-apply/README.md).
 
 Part 2492. create_button/2 create_passive_checkbox/2 now match in the normalized comparison. [Validation](validation/part-2492-retained-builder/README.md).

@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=checked_generator,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{row,1,first},{row,2,second}],[first,second]=M:run(L),[]=M:run([]),
+{'EXIT',{{badrecord,bad},_}}=(catch M:run([bad|tail])),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run(L++tail)),
+[first,second]=M:skip([bad|L]),io:format("ok~n"),halt().

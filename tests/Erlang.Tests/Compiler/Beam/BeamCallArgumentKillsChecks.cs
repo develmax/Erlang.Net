@@ -22182,6 +22182,39 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCheckedGenerator = "Keep the checked record across recursion and read the selected field only after the call without removing badrecord.";
+
+    private static void VerifyCheckedGenerator()
+    {
+        const string source = """
+            -module(checked_generator).
+            -export([run/1,skip/1]).
+            -record(row,{key,value}).
+            run(Items) -> [I#row.value || I <- Items].
+            skip(Items) -> [V || #row{value=V} <- Items].
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "checked_generator.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == BadRecord)
+            || !body.Any(op => Opcode(op) == GetList && Value(Items(op, "Operands").Last()) == 0)
+            || !body.Any(op => Opcode(op) == LocalCall)
+            || Array.FindIndex(body, op => Opcode(op) == GetTupleElement) <= Array.FindIndex(body, op => Opcode(op) == LocalCall)
+            || Body("-skip/1-lc$^0/1-0-").Any(op => Opcode(op) == BadRecord))
+        {
+            throw new InvalidOperationException(WrongCheckedGenerator);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCheckedGenerator);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29912,6 +29945,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchEffects();
         VerifyRetainedBuilder();
         VerifyRetainedApply();
+        VerifyCheckedGenerator();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

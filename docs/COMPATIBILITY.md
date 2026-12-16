@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2494 checks the following behavior. The paired ERTS fixture verifies the first invalid record wins over an invalid tail, an improper tail after valid records still fails and mismatching generator patterns skip rows. The public probes cover code change and invalid init. [Validation](validation/part-2494-checked-generator/README.md).
+
 Part 2493 checks the following behavior. Paired Windows ERTS checks captured the arguments and return value of each variant and confirmed undef precedes the second effect. The cdv_wx probe exercised callback handling without opening a window. [Validation](validation/part-2493-retained-apply/README.md).
 
 Part 2492 checks the following behavior. Windows ERTS exercised a returned result, a forwarded tuple argument and a live original input. The ex_webview probes cover code change and an invalid callback without opening a window. [Validation](validation/part-2492-retained-builder/README.md).

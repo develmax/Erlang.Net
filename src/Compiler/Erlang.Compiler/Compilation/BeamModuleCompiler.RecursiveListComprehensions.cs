@@ -1442,7 +1442,9 @@ internal sealed partial class BeamModuleCompiler
                 }]
             }
             && (ReadConditionalListElement(body, variable.Name) is not null
-                || ReadFlatTupleListElement(body, variable.Name) is not null);
+                || ReadFlatTupleListElement(body, variable.Name) is not null
+                || !ModuleOptimizationDisabled && body is Expr.RecordAccess { Value: Expr.Variable record }
+                    && record.Name == variable.Name && variable.Name != VariableScopeNames.Wildcard);
 
         // These value expressions share the normal recursive lowering and the flat operand proof below.
         bool flatElement = !independent && !discarded
