@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2443. arg_descs/1 arg_name/1 arg_names/1 is_desc/1 is_name/1 range_desc/1 now match in the normalized comparison. [Validation](validation/part-2443-predicate-references/README.md).
+
 Part 2442. get_connection/2 is_predefined/2 now match in the normalized comparison. [Validation](validation/part-2442-shared-columns/README.md).
 
 Part 2441. get_socket_opts/3 set_socket_opts/3 now match in the normalized comparison. [Validation](validation/part-2441-apply-frames/README.md).

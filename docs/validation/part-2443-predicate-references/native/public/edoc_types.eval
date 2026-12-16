@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=edoc_types,{module,M}=code:load_abs(filename:rootname(File)),
+S={t_spec,foo,{t_fun,[],[{t_var,[name,"desc"],'V'},{t_var,[],'T'}],{t_var,[7,"done"],'R'}},[]},
+[name,'_']=M:arg_names(S),["desc",[]]=M:arg_descs(S),"done"=M:range_desc(S),
+{'EXIT',{badarg,_}}=(catch M:range_desc({t_spec,foo,{t_fun,[],[],{}},[]})),
+{'EXIT',{function_clause,_}}=(catch M:range_desc({t_spec,foo,{wrong,[],[],{}},[]})),
+io:format("ok~n"),halt().

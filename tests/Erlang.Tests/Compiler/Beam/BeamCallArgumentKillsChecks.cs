@@ -19681,6 +19681,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongDirectPredicate = "Keep the projected value live while building a local function reference and return unary predicates directly.";
+
+    private static void VerifyDirectPredicate()
+    {
+        const string source = """
+            -module(direct_predicate).
+            -export([run/1,project/1,deep/1,positive/1,accept/1,tagged/1,keep/1]).
+            run(X) -> pick(X,fun accept/1,none).
+            project(X) -> pick(element(2,X),fun positive/1,none).
+            deep({outer,_,{inner,X}}) -> pick(element(2,X),fun accept/1,none).
+            tagged({outer,A,{inner,A}}) -> pick(A,fun accept/1,none).
+            keep(X) -> pick(X,fun(Y)-> X =:= Y end,none).
+            pick(X,F,D) -> case F(X) of true -> X; false -> D end.
+            accept(X) when is_atom(X) -> true;
+            accept(_) -> false.
+            positive(X) when is_list(X) -> true;
+            positive(_) -> false.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "direct_predicate.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == TailLocalCall)
+            || !Body("project").Any(op => Opcode(op) == TailLocalCall)
+            || !Body("deep").Any(op => Opcode(op) == TailLocalCall)
+            || !Body("accept").Any(op => Opcode(op) == BifOne)
+            || !Body("positive").Any(op => Opcode(op) == BifOne))
+        {
+            throw new InvalidOperationException(WrongDirectPredicate);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongDirectPredicate);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -27360,6 +27400,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRebuiltPairs();
         VerifyApplyPaths();
         VerifySharedColumns();
+        VerifyDirectPredicate();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

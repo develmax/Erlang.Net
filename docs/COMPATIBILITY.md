@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2443 checks the following behavior. The fixture exercises projection, malformed tuples, repeated head variables, an improper list and a captured value. Both edoc_types images check names, descriptions, missing annotations and range failure classes. [Validation](validation/part-2443-predicate-references/README.md).
+
 Part 2442 checks the following behavior. The fixture covers matching, crossed and improper lists, fallback calls and swapped arguments. Both edoc_types images classify built-in and other types. Both httpd_response images exercise send_header/3 on loopback for both HTTP versions and connection flags. [Validation](validation/part-2442-shared-columns/README.md).
 
 Part 2441 checks the following behavior. Check ordinary, empty and dynamic paths, a missing callback and a guarded case with live slots. Compare get and set on both callback paths using a loopback socket with no packet transmission. [Validation](validation/part-2441-apply-frames/README.md).

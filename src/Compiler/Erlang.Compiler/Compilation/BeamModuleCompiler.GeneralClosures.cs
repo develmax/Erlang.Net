@@ -1580,7 +1580,8 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitClosureArgumentTail(FunctionDefinition function)
         {
-            if (TryEmitDeclaredReferenceArgumentTail(function) || TryEmitForwardedClosureArgumentTail(function))
+            if (TryEmitProjectedReferenceTail(function) || TryEmitDeclaredReferenceArgumentTail(function)
+                || TryEmitForwardedClosureArgumentTail(function))
             {
                 return true;
             }
@@ -2224,6 +2225,91 @@ internal sealed partial class BeamModuleCompiler
             return true;
         }
 
+        private bool TryEmitProjectedReferenceTail(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [var pattern], Body: Expr.Call
+                    {
+                        Arguments: [var first, Expr.FunctionReference reference, ..]
+                    } call
+                }]
+                || call.Arguments.Count >= FirstReservedXRegister
+                || !entries.TryGetValue((reference.Name, reference.Arity), out int entry)
+                || !TryResolveOrdinaryCallTarget(call, out string? module) || module == ErlangModuleNames.Module)
+            {
+                return false;
+            }
+
+            Expr.Call? element = first as Expr.Call;
+            if (element is not null && (!IsElementGuardCall(element) || !owner.ResolvesErlangBif(element)
+                || element.Arguments[0] is not Expr.Literal { Value: Integer }))
+            {
+                return false;
+            }
+
+            if ((element is null ? first : element.Arguments[1]) is not Expr.Variable input
+                || input.Name == VariableScopeNames.Wildcard)
+            {
+                return false;
+            }
+
+            var path = pattern is Pattern.Tuple tuple ? ReadTaggedProjection(tuple, input.Name) : null;
+            if (path is null && (pattern is not Pattern.Variable parameter || parameter.Name != input.Name))
+            {
+                return false;
+            }
+
+            var constants = new List<(int Destination, Term Value)>();
+            for (int index = 2; index < call.Arguments.Count; index++)
+            {
+                if (!AttributeLiteral.TryNormalizeConstant(call.Arguments[index], out Term value))
+                {
+                    return false;
+                }
+
+                constants.Add((index, value));
+            }
+
+            // Keep the original X0 for function_clause until the final head test succeeds.
+            if (path is not null)
+            {
+                int failure = owner.nextLabel - 2;
+                int source = 0;
+                for (int index = 0; index < path.Count; index++)
+                {
+                    var (tag, arity, field) = path[index];
+                    owner.Op(IsTaggedTuple, LabelTag, failure);
+                    owner.Operand(XRegisterTag, source);
+                    owner.Operand(BeamWire.UnsignedTag, arity);
+                    owner.LiteralOperand(tag);
+                    int destination = index == path.Count - 1 ? 0 : 1;
+                    owner.EmitTuplePart(source, field, destination);
+                    source = destination;
+                }
+            }
+
+            BeamSourceLocation previous = location;
+            if (element is not null)
+            {
+                owner.EmitCallLine(element, location);
+                EmitElementInstruction(failure: 0);
+                owner.LiteralOperand(((Expr.Literal)element.Arguments[0]).Value);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(XRegisterTag, 0);
+                previous = CallLocation(element, location);
+            }
+
+            // Only X0 crosses the heap check. Building a local reference does not clobber it.
+            owner.EmitClosureAllocation(0, 1, 1);
+            owner.EmitDeclaredFunctionReference(reference, entry, 1);
+            owner.EmitOrderedTailMoves([], constants);
+            EmitRegisterTailTarget(call with { Module = module }, call.Arguments.Count, previous);
+
+            return true;
+        }
+
         private bool TryEmitDeclaredReferenceArgumentTail(FunctionDefinition function)
         {
             if (!CanUseEntryTypeFacts() || function.Clauses is not [
@@ -2636,16 +2722,16 @@ internal sealed partial class BeamModuleCompiler
             if (recursiveClosure is not { SelfName: null, GuardFailure: null, CaptureCount: 2 }
                 || owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || owner.receiveScratchRegisters is not null
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
-                        Pattern.Variable captureA, Pattern.Variable captureB],
-                    Body: Expr.Call
                     {
-                        Arguments: [Expr.Variable first,
+                        Guard: null, Patterns: [Pattern.Variable key, Pattern.Variable items, Pattern.Variable state,
+                        Pattern.Variable captureA, Pattern.Variable captureB],
+                        Body: Expr.Call
+                        {
+                            Arguments: [Expr.Variable first,
                         Expr.Binary { Operator: ErlangOperators.SubtractList, Left: Expr.Variable source, Right: Expr.Variable excluded },
                         Expr.Variable retained, Expr.Variable last]
-                    } tail
-                }]
+                        } tail
+                    }]
                 || !DistinctBindings(
                     key,
                     items,
