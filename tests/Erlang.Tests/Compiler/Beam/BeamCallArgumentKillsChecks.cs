@@ -21997,6 +21997,46 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongGuardedConversion = "Allocate after the successful list guard and keep the empty return and default tail free of frame roots.";
+
+    private static void VerifyGuardedConversion()
+    {
+        const string source = """
+            -module(guarded_conversion).
+            -export([run/1,keep/1]).
+            run(V) when is_integer(V) -> integer_to_list(V);
+            run([]) -> [];
+            run(V) when is_list(V) ->
+                try unicode:characters_to_list(V)
+                catch _:_ -> io_lib:format("~p",[V]) end;
+            run(V) -> io_lib:format("~p",[V]).
+            keep(V) when is_list(V) ->
+                try unicode:characters_to_list(V)
+                catch _:_ -> io_lib:format("~p",[V]) end;
+            keep(V) -> io_lib:format("~p",[V]).
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "guarded_conversion.erl"));
+        var body = Body("run");
+        if (!body.TakeWhile(op => Opcode(op) != Allocate).Any(op => Opcode(op) == IsNonemptyList)
+            || body.Count(op => Opcode(op) == TailExternalCall) != 2
+            || body.Count(op => Opcode(op) == TailExternalCallWithFrame) != 1
+            || Body("keep").Any(op => Opcode(op) == IsNonemptyList)
+            || !Body("keep").Any(op => Opcode(op) == IsList))
+        {
+            throw new InvalidOperationException(WrongGuardedConversion);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongGuardedConversion);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29723,6 +29763,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyUnaryProjectedCalls();
         VerifyLengthChoice();
         VerifyRetiredMessages();
+        VerifyGuardedConversion();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

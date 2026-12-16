@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect remaining frame owners and checked argument preservation. [Validation](validation/part-2490-guarded-conversion/README.md).
+
 Review result spills that survive only during argument setup. [Validation](validation/part-2489-retired-messages/README.md).
 
 Reuse the outgoing message register when tuple construction retires the last stack input. [Validation](validation/part-2488-length-choice/README.md).

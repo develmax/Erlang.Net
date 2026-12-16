@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2490. to_string/1 now matches in the normalized comparison. [Validation](validation/part-2490-guarded-conversion/README.md).
+
 Part 2489. set_val/4 now matches in the normalized comparison. [Validation](validation/part-2489-retired-messages/README.md).
 
 Part 2488. filter_actor/1 filter_user_actor/1 now match in the normalized comparison. [Validation](validation/part-2488-length-choice/README.md).
