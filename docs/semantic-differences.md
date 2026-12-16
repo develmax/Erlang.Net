@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2516. 115 complete functions now agree across all three modules. [Validation](validation/part-2516-length-arms/README.md).
+
 Part 2515. 204 complete functions now agree across all three modules. [Validation](validation/part-2515-length-paths/README.md).
 
 Part 2514. 15 complete functions now agree across all six modules. Twelve generated-only keys are listed separately from the reference denominator. [Validation](validation/part-2514-cons-arms/README.md).

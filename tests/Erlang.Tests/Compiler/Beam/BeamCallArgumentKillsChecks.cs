@@ -23078,6 +23078,47 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongLengthArms = "Place separate frames only after the length tests and keep both inputs live for the fallback.";
+
+    private static void VerifyLengthArms()
+    {
+        const string source = """
+            -module(length_arms).
+            -export([run/1]).
+            run(V) ->
+                N = length(V),
+                if N < 3 ->
+                        [small,N|[pack(X) || X <- V]];
+                   N < 16 ->
+                        [other,<<5:4,N:4>>|[pack(X) || X <- V]];
+                   true ->
+                        begin
+                            F = fun(X) -> pack(X) end,
+                            send(F,V,N)
+                        end
+                end.
+            pack(X) -> {item,X}.
+            send(F,V,N) -> {N,F(hd(V))}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "length_arms.erl"));
+        var body = Body("run");
+        if (!body.Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([1, 1])
+            || body.Count(op => Opcode(op) == Swap) != 2)
+        {
+            throw new InvalidOperationException(WrongLengthArms);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongLengthArms);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30830,6 +30871,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyBranchFields();
         VerifyBranchCells();
         VerifyLengthPath();
+        VerifyLengthArms();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

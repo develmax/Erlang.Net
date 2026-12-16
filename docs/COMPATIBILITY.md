@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2516 checks the following behavior. The isolated fixture uses different widths and bounds and checks the exceptional input. Both images of each release module encoded lists of sizes 0, 1, 127, 128, 16383 and 16384, including the closure fallback, and rejected an improper input. [Validation](validation/part-2516-length-arms/README.md).
+
 Part 2515 checks the following behavior. The isolated fixture covers two conditional tails, a generator inside a call argument, badarg at length and bad_generator on a sibling without a successful length. Both images of each release module encoded empty, one, 127 and 128 item lists and rejected an improper input. [Validation](validation/part-2515-length-paths/README.md).
 
 Part 2514 checks the following behavior. The isolated fixture covers improper lists, argument order, constant and unknown contexts, bad tags and empty input. Each release pair executed encode_message/2 with singleton and repeated action replies, tagged reentry and malformed input. OTP v1 and v2 require an error descriptor for this empty command list. Both parent and oracle rejected the initial v3-only record shape. The corrected input repeats just those four pairs. [Validation](validation/part-2514-cons-arms/README.md).

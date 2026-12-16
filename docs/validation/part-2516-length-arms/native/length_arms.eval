@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=length_arms,{module,M}=code:load_abs(filename:rootname(File)),
+[small,0]=M:run([]),[small,2,{item,a},{item,b}]=M:run([a,b]),
+[other,<<83>>,{item,a},{item,b},{item,c}]=M:run([a,b,c]),
+[other,<<95>>|_]=M:run(lists:duplicate(15,t)),
+{16,{item,t}}=M:run(lists:duplicate(16,t)),
+{'EXIT',{badarg,_}}=catch M:run([a|oops]),
+io:format("ok~n"),halt().

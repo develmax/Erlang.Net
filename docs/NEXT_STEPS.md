@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect unmatched binary length and fragment branches. [Validation](validation/part-2516-length-arms/README.md).
+
 Track continuation slots and length ranges through guarded arms. [Validation](validation/part-2515-length-paths/README.md).
 
 Inspect selector lifetimes at joins with additional constructors. [Validation](validation/part-2514-cons-arms/README.md).

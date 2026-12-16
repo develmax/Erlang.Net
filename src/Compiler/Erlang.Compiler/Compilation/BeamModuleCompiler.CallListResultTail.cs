@@ -3698,6 +3698,217 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitFrameReturn(saved);
         }
 
+        private sealed record LengthListArm(
+            long Limit,
+            Term[] Prefix,
+            Expr.Bits? Binary,
+            List<BinaryConstructionSegment>? Segments,
+            Expr.Call Tail
+        );
+
+        private bool TryEmitLengthListArms(FunctionDefinition function)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable input],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Variable length,
+                            Value: Expr.Call
+                            {
+                                Function: AutoImportNames.Length, DynamicRemote: false,
+                                Arguments: [Expr.Variable source]
+                            } measure
+                        },
+                            Expr.If { Clauses: var rows }
+                        ]
+                    }
+                }]
+                || !DistinctBindings(input, length) || source.Name != input.Name
+                || !owner.ResolvesErlangBif(measure) || rows.Count < 2
+                || rows[^1] is not { Guard: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } } })
+            {
+                return false;
+            }
+
+            Expr last = rows[^1].Body;
+            if (last is Expr.Block block)
+            {
+                last = block.Body;
+            }
+
+            if (last is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Variable bound,
+                        Value: Expr.Fun { SelfName: null } callback
+                    },
+                        Expr.Call { Module: null, DynamicRemote: false } fallback
+                    ]
+                }
+                || !DistinctBindings(input, length, bound)
+                || !HasClosureInputs(callback, [input, length])
+                || !MatchesVariables(
+                    fallback.Arguments,
+                    bound,
+                    input,
+                    length
+                )
+                || !entries.TryGetValue((fallback.Function, fallback.Arguments.Count), out int target))
+            {
+                return false;
+            }
+
+            // Successful length/1 returns a bounded nonnegative integer.
+            // Each failed strict upper bound narrows the next arm from below.
+            var arms = new List<LengthListArm>();
+            long lower = 0;
+            foreach (var row in rows.SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Guard: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Less, Left: Expr.Variable value,
+                            Right: Expr.Literal { Value: Integer limit }
+                        },
+                        Body: Expr.List
+                        {
+                            Items.Count: > 0,
+                            Tail: Expr.Call { Arguments: [Expr.Variable argument] } map
+                        } list
+                    }
+                    || value.Name != length.Name || argument.Name != input.Name
+                    || limit.Value <= lower || limit.Value > ListLengthTypeMaximum
+                    || !TryResolveOrdinaryCallTarget(map, out var module)
+                    || ReadConstantArguments(list.Items.SkipLast(1)) is not { } prefix)
+                {
+                    return false;
+                }
+
+                List<BinaryConstructionSegment>? segments = null;
+                Expr.Bits? binary = list.Items[^1] as Expr.Bits;
+                if (binary is not null)
+                {
+                    if (binary.Segments.Count == 0 || binary.Segments.Any(segment =>
+                        segment.Type != BitSegmentTypes.Integer || FixedSize(segment) is not > 0
+                        || segment.Value is not (Expr.Literal { Value: Integer } or Expr.Variable)))
+                    {
+                        return false;
+                    }
+
+                    segments = ReadBinaryConstruction(binary);
+                    if (segments.Count == 0 || segments.Any(segment => segment.Size is not Expr.Literal
+                        || segment.Bytes is null && segment.Value is not Expr.Literal { Value: Integer }
+                            && (segment.Value is not Expr.Variable read || read.Name != length.Name)))
+                    {
+                        return false;
+                    }
+                }
+                else if (list.Items[^1] is not Expr.Variable size || size.Name != length.Name)
+                {
+                    return false;
+                }
+
+                lower = (long)limit.Value;
+                arms.Add(new(
+                    lower,
+                    prefix,
+                    binary,
+                    segments,
+                    map with { Module = module }
+                ));
+            }
+
+            owner.EmitCallLine(measure, location);
+            owner.Op(GcBifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, AutoImportNames.Length, 1));
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            lower = 0;
+            foreach (var arm in arms)
+            {
+                int next = Label();
+                owner.Op(IsGreaterOrEqual, LabelTag, next);
+                owner.LiteralOperand(Term.I(arm.Limit - 1));
+                owner.EmitTypedRegister(
+                    1,
+                    IntegerTypeBits,
+                    lower,
+                    ListLengthTypeMaximum
+                );
+                EmitLengthListArm(arm, lower, CallLocation(measure, location));
+                Mark(next);
+                lower = arm.Limit;
+            }
+
+            // The final arm is a tail transfer. Neither the list nor its
+            // length crosses a call, but both must survive closure allocation.
+            owner.EmitClosureAllocation(0, 2, 1);
+            EmitGeneralClosure(callback, heapChecked: true, destination: 2);
+            owner.EmitOrderedTailMoves([(0, 2), (1, 0), (2, 1)], []);
+            EmitTailLocal(owner.LocalCallTarget(fallback.Function, 3, target), 3, null);
+
+            return true;
+        }
+
+        private void EmitLengthListArm(LengthListArm arm, long lower, BeamSourceLocation at)
+        {
+            if (arm.Segments is { } segments)
+            {
+                owner.EmitArithmeticLine(arm.Binary!.SourceLine, ref at);
+                owner.BeginBinaryConstruction(
+                    0,
+                    2,
+                    BinaryConstructionResultUnit(segments),
+                    1,
+                    segments.Count
+                );
+                foreach (var segment in segments)
+                {
+                    if (EmitBinaryConstructionSegment(segment))
+                    {
+                        continue;
+                    }
+
+                    if (segment.Value is Expr.Literal constant)
+                    {
+                        owner.LiteralOperand(constant.Value);
+                    }
+                    else
+                    {
+                        owner.EmitTypedRegister(
+                            1,
+                            IntegerTypeBits,
+                            lower,
+                            arm.Limit - 1
+                        );
+                    }
+
+                    owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+                }
+            }
+
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            EmitBranchCall(arm.Tail, at);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, (arm.Prefix.Length + 1) * ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            foreach (var value in arm.Prefix.Reverse())
+            {
+                EmitBranchCons(() => owner.LiteralOperand(value), 0, 0);
+            }
+
+            owner.EmitFrameReturn(1);
+        }
+
         private bool TryEmitClosedListCalls(FunctionDefinition function, int failure)
         {
             if (!CanUseEntryTypeFacts() || owner.receiveScratchRegisters is not null
@@ -3710,7 +3921,7 @@ internal sealed partial class BeamModuleCompiler
             return function.Arity switch
             {
                 1 => TryEmitListResultDispatch(function) || recursiveClosure is null &&
-                    (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function)),
+                    (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function) || TryEmitLengthListArms(function)),
                 2 when recursiveClosure is null => TryEmitProjectedListArms(function, failure)
                     || TryEmitProjectedConsArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),
                 _ => false
