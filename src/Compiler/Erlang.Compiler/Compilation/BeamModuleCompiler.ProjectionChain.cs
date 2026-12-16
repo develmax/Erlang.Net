@@ -20,6 +20,19 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 1; index + 3 < body.Count; index++)
         {
+            if (TryExchangeConsumedBuilderInputs(
+                code,
+                body,
+                index,
+                output,
+                ref copied,
+                out int release
+            ))
+            {
+                index = release;
+                continue;
+            }
+
             if (body[index - 1].Definition.Opcode is not (LocalCall or ExternalCall)
                 || body[index] is not
                 {
@@ -60,6 +73,213 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return output.ToArray();
+    }
+
+    private bool TryExchangeConsumedBuilderInputs(
+        ReadOnlyMemory<byte> code,
+        IReadOnlyList<BeamInstruction> body,
+        int allocation,
+        MemoryStream output,
+        ref int copied,
+        out int release
+    )
+    {
+        const int frame = 2;
+        release = allocation;
+        if (body[allocation] is not { Definition.Opcode: Allocate, Operands: [var width, _] }
+            || width.Value != frame || !ReadCallFrame(
+                body,
+                allocation + 1,
+                body.Count,
+                frame,
+                out _,
+                out release
+            ))
+        {
+            return false;
+        }
+
+        // Two disjoint lifetimes share the low slot. The builder reads
+        // the old input before its result becomes the next live root.
+        BeamOperand x0 = new(BeamOperandParameters.X, 0);
+        BeamOperand y0 = new(BeamOperandParameters.Y, 0);
+        BeamOperand y1 = new(BeamOperandParameters.Y, 1);
+        int producer = allocation + 1;
+        while (producer < release && body[producer].Definition.Opcode is Line or Move)
+        {
+            producer++;
+        }
+
+        if (producer + 8 >= release || body[producer].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return false;
+        }
+
+        int exchange = producer + 1;
+        while (exchange < release && body[exchange].Definition.Opcode is TestHeap or PutTuple or PutList)
+        {
+            if (body[exchange].Definition.Opcode != TestHeap
+                && body[exchange].Operands[body[exchange].Definition.Opcode == PutTuple ? 0 : 2] is not
+                { Kind: BeamOperandParameters.X, Value.Sign: > 0 })
+            {
+                return false;
+            }
+
+            exchange++;
+        }
+
+        bool folded = body[exchange] is { Definition.Opcode: Swap, Operands: [var saved, var result] }
+            && saved == y1 && result == x0;
+        if (exchange + 4 >= release || !(folded || IsMove(body[exchange], x0, y0)))
+        {
+            return false;
+        }
+
+        int setup = exchange + 1;
+        bool consumedArgument = false;
+        while (setup < release && body[setup] is
+            { Definition.Opcode: Move, Operands: [var argument, { Kind: BeamOperandParameters.X, Value.Sign: > 0 }] }
+            && (IsFrameCopyLiteral(argument) || folded && argument == y0))
+        {
+            consumedArgument |= argument == y0;
+            setup++;
+        }
+
+        int after = setup;
+        if (!folded)
+        {
+            if (setup + 2 >= release || !IsMove(body[setup], y1, x0)
+                || body[setup + 1] is not { Definition.Opcode: InitYRegisters, Operands: [{ Value.IsOne: true }, var dead] }
+                || dead != y1)
+            {
+                return false;
+            }
+
+            after += 2;
+        }
+        else if (!consumedArgument)
+        {
+            return false;
+        }
+
+        int create = SkipLines(after);
+        var root = folded ? y0 : y1;
+        var owner = folded ? y1 : y0;
+        if (create + 2 >= release || body[create].Definition.Opcode is not (LocalCall or ExternalCall)
+            || !IsMove(body[create + 1], x0, root))
+        {
+            return false;
+        }
+
+        int effect = create + 2;
+        while (effect < release && body[effect] is
+            { Definition.Opcode: Move, Operands: [var literal, { Kind: BeamOperandParameters.X, Value.Sign: > 0 }] }
+            && IsFrameCopyLiteral(literal))
+        {
+            effect++;
+        }
+
+        effect = SkipLines(effect);
+        if (effect + 2 >= release || body[effect].Definition.Opcode is not (LocalCall or ExternalCall)
+            || body[effect + 1] is not
+            { Definition.Opcode: Move, Operands: [var value, { Kind: BeamOperandParameters.X, Value.Sign: > 0 } argumentRegister] }
+            || value != root)
+        {
+            return false;
+        }
+
+        int load = effect + 2;
+        while (load < release && body[load] is
+            { Definition.Opcode: Move, Operands: [var constant, { Kind: BeamOperandParameters.X, Value.Sign: > 0 }] }
+            && IsFrameCopyLiteral(constant))
+        {
+            load++;
+        }
+
+        if (load >= release || !IsMove(body[load], owner, x0))
+        {
+            return false;
+        }
+
+        int last = SkipLines(load + 1);
+        if (folded)
+        {
+            if (last + 2 != release || body[last].Definition.Opcode is not (LocalCall or ExternalCall)
+                || !IsMove(body[last + 1], y0, x0) || body[release].Definition.Opcode != Deallocate)
+            {
+                return false;
+            }
+
+            if (body[last].Definition.Opcode == ExternalCall)
+            {
+                int index = (int)body[last].Operands[1].Value;
+                var import = imports.FirstOrDefault(item => (emittedImports?[item.Value] ?? item.Value) == index).Key;
+                if (import.Module <= 0 || import.Function <= 0)
+                {
+                    return false;
+                }
+
+                var names = atoms.OrderBy(item => item.Value).Select(item => item.Key).ToArray();
+                if (BeamTrimBifs.IsPure(names[import.Module - 1], names[import.Function - 1], import.Arity))
+                {
+                    return false;
+                }
+            }
+        }
+        else if (last != release || body[last].Definition.Opcode is not (TailExternalCallWithFrame or TailLocalCallWithFrame))
+        {
+            return false;
+        }
+
+        output.Write(code.Span[copied..body[exchange].Offset]);
+        output.WriteByte(Swap);
+        WriteRegister(output, y1);
+        WriteRegister(output, x0);
+        output.Write(code.Span[body[exchange + 1].Offset..body[setup].Offset]);
+        WriteFrameInitialization(output, [0]);
+        output.Write(code.Span[body[after].Offset..body[create + 1].Offset]);
+
+        if (folded)
+        {
+            output.Write(code.Span[body[create + 1].Offset..body[load + 1].Offset]);
+            output.WriteByte(Move);
+            WriteRegister(output, y0);
+            WriteRegister(output, y1);
+            output.WriteByte(TrimFrame);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+            output.Write(code.Span[body[load + 1].Offset..body[release].Offset]);
+            output.WriteByte(Deallocate);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+            copied = body[release + 1].Offset;
+        }
+        else
+        {
+            output.WriteByte(Move);
+            WriteRegister(output, x0);
+            WriteRegister(output, y0);
+            output.Write(code.Span[body[create + 2].Offset..body[effect + 1].Offset]);
+            output.WriteByte(Move);
+            WriteRegister(output, y0);
+            WriteRegister(output, argumentRegister);
+            output.Write(code.Span[body[effect + 2].Offset..body[load].Offset]);
+            output.WriteByte(Move);
+            WriteRegister(output, y1);
+            WriteRegister(output, x0);
+            copied = body[load + 1].Offset;
+        }
+
+        return true;
+
+        int SkipLines(int index)
+        {
+            while (index < body.Count && body[index].Definition.Opcode == Line)
+            {
+                index++;
+            }
+
+            return index;
+        }
     }
 
     private sealed partial class GeneralEmitter

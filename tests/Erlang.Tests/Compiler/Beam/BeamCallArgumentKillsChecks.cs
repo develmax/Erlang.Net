@@ -22092,6 +22092,57 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongRetainedBuilder = "Retire the consumed argument and exchange the saved owner before reusing its slot for the result.";
+
+    private static void VerifyRetainedBuilder()
+    {
+        const string source = """
+            -module(retained_builder).
+            -export([run/2,tail/2,keep/2,owner/1,create/3,record/1,send/3]).
+            run(A,B) ->
+                Ref = ?MODULE:owner(A),
+                Value = ?MODULE:create(A,0,B),
+                ?MODULE:record(Value),
+                ?MODULE:send(Ref,Value,[silent]),
+                Value.
+            tail(A,B) ->
+                Ref = ?MODULE:owner(A),
+                Value = ?MODULE:create(A,0,[{input,B}]),
+                ?MODULE:record(Value),
+                ?MODULE:send(Ref,Value,[silent]).
+            keep(A,B) ->
+                Ref = ?MODULE:owner(A),
+                Value = ?MODULE:create(A,0,B),
+                ?MODULE:record(Value),
+                ?MODULE:send(Ref,Value,[silent]),
+                B.
+            owner(A) -> {owner,A}.
+            create(A,N,B) -> {A,N,B}.
+            record(V) -> put(last,V).
+            send(R,V,O) -> {R,V,O}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "retained_builder.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == InitYRegisters)
+            || !body.Any(op => Opcode(op) == TrimFrame && Value(Items(op, "Operands").Last()) == 1)
+            || !Body("tail").Any(op => Opcode(op) == Swap)
+            || !Body("tail").Any(op => Opcode(op) == InitYRegisters && Value(Items(op, "Operands").Last()) == 0)
+            || !Body("keep").Any(op => Opcode(op) == Allocate && Value(Items(op, "Operands").First()) >= 3))
+        {
+            throw new InvalidOperationException(WrongRetainedBuilder);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongRetainedBuilder);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29820,6 +29871,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyRetiredMessages();
         VerifyGuardedConversion();
         VerifyBranchEffects();
+        VerifyRetainedBuilder();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

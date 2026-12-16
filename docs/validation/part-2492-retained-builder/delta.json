@@ -1,0 +1,200 @@
+{
+  "asn1ct_partial_decode": {
+    "total": 27,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "cdv_wx": {
+    "total": 29,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_cover": {
+    "total": 22,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_ssh": {
+    "total": 95,
+    "equal": 91,
+    "old": 91,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_iserver": {
+    "total": 39,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_wx_win": {
+    "total": 22,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "demo": {
+    "total": 32,
+    "equal": 25,
+    "old": 25,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dets_server": {
+    "total": 36,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dtls_packet_demux": {
+    "total": 45,
+    "equal": 33,
+    "old": 33,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_types": {
+    "total": 27,
+    "equal": 27,
+    "old": 27,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "et_selector": {
+    "total": 10,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ex_webview": {
+    "total": 29,
+    "equal": 21,
+    "old": 19,
+    "gained": [
+      "create_button/2",
+      "create_passive_checkbox/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_button/2",
+      "create_passive_checkbox/2"
+    ]
+  },
+  "httpd_response": {
+    "total": 28,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_erl_dist_encoder_mc": {
+    "total": 16,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_filter": {
+    "total": 21,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_dir": {
+    "total": 19,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpc_mib_to_hrl": {
+    "total": 26,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpm_usm": {
+    "total": 41,
+    "equal": 32,
+    "old": 32,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ssh_fsm_kexinit": {
+    "total": 16,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sudoku_gui": {
+    "total": 22,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tftp_lib": {
+    "total": 24,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tls_handshake": {
+    "total": 16,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "trace": {
+    "total": 15,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "xref_reader": {
+    "total": 22,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

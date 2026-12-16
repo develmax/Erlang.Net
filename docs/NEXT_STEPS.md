@@ -1,5 +1,7 @@
 # Next steps
 
+Continue with shared preparation of call and apply results. [Validation](validation/part-2492-retained-builder/README.md).
+
 Inspect retained results used by the final effect call. [Validation](validation/part-2491-branch-effects/README.md).
 
 Inspect remaining frame owners and checked argument preservation. [Validation](validation/part-2490-guarded-conversion/README.md).

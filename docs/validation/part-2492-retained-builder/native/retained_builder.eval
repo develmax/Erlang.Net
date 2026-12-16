@@ -1,0 +1,4 @@
+[File]=init:get_plain_arguments(),M=retained_builder,{module,M}=code:load_abs(filename:rootname(File)),
+{a,0,b}=M:run(a,b),{a,0,b}=erase(last),
+{{owner,c},{c,0,[{input,d}]},[silent]}=M:tail(c,d),{c,0,[{input,d}]}=erase(last),
+f=M:keep(e,f),{e,0,f}=erase(last),io:format("ok~n"),halt().

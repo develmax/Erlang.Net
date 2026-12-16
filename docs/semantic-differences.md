@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2492. create_button/2 create_passive_checkbox/2 now match in the normalized comparison. [Validation](validation/part-2492-retained-builder/README.md).
+
 Part 2491. find/1 format/3 now match in the normalized comparison. [Validation](validation/part-2491-branch-effects/README.md).
 
 Part 2490. to_string/1 now matches in the normalized comparison. [Validation](validation/part-2490-guarded-conversion/README.md).
