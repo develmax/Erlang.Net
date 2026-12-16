@@ -1,5 +1,7 @@
 # Project progress
 
+Part 2527 matched 883/1656 normalized functions, 0/3 files plus 4/4 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2527-cursor-inputs/README.md).
+
 Part 2526 matched 802/1656 normalized functions, 0/3 files plus 4/4 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2526-binary-prefix-fold/README.md).
 
 Part 2525 matched 773/1656 normalized functions, 0/3 files plus 29/29 controls. The Part 2507 inventory is documented in Part 2509. [Validation](validation/part-2525-field-sequence/README.md).

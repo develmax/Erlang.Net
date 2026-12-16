@@ -23592,6 +23592,65 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongCursorInput = "Allocate before bit_size only on a proven bitstring entry across local calls.";
+
+    private static void VerifyCursorInput()
+    {
+        const string source = """
+            -module(cursor_input).
+            -export([run/1,open/1]).
+            run(<<_:1,T/bitstring>>) -> relay(T).
+            relay(B) -> scan(B, []).
+            open(B) -> plain(B, []).
+            scan(B, A) ->
+                Pad=bit_size(B) band 7,
+                {N,T}=case B of
+                    <<_:Pad,0:1,S:7,R/bitstring>> -> {S,R};
+                    <<_:Pad,1:1,0:1,M:14,U/bitstring>> -> {M,U};
+                    <<_:Pad,1:1,1:1,L:6,V/bitstring>> ->
+                        K=L*16384,
+                        {K,V}
+                end,
+                {Out,Rest}=take(N,T,A),
+                if N>=16384 -> scan(Rest,Out);
+                   true -> {lists:reverse(Out),Rest}
+                end.
+            take(0,B,A) -> {A,B};
+            take(N,B,A) -> {H,T}=one(B),take(N-1,T,[H|A]).
+            one(<<H,T/bitstring>>) -> {H,T}.
+            plain(B, A) ->
+                Pad=bit_size(B) band 7,
+                {N,T}=case B of
+                    <<_:Pad,0:1,S:7,R/bitstring>> -> {S,R};
+                    <<_:Pad,1:1,0:1,M:14,U/bitstring>> -> {M,U};
+                    <<_:Pad,1:1,1:1,L:6,V/bitstring>> ->
+                        K=L*16384,
+                        {K,V}
+                end,
+                {Out,Rest}=take(N,T,A),
+                if N>=16384 -> plain(Rest,Out);
+                   true -> {lists:reverse(Out),Rest}
+                end.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "cursor_input.erl"));
+        var body = Body("scan");
+        if (Array.FindIndex(body, op => Opcode(op) == Allocate) >= Array.FindIndex(body, op => Opcode(op) == GcBifOne)
+            || Array.FindIndex(Body("plain"), op => Opcode(op) == Allocate) <= Array.FindIndex(Body("plain"), op => Opcode(op) == GcBifOne))
+        {
+            throw new InvalidOperationException(WrongCursorInput);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongCursorInput);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -31356,6 +31415,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyReversedShape();
         VerifyFieldSequence();
         VerifyPrefixReader();
+        VerifyCursorInput();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

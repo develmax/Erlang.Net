@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect unproven return paths and binary match contexts. [Validation](validation/part-2527-cursor-inputs/README.md).
+
 Propagate bitstring entry proofs across the private wrappers. [Validation](validation/part-2526-binary-prefix-fold/README.md).
 
 Inspect checked projections and binary conversion tails in the remaining encoders. [Validation](validation/part-2525-field-sequence/README.md).

@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2527 checks the following behavior. The isolated fixture compares a binary tail forwarded by a private wrapper against an open parameter. Public checks cover dec_AmmRequest, dec_TerminationID and short reads plus the earlier length and fragmentation checks. [Validation](validation/part-2527-cursor-inputs/README.md).
+
 Part 2526 checks the following behavior. Paired ERTS runs cover an empty list, padding, a two-byte length, a 16384-element fragment and truncated input. The public calls exercise dec_StatisticsDescriptor, dec_TerminationIDList and dec_Value. The isolated fixture includes a consumer with a non-pair exit. [Validation](validation/part-2526-binary-prefix-fold/README.md).
 
 Part 2525 checks the following behavior. The isolated fixture checks a lower position, repeated reads, a tuple still needed in the result, failure before the first call, failure after a visible effect and a throwing first consumer. Three and four calls also match the normalized oracle. The negative fixture checked/1 retains two slots and still differs in instruction order. Both images of all three release modules exercised enc_AmmRequest, enc_ServiceChangeReply and failure cases of enc_ServiceChangeRequest, plus the prior length boundaries. [Validation](validation/part-2525-field-sequence/README.md).

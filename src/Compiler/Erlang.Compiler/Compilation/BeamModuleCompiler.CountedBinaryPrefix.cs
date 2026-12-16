@@ -4,6 +4,217 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition>? cursorDefinitions;
+    private HashSet<(string Name, int Arity)>? cursorInputs;
+
+    [Flags]
+    private enum CursorFact
+    {
+        Unknown = 0,
+        BitString = 1,
+        PairWithBitStringTail = 2,
+        NoReturn = BitString | PairWithBitStringTail
+    }
+
+    // Only successful returns contribute to a caller. Start recursive
+    // results at no return and intersect the guarantees of each new path.
+    // Unknown callers and escaped functions start with no argument facts.
+    private bool HasCursorInput(
+        FunctionDefinition function,
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> definitions
+    )
+    {
+        if (sourceModule?.DeclaredNifs is { Count: > 0 } || OnLoadFunction is not null)
+        {
+            return false;
+        }
+
+        if (!ReferenceEquals(cursorDefinitions, definitions) || cursorInputs is null)
+        {
+            cursorInputs = InferCursorInputs(definitions);
+            cursorDefinitions = definitions;
+        }
+
+        return cursorInputs.Contains((function.Name, function.Arity));
+    }
+
+    private HashSet<(string Name, int Arity)> InferCursorInputs(
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> definitions
+    )
+    {
+        var first = new HashSet<(string Name, int Arity)>();
+        var second = new HashSet<(string Name, int Arity)>();
+        var escapes = exportedFunctions.ToHashSet();
+        var sites = new HashSet<Expr.Call>(ReferenceEqualityComparer.Instance);
+        var results = new Dictionary<(string Name, int Arity), CursorFact>();
+        foreach (var (key, definition) in definitions)
+        {
+            results[key] = definition.IsInlineFailure ? CursorFact.Unknown : CursorFact.NoReturn;
+            foreach (var item in LocalFunctionEntries.ClauseExpressions(definition.Clauses).SelectMany(LocalFunctionEntries.Walk))
+            {
+                if (item is Expr.FunctionReference reference)
+                {
+                    escapes.Add((reference.Name, reference.Arity));
+                }
+                else if (item is Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: > 0 } call)
+                {
+                    var target = (call.Function, call.Arguments.Count);
+                    sites.Add(call);
+                    first.Add(target);
+                    if (call.Arguments.Count > 1)
+                    {
+                        second.Add(target);
+                    }
+                }
+            }
+        }
+
+        first.ExceptWith(escapes);
+        second.ExceptWith(escapes);
+        var visited = new HashSet<Expr.Call>(ReferenceEqualityComparer.Instance);
+        bool changed;
+        do
+        {
+            visited.Clear();
+            changed = false;
+            foreach (var (key, definition) in definitions)
+            {
+                var returned = results[key];
+                foreach (var clause in definition.Clauses)
+                {
+                    var scope = new Dictionary<string, CursorFact>(StringComparer.Ordinal);
+                    for (int i = 0; i < clause.Patterns.Count; i++)
+                    {
+                        bool bits = i == 0 && first.Contains(key) || i == 1 && second.Contains(key);
+                        Bind(clause.Patterns[i], bits ? CursorFact.BitString : CursorFact.Unknown, scope);
+                    }
+
+                    returned &= Read(clause.Body, scope);
+                }
+
+                if (results[key] != returned)
+                {
+                    results[key] = returned;
+                    changed = true;
+                }
+            }
+
+            // Calls in unsupported expressions (including captured bodies)
+            // are possible entry points. Never infer a type by skipping one.
+            foreach (var call in sites)
+            {
+                if (!visited.Contains(call))
+                {
+                    var key = (call.Function, call.Arguments.Count);
+                    changed |= first.Remove(key);
+                    changed |= second.Remove(key);
+                }
+            }
+        }
+        while (changed);
+
+        return first;
+
+        CursorFact Read(Expr expression, Dictionary<string, CursorFact> scope)
+        {
+            switch (expression)
+            {
+                case Expr.Literal { Value: BitString } or Expr.Bits:
+                    return CursorFact.BitString;
+                case Expr.Variable variable:
+                    return scope.GetValueOrDefault(variable.Name);
+                case Expr.Block block:
+                    return Read(block.Body, scope);
+                case Expr.Sequence sequence:
+                    var last = CursorFact.Unknown;
+                    foreach (var step in sequence.Items)
+                    {
+                        last = Read(step, scope);
+                    }
+
+                    return last;
+                case Expr.Match match:
+                    var value = Read(match.Value, scope);
+                    Bind(match.Pattern, value, scope);
+
+                    return match.Pattern is BitPattern ? CursorFact.BitString : value;
+                case Expr.Tuple { Items: [_, var tail] }:
+                    return (Read(tail, scope) & CursorFact.BitString) != 0
+                        ? CursorFact.PairWithBitStringTail : CursorFact.Unknown;
+                case Expr.Case decision:
+                    var subject = Read(decision.Value, scope);
+                    var joined = CursorFact.NoReturn;
+                    foreach (var row in decision.Clauses)
+                    {
+                        var branch = new Dictionary<string, CursorFact>(scope, StringComparer.Ordinal);
+                        if (row.Patterns is [var pattern])
+                        {
+                            Bind(pattern, subject, branch);
+                        }
+
+                        joined &= Read(row.Body, branch);
+                    }
+
+                    return joined;
+                case Expr.If condition:
+                    var answer = CursorFact.NoReturn;
+                    foreach (var row in condition.Clauses)
+                    {
+                        answer &= Read(row.Body, new Dictionary<string, CursorFact>(scope, StringComparer.Ordinal));
+                    }
+
+                    return answer;
+                case Expr.Call { Module: null, DynamicRemote: false } call:
+                    var key = (call.Function, call.Arguments.Count);
+                    visited.Add(call);
+                    for (int i = 0; i < call.Arguments.Count; i++)
+                    {
+                        var arg = Read(call.Arguments[i], scope);
+                        if ((arg & CursorFact.BitString) == 0)
+                        {
+                            if (i == 0)
+                            {
+                                changed |= first.Remove(key);
+                            }
+                            else if (i == 1)
+                            {
+                                changed |= second.Remove(key);
+                            }
+                        }
+                    }
+
+                    return results.GetValueOrDefault(key);
+                default:
+                    return CursorFact.Unknown;
+            }
+        }
+
+        static void Bind(Pattern pattern, CursorFact value, Dictionary<string, CursorFact> scope)
+        {
+            switch (pattern)
+            {
+                case Pattern.Variable variable when variable.Name != VariableScopeNames.Wildcard:
+                    scope[variable.Name] = value;
+                    break;
+                case Pattern.Tuple { Items: [_, Pattern.Variable tail] }
+                    when (value & CursorFact.PairWithBitStringTail) != 0 && tail.Name != VariableScopeNames.Wildcard:
+                    scope[tail.Name] = CursorFact.BitString;
+                    break;
+                case BitPattern bits:
+                    foreach (var part in bits.Segments)
+                    {
+                        if (part.Specification.Type == BitSegmentTypes.Binary
+                            && part.Value is Pattern.Variable name && name.Name != VariableScopeNames.Wildcard)
+                        {
+                            scope[name.Name] = CursorFact.BitString;
+                        }
+                    }
+
+                    break;
+            }
+        }
+    }
+
     private sealed partial class GeneralEmitter
     {
         private sealed record LengthHeader(
@@ -545,13 +756,32 @@ internal sealed partial class BeamModuleCompiler
             int joined = Label();
             int done = Label();
             int failed = Label();
+            bool known = owner.HasCursorInput(function, localFunctions);
+            if (known)
+            {
+                EmitFrameAllocation(2, 2);
+                EmitFrameInitialization(0, 2);
+            }
+
             owner.EmitCallLine(size, location);
             var at = CallLocation(size, location);
             EmitSizeInstruction(size.Function, 0, 2);
-            owner.Operand(XRegisterTag, 0);
+            if (known)
+            {
+                owner.EmitMatchContext(0);
+            }
+            else
+            {
+                owner.Operand(XRegisterTag, 0);
+            }
+
             owner.Operand(XRegisterTag, 2);
-            EmitFrameAllocation(3, 2);
-            EmitFrameInitialization(0, 2);
+            if (!known)
+            {
+                EmitFrameAllocation(3, 2);
+                EmitFrameInitialization(0, 2);
+            }
+
             owner.EmitArithmeticLine(align.SourceLine, ref at);
             EmitCheckedArithmetic(align.Operator, 3);
             owner.EmitTypedRegister(

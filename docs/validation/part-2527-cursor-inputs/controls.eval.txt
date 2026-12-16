@@ -1,0 +1,10 @@
+{ok,Files}=file:read_file(filename:join(element(2,Mode),"controls.txt")),
+lists:foreach(fun(Rel)->
+  {ok,_,Fn}=Read(filename:join(Reference,Rel)),
+  Groups=[N||{N,{_,Ins}}<-maps:to_list(Fn),begin
+    Ops=[Opcode(I)||I<-Ins,Opcode(I)=/=line],
+    lists:member({gc_bif,bit_size},Ops) andalso lists:member({gc_bif,'band'},Ops) andalso lists:member(allocate,Ops)
+    end],
+  case Groups=/=[] of true->io:format("~s~n",[Rel]);false->ok end
+end,string:tokens(binary_to_list(Files),"\r\n")),
+halt().
