@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2487. '-handle_info/2-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2487-projected-calls/README.md).
+
 Part 2486. try_encrypt/5 now matches in the normalized comparison. [Validation](validation/part-2486-dead-spills/README.md).
 
 Part 2485. '-do_init/1-lc$^0/1-0-'/2 now matches in the normalized comparison. [Validation](validation/part-2485-branch-lists/README.md).

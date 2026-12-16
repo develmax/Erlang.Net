@@ -188,6 +188,44 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 1; index + 1 < body.Count; index++)
         {
+            // The input tuple stays rooted in the original live prefix.
+            // Save the old X0 before extracting directly into the unary
+            // argument. The call kills the temporary on every return.
+            if (index + 4 < body.Count
+                && body[index] is
+                {
+                    Definition.Opcode: GetTupleElement, Operands:
+                    [{ Kind: BeamOperandParameters.X, Value.IsOne: true, TypeIndex: null } tupleInput,
+                    { Kind: BeamOperandParameters.Unsigned } position, var temporary]
+                }
+                && temporary == tupleInput
+                && body[index + 1] is
+                {
+                    Definition.Opcode: Allocate,
+                    Operands: [{ Value.IsOne: true }, var liveCount]
+                }
+                && liveCount.Value == 2
+                && body[index + 2] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.X, Value.IsZero: true, TypeIndex: null } argument,
+                    { Kind: BeamOperandParameters.Y, Value.IsZero: true, TypeIndex: null }]
+                }
+                && body[index + 3] is { Definition.Opcode: Move, Operands: [var projectedField, var argumentRegister] }
+                && projectedField == tupleInput && argumentRegister == argument
+                && body[index + 4] is { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value.IsOne: true }, _] })
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                output.Write(code.Span[body[index + 1].Offset..body[index + 3].Offset]);
+                output.WriteByte(GetTupleElement);
+                WriteRegister(output, tupleInput);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, position.Value);
+                WriteRegister(output, argument);
+                copied = body[index + 4].Offset;
+                index += 3;
+                continue;
+            }
+
             // prefer_xregs runs on the final copy intervals. Earlier frame
             // planning still needs to see the use of the stack home.
             if (body[index] is

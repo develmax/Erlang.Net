@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2487 checks the following behavior. The synthetic fixture exercises a local and an external call, a second live field, skipped rows and improper input. Windows ERTS checks code change and invalid input without opening a window. [Validation](validation/part-2487-projected-calls/README.md).
+
 Part 2486 checks the following behavior. The synthetic fixture exercises unused and retained spills, a dictionary lookup, a side effect and unselected branches. Windows ERTS checks SNMP initialization and parse error reporting. [Validation](validation/part-2486-dead-spills/README.md).
 
 Part 2485 checks the following behavior. The synthetic fixture checks literal list binding in a try arm, side effects, a negative unknown source and a completed length call before updating a record. The example callbacks run in Windows ERTS without opening a window. [Validation](validation/part-2485-branch-lists/README.md).

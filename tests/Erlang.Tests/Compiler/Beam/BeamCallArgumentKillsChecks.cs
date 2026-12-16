@@ -21872,6 +21872,40 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongUnaryProjectedCalls = "Place unary call projections after saving the outgoing value while retaining multi-field inputs.";
+
+    private static void VerifyUnaryProjectedCalls()
+    {
+        const string source = """
+            -module(projected_calls).
+            -export([run/1,other/1,keep/1]).
+            run(L) -> put(size,length(L)),[step(I) || {I,_} <- L].
+            other(L) -> put(size,length(L)),[erlang:atom_to_list(I) || {_,I,_} <- L].
+            keep(L) -> put(size,length(L)),[{step(I),J} || {I,J} <- L].
+            step(I) -> {step,I}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "projected_calls.erl"));
+        var body = Body("-run/1-lc$^0/1-0-");
+        if (!body.Any(op => Opcode(op) == GetTupleElement
+                && Value(Items(op, "Operands").Last()) == 0)
+            || !Body("-other/1-lc$^0/1-0-").Any(op => Opcode(op) == GetTupleElement
+                && Value(Items(op, "Operands").Last()) == 0)
+            || Body("-keep/1-lc$^0/1-0-").Count(op => Opcode(op) == GetTupleElement) != 2)
+        {
+            throw new InvalidOperationException(WrongUnaryProjectedCalls);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongUnaryProjectedCalls);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29595,6 +29629,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyProjectedReads();
         VerifyBranchLists();
         VerifyDeadSpills();
+        VerifyUnaryProjectedCalls();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
