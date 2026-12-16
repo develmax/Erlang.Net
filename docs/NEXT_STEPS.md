@@ -1,5 +1,7 @@
 # Next steps
 
+Inspect selector lifetimes at joins with additional constructors. [Validation](validation/part-2514-cons-arms/README.md).
+
 Inspect remaining constructor lifetimes and branch sharing. [Validation](validation/part-2513-projected-arms/README.md).
 
 Check stack lifetime across straight-line calls and remaining branch-dependent entry guards. [Validation](validation/part-2512-projection-captures/README.md).

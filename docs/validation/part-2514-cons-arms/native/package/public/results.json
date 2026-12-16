@@ -1,0 +1,98 @@
+[
+  {
+    "Module": "megaco_compact_text_encoder_v1",
+    "Image": "original",
+    "Sha256": "7323CF46A2E7FA7CD2656E0A0CB47F2D6B2856B18C2B36DB016C6605826EAD1F",
+    "Seconds": 0.1614539,
+    "Exit": 0,
+    "Output": "0F2284D5C33B79B91A6AF9675D09EB6F7750666A2BDF49518F93F0CAF9581DE2"
+  },
+  {
+    "Module": "megaco_compact_text_encoder_v1",
+    "Image": "generated",
+    "Sha256": "B7DBE4F8DE897ACE22FF335665EE006B8F8ECFBFD03975BA01A448D315F71D92",
+    "Seconds": 0.1595241,
+    "Exit": 0,
+    "Output": "0F2284D5C33B79B91A6AF9675D09EB6F7750666A2BDF49518F93F0CAF9581DE2"
+  },
+  {
+    "Module": "megaco_compact_text_encoder_v2",
+    "Image": "original",
+    "Sha256": "02142E3717AEA9A27D2CAFA40936A21B155BD8698D2CBCF0E936B0843F0DF641",
+    "Seconds": 0.1729346,
+    "Exit": 0,
+    "Output": "41549DC10A424A0FBF3079A16E6EA7F734E8764C4804A11976FF11300E00EB22"
+  },
+  {
+    "Module": "megaco_compact_text_encoder_v2",
+    "Image": "generated",
+    "Sha256": "F9486A97A336A61DEB3D5B2C0984FB1A3248E8CCEF0DCEDFFC31CBA3CDB0E00E",
+    "Seconds": 0.1835572,
+    "Exit": 0,
+    "Output": "41549DC10A424A0FBF3079A16E6EA7F734E8764C4804A11976FF11300E00EB22"
+  },
+  {
+    "Module": "megaco_compact_text_encoder_v3",
+    "Image": "original",
+    "Sha256": "F445F220C0064754E3AF32EDE9200B836DFE9D18AEDE5EE56C9D5D5933F71527",
+    "Seconds": 0.1786541,
+    "Exit": 0,
+    "Output": "A9FC5C232D9FCCEF7C69209B0B402F2F2F05B35B41E9FD177D6970FBE210C81C"
+  },
+  {
+    "Module": "megaco_compact_text_encoder_v3",
+    "Image": "generated",
+    "Sha256": "86C98F283C1F3EC4EF17C239AD6D54F199DAEDD18E760B27049BD4C4B354E377",
+    "Seconds": 0.1557067,
+    "Exit": 0,
+    "Output": "A9FC5C232D9FCCEF7C69209B0B402F2F2F05B35B41E9FD177D6970FBE210C81C"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder_v1",
+    "Image": "original",
+    "Sha256": "22CCC8460D7409FB84CC42BB10B2004D9D901A494CA5F828D57086AB34EA3106",
+    "Seconds": 0.1598716,
+    "Exit": 0,
+    "Output": "ACDB973569BE265005A3023C84D1958F88149CF26702FD2BAC68315587997B38"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder_v1",
+    "Image": "generated",
+    "Sha256": "A2170BE46CCD715D96154811D7088147B0161DA357D14BCCB983C9150198B8AD",
+    "Seconds": 0.1837787,
+    "Exit": 0,
+    "Output": "ACDB973569BE265005A3023C84D1958F88149CF26702FD2BAC68315587997B38"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder_v2",
+    "Image": "original",
+    "Sha256": "D9167A144CD2D80E0DCC4D894BCD3906CE78F3759029CEE604760F82B36E8D39",
+    "Seconds": 0.1517925,
+    "Exit": 0,
+    "Output": "C8849B3688A70EFAEBA64C6C28D2679DF3282BFF886FD1294817945348389AF9"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder_v2",
+    "Image": "generated",
+    "Sha256": "69ACA52C29367C94F646EF7514B658B9D5F818E5965C13375BDC64903DDF7287",
+    "Seconds": 0.1627963,
+    "Exit": 0,
+    "Output": "C8849B3688A70EFAEBA64C6C28D2679DF3282BFF886FD1294817945348389AF9"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder_v3",
+    "Image": "original",
+    "Sha256": "B2F6B00370CE2E6A512F61823ECB3BEB42574A89090F630C68AFD20A3A0E47BD",
+    "Seconds": 0.1586213,
+    "Exit": 0,
+    "Output": "1F29EBAA7D9B6E9BDB36535940EAE4A8F8AEFCC606BA3A891C6B6EEF0051C941"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder_v3",
+    "Image": "generated",
+    "Sha256": "6B430C0C38FBF67503DCC2DF110C6F6B9A6176A2FFD3B390D6FE80BF808BB643",
+    "Seconds": 0.1580963,
+    "Exit": 0,
+    "Output": "1F29EBAA7D9B6E9BDB36535940EAE4A8F8AEFCC606BA3A891C6B6EEF0051C941"
+  }
+]

@@ -22993,6 +22993,48 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongBranchCells = "Move allocation below the shared cons decision and rematerialize only proven constants.";
+
+    private static void VerifyBranchCells()
+    {
+        const string source = """
+            -module(branch_cells).
+            -export([run/2,simple/2,fixed/1,plain/2]).
+            run({packet,V},C) -> run(V,C);
+            run([X],C) -> [first(X,C)];
+            run([X|Xs],C) -> [first(X,C),second(Xs,C)].
+            simple({box,V},C) -> simple(V,C);
+            simple([X|Xs],C) -> [first(X,C),second(Xs,C)].
+            fixed(Xs) -> run_fixed(Xs,[]).
+            run_fixed({packet,V},C) -> run_fixed(V,C);
+            run_fixed([X],C) -> [first(X,C)];
+            run_fixed([X|Xs],C) -> [first(X,C),second(Xs,C)].
+            plain([X],C) -> [first(X,C)];
+            plain([X|Xs],C) -> [first(X,C),second(Xs,C)].
+            first(X,C) -> put(order,[first|get(order)]),{X,C}.
+            second(X,C) -> put(order,[second|get(order)]),{X,C}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "branch_cells.erl"));
+        var body = Body("run");
+        if (!body.Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0, 2])
+            || body.Count(op => Opcode(op) == TrimFrame) != 1
+            || !Body("run_fixed").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([0, 1])
+            || !Body("simple").Where(op => Opcode(op) == Allocate).Select(op => Value(Items(op, "Operands").First())).SequenceEqual([2]))
+        {
+            throw new InvalidOperationException(WrongBranchCells);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongBranchCells);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -30743,6 +30785,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyDispatchCycles();
         VerifyCaptureOrigins();
         VerifyBranchFields();
+        VerifyBranchCells();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();

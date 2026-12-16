@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+N=asn1_NOVALUE,
+V=lists:last(atom_to_list(M))-$0,
+F=fun(Items) ->
+ R={actionReplies,Items},
+ T=case V of 3 -> {'TransactionReply',765,N,R,N,N};_ -> {'TransactionReply',765,N,R} end,
+ Msg={'MegacoMessage',N,{'Message',V,{domainName,{'DomainName',"abc",N}},{transactions,[{transactionReply,T}]}}},
+ {ok,B}=M:encode_message([],Msg),true=is_binary(B),{_,_}=binary:match(B,<<"765">>),{_,_}=binary:match(B,<<"331">>),B end,
+A={'ActionReply',331,N,N,[]},D={'ActionReply',442,N,N,[]},
+One=F([A]),Two=F([A,D]), Wrapped=F({'TransactionReply_transactionResult_actionReplies',[A,D]}),
+nomatch=binary:match(One,<<"442">>),{_,_}=binary:match(Two,<<"442">>),Two=Wrapped,
+{error,bad_megaco_message}=M:encode_message([],wrong),
+io:format("~w ~w~n",[One,Two]),halt().

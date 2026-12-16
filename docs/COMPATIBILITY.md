@@ -1,5 +1,7 @@
 # Compatibility overview
 
+Part 2514 checks the following behavior. The isolated fixture covers improper lists, argument order, constant and unknown contexts, bad tags and empty input. Each release pair executed encode_message/2 with singleton and repeated action replies, tagged reentry and malformed input. OTP v1 and v2 require an error descriptor for this empty command list. Both parent and oracle rejected the initial v3-only record shape. The corrected input repeats just those four pairs. [Validation](validation/part-2514-cons-arms/README.md).
+
 Part 2513 checks the following behavior. The isolated fixture checks the error edge, side effect order and extra literal arguments. All six text encoder pairs ran encode_message/2 with plain and port-qualified names, optional error text, preserved output bytes and a malformed message. [Validation](validation/part-2513-projected-arms/README.md).
 
 Part 2512 checks the following behavior. The isolated fixture checks a positional argument and tuple-bound callback, a branch-specific tuple match, a failure alternative and a direct capture with no tuple. Separate VMs loaded all eight release pairs. Public calls verify argument order for tls_socket, megaco and mnesia_index. [Validation](validation/part-2512-projection-captures/README.md).

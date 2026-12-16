@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=branch_cells,{module,M}=code:load_abs(filename:rootname(File)),
+put(order,[]),[{a,c}]=M:run({packet,[a]},c),[first]=erase(order),
+put(order,[]),[{a,c},{[b],c}]=M:run([a,b],c),[second,first]=erase(order),
+put(order,[]),[{x,c},{y,c}]=M:simple({box,[x|y]},c),[second,first]=erase(order),
+put(order,[]),[{x,[]},{[y],[]}]=M:fixed([x,y]),[second,first]=erase(order),
+{'EXIT',{function_clause,_}}=catch M:run({other,[a]},c),{'EXIT',{function_clause,_}}=catch M:plain([],c),undefined=get(order),
+io:format("ok~n"),halt().

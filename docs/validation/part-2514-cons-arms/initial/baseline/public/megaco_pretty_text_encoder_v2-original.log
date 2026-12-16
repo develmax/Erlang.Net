@@ -1,0 +1,17 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=list_to_atom(filename:basename(File,".beam")),code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+N=asn1_NOVALUE,
+V=lists:last(atom_to_list(M))-$0,
+F=fun(Items) ->
+ R={actionReplies,Items},
+ T=case V of 3 -> {'TransactionReply',765,N,R,N,N};_ -> {'TransactionReply',765,N,R} end,
+ Msg={'MegacoMessage',N,{'Message',V,{domainName,{'DomainName',"abc",N}},{transactions,[{transactionReply,T}]}}},
+ {ok,B}=M:encode_message([],Msg),true=is_binary(B),{_,_}=binary:match(B,<<"765">>),{_,_}=binary:match(B,<<"331">>),B end,
+A={'ActionReply',331,N,N,[]},D={'ActionReply',442,N,N,[]},
+One=F([A]),Two=F([A,D]), Wrapped=F({'TransactionReply_transactionResult_actionReplies',[A,D]}),
+nomatch=binary:match(One,<<"442">>),{_,_}=binary:match(Two,<<"442">>),Two=Wrapped,
+{error,bad_megaco_message}=M:encode_message([],wrong),
+io:format("~w ~w~n",[One,Two]),halt().
+
+Runtime terminating during boot ({{badmatch,{error,{function_clause,[{megaco_pretty_text_encoder_v2,do_enc_ActionReply,[asn1_NOVALUE,asn1_NOVALUE,[],"	"],[{file,"megaco_text_gen_v2.hrl"},{line,553}]},{megaco_pretty_text_encoder_v2,enc_ActionReply,2,[{file,"megaco_text_gen_v2.hrl"},{line,549}]},{megaco_pretty_text_encoder_v2,enc_TransactionReply_transactionResult_actionReplies,2,[{file,"megaco_text_gen_v2.hrl"},{line,475}]},{megaco_pretty_text_encoder_v2,enc_TransactionReply,2,[{file,"megaco_text_gen_v2.hrl"},{line,433}]},{megaco_pretty_text_encoder_v2,'-enc_Message_messageBody_transactions/2-lc$^0/1-0-',2,[{file,"megaco_text_gen_v2.hrl"},{line,156}]},{megaco_pretty_text_encoder_v2,enc_Message,2,[{file,"megaco_text_gen_v2.hrl"},{line,133}]},{megaco_pretty_text_encoder_v2,enc_MegacoMessage,2,[{file,"megaco_text_gen_v2.hrl"},{line,49}]},{megaco_pretty_text_encoder_v2,encode_message,2,[{file,"megaco_pretty_text_encoder_v2.erl"},{line,55}]}]}}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/beam-parity-local-20261216/part-2515/baseline/public/megaco_pretty_text_encoder_v2-original.log.dump...done

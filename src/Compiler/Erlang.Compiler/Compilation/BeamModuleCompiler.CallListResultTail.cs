@@ -2652,40 +2652,40 @@ internal sealed partial class BeamModuleCompiler
             if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
                 || owner.IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
                 || function.Clauses is not [
-                {
-                    Guard: null, Patterns: [Pattern.Variable map],
-                    Body: Expr.Sequence
                     {
-                        Items: [
-                        Expr.Match
+                        Guard: null, Patterns: [Pattern.Variable map],
+                        Body: Expr.Sequence
                         {
-                            Pattern: Pattern.Variable alternatives, Value: Expr.Case
+                            Items: [
+                        Expr.Match
                             {
-                                Value: Expr.Call selector, Clauses: [
-                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
-                                { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
-                            } choice
-                        },
+                                Pattern: Pattern.Variable alternatives, Value: Expr.Case
+                                {
+                                    Value: Expr.Call selector, Clauses: [
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom a }], Body: var first },
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom b }], Body: var second }]
+                                } choice
+                            },
                         Expr.Match { Pattern: Pattern.Variable option, Value: Expr.Call get },
                         Expr.Binary
-                        {
-                            Operator: ErlangOperators.Append,
-                            Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
-                            Right: Expr.ListComprehension
                             {
-                                Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
-                                Qualifiers: [ComprehensionQualifier.Filter
+                                Operator: ErlangOperators.Append,
+                                Left: Expr.List { Items: [Expr.Tuple { Items: [Expr.Literal tag, Expr.Call read] }], Tail: Expr.Variable tail },
+                                Right: Expr.ListComprehension
                                 {
-                                    Expression: Expr.Binary
+                                    Items: [Expr.Tuple { Items: [Expr.Literal key, Expr.Variable item] }],
+                                    Qualifiers: [ComprehensionQualifier.Filter
                                     {
-                                        Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
-                                        Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
-                                    }
-                                }]
-                            }
-                        }]
-                    }
-                }]
+                                        Expression: Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.NumericNotEqual or ErlangOperators.ExactNotEqual,
+                                            Left: Expr.Variable tested, Right: Expr.Literal { Value: Atom excluded }
+                                        }
+                                    }]
+                                }
+                            }]
+                        }
+                    }]
                 || !DistinctBindings(map, alternatives, option) || a.Name == b.Name || tail.Name != alternatives.Name
                 || item.Name != option.Name || tested.Name != option.Name
                 || !IsBoundMapRead(selector, map.Name) || !IsBoundMapRead(get, map.Name) || !IsBoundMapRead(read, map.Name)
@@ -3446,30 +3446,226 @@ internal sealed partial class BeamModuleCompiler
             );
         }
 
-        private void EmitProjectedListArm(ProjectedListArm arm)
+        private bool TryEmitProjectedConsArms(FunctionDefinition function, int failure)
         {
-            // Only the second call needs its arguments across the first.
-            // Retire one slot once those arguments are restored and use the
-            // other for the first result until list construction.
-            int saved = arm.Second is null ? 0 : 2;
-            EmitFrameAllocation(3, saved);
-            if (arm.Second is not null)
+            if (function.Clauses is not { Count: >= 1 and <= 3 } rows
+                || rows[^1] is not
+                {
+                    Guard: null,
+                    Patterns: [
+                        Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail },
+                        Pattern.Variable context
+                    ],
+                    Body: Expr.List list
+                }
+                || !DistinctBindings(head, tail, context)
+                || ReadProjectedListArm(
+                    list,
+                    head,
+                    context,
+                    tail
+                ) is not { } pair)
             {
-                SaveOutgoingX(0, 0);
-                SaveOutgoingX(1, 1);
+                return false;
             }
 
-            owner.EmitOrderedTailMoves([(0, 2)], arm.Arguments);
+            // Distinct constructor classes can be selected in Core order.
+            // Keep the original argument intact along the non-cons edge.
+            int index = 0;
+            Atom? tag = null;
+            Expr.Call? relay = null;
+            if (rows[0] is
+                {
+                    Guard: null,
+                    Patterns: [
+                        Pattern.Tuple { Items: [Pattern.Literal { Value: Atom key }, Pattern.Variable payload] },
+                        Pattern.Variable state
+                    ],
+                    Body: Expr.Call { Module: null, DynamicRemote: false } recur
+                }
+                && recur.Function == function.Name && DistinctBindings(payload, state)
+                && MatchesVariables(recur.Arguments, payload, state))
+            {
+                tag = key;
+                relay = recur;
+                index++;
+            }
+
+            bool empty = false;
+            ProjectedListArm? single = null;
+            if (index < rows.Count - 1)
+            {
+                if (rows[index] is { Guard: null, Patterns: [var nil, Pattern.Variable _], Body: var result }
+                    && IsEmptyListPattern(nil) && ReadLocalSingletonArgument(result) is Nil)
+                {
+                    empty = true;
+                }
+                else if (rows[index] is
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: null }, Pattern.Variable env],
+                    Body: Expr.List body
+                } && DistinctBindings(item, env))
+                {
+                    single = ReadProjectedListArm(
+                        body,
+                        item,
+                        env,
+                        null
+                    );
+                }
+
+                if (!empty && single is null)
+                {
+                    return false;
+                }
+
+                index++;
+            }
+
+            if (index != rows.Count - 1)
+            {
+                return false;
+            }
+
+            // A direct relay preserves the incoming context. Every other
+            // invocation must prove the same literal before Y can be omitted.
+            Term? literal = null;
+            if (!HasClosedRelayedInputs(function, 1, Accept))
+            {
+                literal = null;
+            }
+
+            int other = tag is null && !empty ? failure : Label();
+            owner.EmitNonemptyList(0, other);
+            if (single is not null)
+            {
+                int many = Label();
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    2,
+                    XRegisterTag,
+                    0
+                );
+                owner.EmitNilTest(XRegisterTag, 0, many);
+                EmitProjectedListArm(single);
+                Mark(many);
+            }
+
+            EmitProjectedListArm(pair, single is null, literal);
+            if (other != failure)
+            {
+                Mark(other);
+            }
+
+            if (tag is not null)
+            {
+                int nilCase = empty ? Label() : failure;
+                if (empty)
+                {
+                    owner.Op(IsTuple, LabelTag, nilCase);
+                    owner.Operand(XRegisterTag, 0);
+                }
+
+                EmitDetailRecordTest(
+                    0,
+                    2,
+                    tag,
+                    failure,
+                    empty ? TupleTypeBits : 0
+                );
+                owner.EmitTuplePart(0, 1, 0);
+                EmitTailLocal(owner.LocalCallTarget(function.Name, 2, entries[(function.Name, 2)]), 2, null);
+                if (empty)
+                {
+                    Mark(nilCase);
+                }
+            }
+
+            if (empty)
+            {
+                owner.EmitNilTest(XRegisterTag, 0, failure);
+                owner.instructions.WriteByte(Return);
+            }
+
+            return true;
+
+            bool Accept(FunctionDefinition caller, Expr.Call call, int column)
+            {
+                if (ReferenceEquals(call, relay))
+                {
+                    return true;
+                }
+
+                if (ReadLocalSingletonArgument(call.Arguments[column]) is not { } value
+                    || literal is not null && !literal.Equals(value))
+                {
+                    return false;
+                }
+
+                literal = value;
+
+                return true;
+            }
+        }
+
+        private void EmitProjectedListArm(ProjectedListArm arm, bool splitInFrame = false, Term? knownContext = null)
+        {
+            // A length test consumes the tail before frame placement.
+            // Otherwise split directly into the call and continuation slots.
+            int saved = arm.Second is null ? 0 : knownContext is null ? 2 : 1;
+            EmitFrameAllocation(splitInFrame ? 2 : 3, saved);
+            if (splitInFrame)
+            {
+                if (knownContext is null)
+                {
+                    SaveOutgoingX(1, 1);
+                }
+
+                owner.EmitListParts(
+                    0,
+                    XRegisterTag,
+                    0,
+                    YRegisterTag,
+                    0
+                );
+                owner.EmitOrderedTailMoves([], arm.Arguments);
+            }
+            else
+            {
+                if (arm.Second is not null)
+                {
+                    SaveOutgoingX(0, 0);
+                    if (knownContext is null)
+                    {
+                        SaveOutgoingX(1, 1);
+                    }
+                }
+
+                owner.EmitOrderedTailMoves([(0, 2)], arm.Arguments);
+            }
+
             var prior = EmitBranchCall(arm.First, location);
             if (arm.Second is { } second)
             {
-                ReloadOutgoingY(0, 2);
-                ReloadOutgoingY(1, 1);
-                SaveOutgoingX(0, 1);
-                TrimConsumedInput(1);
-                owner.MoveToX0(XRegisterTag, 2);
+                if (knownContext is null)
+                {
+                    ReloadOutgoingY(0, 2);
+                    ReloadOutgoingY(1, 1);
+                    SaveOutgoingX(0, 1);
+                    TrimConsumedInput(1);
+                    owner.MoveToX0(XRegisterTag, 2);
+                    saved--;
+                }
+                else
+                {
+                    owner.Op(Swap, YRegisterTag, 0);
+                    owner.Operand(XRegisterTag, 0);
+                    owner.EmitConstant(knownContext, 1);
+                }
+
                 EmitBranchCall(second, prior);
-                saved--;
             }
 
             owner.Op(TestHeap, BeamWire.UnsignedTag, arm.Prefix.Length * ConsHeapWords);
@@ -3515,7 +3711,8 @@ internal sealed partial class BeamModuleCompiler
             {
                 1 => TryEmitListResultDispatch(function) || recursiveClosure is null &&
                     (TryEmitConsCallArms(function, failure) || TryEmitConstantCallChain(function)),
-                2 when recursiveClosure is null => TryEmitProjectedListArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),
+                2 when recursiveClosure is null => TryEmitProjectedListArms(function, failure)
+                    || TryEmitProjectedConsArms(function, failure) || TryEmitRecordUnpackDispatch(function, failure),
                 _ => false
             };
         }

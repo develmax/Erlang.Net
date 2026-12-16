@@ -1,0 +1,101 @@
+{
+  "megaco_compact_text_encoder_v1": {
+    "total": 200,
+    "equal": 66,
+    "old": 64,
+    "gained": [
+      "enc_TerminationAudit/2",
+      "enc_observedEventsDescriptors/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_eventSpecs/2",
+      "enc_observedEventsDescriptors/2"
+    ]
+  },
+  "megaco_compact_text_encoder_v2": {
+    "total": 224,
+    "equal": 81,
+    "old": 79,
+    "gained": [
+      "enc_TerminationAudit/2",
+      "enc_observedEventsDescriptors/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_eventSpecs/2",
+      "enc_observedEventsDescriptors/2"
+    ]
+  },
+  "megaco_compact_text_encoder_v3": {
+    "total": 264,
+    "equal": 100,
+    "old": 98,
+    "gained": [
+      "enc_TerminationAudit/2",
+      "enc_observedEvents/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_eventSpecs/2",
+      "enc_observedEvents/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v1": {
+    "total": 200,
+    "equal": 63,
+    "old": 60,
+    "gained": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_observedEventsDescriptors/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_eventSpecs/2",
+      "enc_observedEventsDescriptors/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v2": {
+    "total": 225,
+    "equal": 75,
+    "old": 72,
+    "gained": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_observedEventsDescriptors/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_eventSpecs/2",
+      "enc_observedEventsDescriptors/2"
+    ]
+  },
+  "megaco_pretty_text_encoder_v3": {
+    "total": 264,
+    "equal": 93,
+    "old": 90,
+    "gained": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_observedEvents/2"
+    ],
+    "lost": [],
+    "changed": [
+      "enc_TerminationAudit/2",
+      "enc_TransactionReply_transactionResult_actionReplies/2",
+      "enc_eventSpecs/2",
+      "enc_observedEvents/2"
+    ]
+  }
+}
