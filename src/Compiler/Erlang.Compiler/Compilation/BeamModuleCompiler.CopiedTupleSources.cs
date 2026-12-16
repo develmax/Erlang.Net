@@ -177,7 +177,8 @@ internal sealed partial class BeamModuleCompiler
     // cannot overwrite an X input. Stop at the first other instruction.
     private byte[]? ScheduleCopiedTupleInputs(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(GetTupleElement)
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            || !(code.Span.Contains(GetTupleElement) || code.Span.Contains(IsNil) || code.Span.Contains(IsNonemptyList))
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
         {
             return null;
@@ -187,6 +188,29 @@ internal sealed partial class BeamModuleCompiler
         int copied = 0;
         for (int index = 1; index + 1 < body.Count; index++)
         {
+            // prefer_xregs runs on the final copy intervals. Earlier frame
+            // planning still needs to see the use of the stack home.
+            if (body[index] is
+                {
+                    Definition.Opcode: IsNil or IsNonemptyList,
+                    Operands: [{ Kind: BeamOperandParameters.Label } failure, var list]
+                }
+                && body[index - 1] is
+                {
+                    Definition.Opcode: Move,
+                    Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null } live,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } spill]
+                }
+                && SameProjectionRegister(list, spill))
+            {
+                output.Write(code.Span[copied..body[index].Offset]);
+                output.WriteByte((byte)body[index].Definition.Opcode);
+                BeamCompactWriter.Write(output, LabelTag, failure.Value);
+                WriteMapJoinOperand(output, live with { TypeIndex = list.TypeIndex });
+                copied = body[index + 1].Offset;
+                continue;
+            }
+
             if (body[index] is not
                 {
                     Definition.Opcode: GetTupleElement,

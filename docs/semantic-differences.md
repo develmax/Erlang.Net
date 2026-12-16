@@ -1,5 +1,7 @@
 # Semantic differences
 
+Part 2483. insert_notifs/2 now matches in the normalized comparison. [Validation](validation/part-2483-saved-list-tests/README.md).
+
 Part 2482. '-insert_notifs/2-lc$^0/1-0-'/1 now matches in the normalized comparison. [Validation](validation/part-2482-filtered-rows/README.md).
 
 Part 2481. confirm/2 now matches in the normalized comparison. [Validation](validation/part-2481-joined-choices/README.md).

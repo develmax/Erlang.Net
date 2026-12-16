@@ -1,0 +1,5 @@
+[File]=init:get_plain_arguments(),M=saved_list_tests,{module,M}=code:load_abs(filename:rootname(File)),
+L=[{item,one},bad,{item,two}],R={probe,[{item,one},{item,two}]},
+none=M:run([],probe),started=erase(probe),R=M:run(L,probe),used=erase(probe),
+none=M:changed([],probe),used=erase(probe),R=M:changed(L,probe),used=erase(probe),
+{'EXIT',{{bad_generator,tail},_}}=(catch M:run([a|tail],probe)),io:format("ok~n"),halt().

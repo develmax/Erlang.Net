@@ -1,0 +1,2 @@
+[File]=init:get_plain_arguments(),M=dbg_iserver,code:unstick_mod(M),{module,M}=code:load_abs(filename:rootname(File)),
+{ok,unchanged}=M:code_change(v1,unchanged,[]),{'EXIT',{function_clause,_}}=(catch M:init(invalid)),io:format("ok~n"),halt().

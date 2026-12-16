@@ -21706,6 +21706,49 @@ internal static class BeamCallArgumentKillsChecks
         }
     }
 
+    private const string WrongSavedListTests = "Prefer the immediate register for an empty list test but respect intervening calls.";
+
+    private static void VerifySavedListTests()
+    {
+        const string source = """
+            -module(saved_list_tests).
+            -export([run/2,changed/2]).
+            -record(item,{id}).
+            run(L,K) ->
+                put(K,started),
+                Items = [I || I <- L,is_record(I,item)],
+                case Items of
+                    [] -> none;
+                    _ -> put(K,used), finish(Items,K)
+                end.
+            changed(L,K) ->
+                Items = [I || I <- L,is_record(I,item)],
+                put(K,used),
+                case Items of [] -> none; _ -> finish(Items,K) end.
+            finish(Is,K) -> {K,Is}.
+            """;
+        var code = Code(CodeGeneration.CompileBeamModule(source, "saved_list_tests.erl"));
+        var body = Body("run");
+        if (!body.Any(op => Opcode(op) == IsNil
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "x"
+                && Value(Items(op, "Operands").Last()) == 0)
+            || !Body("changed").Any(op => Opcode(op) == IsNil
+                && (string)Property(Items(op, "Operands").Last(), "Kind") == "y"))
+        {
+            throw new InvalidOperationException(WrongSavedListTests);
+        }
+
+        object[] Body(string name)
+        {
+            var fn = Items(code, "Functions").SingleOrDefault(item => (string)Property(item, "Name") == name)
+                ?? throw new InvalidOperationException(WrongSavedListTests);
+            int first = (int)Property(fn, "FirstInstructionIndex");
+            int end = (int)Property(fn, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(first).Take(end - first).ToArray();
+        }
+    }
+
     private const string WrongRowGenerators = "Lift nested generators into two loops and keep the outer remainder live across mapped calls.";
 
     private static void VerifyRowGenerators()
@@ -29425,6 +29468,7 @@ internal static class BeamCallArgumentKillsChecks
         VerifyCarriedMapping();
         VerifyJoinedChoices();
         VerifyFilteredRows();
+        VerifySavedListTests();
         VerifyRowGenerators();
         VerifyMonitorColumns();
         VerifySendLifetimes();
