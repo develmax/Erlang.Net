@@ -1,0 +1,44 @@
+{
+  "ct_proper_ext": {
+    "total": 28,
+    "equal": 25,
+    "old": 18,
+    "gained": [
+      "'-distribute/2-lc$^0/1-0-'/1",
+      "'-distribute_1/2-lc$^0/1-0-'/1",
+      "'-existing_atom/1-fun-0-'/1",
+      "distribute_1/2",
+      "get_existing_atom/1",
+      "pick_type/1",
+      "rand_int0/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-distribute/2-lc$^0/1-0-'/1",
+      "'-distribute_1/2-lc$^0/1-0-'/1",
+      "'-existing_atom/1-fun-0-'/1",
+      "distribute_1/2",
+      "get_existing_atom/1",
+      "pick_type/1",
+      "rand_int0/1"
+    ]
+  },
+  "snmp_shadow_table": {
+    "total": 13,
+    "equal": 8,
+    "old": 4,
+    "gained": [
+      "delete_all/2",
+      "table_func/2",
+      "table_func/4",
+      "verify/4"
+    ],
+    "lost": [],
+    "changed": [
+      "delete_all/2",
+      "table_func/2",
+      "table_func/4",
+      "verify/4"
+    ]
+  }
+}

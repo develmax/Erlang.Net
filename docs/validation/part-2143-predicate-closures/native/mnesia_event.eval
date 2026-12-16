@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=mnesia_event,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,S}=M:init([]),E={mnesia_system_event,{mnesia_checkpoint_activated,ok}},{ok,S}=M:handle_info(E,S),{ok,ok,S}=M:handle_call(E,S),{ok,S1}=M:handle_event({mnesia_system_event,{mnesia_up,peer}},S),true=S1=/=S,{error,{badrecord,no}}=Reason(fun()->M:handle_event({mnesia_system_event,{mnesia_up,peer}},no) end),
+io:format("ok ~p~n",[M]),halt().

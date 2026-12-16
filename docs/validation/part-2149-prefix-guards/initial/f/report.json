@@ -1,0 +1,24 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 1,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\http_util.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_lib\\http_util.erl",
+      "Detail": "Original length 13416, generated length 13416. Type 20-\u003E19",
+      "FirstDifferentByte": 13395
+    },
+    {
+      "Beam": "lib\\public_key-1.21.7\\ebin\\pubkey_pem.beam",
+      "Status": "Equal",
+      "Source": "lib\\public_key-1.21.7\\src\\pubkey_pem.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

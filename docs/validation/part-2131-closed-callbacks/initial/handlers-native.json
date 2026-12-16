@@ -1,0 +1,76 @@
+[
+  "Error! Failed to eval: [File]=init:get_plain_arguments(), M=atomics,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 4000->halt(9) end end),",
+  "Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,",
+  "A=M:new(2,[{signed,false},{signed,true}]),ok=M:put(A,1,8),ok=M:sub(A,1,5),1=M:sub_get(A,1,2),badarg=Reason(fun()->M:new(1,[invalid]) end),badarg=Reason(fun()->M:new(1,[{signed,maybe}]) end),badarg=Reason(fun()->M:new(1,[{signed,true}|bad]) end),badarg=Reason(fun()->M:sub(A,3,1) end),badarith=Reason(fun()->M:sub(A,1,bad) end),",
+  {
+    "Module": "atomics",
+    "Image": "original",
+    "Sha256": "A683CBAC5176D979720C771C47908AEFE07252E9492EAF4940B81AA956FE2619",
+    "Seconds": 0.3415288,
+    "Exit": 1,
+    "Output": "FCEA054A88088C7F1ECD1174AA0C33B660F38FB74E4829C62900307FD495E4D5"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(), M=atomics,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 4000->halt(9) end end),",
+  "Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,",
+  "A=M:new(2,[{signed,false},{signed,true}]),ok=M:put(A,1,8),ok=M:sub(A,1,5),1=M:sub_get(A,1,2),badarg=Reason(fun()->M:new(1,[invalid]) end),badarg=Reason(fun()->M:new(1,[{signed,maybe}]) end),badarg=Reason(fun()->M:new(1,[{signed,true}|bad]) end),badarg=Reason(fun()->M:sub(A,3,1) end),badarith=Reason(fun()->M:sub(A,1,bad) end),",
+  {
+    "Module": "atomics",
+    "Image": "generated",
+    "Sha256": "A683CBAC5176D979720C771C47908AEFE07252E9492EAF4940B81AA956FE2619",
+    "Seconds": 0.3069587,
+    "Exit": 1,
+    "Output": "FCEA054A88088C7F1ECD1174AA0C33B660F38FB74E4829C62900307FD495E4D5"
+  },
+  {
+    "Module": "raw_file_io",
+    "Image": "original",
+    "Sha256": "4AD9E66184E4DC747E08CCE880DE2B0E8A503023CD34B63BAD90F30FDA4700B8",
+    "Seconds": 0.1781217,
+    "Exit": 0,
+    "Output": "D2B17E916780A9CB3B187C0E00E93B735331D1E25A2DF0BF321C2A0E51D90934"
+  },
+  {
+    "Module": "raw_file_io",
+    "Image": "generated",
+    "Sha256": "4AD9E66184E4DC747E08CCE880DE2B0E8A503023CD34B63BAD90F30FDA4700B8",
+    "Seconds": 0.148966,
+    "Exit": 0,
+    "Output": "D2B17E916780A9CB3B187C0E00E93B735331D1E25A2DF0BF321C2A0E51D90934"
+  },
+  {
+    "Module": "ct_hooks_lock",
+    "Image": "original",
+    "Sha256": "85FA778B9EBF3D0FF55F0CE809484143DB47359E781817975D724E6F9BD883AF",
+    "Seconds": 0.1604828,
+    "Exit": 0,
+    "Output": "3C3C3C2F452D1429905D2C81DFFF418801CF0946C356C0D86007C66C91B7DD6F"
+  },
+  {
+    "Module": "ct_hooks_lock",
+    "Image": "generated",
+    "Sha256": "E238584513563C5715B1C08C327422E9864439F603716D2125F1FF1F423F05CA",
+    "Seconds": 0.1540382,
+    "Exit": 0,
+    "Output": "3C3C3C2F452D1429905D2C81DFFF418801CF0946C356C0D86007C66C91B7DD6F"
+  },
+  {
+    "Module": "callback_flow",
+    "Image": "original",
+    "Sha256": "E2E24A5C9FFD585896216D1C5EECA61F6FA3C683E266945D08A94383A3E35CC1",
+    "Seconds": 0.1817761,
+    "Exit": 0,
+    "Output": "5CD9E3B2CDCD39838371738CFFB54F279B246EB53D15A02D8E9A1660AFEDB563"
+  },
+  {
+    "Module": "callback_flow",
+    "Image": "generated",
+    "Sha256": "006B233B4C1F2B6BA0E0AF0796DB48BBB8B5414F4F7B19F1D71265A596640C89",
+    "Seconds": 0.1485249,
+    "Exit": 0,
+    "Output": "5CD9E3B2CDCD39838371738CFFB54F279B246EB53D15A02D8E9A1660AFEDB563"
+  }
+]

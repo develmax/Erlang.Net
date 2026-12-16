@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots: System.InvalidOperationException: The catch slot can be reused only after leaving catch. Retain the three cleanup inputs.
+   at Erlang.Tests.BeamCallArgumentKillsChecks.VerifyProtectedArgumentRows() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 8831
+   at Erlang.Tests.BeamCallArgumentKillsChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamCallArgumentKillsChecks.cs:line 9221
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed

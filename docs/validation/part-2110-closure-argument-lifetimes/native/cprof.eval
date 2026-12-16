@@ -1,0 +1,6 @@
+[Image] = init:get_plain_arguments(),
+{module,cprof} = code:load_abs(filename:rootname(Image)),
+{0,[]} = cprof:analyse(1),
+{lists,0,[]} = cprof:analyse(lists,1),
+{lists,0,[]} = cprof:analyse(lists),
+io:format("~p~n",[{cprof,ok}]),halt().

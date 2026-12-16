@@ -1,0 +1,8 @@
+[Image] = init:get_plain_arguments(),
+{module,diameter_etcp} = code:load_abs(filename:rootname(Image)),
+Parent = self(), Ref = make_ref(),
+{Worker,Mon} = spawn_monitor(fun() -> Parent ! {result,self(),diameter_etcp:acceptor(Parent,Ref,Parent)} end),
+receive {accept,Worker} -> ok after 5000 -> error(no_accept) end,
+receive {result,Worker,accept} -> ok after 5000 -> error(no_result) end,
+receive {'DOWN',Mon,process,Worker,normal} -> ok after 5000 -> error(no_down) end,
+io:format("~w~n",[{accept,accept,normal}]), halt().

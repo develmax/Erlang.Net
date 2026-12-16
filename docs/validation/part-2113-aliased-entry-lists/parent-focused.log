@@ -1,0 +1,7 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/projects-checked-entry-list-directly-into-call-frame: System.InvalidOperationException: A direct list projection must preserve the preceding and outgoing argument values.
+   at Erlang.Tests.BeamProjectedEntryListFrameChecks.CheckReusedListInput() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamProjectedEntryListFrameChecks.cs:line 93
+   at Erlang.Tests.BeamProjectedEntryListFrameChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamProjectedEntryListFrameChecks.cs:line 66
+   at Program.<>c.<<Main>$>b__0_475() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 13895
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+0/1 passed

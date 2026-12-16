@@ -180,7 +180,7 @@ internal sealed partial class BeamModuleCompiler
             Mark(tail);
             Load(middleSlot, 1);
             Load(leftSlot);
-            EmitFramedLocalTail(recur.Arguments.Count, entry);
+            EmitFramedLocalTail(recur, entry);
 
             return true;
         }

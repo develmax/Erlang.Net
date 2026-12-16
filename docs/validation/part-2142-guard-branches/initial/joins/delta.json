@@ -1,0 +1,136 @@
+{
+  "cerl_clauses": {
+    "total": 16,
+    "equal": 9,
+    "old": 8,
+    "gained": [
+      "eval_guard/1"
+    ],
+    "lost": [],
+    "changed": [
+      "eval_guard/1"
+    ]
+  },
+  "dialyzer_clean_core": {
+    "total": 14,
+    "equal": 12,
+    "old": 8,
+    "gained": [
+      "clean/1",
+      "clean_clause/1",
+      "clean_letrec/1",
+      "is_raising_body/1"
+    ],
+    "lost": [],
+    "changed": [
+      "clean/1",
+      "clean_clause/1",
+      "clean_letrec/1",
+      "is_raising_body/1"
+    ]
+  },
+  "edoc_refs": {
+    "total": 24,
+    "equal": 24,
+    "old": 16,
+    "gained": [
+      "abs_uri/2",
+      "app_ref/2",
+      "get_docgen_link/1",
+      "get_uri/2",
+      "module_absref/2",
+      "module_ref/2",
+      "to_label/1",
+      "to_string/1"
+    ],
+    "lost": [],
+    "changed": [
+      "abs_uri/2",
+      "app_ref/2",
+      "get_docgen_link/1",
+      "get_uri/2",
+      "module_absref/2",
+      "module_ref/2",
+      "to_label/1",
+      "to_string/1"
+    ]
+  },
+  "erl_bits": {
+    "total": 15,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "os_sup": {
+    "total": 23,
+    "equal": 22,
+    "old": 18,
+    "gained": [
+      "cmd_str/3",
+      "init2/0",
+      "init3/1",
+      "param_type/2"
+    ],
+    "lost": [],
+    "changed": [
+      "cmd_str/3",
+      "init2/0",
+      "init3/1",
+      "param_type/2"
+    ]
+  },
+  "snmpa_get_lib": {
+    "total": 16,
+    "equal": 16,
+    "old": 10,
+    "gained": [
+      "'-delete_prefixes/2-lc$^0/1-0-'/2",
+      "dbg_apply/3",
+      "split_vbs/3",
+      "split_vbs_gb/3",
+      "split_vbs_view/2",
+      "split_vbs_view/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-delete_prefixes/2-lc$^0/1-0-'/2",
+      "dbg_apply/3",
+      "split_vbs/3",
+      "split_vbs_gb/3",
+      "split_vbs_view/2",
+      "split_vbs_view/4"
+    ]
+  },
+  "snmp_mini_mib": {
+    "total": 12,
+    "equal": 12,
+    "old": 6,
+    "gained": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ],
+    "lost": [],
+    "changed": [
+      "aliasname/2",
+      "aliasname/3",
+      "load_mib/1",
+      "make_mini_mib_elem/1",
+      "oid/2",
+      "remove_dubbletts/1"
+    ]
+  },
+  "sys_core_prepare": {
+    "total": 6,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

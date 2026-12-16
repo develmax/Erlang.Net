@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Equal": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\parsetools-2.8\\ebin\\yeccparser.beam",
+      "Status": "Equal",
+      "Source": "lib\\parsetools-2.8\\src\\yeccparser.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_b64Bin.beam",
+      "Status": "Equal",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_b64Bin.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

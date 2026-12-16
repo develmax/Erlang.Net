@@ -11,16 +11,21 @@ internal static class BeamZippedListHelperChecks
     internal const string TestName = "compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper";
     private const string Module = "beam_zipped_list_helper";
     private const string Helper = "-zip/2-zlc$^0/2-0-";
+    private const string TupleHelper = "-tuple_rows/2-zlc$^0/2-0-";
     private const string FilteredHelper = "-filtered/2-zlc$^0/2-0-";
     private const string WrongLayout = "Expected the zipped helper to retain only the mapped head across recursion.";
     private const string WrongValue = "The zipped helper changed the result, mapper order, or failing suffixes.";
     private const string Source = """
         -module(beam_zipped_list_helper).
-        -export([zip/2, filtered/2]).
+        -export([zip/2, filtered/2, tuple_rows/2]).
         zip(Left, Right) ->
             [map_pair(A, B) || A <- Left && B <- Right].
         filtered(Left, Right) ->
             [map_pair(A, B) || A <- Left && B <- Right, A =/= B].
+        tuple_rows(Left, Right) ->
+            Rows = [{Tag, Id, After - Before} ||
+                {Tag, Id, Before} <- Left && {Tag, Id, After} <- Right],
+            {rows, Rows}.
         map_pair(fail, Value) ->
             erlang:error({mapper, Value});
         map_pair(Left, Right) ->
@@ -32,6 +37,7 @@ internal static class BeamZippedListHelperChecks
         byte[] image = CodeGeneration.CompileBeamModule(Source, Module + ".erl");
         BeamModule module = BeamModule.Prepare(image);
         RequireLayout(Code(image));
+        VerifyTupleFold();
 
         await using var runtime = new ProcessRuntime();
         await using var actor = new RuntimeNodeFoundationHostActor(runtime);
@@ -79,15 +85,49 @@ internal static class BeamZippedListHelperChecks
                 Term.List(three)
             );
 
+            Term tag = Term.A("tag");
+            Term other = Term.A("other");
+            Term left = Term.List(Term.Tuple(tag, one, one), Term.Tuple(tag, two, one), improper);
+            Term right = Term.List(Term.Tuple(tag, one, three), Term.Tuple(other, two, four), Term.Tuple(tag, three, four));
+            if (!Term.Tuple(Term.A("rows"), Term.List(Term.Tuple(tag, one, two))).Equals(
+                    await module.Invoke(
+                        context,
+                        "tuple_rows",
+                        left,
+                        right
+                    )))
+            {
+                throw new InvalidOperationException(WrongValue);
+            }
+
+            Term badTail = Term.Tuple(Term.A(ComprehensionErrorReasons.BadGenerators), Term.Tuple(improper, Nil.Value));
+            await RequireFailure(
+                badTail,
+                new Cons(Term.Tuple(tag, one, one), improper),
+                Term.List(Term.Tuple(tag, one, three)),
+                function: "tuple_rows"
+            );
+            await RequireFailure(
+                Term.A("badarith"),
+                Term.List(Term.Tuple(tag, one, improper)),
+                Term.List(Term.Tuple(tag, one, three), Term.Tuple(tag, two, four)),
+                function: "tuple_rows"
+            );
+
             return Nil.Value;
 
-            async Task RequireFailure(Term reason, Term left, Term right)
+            async Task RequireFailure(
+                Term reason,
+                Term left,
+                Term right,
+                string function = "zip"
+            )
             {
                 try
                 {
                     await module.Invoke(
                         context,
-                        "zip",
+                        function,
                         left,
                         right
                     );
@@ -102,6 +142,78 @@ internal static class BeamZippedListHelperChecks
         });
     }
 
+    private const string WrongJoin = "Tuple dispatch must preserve both inputs until guards pass and float operations require a proven float result.";
+
+    private static void VerifyTupleFold()
+    {
+        const string sample = """
+            -module(fold_probe).
+            -export([run/1, run/2]).
+            run(N) when is_integer(N), N > 2 ->
+                _=probe:set(active,on),
+                A=read(),
+                receive after N*5 -> done end,
+                B=read(),
+                _=probe:set(active,off),
+                run(A,B);
+            run({Kind,_}=First) when Kind =:= a; Kind =:= b ->
+                run(First,probe:read(Kind)).
+            read() -> probe:read().
+            run({K,L},{K,R}) ->
+                Rows=[{T,I,X-U,Y-V} || {T,I,U,V} <- L && {T,I,X,Y} <- R],
+                {Out,{M,D,N}}=lists:foldl(fun({Tag,Id,X,Y},{Tail,Sum}) ->
+                    F=ratio(X,Y),
+                    {[{Tag,Id,F,render(F)}|Tail],add(Tag,X,Y,Sum)}
+                end, {[],{1,1,0}}, Rows),
+                Total=ratio(M,D),
+                Desc=lists:reverse(Out),
+                Final=case probe:lookup(count) of
+                    unset -> Desc;
+                    C ->
+                        Scaled=Total*(N/C),
+                        [{scaled,Scaled,render(Scaled)}|Desc]
+                end,
+                [{top,Total,render(Total)}|Final];
+            run({a,_}=A,{b,B}) -> run(A,{a,filter(B)});
+            run({b,A},{a,_}=B) -> run({a,filter(A)},B).
+            filter(L) -> probe:filter(L).
+            add(T,X,Y,S) -> probe:add(T,X,Y,S).
+            ratio(X,Y) -> if Y == 0 -> 0.0; true -> X/Y end.
+            render(X) -> probe:render(X).
+            """;
+        object code = Code(CodeGeneration.CompileBeamModule(sample, "fold_probe.erl"));
+        var timed = Body(code, "run", 1);
+        var joined = Body(code, "run", 2);
+        var inner = Body(code, "-run/2-fun-1-", 2);
+        int wait = Array.FindIndex(timed, instruction => Opcode(instruction) == WaitTimeout);
+        if (wait < 0 || Values(timed[wait])[1] != 1
+            || !timed.Where(item => Opcode(item) == Allocate).Select(item => Values(item)[0]).SequenceEqual([2, 1])
+            || !joined.Where(item => Opcode(item) == Allocate).Select(item => Values(item)[0]).SequenceEqual([3, 1, 1])
+            || joined.Count(item => Opcode(item) == FloatMultiply) != 1
+            || inner.TakeWhile(item => Opcode(item) != TrimFrame).Any(item => Opcode(item) == PutTuple)
+            || Values(inner.Single(item => Opcode(item) == TrimFrame)) is not [1, 5])
+        {
+            throw new InvalidOperationException(WrongJoin);
+        }
+
+        string integerFallback = sample.Replace("-> 0.0", "-> 0", StringComparison.Ordinal);
+        object unproven = Code(CodeGeneration.CompileBeamModule(integerFallback, "fold_probe.erl"));
+        if (Body(unproven, "run", 2).Any(item => Opcode(item) == FloatMultiply))
+        {
+            throw new InvalidOperationException(WrongJoin);
+        }
+
+        static object[] Body(object code, string name, int arity)
+        {
+            object function = Items(code, "Functions").Single(item => (string)Property(item, "Name") == name
+                && (int)Property(item, "Arity") == arity);
+            int start = (int)Property(function, "FirstInstructionIndex");
+            int end = (int)Property(function, "EndInstructionIndex");
+
+            return Items(code, "Instructions").Skip(start).Take(end - start).ToArray();
+        }
+    }
+
     private static void RequireLayout(object code)
     {
         object[] functions = Items(code, "Functions").ToArray();
@@ -111,9 +223,17 @@ internal static class BeamZippedListHelperChecks
         int entry = (int)Property(helper, "EntryLabel");
         int mapperEntry = (int)Property(mapper, "EntryLabel");
         object[] body = Body(helper);
+        object? tupleHelper = functions.SingleOrDefault(function => (string)Property(function, "Name") == TupleHelper);
         object[] ownerBody = Body(owner);
 
-        if (functions.Any(function => (string)Property(function, "Name") == FilteredHelper)
+        object[] computed = tupleHelper is null ? [] : Body(tupleHelper);
+        int operation = Array.FindIndex(computed, instruction => Opcode(instruction) == GcBifTwo);
+        int frame = Array.FindIndex(computed, instruction => Opcode(instruction) == Allocate);
+        int recurse = Array.FindIndex(computed, instruction => Opcode(instruction) == LocalCall);
+        int constructor = Array.FindIndex(computed, instruction => Opcode(instruction) == PutTuple);
+        if (operation < 0 || frame <= operation || recurse <= frame || constructor <= recurse
+            || Values(computed[frame]) is not [3, 9]
+            || functions.Any(function => (string)Property(function, "Name") == FilteredHelper)
             || ownerBody.Select(Opcode).ToArray() is not [TailLocalCall]
             || Values(ownerBody[0]) is not [2, var jump] || jump != entry
             || body.Select(Opcode).ToArray() is not [

@@ -1,0 +1,36 @@
+{
+  "Partial": true,
+  "SelectedCount": 4,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/compacts-dead-slots-across-an-owned-trim",
+    "compiler/beam/compacts-fully-transient-outgoing-slots",
+    "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 4,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 18808
+    },
+    {
+      "Name": "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/compacts-dead-slots-across-an-owned-trim",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/compacts-fully-transient-outgoing-slots",
+      "Status": "Passed",
+      "Milliseconds": 5
+    }
+  ]
+}

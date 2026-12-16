@@ -1,0 +1,54 @@
+{
+  "Partial": true,
+  "SelectedCount": 7,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/unbound-diagnostic",
+    "compiler/unsafe-variable-diagnostic",
+    "compiler/unsafe-variable-rebinding-diagnostic",
+    "compiler/zip/illegal-guard",
+    "compiler/zip/no-progress-local-policy"
+  ],
+  "Passed": 7,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/unbound-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/unsafe-variable-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/unsafe-variable-rebinding-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/zip/no-progress-local-policy",
+      "Status": "Passed",
+      "Milliseconds": 360
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    }
+  ]
+}

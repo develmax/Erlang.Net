@@ -1,0 +1,55 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 62.0189,
+  "ComparisonMilliseconds": 6626.3647,
+  "Modules": [
+    {
+      "Beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_func.beam",
+      "Milliseconds": 485.9248
+    },
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_messages.beam",
+      "Milliseconds": 526.5447
+    },
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_etcp.beam",
+      "Milliseconds": 297.0998
+    },
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit.beam",
+      "Milliseconds": 230.0931
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_script_env.beam",
+      "Milliseconds": 279.5019
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\net_adm.beam",
+      "Milliseconds": 254.3524
+    },
+    {
+      "Beam": "lib\\os_mon-2.12\\ebin\\os_mon.beam",
+      "Milliseconds": 298.0238
+    },
+    {
+      "Beam": "lib\\runtime_tools-2.5\\ebin\\scheduler.beam",
+      "Milliseconds": 275.0467
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_app.beam",
+      "Milliseconds": 2870.7909
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\log_mf_h.beam",
+      "Milliseconds": 347.7211
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\cprof.beam",
+      "Milliseconds": 322.5512
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_old_dom.beam",
+      "Milliseconds": 393.5307
+    }
+  ]
+}

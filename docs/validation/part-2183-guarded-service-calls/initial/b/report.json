@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\httpd.erl",
+      "Detail": "Original length 33944, generated length 33940. Code 2967-\u003E2961, FunT 52-\u003E52, Attr 174-\u003E174",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[File]=init:get_plain_arguments(),M=zstd,false=code:is_loaded(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+lists:foreach(fun(Input)->
+    B=iolist_to_binary(Input),
+    Enc=M:compress(Input),
+    B=iolist_to_binary(M:decompress(Enc)),
+    B=iolist_to_binary(M:decompress(M:compress(Input,#{compressionLevel=>3}),#{}))
+end,[<<"hello">>,[<<"hello">>,<<"world">>],binary:copy(<<1,2,3,4>>,70000)]),
+{ok,C}=M:context(compress),
+try
+    ok=M:set_parameter(C,compressionLevel,4),
+    4=M:get_parameter(C,compressionLevel),
+    _=M:stream(C,<<"abc">>),
+    _=M:flush(C),
+    _=M:finish(C,<<"def">>)
+after ok=M:close(C) end,
+io:format("ok ~p~n",[M]),halt().

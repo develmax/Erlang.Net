@@ -1,0 +1,1 @@
+[Path,Out]=init:get_plain_arguments(),{beam_file,_,_,_,_,Fs}=beam_disasm:file(Path),[B]=[Body||{function,flow,2,_,Body}<-Fs],Reads=[{From,Field,To}||{get_tuple_element,From,Field,To}<-B],ok=file:write_file(Out,io_lib:format("~tp.~n",[Reads])),halt().

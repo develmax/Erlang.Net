@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/places-frames-on-owned-virtual-control-flow"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/places-frames-on-owned-virtual-control-flow",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Guard and handler continuations must preserve only the values that survive the next edge.\r\n   at Erlang.Tests.BeamFramePlacementChecks.CheckGuardedFrameJoins() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamFramePlacementChecks.cs:line 258\r\n   at Erlang.Tests.BeamFramePlacementChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamFramePlacementChecks.cs:line 22\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 3657
+    }
+  ]
+}

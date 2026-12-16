@@ -1,0 +1,31 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 2,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\inets.beam",
+      "Status": "Equal",
+      "Source": "lib\\inets-9.8\\src\\inets_app\\inets.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\raw_file_io_inflate.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\raw_file_io_inflate.erl",
+      "Detail": "Original length 14172, generated length 14164. Code 3392-\u003E3392, FunT 148-\u003E148, Attr 69-\u003E69, Type 55-\u003E45",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_acm.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa_acm.erl",
+      "Detail": "Original length 12924, generated length 12960. Code 2287-\u003E2322, ExpT 112-\u003E112, LocT 112-\u003E112, Attr 113-\u003E113, Line 126-\u003E126",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

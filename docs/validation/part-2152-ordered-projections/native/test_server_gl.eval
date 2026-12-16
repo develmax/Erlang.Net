@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=test_server_gl,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,S}=M:init([self()]),
+{reply,ok,S2}=M:handle_call({set_props,[{auto_nl,false},{levels,{1,2,3}},{reject_io_reqs,true}]},ignored,S),
+true=S=/=S2,
+{reply,ok,S2}=M:handle_call({set_props,[]},ignored,S2),
+{error,function_clause}=Reason(fun()->M:handle_call({set_props,[{other,no}]},ignored,S2) end),
+io:format("ok ~p~n",[M]),halt().

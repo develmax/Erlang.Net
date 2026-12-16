@@ -1,0 +1,13 @@
+preloaded
+{module,zlib}
+{'EXIT',{undef,[{erlang,nif_error,
+                        [undef],
+                        [{error_info,#{module => erl_erts_errors}}]},
+                {zlib,open_nif,0,[{file,"zlib.erl"},{line,186}]},
+                {erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},
+                {erl_eval,expr,6,[{file,"erl_eval.erl"},{line,780}]},
+                {erl_eval,expr,6,[{file,"erl_eval.erl"},{line,441}]},
+                {erl_eval,expr_list,7,[{file,"erl_eval.erl"},{line,1664}]},
+                {erl_eval,expr_list,5,[{file,"erl_eval.erl"},{line,1660}]},
+                {erl_eval,expr,6,[{file,"erl_eval.erl"},{line,754}]}]}}
+ok

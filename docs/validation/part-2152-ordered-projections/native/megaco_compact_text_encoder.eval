@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=megaco_compact_text_encoder,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{error,{bad_version,unknown}}=M:encode_message([{version3,v3}],unknown,invalid),{error,{bad_version,1}}=M:encode_action_requests([{version3,test}],1,not_list),{error,{bad_version,2}}=M:encode_action_requests(test,2,not_list),
+{error,bad_binary}=M:decode_message([],dynamic,invalid),
+{error,{bad_encoding_config,[{unknown,1}]}}=M:decode_message([{unknown,1}],dynamic,<<>>),
+{error,{bad_encoding_config,[{version3,v3},unexpected]}}=M:decode_message([{version3,v3},unexpected],dynamic,<<>>),
+{error,_}=M:decode_message([],dynamic,<<>>),
+io:format("ok ~p~n",[M]),halt().

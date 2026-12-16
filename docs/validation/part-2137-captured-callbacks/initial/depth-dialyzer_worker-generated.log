@@ -1,0 +1,8 @@
+ok dialyzer_worker
+=ERROR REPORT==== 13-Dec-2026::21:17:00.431000 ===
+Error in process <0.84.0> with exit value:
+{function_clause,
+    [{dialyzer_worker,init,
+         [{state,unknown,job,{<0.10.0>,<0.10.0>,labels},none}],
+         [{file,"dialyzer_worker.erl"},{line,69}]}]}
+

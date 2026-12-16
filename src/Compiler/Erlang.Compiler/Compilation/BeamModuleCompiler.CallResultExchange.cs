@@ -274,7 +274,13 @@ internal sealed partial class BeamModuleCompiler
                             && body[index].Operands.Any(value => SameProjectionRegister(value, old)))
                         || Enumerable.Range(start, load - start + 1)
                             .Where(index => body[index].Definition.Opcode != InitYRegisters)
-                            .Sum(index => body[index].Operands.Count(value => SameProjectionRegister(value, old))) != 2)
+                            .Sum(index => body[index].Operands.Count(value => SameProjectionRegister(value, old))) != 2
+                        && !HasLocalResultDefinition(
+                            body,
+                            start,
+                            spill,
+                            old
+                        ))
                     {
                         continue;
                     }
@@ -374,6 +380,37 @@ internal sealed partial class BeamModuleCompiler
         output.Write(code.Span[copied..]);
 
         return (output.ToArray(), entries);
+    }
+
+    private static bool HasLocalResultDefinition(
+        IReadOnlyList<BeamInstruction> body,
+        int start,
+        int spill,
+        BeamOperand slot
+    )
+    {
+        // Previous lifetimes of this physical slot do not interfere when
+        // its latest definition dominates the outgoing read in one block.
+        for (int index = spill - 1; index > start; index--)
+        {
+            BeamInstruction instruction = body[index];
+            if (instruction.Definition.Opcode is Label or Allocate or AllocateHeap or TrimFrame)
+            {
+                return false;
+            }
+
+            if (instruction.Definition.Opcode == Move && instruction.Operands[1] == slot)
+            {
+                return instruction.Operands[0] is { Kind: BeamOperandParameters.X, Value.IsZero: true };
+            }
+
+            if (instruction.Operands.Any(value => SameProjectionRegister(value, slot)))
+            {
+                return false;
+            }
+        }
+
+        return false;
     }
 
     private sealed partial class BeamProjectionFlow
@@ -618,6 +655,260 @@ internal sealed partial class BeamModuleCompiler
             }
 
             return (allocation, spill, store, load, clear);
+        }
+    }
+
+    private ReadOnlyMemory<byte> ScheduleRetiredCallInputs(ReadOnlyMemory<byte> code, int labelCount)
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled
+            || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return code;
+        }
+
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        var x1 = new BeamOperand(BeamOperandParameters.X, 1);
+        var x2 = new BeamOperand(BeamOperandParameters.X, 2);
+        var y0 = new BeamOperand(BeamOperandParameters.Y, 0);
+        var y1 = new BeamOperand(BeamOperandParameters.Y, 1);
+        using var output = new MemoryStream();
+        int copied = 0;
+        bool protectedFrame = false;
+        for (int i = 1; i + 4 < body.Count; i++)
+        {
+            if (body[i - 1].Definition.Opcode == FunctionInfo)
+            {
+                protectedFrame = false;
+            }
+            else if (body[i - 1].Definition.Opcode is CatchEnter or TryEnter)
+            {
+                protectedFrame = true;
+            }
+
+            if (body[i].Definition.Opcode == GetTupleElement && TryReuseGuardRegister(i, out int after))
+            {
+                i = after - 1;
+                continue;
+            }
+
+            // The BIF reads a literal, cannot branch and defines the first
+            // outgoing argument. Preserve the old argument before that write.
+            int tail = i + (body[i + 2].Definition.Opcode == Line ? 3 : 2);
+            if (body[i] is
+                {
+                    Definition.Opcode: BifOne,
+                    Operands: [{ Value.IsZero: true }, var import, { Kind: BeamOperandParameters.Atom } literal, var temp]
+                }
+                && temp == x1 && body[i + 1] is { Definition.Opcode: Swap, Operands: [var left, var right] }
+                && left == x0 && right == x1 && body[tail].Definition.Opcode is TailExternalCall or TailLocalCall
+                && body[tail].Operands[0].Value == 2)
+            {
+                Copy(copied, i);
+                MoveValue(x0, x1);
+                output.WriteByte(BifOne);
+                BeamCompactWriter.Write(output, LabelTag, 0);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, import.Value);
+                WriteTupleJoinOperand(output, literal);
+                WriteRegister(output, x0);
+                copied = body[i + 2].Offset;
+                i++;
+                continue;
+            }
+
+            // No call, branch or collection separates the two constructors.
+            // The only use of this spill is the outer tuple, then the frame exits.
+            if (!protectedFrame && body[i - 1].Definition.Opcode == PutTuple
+                && body[i] is { Definition.Opcode: Move, Operands: [var value, { Kind: BeamOperandParameters.Y, TypeIndex: null } saved] }
+                && value == x0 && body[i + 1] is
+                {
+                    Definition.Opcode: PutTuple, Operands: [var result, _, { Kind: BeamOperandParameters.Atom } tag, var nested]
+                } && result == x0 && nested == saved && body[i + 2].Definition.Opcode == Deallocate
+                && body[i + 3].Definition.Opcode == Return)
+            {
+                Copy(copied, i);
+                output.WriteByte(PutTuple);
+                WriteRegister(output, x0);
+                output.WriteByte(ExtendedListOperand);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2);
+                WriteTupleJoinOperand(output, tag);
+                WriteRegister(output, x0);
+                copied = body[i + 2].Offset;
+                i++;
+                continue;
+            }
+
+            if (body[i].Definition.Opcode == IsNil && TryOrderListCase(i, out int next))
+            {
+                i = next - 1;
+                continue;
+            }
+
+            // order_moves: use the incoming register for the receiver while
+            // it still aliases the spill. Install the literal argument last.
+            int apply = i + (body[i + 3].Definition.Opcode == Line ? 4 : 3);
+            if (body[i - 1] is { Definition.Opcode: Move, Operands: [var source, { Kind: BeamOperandParameters.Y } home] }
+                && source == x0 && body[i] is { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Atom }, var dest] }
+                && dest == x0 && IsMove(i + 1, home, x1)
+                && body[i + 2] is { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Atom }, var member] }
+                && member == x2 && body[apply] is { Definition.Opcode: DynamicApply, Operands: [var count] } && count.Value == 1)
+            {
+                Copy(copied, i);
+                MoveValue(x0, x1);
+                Copy(body[i + 2].Offset, i + 3);
+                Copy(body[i].Offset, i + 1);
+                copied = body[i + 3].Offset;
+                i += 2;
+                continue;
+            }
+
+            // A straight-line two-argument call kills X2. If its outgoing
+            // spill is immediately trimmed, the old Y0 dies at argument
+            // setup. Move the trim ahead of the call and omit the dead spill.
+            int call = i + (body[i + 3].Definition.Opcode == Line ? 4 : 3);
+            if (!protectedFrame && call + 3 < body.Count
+                && body[i - 1].Definition.Opcode is LocalCall or ExternalCall
+                && IsMove(i, y1, x1) && IsMove(i + 1, x0, y1) && IsMove(i + 2, y0, x0)
+                && body[call].Definition.Opcode is LocalCall or ExternalCall && body[call].Operands[0].Value == 2
+                && IsMove(call + 1, x0, y0)
+                && body[call + 2] is { Definition.Opcode: TrimFrame, Operands: [var trim, var kept] } && trim.Value == 1 && kept.Value > 0)
+            {
+                Copy(copied, i);
+                MoveValue(y0, x2);
+                Copy(body[i].Offset, i + 2);
+                Copy(body[call + 2].Offset, call + 3);
+                MoveValue(x2, x0);
+                Copy(body[i + 3].Offset, call + 1);
+                copied = body[call + 3].Offset;
+                i = call + 2;
+            }
+        }
+
+        if (copied == 0)
+        {
+            return code;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return output.ToArray();
+
+        bool TryReuseGuardRegister(int start, out int after)
+        {
+            // A single argument survives the guard group. The failure edge
+            // returns to func_info, and the heap check kills all other Xs.
+            after = start;
+            if (start < 4 || body[start - 4] is not { Definition.Opcode: FunctionInfo, Operands: [_, _, { Value.IsOne: true }] }
+                || body[start - 3].Definition.Opcode != Label
+                || body[start - 2] is not { Definition.Opcode: IsTuple, Operands: [var failure, var row] } || row != x0
+                || body[start - 1] is not { Definition.Opcode: TestArity, Operands: [var miss, var tuple, _] }
+                || miss != failure || tuple != x0)
+            {
+                return false;
+            }
+
+            int info = start - 5;
+            if (info >= 0 && body[info].Definition.Opcode == Line)
+            {
+                info--;
+            }
+
+            if (info < 0 || body[info].Definition.Opcode != Label || body[info].Operands[0].Value != failure.Value)
+            {
+                return false;
+            }
+
+            while (after + 1 < body.Count
+                && body[after] is { Definition.Opcode: GetTupleElement, Operands: [var input, _, var field] }
+                && input == x0 && IsBareX(field) && field != x0
+                && body[after + 1] is
+                {
+                    Definition.Opcode: IsAtom or IsInteger or IsNumber or IsFloat or IsTuple or IsList or IsBinary or IsMap,
+                    Operands: [var rejected, var tested]
+                } && rejected == failure && tested == field)
+            {
+                after += 2;
+            }
+
+            if (after - start < 4 || after >= body.Count
+                || body[after] is not { Definition.Opcode: TestHeap, Operands: [_, { Value.IsOne: true }] })
+            {
+                return false;
+            }
+
+            Copy(copied, start);
+            for (int index = start; index < after; index += 2)
+            {
+                output.WriteByte(GetTupleElement);
+                WriteRegister(output, x0);
+                BeamCompactWriter.Write(output, BeamWire.UnsignedTag, body[index].Operands[1].Value);
+                WriteRegister(output, x1);
+                output.WriteByte(body[index + 1].Definition.Opcode);
+                BeamCompactWriter.Write(output, LabelTag, failure.Value);
+                WriteRegister(output, x1);
+            }
+
+            copied = body[after].Offset;
+
+            return true;
+        }
+
+        bool TryOrderListCase(int start, out int next)
+        {
+            // Put the nonempty branch first, as in the Core list match.
+            // The empty return is closed and the second block has a unique
+            // predecessor. Malformed inputs retain their case failure.
+            next = start;
+            if (start + 7 >= body.Count || body[start - 1].Definition.Opcode is not (LocalCall or ExternalCall)
+                || body[start].Operands is not [var alternative, var input] || input != x0
+                || body[start + 1] is not { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Atom }, var answer] }
+                || answer != x0 || body[start + 2].Definition.Opcode != Deallocate
+                || body[start + 3].Definition.Opcode != Return || body[start + 4].Definition.Opcode != Label
+                || body[start + 4].Operands[0].Value != alternative.Value
+                || body[start + 5] is not { Definition.Opcode: IsNonemptyList, Operands: [var miss, var checkedList] }
+                || checkedList != x0 || miss == alternative)
+            {
+                return false;
+            }
+
+            next = start + 6;
+            while (next < body.Count && body[next].Definition.Opcode is Move or Line or LocalCall or ExternalCall)
+            {
+                next++;
+            }
+
+            if (next + 1 >= body.Count || body[next].Definition.Opcode is not (TailLocalCallWithFrame or TailExternalCallWithFrame)
+                || body[next + 1].Definition.Opcode != Label || body[next + 1].Operands[0].Value != miss.Value
+                || body.SelectMany(item => item.Operands).Count(operand => operand == alternative) != 1)
+            {
+                return false;
+            }
+
+            next++;
+            Copy(copied, start);
+            output.WriteByte(IsNonemptyList);
+            BeamCompactWriter.Write(output, LabelTag, alternative.Value);
+            WriteRegister(output, x0);
+            Copy(body[start + 6].Offset, next);
+            Copy(body[start + 4].Offset, start + 5);
+            output.WriteByte(IsNil);
+            BeamCompactWriter.Write(output, LabelTag, miss.Value);
+            WriteRegister(output, x0);
+            Copy(body[start + 1].Offset, start + 4);
+            copied = body[next].Offset;
+
+            return true;
+        }
+
+        bool IsMove(int index, BeamOperand from, BeamOperand to) =>
+            body[index] is { Definition.Opcode: Move, Operands: [var input, var result] } && input == from && result == to;
+
+        void Copy(int from, int end) => output.Write(code.Span[from..body[end].Offset]);
+
+        void MoveValue(BeamOperand from, BeamOperand to)
+        {
+            output.WriteByte(Move);
+            WriteRegister(output, from);
+            WriteRegister(output, to);
         }
     }
 

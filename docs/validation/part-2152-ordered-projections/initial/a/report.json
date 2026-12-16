@@ -1,0 +1,79 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 10,
+  "Counts": {
+    "Different": 10
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_telnet_client.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_telnet_client.erl",
+      "Detail": "Original length 14240, generated length 14772. AtU8 479-\u003E472, Code 3519-\u003E4143, ImpT 256-\u003E256, ExpT 136-\u003E136, FunT 28-\u003E28, LitT 762-\u003E754, LocT 136-\u003E136, Attr 39-\u003E39, Line 228-\u003E234, Type 100-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\cte_track.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\cte_track.erl",
+      "Detail": "Original length 15692, generated length 16524. AtU8 802-\u003E801, Code 3620-\u003E4367, ImpT 292-\u003E316, ExpT 100-\u003E100, LitT 1237-\u003E1246, LocT 196-\u003E184, Attr 69-\u003E69, Line 200-\u003E222, Type 34-\u003E14, FunT added",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_gl.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\test_server_gl.erl",
+      "Detail": "Original length 14824, generated length 14980. AtU8 849-\u003E862, Code 3685-\u003E3818, ImpT 268-\u003E280, ExpT 196-\u003E196, LitT 331-\u003E331, LocT 112-\u003E112, Attr 39-\u003E39, Line 208-\u003E208, Type 24-\u003E22",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_auth_plain.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_auth_plain.erl",
+      "Detail": "Original length 13120, generated length 13220. Code 2838-\u003E2941, ExpT 160-\u003E160, FunT 76-\u003E76, LocT 172-\u003E172, Attr 62-\u003E62, Line 208-\u003E208, Type 14-\u003E12",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_auth_server.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_auth_server.erl",
+      "Detail": "Original length 14060, generated length 14128. AtU8 728-\u003E728, Code 3020-\u003E3082, ImpT 196-\u003E196, ExpT 268-\u003E268, LocT 244-\u003E244, Attr 93-\u003E93, Line 196-\u003E196, Type 15-\u003E17",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_cgi.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_cgi.erl",
+      "Detail": "Original length 15268, generated length 15724. AtU8 1053-\u003E1057, Code 3084-\u003E3489, ImpT 376-\u003E388, ExpT 64-\u003E64, LitT 500-\u003E517, LocT 184-\u003E184, Attr 134-\u003E134, Line 172-\u003E190, Type 49-\u003E42",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_range.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_range.erl",
+      "Detail": "Original length 16212, generated length 16648. AtU8 938-\u003E938, Code 3767-\u003E4197, ImpT 316-\u003E316, ExpT 40-\u003E40, FunT 124-\u003E124, LocT 280-\u003E280, Attr 62-\u003E62, Line 216-\u003E222, Type 24-\u003E18",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_compact_text_encoder.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_compact_text_encoder.erl",
+      "Detail": "Original length 12768, generated length 13108. AtU8 804-\u003E804, Code 3057-\u003E3397, ImpT 364-\u003E364, ExpT 184-\u003E184, LocT 76-\u003E76, Attr 100-\u003E100, Line 154-\u003E154",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_pretty_text_encoder.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_pretty_text_encoder.erl",
+      "Detail": "Original length 14900, generated length 15776. AtU8 895-\u003E977, Code 3617-\u003E4438, ImpT 388-\u003E388, ExpT 256-\u003E256, LocT 76-\u003E76, Attr 100-\u003E100, Line 186-\u003E186, Type 64-\u003E34",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl.erl",
+      "Detail": "Original length 14080, generated length 14164. AtU8 586-\u003E589, Code 2003-\u003E2085, ImpT 160-\u003E172, ExpT 148-\u003E148, LocT 148-\u003E148, Attr 39-\u003E39, Line 126-\u003E128, Type 26-\u003E12",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

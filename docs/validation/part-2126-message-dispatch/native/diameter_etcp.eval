@@ -1,0 +1,32 @@
+[Path]=init:get_plain_arguments(),
+true=code:unstick_mod(diameter_etcp),
+{module,diameter_etcp}=code:load_abs(filename:rootname(Path)),
+spawn(fun()->timer:sleep(8000),halt(9) end),
+ok=logger:set_primary_config(level,emergency),
+{ok,_}=application:ensure_all_started(diameter),
+diameter_etcp_sup:start(),
+Self=self(),
+{ok,L}=diameter_etcp:listen(1234,[{ip,local}]),
+{noreply,{listener,[]}}=diameter_etcp:handle_info({connect,Self},{listener,[]}),
+receive {refused,Self}->ok after 100->exit(refuse) end,
+Self ! sentinel,
+
+Try=fun F(0)->exit(retries);
+        F(N)->case sys:get_state(L) of
+            {listener,[]} -> timer:sleep(10), F(N-1);
+            {listener,[_]} -> case diameter_etcp:connect(local,1234,[]) of
+            {ok,C}->Self!{client,C},receive stop->ok end
+        end end end,
+Owner=spawn(fun()-> Try(50) end),
+{ok,A}=diameter_etcp:accept(L),
+B=receive {client,P}->P after 2000->exit(client) end,
+ok=diameter_etcp:send(B,<<"ok">>),
+receive {tcp,A,<<"ok">>}->ok after 2000->exit(data) end,
+ok=diameter_etcp:close(B),
+receive {tcp_closed,A}->ok after 2000->exit(closed) end,
+receive sentinel->ok after 0->exit(lost) end,
+Owner ! stop,
+{noreply,{listener,[Self]}}=diameter_etcp:handle_info({accept,Self},{listener,[]}),
+{error,function_clause}=try diameter_etcp:handle_info({invalid,ok},{connection,Self,Self}) catch C0:R0->{C0,R0} end,
+io:format("~p~n",[{loaded,listen,refused,accept,connect,send,close,selective,dispatch,invalid}]),
+halt().

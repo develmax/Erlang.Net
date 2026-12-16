@@ -1,0 +1,2 @@
+<<"digraph sample {\"alpha\" [width=1.100000 height=0.400000 color=red ,color=green ];\n\"beta\" [width=0.550000 height=0.400000 ,color=green ];\n\"gamma\" [width=1.100000 height=0.400000 ,color=green ];\n\"alpha\" -> \"beta\" [color=blue ];\n\"alpha\" -> \"gamma\" [];\ngraph [sample=sample]}">>
+ok dialyzer_dot

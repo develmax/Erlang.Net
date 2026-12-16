@@ -1,0 +1,13 @@
+[{returned,{error,{999999,snmpc_mib_gram,["syntax error before: ",[]]}}},
+ {returned,{error,{999999,snmpc_mib_gram,["syntax error before: ",[]]}}},
+ {returned,{error,{2,snmpc_mib_gram,
+                   ["syntax error before: ","unknown_symbol"]}}},
+ {returned,{error,{1,snmpc_mib_gram,["syntax error before: ","a"]}}},
+ {error,badarg}]
+[{returned,{error,{2,snmpc_mib_gram,["syntax error before: ",[]]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,snmpc_mib_gram,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok snmpc_mib_gram

@@ -1,0 +1,39 @@
+{
+  "random": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "uniform/0",
+      "uniform_s/1"
+    ]
+  },
+  "tls_bloom_filter": {
+    "total": 13,
+    "equal": 13,
+    "old": 5,
+    "gained": [
+      "add_elem/2",
+      "bit_is_set/2",
+      "contains/2",
+      "hash/3",
+      "hash/5",
+      "new/2",
+      "rotate/1",
+      "set_bit/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_elem/2",
+      "bit_is_set/2",
+      "contains/2",
+      "hash/3",
+      "hash/5",
+      "new/2",
+      "rotate/1",
+      "set_bit/2"
+    ]
+  }
+}

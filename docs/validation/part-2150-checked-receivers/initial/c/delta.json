@@ -1,0 +1,77 @@
+{
+  "edlin_key": {
+    "total": 10,
+    "equal": 8,
+    "old": 7,
+    "gained": [
+      "'-merge/3-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-merge/3-fun-0-'/2",
+      "get_valid_escape_key/2"
+    ]
+  },
+  "edoc_scanner": {
+    "total": 27,
+    "equal": 10,
+    "old": 8,
+    "gained": [
+      "scan_exponent/5",
+      "scan_integer/3"
+    ],
+    "lost": [],
+    "changed": [
+      "scan_exponent/5",
+      "scan_integer/3"
+    ]
+  },
+  "ex_treeCtrl": {
+    "total": 16,
+    "equal": 11,
+    "old": 10,
+    "gained": [
+      "handle_event/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_event/2"
+    ]
+  },
+  "ssh_tcpip_forward_acceptor": {
+    "total": 8,
+    "equal": 8,
+    "old": 2,
+    "gained": [
+      "'-start_link/6-fun-0-'/7",
+      "acceptor_loop/7",
+      "encode_ip/1",
+      "get_fwd_listen_opts/1",
+      "start_link/6",
+      "supervised_start/6"
+    ],
+    "lost": [],
+    "changed": [
+      "'-start_link/6-fun-0-'/7",
+      "acceptor_loop/7",
+      "encode_ip/1",
+      "get_fwd_listen_opts/1",
+      "start_link/6",
+      "supervised_start/6"
+    ]
+  },
+  "xmerl_xpath_scan": {
+    "total": 18,
+    "equal": 7,
+    "old": 5,
+    "gained": [
+      "scan_digits/2",
+      "scan_literal/3"
+    ],
+    "lost": [],
+    "changed": [
+      "scan_digits/2",
+      "scan_literal/3"
+    ]
+  }
+}

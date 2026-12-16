@@ -35,7 +35,79 @@ internal static class BeamOutgoingClosureRegisterChecks
         AssertUnchanged(compiler, Fixture(afterCopy: [Move, X(3), X(0), .. overwritten]));
         AssertUnchanged(compiler, Fixture());
 
+        CheckPostCallArguments(compiler);
+
         return Task.CompletedTask;
+    }
+
+    private static void CheckPostCallArguments(BeamModuleCompiler compiler)
+    {
+        foreach (bool withLiteral in new[] { false, true })
+        {
+            var rewritten = Schedule(PostCallFixture(withLiteral));
+            if (rewritten is null || !rewritten.SequenceEqual(PostCallFixture(withLiteral, scheduled: true)))
+            {
+                throw new InvalidOperationException(MissingForwarding);
+            }
+        }
+
+        if (Schedule(PostCallFixture(false, capture: true)) is not null
+            || Schedule(PostCallFixture(false, readClosure: true)) is not null
+            || Schedule(PostCallFixture(true, readUnknown: true)) is not null)
+        {
+            throw new InvalidOperationException(InvalidForwarding);
+        }
+
+        byte[]? Schedule(ReadOnlyMemory<byte> code) => (byte[]?)Call(
+            compiler,
+            "SchedulePostCallClosureArguments",
+            code,
+            5
+        );
+    }
+
+    private static byte[] PostCallFixture(
+        bool withLiteral,
+        bool scheduled = false,
+        bool capture = false,
+        bool readClosure = false,
+        bool readUnknown = false
+    )
+    {
+        int width = scheduled ? 0 : 2;
+        byte[] init = scheduled ? [] : [InitYRegisters, ExtendedListOperand, U(2), Y(0), Y(1)];
+        byte[] save = scheduled ? [] : [Move, X(0), Y(1)];
+        byte[] captures = capture ? [U(1), Y(1)] : [U(0)];
+        byte[] setup;
+        if (withLiteral)
+        {
+            setup = scheduled
+                ? [Move, X(0), X(2), Move, X(1), X(0), Move, A(1), X(1)]
+                : [Move, readUnknown ? X(2) : A(1), X(0), Move, X(0), X(1), Move, Y(0), X(0), Move, Y(1), X(2)];
+        }
+        else
+        {
+            setup = scheduled ? [Swap, X(0), X(1)] : [Move, Y(1), X(1), Move, Y(0), X(0)];
+        }
+
+        byte[] reload = readClosure ? [Move, Y(0), X(0)] : [];
+
+        return
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                1
+            ),
+            Allocate, U(width), U(1), .. init,
+            ExternalCall, U(1), U(0), .. save,
+            TestHeap, (byte)(U(AllocationList) | ExtendedTag), U(AllocationKinds),
+            U(AllocationWords), U(0), U(AllocationFloats), U(0), U(AllocationFuns), U(1), U(scheduled ? 1 : 0),
+            MakeFun, U(0), scheduled ? X(1) : Y(0), ExtendedListOperand, .. captures,
+            .. setup, Line, U(1), ExternalCall, U(withLiteral ? 3 : 2), U(1),
+            .. reload, Deallocate, U(width), Return, EndCode
+        ];
     }
 
     private static void AssertForwarded(

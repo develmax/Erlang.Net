@@ -1,0 +1,22 @@
+[Dir] = init:get_plain_arguments(),
+{module,beam_shared_tagged_receive} = code:load_abs(filename:join(Dir,"beam_shared_tagged_receive")),
+Self = self(),
+WrongTag = {unknown,1,ignored},
+WrongSize = {stopped,1},
+WrongKey = {stopped,1.0,[]},
+Message = {packet,99,message},
+Self ! WrongTag,
+Self ! WrongSize,
+Self ! WrongKey,
+Self ! Message,
+Self ! {stopped,1,[]},
+stopped = try beam_shared_tagged_receive:tagged_loop(1, Self) of Result -> {unexpected,Result}
+          catch exit:Reason -> Reason end,
+Expected = [WrongTag,WrongSize,WrongKey,{reported,Message},closed],
+Actual = [receive Item -> Item after 1000 -> missing end || _ <- Expected],
+Expected = Actual,
+empty = receive _ -> extra after 0 -> empty end,
+badarg = try Self ! {stopped,1,[]}, beam_shared_tagged_receive:tagged_loop(1, 0)
+         of Unexpected -> {unexpected,Unexpected} catch error:Reason2 -> Reason2 end,
+io:format("~tp~n",[#{retained_and_sent=>Actual,finalizer_failure=>badarg}]),
+halt().

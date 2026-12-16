@@ -1,0 +1,185 @@
+{
+  "core_lib": {
+    "total": 33,
+    "equal": 33,
+    "old": 7,
+    "gained": [
+      "'-vu_clause/2-anonymous-0-'/2",
+      "'-vu_expr/2-anonymous-1-'/2",
+      "'-vu_expr/2-anonymous-10-'/2",
+      "'-vu_expr/2-anonymous-11-'/2",
+      "'-vu_expr/2-anonymous-2-'/2",
+      "'-vu_expr/2-anonymous-3-'/2",
+      "'-vu_expr/2-anonymous-4-'/2",
+      "'-vu_expr/2-anonymous-5-'/2",
+      "'-vu_expr/2-anonymous-6-'/2",
+      "'-vu_expr/2-anonymous-7-'/2",
+      "'-vu_expr/2-anonymous-8-'/2",
+      "'-vu_expr/2-anonymous-9-'/2",
+      "'-vu_pat_seg_list/2-anonymous-1-'/2",
+      "'-vu_pattern_list/2-anonymous-0-'/2",
+      "'-vu_seg_list/2-anonymous-1-'/2",
+      "'-vu_var_list/2-anonymous-1-'/2",
+      "make_values/1",
+      "vu_clause/2",
+      "vu_expr/2",
+      "vu_map_pairs/2",
+      "vu_pat_seg_list/2",
+      "vu_pattern/2",
+      "vu_pattern_list/2",
+      "vu_record_pairs/2",
+      "vu_seg_list/2",
+      "vu_var_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-vu_clause/2-anonymous-0-'/2",
+      "'-vu_clauses/2-fun-0-'/2",
+      "'-vu_expr/2-anonymous-1-'/2",
+      "'-vu_expr/2-anonymous-10-'/2",
+      "'-vu_expr/2-anonymous-11-'/2",
+      "'-vu_expr/2-anonymous-2-'/2",
+      "'-vu_expr/2-anonymous-3-'/2",
+      "'-vu_expr/2-anonymous-4-'/2",
+      "'-vu_expr/2-anonymous-5-'/2",
+      "'-vu_expr/2-anonymous-6-'/2",
+      "'-vu_expr/2-anonymous-7-'/2",
+      "'-vu_expr/2-anonymous-8-'/2",
+      "'-vu_expr/2-anonymous-9-'/2",
+      "'-vu_expr/2-fun-0-'/2",
+      "'-vu_expr_list/2-fun-0-'/2",
+      "'-vu_pat_seg_list/2-anonymous-1-'/2",
+      "'-vu_pat_seg_list/2-fun-0-'/2",
+      "'-vu_pattern_list/2-anonymous-0-'/2",
+      "'-vu_pattern_list/2-fun-0-'/2",
+      "'-vu_seg_list/2-anonymous-1-'/2",
+      "'-vu_seg_list/2-fun-0-'/2",
+      "'-vu_var_list/2-anonymous-1-'/2",
+      "'-vu_var_list/2-fun-0-'/2",
+      "make_values/1",
+      "vu_clause/2",
+      "vu_clauses/2",
+      "vu_expr/2",
+      "vu_expr_list/2",
+      "vu_map_pairs/2",
+      "vu_pat_seg_list/2",
+      "vu_pattern/2",
+      "vu_pattern_list/2",
+      "vu_record_pairs/2",
+      "vu_seg_list/2",
+      "vu_var_list/2"
+    ]
+  },
+  "error_logger_file_h": {
+    "total": 24,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "error_logger_tty_h": {
+    "total": 30,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_listener": {
+    "total": 17,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "global_search": {
+    "total": 15,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_proxy": {
+    "total": 13,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mnesia_event": {
+    "total": 18,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mnesia_snmp_hook": {
+    "total": 27,
+    "equal": 17,
+    "old": 14,
+    "gained": [
+      "b_lookup/2",
+      "get_mnesia_key/2",
+      "get_row/2"
+    ],
+    "lost": [],
+    "changed": [
+      "b_lookup/2",
+      "get_mnesia_key/2",
+      "get_row/2"
+    ]
+  },
+  "mnesia_text": {
+    "total": 24,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "raw_file_io_deflate": {
+    "total": 15,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sasl": {
+    "total": 19,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sasl_report": {
+    "total": 24,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpa_set": {
+    "total": 16,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "wxe_master": {
+    "total": 17,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

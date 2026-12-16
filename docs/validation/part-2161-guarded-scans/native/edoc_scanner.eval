@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=edoc_scanner,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,Tokens,_}=M:string("abc X 1 2.5 -3.2e+02 \"z\" $Q",4),
+true=length(Tokens)>=7,
+{ok,_,_}=M:string("foo(A) -> A."),
+{error,Why,_}=M:string("\"unclosed",8),
+true=is_list(M:format_error(element(3,Why))),
+io:format("~p~n",[[Reason(fun()->M:string(S,4) end)||S <- [[36,92,49],[36,92,49,50],[36,92,49,50,51],[36,92,120,51,49],[36,92,120,123,52,49,125],[36,92,94,65],[36,92,94,97],[36,92,110],[34,97,34,32,34,98,34],[39,97,39],"-> ... .. :=" ]]]),
+io:format("ok ~p~n",[M]),halt().

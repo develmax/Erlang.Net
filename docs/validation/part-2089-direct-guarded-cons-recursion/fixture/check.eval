@@ -1,0 +1,18 @@
+[Dir] = init:get_plain_arguments(),
+{module,beam_guarded_cons_apply} = code:load_abs(filename:join(Dir,"beam_guarded_cons_apply")),
+Self = self(),
+[Self, value, "word"] = beam_guarded_cons_apply:walk([Self,value,{erlang,word}]),
+[value,"word"] = beam_guarded_cons_apply:partial([value,{erlang,word}]),
+[] = beam_guarded_cons_apply:walk([]),
+Probe = fun(F, Bad) ->
+    try apply(beam_guarded_cons_apply,F,[Bad]) of A -> {unexpected,A}
+    catch error:function_clause:Stack -> case Stack of [{beam_guarded_cons_apply,F,[Bad],_}|_] -> function_clause end;
+          error:badarg -> badarg
+    end
+end,
+function_clause = Probe(walk, [{42,word}]),
+function_clause = Probe(walk, [42]),
+function_clause = Probe(partial, [Self]),
+badarg = Probe(walk, [{erlang,42}|not_list]),
+io:format("guarded recursion and failure order agree~n"),
+halt().

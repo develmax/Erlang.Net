@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=httpd_custom,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{true,"Aa-Bb-Cc-D: data\r\n"}=M:response_header({"aa--bb-cc-d","data"}),
+{true,[65.5,$x,$:,$\s,$\r,$\n]}=M:response_header({[97.5,$x],[]}),
+{true,"Z: v\r\n"}=M:customize_headers(missing_test_target,response_header,{"z","v"}),
+{true,{a,b}}=M:customize_headers(M,request_header,{a,b}),
+[]=M:response_default_headers(M),[]=M:response_default_headers(missing_test_target),
+{error,function_clause}=Reason(fun()->M:response_header(malformed) end),
+io:format("ok ~p~n",[M]),halt().

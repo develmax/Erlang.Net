@@ -1,0 +1,10 @@
+{[{attribute,1,module,pass_probe},
+  {attribute,1,mark,ok},
+  {attribute,1,missing,inserted},
+  {attribute,2,tag,new},
+  {eof,5}],
+ [{attribute,1,module,pass_probe},
+  {attribute,2,tag,old},
+  {attribute,3,deleted,one},
+  {attribute,4,deleted,two},
+  {eof,5}]}.

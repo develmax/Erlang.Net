@@ -1,0 +1,942 @@
+{
+  "Partial": true,
+  "SelectedCount": 155,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/skips-a-projection-slot-initialized-before-the-first-root-scan",
+    "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+    "compiler/beam/skips-proven-binary-length-payload",
+    "compiler/beam/splits-checked-entry-conversion-frames",
+    "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+    "compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection",
+    "compiler/beam/stage-binary-call-receiver-while-saving-result",
+    "compiler/beam/stages-default-encoder-pairs-and-projects-by-lifetime",
+    "compiler/beam/stages-nested-append-constructors-after-prerequisites",
+    "compiler/beam/stages-pure-cons-heads-after-tail-call",
+    "compiler/beam/stages-pure-cons-heads-in-general-branches",
+    "compiler/beam/stages-required-and-optional-encoder-pairs-by-lifetime",
+    "compiler/beam/stores-post-call-tuple-directly-when-the-result-register-dies",
+    "compiler/beam/stores-proven-entry-tuple-field-in-frame",
+    "compiler/beam/stores-tested-bif-results-required-across-calls",
+    "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+    "compiler/beam/structured-cons-equality-comprehension",
+    "compiler/beam/substitutes-closed-arguments-through-constructor-bindings",
+    "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+    "compiler/beam/swaps-call-arguments-with-a-cleared-stack-temporary",
+    "compiler/beam/swaps-checked-projection-into-two-call-arguments",
+    "compiler/beam/switches-closed-remote-dispatch-with-constant-exit",
+    "compiler/beam/tagged-case-reuses-the-matched-tuple",
+    "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+    "compiler/beam/tagged-tail-projection-carrier",
+    "compiler/beam/tagged-tuple-test-preserves-atom-fallback",
+    "compiler/beam/tail-converts-a-selected-prepared-binary-result",
+    "compiler/beam/tails-an-empty-stack-throw-after-the-catch-closes",
+    "compiler/beam/terminal-record-update-exact-x-roots",
+    "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+    "compiler/beam/threads-two-list-generators-through-owned-recursive-helpers",
+    "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+    "compiler/beam/trims-an-owned-call-result-branch",
+    "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+    "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+    "compiler/beam/trims-owned-branch-with-one-retained-result",
+    "compiler/beam/trims-owned-return-arm-after-closed-catch",
+    "compiler/beam/trims-owned-terminal-construction-frames",
+    "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+    "compiler/beam/tuple-join-fields-feed-options-without-intermediate-tuple",
+    "compiler/beam/tuple-list-generator-checks-before-recursing",
+    "compiler/beam/tuple-tail-switch-shares-identical-external-calls",
+    "compiler/beam/type-ordinals-follow-final-code-operand-order",
+    "compiler/beam/types-a-measured-proved-local-binary-result",
+    "compiler/beam/types-a-private-product-of-a-captured-list-length",
+    "compiler/beam/types-both-operands-after-list-guards",
+    "compiler/beam/types-compacted-list-helper-record-operand",
+    "compiler/beam/types-nil-tests-on-proven-list-operands",
+    "compiler/beam/types-numeric-case-comparisons-across-local-calls",
+    "compiler/beam/types-only-closed-integer-recurrence-operands",
+    "compiler/beam/types-private-entry-from-integer-stack-elements",
+    "compiler/beam/types-private-selectors-from-unsigned-octet-matches",
+    "compiler/beam/types-proven-atom-entry-operands",
+    "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+    "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+    "compiler/beam/uses-a-closed-integer-default-with-a-single-exception-slot",
+    "compiler/beam/uses-a-proved-signed-decode-result-at-a-terminal-range",
+    "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+    "compiler/beam/uses-available-x-in-constructor-with-retained-spill",
+    "compiler/beam/uses-binary-append-unit-floor",
+    "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+    "compiler/beam/uses-dominating-literal-bit-operands",
+    "compiler/beam/uses-dominating-record-guard-for-field-access",
+    "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+    "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+    "compiler/beam/uses-exact-tests-for-closed-nonnumeric-literals",
+    "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+    "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+    "compiler/beam/uses-map-presence-for-unused-checked-key",
+    "compiler/beam/uses-recorded-executable-include-filenames",
+    "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+    "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+    "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+    "compiler/beam/uses-tuple-record-update-field-failure-location",
+    "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+    "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+    "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+    "compiler/beam/whole-module-matches-otp",
+    "compiler/beam/windows-common-test-include-provenance",
+    "compiler/beam/writes-lists-directly-to-dead-copy-destinations",
+    "compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers",
+    "compiler/binary/insert-true-deferred-call-and-integer-match-pin",
+    "compiler/binary/search/seven-contracts-and-error-callers",
+    "compiler/binding/guard/duplicate_import",
+    "compiler/binding/guard/erlang_imported_fun_forbidden",
+    "compiler/binding/guard/foreign_import_guard",
+    "compiler/binding/guard/import_local_conflict",
+    "compiler/binding/guard/imported_fun_forbidden",
+    "compiler/binding/guard/local_guard_shadow",
+    "compiler/binding/guard/local_guard_shadow_suppressed",
+    "compiler/binding/guard/suppressed_bit_size",
+    "compiler/binding/guard/suppressed_filter",
+    "compiler/binding/guard/suppressed_guard",
+    "compiler/binding/guard/suppressed_map_key",
+    "compiler/binding/guard/suppressed_named_fun",
+    "compiler/binding/guard/suppressed_ordinary",
+    "compiler/binding/import-module-name/latin1",
+    "compiler/bit-bif-guard-failure-alternative",
+    "compiler/bit-bif-map-pattern-key",
+    "compiler/bit-bifs-qualified-guard",
+    "compiler/bit-size-byte-rounding",
+    "compiler/bit-size-invalid-badarg",
+    "compiler/bits-alias-specifier-unit-conflict",
+    "compiler/bits-binary-prefix",
+    "compiler/bits-binary-unit-alignment",
+    "compiler/bits-binary-unit-one",
+    "compiler/bits-bound-expression-size",
+    "compiler/bits-explicit-all-binary",
+    "compiler/bits-float-guard-and-map-key",
+    "compiler/bits-float-integer-coercion",
+    "compiler/bits-float-integer-max-boundary",
+    "compiler/bits-float-integer-rounding",
+    "compiler/bits-float-pattern-bound-integer",
+    "compiler/bits-float-pattern-numeric-literal",
+    "compiler/bits-guard-and-map-key",
+    "compiler/bits-numeric-literal-all-diagnostic",
+    "compiler/bits-pattern-binary-prefix",
+    "compiler/bits-pattern-bound-size-expression",
+    "compiler/bits-pattern-bound-value",
+    "compiler/bits-pattern-literal-no-truncation",
+    "compiler/bits-pattern-map-value",
+    "compiler/bits-pattern-match-badmatch",
+    "compiler/bits-pattern-nested-diagnostic",
+    "compiler/bits-pattern-receive-preserves-unmatched",
+    "compiler/bits-pattern-repeat-mismatch",
+    "compiler/bits-pattern-rest-unit-mismatch",
+    "compiler/bits-pattern-signed-literal",
+    "compiler/bits-short-binary",
+    "compiler/bits-string-guard-and-map-key",
+    "compiler/bits-string-literal",
+    "compiler/bits-string-unicode-integer-truncation",
+    "compiler/bits-utf-guard-map-key",
+    "compiler/bits-utf-literal-and-bound",
+    "compiler/bits-utf-string-construction",
+    "compiler/bits-utf-truncated-bit-tail",
+    "compiler/bits-utf8-boundary-vectors",
+    "compiler/bitstring-predicate-distinction",
+    "compiler/case-pattern-guard",
+    "compiler/character-literal/scanner-offsets-and-invalid-escapes",
+    "compiler/closed-wait480/foreign-dispatch-label-refused",
+    "compiler/closed-wait480/returning-dispatch-arm-refused",
+    "compiler/closed-wait480/tuple-dispatch-caught-exit",
+    "compiler/closed-wait480/unknown-tail-refused",
+    "compiler/comparison482/failable-bif-roots-refused",
+    "compiler/comparison482/out-of-range-destination-refused",
+    "compiler/comparison482/uninitialized-gc-roots-refused",
+    "compiler/comprehension/binary-illegal-guard",
+    "compiler/comprehension/binary-invalid-patterns",
+    "compiler/comprehension/binary-zero-progress-resource-policy",
+    "compiler/comprehension/map-exact-template-rejected",
+    "compiler/comprehension/map-illegal-guard",
+    "compiler/comprehension/map-invalid-syntax",
+    "compiler/direct-public-error-export-and-beam-validation-precedence"
+  ],
+  "Passed": 155,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/comparison482/uninitialized-gc-roots-refused",
+      "Status": "Passed",
+      "Milliseconds": 423
+    },
+    {
+      "Name": "compiler/comparison482/failable-bif-roots-refused",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/comparison482/out-of-range-destination-refused",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/closed-wait480/tuple-dispatch-caught-exit",
+      "Status": "Passed",
+      "Milliseconds": 1128
+    },
+    {
+      "Name": "compiler/closed-wait480/returning-dispatch-arm-refused",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/closed-wait480/foreign-dispatch-label-refused",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/closed-wait480/unknown-tail-refused",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/binding/guard/local_guard_shadow",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/binding/guard/local_guard_shadow_suppressed",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_guard",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_ordinary",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_named_fun",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/binding/guard/foreign_import_guard",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/binding/guard/imported_fun_forbidden",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/binding/guard/erlang_imported_fun_forbidden",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/binding/guard/import_local_conflict",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/binding/guard/duplicate_import",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_filter",
+      "Status": "Passed",
+      "Milliseconds": 11
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_bit_size",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/binding/guard/suppressed_map_key",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/binding/import-module-name/latin1",
+      "Status": "Passed",
+      "Milliseconds": 3736
+    },
+    {
+      "Name": "compiler/case-pattern-guard",
+      "Status": "Passed",
+      "Milliseconds": 116
+    },
+    {
+      "Name": "compiler/bits-string-literal",
+      "Status": "Passed",
+      "Milliseconds": 80
+    },
+    {
+      "Name": "compiler/bits-bound-expression-size",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/bits-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/bits-binary-unit-one",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/bits-short-binary",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/bits-binary-unit-alignment",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/bits-float-integer-coercion",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/bits-float-integer-rounding",
+      "Status": "Passed",
+      "Milliseconds": 185
+    },
+    {
+      "Name": "compiler/bits-float-integer-max-boundary",
+      "Status": "Passed",
+      "Milliseconds": 114
+    },
+    {
+      "Name": "compiler/bits-float-pattern-numeric-literal",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/bits-float-pattern-bound-integer",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/bits-float-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/bits-utf8-boundary-vectors",
+      "Status": "Passed",
+      "Milliseconds": 666
+    },
+    {
+      "Name": "compiler/bits-utf-truncated-bit-tail",
+      "Status": "Passed",
+      "Milliseconds": 68
+    },
+    {
+      "Name": "compiler/bits-utf-literal-and-bound",
+      "Status": "Passed",
+      "Milliseconds": 119
+    },
+    {
+      "Name": "compiler/bits-utf-string-construction",
+      "Status": "Passed",
+      "Milliseconds": 199
+    },
+    {
+      "Name": "compiler/bits-utf-guard-map-key",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/bits-pattern-bound-size-expression",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/bits-pattern-repeat-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/bits-pattern-bound-value",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/bits-pattern-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/bits-pattern-rest-unit-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/bits-pattern-literal-no-truncation",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/bits-pattern-signed-literal",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/bits-pattern-nested-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/bits-pattern-map-value",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/bits-pattern-match-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/bits-pattern-receive-preserves-unmatched",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/bits-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/bits-string-unicode-integer-truncation",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/bits-string-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/bits-numeric-literal-all-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-alias-specifier-unit-conflict",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-explicit-all-binary",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/bit-size-byte-rounding",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/bitstring-predicate-distinction",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/bit-size-invalid-badarg",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/bit-bifs-qualified-guard",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/bit-bif-guard-failure-alternative",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/bit-bif-map-pattern-key",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/comprehension/binary-invalid-patterns",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/map-invalid-syntax",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/map-exact-template-rejected",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/map-illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/binary-illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/comprehension/binary-zero-progress-resource-policy",
+      "Status": "Passed",
+      "Milliseconds": 60
+    },
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 24318
+    },
+    {
+      "Name": "compiler/beam/tagged-tuple-test-preserves-atom-fallback",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/uses-map-presence-for-unused-checked-key",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/beam/uses-tuple-record-update-field-failure-location",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/beam/uses-successful-tuple-size-bounds-in-guards",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/beam/types-numeric-case-comparisons-across-local-calls",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/beam/types-proven-atom-entry-operands",
+      "Status": "Passed",
+      "Milliseconds": 78
+    },
+    {
+      "Name": "compiler/beam/splits-checked-entry-conversion-frames",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/splits-disjoint-tagged-entry-call-frames",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/uses-incoming-registers-for-effect-catch-arguments",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/beam/uses-list-head-dispatch-and-terminal-empty-list-branches",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/trims-an-owned-call-result-branch",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/beam/stores-tested-bif-results-required-across-calls",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/windows-common-test-include-provenance",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-record-guard-for-field-access",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/beam/uses-available-x-in-constructor-with-retained-spill",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/stores-post-call-tuple-directly-when-the-result-register-dies",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/trims-owned-branch-with-one-retained-result",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/type-ordinals-follow-final-code-operand-order",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/beam/tagged-list-generator-keeps-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/beam/tuple-list-generator-checks-before-recursing",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/beam/swaps-checked-projection-into-two-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/tagged-case-reuses-the-matched-tuple",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/threads-a-closed-binary-match-context-through-recursion",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/beam/uses-a-writable-helper-for-list-of-byte-pairs",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/uses-exact-comparisons-for-empty-list-and-bitstring-literals",
+      "Status": "Passed",
+      "Milliseconds": 7
+    },
+    {
+      "Name": "compiler/beam/stages-default-encoder-pairs-and-projects-by-lifetime",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/beam/uses-exact-tests-for-closed-nonnumeric-literals",
+      "Status": "Passed",
+      "Milliseconds": 6
+    },
+    {
+      "Name": "compiler/beam/trims-keyfind-frames-after-a-pair-match",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/stages-required-and-optional-encoder-pairs-by-lifetime",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/threads-two-list-generators-through-owned-recursive-helpers",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/beam/uses-dominating-literal-bit-operands",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/stages-nested-append-constructors-after-prerequisites",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/beam/structured-cons-equality-comprehension",
+      "Status": "Passed",
+      "Milliseconds": 108
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-after-tail-call",
+      "Status": "Passed",
+      "Milliseconds": 88
+    },
+    {
+      "Name": "compiler/beam/stages-pure-cons-heads-in-general-branches",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/beam/stores-proven-entry-tuple-field-in-frame",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/writes-pure-dynamic-call-constructions-to-outgoing-registers",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/types-compacted-list-helper-record-operand",
+      "Status": "Passed",
+      "Milliseconds": 74
+    },
+    {
+      "Name": "compiler/beam/types-private-selectors-from-unsigned-octet-matches",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/validates-record-field-guards-before-dictionary-tail-frame",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/types-saved-cons-fields-through-a-join-and-trim",
+      "Status": "Passed",
+      "Milliseconds": 3
+    },
+    {
+      "Name": "compiler/beam/tagged-tail-projection-carrier",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/beam/uses-entry-registers-for-fields-dead-after-the-mask-guard",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/swaps-call-arguments-with-a-cleared-stack-temporary",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/tails-an-empty-stack-throw-after-the-catch-closes",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/trims-a-consumed-terminal-constructor-argument-slot",
+      "Status": "Passed",
+      "Milliseconds": 4
+    },
+    {
+      "Name": "compiler/beam/streams-checked-tuple-fields-through-tail-call-guards",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/skips-a-projection-slot-initialized-before-the-first-root-scan",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/beam/types-a-private-product-of-a-captured-list-length",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/beam/types-only-closed-integer-recurrence-operands",
+      "Status": "Passed",
+      "Milliseconds": 141
+    },
+    {
+      "Name": "compiler/beam/skips-proven-binary-length-payload",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/beam/terminal-record-update-exact-x-roots",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/beam/updates-map-in-place-for-forwarded-tail-arguments",
+      "Status": "Passed",
+      "Milliseconds": 9
+    },
+    {
+      "Name": "compiler/beam/uses-recorded-executable-include-filenames",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/beam/types-nil-tests-on-proven-list-operands",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/uses-ssa-closure-identities-after-automatic-inlining",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "compiler/beam/trim-nested-tuple-return-after-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/stage-binary-call-receiver-while-saving-result",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/skips-guarded-binary-prefix-without-a-frame",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/beam/utf-pattern-bounds-feed-private-integer-guard-table",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/beam/uses-direct-cursor-registers-in-nested-list-helpers",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/tuple-join-fields-feed-options-without-intermediate-tuple",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/switches-closed-remote-dispatch-with-constant-exit",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/beam/trims-owned-return-arm-after-closed-catch",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/beam/types-private-entry-from-integer-stack-elements",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/types-a-measured-proved-local-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/beam/tail-converts-a-selected-prepared-binary-result",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/beam/trims-owned-terminal-construction-frames",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/beam/substitutes-closed-arguments-through-constructor-bindings",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/uses-a-proved-signed-decode-result-at-a-terminal-range",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/beam/writes-lists-directly-to-dead-copy-destinations",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/beam/uses-binary-append-unit-floor",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/beam/splits-guarded-entry-cons-frames-and-defers-checked-projection",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/beam/types-both-operands-after-list-guards",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/uses-string-matches-for-long-unbound-binary-prefixes",
+      "Status": "Passed",
+      "Milliseconds": 8
+    },
+    {
+      "Name": "compiler/beam/swaps-a-retained-call-result-with-a-saved-receiver",
+      "Status": "Passed",
+      "Milliseconds": 13
+    },
+    {
+      "Name": "compiler/beam/trims-per-branch-frames-after-a-signed-remainder",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/uses-a-closed-integer-default-with-a-single-exception-slot",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/beam/tuple-tail-switch-shares-identical-external-calls",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/character-literal/scanner-offsets-and-invalid-escapes",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/binary/search/seven-contracts-and-error-callers",
+      "Status": "Passed",
+      "Milliseconds": 297
+    },
+    {
+      "Name": "compiler/binary/insert-true-deferred-call-and-integer-match-pin",
+      "Status": "Passed",
+      "Milliseconds": 317
+    },
+    {
+      "Name": "compiler/direct-public-error-export-and-beam-validation-precedence",
+      "Status": "Passed",
+      "Milliseconds": 64
+    }
+  ]
+}

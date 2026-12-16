@@ -196,8 +196,128 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCheckedMapperTail(FunctionDefinition function)
+        {
+            if (function.Clauses is not
+                [
+                {
+                    Guard: null, Body: Expr.Sequence
+                    {
+                        Items: [
+                            Expr.Match
+                        {
+                            Pattern: Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Variable bound] },
+                            Value: Expr.Call read
+                        } match,
+                            Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable source] } call
+                        ]
+                    }
+                } clause] || !HasUnconditionalParameters(clause) || IsWildcard(bound) || source.Name != bound.Name
+                || !localFunctions.TryGetValue((call.Function, 1), out var helper) || !helper.IsClosedListMapper
+                || !entries.TryGetValue((call.Function, 1), out int entry))
+            {
+                return false;
+            }
+
+            var inputs = clause.Patterns.Cast<Pattern.Variable>().Select(parameter => parameter.Name).ToArray();
+            if (inputs.Contains(bound.Name) || ReadEntryCall(read, inputs) is not { } plan)
+            {
+                return false;
+            }
+
+            int failure = Label();
+            EmitEntryCallWithEmptyFrame(plan, inputs);
+            EmitDetailRecordTest(
+                0,
+                2,
+                tag,
+                failure
+            );
+            owner.EmitTuplePart(0, 1, 0);
+            EmitTailLocal(entry, 1, 0);
+            var previous = CallLocation(read, location);
+            EmitTaggedCallMatchFailure(
+                match,
+                failure,
+                previous,
+                previous
+            );
+
+            return true;
+        }
+
+        private bool TryEmitCaughtListProjection(FunctionDefinition function)
+        {
+            if (!function.IsClosedListMapper || function.Clauses is not [{ Body: var body }]
+                || owner.ReadCaughtListProjection(body) is not { } plan || !entries.ContainsKey((plan.Read.Function, 1)))
+            {
+                return false;
+            }
+
+            const int token = 2;
+            const int head = 1;
+            const int tail = 0;
+            int entry = owner.nextLabel - 1;
+            int caught = Label();
+            int skip = Label();
+            int empty = Label();
+            int invalid = Label();
+            owner.EmitNonemptyList(0, empty);
+            EmitFrameAllocation(1, 3);
+            owner.EmitListParts(
+                0,
+                YRegisterTag,
+                head,
+                YRegisterTag,
+                tail
+            );
+            owner.Op(CatchEnter, YRegisterTag, token);
+            owner.Operand(LabelTag, caught);
+            ReloadOutgoingY(head, 0);
+            var previous = EmitBranchCall(plan.Read, location);
+            Mark(caught);
+            owner.Op(CatchEnd, YRegisterTag, token);
+
+            // After catch_end the token is dead. The element and the mapped
+            // value survive both the membership test and the recursive call.
+            SaveOutgoingX(0, token);
+            owner.Op(IsList, LabelTag, skip);
+            owner.Operand(YRegisterTag, token);
+            ReloadOutgoingY(token, 1);
+            owner.EmitConstant(plan.Key, 0);
+            previous = EmitBranchCall(plan.Member, previous);
+            owner.Op(plan.Negate ? ExactNotEqualTest : ExactEqualTest, LabelTag, skip);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(Term.A("true"));
+            ReloadOutgoingY(tail, 0);
+            EmitRangeTrim(1, 2);
+            if (previous != location)
+            {
+                owner.EmitLine(location);
+            }
+
+            owner.EmitFieldCall(1, entry);
+            EmitOwnedRecordHeap(3 + ConsHeapWords, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(YRegisterTag, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 1), 0, 0);
+            owner.EmitFrameReturn(2);
+            Mark(skip);
+            ReloadOutgoingY(tail, 0);
+            EmitTailLocal(entry, 1, 3);
+            owner.EmitMappingEnd(empty, invalid);
+
+            return true;
+        }
+
         private bool TryEmitClosedListMapper(FunctionDefinition function)
         {
+            if (TryEmitCaughtListProjection(function) || TryEmitCheckedMapperTail(function))
+            {
+                return true;
+            }
+
             if (!function.IsClosedListMapper || function.Clauses is not [var clause]
                 || ReadClosedListMapper(clause.Body) is not { } mapper)
             {

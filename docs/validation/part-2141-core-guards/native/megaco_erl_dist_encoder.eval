@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=megaco_erl_dist_encoder,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,B}=M:encode_transaction([{version3,probe}],1,{id,2}),{id,2}=binary_to_term(B),
+{ok,L}=M:encode_action_requests([],1,[a,b]),[a,b]=binary_to_term(L),{error,function_clause}=Reason(fun()->M:encode_action_requests([],1,bad) end),
+io:format("ok ~p~n",[M]),halt().

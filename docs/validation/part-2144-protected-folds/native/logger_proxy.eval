@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=logger_proxy,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+#{start:={logger_proxy,start_link,[]},restart:=temporary}=M:child_spec(),#{flush_qlen:=5000,sync_mode_qlen:=500,drop_mode_qlen:=1000}=M:get_default_config(),{load,ok}=M:handle_info({log,any},ok),s=M:handle_info({},s),t=M:handle_info(unrelated,t),unchanged=M:notify(none,unchanged),
+io:format("ok ~p~n",[M]),halt().

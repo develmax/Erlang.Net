@@ -6,6 +6,100 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCaughtPairArguments(FunctionDefinition function, int failure)
+        {
+            if (recursiveClosure is not null || !owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
+                || owner.receiveScratchRegisters is not null || function.Clauses is not [
+                    {
+                        Patterns: [Pattern.Variable input],
+                        Guard: Expr.Call
+                        {
+                            DynamicRemote: false, Module: null or ErlangModuleNames.Module, Function: AutoImportNames.IsAtom,
+                            Arguments: [Expr.Variable tested]
+                        } guard,
+                        Body: Expr.Case
+                        {
+                            Value: Expr.Catch
+                            {
+                                Operand: Expr.Call
+                                {
+                                    Arguments: [
+                        Expr.Tuple { Items: [Expr.Literal first, Expr.Variable receiver] }, Expr.Literal second,
+                        Expr.Tuple
+                                    {
+                                        Items: [Expr.Literal third, Expr.Call
+                                        {
+                                            Module: null or ErlangModuleNames.Module,
+                                            DynamicRemote: false, Function: AutoImportNames.Node or AutoImportNames.Self, Arguments.Count: 0
+                                        } primitive]
+                                    },
+                        Expr.Literal fourth
+                    ]
+                                } invoke
+                            }, Clauses: [
+                            { Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal key, Pattern.Literal value] }], Body: Expr.Literal yes },
+                            {
+                                Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard } or Erlang.Pattern.Any],
+                                Body: Expr.Sequence
+                                {
+                                    Items: [Expr.Call
+                                    {
+                                        Module: { } release, DynamicRemote: false,
+                                        Arguments: [Expr.Variable argument]
+                                    } cleanup, Expr.Literal no]
+                                }
+                            }
+                    ]
+                        }
+                    }] || !DistinctBindings(input) || tested.Name != input.Name || input.Name != receiver.Name || argument.Name != input.Name
+                || !owner.ResolvesErlangBif(guard) || !owner.ResolvesErlangBif(primitive)
+                || !TryResolveOrdinaryCallTarget(invoke, out var module)
+                || release == ErlangModuleNames.Module && cleanup.Function != AutoImportNames.DisconnectNode)
+            {
+                return false;
+            }
+
+            // Only nonthrowing zero-argument BIFs and literal constructors
+            // can cross the exception boundary. The call stays protected.
+            int handler = Label();
+            int rejected = Label();
+            owner.Op(IsAtom, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            EmitFrameAllocation(1, 2, 6);
+            SaveOutgoingX(0, 0);
+            owner.Op(BifZero, BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, primitive.Function, 0));
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.LiteralOperand(first.Value);
+            owner.Operand(YRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2, 2);
+            owner.LiteralOperand(third.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(CatchEnter, YRegisterTag, 1);
+            owner.Operand(LabelTag, handler);
+            owner.EmitConstant(fourth.Value, 3);
+            owner.MoveToX0(XRegisterTag, 1);
+            owner.EmitConstant(second.Value, 1);
+            owner.EmitCallLine(invoke, location);
+            Call(module, invoke.Function, 4);
+            Mark(handler);
+            owner.Op(CatchEnd, YRegisterTag, 1);
+            owner.Op(ExactEqualTest, LabelTag, rejected);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(Term.Tuple(key.Value, value.Value));
+            owner.EmitConstant(yes.Value, 0);
+            owner.EmitFrameReturn(2);
+            Mark(rejected);
+            owner.MoveToX0(YRegisterTag, 0);
+            CompactCallSlots(new Dictionary<string, int>(), 2);
+            owner.EmitLine(CallLocation(cleanup, location));
+            Call(release, cleanup.Function, 1);
+            owner.EmitConstant(no.Value, 0);
+            owner.EmitFrameReturn();
+
+            return true;
+        }
+
         private const int MaximumFoldedAppendPrefixLength = 4;
 
         private bool TryEmitProvenCatchArgumentPreparation(FunctionDefinition function)

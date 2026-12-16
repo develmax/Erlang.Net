@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=pair_stream,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[a,b]=M:walk({a,b}),[]=M:walk(stop),
+put(input,{first,stop}),[first]=M:unproven(input),
+put(input,bad),{error,{badmatch,bad}}=Reason(fun()->M:unproven(input) end),
+io:format("ok ~p~n",[M]),halt().

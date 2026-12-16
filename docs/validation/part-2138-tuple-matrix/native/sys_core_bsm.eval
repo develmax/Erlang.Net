@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=sys_core_bsm,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+A=cerl:c_var(a),B=cerl:c_var(b),V=cerl:c_var({sample,2}),
+Segment=cerl:c_bitstr(A,cerl:c_int(8),cerl:c_int(1),cerl:c_atom(integer),cerl:abstract([unsigned,big])),
+Pat=cerl:c_binary([Segment]),C=cerl:c_clause([A,Pat],cerl:c_atom(ok)),
+E=cerl:c_case(cerl:c_values([A,B]),[C]),Tree=cerl:c_module(cerl:c_atom(sample),[],[],[{V,cerl:c_fun([A,B],E)}]),
+{ok,Updated}=M:module(Tree,[]),[{V,G}]=cerl:module_defs(Updated),Body=cerl:fun_body(G),[B,A]=cerl:values_es(cerl:case_arg(Body)),[New]=cerl:case_clauses(Body),[Pat,A]=cerl:clause_pats(New),
+{ok,Updated}=M:module(Updated,[]),{error,function_clause}=Reason(fun()->M:module(wrong,[]) end),
+io:format("ok ~p~n",[M]),halt().

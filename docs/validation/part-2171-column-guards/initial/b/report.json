@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v2.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v2.erl",
+      "Detail": "Original length 596600, generated length 599340. AtU8 24570-\u003E24584, Code 102035-\u003E104296, ImpT 436-\u003E448, ExpT 64-\u003E64, LitT 1344-\u003E1704, LocT 12988-\u003E12988, Attr 92541-\u003E92541, Line 6737-\u003E6855, Type 338-\u003E318",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v3.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v3.erl",
+      "Detail": "Original length 646872, generated length 651584. AtU8 26824-\u003E26843, Code 111892-\u003E116138, ImpT 436-\u003E448, ExpT 64-\u003E64, LitT 1690-\u003E1960, LocT 14056-\u003E14056, Attr 98948-\u003E98948, Line 7179-\u003E7363, Type 338-\u003E318",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

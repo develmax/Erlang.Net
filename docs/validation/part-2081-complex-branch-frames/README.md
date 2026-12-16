@@ -1,0 +1,26 @@
+# Part 2081 — Recompute complex branch frames from live edges
+
+Parent source is `93f2785c18731305079e04aa31e302f8b0f62b8c`. The reference checkout and Windows ERTS are OTP 29.1.1 at `ad05823719d77c8faee87348ea39513d4e2f99c5`. The checked Release build used SDK 10.0.400. The candidate compiler hash and exact selection hashes are in the receipts. [Build](build-final.log) · [Direct receipt](candidate/receipt.json) · [Control receipt](controls/receipt.json).
+
+A late direct-emitter pass reuses the existing edge-sensitive branch stack analysis. It removes dead frame copies, forwards values through guards and shared continuations only when all predecessors carry the same value, and rematerializes immutable move literals. Call clobbers and protected edges limit X forwarding. If a source value moves from a Y root to X0 through a heap check, the rewrite includes X0 in the live prefix. Exception edges keep values required by a continuation live. A closed handler tag may become an ordinary value after the cleanup instruction. The pass checks ordinary Y liveness again before allocating and reversing the pool. Initialization is preserved when a dropped spill had initialized a retained slot. These choices follow the pinned pre-codegen X-clobber, Y-reservation and frame-ownership rules. No runtime API, library dependency or oracle input changed.
+
+The adjoining placement pass uses the existing dominance planner to defer a single entry setup past pure guards when all paths to a new origin preserve the setup operands. A join requiring incompatible frame ownership retains the original setup. Handler installation is a demand and the protected handler belongs to that frame. Debug, receive and trimmed frame epochs remain outside these new rewrites. The measured release changes are frame width reductions. Placement itself is checked with an independent guarded control-flow witness.
+
+## Direct file and instruction comparisons
+
+| Uncached selection | Equal | Different | Unsupported | SourceRejected | Wall time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same twelve Windows release files | 0 | 12 | 0 | 0 | 16.14 s |
+| Three separate exact controls | 3 | 0 | 0 | 0 | 2.90 s |
+
+Zero matches were gained or lost. Seven candidate files change relative to Part 2080, and eight functions shrink their frame width by one slot. The other five files reproduce the parent output. The ranked group with equal Live count and excess allocation width shrinks from 15 function keys to 11. `scheduler:sched_tag/1` goes from three slots to two. `os_mon:get_env/2` goes from four to three. Both now have the same initial frame width as OTP. The respective bodies retain instruction differences. `log_mf_h:read_index_file/1` goes from four slots to three. Its OTP counterpart uses two slots initially and trims after the join. [Whole files](candidate/report.json) · [Controls](controls/report.json) · [Physical delta](physical-delta.json) · [Rank](rank.terms) · [Guard](sched_tag.terms) · [Selected apply](get_env.terms) · [Catch and join](read_index_file.terms).
+
+## Execution and regression checks
+
+Windows ERTS prepares all 15 final images. All seven changed modules load. Selected results and exports agree for ASN.1, diagnostic formatting, EUnit, OS monitoring, scheduler tagging, log index rotation and call counting. Separate pinned and candidate fixtures agree on the three guarded alternatives, normal and exceptional protected paths, the value read only by a handler, an absent index, a valid index and an empty index. [Prepare](native-prepare.terms) · [Module probes](native-behavior-candidate.terms) · [Fixture](fixture/current-behavior.terms).
+
+The new guard/handler check fails on the parent layout. In the final 17-case selection, 16 cases passed on the first run. The reflection adapter for the existing atomic test still supplied the old private rewrite argument count. Its report remains unchanged and the exact test passes on retake with the extra argument set to null. The production assembly was reused. The first native probe used unescaped Windows path separators in an Erlang consult manifest. The raw enoent is saved with passing probes after path normalization. [Original managed result](focused.json) · [First atomic retake](atomic-retake.json) · [Native preparation error](native-behavior-path-failure.log).
+
+All 13 focused source-admission groups pass and Resource529 checks 5,772 dependencies. Full project CI and the 1,366-file gate remain open for this revision. [Source admission](source-admission.json) · [Resource admission](source-admission-resource.json).
+
+The final atomic case also checks that a frame follows a pure guard on a protected path and stays at the common dominator when a continuation joins the framed and frameless paths. This case was rerun after adding that witness. The final focused result is 17 selected cases passed across the 16 successful initial cases and the targeted retake. Pending admission verifies exact membership of 6,439 paths. Module readiness retains the historical full managed report and has zero registered MFA delta. [Placement retake](placement-focused.json) · [Frame widths](frame-widths) · [Membership](source-admission-membership.json) · [Readiness](readiness-result.json).

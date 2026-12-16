@@ -1,0 +1,73 @@
+{
+  "ct_proper_ext": {
+    "total": 28,
+    "equal": 28,
+    "old": 18,
+    "gained": [
+      "'-distribute/2-lc$^0/1-0-'/1",
+      "'-distribute_1/2-lc$^0/1-0-'/1",
+      "'-existing_atom/1-fun-0-'/1",
+      "'-safe_any/2-lc$^1/1-0-'/2",
+      "'-safe_any/2-lc$^4/1-1-'/2",
+      "distribute_1/2",
+      "get_existing_atom/1",
+      "pick_type/1",
+      "rand_int0/1",
+      "safe_any/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-distribute/2-lc$^0/1-0-'/1",
+      "'-distribute_1/2-lc$^0/1-0-'/1",
+      "'-existing_atom/1-fun-0-'/1",
+      "'-safe_any/2-lc$^1/1-0-'/2",
+      "'-safe_any/2-lc$^4/1-1-'/2",
+      "distribute_1/2",
+      "get_existing_atom/1",
+      "pick_type/1",
+      "rand_int0/1",
+      "safe_any/2"
+    ]
+  },
+  "erts_literal_area_collector": {
+    "total": 12,
+    "equal": 11,
+    "old": 7,
+    "gained": [
+      "change_prio/3",
+      "check_send_copy_req/3",
+      "send_copy_reqs/4",
+      "switch_area/0"
+    ],
+    "lost": [],
+    "changed": [
+      "change_prio/3",
+      "check_send_copy_req/3",
+      "msg_loop/4",
+      "send_copy_reqs/4",
+      "switch_area/0"
+    ]
+  },
+  "snmp_shadow_table": {
+    "total": 13,
+    "equal": 10,
+    "old": 4,
+    "gained": [
+      "create_table/4",
+      "delete_all/2",
+      "delete_table/1",
+      "table_func/2",
+      "table_func/4",
+      "verify/4"
+    ],
+    "lost": [],
+    "changed": [
+      "create_table/4",
+      "delete_all/2",
+      "delete_table/1",
+      "table_func/2",
+      "table_func/4",
+      "verify/4"
+    ]
+  }
+}

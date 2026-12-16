@@ -9,7 +9,8 @@ internal sealed partial class BeamModuleCompiler
         private sealed record InterleavedDecodePart(
             SequenceRequired? Required,
             SequenceRead? Reader,
-            DefaultSequenceField? Optional
+            DefaultSequenceField? Optional,
+            CheckedSequenceRead? Check = null
         );
 
         private bool TryEmitInterleavedNamedSequenceDecoder(FunctionDefinition function)
@@ -57,7 +58,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int count = result.Items.Count - 1;
-            if (count < 3 || count + 1 >= FirstReservedXRegister)
+            if (count < 1 || count + 1 >= FirstReservedXRegister)
             {
                 return false;
             }
@@ -76,7 +77,7 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 Expr member = result.Items[index + 1];
-                if (index > 0 && sequence.Items[item] is Expr.Match
+                if (sequence.Items[item] is Expr.Match
                     {
                         Pattern: Pattern.Tuple { Items: [Pattern.Variable value, Pattern.Variable rest] },
                         Value: Expr.Case choice
@@ -84,7 +85,14 @@ internal sealed partial class BeamModuleCompiler
                 {
                     if (member is not Expr.Variable outputMember || outputMember.Name != value.Name
                         || !DistinctBindings(value, rest) || !bindings.Add(value.Name) || !bindings.Add(rest.Name)
-                        || ReadDefaultSequenceField(choice, remaining, bindings) is not { } optional)
+                        || (ReadDefaultSequenceField(
+                            choice,
+                            remaining,
+                            bindings,
+                            allowLiteralMiddleArgument: true,
+                            allowChecks: true
+                        ) ?? ReadBoundedTaggedSequenceField(choice, remaining, bindings)
+                        ?? ReadUntaggedOptional(choice, remaining, bindings)) is not { } optional)
                     {
                         return false;
                     }
@@ -106,50 +114,65 @@ internal sealed partial class BeamModuleCompiler
                     return false;
                 }
 
-                SequenceRead? reader;
-                if (index == 0)
+                if (index == 0 && ReadSequenceNamedValue(required.Read, required.Payload.Name, bindings) is { } named)
                 {
-                    if (ReadSequenceNamedValue(required.Read, required.Payload.Name, bindings) is not { } named)
-                    {
-                        return false;
-                    }
-
-                    reader = named.Decode;
+                    parts[index] = new(required, named.Decode, null);
                     rename = named.Rename;
                 }
-                else
+                else if (ReadCheckedSequence(required, bindings) is { } check
+                    && (index + 1 < count || check.Enumeration is null))
                 {
-                    reader = ReadSequenceCall(required.Read, required.Payload.Name);
+                    parts[index] = new(
+                        required,
+                        check.Invocation,
+                        null,
+                        check
+                    );
                 }
-
-                if (reader is null)
+                else
                 {
                     return false;
                 }
 
-                parts[index] = new(required, reader, null);
                 remaining = required.Rest.Name;
                 item += 2;
             }
 
             var unexpected = ReadCheckedDecoderTail(tailCheck, remaining);
-            if (item != end || (unexpected is null
-                    ? !IsIgnoredListTail(tailCheck, remaining)
-                    : parts.All(part => part.Optional is null)))
+            if (item != end || unexpected is null && !IsIgnoredListTail(tailCheck, remaining)
+                || rename is null && parts.All(part => part.Optional is null
+                    && part.Check is { Measurement: null, Bounds: null, Conversion: null, Enumeration: null, Rejection: null }))
             {
                 return false;
             }
 
-            int frame = unexpected is null ? 0 : 1;
-            for (int index = 0; index < count - 1; index++)
+            // A split writes the rest before the call. Its result can take the old cursor's
+            // slot. A branch join in x0 ends the lifetime of the spill for the next rest.
+            bool ResumeInX(int index) =>
+                index + 1 < count && (parts[index + 1].Optional is null
+                    || index + 2 == count && unexpected is null);
+            int frame = 0;
+            int used = 0;
+            bool cursorSaved = false;
+            for (int index = 0; index < count; index++)
             {
-                if (parts[index].Optional is not null)
+                bool last = index + 1 == count;
+                bool optional = parts[index].Optional is not null;
+                if (!cursorSaved && (!last || optional && unexpected is not null))
                 {
-                    frame += parts[index + 1].Optional is null ? 0 : 1;
+                    used++;
                 }
-                else
+
+                if (!last || unexpected is not null)
                 {
-                    frame += index == 0 || parts[index - 1].Optional is not null ? 2 : 1;
+                    used++;
+                }
+
+                frame = Math.Max(frame, used);
+                cursorSaved = !optional || !ResumeInX(index);
+                if (!cursorSaved)
+                {
+                    used--;
                 }
             }
 
@@ -177,6 +200,7 @@ internal sealed partial class BeamModuleCompiler
             Invoke(new(matcher, matcherEntry, Nil.Value), withOptions: false);
             var failures = new List<(int Label, int? Slot, Expr.Match Match)>();
             var outputSlots = new List<int>();
+            var invalid = new List<(int Label, CheckedSequenceRead Check)>();
             int? inputSlot = null;
             int nextSlot = frame - 1;
             int trimmed = 0;
@@ -187,38 +211,26 @@ internal sealed partial class BeamModuleCompiler
                 bool last = index == count - 1;
                 if (part.Optional is { } optional)
                 {
-                    int saved = inputSlot!.Value;
-                    bool continueInX0 = !last && parts[index + 1].Optional is null;
-                    if (last && unexpected is null)
-                    {
-                        EmitIgnoredTailOptional(
-                            optional,
-                            saved,
-                            branches[index],
-                            previous
-                        );
-                    }
-                    else
-                    {
-                        previous = EmitTaggedOptionalDecoder(
-                            optional,
-                            null,
-                            saved,
-                            nextSlot,
-                            branches[index],
-                            previous,
-                            sourceInX0: false,
-                            leaveInRegisters: continueInX0 || last,
-                            finalField: last
-                        );
-                    }
-
+                    int saved = inputSlot ?? nextSlot--;
+                    bool resume = ResumeInX(index);
+                    previous = EmitCheckedOptionalColumn(
+                        optional,
+                        inputSlot,
+                        saved,
+                        nextSlot,
+                        branches[index],
+                        previous,
+                        resume,
+                        last,
+                        unexpected is null,
+                        frame
+                    );
                     if (!last)
                     {
                         outputSlots.Add(saved);
                     }
 
-                    inputSlot = continueInX0 ? null : nextSlot--;
+                    inputSlot = resume ? null : nextSlot--;
                     continue;
                 }
 
@@ -236,7 +248,19 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 owner.EmitConstant(part.Reader!.Options, 1);
-                if (discardTail && inputSlot == 0)
+                if (discardTail && inputSlot == 1 && outputSlots.Count == 1 && outputSlots[0] == 0)
+                {
+                    owner.MoveRegister(
+                        YRegisterTag,
+                        0,
+                        YRegisterTag,
+                        1
+                    );
+                    outputSlots[0] = 1;
+                    trimmed = 1;
+                    EmitRangeTrim(trimmed, frame - trimmed);
+                }
+                else if (discardTail && inputSlot == 0)
                 {
                     trimmed = 1;
                     owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
@@ -248,23 +272,70 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 Invoke(part.Reader, withOptions: false);
-                if (index == 0)
+                if (index == 0 && rename is not null)
                 {
-                    Invoke(rename!, withOptions: true);
+                    Invoke(rename, withOptions: true);
+                }
+                else if (part.Check?.Measurement is { } measurement)
+                {
+                    int failure = Label();
+                    invalid.Add((failure, part.Check));
+                    previous = EmitForwardedChoiceMeasurementCheck(measurement, failure, previous);
+                }
+                else if (part.Check?.Conversion is { } convert)
+                {
+                    owner.EmitCallLine(convert, previous);
+                    previous = CallLocation(convert, previous);
+                    Call(convert.Module, convert.Function, 1);
                 }
 
                 if (!last)
                 {
                     int outputSlot = inputSlot ?? nextSlot - 1;
                     outputSlots.Add(outputSlot);
-                    owner.MoveRegister(
-                        XRegisterTag,
-                        0,
-                        YRegisterTag,
-                        outputSlot
-                    );
+                    if (part.Check?.Enumeration is { } enumeration)
+                    {
+                        EmitDecodedEnum(enumeration, outputSlot);
+                    }
+                    else if (part.Check?.Rejection is null)
+                    {
+                        owner.MoveRegister(
+                            XRegisterTag,
+                            0,
+                            YRegisterTag,
+                            outputSlot
+                        );
+                    }
+
                     inputSlot = nextSlot;
                     nextSlot = Math.Min(nextSlot, outputSlot) - 1;
+                }
+
+                if (part.Check?.Rejection is { } rejected)
+                {
+                    int failure = Label();
+                    int ready = Label();
+                    invalid.Add((failure, part.Check));
+                    var choices = rejected.Alternatives.Reverse().Select(arm => (arm.Key, arm.Value, Label: Label())).ToArray();
+                    EmitIntegerSelect(choices, failure);
+                    foreach (var branch in choices)
+                    {
+                        Mark(branch.Label);
+                        owner.EmitConstant(branch.Value, last ? 0 : outputSlots[^1], last ? XRegisterTag : YRegisterTag);
+                        if (branch.Label != choices[^1].Label)
+                        {
+                            JumpTo(ready);
+                        }
+                    }
+
+                    Mark(ready);
+                }
+
+                if (part.Check?.Bounds is { } bounds)
+                {
+                    int failure = Label();
+                    invalid.Add((failure, part.Check));
+                    EmitRangeTests(part.Reader.Call, bounds, failure);
                 }
             }
 
@@ -299,6 +370,12 @@ internal sealed partial class BeamModuleCompiler
                 );
             }
 
+            foreach (var rejected in invalid.AsEnumerable().Reverse())
+            {
+                Mark(rejected.Label);
+                EmitSequenceCheckExit(rejected.Check, frame);
+            }
+
             EmitDecoderFailures(failures);
 
             return true;
@@ -316,31 +393,25 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private void EmitIgnoredTailOptional(
-            DefaultSequenceField field,
-            int saved,
-            (int Missing, int Joined) labels,
-            BeamSourceLocation previous
+        private DefaultSequenceField? ReadUntaggedOptional(
+            Expr.Case choice,
+            string previous,
+            IReadOnlySet<string> bindings
         )
         {
-            owner.Op(IsNonemptyList, LabelTag, labels.Missing);
-            owner.Operand(YRegisterTag, saved);
-            owner.Op(GetHead, YRegisterTag, saved);
-            owner.Operand(XRegisterTag, 0);
-            owner.EmitTupleCheck(0, 2, labels.Missing);
-            owner.EmitTupleElement(0, 1);
-            owner.Op(ExactEqualTest, LabelTag, labels.Missing);
-            owner.Operand(XRegisterTag, 1);
-            owner.LiteralOperand(field.Tag);
-            owner.EmitTupleElement(1, 0);
-            owner.EmitConstant(field.Tags, 1);
-            owner.InitStackSlot(saved);
-            owner.EmitCallLine(field.Decoder, previous);
-            owner.EmitFieldCall(2, field.Entry);
-            JumpTo(labels.Joined);
-            Mark(labels.Missing);
-            owner.EmitConstant(field.Default, 0);
-            Mark(labels.Joined);
+            if (ReadOptionalSequencePart(choice, previous, bindings) is not { Tag: null } optional)
+            {
+                return null;
+            }
+
+            return new(
+                new Integer(0),
+                optional.Read.Call,
+                optional.Read.Entry,
+                optional.Read.Options,
+                optional.Omitted,
+                Untagged: true
+            );
         }
     }
 }

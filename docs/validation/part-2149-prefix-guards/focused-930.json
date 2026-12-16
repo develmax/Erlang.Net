@@ -1,0 +1,942 @@
+{
+  "Partial": true,
+  "SelectedCount": 155,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/bits-binary-unit-alignment",
+    "compiler/bits-binary-unit-one",
+    "compiler/bits-bound-expression-size",
+    "compiler/bits-empty-default-bytes",
+    "compiler/bits-explicit-all-binary",
+    "compiler/bits-float-bad-size",
+    "compiler/bits-float-bad-value",
+    "compiler/bits-float-guard-and-map-key",
+    "compiler/bits-float-integer-coercion",
+    "compiler/bits-float-integer-max-boundary",
+    "compiler/bits-float-integer-rounding",
+    "compiler/bits-float-little-native",
+    "compiler/bits-float-narrow-overflow",
+    "compiler/bits-float-pattern-bound-integer",
+    "compiler/bits-float-pattern-invalid-short",
+    "compiler/bits-float-pattern-nonfinite-reject",
+    "compiler/bits-float-pattern-numeric-literal",
+    "compiler/bits-float-pattern-prior-width",
+    "compiler/bits-float-pattern-unaligned",
+    "compiler/bits-float-pattern-zero",
+    "compiler/bits-float-pattern16-rounded",
+    "compiler/bits-float-pattern32",
+    "compiler/bits-float-pattern64-default",
+    "compiler/bits-float-signed-zero",
+    "compiler/bits-float-size",
+    "compiler/bits-float-unit",
+    "compiler/bits-float-unit-without-size-diagnostic",
+    "compiler/bits-float16-all-finite-roundtrip",
+    "compiler/bits-float16-round-once",
+    "compiler/bits-float16-subnormal-vectors",
+    "compiler/bits-float16-vector",
+    "compiler/bits-float32-vector",
+    "compiler/bits-float64-default",
+    "compiler/bits-guard-and-map-key",
+    "compiler/bits-numeric-literal-all-diagnostic",
+    "compiler/bits-pattern-binary-prefix",
+    "compiler/bits-pattern-bound-size-expression",
+    "compiler/bits-pattern-bound-value",
+    "compiler/bits-pattern-default",
+    "compiler/bits-pattern-invalid-size-alternative",
+    "compiler/bits-pattern-literal-no-truncation",
+    "compiler/bits-pattern-map-value",
+    "compiler/bits-pattern-match-badmatch",
+    "compiler/bits-pattern-native",
+    "compiler/bits-pattern-nested-diagnostic",
+    "compiler/bits-pattern-receive-preserves-unmatched",
+    "compiler/bits-pattern-repeat-mismatch",
+    "compiler/bits-pattern-rest-unit-mismatch",
+    "compiler/bits-pattern-signed-literal",
+    "compiler/bits-short-binary",
+    "compiler/bits-string-float-default",
+    "compiler/bits-string-float-half",
+    "compiler/bits-string-float-single-little",
+    "compiler/bits-string-guard-and-map-key",
+    "compiler/bits-string-literal",
+    "compiler/bits-string-unicode-integer-truncation",
+    "compiler/bits-utf-binding-rollback",
+    "compiler/bits-utf-deterministic-roundtrips",
+    "compiler/bits-utf-endian-native",
+    "compiler/bits-utf-guard-map-key",
+    "compiler/bits-utf-invalid-values",
+    "compiler/bits-utf-literal-and-bound",
+    "compiler/bits-utf-noncharacters",
+    "compiler/bits-utf-size-binding",
+    "compiler/bits-utf-size-unit-diagnostic",
+    "compiler/bits-utf-string-construction",
+    "compiler/bits-utf-string-pattern",
+    "compiler/bits-utf-truncated-bit-tail",
+    "compiler/bits-utf-unaligned",
+    "compiler/bits-utf-undefined-size-diagnostic",
+    "compiler/bits-utf16-invalid-sequences",
+    "compiler/bits-utf16-pattern-pair",
+    "compiler/bits-utf16-surrogate-vector",
+    "compiler/bits-utf32-invalid-scalars",
+    "compiler/bits-utf32-pattern",
+    "compiler/bits-utf32-vector",
+    "compiler/bits-utf8-boundary-vectors",
+    "compiler/bits-utf8-invalid-sequences",
+    "compiler/bits-utf8-prefix-rest",
+    "compiler/bitstring-predicate-distinction",
+    "compiler/case-pattern-guard",
+    "compiler/character-literal/scanner-offsets-and-invalid-escapes",
+    "compiler/closed-wait480/foreign-dispatch-label-refused",
+    "compiler/closed-wait480/returning-dispatch-arm-refused",
+    "compiler/closed-wait480/tuple-dispatch-caught-exit",
+    "compiler/closed-wait480/unknown-tail-refused",
+    "compiler/comparison482/failable-bif-roots-refused",
+    "compiler/comparison482/out-of-range-destination-refused",
+    "compiler/comparison482/uninitialized-gc-roots-refused",
+    "compiler/comprehension/binary-illegal-guard",
+    "compiler/comprehension/binary-invalid-patterns",
+    "compiler/comprehension/binary-zero-progress-resource-policy",
+    "compiler/comprehension/map-exact-template-rejected",
+    "compiler/comprehension/map-illegal-guard",
+    "compiler/comprehension/map-invalid-syntax",
+    "compiler/direct-invoke-unregistered-definition-roots-host-function",
+    "compiler/direct-public-error-export-and-beam-validation-precedence",
+    "compiler/direct-raw-beam-ordinary-roots-before-gc-host-return",
+    "compiler/dynamic-apply-tail-frames-and-deep-transfer",
+    "compiler/dynamic-apply477-selected-host-bindings",
+    "compiler/float-store479/destination-bounds-refused",
+    "compiler/float-store479/fills-frame-before-gc",
+    "compiler/float-store479/gc-requires-initialized-roots",
+    "compiler/float-store479/handler-overwrite-refused",
+    "compiler/float-store479/trim-discards-unused-slot",
+    "compiler/float-store479/uninitialized-float-refused",
+    "compiler/float-store479/uninitialized-y-read-refused",
+    "compiler/frame481/swap-return-uninitialized-and-unknown-tail-refused",
+    "compiler/fun-bit-clause-fallback-capture",
+    "compiler/fun-clause-local-shadow-capture",
+    "compiler/fun-guard-fallback-capture",
+    "compiler/guard-alternative",
+    "compiler/guard-error-rejects",
+    "compiler/if/all-guards-fail",
+    "compiler/if/arithmetic-guard-failure",
+    "compiler/if/bif-alternative-recovery",
+    "compiler/if/body-error-propagates",
+    "compiler/if/case-if-nesting",
+    "compiler/if/closure-capture",
+    "compiler/if/illegal-guards",
+    "compiler/if/map-bit-guard",
+    "compiler/if/nested-if",
+    "compiler/if/no-match",
+    "compiler/if/nonboolean-fallback",
+    "compiler/if/nonboolean-last-conjunct",
+    "compiler/if/ordered-first",
+    "compiler/if/prebound-badmatch",
+    "compiler/if/prebound-match",
+    "compiler/if/selected-side-effect",
+    "compiler/if/semicolon-alternatives",
+    "compiler/if/unsafe-rematch",
+    "compiler/if/unselected-body-not-run",
+    "compiler/illegal-guard-diagnostic",
+    "compiler/is-map-key-badmap",
+    "compiler/large-literal-codegeneration",
+    "compiler/list-fun-map",
+    "compiler/map-assoc-and-exact-update",
+    "compiler/map-assoc-pattern-diagnostic",
+    "compiler/map-badkey",
+    "compiler/map-badmap-empty-update",
+    "compiler/map-bifs-positive-negative-types",
+    "compiler/map-bound-key-and-guard-expression",
+    "compiler/map-chained-update",
+    "compiler/map-closure-captured-key",
+    "compiler/map-closure-key-value-shadow",
+    "compiler/map-construction-in-guard",
+    "compiler/map-context-guard-key",
+    "compiler/map-duplicate-last-wins",
+    "compiler/map-duplicate-pattern-keys",
+    "compiler/map-empty-and-nonmap-pattern",
+    "compiler/map-error-expression-before-badkey",
+    "compiler/map-error-expression-before-badmap",
+    "compiler/map-exact-before-assoc-fails",
+    "compiler/map-exact-construction-diagnostic",
+    "compiler/map-exact-numeric-keys"
+  ],
+  "Passed": 155,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/dynamic-apply477-selected-host-bindings",
+      "Status": "Passed",
+      "Milliseconds": 814
+    },
+    {
+      "Name": "compiler/comparison482/uninitialized-gc-roots-refused",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/comparison482/failable-bif-roots-refused",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/comparison482/out-of-range-destination-refused",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/frame481/swap-return-uninitialized-and-unknown-tail-refused",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/closed-wait480/tuple-dispatch-caught-exit",
+      "Status": "Passed",
+      "Milliseconds": 71
+    },
+    {
+      "Name": "compiler/closed-wait480/returning-dispatch-arm-refused",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/closed-wait480/foreign-dispatch-label-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/closed-wait480/unknown-tail-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/fills-frame-before-gc",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/float-store479/trim-discards-unused-slot",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/float-store479/gc-requires-initialized-roots",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/float-store479/uninitialized-y-read-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/uninitialized-float-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/float-store479/destination-bounds-refused",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/float-store479/handler-overwrite-refused",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/case-pattern-guard",
+      "Status": "Passed",
+      "Milliseconds": 70
+    },
+    {
+      "Name": "compiler/guard-error-rejects",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/guard-alternative",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/list-fun-map",
+      "Status": "Passed",
+      "Milliseconds": 66
+    },
+    {
+      "Name": "compiler/illegal-guard-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/large-literal-codegeneration",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/map-empty-and-nonmap-pattern",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/map-duplicate-last-wins",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/map-exact-numeric-keys",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/map-assoc-and-exact-update",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/map-chained-update",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/map-badkey",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/map-exact-before-assoc-fails",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/map-badmap-empty-update",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/map-error-expression-before-badmap",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/map-error-expression-before-badkey",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/map-duplicate-pattern-keys",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/map-bound-key-and-guard-expression",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/map-construction-in-guard",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/map-assoc-pattern-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/map-exact-construction-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/map-closure-captured-key",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/map-closure-key-value-shadow",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/map-context-guard-key",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/map-bifs-positive-negative-types",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/is-map-key-badmap",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/bits-empty-default-bytes",
+      "Status": "Passed",
+      "Milliseconds": 69
+    },
+    {
+      "Name": "compiler/bits-string-literal",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/bits-bound-expression-size",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bits-binary-unit-one",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/bits-float-size",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bits-short-binary",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/bits-binary-unit-alignment",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/bits-utf-size-unit-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-float16-vector",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bits-float32-vector",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/bits-float64-default",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/bits-float-little-native",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/bits-float-integer-coercion",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bits-float-unit",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/bits-float-bad-size",
+      "Status": "Passed",
+      "Milliseconds": 95
+    },
+    {
+      "Name": "compiler/bits-float-bad-value",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/bits-float16-round-once",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/bits-float16-subnormal-vectors",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/bits-float-narrow-overflow",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/bits-float-pattern16-rounded",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/bits-float-integer-rounding",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/bits-float-integer-max-boundary",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/bits-float-pattern32",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/bits-float-pattern64-default",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/bits-float-pattern-unaligned",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/bits-float-pattern-zero",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/bits-float-pattern-nonfinite-reject",
+      "Status": "Passed",
+      "Milliseconds": 185
+    },
+    {
+      "Name": "compiler/bits-float-pattern-invalid-short",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/bits-float-pattern-numeric-literal",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/bits-float-pattern-bound-integer",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/bits-float-signed-zero",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/bits-float-pattern-prior-width",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/bits-float-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/bits-float-unit-without-size-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-float16-all-finite-roundtrip",
+      "Status": "Passed",
+      "Milliseconds": 2398
+    },
+    {
+      "Name": "compiler/bits-utf8-boundary-vectors",
+      "Status": "Passed",
+      "Milliseconds": 383
+    },
+    {
+      "Name": "compiler/bits-utf16-surrogate-vector",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/bits-utf32-vector",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/bits-utf-endian-native",
+      "Status": "Passed",
+      "Milliseconds": 172
+    },
+    {
+      "Name": "compiler/bits-utf-invalid-values",
+      "Status": "Passed",
+      "Milliseconds": 615
+    },
+    {
+      "Name": "compiler/bits-utf-undefined-size-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-utf-noncharacters",
+      "Status": "Passed",
+      "Milliseconds": 84
+    },
+    {
+      "Name": "compiler/bits-utf8-prefix-rest",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/bits-utf16-pattern-pair",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/bits-utf32-pattern",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/bits-utf8-invalid-sequences",
+      "Status": "Passed",
+      "Milliseconds": 268
+    },
+    {
+      "Name": "compiler/bits-utf16-invalid-sequences",
+      "Status": "Passed",
+      "Milliseconds": 134
+    },
+    {
+      "Name": "compiler/bits-utf32-invalid-scalars",
+      "Status": "Passed",
+      "Milliseconds": 126
+    },
+    {
+      "Name": "compiler/bits-utf-unaligned",
+      "Status": "Passed",
+      "Milliseconds": 470
+    },
+    {
+      "Name": "compiler/bits-utf-truncated-bit-tail",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/bits-utf-binding-rollback",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/bits-utf-size-binding",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/bits-utf-literal-and-bound",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/bits-utf-string-construction",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/bits-utf-string-pattern",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/bits-utf-guard-map-key",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/bits-utf-deterministic-roundtrips",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/bits-pattern-default",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/bits-pattern-native",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/bits-pattern-bound-size-expression",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/fun-clause-local-shadow-capture",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/fun-guard-fallback-capture",
+      "Status": "Passed",
+      "Milliseconds": 22
+    },
+    {
+      "Name": "compiler/fun-bit-clause-fallback-capture",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/bits-pattern-repeat-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/bits-pattern-bound-value",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/bits-pattern-binary-prefix",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/bits-pattern-rest-unit-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/bits-pattern-invalid-size-alternative",
+      "Status": "Passed",
+      "Milliseconds": 90
+    },
+    {
+      "Name": "compiler/bits-pattern-literal-no-truncation",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/bits-pattern-signed-literal",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/bits-pattern-nested-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-pattern-map-value",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/bits-pattern-match-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/bits-pattern-receive-preserves-unmatched",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/bits-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/bits-string-unicode-integer-truncation",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/bits-string-float-half",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/bits-string-float-single-little",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/bits-string-float-default",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/bits-string-guard-and-map-key",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/bits-numeric-literal-all-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/bits-explicit-all-binary",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/bitstring-predicate-distinction",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/comprehension/binary-invalid-patterns",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/map-invalid-syntax",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/comprehension/map-exact-template-rejected",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/comprehension/map-illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/comprehension/binary-illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/comprehension/binary-zero-progress-resource-policy",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/if/ordered-first",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/if/nonboolean-fallback",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/if/arithmetic-guard-failure",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/if/bif-alternative-recovery",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/if/semicolon-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/if/no-match",
+      "Status": "Passed",
+      "Milliseconds": 14
+    },
+    {
+      "Name": "compiler/if/all-guards-fail",
+      "Status": "Passed",
+      "Milliseconds": 23
+    },
+    {
+      "Name": "compiler/if/body-error-propagates",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/if/selected-side-effect",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/if/unselected-body-not-run",
+      "Status": "Passed",
+      "Milliseconds": 20
+    },
+    {
+      "Name": "compiler/if/prebound-match",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/if/prebound-badmatch",
+      "Status": "Passed",
+      "Milliseconds": 19
+    },
+    {
+      "Name": "compiler/if/nested-if",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/if/closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 16
+    },
+    {
+      "Name": "compiler/if/nonboolean-last-conjunct",
+      "Status": "Passed",
+      "Milliseconds": 21
+    },
+    {
+      "Name": "compiler/if/map-bit-guard",
+      "Status": "Passed",
+      "Milliseconds": 15
+    },
+    {
+      "Name": "compiler/if/case-if-nesting",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/if/illegal-guards",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/if/unsafe-rematch",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/character-literal/scanner-offsets-and-invalid-escapes",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/dynamic-apply-tail-frames-and-deep-transfer",
+      "Status": "Passed",
+      "Milliseconds": 4096
+    },
+    {
+      "Name": "compiler/direct-invoke-unregistered-definition-roots-host-function",
+      "Status": "Passed",
+      "Milliseconds": 53
+    },
+    {
+      "Name": "compiler/direct-raw-beam-ordinary-roots-before-gc-host-return",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/direct-public-error-export-and-beam-validation-precedence",
+      "Status": "Passed",
+      "Milliseconds": 55
+    }
+  ]
+}

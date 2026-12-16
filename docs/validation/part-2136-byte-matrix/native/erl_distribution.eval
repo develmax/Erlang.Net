@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(), M=erl_distribution,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 5000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+{badmap,wrong}=Reason(fun()->M:start(wrong) end),
+ignore=M:start_link(),
+{ok,{Flags,Specs}}=M:init([net_options]),#{strategy:=one_for_all}=Flags,
+[#{id:=net_kernel,start:={net_kernel,start_link,[net_options]}},#{id:=auth}|_]=lists:reverse(Specs),
+io:format("~w~n",[{Flags,Specs}]),halt().

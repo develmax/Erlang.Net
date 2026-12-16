@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/retains-entry-tuple-across-producer"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/retains-entry-tuple-across-producer",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The checked entry tuple was not retained across the producer.\r\n   at Erlang.Tests.BeamRetainedTupleConstructionChecks.Run()\r\n   at Program.\u003CMain\u003E$(String[] args)",
+      "Milliseconds": 1835
+    }
+  ]
+}

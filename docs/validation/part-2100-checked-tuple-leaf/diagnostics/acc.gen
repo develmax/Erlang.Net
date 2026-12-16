@@ -1,0 +1,24 @@
+~ acc/4
+{label,1}
+{line,[{location,[115,99,104,101,100,117,108,101,114,46,101,114,108],278}]}
+{func_info,{atom,scheduler},{atom,acc},4}
+{label,2}
+{test,is_eq_exact,{f,3},[{x,0},{atom,io}]}
+{move,{x,3},{x,0}}
+return
+{label,3}
+{test,is_tuple,{f,1},[{x,3}]}
+{test,test_arity,{f,1},[{x,3},3]}
+{select_val,{x,0},{f,1},{list,[{atom,cpu},{f,4},{atom,normal},{f,4}]}}
+{label,4}
+{get_tuple_element,{x,3},0,{x,0}}
+{line,[{location,[115,99,104,101,100,117,108,101,114,46,101,114,108],281}]}
+{gc_bif,'+',{f,0},4,[{x,1},{x,0}],{x,0}}
+{get_tuple_element,{x,3},1,{x,1}}
+{gc_bif,'+',{f,0},4,[{x,2},{x,1}],{x,1}}
+{get_tuple_element,{x,3},2,{x,2}}
+{gc_bif,'+',{f,0},3,[{x,2},{integer,1}],{x,2}}
+{test_heap,4,3}
+{put_tuple2,{x,0},{list,[{x,0},{x,1},{x,2}]}}
+return
+

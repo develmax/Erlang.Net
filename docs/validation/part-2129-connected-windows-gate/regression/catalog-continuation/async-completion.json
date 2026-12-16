@@ -1,0 +1,350 @@
+{
+  "Passed": true,
+  "Configuration": "Release",
+  "PlanSha256": "2C5144ED4AABC7A27090D15CAF26F7D240A13F43F23656AA57505D22057BEE4E",
+  "ExecutionTools": {
+    "dotnet": {
+      "Path": "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\sdk\\dotnet.exe",
+      "Sha256": "AB1B71FD3DD71062E074C9FAB8312081A81B7F2B3E0327C48C4D249C8D1A3135",
+      "Bytes": 167208
+    },
+    "cmd": {
+      "Path": "C:\\Windows\\System32\\cmd.exe",
+      "Sha256": "BADF4752413CB0CBDC03FB95820CA167F0CDC63B597CCDB5EF43111180E088B0",
+      "Bytes": 289792
+    },
+    "vswhere": {
+      "Path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\vswhere.exe",
+      "Sha256": "C54F3B7C9164EA9A0DB8641E81ECDDA80C2664EF5A47C4191406F848CC07C662",
+      "Bytes": 469456
+    },
+    "vcvars": {
+      "Path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "Sha256": "6B516D8FCF543C14B2D861E1F45661E0029230FE0DC48E86CE78522801822209",
+      "Bytes": 39
+    },
+    "compiler": {
+      "Path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+      "Sha256": "3C95E24AFE7643CB6C1070B6D75DCB70DB280CAAE969681C009029C675FDF38E",
+      "Bytes": 893288
+    },
+    "compiler-ancillary": {
+      "Path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\vctip.exe",
+      "Sha256": "0CCE57BD7FAE4ED5AF739966E572F462088C0A0AD986B73BFB039407C0E39DE9",
+      "Bytes": 514488
+    }
+  },
+  "Stages": [
+    {
+      "Name": "vswhere",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\vswhere.exe",
+          "-latest",
+          "-products",
+          "*",
+          "-requires",
+          "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+          "-property",
+          "installationPath"
+        ],
+        "Pid": 31400,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.09300000010989606,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 2,
+        "UserCpuSeconds": 0.0,
+        "KernelCpuSeconds": 0.046875,
+        "PeakJobCommitBytes": 10289152,
+        "PeakProcessCommitBytes": 6631424,
+        "StdoutSha256": "B4A0D87F781F41EEA676CA53971351757A2EA9DF0F254E6E93D326D60E611500",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "fixture-native",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "C:\\Windows\\System32\\cmd.exe",
+          "/d",
+          "/c",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\compile-fixture.cmd"
+        ],
+        "Pid": 16932,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.875,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 38,
+        "UserCpuSeconds": 0.1875,
+        "KernelCpuSeconds": 0.53125,
+        "PeakJobCommitBytes": 57630720,
+        "PeakProcessCommitBytes": 34693120,
+        "CompilerRetirement": {
+          "PolicyVersion": 1,
+          "Kind": "DeclaredMSVCCompilerAncillary",
+          "Success": true,
+          "Disposition": "Natural",
+          "OutputBeforeRetirement": {
+            "Path": "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures\\async_msacc1127_drv.dll",
+            "Bytes": 12800,
+            "Sha256": "938E298D6C8A37808A0EE9AF2D170A584575159FA0759CC8B68E95FE86EFB5EA"
+          },
+          "ObservedJobPids": [],
+          "NaturalDescendantsExit": true,
+          "TerminationRequested": false,
+          "InspectionHandleClosed": true
+        },
+        "NaturalDescendantsExit": true,
+        "StdoutSha256": "6BD9080B81E4A0D6594136A47740F21BBDCFD13B6B1C0CD4BB268A8F40301255",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "fixture-beam",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\library376-official-compiler\\installed\\bin\\erlc.exe",
+          "+debug_info",
+          "-o",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures\\async_msacc1127.erl"
+        ],
+        "Pid": 48360,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.3910000000614673,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 3,
+        "UserCpuSeconds": 0.3125,
+        "KernelCpuSeconds": 0.125,
+        "PeakJobCommitBytes": 47099904,
+        "PeakProcessCommitBytes": 39559168,
+        "StdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "fixture-queued-port-beam",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\library376-official-compiler\\installed\\bin\\erlc.exe",
+          "+debug_info",
+          "-o",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures\\async_cross_port1307.erl"
+        ],
+        "Pid": 22312,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.34300000010989606,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 3,
+        "UserCpuSeconds": 0.3125,
+        "KernelCpuSeconds": 0.140625,
+        "PeakJobCommitBytes": 47112192,
+        "PeakProcessCommitBytes": 39579648,
+        "StdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "original-A1",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\library376-official-compiler\\installed\\bin\\erl.exe",
+          "+S",
+          "2:2",
+          "+A",
+          "1",
+          "-noshell",
+          "-noinput",
+          "-pa",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "-s",
+          "async_msacc1127",
+          "main",
+          "-extra",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\original-A1.etf"
+        ],
+        "Pid": 33408,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.4529999999795109,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 2,
+        "UserCpuSeconds": 0.15625,
+        "KernelCpuSeconds": 0.046875,
+        "PeakJobCommitBytes": 57372672,
+        "PeakProcessCommitBytes": 50741248,
+        "StdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "original-A2",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\library376-official-compiler\\installed\\bin\\erl.exe",
+          "+S",
+          "2:2",
+          "+A",
+          "2",
+          "-noshell",
+          "-noinput",
+          "-pa",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "-s",
+          "async_msacc1127",
+          "main",
+          "-extra",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\original-A2.etf"
+        ],
+        "Pid": 37280,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.5319999998901039,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 2,
+        "UserCpuSeconds": 0.25,
+        "KernelCpuSeconds": 0.046875,
+        "PeakJobCommitBytes": 57434112,
+        "PeakProcessCommitBytes": 50802688,
+        "StdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "original-queued-port-close-A1",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\library376-official-compiler\\installed\\bin\\erl.exe",
+          "+S",
+          "2:2",
+          "+A",
+          "1",
+          "-noshell",
+          "-noinput",
+          "-pa",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "-s",
+          "async_cross_port1307",
+          "main",
+          "-extra",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\fixtures",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\original-queued-port-close.etf"
+        ],
+        "Pid": 27352,
+        "ExitCode": 0,
+        "ElapsedSeconds": 0.21800000010989606,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 2,
+        "UserCpuSeconds": 0.125,
+        "KernelCpuSeconds": 0.046875,
+        "PeakJobCommitBytes": 57413632,
+        "PeakProcessCommitBytes": 50782208,
+        "StdoutSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "observer-build",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\sdk\\dotnet.exe",
+          "build",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tools\\Validation\\Erlang.AsyncMicrostateValidation\\Erlang.AsyncMicrostateValidation.csproj",
+          "-c",
+          "Release",
+          "-m:1",
+          "-nodeReuse:false",
+          "-p:UseSharedCompilation=false",
+          "-p:ReviewedPackageRoot=C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\library485\\catalog\\c7b15f99df18463482fb823b4d9584ce\\package",
+          "--nologo"
+        ],
+        "Pid": 14376,
+        "ExitCode": 0,
+        "ElapsedSeconds": 2.5629999998491257,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 4,
+        "UserCpuSeconds": 3.875,
+        "KernelCpuSeconds": 0.46875,
+        "PeakJobCommitBytes": 222064640,
+        "PeakProcessCommitBytes": 159252480,
+        "StdoutSha256": "B24A8CCDC8C1551D6D2453BA585988243F9F981A393989D6CD94754ED4800631",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    },
+    {
+      "Name": "observer-execute",
+      "Passed": true,
+      "Process": {
+        "Command": [
+          "D:\\Distr\\Work\\Codex\\Erlang.Net\\Erlang.Net\\artifacts\\parity-inputs-20261118\\sdk\\dotnet.exe",
+          "exec",
+          "--fx-version",
+          "10.0.11",
+          "--roll-forward",
+          "Disable",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tools\\Validation\\Erlang.AsyncMicrostateValidation\\bin\\Release\\net10.0\\Erlang.AsyncMicrostateValidation.dll",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\inputs.json",
+          "C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\artifacts\\async-microstates\\f2375ba2345241fabb83fc4b27eab789\\observations.json"
+        ],
+        "Pid": 32116,
+        "ExitCode": 0,
+        "ElapsedSeconds": 15.171999999787658,
+        "TimedOut": false,
+        "ForcedCleanup": false,
+        "ActiveProcessesAfter": 0,
+        "ResourcesClosed": true,
+        "Errors": [],
+        "TotalProcesses": 48,
+        "UserCpuSeconds": 17.96875,
+        "KernelCpuSeconds": 2.984375,
+        "PeakJobCommitBytes": 100802560,
+        "PeakProcessCommitBytes": 94175232,
+        "StdoutSha256": "CAD59C0D29CCC7338A610B41129A5433F9FB95AE64B3607B6D95DCAF4DC9EBBD",
+        "StderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      }
+    }
+  ],
+  "Errors": [],
+  "Scope": "Actual Windows child async; same original native fixture,23 independently retained cases: original8, eight pending-RPC public phase/cause cases, five actual gate controls and two unpublished no-op release cases. No raw topology/timing/fullstatistics, mid-native-body cancellation or Linux claim"
+}

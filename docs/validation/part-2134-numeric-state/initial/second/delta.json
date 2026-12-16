@@ -1,0 +1,42 @@
+{
+  "dbg_debugged": {
+    "total": 7,
+    "equal": 7,
+    "old": 3,
+    "gained": [
+      "eval/3",
+      "handle_command/1",
+      "msg_loop/2",
+      "reply/1"
+    ],
+    "lost": [],
+    "changed": [
+      "eval/3",
+      "handle_command/1",
+      "msg_loop/2",
+      "reply/1"
+    ]
+  },
+  "random": {
+    "total": 11,
+    "equal": 11,
+    "old": 5,
+    "gained": [
+      "seed/1",
+      "seed/3",
+      "uniform/0",
+      "uniform/1",
+      "uniform_s/1",
+      "uniform_s/2"
+    ],
+    "lost": [],
+    "changed": [
+      "seed/1",
+      "seed/3",
+      "uniform/0",
+      "uniform/1",
+      "uniform_s/1",
+      "uniform_s/2"
+    ]
+  }
+}

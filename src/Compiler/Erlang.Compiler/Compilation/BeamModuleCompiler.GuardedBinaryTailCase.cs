@@ -106,7 +106,7 @@ internal sealed partial class BeamModuleCompiler
             owner.Operand(XRegisterTag, input);
             owner.Operand(XRegisterTag, input);
             owner.Op(SkipBinaryBits, LabelTag, shortInput);
-            owner.EmitTypedRegister(input, MatchableTypeBits, unit: BitSyntaxDefaults.BitStringUnit);
+            owner.EmitMatchContext(input);
             var signature = (function.Name, function.Arity);
             if (owner.ReadIntegerEntryRange(signature, size) is { } bounds)
             {

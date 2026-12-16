@@ -6,6 +6,103 @@ internal sealed partial class BeamModuleCompiler
 {
     private readonly Dictionary<(string Name, int Arity), (string Name, int? Arity)[]> recursiveDefinitionOrder = [];
     private bool hasMixedRecursiveDefinitions;
+
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)?
+        ExtractNestedIdentityMappings(FunctionDefinition function, BeamSourceLocation fallback, HashSet<(string Name, int Arity)> declared)
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || function.IsInlineFailure
+            || function.Clauses is not [{ Body: Expr.ListComprehension { Items: [Expr.ListComprehension] } root } clause]
+            || !HasUnconditionalParameters(clause))
+        {
+            return null;
+        }
+
+        // Core allocates the generator names outside-in. Emit the nested
+        // expression as a separate mapper before registering its caller.
+        var helpers = new List<(FunctionDefinition Function, BeamSourceLocation Location)>();
+        var parameters = clause.Patterns.Cast<Pattern.Variable>().Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+        if (Lower(root, null, 0) is not { } call)
+        {
+            return null;
+        }
+
+        foreach (var (helper, _) in helpers)
+        {
+            declared.Add((helper.Name, helper.Arity));
+        }
+        recursiveDefinitionOrder.Add((function.Name, function.Arity), helpers.Select(p => (p.Function.Name, (int?)p.Function.Arity)).ToArray());
+
+        return (function with { Clauses = [clause with { Body = call }] }, helpers);
+
+        Expr.Call? Lower(Expr.ListComprehension query, string? parent, int depth)
+        {
+            if (query is not
+                {
+                    Items: [var body],
+                    Qualifiers: [ComprehensionQualifier.Generator
+                    {
+                        Strict: false, Pattern: Pattern.Variable item, Source: Expr.Variable input
+                    } generator]
+                } || item.Name == VariableScopeNames.Wildcard || input.Name == VariableScopeNames.Wildcard
+                || (parent is null ? !parameters.Contains(input.Name) : parent != input.Name))
+            {
+                return null;
+            }
+            string name = MappingName(
+                function.Name,
+                function.Arity,
+                depth,
+                depth
+            );
+            if (declared.Contains((name, 1)))
+            {
+                return null;
+            }
+            int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
+                : query.PreprocessorLine != 0 ? query.PreprocessorLine : query.Source?.Line ?? fallback.Line;
+            var at = new BeamSourceLocation(generator.GeneratorFile ?? query.PreprocessorFile ?? fallback.File, line);
+            // These mapper epilogues reuse the generator location on failure.
+            // Leave a distinct source location to the general lowering.
+            if (generator.InputLine != 0 && (generator.InputLine != line || (generator.InputFile ?? at.File) != at.File))
+            {
+                return null;
+            }
+            FunctionDefinition helper;
+            if (body is Expr.Variable result && result.Name == item.Name)
+            {
+                // Even a guarded is_list/1 accepts an improper cons. Retain
+                // the generated error arm at every level of the traversal.
+                helper = BuildRecursiveMapping(
+                    name,
+                    item,
+                    body,
+                    []
+                ) with
+                {
+                    IsRecursiveListMapper = true,
+                    HasProperListResult = true,
+                    RecursiveGenerator = query
+                };
+            }
+            else if (body is Expr.ListComprehension nested && Lower(nested, item.Name, depth + 1) is { } project)
+            {
+                var mapping = query with { Items = [project] };
+                helper = new(name, 1, [new([new Pattern.Variable(input.Name)], null, mapping)])
+                {
+                    IsClosedListMapper = true,
+                    HasNilTerminatedMapperResult = true
+                };
+            }
+            else
+            {
+                return null;
+            }
+            helpers.Add((helper, at));
+
+            return new Expr.Call(null, name, [input]) { SourceLine = line, PreprocessorFile = at.File };
+        }
+    }
+
     private const string PairedListAppendTail = "$list_generator_append_tail";
     private readonly Dictionary<(string Name, int Arity, int CoreOrdinal), int> recursiveClosureFailureOrdinals = [];
 
@@ -16,6 +113,77 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> localFunctions
     )
     {
+        if (GeneralEmitter.ExtractMappedEffects(
+            this,
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } mappedEffect)
+        {
+            return mappedEffect;
+        }
+
+        if (ExtractMappedField(function, location, declared) is { } mappedField)
+        {
+            return mappedField;
+        }
+
+        if (ExtractNestedIdentityMappings(function, location, declared) is { } nestedIdentities)
+        {
+            return nestedIdentities;
+        }
+
+        if (ExtractCallbackGenerators(function, location, declared) is { } nestedCallbacks)
+        {
+            return nestedCallbacks;
+        }
+
+        if (ExtractImmediateCatchMappings(function, location, declared) is { } immediate)
+        {
+            return immediate;
+        }
+
+        if (ExtractLinearMappingGroup(
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } linearGroup)
+        {
+            return linearGroup;
+        }
+
+        if (ExtractTaggedReverseProjection(function, location, declared) is { } taggedProjection)
+        {
+            return taggedProjection;
+        }
+
+        if (ExtractProtectedProjection(function, location, declared) is { } protectedProjection)
+        {
+            return protectedProjection;
+        }
+
+        if (ExtractLookupProjection(function, location, declared) is { } lookupProjection)
+        {
+            return lookupProjection;
+        }
+
+        if (ExtractKeyedRows(function, location, declared) is { } keyed)
+        {
+            return keyed;
+        }
+
+        if (ExtractDelayedGenerators(
+            function,
+            location,
+            declared,
+            localFunctions
+        ) is { } delayed)
+        {
+            return delayed;
+        }
+
         var expressions = function.Clauses.SelectMany(clause => LocalFunctionEntries.Walk(clause.Body)).ToArray();
         var comprehensions = expressions.OfType<Expr.ListComprehension>().ToArray();
         var anonymous = expressions.OfType<Expr.Fun>().ToArray();
@@ -46,6 +214,75 @@ internal sealed partial class BeamModuleCompiler
                 localFunctions
             )
             : null;
+        // v3_core assigns the letrec identity inside the fun before
+        // the enclosing closure. Keep each generator in its own clause
+        // environment when lifting the helper under the enclosing MFA.
+        var owners = new Dictionary<Expr.ListComprehension, Expr.Fun>(ReferenceEqualityComparer.Instance);
+        if (nestedClosureMapping is { } direct)
+        {
+            owners.Add(comprehensions[0], direct.Closure);
+        }
+        else if (anonymous is [var mapper] && comprehensions.Length > 1 && !ModuleOptimizationDisabled
+            && SsaTypeInferenceEnabled && !automaticCoreInlining && !UsesSourceInlining
+            && function.Clauses is [{ Guard: null, Body: Expr.Sequence sequence } entry]
+            && HasUnconditionalParameters(entry)
+            && sequence.Items.Any(statement => statement is Expr.Match { Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard }, Value: var rhs }
+                && ReferenceEquals(rhs, mapper))
+            && mapper is
+            {
+                SelfName: null, Clauses: [
+                {
+                    Guard: null, Patterns: [Pattern.Variable source],
+                    Body: Expr.Call
+                    {
+                        DynamicRemote: false, Arguments: [Expr.ListComprehension
+                        {
+                            Items: [Expr.Tuple output],
+                            Qualifiers: [ComprehensionQualifier.Generator
+                            {
+                                Strict: false,
+                                Pattern: Pattern.Tuple fields, Source: Expr.Variable list
+                            }]
+                        } nested]
+                    }
+                }]
+            }
+            && source.Name == list.Name && source.Name != VariableScopeNames.Wildcard
+            && fields.Items.All(field => field is Pattern.Variable) && IsRecursiveListPattern(fields)
+            && output.Items.All(item => item is Expr.Variable read && fields.Items.OfType<Pattern.Variable>()
+                .Any(field => field.Name == read.Name && read.Name != VariableScopeNames.Wildcard)))
+        {
+            owners.Add(nested, mapper);
+        }
+
+        else if (anonymous.Length != 0 && anonymous.Length == comprehensions.Length && !ModuleOptimizationDisabled
+            && SsaTypeInferenceEnabled && !automaticCoreInlining && !UsesSourceInlining
+            && anonymous.All(IsTotalAnonymousClosure))
+        {
+            foreach (var closure in anonymous)
+            {
+                var generators = OrderedLocalDefinitions(closure.Clauses, ListComprehensionOrder.Core).ToArray();
+                if (generators is not [Expr.ListComprehension
+                    {
+                        Items: [Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable input] } map],
+                        Qualifiers: [ComprehensionQualifier.Generator
+                        {
+                            Strict: false,
+                            Pattern: Pattern.Tuple tuple,
+                            Source: Expr.Variable
+                        }]
+                    } query] || !IsRecursiveListPattern(tuple)
+                    || !tuple.Items.OfType<Pattern.Variable>().Any(field => field.Name == input.Name)
+                    || !localFunctions.ContainsKey((map.Function, 1)) || !owners.TryAdd(query, closure))
+                {
+                    // Sibling callbacks and comprehensions belong to the existing
+                    // outer plan. Never abandon it on a failed nested proof.
+                    owners.Clear();
+                    break;
+                }
+            }
+        }
+
         Expr[] core = comprehensions;
         var ssa = comprehensions;
         var helperOrdinals = Enumerable.Range(mapOrdinals?.Ssa ?? 0, comprehensions.Length).ToArray();
@@ -107,6 +344,19 @@ internal sealed partial class BeamModuleCompiler
                     ? ReadConstructorColumnComprehensionOrder(function.Clauses) : null;
             var ssaDefinitions = Ordered(ListComprehensionOrder.Ssa).ToArray();
             definitions = Ordered(ListComprehensionOrder.Definition).ToArray();
+
+            // Constructor reordering cannot interleave definitions from source clauses that have none.
+            if (comprehensions is [{ Qualifiers: [ComprehensionQualifier.Zip] } zip]
+                && ssaDefinitions.Length != core.Length && function.Clauses.Count > 1)
+            {
+                var owningClause = function.Clauses.First(clause =>
+                    LocalFunctionEntries.Walk(clause.Body).Any(expression => ReferenceEquals(expression, zip)));
+                if (OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Core).Count() == core.Length)
+                {
+                    ssaDefinitions = OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Ssa).ToArray();
+                    definitions = OrderedLocalDefinitions(owningClause.Body, ListComprehensionOrder.Definition).ToArray();
+                }
+            }
             if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
                 && core.Length == comprehensions.Length + anonymous.Length
                 && (ssaDefinitions.Length != core.Length || definitions.Length != core.Length)
@@ -209,6 +459,8 @@ internal sealed partial class BeamModuleCompiler
 
         var helpers = new Dictionary<Expr, (FunctionDefinition Function, BeamSourceLocation Location)[]>(ReferenceEqualityComparer.Instance);
         var replacements = new Dictionary<Expr, Expr>(ReferenceEqualityComparer.Instance);
+        var filteredClosures = new Dictionary<Expr.ListComprehension, string>(ReferenceEqualityComparer.Instance);
+
         var staticMappers = new Dictionary<Expr.ListComprehension, string>(ReferenceEqualityComparer.Instance);
         if (anonymous.Length != 0)
         {
@@ -236,7 +488,9 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Pattern: Pattern.Variable { Name: VariableScopeNames.Wildcard }, Value: var assigned
                     } && ReferenceEquals(assigned, comprehension)));
-            if (discarded && !IsDiscardedListEffect(comprehension)
+            var keyedRow = ReadKeyedTraversal(comprehension, discarded);
+            if (discarded && !IsDiscardedListEffect(comprehension) && keyedRow is null
+                && !(nestedSiblings && function.Clauses is [var linear] && IsProjectedTupleEffect(linear, comprehension))
                 || !discarded && expressions.OfType<Expr.Match>().Any(match =>
                     match.Pattern is Pattern.Variable { Name: VariableScopeNames.Wildcard }
                     && ReferenceEquals(match.Value, comprehension)))
@@ -249,8 +503,26 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            var clause = nestedClosureMapping?.Clause ?? function.Clauses.First(candidate =>
+            var clause = owners.TryGetValue(comprehension, out var ownerClosure) ? ownerClosure.Clauses[0] : function.Clauses.First(candidate =>
                 LocalFunctionEntries.Walk(candidate.Body).Any(expression => ReferenceEquals(expression, comprehension)));
+            if (!discarded && comprehension.Qualifiers is [ComprehensionQualifier.Zip]
+                && !expressions.OfType<Expr.Binary>().Any(binary =>
+                    binary.Operator == ErlangOperators.Append && ReferenceEquals(binary.Left, comprehension))
+                && PlanTupleListZip(
+                    function,
+                    comprehension,
+                    location,
+                    names[comprehension],
+                    helperOrdinals[index]
+                ) is { } zip
+                && !declared.Contains((zip.Helper.Name, zip.Helper.Arity)))
+            {
+                tupleListZipHelpers.Add(zip.Helper.Name);
+                helpers.Add(comprehension, [(zip.Helper, zip.Location)]);
+                replacements.Add(comprehension, zip.Call);
+                continue;
+            }
+
             string name = MappingName(
                 function.Name,
                 function.Arity,
@@ -317,7 +589,15 @@ internal sealed partial class BeamModuleCompiler
                 computedTail = rightHelper;
             }
 
-            var plan = PlanRecursiveListComprehension(
+            var keyedPlan = keyedRow is null ? null : PlanKeyedTraversal(
+                comprehension,
+                location,
+                name,
+                discarded,
+                appendTail,
+                localFunctions
+            );
+            var plan = keyedPlan ?? PlanRecursiveListComprehension(
                 comprehension,
                 clause,
                 location,
@@ -328,7 +608,10 @@ internal sealed partial class BeamModuleCompiler
                 allowStrict,
                 appendTail,
                 allowGuardedAliasSibling: orderedTupleDefinitions,
-                allowOrderedFilters: anonymous.Length == 0 && mapSibling is null && !nestedSiblings
+                allowOrderedFilters: anonymous.Length == 0 && mapSibling is null
+                    && (!nestedSiblings || !nestedCaseSiblings && comprehension.Qualifiers is [
+                        ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple, Source: Expr.Variable },
+                        ComprehensionQualifier.Filter, ..])
             );
             if (plan is not { } mapping || declared.Contains((name, mapping.Helper.Arity)))
             {
@@ -338,6 +621,11 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 continue;
+            }
+
+            if (keyedPlan is not null && keyedRow is not null)
+            {
+                keyedTraversals[(name, mapping.Helper.Arity)] = keyedRow;
             }
 
             helpers.Add(comprehension, [(mapping.Helper, mapping.Location)]);
@@ -351,10 +639,30 @@ internal sealed partial class BeamModuleCompiler
                 };
             }
 
-            if (nestedClosureMapping is { } nestedOwner)
+            if (owners.Count != 0 && anonymous.Length == 1 && !discarded && append is null
+                && mapping.Helper.Arity == 2 && comprehension is
+                {
+                    Items: [Expr.Tuple { Items: [Expr.Variable key, Expr.Apply { Function: Expr.Variable fn, Arguments: [Expr.Variable arg] }] }],
+                    Qualifiers: [ComprehensionQualifier.Generator
+                    {
+                        Strict: false,
+                        Pattern: Pattern.Tuple { Items: [Pattern.Variable left, Pattern.Variable right] }
+                    }, ..]
+                }
+                && key.Name == left.Name && arg.Name == right.Name && fn.Name != left.Name && fn.Name != right.Name
+                && ReadClosedListClosure(clause, comprehension, fn.Name) is { } bound && owners.Values.Any(value => ReferenceEquals(bound, value))
+                && names.TryGetValue(bound, out int boundOrdinal))
+                filteredClosures.Add(comprehension, AnonymousClosureName(function, boundOrdinal));
+
+            if (ownerClosure is not null)
             {
-                var rewrittenCallback = (Expr.Fun)replacements[nestedOwner.Closure];
-                replacements[nestedOwner.Closure] = rewrittenCallback with { Clauses = [nestedOwner.Clause with { Body = replacement }] };
+                var rewrittenCallback = (Expr.Fun)replacements[ownerClosure];
+                var rewrittenBody = BeamTargetedInlining.Rewrite(
+                    clause.Body,
+                    expression => expression,
+                    rewriteScope: expression => ReferenceEquals(expression, comprehension) ? replacement : null
+                );
+                replacements[ownerClosure] = rewrittenCallback with { Clauses = [clause with { Body = rewrittenBody }] };
             }
             else
             {
@@ -394,6 +702,12 @@ internal sealed partial class BeamModuleCompiler
             helpers.Add(mapSibling, [(mapHelper.Helper, mapHelper.Location)]);
             replacements.Add(mapSibling, mapHelper.Call);
             definitions = OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Definition).ToArray();
+        }
+
+        foreach (var (query, boundName) in filteredClosures)
+        {
+            var lifted = helpers[query][0].Function;
+            filteredTupleClosureTargets.Add((lifted.Name, lifted.Arity), DeferListClosureTarget(boundName));
         }
 
         foreach (var (comprehension, closure) in staticMappers)
@@ -440,9 +754,12 @@ internal sealed partial class BeamModuleCompiler
             {
                 // Core traverses the callable body before assigning the fun
                 // identity. The lifted helper remains under the enclosing MFA.
-                if (nestedClosureMapping is { } nested && ReferenceEquals(definition, nested.Closure))
+                foreach (var (nested, closure) in owners)
                 {
-                    yield return comprehensions[0];
+                    if (ReferenceEquals(definition, closure))
+                    {
+                        yield return nested;
+                    }
                 }
 
                 yield return definition;
@@ -518,6 +835,8 @@ internal sealed partial class BeamModuleCompiler
         return (closure, clause);
     }
 
+    private readonly Dictionary<(string Name, int Arity), int> filteredTupleClosureTargets = [];
+
     private static bool HasSequentialNestedListGenerators(
         FunctionDefinition function,
         IReadOnlyList<Expr.ListComprehension> comprehensions
@@ -529,10 +848,13 @@ internal sealed partial class BeamModuleCompiler
             return false;
         }
 
-        var bindings = sequence.Items.OfType<Expr.Match>()
-            .Where(match => match.Pattern is Pattern.Variable { Name: not VariableScopeNames.Wildcard })
-            .Select(match => match.Value is Expr.Call { DynamicRemote: false, Arguments: [var only] } ? only : match.Value)
-            .OfType<Expr.ListComprehension>().ToArray();
+        var bindings = sequence.Items.Select((statement, index) => statement switch
+        {
+            Expr.Match { Pattern: Pattern.Variable { Name: not VariableScopeNames.Wildcard }, Value: var rhs } =>
+                rhs is Expr.Call { DynamicRemote: false, Arguments: [var sole] } ? sole : rhs,
+            Expr.ListComprehension discarded when index < sequence.Items.Count - 1 && IsProjectedTupleEffect(clause, discarded) => discarded,
+            _ => null
+        }).OfType<Expr.ListComprehension>().ToArray();
         if (bindings.Length != comprehensions.Count || !bindings.SequenceEqual(comprehensions, ReferenceEqualityComparer.Instance))
         {
             return false;
@@ -820,16 +1142,39 @@ internal sealed partial class BeamModuleCompiler
                 || appendTail is null && expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
                     && ReferenceEquals(left, comprehension));
 
-        bool tupleElement = !discarded && !guardedElement && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+        // The dynamic producer remains the first argument of the parent call.
+        // Its receiver, member and arguments are evaluated before the helper binds a row.
+        bool dynamicRemoteSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && !discarded && appendTail is null
             && comprehension.Qualifiers is
             [
-                ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: Expr.Variable }
+                ComprehensionQualifier.Generator
+            {
+                Strict: false,
+                Source: Expr.Call
+                {
+                    DynamicRemote: true,
+                    Arguments: [Expr.Variable, Expr.Literal { Value: Atom }, Expr.List { Tail: null } arguments]
+                }
+            }
             ]
-            && IsRecursiveListPattern(tuple);
+            && arguments.Items.All(argument => argument is Expr.Variable or Expr.Literal)
+            && !LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
+                expression is Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe
+                || expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
+                    && ReferenceEquals(left, comprehension));
+
+        bool tupleGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && comprehension.Qualifiers is
+            [
+                ComprehensionQualifier.Generator { Strict: false, Pattern: Pattern.Tuple tuple, Source: var tupleSource }
+            ]
+            && (tupleSource is Expr.Variable || dynamicRemoteSource) && IsRecursiveListPattern(tuple);
+        bool tupleElement = !discarded && !guardedElement && tupleGenerator;
         bool lexicalOutput = !discarded || IsDiscardedLexicalListEffect(comprehension);
         bool sequentialElement = lexicalOutput && comprehension.Items is [Expr.Block or Expr.Sequence or Expr.Match]
             && comprehension.Qualifiers is [ComprehensionQualifier.Generator sequential, ..]
-            && (!sequential.Strict && (sequential.Pattern is Pattern.Variable || tupleElement)
+            && (!sequential.Strict && (sequential.Pattern is Pattern.Variable || tupleGenerator)
                 || sequential.Strict && sequential.Pattern is AliasPattern sequentialAlias
                     && IsRecursiveTupleGeneratorAlias(sequentialAlias));
 
@@ -854,28 +1199,6 @@ internal sealed partial class BeamModuleCompiler
             Strict: false, Pattern: Pattern.Variable, Source: Expr.RecordAccess { Value: Expr.Variable }
         }, ..
         ];
-
-        // The dynamic producer remains the first argument of the parent call.
-        // Its receiver, member and arguments are evaluated before the helper binds a row.
-        bool dynamicRemoteSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
-            && !independent && !discarded && appendTail is null
-            && comprehension.Qualifiers is
-            [
-                ComprehensionQualifier.Generator
-            {
-                Strict: false,
-                Source: Expr.Call
-                {
-                    DynamicRemote: true,
-                    Arguments: [Expr.Variable, Expr.Literal { Value: Atom }, Expr.List { Tail: null } arguments]
-                }
-            }
-            ]
-            && arguments.Items.All(argument => argument is Expr.Variable or Expr.Literal)
-            && !LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
-                expression is Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe
-                || expression is Expr.Binary { Operator: ErlangOperators.Append, Left: var left }
-                    && ReferenceEquals(left, comprehension));
 
         // An unfiltered relaxed alias needs only the accepting branch's fresh
         // bindings. Other comprehensions do not share or alter those bindings.
@@ -908,6 +1231,22 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // v3_core:lc_tq1 keeps the alias in the accepting pattern. A
+        // rejected cell or false guard takes the recursive skip branch.
+        bool retainedCons = independent && !discarded && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && appendTail is null && filter is not null && ComprehensionGuard.IsTest(filter, sourceModule)
+            && comprehension is
+            {
+                Items: [Expr.Variable returnedCell],
+                Qualifiers: [
+                ComprehensionQualifier.Generator
+                {
+                    Strict: false, Pattern: AliasPattern cellAlias, Source: Expr.Variable
+                },
+                ComprehensionQualifier.Filter]
+            }
+            && IsRetainedConsAlias(cellAlias, returnedCell.Name);
+
         if (comprehension is not
             {
                 Items: [var mapped], Qualifiers: [ComprehensionQualifier.Generator
@@ -924,6 +1263,8 @@ internal sealed partial class BeamModuleCompiler
             || !dynamicRemoteSource && source is not (Expr.Variable or Expr.Call { DynamicRemote: false })
                 && !(discarded && IsComputedDiscardedListSource(source))
                 && !recordFieldSource
+                && !(independent && !discarded && appendTail is null
+                    && HasProjectedAppendGenerator(parentClause, comprehension, localFunctions))
                 && !(independent && !discarded && !generator.Strict && SsaTypeInferenceEnabled
                     && !ModuleOptimizationDisabled && appendTail is null
                     && IsFixedListComprehensionBinding(parentClause, comprehension))
@@ -947,10 +1288,13 @@ internal sealed partial class BeamModuleCompiler
                             && !LocalFunctionEntries.Walk(parentClause.Body).Any(expression =>
                                 expression is Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe))
                 || item is AliasPattern alias && SsaTypeInferenceEnabled && !discarded
-                    && (orderedFilters is not null && IsRecursiveTupleGeneratorAlias(alias)
+                    && (retainedCons || orderedFilters is not null && IsRecursiveTupleGeneratorAlias(alias)
                         || comprehension.Qualifiers.Count == 1 && ReadTupleListProjection(alias, mapped) is not null
                         || (!independent || generator.Strict || independentTupleAlias
-                            || allowGuardedAliasSibling && IsOwnedTupleAliasFilter(alias, mapped, filter))
+                            || IsOwnedTupleAliasFilter(alias, mapped, filter)
+                                && (allowGuardedAliasSibling || !generator.Strict && appendTail is null
+                                    && source is Expr.Variable && !ModuleOptimizationDisabled
+                                    && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple))
                             && IsRecursiveTupleGeneratorAlias(alias)
                             && source is Expr.Variable or Expr.Call { DynamicRemote: false }
                             && (comprehension.Qualifiers.Count == 1
@@ -1003,11 +1347,16 @@ internal sealed partial class BeamModuleCompiler
         Expr[] filterOperands = orderedFilters is not null
             ? orderedFilters.SelectMany(qualifier => LocalFunctionEntries.Walk(qualifier.Expression)).ToArray()
             : filter is null ? [] : LocalFunctionEntries.Walk(filter).ToArray();
-        bool flatOutput = mappedOperands.All(CanUseMappedExpression) && filterOperands.All(CanUseExpression);
+        bool measured = !discarded && !generator.Strict && appendTail is null && SsaTypeInferenceEnabled
+            && !ModuleOptimizationDisabled && comprehension.Qualifiers.Count == 1 && GeneralEmitter.IsSizedMapper(item, mapped)
+            && mapped is Expr.Bits measuredBits && measuredBits.Segments[0].Value is Expr.Call size && ResolvesErlangBif(size);
+        bool flatOutput = mappedOperands.All(operand => CanUseMappedExpression(operand) || measured && ReferenceEquals(operand, mapped))
+            && filterOperands.All(CanUseExpression);
         // The source stays in the parent and runs once, before the helper can bind a generator pattern.
         if (orderedFilters is not null && !flatOutput
             || !simpleElement && !flatOutput && !guardedElement
-            || !dynamicRemoteSource && !LocalFunctionEntries.Walk(source).All(CanUseExpression))
+            || !dynamicRemoteSource && !LocalFunctionEntries.Walk(source).All(operand => CanUseExpression(operand)
+                || measured && operand is Expr.Bits constant && AttributeLiteral.TryNormalizeConstant(constant, out _)))
         {
             return null;
         }
@@ -1019,7 +1368,11 @@ internal sealed partial class BeamModuleCompiler
             var constants = ReadDominatingHelperConstants(
                 parentClause,
                 comprehension,
-                allowListComprehensionPrefix: discarded && IsComputedDiscardedListSource(source),
+                allowListComprehensionPrefix: discarded && (IsComputedDiscardedListSource(source)
+                    || SsaTypeInferenceEnabled && comprehension.Qualifiers.Count == 1 && source is Expr.Variable prior
+                        && HasProperListBinding(parentClause, comprehension, prior.Name)
+                        && mapped is Expr.Call { DynamicRemote: false } direct
+                        && direct.Arguments.All(argument => argument is Expr.Variable or Expr.Literal)),
                 allowFixedListComprehensionPrefix: independent && !lexicalElement && SsaTypeInferenceEnabled
                     && IsFixedListComprehensionBinding(parentClause, comprehension)
             );
@@ -1110,6 +1463,20 @@ internal sealed partial class BeamModuleCompiler
                 projection?.Arity ?? 2,
                 projection?.Tag
             );
+        if (discarded && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !generator.Strict
+            && appendTail is null && comprehension.Qualifiers.Count == 1 && item is Pattern.Tuple elements
+            && source is Expr.List { Tail: null } && elements.Items.All(field => field is Pattern.Variable))
+        {
+            hasProvenTupleInput = HasProvenTupleGenerator(
+                source,
+                parentClause,
+                comprehension,
+                localFunctions,
+                elements.Items.Count,
+                null
+            );
+        }
+
         bool hasProvenTupleFilterInput = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && !generator.Strict && !discarded && appendTail is null && captures.Length == 0
             && item is Pattern.Variable filteredItem && mapped is Expr.Variable retained && retained.Name == filteredItem.Name
@@ -1122,10 +1489,120 @@ internal sealed partial class BeamModuleCompiler
                 localFunctions,
                 exclusion.Position
             );
-        bool properSource = appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
+
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
+            && appendTail is null && captures.Length == 0 && item is AliasPattern owned
+            && IsOwnedTupleAliasFilter(owned, mapped, filter)
+            && (owned.Left as Pattern.Tuple ?? owned.Right as Pattern.Tuple) is { } ownedShape
+            && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple generatedRow
+            && ownedShape.Items.Count == generatedRow.Items.Count)
+        {
+            hasProvenTupleInput = true;
+        }
+
+        // An already materialized list of tuples retains its element shape
+        // through unary sort and reverse. A different arity must still skip.
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
+            && appendTail is null && filter is null && orderedFilters is null && captures.Length == 0
+            && item is Pattern.Tuple row && row.Items.All(field => field is Pattern.Variable)
+            && mapped is Expr.Tuple && ReadListProducerElement(parentClause, comprehension, source) is Expr.Tuple produced)
+        {
+            hasProvenTupleInput = row.Items.Count == produced.Items.Count;
+        }
+
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !discarded && !generator.Strict
+            && appendTail is null && comprehension.Qualifiers.Count == 1 && captures.Length == 0
+            && item is Pattern.Tuple fields && source is Expr.Variable inputList
+            && mapped is Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable fieldInput] }
+            && fields.Items.All(field => field is Pattern.Variable)
+            && fields.Items.OfType<Pattern.Variable>().Where(field => field.Name != VariableScopeNames.Wildcard)
+                .Select(field => field.Name).SequenceEqual([fieldInput.Name]))
+        {
+            hasProvenTupleInput = IsCollectedTupleStream(
+                parentClause,
+                comprehension,
+                inputList,
+                fields.Items.Count,
+                localFunctions
+            );
+        }
+
+        bool provenCells = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && !generator.Strict && !discarded && appendTail is null
+            && (retainedCons || item is Pattern.List)
+            && HasConsComprehensionInput(parentClause, comprehension, source);
+        int? integerCapture = null;
+        if (provenCells && retainedCons && parentClause.Guard is { } parentGuard)
+        {
+            // The recursive call forwards each captured argument unchanged.
+            for (int index = 0; index < captures.Length; index++)
+            {
+                string name = captures[index];
+                if (parentClause.Patterns.Any(pattern => pattern is Pattern.Variable variable && variable.Name == name)
+                    && ProvesIntegerArgument(parentGuard, name))
+                {
+                    integerCapture = index + 1;
+                    break;
+                }
+            }
+        }
+
+        // A closed nullary call with a proper list as its only result
+        // cannot reach bad_generator. Keep the call and its failure edge.
+        static bool IsProperProducerBody(Expr expression)
+        {
+            if (expression is not Expr.Literal literal)
+                return expression is Expr.List { Tail: null or Expr.Literal { Value: Nil } };
+
+            Term rest = literal.Value;
+            while (rest is Cons cell)
+                rest = cell.Tail;
+
+            return rest is Nil;
+        }
+
+        bool closedListSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
+            && source is Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 0 } factory
+            && !IsDeclaredNative((factory.Function, 0))
+            && localFunctions.TryGetValue((factory.Function, 0), out var producerDefinition)
+            && producerDefinition.Clauses is [{ Guard: null, Patterns: [], Body: var literalList }]
+            && IsProperProducerBody(literalList);
+        // In a guard conjunction the right-hand test must have succeeded.
+        // A successful length/1, unlike is_list/1, rules out improper tails.
+        bool measuredSource = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
+            && !generator.Strict && appendTail is null && !discarded && comprehension.Qualifiers.Count == 1
+            && ReferenceEquals(parentClause.Body, comprehension)
+            && source is Expr.Variable formal && formal.Name != VariableScopeNames.Wildcard
+            && parentClause.Patterns.OfType<Pattern.Variable>().Any(p => p.Name == formal.Name)
+            && parentClause.Guard is Expr.Binary
+            {
+                Operator: ErlangOperators.AndAlso,
+                Right: Expr.Binary
+                {
+                    Left: Expr.Call { Function: AutoImportNames.Length, DynamicRemote: false, Arguments: [Expr.Variable lengthInput] } measuredList,
+                    Right: Expr.Literal { Value: Integer }
+                }
+            } && ResolvesErlangBif(measuredList) && lengthInput.Name == formal.Name;
+        bool properSource = provenCells || closedListSource || measuredSource
+            || independent && !discarded && appendTail is null && HasProjectedAppendGenerator(parentClause, comprehension, localFunctions)
+            || appendTail is Expr.Literal || hasProvenTupleInput || hasProvenTupleFilterInput || IsProperListGeneratorCall(source)
+            || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && OnLoadFunction is null
+                && source is Expr.Call { Module: null, DynamicRemote: false, Arguments: [_, var seedList] } fold
+                && IsNilExpression(seedList) && !IsDeclaredNative((fold.Function, 2))
+                && localFunctions.TryGetValue((fold.Function, 2), out var collector)
+                && GeneralEmitter.IsMemberAccumulator(collector)
             || SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
             && (source is Expr.List { Tail: null or Expr.Literal { Value: Nil } }
-                || source is Expr.Variable provenList && HasProperListBinding(parentClause, comprehension, provenList.Name));
+                || source is Expr.Variable provenList && (HasProperListBinding(parentClause, comprehension, provenList.Name)
+                    || HasDominatingListBinding(
+                        parentClause,
+                        comprehension,
+                        provenList.Name,
+                        (value, _) => IsProperListGeneratorCall(value),
+                        walkAppendConsumer: true
+                    )
+                    || ReadDominatingComprehensionValue(parentClause, comprehension, provenList.Name) is
+                        Expr.Call { Function: AutoImportNames.TupleToList, Arguments.Count: 1 } unpack && ResolvesErlangBif(unpack)));
         var helper = BuildRecursiveMapping(
             helperName,
             item,
@@ -1149,6 +1626,12 @@ internal sealed partial class BeamModuleCompiler
                 ? null : ReadCapturedListLength(parentClause, comprehension, captures),
             // Here the result is constructed from a nil base, a recursive call, and optional cons cells.
             HasProperListResult = !discarded && !properSource && appendTail is null,
+            RecursiveGenerator = SsaTypeInferenceEnabled && !ModuleOptimizationDisabled && !generator.Strict && !discarded && appendTail is null
+                ? comprehension : null,
+            MappedReturnTypes = filter is not null && captures.Length == 0 && item is Pattern.Tuple
+                ? ReadMappedReturnTypes(ReadListProducerElement(parentClause, comprehension, source), localFunctions) : null,
+            HasProvenRecursiveConsInput = provenCells,
+            RecursiveIntegerCapture = integerCapture,
             HasProvenRecursiveTupleInput = hasProvenTupleInput,
             HasProvenRecursiveTupleFilterInput = hasProvenTupleFilterInput,
             IsStrictRecursiveListMapper = generator.Strict
@@ -1159,6 +1642,26 @@ internal sealed partial class BeamModuleCompiler
         // Tuple records use the same field expansion in the parent and in a helper.
         // Keep wildcard initializers and unevaluated defaults in the existing path.
         bool CanUseMappedExpression(Expr expression) => CanUseExpression(expression)
+            || ReferenceEquals(expression, mapped)
+                && !discarded && !generator.Strict && appendTail is null
+                && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+                && comprehension.Qualifiers.Count == 1 && source is Expr.Variable
+                && item is Pattern.Variable variable && mapped is Expr.Call
+                {
+                    DynamicRemote: true, Module: ErlangModuleNames.Module, Function: AutoImportNames.Apply,
+                    Arguments: [Expr.Variable module, Expr.Literal { Value: Atom }, Expr.List
+                    {
+                        Tail: null, Items: [Expr.Variable elementName, Expr.Variable capture]
+                    }]
+                } && variable.Name == elementName.Name && module.Name != variable.Name
+                && capture.Name != module.Name && capture.Name != variable.Name
+                && parentClause.Patterns.OfType<Pattern.Variable>().Any(p => p.Name == capture.Name)
+                && !parentClause.Patterns.OfType<Pattern.Variable>().Any(p => p.Name == module.Name)
+                && parentClause.Patterns.SelectMany(Semantics.Variables).Contains(module.Name)
+            || !discarded && !generator.Strict && appendTail is null && SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+                && source is Expr.List { Tail: null } && item is Pattern.Variable && comprehension.Qualifiers.Count == 1
+                && ReferenceEquals(expression, mapped) && expression is Expr.Map { Base: null } fresh
+                && fresh.Fields.All(field => !field.Exact && field.Key is Expr.Literal { Value: Atom })
             || lexicalElement && (expression is Expr.Block or Expr.Sequence
                 || expression is Expr.Match match && IsRecursiveListPattern(match.Pattern))
             || caseElement && expression is Expr.Case choice
@@ -1200,7 +1703,20 @@ internal sealed partial class BeamModuleCompiler
         _ => false
     };
 
-    private static bool HasProvenTupleGenerator(
+    // A completed comprehension always returns a proper list. Its mapped
+    // value fixes each cell independently of how many filters rejected rows.
+    private static bool HasPrecedingTupleProjection(
+        Expr source,
+        Clause parent,
+        Expr.ListComprehension consumer,
+        int width,
+        Atom? tag
+    ) => source is Expr.Variable input && ReadDominatingComprehensionValue(parent, consumer, input.Name)
+            is Expr.ListComprehension { Items: [Expr.Tuple tuple] }
+        && tuple.Items.Count == width
+        && (tag is null || width > 0 && tuple.Items[0] is Expr.Literal marker && tag.Equals(marker.Value));
+
+    private bool HasProvenTupleGenerator(
         Expr source,
         Clause parent,
         Expr.ListComprehension comprehension,
@@ -1209,6 +1725,31 @@ internal sealed partial class BeamModuleCompiler
         Atom? tag
     )
     {
+        if (HasPrecedingTupleProjection(
+            source,
+            parent,
+            comprehension,
+            arity,
+            tag
+        ))
+        {
+            return true;
+        }
+
+        if (source is Expr.Call
+            {
+                Module: ListModuleNames.Module, DynamicRemote: false, Function: ListModuleNames.Sort or ListModuleNames.Reverse,
+                Arguments: [Expr.Call { Module: null, DynamicRemote: false } producer]
+            } && HasRecursiveTupleListResult(
+                producer,
+                localFunctions,
+                arity,
+                tag
+            ))
+        {
+            return true;
+        }
+
         if (HasSortedMappedTupleInput(
             source,
             parent,
@@ -1342,6 +1883,32 @@ internal sealed partial class BeamModuleCompiler
             return pattern is Pattern.Variable || pattern is Pattern.Tuple && IsRecursiveListPattern(pattern);
         }
 
+        // The result is ignored, but the comparison and the right hand
+        // side of andalso belong to the same accepting generator clause.
+        if (SsaTypeInferenceEnabled && !ModuleOptimizationDisabled
+            && pattern is Pattern.Variable head && head.Name != VariableScopeNames.Wildcard
+            && source is Expr.Call { DynamicRemote: false, Function: AutoImportNames.MapGet, Arguments.Count: 2 } lookup
+            && ResolvesErlangBif(lookup)
+            && effect is Expr.Binary
+            {
+                Operator: ErlangOperators.AndAlso,
+                Left: Expr.Binary
+                {
+                    Operator: ErlangOperators.ExactNotEqual,
+                    Left: Expr.Call { DynamicRemote: false, Arguments: [Expr.Variable argument] },
+                    Right: Expr.Literal
+                },
+                Right: Expr.Call
+                {
+                    DynamicRemote: false, Arguments: [
+                    Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.Literal, Right: Expr.Variable input }]
+                }
+            }
+            && input.Name == head.Name && argument.Name == head.Name)
+        {
+            return true;
+        }
+
         if (IsDiscardedLexicalListEffect(comprehension))
         {
             return true;
@@ -1372,9 +1939,10 @@ internal sealed partial class BeamModuleCompiler
                 Items: [var effect and (Expr.Block or Expr.Sequence)],
                 Qualifiers: [ComprehensionQualifier.Generator
                 {
-                    Strict: false, Pattern: Pattern.Variable, Source: Expr.Variable
+                    Strict: false, Pattern: var pattern, Source: Expr.Variable
                 }]
-            })
+            }
+            || pattern is not Pattern.Variable && (pattern is not Pattern.Tuple || !IsRecursiveListPattern(pattern)))
         {
             return false;
         }
@@ -1383,8 +1951,8 @@ internal sealed partial class BeamModuleCompiler
         // Branch locals stay in the block and only enclosing references are captured.
         return LocalFunctionEntries.Walk(effect).All(expression => expression is not
             (Expr.Fun or Expr.ListComprehension or Expr.MapComprehension or Expr.BinaryComprehension
-            or Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe or Expr.Case or Expr.Apply
-            or Expr.Call { DynamicRemote: true }));
+            or Expr.Try or Expr.Catch or Expr.Receive or Expr.Maybe or Expr.Case
+            or Expr.Apply { Function: not Expr.Variable } or Expr.Call { DynamicRemote: true }));
     }
 
     private static bool IsComputedDiscardedListSource(Expr source) =>
@@ -1398,6 +1966,92 @@ internal sealed partial class BeamModuleCompiler
         Arguments.Count: 1
     } call && (call is { Module: "lists", Function: "reverse" or "sort" }
         || call is { Module: "maps", Function: "keys" or "values" or "to_list" });
+
+    private bool ProvesIntegerArgument(Expr guard, string name) => guard switch
+    {
+        Expr.Call
+        {
+            Function: AutoImportNames.IsInteger, DynamicRemote: false, Arguments: [Expr.Variable variable]
+        } test => variable.Name == name && ResolvesErlangBif(test),
+        Expr.Binary { Operator: ErlangOperators.AndAlso } both =>
+            ProvesIntegerArgument(both.Left, name) || ProvesIntegerArgument(both.Right, name),
+        Expr.GuardAlternatives { Items.Count: > 0 } alternatives =>
+            alternatives.Items.All(item => ProvesIntegerArgument(item, name)),
+        _ => false
+    };
+
+    private static Expr? ReadListProducerElement(Clause clause, Expr.ListComprehension consumer, Expr source) =>
+        ReadListProducerElement(
+            clause,
+            consumer,
+            source,
+            out _
+        );
+
+    private static Expr? ReadListProducerElement(
+        Clause clause,
+        Expr.ListComprehension consumer,
+        Expr source,
+        out Pattern? singleGenerator
+    )
+    {
+        singleGenerator = null;
+        // Only the unary list operations preserve the element set without
+        // introducing a callback or another tail.
+        while (source is Expr.Call
+            {
+                Module: "lists", Function: "sort" or "reverse", DynamicRemote: false, Arguments: [var input]
+            })
+        {
+            source = input;
+        }
+
+        if (source is not Expr.Variable binding
+            || ReadDominatingComprehensionValue(clause, consumer, binding.Name) is not Expr.ListComprehension
+            {
+                Items: [var value], Qualifiers: [ComprehensionQualifier.Generator generator, ..]
+            } producer)
+        {
+            return null;
+        }
+
+        if (producer.Qualifiers.Skip(1).All(qualifier => qualifier is ComprehensionQualifier.Filter))
+        {
+            singleGenerator = generator.Pattern;
+        }
+
+        while (value is Expr.Block or Expr.Sequence { Items.Count: > 0 })
+        {
+            value = value is Expr.Block block ? block.Body : ((Expr.Sequence)value).Items[^1];
+        }
+
+        return value;
+    }
+
+    private static bool HasConsComprehensionInput(Clause clause, Expr.ListComprehension consumer, Expr source)
+    {
+        Expr? value = ReadListProducerElement(
+            clause,
+            consumer,
+            source,
+            out Pattern? generator
+        );
+
+        return value is Expr.List { Items.Count: > 0 }
+            || value is Expr.Variable cell && generator is AliasPattern alias
+                && IsRetainedConsAlias(alias, cell.Name);
+    }
+
+    private static bool IsRetainedConsAlias(AliasPattern alias, string name)
+    {
+        return Matches(alias.Left, alias.Right) || Matches(alias.Right, alias.Left);
+
+        bool Matches(Pattern binding, Pattern shape) => binding is Pattern.Variable whole
+            && whole.Name == name && whole.Name != VariableScopeNames.Wildcard
+            && shape is Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }
+            && head.Name != whole.Name && tail.Name != whole.Name
+            && (head.Name != tail.Name || head.Name == VariableScopeNames.Wildcard);
+    }
 
     private static bool IsRecursiveTupleGeneratorAlias(AliasPattern alias) => alias switch
     {
@@ -1452,10 +2106,860 @@ internal sealed partial class BeamModuleCompiler
         _ => false
     };
 
+    private sealed record DelayedGenerator(
+        FunctionDefinition LexicalOwner,
+        Pattern.Variable Captured,
+        Pattern.Variable Size,
+        Pattern.Variable Element,
+        Atom Tag,
+        Integer EmptyKey,
+        Term EmptyValue,
+        Integer SingleKey,
+        bool SingleTuple,
+        Expr.Fun Singleton,
+        Expr.Call WrapSingle,
+        Expr.Binary Adjust,
+        Expr.Call Produce,
+        Expr.Call Map,
+        Expr.Fun Nested,
+        Expr.Call WrapElement,
+        Expr.Call Finish
+    );
+
+    private sealed record DelayedChoices(
+        Integer Base,
+        Expr.Call[] Leaves,
+        Expr.Call Combine,
+        Expr.Call Choose,
+        Atom RecurKey,
+        Expr.Call Scalar,
+        Expr.Call WrapScalar,
+        DelayedGenerator[] Arms
+    );
+
+    private readonly Dictionary<(string Name, int Arity), DelayedChoices> delayedChoices = [];
+    private readonly Dictionary<(string Name, int Arity), DelayedGenerator> delayedGenerators = [];
+
+    private (FunctionDefinition Parent, IReadOnlyList<(FunctionDefinition Function, BeamSourceLocation Location)> Helpers)? ExtractDelayedGenerators(
+        FunctionDefinition function,
+        BeamSourceLocation location,
+        HashSet<(string Name, int Arity)> declared,
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> definitions
+    )
+    {
+        if (!SsaTypeInferenceEnabled || ModuleOptimizationDisabled || OnLoadFunction is not null
+            || IsDeclaredNative((function.Name, function.Arity)) || function.IsInlineFailure
+            || function.Clauses is not [
+            {
+                Guard: null, Patterns: [Pattern.Variable seed, Pattern.Literal { Value: Integer start }],
+                Body: Expr.Call { Arguments: [Expr.List { Tail: null, Items: [Expr.Call { Arguments: [Expr.Variable input] }, _, ..] } leaves] } combine
+            },
+            {
+                Guard: null, Patterns: [Pattern.Variable outer, Pattern.Variable size],
+                Body: Expr.Case
+                {
+                    Value: Expr.Call { Arguments: [Expr.Variable source] } choose,
+                    Clauses: [
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom again }],
+                        Body: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable carried, Expr.Literal constant] } recur
+                    },
+                    {
+                        Guard: null, Patterns: [Pattern.Literal { Value: Atom scalar }],
+                        Body: Expr.Call { Arguments: [Expr.Variable dimension, Expr.Call { Arguments: [] } value] } wrap
+                    }, _, _, _, _, _, _]
+                } decision
+            }]
+            || !DistinctBindings(seed) || seed.Name != input.Name || !DistinctBindings(outer, size)
+            || size.Name != source.Name || size.Name != dimension.Name || outer.Name != carried.Name
+            || !start.Equals(constant.Value) || recur.Function != function.Name || scalar.Equals(again)
+            || leaves.Items.Skip(1).Any(expr => expr is not Expr.Call { Arguments: [] })
+            || !Ordinary(combine) || !Ordinary(value) || !Ordinary(wrap)
+            || leaves.Items.Cast<Expr.Call>().Any(call => !Ordinary(call)) || choose.Module is not null || !Ordinary(choose))
+        {
+            return null;
+        }
+
+        // A generator reserves its letrec ordinal before Core visits closures
+        // in its expression. The selector arms below admit no other definitions.
+        var ordinals = new Dictionary<Expr, int>(ReferenceEqualityComparer.Instance);
+        foreach (var expression in OrderedLocalDefinitions(function.Clauses, ListComprehensionOrder.Core))
+        {
+            if (!ordinals.TryAdd(expression, ordinals.Count))
+            {
+                return null;
+            }
+
+            if (expression is Expr.ListComprehension list)
+            {
+                foreach (var nested in list.Items.SelectMany(item => OrderedLocalDefinitions(item, ListComprehensionOrder.Core)))
+                {
+                    if (!ordinals.TryAdd(nested, ordinals.Count))
+                    {
+                        return null;
+                    }
+                }
+            }
+        }
+
+        var groups = decision.Clauses.Skip(2).Chunk(3).ToArray();
+        if (groups.Any(rows => rows[0].Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom }, _] }]))
+        {
+            return null;
+        }
+
+        var helpers = new List<(FunctionDefinition Function, BeamSourceLocation Location)>();
+        var arms = new List<DelayedGenerator>();
+        var replacements = new Dictionary<Expr, Expr>(ReferenceEqualityComparer.Instance);
+        foreach (var rows in groups.OrderBy(
+            group => ((Pattern.Literal)((Pattern.Tuple)group[0].Patterns[0]).Items[0]).Value,
+            Comparer<Term>.Create((a, b) => TermOrder.Compare(a, b, exact: true))
+        ))
+        {
+            if (rows is not [
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, Pattern.Literal { Value: Integer zero }] }],
+                    Body: var empty
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal first, Pattern.Literal { Value: Integer one }] }],
+                    Body: var single
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal second, Pattern.Variable count] }],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable values, Value: Expr.Call
+                            {
+                                Module: null, Arguments: [
+                            Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable initial, Right: Expr.Literal { Value: Integer } } adjust,
+                            Expr.Variable slots]
+                            } produce
+                        },
+                        Expr.Call
+                        {
+                            Arguments: [Expr.ListComprehension
+                            {
+                                Items: [Expr.Call
+                                {
+                                    Arguments: [Expr.Fun
+                                    {
+                                        SelfName: null, Clauses: [
+                                            { Guard: null, Patterns: [], Body: Expr.Call { Arguments: [Expr.Variable arg, Expr.Variable current] } deferred }
+                            ]
+                                    } lazy]
+                                } wrapItem],
+                                Qualifiers: [ComprehensionQualifier.Generator
+                                {
+                                    Strict: false, Pattern: Pattern.Variable item, Source: Expr.Variable elements
+                                } generator]
+                            } comprehension]
+                        } finish]
+                    }
+                }]
+                || !tag.Equals(first.Value) || !tag.Equals(second.Value) || zero.Value >= one.Value
+                || !AttributeLiteral.TryNormalizeConstant(empty, out var emptyValue)
+                || !DistinctBindings([outer, size, count, values, item]) || values.Name != elements.Name || initial.Name != size.Name
+                || count.Name != slots.Name || arg.Name != outer.Name || current.Name != item.Name
+                || !Ordinary(produce) || !Ordinary(finish) || !Ordinary(wrapItem) || !Ordinary(deferred)
+                || !definitions.TryGetValue((produce.Function, 2), out var producer)
+                || producer.Clauses.Any(row => !IsProperListValue(row.Body, []))
+                || !ordinals.TryGetValue(comprehension, out int core) || !ordinals.TryGetValue(lazy, out int nestedOrdinal))
+            {
+                return null;
+            }
+
+            var singleValue = single switch
+            {
+                Expr.List { Tail: null, Items: [var element] } => element,
+                Expr.Tuple { Items: [var element] } => element,
+                _ => null
+            };
+            if (singleValue is not Expr.Call
+                {
+                    Arguments: [Expr.Fun
+                    {
+                        SelfName: null, Clauses: [
+                        {
+                            Guard: null, Patterns: [], Body: Expr.Call
+                            {
+                                Arguments: [Expr.Variable outside,
+                    Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable bound, Right: Expr.Literal { Value: Integer } }]
+                            } action
+                        }
+            ]
+                    } singleton]
+                } wrapSingle
+                || outside.Name != outer.Name || bound.Name != size.Name || !Ordinary(action) || !Ordinary(wrapSingle)
+                || !ordinals.TryGetValue(singleton, out int singleOrdinal))
+            {
+                return null;
+            }
+
+            string name = MappingName(
+                function.Name,
+                function.Arity,
+                core,
+                arms.Count
+            );
+            if (declared.Contains((name, 2)))
+            {
+                return null;
+            }
+
+            int line = generator.GeneratorLine != 0 ? generator.GeneratorLine
+                : comprehension.PreprocessorLine != 0 ? comprehension.PreprocessorLine : comprehension.Source?.Line ?? location.Line;
+            var helperLocation = new BeamSourceLocation(generator.GeneratorFile ?? comprehension.PreprocessorFile ?? location.File, line);
+            var call = new Expr.Call(null, name, [elements, new Expr.Variable(outer.Name)])
+            {
+                SourceLine = helperLocation.Line,
+                PreprocessorFile = helperLocation.File
+            };
+            var closure = lazy with { CoreOrdinal = nestedOrdinal };
+            var direct = singleton with { CoreOrdinal = singleOrdinal };
+            var mapped = wrapItem with { Arguments = [closure] };
+            var helper = BuildRecursiveMapping(
+                name,
+                item,
+                mapped,
+                [outer],
+                properInput: true
+            ) with
+            { HasProperListResult = true, IsRecursiveListMapper = true };
+            helpers.Add((helper, helperLocation));
+            replacements.Add(comprehension, call);
+            replacements.Add(singleton, direct);
+            arms.Add(new(
+                function,
+                outer,
+                size,
+                item,
+                tag,
+                zero,
+                emptyValue,
+                one,
+                single is Expr.Tuple,
+                direct,
+                wrapSingle,
+                adjust,
+                produce,
+                call,
+                closure,
+                mapped,
+                finish
+            ));
+        }
+
+        if (arms[0].Tag.Equals(arms[1].Tag) || !ClosedChoice(
+            choose,
+            again,
+            scalar,
+            arms
+        ))
+        {
+            return null;
+        }
+
+        var parent = function with
+        {
+            Clauses = function.Clauses.Select(row => row with
+            {
+                Body = BeamTargetedInlining.Rewrite(
+                    row.Body,
+                    expr => expr,
+                    rewriteScope: expr => replacements.GetValueOrDefault(expr)
+                )
+            }).ToArray()
+        };
+        var signature = (function.Name, function.Arity);
+        delayedChoices.Add(signature, new(
+            start,
+            leaves.Items.Cast<Expr.Call>().ToArray(),
+            combine,
+            choose,
+            again,
+            value,
+            wrap,
+            arms.ToArray()
+        ));
+        var order = new List<(string Name, int? Arity)>();
+        foreach (var arm in arms.AsEnumerable().Reverse())
+        {
+            var key = (arm.Map.Function, 2);
+            declared.Add(key);
+            delayedGenerators.Add(key, arm);
+            order.Add((AnonymousClosureName(function, arm.Singleton.CoreOrdinal!.Value), null));
+            order.Add(key);
+        }
+
+        recursiveDefinitionOrder.Add(signature, order.ToArray());
+        hasMixedRecursiveDefinitions = true;
+
+        return (parent, helpers);
+
+        bool Ordinary(Expr.Call call) => !call.DynamicRemote && (call.Module is not null && call.Module != ErlangModuleNames.Module
+            || call.Module is null && definitions.ContainsKey((call.Function, call.Arguments.Count))
+                && !IsDeclaredNative((call.Function, call.Arguments.Count)));
+
+        bool ClosedChoice(
+            Expr.Call selector,
+            Atom left,
+            Atom right,
+            List<DelayedGenerator> choices
+        )
+        {
+            var expected = new HashSet<Atom> { left, right };
+            var tags = choices.Select(arm => arm.Tag).ToHashSet();
+            if (definitions[(selector.Function, 1)].Clauses is not [{ Body: Expr.Case select }])
+            {
+                return false;
+            }
+
+            foreach (var row in select.Clauses)
+            {
+                if (row.Body is Expr.Literal { Value: Atom value } && expected.Contains(value))
+                {
+                    continue;
+                }
+
+                if (row.Body is not Expr.Tuple { Items: [Expr.Literal { Value: Atom type }, Expr.Call { Module: null } numeric] }
+                    || !tags.Contains(type) || !Ordinary(numeric)
+                    || definitions[(numeric.Function, numeric.Arguments.Count)].Clauses.Any(clause => clause.Body is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.Minus or ErlangOperators.Plus or ErlangOperators.Multiply
+                    }))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitDelayedGenerators(FunctionDefinition function)
+        {
+            if (recursiveClosure is not null)
+            {
+                return false;
+            }
+
+            var source = owner.layoutProbeSource ?? owner;
+            var signature = (function.Name, function.Arity);
+            if (source.delayedGenerators.TryGetValue(signature, out var helper))
+            {
+                EmitDelayedGenerator(helper);
+
+                return true;
+            }
+
+            if (!source.delayedChoices.TryGetValue(signature, out var plan))
+            {
+                return false;
+            }
+
+            int select = Label();
+            owner.Op(ExactEqualTest, LabelTag, select);
+            owner.Operand(XRegisterTag, 1);
+            owner.LiteralOperand(plan.Base);
+            int slots = plan.Leaves.Length - 1;
+            EmitFrameAllocation(1, slots);
+            EmitFrameInitialization(0, slots);
+            var at = location;
+            for (int index = 0; index < plan.Leaves.Length; index++)
+            {
+                at = EmitBranchCall(plan.Leaves[index], at);
+                if (index < slots)
+                {
+                    SaveOutgoingX(0, slots - 1 - index);
+                }
+            }
+
+            EmitOwnedRecordHeap(plan.Leaves.Length * ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            for (int slot = 0; slot < slots; slot++)
+            {
+                EmitBranchCons(() => owner.Operand(YRegisterTag, slot), 0, 0);
+            }
+
+            EmitBranchTail(plan.Combine, slots, at);
+            Mark(select);
+            int other = Label();
+            int atom = Label();
+            int scalar = Label();
+            EmitBranchFrame(2, 0);
+            owner.MoveToX0(XRegisterTag, 1);
+            at = EmitBranchCall(plan.Choose, location);
+            owner.Op(IsTuple, LabelTag, atom);
+            owner.EmitTypedRegister(0, AtomTypeBits | TupleTypeBits);
+            owner.EmitTuplePart(0, 0, 1);
+            owner.EmitTuplePart(0, 1, 0);
+            owner.EmitAtomTest(1, plan.Arms[1].Tag.Name, other);
+            EmitDelayedChoice(plan.Arms[1], at);
+            Mark(other);
+            EmitDelayedChoice(plan.Arms[0], at);
+            Mark(atom);
+            EmitConfigurationAtomTest(plan.RecurKey, scalar);
+            owner.EmitConstant(plan.Base, 1);
+            ReloadOutgoingY(1, 0);
+            EmitTailLocal(owner.LocalCallTarget(function.Name, 2, entries[signature]), 2, 2);
+            Mark(scalar);
+            CompactCallSlots(new Dictionary<string, int> { [plan.Arms[0].Size.Name] = 0 }, 2);
+            at = EmitBranchCall(plan.Scalar, at);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            EmitBranchTail(plan.WrapScalar, 1, at);
+
+            return true;
+        }
+
+        private void EmitDelayedChoice(DelayedGenerator arm, BeamSourceLocation previous)
+        {
+            int one = Label();
+            int empty = Label();
+            int several = Label();
+            owner.instructions.WriteByte(SelectValue);
+            owner.EmitTypedRegister(0, NumberTypeBits);
+            owner.Operand(LabelTag, several);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, 4);
+            owner.LiteralOperand(arm.EmptyKey);
+            owner.Operand(LabelTag, empty);
+            owner.LiteralOperand(arm.SingleKey);
+            owner.Operand(LabelTag, one);
+            Mark(one);
+            EmitDelayedClosure(arm, false);
+            EmitRangeTrim(2, 0);
+            EmitBranchCall(arm.WrapSingle, previous);
+            EmitOwnedRecordHeap(arm.SingleTuple ? 2 : ConsHeapWords, 1);
+            if (arm.SingleTuple)
+            {
+                owner.EmitTupleHeader(XRegisterTag, 1, 0);
+                owner.Operand(XRegisterTag, 0);
+            }
+            else
+            {
+                EmitBranchCons(() => owner.Operand(XRegisterTag, 0), null, 0);
+            }
+
+            owner.EmitFrameReturn(0);
+            Mark(empty);
+            owner.EmitConstant(arm.EmptyValue, 0);
+            owner.EmitFrameReturn(2);
+            Mark(several);
+            owner.EmitArithmeticLine(arm.Adjust.SourceLine, ref previous);
+            EmitCheckedArithmetic(arm.Adjust.Operator, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.LiteralOperand(((Expr.Literal)arm.Adjust.Right).Value);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            EmitRangeTrim(1, 1);
+            var at = EmitBranchCall(arm.Produce, previous);
+            ReloadOutgoingY(0, 1);
+            EmitRangeTrim(1, 0);
+            at = EmitBranchCall(arm.Map, at);
+            EmitBranchTail(arm.Finish, 0, at);
+        }
+
+        private void EmitDelayedClosure(DelayedGenerator plan, bool nested)
+        {
+            var previousOwner = parentFunction;
+            var previous = variables;
+            var order = entryCaptureOrder;
+            parentFunction = plan.LexicalOwner;
+            string second = nested ? plan.Element.Name : plan.Size.Name;
+            var positions = new Dictionary<string, int> { [plan.Captured.Name] = 1, [second] = 0 };
+            entryCaptureOrder = new Dictionary<string, int> { [plan.Captured.Name] = 0, [second] = 1 };
+            variables = nested ? new(StringComparer.Ordinal) : positions;
+            EmitGeneralClosure(
+                nested ? plan.Nested : plan.Singleton,
+                heapChecked: nested,
+                captureRegisters: nested ? positions : null
+            );
+            entryCaptureOrder = order;
+            variables = previous;
+            parentFunction = previousOwner;
+        }
+
+        private void EmitDelayedGenerator(DelayedGenerator plan)
+        {
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.Op(AllocateHeap, BeamWire.UnsignedTag, 2);
+            owner.EmitClosureHeap(2, 2, 1);
+            SaveOutgoingX(1, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            EmitDelayedClosure(plan, true);
+            var at = EmitBranchCall(plan.WrapElement, location);
+            ReloadOutgoingY(0, 2);
+            ReloadOutgoingY(1, 1);
+            SaveOutgoingX(0, 1);
+            EmitRangeTrim(1, 1);
+            owner.MoveToX0(XRegisterTag, 2);
+            EmitBranchCall(plan.Map, at);
+            EmitOwnedRecordHeap(ConsHeapWords, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            Mark(empty);
+            // Every incoming producer result has been proved proper and each
+            // recursive step consumes exactly one cons cell.
+            owner.instructions.WriteByte(Return);
+        }
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitMappedConstructors(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || owner.receiveScratchRegisters is not null
+                || function.Arity != 1 || function.IsInlineFailure || owner.IsDeclaredNative((function.Name, 1)))
+            {
+                return false;
+            }
+
+            if (function.IsRecursiveListMapper)
+            {
+                return TryEmitFreshMapMapper(function);
+            }
+
+            if (function.Clauses.Count < 2)
+            {
+                return false;
+            }
+
+            var branches = new SortedDictionary<Atom, Action>(MapKeyOrder);
+            bool dynamicRow = false;
+            foreach (var row in function.Clauses)
+            {
+                if (row is not
+                    {
+                        Guard: null, Patterns: [Pattern.List { Items: [Pattern.Literal { Value: Atom key }], Tail: null }],
+                        Body: Expr.Sequence sequence
+                    } || branches.ContainsKey(key))
+                {
+                    return false;
+                }
+
+                var scope = new Dictionary<string, Term>(StringComparer.Ordinal);
+                if (sequence.Items is [Expr.Call { Arguments: [] } action,
+                        Expr.Match { Pattern: Pattern.Variable prefix, Value: var initial },
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Variable list,
+                        Value: Expr.Call { Module: null, DynamicRemote: false, Arguments: [var input] } call
+                    },
+                        Expr.Tuple
+                    {
+                        Items: [Expr.Literal { Value: Atom tag },
+                            Expr.Tuple { Items: [Expr.Variable a, Expr.Variable b] }]
+                    }]
+                    && DistinctBindings(prefix, list) && a.Name == prefix.Name && b.Name == list.Name
+                    && AttributeLiteral.TryNormalizeConstant(initial, out Term fixedValue)
+                    && AttributeLiteral.TryNormalizeConstant(input, out Term source) && TryResolveOrdinaryCallTarget(action, out _)
+                    && localFunctions.TryGetValue((call.Function, 1), out var helper) && helper.IsRecursiveListMapper
+                    && entries.ContainsKey((call.Function, 1)))
+                {
+                    dynamicRow = true;
+                    branches.Add(
+                        key,
+                        () =>
+                    {
+                        EmitFrameAllocation(0, 0);
+                        var at = EmitBranchCall(action, location);
+                        owner.EmitConstant(source, 0);
+                        EmitBranchCall(call, at);
+                        EmitOwnedRecordHeap(6, 1);
+                        owner.EmitTupleHeader(XRegisterTag, 2);
+                        owner.LiteralOperand(fixedValue);
+                        owner.Operand(XRegisterTag, 0);
+                        owner.EmitTupleHeader(XRegisterTag, 2);
+                        owner.LiteralOperand(tag);
+                        owner.Operand(XRegisterTag, 0);
+                        owner.EmitFrameReturn(0);
+                    }
+                    );
+                    continue;
+                }
+
+                foreach (var item in sequence.Items.SkipLast(1))
+                {
+                    if (item is not Expr.Match { Pattern: Pattern.Variable variable } match || IsWildcard(variable)
+                        || !AttributeLiteral.TryNormalizeConstant(match.Value, out Term constant, scope) || !scope.TryAdd(variable.Name, constant))
+                    {
+                        return false;
+                    }
+                }
+
+                if (sequence.Items.Count == 0 || !AttributeLiteral.TryNormalizeConstant(sequence.Items[^1], out Term result, scope))
+                {
+                    return false;
+                }
+
+                branches.Add(key, () =>
+                {
+                    owner.EmitConstant(result, 0);
+                    owner.instructions.WriteByte(Return);
+                });
+            }
+
+            if (!dynamicRow)
+            {
+                return false;
+            }
+
+            var targets = branches.Keys.Reverse().ToDictionary(key => key, _ => Label());
+            owner.EmitNonemptyList(0, failure);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                2
+            );
+            owner.Op(SelectValue, XRegisterTag, 1);
+            owner.Operand(LabelTag, failure);
+            owner.instructions.WriteByte(ExtendedListOperand);
+            owner.Operand(BeamWire.UnsignedTag, targets.Count * 2);
+            foreach (var key in branches.Keys)
+            {
+                owner.LiteralOperand(key);
+                owner.Operand(LabelTag, targets[key]);
+            }
+
+            foreach (var (key, emit) in branches.Reverse())
+            {
+                Mark(targets[key]);
+                owner.EmitNilTest(XRegisterTag, 2, failure);
+                emit();
+            }
+
+            return true;
+        }
+
+        private bool TryEmitFreshMapMapper(FunctionDefinition function)
+        {
+            if (function.IsStrictRecursiveListMapper || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable item], Tail: Pattern.Variable tail }],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Map { Base: null, Fields.Count: > 0 } map],
+                        Tail: Expr.Call { Module: null, DynamicRemote: false, Arguments: [Expr.Variable cursor] } recur
+                    }
+                },
+                { Guard: null, Patterns: [Pattern.Variable empty], Body: Expr.Variable result }]
+                || !DistinctBindings(item, tail) || !DistinctBindings(empty) || empty.Name != result.Name
+                || tail.Name != cursor.Name || recur.Function != function.Name || !entries.ContainsKey((function.Name, 1)))
+            {
+                return false;
+            }
+
+            // Only pure constructor trees can be scheduled tail first. The
+            // operand of each folded literal is delayed until its consumer.
+            var writes = new List<Action>();
+            var fields = new SortedDictionary<Atom, Action>(MapKeyOrder);
+            int words = 0;
+            int live = 2;
+            foreach (var field in map.Fields)
+            {
+                if (field is not { Exact: false, Key: Expr.Literal { Value: Atom key } } || fields.ContainsKey(key)
+                    || Plan(field.Value, live) is not { } value)
+                {
+                    return false;
+                }
+
+                if (field.Value is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(field.Value, out _))
+                {
+                    live++;
+                }
+
+                fields.Add(key, value);
+            }
+
+            if (words == 0)
+            {
+                return false;
+            }
+
+            int done = Label();
+            owner.EmitNonemptyList(0, done);
+            EmitFrameAllocation(1, 1, words);
+            EmitFrameInitialization(0, 1);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            foreach (var write in writes)
+            {
+                write();
+            }
+
+            EmitMapInstruction(
+                false,
+                0,
+                null,
+                live,
+                fields.Count,
+                0,
+                YRegisterTag
+            );
+            foreach (var (key, value) in fields)
+            {
+                owner.LiteralOperand(key);
+                value();
+            }
+
+            EmitBranchCall(recur, location);
+            EmitOwnedRecordHeap(2, 1);
+            EmitBranchCons(() => owner.Operand(YRegisterTag, 0), 0, 0);
+            owner.EmitFrameReturn(1);
+            EmitRecursiveListMappingEnd(function, done);
+
+            return true;
+
+            Action? Plan(Expr expression, int destination)
+            {
+                if (destination >= FirstReservedXRegister)
+                {
+                    return null;
+                }
+
+                if (expression is Expr.Variable use && use.Name == item.Name)
+                {
+                    return () => owner.Operand(XRegisterTag, 1);
+                }
+
+                if (AttributeLiteral.TryNormalizeConstant(expression, out var constant))
+                {
+                    return () => owner.LiteralOperand(constant);
+                }
+
+                Action output = () => owner.Operand(XRegisterTag, destination);
+                if (expression is Expr.Tuple tuple)
+                {
+                    var parts = new List<Action>();
+                    int register = destination;
+                    foreach (var element in tuple.Items)
+                    {
+                        if (Plan(element, register) is not { } part)
+                        {
+                            return null;
+                        }
+
+                        parts.Add(part);
+                        if (element is not Expr.Variable && !AttributeLiteral.TryNormalizeConstant(element, out _))
+                        {
+                            register++;
+                        }
+                    }
+
+                    words += parts.Count + 1;
+                    writes.Add(() =>
+                    {
+                        owner.EmitTupleHeader(XRegisterTag, parts.Count, destination);
+                        foreach (var part in parts)
+                        {
+                            part();
+                        }
+                    });
+                }
+                else if (expression is Expr.List { Items.Count: > 0, Tail: null } list)
+                {
+                    for (int i = list.Items.Count - 1; i >= 0; i--)
+                    {
+                        bool last = i == list.Items.Count - 1;
+                        if (Plan(list.Items[i], last ? destination : destination + 1) is not { } head)
+                        {
+                            return null;
+                        }
+
+                        words += 2;
+                        writes.Add(() => EmitBranchCons(head, last ? null : destination, destination));
+                    }
+                }
+                else
+                {
+                    return null;
+                }
+
+                return output;
+            }
+        }
+
+        private bool TryEmitSingletonProjectionMapper(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || function.Arity != 1 || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.List { Items: [Erlang.Pattern.List { Items: [Erlang.Pattern.Variable element], Tail: null }] }],
+                    Body: Expr.List { Items: [Expr.Variable kept] }
+                }
+                || IsWildcard(element) || element.Name != kept.Name
+                || !entries.TryGetValue((function.Name, 1), out int entry))
+            {
+                return false;
+            }
+
+            // Consume the outer cell once. Both inner pattern failures continue with
+            // the same tail in X0, so only a successful projection needs a frame.
+            int skip = Label();
+            int empty = Label();
+            EmitProjectList(
+                0,
+                1,
+                0,
+                empty
+            );
+            EmitProjectList(
+                1,
+                2,
+                1,
+                skip
+            );
+            EmitProjectionTest(IsNil, 1, skip);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(2, 0);
+            owner.EmitRecursiveCons(entry, 1);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, rejectedRegister: 1);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
         private bool TryEmitIdentityListComprehension(FunctionDefinition function)
         {
+            if (TryEmitSizedMapper(function))
+            {
+                return true;
+            }
+
+            if (TryEmitSingletonProjectionMapper(function))
+            {
+                return true;
+            }
+
             if (!function.IsRecursiveListMapper || function.Clauses[0] is not
                 {
                     Patterns: [Pattern.List { Items: [Pattern.Variable item] }],
@@ -1837,7 +3341,15 @@ internal sealed partial class BeamModuleCompiler
                         } mapped]
                     }
                 }, ..]
-                || environment.Name != capture.Name || element.Name != item.Name
+                || !DistinctBindings(item, capture)
+                || !(environment.Name == capture.Name && element.Name == item.Name
+                    || environment.Name == item.Name && element.Name == capture.Name
+                        && function.IsRecursiveListMapper && !function.IsStrictRecursiveListMapper
+                        && function.RecursiveGenerator is { Qualifiers: [ComprehensionQualifier.Generator] }
+                        && function.Clauses[0].Body is Expr.List { Tail: Expr.Call loop }
+                        && loop.Function == function.Name && loop.Module is null
+                        && loop.Arguments is [Expr.Variable { Name: "@BeamComprehensionTail" }, Expr.Variable forwarded]
+                        && forwarded.Name == capture.Name)
                 || !entries.TryGetValue((mapped.Function, 2), out int mapper)
                 || !entries.TryGetValue((function.Name, 2), out int recurse))
             {
@@ -1853,14 +3365,19 @@ internal sealed partial class BeamModuleCompiler
                 YRegisterTag,
                 1
             );
+            bool itemFirst = environment.Name == item.Name;
             owner.EmitListParts(
                 0,
                 XRegisterTag,
-                1,
+                itemFirst ? 0 : 1,
                 YRegisterTag,
                 0
             );
-            Load(1, 0);
+            if (!itemFirst)
+            {
+                Load(1, 0);
+            }
+
             owner.EmitCallLine(mapped, location);
             owner.EmitFieldCall(2, mapper);
 
@@ -1885,6 +3402,644 @@ internal sealed partial class BeamModuleCompiler
                 owner.EmitLine(location);
             }
             owner.EmitRecursiveCons(recurse, 2);
+            // Both the recursive call and a rejected generator refer to
+            // the generator line. Only a distinct failure site needs a line.
+            if (itemFirst && function.Clauses[^1].Body is Expr.Call failure
+                && CallLocation(failure, location) == location)
+            {
+                owner.EmitMappingEnd(empty, Label());
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, empty);
+            }
+
+            return true;
+        }
+    }
+
+    // The only exits of a single-clause producer are a successful return
+    // and an exception. Infer facts on the former edge only.
+    private int[]? ReadMappedReturnTypes(
+        Expr? element,
+        IReadOnlyDictionary<(string Name, int Arity), FunctionDefinition> functions
+    )
+    {
+        if (element is not Expr.Call { Module: null, DynamicRemote: false } call
+            || !functions.TryGetValue((call.Function, call.Arguments.Count), out var target)
+            || target.Clauses is not [{ Body: Expr.Sequence sequence } clause]
+            || sequence.Items.LastOrDefault() is not Expr.Tuple result)
+        {
+            return null;
+        }
+
+        var types = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var parameter in clause.Patterns.OfType<Pattern.Variable>())
+        {
+            if (clause.Guard is { } guard && ProvesAtom(guard, parameter.Name))
+            {
+                types[parameter.Name] = AtomTypeBits;
+            }
+        }
+
+        foreach (var binding in sequence.Items.OfType<Expr.Match>())
+        {
+            // A fold can also return its initial accumulator on empty input.
+            if (binding is
+                {
+                    Pattern: Pattern.Variable name,
+                    Value: Expr.Call
+                    {
+                        Module: "lists", Function: "foldl", DynamicRemote: false,
+                        Arguments: [Expr.Fun { Clauses: [{ Body: Expr.Binary { Operator: ErlangOperators.Plus } }] },
+                            Expr.Literal { Value: Integer }, _]
+                    }
+                })
+            {
+                types[name.Name] = NumberTypeBits;
+            }
+        }
+
+        return result.Items.Select(item => item is Expr.Variable variable ? types.GetValueOrDefault(variable.Name) : 0).ToArray();
+
+        bool ProvesAtom(Expr guard, string name) => guard switch
+        {
+            Expr.Call
+            {
+                Module: null or ErlangModuleNames.Module, Function: AutoImportNames.IsAtom,
+                DynamicRemote: false, Arguments: [Expr.Variable variable]
+            } test =>
+                variable.Name == name && ResolvesErlangBif(test),
+            Expr.Binary { Operator: ErlangOperators.AndAlso } both =>
+                ProvesAtom(both.Left, name) || ProvesAtom(both.Right, name),
+            Expr.GuardAlternatives { Items.Count: > 0 } alternatives =>
+                alternatives.Items.All(item => ProvesAtom(item, name)),
+            _ => false
+        };
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitDiscardedRowCallback(FunctionDefinition function)
+        {
+            if (!function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
+                || !owner.SsaTypeInferenceEnabled || owner.ModuleOptimizationDisabled
+                || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Pattern.List { Items: [Pattern.Tuple { Items: [Pattern.Variable value, Pattern.Variable callback] }] }, Pattern.Variable capture],
+                    Body: Expr.Sequence { Items: [var effect, Expr.Call recurse] }
+                } || recurse.Function != function.Name || recurse.Module is not null
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry)
+                || !DistinctBindings(value, callback, capture))
+            {
+                return false;
+            }
+
+            Expr body = effect is Expr.Block block ? block.Body : effect;
+            if (body is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Literal { Value: Atom expected }, Value: Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false, Arguments: [Expr.Variable first, var payload]
+                        } call
+                    } match,
+                        Expr.Apply { Function: Expr.Variable target, Arguments: [Expr.Variable forwarded, Expr.Variable field] } apply
+                    ]
+                } || first.Name != capture.Name || forwarded.Name != capture.Name
+                || target.Name != callback.Name || field.Name != value.Name
+                || !AttributeLiteral.TryNormalizeConstant(payload, out var constant)
+                || function.Clauses[^1].Body is not Expr.Call failure)
+            {
+                return false;
+            }
+
+            // Neither field is live before the effect. Keep the original row
+            // until its result has matched, then release it before call_fun.
+            int skip = Label();
+            int empty = Label();
+            int invalid = Label();
+            int failed = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                2,
+                skip
+            );
+            EmitFrameAllocation(3, 3);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                YRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitConstant(constant, 1);
+            var current = CallLocation(call, location);
+            if (current != location)
+            {
+                owner.EmitLine(current);
+            }
+
+            Call(call.Module, call.Function, 2);
+            owner.Op(ExactEqualTest, LabelTag, failed);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(expected);
+            owner.EmitTuplePart(
+                0,
+                0,
+                1,
+                YRegisterTag
+            );
+            owner.EmitTuplePart(
+                0,
+                1,
+                0,
+                YRegisterTag
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            if (apply.SourceLine != 0 && apply.SourceLine != current.Line)
+            {
+                owner.EmitLine(new BeamSourceLocation(location.File, apply.SourceLine));
+            }
+
+            owner.Op(CallFun, BeamWire.UnsignedTag, apply.Arguments.Count);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                0
+            );
+            owner.Op(TailLocalCallWithFrame, BeamWire.UnsignedTag, function.Arity);
+            owner.Operand(LabelTag, entry);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 2);
+            owner.EmitMappingEnd(empty, invalid, failure.SourceLine != 0 ? CallLocation(failure, location) : null);
+            Mark(failed);
+            owner.EmitLine(match.SourceLine == 0 ? current : new BeamSourceLocation(match.PreprocessorFile, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
+        private bool TryEmitMappedCallFrame(FunctionDefinition function)
+        {
+            if (function.RecursiveGenerator is not { Items: [var mapped], Qualifiers: [ComprehensionQualifier.Generator generator, ..] } plan
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            if (plan.Qualifiers.Count > 1)
+            {
+                return TryEmitOrderedTupleGuards(function, plan, entry);
+            }
+
+            if (function.Clauses[0].Patterns is not [_, Pattern.Variable capture])
+            {
+                return false;
+            }
+
+            if (generator.Pattern is Pattern.Tuple row)
+            {
+                return TryEmitCheckedRowCall(
+                    function,
+                    entry,
+                    row,
+                    capture.Name,
+                    mapped
+                );
+            }
+
+            if (generator.Pattern is not Pattern.Variable input || input.Name == VariableScopeNames.Wildcard
+                || mapped is not Expr.Call
+                {
+                    DynamicRemote: false, Module: null,
+                    Arguments: [Expr.Call
+                    {
+                        Module: null or ErlangModuleNames.Module, DynamicRemote: false, Function: AutoImportNames.Element,
+                        Arguments: [Expr.Literal { Value: Integer position }, Expr.Variable source]
+                    } projection, Expr.Variable second]
+                } call || source.Name != input.Name || second.Name != capture.Name
+                || position.Value.Sign <= 0 || position.Value > int.MaxValue
+                || !owner.ResolvesErlangBif(projection) || !entries.ContainsKey((call.Function, 2)))
+            {
+                return false;
+            }
+
+            // Keep the potentially failing BIF before the frame. Only the
+            // remaining list and the forwarded argument live across the call.
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            var current = CallLocation(projection, location);
+            if (current != location)
+            {
+                owner.EmitLine(current);
+            }
+
+            owner.Op(BifTwo, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, projection.Function, 2));
+            owner.Operand(BeamWire.IntegerTag, (int)position.Value);
+            owner.Operand(XRegisterTag, 2);
+            owner.Operand(XRegisterTag, 2);
+            EmitFrameAllocation(3, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            var target = CallLocation(call, current);
+            if (target != current)
+            {
+                owner.EmitLine(target);
+            }
+
+            Call(null, call.Function, 2);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                XRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 1);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            if (target != location)
+            {
+                owner.EmitLine(location);
+            }
+
+            owner.EmitRecursiveCons(entry, function.Arity);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
+        }
+
+        private bool TryEmitCheckedRowCall(
+            FunctionDefinition function,
+            int entry,
+            Pattern.Tuple row,
+            string capture,
+            Expr mapped
+        )
+        {
+            if (mapped is Expr.Block block)
+            {
+                mapped = block.Body;
+            }
+
+            if (mapped is not Expr.Sequence
+                {
+                    Items: [
+                        Expr.Match { Pattern: Pattern.Variable key, Value: Expr.Tuple tuple },
+                        Expr.Match
+                    {
+                        Pattern: Pattern.Tuple result, Value: Expr.Call
+                        {
+                            Module: not null, DynamicRemote: false,
+                            Arguments: [Expr.Variable argument, Expr.Literal { Value: Atom option }]
+                        } call
+                    } match,
+                        Expr.List { Items: [Expr.Variable field], Tail: Expr.Variable tail }
+                    ]
+                }
+                || row.Items.Count != 2 || tuple.Items.Count != row.Items.Count + 1
+                || key.Name != argument.Name || key.Name != tail.Name || key.Name == field.Name
+                || row.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || result.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || result.Items.Cast<Pattern.Variable>().Count(item => item.Name != VariableScopeNames.Wildcard) != 1)
+            {
+                return false;
+            }
+
+            var names = row.Items.Cast<Pattern.Variable>().Select(item => item.Name).Prepend(capture).ToArray();
+            int selected = result.Items.Cast<Pattern.Variable>().Select(item => item.Name).ToList().IndexOf(field.Name);
+            if (selected < 0 || names.Append(key.Name).Append(field.Name).Distinct().Count() != names.Length + 2
+                || names.Contains(VariableScopeNames.Wildcard) || field.Name == VariableScopeNames.Wildcard
+                || key.Name == VariableScopeNames.Wildcard || tuple.Items.Any(item => item is not Expr.Variable)
+                || !tuple.Items.Cast<Expr.Variable>().Select(item => item.Name).SequenceEqual(names))
+            {
+                return false;
+            }
+
+            // The relaxed row test must be able to skip without unwinding.
+            // Build the retained tuple in its home slot after both tests.
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            EmitTupleShapeTest(
+                XRegisterTag,
+                2,
+                row.Items.Count,
+                skip
+            );
+            EmitFrameAllocation(3, 4, tuple.Items.Count + 1);
+            EmitFrameInitialization(0, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                2
+            );
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                YRegisterTag,
+                3
+            );
+            owner.EmitTuplePart(2, 0, 0);
+            owner.EmitTuplePart(2, 1, 1);
+            owner.EmitTupleHeader(YRegisterTag, tuple.Items.Count, 1);
+            owner.Operand(YRegisterTag, 3);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitConstant(option, 1);
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            var current = CallLocation(call, location);
+            if (current != location)
+            {
+                owner.EmitLine(current);
+            }
+
+            Call(call.Module, call.Function, 2);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                0
+            );
+            // Allocate the cold failure label after the generator exit labels.
+            int invalid = function.Clauses[^1].Body is Expr.Call ? Label() : 0;
+            int failed = Label();
+            EmitTupleShapeTest(
+                XRegisterTag,
+                0,
+                result.Items.Count,
+                failed
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                3,
+                XRegisterTag,
+                1
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                2,
+                XRegisterTag,
+                0
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                3
+            );
+            owner.MoveRegister(
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                2
+            );
+            owner.Op(TrimFrame, BeamWire.UnsignedTag, 2);
+            owner.Operand(BeamWire.UnsignedTag, 2);
+            if (current != location)
+            {
+                owner.EmitLine(location);
+            }
+
+            // The field is safe to sink across recursion only on the success edge.
+            owner.EmitFieldCall(function.Arity, entry);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, 2 * ConsHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTuplePart(
+                1,
+                selected,
+                1,
+                YRegisterTag
+            );
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 2);
+            if (invalid != 0 && function.Clauses[^1].Body is Expr.Call error)
+            {
+                var source = CallLocation(error, location);
+                owner.EmitMappingEnd(empty, invalid, source != location ? source : null);
+            }
+            else
+            {
+                EmitRecursiveListMappingEnd(function, empty);
+            }
+
+            Mark(failed);
+            owner.EmitLine(match.SourceLine == 0 ? current : new BeamSourceLocation(match.PreprocessorFile, match.SourceLine));
+            owner.Op(BadMatch, XRegisterTag, 0);
+
+            return true;
+        }
+
+        private bool TryEmitOrderedTupleGuards(FunctionDefinition function, Expr.ListComprehension plan, int entry)
+        {
+            if (function.Arity != 1 || function.MappedReturnTypes is not { Length: >= 2 } types
+                || types.Length >= FirstReservedXRegister - 1
+                || plan is not
+                {
+                    Items: [Expr.Tuple output],
+                    Qualifiers: [
+                        ComprehensionQualifier.Generator { Pattern: Pattern.Tuple row },
+                        ComprehensionQualifier.Filter
+                    {
+                        Expression: Expr.Binary
+                        {
+                            Operator: ErlangOperators.Greater, Left: Expr.Variable number, Right: Expr.Literal { Value: Integer limit }
+                        }
+                    },
+                        ComprehensionQualifier.Filter
+                    {
+                        Expression: Expr.Binary
+                        {
+                            Operator: ErlangOperators.ExactNotEqual, Left: Expr.Variable atom, Right: Expr.Literal { Value: Atom excluded }
+                        }
+                    }
+                    ]
+                }
+                || row.Items.Count != types.Length || output.Items.Count != types.Length
+                || row.Items.Any(item => item is not Erlang.Pattern.Variable)
+                || output.Items.Any(item => item is not Expr.Variable))
+            {
+                return false;
+            }
+
+            var names = row.Items.Cast<Pattern.Variable>().Select(item => item.Name).ToArray();
+            int[] order = output.Items.Cast<Expr.Variable>().Select(item => Array.IndexOf(names, item.Name)).ToArray();
+            int numeric = Array.IndexOf(names, number.Name);
+            int symbol = Array.IndexOf(names, atom.Name);
+            if (numeric < 0 || symbol < 0 || types[numeric] != NumberTypeBits || types[symbol] != AtomTypeBits
+                || names.Contains(VariableScopeNames.Wildcard) || order.Contains(-1) || order.Distinct().Count() != types.Length)
+            {
+                return false;
+            }
+
+            // Delay the second guard's projection to its edge. The last
+            // extraction can overwrite the source. No frame on either skip.
+            int skip = Label();
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            int[] registers = new int[types.Length];
+            int next = 2;
+            for (int field = 0; field < types.Length; field++)
+            {
+                if (field != symbol)
+                {
+                    registers[field] = next++;
+                    owner.EmitTuplePart(1, field, registers[field]);
+                }
+            }
+
+            owner.Op(IsLess, LabelTag, skip);
+            owner.LiteralOperand(limit);
+            owner.EmitTypedRegister(registers[numeric], types[numeric]);
+            registers[symbol] = 1;
+            owner.EmitTuplePart(1, symbol, 1);
+            owner.Op(ExactNotEqualTest, LabelTag, skip);
+            owner.EmitTypedRegister(1, types[symbol]);
+            owner.LiteralOperand(excluded);
+            EmitFrameAllocation(types.Length + 1, types.Length);
+            for (int slot = 0; slot < types.Length; slot++)
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    slot + 1,
+                    YRegisterTag,
+                    slot
+                );
+            }
+
+            owner.EmitFieldCall(1, entry);
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords + types.Length + 1);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTupleHeader(XRegisterTag, types.Length, 1);
+            foreach (int field in order)
+            {
+                owner.Operand(YRegisterTag, registers[field] - 1);
+            }
+
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(types.Length);
+            Mark(skip);
+            EmitRecursiveListMappingRejection(function, entry, 1);
             EmitRecursiveListMappingEnd(function, empty);
 
             return true;

@@ -1,5 +1,221 @@
 # Compatibility overview
 
+Part 2183 matches 853/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2183-guarded-service-calls/README.md).
+
+Part 2182 matches 838/1649 normalized functions on 48 candidates and 285/285 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2182-stateful-callbacks/README.md).
+
+Part 2181 matches 824/1649 normalized functions on 48 candidates and 514/514 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2181-checked-continuations/README.md).
+
+Part 2180 matches 808/1649 normalized functions on 48 candidates and 290/290 control files by bytes. ERTS checks cover six pairs with stock preloaded compression measured separately. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2180-cleanup-intervals/README.md).
+
+Part 2179 matches 792/1649 normalized functions on 48 candidates and 257/257 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2179-guarded-arguments/README.md).
+
+Part 2178 matches 774/1649 normalized functions on 48 candidates and 802/802 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2178-record-closures/README.md).
+
+Part 2177 matches 746/1649 normalized functions on 48 candidates and 802/802 control files by bytes. ERTS checks cover five pairs. Type proofs, source forms and inlining budgets remain bounded. [Validation](validation/part-2177-length-fields/README.md).
+
+Part 2176 matches 733/1649 reference functions on 48 candidates. Windows ERTS probes cover 14 pairs. The 802 controls preceded the final binary-unit correction. Source forms and inlining budgets remain bounded. [Validation](validation/part-2176-map-mailbox/README.md).
+
+Part 2175 matches 689/689 normalized reference functions on three binary transformers. All 799 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. A separate 48-path diagnostic found 48 different files. Another 516 are unmeasured. Automatic inlining budgets remain approximate. [Validation](validation/part-2175-record-transformations/README.md).
+
+Part 2174 matches 2193/2193 normalized reference functions on three BER codecs. All 796 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. The combined measurements exclude 567 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2174-ber-record-columns/README.md).
+
+Part 2173 matches 201/201 normalized reference functions on three name resolvers. All 793 controls remain byte-identical. ERTS coverage is bounded to 5 pairs. The combined measurements exclude 570 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2173-typed-literal-cases/README.md).
+
+Part 2172 matches 307/307 normalized reference functions on 12 modules. All 781 controls remain byte-identical. ERTS coverage is bounded to 17 pairs. The measurement excludes 573 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2172-forwarded-columns/README.md).
+
+Part 2171 matches 3241/3241 normalized reference functions on three parsers. All 778 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 585 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2171-column-guards/README.md).
+
+Part 2170 matches 5508/5933 normalized reference functions in the 10-path sample. All 773 controls remain byte-identical. ERTS coverage is bounded to 14 pairs. The combined measurements exclude 583 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2170-inline-reductions/README.md).
+
+Part 2169 matches 5271/6348 normalized reference functions in the 14-path sample. All 769 controls remain byte-identical. ERTS coverage is bounded to 17 pairs. The combined measurements exclude 583 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2169-parser-stacks/README.md).
+
+Part 2168 matches 382/1004 normalized reference functions in the 30-path sample. All 767 controls remain byte-identical. ERTS coverage is bounded to 5 pairs. The combined measurements exclude 569 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2168-partition-folds/README.md).
+
+Part 2167 matches 418/1087 normalized reference functions in the 34-path sample. All 763 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 569 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2167-state-columns/README.md).
+
+Part 2166 matches 1808/2477 normalized reference functions in the 33-path sample. All 760 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 573 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2166-ber-cursors/README.md).
+
+Part 2165 matches 513/1182 normalized reference functions in the 37-path sample. All 753 controls remain byte-identical. ERTS coverage is bounded to 13 pairs. The combined measurements exclude 576 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2165-guard-prefixes/README.md).
+
+Part 2164 matches 434/1103 normalized reference functions in the 36-path sample. All 747 controls remain byte-identical. ERTS coverage is bounded to 10 pairs. The combined measurements exclude 583 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2164-terminal-projections/README.md).
+
+Part 2163 matches 1011/1680 normalized reference functions in the 34-path sample. All 743 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 589 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2163-overload-guards/README.md).
+
+Part 2162 matches 825/1494 normalized reference functions in the 34-path sample. All 739 controls remain byte-identical. ERTS coverage is bounded to 7 pairs. The combined measurements exclude 593 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2162-singleton-columns/README.md).
+
+Part 2161 matches 405/1074 normalized reference functions in the 33-path sample. All 736 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 597 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2161-guarded-scans/README.md).
+
+Part 2160 matches 458/1170 normalized reference functions in the 39-path sample. All 730 controls remain byte-identical. ERTS coverage is bounded to 8 pairs. The combined measurements exclude 597 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2160-projected-lists/README.md).
+
+Part 2159 matches 470/1218 normalized reference functions in the 39-path sample. All 192 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The additional historical selection brings coverage to 730/769, leaving 597 paths outside this measurement. Automatic inlining budgets remain approximate. [Validation](validation/part-2159-checked-servers/README.md).
+
+Part 2158 matches 474/1268 normalized reference functions in the 41-path sample. All 190 controls remain byte-identical. ERTS coverage is bounded to 6 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2158-paired-scanners/README.md).
+
+Part 2157 matches 527/1345 normalized reference functions in the 44-path sample. All 187 controls remain byte-identical. ERTS coverage is bounded to 7 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2157-guarded-map-folds/README.md).
+
+Part 2156 matches 573/1435 normalized reference functions in the 47-path sample. All 184 controls remain byte-identical. ERTS coverage is bounded to 7 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2156-map-continuations/README.md).
+
+Part 2155 matches 660/1570 normalized reference functions in the 51-path sample. All 180 controls remain byte-identical. ERTS coverage is bounded to 7 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2155-guarded-projections/README.md).
+
+Part 2154 matches 680/1656 normalized reference functions in the 55-path sample. All 176 controls remain byte-identical. ERTS coverage is bounded to 7 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2154-closure-generators/README.md).
+
+Part 2153 matches 785/1812 normalized reference functions in the 61-path sample. All 170 controls remain byte-identical. ERTS coverage is bounded to 9 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2153-record-matrices/README.md).
+
+Part 2152 matches 902/1998 normalized reference functions in the 68-path sample. All 163 controls remain byte-identical. ERTS coverage is bounded to 12 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2152-ordered-projections/README.md).
+
+Part 2151 matches 981/2169 normalized reference functions in the 76-path sample. All 155 controls remain byte-identical. ERTS coverage is bounded to 15 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2151-checked-dispatch/README.md).
+
+Part 2150 matches 1028/2309 normalized reference functions in the 84-path sample. All 147 controls remain byte-identical. ERTS coverage is bounded to 13 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2150-checked-receivers/README.md).
+
+Part 2149 matches 1198/2558 normalized reference functions in the 96-path sample. All 135 controls remain byte-identical. ERTS coverage is bounded to 15 pairs. The combined measurements exclude 1,135 release paths. Automatic inlining budgets remain approximate. [Validation](validation/part-2149-prefix-guards/README.md).
+
+All 164/164 normalized reference functions and 8/8 full images matched on the Part 2147 residual set. The 135-file confirmation excludes 1,231 paths. ERTS coverage is bounded and inline budget estimates remain approximate. [Validation](validation/part-2148-callback-streams/README.md).
+
+The 15-file residual sample has 212/308 normalized reference functions and 7/15 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2147-closure-rows/README.md).
+
+The 22-file residual sample has 288/475 normalized reference functions and 7/22 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2146-guarded-cursors/README.md).
+
+The 29-file residual sample has 406/668 normalized reference functions and 7/29 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2145-protected-inputs/README.md).
+
+The 37-file residual sample has 414/818 normalized reference functions and 8/37 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2144-protected-folds/README.md).
+
+The 47-file residual sample has 547/1034 normalized reference functions and 10/47 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2143-predicate-closures/README.md).
+
+The 59-file residual sample has 623/1237 normalized reference functions and 12/59 whole files equal. ERTS behavior probes are bounded. The inlining model remains approximate and 1,231 additional release paths were outside this measurement. [Validation](validation/part-2142-guard-branches/README.md).
+
+The 72-file sample has 754/1470 normalized functions and 13/72 whole files equal. Windows ERTS behavior checks are bounded. The release inlining cost model is approximate. A further 1,231 release paths were outside the measurement. [Validation](validation/part-2141-core-guards/README.md).
+
+The Part 2129 scout now matches 48/48 whole images. The collector check covers loading and metadata only. PropEr calls use a local test double. Release-wide compatibility remains open. [Validation](validation/part-2140-list-cursors/README.md).
+
+Eleven more Windows images agree as whole files. ERTS probes for etop and EDoc cover errors only. The selected 48 files do not measure the entire release. [Validation](validation/part-2139-typed-loops/README.md).
+
+Ten more complete images agree with bounded local ERTS probes. EDoc terminal calls use a test double. The XML comparison preserves failures observed on OTP. Full release acceptance remains open. [Validation](validation/part-2138-tuple-matrix/README.md).
+
+Seven additional complete Windows images agree and passed bounded ERTS probes. The QuickCheck callback test uses a test double. The full release remains unverified. [Validation](validation/part-2137-captured-callbacks/README.md).
+
+Four more complete Windows files agree. Local probes cover FTP split state, loader messages, timer records and isolated distribution callbacks. Full release acceptance remains open. [Validation](validation/part-2136-byte-matrix/README.md).
+
+Both complete Windows files rb_format_supp and xmerl_otpsgml agree. FTP behavior matched the split probes, with parse_lines/3 still different. Full release acceptance remains open. [Validation](validation/part-2135-nested-selection/README.md).
+
+Both complete Windows files random and dbg_debugged agree. The debugger probe used a controlled peer. The full Windows corpus remains open. [Validation](validation/part-2134-numeric-state/README.md).
+
+The Windows tls_bloom_filter image and its 13 normalized functions agree. Selected execution paths passed. The random module still differs. The full Windows corpus remains open. [Validation](validation/part-2133-binary-ranges/README.md).
+
+All 19 function bodies and the two complete Windows files ct_hooks_lock and httpd_logger agree. The native probes cover selected state and error routes. The 1,366-path acceptance remains open. [Validation](validation/part-2132-record-projections/README.md).
+
+The direct compiler also matches atomics and raw_file_io in full. ct_hooks_lock has 11/13 matching instruction bodies and still differs at file level. Native execution covers selected paths only. [Validation](validation/part-2131-closed-callbacks/README.md).
+
+The direct emitter now matches tftp_sup and asn1ct_name byte for byte. Six changed modules passed selected ERTS probes. The other 46 scout images still differ. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
+Twelve byte-identical images and selected native contracts are confirmed. A disjoint 48-image scout still differs. The complete release remains open. [Validation](validation/part-2129-connected-windows-gate/README.md).
+
+All 266 normalized functions and all twelve files match in this cohort. Other Windows release paths remain outside this measurement. [Validation](validation/part-2128-source-range-folds/README.md).
+
+The Windows httpd_script_env image matches. The local test covers loopback and two environment formats. TLS interoperability remains untested. [Validation](validation/part-2127-checked-header-folds/README.md).
+
+The Windows diameter_etcp image matches. Local process messaging does not establish multi-node compatibility. [Validation](validation/part-2126-message-dispatch/README.md).
+
+All os_mon bytes match this Windows build. Bounded configuration and failure probes do not cover live monitoring. [Validation](validation/part-2125-guarded-service-calls/README.md).
+
+net_adm matches all bytes in the bounded Windows build. Local host and failure checks do not establish distributed compatibility. [Validation](validation/part-2124-local-result-domains/README.md).
+
+Part 2123 verified selected snmp_app skeleton and failure paths in Windows ERTS. No registered MFA changes. Five images still differ. [Validation](validation/part-2123-closed-list-domains/README.md).
+
+Part 2122 checked scheduler timing, paired samples and failure paths in Windows ERTS. Six images still differ. No registered MFA changes. [Validation](validation/part-2122-utilization-joins/README.md).
+
+Part 2121 verified log_mf_h on selected Windows ERTS file and failure paths. Seven images still differ. No registered MFA changes. [Validation](validation/part-2121-checked-call-results/README.md).
+
+Part 2120 verifies the full xmerl_sax_old_dom file and focused Windows ERTS event sequences. Other behavior remains open. [Validation](validation/part-2120-delayed-record-fields/README.md).
+
+Part 2119 verifies 21/21 asn1ct_func functions and the entire release file. Behavior was sampled with focused generator and dependency checks. [Validation](validation/part-2119-shared-tuple-branches/README.md).
+
+Part 2118 checks discarded callback order and generated output on Windows ERTS. Four asn1ct_func functions still differ. [Validation](validation/part-2118-short-lived-operands/README.md).
+
+Part 2117 verifies all bytes of cprof and its focused ERTS call-count probes. Wider behavior remains open. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
+
+Part 2116 checks cprof reports at three thresholds and preserves the skip path on incompatible tuple arities. Six cprof sections still differ. [Validation](validation/part-2116-mapped-field-proofs/README.md).
+
+Part 2115 checks filter and pair construction with known cons cells and a mixed unknown input. Active and inactive cprof observations agree on Windows. [Validation](validation/part-2115-cons-element-proofs/README.md).
+
+Part 2114 verifies selected cprof reports with inactive and active counters. Seven sections of the generated file still differ. [Validation](validation/part-2114-sibling-generators/README.md).
+
+Part 2113 covers local ping_list and world_list observations and malformed inputs on Windows. Distributed operation remains unverified. [Validation](validation/part-2113-aliased-entry-lists/README.md).
+
+Part 2112 checks CGI and ESI script elements and selected errors in Windows ERTS. Other functions still differ. [Validation](validation/part-2112-projected-tail-frames/README.md).
+
+Part 2111 verifies selected asn1ct_func output, repeated keys and two error paths on Windows ERTS. The module still differs in six sections. [Validation](validation/part-2111-safe-list-heads/README.md).
+
+Part 2110 checks selected SNMP startup, cprof analysis and scheduler utilization behavior on Windows OTP. All three release images still differ. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).
+
+Part 2109 verifies selected frame liveness rules and Windows ERTS behavior for ASN.1 output and Diameter accept, message delivery and close notification. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Part 2108 verifies local result types through tuple projections and rechecks the pinned xmerl DOM and error observations. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Part 2107 matches the observed xmerl DOM results with absent, default and qualified namespaces and preserves the invalid attribute failure. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Part 2106 verifies guarded terminal arithmetic including fallback and badarith and matches four Windows ERTS log index transitions. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Part 2105 verifies computed delay-only receive timeout operands and preserves the stack-backed selective timeout. Both scheduler utilization/1 entries and five invalid inputs agree on Windows ERTS. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Part 2104 verifies the integer and tuple entries of scheduler utilization/1 and five function_clause inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Part 2103 verifies scheduler sample tags, utilization formatting and rejected inputs on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Part 2102 verifies scheduler utilization formatting, arithmetic errors and generator errors on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Part 2101 verifies scheduler sample row shape, order and tags after retaining a shared callback field. The full scheduler image differs. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Part 2100 verifies the checked tuple accumulator and Windows ERTS scheduler values and rejected tags. The full scheduler image differs. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Part 2099 verifies the computed scheduler zip rows and tested error ordering on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Part 2098 verifies the zero denominator and mixed scheduler sample paths on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Part 2097 checks paired tuple rows and the scheduler utilization values and error reasons on Windows ERTS. The full scheduler image differs. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Part 2096 verifies callback order for the asn1ct_func generation scenario on Windows ERTS. The full ASN.1 release image differs. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Part 2095 verifies matched list reuse in the net_adm host-file case and Windows ERTS behavior for found and missing files. The full net_adm release image differs. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Part 2094 verifies the Xmerl namespace end arm, including malformed namespace list and invalid record failures. The full Xmerl release image differs. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Part 2092 verifies a checked tuple accumulator with deferred projections and a positive counter proved from closed local calls. The xmerl_sax_old_dom release file still differs. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Part 2091 verifies whole-file release byte parity for eunit.beam, including the closure digest and metadata. Selected Windows ERTS probes verify list and singleton options, exceptions after try success, closure capture and effect order. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Part 2090 verifies selected mailbox behavior for a shared receive dispatcher, including exact bound-key rejection, retention of unmatched messages and finalizer failure on Windows ERTS. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Part 2089 verifies guarded list recursion with a checked dynamic apply before processing the tail. The Windows ERTS probe covers both ordinary inputs and rejection of invalid input. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Part 2088 verifies the byte equality of the separately measured inet_epmd_tls_socket release image and the existing 35 selected compiler tests. Selected Windows ERTS behavior and exports agree for the four candidates that changed. The twelve-file and 1,366-file acceptance gates remain open. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Part 2087 verifies candidate EUnit event logging and fresh closure calls under Windows ERTS. All twelve direct release files still differ from the installed reference. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+Part 2086 verifies the monitored process, preservation of an unrelated DOWN message, recursive sends and failure on an improper list under Windows ERTS. The full twelve-file byte gate remains open. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+Part 2085 verifies consecutive and nested receive layout, selected EUnit behavior, and preservation of out-of-order and unmatched messages. Whole-file parity for the twelve direct candidates remains open. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Part 2084 verifies shared tagged dispatch against OTP with an EUnit run and a fixture for a successful tail call, an identity return and the original rejected selector. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+Part 2083 verifies the selected log rotation, XML parsing, network-administration results and disjoint constructor cases in Windows ERTS. The direct twelve-file byte gate remains open. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Part 2082 verifies the checked list join with separate exact instruction, whole-file and Windows ERTS evidence. The selected log index rotation and exact-length list fixtures agree with pinned OTP. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Part 2081 confirms selected behavior and exports for all seven changed modules in Windows ERTS. Their source-level guard, join and exception cases are also exercised by an isolated oracle fixture. All 12 measured release byte comparisons remain Different. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Part 2080 retains the complete normalized net_adm body proof, validates the skipped-field fixture and prepares the final 15 images in Windows ERTS. The cohort retains 12 Different and 3 Equal controls. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Part 2079 confirms the complete normalized instructions of net_adm:collect_host_nodes/2, selects nested decision behavior in Windows ERTS, and prepares all 15 measured images. Whole-file acceptance remains open across the 12-module cohort. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Part 2078 verifies the corrected XML name-conversion instructions, three exact direct BEAM controls and selected native XML and scheduler behavior. Whole-file differences remain across the 12-module direct cohort. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Part 2077 adds 16 exact file, instruction chunk and native preparation observations across the two scopes. The selected scheduler and XML behavior agrees. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
+Part 2076 distinguishes twelve direct-emitter byte differences from the passing source-pass controls. The selected direct scheduler and XML callback behavior agrees with Windows OTP. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
+Part 2075 records whole-file equality and native preparation for 47 Windows release images, with an exact DETS supervisor callback observation. Compatibility classifications retain their existing scope. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Part 2074 makes the existing storage rollback test exercise dispatcher rejection and actual owner cleanup. Runtime behavior and registered compatibility retain the Part 2071 evidence scope. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2073 preserves the Monitor645 source identity on Windows checkouts. The managed compatibility classifications and runtime coverage use the Part 2071 evidence. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

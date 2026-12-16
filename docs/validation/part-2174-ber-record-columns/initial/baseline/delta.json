@@ -1,0 +1,50 @@
+{
+  "megaco_ber_media_gateway_control_v1": {
+    "total": 659,
+    "equal": 577,
+    "old": 574,
+    "gained": [
+      "decode_constructed_indefinite/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_constructed_indefinite/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1"
+    ]
+  },
+  "megaco_ber_media_gateway_control_v2": {
+    "total": 747,
+    "equal": 655,
+    "old": 652,
+    "gained": [
+      "decode_constructed_indefinite/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_constructed_indefinite/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1"
+    ]
+  },
+  "megaco_ber_media_gateway_control_v3": {
+    "total": 787,
+    "equal": 691,
+    "old": 688,
+    "gained": [
+      "decode_constructed_indefinite/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_constructed_indefinite/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1"
+    ]
+  }
+}

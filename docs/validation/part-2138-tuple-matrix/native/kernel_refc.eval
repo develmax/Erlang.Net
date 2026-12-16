@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=kernel_refc,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+P=self(),S=#{scheduler_wall_time=>#{}}, {reply,badarg,S}=M:handle_call(bad,from,S),
+{reply,false,S1}=M:handle_call({scheduler_wall_time,P,true},from,S),
+{reply,true,S2}=M:handle_call({scheduler_wall_time,P,true},from,S1),
+{reply,true,S1}=M:handle_call({scheduler_wall_time,P,false},from,S2),
+{reply,true,S}=M:handle_call({scheduler_wall_time,P,false},from,S1),
+{reply,false,S}=M:handle_call({scheduler_wall_time,P,false},from,S),
+{noreply,S}=M:handle_info({'DOWN',make_ref(),process,P,normal},S),
+{error,{badkey,no}}=Reason(fun()->M:handle_call({no,P,false},from,S) end),
+io:format("ok ~p~n",[M]),halt().

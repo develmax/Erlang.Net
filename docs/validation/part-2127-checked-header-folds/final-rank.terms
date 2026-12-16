@@ -1,0 +1,43 @@
+#{allocation_operand_groups =>
+      #{{allocate,{frame,excess},{live,equal}} =>
+            {2,
+             #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                   [{fmt_line,2},{line_to_txt,1}]}}},
+  different_images => 12,
+  opcode_groups =>
+      #{extra_function =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{quote_source,4}]},
+        {allocate,get_list} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{'-quote_source_2/7-lc$^0/1-0-',1}]},
+        {call,move} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{underline_1,2}]},
+        {get_tuple_element,{test,is_eq_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{decorate,5}]},
+        {test,allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{take_line,2}]},
+        {{gc_bif,'+'},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{quote_source_2,7}]},
+        {{test,is_eq_exact},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{seek_line,3},{underline,3}]},
+        {{test,is_integer},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{quote_source_1,3}]},
+        {{test,is_ne_exact},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{take_lines,4}]},
+        {{test,is_nil},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{decorate,7}]},
+        {{test,is_nonempty_list},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{underline,4}]},
+        {{test,is_tuple},{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{format_messages,4},{list_errors,3},{text_to_string,2}]},
+        {move,init_yregs,different_allocation} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{fmt_line,2},{line_to_txt,1}]}},
+  same_opcode_sequences => 11,unreadable => []}.

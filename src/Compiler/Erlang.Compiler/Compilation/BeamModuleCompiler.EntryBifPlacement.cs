@@ -8,6 +8,7 @@ internal sealed partial class BeamModuleCompiler
         ReadOnlyMemory<byte> code,
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
+        int dictionaryLookupImport,
         Func<BeamInstruction, bool> isArithmetic
     )
     {
@@ -104,6 +105,16 @@ internal sealed partial class BeamModuleCompiler
                 || consumer.Definition.Opcode is SelectValue or SelectTupleArity)
                 && consumer.Operands.Any(input => SameProjectionRegister(input, result)
                     || storedResult is not null && SameProjectionRegister(input, storedResult));
+            // A live key and a fresh result must both survive a moved
+            // allocation. Keep the common frame for this probe. A literal
+            // key does not need a root and allows a branch-local frame.
+            if (testedResult && size.Value.IsZero && result.Value == live.Value
+                && opcode == BifOne && bif.Operands[1].Value == dictionaryLookupImport
+                && bif.Operands[2] is { Kind: BeamOperandParameters.X } key && key.Value < live.Value)
+            {
+                continue;
+            }
+
             if (!testedResult && !bif.Operands.Any(input => input.Kind == BeamOperandParameters.Y))
             {
                 continue;

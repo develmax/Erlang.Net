@@ -1,0 +1,57 @@
+{
+  "edlin_key": {
+    "total": 10,
+    "equal": 8,
+    "old": 7,
+    "gained": [
+      "'-merge/3-fun-0-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-merge/3-fun-0-'/2",
+      "get_valid_escape_key/2"
+    ]
+  },
+  "ssh_tcpip_forward_acceptor": {
+    "total": 8,
+    "equal": 6,
+    "old": 2,
+    "gained": [
+      "'-start_link/6-fun-0-'/7",
+      "encode_ip/1",
+      "get_fwd_listen_opts/1",
+      "start_link/6"
+    ],
+    "lost": [],
+    "changed": [
+      "'-start_link/6-fun-0-'/7",
+      "encode_ip/1",
+      "get_fwd_listen_opts/1",
+      "start_link/6"
+    ]
+  },
+  "wxEvtHandler": {
+    "total": 10,
+    "equal": 10,
+    "old": 3,
+    "gained": [
+      "connect/3",
+      "connect_impl/2",
+      "disconnect/1",
+      "disconnect/2",
+      "disconnect/3",
+      "disconnect_impl/2",
+      "parse_opts/2"
+    ],
+    "lost": [],
+    "changed": [
+      "connect/3",
+      "connect_impl/2",
+      "disconnect/1",
+      "disconnect/2",
+      "disconnect/3",
+      "disconnect_impl/2",
+      "parse_opts/2"
+    ]
+  }
+}

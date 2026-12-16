@@ -1,0 +1,80 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 10,
+  "Counts": {
+    "Different": 7,
+    "Equal": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\core_parse.beam",
+      "Status": "Equal",
+      "Source": "lib\\compiler-10.0.6\\src\\core_parse.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\edoc-1.5\\ebin\\edoc_parser.beam",
+      "Status": "Equal",
+      "Source": "lib\\edoc-1.5\\src\\edoc_parser.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_mini_parser.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_mini_parser.erl",
+      "Detail": "Original length 102652, generated length 104532. AtU8 4266-\u003E4277, Code 16841-\u003E18743, ImpT 376-\u003E388, ExpT 64-\u003E64, LitT 203-\u003E204, LocT 1936-\u003E1936, Attr 13036-\u003E13036, Line 1214-\u003E1228, Type 298-\u003E244",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v1.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v1.erl",
+      "Detail": "Original length 578224, generated length 585240. AtU8 21715-\u003E21725, Code 99683-\u003E105758, ImpT 412-\u003E424, ExpT 64-\u003E64, LitT 945-\u003E1796, LocT 11680-\u003E11680, Attr 84252-\u003E84252, Line 6228-\u003E6387, Type 336-\u003E242",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v2.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v2.erl",
+      "Detail": "Original length 596600, generated length 604232. AtU8 24570-\u003E24585, Code 102035-\u003E108794, ImpT 436-\u003E448, ExpT 64-\u003E64, LitT 1344-\u003E2082, LocT 12988-\u003E12988, Attr 92541-\u003E92541, Line 6737-\u003E6939, Type 338-\u003E242",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v3.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v3.erl",
+      "Detail": "Original length 646872, generated length 656904. AtU8 26824-\u003E26873, Code 111892-\u003E120959, ImpT 436-\u003E448, ExpT 64-\u003E64, LitT 1690-\u003E2408, LocT 14056-\u003E14068, Attr 98948-\u003E98948, Line 7179-\u003E7447, Type 338-\u003E242",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpc_mib_gram.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\compiler\\snmpc_mib_gram.erl",
+      "Detail": "Original length 257464, generated length 259816. AtU8 11165-\u003E11165, Code 45243-\u003E47628, ImpT 484-\u003E484, ExpT 64-\u003E64, LitT 1954-\u003E1954, LocT 6736-\u003E6736, Attr 43829-\u003E43829, Line 3471-\u003E3531, Type 182-\u003E90",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\erl_parse.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\erl_parse.erl",
+      "Detail": "Original length 707288, generated length 721536. AtU8 15794-\u003E15820, Code 125077-\u003E139253, ImpT 580-\u003E664, ExpT 316-\u003E316, FunT 364-\u003E364, LitT 1226-\u003E1226, LocT 10672-\u003E10672, Attr 74886-\u003E74886, Line 7389-\u003E7426, Type 126-\u003E54",
+      "FirstDifferentByte": 5
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\xref_parser.beam",
+      "Status": "Equal",
+      "Source": "lib\\tools-4.2.3\\src\\xref_parser.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xsd_re_parse.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_xsd_re_parse.erl",
+      "Detail": "Original length 81840, generated length 80588. AtU8 2505-\u003E2532, Code 15798-\u003E14066, ImpT 292-\u003E304, ExpT 64-\u003E64, LitT 3731-\u003E4282, LocT 1684-\u003E1684, Attr 11135-\u003E11135, Line 832-\u003E832, Type 164-\u003E54",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

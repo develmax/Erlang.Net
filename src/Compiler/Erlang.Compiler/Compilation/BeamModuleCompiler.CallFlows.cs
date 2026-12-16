@@ -8,6 +8,7 @@ internal sealed partial class BeamModuleCompiler
     private const int TupleTypeBits = 0x0800;
     private const int AtomTypeBits = 0x0001;
     private const int PidTypeBits = 0x0100;
+    private const int PortTypeBits = 0x0200;
     private const int ReferenceTypeBits = 1 << 10;
     private const int FunTypeBits = 0x0010;
     private const int TypeUnitFlag = 1 << 15;
@@ -279,6 +280,10 @@ internal sealed partial class BeamModuleCompiler
         Op(Label, BeamWire.UnsignedTag, failure);
         Op(CaseEnd, XRegisterTag, 0);
     }
+
+    // beam_types:encode_unit/1 only serializes a size unit for bitstrings.
+    // A match context shares the wire type bit, but has no encoded unit.
+    private void EmitMatchContext(int register) => EmitTypedRegister(register, MatchableTypeBits);
 
     private void EmitTypedRegister(
         int register,

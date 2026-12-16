@@ -1,5 +1,221 @@
 # Next steps
 
+Continue on the 39 residual candidates, starting with repeated guard and frame differences. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2183-guarded-service-calls/README.md).
+
+Continue on the 40 residual candidates, starting with checked service option paths. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2182-stateful-callbacks/README.md).
+
+Continue on the 41 residual candidates, starting with callback-driven stream iteration. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2181-checked-continuations/README.md).
+
+Continue on the 42 residual candidates, starting with nested handlers and record projections. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2180-cleanup-intervals/README.md).
+
+Continue on the 43 residual candidates, starting with the two independent operand differences, exception cleanup and chunk iteration. Keep earlier whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2179-guarded-arguments/README.md).
+
+Continue on the 44 residual candidates, starting with checked call and tuple arguments. Keep the 806 whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2178-record-closures/README.md).
+
+Continue on the 45 residual candidates, starting with anonymous functions inside record lists. Keep the 805 whole-file matches as controls. The connected gate and fresh 1,366-file comparison remain pending. [Validation](validation/part-2177-length-fields/README.md).
+
+Continue from the 46 remaining members of the 48-path selection. Use the ranked instruction groups and check the 516 paths outside this package. Complete the connected gate and uncached 1,366-file comparison before acceptance. [Validation](validation/part-2176-map-mailbox/README.md).
+
+Continue on the remaining 564 open paths from the earlier census, starting with the re-ranked 48 older gaps. Keep all 802 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2175-record-transformations/README.md).
+
+Continue on the remaining 567 unmeasured paths from the earlier census, starting with the Megaco binary transformers. Keep all 799 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2174-ber-record-columns/README.md).
+
+Continue on the remaining 570 unmeasured paths from the earlier census, starting with the Megaco BER codecs. Keep all 796 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2173-typed-literal-cases/README.md).
+
+Continue with typed dispatch and nested selections in the three binary name resolvers, then work through the remaining families in the earlier census. Keep the 793 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2172-forwarded-columns/README.md).
+
+Continue on the remaining 585 unmeasured paths from the earlier census, including erl_parse, snmpc_mib_gram and the release transform for merl_transform. Keep all 781 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2171-column-guards/README.md).
+
+Continue with shared argument binding, record updates and checked calls in the 5 parser residuals. Retain the 778 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2170-inline-reductions/README.md).
+
+Continue with nested inline targets and constructor projections in the 10 parser residuals. Retain the 773 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2169-parser-stacks/README.md).
+
+Continue with shared generator and reduction logic in parser modules and the 28 local residuals. Retain the 769 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2168-partition-folds/README.md).
+
+Continue with shared list and option folds in make and ct_make and the 30 local residuals. Retain the 767 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2167-state-columns/README.md).
+
+Continue with shared state callbacks in TLS and DTLS and the 30 local residuals. Retain the 763 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2166-ber-cursors/README.md).
+
+Continue with shared binary cursor loops in generated ASN.1 code and the 30 local residuals. Retain the 760 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2165-guard-prefixes/README.md).
+
+Continue with shared guard prefixes and protected calls and the 30 local residuals. Retain the 753 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2164-terminal-projections/README.md).
+
+Continue with terminal calls and retained projections and the 30 local residuals. Retain the 747 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2163-overload-guards/README.md).
+
+Continue with generated wx overloads and the 30 local residuals. Retain the 743 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2162-singleton-columns/README.md).
+
+Use the Part 2161 residuals for the 30 different files. Extend singleton record columns, common selectors and dynamic map tails from the separate compiler census. Retain the 739 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2161-guarded-scans/README.md).
+
+Use the Part 2160 residuals to extend scanner cursors, guarded startup and nested record states on the 33 different files. Retain the 736 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2160-projected-lists/README.md).
+
+Use the Part 2159 residuals to extend deferred list construction, subscription maps and projected formatting on the 36 different files. Also address the three historical register differences and measure the remaining 597 release paths. Retain the 195 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2159-checked-servers/README.md).
+
+Use the Part 2158 residuals to extend protected server calls, state projections and option handling on the 39 different files. Retain the 192 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2158-paired-scanners/README.md).
+
+Use the Part 2157 residuals to extend protected parser loops and shared list dispatch on the 41 different files. Retain the 190 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2157-guarded-map-folds/README.md).
+
+Use the Part 2156 residuals to extend checked record dispatch, linked callbacks and recursive guard propagation on the 44 different files. Retain the 187 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2156-map-continuations/README.md).
+
+Use the Part 2155 residuals to extend checked map projections, callback frames and record updates on the 47 different files. Retain the 184 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2155-guarded-projections/README.md).
+
+Use the Part 2154 residuals to extend branch joins, closed result projections and list recursion on the 51 different files. Retain the 180 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2154-closure-generators/README.md).
+
+Use the Part 2153 residuals to extend closure argument ordering, tuple generators and branch joins on the 55 different files. Retain the 176 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2153-record-matrices/README.md).
+
+Use the Part 2152 residuals to extend record dispatch, joined cases and projection liveness on the 61 different files. Retain the 170 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2152-ordered-projections/README.md).
+
+Use the Part 2151 residuals to extend record dispatch, joined cases and projection liveness on the 68 different files. Retain the 163 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2151-checked-dispatch/README.md).
+
+Use the Part 2150 residuals to extend guard dispatch, frame placement and lifetime analysis on the 76 different files. Retain the 155 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2150-checked-receivers/README.md).
+
+Use the Part 2149 residuals to extend shared guard dispatch, frame placement and lifetime analysis on the 84 different files. Retain the 147 matches as controls. The final connected gate and complete fresh release comparison are pending. [Validation](validation/part-2149-prefix-guards/README.md).
+
+Start from the Part 2148 scout ranking of 96 paths. Group guard selection, failure labels and frame lifetimes. Keep the 135 matching paths as controls. Run the complete connected gate on the finished package and fresh release comparison for acceptance. [Validation](validation/part-2148-callback-streams/README.md).
+
+Use the Part 2147 ranking for the 8 residual paths, beginning with the remaining closure bodies, nested generators and guard matrices. Preserve 127 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2147-closure-rows/README.md).
+
+Use the Part 2146 ranking for the 15 residual paths, beginning with the remaining guard matrices, anonymous functions and frame allocation. Preserve 120 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2146-guarded-cursors/README.md).
+
+Use the Part 2145 ranking for the 22 residual paths, beginning with the remaining list cursors, guard matrices and callback lifetimes. Preserve 113 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2145-protected-inputs/README.md).
+
+Use the Part 2144 ranking for the 29 residual paths, beginning with record guards and binary update branches. Preserve 106 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2144-protected-folds/README.md).
+
+Use the Part 2143 ranking for the 37 residual paths, beginning with tuple folds, captured builders and protected effects. Preserve 98 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2143-predicate-closures/README.md).
+
+Use the Part 2142 ranking for the 47 residual paths, beginning with closure inlining and predicate projections in core_lib. Preserve 88 controls. Run the connected gate on the finished package and the uncached release comparison for acceptance. [Validation](validation/part-2142-guard-branches/README.md).
+
+Use the Part 2141 ranking for the remaining 59 diagnostic files. Preserve the 76 confirmed controls and run the connected regression and uncached release comparison at the final gate. [Validation](validation/part-2141-core-guards/README.md).
+
+Use the Part 2140 groups and manifests to close shared generator, guard and frame decisions across the next 72 paths. Preserve the 63 confirmed files. Run full validation and all 1,366 uncached comparisons at the final gate. [Validation](validation/part-2140-list-cursors/README.md).
+
+Finish the list generators in ct_proper_ext, the tuple prefixes in xref_scanner and the state transitions in dbg_wx_winman, erts_literal_area_collector and snmp_shadow_table. Preserve 58 matches. [Validation](validation/part-2139-typed-loops/README.md).
+
+Continue 16 scout files with fold results, tuple and list prefix decisions and conditional formatting calls. Preserve 47 matches. [Validation](validation/part-2138-tuple-matrix/README.md).
+
+Continue 26 scout files with release inlining, tuple decisions and closed map transitions. Keep 37 matches. [Validation](validation/part-2137-captured-callbacks/README.md).
+
+Continue 33 scout files with captured callback arguments, failure edges and nested call scheduling. Keep 30 matches. [Validation](validation/part-2136-byte-matrix/README.md).
+
+Continue 37 open scout files with shared binary positions, record guards and receive loops. Keep 26 exact controls. [Validation](validation/part-2135-nested-selection/README.md).
+
+Continue the 39 open paths with nested tuple selection, list construction and formatting calls. Keep 24 exact controls. [Validation](validation/part-2134-numeric-state/README.md).
+
+Continue the 41 open scout paths with chained float operations, tuple state and receive markers. Keep all 22 matching controls. [Validation](validation/part-2133-binary-ranges/README.md).
+
+Continue with arithmetic, call resolution and binary match ranges across the 42 remaining scout images. Keep 21 whole-file controls. [Validation](validation/part-2132-record-projections/README.md).
+
+Work through the 44 remaining scout files by shared record tests, frame placement and guarded projections. Preserve all 19 exact images as controls. The two remaining ct_hooks_lock functions involve shared record and list patterns. [Validation](validation/part-2131-closed-callbacks/README.md).
+
+Investigate the 46 remaining scout differences, starting with shared frame width, heap and placement proofs. Keep the 17 exact paths as controls and reserve the full run for release acceptance. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
+Prioritize the 48-file direct scout by common frame placement, projection and map-entry proofs. Keep the twelve exact images as controls. [Validation](validation/part-2129-connected-windows-gate/README.md).
+
+Run the local connected regression on the frozen compiler and prioritize the remaining release corpus by shared causes. [Validation](validation/part-2128-source-range-folds/README.md).
+
+Finish sys_messages, then run the connected local regression and refresh acceptance evidence. [Validation](validation/part-2127-checked-header-folds/README.md).
+
+Finish httpd_script_env and sys_messages with a fresh file check after each group. [Validation](validation/part-2126-message-dispatch/README.md).
+
+Continue with diameter_etcp message dispatch and delayed argument construction, then httpd_script_env and sys_messages. [Validation](validation/part-2125-guarded-service-calls/README.md).
+
+Continue with os_mon call lifetimes, guarded dispatch and list construction. [Validation](validation/part-2124-local-result-domains/README.md).
+
+Propagate closed atom results and atom-or-list results through local selectors. Recheck net_adm and the same cohort. [Validation](validation/part-2123-closed-list-domains/README.md).
+
+Trace finite list element domains through local calls, check unreachable tag alternatives and recompare the same twelve files. [Validation](validation/part-2122-utilization-joins/README.md).
+
+Reduce remaining scheduler utilization joins and closure frames. Recompare the twelve images and the three controls after emission changes. [Validation](validation/part-2121-checked-call-results/README.md).
+
+Part 2120 leaves 67 differing functions plus two extras. Continue with shared result types and list branches. [Validation](validation/part-2120-delayed-record-fields/README.md).
+
+Part 2119 leaves 68 differing functions and two extras. Continue with deferred field reads across nested record updates. [Validation](validation/part-2119-shared-tuple-branches/README.md).
+
+Part 2118 leaves handle_call/3, handle_cast/2, do_get_gen/3 and pull_in_deps/2 in asn1ct_func. Share nested tuple tests before assigning branch-local frames. [Validation](validation/part-2118-short-lived-operands/README.md).
+
+Part 2117 leaves 77 differing functions. Prioritize excess call frames and checked tuple projections. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
+
+Resolve projection and argument order in the four remaining cprof functions. Use the updated list of 81 differing and two extra functions for the cohort. [Validation](validation/part-2116-mapped-field-proofs/README.md).
+
+Track proven tuple shapes and captured integer types through recursive helpers, then reconcile the remaining branch frames and operand order. [Validation](validation/part-2115-cons-element-proofs/README.md).
+
+Use the function difference table to prioritize checked projections, generator proofs and frame slot ordering. Retain both counter states in the cprof checks. [Validation](validation/part-2114-sibling-generators/README.md).
+
+Reconcile entry slot ordering and subsequent trims in net_adm and establish element types before removing generator checks. [Validation](validation/part-2113-aliased-entry-lists/README.md).
+
+Resolve the remaining five projection and allocation differences in diameter_etcp, httpd_script_env and log_mf_h. [Validation](validation/part-2112-projected-tail-frames/README.md).
+
+Prioritize projection placement around allocations in diameter_etcp, httpd_script_env and log_mf_h. Preserve the new call_gen/4 construction order. [Validation](validation/part-2111-safe-list-heads/README.md).
+
+Resolve the remaining projection and allocation order in scheduler utilization/2 and the six excess allocate widths. Check complete images and retain the two matched closure schedules. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).
+
+Schedule the eight remaining excess allocate frames by common CFG and liveness conditions. Resolve the remaining ASN.1 call_gen/4 frame and Type metadata. Recheck the three exact controls and twelve full images. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Resolve the remaining Code schedules in xmerl build_dom/2 and compare the whole image, including FunT and Attr. Retain the exact Type chunk as a control. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Keep checked tuple carriers across the early calls in xmerl build_dom/2, then schedule the remaining projections, joins and Y slots. The opcode ranking and per-function backlog cover all eleven differing modules. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Apply instruction and type analysis to log_mf_h put_int16/1 and finish file_open/2 and write_index_file/2 frame placement. Retain inc/2 and read_index_file/1 as exact instruction controls. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Retain the preceding call result in X through the timeout arithmetic and relocate the tuple-arm checks before allocation. The log_mf_h read_index_file/1 instructions agree, while six other functions still have instruction differences. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Keep the timeout expression in X registers across the receive retry and finish the tuple entry dispatch before that arm allocates. Use separate branch liveness for utilization/2 and the fold callback. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Use dominance and liveness to place independent frames for the integer and tuple entries of scheduler utilization/1 and the equal-tag and conversion arms of utilization/2. Keep the callback and numeric guard controls. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Compare scheduler utilization/1 and utilization/2 frame scheduling, the utilization callback and the missing sched_tag/1 type descriptor. Keep the percent/1 and sample callback instruction controls. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Compare entry homes for the two checked utilization callback inputs and move its pure constructor after the final call. Keep the exact sample callback control. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Close utilization entry frames, callback projection order and private float input facts. Carry the exact scheduler helper and accumulator as instruction controls. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Audit scheduler accumulator and callback projections, utilization entry frames and float input facts. Preserve the exact zip helper and whole-file EUnit control. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Close the zipped recursive frame and tuple allocation order. Audit the private input facts for scheduler percent/1 before changing its multiplication path. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Schedule zipped row arithmetic before the recursive frame and defer tuple allocation until after the recursive call. Keep the existing skip and error checks. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Compare zipped generator admission and helper ordering for scheduler and cprof. Resolve the parent dispatch and helper frame placement for asn1ct_func. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Follow the eleven-image work list, starting with discarded tuple-generator and zipped comprehension helper lowering. Close the host_file/0 direct result join and retain the exact EUnit and Xmerl namespace-arm controls. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Close the start-element projection lifetimes and the end-element nested update forms in build_dom/2. Preserve the exact namespace arm, EUnit and parse_attributes/6 controls. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Close build_dom/2, starting with the checked event and state projections, the start-element counter join, and the end-element record update continuation. Carry forward EUnit and parse_attributes/6 as controls. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Carry forward EUnit as an exact control. Audit the remaining xmerl_sax_old_dom build_dom/2 and parse_attributes/6 bodies for shared checked record projections and list accumulator lifetimes, then extend the measured group by affected dependencies. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Continue with EUnit constructor lifetime in listeners/1 and post-try call projections in all_options/1. Then compare the complete module, including the dependent submit/3 closure digest. Check Runtime Terms on the current hosted head after the earlier ETS timeout. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Continue with EUnit constructor lifetime in listeners/1, the guarded mailbox loop, and the post-try call projections in all_options/1. Recompute the dependent submit/3 closure uniq after matching the complete emitted module. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Run the required project gates on the published head and continue the twelve-file comparison. EUnit has five remaining instruction bodies, including four control-flow or constructor bodies and a dependent closure uniq. The xmerl build_dom/2 and parse_attributes/6 bodies need record-projection placement and frame lifetime work. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Restore the five Windows compiler checks first seen failing in Part 2081 and the adjacent-record rejection first seen failing in Part 2083. Then continue with the EUnit listeners, guarded mailbox loop, option constructors and closure digest. Run the same twelve byte comparisons and exact controls. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+The remaining EUnit bodies are submit/3, listeners/1, start_listeners/1, event_logger/1, event_logger_loop/2 and all_options/1. Separate constructor liveness and closure ordering from guarded receive layout and try cleanup while keeping the checked-cons proof. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+EUnit still needs fresh monitor marker placement and construction and frame scheduling for eight differing bodies. Derive scan marker ownership from the freshly returned monitor reference and keep the now-matching test/3 and test_run/2 bodies as controls. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Use the updated twelve-module differences to batch source-level liveness and field scheduling. The earliest remaining xmerl_sax_old_dom blockers are projections across calls in parse_attributes/6 and multi-arm record updates in build_dom/2. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+For xmerl_sax_old_dom, compare the remaining build_dom/2 and parse_attributes/6 blocks before and after OTP projection sinking, Y allocation and type propagation. Retain the accepted cons order and tagged tuple reuse while closing the remaining whole-file differences. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Use the remaining log_mf_h:write_index_file/2 and other listed instruction differences to close the residual code and metadata gaps. Preserve the normalized read_index_file/1 proof in the selected cohort. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Use the Part 2081 instruction deltas to tackle the remaining projection and trim after log_mf_h:read_index_file/1 joins. Retain the new native guard and handler evidence while extending support to trimmed and receive frame epochs. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Continue with guarded and shared continuations after the validated dense-projection correction. Use the ranked Part 2079 data and preserve the final Part 2080 direct cohort. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Extend the shared frame and Y allocation from checked call decision trees to guarded and joined continuations. Use os_mon:get_env/2 and log_mf_h:read_index_file/1 to separate nested dynamic calls and exceptional paths after selection. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Extend the checked projection model to structured multi-block arms using the pinned sink and flow analysis. The active source-pass comparison has 66 Equal, 1 Unsupported and 1299 pending. Preserve the xmerl_xsd documentation host failure for its own correction. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Continue the uncached five-lane comparison and isolate any new differing source image before changing inputs. Use the 623-path historical worklist and the direct frame diagnosis for focused coverage. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
+Use the direct emitter witnesses to connect checked projections to frame placement and Y-register lifetimes. Continue the independent uncached source-pass release run on its frozen assemblies. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
+Continue the five-way uncached acceptance on the indexed ETS assemblies. The verified physical snapshot covers 47 of 1,366 paths. Use the updated 637-path historical worklist to select independent diagnostic comparisons. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Verify the final PR 144 head after the dispatch rollback test correction. Continue the independent release comparison from its persisted results. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Verify the exact PR 144 head on GitHub after the Monitor645 checkout correction. Track the independent uncached release comparison from its persisted results. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

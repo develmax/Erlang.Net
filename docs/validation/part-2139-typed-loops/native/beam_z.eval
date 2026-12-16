@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=beam_z,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+F={function,f,0,2,[{call_ext,2,send},{apply,1},{deallocate,2},return]}, {ok,{m,[],[],[],[{function,f,0,2,[send,{apply_last,1,2}]}],3}}=M:module({m,[],[],[],[F],3},[]),{error,function_clause}=Reason(fun()->M:module(other,[]) end),
+io:format("ok ~p~n",[M]),halt().

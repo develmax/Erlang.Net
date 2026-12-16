@@ -1,0 +1,13 @@
+{[{get_sample,0},
+  {get_sample_all,0},
+  {module_info,0},
+  {module_info,1},
+  {sample,0},
+  {sample_all,0},
+  {utilization,1},
+  {utilization,2}],
+ {{ok,[{total,0.5,"50.0%"},
+       {weighted,0.0625,"6.3%"},
+       {normal,1,0.5,"50.0%"},
+       {cpu,2,0.5,"50.0%"}]},
+  {error,{bad_generators,{[{cpu,2,13,103}],[]}}}}}.

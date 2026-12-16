@@ -51,8 +51,9 @@ internal sealed partial class BeamModuleCompiler
         Expr? binding = null;
         foreach (Expr expression in sequence.Items)
         {
-            if (ReferenceEquals(expression, comprehension)
-                || expression is Expr.Match { Value: var source } && ReferenceEquals(source, comprehension))
+            var consumer = expression is Expr.Match match ? match.Value : expression;
+            if (ReferenceEquals(consumer, comprehension)
+                || consumer is Expr.Call { DynamicRemote: false, Arguments: [var sole] } && ReferenceEquals(sole, comprehension))
             {
                 return binding;
             }

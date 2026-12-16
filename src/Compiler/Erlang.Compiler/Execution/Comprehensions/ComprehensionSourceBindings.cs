@@ -102,7 +102,7 @@ internal static class ComprehensionSourceBindings
                 var children = LocalFunctionEntries.Children(expression);
                 // v3_core's safe_list reserves identities right to left.
                 // Evaluation and lifted function emission have their own order.
-                bool usesSafeList = expression is Expr.List or Expr.Tuple or Expr.Call
+                bool usesSafeList = expression is Expr.List or Expr.Tuple or Expr.RecordConstruction or Expr.Call
                     or Expr.Binary
                 {
                     Operator: not (ErlangOperators.AndAlso or ErlangOperators.OrElse

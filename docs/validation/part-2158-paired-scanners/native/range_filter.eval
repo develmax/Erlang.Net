@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=range_filter,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,[31,10.0]}=M:digits([10.0,5,31],[]),false=M:digits([20],[]),
+{ok,[6,4]}=M:sub([4,5,6],[]),false=M:sub([4.0],[]),
+{error,function_clause}=Reason(fun()->M:sub([4|oops],[]) end),
+{error,function_clause}=Reason(fun()->M:digits([31|oops],[]) end),
+io:format("ok ~p~n",[M]),halt().

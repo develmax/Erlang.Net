@@ -1,0 +1,25 @@
+# Part 2174 — Checked record fields and binary streams
+
+Base de7df138efab231230373bf2b0b4aba4e206e902. Windows OTP 29.1.1 ad05823719d77c8faee87348ea39513d4e2f99c5. Compiler SHA-256 2EC7D66274CDC592234B17E930E420941E837F94F11990EE853221475CA1A26D, SDK 10.0.400, runtime 10.0.11, 2026-12-14.
+
+| Fresh Erlang.BeamCorpus --modules-file | Equal | Different | Unsupported | SourceRejected | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Parent](initial/baseline/report.json) | 0 | 3 | 0 | 0 | 102.684 |
+| [BER codecs](package/byte-check.json) | 3 | 0 | 0 | 0 | 75.163 |
+| [Earlier matches](controls/byte-check.json) | 796 | 0 | 0 | 0 | 290.073 |
+
+New whole-file matches are megaco_ber_media_gateway_control_v1, megaco_ber_media_gateway_control_v2, megaco_ber_media_gateway_control_v3. No losses among the controls, including the initial 12, the next 48, 72 additional files and three controls. prim_eval uses the assembly input. Total 799 equal and 0 different on 799 distinct paths. These measurements exclude 567 paths. Each invocation used a fresh output directory without compilation result reuse. An independent byte comparison verified every reported outcome and captured both hashes and sizes. Each comparison used two workers with isolated paths. The [earlier census](../part-2161-guarded-scans/census/README.md) used a different compiler.
+
+## Instructions and behavior
+
+[Normalized functions](delta.json) increased from 1923 to 2193 of 2193, with 0 losses. The rank-opcode-differences.eval reader reused reference decoding. The comparison uses fresh Part 2173 generated inputs. [Residuals](differences.tsv) and [groups](groups.json) also check extra definitions.
+
+[Native checks](native/results.json) loaded and exercised both images in separate single-scheduler Windows VMs for 8 pairs. Checks cover round trips for transaction identifiers, optional acknowledgements, addresses and package fields, malformed input, range and tuple failures. Five independent programs exercise mixed rows, bit packing, projected fields, closure dispatch and directive streams. They check bad matches, bitstring padding, strict and ignored suffixes, improper lists, captured values and exception priority. Each probe must exit successfully with identical output bytes. [Fixture diagnostics](initial/package/) compare instructions with original labels. Separate fixture modules still have instruction differences and remain outside the release cohort.
+
+## Local validation
+
+[A](initial/a/report.json) closed the first mandatory ranges. [B](initial/b/report.json) generalized field order but a failed conversion match polluted the binding set. Commit new bindings only after all conditions succeed. [C](initial/c-build.log) recorded a C# name collision corrected before [D](initial/d/report.json). The latter reached 2,191 normalized functions with three files still different. It exposed distinct Core definition and closure creation orders, missing binary unit proofs and two rejected-enumeration joins. A transient PowerShell DLL lock during D cleared on the build tool's own copy retry. [E](initial/e/report.json) matched all three images.
+
+The first isolated test build lacked Erlang.Runtime.dll. Seeding the same project references as the main lane restored the build. The [parent](initial/parent-focused.log) and [intermediate D](initial/probe-focused.log) failed the new stream test. The [E check](initial/e-focused.log) passed. The first [control comparison](initial/controls/report.json) found 792 equal and four different files in 377.896 seconds. All four [regressions](initial/lost/function-diff.json) had the same three affected functions. General bit packing and index traversal took precedence over the stronger closed digit and numeric seed proofs. Run those proofs first and keep the unrestricted forms for other inputs. The [focused comparison](initial/fix1/report.json) restored all four controls and retained all three codecs in 79.127 seconds. The final comparison recompiled all paths in this package.
+
+Of 870 initially selected tests, 869 passed on the first attempt. The [protected try timeout](initial/raw/try-alone.json) reproduced while other processes were compiling. [Fixture hashes](initial/try-compiler-hashes.json) are identical on the parent, first and revised compiler. With compilation lanes idle the [unchanged budget](initial/raw/isolated-fix.json) allowed all three targeted checks to pass. The [dependent selection](selected-tests.txt) passed 237/237 after adding operand type assertions. The [counterexample](initial/broad-packing.log) failed with the initial package compiler. On refreshing source admissions the helper attempted to add the same sources twice. Refreshing existing entries cleared the assertion. SDK layout, [source checks](source-admission.json), [resource plan](source-resource.json), [MFA bindings](mfa.json) and [readiness](readiness-result.json) passed. Only checksum values changed in the workflows. Part 2129 remains the full regression baseline. Final connected regression and uncached 1,366-path comparison remain pending. Automatic inlining budgets remain approximate.

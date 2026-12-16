@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=beam_utils,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[return,{test,is_atom,{f,3},[{x,0}]},{jump,{f,8}}]=M:replace_labels([{jump,{f,2}},{test,is_atom,{f,1},[{x,0}]},return],[],#{2=>8},fun(L)->L+2 end),
+{error,function_clause}=Reason(fun()->M:replace_labels([return|bad],[],#{},fun(X)->X end) end),
+io:format("ok ~p~n",[M]),halt().

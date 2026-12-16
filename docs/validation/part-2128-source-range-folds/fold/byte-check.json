@@ -1,0 +1,19 @@
+[
+  {
+    "beam": "lib/compiler-10.0.6/ebin/sys_messages.beam",
+    "equal": false,
+    "actual": {
+      "size": 11176,
+      "sha256": "291576bcdbd88068b7eef752d9c9eada9804d74314edb7939bfdc4013ba09989"
+    },
+    "reference": {
+      "size": 11184,
+      "sha256": "c8c944ed8bde9d34ad7219a33e9b4bd8ce71cb2f26e59b8c4d764e551c946856"
+    },
+    "differentChunks": [
+      "Attr",
+      "Code",
+      "Type"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+Error! Failed to eval: [Image, Work] = init:get_plain_arguments(),
+ok = file:set_cwd(Work),
+true = code:unstick_mod(net_adm),
+{module, net_adm} = code:load_abs(filename:rootname(Image)),
+ok = file:write_file(".hosts.erlang", "[first_host,second_host].\n"),
+Found = net_adm:host_file(),
+[first_host,second_host] = Found,
+ok = file:delete(".hosts.erlang"),
+Missing = net_adm:host_file(),
+{error,enoent} = Missing,
+io:format("~w~n", [{Found,Missing}]),
+halt().
+
+
+Runtime terminating during boot ({{badmatch,[[first_host,second_host]]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: erl_crash.dump...done

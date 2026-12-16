@@ -1,0 +1,19 @@
+[Manifest, Output] = init:get_plain_arguments(),
+{ok, [Items]} = file:consult(Manifest),
+Expected = 15,
+Expected = length(Items),
+Expected = length(lists:usort([Path || {Path, _} <- Items])),
+Results = lists:map(fun({Relative, Generated}) ->
+    Module = list_to_atom(filename:basename(Relative, ".beam")),
+    {ok, Bytes} = file:read_file(Generated),
+    Result = case catch erlang:prepare_loading(Module, Bytes) of
+        {error, Why} -> {error, Why};
+        {'EXIT', Why} -> {exit, Why};
+        _ -> prepared
+    end,
+    {Relative, Result}
+end, Items),
+ok = file:write_file(Output, io_lib:format("~tp.~n", [Results])),
+Passed = length([ok || {_, prepared} <- Results]),
+io:format("~B prepared out of ~B~n", [Passed, Expected]),
+halt(case Passed of Expected -> 0; _ -> 1 end).

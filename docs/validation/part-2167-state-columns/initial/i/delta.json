@@ -1,0 +1,71 @@
+{
+  "dtls_server_connection": {
+    "total": 21,
+    "equal": 21,
+    "old": 8,
+    "gained": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "connection/3",
+      "downgrade/3",
+      "gen_state/4",
+      "handle_client_hello/2",
+      "handle_trace/3",
+      "hello/3",
+      "init/1",
+      "initial_hello/3",
+      "user_hello/3",
+      "wait_cert_verify/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "connection/3",
+      "downgrade/3",
+      "gen_state/4",
+      "handle_client_hello/2",
+      "handle_trace/3",
+      "hello/3",
+      "init/1",
+      "initial_hello/3",
+      "user_hello/3",
+      "wait_cert_verify/3"
+    ]
+  },
+  "tls_client_connection": {
+    "total": 21,
+    "equal": 20,
+    "old": 9,
+    "gained": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "connection/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "hello/3",
+      "init/1",
+      "maybe_unlock_tickets/1",
+      "next_statem_state/1",
+      "wait_stapling/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "connection/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "hello/3",
+      "init/1",
+      "initial_hello/3",
+      "maybe_unlock_tickets/1",
+      "next_statem_state/1",
+      "wait_stapling/3"
+    ]
+  }
+}

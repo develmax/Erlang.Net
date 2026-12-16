@@ -1,0 +1,88 @@
+{
+  "diameter_lib": {
+    "total": 36,
+    "equal": 33,
+    "old": 19,
+    "gained": [
+      "do_format_timestamp/3",
+      "down/1",
+      "eval/1",
+      "eval_name/1",
+      "fold_n/3",
+      "for_n/2",
+      "format_timestamp/2",
+      "info_report/2",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ],
+    "lost": [],
+    "changed": [
+      "do_format_timestamp/3",
+      "down/1",
+      "eval/1",
+      "eval_name/1",
+      "fold_n/3",
+      "for_n/2",
+      "format_timestamp/2",
+      "info_report/2",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ]
+  },
+  "file_server": {
+    "total": 19,
+    "equal": 16,
+    "old": 10,
+    "gained": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1"
+    ]
+  },
+  "versions": {
+    "total": 25,
+    "equal": 25,
+    "old": 17,
+    "gained": [
+      "branch/1",
+      "branch_base/1",
+      "bsplit2bl/3",
+      "chk_i/1",
+      "cmp/3",
+      "drop_zeros/1",
+      "il2vl/1",
+      "str2int/1"
+    ],
+    "lost": [],
+    "changed": [
+      "branch/1",
+      "branch_base/1",
+      "bsplit2bl/3",
+      "chk_i/1",
+      "cmp/3",
+      "drop_zeros/1",
+      "il2vl/1",
+      "str2int/1"
+    ]
+  }
+}

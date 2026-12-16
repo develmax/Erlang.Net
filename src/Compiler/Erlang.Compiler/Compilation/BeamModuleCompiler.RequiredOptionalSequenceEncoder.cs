@@ -379,7 +379,19 @@ internal sealed partial class BeamModuleCompiler
                 bool checkedEnumeratedPrefix = requiredEnumeration is not null && retainedPredicates.All(predicate => predicate is null)
                     && fields.Skip(3).All(field => field is { Omits: Atom, Call.Module: null, Constants: [Cons] })
                     && fields[3].Omits!.Equals(fields[4].Omits) && fields[3].Omits!.Equals(fields[5].Omits);
-                if (!allConditional && !leadingRequired && !checkedFinalAfterDefault && !checkedEnumeratedPrefix)
+                // A closed optional enumeration can precede a contiguous
+                // run of mandatory encoders and a suffix of optional fields.
+                // All alternatives return pairs, so defer both projections.
+                int suffix = Array.FindIndex(fields, 1, field => field.Omits is not null);
+                bool optionalEnumeration = suffix > 1 && suffix < count - 1
+                    && retainedPredicates.All(predicate => predicate is null)
+                    && fields[0] is { Omits: Atom marker, Constants: [var table, _] }
+                    && IsClosedNamedNumberList(table)
+                    && fields.All(field => field.Call.Module is null)
+                    && fields.Skip(1).All(field => field.Constants.Count == 1)
+                    && fields.Skip(suffix).All(field => marker.Equals(field.Omits));
+                if (!allConditional && !leadingRequired && !checkedFinalAfterDefault && !checkedEnumeratedPrefix
+                    && !optionalEnumeration)
                 {
                     return false;
                 }

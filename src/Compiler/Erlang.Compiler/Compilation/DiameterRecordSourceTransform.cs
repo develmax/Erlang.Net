@@ -5,12 +5,23 @@ namespace Erlang.Compiler;
 
 internal static class DiameterRecordSourceTransform
 {
+    // diameter_exprecs emits the generic dispatchers with lists:map
+    // (or flatmap). Their first clause is built by the following helper.
+    // An empty export set leaves only the badarg clause on the next line.
+    internal static int FirstClauseLine(int definition, FunctionDefinition function) =>
+        definition switch
+        {
+            194 or 203 or 215 or 224 or 233 or 243 when function.Clauses.Count > 1 => definition + 4,
+            _ => definition + 1
+        };
+
     internal static bool IsOption(Term option) =>
         option is TupleTerm { Items: [Atom { Name: "parse_transform" }, Atom { Name: "diameter_exprecs" }] };
 
     internal static (FunctionDefinition Function, int Line)[] Generate(
         IReadOnlyList<ModuleAttribute> attributes,
-        IReadOnlyDictionary<string, RecordDefinition> definitions
+        IReadOnlyDictionary<string, RecordDefinition> definitions,
+        string? file
     )
     {
         var records = attributes.Where(attribute => attribute.Name == "export_records")
@@ -31,14 +42,21 @@ internal static class DiameterRecordSourceTransform
                 "#info-",
                 2,
                 194,
-                WithBadArg(records.Select(record =>
-                Clause([Tag(record), Variable("Info")], Local("#info-" + record.Name, Value("Info")))), 2)
+                WithBadArgAt(
+                    file,
+                    195,
+                    records.Select(record =>
+                Clause([Tag(record), Variable("Info")], Local("#info-" + record.Name, Value("Info")))),
+                    2
+                )
             ),
             Function(
                 "#new-",
                 1,
                 203,
-                WithBadArg(
+                WithBadArgAt(
+                    file,
+                    204,
                     records.SelectMany(record => new[]
             {
                 Clause([Tag(record)], NewRecord(record)),
@@ -51,16 +69,26 @@ internal static class DiameterRecordSourceTransform
                 "#new-",
                 2,
                 215,
-                WithBadArg(records.Select(record =>
-                Clause([Tag(record), Variable("Vals")], Local("#new-" + record.Name, Value("Vals")))), 2)
+                WithBadArgAt(
+                    file,
+                    216,
+                    records.Select(record =>
+                Clause([Tag(record), Variable("Vals")], Local("#new-" + record.Name, Value("Vals")))),
+                    2
+                )
             ),
             Function(
                 "#get-",
                 1,
                 224,
-                WithBadArg(
+                WithBadArgAt(
+                    file,
+                    225,
                     records.Select(record =>
-                Clause([RecordAlias(record)], new Expr.List([AtomValue(record.Name)], Local("#get-" + record.Name, Value("Rec"))))),
+                Clause(
+                    [RecordAlias(record)],
+                    new Expr.List([AtomValue(record.Name)], Local("#get-" + record.Name, Value("Rec")) with { PreprocessorFile = file, SourceLine = 230 })
+                )),
                     1
                 )
             ),
@@ -68,7 +96,9 @@ internal static class DiameterRecordSourceTransform
                 "#get-",
                 2,
                 233,
-                WithBadArg(
+                WithBadArgAt(
+                    file,
+                    234,
                     records.Select(record =>
                 Clause([Variable("Attrs"), RecordAlias(record)], Local("#get-" + record.Name, Value("Attrs"), Value("Rec")))),
                     2
@@ -78,7 +108,9 @@ internal static class DiameterRecordSourceTransform
                 "#set-",
                 2,
                 243,
-                WithBadArg(
+                WithBadArgAt(
+                    file,
+                    244,
                     records.Select(record =>
                 Clause([Variable("Vals"), RecordAlias(record)], Local("#set-" + record.Name, Value("Vals"), Value("Rec")))),
                     2
@@ -110,8 +142,16 @@ internal static class DiameterRecordSourceTransform
                 get,
                 1,
                 281,
-                [Clause([Variable("Rec")],
-                new Expr.Call("lists", "zip", [names, Local("tl", Local("tuple_to_list", Value("Rec")))]))]
+                [Clause(
+                    [Variable("Rec")],
+                    new Expr.Call(
+                        "lists",
+                        "zip",
+                        [names, Local("tl",
+                    Local("tuple_to_list", Value("Rec")) with { PreprocessorFile = file, SourceLine = 280 }) with { PreprocessorFile = file, SourceLine = 280 }]
+                    )
+                    { PreprocessorFile = file, SourceLine = 284 }
+                )]
             ));
 
             var getClauses = new List<Clause>
@@ -119,17 +159,25 @@ internal static class DiameterRecordSourceTransform
                 new(
                     [Variable("Attrs"), Variable("Rec")],
                     Local("is_list", Value("Attrs")),
-                    new Expr.ListComprehension([Local(get, Value("A"), Value("Rec"))],
-                        [new ComprehensionQualifier.Generator(Variable("A"), Value("Attrs"))])
+                    new Expr.ListComprehension(
+                        [Local(get, Value("A"), Value("Rec")) with { PreprocessorFile = file, SourceLine = 291 }],
+                        [new ComprehensionQualifier.Generator(Variable("A"), Value("Attrs"))
+                            { GeneratorFile = file, InputFile = file, SourceLine = 292, GeneratorLine = 292, InputLine = 292 }]
+                    )
+                        { PreprocessorFile = file, PreprocessorLine = 291 }
                 )
             };
             getClauses.AddRange(record.Fields.Select((field, index) =>
-                Clause([Literal(field.Name), Variable("Rec")], new Expr.RecordAccess(
-                    Value("Rec"),
-                    record.Name,
-                    arity,
-                    index + 1
-                ))));
+                Clause(
+                    [Literal(field.Name), Variable("Rec")],
+                    new Expr.RecordAccess(
+                        Value("Rec"),
+                        record.Name,
+                        arity,
+                        index + 1
+                    )
+                    { PreprocessorFile = file, SourceLine = 298 }
+                )));
             functions.Add(Function(
                 get,
                 2,
@@ -142,7 +190,7 @@ internal static class DiameterRecordSourceTransform
                 new(
                     [Variable("Vals"), Variable("Rec")],
                     Local("is_list", Value("Vals")),
-                    new Expr.Call("lists", "foldl", [new Expr.FunctionReference(set, 2), Value("Rec"), Value("Vals")])
+                    new Expr.Call("lists", "foldl", [new Expr.FunctionReference(set, 2), Value("Rec"), Value("Vals")]) { PreprocessorFile = file, SourceLine = 267 }
                 )
             };
             setClauses.AddRange(record.Fields.Select((field, index) =>
@@ -154,6 +202,7 @@ internal static class DiameterRecordSourceTransform
                         arity,
                         [new(index + 1, Value("V"))]
                     )
+                    { FailureSourceFile = file, FailureSourceLine = 276 }
                 )));
             functions.Add(Function(
                 set,
@@ -188,10 +237,15 @@ internal static class DiameterRecordSourceTransform
     ) =>
         (new(name, arity, clauses), line);
 
-    private static Clause[] WithBadArg(IEnumerable<Clause> clauses, int arity) =>
+    private static Clause[] WithBadArgAt(
+        string? file,
+        int line,
+        IEnumerable<Clause> clauses,
+        int arity
+    ) =>
         [.. clauses, Clause(
             Enumerable.Repeat<Pattern>(Variable(VariableScopeNames.Wildcard), arity).ToArray(),
-            new Expr.Call(ErlangModuleNames.Module, "error", [AtomValue("badarg")])
+            new Expr.Call(ErlangModuleNames.Module, "error", [AtomValue("badarg")]) { PreprocessorFile = file, SourceLine = line }
         )];
 
     private static Clause Clause(IReadOnlyList<Pattern> patterns, Expr body) => new(patterns, null, body);

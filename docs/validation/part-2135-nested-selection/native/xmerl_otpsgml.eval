@@ -1,0 +1,10 @@
+[File|_]=init:get_plain_arguments(), M=xmerl_otpsgml,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+E=fun(T,A)->lists:flatten(M:'#element#'(T,"value",A,[],none)) end,
+A={xmlAttribute,href,[],[],[],[],1,[],"a.html",false},
+B=setelement(9,A,"a.hht.htm"),C=setelement(9,A,"module#fn"),
+Results=[E(code,[]),E(underline,[]),E(br,[]),E(a,[A]),E(a,[B]),E(a,[C]),E(a,[setelement(9,A,".ht")])],
+function_clause=Reason(fun()->E(a,[malformed]) end),
+io:format("~w~n",[Results]),halt().

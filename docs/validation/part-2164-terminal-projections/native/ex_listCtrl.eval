@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=ex_listCtrl,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{stop,ignore,here}=M:code_change(old,[],here),
+{error,function_clause}=Reason(fun()->M:handle_event(malformed,state) end),
+io:format("ok ~p~n",[M]),halt().

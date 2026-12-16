@@ -1,0 +1,58 @@
+{
+  "beam_flatten": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "function/1",
+      "norm/1",
+      "norm_allocate/2",
+      "norm_block/2",
+      "norm_debug_line/1"
+    ],
+    "lost": [],
+    "changed": [
+      "block/1",
+      "function/1",
+      "norm/1",
+      "norm_allocate/2",
+      "norm_block/2",
+      "norm_debug_line/1"
+    ]
+  },
+  "kernel_refc": {
+    "total": 16,
+    "equal": 16,
+    "old": 9,
+    "gained": [
+      "any/1",
+      "cleanup/3",
+      "do_start/3",
+      "do_stop/3",
+      "handle_call/3",
+      "handle_info/2",
+      "scheduler_wall_time/1"
+    ],
+    "lost": [],
+    "changed": [
+      "any/1",
+      "cleanup/3",
+      "do_start/3",
+      "do_stop/3",
+      "handle_call/3",
+      "handle_info/2",
+      "scheduler_wall_time/1"
+    ]
+  },
+  "sys_core_bsm": {
+    "total": 10,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "bsm_leftmost/1",
+      "bsm_reorder_1/2"
+    ]
+  }
+}

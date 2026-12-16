@@ -13,6 +13,7 @@ internal static class BeamConditionalListHelperChecks
     private const string Fixture = Module + ".erl";
     private const string Helper = "-transform/1-lc$^0/1-0-";
     private const string HelperMissing = "The conditional list traversal helper was not emitted.";
+    private const string WrongBounds = "The upper comparison must retain the lower bound before the arithmetic result is narrowed to numbers.";
     private const string ChangedBehavior = "Moving the conditional into a recursive helper changed traversal behavior.";
 
     internal static async Task Run()
@@ -40,6 +41,15 @@ internal static class BeamConditionalListHelperChecks
             || OperandValue(allocation, 0) != BigInteger.One || OperandValue(allocation, 1) != BigInteger.One)
         {
             throw new InvalidOperationException(HelperMissing);
+        }
+
+        object upper = body.Last(instruction => IsOpcode(instruction, BeamEmissionFormat.IsGreaterOrEqual));
+        object compared = Items(upper, "Operands")[2];
+        object narrowed = Items(body[arithmetic], "Operands")[3];
+        if (Property(compared, "TypeIndex") is not int lowerType || lowerType == 0
+            || Property(narrowed, "TypeIndex") is not int numericType || numericType == 0 || numericType == lowerType)
+        {
+            throw new InvalidOperationException(WrongBounds);
         }
 
         await using var runtime = new ProcessRuntime();

@@ -1,0 +1,34 @@
+{
+  "asn1ct_tok": {
+    "total": 21,
+    "equal": 20,
+    "old": 9,
+    "gained": [
+      "collect_quoted/3",
+      "file/1",
+      "format_error/1",
+      "get_name/2",
+      "isalnum/1",
+      "isdigit/1",
+      "process/4",
+      "skip_comment/1",
+      "tokenise/4",
+      "validate_bin/2",
+      "validate_hex/2"
+    ],
+    "lost": [],
+    "changed": [
+      "collect_quoted/3",
+      "file/1",
+      "format_error/1",
+      "get_name/2",
+      "isalnum/1",
+      "isdigit/1",
+      "process/4",
+      "skip_comment/1",
+      "tokenise/4",
+      "validate_bin/2",
+      "validate_hex/2"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+[{1,1,0,["% hello","% world"]},{3,9,5,[" note"]},{4,10,1,[" tail"]}]
+Error! Failed to eval: [File|_]=init:get_plain_arguments(),M=erl_comment_scan,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+X="%% hello\n%% world\r\nabc \t% note\r\"x%y\" $% % tail",
+io:format("~p~n",[M:string(X)]),[]=M:string([]),
+{error,function_clause}=Reason(fun()->M:string([42|broken]) end),
+[Source]=tl(init:get_plain_arguments()),io:format("~p~n",[M:file(Source)]),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,["D",":","/","D","i","s","t","r","/","W","o","r","k","/","C","o","d","e","x","/","E","r","l","a","n","g",".","N","e","t","/","E","r","l","a","n","g",".","N","e","t","/","a","r","t","i","f","a","c","t","s","/","p","a","r","i","t","y","-","i","n","p","u","t","s","-","2","0","2","6","1","1","1","8","/","c","a","l","l","b","a","c","k","-","s","t","r","e","a","m","s","-","2","1","4","8","/","s","c","a","n","-","s","a","m","p","l","e",".","e","r","l"]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/callback-streams-2148/pre-failure.dump...done

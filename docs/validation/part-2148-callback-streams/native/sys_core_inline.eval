@@ -1,0 +1,7 @@
+[File|_]=init:get_plain_arguments(),M=sys_core_inline,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Tree={c_module,[],{c_literal,[],sample},[],[],[]},{ok,Tree}=M:module(Tree,[]),{ok,Tree}=M:module(Tree,[{inline,4}]),
+{ok,Tree}=M:module(Tree,[{inline,[{f,1}]}]),
+io:format("ok ~p~n",[M]),halt().

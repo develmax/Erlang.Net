@@ -1,0 +1,108 @@
+{
+  "logger_config": {
+    "total": 25,
+    "equal": 25,
+    "old": 10,
+    "gained": [
+      "'-get_module_level/0-lc$^0/1-0-'/1",
+      "'-set/3-lc$^0/1-0-'/2",
+      "'-set_module_level/2-lc$^0/1-0-'/2",
+      "'-unset_module_level/1-lc$^0/1-1-'/2",
+      "'-unset_module_level/1-lc$^1/1-0-'/2",
+      "allow/2",
+      "create/3",
+      "get/2",
+      "get/3",
+      "get_module_level/0",
+      "int_to_level/1",
+      "less_or_equal_level/2",
+      "set/3",
+      "set_module_level/2",
+      "unset_module_level/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_module_level/0-lc$^0/1-0-'/1",
+      "'-set/3-lc$^0/1-0-'/2",
+      "'-set_module_level/2-lc$^0/1-0-'/2",
+      "'-unset_module_level/1-lc$^0/1-1-'/2",
+      "'-unset_module_level/1-lc$^1/1-0-'/2",
+      "allow/2",
+      "create/3",
+      "get/2",
+      "get/3",
+      "get_module_level/0",
+      "int_to_level/1",
+      "less_or_equal_level/2",
+      "set/3",
+      "set_module_level/2",
+      "unset_module_level/1"
+    ]
+  },
+  "logger_proxy": {
+    "total": 13,
+    "equal": 13,
+    "old": 4,
+    "gained": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ]
+  },
+  "systools_lib": {
+    "total": 22,
+    "equal": 22,
+    "old": 8,
+    "gained": [
+      "'-expand_names/1-fun-0-'/1",
+      "'-regexp_match/3-fun-0-'/4",
+      "add_dir/3",
+      "add_dirs/3",
+      "dir_p/1",
+      "file_term2binary/2",
+      "flat/2",
+      "get_dirs/1",
+      "get_dirs/3",
+      "get_path/1",
+      "read_term/1",
+      "read_term_from_stream/2",
+      "regexp_match/3",
+      "werror/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-expand_names/1-fun-0-'/1",
+      "'-regexp_match/3-fun-0-'/4",
+      "add_dir/3",
+      "add_dirs/3",
+      "dir_p/1",
+      "file_term2binary/2",
+      "flat/2",
+      "get_dirs/1",
+      "get_dirs/3",
+      "get_path/1",
+      "read_term/1",
+      "read_term_from_stream/2",
+      "regexp_match/3",
+      "werror/2"
+    ]
+  }
+}

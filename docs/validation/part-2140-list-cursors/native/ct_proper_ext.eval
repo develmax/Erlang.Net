@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=ct_proper_ext,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{sized,F}=M:safe_any(),{oneof,[{oneof,_},integer,float]}=F(0),{sized,_}=M:safe_term(),{lazy,G}=M:existing_atom(),true=is_function(G,0),rand:seed(exsss,{1,2,3}),lists:foreach(fun(_)->R=F(5),io:format("~w~n",[case R of {oneof,_}->simple;{resized,5,bitstring}->binary;{fixed,Items}->{list,length(Items)};{tuple,Items}->{tuple,length(Items)};[]->empty_list;{}->empty_tuple;[{lazy,_}]->one_list;{{lazy,_}}->one_tuple end]) end,lists:seq(1,24)),
+io:format("ok ~p~n",[M]),halt().

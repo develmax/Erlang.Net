@@ -65,6 +65,207 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+
+        // Build the binary before opening a frame. A failed conversion is
+        // observable and must not be confused with an empty converted list.
+        private bool TryEmitDecodedHeadRetry(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null || function.Arity != 1
+                || owner.receiveScratchRegisters is not null || owner.IsDeclaredNative((function.Name, 1))
+                || function.IsInlineFailure || function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Variable index], Body: Expr.Case
+                    {
+                        Value: Expr.Call { Function: AutoImportNames.BinaryToTerm, Arguments: [Expr.Bits bits] } decode,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal { Value: Atom stop }], Body: Expr.Literal same },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable output], Body: Expr.Case
+                            {
+                                Value: Expr.Call
+                                {
+                                    Function: AutoImportNames.Hd, Arguments: [
+                                    Expr.Call { Function: AutoImportNames.AtomToList, Arguments: [Expr.Variable read] } convert]
+                                } head,
+                                Clauses: [
+                                {
+                                    Patterns: [Pattern.Literal { Value: Integer marker }],
+                                    Guard: Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Greater, Left: Expr.Variable checkedInput,
+                                        Right: Expr.Literal { Value: Integer limit }
+                                    },
+                                    Body: Expr.Call
+                                    {
+                                        Module: null, DynamicRemote: false, Arguments: [Expr.Binary
+                                        {
+                                            Operator: ErlangOperators.Minus, Left: Expr.Variable initial,
+                                            Right: Expr.Literal { Value: Integer step }
+                                        } update]
+                                    } retry
+                                },
+                                { Guard: null, Patterns: [Pattern.Literal alternative], Body: Expr.Literal fallback },
+                                { Guard: null, Patterns: [Pattern.Variable { Name: VariableScopeNames.Wildcard }], Body: Expr.Variable keep }]
+                            }
+                        }]
+                    }
+                }]
+                || !DistinctBindings(index, output) || !owner.ResolvesErlangBif(decode)
+                || !owner.ResolvesErlangBif(convert) || !owner.ResolvesErlangBif(head)
+                || !same.Value.Equals(stop) || !marker.Equals(alternative.Value) || read.Name != output.Name
+                || keep.Name != output.Name || initial.Name != index.Name || checkedInput.Name != index.Name || retry.Function != function.Name
+                || !HasOnlyLocalCalls(
+                    function,
+                    1,
+                    (_, call) => ReferenceEquals(retry, call)
+                    || call.Arguments[0] is Expr.Call producer && !producer.DynamicRemote && LocalNumericReturn(producer)
+                ))
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments.Count == 0 || !segments.Any(segment => segment.Bytes is null)
+                || segments.Any(segment => segment.Bytes is null && (segment.Kind != BitSegmentTypes.Integer
+                    || segment.Value is not Expr.Variable value || value.Name != index.Name
+                    || segment.Size is not Expr.Literal { Value: Integer { Value.Sign: > 0 } })))
+            {
+                return false;
+            }
+
+            int different = Label();
+            int exit = Label();
+            int retained = Label();
+            var at = location;
+            owner.EmitArithmeticLine(bits.SourceLine, ref at);
+            owner.BeginBinaryConstruction(
+                0,
+                1,
+                BinaryConstructionResultUnit(segments),
+                1,
+                segments.Count
+            );
+            foreach (var segment in segments)
+            {
+                if (!EmitBinaryConstructionSegment(segment))
+                {
+                    owner.EmitTypedRegister(0, NumberTypeBits);
+                    owner.LiteralOperand(((Expr.Literal)segment.Size).Value);
+                }
+            }
+
+            EmitFrameAllocation(2, 2);
+            owner.EmitSlotKills([0]);
+            SaveOutgoingX(0, 1);
+            owner.MoveToX0(XRegisterTag, 1);
+            at = EmitBranchCall(decode with { Module = ErlangModuleNames.Module }, at);
+            SaveOutgoingX(0, 0);
+            owner.EmitAtomTest(0, stop.Name, different);
+            owner.EmitFrameReturn(2);
+            Mark(different);
+            at = EmitBranchCall(convert with { Module = ErlangModuleNames.Module }, at);
+            owner.EmitCallLine(head, at);
+            owner.Op(BifOne, LabelTag, 0);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, head.Function, 1));
+            owner.EmitTypedRegister(0, ProperListTypeBits);
+            owner.Operand(XRegisterTag, 0);
+            owner.Op(ExactEqualTest, LabelTag, retained);
+            owner.EmitTypedRegister(
+                0,
+                IntegerTypeBits,
+                0,
+                ProperListEntryFacts.MaximumAtomCharacter
+            );
+            owner.LiteralOperand(marker);
+            owner.Op(IsLess, LabelTag, exit);
+            owner.LiteralOperand(limit);
+            owner.EmitTypedRegister(1, NumberTypeBits, registerTag: YRegisterTag);
+            owner.EmitArithmeticLine(update.SourceLine, ref at);
+            EmitCheckedArithmetic(update.Operator, 0);
+            owner.EmitTypedRegister(
+                1,
+                NumberTypeBits,
+                lower: TermOrderLowerBound(limit),
+                registerTag: YRegisterTag
+            );
+            owner.LiteralOperand(step);
+            owner.Operand(XRegisterTag, 0);
+            EmitBranchTail(retry, 2, at);
+            Mark(exit);
+            owner.EmitConstant(fallback.Value, 0);
+            owner.EmitFrameReturn(2);
+            Mark(retained);
+            ReloadOutgoingY(0, 0);
+            owner.EmitFrameReturn(2);
+
+            return true;
+        }
+
+        // A private binary argument can be sized in place before the
+        // constructor. A non-binary caller must retain its own failure path.
+        private bool TryEmitMeasuredBinaryInput(FunctionDefinition function, Clause clause, Expr.Bits bits)
+        {
+            if (!CanEmitClosedTryTuple(function) || function.IsInlineFailure
+                || clause.Patterns is not [Pattern.Variable input] || IsWildcard(input)
+                || bits.Segments.Count != 2
+                || bits.Segments[0].Value is not Expr.Call
+                {
+                    Function: AutoImportNames.ByteSize, DynamicRemote: false,
+                    Arguments: [Expr.Variable source]
+                } measure
+                || source.Name != input.Name || !owner.ResolvesErlangBif(measure)
+                || bits.Segments[1].Value is not Expr.Variable payload || payload.Name != source.Name)
+            {
+                return false;
+            }
+
+            var segments = ReadBinaryConstruction(bits);
+            if (segments is not [
+                { Kind: BitSegmentTypes.Integer, Size: Expr.Literal { Value: Integer { Value.Sign: > 0 } } } length,
+                {
+                    Kind: BitSegmentTypes.Binary, Unit: BitSyntaxDefaults.BinaryUnit,
+                    Size: Expr.Literal { Value: Atom { Name: BitSizeAtoms.All } }
+                } data
+                ]
+                || !HasBinaryLocalArgument(
+                    function,
+                    binaryRecursion: null,
+                    trackGuardedBinaryInputs: true,
+                    trackBinaryConstructors: true
+                ))
+            {
+                return false;
+            }
+
+            EmitStateByteSize(
+                measure,
+                0,
+                1,
+                1
+            );
+            EmitBinaryConstructionHeader(
+                bits,
+                segments,
+                2,
+                null,
+                CallLocation(measure, location)
+            );
+            EmitBinaryConstructionSegment(length);
+            owner.EmitTypedRegister(
+                1,
+                IntegerTypeBits,
+                0,
+                MaximumBitSize
+            );
+            EmitDirectOperand(clause, length.Size);
+            EmitBinaryConstructionSegment(data);
+            owner.EmitTypedRegister(0, MatchableTypeBits, unit: BitSyntaxDefaults.BinaryUnit);
+            EmitDirectOperand(clause, data.Size);
+            owner.instructions.WriteByte(Return);
+
+            return true;
+        }
+
         private bool TryEmitDirectBits(FunctionDefinition function)
         {
             if (function.Clauses is not [{ Guard: null, Body: Expr.Bits bits } clause]
@@ -73,7 +274,7 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (TryEmitDirectMeasuredRecord(clause, bits))
+            if (TryEmitMeasuredBinaryInput(function, clause, bits) || TryEmitDirectMeasuredRecord(clause, bits))
             {
                 return true;
             }

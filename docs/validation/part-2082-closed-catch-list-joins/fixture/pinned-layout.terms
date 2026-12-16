@@ -1,0 +1,6 @@
+[{read_index,[{allocate,2,1},{get_list,{x,0},{x,1},{x,0}},{trim,1,1}]},
+ {read_tagged,[{allocate,2,1},{get_list,{x,0},{x,1},{x,0}},{trim,1,1}]},
+ {read_pair,[{allocate,2,1},
+             {get_list,{x,0},{x,1},{x,0}},
+             {get_list,{x,0},{x,2},{x,0}},
+             {trim,1,1}]}].

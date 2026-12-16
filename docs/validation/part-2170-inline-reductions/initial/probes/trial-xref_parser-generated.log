@@ -1,0 +1,25 @@
+[{returned,"Z := (X + m:f/1) * a -> b of m:_/1"},
+ {returned,"(Mod) [a -> b, m:f/1]"},
+ {returned,"{X} : App"},
+ {returned,"m:f/1 -> n:g/2"},
+ {error,function_clause},
+ {returned,"\"x\""}]
+[{returned,{ok,[{set,range,{variable,'X'}}]}},
+ {returned,{ok,[{type,{type,'App'},{constant,'App',vertex,a}}]}},
+ {returned,{ok,[{type,{type,'Mod'},{regexpr,{regexpr,"x"},'Mod'}}]}},
+ {returned,{error,{1,xref_parser,
+                   ["invalid_regexp","[",
+                    "missing terminating ] for character class"]}}},
+ {returned,{error,{0,xref_parser,["missing_type","\"x\""]}}},
+ {returned,{error,{999999,xref_parser,["syntax error before: ",[]]}}},
+ {returned,{error,{999999,xref_parser,["syntax error before: ",[]]}}},
+ {returned,{error,{2,xref_parser,["syntax error before: ","unknown_symbol"]}}},
+ {error,function_clause},
+ {error,badarg}]
+[{returned,{error,{2,xref_parser,["syntax error before: ",[]]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,xref_parser,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok xref_parser

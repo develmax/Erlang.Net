@@ -1,0 +1,10 @@
+[File,_]=init:get_plain_arguments(),M=mod_auth_dets,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[Db]=tl(init:get_plain_arguments()),{ok,probe}=dets:open_file(probe,[{file,Db}]),
+try D=[{auth_user_file,probe},{auth_group_file,probe},{port,80},{path,"/"}],
+ok=dets:insert(probe,[{{alice,undefined,80,"/"},pw,[]},{{ignored,undefined,81,"/"},pw,[]},{{group,undefined,80,"/"},[alice]}]),
+{ok,[alice]}=M:list_users(D),{ok,[group]}=M:list_groups(D)
+after ok=dets:close(probe) end,
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,165 @@
+{
+  "beam_a": {
+    "total": 9,
+    "equal": 9,
+    "old": 6,
+    "gained": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ],
+    "lost": [],
+    "changed": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ]
+  },
+  "beam_clean": {
+    "total": 23,
+    "equal": 12,
+    "old": 5,
+    "gained": [
+      "add_to_work_list/2",
+      "clean_labels/1",
+      "find_all_used/3",
+      "fold_functions/2",
+      "function_renumber/3",
+      "remove_lines/1",
+      "update_work_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_to_work_list/2",
+      "clean_labels/1",
+      "find_all_used/3",
+      "fold_functions/2",
+      "function_renumber/3",
+      "function_replace/3",
+      "remove_lines/1",
+      "update_work_list/2"
+    ]
+  },
+  "megaco_binary_encoder_lib": {
+    "total": 14,
+    "equal": 13,
+    "old": 2,
+    "gained": [
+      "decode_message/5",
+      "decode_mini_message/4",
+      "decode_mini_message_dynamic/4",
+      "do_encode_transaction/5",
+      "encode_action_reply/5",
+      "encode_action_request/5",
+      "encode_action_requests/5",
+      "encode_message/5",
+      "encode_transaction/5",
+      "version_of/3",
+      "version_of/4"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_message/5",
+      "decode_message_dynamic/4",
+      "decode_mini_message/4",
+      "decode_mini_message_dynamic/4",
+      "do_encode_transaction/5",
+      "encode_action_reply/5",
+      "encode_action_request/5",
+      "encode_action_requests/5",
+      "encode_message/5",
+      "encode_transaction/5",
+      "version_of/3",
+      "version_of/4"
+    ]
+  },
+  "seq_trace": {
+    "total": 13,
+    "equal": 13,
+    "old": 8,
+    "gained": [
+      "decode_flags/1",
+      "print/2",
+      "set_system_tracer/1",
+      "set_token/1",
+      "set_token2/1"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_flags/1",
+      "print/2",
+      "set_system_tracer/1",
+      "set_token/1",
+      "set_token2/1"
+    ]
+  },
+  "snmpa_mib_storage_dets": {
+    "total": 21,
+    "equal": 18,
+    "old": 15,
+    "gained": [
+      "backup/2",
+      "delete/1",
+      "tab2list/1"
+    ],
+    "lost": [],
+    "changed": [
+      "backup/2",
+      "delete/1",
+      "tab2list/1"
+    ]
+  },
+  "snmpa_mib_storage_ets": {
+    "total": 18,
+    "equal": 16,
+    "old": 12,
+    "gained": [
+      "backup/2",
+      "close/1",
+      "delete/1",
+      "sync/1"
+    ],
+    "lost": [],
+    "changed": [
+      "backup/2",
+      "close/1",
+      "delete/1",
+      "sync/1"
+    ]
+  },
+  "snmpa_mib_storage_mnesia": {
+    "total": 24,
+    "equal": 22,
+    "old": 10,
+    "gained": [
+      "'-delete/2-fun-0-'/2",
+      "'-match_object/2-fun-0-'/2",
+      "'-write/2-fun-0-'/2",
+      "close/1",
+      "delete/2",
+      "get_nodes/1",
+      "info/1",
+      "match_delete/2",
+      "match_object/2",
+      "read/2",
+      "tab2list/1",
+      "write/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-delete/2-fun-0-'/2",
+      "'-match_delete/2-fun-1-'/2",
+      "'-match_object/2-fun-0-'/2",
+      "'-write/2-fun-0-'/2",
+      "close/1",
+      "delete/2",
+      "get_nodes/1",
+      "info/1",
+      "match_delete/2",
+      "match_object/2",
+      "read/2",
+      "tab2list/1",
+      "write/2"
+    ]
+  }
+}

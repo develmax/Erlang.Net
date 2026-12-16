@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=kernel_config,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+timeout=M:send_timeout(0,self()),receive timeout->ok after 500->error(timeout) end,{noreply,s}=M:handle_info(unknown,s),{reply,ok,s}=M:handle_call('__not_used',ignored,s),{error,timeout_value}=Reason(fun()->M:send_timeout(bad,self()) end),
+io:format("ok ~p~n",[M]),halt().

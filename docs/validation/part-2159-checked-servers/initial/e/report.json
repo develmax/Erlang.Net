@@ -1,0 +1,31 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 1,
+    "Equal": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit_tty.beam",
+      "Status": "Equal",
+      "Source": "lib\\eunit-2.11\\src\\eunit_tty.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\erl_compile_server.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\erl_compile_server.erl",
+      "Detail": "Original length 13824, generated length 13824. Code 3254-\u003E3254, FunT 76-\u003E76, Attr 70-\u003E70",
+      "FirstDifferentByte": 1609
+    },
+    {
+      "Beam": "lib\\tftp-1.3\\ebin\\tftp_file.beam",
+      "Status": "Equal",
+      "Source": "lib\\tftp-1.3\\src\\tftp_file.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

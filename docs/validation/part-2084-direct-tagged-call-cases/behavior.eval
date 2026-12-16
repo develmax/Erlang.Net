@@ -1,0 +1,27 @@
+[Root, Controls, Fixture, Dispatcher, ModuleList, ControlList] = init:get_plain_arguments(),
+Paths = fun(List) ->
+    {ok, Scope} = file:read_file(List),
+    [binary_to_list(P) || P <- binary:split(Scope,[<<13,10>>,<<10>>,<<13>>],[global,trim_all])]
+end,
+Read = fun(P, Directory) ->
+    Path = filename:join(Directory,P),
+    {ok, Bytes} = file:read_file(Path),
+    Mod = list_to_atom(filename:basename(P,".beam")),
+    {Mod,Path,Bytes}
+end,
+Modules = [Read(P, Root) || P <- Paths(ModuleList)] ++ [Read(P, Controls) || P <- Paths(ControlList)],
+Loaded = [begin true = is_reference(erlang:prepare_loading(M,B)), M end || {M,_,B} <- Modules],
+[{eunit,EPath,EBytes}] = [E || E={eunit,_,_} <- Modules],
+code:unstick_mod(eunit),
+{module,eunit} = code:load_binary(eunit,EPath,EBytes),
+ok = eunit:test(fun() -> ok end,[no_tty]),
+{module,dispatcher} = code:load_abs(filename:join(Dispatcher,"dispatcher")),
+{module,entry_tuple_carrier_probe} = code:load_abs(filename:join(Fixture,"entry_tuple_carrier_probe")),
+Values = [begin
+    Result = try entry_tuple_carrier_probe:dispatch(Mode,payload,options) of V -> V
+             catch error:Reason -> {exception,Reason}
+             end,
+    {Mode,Result,lists:reverse(erase(dispatcher_trace))}
+end || Mode <- [accept,reject,other]],
+io:format("~tp.~n",[#{prepared=>Loaded,eunit=>ok,exports=>lists:sort(eunit:module_info(exports)),fixtures=>Values}]),
+halt().

@@ -1,0 +1,62 @@
+{
+  "atomics": {
+    "total": 13,
+    "equal": 13,
+    "old": 9,
+    "gained": [
+      "encode_opts/2",
+      "new/2",
+      "sub/3",
+      "sub_get/3"
+    ],
+    "lost": [],
+    "changed": [
+      "encode_opts/2",
+      "new/2",
+      "sub/3",
+      "sub_get/3"
+    ]
+  },
+  "ct_hooks_lock": {
+    "total": 13,
+    "equal": 11,
+    "old": 6,
+    "gained": [
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "release/0",
+      "request/0",
+      "start/1",
+      "stop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "release/0",
+      "request/0",
+      "start/1",
+      "stop/1"
+    ]
+  },
+  "raw_file_io": {
+    "total": 12,
+    "equal": 12,
+    "old": 6,
+    "gained": [
+      "'-open_1/3-fun-0-'/2",
+      "add_implicit_modes/1",
+      "match_compressed/1",
+      "match_delayed/1",
+      "open/2",
+      "open_1/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-open_1/3-fun-0-'/2",
+      "add_implicit_modes/1",
+      "match_compressed/1",
+      "match_delayed/1",
+      "open/2",
+      "open_1/3"
+    ]
+  }
+}

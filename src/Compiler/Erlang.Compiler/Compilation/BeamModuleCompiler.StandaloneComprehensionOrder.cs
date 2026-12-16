@@ -25,7 +25,7 @@ internal sealed partial class BeamModuleCompiler
         }
 
         var standalone = new List<(FunctionDefinition Parent, FunctionDefinition Helper)>();
-        var positioned = hasMixedRecursiveDefinitions
+        var positioned = recursiveDefinitionOrder.Count != 0
             ? recursiveDefinitionOrder.Values.SelectMany(order => order)
                 .Where(definition => definition.Arity.HasValue)
                 .Select(definition => (definition.Name, definition.Arity!.Value))
@@ -43,7 +43,13 @@ internal sealed partial class BeamModuleCompiler
                 return;
             }
 
-            if (writableBinaryListHelpers.ContainsKey((helper.Name, helper.Arity))
+            if (parent.Clauses is [{ Body: Expr.Sequence { Items: [Expr.Match { Value: Expr.ListComprehension }, ..] } } only]
+                    && LocalFunctionEntries.Walk(only.Body).Count(expression => expression is Expr.Fun or Expr.ListComprehension
+                        or Expr.BinaryComprehension or Expr.MapComprehension) == 1
+                || parent.Clauses is [{ Body: Expr.ListComprehension standaloneList }]
+                    && LocalFunctionEntries.Walk(standaloneList).Count(expression => expression is Expr.Fun
+                        or Expr.ListComprehension or Expr.BinaryComprehension or Expr.MapComprehension) == 1
+                || writableBinaryListHelpers.ContainsKey((helper.Name, helper.Arity))
                 || HasMapIteratorHelper((helper.Name, helper.Arity))
                 || emptyComprehensionScans.Contains((parent.Name, parent.Arity))
                 || helper.IsRecursiveListMapper

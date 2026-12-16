@@ -1,0 +1,118 @@
+{
+  "beam_z": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "function/1",
+      "get_list/4",
+      "remove_redundant_lines_1/2",
+      "undo_rename/1",
+      "undo_renames/1"
+    ],
+    "lost": [],
+    "changed": [
+      "function/1",
+      "get_list/4",
+      "remove_redundant_lines_1/2",
+      "undo_rename/1",
+      "undo_renames/1"
+    ]
+  },
+  "dialyzer_timing": {
+    "total": 12,
+    "equal": 12,
+    "old": 4,
+    "gained": [
+      "'-init/1-fun-0-'/0",
+      "debug_loop/1",
+      "diff/2",
+      "end_stamp/1",
+      "init/1",
+      "loop/3",
+      "start_stamp/2",
+      "stop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init/1-fun-0-'/0",
+      "debug_loop/1",
+      "diff/2",
+      "end_stamp/1",
+      "init/1",
+      "loop/3",
+      "start_stamp/2",
+      "stop/1"
+    ]
+  },
+  "etop_tr": {
+    "total": 14,
+    "equal": 13,
+    "old": 6,
+    "gained": [
+      "'-setup_tracer/1-fun-0-'/5",
+      "elapsed/2",
+      "get_be/1",
+      "get_data/1",
+      "my_ip_read/2",
+      "reader/1",
+      "setup_tracer/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-setup_tracer/1-fun-0-'/5",
+      "elapsed/2",
+      "get_be/1",
+      "get_data/1",
+      "my_ip_read/2",
+      "reader/1",
+      "setup_tracer/1"
+    ]
+  },
+  "format_lib_supp": {
+    "total": 15,
+    "equal": 14,
+    "old": 8,
+    "gained": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ],
+    "lost": [],
+    "changed": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ]
+  },
+  "logger_filters": {
+    "total": 12,
+    "equal": 11,
+    "old": 4,
+    "gained": [
+      "domain/2",
+      "filter_level/4",
+      "filter_remote_gl/2",
+      "level/2",
+      "on_match/2",
+      "progress/2",
+      "remote_gl/2"
+    ],
+    "lost": [],
+    "changed": [
+      "domain/2",
+      "filter_level/4",
+      "filter_remote_gl/2",
+      "level/2",
+      "on_match/2",
+      "progress/2",
+      "remote_gl/2"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+~ '-create_script_elements/3-fun-0-'/3
+{label,1}
+{line,[{location,[104,116,116,112,100,95,115,99,114,105,112,116,95,101,110,118,46,101,114,108],193}]}
+{func_info,{atom,httpd_script_env},{atom,'-create_script_elements/3-fun-0-'},3}
+{label,2}
+{test,is_tuple,{f,3},[{x,0}]}
+{test,test_arity,{f,3},[{x,0},2]}
+{get_tuple_element,{x,0},0,{x,3}}
+{get_tuple_element,{x,0},1,{x,0}}
+{swap,{x,3},{x,1}}
+{swap,{x,2},{x,3}}
+{swap,{x,0},{x,2}}
+{call_only,4,{httpd_script_env,create_script_elements,4}}
+{label,3}
+{call_only,1,{httpd_script_env,'-create_script_elements/3-inlined-0-',1}}

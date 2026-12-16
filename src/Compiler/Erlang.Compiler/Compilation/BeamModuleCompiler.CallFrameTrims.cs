@@ -195,6 +195,17 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
+                // beam_ssa_codegen:setup_args/3 omits kills on a returning fun call.
+                // With no init_yregs at this site beam_trim cannot introduce a new trim.
+                if (instruction.Definition.Opcode is CallFun or CallFunTyped
+                    && body[release].Definition.Opcode == Deallocate
+                    && (call + 1 == release || call + 2 == release && body[call + 1] is
+                    { Definition.Opcode: Move, Operands: [_, { Kind: BeamOperandParameters.X, Value.IsZero: true }] }))
+                {
+                    previousCall = call;
+                    continue;
+                }
+
                 int site = call;
                 while (site > previousCall + 1 && body[site - 1].Definition.Opcode == Line)
                 {
@@ -622,8 +633,73 @@ internal sealed partial class BeamModuleCompiler
         return -1;
     }
 
+    private static int FindForwardedLocalCallTrimSite(IReadOnlyList<BeamInstruction> body, int start, int exit)
+    {
+        // The returning call's result is the sole argument of the tail call.
+        // Its final stack load has no remaining live Y uses. The caller also
+        // verifies frame ownership and width, and excludes protected regions.
+        int call = exit - 1;
+        while (call > start && body[call].Definition.Opcode == Line)
+        {
+            call--;
+        }
+
+        if (call <= start || body[call] is not { Definition.Opcode: LocalCall, Operands: [var arity, _] }
+            || arity.Value <= 1)
+        {
+            return -1;
+        }
+
+        int site = call;
+        while (site > start && body[site - 1].Definition.Opcode == Line)
+        {
+            site--;
+        }
+
+        if (site <= start || body[site - 1] is not
+            {
+                Definition.Opcode: Move,
+                Operands: [
+                { Kind: BeamOperandParameters.Y, TypeIndex: null },
+                { Kind: BeamOperandParameters.X, TypeIndex: null } destination]
+            } || destination.Value >= arity.Value)
+        {
+            return -1;
+        }
+
+        // Require a prior call in this arm and only argument moves between
+        // the two calls. The initial argument save is not a trim candidate.
+        int producer = site - 2;
+        while (producer > start && body[producer].Definition.Opcode == Move)
+        {
+            producer--;
+        }
+
+        if (producer <= start || body[producer].Definition.Opcode is not (LocalCall or ExternalCall))
+        {
+            return -1;
+        }
+
+        int landing = producer - 1;
+        while (landing > start && body[landing].Definition.Opcode == Line)
+        {
+            landing--;
+        }
+
+        return landing > start && body[landing].Definition.Opcode == Label ? site : -1;
+    }
+
     private static int FindFinalLoadedCallTrimSite(IReadOnlyList<BeamInstruction> body, int start, int exit)
     {
+        if (body[exit] is
+            {
+                Definition.Opcode: TailLocalCallWithFrame or TailExternalCallWithFrame,
+                Operands: [{ Value.IsOne: true }, _, _]
+            })
+        {
+            return FindForwardedLocalCallTrimSite(body, start, exit);
+        }
+
         if (body[exit] is not
             { Definition.Opcode: TailExternalCallWithFrame, Operands: [{ Value.IsZero: true }, _, _] })
         {

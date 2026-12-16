@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(), M=tftp_sup,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+{ok,{R,[]}}=M:init([[]]),
+{ok,{R,[{{tftpd,1234},_,_,_,_,_},{{tftpd,4321},_,_,_,_,_}]}}=M:init([[other,{bad,[]},{tftpd,[{port,1234}]},{tftpd,[] ,extra},{tftpd,[{port,4321}]}]]),
+function_clause=Reason(fun()->M:init([invalid]) end),function_clause=Reason(fun()->M:stop_child(invalid) end),
+io:format("~w ok~n",[M]),halt().

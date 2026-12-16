@@ -1,0 +1,182 @@
+{
+  "cth_log_redirect": {
+    "total": 28,
+    "equal": 28,
+    "old": 21,
+    "gained": [
+      "add_log_category/2",
+      "format_header/1",
+      "handle_call/3",
+      "init/2",
+      "log/2",
+      "pre_end_per_group/4",
+      "start_log_handler/1"
+    ],
+    "lost": [],
+    "changed": [
+      "add_log_category/2",
+      "format_header/1",
+      "handle_call/3",
+      "init/2",
+      "log/2",
+      "pre_end_per_group/4",
+      "start_log_handler/1"
+    ]
+  },
+  "ct_repeat": {
+    "total": 16,
+    "equal": 10,
+    "old": 7,
+    "gained": [
+      "remaining_time/1",
+      "spawn_tester/3",
+      "stop_after/3"
+    ],
+    "lost": [],
+    "changed": [
+      "remaining_time/1",
+      "spawn_tester/3",
+      "stop_after/3"
+    ]
+  },
+  "kernel": {
+    "total": 18,
+    "equal": 18,
+    "old": 8,
+    "gained": [
+      "config_change/3",
+      "do_distribution_change/3",
+      "do_global_groups_change/3",
+      "init/1",
+      "is_dist_changed/3",
+      "is_gg_changed/3",
+      "start/2",
+      "start_boot_server/0",
+      "start_dist_ac/0",
+      "start_distribution/0"
+    ],
+    "lost": [],
+    "changed": [
+      "config_change/3",
+      "do_distribution_change/3",
+      "do_global_groups_change/3",
+      "init/1",
+      "is_dist_changed/3",
+      "is_gg_changed/3",
+      "start/2",
+      "start_boot_server/0",
+      "start_dist_ac/0",
+      "start_distribution/0"
+    ]
+  },
+  "megaco_compact_text_encoder": {
+    "total": 21,
+    "equal": 14,
+    "old": 7,
+    "gained": [
+      "do_decode_message/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3"
+    ],
+    "lost": [],
+    "changed": [
+      "do_decode_message/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3"
+    ]
+  },
+  "megaco_pretty_text_encoder": {
+    "total": 27,
+    "equal": 17,
+    "old": 10,
+    "gained": [
+      "do_decode_message/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3"
+    ],
+    "lost": [],
+    "changed": [
+      "do_decode_message/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3"
+    ]
+  },
+  "mod_disk_log": {
+    "total": 24,
+    "equal": 24,
+    "old": 15,
+    "gained": [
+      "create_disk_log/3",
+      "do/1",
+      "error_log/3",
+      "open/4",
+      "open1/5",
+      "open2/3",
+      "report_error/2",
+      "security_log/2",
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_disk_log/3",
+      "do/1",
+      "error_log/3",
+      "open/4",
+      "open1/5",
+      "open2/3",
+      "report_error/2",
+      "security_log/2",
+      "store/2"
+    ]
+  },
+  "mod_security": {
+    "total": 26,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "typer": {
+    "total": 17,
+    "equal": 17,
+    "old": 9,
+    "gained": [
+      "analyze_args/2",
+      "analyze_result/2",
+      "append_in_map/3",
+      "cl/1",
+      "collect_args_1/2",
+      "process_cl_args/0",
+      "process_def_list/1",
+      "start/0"
+    ],
+    "lost": [],
+    "changed": [
+      "analyze_args/2",
+      "analyze_result/2",
+      "append_in_map/3",
+      "cl/1",
+      "collect_args_1/2",
+      "process_cl_args/0",
+      "process_def_list/1",
+      "start/0"
+    ]
+  }
+}

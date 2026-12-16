@@ -1,0 +1,48 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+    "compiler/beam/rebuild-installed-otp-release-images",
+    "compiler/beam/retains-two-required-sized-string-reads",
+    "compiler/beam/rooted-call-arithmetic-corridors",
+    "compiler/beam/validated-call-value-registers",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 6,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 29591
+    },
+    {
+      "Name": "compiler/beam/validated-call-value-registers",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/beam/rooted-call-arithmetic-corridors",
+      "Status": "Passed",
+      "Milliseconds": 17
+    },
+    {
+      "Name": "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+      "Status": "Passed",
+      "Milliseconds": 153
+    },
+    {
+      "Name": "compiler/beam/retains-two-required-sized-string-reads",
+      "Status": "Passed",
+      "Milliseconds": 109
+    },
+    {
+      "Name": "compiler/beam/rebuild-installed-otp-release-images",
+      "Status": "Passed",
+      "Milliseconds": 21991
+    }
+  ]
+}

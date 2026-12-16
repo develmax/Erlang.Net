@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=ssl_alert,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[]=M:decode(<<>>),[A,B]=M:decode(<<1,0,2,10,8>>),alert=element(1,A),alert=element(1,B),
+alert=element(1,M:decode(<<3>>)),
+io:format("ok ~p~n",[M]),halt().

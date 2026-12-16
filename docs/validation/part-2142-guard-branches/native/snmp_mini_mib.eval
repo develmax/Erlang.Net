@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=snmp_mini_mib,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+T=M:create([]),false=M:oid(T,foo),false=M:aliasname(T,[1]),false=M:aliasname(T,[1]),M:delete(T),
+io:format("ok ~p~n",[M]),halt().

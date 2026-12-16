@@ -1,0 +1,545 @@
+[
+  {
+    "group": "beam_kernel_to_ssa guard order and failure labels",
+    "functions": 69,
+    "modules": 21,
+    "entries": {
+      "beam_listing": [
+        "format_asm/2",
+        "module/2"
+      ],
+      "cth_conn_log": [
+        "merge_log_info/2"
+      ],
+      "dbg_istk": [
+        "backtrace/2",
+        "delayed_stacktrace/2",
+        "finalize/1",
+        "in_use_p/2",
+        "pop/0",
+        "stack_frame/3",
+        "stack_level/1"
+      ],
+      "dbg_wx_view": [
+        "'-loop/1-fun-0-'/2",
+        "gui_cmd/2"
+      ],
+      "dialyzer_dot": [
+        "edge_format/4",
+        "edgeoptions/4",
+        "nodeoptions/3"
+      ],
+      "diameter_dict_scanner": [
+        "head/4",
+        "is_alphanum/1",
+        "is_digit/1",
+        "is_eol_ch/1",
+        "is_lower/1",
+        "is_name/1",
+        "is_name_ch/1",
+        "is_upper/1",
+        "section/1",
+        "split/1",
+        "tok/2",
+        "word/1"
+      ],
+      "diameter_lib": [
+        "do_format_timestamp/3",
+        "eval/1"
+      ],
+      "erl_comment_scan": [
+        "filename/1",
+        "scan_char/4",
+        "scan_comment/6",
+        "scan_lines/5",
+        "scan_string/5"
+      ],
+      "ex1": [
+        "friends_table/3",
+        "make_row/2",
+        "table_get_next_row/2"
+      ],
+      "file_server": [
+        "handle_call/3",
+        "relay_start/4"
+      ],
+      "httpd_sup": [
+        "child_specs/2",
+        "mk_tuple_list/1"
+      ],
+      "inets_trace": [
+        "change_pattern/1",
+        "do_print_trace/2",
+        "enable/3",
+        "make_pattern/3",
+        "print_inets_trace/7"
+      ],
+      "instrument": [
+        "alloc_hist_merge_hist/3",
+        "alloc_hist_registered_1/2",
+        "allocations_flags/1"
+      ],
+      "megaco_codec_transform": [
+        "decode_message/2",
+        "encode_message/2",
+        "export_messages/2"
+      ],
+      "mod_log": [
+        "create_log/2",
+        "do/1",
+        "load/2",
+        "store/2"
+      ],
+      "pool": [
+        "insert_node/2",
+        "pure_insert/2",
+        "start_nodes/3"
+      ],
+      "reltool_fgraph": [
+        "'-mapfoldl/3-anonymous-0-'/3",
+        "coulomb_repulsion/4"
+      ],
+      "snmpc_misc": [
+        "read_noexit/2"
+      ],
+      "standard_error": [
+        "'-wrap_characters_to_binary/3-lc$^0/1-0-'/3",
+        "io_request/2",
+        "io_requests/3"
+      ],
+      "sys_core_inline": [
+        "is_inlineable/3"
+      ],
+      "versions": [
+        "chk_i/1",
+        "cmp/3",
+        "drop_zeros/1"
+      ]
+    }
+  },
+  {
+    "group": "Function extraction or termination",
+    "functions": 56,
+    "modules": 8,
+    "entries": {
+      "beam_listing": [
+        "'-module/2-anonymous-4-'/2",
+        "'-module/2-anonymous-5-'/2",
+        "'-module/2-anonymous-6-'/3",
+        "'-module/2-anonymous-7-'/2",
+        "'-module/2-fun-1-'/2",
+        "'-module/2-fun-2-'/2",
+        "'-module/2-fun-3-'/3",
+        "'-module/2-fun-4-'/2",
+        "'-module/2-inlined-1-'/1",
+        "'-module/2-inlined-2-'/1",
+        "'-module/2-lc$^0/1-3-'/1"
+      ],
+      "cth_conn_log": [
+        "'-post_end_per_testcase/5-lc$^1/1-0-'/1",
+        "'-pre_init_per_testcase/4-lc$^0/1-1-'/5",
+        "'-pre_init_per_testcase/4-lc$^1/1-2-'/1"
+      ],
+      "dbg_istk": [
+        "'-delayed_stacktrace/0-lc$^0/1-0-'/1",
+        "'-delayed_stacktrace/2-lc$^0/1-0-'/1",
+        "'-delayed_stacktrace/2-lc$^2/1-1-'/1"
+      ],
+      "dialyzer_typegraph": [
+        "'-collect_module_type_deps/4-lc$^0/1-0-'/1",
+        "'-collect_module_type_deps/4-lc$^1/1-1-'/2",
+        "'-collect_module_type_deps/4-lc$^2/1-2-'/1",
+        "'-collect_module_type_deps/4-lc$^3/1-3-'/1",
+        "'-module_type_deps/3-lc$^0/1-0-'/2",
+        "'-module_type_deps/3-lc$^1/1-1-'/2"
+      ],
+      "instrument": [
+        "'-dispatch_gather/4-lc$^0/1-0-'/7",
+        "'-dispatch_gather/4-lc$^1/1-1-'/9"
+      ],
+      "reltool_fgraph": [
+        "'-coulomb_repulsion/4-anonymous-0-'/5",
+        "'-coulomb_repulsion/4-fun-0-'/5",
+        "'-hooke_attraction/5-anonymous-0-'/5",
+        "'-hooke_attraction/5-fun-0-'/5",
+        "'-inlined-composition/2-'/2",
+        "'-step/2-fun-0-'/3",
+        "'-step/3-anonymous-0-'/4",
+        "'-step/3-fun-0-'/4",
+        "composition/2"
+      ],
+      "snmpc_misc": [
+        "'-do_read_mib/1-fun-2-'/2",
+        "'-do_read_mib/1-fun-5-'/2",
+        "'-do_read_mib/1-lc$^0/1-0-'/1",
+        "'-do_read_mib/1-lc$^1/1-1-'/1",
+        "'-do_read_mib/1-lc$^3/1-2-'/1",
+        "'-do_read_mib/1-lc$^4/1-3-'/1"
+      ],
+      "sys_core_inline": [
+        "'-inline/2-anonymous-4-'/1",
+        "'-inline/2-anonymous-5-'/3",
+        "'-inline/2-fun-0-'/1",
+        "'-inline/2-fun-1-'/3",
+        "'-inline/2-lc$^2/1-1-'/2",
+        "'-inline/2-lc$^3/1-2-'/2",
+        "'-inline/2-lc$^4/1-3-'/1",
+        "'-inline_func/2-anonymous-0-'/3",
+        "'-inline_func/2-fun-0-'/3",
+        "'-inline_inline/2-anonymous-0-'/3",
+        "'-inline_inline/2-fun-0-'/3",
+        "'-inline_option/1-anonymous-1-'/2",
+        "'-inline_option/1-fun-0-'/2",
+        "'-kill_id_anns/1-anonymous-0-'/1",
+        "'-kill_id_anns/1-fun-0-'/1",
+        "compiler_generated/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 53,
+    "modules": 18,
+    "entries": {
+      "cth_conn_log": [
+        "get_log_opts/2",
+        "post_end_per_testcase/5",
+        "pre_init_per_testcase/4"
+      ],
+      "dbg_istk": [
+        "'-delayed_stacktrace/0-fun-1-'/2",
+        "'-delayed_stacktrace/2-fun-1-'/2",
+        "'-delayed_stacktrace/2-fun-3-'/2"
+      ],
+      "dbg_wx_view": [
+        "init/4"
+      ],
+      "dialyzer_dot": [
+        "node_format/3",
+        "translate_list/5"
+      ],
+      "dialyzer_typegraph": [
+        "collect_module_type_deps/4",
+        "get_behaviours_for_module/2",
+        "module_type_deps/3"
+      ],
+      "diameter_lib": [
+        "fold_n/3",
+        "ipaddr/1",
+        "report/3",
+        "timestamp/1"
+      ],
+      "erl_comment_scan": [
+        "file/1"
+      ],
+      "ex1": [
+        "get_next_row/1",
+        "get_row/1",
+        "loop/2",
+        "my_name/1",
+        "my_name/2"
+      ],
+      "file_server": [
+        "do_start/1",
+        "do_start/3",
+        "do_start_slave/3",
+        "relay_loop/3"
+      ],
+      "httpd_sup": [
+        "get_fd/1",
+        "httpd_child_spec/6",
+        "httpd_child_spec_listen/6",
+        "listen/3",
+        "start_listen/3"
+      ],
+      "inets_trace": [
+        "enable2/3"
+      ],
+      "instrument": [
+        "carriers/1"
+      ],
+      "megaco_codec_transform": [
+        "do_decode/3",
+        "do_encode/3",
+        "ems/3",
+        "export_messages/1",
+        "load_messages/2"
+      ],
+      "pool": [
+        "handle_info/2",
+        "stat_loop/2"
+      ],
+      "snmpc_misc": [
+        "do_read_mib/1",
+        "read/3",
+        "strip_extension_from_filename/2"
+      ],
+      "standard_error": [
+        "put_chars/2",
+        "server_loop/1",
+        "wrap_characters_to_binary/3"
+      ],
+      "sys_core_inline": [
+        "inline/2",
+        "inline_func/2",
+        "inline_inline/2",
+        "module/2"
+      ],
+      "versions": [
+        "branch/1",
+        "branch_base/1",
+        "str2int/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 47,
+    "modules": 16,
+    "entries": {
+      "cth_conn_log": [
+        "'-merge_log_info/2-lc$^0/1-0-'/1"
+      ],
+      "dbg_istk": [
+        "'-backtrace/2-lc$^0/1-0-'/1",
+        "init/1",
+        "pop/2",
+        "stacktrace/3"
+      ],
+      "dbg_wx_view": [
+        "'-gui_cmd/2-fun-0-'/2",
+        "'-gui_cmd/2-fun-1-'/2",
+        "'-start/2-fun-0-'/4",
+        "gui_load_module/2",
+        "start/2"
+      ],
+      "dialyzer_dot": [
+        "'-translate_list/5-lc$^0/1-0-'/3",
+        "'-translate_list/5-lc$^1/1-1-'/3",
+        "translate_digraph/5"
+      ],
+      "dialyzer_typegraph": [
+        "module_type_deps_of_contract/1"
+      ],
+      "diameter_lib": [
+        "info_report/2",
+        "opts/2",
+        "stacktrace/1",
+        "time/1"
+      ],
+      "erl_comment_scan": [
+        "join_lines/1",
+        "join_lines/5"
+      ],
+      "ex1": [
+        "add_one_to_cols/1",
+        "get_cols/2",
+        "get_next_cols/2",
+        "is_row_status_col_changed/1",
+        "table_delete_row/2",
+        "table_get_row/2"
+      ],
+      "file_server": [
+        "'-do_start_slave/3-fun-0-'/4",
+        "'-do_start_slave/3-fun-1-'/4"
+      ],
+      "httpd_sup": [
+        "child_spec/1",
+        "listen_init/4"
+      ],
+      "inets_trace": [
+        "do_enable/3",
+        "error_to_exit/2"
+      ],
+      "instrument": [
+        "alloc_hist_receive/4",
+        "allocations/1",
+        "carrier_info_receive/3"
+      ],
+      "megaco_codec_transform": [
+        "'-tms/3-lc$^0/1-0-'/3",
+        "'-transform_messages/3-lc$^0/1-0-'/3",
+        "em/5"
+      ],
+      "pool": [
+        "do_spawn/4",
+        "get_elements/2",
+        "start/2",
+        "statistic_collector/1"
+      ],
+      "snmpc_misc": [
+        "bits_to_int/3",
+        "loop/5",
+        "to_upper/1"
+      ],
+      "sys_core_inline": [
+        "find_inl/3",
+        "kill_id_anns/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame position",
+    "functions": 43,
+    "modules": 17,
+    "entries": {
+      "beam_listing": [
+        "format_asm_call/4"
+      ],
+      "cth_conn_log": [
+        "'-pre_init_per_testcase/4-fun-2-'/3",
+        "'-pre_init_per_testcase/4-fun-3-'/5"
+      ],
+      "dbg_istk": [
+        "delayed_stacktrace/0",
+        "delayed_to_external/0",
+        "line/1",
+        "normalize/1",
+        "pop/1",
+        "push/3",
+        "stack_frame/2"
+      ],
+      "dbg_wx_view": [
+        "int_cmd/2"
+      ],
+      "dialyzer_dot": [
+        "calc_dim/4",
+        "translate_digraph/3",
+        "translate_list/3",
+        "translate_list/4"
+      ],
+      "diameter_dict_scanner": [
+        "acc/3",
+        "read_int/1",
+        "scan/2",
+        "splitwith/2"
+      ],
+      "diameter_lib": [
+        "down/1",
+        "eval_name/1",
+        "for_n/2",
+        "format_timestamp/2",
+        "ip/1"
+      ],
+      "ex1": [
+        "merge_rows/2",
+        "table_add_row/2"
+      ],
+      "file_server": [
+        "format_error/1"
+      ],
+      "httpd_sup": [
+        "httpd_child_spec/3",
+        "httpd_config/1",
+        "listen_owner/3"
+      ],
+      "inets_trace": [
+        "handle_trace/2"
+      ],
+      "instrument": [
+        "alloc_hist_fold_result/2",
+        "alloc_hist_receive_1/4",
+        "carrier_info_receive_1/3"
+      ],
+      "megaco_codec_transform": [
+        "do_export_messages/2"
+      ],
+      "pool": [
+        "handle_call/3"
+      ],
+      "reltool_fgraph": [
+        "hooke_attraction/5",
+        "point_attraction/4",
+        "step/2",
+        "step/3"
+      ],
+      "sys_core_inline": [
+        "inline_option/1"
+      ],
+      "versions": [
+        "bsplit2bl/3",
+        "il2vl/1"
+      ]
+    }
+  },
+  {
+    "group": "Other gc_bif to gc_bif",
+    "functions": 4,
+    "modules": 2,
+    "entries": {
+      "diameter_lib": [
+        "'-ip/1-fun-0-'/2",
+        "micro_diff/1"
+      ],
+      "erl_comment_scan": [
+        "seen_comment/6",
+        "tab/1"
+      ]
+    }
+  },
+  {
+    "group": "Other bif to bif",
+    "functions": 3,
+    "modules": 2,
+    "entries": {
+      "diameter_dict_scanner": [
+        "'-split/1-fun-0-'/1",
+        "'-split/1-fun-1-'/1"
+      ],
+      "pool": [
+        "terminate/2"
+      ]
+    }
+  },
+  {
+    "group": "Map checks before allocation",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "instrument": [
+        "carriers_flags/1",
+        "dispatch_gather/4"
+      ]
+    }
+  },
+  {
+    "group": "Other deallocate to label",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "cth_conn_log": [
+        "'-post_end_per_testcase/5-fun-0-'/2"
+      ]
+    }
+  },
+  {
+    "group": "Other loop_rec to loop_rec",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dbg_wx_view": [
+        "loop/1"
+      ]
+    }
+  },
+  {
+    "group": "Other 'try' to 'try'",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "httpd_sup": [
+        "start_child/1"
+      ]
+    }
+  },
+  {
+    "group": "Other call_ext to line",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "instrument": [
+        "alloc_hist_registered/1"
+      ]
+    }
+  }
+]

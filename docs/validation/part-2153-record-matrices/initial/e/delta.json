@@ -1,0 +1,84 @@
+{
+  "ct_telnet_client": {
+    "total": 22,
+    "equal": 22,
+    "old": 11,
+    "gained": [
+      "check_msg/3",
+      "close/1",
+      "get_cmd/1",
+      "get_data/1",
+      "get_subcmd/2",
+      "init/7",
+      "loop/3",
+      "open/6",
+      "respond_cmd/2",
+      "send/3",
+      "send_data/3"
+    ],
+    "lost": [],
+    "changed": [
+      "check_msg/3",
+      "close/1",
+      "get_cmd/1",
+      "get_data/1",
+      "get_subcmd/2",
+      "init/7",
+      "loop/3",
+      "open/6",
+      "respond_cmd/2",
+      "send/3",
+      "send_data/3"
+    ]
+  },
+  "dialyzer_coordinator": {
+    "total": 23,
+    "equal": 18,
+    "old": 9,
+    "gained": [
+      "'-job_fun/4-fun-1-'/5",
+      "'-wait_for_success_typings/2-fun-0-'/2",
+      "get_job_input/2",
+      "get_job_label/2",
+      "get_next_label/2",
+      "job_done/3",
+      "job_fun/4",
+      "request_activation/1",
+      "wait_for_success_typings/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-job_fun/4-fun-1-'/5",
+      "'-wait_for_success_typings/2-fun-0-'/2",
+      "get_job_input/2",
+      "get_job_label/2",
+      "get_next_label/2",
+      "job_done/3",
+      "job_fun/4",
+      "request_activation/1",
+      "wait_for_success_typings/2"
+    ]
+  },
+  "wrap_log_reader": {
+    "total": 16,
+    "equal": 10,
+    "old": 4,
+    "gained": [
+      "chunk/1",
+      "chunk/2",
+      "last_mod_time/1",
+      "read_a_chunk/4",
+      "read_a_chunk/5",
+      "read_index_file/1"
+    ],
+    "lost": [],
+    "changed": [
+      "chunk/1",
+      "chunk/2",
+      "last_mod_time/1",
+      "read_a_chunk/4",
+      "read_a_chunk/5",
+      "read_index_file/1"
+    ]
+  }
+}

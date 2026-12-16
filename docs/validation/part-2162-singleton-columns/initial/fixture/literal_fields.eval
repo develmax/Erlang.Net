@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=literal_fields,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{box,z}=M:edit([{item,x},{item,z}],{box,a}),
+{error,{badrecord,no}}=Reason(fun()->M:edit({item,1},no) end),
+2=M:props({index,item}),[item]=M:props(fields),
+{error,function_clause}=Reason(fun()->M:props({index,other}) end),
+left=M:msg(13,turn),right=M:msg(13,stop),wait=M:msg(13.0,turn),
+"bb"=M:send(bb),{error,no_key}=Reason(fun()->M:send(c) end),
+io:format("ok ~p~n",[M]),halt().

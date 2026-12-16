@@ -1,3 +1,4 @@
+using System.Reflection;
 using Erlang;
 using Erlang.Compiler;
 using static Erlang.Compiler.BeamEmissionFormat;
@@ -31,6 +32,7 @@ internal static class BeamAtomicProjectionFrameChecks
 
     internal static async Task Run()
     {
+        CheckGuardedEffectPlan();
         byte[] tuple = TupleBody(keepInput: false);
         byte[] tupleExpected =
         [
@@ -457,6 +459,69 @@ internal static class BeamAtomicProjectionFrameChecks
         ) is not null;
     }
 
+    private static void CheckGuardedEffectPlan()
+    {
+        byte[] protectedArm =
+        [
+            IsAtom, Failed, X0,
+            TryEnter, Y0, Handler, LocalCall, One, 0x25, TryEnd, Y0, Deallocate, One, Return,
+            Label, Four, TryCase, Y0, Deallocate, One, Return,
+            Label, Three, Deallocate, One, Return
+        ];
+        byte[] joinedArm =
+        [
+            IsAtom, Failed, X0, LocalCall, One, 0x25, Label, Three, Deallocate, One, Return
+        ];
+        const int guardInstruction = 3;
+        const int protectedInstruction = 4;
+        if (ReadPlan(protectedArm) is not { } plan || !plan.Origins.SequenceEqual([protectedInstruction])
+            || plan.Owners[guardInstruction] is not null
+            || ReadPlan(joinedArm) is not null)
+        {
+            throw new InvalidOperationException(WrongFrame);
+        }
+
+        static BeamFramePlan? ReadPlan(byte[] branch)
+        {
+            byte[] encoded = [Label, One, FunctionInfo, 0x12, 0x22, One, Label, Two, .. branch, EndCode];
+            object header = New(
+                "BeamCodeHeader",
+                0,
+                (int)InitYRegisters,
+                7,
+                1,
+                new ReadOnlyMemory<byte>(encoded)
+            );
+            object instructions = Call(
+                Type("BeamInstructionReader"),
+                "Read",
+                header,
+                3,
+                0,
+                null,
+                null
+            );
+            Type flowType = typeof(BeamModuleCompiler).GetNestedType("BeamProjectionFlow", BindingFlags.NonPublic)!;
+            object flow = Activator.CreateInstance(
+                flowType,
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public,
+                null,
+                [instructions],
+                null
+            )!;
+            int end = ((System.Collections.IEnumerable)instructions).Cast<object>().Count() - 1;
+
+            return (BeamFramePlan?)Call(
+                typeof(BeamModuleCompiler),
+                "FindGuardedEffectFramePlan",
+                instructions,
+                guardInstruction,
+                end,
+                flow
+            );
+        }
+    }
+
     private static void RequireRewrite(byte[] body, byte[] expected)
     {
         if (Rewrite(body) is not { } actual || !actual.AsSpan().SequenceEqual(expected))
@@ -503,6 +568,7 @@ internal static class BeamAtomicProjectionFrameChecks
             null,
             atomicOnly,
             nestedCheckedEntriesOnly,
+            null,
             null,
             null
         );

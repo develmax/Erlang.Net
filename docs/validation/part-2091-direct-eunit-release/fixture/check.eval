@@ -1,0 +1,13 @@
+[Dir] = init:get_plain_arguments(),
+{module,beam_post_try_tagged_append} = code:load_abs(filename:join(Dir,"beam_post_try_tagged_append")),
+Apply = fun(Input) ->
+    put(input, Input),
+    try beam_post_try_tagged_append:options([kept]) of Value -> Value
+    catch error:Reason -> {error,Reason} end
+end,
+Cases = [source_error,absent,[list_item],one,scanner_error,wrong_scan,wrong_parse],
+Results = [[kept],[kept],[kept,list_item],[kept,one],{error,scanner_error},
+           {error,{badmatch,{scanner,wrong_scan,meta}}},{error,{badmatch,{parser,wrong_parse}}}],
+Results = [Apply(Case) || Case <- Cases],
+io:format("~tp~n",[Results]),
+halt().

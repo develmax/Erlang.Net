@@ -801,7 +801,7 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(DynamicApply, BeamWire.UnsignedTag, plan.Arity);
             EndCatch(token, handler);
             nextSlot = token;
-            if (!TryEmitCaughtLiteralBranches(plan.Decision))
+            if (!TryEmitCaughtLiteralBranches(plan.Decision) && !TryEmitTerminalTaggedCase(plan.Decision, requireSharedTail: true))
             {
                 EmitCase(
                     plan.Decision,
@@ -850,7 +850,8 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlyList<RegisterCase>? Tests = null,
             (int Field, int Arity)? NestedField = null,
             int? FieldSlot = null,
-            bool KnownTupleTag = false
+            bool KnownTupleTag = false,
+            Expr.Call? ExhaustedChoice = null
         );
 
         private bool TryEmitCaughtLiteralBranches(Expr.Case decision)
@@ -1900,7 +1901,10 @@ internal sealed partial class BeamModuleCompiler
                     && selectorCall is { Module: null }
                     && IsExhaustiveLocalBooleanSelector(selectorCall.Call)
                     && firstResult.Tail is { Module: null }
-                    && secondResult.Tail is { Module: null })
+                    && secondResult.Tail is { Module: null }
+                    || first.Name == ErlangBooleanAtoms.False
+                    && selectorCall is { Module: ListModuleNames.Module, Call.Function: ListModuleNames.KeyMember, Call.Arguments.Count: 3 }
+                    && firstResult.Constant is not null && secondResult.Tail is not null)
                 {
                     (first, second) = (second, first);
                     (firstResult, secondResult) = (secondResult, firstResult);
@@ -1929,7 +1933,9 @@ internal sealed partial class BeamModuleCompiler
                         ExactEqualTest,
                         match.Key,
                         match.Result,
-                        alternate.Result
+                        alternate.Result == new RegisterCaseResult(null, null)
+                            ? new RegisterCaseResult(null, alternate.Key) : alternate.Result,
+                        ExhaustedChoice: selectorCall.Call
                     );
                 }
 
@@ -2644,6 +2650,17 @@ internal sealed partial class BeamModuleCompiler
             bool exactTupleTest = false
         )
         {
+            // The two-key select became a single equality test. Only the edge
+            // directly testing its literal can reuse the selector as the result.
+            if (plan.ExhaustedChoice is { } source && plan.Key is Atom)
+            {
+                selectorType = 0;
+                if (parentFunction is { } caller && entries.TryGetValue((caller.Name, caller.Arity), out int entry))
+                {
+                    owner.exhaustedAtomSelections.Add((entry, source.Function, source.Arguments.Count));
+                }
+            }
+
             int selectorLineCount = owner.lineInstructions;
             bool inheritedFallback = sharedReturn is { } outer && outer.Result == plan.Fallback;
             int? fallbackLabel = inheritedFallback ? sharedReturn!.Value.Label : null;

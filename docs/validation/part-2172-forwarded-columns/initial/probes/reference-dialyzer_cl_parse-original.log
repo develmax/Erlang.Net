@@ -1,0 +1,11 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=dialyzer_cl_parse,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{error,Msg}=M:start(),true=is_list(Msg),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,{cl,{options,["D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/dialyzer-6.0.3/ebin/dialyzer_cl_parse.beam"],[],[],[],succ_typings,false,[],byte_code,true,["c:/Users/Maksim/AppData/Local/erlang/Cache/.dialyzer_plt"],[],none,[warn_behaviour,warn_bin_construction,warn_callgraph,warn_contract_opaque,warn_contract_range,warn_contract_syntax,warn_contract_types,warn_failing_call,warn_fun_app,warn_map_construction,warn_matching,warn_non_proper_list,warn_not_called,warn_opaque,warn_return_no_exit,warn_undefined_callbacks,warn_unknown],normal,false,true,none,formatted,basename,true,[],[],true,column,none,none,[]}}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/forwarded-columns-2172/reference-failure.dump...done

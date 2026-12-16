@@ -1,0 +1,64 @@
+{
+  "edlin_key": {
+    "total": 10,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "gen_udp": {
+    "total": 16,
+    "equal": 16,
+    "old": 5,
+    "gained": [
+      "connect/2",
+      "connect/3",
+      "fdopen/2",
+      "open/2",
+      "open1/2",
+      "recv/2",
+      "recv/3",
+      "send/2",
+      "send/3",
+      "send/4",
+      "send/5"
+    ],
+    "lost": [],
+    "changed": [
+      "connect/2",
+      "connect/3",
+      "fdopen/2",
+      "open/2",
+      "open1/2",
+      "recv/2",
+      "recv/3",
+      "send/2",
+      "send/3",
+      "send/4",
+      "send/5"
+    ]
+  },
+  "wxEvtHandler": {
+    "total": 10,
+    "equal": 9,
+    "old": 3,
+    "gained": [
+      "connect/3",
+      "connect_impl/2",
+      "disconnect/1",
+      "disconnect/2",
+      "disconnect/3",
+      "disconnect_impl/2"
+    ],
+    "lost": [],
+    "changed": [
+      "connect/3",
+      "connect_impl/2",
+      "disconnect/1",
+      "disconnect/2",
+      "disconnect/3",
+      "disconnect_impl/2"
+    ]
+  }
+}

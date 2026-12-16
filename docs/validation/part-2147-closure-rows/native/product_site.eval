@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=product_site,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{2,24}=M:closed(#{}),{2,0}=M:closed(#{rows=>[]}),{error,badarg}=Reason(fun()->M:closed(#{lo=>0}) end),
+{2,4}=M:open(#{},fun(_)->1 end),{error,{badfun,no}}=Reason(fun()->M:open(#{},no) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=selected_inputs,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+put(seed,source),put(decision,true),put(target,M),put(answer,pass),
+sent=M:run(),true=erase(done),[source,a]=erase(selected),
+[{test,[source,a]},target,join,project,join,project]=erase(events),
+put(decision,false),put(answer,no),{reject,input}=M:run(),
+[source,b,c]=erase(selected),undefined=erase(done),
+put(decision,other),{error,{case_clause,other}}=Reason(fun()->M:run() end),
+undefined=erase(selected),put(decision,true),put(answer,pass),put(target,42),
+{error,badarg}=Reason(fun()->M:run() end),
+io:format("ok ~p~n",[M]),halt().

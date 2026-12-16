@@ -1,0 +1,45 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 5,
+  "Counts": {
+    "Different": 4,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_cl_parse.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_cl_parse.erl",
+      "Detail": "Original length 34288, generated length 34280. Code 1905-\u003E1899, FunT 100-\u003E100, Attr 39-\u003E39",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmp_standard_mib.beam",
+      "Status": "Equal",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmp_standard_mib.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_lsocket.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_lsocket.erl",
+      "Detail": "Original length 17680, generated length 18076. Code 2346-\u003E2768, ExpT 136-\u003E136, LitT 593-\u003E593, LocT 76-\u003E76, Attr 67-\u003E67, Line 134-\u003E138, Type 42-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_shell.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_shell.erl",
+      "Detail": "Original length 19796, generated length 19928. AtU8 762-\u003E762, Code 2673-\u003E2871, ImpT 316-\u003E316, FunT 28-\u003E28, LitT 476-\u003E409, Attr 106-\u003E106, Line 134-\u003E134",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\wx-2.7\\doc\\examples\\demo\\ex_notificationMessage.beam",
+      "Status": "Different",
+      "Source": "lib\\wx-2.7\\doc\\examples\\demo\\ex_notificationMessage.erl",
+      "Detail": "Original length 17184, generated length 17224. AtU8 933-\u003E937, Code 1854-\u003E1904, ImpT 424-\u003E412, ExpT 124-\u003E124, FunT 76-\u003E76, LocT 136-\u003E136, Attr 69-\u003E69, Line 126-\u003E126",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

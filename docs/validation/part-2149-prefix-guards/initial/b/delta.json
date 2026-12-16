@@ -1,0 +1,182 @@
+{
+  "cdv_info_wx": {
+    "total": 13,
+    "equal": 13,
+    "old": 7,
+    "gained": [
+      "'-handle_call/3-fun-0-'/5",
+      "create_field_panel/4",
+      "handle_call/3",
+      "handle_event/2",
+      "handle_info/2",
+      "init/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-handle_call/3-fun-0-'/5",
+      "create_field_panel/4",
+      "handle_call/3",
+      "handle_event/2",
+      "handle_info/2",
+      "init/1"
+    ]
+  },
+  "cdv_table_wx": {
+    "total": 15,
+    "equal": 11,
+    "old": 10,
+    "gained": [
+      "handle_info/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_info/2"
+    ]
+  },
+  "http_response": {
+    "total": 12,
+    "equal": 12,
+    "old": 7,
+    "gained": [
+      "'-is_valid_content_length/1-fun-0-'/1",
+      "fill_headers/3",
+      "headers/3",
+      "is_valid_content_length/1",
+      "unfold/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-is_valid_content_length/1-fun-0-'/1",
+      "fill_headers/3",
+      "headers/3",
+      "is_valid_content_length/1",
+      "unfold/1"
+    ]
+  },
+  "prim_net": {
+    "total": 37,
+    "equal": 34,
+    "old": 0,
+    "gained": [
+      "debug/1",
+      "get_adapters_addresses/1",
+      "get_if_entry/1",
+      "get_interface_info/1",
+      "get_ip_address_table/1",
+      "gethostname/0",
+      "getifaddrs/1",
+      "getservbyname/2",
+      "getservbyport/2",
+      "if_index2name/1",
+      "if_name2index/1",
+      "if_names/0",
+      "info/0",
+      "module_info/0",
+      "module_info/1",
+      "nif_command/1",
+      "nif_get_adapters_addresses/1",
+      "nif_get_if_entry/1",
+      "nif_get_interface_info/1",
+      "nif_get_ip_address_table/1",
+      "nif_getaddrinfo/3",
+      "nif_gethostname/0",
+      "nif_getifaddrs/1",
+      "nif_getnameinfo/2",
+      "nif_getservbyname/2",
+      "nif_getservbyport/2",
+      "nif_if_index2name/1",
+      "nif_if_name2index/1",
+      "nif_if_names/0",
+      "nif_info/0",
+      "on_load/0",
+      "on_load/1",
+      "p_get/1",
+      "p_put/2"
+    ],
+    "lost": [],
+    "changed": [
+      "debug/1",
+      "get_adapters_addresses/1",
+      "get_if_entry/1",
+      "get_interface_info/1",
+      "get_ip_address_table/1",
+      "getaddrinfo/2",
+      "gethostname/0",
+      "getifaddrs/1",
+      "getnameinfo/2",
+      "getservbyname/2",
+      "getservbyport/2",
+      "if_index2name/1",
+      "if_name2index/1",
+      "if_names/0",
+      "info/0",
+      "module_info/0",
+      "module_info/1",
+      "nif_command/1",
+      "nif_get_adapters_addresses/1",
+      "nif_get_if_entry/1",
+      "nif_get_interface_info/1",
+      "nif_get_ip_address_table/1",
+      "nif_getaddrinfo/3",
+      "nif_gethostname/0",
+      "nif_getifaddrs/1",
+      "nif_getnameinfo/2",
+      "nif_getservbyname/2",
+      "nif_getservbyport/2",
+      "nif_if_index2name/1",
+      "nif_if_name2index/1",
+      "nif_if_names/0",
+      "nif_info/0",
+      "on_load/0",
+      "on_load/1",
+      "p_get/1",
+      "p_put/2"
+    ]
+  },
+  "pubkey_pem": {
+    "total": 27,
+    "equal": 24,
+    "old": 19,
+    "gained": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ]
+  },
+  "ssh_acceptor_sup": {
+    "total": 13,
+    "equal": 10,
+    "old": 9,
+    "gained": [
+      "request_ownership/2"
+    ],
+    "lost": [],
+    "changed": [
+      "request_ownership/2"
+    ]
+  },
+  "ssl_crl_hash_dir": {
+    "total": 9,
+    "equal": 7,
+    "old": 5,
+    "gained": [
+      "lookup/3",
+      "maybe_parse_pem/1"
+    ],
+    "lost": [],
+    "changed": [
+      "lookup/3",
+      "maybe_parse_pem/1"
+    ]
+  }
+}

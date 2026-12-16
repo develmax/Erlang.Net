@@ -1,0 +1,19 @@
+# Part 2180 — Resource lifetimes and ordered validation
+
+Base b12ccaa5266e57e777de3252444c45c4ded02ee2. Windows OTP 29.1.1 ad05823719d77c8faee87348ea39513d4e2f99c5. SDK 10.0.400 and .NET 10.0.11 on 2026-12-14. Compiler SHA-256 8317737D696333E71C18CF653D88278D24DF27BBC4D2770AE9BB49F1B56E811A.
+
+| Erlang.BeamCorpus --modules-file | Equal | Different | Unsupported | SourceRejected | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Part 2179 parent](initial/baseline/report.json) | 5 | 43 | 0 | 0 | 50.911 |
+| [Fresh candidates](package/byte-check.json) | 6 | 42 | 0 | 0 | 56.047 |
+| [Fresh controls](controls/byte-check.json) | 290 | 0 | 0 | 0 | 88.080 |
+
+The 48 candidates are unchanged. zlib joins the five earlier matches with no losses. All 290 controls remain byte-identical, including the first 12, original 48, subsequent 72 and three controls. prim_eval uses the assembly input. The additional 155 controls come from erts, kernel, inets, ssh, stdlib, compiler and ssl. Total 296 equal and 42 different on 338 distinct paths. 1,028 paths are outside this run, including 512 previously matching controls. The [earlier census](../part-2161-guarded-scans/census/README.md) used a different compiler.
+
+One candidate worker and two control workers used separate output paths without compilation reuse. The parent observations are from Part 2179. Independent reads checked whole bytes, lengths and hashes for every candidate and control. The [normalized function count](delta.json) rose from 792 to 808 of 1649, 0 lost. The rank-opcode-differences.eval reader reused reference decoding. [Residuals](differences.tsv) and [groups](groups.json) include extra definitions.
+
+[Windows ERTS](native/results.json) loaded both images for six pairs in separate single-scheduler VMs. The generated and installed zlib images run range checks, validator ordering, non-integer inputs and short or invalid iodata. Five fixtures exercise success, throw, exit and error paths, cleanup superseding a pending exception, callbacks, mixed keys, malformed tuples, value retention and list permutations. All exit codes and outputs agree. Both prior fixture differences are closed. The 22 instruction bodies of manager_groups and column_replies now agree after source path normalization. Additional fixture differences including label numbering remain in [diagnostic logs](initial/package/).
+
+**Native scope.** A reference-only experiment reloaded the preloaded zlib image and initialized its NIF again. The VM exited with Windows status -1073741819 on the first compression. See [original evidence](initial/probes/). No modified VM or NIF is used. The [separate round trips](native/preloaded-ok.eval) verify the running preloaded code digest against the supplied image and exercise compress, zip and gzip on empty, nested and 300,000-byte inputs. These execute the stock preloaded code only. The initial level atom fastest raised bad_compression_level and was corrected to best_speed. The first probe glob also selected a diagnostic script and was replaced by the explicit module list.
+
+The [initial test build](initial/) exposed CS0021 on enumerable operands. ElementAt preserves both assertions. The [parent regression](initial/parent-focused.json) fails on the key type. [First iteration](initial/a/report.json) matched all zlib bytes and 69/69 functions. A fixture still kept a redundant resource slot for a known return. [Second iteration](initial/b/report.json) fixes that and retains the dynamic resource slot. [Selected tests](selected-tests.txt) passed 655/655. Source layout, admission, source-plan checks and [readiness](readiness-result.json) passed. Workflow changes are checksum-only. Part 2129 remains the full regression baseline. The final connected regression and fresh 1,366-path acceptance are pending.

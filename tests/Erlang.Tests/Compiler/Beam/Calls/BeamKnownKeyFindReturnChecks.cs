@@ -15,12 +15,52 @@ internal static class BeamKnownKeyFindReturnChecks
         if (Rewrite(Fixture()) is not { } actual || !actual.AsSpan().SequenceEqual(Fixture(partitioned: true))
             || Rewrite(actual) is not null || Rewrite(Fixture(unknownImport: true)) is not null
             || Rewrite(Fixture(unknownPosition: true)) is not null || Rewrite(Fixture(sharedTupleLabel: true)) is not null
-            || Rewrite(Fixture(alternateFailure: true)) is not null)
+            || Rewrite(Fixture(alternateFailure: true)) is not null
+            || Rewrite(JoinedFixture()) is not { } joined || !joined.AsSpan().SequenceEqual(JoinedFixture(partitioned: true))
+            || Rewrite(JoinedFixture(liveX: true)) is not null)
         {
             throw new InvalidOperationException(WrongLayout);
         }
 
         return Task.CompletedTask;
+    }
+
+    private static byte[] JoinedFixture(bool partitioned = false, bool liveX = false)
+    {
+        byte[] prefix =
+        [
+            .. Start(
+                1,
+                2,
+                1,
+                2
+            ),
+            Allocate, U(1), U(2), Move, X(0), Y(0),
+            Move, X(1), X(2), Move, I(1), X(1), Line, U(1),
+            ExternalCall, U(3), U(0)
+        ];
+        byte[] source =
+        [
+            ExactEqualTest, F(3), X(0), A(2),
+            Move, A(0), X(0), Jump, F(4),
+            Label, U(3), IsTuple, F(5), X(0), TestArity, F(5), X(0), U(2),
+            GetTupleElement, X(0), U(1), Y(0), Move, Y(0), X(0),
+            Label, U(4), Move, X(0), Y(0)
+        ];
+        byte[] expected =
+        [
+            IsTuple, F(3), ExtendedTypedRegisterOperand, X(0), U(1),
+            TestArity, F(5), X(0), U(2),
+            GetTupleElement, X(0), U(1), X(0), Move, X(0), Y(0), Jump, F(4),
+            Label, U(3), Move, A(0), Y(0), Label, U(4)
+        ];
+
+        return
+        [
+            .. prefix, .. (partitioned ? expected : source),
+            TestHeap, U(0), U(liveX ? 1 : 0), Move, Y(0), X(0), Deallocate, U(1), Return,
+            Label, U(5), Line, U(2), CaseEnd, X(0), EndCode
+        ];
     }
 
     private static byte[] Fixture(

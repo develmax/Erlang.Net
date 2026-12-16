@@ -1,0 +1,11 @@
+[Path] = init:get_plain_arguments(),
+{module,net_adm} = code:load_abs(filename:rootname(Path)),
+Run = fun(F, Args) ->
+    try apply(net_adm,F,Args) of
+        V -> V
+    catch C:R -> {C,R}
+    end
+end,
+io:format("~p~n",[[Run(ping_list,[[node()]]), Run(ping_list,[[{}]]),
+                   Run(world_list,[[]]), Run(world_list,[[{},{}],silent]),Run(world_list,[wrong])]]),
+halt().

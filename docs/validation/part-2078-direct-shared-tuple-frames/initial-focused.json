@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/places-frames-on-owned-virtual-control-flow"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/places-frames-on-owned-virtual-control-flow",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Checked tuple dispatch must use a branch-local frame and the actual saved value count.\r\n   at Erlang.Tests.BeamFramePlacementChecks.\u003CCheckSharedTupleFrames\u003Eg__Check|5_0(String functionName, Byte selector, Int32 expectedWidth, \u003C\u003Ec__DisplayClass5_0\u0026) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamFramePlacementChecks.cs:line 59\r\n   at Erlang.Tests.BeamFramePlacementChecks.CheckSharedTupleFrames() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamFramePlacementChecks.cs:line 41\r\n   at Erlang.Tests.BeamFramePlacementChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamFramePlacementChecks.cs:line 20\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 3900
+    }
+  ]
+}

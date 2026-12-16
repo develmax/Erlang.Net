@@ -75,7 +75,8 @@ internal sealed partial class BeamModuleCompiler
             {
                 case Line:
                     continue;
-                case PutTuple when immediateTupleMayReplace && index == start:
+                case PutTuple when immediateTupleMayReplace && index == start
+                    && instruction.Operands.Skip(2).Any(item => item.Kind is BeamOperandParameters.X or BeamOperandParameters.Y):
                     // The replacement tuple reads all fields before it overwrites
                     // the temporary. None may read the old cons, even through a type annotation.
                     return SameProjectionRegister(instruction.Operands[0], temporary)

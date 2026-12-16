@@ -1,0 +1,228 @@
+{
+  "Partial": true,
+  "SelectedCount": 36,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/mc-exact-numeric-keys",
+    "compiler/operators/mc-filter-value-disables-prefix",
+    "compiler/operators/mc-generator-value-disables-prefix",
+    "compiler/operators/mc-safe-keys-reversed",
+    "compiler/operators/mg-reversed-iterator",
+    "compiler/operators/prefix-chained",
+    "compiler/operators/prefix-empty-list",
+    "compiler/operators/prefix-empty-string",
+    "compiler/operators/prefix-integer-list-improper-tail",
+    "compiler/operators/prefix-mismatch-fallback",
+    "compiler/operators/prefix-nested-proper-literal",
+    "compiler/operators/prefix-string-alias-suffix",
+    "compiler/operators/prefix-string-alias-whole",
+    "compiler/operators/prefix-string-suffix",
+    "compiler/operators/prefix-unicode",
+    "compiler/operators/sort-numeric-ties",
+    "compiler/operators/sort-reverse-runs",
+    "compiler/operators/stack-body-case-guard",
+    "compiler/operators/stack-body-if-guard",
+    "compiler/operators/stack-body-receive-guard",
+    "compiler/operators/stack-captured-fun-guard",
+    "compiler/operators/stack-nested-catch-guard",
+    "compiler/operators/stack-shadowed-fun-guard",
+    "compiler/operators/try-negative-float-stack-pattern",
+    "compiler/operators/try-negative-integer-stack-pattern",
+    "compiler/operators/try-parenthesized-negative-stack-pattern",
+    "compiler/operators/try-stack-body",
+    "compiler/operators/zip-alias",
+    "compiler/operators/zip-binary-utf",
+    "compiler/operators/zip-length-left",
+    "compiler/operators/zip-length-right",
+    "compiler/operators/zip-map-numeric-default",
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end"
+  ],
+  "Passed": 36,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/operators/try-stack-body",
+      "Status": "Passed",
+      "Milliseconds": 530
+    },
+    {
+      "Name": "compiler/operators/try-negative-integer-stack-pattern",
+      "Status": "Passed",
+      "Milliseconds": 86
+    },
+    {
+      "Name": "compiler/operators/try-negative-float-stack-pattern",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/try-parenthesized-negative-stack-pattern",
+      "Status": "Passed",
+      "Milliseconds": 100
+    },
+    {
+      "Name": "compiler/operators/stack-body-if-guard",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/operators/stack-body-case-guard",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/stack-captured-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/operators/stack-shadowed-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/stack-nested-catch-guard",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/stack-body-receive-guard",
+      "Status": "Passed",
+      "Milliseconds": 102
+    },
+    {
+      "Name": "compiler/operators/prefix-string-suffix",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/prefix-string-alias-whole",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/prefix-string-alias-suffix",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/prefix-integer-list-improper-tail",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/prefix-nested-proper-literal",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/prefix-empty-list",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/prefix-empty-string",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/prefix-chained",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/prefix-mismatch-fallback",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/prefix-unicode",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/mc-exact-numeric-keys",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/operators/mg-reversed-iterator",
+      "Status": "Passed",
+      "Milliseconds": 76
+    },
+    {
+      "Name": "compiler/operators/mc-safe-keys-reversed",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/mc-generator-value-disables-prefix",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/mc-filter-value-disables-prefix",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/sort-reverse-runs",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/sort-numeric-ties",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/zip-alias",
+      "Status": "Passed",
+      "Milliseconds": 58
+    },
+    {
+      "Name": "compiler/operators/zip-length-left",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/zip-length-right",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/zip-binary-utf",
+      "Status": "Passed",
+      "Milliseconds": 57
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 54
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    }
+  ]
+}

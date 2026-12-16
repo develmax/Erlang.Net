@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/plans-deferred-tuple-list-arguments"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/plans-deferred-tuple-list-arguments",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Keep the allocating result in a register and reserve one heap window for the list.\r\n   at Erlang.Tests.BeamDeferredTupleListArgumentChecks.\u003CRun\u003Eg__CheckDelayed|5_0(Object[] delayed, Byte call) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamDeferredTupleListArgumentChecks.cs:line 93\r\n   at Erlang.Tests.BeamDeferredTupleListArgumentChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamDeferredTupleListArgumentChecks.cs:line 81\r\n   at Program.\u003C\u003Ec.\u003C\u003CMain\u003E$\u003Eb__0_399() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 13110\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 2854
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[{returned,{ok,{c_module,[],
+                         {c_literal,[],fixture},
+                         [{c_var,[],{f,0}}],
+                         [],
+                         [{{c_var,[],{f,0}},
+                           {c_fun,[],[],{c_literal,[],<<255,3:2>>}}}]}}},
+ {returned,{error,{999999,core_parse,["syntax error before: ",[]]}}},
+ {returned,{error,{2,core_parse,["syntax error before: ","unknown_symbol"]}}},
+ {returned,{error,{1,core_parse,["syntax error before: ","a"]}}},
+ {error,badarg}]
+[{returned,{ok,{c_module,[],
+                         {c_literal,[],fixture},
+                         [{c_var,[],{f,0}}],
+                         [],
+                         [{{c_var,[],{f,0}},
+                           {c_fun,[],[],{c_literal,[],<<255,3:2>>}}}]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,core_parse,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok core_parse

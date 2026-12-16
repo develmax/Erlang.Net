@@ -67,13 +67,34 @@ internal sealed partial class BeamModuleCompiler
                     }
 
                     break;
+                case Expr.Tuple tuple:
+                    // Siblings can never invalidate a previously bound Erlang
+                    // variable. Do not transfer any facts between operands.
+                    foreach (var item in tuple.Items)
+                    {
+                        if (Visit(item, inherited) is bool tupleResult)
+                        {
+                            return tupleResult;
+                        }
+                    }
+
+                    break;
                 case Expr.Block block:
                     return Visit(block.Body, inherited);
                 case Expr.Call { DynamicRemote: false, Arguments: [var argument] } when walkAppendConsumer:
                     return Visit(argument, inherited);
-                case Expr.Binary { Operator: ErlangOperators.Append, Left: Expr.ListComprehension left }
-                    when walkAppendConsumer:
-                    return Visit(left, inherited);
+                case Expr.Binary { Operator: ErlangOperators.Append } append when walkAppendConsumer:
+                    return Visit(append.Left, inherited) ?? Visit(append.Right, inherited);
+                case Expr.List list when walkAppendConsumer:
+                    foreach (var element in list.Items)
+                    {
+                        if (Visit(element, inherited) is bool resultList)
+                        {
+                            return resultList;
+                        }
+                    }
+
+                    break;
             }
 
             return null;
@@ -88,6 +109,7 @@ internal sealed partial class BeamModuleCompiler
         Expr.List { Tail: null or Expr.Literal { Value: Nil } } => true,
         Expr.List { Tail: Expr.Variable tail } => proper.Contains(tail.Name),
         Expr.ListComprehension => true,
+        Expr.Call { DynamicRemote: false, Module: ListModuleNames.Module, Function: ListModuleNames.Flatten, Arguments.Count: 1 } => true,
         _ => false
     };
 }

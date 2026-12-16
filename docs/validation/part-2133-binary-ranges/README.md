@@ -1,0 +1,16 @@
+# Part 2133 — Integer list elements, binary units and numeric calls
+
+Base efa390bdaa96694e41ec5b3b57fa383dd4d43e2f. Pinned Windows OTP 29.1.1 ad05823719d77c8faee87348ea39513d4e2f99c5. Direct C# compiler SHA-256 FBB6BC75E0D8C3FE430A967C6F1090AB089BDC0EC186D89CCABE2DA0D73612E0, SDK 10.0.400, runtime 10.0.11. Local checks on 2026-12-13.
+
+| BeamCorpus --modules-file --jobs 1 | Equal | Different | Unsupported | SourceRejected | Seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Open paths](guarded/byte-check.json) | 1 | 41 | 0 | 0 | 6.111 |
+| [Previous matches](retained/byte-check.json) | 21 | 0 | 0 | 0 | 3.827 |
+
+Both sets used fresh generated directories with no compilation result cache. Manifests, receipts, compiler digest, direct comparison reports and independent physical byte comparisons are in each directory. The 21 previous matches include the initial twelve, three independent controls including prim_eval from assembly, and six previous scout gains. Added tls_bloom_filter with zero losses. Seven of the 48 Part 2129 scout files now agree.
+
+- [Normalized entries](delta.json) rose from 277 to 285 of 566 in the open set, or 364 of 645 across all 48. The rank-opcode-differences.eval reader reused unchanged reference disassemblies. [First differences](differences.tsv) and [groups](groups.json) include missing and extra bodies. All eight newly matching functions are in tls_bloom_filter. In random two bodies changed with no whole-function gain.
+- Initial [name collision](initial/first-build.log) was corrected by sharing the byte predicate. [Twelve matching bodies](initial/second/delta.json) became [thirteen](initial/ranges/delta.json) after propagating unbounded integers. Code and Type still differed. Separating contexts from captured bitstrings fixed unit flags and indices, including the resulting closure and attribute hashes. See the [two-file rerun](initial/units/report.json).
+- [Execution](native/results.json) paired the generated and original tls_bloom_filter, random and byte_ranges on Windows ERTS, one scheduler per process. Each pair loaded and returned identical output. The synthetic original used pinned erlc. Probes cover bad inputs, offsets, partial binaries, all bit positions across three bytes, recursive positions, map failures, remote calls, closure lifetimes, seed updates and rotation.
+- The [new regression failed on the parent](initial/parent-focused.json). The [explicit selection](selected-tests.txt) initially passed 800/801. [One failure](focused-155.json) expected a second float conversion. [OTP](guarded-float-original.txt) loads the folded constant and delays allocation even when div and rem have distinct divisors. The [initial output](initial/final/float-generated.txt) had an early frame. The [corrected output](guarded-float-generated.txt) preserves both divisors. Stronger opcode and runtime assertions passed in a [59/59 targeted rerun](recheck.json). All 801 now have passing evidence across the two builds. Both image lists were regenerated after the fix.
+- Layout, [admission](source-admission.json), [source plan](source-resource.json) and [raw MFA bindings](mfa.json) passed. Only hash values changed in CI files. [Readiness](readiness-result.json) retains the immutable Part 2129 full snapshot and comparison baseline. No full project gate or 1,366-file acceptance in this iteration.

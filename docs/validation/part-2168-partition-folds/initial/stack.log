@@ -1,0 +1,8 @@
+Erlang.Compiler.CompileException: Could not resolve include 'kernel/include/file.hrl'.
+   at Erlang.Compiler.BeamMacroPreprocessor.Include(List`1 form, Token terminator, String currentPath, Int32 documentEnd, String physicalParent, IncludeProvenance parent) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Syntax\BeamMacroPreprocessor.cs:line 466
+   at Erlang.Compiler.BeamMacroPreprocessor.ProcessDocument(List`1 tokens, String currentPath, IncludeProvenance provenance) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Syntax\BeamMacroPreprocessor.cs:line 162
+   at Erlang.Compiler.BeamMacroPreprocessor.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Syntax\BeamMacroPreprocessor.cs:line 87
+   at Erlang.Compiler.CodeGeneration.CompileBeamModule(String sourcePath, BeamMacroPreprocessor preprocessor, BeamReleaseBuildProfile buildProfile) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\CodeGeneration.cs:line 212
+   at Erlang.Compiler.CodeGeneration.CompileBeamModule(String source, String sourcePath) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\CodeGeneration.cs:line 159
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)

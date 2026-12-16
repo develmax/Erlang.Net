@@ -1,0 +1,31 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 2,
+    "Equal": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_lib.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_lib.erl",
+      "Detail": "Original length 11700, generated length 11688. AtU8 741-\u003E740, Code 2203-\u003E2243, FunT 100-\u003E100, Attr 67-\u003E67, Type 116-\u003E66",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\file_server.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\file_server.erl",
+      "Detail": "Original length 11764, generated length 11864. AtU8 832-\u003E832, Code 2872-\u003E2975, ImpT 544-\u003E544, ExpT 148-\u003E148, FunT 52-\u003E52, LocT 88-\u003E88, Attr 70-\u003E70, Line 166-\u003E166, Type 18-\u003E14",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\runtime_tools-2.5\\ebin\\versions.beam",
+      "Status": "Equal",
+      "Source": "lib\\runtime_tools-2.5\\src\\versions.erl",
+      "Detail": null,
+      "FirstDifferentByte": null
+    }
+  ]
+}

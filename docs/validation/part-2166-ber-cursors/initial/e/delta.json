@@ -1,0 +1,44 @@
+{
+  "PKIX1Explicit-2009": {
+    "total": 589,
+    "equal": 589,
+    "old": 573,
+    "gained": [
+      "'dec-inc-CertificateList'/2",
+      "'dec_at-emailAddress'/3",
+      "'dec_at-x520SerialNumber'/3",
+      "'dec_at-x520countryName'/3",
+      "dec_TBSCertList/2",
+      "dec_TBSCertList_revokedCertificates_SEQOF/2",
+      "dec_TBSCertificate/2",
+      "decode_constr_indef_incomplete/3",
+      "decode_constructed_incomplete/2",
+      "decode_constructed_indefinite/2",
+      "decode_incomplete2/5",
+      "decode_primitive_incomplete/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1",
+      "enc_TBSCertList/2",
+      "incomplete_choice_alt/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'dec-inc-CertificateList'/2",
+      "'dec_at-emailAddress'/3",
+      "'dec_at-x520SerialNumber'/3",
+      "'dec_at-x520countryName'/3",
+      "dec_TBSCertList/2",
+      "dec_TBSCertList_revokedCertificates_SEQOF/2",
+      "dec_TBSCertificate/2",
+      "decode_constr_indef_incomplete/3",
+      "decode_constructed_incomplete/2",
+      "decode_constructed_indefinite/2",
+      "decode_incomplete2/5",
+      "decode_primitive_incomplete/2",
+      "decode_tag/3",
+      "decode_tag_and_length/1",
+      "enc_TBSCertList/2",
+      "incomplete_choice_alt/2"
+    ]
+  }
+}

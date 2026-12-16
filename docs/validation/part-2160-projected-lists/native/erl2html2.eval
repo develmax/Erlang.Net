@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=erl2html2,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:convert([],ignored,[]),
+{error,_}=M:convert("missing_input_2160.erl","absent.html",[]),
+ok=M:convert("probe.erl","probe.html",[],"<html><body>"),
+{ok,Data}=file:read_file("probe.html"),
+{_,_}=binary:match(Data,<<"&lt;">>),
+io:format("~p~n",[erlang:md5(Data)]),
+io:format("ok ~p~n",[M]),halt().

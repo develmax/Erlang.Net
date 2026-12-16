@@ -1,0 +1,38 @@
+{
+  "ssh_agent": {
+    "total": 16,
+    "equal": 16,
+    "old": 3,
+    "gained": [
+      "add_host_key/3",
+      "add_host_key/4",
+      "decode/1",
+      "decode_keys/3",
+      "decode_signature/1",
+      "encode/1",
+      "has_key_type/2",
+      "is_host_key/4",
+      "is_host_key/5",
+      "pack/1",
+      "send/2",
+      "sign/3",
+      "user_key/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_host_key/3",
+      "add_host_key/4",
+      "decode/1",
+      "decode_keys/3",
+      "decode_signature/1",
+      "encode/1",
+      "has_key_type/2",
+      "is_host_key/4",
+      "is_host_key/5",
+      "pack/1",
+      "send/2",
+      "sign/3",
+      "user_key/2"
+    ]
+  }
+}

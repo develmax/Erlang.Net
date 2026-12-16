@@ -1,0 +1,942 @@
+{
+  "Partial": true,
+  "SelectedCount": 155,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/alias-maybe-match",
+    "compiler/operators/alias-maybe-mismatch",
+    "compiler/operators/alias-mismatch-fallback",
+    "compiler/operators/alias-nested-case",
+    "compiler/operators/alias-reversed-case",
+    "compiler/operators/alias-structural-pair",
+    "compiler/operators/alias-try-catch-stack",
+    "compiler/operators/bc-filter",
+    "compiler/operators/bc-guard-errors",
+    "compiler/operators/bc-list-source",
+    "compiler/operators/bc-no-generator",
+    "compiler/operators/bc-ordinary-filter",
+    "compiler/operators/begin-closure",
+    "compiler/operators/bg-byte-list",
+    "compiler/operators/bg-relaxed-tail",
+    "compiler/operators/bg-strict-tail",
+    "compiler/operators/bg-strict-unaligned-tail",
+    "compiler/operators/bg-strict-utf-invalid-tail",
+    "compiler/operators/bg-utf-invalid-tail",
+    "compiler/operators/block-catch-illegal-guard",
+    "compiler/operators/guard-bit-operators",
+    "compiler/operators/guard-strict-failure-alternative",
+    "compiler/operators/iterator-custom-badarity",
+    "compiler/operators/iterator-custom-empty",
+    "compiler/operators/iterator-custom-error",
+    "compiler/operators/iterator-custom-map-output",
+    "compiler/operators/iterator-custom-nonboolean",
+    "compiler/operators/iterator-custom-nonmap",
+    "compiler/operators/iterator-custom-reversed",
+    "compiler/operators/iterator-custom-single",
+    "compiler/operators/lc-alias-pattern",
+    "compiler/operators/lc-closure-capture",
+    "compiler/operators/lc-dependent-generator",
+    "compiler/operators/lc-failure-before-improper-tail",
+    "compiler/operators/lc-false-before-improper-tail",
+    "compiler/operators/lc-false-filter",
+    "compiler/operators/lc-filter-binding",
+    "compiler/operators/lc-guard-failure-skips",
+    "compiler/operators/lc-guard-nonboolean",
+    "compiler/operators/lc-improper-source",
+    "compiler/operators/lc-map-input-key",
+    "compiler/operators/lc-no-generator",
+    "compiler/operators/lc-ordered-filter",
+    "compiler/operators/lc-ordinary-fun-filter",
+    "compiler/operators/lc-remote-arithmetic-guard-failure",
+    "compiler/operators/lc-remote-operator-filter",
+    "compiler/operators/lc-shadow-earlier-generator",
+    "compiler/operators/lc-strict-filter-not-match",
+    "compiler/operators/list-conflict-after-tail-effects",
+    "compiler/operators/list-conflict-right-value",
+    "compiler/operators/list-export",
+    "compiler/operators/list-tail-export",
+    "compiler/operators/map-badkey-before-base-merge",
+    "compiler/operators/map-base-export",
+    "compiler/operators/map-base-field-conflict",
+    "compiler/operators/map-base-field-equal",
+    "compiler/operators/map-exact-after-assoc",
+    "compiler/operators/map-field-conflict",
+    "compiler/operators/map-fields-before-badmap",
+    "compiler/operators/map-fields-effect-order",
+    "compiler/operators/map-fields-export",
+    "compiler/operators/map-signed-zero-and-numeric-keys",
+    "compiler/operators/match-list-sibling-structure",
+    "compiler/operators/match-tuple-sibling-structure",
+    "compiler/operators/maybe-else-all-guards-fail",
+    "compiler/operators/maybe-else-captures-incoming",
+    "compiler/operators/maybe-else-guard-alternatives",
+    "compiler/operators/maybe-else-guard-failure",
+    "compiler/operators/maybe-list-tail-pattern",
+    "compiler/operators/maybe-map-pattern",
+    "compiler/operators/mc-closure-capture",
+    "compiler/operators/mc-filter",
+    "compiler/operators/mc-filter-value-disables-prefix",
+    "compiler/operators/mc-generator-value-disables-prefix",
+    "compiler/operators/mc-large-map",
+    "compiler/operators/mc-list",
+    "compiler/operators/mc-no-generator",
+    "compiler/operators/mc-tuple-key",
+    "compiler/operators/mg-bad-filter",
+    "compiler/operators/mg-bad-list",
+    "compiler/operators/mg-bad-map",
+    "compiler/operators/mg-default-iterator",
+    "compiler/operators/mg-filter-binding",
+    "compiler/operators/mg-follow-list",
+    "compiler/operators/mg-guard-filter",
+    "compiler/operators/mg-invalid-iterator-tail",
+    "compiler/operators/mg-key-filter",
+    "compiler/operators/mg-list-result",
+    "compiler/operators/mg-literal-key-iterator",
+    "compiler/operators/mg-map-result",
+    "compiler/operators/mg-none-iterator",
+    "compiler/operators/mg-ordered-iterator",
+    "compiler/operators/mg-ordinary-filter",
+    "compiler/operators/mg-partial-iterator",
+    "compiler/operators/mg-reversed-iterator",
+    "compiler/operators/mg-tuple-iterator",
+    "compiler/operators/mg-value-filter",
+    "compiler/operators/mi-bad-map",
+    "compiler/operators/mi-next-tuple",
+    "compiler/operators/mi-order-invalid-map",
+    "compiler/operators/prefix-empty-list",
+    "compiler/operators/prefix-integer-list-improper-tail",
+    "compiler/operators/prefix-nested-proper-literal",
+    "compiler/operators/prefix-string-alias-suffix",
+    "compiler/operators/prefix-string-alias-whole",
+    "compiler/operators/sort-badfun-empty",
+    "compiler/operators/sort-badfun-two",
+    "compiler/operators/sort-error-before-tail",
+    "compiler/operators/sort-improper-one",
+    "compiler/operators/sort-improper-two",
+    "compiler/operators/stack-body-case-guard",
+    "compiler/operators/stack-body-if-guard",
+    "compiler/operators/stack-body-receive-guard",
+    "compiler/operators/stack-captured-fun-guard",
+    "compiler/operators/stack-nested-catch-guard",
+    "compiler/operators/stack-shadowed-fun-guard",
+    "compiler/operators/try-guard-alternatives",
+    "compiler/operators/try-guard-failure-fallback",
+    "compiler/operators/try-guard-rethrow",
+    "compiler/operators/try-of-guard-fallback",
+    "compiler/operators/tuple-closure-export",
+    "compiler/operators/tuple-conflict",
+    "compiler/operators/tuple-conflict-stops-next",
+    "compiler/operators/tuple-equal-binding",
+    "compiler/operators/tuple-exact-conflict",
+    "compiler/operators/tuple-export",
+    "compiler/operators/tuple-nested-export",
+    "compiler/operators/tuple-prebound",
+    "compiler/operators/tuple-side-effect-order",
+    "compiler/operators/zip-alias",
+    "compiler/operators/zip-binary-list",
+    "compiler/operators/zip-binary-long-list-empty",
+    "compiler/operators/zip-filter",
+    "compiler/operators/zip-improper-tail",
+    "compiler/operators/zip-incoming-map-key",
+    "compiler/operators/zip-invalid-list",
+    "compiler/operators/zip-invalid-map-before-source-error",
+    "compiler/operators/zip-lists",
+    "compiler/operators/zip-map-binary",
+    "compiler/operators/zip-map-iterator",
+    "compiler/operators/zip-map-list",
+    "compiler/operators/zip-map-long",
+    "compiler/operators/zip-map-map",
+    "compiler/operators/zip-map-none",
+    "compiler/operators/zip-map-numeric-default",
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/operators/zip-map-short",
+    "compiler/operators/zip-map-strict",
+    "compiler/operators/zip-map-template",
+    "compiler/operators/zip-map-tuple-chain",
+    "compiler/operators/zip-shadow-map-key",
+    "compiler/operators/zip-strict-partial-list-first",
+    "compiler/operators/zip-zero-binary-finite-list",
+    "compiler/proplists-family-compiled-contracts",
+    "compiler/proplists/from-map-own-context-routes"
+  ],
+  "Passed": 155,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/operators/begin-closure",
+      "Status": "Passed",
+      "Milliseconds": 463
+    },
+    {
+      "Name": "compiler/operators/guard-bit-operators",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/operators/guard-strict-failure-alternative",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/tuple-export",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/operators/tuple-equal-binding",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/tuple-conflict",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/tuple-exact-conflict",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/tuple-conflict-stops-next",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/tuple-side-effect-order",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/tuple-nested-export",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/tuple-prebound",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/tuple-closure-export",
+      "Status": "Passed",
+      "Milliseconds": 73
+    },
+    {
+      "Name": "compiler/operators/list-export",
+      "Status": "Passed",
+      "Milliseconds": 79
+    },
+    {
+      "Name": "compiler/operators/list-tail-export",
+      "Status": "Passed",
+      "Milliseconds": 85
+    },
+    {
+      "Name": "compiler/operators/list-conflict-right-value",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/operators/list-conflict-after-tail-effects",
+      "Status": "Passed",
+      "Milliseconds": 62
+    },
+    {
+      "Name": "compiler/operators/map-fields-export",
+      "Status": "Passed",
+      "Milliseconds": 87
+    },
+    {
+      "Name": "compiler/operators/map-base-export",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/map-base-field-conflict",
+      "Status": "Passed",
+      "Milliseconds": 63
+    },
+    {
+      "Name": "compiler/operators/map-base-field-equal",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/map-field-conflict",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/map-exact-after-assoc",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/map-fields-before-badmap",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/map-badkey-before-base-merge",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/map-fields-effect-order",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/map-signed-zero-and-numeric-keys",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/match-tuple-sibling-structure",
+      "Status": "Passed",
+      "Milliseconds": 125
+    },
+    {
+      "Name": "compiler/operators/match-list-sibling-structure",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/operators/try-guard-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/operators/try-guard-failure-fallback",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/try-guard-rethrow",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/try-of-guard-fallback",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/stack-body-if-guard",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/stack-body-case-guard",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/stack-captured-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/operators/stack-shadowed-fun-guard",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/stack-nested-catch-guard",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/stack-body-receive-guard",
+      "Status": "Passed",
+      "Milliseconds": 89
+    },
+    {
+      "Name": "compiler/operators/maybe-else-guard-alternatives",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/maybe-else-guard-failure",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/maybe-else-all-guards-fail",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/maybe-list-tail-pattern",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/maybe-map-pattern",
+      "Status": "Passed",
+      "Milliseconds": 56
+    },
+    {
+      "Name": "compiler/operators/maybe-else-captures-incoming",
+      "Status": "Passed",
+      "Milliseconds": 93
+    },
+    {
+      "Name": "compiler/operators/alias-reversed-case",
+      "Status": "Passed",
+      "Milliseconds": 72
+    },
+    {
+      "Name": "compiler/operators/alias-nested-case",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/alias-structural-pair",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/alias-mismatch-fallback",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/operators/alias-maybe-match",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/alias-maybe-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/alias-try-catch-stack",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/prefix-string-alias-whole",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/prefix-string-alias-suffix",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/operators/prefix-integer-list-improper-tail",
+      "Status": "Passed",
+      "Milliseconds": 51
+    },
+    {
+      "Name": "compiler/operators/prefix-nested-proper-literal",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/prefix-empty-list",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/lc-ordered-filter",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/lc-no-generator",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/lc-false-filter",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/lc-guard-nonboolean",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/lc-guard-failure-skips",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/lc-ordinary-fun-filter",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/lc-strict-filter-not-match",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/lc-improper-source",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/lc-dependent-generator",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/lc-shadow-earlier-generator",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/lc-filter-binding",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/lc-alias-pattern",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/lc-map-input-key",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/lc-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/lc-failure-before-improper-tail",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/lc-false-before-improper-tail",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/lc-remote-operator-filter",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/lc-remote-arithmetic-guard-failure",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/bc-list-source",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/bc-filter",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/operators/bc-no-generator",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/bc-ordinary-filter",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/bc-guard-errors",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/bg-byte-list",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/bg-relaxed-tail",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/bg-strict-tail",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/bg-strict-unaligned-tail",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/bg-utf-invalid-tail",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/bg-strict-utf-invalid-tail",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/mc-list",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/mc-filter",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/mc-no-generator",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/mc-tuple-key",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/mg-map-result",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/mg-list-result",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/mg-key-filter",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/mg-value-filter",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/mg-bad-map",
+      "Status": "Passed",
+      "Milliseconds": 40
+    },
+    {
+      "Name": "compiler/operators/mg-bad-list",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/mg-follow-list",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/mg-guard-filter",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/mg-ordinary-filter",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/mg-bad-filter",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/mg-filter-binding",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/mg-none-iterator",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/mg-tuple-iterator",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/mg-invalid-iterator-tail",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/operators/mg-ordered-iterator",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/mg-reversed-iterator",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/mg-default-iterator",
+      "Status": "Passed",
+      "Milliseconds": 37
+    },
+    {
+      "Name": "compiler/operators/mg-partial-iterator",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/mg-literal-key-iterator",
+      "Status": "Passed",
+      "Milliseconds": 46
+    },
+    {
+      "Name": "compiler/operators/mc-closure-capture",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/mi-bad-map",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/mi-order-invalid-map",
+      "Status": "Passed",
+      "Milliseconds": 45
+    },
+    {
+      "Name": "compiler/operators/mi-next-tuple",
+      "Status": "Passed",
+      "Milliseconds": 36
+    },
+    {
+      "Name": "compiler/operators/mc-large-map",
+      "Status": "Passed",
+      "Milliseconds": 75
+    },
+    {
+      "Name": "compiler/operators/mc-generator-value-disables-prefix",
+      "Status": "Passed",
+      "Milliseconds": 50
+    },
+    {
+      "Name": "compiler/operators/mc-filter-value-disables-prefix",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/sort-badfun-empty",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/sort-badfun-two",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/operators/sort-improper-one",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/sort-improper-two",
+      "Status": "Passed",
+      "Milliseconds": 49
+    },
+    {
+      "Name": "compiler/operators/sort-error-before-tail",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-reversed",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-empty",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-single",
+      "Status": "Passed",
+      "Milliseconds": 38
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-badarity",
+      "Status": "Passed",
+      "Milliseconds": 43
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-nonmap",
+      "Status": "Passed",
+      "Milliseconds": 44
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-error",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-nonboolean",
+      "Status": "Passed",
+      "Milliseconds": 47
+    },
+    {
+      "Name": "compiler/operators/iterator-custom-map-output",
+      "Status": "Passed",
+      "Milliseconds": 41
+    },
+    {
+      "Name": "compiler/operators/zip-lists",
+      "Status": "Passed",
+      "Milliseconds": 59
+    },
+    {
+      "Name": "compiler/operators/zip-filter",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/zip-alias",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/zip-improper-tail",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/zip-invalid-list",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-binary-list",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-strict-partial-list-first",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/zip-binary-long-list-empty",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-zero-binary-finite-list",
+      "Status": "Passed",
+      "Milliseconds": 39
+    },
+    {
+      "Name": "compiler/operators/zip-map-list",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-map-map",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/zip-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 24
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-iterator",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-tuple-chain",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/zip-map-none",
+      "Status": "Passed",
+      "Milliseconds": 48
+    },
+    {
+      "Name": "compiler/operators/zip-map-short",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/zip-map-long",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-map-strict",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-invalid-map-before-source-error",
+      "Status": "Passed",
+      "Milliseconds": 25
+    },
+    {
+      "Name": "compiler/operators/zip-map-template",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-incoming-map-key",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-shadow-map-key",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/block-catch-illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/proplists-family-compiled-contracts",
+      "Status": "Passed",
+      "Milliseconds": 2062
+    },
+    {
+      "Name": "compiler/proplists/from-map-own-context-routes",
+      "Status": "Passed",
+      "Milliseconds": 156
+    }
+  ]
+}

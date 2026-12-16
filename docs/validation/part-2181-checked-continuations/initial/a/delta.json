@@ -1,0 +1,42 @@
+{
+  "wx": {
+    "total": 27,
+    "equal": 25,
+    "old": 11,
+    "gained": [
+      "batch/1",
+      "calc_level/1",
+      "create_memory/1",
+      "demo/0",
+      "equal/2",
+      "foldl/3",
+      "foldr/3",
+      "foreach/2",
+      "get_env/0",
+      "get_memory_bin/1",
+      "map/2",
+      "release_memory/1",
+      "set_debug/1",
+      "typeCast/2"
+    ],
+    "lost": [],
+    "changed": [
+      "batch/1",
+      "calc_level/1",
+      "create_memory/1",
+      "demo/0",
+      "equal/2",
+      "foldl/3",
+      "foldr/3",
+      "foreach/2",
+      "get_env/0",
+      "get_memory_bin/1",
+      "map/2",
+      "new/1",
+      "release_memory/1",
+      "retain_memory/1",
+      "set_debug/1",
+      "typeCast/2"
+    ]
+  }
+}

@@ -73,7 +73,9 @@ internal sealed partial class BeamModuleCompiler
             EmitEntryGuardPrefix(guardInputs, update.LowerGuard, unchanged);
             owner.Op(IsGreaterOrEqual, LabelTag, unchanged);
             owner.LiteralOperand(new Integer(update.Upper));
-            owner.EmitTypedRegister(1, AnyTypeBits);
+            // Term order still permits non-numbers after the lower test.
+            // The upper comparison narrows the successful path to numbers.
+            owner.EmitTypedRegister(1, AnyTypeBits, lower: update.Lower);
             BeamSourceLocation previous = location;
             owner.EmitArithmeticLine(update.Line, ref previous);
             owner.Op(GcBifTwo, LabelTag, 0);

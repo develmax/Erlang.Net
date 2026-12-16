@@ -1,0 +1,75 @@
+{
+  "disk_log_server": {
+    "total": 26,
+    "equal": 24,
+    "old": 11,
+    "gained": [
+      "'-do_all/0-lc$^0/1-0-'/1",
+      "'-do_internal_open/6-fun-0-'/3",
+      "check_pending/4",
+      "do_close/1",
+      "do_internal_open/6",
+      "do_open/3",
+      "ensure_started/0",
+      "erase_log/2",
+      "get_log_pid/1",
+      "handle_call/3",
+      "open/1",
+      "open/2",
+      "start_log/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_all/0-lc$^0/1-0-'/1",
+      "'-do_internal_open/6-fun-0-'/3",
+      "check_pending/4",
+      "do_close/1",
+      "do_internal_open/6",
+      "do_open/3",
+      "ensure_child_started/2",
+      "ensure_started/0",
+      "erase_log/2",
+      "get_log_pid/1",
+      "handle_call/3",
+      "open/1",
+      "open/2",
+      "start_log/4"
+    ]
+  },
+  "erl_anno": {
+    "total": 37,
+    "equal": 28,
+    "old": 15,
+    "gained": [
+      "column/1",
+      "end_location/1",
+      "file/1",
+      "generated/1",
+      "is_anno/1",
+      "is_anno2/2",
+      "is_filename/1",
+      "is_settable/2",
+      "is_string/1",
+      "location/1",
+      "new/1",
+      "record/1",
+      "text/1"
+    ],
+    "lost": [],
+    "changed": [
+      "column/1",
+      "end_location/1",
+      "file/1",
+      "generated/1",
+      "is_anno/1",
+      "is_anno2/2",
+      "is_filename/1",
+      "is_settable/2",
+      "is_string/1",
+      "location/1",
+      "new/1",
+      "record/1",
+      "text/1"
+    ]
+  }
+}

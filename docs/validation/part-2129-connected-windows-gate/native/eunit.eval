@@ -1,0 +1,6 @@
+[Path]=init:get_plain_arguments(),
+{module,eunit}=code:load_abs(filename:rootname(Path)),
+ok=eunit:test(fun()->ok end,[no_tty]),
+error=eunit:test(fun()->error(failed) end,[no_tty]),
+io:format("~w~n",[{loaded,positive,negative}]),
+halt().

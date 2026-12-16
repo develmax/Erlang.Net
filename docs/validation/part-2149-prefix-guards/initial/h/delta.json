@@ -1,0 +1,128 @@
+{
+  "http_util": {
+    "total": 19,
+    "equal": 19,
+    "old": 12,
+    "gained": [
+      "convert_day/1",
+      "convert_month/1",
+      "convert_netscapecookie_date/1",
+      "is_ipv6_address/1",
+      "maybe_add_brackets/2",
+      "timeout/2",
+      "timestamp/0"
+    ],
+    "lost": [],
+    "changed": [
+      "convert_day/1",
+      "convert_month/1",
+      "convert_netscapecookie_date/1",
+      "is_ipv6_address/1",
+      "maybe_add_brackets/2",
+      "timeout/2",
+      "timestamp/0"
+    ]
+  },
+  "i": {
+    "total": 45,
+    "equal": 45,
+    "old": 40,
+    "gained": [
+      "get_file/1",
+      "ia/2",
+      "ib/4",
+      "ip/1",
+      "pb_print/1"
+    ],
+    "lost": [],
+    "changed": [
+      "get_file/1",
+      "ia/2",
+      "ib/4",
+      "ip/1",
+      "pb_print/1"
+    ]
+  },
+  "pubkey_pem": {
+    "total": 27,
+    "equal": 27,
+    "old": 19,
+    "gained": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "decode_pem_entries/2",
+      "decode_pem_entry/2",
+      "encode_pem_entry/1",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "decode_pem_entries/2",
+      "decode_pem_entry/2",
+      "encode_pem_entry/1",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ]
+  },
+  "ssh_acceptor_sup": {
+    "total": 13,
+    "equal": 13,
+    "old": 9,
+    "gained": [
+      "init/1",
+      "request_ownership/2",
+      "ssh_dbg_comment/2",
+      "ssh_dbg_format/2"
+    ],
+    "lost": [],
+    "changed": [
+      "init/1",
+      "request_ownership/2",
+      "ssh_dbg_comment/2",
+      "ssh_dbg_format/2"
+    ]
+  },
+  "ssl_crl": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "'-trusted_cert_and_path/4-fun-0-'/4",
+      "find_issuer/3",
+      "search_certpath/4",
+      "trusted_cert_and_path/4",
+      "verify_crl_issuer/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-trusted_cert_and_path/4-fun-0-'/4",
+      "find_issuer/3",
+      "search_certpath/4",
+      "trusted_cert_and_path/4",
+      "verify_crl_issuer/4"
+    ]
+  },
+  "ssl_crl_hash_dir": {
+    "total": 9,
+    "equal": 9,
+    "old": 5,
+    "gained": [
+      "find_crls/6",
+      "lookup/3",
+      "maybe_parse_pem/1",
+      "select/2"
+    ],
+    "lost": [],
+    "changed": [
+      "find_crls/6",
+      "lookup/3",
+      "maybe_parse_pem/1",
+      "select/2"
+    ]
+  }
+}

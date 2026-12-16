@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=argument_slots,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[a]=M:single([{hidden,1},a]),#{first:=zero,second:=2}=M:pair(#{first=>1,second=>2}),
+io:format("ok ~p~n",[M]),halt().

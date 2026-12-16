@@ -1,0 +1,106 @@
+{
+  "beam_a": {
+    "total": 9,
+    "equal": 9,
+    "old": 6,
+    "gained": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ],
+    "lost": [],
+    "changed": [
+      "coalesce_consecutive_labels/3",
+      "rename_instr/1",
+      "rename_instrs/1"
+    ]
+  },
+  "beam_clean": {
+    "total": 23,
+    "equal": 23,
+    "old": 5,
+    "gained": [
+      "'-inlined-move_out_funs_is/1-'/1",
+      "'-module/2-lc$^0/1-0-'/1",
+      "'-module/2-lc$^0/1-2-'/3",
+      "'-module/2-lc$^1/1-1-'/1",
+      "'-rootset/3-lc$^0/1-0-'/1",
+      "add_to_work_list/2",
+      "clean_labels/1",
+      "find_all_used/3",
+      "fold_functions/2",
+      "function_renumber/3",
+      "function_replace/3",
+      "module/2",
+      "move_out_funs/1",
+      "move_out_funs_block/3",
+      "remove_lines/1",
+      "renumber_labels/3",
+      "rootset/3",
+      "update_work_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-inlined-move_out_funs_is/1-'/1",
+      "'-module/2-lc$^0/1-0-'/1",
+      "'-module/2-lc$^0/1-2-'/3",
+      "'-module/2-lc$^1/1-1-'/1",
+      "'-remove_unused/3-lc$^0/1-0-'/3",
+      "'-rootset/3-lc$^0/1-0-'/1",
+      "add_to_work_list/2",
+      "clean_labels/1",
+      "find_all_used/3",
+      "fold_functions/2",
+      "function_renumber/3",
+      "function_replace/3",
+      "make_block/1",
+      "maybe_remove_lines/2",
+      "module/2",
+      "move_out_funs/1",
+      "move_out_funs_block/3",
+      "remove_lines/1",
+      "remove_unused/3",
+      "renumber_labels/3",
+      "rootset/3",
+      "update_work_list/2"
+    ]
+  },
+  "megaco_erl_dist_encoder": {
+    "total": 22,
+    "equal": 22,
+    "old": 8,
+    "gained": [
+      "'-dmt/4-lc$^0/1-0-'/3",
+      "'-dmt1/3-lc$^1/1-0-'/3",
+      "'-encode_action_requests/3-lc$^1/1-0-'/3",
+      "decode_message/3",
+      "dm/3",
+      "dmt/4",
+      "dmt1/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3",
+      "version_of/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-dmt/4-lc$^0/1-0-'/3",
+      "'-dmt1/3-lc$^1/1-0-'/3",
+      "'-encode_action_requests/3-lc$^1/1-0-'/3",
+      "decode_message/3",
+      "dm/3",
+      "dmt/4",
+      "dmt1/3",
+      "encode_action_reply/3",
+      "encode_action_request/3",
+      "encode_action_requests/3",
+      "encode_command_request/3",
+      "encode_message/3",
+      "encode_transaction/3",
+      "version_of/2"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "beam_z": {
+    "total": 10,
+    "equal": 10,
+    "old": 5,
+    "gained": [
+      "function/1",
+      "get_list/4",
+      "remove_redundant_lines_1/2",
+      "undo_rename/1",
+      "undo_renames/1"
+    ],
+    "lost": [],
+    "changed": [
+      "function/1",
+      "get_list/4",
+      "remove_redundant_lines_1/2",
+      "undo_rename/1",
+      "undo_renames/1"
+    ]
+  },
+  "dialyzer_timing": {
+    "total": 12,
+    "equal": 10,
+    "old": 4,
+    "gained": [
+      "'-init/1-fun-0-'/0",
+      "diff/2",
+      "end_stamp/1",
+      "init/1",
+      "start_stamp/2",
+      "stop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init/1-fun-0-'/0",
+      "diff/2",
+      "end_stamp/1",
+      "init/1",
+      "start_stamp/2",
+      "stop/1"
+    ]
+  }
+}

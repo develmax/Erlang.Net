@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=mod_alias,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,{directory_index,["index"]}}=M:store({directory_index,["index"]},[]),{error,{wrong_type,_}}=M:store({directory_index,[1]},[]),
+io:format("ok ~p~n",[M]),halt().

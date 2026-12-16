@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/trims-checked-pair-return-after-last-outgoing-load"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/trims-checked-pair-return-after-last-outgoing-load",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The checked pair success may trim after its final outgoing load while preserving the fallback frame.\r\n   at Erlang.Tests.BeamCheckedPairCallReturnsChecks.VerifySourceFrames() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedPairCallReturnsChecks.cs:line 105\r\n   at Erlang.Tests.BeamCheckedPairCallReturnsChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamCheckedPairCallReturnsChecks.cs:line 28\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 1991
+    }
+  ]
+}

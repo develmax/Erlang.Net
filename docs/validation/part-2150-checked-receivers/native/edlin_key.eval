@@ -1,0 +1,15 @@
+[File]=init:get_plain_arguments(),M=edlin_key,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{insert,97,"z"}=M:get_valid_escape_key("az",none),
+{key,[31],[]}=M:get_valid_escape_key([31],none),
+{key,[127],[]}=M:get_valid_escape_key([127],none),
+{escape_prefix,meta}=M:get_valid_escape_key([27],none),
+{key,[27,91,65],[]}=M:get_valid_escape_key([27,91,65],none),
+ok=application:set_env(stdlib,shell_keymap,#{normal=>#{}}),true=is_map(M:get_key_map()),
+lists:foreach(fun(C)->case M:get_valid_escape_key([C],none) of
+{key,[C],[]} when C=<31;C=:=127 ->ok;
+{escape_prefix,meta} when C=:=27->ok;
+{insert,C,[]} when C>=32,C=/=127->ok end end,lists:seq(0,255)),
+io:format("ok ~p~n",[M]),halt().

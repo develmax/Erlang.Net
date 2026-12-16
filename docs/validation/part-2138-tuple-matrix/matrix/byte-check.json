@@ -1,0 +1,210 @@
+[
+  {
+    "beam": "lib\\asn1-5.5.2\\ebin\\asn1ct_pretty_format.beam",
+    "equal": false,
+    "referenceBytes": 6264,
+    "generatedBytes": 6532,
+    "referenceSha256": "116992165809a225ec42a9e4284733970505aca24cf1f31fbc20dad5424ae071",
+    "generatedSha256": "92a37fc2b7c99b0cc570a0636667a98843e54b8ea6a9c4726a5ee6ab6a61d6b9"
+  },
+  {
+    "beam": "lib\\common_test-1.31.2\\proper_ext\\ct_proper_ext.beam",
+    "equal": false,
+    "referenceBytes": 7568,
+    "generatedBytes": 7508,
+    "referenceSha256": "29e2f3fc49f293ce91e739f267c8b025a25e8dff4d4edd08c05ae5b32200633a",
+    "generatedSha256": "a3f7d48e08dcd40ff4e15d28bc524fbcb72b23417f64e42f0021fd16b5134657"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_flatten.beam",
+    "equal": true,
+    "referenceBytes": 5480,
+    "generatedBytes": 5480,
+    "referenceSha256": "4c9ba7b55d71be71cb990df7ada1318b4a97c9c0c22daa264b0715b6aa9bfc46",
+    "generatedSha256": "4c9ba7b55d71be71cb990df7ada1318b4a97c9c0c22daa264b0715b6aa9bfc46"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\beam_z.beam",
+    "equal": false,
+    "referenceBytes": 7536,
+    "generatedBytes": 7940,
+    "referenceSha256": "3321b5c5650585f52336bc9cebaf378ce2903812fcad8702a19301eeddce56ca",
+    "generatedSha256": "6e11ceebccf03fb908d3f974fb2da394893e781eb590be8f6e0c241485a8684a"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\sys_core_bsm.beam",
+    "equal": true,
+    "referenceBytes": 7040,
+    "generatedBytes": 7040,
+    "referenceSha256": "4f9c206973fce6b275f56feb91fc49be012298ff665930d71c7498d4c76f2280",
+    "generatedSha256": "4f9c206973fce6b275f56feb91fc49be012298ff665930d71c7498d4c76f2280"
+  },
+  {
+    "beam": "lib\\compiler-10.0.6\\ebin\\sys_pre_attributes.beam",
+    "equal": false,
+    "referenceBytes": 7312,
+    "generatedBytes": 7816,
+    "referenceSha256": "38ad012a44977e9f654a9e0b40345100494808711c398a4268b17a0cc1b30cbd",
+    "generatedSha256": "a6813bd5029629a0ee4a3eadebf9e1a026aef10a831cfb0cf038525582b15520"
+  },
+  {
+    "beam": "lib\\debugger-7.0\\ebin\\dbg_wx_winman.beam",
+    "equal": false,
+    "referenceBytes": 7564,
+    "generatedBytes": 7744,
+    "referenceSha256": "fd2989f7f4d8b711d287a3c26f78cf54695f5b7a73d3d75882b7f59912a34567",
+    "generatedSha256": "d9f45560e2311cb94945ac8aef0e4202f8514debe48d539866ca8cadda6752cd"
+  },
+  {
+    "beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_timing.beam",
+    "equal": false,
+    "referenceBytes": 6020,
+    "generatedBytes": 6064,
+    "referenceSha256": "7318dc8d9870ed6be7539abe4db3eed319c91822ea96426ecafdacb6d27ca01a",
+    "generatedSha256": "b69680bc3c731652e7c903585b615bd4b2a4a655cc64350dc3b4b2a49fada0ab"
+  },
+  {
+    "beam": "lib\\edoc-1.5\\ebin\\edoc_cli.beam",
+    "equal": true,
+    "referenceBytes": 7548,
+    "generatedBytes": 7548,
+    "referenceSha256": "f118dda062a54e8486c978599e5b0b5a25fafa3da4024a9682975f803e9cccc2",
+    "generatedSha256": "f118dda062a54e8486c978599e5b0b5a25fafa3da4024a9682975f803e9cccc2"
+  },
+  {
+    "beam": "lib\\edoc-1.5\\ebin\\edoc_doclet_chunks.beam",
+    "equal": false,
+    "referenceBytes": 7280,
+    "generatedBytes": 7396,
+    "referenceSha256": "57b86a6a2bb243df07062000c6422e6db1fc9400df652cb0b9005ed12bef0d00",
+    "generatedSha256": "cbbf6beddfda97a9f1b555917a60788b40ff16ef0b7288db7d69e8d34b5969ce"
+  },
+  {
+    "beam": "lib\\edoc-1.5\\ebin\\edoc_run.beam",
+    "equal": true,
+    "referenceBytes": 6056,
+    "generatedBytes": 6056,
+    "referenceSha256": "ad7a583e302ca8eedac36f954c4ccd1973e6e0507121911cd12917a66ec703a3",
+    "generatedSha256": "ad7a583e302ca8eedac36f954c4ccd1973e6e0507121911cd12917a66ec703a3"
+  },
+  {
+    "beam": "lib\\erts-17.1\\ebin\\erts_literal_area_collector.beam",
+    "equal": false,
+    "referenceBytes": 6600,
+    "generatedBytes": 6780,
+    "referenceSha256": "e5912d848cef6599dbe539804aa814b9c1ad141a76600f74ef219b03c4a1d3b6",
+    "generatedSha256": "f3b3cbadbf55f9e1548ac81ceacad97aa64675dfde8f9a6028cb73c80d3bc490"
+  },
+  {
+    "beam": "lib\\eunit-2.11\\ebin\\eunit_serial.beam",
+    "equal": true,
+    "referenceBytes": 6976,
+    "generatedBytes": 6976,
+    "referenceSha256": "bab078ce622efb097629b27615827ab30450b7d58429fb007a7713373db150ec",
+    "generatedSha256": "bab078ce622efb097629b27615827ab30450b7d58429fb007a7713373db150ec"
+  },
+  {
+    "beam": "lib\\eunit-2.11\\ebin\\eunit_tests.beam",
+    "equal": true,
+    "referenceBytes": 6060,
+    "generatedBytes": 6060,
+    "referenceSha256": "9efb45a57ca090c2b988a5c23c79bb04eac543a1f1d4727e65e374ad24406cb9",
+    "generatedSha256": "9efb45a57ca090c2b988a5c23c79bb04eac543a1f1d4727e65e374ad24406cb9"
+  },
+  {
+    "beam": "lib\\inets-9.8\\ebin\\mod_get.beam",
+    "equal": true,
+    "referenceBytes": 6256,
+    "generatedBytes": 6256,
+    "referenceSha256": "13dc26d2325cfd7066f7cf0a16a2302d990793efa83534354384cfa72fa140c8",
+    "generatedSha256": "13dc26d2325cfd7066f7cf0a16a2302d990793efa83534354384cfa72fa140c8"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\inet_hosts.beam",
+    "equal": true,
+    "referenceBytes": 5356,
+    "generatedBytes": 5356,
+    "referenceSha256": "b7d360cce413ce5b61368c48a6867ef5647094b94434a0beb4595e5ef3c5aa67",
+    "generatedSha256": "b7d360cce413ce5b61368c48a6867ef5647094b94434a0beb4595e5ef3c5aa67"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\kernel_config.beam",
+    "equal": false,
+    "referenceBytes": 6976,
+    "generatedBytes": 7104,
+    "referenceSha256": "1fe9fb261e553bc69592464f21169fd3eba9265bf95b18f41f091ea52b497f64",
+    "generatedSha256": "235742a3c72076fc461701b98181fc3036061acbabd917d260be1cc85bd944fa"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\kernel_refc.beam",
+    "equal": true,
+    "referenceBytes": 5948,
+    "generatedBytes": 5948,
+    "referenceSha256": "9233a3a5b9d6de3dadc175beb0b60d732addb3a31fd717472e4cbe8e22daea3b",
+    "generatedSha256": "9233a3a5b9d6de3dadc175beb0b60d732addb3a31fd717472e4cbe8e22daea3b"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\logger_backend.beam",
+    "equal": false,
+    "referenceBytes": 6824,
+    "generatedBytes": 7668,
+    "referenceSha256": "5640af0afa2f27d470f272ff8ef63ded5c70b128834891cc85de458950be59df",
+    "generatedSha256": "409c76c762564a898533f62bee3012fae4a4f1ed08dda30b8cb855edb4863f11"
+  },
+  {
+    "beam": "lib\\kernel-11.0.4\\ebin\\logger_filters.beam",
+    "equal": false,
+    "referenceBytes": 7544,
+    "generatedBytes": 7932,
+    "referenceSha256": "04f0dd356a31546c22bd037515bf7cca8814b140d1e6583215f3fc4a6e3db971",
+    "generatedSha256": "6e026c54ed48243396c7743113c53816d5f5384dec626845ccc926d93a748ec3"
+  },
+  {
+    "beam": "lib\\observer-2.19\\ebin\\etop_tr.beam",
+    "equal": false,
+    "referenceBytes": 7420,
+    "generatedBytes": 7428,
+    "referenceSha256": "454dc6de72aa990245a19bf0dcfd1c961820deeed9121c5e02777bfd1d12b02b",
+    "generatedSha256": "742c35bb420e02573f3cfa6038f9be276eaed3a54256397e4f5df7094f1c2648"
+  },
+  {
+    "beam": "lib\\sasl-4.4\\ebin\\format_lib_supp.beam",
+    "equal": false,
+    "referenceBytes": 6152,
+    "generatedBytes": 6168,
+    "referenceSha256": "f31548003bccc438127818e6a92d050b98f577514c6412334481c9ddfb1b9e57",
+    "generatedSha256": "df01d850dc82ab7da376e0360e91d1b068a0f838cde74b9937f185dac558d379"
+  },
+  {
+    "beam": "lib\\snmp-5.20.5\\ebin\\snmp_shadow_table.beam",
+    "equal": false,
+    "referenceBytes": 7384,
+    "generatedBytes": 7484,
+    "referenceSha256": "d6e4025b2c34e4dc8315df543fe66b414e57b418963b2d6eb69c8afd9ff3f8ce",
+    "generatedSha256": "ed02206a41364a9b0410e01c20c8f54eb3ad43e52ab009fbbb2ff67761528c22"
+  },
+  {
+    "beam": "lib\\ssh-6.0.6\\ebin\\ssh_app.beam",
+    "equal": false,
+    "referenceBytes": 6220,
+    "generatedBytes": 6464,
+    "referenceSha256": "4f6d49c2fe56ecd54915e09f6b9314d44047da9e17f1e98d4d6836d5be91181f",
+    "generatedSha256": "3d9b922e52d43d7a1952d3e8a3b353b5b8f92fa8017f88f064d30edf6b8ad859"
+  },
+  {
+    "beam": "lib\\tools-4.2.3\\ebin\\xref_scanner.beam",
+    "equal": false,
+    "referenceBytes": 6324,
+    "generatedBytes": 6396,
+    "referenceSha256": "f4255e3dfd2f2e575a955db60a761b440f0a35a434707cb3cd0c5b22fb66ff9a",
+    "generatedSha256": "5052ef51342ef99da79cf937c1a40be42a8ad1f31abd59bd78340708a1791994"
+  },
+  {
+    "beam": "lib\\xmerl-2.2\\ebin\\xmerl_simple.beam",
+    "equal": true,
+    "referenceBytes": 6584,
+    "generatedBytes": 6584,
+    "referenceSha256": "15f93c1cf5f1d7b8a47e8e09d91def0e6ef3dfb6db229046e3bfe2a1e6686f2f",
+    "generatedSha256": "15f93c1cf5f1d7b8a47e8e09d91def0e6ef3dfb6db229046e3bfe2a1e6686f2f"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\sasl-4.4\\ebin\\format_lib_supp.beam",
+      "Status": "Different",
+      "Source": "lib\\sasl-4.4\\src\\format_lib_supp.erl",
+      "Detail": "Original length 6152, generated length 6140. Code 1376-\u003E1376, Attr 39-\u003E39, Type 22-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssh-6.0.6\\ebin\\ssh_app.beam",
+      "Status": "Different",
+      "Source": "lib\\ssh-6.0.6\\src\\ssh_app.erl",
+      "Detail": "Original length 6220, generated length 6476. AtU8 467-\u003E489, Code 1109-\u003E1321, ImpT 124-\u003E148, ExpT 64-\u003E64, FunT 52-\u003E52, LitT 441-\u003E441, LocT 100-\u003E100, Attr 102-\u003E102, Line 66-\u003E68, Type 16-\u003E12",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

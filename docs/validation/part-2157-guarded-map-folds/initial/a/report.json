@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\inets.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\inets_app\\inets.erl",
+      "Detail": "Original length 15104, generated length 15316. AtU8 945-\u003E945, Code 2922-\u003E3141, ImpT 364-\u003E364, ExpT 232-\u003E232, FunT 76-\u003E76, LitT 514-\u003E508, LocT 208-\u003E208, Attr 62-\u003E62, Line 222-\u003E222, Type 20-\u003E20",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\raw_file_io_inflate.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\raw_file_io_inflate.erl",
+      "Detail": "Original length 14172, generated length 14828. AtU8 800-\u003E803, Code 3392-\u003E4020, ImpT 268-\u003E280, ExpT 100-\u003E100, FunT 148-\u003E148, LitT 260-\u003E292, LocT 184-\u003E184, Attr 69-\u003E69, Line 158-\u003E160, Type 55-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_acm.beam",
+      "Status": "Different",
+      "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa_acm.erl",
+      "Detail": "Original length 12924, generated length 12984. AtU8 921-\u003E917, Code 2287-\u003E2388, ImpT 196-\u003E184, ExpT 112-\u003E112, LocT 112-\u003E112, Attr 113-\u003E113, Line 126-\u003E126, Type 34-\u003E12",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

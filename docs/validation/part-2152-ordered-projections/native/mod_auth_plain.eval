@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=mod_auth_plain,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+T=ets:new(users,[set]),Data=[{auth_user_file,T}],
+{error,no_such_user}=M:get_user(Data,u),
+true=ets:insert(T,{u,p,d}),{ok,{httpd_user,u,p,d}}=M:get_user(Data,u),
+{ok,[u]}=M:list_users(Data),
+true=ets:insert(T,{u,p}),{error,no_such_user}=M:get_user(Data,u),
+io:format("ok ~p~n",[M]),halt().

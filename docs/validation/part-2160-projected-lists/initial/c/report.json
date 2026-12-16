@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\erl2html2.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\erl2html2.erl",
+      "Detail": "Original length 13520, generated length 13676. AtU8 717-\u003E720, Code 3271-\u003E3421, ImpT 376-\u003E388, ExpT 52-\u003E52, FunT 28-\u003E28, LocT 220-\u003E220, Attr 39-\u003E39, Line 174-\u003E178, Type 66-\u003E54",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\data_publisher.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\data_publisher.erl",
+      "Detail": "Original length 16488, generated length 16808. AtU8 891-\u003E891, Code 3598-\u003E3920, ImpT 256-\u003E256, ExpT 184-\u003E184, LocT 112-\u003E112, Attr 39-\u003E39, Line 160-\u003E160, Type 36-\u003E36",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\observer-2.19\\ebin\\etop_txt.beam",
+      "Status": "Different",
+      "Source": "lib\\observer-2.19\\src\\etop_txt.erl",
+      "Detail": "Original length 14216, generated length 14256. AtU8 584-\u003E584, Code 3580-\u003E3620, ImpT 268-\u003E268, ExpT 76-\u003E76, FunT 28-\u003E28, LocT 184-\u003E184, Attr 78-\u003E78, Line 182-\u003E182",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

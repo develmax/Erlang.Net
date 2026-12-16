@@ -1,0 +1,78 @@
+{
+  "edoc_cli": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "parse_args/1"
+    ]
+  },
+  "edoc_doclet_chunks": {
+    "total": 11,
+    "equal": 6,
+    "old": 5,
+    "gained": [
+      "run/2"
+    ],
+    "lost": [],
+    "changed": [
+      "run/2"
+    ]
+  },
+  "edoc_run": {
+    "total": 17,
+    "equal": 15,
+    "old": 10,
+    "gained": [
+      "'-application/1-fun-0-'/1",
+      "'-file/1-fun-0-'/1",
+      "'-files/1-fun-0-'/1",
+      "'-toc/1-fun-0-'/1",
+      "parse_args/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-application/1-fun-0-'/1",
+      "'-file/1-fun-0-'/1",
+      "'-files/1-fun-0-'/1",
+      "'-toc/1-fun-0-'/1",
+      "parse_args/1"
+    ]
+  },
+  "eunit_tests": {
+    "total": 14,
+    "equal": 14,
+    "old": 4,
+    "gained": [
+      "'-if_test_/0-fun-1-'/0",
+      "'-if_test_/0-fun-3-'/0",
+      "'-let_test/0-fun-0-'/1",
+      "'-matches_test_/0-fun-1-'/0",
+      "'-matches_test_/0-fun-3-'/0",
+      "get_output_test/0",
+      "if_test_/0",
+      "let_test/0",
+      "matches_test_/0",
+      "under_eunit_test/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_output_test/0-fun-0-'/0",
+      "'-get_output_test/0-fun-1-'/0",
+      "'-if_test_/0-fun-1-'/0",
+      "'-if_test_/0-fun-3-'/0",
+      "'-let_test/0-fun-0-'/1",
+      "'-let_test/0-fun-1-'/0",
+      "'-matches_test_/0-fun-1-'/0",
+      "'-matches_test_/0-fun-3-'/0",
+      "'-under_eunit_test/0-fun-0-'/0",
+      "get_output_test/0",
+      "if_test_/0",
+      "let_test/0",
+      "matches_test_/0",
+      "under_eunit_test/0"
+    ]
+  }
+}

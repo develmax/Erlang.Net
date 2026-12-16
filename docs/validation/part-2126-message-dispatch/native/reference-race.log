@@ -1,0 +1,37 @@
+Error! Failed to eval: [Path]=init:get_plain_arguments(),
+true=code:unstick_mod(diameter_etcp),
+{module,diameter_etcp}=code:load_abs(filename:rootname(Path)),
+spawn(fun()->timer:sleep(8000),halt(9) end),
+ok=logger:set_primary_config(level,emergency),
+{ok,_}=application:ensure_all_started(diameter),
+diameter_etcp_sup:start(),
+Self=self(),
+{ok,L}=diameter_etcp:listen(1234,[{ip,local}]),
+{error,refused}=diameter_etcp:connect(local,1234,[]),
+Self ! sentinel,
+
+Try=fun F(0)->exit(retries);
+        F(N)->case diameter_etcp:connect(local,1234,[]) of
+            {error,refused}->timer:sleep(10), F(N-1);
+            {ok,C}->Self!{client,C},receive stop->ok end
+        end end,
+Owner=spawn(fun()-> Try(50) end),
+{ok,A}=diameter_etcp:accept(L),
+B=receive {client,P}->P after 2000->exit(client) end,
+ok=diameter_etcp:send(B,<<"ok">>),
+receive {tcp,A,<<"ok">>}->ok after 2000->exit(data) end,
+ok=diameter_etcp:close(B),
+receive {tcp_closed,A}->ok after 2000->exit(closed) end,
+receive sentinel->ok after 0->exit(lost) end,
+Owner ! stop,
+{noreply,{listener,[Self]}}=diameter_etcp:handle_info({accept,Self},{listener,[]}),
+{noreply,{listener,[]}}=diameter_etcp:handle_info({connect,Self},{listener,[]}),
+receive {refused,Self}->ok after 100->exit(refuse) end,
+{error,function_clause}=try diameter_etcp:handle_info({invalid,ok},{connection,Self,Self}) catch C0:R0->{C0,R0} end,
+io:format("~p~n",[{loaded,listen,refused,accept,connect,send,close,selective,dispatch,invalid}]),
+halt().
+
+
+Runtime terminating during boot ({{badmatch,{error,noproc}},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/message-dispatch-2126/reference.dump...done

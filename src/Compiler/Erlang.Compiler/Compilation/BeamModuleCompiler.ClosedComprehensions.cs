@@ -14,7 +14,19 @@ internal sealed partial class BeamModuleCompiler
         for (int index = 0; index < functions.Count; index++)
         {
             var function = functions[index];
-            if ((ExtractMapIteratorPairs(function, locations[index], declared)
+            if ((GeneralEmitter.ExtractDiscardedCursorEffect(
+                this,
+                function,
+                locations[index],
+                declared
+            )
+                ?? GeneralEmitter.ExtractGuardedProjectionLoop(
+                    this,
+                    function,
+                    locations[index],
+                    declared
+                )
+                ?? ExtractMapIteratorPairs(function, locations[index], declared)
                 ?? ExtractMapIteratorListProjection(function, locations[index], declared)) is { } iterator)
             {
                 rewritten[index] = iterator.Parent;
@@ -51,7 +63,34 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            if ((ExtractNestedListGenerators(function, locations[index], declared)
+            if ((GeneralEmitter.ExtractCheckedMapIteratorEffects(
+                this,
+                function,
+                locations[index],
+                declared
+            )
+                ?? GeneralEmitter.ExtractMappedCallbackProduct(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
+                ?? GeneralEmitter.ExtractPairedMaps(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
+                ?? GeneralEmitter.ExtractCursorPairs(
+                    this,
+                    function,
+                    locations[index],
+                    declared,
+                    localFunctions
+                )
+                ?? ExtractNestedListGenerators(function, locations[index], declared)
                 ?? ExtractRecursiveListGenerators(
                     function,
                     locations[index],
@@ -237,6 +276,10 @@ internal sealed partial class BeamModuleCompiler
             helpers.Add((helper, location));
         }
 
+        // A failure stub from inlining belongs to the enclosing module.
+        // Once there are also lifted generators, route both kinds through
+        // the definition boundaries even if no generator captures a fun.
+        hasMixedRecursiveDefinitions |= recursiveDefinitionOrder.Count != 0 && functions.Any(function => function.IsInlineFailure);
         OrderStandaloneComprehensionsWithClosures(functions, helpers);
         if (hasMixedRecursiveDefinitions)
         {

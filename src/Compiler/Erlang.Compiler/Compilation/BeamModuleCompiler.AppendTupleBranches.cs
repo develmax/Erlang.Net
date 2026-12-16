@@ -6,6 +6,183 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitConvertedPair(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom first }, Pattern.Variable input, Pattern.Variable payload],
+                    Body: Expr.Case
+                    {
+                        Value: Expr.Call { Arguments: [Expr.Variable arg] } normalize,
+                        Clauses: [
+                        { Guard: null, Patterns: [Pattern.Literal test], Body: Expr.Literal result },
+                        {
+                            Guard: null, Patterns: [Pattern.Variable key], Body: Expr.Sequence
+                            {
+                                Items: [
+                                Expr.Match { Pattern: Pattern.Variable converted, Value: Expr.Call transform },
+                                Expr.Tuple
+                                {
+                                    Items: [Expr.Binary
+                                    {
+                                        Operator: ErlangOperators.Append, Left: Expr.Literal prefix,
+                                        Right: Expr.Variable mapped
+                                    } append, Expr.Variable forwarded]
+                                }]
+                            }
+                        }]
+                    }
+                },
+                {
+                    Guard: null, Patterns: [Pattern.Literal { Value: Atom second }, Pattern.Variable source, Pattern.Variable data],
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                        Expr.Call { DynamicRemote: false, Function: AutoImportNames.ListToExistingAtom, Arguments: [Expr.Variable checkedName] } check,
+                        Expr.Match { Pattern: Pattern.Variable temporary, Value: Expr.Call replace },
+                        Expr.Match { Pattern: Pattern.Variable name, Value: Expr.Call { Arguments: [Expr.Variable intermediate] } lower },
+                        Expr.Tuple
+                        {
+                            Items: [Expr.Call
+                            {
+                                Arguments: [Expr.Binary
+                                {
+                                    Operator: ErlangOperators.Append,
+                                    Left: Expr.Literal start, Right: Expr.Variable suffix
+                                } join]
+                            } finish, Expr.Variable last]
+                        }]
+                    }
+                }]
+                || first.Equals(second) || !DistinctBindings(
+                    input,
+                    payload,
+                    key,
+                    converted
+                ) || !DistinctBindings(
+                    source,
+                    data,
+                    temporary,
+                    name
+                )
+                || arg.Name != input.Name || mapped.Name != converted.Name || forwarded.Name != payload.Name
+                || checkedName.Name != source.Name || intermediate.Name != temporary.Name || suffix.Name != name.Name || last.Name != data.Name
+                || !owner.ResolvesErlangBif(check) || !TryResolveOrdinaryCallTarget(normalize, out _)
+                || !TryResolveOrdinaryCallTarget(lower, out _) || !TryResolveOrdinaryCallTarget(finish, out _)
+                || ReadConstantTransform(transform, key) is not { } direct || ReadConstantTransform(replace, source) is not { } saved)
+            {
+                return false;
+            }
+
+            int primary = Label();
+            int other = Label();
+            int remap = Label();
+            EmitAtomMatrixSelection(
+                0,
+                failure,
+                new[] { (Key: first, Target: primary), (Key: second, Target: other) }
+                .OrderBy(pair => pair.Key, Comparer<Atom>.Create(CompareAtoms))
+            );
+            Mark(other);
+            EmitFrameAllocation(3, 2);
+            SaveOutgoingX(2, 0);
+            SaveOutgoingX(1, 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            var at = EmitBranchCall(check, location);
+            owner.EmitConstant(saved.Second, 2);
+            owner.EmitConstant(saved.First, 1);
+            owner.EmitConstant(saved.Last, 3);
+            ReloadOutgoingY(1, 0);
+            owner.MoveRegister(
+                YRegisterTag,
+                0,
+                YRegisterTag,
+                1
+            );
+            TrimConsumedInput(1);
+            at = EmitBranchCall(replace, at);
+            at = EmitBranchCall(lower, at);
+            Complete(
+                start,
+                join,
+                at,
+                finish
+            );
+            Mark(primary);
+            EmitFrameAllocation(3, 1);
+            SaveOutgoingX(2, 0);
+            owner.MoveRegister(
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            at = EmitBranchCall(normalize, location);
+            owner.Op(ExactEqualTest, LabelTag, remap);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(test.Value);
+            owner.EmitConstant(result.Value, 0);
+            owner.EmitFrameReturn(1);
+            Mark(remap);
+            owner.EmitConstant(direct.Second, 2);
+            owner.EmitConstant(direct.Last, 3);
+            owner.EmitConstant(direct.First, 1);
+            at = EmitBranchCall(transform, at);
+            Complete(
+                prefix,
+                append,
+                at,
+                null
+            );
+
+            return true;
+
+            void Complete(
+                Expr.Literal literal,
+                Expr.Binary operation,
+                BeamSourceLocation previous,
+                Expr.Call? conversion
+            )
+            {
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(literal.Value, 0);
+                owner.EmitArithmeticLine(operation.SourceLine, ref previous);
+                EmitAppend();
+                if (conversion is not null)
+                {
+                    EmitBranchCall(conversion, previous);
+                }
+
+                EmitOwnedRecordHeap(3, 1);
+                owner.EmitTupleHeader(XRegisterTag, 2);
+                owner.Operand(XRegisterTag, 0);
+                owner.Operand(YRegisterTag, 0);
+                owner.EmitFrameReturn(1);
+            }
+        }
+
+        private (Term First, Term Second, Term Last)? ReadConstantTransform(Expr.Call call, Pattern.Variable input)
+        {
+            if (call.Arguments is not [Expr.Variable argument, Expr.Literal first, Expr.Literal second, var options]
+                || input.Name != argument.Name || !TryFoldSourceConstant(options, out var literal)
+                || !TryResolveOrdinaryCallTarget(call, out _))
+            {
+                return null;
+            }
+
+            return (first.Value, second.Value, literal);
+        }
+
         private bool TryEmitAppendTupleBranches(FunctionDefinition function)
         {
             if (function.Clauses is not [

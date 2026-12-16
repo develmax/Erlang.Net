@@ -130,12 +130,8 @@ internal sealed partial class BeamModuleCompiler
             owner.EmitArithmeticLine(binary.SourceLine, ref previous);
             if (binary.Operator == ErlangOperators.Divide)
             {
-                owner.instructions.WriteByte(FloatConvert);
-                EmitOperand(binary.Left);
-                EmitFloatRegister(0);
-                owner.instructions.WriteByte(FloatConvert);
-                EmitOperand(binary.Right);
-                EmitFloatRegister(1);
+                EmitDivisionInput(binary.Left, 0, () => EmitOperand(binary.Left));
+                EmitDivisionInput(binary.Right, 1, () => EmitOperand(binary.Right));
                 EmitFloatDivisionResult(live: 0, destination: 0);
 
                 return;
@@ -481,6 +477,38 @@ internal sealed partial class BeamModuleCompiler
 
         private bool TryEmitDirectArithmetic(FunctionDefinition function)
         {
+            if (TryEmitEntryDivisionConditional(function))
+            {
+                return true;
+            }
+
+            if (!owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
+                && function.Clauses is
+                [
+                {
+                    Guard: null,
+                    Body: Expr.If
+                    {
+                        Clauses: [var acceptedArm, { Guard: Expr.Literal { Value: Atom { Name: "true" } }, Body: Expr.Literal fallbackArm }]
+                    }
+                } conditional
+                ]
+                && ReadEntryArithmetic(acceptedArm with { Patterns = conditional.Patterns }) is { } direct)
+            {
+                int rejectedArm = Label();
+                foreach (Expr.Binary comparison in direct.Tests)
+                {
+                    EmitEntryComparison(conditional, comparison, rejectedArm);
+                }
+
+                EmitEntryArithmeticReturn(conditional, direct.Arithmetic);
+                Mark(rejectedArm);
+                owner.EmitConstant(fallbackArm.Value, 0);
+                owner.instructions.WriteByte(Return);
+
+                return true;
+            }
+
             if (function.Clauses is [{ Guard: null } clause] && HasUnconditionalParameters(clause))
             {
                 Expr[]? operands = clause.Body switch

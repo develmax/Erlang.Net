@@ -1,0 +1,110 @@
+{
+  "reltool": {
+    "total": 27,
+    "equal": 24,
+    "old": 13,
+    "gained": [
+      "'-apply_fun/3-lc$^0/1-0-'/1",
+      "create_target/2",
+      "get_config/3",
+      "get_rel/2",
+      "get_script/2",
+      "get_server/1",
+      "get_status/1",
+      "get_target_spec/1",
+      "start/1",
+      "start_link/1",
+      "start_server/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-apply_fun/3-lc$^0/1-0-'/1",
+      "create_target/2",
+      "get_config/3",
+      "get_rel/2",
+      "get_script/2",
+      "get_server/1",
+      "get_status/1",
+      "get_target_spec/1",
+      "start/1",
+      "start_link/1",
+      "start_server/1"
+    ]
+  },
+  "snmpm_conf": {
+    "total": 51,
+    "equal": 47,
+    "old": 25,
+    "gained": [
+      "agents_entry/12",
+      "append_agents_config/2",
+      "append_manager_config/2",
+      "append_users_config/2",
+      "append_usm_config/2",
+      "check_agent_config/2",
+      "check_ok/1",
+      "check_user_config/2",
+      "check_usm_user_config/2",
+      "do_write_agents_conf/2",
+      "do_write_manager_conf/2",
+      "do_write_users_conf/2",
+      "do_write_usm_conf/2",
+      "header/0",
+      "read_agents_config/1",
+      "read_manager_config/1",
+      "read_users_config/1",
+      "read_usm_config/1",
+      "write_agents_config/3",
+      "write_manager_config/3",
+      "write_users_config/3",
+      "write_usm_config/3"
+    ],
+    "lost": [],
+    "changed": [
+      "agents_entry/12",
+      "append_agents_config/2",
+      "append_manager_config/2",
+      "append_users_config/2",
+      "append_usm_config/2",
+      "check_agent_config/2",
+      "check_ok/1",
+      "check_user_config/2",
+      "check_usm_user_config/2",
+      "do_write_agents_conf/2",
+      "do_write_manager_conf/2",
+      "do_write_users_conf/2",
+      "do_write_usm_conf/2",
+      "header/0",
+      "read_agents_config/1",
+      "read_manager_config/1",
+      "read_users_config/1",
+      "read_usm_config/1",
+      "write_agents_config/3",
+      "write_manager_config/3",
+      "write_users_config/3",
+      "write_usm_config/3"
+    ]
+  },
+  "ssl_session": {
+    "total": 18,
+    "equal": 11,
+    "old": 5,
+    "gained": [
+      "is_new/2",
+      "is_owncert/2",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "valid_session/2"
+    ],
+    "lost": [],
+    "changed": [
+      "is_new/2",
+      "is_owncert/2",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "valid_session/2"
+    ]
+  }
+}

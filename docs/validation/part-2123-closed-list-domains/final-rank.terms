@@ -1,0 +1,111 @@
+#{allocation_operand_groups =>
+      #{{allocate,{frame,excess},{live,equal}} =>
+            {4,
+             #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                   [{fmt_line,2},{line_to_txt,1}],
+               "lib/inets-9.8/ebin/httpd_script_env.beam" => [{create_env,3}],
+               "lib/os_mon-2.12/ebin/os_mon.beam" => [{call,3}]}}},
+  different_images => 12,
+  opcode_groups =>
+      #{extra_function =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{quote_source,4}]},
+        {allocate,get_list} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{'-quote_source_2/7-lc$^0/1-0-',1}]},
+        {allocate,get_tuple_element} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{do_ping_1,3}]},
+        {allocate_heap,allocate} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{ping,1}]},
+        {allocate_heap,get_tuple_element} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" => [{c,3}]},
+        {call,move} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{underline_1,2}],
+              "lib/os_mon-2.12/ebin/os_mon.beam" => [{init,1}]},
+        {call_ext,move} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{host_file,0}]},
+        {call_ext_last,test_heap} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{world,1}]},
+        {get_list,get_hd} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{uptodot,1}]},
+        {get_tuple_element,allocate} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" => [{init,1},{l,2}],
+              "lib/inets-9.8/ebin/httpd_script_env.beam" =>
+                  [{which_connect_addr,1}]},
+        {get_tuple_element,move} =>
+            #{"lib/os_mon-2.12/ebin/os_mon.beam" => [{services,1}]},
+        {get_tuple_element,{test,is_eq_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{decorate,5}]},
+        {move,test_heap} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" =>
+                  [{eraser,1},{putr,2}]},
+        {move,trim} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{ping_first,2}]},
+        {move,{test,is_eq_exact}} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{collect_nodes,2}]},
+        {move,{test,is_tagged_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{localhost,0}]},
+        {remove_message,get_tuple_element} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{collect_new,2}]},
+        {select_val,allocate} =>
+            #{"lib/inets-9.8/ebin/httpd_script_env.beam" =>
+                  [{create_script_elements,4}]},
+        {select_val,move} =>
+            #{"lib/os_mon-2.12/ebin/os_mon.beam" => [{childspec,2}]},
+        {send,move} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" =>
+                  [{acceptor,3},{close,1}]},
+        {test,allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{take_line,2}]},
+        {test_heap,allocate} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" => [{listen,2}]},
+        {test_heap,allocate_heap} =>
+            #{"lib/inets-9.8/ebin/httpd_script_env.beam" =>
+                  [{create_script_elements,3}]},
+        {test_heap,get_tuple_element} =>
+            #{"lib/kernel-11.0.4/ebin/net_adm.beam" => [{dns_hostname,1}]},
+        {test_heap,move} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" => [{start,1}],
+              "lib/os_mon-2.12/ebin/os_mon.beam" =>
+                  [{get_env,2},{open_port,2}]},
+        {{bif,'=:='},{test,is_eq_exact}} =>
+            #{"lib/os_mon-2.12/ebin/os_mon.beam" => [{startp,1}]},
+        {{gc_bif,'+'},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{quote_source_2,7}]},
+        {{test,is_eq_exact},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{seek_line,3},{underline,3}]},
+        {{test,is_eq_exact},move} =>
+            #{"lib/inets-9.8/ebin/httpd_script_env.beam" =>
+                  [{which_peercert,1}]},
+        {{test,is_eq_exact},{test,is_nonempty_list}} =>
+            #{"lib/inets-9.8/ebin/httpd_script_env.beam" =>
+                  [{create_http_header_elements,4}]},
+        {{test,is_integer},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{quote_source_1,3}]},
+        {{test,is_ne_exact},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{take_lines,4}]},
+        {{test,is_nil},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{decorate,7}]},
+        {{test,is_nonempty_list},allocate} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" => [{underline,4}]},
+        {{test,is_nonempty_list},{test,is_nil}} =>
+            #{"lib/inets-9.8/ebin/httpd_script_env.beam" => [{multi_value,1}]},
+        {{test,is_tuple},allocate} =>
+            #{"lib/diameter-2.7.2/ebin/diameter_etcp.beam" =>
+                  [{match,2},{transition,2}]},
+        {{test,is_tuple},{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{format_messages,4},{list_errors,3},{text_to_string,2}]},
+        {move,init_yregs,different_allocation} =>
+            #{"lib/compiler-10.0.6/ebin/sys_messages.beam" =>
+                  [{fmt_line,2},{line_to_txt,1}],
+              "lib/os_mon-2.12/ebin/os_mon.beam" => [{call,3}]},
+        {move,init_yregs,other_context} =>
+            #{"lib/inets-9.8/ebin/httpd_script_env.beam" =>
+                  [{create_env,3},{http_env_element,3}]}},
+  same_opcode_sequences => 7,unreadable => []}.

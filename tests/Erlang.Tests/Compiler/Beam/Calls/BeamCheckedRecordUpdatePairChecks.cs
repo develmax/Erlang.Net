@@ -67,6 +67,19 @@ internal static class BeamCheckedRecordUpdatePairChecks
             throw new InvalidOperationException(WrongSchedule);
         }
 
+        byte[] dead = [TestHeap, Four, One, PutTuple, X0, ExtendedListOperand, Two, Tag, X0];
+        byte[] live = [TestHeap, Four, One, PutTuple, X0, ExtendedListOperand, Two, Tag, Y2];
+        byte[] withoutClear = [.. frame, .. initialized, .. guards, .. previous, .. call, .. dead, .. suffix];
+        byte[] forwarded = [.. frame, .. initialized, .. guards, .. replacement, .. call, .. dead, .. suffix];
+        if (Rewrite(withoutClear) is not { } optimized || !optimized.SequenceEqual(forwarded))
+        {
+            throw new InvalidOperationException(WrongSchedule);
+        }
+        if (Rewrite([.. frame, .. initialized, .. guards, .. previous, .. call, .. live, .. suffix]) is not null)
+        {
+            throw new InvalidOperationException(RewroteControl);
+        }
+
         byte[] alreadyRooted = [.. previous];
         alreadyRooted[10] = One;
         if (Rewrite([.. frame, .. guards, .. previous, .. killed, .. call, .. suffix]) is not null

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=wxe_master,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+S={state,[],[]},{reply,ok,S}=M:handle_call(init_env,none,S),{noreply,S1}=M:handle_info({wxe_driver,new_file,b},S),{noreply,S2}=M:handle_info({wxe_driver,open_file,c},S1),{reply,[b],S}=M:handle_call(fetch_msgs,t,S2),{reply,ok,S3}=M:handle_call(subscribe_msgs,{self(),tag},S2),receive {new_file,b}->ok after 100->error(first) end,receive {open_file,c}->ok after 100->error(second) end,{noreply,S}=M:handle_info({'DOWN',ref,process,self(),x},S3),
+io:format("ok ~p~n",[M]),halt().

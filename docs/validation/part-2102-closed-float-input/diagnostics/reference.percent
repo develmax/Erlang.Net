@@ -1,0 +1,16 @@
+~ percent/1
+{label,1}
+{line,[{location,[115,99,104,101,100,117,108,101,114,46,101,114,108],304}]}
+{func_info,{atom,scheduler},{atom,percent},1}
+{label,2}
+{fmove,{x,0},{fr,0}}
+{fmove,{float,100.0},{fr,1}}
+{line,[{location,[115,99,104,101,100,117,108,101,114,46,101,114,108],305}]}
+{bif,fmul,{f,0},[{fr,0},{fr,1}],{fr,0}}
+{allocate_heap,0,{alloc,[{words,0},{floats,1},{funs,0}]},0}
+{fmove,{fr,0},{x,0}}
+{move,{literal,[{decimals,1}]},{x,1}}
+{call_ext,2,{extfunc,erlang,float_to_list,2}}
+{move,{literal,[37]},{x,1}}
+{call_ext_last,2,{extfunc,erlang,'++',2},0}
+

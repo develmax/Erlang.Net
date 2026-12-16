@@ -1,0 +1,21 @@
+[Reference, Parent, Candidate, Function, ArityString, Output] = init:get_plain_arguments(),
+Arity = list_to_integer(ArityString),
+Read = fun(Path) ->
+    {beam_file, _, _, _, _, Code} = beam_disasm:file(Path),
+    [Body] = [Body || {function, Name, A, _, Body} <- Code, atom_to_list(Name) =:= Function, A =:= Arity],
+    Labels = [L || {label, L} <- Body],
+    Local = maps:from_list(lists:zip(Labels, lists:seq(1, length(Labels)))),
+    Normalize = fun Self({label, L})->{label, maps:get(L, Local, L)};
+                    Self({f, L})->{f, maps:get(L, Local, L)};
+                    Self(T) when is_tuple(T)->list_to_tuple([Self(E)||E<-tuple_to_list(T)]);
+                    Self([H|T])->[Self(H)|Self(T)];
+                    Self(T)->T
+                end,
+    #{allocations => [I || I<-Body,is_tuple(I),lists:member(element(1,I),[allocate,allocate_heap,trim])],
+      body => [Normalize(I) || I<-Body]}
+end,
+R=Read(Reference), P=Read(Parent), C=Read(Candidate),
+ok=file:write_file(Output,io_lib:format("~tp.~n",[#{reference=>R,parent=>P,candidate=>C,equal=>R=:=C}])),
+io:format("~ts/~B ~tp -> ~tp (reference ~tp) instruction equality ~p~n",
+          [Function,Arity,maps:get(allocations,P),maps:get(allocations,C),maps:get(allocations,R),R=:=C]),
+halt().

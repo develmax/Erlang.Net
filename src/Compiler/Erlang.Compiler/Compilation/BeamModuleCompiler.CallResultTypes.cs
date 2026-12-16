@@ -37,6 +37,16 @@ internal sealed partial class BeamModuleCompiler
 
         private readonly Dictionary<(string Name, int Arity), int> callResultTypes = [];
 
+        // Both entry paths need the complete local call graph to prove
+        // constants. A straight-line plan can bypass Function entirely.
+        internal bool TryEmitClosedTailWrapper(FunctionDefinition function) =>
+            TryEmitInterleavedLiteralTail(function)
+            || TryEmitValidatedArgumentSeries(function)
+            || TryEmitCountedRetry(function)
+            || TryEmitAppendedLength(function)
+            || TryEmitNamedTupleRequest(function, owner.nextLabel - 2)
+            || TryEmitSingletonResultTailWrapper(function);
+
         internal bool TryEmitSingletonResultTailWrapper(FunctionDefinition function)
         {
             if (recursiveClosure is not null || owner.OnLoadFunction is not null
@@ -191,6 +201,10 @@ internal sealed partial class BeamModuleCompiler
             if (!callResultTypes.TryGetValue(signature, out int type))
             {
                 type = ReadResultType(call, []);
+                if (type == 0 && owner.ReadResultAlternatives()?.ReturnsAtomOrList(signature) == true)
+                {
+                    type = AtomTypeBits | ProperListTypeBits;
+                }
                 callResultTypes.Add(signature, type);
             }
 

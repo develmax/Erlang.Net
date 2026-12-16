@@ -1,0 +1,27 @@
+Error! Failed to eval: [Image] = init:get_plain_arguments(),
+{module,diameter_etcp} = code:load_abs(filename:rootname(Image)),
+{ok,_Sup} = diameter_etcp_sup:start_link(diameter_etcp_sup),
+Listener = self(),
+{Caller,Monitor} = spawn_monitor(fun() ->
+    {ok,Acceptor} = diameter_etcp:accept(Listener),
+    Listener ! {ready,self(),Acceptor},
+    receive done -> ok end
+end),
+Acceptor = receive {accept,A} -> A after 5000 -> error(no_accept) end,
+Acceptor ! {connect,self()},
+receive {ready,Caller,Acceptor} -> ok after 5000 -> error(no_ready) end,
+Acceptor ! {recv,<<"probe">>},
+receive {tcp,Acceptor,<<"probe">>} -> ok after 5000 -> error(no_data) end,
+Ref = monitor(process,Acceptor),
+diameter_etcp:close(Acceptor),
+receive {close,Acceptor} -> ok after 5000 -> error(no_close) end,
+receive {'DOWN',Ref,process,Acceptor,{shutdown,close}} -> ok after 5000 -> error(no_down) end,
+Caller ! done,
+receive {'DOWN',Monitor,process,Caller,normal} -> ok after 5000 -> error(no_caller_down) end,
+io:format("~w~n",[{accept,ready,<<"probe">>,closed,normal}]), halt().
+
+
+
+Runtime terminating during boot ({no_data,[{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/owned-heap-trim-2109/diameter-public-v2-crash.dump...done

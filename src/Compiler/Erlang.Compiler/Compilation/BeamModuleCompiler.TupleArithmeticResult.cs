@@ -6,6 +6,148 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitCheckedTupleArithmeticClauses(FunctionDefinition function, int failure)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [var unchanged, var updated]
+                || unchanged.Guard is not null || unchanged.Body is not Expr.Variable returned
+                || updated.Guard is null || updated.Body is not Expr.Tuple result
+                || updated.Patterns is not [Pattern.Variable kind, .., Pattern.Tuple tuple]
+                || unchanged.Patterns is not [Pattern.Literal { Value: Atom passthrough }, ..]
+                || !HasUnconditionalParameters(unchanged with
+                {
+                    Patterns = [new Pattern.Variable(VariableScopeNames.Wildcard), .. unchanged.Patterns.Skip(1)]
+                }))
+            {
+                return false;
+            }
+
+            int tupleRegister = function.Arity - 1;
+            int width = result.Items.Count;
+            if (width == 0 || width > tupleRegister || function.Arity >= FirstReservedXRegister
+                || tuple.Items.Count != width
+                || unchanged.Patterns[tupleRegister] is not Pattern.Variable original
+                || original.Name == VariableScopeNames.Wildcard || original.Name != returned.Name)
+            {
+                return false;
+            }
+
+            string[] parameters = updated.Patterns.Take(tupleRegister).OfType<Pattern.Variable>()
+                .Select(parameter => parameter.Name).ToArray();
+            string[] bindings = tuple.Items.OfType<Pattern.Variable>().Select(field => field.Name).ToArray();
+            if (parameters.Length != tupleRegister || bindings.Length != width
+                || parameters.Concat(bindings).Any(name => name == VariableScopeNames.Wildcard)
+                || parameters.Concat(bindings).Distinct(StringComparer.Ordinal).Count() != tupleRegister + width)
+            {
+                return false;
+            }
+
+            var keys = new List<Atom>();
+            if (!ReadAtomGuardKeys(updated.Guard, kind.Name, keys)
+                || keys.Count is < 2 or > MaximumFiniteAtomSetSize || keys.Contains(passthrough)
+                || keys.Distinct().Count() != keys.Count)
+            {
+                return false;
+            }
+
+            var operations = new (Expr.Binary Expression, bool FieldFirst, int Peer, Term? Constant)[width];
+            for (int field = 0; field < width; field++)
+            {
+                if (tuple.Items[field] is not Pattern.Variable binding || binding.Name == VariableScopeNames.Wildcard
+                    || result.Items[field] is not Expr.Binary
+                    {
+                        Operator: ErlangOperators.Plus or ErlangOperators.Minus or ErlangOperators.Multiply
+                    } operation)
+                {
+                    return false;
+                }
+
+                bool fieldFirst = operation.Left is Expr.Variable left && left.Name == binding.Name;
+                if (!fieldFirst && (operation.Right is not Expr.Variable right || right.Name != binding.Name))
+                {
+                    return false;
+                }
+
+                Expr other = fieldFirst ? operation.Right : operation.Left;
+                if (other is Expr.Variable variable)
+                {
+                    int register = Array.IndexOf(parameters, variable.Name);
+                    if (register <= field || register >= tupleRegister || variable.Name == VariableScopeNames.Wildcard)
+                    {
+                        return false;
+                    }
+
+                    operations[field] = (operation, fieldFirst, register, null);
+                }
+                else if (AttributeLiteral.TryNormalizeConstant(other, out Term constant))
+                {
+                    operations[field] = (operation, fieldFirst, -1, constant);
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            int arithmetic = Label();
+            int accepted = Label();
+            owner.EmitAtomTest(0, passthrough.Name, arithmetic);
+            owner.MoveToX0(XRegisterTag, tupleRegister);
+            owner.instructions.WriteByte(Return);
+            Mark(arithmetic);
+            owner.EmitTupleCheck(tupleRegister, width, failure);
+            var order = Comparer<Atom>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
+            owner.EmitMembershipSelect(0, failure, keys.Order(order).Select(key => ((Term)key, accepted)));
+            Mark(accepted);
+
+            var previous = location;
+            for (int field = 0; field < width; field++)
+            {
+                var (operation, fieldFirst, peer, constant) = operations[field];
+                owner.EmitTuplePart(tupleRegister, field, field);
+                owner.EmitArithmeticLine(operation.SourceLine, ref previous);
+                int live = field + 1 == width ? Math.Max(width, peer + 1) : function.Arity;
+                owner.Op(GcBifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, live);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, operation.Operator, 2));
+                if (fieldFirst)
+                {
+                    owner.Operand(XRegisterTag, field);
+                    EmitPeer(peer, constant);
+                }
+                else
+                {
+                    EmitPeer(peer, constant);
+                    owner.Operand(XRegisterTag, field);
+                }
+
+                owner.Operand(XRegisterTag, field);
+            }
+
+            owner.Op(TestHeap, BeamWire.UnsignedTag, width + 1);
+            owner.Operand(BeamWire.UnsignedTag, width);
+            owner.EmitTupleHeader(XRegisterTag, width);
+            for (int field = 0; field < width; field++)
+            {
+                owner.Operand(XRegisterTag, field);
+            }
+
+            owner.instructions.WriteByte(Return);
+
+            return true;
+
+            void EmitPeer(int register, Term? constant)
+            {
+                if (constant is null)
+                {
+                    owner.Operand(XRegisterTag, register);
+                }
+                else
+                {
+                    owner.LiteralOperand(constant);
+                }
+            }
+        }
+
         private bool TryEmitPairedTupleBitwiseResult(Clause clause)
         {
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled || clause.Guard is not null

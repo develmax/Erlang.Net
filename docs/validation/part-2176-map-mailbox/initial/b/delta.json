@@ -1,0 +1,116 @@
+{
+  "ct_slave": {
+    "total": 31,
+    "equal": 14,
+    "old": 12,
+    "gained": [
+      "slave_ready/2",
+      "slave_started/2"
+    ],
+    "lost": [],
+    "changed": [
+      "slave_ready/2",
+      "slave_started/2"
+    ]
+  },
+  "error_logger": {
+    "total": 45,
+    "equal": 45,
+    "old": 21,
+    "gained": [
+      "adding_handler/1",
+      "delete_report_handler/1",
+      "do_log/3",
+      "error_info/1",
+      "error_msg/2",
+      "error_report/2",
+      "fix_warning_tag/2",
+      "get_format_depth/0",
+      "get_report_cb/1",
+      "info_msg/2",
+      "info_report/2",
+      "limit_term/1",
+      "logfile/1",
+      "maybe_add_domain/3",
+      "maybe_map_warnings/3",
+      "meta/2",
+      "meta/3",
+      "notify/5",
+      "removing_handler/1",
+      "report_to_format/1",
+      "start/0",
+      "tty/1",
+      "warning_msg/2",
+      "warning_report/2"
+    ],
+    "lost": [],
+    "changed": [
+      "adding_handler/1",
+      "delete_report_handler/1",
+      "do_log/3",
+      "error_info/1",
+      "error_msg/2",
+      "error_report/2",
+      "fix_warning_tag/2",
+      "get_format_depth/0",
+      "get_report_cb/1",
+      "info_msg/2",
+      "info_report/2",
+      "limit_term/1",
+      "logfile/1",
+      "maybe_add_domain/3",
+      "maybe_map_warnings/3",
+      "meta/2",
+      "meta/3",
+      "notify/5",
+      "removing_handler/1",
+      "report_to_format/1",
+      "start/0",
+      "tty/1",
+      "warning_msg/2",
+      "warning_report/2"
+    ]
+  },
+  "eunit_server": {
+    "total": 38,
+    "equal": 15,
+    "old": 14,
+    "gained": [
+      "server_command_reply/2"
+    ],
+    "lost": [],
+    "changed": [
+      "server_command_reply/2"
+    ]
+  },
+  "heart": {
+    "total": 31,
+    "equal": 16,
+    "old": 6,
+    "gained": [
+      "clear_callback/0",
+      "clear_cmd/0",
+      "cycle/0",
+      "get_callback/0",
+      "get_cmd/0",
+      "get_options/0",
+      "send_shutdown/1",
+      "set_callback/2",
+      "set_cmd/1",
+      "set_options/1"
+    ],
+    "lost": [],
+    "changed": [
+      "clear_callback/0",
+      "clear_cmd/0",
+      "cycle/0",
+      "get_callback/0",
+      "get_cmd/0",
+      "get_options/0",
+      "send_shutdown/1",
+      "set_callback/2",
+      "set_cmd/1",
+      "set_options/1"
+    ]
+  }
+}

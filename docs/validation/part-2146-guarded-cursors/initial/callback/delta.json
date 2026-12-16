@@ -1,0 +1,66 @@
+{
+  "file_server": {
+    "total": 19,
+    "equal": 19,
+    "old": 10,
+    "gained": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1",
+      "handle_call/3",
+      "relay_loop/3",
+      "relay_start/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1",
+      "handle_call/3",
+      "relay_loop/3",
+      "relay_start/4"
+    ]
+  },
+  "httpd_sup": {
+    "total": 25,
+    "equal": 25,
+    "old": 12,
+    "gained": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=snmpm_conf,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{x,y}=M:manager_entry(x,y),
+{u,snmpm_user_default,undefined,[]}=M:users_entry(u),
+{error,function_clause}=Reason(fun()->M:read_manager_config(42) end),
+io:format("ok ~p~n",[M]),halt().

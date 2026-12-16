@@ -10,7 +10,10 @@ internal sealed partial class BeamModuleCompiler
             !owner.IsDeclaredNative((definition.Name, definition.Arity))
             && HasFixedTupleResult(definition.Clauses.Select(clause => clause.Body), arity);
 
-        private bool HasFixedTupleResult(IEnumerable<Expr> roots, int arity)
+        private bool HasFixedTupleResult(IEnumerable<Expr> roots, int arity) => HasTupleResult(roots, arity);
+
+        // A tagged test can use the tuple type even when return arities differ.
+        private bool HasTupleResult(IEnumerable<Expr> roots, int? arity)
         {
             var visited = new HashSet<(string Name, int Arity)>();
             var pending = new Stack<Expr>(roots);
@@ -19,8 +22,8 @@ internal sealed partial class BeamModuleCompiler
             {
                 switch (expression)
                 {
-                    case Expr.Tuple tuple when tuple.Items.Count == arity:
-                    case Expr.Literal { Value: TupleTerm tupleValue } when tupleValue.Items.Count == arity:
+                    case Expr.Tuple tuple when arity is null || tuple.Items.Count == arity:
+                    case Expr.Literal { Value: TupleTerm tupleValue } when arity is null || tupleValue.Items.Count == arity:
                         hasTuple = true;
                         break;
                     case Expr.Sequence { Items.Count: > 0 } sequence:
@@ -29,8 +32,29 @@ internal sealed partial class BeamModuleCompiler
                     case Expr.Block block:
                         pending.Push(block.Body);
                         break;
+                    case Expr.Try attempt:
+                        // Only normal exits of the body or its handlers can
+                        // supply the result. The value of after is discarded.
+                        if (attempt.Clauses.Count == 0)
+                        {
+                            pending.Push(attempt.Body);
+                        }
+                        else
+                        {
+                            PushClauses(attempt.Clauses);
+                        }
+
+                        PushClauses(attempt.Catches);
+                        break;
                     case Expr.Case decision:
-                        PushClauses(decision.Clauses);
+                        // A whole-value pattern returned unchanged has exactly
+                        // the scrutinee's shape on the successful match edge.
+                        foreach (var arm in decision.Clauses)
+                        {
+                            pending.Push(arm is { Patterns: [Erlang.Pattern.Variable name], Body: Expr.Variable value }
+                                && name.Name == value.Name && !IsWildcard(name) ? decision.Value : arm.Body);
+                        }
+
                         break;
                     case Expr.If conditional:
                         PushClauses(conditional.Clauses);

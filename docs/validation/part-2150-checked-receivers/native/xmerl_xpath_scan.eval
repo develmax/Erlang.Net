@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=xmerl_xpath_scan,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{{number,_,123},"/"}=M:scan_number("123/"),{{number,_,0.5},"a"}=M:scan_number(".5a"),true=length(M:tokens("/book[@id=2]"))>4,
+io:format("ok ~p~n",[M]),halt().

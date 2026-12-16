@@ -1,0 +1,30 @@
+{
+  "ftp_response": {
+    "total": 6,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "parse_lines/3"
+    ]
+  },
+  "mnesia_late_loader": {
+    "total": 11,
+    "equal": 11,
+    "old": 7,
+    "gained": [
+      "'-loop/1-fun-0-'/2",
+      "async_late_disc_load/3",
+      "loop/1",
+      "maybe_async_late_disc_load/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-loop/1-fun-0-'/2",
+      "async_late_disc_load/3",
+      "loop/1",
+      "maybe_async_late_disc_load/3"
+    ]
+  }
+}

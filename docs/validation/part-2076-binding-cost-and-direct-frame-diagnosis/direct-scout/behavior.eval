@@ -1,0 +1,23 @@
+[ModuleName,Path,Output]=init:get_plain_arguments(),
+Module=list_to_atom(ModuleName),
+{ok,Bytes}=file:read_file(Path),
+_ = code:unstick_mod(Module),
+{module,Module}=code:load_binary(Module,Path,Bytes),
+Catch=fun(F) -> try F() of V -> {ok,V} catch Class:Reason -> {Class,Reason} end end,
+Result=case Module of
+  scheduler ->
+    Start={scheduler_wall_time,[{normal,1,11,101},{cpu,2,13,103}]},
+    Stop={scheduler_wall_time,[{normal,1,21,121},{cpu,2,23,123}]},
+    Short={scheduler_wall_time,[{normal,1,21,121}]},
+    {Catch(fun() -> scheduler:utilization(Start,Stop) end),Catch(fun() -> scheduler:utilization(Start,Short) end)};
+  xmerl_sax_old_dom ->
+    Make=fun(Prefix) ->
+      QName={Prefix,"test"},
+      Initial=Module:initial_state(),
+      Events=[startDocument,{startElement,"","test",QName,[]},{characters,"value"},{endElement,"","test",QName},endDocument],
+      Module:get_dom(lists:foldl(fun(Event,S)->Module:event(Event,1,S) end,Initial,Events))
+    end,
+    {Catch(fun() -> Make([]) end), Catch(fun() -> Make("p") end)}
+end,
+ok=file:write_file(Output,io_lib:format("~tp.~n",[{lists:sort(Module:module_info(exports)),Result}])),
+halt(0).

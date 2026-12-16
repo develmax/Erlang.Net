@@ -1,0 +1,60 @@
+{
+  "ex_canvas": {
+    "total": 21,
+    "equal": 21,
+    "old": 15,
+    "gained": [
+      "'-handle_event/2-fun-0-'/3",
+      "'-handle_event/2-fun-1-'/5",
+      "do_init/1",
+      "draw/3",
+      "handle_event/2",
+      "handle_sync_event/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-handle_event/2-fun-0-'/3",
+      "'-handle_event/2-fun-1-'/5",
+      "do_init/1",
+      "draw/3",
+      "handle_event/2",
+      "handle_sync_event/3"
+    ]
+  },
+  "ssl_server_session_cache": {
+    "total": 23,
+    "equal": 23,
+    "old": 10,
+    "gained": [
+      "call/2",
+      "delete/3",
+      "format_status/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "invalidate_session/5",
+      "reuse_session/2",
+      "session_id/1",
+      "size/2",
+      "start_link/2",
+      "update/4"
+    ],
+    "lost": [],
+    "changed": [
+      "call/2",
+      "delete/3",
+      "format_status/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "invalidate_session/5",
+      "reuse_session/2",
+      "session_id/1",
+      "size/2",
+      "start_link/2",
+      "update/4"
+    ]
+  }
+}

@@ -13,7 +13,9 @@ internal sealed partial class BeamModuleCompiler
             (Atom Class, Expr.Call Call)? ClassCheck = null,
             Term? ConversionTail = null,
             NestedTupleRepack? Repack = null,
-            bool ChecksCallback = false
+            bool ChecksCallback = false,
+            Expr.Fun? Adapter = null,
+            string? CallbackParameter = null
         )
         {
             internal Atom? UniqueTag => Convert is not null || ClassCheck is not null || Repack is not null ? Tag : null;
@@ -146,7 +148,8 @@ internal sealed partial class BeamModuleCompiler
             bool validateOnly,
             bool dimensionTuple = false,
             bool scalarTupleOptionArm = false,
-            int? alternateEntry = null
+            int? alternateEntry = null,
+            bool preparedGuards = false
         )
         {
             int arity = function.Arity;
@@ -267,9 +270,12 @@ internal sealed partial class BeamModuleCompiler
 
             int functionFailure = guardFailure ?? owner.nextLabel - 2;
             int missingEnvironment = Label();
-            for (int index = 0; index < expected.Length; index++)
+            if (!preparedGuards)
             {
-                EmitForwardGuard(expected[index], index == 0 ? alternateEntry ?? functionFailure : functionFailure);
+                for (int index = 0; index < expected.Length; index++)
+                {
+                    EmitForwardGuard(expected[index], index == 0 ? alternateEntry ?? functionFailure : functionFailure);
+                }
             }
 
             int frame = arity - 1;
@@ -750,7 +756,23 @@ internal sealed partial class BeamModuleCompiler
                 if (option.Convert is { } convert)
                 {
                     int live = sharedField ? 3 : 1;
-                    if (option.ChecksCallback)
+                    if (option.Adapter is { } adapter)
+                    {
+                        owner.Op(AllocateHeap, BeamWire.UnsignedTag, 0);
+                        owner.EmitClosureHeap(1, live, 1);
+                        if (!sharedField)
+                            owner.EmitTuplePart(0, 1, 0);
+
+                        EmitGeneralClosure(
+                            adapter,
+                            heapChecked: true,
+                            captureRegisters: new Dictionary<string, int>(StringComparer.Ordinal)
+                            {
+                                [option.CallbackParameter!] = sharedField ? 2 : 0
+                            }
+                        );
+                    }
+                    else if (option.ChecksCallback)
                     {
                         int field = sharedField ? 2 : 1;
                         if (!sharedField)
@@ -977,7 +999,7 @@ internal sealed partial class BeamModuleCompiler
                     options.Add(new(tag, null, tupleArity));
                 }
                 else if (allowCallback && !owner.ModuleOptimizationDisabled && owner.SsaTypeInferenceEnabled
-                    && ReadWxCallbackOption(clause) is { } callback)
+                    && (ReadWxCallbackOption(clause) ?? ReadWxCallbackAdapter(clause)) is { } callback)
                 {
                     options.Add(callback);
                 }

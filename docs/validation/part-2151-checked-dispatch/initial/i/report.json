@@ -1,0 +1,51 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 6,
+  "Counts": {
+    "Different": 6
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_repeat.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_repeat.erl",
+      "Detail": "Original length 14100, generated length 14080. AtU8 742-\u003E742, Code 3595-\u003E3588, ImpT 388-\u003E388, ExpT 52-\u003E52, FunT 76-\u003E76, LocT 148-\u003E148, Attr 39-\u003E39, Line 226-\u003E228, Type 44-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_alias.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_alias.erl",
+      "Detail": "Original length 14548, generated length 14672. AtU8 737-\u003E745, Code 2738-\u003E2843, ImpT 280-\u003E292, ExpT 100-\u003E100, LocT 124-\u003E124, Attr 62-\u003E62, Line 160-\u003E162, Type 14-\u003E12",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_security.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_security.erl",
+      "Detail": "Original length 16192, generated length 16192. Code 2608-\u003E2608, FunT 76-\u003E76, Attr 62-\u003E62",
+      "FirstDifferentByte": 3158
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_compact_text_encoder.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_compact_text_encoder.erl",
+      "Detail": "Original length 12768, generated length 13140. AtU8 804-\u003E804, Code 3057-\u003E3441, ImpT 364-\u003E364, ExpT 184-\u003E184, LitT 64-\u003E55, LocT 76-\u003E76, Attr 100-\u003E100, Line 154-\u003E154, Type 34-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_pretty_text_encoder.beam",
+      "Status": "Different",
+      "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_pretty_text_encoder.erl",
+      "Detail": "Original length 14900, generated length 15808. AtU8 895-\u003E977, Code 3617-\u003E4482, ImpT 388-\u003E388, ExpT 256-\u003E256, LitT 94-\u003E85, LocT 76-\u003E76, Attr 100-\u003E100, Line 186-\u003E186, Type 64-\u003E32",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\sasl-4.4\\doc\\examples\\ebin\\target_system.beam",
+      "Status": "Different",
+      "Source": "lib\\sasl-4.4\\doc\\examples\\src\\target_system.erl",
+      "Detail": "Original length 14460, generated length 14424. Code 3269-\u003E3234, ExpT 64-\u003E64, FunT 76-\u003E76, LocT 232-\u003E232, Attr 39-\u003E39, Line 284-\u003E284, Type 44-\u003E44",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

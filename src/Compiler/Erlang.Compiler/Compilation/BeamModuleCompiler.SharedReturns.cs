@@ -223,8 +223,14 @@ internal sealed partial class BeamModuleCompiler
         {
             var closureEntries = shareReturns || closures.Count == 0 ? null : closures
                 .Where(closure => closure.Body is not null || closure.General is not null)
-                .Select(closure => MapClosureEntryLabel(closure.Entry))
-                .ToHashSet();
+                .GroupBy(closure => MapClosureEntryLabel(closure.Entry))
+                .ToDictionary(
+                    group => group.Key,
+                    group =>
+                    group.All(closure => closure.Arity == group.First().Arity
+                        && closure.CaptureCount == group.First().CaptureCount)
+                        ? group.First().Arity - group.First().CaptureCount : -1
+                );
             byte[]? simplified = SimplifyValueSelections(code, body, labelOperands)
                 ?? (shareReturns ? null : OrderSharedEntryAtomClauses(
                     code,
@@ -280,6 +286,7 @@ internal sealed partial class BeamModuleCompiler
                     code,
                     body,
                     stackOperands,
+                    dictionaryLookupImport,
                     instruction => IsLeafArithmeticGcBif(instruction, atomNames, importsByIndex)
                 )
                 ?? KeepCallResultForArithmeticFanout(
@@ -312,7 +319,13 @@ internal sealed partial class BeamModuleCompiler
                 ?? ConstructSendTupleInArgument(code, body)
                 ?? StoreConstructionResultsDirectly(code, body)
                 ?? ReuseReturningTupleRegister(code, body)
-                ?? SinkTupleReadsAcrossCalls(code, body, stackOperands)
+                ?? SinkTupleReadsAcrossCalls(
+                    code,
+                    body,
+                    stackOperands,
+                    call => call.Definition.Opcode == ExternalCall
+                        && atomNames[importsByIndex[(int)call.Operands[1].Value].Module - 1] == ErlangModuleNames.Module
+                )
                 ?? RemoveRepeatedFailureProjections(
                     code,
                     body,

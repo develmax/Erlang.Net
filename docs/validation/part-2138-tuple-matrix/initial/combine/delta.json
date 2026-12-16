@@ -1,0 +1,100 @@
+{
+  "edoc_cli": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "parse_args/1"
+    ]
+  },
+  "edoc_run": {
+    "total": 17,
+    "equal": 17,
+    "old": 10,
+    "gained": [
+      "'-application/1-fun-0-'/1",
+      "'-file/1-fun-0-'/1",
+      "'-files/1-fun-0-'/1",
+      "'-toc/1-fun-0-'/1",
+      "parse_arg/1",
+      "parse_args/1",
+      "run/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-application/1-fun-0-'/1",
+      "'-file/1-fun-0-'/1",
+      "'-files/1-fun-0-'/1",
+      "'-toc/1-fun-0-'/1",
+      "parse_arg/1",
+      "parse_args/1",
+      "run/1"
+    ]
+  },
+  "eunit_serial": {
+    "total": 18,
+    "equal": 15,
+    "old": 7,
+    "gained": [
+      "'-serializer_fun/1-fun-0-'/1",
+      "cast/2",
+      "check_cancelled/2",
+      "forget/2",
+      "recall/2",
+      "remember/3",
+      "set_cancelled/3",
+      "wait/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-serializer_fun/1-fun-0-'/1",
+      "cast/2",
+      "check_cancelled/2",
+      "forget/2",
+      "recall/2",
+      "remember/3",
+      "set_cancelled/3",
+      "wait/5"
+    ]
+  },
+  "inet_hosts": {
+    "total": 9,
+    "equal": 7,
+    "old": 3,
+    "gained": [
+      "gethostbyaddr/3",
+      "gethostbyname/1",
+      "gethostbyname/2",
+      "gethostbyname/3"
+    ],
+    "lost": [],
+    "changed": [
+      "gethostbyaddr/1",
+      "gethostbyaddr/3",
+      "gethostbyname/1",
+      "gethostbyname/2",
+      "gethostbyname/3"
+    ]
+  },
+  "xmerl_simple": {
+    "total": 10,
+    "equal": 9,
+    "old": 5,
+    "gained": [
+      "close/1",
+      "event/2",
+      "scanner_options/1",
+      "scanner_options/2"
+    ],
+    "lost": [],
+    "changed": [
+      "close/1",
+      "event/2",
+      "keyreplace/3",
+      "scanner_options/1",
+      "scanner_options/2"
+    ]
+  }
+}

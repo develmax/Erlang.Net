@@ -1,0 +1,150 @@
+{
+  "Partial": true,
+  "SelectedCount": 23,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+    "compiler/source-bif-return-contract-protection-and-registry-override",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/source/dynamic-remote-call",
+    "compiler/source/named-recursive-fun",
+    "compiler/source/otp-documentation-forms",
+    "compiler/source/otp-preprocessor-conditional-errors",
+    "compiler/source/otp-type-forms",
+    "compiler/spawn-fun-child-self",
+    "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+    "compiler/static-apply-three-resolution-effects-and-source-frames",
+    "compiler/tail-recursion-50000",
+    "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+    "compiler/try/invalid-grammar/try ok end",
+    "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+    "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+    "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+    "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+    "compiler/unbound-diagnostic",
+    "compiler/unsafe-variable-diagnostic",
+    "compiler/unsafe-variable-rebinding-diagnostic",
+    "compiler/zip/illegal-guard",
+    "compiler/zip/no-progress-local-policy"
+  ],
+  "Passed": 23,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/standalone-auto-imports-qualified-and-dynamic-calls",
+      "Status": "Passed",
+      "Milliseconds": 508
+    },
+    {
+      "Name": "compiler/source-attributes-literal-only-and-code-fingerprint-isolation",
+      "Status": "Passed",
+      "Milliseconds": 186
+    },
+    {
+      "Name": "compiler/unbound-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/unsafe-variable-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 64
+    },
+    {
+      "Name": "compiler/tail-recursion-50000",
+      "Status": "Passed",
+      "Milliseconds": 2960
+    },
+    {
+      "Name": "compiler/unsafe-variable-rebinding-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/zip/illegal-guard",
+      "Status": "Passed",
+      "Milliseconds": 2
+    },
+    {
+      "Name": "compiler/zip/no-progress-local-policy",
+      "Status": "Passed",
+      "Milliseconds": 67
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try ok of catch _ -\u003E no end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/invalid-grammar/try error(reason) catch error:R:[] -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/begin S=[],try error(reason) catch error:R:S -\u003E R end end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try throw(reason) catch C:S:S -\u003E C end",
+      "Status": "Passed",
+      "Milliseconds": 0
+    },
+    {
+      "Name": "compiler/try/stack-diagnostic/try error(reason) catch error:R:S when is_list(S) -\u003E R end",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/source/named-recursive-fun",
+      "Status": "Passed",
+      "Milliseconds": 293
+    },
+    {
+      "Name": "compiler/source/otp-documentation-forms",
+      "Status": "Passed",
+      "Milliseconds": 1089
+    },
+    {
+      "Name": "compiler/source/dynamic-remote-call",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/source/otp-type-forms",
+      "Status": "Passed",
+      "Milliseconds": 10
+    },
+    {
+      "Name": "compiler/source/otp-preprocessor-conditional-errors",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/static-apply-three-resolution-effects-and-source-frames",
+      "Status": "Passed",
+      "Milliseconds": 1992
+    },
+    {
+      "Name": "compiler/source-bif-return-contract-protection-and-registry-override",
+      "Status": "Passed",
+      "Milliseconds": 417
+    }
+  ]
+}

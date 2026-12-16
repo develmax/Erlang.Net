@@ -1,0 +1,37 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 4,
+  "Counts": {
+    "Different": 4
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\dtls_client_connection.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\dtls_client_connection.erl",
+      "Detail": "Original length 40724, generated length 41612. AtU8 1755-\u003E1784, Code 6359-\u003E7246, ImpT 616-\u003E628, ExpT 220-\u003E220, LitT 1405-\u003E1347, LocT 16-\u003E16, Attr 70-\u003E70, Line 300-\u003E300, Type 16-\u003E34",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\dtls_server_connection.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\dtls_server_connection.erl",
+      "Detail": "Original length 40468, generated length 41596. AtU8 1800-\u003E1829, Code 5988-\u003E7042, ImpT 640-\u003E652, ExpT 220-\u003E220, LitT 1664-\u003E1653, LocT 40-\u003E40, Attr 70-\u003E70, Line 280-\u003E296, Type 16-\u003E34",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_client_connection.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\tls_client_connection.erl",
+      "Detail": "Original length 36460, generated length 37220. AtU8 1716-\u003E1728, Code 4908-\u003E5655, ImpT 544-\u003E556, ExpT 220-\u003E220, LitT 1490-\u003E1469, LocT 40-\u003E40, Attr 70-\u003E70, Line 232-\u003E240",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\ssl-11.7.7\\ebin\\tls_server_connection.beam",
+      "Status": "Different",
+      "Source": "lib\\ssl-11.7.7\\src\\tls_server_connection.erl",
+      "Detail": "Original length 36332, generated length 37120. AtU8 1586-\u003E1584, Code 4646-\u003E5457, ImpT 532-\u003E532, ExpT 220-\u003E220, LitT 1655-\u003E1634, LocT 52-\u003E52, Attr 70-\u003E70, Line 230-\u003E232",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

@@ -121,6 +121,18 @@ internal sealed partial class BeamModuleCompiler
             // Only a direct list comprehension on the left uses v3_core's append fusion.
             Expr.Binary { Operator: ErlangOperators.Append, Left: not Expr.ListComprehension } append =>
                 In(Operands([append.Left, append.Right])),
+            // A map-key BIF with a variable map has no local definitions
+            // and is not a constant selector. Only the accepting arm owns any.
+            Expr.Binary
+            {
+                Operator: ErlangOperators.AndAlso or ErlangOperators.OrElse,
+                Left: Expr.Call
+                {
+                    DynamicRemote: false, Function: AutoImportNames.IsMapKey,
+                    Arguments: [Expr.Literal, Expr.Variable]
+                } lookup,
+                Right: var continuation
+            } when ResolvesErlangBif(lookup) => OrderedLocalDefinitions(continuation, order, outerBindings),
             Expr.Binary { Operator: not ("++" or "andalso" or "orelse") } binary => In(Operands([binary.Left, binary.Right])),
             // Core folds a literal selector before allocating SSA helper ordinals.
             Expr.Case @case when outerBindings is not null && AttributeLiteral.TryNormalizeConstant(@case.Value, out _) =>

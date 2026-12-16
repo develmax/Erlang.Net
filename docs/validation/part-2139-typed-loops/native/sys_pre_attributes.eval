@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=sys_pre_attributes,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+A={attribute,1,module,a},B={attribute,2,vsn,one},[A,B]=M:parse_transform([A,B],[]),[A]=M:parse_transform([A,B],[{attribute,delete,vsn}]),[A,{attribute,2,vsn,two}]=M:parse_transform([A,B],[{attribute,replace,vsn,two}]),
+io:format("ok ~p~n",[M]),halt().

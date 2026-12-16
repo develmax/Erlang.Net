@@ -1,0 +1,107 @@
+{
+  "asn1ct_pretty_format": {
+    "total": 17,
+    "equal": 17,
+    "old": 5,
+    "gained": [
+      "indent/1",
+      "is_string/1",
+      "nl_indent/1",
+      "term/2",
+      "write_complex_list/2",
+      "write_complex_list_tail/2",
+      "write_complex_tuple/2",
+      "write_complex_tuple_args/2",
+      "write_simple_list/2",
+      "write_simple_list_tail/2",
+      "write_simple_tuple/2",
+      "write_simple_tuple_args/2"
+    ],
+    "lost": [],
+    "changed": [
+      "indent/1",
+      "is_string/1",
+      "nl_indent/1",
+      "term/2",
+      "write_complex_list/2",
+      "write_complex_list_tail/2",
+      "write_complex_tuple/2",
+      "write_complex_tuple_args/2",
+      "write_simple_list/2",
+      "write_simple_list_tail/2",
+      "write_simple_tuple/2",
+      "write_simple_tuple_args/2"
+    ]
+  },
+  "format_lib_supp": {
+    "total": 15,
+    "equal": 15,
+    "old": 8,
+    "gained": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_header2/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ],
+    "lost": [],
+    "changed": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_header2/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ]
+  },
+  "logger_backend": {
+    "total": 8,
+    "equal": 8,
+    "old": 3,
+    "gained": [
+      "apply_filters/4",
+      "call_handlers/3",
+      "do_apply_filters/4",
+      "handle_filter_failed/4",
+      "log_allowed/3"
+    ],
+    "lost": [],
+    "changed": [
+      "apply_filters/4",
+      "call_handlers/3",
+      "do_apply_filters/4",
+      "handle_filter_failed/4",
+      "log_allowed/3"
+    ]
+  },
+  "ssh_app": {
+    "total": 13,
+    "equal": 13,
+    "old": 5,
+    "gained": [
+      "'-add_logger_filter/0-fun-0-'/2",
+      "'-init/1-lc$^0/1-0-'/1",
+      "add_logger_filter/0",
+      "filter/2",
+      "init/1",
+      "remove_sensitive/2",
+      "rs/2",
+      "ssh_filter/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-add_logger_filter/0-fun-0-'/2",
+      "'-add_logger_filter/0-fun-0-'/3",
+      "'-init/1-lc$^0/1-0-'/1",
+      "add_logger_filter/0",
+      "filter/2",
+      "init/1",
+      "remove_sensitive/2",
+      "rs/2",
+      "ssh_filter/2"
+    ]
+  }
+}

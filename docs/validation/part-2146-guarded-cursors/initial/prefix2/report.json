@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_dict_scanner.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\compiler\\diameter_dict_scanner.erl",
+      "Detail": "Original length 9760, generated length 9892. AtU8 395-\u003E395, Code 2183-\u003E2419, ImpT 220-\u003E220, ExpT 64-\u003E64, FunT 76-\u003E76, LocT 208-\u003E208, Attr 67-\u003E67, Line 149-\u003E149, Type 122-\u003E18",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\mod_log.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\mod_log.erl",
+      "Detail": "Original length 11456, generated length 11496. AtU8 673-\u003E686, Code 2832-\u003E2859, ImpT 268-\u003E268, ExpT 112-\u003E112, FunT 76-\u003E76, LocT 112-\u003E112, Attr 62-\u003E62",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\standard_error.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\standard_error.erl",
+      "Detail": "Original length 11536, generated length 11812. AtU8 728-\u003E728, Code 2657-\u003E2937, ImpT 340-\u003E328, ExpT 64-\u003E64, FunT 52-\u003E52, LitT 495-\u003E495, LocT 208-\u003E208, Attr 77-\u003E77, Line 152-\u003E160, Type 34-\u003E34",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

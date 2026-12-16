@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=branch_cases,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:check(a,false),false=M:check(a,1),true=M:check(c,{a,[]}),true=M:order(a,other),false=M:order(a,false),true=M:order(c,{[],a}),{"pre/xa b","pre/ya b"}=M:closed("a","b"),{error,{case_clause,other}}=Reason(fun()->M:format(other,"","") end),{on,{slot,key,{one,two,[value]},true}}=M:read(true),{error,{badrecord,wrong}}=Reason(fun()->M:open(wrong) end),[b,a]=M:walk([a,a,b],[]),{error,{bad_generator,broken}}=Reason(fun()->M:walk_unknown([],broken) end),[2,1]=M:one([[1],bad,[1,2],[2]]),
+io:format("ok ~p~n",[M]),halt().

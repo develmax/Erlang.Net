@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=fold_cases,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{[k],Set}=M:wrap(k),true=sets:is_element(k,Set),
+{error,function_clause}=Reason(fun()->M:check(key,bad) end),{error,function_clause}=Reason(fun()->M:escape(key,{one}) end),
+{{one,k},ok}=M:dispatch(ok,{one,k}),{error,{unrecognized,bad}}=M:dispatch(other,bad),
+[{a,z},{b,z}]=M:apply_all({call,M},z,[a,b]),[{a,a}]=M:collect(M,[a]),
+{error,{bad_generator,bad}}=Reason(fun()->M:apply_all({call,M},z,[a|bad]) end),
+{error,{badmatch,skip}}=Reason(fun()->M:strict([skip]) end),
+io:format("ok ~p~n",[M]),halt().

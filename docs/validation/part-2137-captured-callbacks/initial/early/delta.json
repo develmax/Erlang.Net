@@ -1,0 +1,44 @@
+{
+  "dialyzer_worker": {
+    "total": 11,
+    "equal": 11,
+    "old": 5,
+    "gained": [
+      "init/1",
+      "launch/4",
+      "run/1",
+      "run_job/1",
+      "start_compilation/1",
+      "wait_for_success_typings/4"
+    ],
+    "lost": [],
+    "changed": [
+      "init/1",
+      "launch/4",
+      "run/1",
+      "run_job/1",
+      "start_compilation/1",
+      "wait_for_success_typings/4"
+    ]
+  },
+  "megaco_flex_scanner_handler": {
+    "total": 16,
+    "equal": 16,
+    "old": 11,
+    "gained": [
+      "code_change/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "start_link/1"
+    ],
+    "lost": [],
+    "changed": [
+      "code_change/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "start_link/1"
+    ]
+  }
+}

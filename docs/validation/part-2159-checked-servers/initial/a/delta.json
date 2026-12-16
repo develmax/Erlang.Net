@@ -1,0 +1,74 @@
+{
+  "erl_compile_server": {
+    "total": 33,
+    "equal": 25,
+    "old": 16,
+    "gained": [
+      "'-ensure_enc/2-lc$^0/1-0-'/1",
+      "'-init_config/0-lc$^1/1-1-'/1",
+      "'-make_config/2-lc$^0/1-0-'/1",
+      "gl_get_output/1",
+      "gl_loop/2",
+      "gl_multi_request/2",
+      "gl_request/2",
+      "init_config/0",
+      "make_config/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-ensure_enc/2-lc$^0/1-0-'/1",
+      "'-init_config/0-lc$^1/1-1-'/1",
+      "'-make_config/2-lc$^0/1-0-'/1",
+      "gl_get_output/1",
+      "gl_loop/2",
+      "gl_multi_request/2",
+      "gl_request/2",
+      "init_config/0",
+      "make_config/2"
+    ]
+  },
+  "eunit_tty": {
+    "total": 25,
+    "equal": 18,
+    "old": 10,
+    "gained": [
+      "format_cancel/2",
+      "format_skipped/1",
+      "fwrite/2",
+      "indent/1",
+      "init/1",
+      "print_group_end/2",
+      "print_test_end/1",
+      "sync_end/1"
+    ],
+    "lost": [],
+    "changed": [
+      "format_cancel/2",
+      "format_skipped/1",
+      "fwrite/2",
+      "indent/1",
+      "init/1",
+      "print_group_end/2",
+      "print_test_end/1",
+      "sync_end/1"
+    ]
+  },
+  "tftp_file": {
+    "total": 19,
+    "equal": 9,
+    "old": 5,
+    "gained": [
+      "do_handle_options/3",
+      "handle_integer/7",
+      "open/6",
+      "prepare/6"
+    ],
+    "lost": [],
+    "changed": [
+      "do_handle_options/3",
+      "handle_integer/7",
+      "open/6",
+      "prepare/6"
+    ]
+  }
+}

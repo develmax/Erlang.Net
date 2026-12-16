@@ -1,0 +1,11 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=cth_log_redirect,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,S}=M:init([]),{reply,ok,S}=M:handle_call(flush,self(),S),{reply,ok,_}=M:handle_call({set_curr_func,{group,g,start},[]},self(),S),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badmatch,["D",":","/","D","i","s","t","r","/","W","o","r","k","/","C","o","d","e","x","/","E","r","l","a","n","g",".","N","e","t","/","E","r","l","a","n","g",".","N","e","t","/","a","r","t","i","f","a","c","t","s","/","l","i","b","r","a","r","y","3","7","6","-","o","f","f","i","c","i","a","l","-","c","o","m","p","i","l","e","r","/","i","n","s","t","a","l","l","e","d","/","l","i","b","/","c","o","m","m","o","n","_","t","e","s","t","-","1",".","3","1",".","2","/","e","b","i","n","/","c","t","h","_","l","o","g","_","r","e","d","i","r","e","c","t",".","b","e","a","m"]},[{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,796}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]},{init,do_boot,3,[{file,"init.erl"},{line,1217}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/checked-dispatch-2151/probe-original.dump...done

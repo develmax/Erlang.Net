@@ -1,0 +1,47 @@
+[
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=eunit_server,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "P=M:start(interval_worker),true=is_pid(P),P=M:start(interval_worker),",
+  {
+    "Module": "eunit_server",
+    "Image": "original",
+    "Sha256": "D0B6A7B5759CDE77F5F447FDAB93DB46BF8474787D196D4CD51E93754E415DEE",
+    "Seconds": 0.3896669,
+    "Exit": 1,
+    "Output": "A61769791312068423E90A9638860777E65D7BCEDDE1799FC1702FAAC2D2A2EA"
+  },
+  {
+    "Module": "ct_slave",
+    "Image": "original",
+    "Sha256": "036B337CD4C5B3B819FD932A32D989ECC9A0A900A41E4F357269116EC981EB58",
+    "Seconds": 0.2106868,
+    "Exit": 0,
+    "Output": "911ED0E40FB6ADA3BB2AB6577198E406A4EB7B49AFE303AADAC09B666F3F95F3"
+  },
+  {
+    "Module": "heart",
+    "Image": "original",
+    "Sha256": "41AFBEA1C5A2D637752DD7F19C90FE548009B302A9303CE1E27761D214AE6B2D",
+    "Seconds": 0.2838229,
+    "Exit": 0,
+    "Output": "EB3E2C100F5FE5ED2A126E3027E8C0C6B92F03548CC1BF3F6B06982E89DAAF43"
+  },
+  {
+    "Module": "relay_columns",
+    "Image": "original",
+    "Sha256": "073640F340FD4CF82682A07462A31072086F97001A086ABB9996FEEDB59D6A09",
+    "Seconds": 0.2770557,
+    "Exit": 0,
+    "Output": "F835F2B73344A10FF0F83CCDBC0902E112AEC682970D39751662B147EB79713E"
+  },
+  {
+    "Module": "message_intervals",
+    "Image": "original",
+    "Sha256": "F0715717C4C31FC43947FE03DDBDDD2FB77F8770ECC72257A226D9228625992A",
+    "Seconds": 0.2135314,
+    "Exit": 0,
+    "Output": "6BAE2BBEB8B2A9FFAB7AE70CF28C465F0ABBD68A6ABA78EE449A234811D0AE42"
+  }
+]

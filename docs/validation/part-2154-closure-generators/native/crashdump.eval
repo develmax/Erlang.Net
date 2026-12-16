@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=crashdump,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Missing=File++".not_present",{error,enoent}=M:pem_decrypt(Missing,Missing),
+{error,enoent}=M:decrypt(Missing,unused),
+{error,corrupt_header}=M:decrypt(File,unused),
+io:format("ok ~p~n",[M]),halt().

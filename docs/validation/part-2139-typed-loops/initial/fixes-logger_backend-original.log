@@ -1,0 +1,11 @@
+Error! Failed to eval: [File]=init:get_plain_arguments(),M=logger_backend,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+L=#{level=>info},ok=M:log_allowed(L,none,#{filter_default=>log}),ok=M:log_allowed(L,none,#{filters=>[{f,{fun(_,_) -> stop end,[]}}]}),ok=M:log_allowed(L,none,#{filters=>[{f,{fun(X,_) -> X end,[]}}]}),{error,{badkey,filter_default}}=Reason(fun()->M:log_allowed(L,none,#{}) end),
+io:format("ok ~p~n",[M]),halt().
+
+
+Runtime terminating during boot ({{badkey,filter_default},[{erlang,map_get,[filter_default,#{filters=>[{f,{#Fun<erl_eval.41.130099583>,[]}}]}],[{error_info,#{module=>erl_erts_errors}}]},{logger_backend,apply_filters,4,[{file,"logger_backend.erl"},{line,93}]},{logger_backend,log_allowed,3,[{file,"logger_backend.erl"},{line,35}]},{erl_eval,do_apply,7,[{file,"erl_eval.erl"},{line,1044}]},{erl_eval,expr,6,[{file,"erl_eval.erl"},{line,792}]},{erl_eval,exprs,6,[{file,"erl_eval.erl"},{line,276}]},{init,start_it,1,[{file,"init.erl"},{line,1561}]},{init,start_em,1,[{file,"init.erl"},{line,1546}]}]})
+
+Crash dump is being written to: D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/typed-loops-2139/fixes-failure.dump...done

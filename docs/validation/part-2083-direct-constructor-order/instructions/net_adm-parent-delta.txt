@@ -1,0 +1,75 @@
+@@ -389,40 +389,40 @@ return
+ {get_tuple_element,{x,3},0,{x,5}}
+ {allocate,5,6}
+ {init_yregs,{list,[{y,4}]}}
+-{move,{x,5},{y,0}}
+-{move,{x,4},{y,1}}
+-{move,{x,1},{y,2}}
+-{move,{x,2},{y,3}}
+-{move,{y,2},{x,0}}
++{move,{x,1},{y,0}}
++{move,{x,2},{y,1}}
++{move,{x,4},{y,2}}
++{move,{x,5},{y,3}}
++{move,{y,0},{x,0}}
+ {line,[{location,[110,101,116,95,97,100,109,46,101,114,108],315}]}
+ {call,1,{net_adm,longshort,1}}
+ {test_heap,2,1}
+ {put_list,{integer,64},{x,0},{x,1}}
+-{move,{y,0},{x,0}}
+-{init_yregs,{list,[{y,0}]}}
++{move,{y,3},{x,0}}
++{init_yregs,{list,[{y,3}]}}
+ {call_ext,2,{extfunc,erlang,'++',2}}
+ {call_ext,1,{extfunc,erlang,list_to_atom,1}}
+ {move,{x,0},{y,4}}
+ {test_heap,2,0}
+ {put_list,{y,4},nil,{x,2}}
+ {move,{literal,[80,105,110,103,105,110,103,32,126,119,32,45,62,32]},{x,1}}
+-{move,{y,3},{x,0}}
++{move,{y,1},{x,0}}
+ {line,[{location,[110,101,116,95,97,100,109,46,101,114,108],316}]}
+ {call,3,{net_adm,verbose,3}}
+ {move,{y,4},{x,0}}
+ {line,[{location,[110,101,116,95,97,100,109,46,101,114,108],317}]}
+ {call,1,{net_adm,ping,1}}
+-{move,{x,0},{y,0}}
++{move,{x,0},{y,3}}
+ {test_heap,2,0}
+-{put_list,{y,0},nil,{x,2}}
++{put_list,{y,3},nil,{x,2}}
+ {move,{literal,[126,112,10]},{x,1}}
+-{move,{y,3},{x,0}}
++{move,{y,1},{x,0}}
+ {line,[{location,[110,101,116,95,97,100,109,46,101,114,108],318}]}
+ {call,3,{net_adm,verbose,3}}
+-{test,is_eq_exact,{f,3},[{y,0},{atom,pong}]}
+-{move,{y,2},{x,1}}
+-{move,{y,3},{x,2}}
+-{move,{y,1},{x,0}}
++{test,is_eq_exact,{f,3},[{y,3},{atom,pong}]}
++{move,{y,0},{x,1}}
++{move,{y,1},{x,2}}
++{move,{y,2},{x,0}}
+ {trim,4,1}
+ {line,[{location,[110,101,116,95,97,100,109,46,101,114,108],321}]}
+ {call,3,{net_adm,do_ping_1,3}}
+@@ -431,13 +431,13 @@ return
+ {deallocate,1}
+ return
+ {label,3}
+-{test,is_eq_exact,{f,4},[{y,0},{atom,pang}]}
+-{move,{y,2},{x,1}}
+-{move,{y,3},{x,2}}
+-{move,{y,1},{x,0}}
++{test,is_eq_exact,{f,4},[{y,3},{atom,pang}]}
++{move,{y,0},{x,1}}
++{move,{y,1},{x,2}}
++{move,{y,2},{x,0}}
+ {call_last,3,{net_adm,do_ping_1,3},5}
+ {label,4}
+-{move,{y,0},{x,0}}
++{move,{y,3},{x,0}}
+ {line,[{location,[110,101,116,95,97,100,109,46,101,114,108],319}]}
+ {case_end,{x,0}}
+ {label,5}

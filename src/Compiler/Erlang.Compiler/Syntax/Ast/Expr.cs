@@ -6,7 +6,11 @@ namespace Erlang.Compiler;
 
 public abstract record Expr
 {
-    public sealed record RecordConstruction(RecordDefinition Definition, IReadOnlyList<RecordField> Fields, Expr? Wildcard) : Expr;
+    public sealed record RecordConstruction(RecordDefinition Definition, IReadOnlyList<RecordField> Fields, Expr? Wildcard) : Expr
+    {
+        internal int SourceLine { get; init; }
+        internal string? PreprocessorFile { get; init; }
+    }
     public sealed record RecordTest(Expr Value, string Name, int Arity) : Expr;
     public sealed record RecordAccess(
         Expr Value,
@@ -48,10 +52,16 @@ public abstract record Expr
         internal int SourceLine { get; init; }
         internal string? PreprocessorFile { get; init; }
     }
-    public sealed record Map(Expr? Base, IReadOnlyList<MapField> Fields) : Expr;
+    public sealed record Map(Expr? Base, IReadOnlyList<MapField> Fields) : Expr
+    {
+        internal int FailureSourceLine { get; init; }
+        internal string? FailureSourceFile { get; init; }
+    }
     public sealed record Bits(IReadOnlyList<BitSegment> Segments) : Expr
     {
         public int SourceLine { get; init; }
+        internal int PreprocessorLine { get; init; }
+        internal string? PreprocessorFile { get; init; }
     }
     public sealed record Call(string? Module, string Function, IReadOnlyList<Expr> Arguments) : Expr
     {
@@ -90,6 +100,8 @@ public abstract record Expr
     public sealed record Binary(string Operator, Expr Left, Expr Right) : Expr
     {
         public int SourceLine { get; init; }
+        internal int PreprocessorLine { get; init; }
+        internal string? PreprocessorFile { get; init; }
     }
     public sealed record Match(Pattern Pattern, Expr Value) : Expr
     {

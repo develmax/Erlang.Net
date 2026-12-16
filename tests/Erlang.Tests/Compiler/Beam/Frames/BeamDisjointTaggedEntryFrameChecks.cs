@@ -9,10 +9,12 @@ internal static class BeamDisjointTaggedEntryFrameChecks
     internal const string TestName = "compiler/beam/splits-disjoint-tagged-entry-call-frames";
     private const string MissingSplit = "Each disjoint calling arm must restore the original tagged-entry frame.";
     private const string InvalidSplit = "Joined calling arms and overwritten saved arguments must keep their entry frame.";
+    private const byte IntegerOne = 0x11;
     private const byte One = 0x10;
     private const byte Two = 0x20;
     private const byte Three = 0x30;
     private const byte Four = 0x40;
+    private const byte Six = 0x60;
     private const byte X0 = 0x03;
     private const byte X1 = 0x13;
     private const byte Y0 = 0x04;
@@ -20,6 +22,7 @@ internal static class BeamDisjointTaggedEntryFrameChecks
     private const byte Module = 0x12;
     private const byte Function = 0x22;
     private const byte Tag = 0x32;
+    private const byte EntryFailure = 0x15;
     private const byte Rejected = 0x35;
     private const byte Joined = 0x45;
     private const byte MatchedCall = 0x55;
@@ -50,6 +53,32 @@ internal static class BeamDisjointTaggedEntryFrameChecks
             throw new InvalidOperationException(MissingSplit);
         }
 
+        byte[] orderedGuard = [IsInteger, Rejected, Y0, IsGreaterOrEqual, Rejected, Y0, IntegerOne];
+        byte[] orderedRegisterGuard = [IsInteger, Rejected, X1, IsGreaterOrEqual, Rejected, X1, IntegerOne];
+        byte[] wait = [Label, Four, WaitTimeout, Joined, IntegerOne, ReceiveTimeout];
+        byte[] fallbackCheck = [IsAtom, RejectedCall, Y0];
+        byte[] coldFailure = [Label, Six, Deallocate, Two, Jump, EntryFailure];
+        byte[] guardedWait =
+        [
+            .. entry, .. setup, .. orderedGuard, .. matched, .. wait, .. finish,
+            Label, Three, .. fallbackCheck, .. rejected, .. finish, .. coldFailure, EndCode
+        ];
+        byte[] expectedGuardedWait =
+        [
+            .. entry, .. orderedRegisterGuard, .. setup, .. matched, .. wait, .. finish,
+            Label, Three, .. setup, .. fallbackCheck, .. rejected, .. finish, .. coldFailure, EndCode
+        ];
+        if (Rewrite(guardedWait) is not { } splitWait || !splitWait.AsSpan().SequenceEqual(expectedGuardedWait))
+        {
+            throw new InvalidOperationException(MissingSplit);
+        }
+
+        byte[] joinedGuards =
+        [
+            .. entry, .. setup, .. orderedGuard, .. matched, Jump, Joined,
+            Label, Three, .. rejected, Label, Four, .. finish, EndCode
+        ];
+
         byte[] joined =
         [
             .. entry, .. setup, .. check, .. matched, Jump, Joined,
@@ -61,7 +90,7 @@ internal static class BeamDisjointTaggedEntryFrameChecks
             .. check, .. matched, .. finish,
             Label, Three, .. rejected, .. finish, EndCode
         ];
-        if (Rewrite(joined) is not null || Rewrite(overwritten) is not null)
+        if (Rewrite(joined) is not null || Rewrite(overwritten) is not null || Rewrite(joinedGuards) is not null)
         {
             throw new InvalidOperationException(InvalidSplit);
         }

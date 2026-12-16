@@ -1,0 +1,73 @@
+diff --git a/src/Compiler/Erlang.Compiler/Compilation/CompiledExpressionBindings.cs b/src/Compiler/Erlang.Compiler/Compilation/CompiledExpressionBindings.cs
+index c69a3ea71..c97765b06 100644
+--- a/src/Compiler/Erlang.Compiler/Compilation/CompiledExpressionBindings.cs
++++ b/src/Compiler/Erlang.Compiler/Compilation/CompiledExpressionBindings.cs
+@@ -16,6 +16,8 @@ internal static class CompiledExpressionBindings
+         Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluate
+     )
+     {
++        if (ExpressionBindings.AreReadOnly(expressions))
++            return await ExpressionBindings.EvaluateReadOnlyList(expressions, bindings, evaluate);
+         var original = CompiledBindingScope.Copy(bindings);
+         var merged = new Dictionary<string, Term>(original, StringComparer.Ordinal);
+         var values = new Term[expressions.Count];
+diff --git a/src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs b/src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs
+index 9595c786f..04568bdb8 100644
+--- a/src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs
++++ b/src/Compiler/Erlang.Compiler/Syntax/Ast/ExpressionBindings.cs
+@@ -13,6 +13,8 @@ internal static class ExpressionBindings
+         Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluate
+     )
+     {
++        if (AreReadOnly(expressions))
++            return await EvaluateReadOnlyList(expressions, bindings, evaluate);
+         var original = new Dictionary<string, Term>(bindings, StringComparer.Ordinal);
+         var merged = new Dictionary<string, Term>(original, StringComparer.Ordinal);
+         var values = new Term[expressions.Count];
+@@ -28,6 +30,32 @@ internal static class ExpressionBindings
+         return values;
+     }
+ 
++    // These expressions perform the normal evaluation and ownership steps but
++    // neither publish bindings nor capture a binding scope.
++    internal static bool AreReadOnly(IReadOnlyList<Expr> expressions)
++    {
++        for (int i = 0; i < expressions.Count; i++)
++        {
++            if (expressions[i] is not (Expr.Literal or Expr.Variable))
++                return false;
++        }
++
++        return true;
++    }
++
++    internal static async ValueTask<Term[]> EvaluateReadOnlyList(
++        IReadOnlyList<Expr> expressions,
++        Dictionary<string, Term> bindings,
++        Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluate
++    )
++    {
++        var values = new Term[expressions.Count];
++        for (int i = 0; i < expressions.Count; i++)
++            values[i] = await evaluate(expressions[i], bindings);
++
++        return values;
++    }
++
+     public static Dictionary<string, Term> Merge(
+         IReadOnlyDictionary<string, Term> first,
+         IReadOnlyDictionary<string, Term> second
+@@ -50,6 +78,13 @@ internal static class ExpressionBindings
+         Func<Expr, Dictionary<string, Term>, ValueTask<Term>> evaluate
+     )
+     {
++        if (AreReadOnly(list.Items) && list.Tail is null or Expr.Literal or Expr.Variable)
++        {
++            var items = await EvaluateReadOnlyList(list.Items, bindings, evaluate);
++            var finalTail = list.Tail is null ? Nil.Value : await evaluate(list.Tail, bindings);
++
++            return Cons.From(items, finalTail);
++        }
+         var original = new Dictionary<string, Term>(bindings, StringComparer.Ordinal);
+         var scopes = new Dictionary<string, Term>[list.Items.Count];
+         var values = new Term[list.Items.Count];

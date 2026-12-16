@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=list_slots,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+[{c,3},{a,1}]=M:filter([{a,1},{b,2},{c,3}],[b]),
+{halt,yes}=M:walk([{go,1},{stop,2}],action,yes),done=M:walk([],action,yes),
+[2]=M:open([{a,1},{b,2}],fun(K)->K=:=b end,[]),
+{error,function_clause}=Reason(fun()->M:filter([wrong],[]) end),
+{error,{case_clause,other}}=Reason(fun()->M:open([{a,1}],fun(_)->other end,[]) end),
+io:format("ok ~p~n",[M]),halt().

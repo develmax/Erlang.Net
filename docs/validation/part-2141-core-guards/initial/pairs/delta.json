@@ -1,0 +1,120 @@
+{
+  "asn1_db": {
+    "total": 22,
+    "equal": 22,
+    "old": 17,
+    "gained": [
+      "dbstart/1",
+      "load_table/4",
+      "loop/1",
+      "path_find/3",
+      "req/1"
+    ],
+    "lost": [],
+    "changed": [
+      "dbstart/1",
+      "load_table/4",
+      "loop/1",
+      "path_find/3",
+      "req/1"
+    ]
+  },
+  "megaco_tcp_connection": {
+    "total": 21,
+    "equal": 21,
+    "old": 15,
+    "gained": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ]
+  },
+  "megaco_udp_server": {
+    "total": 21,
+    "equal": 21,
+    "old": 15,
+    "gained": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_info/2",
+      "handle_received_message/5",
+      "process_received_message/4",
+      "receive_message/5",
+      "terminate/2"
+    ]
+  },
+  "nteventlog": {
+    "total": 18,
+    "equal": 17,
+    "old": 12,
+    "gained": [
+      "handle_info/2",
+      "holl_len/2",
+      "parse_log/1",
+      "splitlist/2",
+      "start_portprogram/1"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_info/2",
+      "holl_len/2",
+      "parse_log/1",
+      "splitlist/2",
+      "start_portprogram/1"
+    ]
+  },
+  "os_sup": {
+    "total": 23,
+    "equal": 18,
+    "old": 16,
+    "gained": [
+      "handle_info/2",
+      "start_portprogram/0"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_info/2",
+      "start_portprogram/0"
+    ]
+  },
+  "seq_trace": {
+    "total": 13,
+    "equal": 13,
+    "old": 8,
+    "gained": [
+      "decode_flags/1",
+      "print/2",
+      "set_system_tracer/1",
+      "set_token/1",
+      "set_token2/1"
+    ],
+    "lost": [],
+    "changed": [
+      "decode_flags/1",
+      "print/2",
+      "set_system_tracer/1",
+      "set_token/1",
+      "set_token2/1"
+    ]
+  }
+}

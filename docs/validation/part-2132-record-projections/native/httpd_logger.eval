@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(), M=httpd_logger,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+ok=M:log(debug,#{metadata=>#{}},test),function_clause=Reason(fun()->M:log(debug,#{},test) end),{badmap,not_map}=Reason(fun()->M:log(debug,#{metadata=>not_map},test) end),
+Base=#{reason=>why,host=>{42,h},peer=>{43,p},server_name=>srv,transport=>tcp},
+lists:foreach(fun(E)->{S,Values}=M:format(E),io:format("~p ~p~n",[S,Values]),B=E#{host:=bad},{badmatch,B}=Reason(fun()->M:format(B) end) end,[Base#{protocol=>'TLS'},Base#{protocol=>'TCP'},Base#{protocol=>internal},Base#{protocol=>'HTTP'},Base#{protocol=>'HTTP',uri=>uri}]),
+function_clause=Reason(fun()->M:format(Base#{protocol=>unknown}) end),function_clause=Reason(fun()->M:error_report('HTTP',why,bad,#{}) end),
+io:format("~w ok~n",[M]),halt().

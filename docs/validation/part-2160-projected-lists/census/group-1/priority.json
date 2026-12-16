@@ -1,0 +1,842 @@
+[
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_cl_parse.beam",
+    "reference": 14,
+    "matched": 7,
+    "extra": 0,
+    "instructionDistance": 353
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/httpd.beam",
+    "reference": 33,
+    "matched": 18,
+    "extra": 0,
+    "instructionDistance": 412
+  },
+  {
+    "beam": "lib/wx-2.7/doc/examples/demo/demo.beam",
+    "reference": 32,
+    "matched": 20,
+    "extra": 0,
+    "instructionDistance": 477
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/application.beam",
+    "reference": 53,
+    "matched": 37,
+    "extra": 0,
+    "instructionDistance": 548
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmp_misc.beam",
+    "reference": 68,
+    "matched": 35,
+    "extra": 0,
+    "instructionDistance": 599
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/gen_sctp.beam",
+    "reference": 40,
+    "matched": 16,
+    "extra": 0,
+    "instructionDistance": 652
+  },
+  {
+    "beam": "lib/observer-2.19/ebin/cdv_wx.beam",
+    "reference": 29,
+    "matched": 14,
+    "extra": 0,
+    "instructionDistance": 658
+  },
+  {
+    "beam": "lib/wx-2.7/doc/examples/demo/ex_webview.beam",
+    "reference": 29,
+    "matched": 17,
+    "extra": 0,
+    "instructionDistance": 759
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_codeserver.beam",
+    "reference": 66,
+    "matched": 28,
+    "extra": 0,
+    "instructionDistance": 786
+  },
+  {
+    "beam": "lib/wx-2.7/doc/examples/sudoku/sudoku_gui.beam",
+    "reference": 22,
+    "matched": 13,
+    "extra": 0,
+    "instructionDistance": 794
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/mod_auth.beam",
+    "reference": 57,
+    "matched": 23,
+    "extra": 0,
+    "instructionDistance": 864
+  },
+  {
+    "beam": "lib/debugger-7.0/ebin/int.beam",
+    "reference": 89,
+    "matched": 54,
+    "extra": 0,
+    "instructionDistance": 872
+  },
+  {
+    "beam": "lib/megaco-4.9.2/ebin/megaco_tcp.beam",
+    "reference": 49,
+    "matched": 29,
+    "extra": 0,
+    "instructionDistance": 876
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmpm_usm.beam",
+    "reference": 41,
+    "matched": 29,
+    "extra": 0,
+    "instructionDistance": 879
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/digraph.beam",
+    "reference": 65,
+    "matched": 28,
+    "extra": 0,
+    "instructionDistance": 902
+  },
+  {
+    "beam": "lib/common_test-1.31.2/ebin/ct_master_logs.beam",
+    "reference": 76,
+    "matched": 45,
+    "extra": 0,
+    "instructionDistance": 903
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/binary.beam",
+    "reference": 46,
+    "matched": 27,
+    "extra": 2,
+    "instructionDistance": 908
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmp_community_mib.beam",
+    "reference": 58,
+    "matched": 26,
+    "extra": 0,
+    "instructionDistance": 910
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/tls_client_ticket_store.beam",
+    "reference": 44,
+    "matched": 20,
+    "extra": 0,
+    "instructionDistance": 951
+  },
+  {
+    "beam": "lib/wx-2.7/doc/examples/demo/ex_gl.beam",
+    "reference": 33,
+    "matched": 12,
+    "extra": 6,
+    "instructionDistance": 997
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_supervisor.beam",
+    "reference": 46,
+    "matched": 23,
+    "extra": 0,
+    "instructionDistance": 1000
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/ssl_pkix_db.beam",
+    "reference": 57,
+    "matched": 26,
+    "extra": 0,
+    "instructionDistance": 1005
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/erl_features.beam",
+    "reference": 63,
+    "matched": 20,
+    "extra": 3,
+    "instructionDistance": 1012
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/httpd_conf.beam",
+    "reference": 45,
+    "matched": 22,
+    "extra": 0,
+    "instructionDistance": 1053
+  },
+  {
+    "beam": "lib/parsetools-2.8/ebin/yeccparser.beam",
+    "reference": 65,
+    "matched": 31,
+    "extra": 1,
+    "instructionDistance": 1072
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/tls_record_1_3.beam",
+    "reference": 21,
+    "matched": 5,
+    "extra": 2,
+    "instructionDistance": 1074
+  },
+  {
+    "beam": "lib/runtime_tools-2.5/ebin/appmon_info.beam",
+    "reference": 72,
+    "matched": 29,
+    "extra": 0,
+    "instructionDistance": 1076
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/erts_debug.beam",
+    "reference": 83,
+    "matched": 42,
+    "extra": 0,
+    "instructionDistance": 1079
+  },
+  {
+    "beam": "lib/wx-2.7/ebin/wxe_server.beam",
+    "reference": 42,
+    "matched": 17,
+    "extra": 1,
+    "instructionDistance": 1090
+  },
+  {
+    "beam": "lib/debugger-7.0/ebin/dbg_wx_mon_win.beam",
+    "reference": 37,
+    "matched": 14,
+    "extra": 0,
+    "instructionDistance": 1119
+  },
+  {
+    "beam": "lib/observer-2.19/ebin/observer_alloc_wx.beam",
+    "reference": 32,
+    "matched": 10,
+    "extra": 0,
+    "instructionDistance": 1121
+  },
+  {
+    "beam": "lib/observer-2.19/ebin/cdv_virtual_list_wx.beam",
+    "reference": 38,
+    "matched": 14,
+    "extra": 0,
+    "instructionDistance": 1126
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/ssl_trace.beam",
+    "reference": 69,
+    "matched": 39,
+    "extra": 0,
+    "instructionDistance": 1126
+  },
+  {
+    "beam": "lib/ssh-6.0.6/ebin/ssh_client_channel.beam",
+    "reference": 41,
+    "matched": 23,
+    "extra": 1,
+    "instructionDistance": 1139
+  },
+  {
+    "beam": "lib/os_mon-2.12/ebin/disksup.beam",
+    "reference": 54,
+    "matched": 22,
+    "extra": 0,
+    "instructionDistance": 1141
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmp_framework_mib.beam",
+    "reference": 64,
+    "matched": 36,
+    "extra": 0,
+    "instructionDistance": 1145
+  },
+  {
+    "beam": "lib/common_test-1.31.2/ebin/test_server_node.beam",
+    "reference": 56,
+    "matched": 20,
+    "extra": 0,
+    "instructionDistance": 1175
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/tls_handshake.beam",
+    "reference": 16,
+    "matched": 3,
+    "extra": 0,
+    "instructionDistance": 1176
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/dtls_packet_demux.beam",
+    "reference": 45,
+    "matched": 30,
+    "extra": 0,
+    "instructionDistance": 1185
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/ssl_manager.beam",
+    "reference": 47,
+    "matched": 16,
+    "extra": 0,
+    "instructionDistance": 1208
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/mod_security_server.beam",
+    "reference": 59,
+    "matched": 37,
+    "extra": 1,
+    "instructionDistance": 1212
+  },
+  {
+    "beam": "lib/tools-4.2.3/ebin/xref_utils.beam",
+    "reference": 68,
+    "matched": 30,
+    "extra": 0,
+    "instructionDistance": 1213
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/timer.beam",
+    "reference": 52,
+    "matched": 15,
+    "extra": 0,
+    "instructionDistance": 1241
+  },
+  {
+    "beam": "lib/runtime_tools-2.5/ebin/system_information.beam",
+    "reference": 86,
+    "matched": 37,
+    "extra": 0,
+    "instructionDistance": 1269
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/inet_epmd_dist.beam",
+    "reference": 64,
+    "matched": 23,
+    "extra": 2,
+    "instructionDistance": 1285
+  },
+  {
+    "beam": "lib/wx-2.7/doc/examples/sudoku/sudoku_board.beam",
+    "reference": 44,
+    "matched": 17,
+    "extra": 1,
+    "instructionDistance": 1292
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_options.beam",
+    "reference": 39,
+    "matched": 12,
+    "extra": 0,
+    "instructionDistance": 1304
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/dtls_record.beam",
+    "reference": 45,
+    "matched": 14,
+    "extra": 2,
+    "instructionDistance": 1307
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_cplt.beam",
+    "reference": 79,
+    "matched": 33,
+    "extra": 0,
+    "instructionDistance": 1338
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/tls_server_connection.beam",
+    "reference": 22,
+    "matched": 9,
+    "extra": 0,
+    "instructionDistance": 1345
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/maps.beam",
+    "reference": 60,
+    "matched": 21,
+    "extra": 0,
+    "instructionDistance": 1379
+  },
+  {
+    "beam": "lib/ssh-6.0.6/ebin/ssh_info.beam",
+    "reference": 31,
+    "matched": 10,
+    "extra": 0,
+    "instructionDistance": 1381
+  },
+  {
+    "beam": "lib/ssh-6.0.6/ebin/ssh_fsm_kexinit.beam",
+    "reference": 16,
+    "matched": 12,
+    "extra": 0,
+    "instructionDistance": 1383
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/calendar.beam",
+    "reference": 62,
+    "matched": 23,
+    "extra": 0,
+    "instructionDistance": 1408
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/man_docs.beam",
+    "reference": 59,
+    "matched": 27,
+    "extra": 0,
+    "instructionDistance": 1423
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/logger_std_h.beam",
+    "reference": 55,
+    "matched": 17,
+    "extra": 0,
+    "instructionDistance": 1424
+  },
+  {
+    "beam": "lib/tools-4.2.3/ebin/eprof.beam",
+    "reference": 66,
+    "matched": 28,
+    "extra": 0,
+    "instructionDistance": 1429
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_callgraph.beam",
+    "reference": 94,
+    "matched": 39,
+    "extra": 0,
+    "instructionDistance": 1452
+  },
+  {
+    "beam": "lib/common_test-1.31.2/ebin/ct_property_test.beam",
+    "reference": 74,
+    "matched": 27,
+    "extra": 1,
+    "instructionDistance": 1453
+  },
+  {
+    "beam": "lib/edoc-1.5/ebin/edoc_extract.beam",
+    "reference": 65,
+    "matched": 27,
+    "extra": 0,
+    "instructionDistance": 1475
+  },
+  {
+    "beam": "lib/sasl-4.4/ebin/release_handler_1.beam",
+    "reference": 65,
+    "matched": 26,
+    "extra": 0,
+    "instructionDistance": 1485
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_symbolic_store.beam",
+    "reference": 78,
+    "matched": 45,
+    "extra": 0,
+    "instructionDistance": 1499
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_target_cache.beam",
+    "reference": 42,
+    "matched": 22,
+    "extra": 0,
+    "instructionDistance": 1509
+  },
+  {
+    "beam": "lib/edoc-1.5/ebin/edoc_lib.beam",
+    "reference": 89,
+    "matched": 39,
+    "extra": 0,
+    "instructionDistance": 1527
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/inet_gethost_native.beam",
+    "reference": 47,
+    "matched": 14,
+    "extra": 0,
+    "instructionDistance": 1546
+  },
+  {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_watchdog.beam",
+    "reference": 50,
+    "matched": 17,
+    "extra": 0,
+    "instructionDistance": 1559
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/inet_epmd_socket.beam",
+    "reference": 53,
+    "matched": 23,
+    "extra": 6,
+    "instructionDistance": 1579
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/ssl_record.beam",
+    "reference": 45,
+    "matched": 14,
+    "extra": 2,
+    "instructionDistance": 1585
+  },
+  {
+    "beam": "lib/snmp-5.20.5/ebin/snmpa_usm.beam",
+    "reference": 46,
+    "matched": 22,
+    "extra": 0,
+    "instructionDistance": 1602
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/gb_sets.beam",
+    "reference": 96,
+    "matched": 39,
+    "extra": 0,
+    "instructionDistance": 1610
+  },
+  {
+    "beam": "lib/public_key-1.21.7/ebin/pubkey_crl.beam",
+    "reference": 61,
+    "matched": 21,
+    "extra": 0,
+    "instructionDistance": 1611
+  },
+  {
+    "beam": "lib/xmerl-2.2/ebin/xmerl_xpath.beam",
+    "reference": 62,
+    "matched": 22,
+    "extra": 0,
+    "instructionDistance": 1621
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/sets.beam",
+    "reference": 73,
+    "matched": 18,
+    "extra": 0,
+    "instructionDistance": 1623
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/logger_server.beam",
+    "reference": 56,
+    "matched": 25,
+    "extra": 0,
+    "instructionDistance": 1629
+  },
+  {
+    "beam": "lib/megaco-4.9.2/ebin/megaco_digit_map.beam",
+    "reference": 37,
+    "matched": 10,
+    "extra": 0,
+    "instructionDistance": 1638
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/dict.beam",
+    "reference": 75,
+    "matched": 23,
+    "extra": 0,
+    "instructionDistance": 1642
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/logger_formatter.beam",
+    "reference": 45,
+    "matched": 11,
+    "extra": 0,
+    "instructionDistance": 1650
+  },
+  {
+    "beam": "lib/xmerl-2.2/ebin/xmerl_validate.beam",
+    "reference": 48,
+    "matched": 7,
+    "extra": 2,
+    "instructionDistance": 1651
+  },
+  {
+    "beam": "lib/observer-2.19/ebin/observer_html_lib.beam",
+    "reference": 60,
+    "matched": 36,
+    "extra": 0,
+    "instructionDistance": 1666
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/filelib.beam",
+    "reference": 91,
+    "matched": 32,
+    "extra": 1,
+    "instructionDistance": 1683
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/cerl_prettypr.beam",
+    "reference": 57,
+    "matched": 11,
+    "extra": 0,
+    "instructionDistance": 1685
+  },
+  {
+    "beam": "lib/edoc-1.5/ebin/edoc_tags.beam",
+    "reference": 49,
+    "matched": 18,
+    "extra": 0,
+    "instructionDistance": 1707
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_dep.beam",
+    "reference": 63,
+    "matched": 16,
+    "extra": 0,
+    "instructionDistance": 1717
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_ssa_lint.beam",
+    "reference": 46,
+    "matched": 6,
+    "extra": 15,
+    "instructionDistance": 1748
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/gen.beam",
+    "reference": 52,
+    "matched": 18,
+    "extra": 0,
+    "instructionDistance": 1749
+  },
+  {
+    "beam": "lib/common_test-1.31.2/ebin/cth_surefire.beam",
+    "reference": 45,
+    "matched": 8,
+    "extra": 0,
+    "instructionDistance": 1750
+  },
+  {
+    "beam": "lib/common_test-1.31.2/ebin/ct_hooks.beam",
+    "reference": 52,
+    "matched": 16,
+    "extra": 0,
+    "instructionDistance": 1752
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_ssa_throw.beam",
+    "reference": 31,
+    "matched": 7,
+    "extra": 1,
+    "instructionDistance": 1787
+  },
+  {
+    "beam": "lib/os_mon-2.12/ebin/memsup.beam",
+    "reference": 59,
+    "matched": 25,
+    "extra": 0,
+    "instructionDistance": 1789
+  },
+  {
+    "beam": "lib/erts-17.1/ebin/prim_zip.beam",
+    "reference": 44,
+    "matched": 13,
+    "extra": 0,
+    "instructionDistance": 1791
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/httpd_request.beam",
+    "reference": 34,
+    "matched": 8,
+    "extra": 0,
+    "instructionDistance": 1814
+  },
+  {
+    "beam": "lib/ssl-11.7.7/ebin/tls_server_session_ticket.beam",
+    "reference": 37,
+    "matched": 11,
+    "extra": 0,
+    "instructionDistance": 1830
+  },
+  {
+    "beam": "lib/megaco-4.9.2/doc/examples/meas/megaco_codec_meas.beam",
+    "reference": 70,
+    "matched": 24,
+    "extra": 0,
+    "instructionDistance": 1855
+  },
+  {
+    "beam": "lib/dialyzer-6.0.3/ebin/dialyzer_iplt.beam",
+    "reference": 77,
+    "matched": 26,
+    "extra": 0,
+    "instructionDistance": 1875
+  },
+  {
+    "beam": "lib/erts-17.1/ebin/prim_file.beam",
+    "reference": 124,
+    "matched": 66,
+    "extra": 0,
+    "instructionDistance": 1888
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/erl_error.beam",
+    "reference": 56,
+    "matched": 23,
+    "extra": 0,
+    "instructionDistance": 1905
+  },
+  {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_config.beam",
+    "reference": 88,
+    "matched": 35,
+    "extra": 0,
+    "instructionDistance": 1910
+  },
+  {
+    "beam": "lib/mnesia-4.27/ebin/mnesia_index.beam",
+    "reference": 79,
+    "matched": 18,
+    "extra": 0,
+    "instructionDistance": 1972
+  },
+  {
+    "beam": "lib/inets-9.8/ebin/httpc_response.beam",
+    "reference": 42,
+    "matched": 9,
+    "extra": 2,
+    "instructionDistance": 1980
+  },
+  {
+    "beam": "lib/xmerl-2.2/ebin/xmerl_xpath_pred.beam",
+    "reference": 82,
+    "matched": 21,
+    "extra": 0,
+    "instructionDistance": 1982
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_ssa_pp.beam",
+    "reference": 41,
+    "matched": 12,
+    "extra": 5,
+    "instructionDistance": 1987
+  },
+  {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_tcp.beam",
+    "reference": 76,
+    "matched": 23,
+    "extra": 2,
+    "instructionDistance": 2042
+  },
+  {
+    "beam": "lib/syntax_tools-4.1.1/ebin/prettypr.beam",
+    "reference": 53,
+    "matched": 34,
+    "extra": 0,
+    "instructionDistance": 2079
+  },
+  {
+    "beam": "lib/debugger-7.0/ebin/dbg_iserver.beam",
+    "reference": 39,
+    "matched": 22,
+    "extra": 0,
+    "instructionDistance": 2083
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/core_pp.beam",
+    "reference": 41,
+    "matched": 6,
+    "extra": 5,
+    "instructionDistance": 2136
+  },
+  {
+    "beam": "lib/syntax_tools-4.1.1/ebin/epp_dodger.beam",
+    "reference": 59,
+    "matched": 24,
+    "extra": 0,
+    "instructionDistance": 2162
+  },
+  {
+    "beam": "lib/common_test-1.31.2/ebin/ct_groups.beam",
+    "reference": 43,
+    "matched": 8,
+    "extra": 0,
+    "instructionDistance": 2212
+  },
+  {
+    "beam": "lib/os_mon-2.12/ebin/cpu_sup.beam",
+    "reference": 60,
+    "matched": 23,
+    "extra": 1,
+    "instructionDistance": 2252
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_ssa_ss.beam",
+    "reference": 66,
+    "matched": 12,
+    "extra": 12,
+    "instructionDistance": 2265
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/queue.beam",
+    "reference": 50,
+    "matched": 12,
+    "extra": 0,
+    "instructionDistance": 2355
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/core_lint.beam",
+    "reference": 76,
+    "matched": 11,
+    "extra": 23,
+    "instructionDistance": 2377
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_ssa_bc_size.beam",
+    "reference": 46,
+    "matched": 4,
+    "extra": 3,
+    "instructionDistance": 2472
+  },
+  {
+    "beam": "lib/eunit-2.11/ebin/eunit_test.beam",
+    "reference": 75,
+    "matched": 14,
+    "extra": 11,
+    "instructionDistance": 2488
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/base64.beam",
+    "reference": 54,
+    "matched": 9,
+    "extra": 0,
+    "instructionDistance": 2509
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_jump.beam",
+    "reference": 57,
+    "matched": 6,
+    "extra": 18,
+    "instructionDistance": 2557
+  },
+  {
+    "beam": "lib/kernel-11.0.4/ebin/inet_parse.beam",
+    "reference": 101,
+    "matched": 41,
+    "extra": 0,
+    "instructionDistance": 2560
+  },
+  {
+    "beam": "lib/diameter-2.7.2/ebin/diameter_gen.beam",
+    "reference": 65,
+    "matched": 14,
+    "extra": 0,
+    "instructionDistance": 2625
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/beam_trim.beam",
+    "reference": 49,
+    "matched": 9,
+    "extra": 7,
+    "instructionDistance": 2840
+  },
+  {
+    "beam": "lib/compiler-10.0.6/ebin/sys_coverage.beam",
+    "reference": 47,
+    "matched": 9,
+    "extra": 6,
+    "instructionDistance": 3291
+  },
+  {
+    "beam": "lib/stdlib-8.1/ebin/edlin_context.beam",
+    "reference": 36,
+    "matched": 8,
+    "extra": 0,
+    "instructionDistance": 3317
+  }
+]

@@ -176,6 +176,21 @@ internal sealed partial class BeamModuleCompiler
                             return null;
                         }
 
+                        // An inlined clause failure is a local stub that jumps
+                        // directly back to func_info. Both paths inherit the
+                        // original call's frame before the selector splits.
+                        if (opcode == TailLocalCallWithFrame
+                            && labels.TryGetValue((int)instruction.Operands[1].Value, out int target)
+                            && target > 0 && target + 1 < body.Count
+                            && body[target - 1].Definition.Opcode == FunctionInfo
+                            && body[target + 1].Definition.Opcode == Jump
+                            && labels.TryGetValue((int)body[target + 1].Operands[0].Value, out int header)
+                            && header < target - 1
+                            && (header == target - 2 || header == target - 3 && body[header + 1].Definition.Opcode == Line))
+                        {
+                            return null;
+                        }
+
                         tails.Add(index);
                         break;
                     case Return or TailLocalCall or TailExternalCall when framed:

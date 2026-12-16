@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=paired_routes,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{[],[]}=M:pick([{flag,ok}],a,[]),{error,{missing,a}}=M:pick([{flag,ok}],a,x),{[tail],x}=M:pick([{opt,on},tail],b,x),{[{opt,off}],x}=M:pick([{opt,off}],b,x),
+{[{flag,ok}],x}=M:retry([{flag,ok}],a,x),
+{ok,yes}=M:invoke(M,{ok,yes},no),{x,{error,x},b}=M:invoke(M,{error,x},b),{y,{'EXIT',y},b}=M:invoke(M,{'EXIT',y},b),
+{y,b,{'EXIT',y}}=M:split(M,{'EXIT',y},b),{error,{case_clause,other}}=Reason(fun()->M:invoke(M,other,b) end),
+io:format("ok ~p~n",[M]),halt().

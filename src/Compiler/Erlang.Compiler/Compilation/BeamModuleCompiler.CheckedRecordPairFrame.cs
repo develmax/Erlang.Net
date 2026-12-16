@@ -57,7 +57,7 @@ internal sealed partial class BeamModuleCompiler
                         BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 0);
                     }
 
-                    copied = next;
+                    copied = body[index].Definition.Opcode == InitYRegisters ? next : offset;
                 }
                 else if (index == plan.Allocation || index == plan.HotDeallocation || index == plan.ColdDeallocation)
                 {
@@ -155,7 +155,7 @@ internal sealed partial class BeamModuleCompiler
             || input != source || carrier.TypeIndex is not null || !SameProjectionRegister(carrier, saved)
             || body[allocation] is not { Definition.Opcode: Allocate, Operands: [{ Value: var width }, var roots] }
             || width != 3 || source.Value >= roots.Value || !ReadClears(initialRoots, includesCarrier: false)
-            || !ReadClears(hotRoots, includesCarrier: true)
+            || body[hotRoots].Definition.Opcode == InitYRegisters && !ReadClears(hotRoots, includesCarrier: true)
             || body[allocation - 1] is not
             { Definition.Opcode: IsTaggedTuple, Operands: [var outside, var checkedSource, var originalWidth, _] }
             || !SameProjectionRegister(checkedSource, source) || field.Value >= originalWidth.Value || outside == failed || outside == alternate)
@@ -163,7 +163,7 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        int call = SkipLines(hotRoots + 1);
+        int call = SkipLines(body[hotRoots].Definition.Opcode == InitYRegisters ? hotRoots + 1 : hotRoots);
         if (call + 12 >= body.Count || !IsTwoArgumentCall(call)
             || body[call + 1] is not { Definition.Opcode: TestHeap, Operands: [_, { Value.IsOne: true }] }
             || !ReturnsTuple(call + 2, usesCarrier: false)

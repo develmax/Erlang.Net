@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\public_key-1.21.7\\ebin\\OTP-PKIX-Relaxed.beam",
+      "Status": "Different",
+      "Source": "lib\\public_key-1.21.7\\src\\OTP-PKIX-Relaxed.erl",
+      "Detail": "Original length 129288, generated length 129296. Code 33178-\u003E33185, FunT 4132-\u003E4132, Attr 451-\u003E451, Type 494-\u003E494",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\public_key-1.21.7\\ebin\\OTP-PKIX.beam",
+      "Status": "Different",
+      "Source": "lib\\public_key-1.21.7\\src\\OTP-PKIX.erl",
+      "Detail": "Original length 139332, generated length 139340. Code 34183-\u003E34189, FunT 5860-\u003E5860, Attr 443-\u003E443, Type 520-\u003E520",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\public_key-1.21.7\\ebin\\PKIX1Explicit-2009.beam",
+      "Status": "Different",
+      "Source": "lib\\public_key-1.21.7\\src\\PKIX1Explicit-2009.erl",
+      "Detail": "Original length 182124, generated length 182276. Code 46611-\u003E46749, ExpT 1996-\u003E1996, FunT 6772-\u003E6772, LocT 5080-\u003E5080, Attr 453-\u003E453, Line 3860-\u003E3870, Type 512-\u003E512",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

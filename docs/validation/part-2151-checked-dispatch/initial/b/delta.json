@@ -1,0 +1,192 @@
+{
+  "cte_track": {
+    "total": 24,
+    "equal": 13,
+    "old": 13,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "cth_log_redirect": {
+    "total": 28,
+    "equal": 27,
+    "old": 21,
+    "gained": [
+      "add_log_category/2",
+      "format_header/1",
+      "init/2",
+      "log/2",
+      "pre_end_per_group/4",
+      "start_log_handler/1"
+    ],
+    "lost": [],
+    "changed": [
+      "add_log_category/2",
+      "format_header/1",
+      "init/2",
+      "log/2",
+      "pre_end_per_group/4",
+      "start_log_handler/1"
+    ]
+  },
+  "ct_repeat": {
+    "total": 16,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_telnet_client": {
+    "total": 22,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "etop_txt": {
+    "total": 21,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "kernel": {
+    "total": 18,
+    "equal": 14,
+    "old": 8,
+    "gained": [
+      "config_change/3",
+      "do_distribution_change/3",
+      "do_global_groups_change/3",
+      "is_dist_changed/3",
+      "is_gg_changed/3",
+      "start/2"
+    ],
+    "lost": [],
+    "changed": [
+      "config_change/3",
+      "do_distribution_change/3",
+      "do_global_groups_change/3",
+      "is_dist_changed/3",
+      "is_gg_changed/3",
+      "start/2"
+    ]
+  },
+  "megaco_compact_text_encoder": {
+    "total": 21,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_pretty_text_encoder": {
+    "total": 27,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_alias": {
+    "total": 18,
+    "equal": 8,
+    "old": 7,
+    "gained": [
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "store/2"
+    ]
+  },
+  "mod_cgi": {
+    "total": 20,
+    "equal": 10,
+    "old": 9,
+    "gained": [
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "store/2"
+    ]
+  },
+  "mod_disk_log": {
+    "total": 24,
+    "equal": 22,
+    "old": 15,
+    "gained": [
+      "create_disk_log/3",
+      "error_log/3",
+      "open/4",
+      "open2/3",
+      "report_error/2",
+      "security_log/2",
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_disk_log/3",
+      "error_log/3",
+      "open/4",
+      "open2/3",
+      "report_error/2",
+      "security_log/2",
+      "store/2"
+    ]
+  },
+  "mod_security": {
+    "total": 26,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "target_system": {
+    "total": 24,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "test_server_gl": {
+    "total": 25,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "typer": {
+    "total": 17,
+    "equal": 17,
+    "old": 9,
+    "gained": [
+      "analyze_args/2",
+      "analyze_result/2",
+      "append_in_map/3",
+      "cl/1",
+      "collect_args_1/2",
+      "process_cl_args/0",
+      "process_def_list/1",
+      "start/0"
+    ],
+    "lost": [],
+    "changed": [
+      "analyze_args/2",
+      "analyze_result/2",
+      "append_in_map/3",
+      "cl/1",
+      "collect_args_1/2",
+      "process_cl_args/0",
+      "process_def_list/1",
+      "start/0"
+    ]
+  }
+}

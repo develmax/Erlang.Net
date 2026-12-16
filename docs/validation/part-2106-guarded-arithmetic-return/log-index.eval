@@ -1,0 +1,17 @@
+[Image, Root] = init:get_plain_arguments(),
+{module,log_mf_h} = code:load_abs(filename:rootname(Image)),
+Run = fun(Last, Expected) ->
+    Dir = filename:join(Root, integer_to_list(Last)),
+    ok = filelib:ensure_dir(filename:join(Dir, "placeholder")),
+    Index = filename:join(Dir, "index"),
+    ok = file:write_file(Index, <<Last>>),
+    Args = log_mf_h:init(Dir, 4096, 3),
+    {ok, State} = log_mf_h:init(Args),
+    _ = log_mf_h:terminate(normal, State),
+    {ok, <<Expected>>} = file:read_file(Index),
+    {ok, Files} = file:list_dir(Dir),
+    true = lists:member(integer_to_list(Expected), Files),
+    {Last, Expected, lists:sort(Files)}
+end,
+io:format("~w~n",[ [Run(1,2), Run(2,3), Run(3,1), Run(255,1)] ]),
+halt().

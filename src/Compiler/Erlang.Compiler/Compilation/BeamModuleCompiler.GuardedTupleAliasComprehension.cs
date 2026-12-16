@@ -8,6 +8,11 @@ internal sealed partial class BeamModuleCompiler
     {
         private bool TryEmitGuardedTupleAliasComprehension(FunctionDefinition function)
         {
+            if (function.HasProvenRecursiveConsInput && TryEmitConsPairMapping(function))
+            {
+                return true;
+            }
+
             Clause match = function.Clauses[0];
             if (!owner.SsaTypeInferenceEnabled || !function.IsRecursiveListMapper || function.IsStrictRecursiveListMapper
                 || match is not
@@ -17,7 +22,7 @@ internal sealed partial class BeamModuleCompiler
                     Body: Expr.List { Items: [Expr.Variable mapped], Tail: Expr.Call { Module: null } recurse }
                 }
                 || recurse.Function != function.Name || recurse.Arguments.Count != function.Arity
-                || !TryReadPatternAlias(item, out var alias, out var shape) || shape is not Erlang.Pattern.Tuple tuple
+                || !TryReadPatternAlias(item, out var alias, out var shape)
                 || alias.Name != mapped.Name || !entries.TryGetValue((function.Name, function.Arity), out int entry))
             {
                 return false;
@@ -38,7 +43,27 @@ internal sealed partial class BeamModuleCompiler
                 .Select(variable => variable.Name).ToHashSet(StringComparer.Ordinal);
             var projections = new List<(int Source, int Field, int Register, Pattern Pattern)>();
             var guardProjections = new List<(int Source, int Field, int Register)>();
-            if (!ReadProjections(tuple, head))
+            var tuple = shape as Erlang.Pattern.Tuple;
+            if (tuple is not null && !ReadProjections(tuple, head))
+            {
+                return false;
+            }
+
+            if (tuple is null)
+            {
+                if (!function.HasProvenRecursiveConsInput || shape is not Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.Variable field], Tail: Erlang.Pattern.Variable rest
+                    }
+                    || !guardNames.Contains(field.Name) || guardNames.Contains(rest.Name))
+                {
+                    return false;
+                }
+
+                inputs.Add(field);
+            }
+
+            if (inputs.Count > FirstReservedXRegister)
             {
                 return false;
             }
@@ -64,7 +89,16 @@ internal sealed partial class BeamModuleCompiler
                 XRegisterTag,
                 0
             );
-            EmitShape(tuple, head);
+            if (tuple is null)
+            {
+                owner.Op(GetHead, XRegisterTag, head);
+                owner.Operand(XRegisterTag, head + 1);
+            }
+            else
+            {
+                EmitShape(tuple, head);
+            }
+
             foreach (var (source, field, register, pattern) in projections)
             {
                 owner.EmitTuplePart(source, field, register);
@@ -180,7 +214,12 @@ internal sealed partial class BeamModuleCompiler
             {
                 if (CanEmitSeparateEntryGuard(guardClause, condition))
                 {
-                    _ = EmitEntryGuardPrefix(guardClause, condition, failure);
+                    _ = EmitEntryGuardPrefix(
+                        guardClause,
+                        condition,
+                        failure,
+                        integerCapture: function.RecursiveIntegerCapture
+                    );
                 }
                 else if (condition is Expr.Binary { Operator: ErlangOperators.AndAlso } conjunction)
                 {
@@ -199,6 +238,66 @@ internal sealed partial class BeamModuleCompiler
                     Mark(accepted);
                 }
             }
+        }
+
+        private bool TryEmitConsPairMapping(FunctionDefinition function)
+        {
+            if (function.Arity != 1 || function.Clauses[0] is not
+                {
+                    Guard: null,
+                    Patterns: [Erlang.Pattern.List
+                    {
+                        Items: [Erlang.Pattern.List
+                        {
+                            Items: [Erlang.Pattern.Variable key], Tail: Erlang.Pattern.Variable value
+                        }],
+                        Tail: Erlang.Pattern.Variable tail
+                    }],
+                    Body: Expr.List
+                    {
+                        Items: [Expr.Tuple { Items: [Expr.Variable first, Expr.Variable second] }],
+                        Tail: Expr.Call { Module: null, Arguments: [Expr.Variable next] } recurse
+                    }
+                }
+                || recurse.Function != function.Name || next.Name != tail.Name
+                || key.Name == value.Name || key.Name == VariableScopeNames.Wildcard || value.Name == VariableScopeNames.Wildcard
+                || !(first.Name == key.Name && second.Name == value.Name || first.Name == value.Name && second.Name == key.Name)
+                || !entries.TryGetValue((function.Name, function.Arity), out int entry))
+            {
+                return false;
+            }
+
+            int empty = Label();
+            owner.EmitNonemptyList(0, empty);
+            EmitFrameAllocation(1, 2);
+            owner.EmitListParts(
+                0,
+                XRegisterTag,
+                1,
+                XRegisterTag,
+                0
+            );
+            owner.EmitListParts(
+                1,
+                YRegisterTag,
+                1,
+                YRegisterTag,
+                0
+            );
+            owner.EmitFieldCall(1, entry);
+            const int PairHeapWords = 3;
+            owner.Op(TestHeap, BeamWire.UnsignedTag, ConsHeapWords + PairHeapWords);
+            owner.Operand(BeamWire.UnsignedTag, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2, 1);
+            owner.Operand(YRegisterTag, first.Name == key.Name ? 1 : 0);
+            owner.Operand(YRegisterTag, second.Name == key.Name ? 1 : 0);
+            owner.Op(PutList, XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn(2);
+            EmitRecursiveListMappingEnd(function, empty);
+
+            return true;
         }
     }
 }

@@ -1,0 +1,480 @@
+{
+  "application_master": {
+    "total": 31,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "asn1ct_tok": {
+    "total": 21,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_conn_log_h": {
+    "total": 36,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_gen_conn": {
+    "total": 38,
+    "equal": 20,
+    "old": 20,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_make": {
+    "total": 36,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_slave": {
+    "total": 31,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "data_publisher": {
+    "total": 24,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_capx": {
+    "total": 40,
+    "equal": 13,
+    "old": 13,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_dist": {
+    "total": 37,
+    "equal": 13,
+    "old": 13,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_make": {
+    "total": 34,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_reg": {
+    "total": 47,
+    "equal": 24,
+    "old": 24,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_sync": {
+    "total": 61,
+    "equal": 26,
+    "old": 26,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_types": {
+    "total": 25,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_macros": {
+    "total": 25,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_scanner": {
+    "total": 27,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl2html2": {
+    "total": 22,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_compile_server": {
+    "total": 33,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_kernel_errors": {
+    "total": 23,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erts_code_purger": {
+    "total": 29,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "etop_txt": {
+    "total": 21,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_server": {
+    "total": 38,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_tty": {
+    "total": 25,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "heart": {
+    "total": 31,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "httpc_request": {
+    "total": 18,
+    "equal": 18,
+    "old": 5,
+    "gained": [
+      "body_length/1",
+      "do_send_body/4",
+      "do_send_body/7",
+      "handle_content_type/2",
+      "handle_proxy/2",
+      "handle_transfer_encoding/1",
+      "handle_user_info/2",
+      "http_headers/2",
+      "is_client_closing/1",
+      "post_data/4",
+      "send/3",
+      "send/4",
+      "update_headers/4"
+    ],
+    "lost": [],
+    "changed": [
+      "body_length/1",
+      "do_send_body/4",
+      "do_send_body/7",
+      "handle_content_type/2",
+      "handle_proxy/2",
+      "handle_transfer_encoding/1",
+      "handle_user_info/2",
+      "http_headers/2",
+      "is_client_closing/1",
+      "post_data/4",
+      "send/3",
+      "send/4",
+      "update_headers/4"
+    ]
+  },
+  "http_transport": {
+    "total": 34,
+    "equal": 13,
+    "old": 13,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "inets": {
+    "total": 36,
+    "equal": 22,
+    "old": 22,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "inet_dns_tsig": {
+    "total": 16,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_simple_h": {
+    "total": 24,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "make": {
+    "total": 35,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_binary_term_id_gen": {
+    "total": 37,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_messenger_misc": {
+    "total": 22,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ram_file": {
+    "total": 33,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "raw_file_io_delayed": {
+    "total": 39,
+    "equal": 39,
+    "old": 23,
+    "gained": [
+      "cancel_flush_timeout/1",
+      "dispatch_command/2",
+      "enqueue_write/2",
+      "enqueue_write_locked/4",
+      "fill_delay_values/2",
+      "flush_write_buffer/1",
+      "flush_write_buffer_1/2",
+      "get_fd_data/1",
+      "init/1",
+      "is_iovec_smaller_than_1/3",
+      "open_layer/3",
+      "opened/3",
+      "opening/3",
+      "try_flush_write_buffer/1",
+      "wrap_call/2",
+      "write/2"
+    ],
+    "lost": [],
+    "changed": [
+      "cancel_flush_timeout/1",
+      "dispatch_command/2",
+      "enqueue_write/2",
+      "enqueue_write_locked/4",
+      "fill_delay_values/2",
+      "flush_write_buffer/1",
+      "flush_write_buffer_1/2",
+      "get_fd_data/1",
+      "init/1",
+      "is_iovec_smaller_than_1/3",
+      "open_layer/3",
+      "opened/3",
+      "opening/3",
+      "try_flush_write_buffer/1",
+      "wrap_call/2",
+      "write/2"
+    ]
+  },
+  "raw_file_io_inflate": {
+    "total": 23,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "rec_env": {
+    "total": 33,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "slave": {
+    "total": 36,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpa_acm": {
+    "total": 18,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpa_mib_lib": {
+    "total": 33,
+    "equal": 33,
+    "old": 14,
+    "gained": [
+      "'-do_print_table/2-fun-0-'/2",
+      "'-gc_tab/5-fun-0-'/6",
+      "'-gc_tab/5-fun-1-'/6",
+      "'-print_tables/1-fun-0-'/1",
+      "'-print_variables/1-fun-0-'/1",
+      "do_print_table/2",
+      "gc_tab/3",
+      "gc_tab/5",
+      "gc_tab1/3",
+      "get_table/4",
+      "make_variable_print_prefix/2",
+      "print_variable/3",
+      "print_variables/1",
+      "print_variables_maxlength/2",
+      "print_variables_prefixify/3",
+      "table_cre_row/3",
+      "table_del_row/2",
+      "table_delete_row/2",
+      "table_get_row/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_print_table/2-fun-0-'/2",
+      "'-gc_tab/5-fun-0-'/6",
+      "'-gc_tab/5-fun-1-'/6",
+      "'-print_tables/1-fun-0-'/1",
+      "'-print_variables/1-fun-0-'/1",
+      "do_print_table/2",
+      "gc_tab/3",
+      "gc_tab/5",
+      "gc_tab1/3",
+      "get_table/4",
+      "make_variable_print_prefix/2",
+      "print_variable/3",
+      "print_variables/1",
+      "print_variables_maxlength/2",
+      "print_variables_prefixify/3",
+      "table_cre_row/3",
+      "table_del_row/2",
+      "table_delete_row/2",
+      "table_get_row/3"
+    ]
+  },
+  "snmpc_tok": {
+    "total": 29,
+    "equal": 13,
+    "old": 13,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_ex2_manager": {
+    "total": 36,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_ex2_simple_standard_test": {
+    "total": 37,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_generic_mnesia": {
+    "total": 28,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "supervisor_bridge": {
+    "total": 27,
+    "equal": 13,
+    "old": 13,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sys_core_alias": {
+    "total": 24,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tftp_file": {
+    "total": 19,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ttb_et": {
+    "total": 32,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "xmerl_uri": {
+    "total": 31,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

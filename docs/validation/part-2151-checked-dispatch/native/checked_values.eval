@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=checked_values,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{b,[a]}=M:spill(a,b),
+{b,{[a],a}}=M:retain(a,b),
+{first,second}=M:run(first,{yes,[second,third]}),
+{[one,two],one}=M:project({tag,x},[one,two]),
+{error,{badmatch,invalid}}=Reason(fun()->M:run(first,invalid) end),
+{error,{badmatch,[short]}}=Reason(fun()->M:run(first,{yes,[short]}) end),
+{error,{badmatch,{other,x}}}=Reason(fun()->M:project({other,x},[one,two]) end),
+io:format("ok ~p~n",[M]),halt().

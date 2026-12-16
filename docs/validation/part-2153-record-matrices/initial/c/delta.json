@@ -1,0 +1,141 @@
+{
+  "ct_telnet_client": {
+    "total": 22,
+    "equal": 20,
+    "old": 11,
+    "gained": [
+      "check_msg/3",
+      "close/1",
+      "get_cmd/1",
+      "get_data/1",
+      "get_subcmd/2",
+      "init/7",
+      "open/6",
+      "send/3",
+      "send_data/3"
+    ],
+    "lost": [],
+    "changed": [
+      "check_msg/3",
+      "close/1",
+      "get_cmd/1",
+      "get_data/1",
+      "get_subcmd/2",
+      "init/7",
+      "open/6",
+      "send/3",
+      "send_data/3"
+    ]
+  },
+  "diameter_gen_doic_rfc7683": {
+    "total": 45,
+    "equal": 33,
+    "old": 26,
+    "gained": [
+      "'#get-'/1",
+      "'#get-'/2",
+      "'#get-diameter_doic_OC-OLR'/1",
+      "'#get-diameter_doic_OC-Supported-Features'/1",
+      "'#info-'/2",
+      "'#new-'/2",
+      "'#set-'/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'#get-'/1",
+      "'#get-'/2",
+      "'#get-diameter_doic_OC-OLR'/1",
+      "'#get-diameter_doic_OC-OLR'/2",
+      "'#get-diameter_doic_OC-Supported-Features'/1",
+      "'#get-diameter_doic_OC-Supported-Features'/2",
+      "'#info-'/2",
+      "'#new-'/1",
+      "'#new-'/2",
+      "'#set-'/2",
+      "'#set-diameter_doic_OC-OLR'/2",
+      "'#set-diameter_doic_OC-Supported-Features'/2",
+      "'-#get-diameter_doic_OC-OLR/2-lc$^0/1-0-'/2",
+      "'-#get-diameter_doic_OC-Supported-Features/2-lc$^0/1-0-'/2"
+    ]
+  },
+  "mod_range": {
+    "total": 26,
+    "equal": 26,
+    "old": 7,
+    "gained": [
+      "'-valid_ranges/3-fun-0-'/3",
+      "do/1",
+      "do_get_range/2",
+      "format_range/1",
+      "get_file_chunk_size/3",
+      "get_modification_date/1",
+      "get_range_size/3",
+      "parse_ranges/1",
+      "send_multi_range_response/3",
+      "send_multipart_start/4",
+      "send_multiranges/4",
+      "send_part/4",
+      "send_part_start/5",
+      "send_range_body/5",
+      "send_range_response/5",
+      "send_range_response/6",
+      "split_range/3",
+      "valid_range/3",
+      "valid_ranges/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-valid_ranges/3-fun-0-'/3",
+      "do/1",
+      "do_get_range/2",
+      "format_range/1",
+      "get_file_chunk_size/3",
+      "get_modification_date/1",
+      "get_range_size/3",
+      "parse_ranges/1",
+      "send_multi_range_response/3",
+      "send_multipart_start/4",
+      "send_multiranges/4",
+      "send_part/4",
+      "send_part_start/5",
+      "send_range_body/5",
+      "send_range_response/5",
+      "send_range_response/6",
+      "split_range/3",
+      "valid_range/3",
+      "valid_ranges/3"
+    ]
+  },
+  "xmerl": {
+    "total": 24,
+    "equal": 24,
+    "old": 13,
+    "gained": [
+      "apply_cb/4",
+      "apply_cb/6",
+      "callbacks/2",
+      "check_inheritance/2",
+      "export1/3",
+      "export_content/2",
+      "export_element/2",
+      "export_element/3",
+      "export_simple_content/2",
+      "export_simple_element/2",
+      "tagdef/5"
+    ],
+    "lost": [],
+    "changed": [
+      "apply_cb/4",
+      "apply_cb/6",
+      "callbacks/2",
+      "check_inheritance/2",
+      "export1/3",
+      "export_content/2",
+      "export_element/2",
+      "export_element/3",
+      "export_simple_content/2",
+      "export_simple_element/2",
+      "tagdef/5"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+[
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=state_math,",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 5000->halt(9) end end),",
+  "Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,",
+  "S=M:initial(), {F,T}=M:step(S),N=trunc(F*9)+3,{N,T}=M:bound(9,S),",
+  {
+    "Module": "state_math",
+    "Image": "original",
+    "Sha256": "8E1ECB7261DC66747BCA135D7E7AC263B02961984AD3604008511684AA64C8EC",
+    "Seconds": 0.3181433,
+    "Exit": 1,
+    "Output": "78A655F869DAEC6C62D6F9D075E1F6FEAE3649C6B23A4D5337FAEF726C2B762C"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=state_math,",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 5000->halt(9) end end),",
+  "Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,",
+  "S=M:initial(), {F,T}=M:step(S),N=trunc(F*9)+3,{N,T}=M:bound(9,S),",
+  {
+    "Module": "state_math",
+    "Image": "generated",
+    "Sha256": "8E7190DE723CCD9F860F1B31C12BF829CC039E2623E77DFDD9B739EE598D675F",
+    "Seconds": 0.3222817,
+    "Exit": 1,
+    "Output": "78A655F869DAEC6C62D6F9D075E1F6FEAE3649C6B23A4D5337FAEF726C2B762C"
+  }
+]

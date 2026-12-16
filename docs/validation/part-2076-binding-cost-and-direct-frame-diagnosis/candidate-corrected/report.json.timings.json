@@ -1,0 +1,19 @@
+{
+  "Jobs": 1,
+  "SetupMilliseconds": 25632.8443,
+  "ComparisonMilliseconds": 408673.1762,
+  "Modules": [
+    {
+      "Beam": "lib\\compiler-10.0.6\\ebin\\sys_pre_attributes.beam",
+      "Milliseconds": 397920.5996
+    },
+    {
+      "Beam": "lib\\erts-17.1\\ebin\\prim_eval.beam",
+      "Milliseconds": 647.2302
+    },
+    {
+      "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_sp.beam",
+      "Milliseconds": 8623.7288
+    }
+  ]
+}

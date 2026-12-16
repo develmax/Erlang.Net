@@ -1,0 +1,120 @@
+{
+  "dbg_wx_view": {
+    "total": 17,
+    "equal": 17,
+    "old": 7,
+    "gained": [
+      "'-gui_cmd/2-fun-0-'/2",
+      "'-gui_cmd/2-fun-1-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-start/2-fun-0-'/4",
+      "gui_cmd/2",
+      "gui_load_module/2",
+      "init/4",
+      "int_cmd/2",
+      "loop/1",
+      "start/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-gui_cmd/2-fun-0-'/2",
+      "'-gui_cmd/2-fun-1-'/2",
+      "'-loop/1-fun-0-'/2",
+      "'-start/2-fun-0-'/4",
+      "gui_cmd/2",
+      "gui_load_module/2",
+      "init/4",
+      "int_cmd/2",
+      "loop/1",
+      "start/2"
+    ]
+  },
+  "dialyzer_dot": {
+    "total": 22,
+    "equal": 20,
+    "old": 10,
+    "gained": [
+      "'-translate_list/5-lc$^0/1-0-'/3",
+      "'-translate_list/5-lc$^1/1-1-'/3",
+      "calc_dim/4",
+      "edge_format/4",
+      "node_format/3",
+      "translate_digraph/3",
+      "translate_digraph/5",
+      "translate_list/3",
+      "translate_list/4",
+      "translate_list/5"
+    ],
+    "lost": [],
+    "changed": [
+      "'-translate_list/5-lc$^0/1-0-'/3",
+      "'-translate_list/5-lc$^1/1-1-'/3",
+      "calc_dim/4",
+      "edge_format/4",
+      "node_format/3",
+      "translate_digraph/3",
+      "translate_digraph/5",
+      "translate_list/3",
+      "translate_list/4",
+      "translate_list/5"
+    ]
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 19,
+    "old": 16,
+    "gained": [
+      "'-mapfoldl/3-anonymous-0-'/3",
+      "step/2",
+      "step/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-mapfoldl/3-anonymous-0-'/3",
+      "'-step/2-anonymous-0-'/3",
+      "coulomb_repulsion/4",
+      "hooke_attraction/5",
+      "step/2",
+      "step/3"
+    ]
+  },
+  "sys_core_inline": {
+    "total": 21,
+    "equal": 21,
+    "old": 7,
+    "gained": [
+      "'-inline/2-anonymous-4-'/1",
+      "'-inline/2-anonymous-5-'/3",
+      "'-inline/2-lc$^4/1-3-'/1",
+      "'-inline_func/2-anonymous-0-'/3",
+      "'-inline_inline/2-anonymous-0-'/3",
+      "'-inline_option/1-anonymous-1-'/2",
+      "'-kill_id_anns/1-anonymous-0-'/1",
+      "find_inl/3",
+      "inline_func/2",
+      "inline_inline/2",
+      "inline_option/1",
+      "is_inlineable/3",
+      "kill_id_anns/1",
+      "module/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-inline/2-anonymous-4-'/1",
+      "'-inline/2-anonymous-5-'/3",
+      "'-inline/2-lc$^4/1-3-'/1",
+      "'-inline_func/2-anonymous-0-'/3",
+      "'-inline_inline/2-anonymous-0-'/3",
+      "'-inline_option/1-anonymous-1-'/2",
+      "'-kill_id_anns/1-anonymous-0-'/1",
+      "compiler_generated/1",
+      "find_inl/3",
+      "inline_func/2",
+      "inline_inline/2",
+      "inline_option/1",
+      "is_inlineable/3",
+      "kill_id_anns/1",
+      "module/2"
+    ]
+  }
+}

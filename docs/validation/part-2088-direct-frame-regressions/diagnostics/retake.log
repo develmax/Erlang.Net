@@ -1,0 +1,40 @@
+{"Partial":true,"SelectedCount":35,"TotalCount":10718}
+FAIL compiler/beam/whole-module-matches-otp: System.InvalidOperationException: Expected compact frames and consistent handler tag operands.
+   at Erlang.Tests.BeamModuleEmissionChecks.CompareStackSlotsAcrossTry() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamModuleEmissionChecks.cs:line 1355
+   at Erlang.Tests.BeamModuleEmissionChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamModuleEmissionChecks.cs:line 392
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+PASS compiler/beam/fresh-reference-receive-marker
+PASS compiler/beam/emits-immediate-selective-timeout
+PASS compiler/beam/shares-accepted-receive-tails-across-tuple-arities
+PASS compiler/beam/checks-a-receive-literal-before-the-bound-field
+PASS compiler/beam/shares-a-checked-tuple-across-a-guard-retry
+PASS compiler/beam/selects-distinct-atom-guards-after-a-common-tag-check
+PASS compiler/beam/compacts-an-owned-frame-beside-a-sibling-partial-trim
+PASS compiler/beam/places-frames-on-owned-virtual-control-flow
+PASS compiler/beam/places-checked-tuple-call-arguments-before-the-catch-frame
+PASS compiler/beam/validated-call-value-registers
+PASS compiler/beam/rooted-call-arithmetic-corridors
+PASS compiler/beam/removes-failure-for-an-exhaustive-local-tagged-case
+PASS compiler/beam/reuses-dead-stack-inputs-in-atomic-projections
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/checks-an-arity-arm-tag-before-its-frame
+PASS compiler/beam/trims-owned-branch-with-one-retained-result
+PASS compiler/beam/guard-bif-leaf-removes-unused-frame
+PASS compiler/beam/tagged-case-reuses-the-matched-tuple
+PASS compiler/beam/uses-zero-slot-frame-after-unframed-entry-checks
+PASS compiler/beam/partitions-atom-leading-tagged-tuple-case
+PASS compiler/beam/reuses-entry-tuple-carriers-in-guards-and-calls
+PASS compiler/beam/saves-source-values-used-after-register-clobbers
+PASS compiler/beam/shares-a-received-message-element-and-captures-the-current-message
+PASS compiler/beam/forwards-joined-literal-through-exclusive-call-arms
+PASS compiler/beam/advances-trim-over-a-cleared-prefix
+PASS compiler/beam/orders-independent-literal-copies-by-the-join-peer
+PASS compiler/beam/reuses-inner-try-slots-with-an-active-outer-handler
+PASS compiler/beam/reuses-disjoint-try-tag-stack-slots
+PASS compiler/beam/places-independent-protected-frames-after-literal-entry-guard
+PASS compiler/beam/checked-adjacent-call-result-preserves-record-failure
+PASS compiler/beam/allocates-catch-frame-only-on-protected-branch
+PASS compiler/beam/checks-nested-entry-before-single-effect-allocation
+PASS compiler/beam/retains-two-required-sized-string-reads
+PASS compiler/beam/rebuild-installed-otp-release-images
+34/35 passed

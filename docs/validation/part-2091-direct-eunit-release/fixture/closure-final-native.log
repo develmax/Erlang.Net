@@ -1,0 +1,5 @@
+[{[{fixed,[{report,payload}]},payload],[collect,consume,select]},
+ {[[default],{fixed,[{report,payload},{log,42}]},payload],
+  [collect,consume,select,invoke]},
+ {[[path],{fixed,[{log,[path]},{report,payload}]},payload],
+  [collect,consume,select,invoke]}]

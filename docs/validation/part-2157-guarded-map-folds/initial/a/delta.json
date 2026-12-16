@@ -1,0 +1,71 @@
+{
+  "inets": {
+    "total": 36,
+    "equal": 29,
+    "old": 22,
+    "gained": [
+      "call_service/3",
+      "lversion/1",
+      "os_info/0",
+      "services_info/0",
+      "start_service/3",
+      "sys_info/0",
+      "version_info/1"
+    ],
+    "lost": [],
+    "changed": [
+      "call_service/3",
+      "lversion/1",
+      "os_info/0",
+      "services/0",
+      "services_info/0",
+      "start_service/3",
+      "sys_info/0",
+      "version_info/1"
+    ]
+  },
+  "raw_file_io_inflate": {
+    "total": 23,
+    "equal": 18,
+    "old": 10,
+    "gained": [
+      "'-init_zlib/3-fun-0-'/1",
+      "init/1",
+      "init_zlib/3",
+      "init_zstd/3",
+      "internal_close/2",
+      "opening/3",
+      "read/2",
+      "read_line/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-init_zlib/3-fun-0-'/1",
+      "init/1",
+      "init_zlib/3",
+      "init_zstd/3",
+      "internal_close/2",
+      "opening/3",
+      "read/2",
+      "read_line/1"
+    ]
+  },
+  "snmpa_acm": {
+    "total": 18,
+    "equal": 9,
+    "old": 5,
+    "gained": [
+      "check_mask/3",
+      "check_maybe_mask/3",
+      "get_largest_family/3",
+      "is_definitely_not_in_mib_view/2"
+    ],
+    "lost": [],
+    "changed": [
+      "check_mask/3",
+      "check_maybe_mask/3",
+      "get_largest_family/3",
+      "is_definitely_not_in_mib_view/2"
+    ]
+  }
+}

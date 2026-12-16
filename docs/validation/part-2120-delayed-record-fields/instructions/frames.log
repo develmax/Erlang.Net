@@ -1,0 +1,14 @@
+{"Partial":true,"SelectedCount":12,"TotalCount":10718}
+PASS compiler/beam/compacts-an-owned-frame-beside-a-sibling-partial-trim
+PASS compiler/beam/trims-an-owned-call-result-branch
+PASS compiler/beam/reallocates-owned-linear-leaf-branches
+PASS compiler/beam/reuses-cons-tail-scratch-before-a-single-frame-trim
+PASS compiler/beam/trims-owned-branch-with-one-retained-result
+PASS compiler/beam/forwards-nested-record-update-between-owned-registers
+PASS compiler/beam/trims-keyfind-frames-after-a-pair-match
+PASS compiler/beam/reuses-disjoint-try-tag-stack-slots
+PASS compiler/beam/compacts-single-retained-trim-beside-full-frame-branch
+PASS compiler/beam/forwards-a-terminal-cons-to-its-record-update
+PASS compiler/beam/terminal-record-update-exact-x-roots
+PASS compiler/beam/trims-per-branch-frames-after-a-signed-remainder
+12/12 passed

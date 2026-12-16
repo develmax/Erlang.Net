@@ -1,0 +1,7 @@
+#{retained_and_sent =>
+      [{unknown,1,ignored},
+       {stopped,1},
+       {stopped,1.0,[]},
+       {reported,{packet,99,message}},
+       closed],
+  finalizer_failure => badarg}

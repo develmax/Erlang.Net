@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=raw_file_io_inflate,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+state_functions=M:callback_mode(),
+{ok,opening,#{inflate:=Inflate,reset:=Reset}=D}=M:init({self(),make_ref(),[compressed]}),
+<<"hello">> = iolist_to_binary(Inflate(zlib:gzip(<<"hello">>))),ok=Reset(),
+{keep_state_and_data,[postpone]}=M:opening(ignore,ignore,D),
+{error,function_clause}=Reason(fun()->M:init({self(),make_ref(),[]}) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,19 @@
+{
+  "Partial": true,
+  "SelectedCount": 1,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/repeated-numeric-operand"
+  ],
+  "Passed": 0,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/repeated-numeric-operand",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: Ordered guards must retain number types only across dominated branches.\r\n   at Erlang.Tests.BeamAdjacentNumericResultChecks.RunRepeatedInput() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\BeamAdjacentNumericResultChecks.cs:line 89\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 1946
+    }
+  ]
+}

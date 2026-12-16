@@ -1,0 +1,7 @@
+    {recv_marker_bind,{y,0},{x,0}}.
+    {block,[{set,[{x,1}],[{y,2}],move},
+            {set,[{x,3}],[{y,3}],move},
+            {set,[{y,3}],[{x,0}],move},
+            {set,[{x,2}],[{y,1}],move}]}.
+    {init_yregs,{list,[{y,0},{y,1},{y,2}]}}.
+    {block,[{set,[{x,0}],[{x,3}],move}]}.

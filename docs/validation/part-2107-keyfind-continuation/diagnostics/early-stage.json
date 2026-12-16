@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_old_dom.beam",
+      "Status": "Different",
+      "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_old_dom.erl",
+      "Detail": "Original length 10512, generated length 10508. AtU8 603-\u003E603, Code 2297-\u003E2300, ImpT 136-\u003E136, FunT 28-\u003E28, LocT 88-\u003E88, Attr 39-\u003E39, Type 30-\u003E26",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

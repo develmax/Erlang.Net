@@ -1,0 +1,6 @@
+[File|_]=init:get_plain_arguments(),M=dbg_wx_view,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{error,badarg}=Reason(fun()->M:start(none,42) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\eunit-2.11\\ebin\\eunit.beam",
+      "Status": "Different",
+      "Source": "lib\\eunit-2.11\\src\\eunit.erl",
+      "Detail": "Original length 9832, generated length 9856. AtU8 577-\u003E577, Code 1844-\u003E1868, ImpT 328-\u003E328, FunT 52-\u003E52, Attr 39-\u003E39",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

@@ -278,7 +278,8 @@ internal sealed partial class BeamModuleCompiler
             int parameter,
             bool followForwarding = false,
             bool followReturnedLists = false,
-            bool acceptBinaryListResult = false
+            bool acceptBinaryListResult = false,
+            bool followReceiveContinuations = false
         )
         {
             var visiting = new HashSet<(string Name, int Arity, int Parameter)>();
@@ -347,7 +348,8 @@ internal sealed partial class BeamModuleCompiler
                             {
                                 Pattern: Pattern.Variable binding,
                                 Value: var value
-                            } && binding.Name == variable.Name && IsListComprehensionResult(value))
+                            } && binding.Name == variable.Name && (IsListComprehensionResult(value)
+                                || followReceiveContinuations && (InferPairFacts(value) & PairFacts.ProperList) != 0))
                         {
                             properBinding = true;
                         }
@@ -366,6 +368,13 @@ internal sealed partial class BeamModuleCompiler
                 ReferenceEquals(expression, call)
                 || expression is Expr.Match binding && IsDirectUse(binding.Value, call)
                 || expression is Expr.Tuple tuple && tuple.Items.Any(item => IsDirectUse(item, call))
+                || followReceiveContinuations && (expression switch
+                {
+                    Expr.Sequence sequence => sequence.Items.Any(item => IsDirectUse(item, call)),
+                    Expr.Receive receive => receive.Clauses.Any(clause => IsDirectUse(clause.Body, call)),
+                    Expr.Case decision => decision.Clauses.Any(clause => IsDirectUse(clause.Body, call)),
+                    _ => false
+                })
                 || followReturnedLists && expression is Expr.List { Tail: null } list
                     && list.Items.Any(item => IsDirectUse(item, call));
 

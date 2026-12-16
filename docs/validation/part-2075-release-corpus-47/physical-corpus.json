@@ -1,0 +1,728 @@
+{
+  "Revision": "40acbf4b1f2847a0b2aefa93a4c9b462b15d744c",
+  "Reference": "ad05823719d77c8faee87348ea39513d4e2f99c5",
+  "Scope": 1366,
+  "Compared": 47,
+  "Missing": 1319,
+  "Counts": {
+    "Equal": 47,
+    "Different": 0,
+    "Unsupported": 0,
+    "SourceRejected": 0
+  },
+  "Observed": "2026-11-29T20:25:33.105735+03:00",
+  "VerificationSeconds": 0.201,
+  "Results": [
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v3.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v3.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 37465022.2108,
+      "CandidateSha256": "6fc61859e724277e8dd8b59e8c6292c7f8b04cc107c1f62469c143b9acccc732",
+      "ReferenceSha256": "6fc61859e724277e8dd8b59e8c6292c7f8b04cc107c1f62469c143b9acccc732",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_text_parser_v3.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_text_parser_v3.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v2.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v2.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 32910450.9127,
+      "CandidateSha256": "a0d965332ed97531291e4b2af1f3651d3b2d265837bf017b2736102e281523b1",
+      "ReferenceSha256": "a0d965332ed97531291e4b2af1f3651d3b2d265837bf017b2736102e281523b1",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_text_parser_v2.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_text_parser_v2.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_text_parser_v1.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\text\\megaco_text_parser_v1.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 29309812.6432,
+      "CandidateSha256": "b81b11b3c95a2cc1db8e8d9400ee04365ca566405fcc7eaad33fb0ed4b2b0e87",
+      "ReferenceSha256": "b81b11b3c95a2cc1db8e8d9400ee04365ca566405fcc7eaad33fb0ed4b2b0e87",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_text_parser_v1.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_text_parser_v1.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\wx-2.7\\ebin\\gl.beam",
+        "Status": "Equal",
+        "Source": "lib\\wx-2.7\\src\\gen\\gl.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 15013313.1342,
+      "CandidateSha256": "a3e5d6ac464b8ecef44b6969492b46a5e93c6a198a5e98e3440d30145bcc70a0",
+      "ReferenceSha256": "a3e5d6ac464b8ecef44b6969492b46a5e93c6a198a5e98e3440d30145bcc70a0",
+      "Path": "lib/wx-2.7/ebin/gl.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/wx-2.7/ebin/gl.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\erts-17.1\\ebin\\erlang.beam",
+        "Status": "Equal",
+        "Source": "lib\\erts-17.1\\src\\erlang.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4004794.2341,
+      "CandidateSha256": "f7cf9daa675da37cfeb5d03f685b3127a4b5d9b09350376d3fdfb55948b875bc",
+      "ReferenceSha256": "f7cf9daa675da37cfeb5d03f685b3127a4b5d9b09350376d3fdfb55948b875bc",
+      "Path": "lib/erts-17.1/ebin/erlang.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/erts-17.1/ebin/erlang.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\compiler-10.0.6\\ebin\\core_parse.beam",
+        "Status": "Equal",
+        "Source": "lib\\compiler-10.0.6\\src\\core_parse.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 10475396.8636,
+      "CandidateSha256": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37",
+      "ReferenceSha256": "99897c3567c3e993d96a8e12dd547eeba9cc39f4776151d1e1041000ba8aaf37",
+      "Path": "lib/compiler-10.0.6/ebin/core_parse.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/compiler-10.0.6/ebin/core_parse.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v3.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_ber_media_gateway_control_v3.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 9352556.638,
+      "CandidateSha256": "d68ea968820f57ba8b92ea7e1b2d0bfc8a95cf35c4f4c7843c3d91fdc9f24764",
+      "ReferenceSha256": "d68ea968820f57ba8b92ea7e1b2d0bfc8a95cf35c4f4c7843c3d91fdc9f24764",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v3.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v3.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_per_media_gateway_control_v3.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_per_media_gateway_control_v3.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 16693061.871,
+      "CandidateSha256": "774842db701bacf47fdc031b99a9b88393019023b0985006dbc1026dea2a9203",
+      "ReferenceSha256": "774842db701bacf47fdc031b99a9b88393019023b0985006dbc1026dea2a9203",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v3.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v3.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v2.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_ber_media_gateway_control_v2.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 8808489.5662,
+      "CandidateSha256": "8a24110e2f4aa520e41c54ee7a63ac705a95f6de247739e895a5bfc71b33f346",
+      "ReferenceSha256": "8a24110e2f4aa520e41c54ee7a63ac705a95f6de247739e895a5bfc71b33f346",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v2.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v2.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\snmp-5.20.5\\ebin\\snmpc_mib_gram.beam",
+        "Status": "Equal",
+        "Source": "lib\\snmp-5.20.5\\src\\compiler\\snmpc_mib_gram.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 6395901.8346,
+      "CandidateSha256": "653036185127af8e171bd9ff09cbcf6a161bf8fc617e86d960901f0161319f26",
+      "ReferenceSha256": "653036185127af8e171bd9ff09cbcf6a161bf8fc617e86d960901f0161319f26",
+      "Path": "lib/snmp-5.20.5/ebin/snmpc_mib_gram.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/snmp-5.20.5/ebin/snmpc_mib_gram.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_per_media_gateway_control_v2.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_per_media_gateway_control_v2.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 11828057.4788,
+      "CandidateSha256": "14ade8a65b8b3d3956f17f0518ad8b6f99dc222290195139c359fe49f4cc3570",
+      "ReferenceSha256": "14ade8a65b8b3d3956f17f0518ad8b6f99dc222290195139c359fe49f4cc3570",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v2.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v2.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\kernel-11.0.4\\ebin\\socket.beam",
+        "Status": "Equal",
+        "Source": "lib\\kernel-11.0.4\\src\\socket.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4143125.093,
+      "CandidateSha256": "78175bef92d092eb6ea4a734c85b84eb94140436daa722e63f0d0270f953f904",
+      "ReferenceSha256": "78175bef92d092eb6ea4a734c85b84eb94140436daa722e63f0d0270f953f904",
+      "Path": "lib/kernel-11.0.4/ebin/socket.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/kernel-11.0.4/ebin/socket.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_ber_media_gateway_control_v1.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_ber_media_gateway_control_v1.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 8059725.3474,
+      "CandidateSha256": "ba8c64caa4add2bbe9302cc077ddf6670d6ee2e4c013316a6ab8531716393095",
+      "ReferenceSha256": "ba8c64caa4add2bbe9302cc077ddf6670d6ee2e4c013316a6ab8531716393095",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v1.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_ber_media_gateway_control_v1.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\megaco-4.9.2\\ebin\\megaco_per_media_gateway_control_v1.beam",
+        "Status": "Equal",
+        "Source": "lib\\megaco-4.9.2\\src\\binary\\megaco_per_media_gateway_control_v1.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 9560012.4044,
+      "CandidateSha256": "35926b1eaed512fd2d54cca0d85d148d3a7d89c9d482e8fd0c2f77d50bb45093",
+      "ReferenceSha256": "35926b1eaed512fd2d54cca0d85d148d3a7d89c9d482e8fd0c2f77d50bb45093",
+      "Path": "lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v1.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/megaco-4.9.2/ebin/megaco_per_media_gateway_control_v1.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\mnesia-4.27\\ebin\\mnesia.beam",
+        "Status": "Equal",
+        "Source": "lib\\mnesia-4.27\\src\\mnesia.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 2583404.8364,
+      "CandidateSha256": "c07107d8d1e39c5eb60b07bec91c620b0163189aca7edaef0586a126d9d1bcab",
+      "ReferenceSha256": "c07107d8d1e39c5eb60b07bec91c620b0163189aca7edaef0586a126d9d1bcab",
+      "Path": "lib/mnesia-4.27/ebin/mnesia.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/mnesia-4.27/ebin/mnesia.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf16le.beam",
+        "Status": "Equal",
+        "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_utf16le.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 13081127.0201,
+      "CandidateSha256": "dffad7e4d4ba8fdfd64b90d40f40318cdc54329fafd91d857d66e8b51cc2ab30",
+      "ReferenceSha256": "dffad7e4d4ba8fdfd64b90d40f40318cdc54329fafd91d857d66e8b51cc2ab30",
+      "Path": "lib/xmerl-2.2/ebin/xmerl_sax_parser_utf16le.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/xmerl-2.2/ebin/xmerl_sax_parser_utf16le.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_utf16be.beam",
+        "Status": "Equal",
+        "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_utf16be.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 13084662.9589,
+      "CandidateSha256": "ad0179a9dff89c1f6de688a61972e00d2325f58fa5e75edd6eb2d3f22a06f77d",
+      "ReferenceSha256": "ad0179a9dff89c1f6de688a61972e00d2325f58fa5e75edd6eb2d3f22a06f77d",
+      "Path": "lib/xmerl-2.2/ebin/xmerl_sax_parser_utf16be.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/xmerl-2.2/ebin/xmerl_sax_parser_utf16be.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_sax_parser_latin1.beam",
+        "Status": "Equal",
+        "Source": "lib\\xmerl-2.2\\src\\xmerl_sax_parser_latin1.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 13784672.9822,
+      "CandidateSha256": "8247c37b52877328d7113fb5124d9f140541cadae110b14de53329ccad8744dc",
+      "ReferenceSha256": "8247c37b52877328d7113fb5124d9f140541cadae110b14de53329ccad8744dc",
+      "Path": "lib/xmerl-2.2/ebin/xmerl_sax_parser_latin1.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/xmerl-2.2/ebin/xmerl_sax_parser_latin1.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\syntax_tools-4.1.1\\ebin\\erl_syntax.beam",
+        "Status": "Equal",
+        "Source": "lib\\syntax_tools-4.1.1\\src\\erl_syntax.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 3748706.3022,
+      "CandidateSha256": "49278e05805c1b5207a8b07cf3a77def9f30c2eed21c76eba8cc02bb9f887084",
+      "ReferenceSha256": "49278e05805c1b5207a8b07cf3a77def9f30c2eed21c76eba8cc02bb9f887084",
+      "Path": "lib/syntax_tools-4.1.1/ebin/erl_syntax.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/syntax_tools-4.1.1/ebin/erl_syntax.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\wx-2.7\\ebin\\wxStyledTextCtrl.beam",
+        "Status": "Equal",
+        "Source": "lib\\wx-2.7\\src\\gen\\wxStyledTextCtrl.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4498950.3368,
+      "CandidateSha256": "1b939eef8bb9854f9128c6287bfbfc95e35d3e394f82a22034e973f53ecaa471",
+      "ReferenceSha256": "1b939eef8bb9854f9128c6287bfbfc95e35d3e394f82a22034e973f53ecaa471",
+      "Path": "lib/wx-2.7/ebin/wxStyledTextCtrl.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/wx-2.7/ebin/wxStyledTextCtrl.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\common_test-1.31.2\\ebin\\test_server_ctrl.beam",
+        "Status": "Equal",
+        "Source": "lib\\common_test-1.31.2\\src\\test_server_ctrl.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 11763676.7899,
+      "CandidateSha256": "0fc387cf06550b66f255e5e3aa5375040cf5106d2cb09715fa789d674d477772",
+      "ReferenceSha256": "0fc387cf06550b66f255e5e3aa5375040cf5106d2cb09715fa789d674d477772",
+      "Path": "lib/common_test-1.31.2/ebin/test_server_ctrl.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/common_test-1.31.2/ebin/test_server_ctrl.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\xmerl-2.2\\ebin\\xmerl_xpath_lib.beam",
+        "Status": "Equal",
+        "Source": "lib\\xmerl-2.2\\src\\xmerl_xpath_lib.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 11502.1997,
+      "CandidateSha256": "06dd488279cd37a4cf9d6dad0384265a17042c7eff24dbd8cbb78c713c8f3ca6",
+      "ReferenceSha256": "06dd488279cd37a4cf9d6dad0384265a17042c7eff24dbd8cbb78c713c8f3ca6",
+      "Path": "lib/xmerl-2.2/ebin/xmerl_xpath_lib.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/xmerl-2.2/ebin/xmerl_xpath_lib.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\kernel-11.0.4\\ebin\\erl_signal_handler.beam",
+        "Status": "Equal",
+        "Source": "lib\\kernel-11.0.4\\src\\erl_signal_handler.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 6751.324,
+      "CandidateSha256": "1597e0f4ead05d515e5b97c1d74ca721eaaab85f1f9e7d97e77f38a61de6abb4",
+      "ReferenceSha256": "1597e0f4ead05d515e5b97c1d74ca721eaaab85f1f9e7d97e77f38a61de6abb4",
+      "Path": "lib/kernel-11.0.4/ebin/erl_signal_handler.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/kernel-11.0.4/ebin/erl_signal_handler.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_watchdog_sup.beam",
+        "Status": "Equal",
+        "Source": "lib\\diameter-2.7.2\\src\\base\\diameter_watchdog_sup.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4577.4984,
+      "CandidateSha256": "d836cd9120645428ee1c9e0d6f4b7018b12a477fed33a46e538fd30571c2b85e",
+      "ReferenceSha256": "d836cd9120645428ee1c9e0d6f4b7018b12a477fed33a46e538fd30571c2b85e",
+      "Path": "lib/diameter-2.7.2/ebin/diameter_watchdog_sup.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/diameter-2.7.2/ebin/diameter_watchdog_sup.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\runtime_tools-2.5\\ebin\\runtime_tools.beam",
+        "Status": "Equal",
+        "Source": "lib\\runtime_tools-2.5\\src\\runtime_tools.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 3832.8326,
+      "CandidateSha256": "3be5212b8a893e5e370d618a861b2c8b4d7498c3d38931e34072310d7228951d",
+      "ReferenceSha256": "3be5212b8a893e5e370d618a861b2c8b4d7498c3d38931e34072310d7228951d",
+      "Path": "lib/runtime_tools-2.5/ebin/runtime_tools.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/runtime_tools-2.5/ebin/runtime_tools.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\inets-9.8\\ebin\\inets_lib.beam",
+        "Status": "Equal",
+        "Source": "lib\\inets-9.8\\src\\inets_app\\inets_lib.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 15177.4424,
+      "CandidateSha256": "33119f9258f363bd53056f32f949323baadf7b116ca26a72dd4990771df9c0fe",
+      "ReferenceSha256": "33119f9258f363bd53056f32f949323baadf7b116ca26a72dd4990771df9c0fe",
+      "Path": "lib/inets-9.8/ebin/inets_lib.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/inets-9.8/ebin/inets_lib.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\sasl-4.4\\ebin\\sasl_report_tty_h.beam",
+        "Status": "Equal",
+        "Source": "lib\\sasl-4.4\\src\\sasl_report_tty_h.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 6527.4469,
+      "CandidateSha256": "38708e8d20deb3ebf4a05b7d97acf6d3a24254deca5fc038f8bba740c6c2657a",
+      "ReferenceSha256": "38708e8d20deb3ebf4a05b7d97acf6d3a24254deca5fc038f8bba740c6c2657a",
+      "Path": "lib/sasl-4.4/ebin/sasl_report_tty_h.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/sasl-4.4/ebin/sasl_report_tty_h.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\observer-2.19\\ebin\\cdv_atom_cb.beam",
+        "Status": "Equal",
+        "Source": "lib\\observer-2.19\\src\\cdv_atom_cb.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 11596.0577,
+      "CandidateSha256": "c84a0b7d5e3fb77c9df99649fcc194120d057c1e00654b70554bd608de5073de",
+      "ReferenceSha256": "c84a0b7d5e3fb77c9df99649fcc194120d057c1e00654b70554bd608de5073de",
+      "Path": "lib/observer-2.19/ebin/cdv_atom_cb.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/observer-2.19/ebin/cdv_atom_cb.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\kernel-11.0.4\\ebin\\prim_tty_sighandler.beam",
+        "Status": "Equal",
+        "Source": "lib\\kernel-11.0.4\\src\\prim_tty_sighandler.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 8637.712,
+      "CandidateSha256": "59462fb1e4c1fd8586acabb97da9309a50accd64960d1b25b6c1c75652712593",
+      "ReferenceSha256": "59462fb1e4c1fd8586acabb97da9309a50accd64960d1b25b6c1c75652712593",
+      "Path": "lib/kernel-11.0.4/ebin/prim_tty_sighandler.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/kernel-11.0.4/ebin/prim_tty_sighandler.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_sp.beam",
+        "Status": "Equal",
+        "Source": "lib\\mnesia-4.27\\src\\mnesia_sp.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 11780.8276,
+      "CandidateSha256": "309fede09eafee8c56766943ece54b885b2417a26da313f20c1401382a5a029b",
+      "ReferenceSha256": "309fede09eafee8c56766943ece54b885b2417a26da313f20c1401382a5a029b",
+      "Path": "lib/mnesia-4.27/ebin/mnesia_sp.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/mnesia-4.27/ebin/mnesia_sp.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\snmp-5.20.5\\ebin\\snmpa_discovery_handler_default.beam",
+        "Status": "Equal",
+        "Source": "lib\\snmp-5.20.5\\src\\agent\\snmpa_discovery_handler_default.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 1379.1177,
+      "CandidateSha256": "a1ac4a686af4c73b027d32b269d65356ca80cb8a42dfc1307cb9e981392c1bf7",
+      "ReferenceSha256": "a1ac4a686af4c73b027d32b269d65356ca80cb8a42dfc1307cb9e981392c1bf7",
+      "Path": "lib/snmp-5.20.5/ebin/snmpa_discovery_handler_default.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/snmp-5.20.5/ebin/snmpa_discovery_handler_default.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\public_key-1.21.7\\ebin\\PKIX-CommonTypes-2009.beam",
+        "Status": "Equal",
+        "Source": "lib\\public_key-1.21.7\\src\\PKIX-CommonTypes-2009.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4506.9403,
+      "CandidateSha256": "db8a1dc0e796b70bbd1c3ab729d25b29f619d0fc237f24412fac7d7f283880f9",
+      "ReferenceSha256": "db8a1dc0e796b70bbd1c3ab729d25b29f619d0fc237f24412fac7d7f283880f9",
+      "Path": "lib/public_key-1.21.7/ebin/PKIX-CommonTypes-2009.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/public_key-1.21.7/ebin/PKIX-CommonTypes-2009.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\stdlib-8.1\\ebin\\dets_sup.beam",
+        "Status": "Equal",
+        "Source": "lib\\stdlib-8.1\\src\\dets_sup.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 3680.83,
+      "CandidateSha256": "3c7038374f1d535ad21aab990b7b6083e0619f5678fb898639ab41c38440d9d1",
+      "ReferenceSha256": "3c7038374f1d535ad21aab990b7b6083e0619f5678fb898639ab41c38440d9d1",
+      "Path": "lib/stdlib-8.1/ebin/dets_sup.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/stdlib-8.1/ebin/dets_sup.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\public_key-1.21.7\\ebin\\KEMAlgorithmInformation-2023.beam",
+        "Status": "Equal",
+        "Source": "lib\\public_key-1.21.7\\src\\KEMAlgorithmInformation-2023.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4899.134,
+      "CandidateSha256": "66c42a9f6142df4209a2e27c0799a389a4ec3b71c2f12d92050b0a2c25561701",
+      "ReferenceSha256": "66c42a9f6142df4209a2e27c0799a389a4ec3b71c2f12d92050b0a2c25561701",
+      "Path": "lib/public_key-1.21.7/ebin/KEMAlgorithmInformation-2023.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/public_key-1.21.7/ebin/KEMAlgorithmInformation-2023.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\odbc-2.17.1\\ebin\\odbc_sup.beam",
+        "Status": "Equal",
+        "Source": "lib\\odbc-2.17.1\\src\\odbc_sup.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 2653.0716,
+      "CandidateSha256": "a94a5933132c17c600ea1c79dc40799133d72e9dc816806003295706caef0911",
+      "ReferenceSha256": "a94a5933132c17c600ea1c79dc40799133d72e9dc816806003295706caef0911",
+      "Path": "lib/odbc-2.17.1/ebin/odbc_sup.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/odbc-2.17.1/ebin/odbc_sup.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_app.beam",
+        "Status": "Equal",
+        "Source": "lib\\mnesia-4.27\\src\\mnesia_app.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4432.589,
+      "CandidateSha256": "bf934dda5e69527cf8caeb8a707abb7a0d572f4ef82c87cf490da2001566dc4f",
+      "ReferenceSha256": "bf934dda5e69527cf8caeb8a707abb7a0d572f4ef82c87cf490da2001566dc4f",
+      "Path": "lib/mnesia-4.27/ebin/mnesia_app.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/mnesia-4.27/ebin/mnesia_app.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\odbc-2.17.1\\ebin\\odbc_app.beam",
+        "Status": "Equal",
+        "Source": "lib\\odbc-2.17.1\\src\\odbc_app.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 2251.4971,
+      "CandidateSha256": "6b723c0d68d19037fa216599b9ae950f96a8f5000fae7e54d657fc11cc4b9844",
+      "ReferenceSha256": "6b723c0d68d19037fa216599b9ae950f96a8f5000fae7e54d657fc11cc4b9844",
+      "Path": "lib/odbc-2.17.1/ebin/odbc_app.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/odbc-2.17.1/ebin/odbc_app.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\kernel-11.0.4\\ebin\\disk_log_sup.beam",
+        "Status": "Equal",
+        "Source": "lib\\kernel-11.0.4\\src\\disk_log_sup.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 3278.6514,
+      "CandidateSha256": "69cd4738bba16b2588090409a8cbbba51df131a177822e47c3320c2aa16e50cc",
+      "ReferenceSha256": "69cd4738bba16b2588090409a8cbbba51df131a177822e47c3320c2aa16e50cc",
+      "Path": "lib/kernel-11.0.4/ebin/disk_log_sup.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/kernel-11.0.4/ebin/disk_log_sup.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\erts-17.1\\ebin\\prim_eval.beam",
+        "Status": "Equal",
+        "Source": "lib\\erts-17.1\\src\\prim_eval.erl",
+        "Detail": null,
+        "FirstDifferentByte": null,
+        "AssemblyInput": {
+          "Source": "lib\\erts-17.1\\src\\prim_eval.S",
+          "SourceSha256": "841E527B0A1E8BE83A7EF1F9A951BB366453B95EEAE70FBF2571C0835E54ADE5",
+          "AbstractSource": "lib\\erts-17.1\\src\\prim_eval.erl",
+          "AbstractSourceSha256": "A816F8CA52BA870142F326299E4D4387A9CF5A3997A9C24E825FE8270AD70E1A"
+        }
+      },
+      "Milliseconds": 697.1345,
+      "CandidateSha256": "98d6e55b825361a4e2316bed02b97fd7506d57c34021ba95f4419fea8acc0936",
+      "ReferenceSha256": "98d6e55b825361a4e2316bed02b97fd7506d57c34021ba95f4419fea8acc0936",
+      "Path": "lib/erts-17.1/ebin/prim_eval.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/erts-17.1/ebin/prim_eval.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\snmp-5.20.5\\ebin\\snmpm_user_old.beam",
+        "Status": "Equal",
+        "Source": "lib\\snmp-5.20.5\\src\\manager\\snmpm_user_old.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 2116.2386,
+      "CandidateSha256": "7f1bad41cb75593175c637c8e56c74cc392b6c173e1f2b7e8f90d0c2c3ead0f0",
+      "ReferenceSha256": "7f1bad41cb75593175c637c8e56c74cc392b6c173e1f2b7e8f90d0c2c3ead0f0",
+      "Path": "lib/snmp-5.20.5/ebin/snmpm_user_old.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/snmp-5.20.5/ebin/snmpm_user_old.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\observer-2.19\\ebin\\cdv_persistent_cb.beam",
+        "Status": "Equal",
+        "Source": "lib\\observer-2.19\\src\\cdv_persistent_cb.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 9087.4971,
+      "CandidateSha256": "0e37bca9691966c626f61fed4c5f703bdc1289c1ae37e7fb62abdacb5a465dfa",
+      "ReferenceSha256": "0e37bca9691966c626f61fed4c5f703bdc1289c1ae37e7fb62abdacb5a465dfa",
+      "Path": "lib/observer-2.19/ebin/cdv_persistent_cb.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/observer-2.19/ebin/cdv_persistent_cb.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\os_mon-2.12\\ebin\\os_mon_mib.beam",
+        "Status": "Equal",
+        "Source": "lib\\os_mon-2.12\\src\\os_mon_mib.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 1300.079,
+      "CandidateSha256": "63b6eebc07a2f7fbd71fb2f3061f7eb13fa28d7b9ccc4ef7256323185514bbde",
+      "ReferenceSha256": "63b6eebc07a2f7fbd71fb2f3061f7eb13fa28d7b9ccc4ef7256323185514bbde",
+      "Path": "lib/os_mon-2.12/ebin/os_mon_mib.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/os_mon-2.12/ebin/os_mon_mib.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\inets-9.8\\ebin\\inets_app.beam",
+        "Status": "Equal",
+        "Source": "lib\\inets-9.8\\src\\inets_app\\inets_app.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 7062.6201,
+      "CandidateSha256": "e197b47ae4de9b3287e45d546a32343e64f44ad307d4b371452a14ecc1912bea",
+      "ReferenceSha256": "e197b47ae4de9b3287e45d546a32343e64f44ad307d4b371452a14ecc1912bea",
+      "Path": "lib/inets-9.8/ebin/inets_app.beam",
+      "Lane": "lane-5",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-5/candidate.json.generated/lib/inets-9.8/ebin/inets_app.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\kernel-11.0.4\\ebin\\pg2.beam",
+        "Status": "Equal",
+        "Source": "lib\\kernel-11.0.4\\src\\pg2.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 5151.464,
+      "CandidateSha256": "4cfbcf4a95c96f1dc23af5d93a0327a84ee5f34a15b96d33b0ebe3214bfbc171",
+      "ReferenceSha256": "4cfbcf4a95c96f1dc23af5d93a0327a84ee5f34a15b96d33b0ebe3214bfbc171",
+      "Path": "lib/kernel-11.0.4/ebin/pg2.beam",
+      "Lane": "lane-4",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-4/candidate.json.generated/lib/kernel-11.0.4/ebin/pg2.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\runtime_tools-2.5\\ebin\\erts_alloc_config.beam",
+        "Status": "Equal",
+        "Source": "lib\\runtime_tools-2.5\\src\\erts_alloc_config.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 5066.4252,
+      "CandidateSha256": "560ad4e461dc9e89643e97e55594e5f60bdac33bcc92acc744bce44005a9dbbc",
+      "ReferenceSha256": "560ad4e461dc9e89643e97e55594e5f60bdac33bcc92acc744bce44005a9dbbc",
+      "Path": "lib/runtime_tools-2.5/ebin/erts_alloc_config.beam",
+      "Lane": "lane-3",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-3/candidate.json.generated/lib/runtime_tools-2.5/ebin/erts_alloc_config.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\snmp-5.20.5\\ebin\\snmpm_net_if_mt.beam",
+        "Status": "Equal",
+        "Source": "lib\\snmp-5.20.5\\src\\manager\\snmpm_net_if_mt.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 838967.2181,
+      "CandidateSha256": "f43ed4d92f54aad2ef714c4756474e1f9a09856799280afeced53ae01e09acff",
+      "ReferenceSha256": "f43ed4d92f54aad2ef714c4756474e1f9a09856799280afeced53ae01e09acff",
+      "Path": "lib/snmp-5.20.5/ebin/snmpm_net_if_mt.beam",
+      "Lane": "lane-2",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-2/candidate.json.generated/lib/snmp-5.20.5/ebin/snmpm_net_if_mt.beam"
+    },
+    {
+      "Result": {
+        "Beam": "lib\\mnesia-4.27\\ebin\\mnesia_registry.beam",
+        "Status": "Equal",
+        "Source": "lib\\mnesia-4.27\\src\\mnesia_registry.erl",
+        "Detail": null,
+        "FirstDifferentByte": null
+      },
+      "Milliseconds": 4890.3536,
+      "CandidateSha256": "8e2d7611a6c621f1da794bf33f34e7cfcb123f8e21ab25623c919b4cc4a16bf2",
+      "ReferenceSha256": "8e2d7611a6c621f1da794bf33f34e7cfcb123f8e21ab25623c919b4cc4a16bf2",
+      "Path": "lib/mnesia-4.27/ebin/mnesia_registry.beam",
+      "Lane": "lane-1",
+      "Generated": "D:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/ets-integer-release-2076/lane-1/candidate.json.generated/lib/mnesia-4.27/ebin/mnesia_registry.beam"
+    }
+  ]
+}

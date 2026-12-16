@@ -1,0 +1,37 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 4,
+  "Counts": {
+    "Different": 4
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\common_test-1.31.2\\ebin\\ct_ftp.beam",
+      "Status": "Different",
+      "Source": "lib\\common_test-1.31.2\\src\\ct_ftp.erl",
+      "Detail": "Original length 14420, generated length 14528. AtU8 462-\u003E457, Code 2559-\u003E2673, ImpT 280-\u003E280, ExpT 220-\u003E220, FunT 52-\u003E52, LocT 124-\u003E124, Attr 119-\u003E119, Type 14-\u003E12",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_behaviours.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_behaviours.erl",
+      "Detail": "Original length 16176, generated length 16300. Code 2928-\u003E3052, ExpT 52-\u003E52, LocT 184-\u003E184, Attr 39-\u003E39, Line 142-\u003E146, Type 26-\u003E24",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\http_request.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_lib\\http_request.erl",
+      "Detail": "Original length 13552, generated length 13676. AtU8 926-\u003E926, Code 3956-\u003E4083, ImpT 196-\u003E196, ExpT 88-\u003E88, FunT 52-\u003E52, LocT 112-\u003E112, Attr 62-\u003E62, Type 20-\u003E16",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\crashdump.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\crashdump.erl",
+      "Detail": "Original length 16632, generated length 16636. Type 36-\u003E37",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

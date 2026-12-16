@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=command_index,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+erase(wx_env),R={wx_ref,2,item,[]},
+{error,{wx,unknown_env}}=Reason(fun()->M:fresh() end),
+{error,{wx,unknown_env}}=Reason(fun()->M:append(R,1,2) end),
+{error,{wx,unknown_env}}=Reason(fun()->M:append(R,1,<<"z">>) end),
+{error,function_clause}=Reason(fun()->M:append(R,not_integer,<<"z">>) end),
+{error,function_clause}=Reason(fun()->M:append(R,1,other) end),
+io:format("ok ~p~n",[M]),halt().

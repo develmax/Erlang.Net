@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=erl_bits,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,8,B}=M:set_bit_type(8,[integer,signed,little]),[integer,{unit,1},signed,little]=M:as_list(B),{error,_}=M:set_bit_type(8,[invalid]),{ok,_,_}=M:set_bit_type(8,[integer,{unit,1}]),{ok,_,_}=M:set_bit_type(8,[integer,{unit,256}]),{error,_}=M:set_bit_type(8,[integer,{unit,0}]),{error,_}=M:set_bit_type(8,[integer,{unit,257}]),
+io:format("ok ~p~n",[M]),halt().

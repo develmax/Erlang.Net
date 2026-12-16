@@ -9,7 +9,7 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
         bool useValueLiveness = false,
-        IReadOnlySet<int>? closureEntries = null
+        IReadOnlyDictionary<int, int>? closureEntries = null
     ) => RewriteReusedStackSlots(
         code,
         body,
@@ -24,11 +24,12 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         IReadOnlyList<(int Start, int End, int Slot)> stackOperands,
         bool useValueLiveness,
-        IReadOnlySet<int>? closureEntries,
+        IReadOnlyDictionary<int, int>? closureEntries,
         bool atomicOnly,
         bool nestedCheckedEntriesOnly = false,
         IReadOnlySet<int>? entriesToCompact = null,
-        IReadOnlyDictionary<int, (int Count, int[] Slots)>? provenBranchLayouts = null
+        IReadOnlyDictionary<int, (int Count, int[] Slots)>? provenBranchLayouts = null,
+        BranchStackRewrites? branchRewrites = null
     )
     {
         using var output = new MemoryStream();
@@ -140,12 +141,14 @@ internal sealed partial class BeamModuleCompiler
             if (!atomicOnly && useValueLiveness && allocation is null)
             {
                 int entryFrame = FindEntryFrameAllocation(body, entry, end);
-                bool closure = entryFrame >= 0 && closureEntries?.Contains((int)body[entry].Operands[0].Value) == true;
+                int arity = -1;
+                bool closure = entryFrame >= 0 && closureEntries?.TryGetValue((int)body[entry].Operands[0].Value, out arity) == true;
                 allocation = PlanSavedEntrySlotOrder(
                     body,
                     entryFrame,
                     end,
-                    closure
+                    closure,
+                    arity
                 );
             }
 
@@ -163,6 +166,22 @@ internal sealed partial class BeamModuleCompiler
             {
                 BeamInstruction instruction = body[index];
                 int next = body[index + 1].Offset;
+                if (branchRewrites?.Removed.Contains(index) == true)
+                {
+                    output.Write(code.Span[copied..instruction.Offset]);
+                    copied = next;
+                    continue;
+                }
+
+                if (branchRewrites?.ExtraHeapRoots.Contains(index) == true)
+                {
+                    // The original live count is zero and occupies one compact byte.
+                    output.Write(code.Span[copied..(next - CompactRegisterCountWidth(0))]);
+                    BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 1);
+                    copied = next;
+                    continue;
+                }
+
                 int originalShift = 0;
                 int allocatedShift = 0;
                 if (plan.Trim is { } trim && index >= trim.Index)
@@ -188,8 +207,9 @@ internal sealed partial class BeamModuleCompiler
                 {
                     // Clearing an old slot must leave its live alias intact.
                     int[] cleared = instruction.Operands.Skip(1)
+                        .Where(slot => branchRewrites?.Clears.GetValueOrDefault(index)?.Contains((int)slot.Value) != false)
                         .Select(slot => plan.Slots[(int)slot.Value + originalShift])
-                        .Where(register => register >= 0 && (atomicOnly || useValueLiveness || linear is null || !Enumerable.Range(0, plan.Slots.Length)
+                        .Where(register => register >= 0 && (branchRewrites is not null || atomicOnly || useValueLiveness || linear is null || !Enumerable.Range(0, plan.Slots.Length)
                             .Any(slot => plan.Slots[slot] == register
                                 && linear.Value.Uses[slot].First < index && linear.Value.Uses[slot].Last > index)))
                         .Select(register => register - allocatedShift)
@@ -224,6 +244,20 @@ internal sealed partial class BeamModuleCompiler
                     BeamCompactWriter.Write(output, BeamWire.UnsignedTag, plan.Count - allocatedShift);
                     _ = BeamCompactReader.Read(cursor);
                     copied = offset + cursor.Position;
+                    if (branchRewrites is not null && instruction.Definition.Opcode is Allocate or AllocateHeap)
+                    {
+                        int[] additional = branchRewrites.Removed.Where(at => entry < at && at < end)
+                            .Select(at => plan.Slots[(int)body[at].Operands[1].Value])
+                            .Where(slot => slot >= 0).Distinct().Order().ToArray();
+                        if (additional.Length != 0)
+                        {
+                            // A dropped store can have been the first initialization in this frame.
+                            output.Write(code.Span[copied..next]);
+                            WriteFrameInitialization(output, additional);
+                            copied = next;
+                        }
+                    }
+
                     continue;
                 }
 
@@ -238,7 +272,15 @@ internal sealed partial class BeamModuleCompiler
                     int logicalSlot = split is { } renamed && slot == renamed.Slot
                         && (index == renamed.Definition || index == renamed.Read) ? renamed.Replacement : slot;
                     output.Write(code.Span[copied..from]);
-                    BeamCompactWriter.Write(output, YRegisterTag, plan.Slots[logicalSlot + originalShift] - allocatedShift);
+                    if (branchRewrites?.Reads.TryGetValue((index, slot), out BeamOperand? replacement) == true)
+                    {
+                        WriteTupleJoinOperand(output, replacement);
+                    }
+                    else
+                    {
+                        BeamCompactWriter.Write(output, YRegisterTag, plan.Slots[logicalSlot + originalShift] - allocatedShift);
+                    }
+
                     copied = to;
                 }
             }
@@ -258,7 +300,8 @@ internal sealed partial class BeamModuleCompiler
         IReadOnlyList<BeamInstruction> body,
         int allocation,
         int end,
-        bool closure
+        bool closure,
+        int arity
     )
     {
         if (allocation < 0)
@@ -286,6 +329,24 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        // The parameter of a lifted unary function is defined after its
+        // environment. Keep the parameter-first frame when the last captured
+        // value stays in X for the first call.
+        bool projectedEnvironment = closure && allocation + count + 1 < end && body[allocation + count + 1] is
+        {
+            Definition.Opcode: GetTupleElement, Operands: [{ Kind: BeamOperandParameters.X } captured, _, _]
+        } && captured.Value == count;
+
+        if ((arity == 1 || projectedEnvironment) && live == count + 1 && body[allocation + 1] is
+            {
+                Definition.Opcode: Move, Operands: [
+                { Kind: BeamOperandParameters.X, Value.IsZero: true },
+                { Kind: BeamOperandParameters.Y, Value.IsZero: true }]
+            })
+        {
+            return null;
+        }
+
         var entriesBySlot = new Dictionary<int, int>(count);
         var inputs = new HashSet<int>();
         for (int index = allocation + 1; index <= allocation + count; index++)
@@ -303,6 +364,22 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
+        // The lifted environment may also be the direct first call argument.
+        // All ordinary parameters have already been saved by the entry plan.
+        // In that case, preserve their order just as for a projected capture.
+        int firstArgument = allocation + count + 1;
+        if (closure && count == arity && live == arity + 1 && !inputs.Contains(arity)
+            && firstArgument < end && body[firstArgument] is
+            {
+                Definition.Opcode: Move,
+                Operands: [
+                { Kind: BeamOperandParameters.X, TypeIndex: null } environment,
+                { Kind: BeamOperandParameters.X, Value.IsZero: true }]
+            } && environment.Value == arity)
+        {
+            return null;
+        }
+
         for (int index = allocation + count + 1; index < end; index++)
         {
             var instruction = body[index];
@@ -313,10 +390,30 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        // OTP reverses the reserved argument slots when numbering the frame.
+        // A GC BIF may have overwritten an argument just before frame
+        // allocation. Its result is a later SSA definition even when its X
+        // register sorts before the incoming arguments. Keep the emitter's
+        // reservation order for these mixed frames.
+        if (allocation > 0 && body[allocation - 1] is
+            {
+                Definition.Opcode: GcBifTwo,
+                Operands: [.., { Kind: BeamOperandParameters.X } output]
+            } && inputs.Contains((int)output.Value))
+        {
+            return null;
+        }
+
+        // A lifted environment is defined before the function parameters.
+        // With one captured value and the first X argument left unspilled,
+        // reserve_yregs numbers the captured root first. turn_yregs reverses
+        // that order, even though the environment is last in the X argument list.
+        bool lifted = closure && arity > 1 && live == arity + 1 && count == arity
+            && !inputs.Contains(0) && inputs.Contains(arity);
+
+        int Root(int slot) => lifted && entriesBySlot[slot] == arity ? -1 : entriesBySlot[slot];
         var slots = new int[count];
         int destination = 0;
-        foreach (int slot in entriesBySlot.Keys.OrderByDescending(slot => entriesBySlot[slot]))
+        foreach (int slot in entriesBySlot.Keys.OrderByDescending(Root))
         {
             slots[slot] = destination++;
         }
@@ -681,7 +778,7 @@ internal sealed partial class BeamModuleCompiler
         StartBinaryMatch or StartBinaryMatchKnown => 3,
         CreateBinary or GetBinaryUtf8 or GetBinaryUtf16 or GetBinaryUtf32 => 4,
         GetBinaryInteger or GetBinaryFloat or GetBinarySegment => 6,
-        MatchBinaryString or SkipBinaryBits or SetBinaryPosition => -1,
+        MatchBinaryString or SkipBinaryBits or SkipBinaryUtf8 or SetBinaryPosition => -1,
         _ => StackWriteOperand(instruction)
     };
 

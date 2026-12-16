@@ -61,7 +61,12 @@ internal sealed partial class BeamModuleCompiler
             return (result & CaseResultKind.TupleWithAtomTag) != 0 && (result & unknown) == 0;
         }
 
-        private CaseResultKind ReadLocalCaseResultDomain(Expr.Call selector, Atom? alternative, int? tagArity)
+        private CaseResultKind ReadLocalCaseResultDomain(
+            Expr.Call selector,
+            Atom? alternative,
+            int? tagArity,
+            bool includeReceive = false
+        )
         {
             var pending = new Stack<(Expr Body, IReadOnlyDictionary<string, CaseResultKind> Arguments)>();
             var visited = new HashSet<(string Function, string Arguments)>();
@@ -90,6 +95,13 @@ internal sealed partial class BeamModuleCompiler
                         break;
                     case Expr.If decision:
                         PushBranches(decision.Clauses, path.Arguments);
+                        break;
+                    case Expr.Receive mailbox when includeReceive:
+                        PushBranches(mailbox.Clauses, path.Arguments);
+                        if (mailbox.After is { } after)
+                        {
+                            pending.Push((after, path.Arguments));
+                        }
                         break;
                     case Expr.Call call:
                         if (!owner.IsKnownNonreturningLocalResult(call) && !FollowLocalCall(call, path.Arguments))

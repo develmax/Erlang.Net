@@ -1,0 +1,25 @@
+[Reference,Manifest,Output]=init:get_plain_arguments(),
+{ok,[Rows]}=file:consult(Manifest),
+6=length(Rows),
+Report=lists:map(fun({Variant,Relative,Path}) ->
+    Module=list_to_atom(filename:basename(Relative,".beam")),
+    RefPath=filename:join(Reference,Relative),
+    {ok,Bytes}=file:read_file(Path),
+    Prepared=case erlang:prepare_loading(Module,Bytes) of {error,Error} -> erlang:error({Module,Error}); _ -> prepared end,
+    {beam_file,Module,_,_,_,Code}=beam_disasm:file(Path),
+    {beam_file,Module,_,_,_,Code}=beam_disasm:file(RefPath),
+    Outcome=case Module of
+        prim_eval -> prepare_only;
+        _ ->
+            {module,Module}=code:ensure_loaded(Module),
+            Export=lists:sort(Module:module_info(exports)),
+            _=code:unstick_mod(Module),
+            {module,Module}=code:load_binary(Module,Path,Bytes),
+            Export=lists:sort(Module:module_info(exports)),
+            code:purge(Module),
+            loaded_exports_equal
+    end,
+    {Variant,Relative,Prepared,disassembly_equal,Outcome}
+end,Rows),
+ok=file:write_file(Output,[io_lib:format("~tp.~n",[Entry])||Entry<-Report]),
+halt(0).

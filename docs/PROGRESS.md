@@ -1,5 +1,221 @@
 # Project progress
 
+Part 2183 adds httpd. The same build matches 294 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2183-guarded-service-calls/README.md).
+
+Part 2182 adds zstd. The same build matches 293 of 333 checked Windows images with no loss. Another 1,033 paths remain outside the sample. [Validation](validation/part-2182-stateful-callbacks/README.md).
+
+Part 2181 adds wx. The same build matches 521 of 562 checked Windows images with no loss. Another 804 paths remain outside the sample. [Validation](validation/part-2181-checked-continuations/README.md).
+
+Part 2180 adds zlib. The same build matches 296 of 338 checked Windows images with no loss. Another 1,028 paths remain outside the sample. [Validation](validation/part-2180-cleanup-intervals/README.md).
+
+Part 2179 adds snmp_ex2_manager. The same build matches 262 of 305 checked Windows images with no loss. Another 1,061 paths remain outside the sample. [Validation](validation/part-2179-guarded-arguments/README.md).
+
+Part 2178 adds snmp_ex2_simple_standard_test and retains all earlier matches. The same build matches 806 of 850 checked Windows images. 516 more remain outside the sample. [Validation](validation/part-2178-record-closures/README.md).
+
+Part 2177 adds ssh_agent and retains all earlier matches. The same build matches 805 of 850 checked Windows images. 516 more remain outside the sample. [Validation](validation/part-2177-length-fields/README.md).
+
+Part 2176 adds whole-file matches for error_logger, heart. The final sample has 2 equal and 46 different. The preceding build retained 802 controls. [Validation](validation/part-2176-map-mailbox/README.md).
+
+Part 2175 adds 3 whole-file matches across the Megaco binary transformers and retains 799 controls. All 802 checked Windows paths match. [Validation](validation/part-2175-record-transformations/README.md).
+
+Part 2174 adds 3 whole-file matches across the Megaco BER codecs and retains 796 controls. All 799 checked Windows paths match. [Validation](validation/part-2174-ber-record-columns/README.md).
+
+Part 2173 adds 3 whole-file matches across the Megaco binary name resolvers and retains 793 controls. All 796 checked Windows paths match. [Validation](validation/part-2173-typed-literal-cases/README.md).
+
+Part 2172 adds 12 Windows OTP whole-file matches and retains 781 controls. All 793 checked Windows paths match. [Validation](validation/part-2172-forwarded-columns/README.md).
+
+Part 2171 adds 3 whole-file matches across the Megaco text parsers and retains 778 controls. All 781 checked Windows paths match. [Validation](validation/part-2171-column-guards/README.md).
+
+Part 2170 adds 5 whole-file matches and retains 773 controls. On 783 checked Windows paths, 778 match and 5 differ. [Validation](validation/part-2170-inline-reductions/README.md).
+
+Part 2169 adds 4 whole-file matches and retains 769 controls. On 783 checked Windows paths, 773 match and 10 differ. [Validation](validation/part-2169-parser-stacks/README.md).
+
+Part 2168 adds 2 whole-file matches and retains 767 controls. On 797 checked Windows paths, 769 match and 28 differ. [Validation](validation/part-2168-partition-folds/README.md).
+
+Part 2167 adds 4 whole-file matches and retains 763 controls. On 797 checked Windows paths, 767 match and 30 differ. [Validation](validation/part-2167-state-columns/README.md).
+
+Part 2166 adds 3 whole-file matches and retains 760 controls. On 793 checked Windows paths, 763 match and 30 differ. [Validation](validation/part-2166-ber-cursors/README.md).
+
+Part 2165 adds 7 whole-file matches and retains 753 controls. On 790 checked Windows paths, 760 match and 30 differ. [Validation](validation/part-2165-guard-prefixes/README.md).
+
+Part 2164 adds 6 whole-file matches and retains 747 controls. On 783 checked Windows paths, 753 match and 30 differ. [Validation](validation/part-2164-terminal-projections/README.md).
+
+Part 2163 adds 4 whole-file matches and retains 743 controls. On 777 checked Windows paths, 747 match and 30 differ. [Validation](validation/part-2163-overload-guards/README.md).
+
+Part 2162 adds 4 whole-file matches and retains 739 controls. On 773 checked Windows paths, 743 match and 30 differ. [Validation](validation/part-2162-singleton-columns/README.md).
+
+Part 2161 adds 3 whole-file matches and retains 736 controls. On 769 checked Windows paths, 739 match and 30 differ. [Validation](validation/part-2161-guarded-scans/README.md).
+
+Part 2160 adds 6 whole-file matches and retains 730 controls. On 769 checked Windows paths, 736 match and 33 differ. [Validation](validation/part-2160-projected-lists/README.md).
+
+Part 2159 adds 3 whole-file matches and retains 192 controls. On 231 checked Windows paths, 195 match and 36 differ. The separate 538-path comparison adds 535 equal and 3 different, bringing the total to 730/769. [Validation](validation/part-2159-checked-servers/README.md).
+
+Part 2158 adds 2 whole-file matches and retains 190 controls. On 231 checked Windows paths, 192 match and 39 differ. [Validation](validation/part-2158-paired-scanners/README.md).
+
+Part 2157 adds 3 whole-file matches and retains 187 controls. On 231 checked Windows paths, 190 match and 41 differ. [Validation](validation/part-2157-guarded-map-folds/README.md).
+
+Part 2156 adds 3 whole-file matches and retains 184 controls. On 231 checked Windows paths, 187 match and 44 differ. [Validation](validation/part-2156-map-continuations/README.md).
+
+Part 2155 adds 4 whole-file matches and retains 180 controls. On 231 checked Windows paths, 184 match and 47 differ. [Validation](validation/part-2155-guarded-projections/README.md).
+
+Part 2154 adds 4 whole-file matches and retains 176 controls. On 231 checked Windows paths, 180 match and 51 differ. [Validation](validation/part-2154-closure-generators/README.md).
+
+Part 2153 adds 6 whole-file matches and retains 170 controls. On 231 checked Windows paths, 176 match and 55 differ. [Validation](validation/part-2153-record-matrices/README.md).
+
+Part 2152 adds 7 whole-file matches and retains 163 controls. On 231 checked Windows paths, 170 match and 61 differ. [Validation](validation/part-2152-ordered-projections/README.md).
+
+Part 2151 adds 8 whole-file matches and retains 155 controls. On 231 checked Windows paths, 163 match and 68 differ. [Validation](validation/part-2151-checked-dispatch/README.md).
+
+Part 2150 adds eight whole-file matches and retains 147 controls. On 231 checked Windows paths, 155 match and 76 differ. [Validation](validation/part-2150-checked-receivers/README.md).
+
+Part 2149 adds 12 matches from the 96-path sample and retains 135 controls. Of 231 checked Windows paths, 147 match and 84 differ. [Validation](validation/part-2149-prefix-guards/README.md).
+
+Part 2148 confirms all 135 selected Windows files, including all 72 from the second scout and 127 retained controls. A separate exploratory comparison found 96 further differences. [Validation](validation/part-2148-callback-streams/README.md).
+
+Part 2147 confirms 7 additional whole-file matches across 15 selected Windows paths. All 120 earlier controls remain equal. The combined sample is 127/135. [Validation](validation/part-2147-closure-rows/README.md).
+
+Part 2146 confirms 7 additional whole-file matches across 22 selected Windows paths. All 113 earlier controls remain equal. The combined sample is 120/135. [Validation](validation/part-2146-guarded-cursors/README.md).
+
+Part 2145 confirms 7 additional whole-file matches across 29 selected Windows paths. All 106 earlier controls remain equal. The combined sample is 113/135. [Validation](validation/part-2145-protected-inputs/README.md).
+
+Part 2144 confirms 8 additional whole-file matches across 37 selected Windows paths. All 98 earlier controls remain equal. The combined sample is 106/135. [Validation](validation/part-2144-protected-folds/README.md).
+
+Part 2143 confirms 10 additional whole-file matches across 47 selected Windows paths. All 88 earlier controls remain equal. The combined sample is 98/135. [Validation](validation/part-2143-predicate-closures/README.md).
+
+Part 2142 confirms 12 additional whole-file matches across 59 selected Windows paths. All 76 earlier controls remain equal. The combined sample is 88/135. [Validation](validation/part-2142-guard-branches/README.md).
+
+Part 2141 confirms 13 new whole-file matches on 72 selected Windows paths. All 63 earlier controls still match. The combined sample is 76/135. [Validation](validation/part-2141-core-guards/README.md).
+
+Part 2140 completes the 48-path Windows scout with all 15 other controls intact. A separate sample of 72 additional paths found 72 differences. The combined 135 paths cover part of the release. [Validation](validation/part-2140-list-cursors/README.md).
+
+Part 2139 brings the 48-path Windows scout to 43 complete matches. All 15 separate controls agree. The direct corpus count remains open. [Validation](validation/part-2139-typed-loops/README.md).
+
+Part 2138 adds ten Windows files across compiler, EUnit, kernel, XML, HTTP and EDoc. 32 of 48 selected files and all 15 separate controls agree. [Validation](validation/part-2138-tuple-matrix/README.md).
+
+Part 2137 adds seven complete Windows matches in callback, generator and file access paths. 22 of 48 selected files and all 15 separate controls agree. [Validation](validation/part-2137-captured-callbacks/README.md).
+
+Part 2136 adds ftp_response, megaco_timer, erl_distribution and mnesia_late_loader. Fifteen of 48 selected Windows files and all 15 separate controls agree. [Validation](validation/part-2136-byte-matrix/README.md).
+
+Part 2135 adds rb_format_supp and xmerl_otpsgml. Eleven of 48 selected Windows files and all 15 separate controls agree. [Validation](validation/part-2135-nested-selection/README.md).
+
+Part 2134 adds random and dbg_debugged. Nine of the 48 selected Windows files and all 15 separate controls agree. [Validation](validation/part-2134-numeric-state/README.md).
+
+Part 2133 adds tls_bloom_filter. Seven of the 48 selected Windows files and all fifteen separate controls agree. [Validation](validation/part-2133-binary-ranges/README.md).
+
+Part 2132 adds ct_hooks_lock and httpd_logger. Six of the 48 selected Windows files now match and the previous fifteen controls are unchanged. [Validation](validation/part-2132-record-projections/README.md).
+
+Part 2131 brings the small Windows selection to 4/48 whole-file matches. All previous controls remain equal. Targeted rechecks closed both local test failures. [Validation](validation/part-2131-closed-callbacks/README.md).
+
+Two additional whole Windows files match in the 48-file selection. The previous twelve and three controls remain equal. All 298 focused tests passed. [Validation](validation/part-2130-projection-lifetimes/README.md).
+
+Part 2129 confirms 12/12 whole BEAM files, 12/12 native comparisons and 10,718/10,718 local tests. The remaining validation steps passed after correcting Python selection. [Validation](validation/part-2129-connected-windows-gate/README.md).
+
+Part 2128 matched all twelve requested Windows BEAM files byte for byte and retained all three independent controls. [Validation](validation/part-2128-source-range-folds/README.md).
+
+Part 2127 reached 11/12 whole files with httpd_script_env and retained three controls. [Validation](validation/part-2127-checked-header-folds/README.md).
+
+Part 2126 reached 10/12 whole files with diameter_etcp and retained three controls. [Validation](validation/part-2126-message-dispatch/README.md).
+
+Part 2125 reached 9/12 whole files with os_mon and retained all three controls. [Validation](validation/part-2125-guarded-service-calls/README.md).
+
+Part 2124 reached 8/12 whole files with net_adm and retained all three controls. [Validation](validation/part-2124-local-result-domains/README.md).
+
+Part 2123 reached 7/12 exact Windows release images. All 17 snmp_app entries and 5,548 bytes agree. [Validation](validation/part-2123-closed-list-domains/README.md).
+
+Part 2122 reached 6/12 exact Windows release images. All 20 scheduler entries and 9,424 bytes agree. [Validation](validation/part-2122-utilization-joins/README.md).
+
+Part 2121 reached 5/12 exact Windows release images. All 17 log_mf_h entries and 8,592 bytes agree. [Validation](validation/part-2121-checked-call-results/README.md).
+
+Part 2120 confirms 4/12 complete BEAM files, including xmerl_sax_old_dom. Eight still differ. [Validation](validation/part-2120-delayed-record-fields/README.md).
+
+Part 2119 matches asn1ct_func, cprof and eunit byte for byte. Nine of the twelve files still differ. [Validation](validation/part-2119-shared-tuple-branches/README.md).
+
+Part 2118 verifies five more functions in asn1ct_func, reaching 194/266 normalized matches and 2/12 whole files. [Validation](validation/part-2118-short-lived-operands/README.md).
+
+Part 2117 matches cprof and eunit byte for byte in the twelve-file cohort. The other ten differ. All three controls match. [Validation](validation/part-2117-recursive-call-lifetimes/README.md).
+
+Part 2116 reaches 185 of 266 matching normalized function listings. One of twelve release files and the three separate controls match byte for byte. [Validation](validation/part-2116-mapped-field-proofs/README.md).
+
+Part 2115 brings two cprof helper listings into agreement. The total is 183 of 266 normalized functions and one of twelve whole files. [Validation](validation/part-2115-cons-element-proofs/README.md).
+
+Part 2114 restores four missing cprof helpers and reduces the analyse/2 frame to three slots. Normalized matches stand at 181 of 266 functions. EUnit remains the sole complete match among twelve. [Validation](validation/part-2114-sibling-generators/README.md).
+
+Part 2113 moves two net_adm list projections into their frames. One of twelve release files matches. [Validation](validation/part-2113-aliased-entry-lists/README.md).
+
+Part 2112 removes the three-slot frame from a checked httpd_script_env tail call. One of twelve release files matches. [Validation](validation/part-2112-projected-tail-frames/README.md).
+
+Part 2111 matches the normalized instructions of asn1ct_func call_gen/4 with one stack slot. EUnit remains the sole whole-file match among twelve. [Validation](validation/part-2111-safe-list-heads/README.md).
+
+Part 2110 matches the normalized instructions of snmp_app get_env/0 and cprof analyse/1. The twelve-image comparison remains at one Equal. [Validation](validation/part-2110-closure-argument-lifetimes/README.md).
+
+Part 2109 removes dead spill slots from owned heap frames and transient sends. Two release files changed and the twelve-file sample remains at one Equal. [Validation](validation/part-2109-owned-heap-trim/README.md).
+
+Part 2108 matches the complete xmerl Type chunk by carrying a local atom return through tuple projection to a register comparison. The twelve-file sample remains at one Equal. [Validation](validation/part-2108-atom-through-projection/README.md).
+
+Part 2107 lowers a keyfind result case before the joined continuation in xmerl build_dom/2. The same twelve-file sample remains at one Equal. [Validation](validation/part-2107-keyfind-continuation/README.md).
+
+Part 2106 matches normalized log_mf_h inc/2 instructions and removes four bytes from its generated image. The same twelve-file sample remains at one Equal. [Validation](validation/part-2106-guarded-arithmetic-return/README.md).
+
+Part 2105 removes the stack spill for computed delay-only receive timeouts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2105-delay-timeout-register/README.md).
+
+Part 2104 places the integer guards before allocation in scheduler utilization/1 and separates both calling arms. The same twelve-file sample remains at one Equal. [Validation](validation/part-2104-disjoint-guard-chain/README.md).
+
+Part 2103 matches the normalized scheduler sched_tag/1 comparisons by deriving numeric operands on the success edge of arithmetic. The same twelve-file sample remains at one Equal. [Validation](validation/part-2103-numeric-guard-dominance/README.md).
+
+Part 2102 matches the normalized scheduler percent/1 code using closed local float input facts. The same twelve-file sample remains at one Equal. [Validation](validation/part-2102-closed-float-input/README.md).
+
+Part 2101 matches the normalized scheduler sample callback and preserves its observed row classes. The twelve-file sample remains at one Equal. [Validation](validation/part-2101-retained-callback-field/README.md).
+
+Part 2100 matches the normalized scheduler accumulator and eliminates its five-slot frame. The twelve-file sample remains at one Equal. [Validation](validation/part-2100-checked-tuple-leaf/README.md).
+
+Part 2099 matches the normalized scheduler zip helper and reduces its frame to four slots. The twelve-file sample remains at one Equal. [Validation](validation/part-2099-zipped-row-frame/README.md).
+
+Part 2098 matches the normalized scheduler safe_div/2 and remove_io/1 bodies. The twelve-file sample remains at one Equal. [Validation](validation/part-2098-frameless-division-closure/README.md).
+
+Part 2097 emits the scheduler zip helper in OTP order and matches the atom and import chunks. The twelve-file sample remains at one Equal. [Validation](validation/part-2097-tuple-list-zip/README.md).
+
+Part 2096 emits the missing asn1ct_func generator helper and matches LocT. The twelve-file sample remains at one Equal. [Validation](validation/part-2096-discarded-tuple-effects/README.md).
+
+Part 2095 retains the matched singleton and reduces the host_file/0 frame to one Y slot. EUnit remains the sole Equal file in the twelve-image sample. [Validation](validation/part-2095-matched-list-case-frame/README.md).
+
+Part 2094 keeps the checked record in one Y slot through the namespace end call in build_dom/2. EUnit remains Equal and Xmerl remains Different. [Validation](validation/part-2094-direct-checked-record-call/README.md).
+
+Part 2092 matches the normalized parse_attributes/6 body with a retained tuple and a trimmed recursive frame. The remaining xmerl_sax_old_dom instruction mismatch is build_dom/2. [Validation](validation/part-2092-direct-deferred-tuple-accumulator/README.md).
+
+Part 2091 matches the whole Windows OTP 29.1.1 eunit.beam file through the direct compiler. The post-try and retained-list layouts also restore the dependent closure digest. [Validation](validation/part-2091-direct-eunit-release/README.md).
+
+Part 2090 shares same-arity tagged receive dispatch and trims the terminating branch. The normalized eunit:event_logger_loop/2 body agrees with pinned OTP. The same twelve release images remain Different. [Validation](validation/part-2090-direct-shared-tagged-receive/README.md).
+
+Part 2089 emits one-slot branch-owned frames for guarded list recursion. The normalized eunit:start_listeners/1 body matches pinned OTP. [Validation](validation/part-2089-direct-guarded-cons-recursion/README.md).
+
+Part 2088 restores six previously failing Windows compiler checks and the exact installed inet_epmd_tls_socket image. The twelve-file release selection remains 0 Equal, 12 Different. The read_index_file/1 body retains its pinned two-slot and trim layout. [Validation](validation/part-2088-direct-frame-regressions/README.md).
+
+Part 2087 matches the complete normalized eunit:event_logger/1 body and the submit/3 tail argument order. The same twelve direct files remain Different and three controls remain Equal. Six inherited Windows Runtime Platform failures reproduce locally. [Validation](validation/part-2087-direct-checked-receive-call/README.md).
+
+Part 2086 matches the normalized eunit cast and listener-wait functions. The checked cons frame retains the required operands and a fresh monitor marker. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2086-direct-checked-cons-effects/README.md).
+
+Part 2085 emits consecutive receive success paths before the retry and wait blocks. The complete normalized eunit:test_run/2 body matches OTP. The same twelve direct files remain Different and the three controls remain Equal. [Validation](validation/part-2085-direct-ordered-receives/README.md).
+
+Part 2084 shares tuple checks after a call, reproducing the complete normalized eunit:test/3 body. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2084-direct-tagged-call-cases/README.md).
+
+Part 2083 reuses the checked tagged tuple in log_mf_h:handle_info/2 and emits the cons arm first in xmerl_sax_old_dom:parse_attributes/6. The twelve direct files remain Different and three controls remain Equal. [Validation](validation/part-2083-direct-constructor-order/README.md).
+
+Part 2082 reproduces the complete normalized log_mf_h:read_index_file/1 body with a two-slot frame and a one-slot trim. The same direct cohort retains 12 Different and all three controls remain Equal. [Validation](validation/part-2082-closed-catch-list-joins/README.md).
+
+Part 2081 recomputes live Y values across guard, join and handler edges. Eight release functions now use one fewer slot. The 12 measured direct files remain Different and the three controls remain Equal. [Validation](validation/part-2081-complex-branch-frames/README.md).
+
+Part 2080 preserves a dense X prefix in nested checked call leaves with skipped fields. The 12 direct and three control images reproduce Part 2079 bytes. Eight focused tests pass on the final emitter. [Validation](validation/part-2080-dense-branch-projections/README.md).
+
+Part 2079 places the shared frame and allocates multi-range Y homes for nested checked call decisions. The complete normalized collect_host_nodes/2 now agrees with OTP. The same 12 direct images remain Different and the three exact controls remain Equal. [Validation](validation/part-2079-direct-branch-frames/README.md).
+
+Part 2078 applies shared branch-owned frame placement and Y-slot allocation in the direct compiler. The checked XML name conversion now matches the complete normalized OTP function. The 12 direct files retain their whole-file differences and three controls remain exact. [Validation](validation/part-2078-direct-shared-tuple-frames/README.md).
+
+Part 2077 confirms 51 exact files on the active 1,366-path acceptance and 12 exact files in a separate historical diagnostic. The historical tally reaches 202 confirmed source witnesses. [Validation](validation/part-2077-historical-source-witnesses/README.md).
+
+Part 2076 measures a read-only binding experiment and re-ranks 12 current direct-emitter differences. Three managed source-pass controls retain exact bytes, with a 41.737-second observed wall-time reduction. [Validation](validation/part-2076-binding-cost-and-direct-frame-diagnosis/README.md).
+
+Part 2075 verifies 47 exact Windows release images from the indexed ETS compiler. All 47 prepare in pinned ERTS. Seventeen historical direct differences gain an exact source comparison. [Validation](validation/part-2075-release-corpus-47/README.md).
+
 Part 2074 fixes the PR 144 dispatcher rollback test. A held guest keeps admission failure within the dispatcher while the test checks storage rollback and subsequent physical drain. [Validation](validation/part-2074-pr144-dispatch-rollback/README.md).
 
 Part 2073 preserves the exact Monitor645 source-freeze bytes on Windows checkouts. The source-admission validator keeps the reviewed raw SHA-256. [Validation](validation/part-2073-pr144-windows-source-admission/README.md).

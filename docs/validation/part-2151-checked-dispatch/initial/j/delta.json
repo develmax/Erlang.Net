@@ -1,0 +1,110 @@
+{
+  "ct_repeat": {
+    "total": 16,
+    "equal": 15,
+    "old": 7,
+    "gained": [
+      "'-spawn_tester/3-fun-1-'/2",
+      "get_loop_info/1",
+      "get_stop_time/2",
+      "log_loop_info/1",
+      "loop_test/2",
+      "remaining_time/1",
+      "spawn_tester/3",
+      "stop_after/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-spawn_tester/3-fun-1-'/2",
+      "get_loop_info/1",
+      "get_stop_time/2",
+      "log_loop_info/1",
+      "loop_test/2",
+      "remaining_time/1",
+      "spawn_tester/3",
+      "stop_after/3"
+    ]
+  },
+  "mod_alias": {
+    "total": 18,
+    "equal": 16,
+    "old": 7,
+    "gained": [
+      "default_index/2",
+      "do/1",
+      "is_directory_index_list/1",
+      "longest_match/4",
+      "path/3",
+      "real_script_name/3",
+      "store/2",
+      "which_alias/1",
+      "which_document_root/1"
+    ],
+    "lost": [],
+    "changed": [
+      "default_index/2",
+      "do/1",
+      "is_directory_index_list/1",
+      "longest_match/4",
+      "path/3",
+      "real_script_name/3",
+      "store/2",
+      "which_alias/1",
+      "which_document_root/1"
+    ]
+  },
+  "mod_security": {
+    "total": 26,
+    "equal": 26,
+    "old": 18,
+    "gained": [
+      "'-secretp/2-fun-0-'/2",
+      "do/1",
+      "remove/1",
+      "report_failed/3",
+      "secret_path/3",
+      "secretp/2",
+      "store/2",
+      "take_failed_action/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-secretp/2-fun-0-'/2",
+      "do/1",
+      "remove/1",
+      "report_failed/3",
+      "secret_path/3",
+      "secretp/2",
+      "store/2",
+      "take_failed_action/2"
+    ]
+  },
+  "target_system": {
+    "total": 24,
+    "equal": 22,
+    "old": 14,
+    "gained": [
+      "'-create/2-fun-0-'/1",
+      "copy_file/3",
+      "subst/3",
+      "subst_file/4",
+      "subst_src_script/5",
+      "subst_src_scripts/5",
+      "subst_var/4",
+      "write_file/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-create/2-fun-0-'/1",
+      "copy_file/3",
+      "create/2",
+      "install/2",
+      "subst/3",
+      "subst_file/4",
+      "subst_src_script/5",
+      "subst_src_scripts/5",
+      "subst_var/4",
+      "write_file/2"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=format_lib_supp,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:print_info(standard_io,18,[{header,"Report"},{data,[{k,42}]},{newline,1}]),ok=M:print_info(standard_io,[]),
+io:format("ok ~p~n",[M]),halt().

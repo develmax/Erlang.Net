@@ -1,0 +1,122 @@
+[
+  {
+    "Path": "lib/asn1-5.5.2/ebin/asn1ct_func.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "74A20B8C6CBB01EDA9993811FF708862D179FC1919D55862B59DD6E6FDEBAB69",
+    "ParentSHA256": "74A20B8C6CBB01EDA9993811FF708862D179FC1919D55862B59DD6E6FDEBAB69",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/compiler-10.0.6/ebin/sys_messages.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "0B092D0AD1E70D891356280E1040D87DF471CEC59F9D2A6C8E38AAF1A1295CCD",
+    "ParentSHA256": "0B092D0AD1E70D891356280E1040D87DF471CEC59F9D2A6C8E38AAF1A1295CCD",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/diameter-2.7.2/ebin/diameter_etcp.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "474B7D3EDE6777B6DA913DC825C1A0602430DF612404118706C1652984349A5D",
+    "ParentSHA256": "474B7D3EDE6777B6DA913DC825C1A0602430DF612404118706C1652984349A5D",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/eunit-2.11/ebin/eunit.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "8077A4E2247960F4762F136986E219C481B09EA251A2DE5EA2C911ADF6F1A448",
+    "ParentSHA256": "8077A4E2247960F4762F136986E219C481B09EA251A2DE5EA2C911ADF6F1A448",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/inets-9.8/ebin/httpd_script_env.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "52B71F9610C5E51024B89B4CE40C4FBAC4A9BBFE8E50B3FA028A573F2B0CC4FC",
+    "ParentSHA256": "52B71F9610C5E51024B89B4CE40C4FBAC4A9BBFE8E50B3FA028A573F2B0CC4FC",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/kernel-11.0.4/ebin/net_adm.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "A75422040CC4211309B1AD8A7C4DADE39083A5119C4AE328D2459526330DE08D",
+    "ParentSHA256": "A75422040CC4211309B1AD8A7C4DADE39083A5119C4AE328D2459526330DE08D",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/os_mon-2.12/ebin/os_mon.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "87B68599DC4F42714DE76FE081D7D35619559C5F119ACAB1388D1407E9A4D9A9",
+    "ParentSHA256": "87B68599DC4F42714DE76FE081D7D35619559C5F119ACAB1388D1407E9A4D9A9",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/runtime_tools-2.5/ebin/scheduler.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "D2041D34150E794D67AC663417B970F2172E9D1A39004505654E979A610AD868",
+    "ParentSHA256": "D2041D34150E794D67AC663417B970F2172E9D1A39004505654E979A610AD868",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/snmp-5.20.5/ebin/snmp_app.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "7D77143C23DABE2F0B4E49BEA1B2E48A00CF4D561B58756C7DDFB68FD1F14678",
+    "ParentSHA256": "7D77143C23DABE2F0B4E49BEA1B2E48A00CF4D561B58756C7DDFB68FD1F14678",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/stdlib-8.1/ebin/log_mf_h.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "2E95D94190D1F3A1AE3ED50D7183D7603420B5D590B93DB1E97AA2BA6C78BF5A",
+    "ParentSHA256": "2E95D94190D1F3A1AE3ED50D7183D7603420B5D590B93DB1E97AA2BA6C78BF5A",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/tools-4.2.3/ebin/cprof.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "0C499CF1D4B57F6BC3B5078B1B10CC0DF1D73AA57D1C6ADEBD1B1397553C167B",
+    "ParentSHA256": "0C499CF1D4B57F6BC3B5078B1B10CC0DF1D73AA57D1C6ADEBD1B1397553C167B",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/xmerl-2.2/ebin/xmerl_sax_old_dom.beam",
+    "Scope": "candidate",
+    "Status": "Different",
+    "SHA256": "A18C685B47D3584F848A7B2543BF620C641ABC6E98B40A521A7FD98C3AA70CBE",
+    "ParentSHA256": "A18C685B47D3584F848A7B2543BF620C641ABC6E98B40A521A7FD98C3AA70CBE",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/erts-17.1/ebin/prim_eval.beam",
+    "Scope": "controls",
+    "Status": "Equal",
+    "SHA256": "98D6E55B825361A4E2316BED02B97FD7506D57C34021BA95F4419FEA8ACC0936",
+    "ParentSHA256": "98D6E55B825361A4E2316BED02B97FD7506D57C34021BA95F4419FEA8ACC0936",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/kernel-11.0.4/ebin/disk_log_sup.beam",
+    "Scope": "controls",
+    "Status": "Equal",
+    "SHA256": "69CD4738BBA16B2588090409A8CBBBA51DF131A177822E47C3320C2AA16E50CC",
+    "ParentSHA256": "69CD4738BBA16B2588090409A8CBBBA51DF131A177822E47C3320C2AA16E50CC",
+    "ReproducesParent": true
+  },
+  {
+    "Path": "lib/mnesia-4.27/ebin/mnesia_registry.beam",
+    "Scope": "controls",
+    "Status": "Equal",
+    "SHA256": "8E2D7611A6C621F1DA794BF33F34E7CFCB123F8E21AB25623C919B4CC4A16BF2",
+    "ParentSHA256": "8E2D7611A6C621F1DA794BF33F34E7CFCB123F8E21AB25623C919B4CC4A16BF2",
+    "ReproducesParent": true
+  }
+]

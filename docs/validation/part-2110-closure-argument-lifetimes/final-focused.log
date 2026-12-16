@@ -1,0 +1,9 @@
+{"Partial":true,"SelectedCount":7,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/keeps-terminal-closure-captures-in-call-result-register
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/compacts-dead-slots-across-an-owned-trim
+PASS compiler/beam/compacts-fully-transient-outgoing-slots
+PASS compiler/beam/forwards-closure-to-outgoing-register
+PASS compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture
+7/7 passed

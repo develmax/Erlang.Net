@@ -1,0 +1,52 @@
+{
+  "http_util": {
+    "total": 19,
+    "equal": 19,
+    "old": 12,
+    "gained": [
+      "convert_day/1",
+      "convert_month/1",
+      "convert_netscapecookie_date/1",
+      "is_ipv6_address/1",
+      "maybe_add_brackets/2",
+      "timeout/2",
+      "timestamp/0"
+    ],
+    "lost": [],
+    "changed": [
+      "convert_day/1",
+      "convert_month/1",
+      "convert_netscapecookie_date/1",
+      "is_ipv6_address/1",
+      "maybe_add_brackets/2",
+      "timeout/2",
+      "timestamp/0"
+    ]
+  },
+  "pubkey_pem": {
+    "total": 27,
+    "equal": 27,
+    "old": 19,
+    "gained": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "decode_pem_entries/2",
+      "decode_pem_entry/2",
+      "encode_pem_entry/1",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-hexify/1-lc$^0/1-0-'/1",
+      "decode_pem_entries/2",
+      "decode_pem_entry/2",
+      "encode_pem_entry/1",
+      "pem_start/1",
+      "split_lines/1",
+      "strip_tail_whitespace/1",
+      "unhex/2"
+    ]
+  }
+}

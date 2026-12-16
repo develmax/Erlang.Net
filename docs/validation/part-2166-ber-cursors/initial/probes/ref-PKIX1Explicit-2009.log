@@ -1,0 +1,12 @@
+[{error,function_clause},
+ {error,function_clause},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{badmatch,[]}},
+ {rejected,{wrong_tag,{{expected,16},{got,5,{5,<<>>}}}}},
+ {rejected,{wrong_tag,{{expected,16},{got,16513,{16513,<<>>}}}}},
+ {error,{badmatch,<<>>}}]
+ok 'PKIX1Explicit-2009'

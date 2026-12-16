@@ -50,6 +50,212 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        // Fold immutable bindings before choosing the entry frame. No call can
+        // observe these matches. Only the singleton head survives the producer.
+        private bool TryEmitSingletonMapperInput(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: null }],
+                    Guard: Expr.Call guard, Body: Expr.Sequence
+                    {
+                        Items: [..,
+                        Expr.Match { Pattern: Pattern.Variable seed, Value: Expr.Call { Arguments: [] } start },
+                        Expr.Match
+                        {
+                            Pattern: Pattern.Variable result, Value: Expr.Call
+                            {
+                                Module: null, DynamicRemote: false,
+                                Arguments: [Expr.Variable data, Expr.Variable context]
+                            } map
+                        },
+                        Expr.Tuple { Items: [Expr.Literal wrapper, Expr.Tuple { Items: [Expr.Tuple parameters, Expr.Variable output] }] }]
+                    } sequence
+                }]
+                || !MatchesDispatchGuard(guard, IsList, head.Name)
+                || !DistinctBindings(head, seed, result) || head.Name != data.Name || seed.Name != context.Name
+                || output.Name != result.Name || !TryResolveOrdinaryCallTarget(start, out _)
+                || !localFunctions.TryGetValue((map.Function, 2), out var mapper) || !mapper.IsRecursiveListMapper)
+            {
+                return false;
+            }
+
+            var constants = new Dictionary<string, Term>(StringComparer.Ordinal);
+            foreach (var expression in sequence.Items.SkipLast(3))
+            {
+                if (expression is not Expr.Match { Pattern: Pattern.Variable name, Value: var value }
+                    || !DistinctBindings(
+                        head,
+                        seed,
+                        result,
+                        name
+                    ) || !TryFoldSourceConstant(value, out var constant)
+                    || !constants.TryAdd(name.Name, constant))
+                {
+                    return false;
+                }
+            }
+
+            var values = new List<Term>();
+            foreach (var parameter in parameters.Items)
+            {
+                if (parameter is Expr.Variable variable && constants.TryGetValue(variable.Name, out var bound))
+                {
+                    values.Add(bound);
+                }
+                else if (TryFoldSourceConstant(parameter, out var constant))
+                {
+                    values.Add(constant);
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+            owner.EmitNonemptyList(0, failure);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(IsNil, LabelTag, failure);
+            owner.Operand(XRegisterTag, 2);
+            owner.Op(IsList, LabelTag, failure);
+            owner.Operand(XRegisterTag, 1);
+            EmitFrameAllocation(2, 1);
+            SaveOutgoingX(1, 0);
+            var at = EmitBranchCall(start, location);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            ReloadOutgoingY(0, 0);
+            TrimConsumedInput(0);
+            EmitBranchCall(map, at);
+            EmitOwnedRecordHeap(6, 1);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(Term.Tuple(values.ToArray()));
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitTupleHeader(XRegisterTag, 2);
+            owner.LiteralOperand(wrapper.Value);
+            owner.Operand(XRegisterTag, 0);
+            owner.EmitFrameReturn();
+
+            return true;
+        }
+
+        // A list mapper returning [] or cons cells supplies the list proof.
+        // A failing singleton test must still report the complete list in X0.
+        private bool TryEmitSingletonMapperResult(FunctionDefinition function, int failure)
+        {
+            if (function.Clauses is not [
+                {
+                    Patterns: [Pattern.Variable capture], Guard: Expr.Call guard,
+                    Body: Expr.Sequence
+                    {
+                        Items: [
+                    Expr.Match { Pattern: Pattern.Variable source, Value: Expr.Call { Arguments: [Expr.Literal seed] } producer },
+                    Expr.Case
+                        {
+                            Value: Expr.Call { Module: null, DynamicRemote: false } map,
+                            Clauses: [{ Guard: null, Patterns: [var nil], Body: var empty },
+                            {
+                                Guard: null, Patterns: [Pattern.List { Items: [Pattern.Variable element], Tail: null }],
+                                Body: Expr.Case
+                                {
+                                    Value: Expr.Call action, Clauses: [
+                                    { Guard: null, Patterns: [Pattern.Literal { Value: Atom ok }], Body: Expr.Call normal },
+                                    {
+                                        Guard: null, Patterns: [Pattern.Tuple
+                                        {
+                                            Items: [Pattern.Literal { Value: Atom tag },
+                                        Pattern.Literal { Value: Atom special }]
+                                        }], Body: Expr.Call alternative
+                                    },
+                                    {
+                                        Guard: null, Patterns: [Pattern.Tuple
+                                        {
+                                            Items: [Pattern.Literal { Value: Atom fallback },
+                                        Pattern.Variable reason]
+                                        }], Body: Expr.Tuple
+                                        {
+                                            Items: [Expr.Literal returned,
+                                            Expr.Variable why]
+                                        }
+                                    }]
+                                } inner
+                            }]
+                        } outer]
+                    }
+                }]
+                || !DistinctBindings(
+                    capture,
+                    source,
+                    element,
+                    reason
+                ) || !MatchesDispatchGuard(guard, IsPid, capture.Name)
+                || !IsEmptyListPattern(nil) || !TryFoldSourceConstant(empty, out var missing)
+                || !tag.Equals(fallback) || !tag.Equals(returned.Value) || why.Name != reason.Name
+                || !TryResolveOrdinaryCallTarget(producer, out _) || !MatchesVariables(map.Arguments, source, capture)
+                || !localFunctions.TryGetValue((map.Function, 2), out var mapper) || !mapper.IsRecursiveListMapper
+                || !mapper.HasProperListResult || owner.IsDeclaredNative((map.Function, 2))
+                || !AcceptsElement(action, element.Name) || !AcceptsElement(normal, element.Name) || !AcceptsElement(alternative, element.Name))
+            {
+                return false;
+            }
+
+            int forward = Label();
+            int atom = Label();
+            int none = Label();
+            int invalidReply = Label();
+            int invalidRows = Label();
+            owner.Op(IsPid, LabelTag, failure);
+            owner.Operand(XRegisterTag, 0);
+            EmitBranchFrame(1, 0);
+            owner.EmitConstant(seed.Value, 0);
+            var at = EmitBranchCall(producer, location);
+            ReloadOutgoingY(0, 1);
+            EmitFrameInitialization(0, 1);
+            at = EmitBranchCall(map, at);
+            owner.EmitNonemptyList(0, none);
+            owner.Op(GetList, XRegisterTag, 0);
+            owner.Operand(YRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.Op(IsNil, LabelTag, invalidRows);
+            owner.EmitTypedRegister(1, ProperListTypeBits);
+            Arguments(action);
+            at = EmitBranchCall(action, at);
+            EmitCheckedPairSelector(tag, atom, invalidReply);
+            owner.EmitTuplePart(0, 1, 1);
+            owner.EmitAtomTest(1, special.Name, forward);
+            Arguments(alternative);
+            EmitBranchTail(alternative, 1, at);
+            Mark(forward);
+            owner.EmitFrameReturn(1);
+            Mark(atom);
+            owner.EmitAtomTest(0, ok.Name, invalidReply);
+            Arguments(normal);
+            EmitBranchTail(normal, 1, at);
+            Mark(none);
+            owner.EmitConstant(missing, 0);
+            owner.EmitFrameReturn(1);
+            EmitBooleanCaseFailure(invalidReply, CaseSourceLocation(inner));
+            EmitBooleanCaseFailure(invalidRows, CaseSourceLocation(outer));
+
+            return true;
+
+            bool AcceptsElement(Expr.Call call, string name) =>
+                call.Arguments is [Expr.Literal, Expr.Variable argument] && argument.Name == name
+                && TryResolveOrdinaryCallTarget(call, out _);
+
+            void Arguments(Expr.Call call)
+            {
+                ReloadOutgoingY(0, 1);
+                owner.EmitConstant(((Expr.Literal)call.Arguments[0]).Value, 0);
+            }
+        }
+
         private bool TryEmitTupleFieldListComprehension(FunctionDefinition function)
         {
             if (TryEmitCheckedRecordListProjection(function))

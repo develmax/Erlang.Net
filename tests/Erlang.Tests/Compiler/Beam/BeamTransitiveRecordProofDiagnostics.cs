@@ -2,6 +2,8 @@ namespace Erlang.Tests;
 
 internal static class BeamTransitiveRecordProofDiagnostics
 {
+    internal const string UnexpectedReachableFunctions = "Only identity/1 and the two module_info exports should remain.";
+
     internal const string ForwardedRecordChanged = "The relay changed a valid record result.";
     internal const string UncheckedRecordAccepted = "A relay without a record contract accepted an invalid record.";
 

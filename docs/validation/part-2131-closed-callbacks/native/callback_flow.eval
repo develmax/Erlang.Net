@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(), M=callback_flow,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+{none,key,[z]}=M:choose(key,[z]),{key,[z,three],[one,{other,1}]}=M:choose(key,[z,one,three,{other,1}]), {key,[z],[three,{three,x,y}]}=M:choose(key,[three,z,{three,x,y}]),
+Self=self(),Self=M:ask(),42=M:send(42),absent=M:send(fail),invalid=M:unsafe(atom),server=M:handler(fail),
+Check=fun(F,C,R)->try F() of _->error(unexpected_success) catch C:R:Trace -> [{M,action,2,_}|_]=Trace,ok end end,
+Check(fun()->M:send(wrong) end,exit,{missing,server,extra}),Check(fun()->M:send(err) end,error,{missing,server}),Check(fun()->M:strict(fail) end,exit,{missing,server}),
+1=M:run(ok,[]),0=M:run(ok,[{flag,clear}]),1=M:run(ok,[{flag,clear},{flag,set}]),badarg=Reason(fun()->M:run(ok,[{flag,bad}]) end),
+other=(catch M:run(fail,[])),oops=Reason(fun()->M:run(error,[]) end),badarith=Reason(fun()->M:neg(ok,bad) end),
+ok=M:relay([bad,{{from,xyz},0}]),{bad_generator,broken}=Reason(fun()->M:relay([bad|broken]) end),
+{ready,z}=M:wrap({error,{busy,z}}),{error,{no,z}}=M:wrap({error,{no,z}}),no=M:wrap(no),
+io:format("~w ok~n",[M]),halt().

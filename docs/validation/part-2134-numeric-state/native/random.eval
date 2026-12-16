@@ -1,0 +1,19 @@
+[File]=init:get_plain_arguments(),M=random,
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 5000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+erase(random_seed),X0=M:uniform(),S0=get(random_seed),
+M:seed(-1234567890123456789),S1=get(random_seed),
+M:seed({-123,0,41}),S2=get(random_seed),
+M:seed(5,6,7),S3=get(random_seed),
+L=lists:map(fun({S,N})->
+put(random_seed,S),{X,T}=M:uniform_s(S),X=M:uniform(),T=get(random_seed),
+{Y,U}=M:uniform_s(N,T),Y=M:uniform(N),U=get(random_seed),{X,Y,U}
+end,[{{123,17,99},100},{{-2,108,3},20},{{0,0,0},9},{{123456789123456789123456789,2,-8},1}]),
+function_clause=Reason(fun()->M:seed({a,b}) end),
+function_clause=Reason(fun()->M:uniform(0) end),
+function_clause=Reason(fun()->M:uniform_s(0.5,S0) end),
+badarith=Reason(fun()->M:uniform_s({false,4,1}) end),
+put(random_seed,broken),{badmatch,broken}=Reason(fun()->M:uniform() end),
+put(random_seed,{12,wrong,1}),badarith=Reason(fun()->M:uniform() end),{12,wrong,1}=get(random_seed),
+io:format("~w~n",[{X0,S0,S1,S2,S3,L}]),halt().

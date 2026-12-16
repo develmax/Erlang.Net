@@ -1,0 +1,332 @@
+[
+  {
+    "group": "beam_kernel_to_ssa guard order and failure labels",
+    "functions": 32,
+    "modules": 16,
+    "entries": {
+      "asn1ct_pretty_format": [
+        "is_string/1",
+        "write_complex_list/2",
+        "write_simple_tuple/2"
+      ],
+      "beam_z": [
+        "remove_redundant_lines_1/2",
+        "undo_rename/1",
+        "undo_renames/1"
+      ],
+      "ct_proper_ext": [
+        "'-distribute/2-lc$^0/1-0-'/1",
+        "distribute_1/2"
+      ],
+      "dbg_wx_winman": [
+        "is_started/1",
+        "raise/1"
+      ],
+      "dialyzer_timing": [
+        "init/1"
+      ],
+      "edoc_doclet_chunks": [
+        "gen/4",
+        "write_file/4"
+      ],
+      "erts_literal_area_collector": [
+        "send_copy_reqs/4"
+      ],
+      "etop_tr": [
+        "handle_data/3"
+      ],
+      "format_lib_supp": [
+        "print_data/3"
+      ],
+      "kernel_config": [
+        "get_sync_mandatory_nodes/0",
+        "get_sync_optional_nodes/0",
+        "get_sync_timeout/0",
+        "wait_nodes/2"
+      ],
+      "logger_backend": [
+        "call_handlers/3",
+        "do_apply_filters/4"
+      ],
+      "logger_filters": [
+        "filter_level/4",
+        "on_match/2"
+      ],
+      "snmp_shadow_table": [
+        "table_func/2",
+        "verify/4"
+      ],
+      "ssh_app": [
+        "remove_sensitive/2"
+      ],
+      "sys_pre_attributes": [
+        "attrs/3",
+        "init_transform/2",
+        "is_warning/1",
+        "report_warning/3"
+      ],
+      "xref_scanner": [
+        "lex/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 30,
+    "modules": 13,
+    "entries": {
+      "asn1ct_pretty_format": [
+        "write_complex_list_tail/2",
+        "write_complex_tuple/2",
+        "write_simple_list_tail/2"
+      ],
+      "ct_proper_ext": [
+        "safe_any/2"
+      ],
+      "dbg_wx_winman": [
+        "handle_cast/2",
+        "inform_all/1",
+        "menuitem/4"
+      ],
+      "dialyzer_timing": [
+        "debug_loop/1",
+        "end_stamp/1",
+        "start_stamp/2"
+      ],
+      "edoc_doclet_chunks": [
+        "'-sources/5-lc$^1/1-1-'/2",
+        "source/7",
+        "sources/5"
+      ],
+      "erts_literal_area_collector": [
+        "change_prio/3",
+        "check_send_copy_req/3"
+      ],
+      "etop_tr": [
+        "get_data/1",
+        "my_ip_read/2"
+      ],
+      "format_lib_supp": [
+        "print_one_line/4"
+      ],
+      "kernel_config": [
+        "'-wait_nodes/2-fun-0-'/1",
+        "init/1",
+        "send_timeout/2",
+        "sync_nodes/0"
+      ],
+      "logger_backend": [
+        "apply_filters/4"
+      ],
+      "snmp_shadow_table": [
+        "create_table/4",
+        "create_time_stamp_table/0",
+        "delete_table/1",
+        "delete_time_stamp_table/0",
+        "update/3"
+      ],
+      "ssh_app": [
+        "add_logger_filter/0"
+      ],
+      "sys_pre_attributes": [
+        "parse_transform/2"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame position",
+    "functions": 29,
+    "modules": 11,
+    "entries": {
+      "asn1ct_pretty_format": [
+        "indent/1",
+        "nl_indent/1",
+        "term/2",
+        "write_complex_tuple_args/2",
+        "write_simple_list/2",
+        "write_simple_tuple_args/2"
+      ],
+      "beam_z": [
+        "get_list/4"
+      ],
+      "ct_proper_ext": [
+        "'-distribute_1/2-lc$^0/1-0-'/1"
+      ],
+      "dbg_wx_winman": [
+        "delete_all/1",
+        "handle_call/3",
+        "handle_info/2",
+        "insert/2",
+        "update_windows_menu/2"
+      ],
+      "erts_literal_area_collector": [
+        "msg_loop/4"
+      ],
+      "format_lib_supp": [
+        "print_item_elements/3"
+      ],
+      "kernel_config": [
+        "rec_nodes/2"
+      ],
+      "logger_backend": [
+        "handle_filter_failed/4",
+        "log_allowed/3"
+      ],
+      "logger_filters": [
+        "domain/2",
+        "filter_domain/4",
+        "filter_remote_gl/2",
+        "level/2",
+        "progress/2",
+        "remote_gl/2"
+      ],
+      "ssh_app": [
+        "filter/2",
+        "init/1",
+        "ssh_filter/2"
+      ],
+      "sys_pre_attributes": [
+        "post_transform/3",
+        "pre_transform/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 18,
+    "modules": 10,
+    "entries": {
+      "beam_z": [
+        "function/1"
+      ],
+      "ct_proper_ext": [
+        "pick_type/1"
+      ],
+      "dialyzer_timing": [
+        "'-init/1-fun-0-'/0",
+        "stop/1"
+      ],
+      "erts_literal_area_collector": [
+        "switch_area/0"
+      ],
+      "etop_tr": [
+        "'-setup_tracer/1-fun-0-'/5",
+        "elapsed/2",
+        "get_be/1",
+        "reader/1"
+      ],
+      "format_lib_supp": [
+        "print_format/3",
+        "print_header2/3"
+      ],
+      "kernel_config": [
+        "check_up/3"
+      ],
+      "snmp_shadow_table": [
+        "delete_all/2",
+        "table_func/4"
+      ],
+      "ssh_app": [
+        "rs/2"
+      ],
+      "sys_pre_attributes": [
+        "post_transform/1",
+        "pre_transform/1",
+        "report_verbose/3"
+      ]
+    }
+  },
+  {
+    "group": "Function extraction or termination",
+    "functions": 11,
+    "modules": 4,
+    "entries": {
+      "ct_proper_ext": [
+        "'-safe_any/2-lc$^1/1-0-'/2",
+        "'-safe_any/2-lc$^4/1-1-'/2"
+      ],
+      "dbg_wx_winman": [
+        "'-delete_all/1-fun-0-'/1",
+        "'-delete_all/1-fun-0-'/2",
+        "'-delete_all/1-inlined-0-'/1",
+        "'-inform_all/1-inlined-0-'/1",
+        "'-inform_all/1-inlined-1-'/1"
+      ],
+      "ssh_app": [
+        "'-add_logger_filter/0-fun-0-'/2",
+        "'-add_logger_filter/0-fun-0-'/3",
+        "'-init/1-lc$^0/1-0-'/1"
+      ],
+      "sys_pre_attributes": [
+        "is_verbose/1"
+      ]
+    }
+  },
+  {
+    "group": "Other gc_bif to gc_bif",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "ct_proper_ext": [
+        "'-existing_atom/1-fun-0-'/1",
+        "rand_int0/1"
+      ],
+      "dialyzer_timing": [
+        "diff/2"
+      ],
+      "format_lib_supp": [
+        "print_newlines/2"
+      ]
+    }
+  },
+  {
+    "group": "Other bs_create_bin to bs_create_bin",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ct_proper_ext": [
+        "get_existing_atom/1"
+      ]
+    }
+  },
+  {
+    "group": "Other call_only to call_only",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dbg_wx_winman": [
+        "'-inform_all/1-fun-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "Other loop_rec to loop_rec",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "dialyzer_timing": [
+        "loop/3"
+      ]
+    }
+  },
+  {
+    "group": "Other make_fun3 to make_fun3",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "etop_tr": [
+        "setup_tracer/1"
+      ]
+    }
+  },
+  {
+    "group": "Other get_hd to get_hd",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "format_lib_supp": [
+        "print_header/3"
+      ]
+    }
+  }
+]

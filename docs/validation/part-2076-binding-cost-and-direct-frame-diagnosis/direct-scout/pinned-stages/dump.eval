@@ -1,0 +1,13 @@
+[Ref,Out]=init:get_plain_arguments(),
+Sources=[
+ {filename:join([Ref,"lib","xmerl-2.2","src","xmerl_sax_old_dom.erl"]),[filename:join([Ref,"lib","xmerl-2.2","include"]) ]},
+ {filename:join([Ref,"lib","stdlib-8.1","src","log_mf_h.erl"]),[filename:join([Ref,"lib","stdlib-8.1","include"])]}
+],
+lists:foreach(fun({Source,Dirs})->
+ lists:foreach(fun(Stage)->
+  Result=compile:noenv_file(Source,[Stage,{outdir,Out},return_errors,return_warnings|[{i,D}||D<-Dirs]]),
+  io:format("~tp~n",[{Source,Stage,Result}]),
+  case Result of {ok,_} -> ok; {ok,_,_} -> ok; _ -> erlang:error({stage,Stage,Result}) end
+ end,[dssa,dssaopt,dprecg])
+end,Sources),
+halt(0).

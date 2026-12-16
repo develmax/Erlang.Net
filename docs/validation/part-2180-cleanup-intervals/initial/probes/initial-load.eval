@@ -1,0 +1,21 @@
+[File]=init:get_plain_arguments(),M=zlib,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+ok=M:on_load(),
+Samples=[<<>>,<<"release">>,[<<"abc">>,[65,66,67]],binary:copy(<<"abc123">>,50000)],
+lists:foreach(fun(S)-> B=iolist_to_binary(S),
+ B=M:uncompress(M:compress(S)),
+ B=M:unzip(M:zip(S)),
+ B=M:gunzip(M:gzip(S)) end,Samples),
+{error,data_error}=Reason(fun()->M:uncompress(<<1,2,3>>) end),
+{error,data_error}=Reason(fun()->M:gunzip(<<"not a gzip stream">>) end),
+Z=M:open(),
+try
+ {error,bad_windowbits}=Reason(fun()->M:deflateInit(Z,default,deflated,7,8,default) end),
+ ok=M:deflateInit(Z,default,deflated,15,8,default),
+ ok=M:deflateParams(Z,fastest,filtered),
+ _=M:deflate(Z,<<"body">>,finish),
+ ok=M:deflateEnd(Z)
+after ok=M:close(Z) end,
+io:format("ok ~p~n",[M]),halt().

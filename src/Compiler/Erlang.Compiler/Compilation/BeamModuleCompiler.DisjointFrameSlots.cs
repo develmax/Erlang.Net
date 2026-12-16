@@ -393,18 +393,25 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
+        // Inline frame plans may already contain trims. A trim splits
+        // ownership. Leave every affected epoch alone while planning the
+        // independent allocations that do not reach any trim.
+        bool siblings = !completeTrimsOnly && !atomicOnly && onlyAllocation is null
+            && Enumerable.Range(start, end - start).Any(index => body[index].Definition.Opcode == TrimFrame)
+            && Enumerable.Range(start, end - start).Count(index => body[index].Definition.Opcode is Allocate or AllocateHeap) > 1;
         if (ReadDisjointFrameOwnership(
             body,
             start,
             end,
-            allowCompleteTrims: completeTrimsOnly
+            allowCompleteTrims: completeTrimsOnly,
+            trackSiblingTrimEpochs: siblings
         ) is not { } ownership)
         {
             return null;
         }
 
         var (owners, uses) = ownership;
-        var trimmedOwners = completeTrimsOnly && onlyAllocation is null
+        var trimmedOwners = siblings || completeTrimsOnly && onlyAllocation is null
             ? Enumerable.Range(start, end - start)
                 .Where(index => body[index].Definition.Opcode == TrimFrame)
                 .Select(index => owners[index - start]).ToHashSet()
@@ -434,7 +441,9 @@ internal sealed partial class BeamModuleCompiler
         foreach (var (allocation, used) in uses)
         {
             // Keep unreachable allocations intact.
-            if (owners[allocation - start] == UnseenFrameOwner || trimmedOwners?.Contains(allocation) == false
+            if (owners[allocation - start] == UnseenFrameOwner
+                || siblings && (body[allocation].Definition.Opcode == TrimFrame || trimmedOwners!.Contains(allocation))
+                || !siblings && trimmedOwners?.Contains(allocation) == false
                 || onlyAllocation is int selected && allocation != selected)
             {
                 continue;

@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=ssh_agent,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Opts=[{key_cb_private,[{call_ssh_file,missing_local_callback}]}],
+{error,undef}=Reason(fun()->M:add_host_key(host,key,Opts) end),
+{error,undef}=Reason(fun()->M:is_host_key(key,host,port,algo,Opts) end),
+{error,undef}=Reason(fun()->M:is_host_key(key,host,algo,Opts) end),
+{error,undef}=Reason(fun()->M:add_host_key(host,port,key,Opts) end),
+io:format("ok ~p~n",[M]),halt().

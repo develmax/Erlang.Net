@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=lookup_cases,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+Rows=[{{key,b},4},{{key,b},5},{{key,a},6},{{key,hidden},8},nonsense,{{key,1},9}],[{a,2},{b,1}]=M:list(Rows),[{a,6},{b,5}]=M:other(Rows),{error,{bad_generator,bad}}=Reason(fun()->M:list([ignore|bad]) end),a=M:closed(2),c=M:open(4),{error,function_clause}=Reason(fun()->M:closed(2.0) end),Esc=M:escape(),{error,function_clause}=Reason(fun()->Esc(bad) end),
+io:format("ok ~p~n",[M]),halt().

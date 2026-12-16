@@ -1,0 +1,19 @@
+[Image] = init:get_plain_arguments(),
+{module,scheduler} = code:load_abs(filename:rootname(Image)),
+Stats = scheduler_wall_time,
+Run = fun(Left, Right) ->
+    try scheduler:utilization({Stats, Left}, {Stats, Right}) of
+        Result -> {ok, Result}
+    catch
+        error:Reason -> {error,Reason}
+    end
+end,
+Value = Run([{normal,1,1,4},{cpu,2,2,2},{normal,3,7,9},invalid],
+            [{normal,1,3,8},{cpu,2,6,10},{normal,4,9,10},{io,5,0,9}]),
+{ok, _} = Value,
+Invalid = Run([{normal,1,1,4}|improper], [{normal,1,3,8}]),
+{error,{bad_generators,{improper,[]}}} = Invalid,
+Arithmetic = Run([{normal,1,invalid,4}], [{normal,1,3,8},{cpu,2,0,1}]),
+{error,badarith} = Arithmetic,
+io:format("~w~n", [{Value,Invalid,Arithmetic}]),
+halt().

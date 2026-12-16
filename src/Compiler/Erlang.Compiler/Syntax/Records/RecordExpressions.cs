@@ -2,7 +2,63 @@ namespace Erlang.Compiler;
 
 public static class RecordExpressions
 {
-    public static Expr.Tuple Create(Expr.RecordConstruction record) => new(new[] { (Expr)new Expr.Literal(Term.A(record.Definition.Name)) }.Concat(record.Definition.Fields.Select(field => record.Fields.FirstOrDefault(value => value.Name == field.Name)?.Value ?? record.Wildcard ?? field.Value)).ToArray());
+    public static Expr.Tuple Create(Expr.RecordConstruction record)
+    {
+        Expr SelectValue(RecordField field)
+        {
+            Expr? selected = record.Fields.FirstOrDefault(value => value.Name == field.Name)?.Value ?? record.Wildcard;
+            if (selected is not null || record.SourceLine == 0)
+            {
+                return selected ?? field.Value;
+            }
+
+            return CopyDefault(field.Value);
+        }
+
+        // erl_expand_records copies default expressions at each construction
+        // site. Explicit values and wildcard values keep their own locations.
+        Expr CopyDefault(Expr value) => value switch
+        {
+            Expr.Call call => call with
+            {
+                SourceLine = record.SourceLine,
+                PreprocessorFile = record.PreprocessorFile,
+                Arguments = call.Arguments.Select(CopyDefault).ToArray()
+            },
+            Expr.Tuple tuple => tuple with { Items = tuple.Items.Select(CopyDefault).ToArray() },
+            Expr.List list => list with
+            {
+                Items = list.Items.Select(CopyDefault).ToArray(),
+                Tail = list.Tail is null ? null : CopyDefault(list.Tail)
+            },
+            Expr.Unary unary => unary with { SourceLine = record.SourceLine, Operand = CopyDefault(unary.Operand) },
+            Expr.Binary binary => binary with
+            {
+                SourceLine = record.SourceLine,
+                Left = CopyDefault(binary.Left),
+                Right = CopyDefault(binary.Right)
+            },
+            Expr.Map map => map with
+            {
+                FailureSourceLine = record.SourceLine,
+                FailureSourceFile = record.PreprocessorFile,
+                Base = map.Base is null ? null : CopyDefault(map.Base),
+                Fields = map.Fields.Select(item => item with { Key = CopyDefault(item.Key), Value = CopyDefault(item.Value) }).ToArray()
+            },
+            Expr.RecordConstruction nested => nested with
+            {
+                SourceLine = record.SourceLine,
+                PreprocessorFile = record.PreprocessorFile,
+                Fields = nested.Fields.Select(item => item with { Value = CopyDefault(item.Value) }).ToArray(),
+                Wildcard = nested.Wildcard is null ? null : CopyDefault(nested.Wildcard)
+            },
+            _ => value
+        };
+
+        Expr tag = new Expr.Literal(Term.A(record.Definition.Name));
+
+        return new Expr.Tuple(new[] { tag }.Concat(record.Definition.Fields.Select(SelectValue)).ToArray());
+    }
 
     public static Pattern Pattern(Expr.RecordConstruction record) => new Erlang.Pattern.Tuple(new[] { (Erlang.Pattern)new Erlang.Pattern.Literal(Term.A(record.Definition.Name)) }.Concat(record.Definition.Fields.Select(field => Parser.ToPattern(record.Fields.FirstOrDefault(value => value.Name == field.Name)?.Value ?? record.Wildcard ?? new Expr.Variable(VariableScopeNames.Wildcard)))).ToArray());
 

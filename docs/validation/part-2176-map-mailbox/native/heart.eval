@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=heart,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+P=self(),undefined=whereis(heart),true=register(heart,P),
+P!{heart,answer},answer=M:get_cmd(),receive {P,get_cmd}->ok after 1000 -> error(missing) end,
+P!{heart,done},done=M:set_callback(test_module,test_function),
+receive {P,set_callback,{test_module,test_function}}->ok after 1000->error(missing) end,
+true=unregister(heart),{error,badarg}=Reason(fun()->M:get_options() end),
+io:format("ok ~p~n",[M]),halt().

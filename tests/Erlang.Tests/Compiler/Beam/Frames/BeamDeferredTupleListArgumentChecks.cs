@@ -19,6 +19,22 @@ internal static class BeamDeferredTupleListArgumentChecks
         -compile({no_auto_import, [make_ref/0, self/0]}).
         -export([ordered/1, leading_field/1, reads_first/1, shadowed/1, fallible/1]).
 
+        -export([delayed/2, guarded/4, effects/2]).
+
+        delayed(Key, Args) ->
+            Value = fixture_sink:read(Key),
+            fixture_sink:take([{field, Value}, separator, fixture_sink:format(Args), trailing]).
+
+        guarded(Key, Tag, Callback, Args) when is_function(Callback, 2) ->
+            Value = request({lookup, Key, Tag, Callback}),
+            fixture_sink:take([{field, Value}, separator, format(Args, []), trailing]).
+
+        request(Term) -> fixture_sink:read(Term).
+        format(Args, Prefix) -> fixture_sink:format(Args, Prefix).
+
+        effects(Key, Args) ->
+            fixture_sink:take([{field, fixture_sink:read(Key)}, fixture_sink:format(Args, [])]).
+
         ordered(Value) ->
             {seen, fixture_sink:take([{ref, erlang:make_ref()},
                                       {field, Value},
@@ -60,6 +76,33 @@ internal static class BeamDeferredTupleListArgumentChecks
         Check("ordered", 17);
         Check("leading_field", 19);
         VerifySelectedTupleRead();
+
+        CheckDelayed(Body("delayed"), ExternalCall);
+        CheckDelayed(Body("guarded"), LocalCall);
+
+        static void CheckDelayed(object[] delayed, byte call)
+        {
+            int format = Array.FindLastIndex(delayed, item => Opcode(item) == call);
+            if (format < 0 || format + 5 >= delayed.Length
+                || Opcode(delayed[format + 1]) != TestHeap || ReadOperand(delayed[format + 1], 0) != 9
+                || ReadOperand(delayed[format + 1], 1) != 1
+                || Opcode(delayed[format + 2]) != PutList || Opcode(delayed[format + 3]) != PutList
+                || Opcode(delayed[format + 4]) != PutTuple || ReadOperand(delayed[format + 4], 0) != 1
+                || Opcode(delayed[format + 5]) != PutList)
+            {
+                throw new InvalidOperationException(Construction);
+            }
+        }
+
+        object[] effects = Body("effects");
+        int first = Array.FindIndex(effects, item => Opcode(item) == ExternalCall);
+        int second = Array.FindLastIndex(effects, item => Opcode(item) == ExternalCall);
+        if (first < 0 || first >= second || ReadOperand(effects[first], 0) != 1
+            || ReadOperand(effects[second], 0) != 2 || effects.Count(item => Opcode(item) == ExternalCall) != 2
+            || effects.Count(item => Opcode(item) == PutTuple) != 1)
+        {
+            throw new InvalidOperationException(Evaluation);
+        }
 
         object[] reversed = Body("reads_first");
         int intrinsic = Array.FindIndex(reversed, item => Opcode(item) == BifZero);
@@ -157,7 +200,8 @@ internal static class BeamDeferredTupleListArgumentChecks
                 "SinkTupleReadsAcrossCalls",
                 code,
                 body,
-                slots
+                slots,
+                new Func<object, bool>(_ => false)
             );
         }
     }

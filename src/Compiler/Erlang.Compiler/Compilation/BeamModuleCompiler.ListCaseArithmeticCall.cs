@@ -195,7 +195,7 @@ internal sealed partial class BeamModuleCompiler
             }
         }
 
-        private long? ReadForwardedNaturalLowerBound(FunctionDefinition function, int parameter)
+        private long? ReadForwardedNaturalLowerBound(FunctionDefinition function, int parameter, bool projected = false)
         {
             long? lower = null;
             var visited = new HashSet<(string Name, int Arity, int Parameter)>();
@@ -209,6 +209,10 @@ internal sealed partial class BeamModuleCompiler
                     continue;
                 }
 
+                if (projected && owner.IsDeclaredNative((target.Name, target.Arity)))
+                {
+                    return null;
+                }
                 if (!HasOnlyLocalCalls(target, target.Arity, (caller, call) => ReadArgument(caller, call, position)))
                 {
                     return null;
@@ -242,7 +246,37 @@ internal sealed partial class BeamModuleCompiler
                     } when increment.Value >= 0 => input,
                     _ => argument
                 };
-                var clause = caller.Clauses.FirstOrDefault(candidate => ReferenceEquals(candidate.Body, call));
+                var clause = caller.Clauses.FirstOrDefault(candidate =>
+                    projected ? HasUnshadowedInvocation(candidate, call) : ReferenceEquals(candidate.Body, call));
+                if (projected && clause is not null && !owner.IsDeclaredNative((caller.Name, caller.Arity)))
+                {
+                    if (argument is Expr.Binary { Operator: ErlangOperators.Minus, Left: Expr.Variable current, Right: var step }
+                        && ReadBound(step, out long amount) && amount > 0
+                        && ReadIntegerFloor(clause.Guard, current.Name) is long minimum && minimum >= amount)
+                    {
+                        lower = 0;
+                        forwarded = current;
+                    }
+
+                    if (argument is Expr.Variable output && clause.Body is Expr.Sequence sequence)
+                    {
+                        foreach (var item in sequence.Items)
+                        {
+                            if (LocalFunctionEntries.Walk(item).Any(child => ReferenceEquals(child, call)))
+                            {
+                                break;
+                            }
+                            if (item is Expr.Match
+                                {
+                                    Pattern: Pattern.Tuple { Items: [Pattern.Variable bound, _] },
+                                    Value: Expr.Call { Module: null, DynamicRemote: false, Arguments.Count: 2 } producer
+                                } && bound.Name == output.Name && PreservesPairContext(producer, []))
+                            {
+                                return ReadArgument(caller, producer, 1);
+                            }
+                        }
+                    }
+                }
                 if (forwarded is not Expr.Variable { Name: not VariableScopeNames.Wildcard } variable || clause is null)
                 {
                     return false;

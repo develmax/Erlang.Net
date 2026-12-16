@@ -1,0 +1,24 @@
+[{throw,{error,17,
+               {"unknown error parsing ~ts: ~P.",
+                ["reference",
+                 {17,edoc_parser,["syntax error before: ",[]]},
+                 15]}}},
+ {throw,{error,5,"missing parameter name"}},
+ {returned,{t_spec,{t_name,[],[],go},
+                   {t_fun,[],
+                          [{t_type,[],{t_name,[],[],integer},[]}],
+                          {t_atom,[],ok}},
+                   []}},
+ {returned,{module,lists,{function,reverse,1}}}]
+[{returned,{error,{999999,edoc_parser,["syntax error before: ",[]]}}},
+ {returned,{error,{999999,edoc_parser,["syntax error before: ",[]]}}},
+ {returned,{error,{2,edoc_parser,["syntax error before: ","unknown_symbol"]}}},
+ {returned,{error,{1,edoc_parser,["syntax error before: ","a"]}}},
+ {error,badarg}]
+[{returned,{error,{2,edoc_parser,["syntax error before: ",[]]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,edoc_parser,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok edoc_parser

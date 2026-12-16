@@ -1,0 +1,11 @@
+[File]=init:get_plain_arguments(),M=measured_segment,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+H={yes,<<"AB",8,9,3:16/little>>},B={yes,<<1,2,3>>},
+{result,<<1,2>>,<<8,9>>}=M:scan({H,B},pass),
+caught=M:scan({H,B},raise_it),invalid=M:scan({H,{yes,<<1,2>>}},pass),
+invalid=M:scan({{yes,<<"AC",8,9,3:16/little>>},B},pass),
+short=M:scan({done,B},pass),{fail,other}=M:scan({H,{fail,other}},pass),
+{error,{else_clause,wrong}}=Reason(fun()->M:scan({wrong,B},pass) end),
+io:format("ok ~p~n",[M]),halt().

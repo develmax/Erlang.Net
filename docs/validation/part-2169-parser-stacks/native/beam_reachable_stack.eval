@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=beam_reachable_stack,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,tag}=(M:keep())(tag),
+found=M:walk({any,found}),
+{error,badarg}=Reason(fun()->M:walk(invalid) end),
+none=M:try_value(foo),
+{two,action,[two],[[b,a]],first,second,last}=M:entry([one,two],[[a],b]),
+{error,{badmatch,[a]}}=Reason(fun()->M:entry([one,two],[a]) end),
+{error,{badmatch,[]}}=Reason(fun()->M:entry([],[]) end),
+{error,badarg}=Reason(fun()->M:entry([one],[[a],b]) end),
+io:format("ok ~p~n",[M]),halt().

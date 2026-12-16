@@ -12,7 +12,7 @@ internal sealed partial class BeamModuleCompiler
         BeamProjectionFlow? flow = null;
         int copied = 0;
         var retained = frameEntryTupleReads.Count == 0 ? null : frameEntryTupleReads.Select(read =>
-            (MapEmittedLabel(read.Branch), read.Tuple, read.Position, read.Output)).ToHashSet();
+            (MapClosureEntryLabel(read.Branch), read.Tuple, read.Position, read.Output)).ToHashSet();
         int branch = 0;
         for (int index = 1; index + 2 < body.Count; index++)
         {

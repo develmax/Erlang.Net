@@ -1,0 +1,204 @@
+{
+  "Partial": true,
+  "SelectedCount": 32,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/operators/tuple-conflict-stops-next",
+    "compiler/operators/tuple-equal-binding",
+    "compiler/operators/tuple-exact-conflict",
+    "compiler/operators/tuple-export",
+    "compiler/operators/tuple-nested-export",
+    "compiler/operators/tuple-prebound",
+    "compiler/operators/tuple-side-effect-order",
+    "compiler/operators/zip-alias",
+    "compiler/operators/zip-binary-long-list-empty",
+    "compiler/operators/zip-effect-order",
+    "compiler/operators/zip-incoming-map-key",
+    "compiler/operators/zip-invalid-map-before-source-error",
+    "compiler/operators/zip-map-binary",
+    "compiler/operators/zip-map-iterator",
+    "compiler/operators/zip-map-list",
+    "compiler/operators/zip-map-long",
+    "compiler/operators/zip-map-map",
+    "compiler/operators/zip-map-none",
+    "compiler/operators/zip-map-numeric-default",
+    "compiler/operators/zip-map-numeric-default-tail",
+    "compiler/operators/zip-map-short",
+    "compiler/operators/zip-map-strict",
+    "compiler/operators/zip-map-template",
+    "compiler/operators/zip-map-tuple-chain",
+    "compiler/operators/zip-shadow-map-key",
+    "compiler/operators/zip-strict-partial-list-first",
+    "compiler/proplists/from-map-own-context-routes",
+    "compiler/quoted-unicode-valid-codepoint-order",
+    "compiler/selective-receive-clause-order",
+    "compiler/source-fun-continuation-binding-safety",
+    "compiler/spawn-fun-child-self",
+    "compiler/zip/no-progress-local-policy"
+  ],
+  "Passed": 32,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/quoted-unicode-valid-codepoint-order",
+      "Status": "Passed",
+      "Milliseconds": 307
+    },
+    {
+      "Name": "compiler/spawn-fun-child-self",
+      "Status": "Passed",
+      "Milliseconds": 91
+    },
+    {
+      "Name": "compiler/selective-receive-clause-order",
+      "Status": "Passed",
+      "Milliseconds": 61
+    },
+    {
+      "Name": "compiler/zip/no-progress-local-policy",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/operators/tuple-export",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/tuple-equal-binding",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/tuple-exact-conflict",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/tuple-conflict-stops-next",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/tuple-side-effect-order",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/tuple-nested-export",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/tuple-prebound",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/zip-alias",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/zip-effect-order",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-strict-partial-list-first",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-binary-long-list-empty",
+      "Status": "Passed",
+      "Milliseconds": 33
+    },
+    {
+      "Name": "compiler/operators/zip-map-list",
+      "Status": "Passed",
+      "Milliseconds": 52
+    },
+    {
+      "Name": "compiler/operators/zip-map-map",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-binary",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/operators/zip-map-numeric-default-tail",
+      "Status": "Passed",
+      "Milliseconds": 35
+    },
+    {
+      "Name": "compiler/operators/zip-map-iterator",
+      "Status": "Passed",
+      "Milliseconds": 26
+    },
+    {
+      "Name": "compiler/operators/zip-map-tuple-chain",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-none",
+      "Status": "Passed",
+      "Milliseconds": 31
+    },
+    {
+      "Name": "compiler/operators/zip-map-short",
+      "Status": "Passed",
+      "Milliseconds": 27
+    },
+    {
+      "Name": "compiler/operators/zip-map-long",
+      "Status": "Passed",
+      "Milliseconds": 34
+    },
+    {
+      "Name": "compiler/operators/zip-map-strict",
+      "Status": "Passed",
+      "Milliseconds": 28
+    },
+    {
+      "Name": "compiler/operators/zip-invalid-map-before-source-error",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-map-template",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/operators/zip-incoming-map-key",
+      "Status": "Passed",
+      "Milliseconds": 29
+    },
+    {
+      "Name": "compiler/operators/zip-shadow-map-key",
+      "Status": "Passed",
+      "Milliseconds": 32
+    },
+    {
+      "Name": "compiler/source-fun-continuation-binding-safety",
+      "Status": "Passed",
+      "Milliseconds": 42
+    },
+    {
+      "Name": "compiler/proplists/from-map-own-context-routes",
+      "Status": "Passed",
+      "Milliseconds": 1591
+    }
+  ]
+}

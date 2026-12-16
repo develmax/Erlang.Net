@@ -62,9 +62,7 @@ internal sealed partial class BeamModuleCompiler
                 } || updated != x1 || fields != 2 || replacement != updateSlot
                 || SameProjectionRegister(record, replySlot) || SameProjectionRegister(record, updateSlot)
                 || body[arity + 5] is not { Definition.Opcode: Move, Operands: [var reply, var destination] }
-                || reply != replySlot || destination != x0
-                || body[arity + 6] is not { Definition.Opcode: InitYRegisters, Operands: var cleared }
-                || !cleared.Skip(1).Contains(replySlot) || !cleared.Skip(1).Contains(updateSlot))
+                || reply != replySlot || destination != x0)
             {
                 continue;
             }
@@ -81,7 +79,17 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            int call = arity + 7;
+            int call = arity + 6;
+            bool clearsSlots = body[call].Definition.Opcode == InitYRegisters;
+            if (clearsSlots)
+            {
+                var cleared = body[call++].Operands.Skip(1);
+                if (!cleared.Contains(replySlot) || !cleared.Contains(updateSlot))
+                {
+                    continue;
+                }
+            }
+
             while (call < body.Count && body[call].Definition.Opcode == Line)
             {
                 call++;
@@ -89,6 +97,18 @@ internal sealed partial class BeamModuleCompiler
 
             if (call == body.Count || body[call] is not
                 { Definition.Opcode: LocalCall or ExternalCall, Operands: [{ Value: var arguments }, _] } || arguments != 2)
+            {
+                continue;
+            }
+
+            // Without an explicit kill, both projections must die on every
+            // normal return. Keep the earlier initialized roots across the call.
+            if (!clearsSlots && (call + 4 >= body.Count
+                || body[call + 1] is not { Definition.Opcode: TestHeap, Operands: [_, { Value.IsOne: true }] }
+                || body[call + 2] is not { Definition.Opcode: PutTuple, Operands: var tupleOperands }
+                || tupleOperands.Any(term => term.Kind == BeamOperandParameters.Y)
+                || body[call + 3].Definition.Opcode != Deallocate
+                || body[call + 4].Definition.Opcode != Return))
             {
                 continue;
             }

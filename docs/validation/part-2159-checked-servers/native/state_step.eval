@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=state_step,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+S={cell,foo,#{}},A=#{check=>ok,x=>bar},
+{changed,{cell,bar,#{}}}=M:apply_step(A,S),
+{changed,S}=M:apply_step(A#{x=>foo},S),
+rejected=M:apply_step(#{check=>ok},S),
+rejected=M:apply_step(A,{cell,foo,broken}),
+rejected=M:apply_step(A,{cell,foo,#{x=>bar}}),
+{error,{badmatch,bad}}=Reason(fun()->M:apply_step(A#{x=>fail},S) end),
+{error,function_clause}=Reason(fun()->M:unchecked(A,wrong) end),
+io:format("ok ~p~n",[M]),halt().

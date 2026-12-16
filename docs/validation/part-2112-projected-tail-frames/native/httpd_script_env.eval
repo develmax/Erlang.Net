@@ -1,0 +1,16 @@
+[Path] = init:get_plain_arguments(),
+{module,httpd_script_env} = code:load_abs(filename:rootname(Path)),
+Db=ets:new(test, [set,public]),
+ets:insert(Db,[{server_name,"example.invalid"},{server,"test"}]),
+{ok,Socket}=gen_tcp:listen(0,[{ip,{127,0,0,1}}]),
+Mod={mod,{init_data,{0,"127.0.0.1"},undefined,"localhost"},[],ip_comm,Socket,Db,"GET",[],"/test","HTTP/1.1","",[],[],false},
+Run=fun(Type,Elements) ->
+    try httpd_script_env:create_env(Type,Mod,Elements) of
+        Env -> lists:filter(fun({K,_})-> lists:member(K,[query_string,"QUERY_STRING",content_length,"CONTENT_LENGTH"]) end, Env)
+    catch C:R -> {C,R}
+    end
+end,
+Args=[{query_string,"id=42"},{entity_body,["abc",<<"de">>]},{unknown,unused}],
+io:format("~p~n",[[Run(esi,Args),Run(cgi,Args),Run(esi,[]),Run(cgi,[malformed]),Run(esi,[{entity_body,bad}])]]),
+ok=gen_tcp:close(Socket),
+halt().

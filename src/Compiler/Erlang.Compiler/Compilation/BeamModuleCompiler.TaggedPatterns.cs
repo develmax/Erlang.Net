@@ -197,7 +197,8 @@ internal sealed partial class BeamModuleCompiler
         int register = 0,
         int registerTag = XRegisterTag,
         int? typeFailure = null,
-        int selectorType = 0
+        int selectorType = 0,
+        Action? project = null
     )
     {
         Op(IsTuple, LabelTag, typeFailure ?? fallback);
@@ -210,6 +211,22 @@ internal sealed partial class BeamModuleCompiler
             EmitTypedRegister(register, selectorType, registerTag: registerTag);
         }
 
+        project?.Invoke();
+        EmitKnownTupleArities(
+            fallback,
+            cases,
+            register,
+            registerTag
+        );
+    }
+
+    private void EmitKnownTupleArities(
+        int fallback,
+        IReadOnlyList<(int Arity, int Label)> cases,
+        int register = 0,
+        int registerTag = XRegisterTag
+    )
+    {
         instructions.WriteByte(SelectTupleArity);
         EmitTypedRegister(register, TupleTypeBits, registerTag: registerTag);
         Operand(LabelTag, fallback);

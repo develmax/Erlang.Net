@@ -1,0 +1,96 @@
+{
+  "inets_trace": {
+    "total": 19,
+    "equal": 18,
+    "old": 10,
+    "gained": [
+      "change_pattern/1",
+      "do_enable/3",
+      "do_print_trace/2",
+      "enable/3",
+      "enable2/3",
+      "error_to_exit/2",
+      "make_pattern/3",
+      "print_inets_trace/7"
+    ],
+    "lost": [],
+    "changed": [
+      "change_pattern/1",
+      "do_enable/3",
+      "do_print_trace/2",
+      "enable/3",
+      "enable2/3",
+      "error_to_exit/2",
+      "make_pattern/3",
+      "print_inets_trace/7"
+    ]
+  },
+  "instrument": {
+    "total": 20,
+    "equal": 20,
+    "old": 5,
+    "gained": [
+      "'-dispatch_gather/4-lc$^0/1-0-'/7",
+      "'-dispatch_gather/4-lc$^1/1-1-'/9",
+      "alloc_hist_fold_result/2",
+      "alloc_hist_merge_hist/3",
+      "alloc_hist_receive/4",
+      "alloc_hist_receive_1/4",
+      "alloc_hist_registered/1",
+      "alloc_hist_registered_1/2",
+      "allocations/1",
+      "allocations_flags/1",
+      "carrier_info_receive/3",
+      "carrier_info_receive_1/3",
+      "carriers/1",
+      "carriers_flags/1",
+      "dispatch_gather/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-dispatch_gather/4-lc$^0/1-0-'/7",
+      "'-dispatch_gather/4-lc$^1/1-1-'/9",
+      "alloc_hist_fold_result/2",
+      "alloc_hist_merge_hist/3",
+      "alloc_hist_receive/4",
+      "alloc_hist_receive_1/4",
+      "alloc_hist_registered/1",
+      "alloc_hist_registered_1/2",
+      "allocations/1",
+      "allocations_flags/1",
+      "carrier_info_receive/3",
+      "carrier_info_receive_1/3",
+      "carriers/1",
+      "carriers_flags/1",
+      "dispatch_gather/4"
+    ]
+  },
+  "snmpc_misc": {
+    "total": 19,
+    "equal": 16,
+    "old": 8,
+    "gained": [
+      "'-do_read_mib/1-lc$^0/1-0-'/1",
+      "'-do_read_mib/1-lc$^1/1-1-'/1",
+      "'-do_read_mib/1-lc$^3/1-2-'/1",
+      "'-do_read_mib/1-lc$^4/1-3-'/1",
+      "bits_to_int/3",
+      "do_read_mib/1",
+      "strip_extension_from_filename/2",
+      "to_upper/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_read_mib/1-fun-2-'/2",
+      "'-do_read_mib/1-fun-5-'/2",
+      "'-do_read_mib/1-lc$^0/1-0-'/1",
+      "'-do_read_mib/1-lc$^1/1-1-'/1",
+      "'-do_read_mib/1-lc$^3/1-2-'/1",
+      "'-do_read_mib/1-lc$^4/1-3-'/1",
+      "bits_to_int/3",
+      "do_read_mib/1",
+      "strip_extension_from_filename/2",
+      "to_upper/1"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=erl_compile_server,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{ok,St,Time}=M:init([]),true=is_integer(Time),{noreply,St}=M:handle_cast(ignore,St),{noreply,St,Time}=M:handle_info(ignored,St),
+Ref=make_ref(), K={self(),Ref},Client={self(),reply},New=setelement(tuple_size(St),St,#{K=>Client}),
+{noreply,New,Time}=M:handle_info(timeout,New),
+{noreply,St,Time}=M:handle_info({'DOWN',Ref,process,self(),finished},New),
+receive {reply,finished}->ok after 500 -> error(missing_reply) end,
+{error,{badkey,K}}=Reason(fun()->M:handle_info({'DOWN',Ref,process,self(),finished},St) end),
+Params=#{command_line=>["-pa","src","-extra","example.erl"],cwd=><<"different">>,encoding=>utf8,env=>[]},
+{reply,wrong_config,_,_}=M:handle_call({compile,Params},Client,New),
+io:format("ok ~p~n",[M]),halt().

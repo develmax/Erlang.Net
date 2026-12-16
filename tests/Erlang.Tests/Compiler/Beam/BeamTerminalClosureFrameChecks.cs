@@ -16,7 +16,7 @@ internal static class BeamTerminalClosureFrameChecks
 
     internal const string Source = """
         -module(beam_terminal_closure_frame_probe).
-        -export([restored/2, direct/2, remote/2, retained/2, trapped/2, forwarded/1, forwarded_remote/1]).
+        -export([restored/2, direct/2, remote/2, retained/2, trapped/2, forwarded/1, forwarded_remote/1, filtered_inline/1]).
 
         restored(Left, Right) -> finish(Left, Right, fun pair/1).
         direct(First, Capture) -> invoke(First, fun(Value) -> {Capture, Value} end).
@@ -25,6 +25,7 @@ internal static class BeamTerminalClosureFrameChecks
         trapped(Pid, Captured) -> erlang:exit(Pid, fun() -> Captured end).
         forwarded(Value) -> apply_callback(fun pair/1, Value).
         forwarded_remote(Values) -> lists:map(fun pair/1, Values).
+        filtered_inline(Values) -> lists:filter(fun({hidden, _}) -> false; (_) -> true end, Values).
         apply_callback(Callback, Value) -> Callback(Value).
         finish(Left, Right, Callback) -> {Callback(Left), Right}.
         invoke(Value, Callback) -> Callback(Value).
@@ -44,13 +45,14 @@ internal static class BeamTerminalClosureFrameChecks
             || !TerminalClosure("remote", 0, TailExternalCall)
             || !SwappedClosure("forwarded", TailLocalCall)
             || !SwappedClosure("forwarded_remote", TailExternalCall)
+            || !SwappedClosure("filtered_inline", TailExternalCall)
             || !Body("retained").Any(instruction => Opcode(instruction) == ExternalCall)
             || !Body("trapped").Any(instruction => Opcode(instruction) == TailExternalCallWithFrame))
         {
             throw new InvalidOperationException(TailClosureStillUsesFrame);
         }
 
-        var module = BeamModule.Prepare(image);
+        var module = BeamModule.Prepare(image, new BeamDependencySelection(["lists"]));
         await using var runtime = new ProcessRuntime();
         await using var receiver = new RuntimeNodeFoundationHostActor(runtime);
         await receiver.InvokeAsync(async context =>
@@ -59,7 +61,12 @@ internal static class BeamTerminalClosureFrameChecks
             Term right = Term.A("right");
             if (!Term.Tuple(Term.Tuple(Term.A("paired"), left), right).Equals(await module.Invoke(context, "restored", [left, right]))
                 || !Term.Tuple(right, left).Equals(await module.Invoke(context, "direct", [left, right]))
-                || !Term.Tuple(Term.A("paired"), left).Equals(await module.Invoke(context, "forwarded", [left])))
+                || !Term.Tuple(Term.A("paired"), left).Equals(await module.Invoke(context, "forwarded", [left]))
+                || !Term.List(right).Equals(await module.Invoke(
+                    context,
+                    "filtered_inline",
+                    [Term.List(Term.Tuple(Term.A("hidden"), left), right)]
+                )))
             {
                 throw new InvalidOperationException(InvalidValue);
             }

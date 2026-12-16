@@ -1,0 +1,1526 @@
+[
+  {
+    "group": "beam_core_to_ssa guard order and failure labels",
+    "functions": 244,
+    "modules": 44,
+    "entries": {
+      "application": [
+        "'-ensure_all_started/3-lc$^0/1-0-'/1",
+        "'-wait_all_enqueued/3-lc$^0/1-0-'/1",
+        "concurrent_dag_start/5",
+        "ensure_loaded/1",
+        "ensure_started/2",
+        "get_application/1",
+        "set_env/2",
+        "wait_all_enqueued/3"
+      ],
+      "application_master": [
+        "handle_msg/2",
+        "init/3",
+        "start_supervisor/3",
+        "start_the_app/5"
+      ],
+      "binary": [
+        "encode_hex/2",
+        "get_opts_replace/2",
+        "join/2"
+      ],
+      "ct_conn_log_h": [
+        "do_open_files/2",
+        "format_data/3",
+        "format_head/5",
+        "format_title/3",
+        "pretty_head/1",
+        "pretty_head/3",
+        "write_report/5"
+      ],
+      "ct_gen_conn": [
+        "handle_info/2",
+        "rc/3",
+        "terminate/2"
+      ],
+      "ct_slave": [
+        "get_option_value/3",
+        "is_started/1",
+        "ssh_setenv/3",
+        "stop/3"
+      ],
+      "dialyzer_plt": [
+        "all_mods/2",
+        "plt_kind/1",
+        "sets_merge/2",
+        "table_merge/2"
+      ],
+      "diameter_capx": [
+        "'-bCER/2-lc$^0/1-0-'/2",
+        "'-mk_caps/2-lc$^0/1-0-'/1",
+        "cap/2",
+        "common_security/2",
+        "inband_security/1",
+        "tcons/4",
+        "vid/2",
+        "vsa/2"
+      ],
+      "diameter_dist": [
+        "dispatch/1",
+        "handle_cast/2",
+        "hash/2",
+        "init/1",
+        "search/1",
+        "session_id/2"
+      ],
+      "diameter_make": [
+        "'-imports/2-lc$^0/1-0-'/1",
+        "def/2",
+        "ok/1",
+        "vid/4"
+      ],
+      "diameter_reg": [
+        "'-flush/4-lc$^0/1-0-'/2",
+        "'-notify/5-lc$^0/1-0-'/3",
+        "flush/3",
+        "notify/3",
+        "queue/3",
+        "reset/3"
+      ],
+      "diameter_sync": [
+        "call/3",
+        "cancel_timer/1",
+        "dq/4",
+        "eval/1",
+        "fetch/2",
+        "foreach/3",
+        "from/1",
+        "queued/1",
+        "reply/2",
+        "timeout/2"
+      ],
+      "diameter_types": [
+        "'Address'/3",
+        "'DiameterIdentity'/3",
+        "choose/3",
+        "msb/1"
+      ],
+      "edoc_doclet": [
+        "'-application_frame/4-lc$^0/1-0-'/1",
+        "copy_stylesheet/2",
+        "get_attrval/2",
+        "is_hidden/1",
+        "is_private/1",
+        "toc/2"
+      ],
+      "edoc_macros": [
+        "check_defs/1",
+        "expand/5",
+        "macro_name/3",
+        "macro_name_1/3",
+        "macro_name_2/3"
+      ],
+      "erl_kernel_errors": [
+        "'-format_code_error/2-fun-3-'/1",
+        "format_error_map/3",
+        "format_os_error/3",
+        "must_be_boolean/1",
+        "must_be_env_charlist/1",
+        "must_be_option_list/1"
+      ],
+      "erts_code_purger": [
+        "cpc_handle_down/2",
+        "cpc_list_rm/2",
+        "cpc_make_requests/4",
+        "cpc_receive/4",
+        "cpc_request/2",
+        "cpc_sched_kill/2",
+        "cpc_sched_kill_waiting/1",
+        "do_finish_after_on_load/3",
+        "test_progress/4"
+      ],
+      "eunit_server": [
+        "auto_test_done/1",
+        "command/2",
+        "command_wait/3",
+        "ensure_started/2",
+        "watch_regexp/3"
+      ],
+      "group_history": [
+        "add/1",
+        "add/2",
+        "is_user/0",
+        "show_unexpected_warning/2",
+        "to_drop/0"
+      ],
+      "http_transport": [
+        "accept/3",
+        "close/2",
+        "connect/4",
+        "controlling_process/3",
+        "getopts/3",
+        "listen/4",
+        "listen/5",
+        "listen_ssl/6",
+        "negotiate/3",
+        "peername/2",
+        "send/3",
+        "sock_opts/2",
+        "sockname/2",
+        "start/1"
+      ],
+      "httpd": [
+        "block/4",
+        "child_name/2",
+        "child_name2info/1",
+        "find_mime_types/1",
+        "info/3",
+        "parse_ip_address/1",
+        "stop_service/1"
+      ],
+      "logger_simple_h": [
+        "drop_msg/1",
+        "replay_buffer/1"
+      ],
+      "megaco_binary_term_id_gen": [
+        "decode_id_level/4",
+        "decode_id_level1/1",
+        "decode_ids1/4",
+        "decode_wildcard_l/1",
+        "decode_wildcard_t/1",
+        "encode_all/3",
+        "encode_choose/3",
+        "encode_id_level1/5",
+        "encode_id_level2/4",
+        "encode_wildcard/4",
+        "encode_wildcards3/4"
+      ],
+      "megaco_messenger_misc": [
+        "encode_action_replies/4",
+        "encode_segmented_trans_reply/2",
+        "send_body/3",
+        "send_message/3",
+        "transform_transaction_reply/2"
+      ],
+      "megaco_udp": [
+        "get_stats/2",
+        "parse_options/3",
+        "post_process_opts/2",
+        "post_process_opts2/1",
+        "upgrade_receive_handle/2"
+      ],
+      "proplists": [
+        "append_values/2",
+        "apply_stages/2",
+        "delete/2",
+        "expand_1/3",
+        "get_all_values/2",
+        "get_bool/2",
+        "get_value/3",
+        "is_defined/2",
+        "split/3"
+      ],
+      "pubkey_ocsp": [
+        "'-check_responder_authorization/4-fun-1-'/3",
+        "designated_for_ocsp_signing/1",
+        "enc_pub_key/1",
+        "get_nonce_value/1",
+        "is_responder_cert/2",
+        "match_single_response/4",
+        "verify_nonce/2",
+        "verify_timestamp/3"
+      ],
+      "pubkey_os_cacerts": [
+        "dir_or_file/1",
+        "load/0"
+      ],
+      "ram_file": [
+        "call_port/2",
+        "copy/3",
+        "lseek_position/1",
+        "open/2",
+        "open_mode/2",
+        "position/2",
+        "pread/3",
+        "pwrite/3",
+        "pwrite_2/3",
+        "read/2",
+        "translate_response/2"
+      ],
+      "rec_env": [
+        "delete/2",
+        "delete_any/2",
+        "env_size/1",
+        "get/2",
+        "is_defined/2",
+        "is_empty/1",
+        "keys/2",
+        "lookup/2",
+        "new_key/5",
+        "new_keys/5",
+        "store_list/3",
+        "to_list/2"
+      ],
+      "slave": [
+        "after_char/2",
+        "one_way_link/2",
+        "relay/1",
+        "upto/2",
+        "wloop/1"
+      ],
+      "snmp_ex2_manager": [
+        "code_change/3",
+        "handle_cast/2",
+        "handle_snmp_callback/2",
+        "register_user/0",
+        "write_config/2"
+      ],
+      "snmp_ex2_simple_standard_test": [
+        "commands/1",
+        "g/2",
+        "gn/2"
+      ],
+      "snmp_generic_mnesia": [
+        "make_row2/2",
+        "make_row_list/3",
+        "table_set_elements/3",
+        "table_set_status/7"
+      ],
+      "ssh_fsm_userauth_server": [
+        "handle_event/4"
+      ],
+      "ssh_system_sup": [
+        "get_acceptor_options/1",
+        "restart_acceptor/2",
+        "start_acceptor/3"
+      ],
+      "sys_core_alias": [
+        "alias_pattern_keys/2",
+        "get_pattern_keys/2",
+        "post/2",
+        "pre/2",
+        "put_pattern_keys/2",
+        "sub_take_keys/3"
+      ],
+      "tls_record_1_3": [
+        "encode_plain_text/4",
+        "ignore_early_data/6"
+      ],
+      "ttb_et": [
+        "calltrace_filter/4",
+        "collect_return_info/3",
+        "get_caller/1",
+        "get_mfarity/1",
+        "handler/4"
+      ],
+      "wx": [
+        "calc_level/1",
+        "get_env/0",
+        "get_memory_bin/1"
+      ],
+      "xmerl_eventp": [
+        "find_good_split/7",
+        "find_good_split/8"
+      ],
+      "xmerl_uri": [
+        "dec2hex/1",
+        "ftp_userinfo_1/4",
+        "nibble2hex/1",
+        "scan_host2/5"
+      ],
+      "zlib": [
+        "append_iolist/2",
+        "arg_bitsz/1",
+        "dequeue_all_chunks_1/3",
+        "proplist_get_value/3"
+      ],
+      "zstd": [
+        "compress/2",
+        "context/2",
+        "get_parameter/2",
+        "set_parameter/3"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame position",
+    "functions": 211,
+    "modules": 43,
+    "entries": {
+      "application": [
+        "enqueue_dag_leaves/5",
+        "enqueue_or_start/6",
+        "permit/2"
+      ],
+      "application_master": [
+        "'-kill_children/1-fun-0-'/1",
+        "get_child_i/3",
+        "relay_to_group_leader/2",
+        "terminate/2"
+      ],
+      "binary": [
+        "bin_to_list/2",
+        "bin_to_list/3",
+        "decode_hex/1",
+        "decode_hex1/1",
+        "decode_hex2/2",
+        "encode_hex1/2",
+        "encode_hex2/3",
+        "splitat/3"
+      ],
+      "ct_conn_log_h": [
+        "'-terminate/2-fun-2-'/1",
+        "conn_info/2",
+        "handle_event/2",
+        "pad0/2",
+        "pretty_title/1",
+        "write_error/5"
+      ],
+      "ct_gen_conn": [
+        "handle_call/3",
+        "log/2",
+        "make_opts/2",
+        "opt/2",
+        "rc/2"
+      ],
+      "ct_slave": [
+        "call_functions/2",
+        "start/2",
+        "stop/2"
+      ],
+      "dbg_wx_break_win": [
+        "'-update_functions/2-fun-0-'/1",
+        "check_input/2",
+        "create_win/5",
+        "get_trigger/1",
+        "handle_event/2"
+      ],
+      "diameter_capx": [
+        "bcaps/2",
+        "binary_caps/1",
+        "build_CEA/5",
+        "set_cap/2",
+        "try_it/1",
+        "vsa_apps/1"
+      ],
+      "diameter_dist": [
+        "attach/1",
+        "avps/1",
+        "choose/3",
+        "default/4",
+        "detach/1",
+        "dispatch/3",
+        "hash/3",
+        "node_of_session_id/2",
+        "pattern/0",
+        "split/3"
+      ],
+      "diameter_make": [
+        "flatten/1",
+        "flatten/2",
+        "format/1",
+        "identify/1",
+        "merge/3",
+        "v/4"
+      ],
+      "diameter_reg": [
+        "code_change/3",
+        "handle_call/3",
+        "notify/5",
+        "send/3"
+      ],
+      "diameter_sync": [
+        "cancel/1",
+        "dq/6",
+        "fetch_keys/1",
+        "flush/2",
+        "handle_call/3",
+        "info/2",
+        "nq/2",
+        "nq/7",
+        "pcar/1",
+        "plist/1",
+        "req/4",
+        "store/2"
+      ],
+      "diameter_types": [
+        "'DiameterURI'/3",
+        "'Float32'/3",
+        "'Float64'/3",
+        "'Integer32'/3",
+        "'Integer64'/3",
+        "'OctetString'/3",
+        "'Time'/3",
+        "'UTF8String'/3",
+        "'Unsigned32'/3",
+        "'Unsigned64'/3",
+        "portnr/3",
+        "to_atom/2",
+        "transport/2"
+      ],
+      "edoc_doclet": [
+        "run/2"
+      ],
+      "edoc_macros": [
+        "expand_macro_def/6",
+        "expand_tags/4",
+        "macro_content/4",
+        "std_macros/1",
+        "throw_error/2"
+      ],
+      "erl_kernel_errors": [
+        "'-format_code_error/2-fun-0-'/2",
+        "'-format_code_error/2-fun-1-'/1",
+        "'-format_code_error/2-fun-2-'/1",
+        "format_code_error/2",
+        "format_error/2",
+        "format_trace_error/3"
+      ],
+      "erts_code_purger": [
+        "cpc_result/3",
+        "handle_request/2"
+      ],
+      "eunit_server": [
+        "add_watch/2",
+        "delete_watch/2",
+        "dequeue/1",
+        "is_watched/2",
+        "match_any/2",
+        "server_command/3",
+        "server_start/2"
+      ],
+      "http_transport": [
+        "do_peername/1",
+        "do_sockname/1",
+        "get_socket_info/4",
+        "getstat/2",
+        "setopts/3"
+      ],
+      "httpd": [
+        "do_block/4",
+        "do_serve/1",
+        "reload_config/2",
+        "serve_cli/0"
+      ],
+      "logger_simple_h": [
+        "'-replay_buffer/1-F/1-0-'/1",
+        "adding_handler/1",
+        "display/1",
+        "display_report/1",
+        "do_log/1",
+        "log/2",
+        "log_internal/2",
+        "pad/2",
+        "removing_handler/1"
+      ],
+      "megaco_binary_term_id_gen": [
+        "decode_ids/4",
+        "decode_ids4/3",
+        "decode_wildcard/2",
+        "encode_ids/6",
+        "encode_ids1/2"
+      ],
+      "megaco_messenger_misc": [
+        "do_send_message/4",
+        "encode_message/2",
+        "encode_segments/5",
+        "encode_trans_reply/2"
+      ],
+      "megaco_udp": [
+        "block/1",
+        "post_process_opts4/3",
+        "send_message/2",
+        "unblock/1"
+      ],
+      "proplists": [
+        "'-to_map/1-fun-0-'/2",
+        "expand_0/2",
+        "expand_3/5",
+        "key_uniq/1",
+        "to_map/1"
+      ],
+      "pubkey_ocsp": [
+        "decode_response/1",
+        "decode_response_bytes/1",
+        "get_nonce_extn/1",
+        "get_public_key_rec/1",
+        "handle_trace/3",
+        "hash_equals/2",
+        "verify_response/5"
+      ],
+      "pubkey_os_cacerts": [
+        "'-decode_result/1-fun-0-'/2",
+        "'-load_win32/0-fun-0-'/2",
+        "format_error/2",
+        "load/2",
+        "load_from_file/1"
+      ],
+      "ram_file": [
+        "allocate/3",
+        "get_file/1",
+        "open_mode/1",
+        "pread_2/3"
+      ],
+      "rec_env": [
+        "bind_recursive_1/4",
+        "new_keys/2"
+      ],
+      "slave": [
+        "do_quote_progname/1",
+        "slave_started/3"
+      ],
+      "snmp_ex2_manager": [
+        "handle_call/3",
+        "start_link/1"
+      ],
+      "snmp_ex2_simple_standard_test": [
+        "verify_vbs/2"
+      ],
+      "snmp_generic_mnesia": [
+        "'-table_func/4-fun-0-'/3",
+        "table_func/4"
+      ],
+      "ssh_fsm_userauth_server": [
+        "connected_fun/3",
+        "maybe_send_banner/2",
+        "retry_fun/3",
+        "set_alive_timeout/1",
+        "set_max_initial_idle_timeout/1"
+      ],
+      "ssh_system_sup": [
+        "'-addresses/1-lc$^0/1-0-'/4",
+        "start_connection/4"
+      ],
+      "sys_core_alias": [
+        "'-sub_add_keys/2-anonymous-0-'/2",
+        "def/1",
+        "new_var_name/2",
+        "ntk_1/4",
+        "sub_add_keys/2",
+        "sub_unfold/1"
+      ],
+      "tls_record_1_3": [
+        "decode_cipher_text/2",
+        "encode_alert_record/2",
+        "encode_data/2",
+        "encode_handshake/2",
+        "encode_tls_cipher_text/3",
+        "nonce/2"
+      ],
+      "ttb_et": [
+        "get_proc/1",
+        "label/2",
+        "label/4"
+      ],
+      "wx": [
+        "create_memory/1",
+        "equal/2",
+        "release_memory/1",
+        "retain_memory/1",
+        "set_debug/1",
+        "typeCast/2"
+      ],
+      "xmerl_eventp": [
+        "acc/3",
+        "rules_write/4"
+      ],
+      "xmerl_uri": [
+        "ftp_userinfo/2",
+        "parse_ftp/2",
+        "parse_http/2",
+        "parse_scheme2/2",
+        "scan_parameters2/3",
+        "scan_pchars/2",
+        "scan_query/2"
+      ],
+      "zlib": [
+        "dequeue_next_chunk/2"
+      ],
+      "zstd": [
+        "codec_loop/3",
+        "decompress/2",
+        "dict/3",
+        "finish/2",
+        "flush/1",
+        "stream/2"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen frame width and heap",
+    "functions": 180,
+    "modules": 44,
+    "entries": {
+      "application": [
+        "ensure_all_started/3",
+        "get_supervisor/1",
+        "wait_one_enqueued/2"
+      ],
+      "application_master": [
+        "init_loop/4",
+        "loop_it/4",
+        "main_loop/2",
+        "start_it/2",
+        "start_it/4",
+        "start_it_new/7",
+        "start_type/0",
+        "terminate_loop/2"
+      ],
+      "binary": [
+        "replace/4"
+      ],
+      "ct_conn_log_h": [
+        "init/1",
+        "pad_char_end/3",
+        "write_report_with_header/6"
+      ],
+      "ct_gen_conn": [
+        "call/3",
+        "do_start/1",
+        "do_start/4",
+        "reconnect/1"
+      ],
+      "ct_slave": [
+        "do_start/3",
+        "is_connected/1",
+        "spawn_local_node/2",
+        "spawn_remote_node/3"
+      ],
+      "dbg_wx_break_win": [
+        "'-create_win/5-fun-2-'/3",
+        "'-handle_event/2-lc$^0/1-0-'/3",
+        "create_label_of_control/4"
+      ],
+      "dialyzer_plt": [
+        "all_modules/1",
+        "delete/1",
+        "ets_table_lookup/2",
+        "get_all_callbacks/1",
+        "insert_callbacks/2",
+        "new/0",
+        "table_lookup_module/2"
+      ],
+      "diameter_capx": [
+        "app_union/1",
+        "capx_to_caps/2",
+        "cea_from_cer/2",
+        "common_applications/3",
+        "cs/2",
+        "ipaddr/1",
+        "mk_caps/2",
+        "rCEA/3",
+        "rCER/3"
+      ],
+      "diameter_dist": [
+        "'-init/1-lc$^0/1-0-'/1",
+        "attach/2",
+        "attached/1",
+        "nodemap/1"
+      ],
+      "diameter_make": [
+        "make/3",
+        "make/4"
+      ],
+      "diameter_reg": [
+        "'-flush/3-lc$^0/1-0-'/1",
+        "down/2",
+        "flush/2",
+        "subs/0",
+        "waits/0"
+      ],
+      "diameter_sync": [
+        "'-cancel/1-fun-0-'/1",
+        "call/1",
+        "dq/5",
+        "find/2",
+        "go/1",
+        "i/3",
+        "send_timeout/2"
+      ],
+      "diameter_types": [
+        "scan_uri/2"
+      ],
+      "edoc_doclet": [
+        "'-app_index_file/4-lc$^0/1-0-'/1",
+        "'-modules_frame/5-lc$^0/1-0-'/2",
+        "'-overview/4-fun-0-'/3",
+        "check_name/3",
+        "copy_image/1",
+        "overview/4",
+        "sources/5",
+        "stylesheet/1"
+      ],
+      "edoc_macros": [
+        "link_macro/3",
+        "macro_content/2"
+      ],
+      "erl_kernel_errors": [
+        "maybe_posix_message/1",
+        "must_be_env_var_name/1",
+        "must_be_list/2"
+      ],
+      "erts_code_purger": [
+        "check_proc_code/4",
+        "do_purge/2",
+        "do_soft_purge/2",
+        "do_test_purge/5"
+      ],
+      "eunit_server": [
+        "auto_super/2",
+        "handle_done/2",
+        "main/1"
+      ],
+      "group_history": [
+        "disk_log_info/1",
+        "find_wrap_values/0",
+        "history_status/0",
+        "load/0",
+        "maybe_resize_log/1",
+        "open_new_log/1",
+        "read_full_log/1",
+        "read_full_log/2",
+        "repair_log/1",
+        "resize_log/3"
+      ],
+      "http_transport": [
+        "do_start_ssl/0"
+      ],
+      "httpd": [
+        "do_reload_config/2",
+        "info/2",
+        "service_info/1"
+      ],
+      "logger_simple_h": [
+        "display_report/2"
+      ],
+      "megaco_binary_term_id_gen": [
+        "decode_ids/3"
+      ],
+      "megaco_messenger_misc": [
+        "encode_segment/5",
+        "encode_transaction/2"
+      ],
+      "megaco_udp": [
+        "close/1",
+        "create_send_handle/3",
+        "maybe_create_snmp_counters/1",
+        "open/2"
+      ],
+      "pubkey_ocsp": [
+        "check_responder_authorization/4"
+      ],
+      "pubkey_os_cacerts": [
+        "'-load_from_files/1-fun-1-'/2",
+        "cmd_data/2",
+        "decode_result/1",
+        "get/0",
+        "get_darwin_certs/1",
+        "load_from_files/1",
+        "load_nif/0",
+        "run_cmd/2"
+      ],
+      "ram_file": [
+        "get_response/1"
+      ],
+      "rec_env": [
+        "bind_recursive/4",
+        "delete_1/3"
+      ],
+      "slave": [
+        "mk_cmd/5",
+        "relay1/1",
+        "rsh/0",
+        "start_it/6",
+        "start_link/1",
+        "wait_for_slave/7"
+      ],
+      "snmp_ex2_manager": [
+        "parse_opts/1"
+      ],
+      "snmp_ex2_simple_standard_test": [
+        "simple_standard_test/1",
+        "start/3",
+        "verify_vb/2",
+        "verify_vb_value/3"
+      ],
+      "snmp_generic_mnesia": [
+        "make_row/2",
+        "table_construct_row/4",
+        "table_set_element/4",
+        "table_set_elements/4",
+        "table_try_make_consistent/2",
+        "variable_inc/2"
+      ],
+      "ssh_fsm_userauth_server": [
+        "connected_state/5"
+      ],
+      "ssh_system_sup": [
+        "do_start_connection/5",
+        "find_system_sup/1",
+        "get_daemon_listen_address/1",
+        "get_options/2",
+        "get_system_sup/2",
+        "init/1",
+        "is_socket_server/1",
+        "refresh_lsocket/1",
+        "start_system/2"
+      ],
+      "sys_core_alias": [
+        "sub_cache_nodes/3",
+        "sub_fold/2"
+      ],
+      "tls_record_1_3": [
+        "encode_iolist/4"
+      ],
+      "ttb_et": [
+        "'-funcs_and_procs/1-fun-0-'/2",
+        "'-functions/1-fun-0-'/2",
+        "get_actors/2",
+        "init_et/1",
+        "label/1",
+        "processes/1"
+      ],
+      "wx": [
+        "batch/1",
+        "foldl/3",
+        "foldr/3",
+        "foreach/2",
+        "map/2"
+      ],
+      "xmerl_eventp": [
+        "'-file_sax/4-fun-1-'/2",
+        "'-stream_sax/4-fun-1-'/2",
+        "'-string_sax/4-fun-1-'/2",
+        "close/1",
+        "cont/3",
+        "cont2/7",
+        "fetch_URI/2",
+        "file_sax/4",
+        "stream/2",
+        "stream_sax/4",
+        "string_sax/4"
+      ],
+      "xmerl_uri": [
+        "parse/1",
+        "parse_sip/2",
+        "scan_host/1",
+        "scan_hostport/2",
+        "scan_pathquery/1",
+        "scan_pathsegments/2",
+        "scan_segment/2",
+        "sip_userinfo/1"
+      ],
+      "zlib": [
+        "exception_on_need_dict/2",
+        "restore_progress/2",
+        "uncompress/1"
+      ],
+      "zstd": [
+        "finish_1/3",
+        "get_frame_header/1"
+      ]
+    }
+  },
+  {
+    "group": "beam_ssa_pre_codegen register assignment and beam_trim",
+    "functions": 177,
+    "modules": 39,
+    "entries": {
+      "application": [
+        "load1/2"
+      ],
+      "application_master": [
+        "call/2",
+        "kill_all_procs_1/3",
+        "prep_stop/2",
+        "start_it_old/4",
+        "terminate_child_i/2"
+      ],
+      "binary": [
+        "'-replace/4-fun-1-'/3",
+        "bin_to_list/1",
+        "do_replace/4",
+        "join/3",
+        "replace/3"
+      ],
+      "ct_conn_log_h": [
+        "'-format_error/2-lc$^0/1-0-'/1",
+        "actionstr/1",
+        "conn_info/1",
+        "get_fd/2",
+        "get_log/3",
+        "now_to_time/1",
+        "open_files/3",
+        "serverstr/1",
+        "terminate/2"
+      ],
+      "ct_gen_conn": [
+        "'-do_within_time/4-fun-0-'/3",
+        "do_within_time/4",
+        "gen_call/3",
+        "init/1",
+        "start/4"
+      ],
+      "ct_slave": [
+        "'-is_connected/1-lc$^0/1-0-'/2",
+        "do_stop/2",
+        "enodename/2",
+        "get_cmd/2",
+        "start/3"
+      ],
+      "dbg_wx_break_win": [
+        "create_sizer_with_text/3",
+        "update_functions/2"
+      ],
+      "dialyzer_plt": [
+        "contains_mfa/2",
+        "delete_list/2",
+        "insert_exported_types/2",
+        "insert_types/2",
+        "is_contract/2",
+        "lookup/2",
+        "lookup_contract/2",
+        "merge_plts/1",
+        "sets_merge/1",
+        "tab_merge/3",
+        "table_merge/1"
+      ],
+      "diameter_capx": [
+        "'-common_applications/3-fun-0-'/4",
+        "bCER/2",
+        "ca/4",
+        "map/3"
+      ],
+      "diameter_dist": [
+        "'-hash/2-fun-0-'/4",
+        "abcast/1",
+        "handle_info/2",
+        "route_session/2"
+      ],
+      "diameter_make": [
+        "'-flatten/2-fun-2-'/2",
+        "'-flatten/2-fun-4-'/5",
+        "codec/2",
+        "imports/2",
+        "is_path/1",
+        "merge/2"
+      ],
+      "diameter_reg": [
+        "'-append/1-fun-0-'/2",
+        "add_monitor/2",
+        "append/1",
+        "insert/2"
+      ],
+      "diameter_sync": [
+        "call/4",
+        "call/5",
+        "carp/2",
+        "cast/4",
+        "cast/5",
+        "req/3"
+      ],
+      "diameter_types": [
+        "'IPFilterRule'/3",
+        "'QoSFilterRule'/3"
+      ],
+      "edoc_doclet": [
+        "'-sources/5-fun-0-'/8",
+        "app_index_file/4",
+        "gen/4",
+        "source/9",
+        "title/2"
+      ],
+      "edoc_macros": [
+        "expand_macro/5",
+        "expand_tag/5",
+        "expand_tags/3",
+        "section_macro/3",
+        "type_macro/3",
+        "version_macro/3"
+      ],
+      "erts_code_purger": [
+        "do_test_hard_purge/4",
+        "do_test_soft_purge/4",
+        "finish_after_on_load/2",
+        "purge/1",
+        "soft_purge/1"
+      ],
+      "eunit_server": [
+        "enqueue/4",
+        "new_auto_test/3",
+        "server_init/1",
+        "start_test/4",
+        "watch/3"
+      ],
+      "httpd": [
+        "httpd_ssl_wrapper/1"
+      ],
+      "logger_simple_h": [
+        "'-display/1-lc$^0/1-0-'/1",
+        "'-display_report/1-fun-1-'/1",
+        "init/1"
+      ],
+      "megaco_binary_term_id_gen": [
+        "decode_ids2/5",
+        "decode_ids3/5",
+        "encode_id_level/5",
+        "encode_ids2/2",
+        "encode_wildcards/2",
+        "encode_wildcards2/1"
+      ],
+      "megaco_messenger_misc": [
+        "compose_message/3",
+        "encode_actions/3",
+        "encode_body/3",
+        "incNum/1"
+      ],
+      "megaco_udp": [
+        "do_create_send_handle/3",
+        "post_process_opts/1"
+      ],
+      "proplists": [
+        "'-expand/2-lc$^0/1-0-'/1",
+        "'-split/2-lc$^1/1-1-'/2",
+        "expand_2/4",
+        "flatten/1",
+        "get_keys/2",
+        "key_uniq_1/2",
+        "lookup/2",
+        "lookup_all/2",
+        "substitute_aliases_1/2",
+        "substitute_negations_1/2"
+      ],
+      "pubkey_ocsp": [
+        "do_verify_signature/4",
+        "get_subject_name/1",
+        "is_authorized_responder/3",
+        "status/2",
+        "verify_signature/7"
+      ],
+      "pubkey_os_cacerts": [
+        "conv_error_reason/1",
+        "load_darwin/0",
+        "load_win32/0"
+      ],
+      "ram_file": [
+        "advise/4",
+        "ll_open/3",
+        "pread_1/3",
+        "pwrite/2",
+        "pwrite_1/4",
+        "write/2"
+      ],
+      "rec_env": [
+        "bind/3",
+        "bind_list/3",
+        "new_key/1",
+        "new_key/2",
+        "new_key/3"
+      ],
+      "slave": [
+        "progname/0",
+        "register_unique_name/1",
+        "slave_start/1",
+        "start/5",
+        "start_pseudo/3",
+        "stop/1",
+        "strip_host_name/1"
+      ],
+      "snmp_ex2_manager": [
+        "cast/1",
+        "do_init/1",
+        "error_msg/2",
+        "handle_info/2",
+        "init/1"
+      ],
+      "snmp_generic_mnesia": [
+        "get_elements/2",
+        "set_new_row/3",
+        "table_delete_row/2",
+        "table_get_row/2",
+        "table_try_make_consistent/7",
+        "variable_get/1"
+      ],
+      "ssh_system_sup": [
+        "addresses/1",
+        "stop_listener/1"
+      ],
+      "sys_core_alias": [
+        "accumulate_pattern_keys/3",
+        "nodes_to_alias/5",
+        "sub_take_keys/2"
+      ],
+      "tls_record_1_3": [
+        "cipher_aead/5"
+      ],
+      "ttb_et": [
+        "'-mods_and_procs/1-fun-0-'/2",
+        "'-modules/1-fun-0-'/2",
+        "calltrace_filter/2",
+        "get_returns/1",
+        "mfa/3"
+      ],
+      "wx": [
+        "demo/0",
+        "new/1"
+      ],
+      "xmerl_eventp": [
+        "detect_nul_text/1",
+        "path_locate/3",
+        "rules_read/3"
+      ],
+      "xmerl_uri": [
+        "parse_scheme/2"
+      ],
+      "zlib": [
+        "compress/1",
+        "deflateInit/6",
+        "deflateParams/3",
+        "gunzip/1",
+        "gzip/1",
+        "unzip/1",
+        "zip/1"
+      ]
+    }
+  },
+  {
+    "group": "Function extraction or termination",
+    "functions": 45,
+    "modules": 12,
+    "entries": {
+      "application_master": [
+        "'-terminate/2-lc$^0/1-0-'/1"
+      ],
+      "binary": [
+        "'-decode_hex1/1-lbc$^0/2-0-'/2",
+        "'-encode_hex1/2-lbc$^0/2-0-'/3",
+        "hex/2",
+        "unhex/1"
+      ],
+      "ct_conn_log_h": [
+        "'-terminate/2-lc$^0/1-1-'/1",
+        "'-terminate/2-lc$^1/1-2-'/2"
+      ],
+      "dialyzer_plt": [
+        "'-get_all_callbacks/1-lc$^0/1-0-'/1",
+        "'-get_all_callbacks/1-lc$^1/1-1-'/2",
+        "'-insert_callbacks/2-lc$^0/1-2-'/1",
+        "'-insert_callbacks/2-lc$^1/1-0-'/2",
+        "'-insert_callbacks/2-lc$^2/1-1-'/2",
+        "'-table_lookup_module/2-lc$^0/1-0-'/1"
+      ],
+      "diameter_make": [
+        "'-flatten/2-lc$^0/1-2-'/2",
+        "'-flatten/2-lc$^1/1-3-'/1",
+        "'-flatten/2-lc$^3/1-5-'/1",
+        "'-flatten/2-lc$^6/1-0-'/2",
+        "'-flatten/2-lc$^8/1-1-'/4"
+      ],
+      "diameter_reg": [
+        "'-subs/0-lc$^0/1-1-'/1",
+        "'-subs/0-lc$^1/1-0-'/1",
+        "'-waits/0-lc$^0/1-1-'/1",
+        "'-waits/0-lc$^1/1-0-'/1"
+      ],
+      "diameter_types": [
+        "'-Address/3-lbc$^1/2-0-'/3",
+        "'-Address/3-lc$^0/1-1-'/2"
+      ],
+      "pubkey_os_cacerts": [
+        "'-load_from_files/1-lc$^0/1-0-'/2"
+      ],
+      "rec_env": [
+        "'-bind_recursive/4-anonymous-0-'/4",
+        "'-bind_recursive/4-anonymous-1-'/3",
+        "'-bind_recursive/4-fun-0-'/4",
+        "'-bind_recursive/4-fun-1-'/3",
+        "'-new_key/1-anonymous-0-'/1",
+        "'-new_key/1-fun-0-'/1",
+        "'-new_keys/2-anonymous-0-'/1",
+        "'-new_keys/2-fun-0-'/1",
+        "concat/2",
+        "generate/2",
+        "start_range/1"
+      ],
+      "sys_core_alias": [
+        "get_pattern_keys/1",
+        "is_disjoint_variables/2",
+        "merge_variables/2",
+        "nodes_to_key/2",
+        "sub_new/1"
+      ],
+      "tls_record_1_3": [
+        "'-decipher_aead/4-fun-0-'/1",
+        "'-decipher_aead/4-fun-1-'/2"
+      ],
+      "zstd": [
+        "'-context/2-lc$^0/1-0-'/2",
+        "'-context/2-lc$^1/1-1-'/2"
+      ]
+    }
+  },
+  {
+    "group": "Other line to line",
+    "functions": 21,
+    "modules": 2,
+    "entries": {
+      "rec_env": [
+        "new_keys/3"
+      ],
+      "snmp_ex2_simple_standard_test": [
+        "'-simple_standard_test/1-fun-0-'/1",
+        "'-simple_standard_test/1-fun-1-'/1",
+        "'-simple_standard_test/1-fun-10-'/1",
+        "'-simple_standard_test/1-fun-11-'/1",
+        "'-simple_standard_test/1-fun-12-'/1",
+        "'-simple_standard_test/1-fun-13-'/1",
+        "'-simple_standard_test/1-fun-14-'/1",
+        "'-simple_standard_test/1-fun-15-'/1",
+        "'-simple_standard_test/1-fun-16-'/1",
+        "'-simple_standard_test/1-fun-17-'/1",
+        "'-simple_standard_test/1-fun-18-'/1",
+        "'-simple_standard_test/1-fun-19-'/1",
+        "'-simple_standard_test/1-fun-2-'/1",
+        "'-simple_standard_test/1-fun-3-'/1",
+        "'-simple_standard_test/1-fun-4-'/1",
+        "'-simple_standard_test/1-fun-5-'/1",
+        "'-simple_standard_test/1-fun-6-'/1",
+        "'-simple_standard_test/1-fun-7-'/1",
+        "'-simple_standard_test/1-fun-8-'/1",
+        "'-simple_standard_test/1-fun-9-'/1"
+      ]
+    }
+  },
+  {
+    "group": "Other put_tuple2 to put_tuple2",
+    "functions": 8,
+    "modules": 4,
+    "entries": {
+      "edoc_macros": [
+        "expand_text/5"
+      ],
+      "eunit_server": [
+        "start_job/4"
+      ],
+      "megaco_messenger_misc": [
+        "encode_trans_request/2"
+      ],
+      "snmp_ex2_manager": [
+        "handle_error/3",
+        "handle_inform/3",
+        "handle_invalid_result/3",
+        "handle_report/3",
+        "handle_trap/3"
+      ]
+    }
+  },
+  {
+    "group": "Other gc_bif to gc_bif",
+    "functions": 7,
+    "modules": 5,
+    "entries": {
+      "ct_conn_log_h": [
+        "micro2milli/1"
+      ],
+      "logger_simple_h": [
+        "display_date/1"
+      ],
+      "ram_file": [
+        "i32/4"
+      ],
+      "tls_record_1_3": [
+        "approximate_pending_early_data_size/3",
+        "decode_inner_plaintext/1",
+        "pending_early_data_size/2"
+      ],
+      "ttb_et": [
+        "arity/1"
+      ]
+    }
+  },
+  {
+    "group": "Map checks before allocation",
+    "functions": 4,
+    "modules": 3,
+    "entries": {
+      "application": [
+        "enqueue_or_start_app/6"
+      ],
+      "logger_simple_h": [
+        "display_log/1",
+        "update_buffer/2"
+      ],
+      "tls_record_1_3": [
+        "process_early_data/6"
+      ]
+    }
+  },
+  {
+    "group": "Other loop_rec to loop_rec",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "ct_gen_conn": [
+        "down/4"
+      ],
+      "logger_simple_h": [
+        "loop/2"
+      ]
+    }
+  },
+  {
+    "group": "Other line to call",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "dialyzer_plt": [
+        "'-new/0-lc$^0/1-0-'/1",
+        "'-new/0-lc$^1/1-1-'/1"
+      ]
+    }
+  },
+  {
+    "group": "Other make_fun3 to make_fun3",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "diameter_make": [
+        "imports/1",
+        "modes/1"
+      ]
+    }
+  },
+  {
+    "group": "Other put_list to put_tuple2",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "edoc_doclet": [
+        "xhtml_1/3"
+      ],
+      "http_transport": [
+        "do_listen_ip_comm/5"
+      ]
+    }
+  },
+  {
+    "group": "Other bif to bif",
+    "functions": 2,
+    "modules": 2,
+    "entries": {
+      "group_history": [
+        "show/3"
+      ],
+      "proplists": [
+        "maps_prepend/3"
+      ]
+    }
+  },
+  {
+    "group": "Other 'try' to 'catch'",
+    "functions": 2,
+    "modules": 1,
+    "entries": {
+      "megaco_udp": [
+        "start_transport/0",
+        "stop_transport/1"
+      ]
+    }
+  },
+  {
+    "group": "Other call_ext to line",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "application_master": [
+        "kill_all_procs/0"
+      ]
+    }
+  },
+  {
+    "group": "Other call_fun2 to call_fun",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "erl_kernel_errors": [
+        "coverage/1"
+      ]
+    }
+  },
+  {
+    "group": "Other line to case_end",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "group_history": [
+        "find_path/0"
+      ]
+    }
+  },
+  {
+    "group": "Other bif to call_ext_only",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "logger_simple_h": [
+        "'-display_report/1-fun-0-'/1"
+      ]
+    }
+  },
+  {
+    "group": "Other jump to jump",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "ram_file": [
+        "ll_close/1"
+      ]
+    }
+  },
+  {
+    "group": "Other bif to put_tuple2",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "slave": [
+        "wait_for_master_to_die/2"
+      ]
+    }
+  },
+  {
+    "group": "Other bif to line",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "snmp_generic_mnesia": [
+        "make_row_list/1"
+      ]
+    }
+  },
+  {
+    "group": "Other bs_create_bin to bs_create_bin",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "tls_record_1_3": [
+        "additional_data/1"
+      ]
+    }
+  },
+  {
+    "group": "Other 'try' to 'try'",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "tls_record_1_3": [
+        "decipher_aead/4"
+      ]
+    }
+  },
+  {
+    "group": "Other test_heap to test_heap",
+    "functions": 1,
+    "modules": 1,
+    "entries": {
+      "zlib": [
+        "inflate_opts/0"
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[File]=init:get_plain_arguments(),M=wxImage,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+erase(wx_env),R={wx_ref,0,wxImage,[]},
+io:format("~p~n",[Reason(fun()->M:saveFile(R,"x",7) end)]),
+io:format("~p~n",[Reason(fun()->M:setOption(R,"x",<<"v">>) end)]),
+io:format("~p~n",[Reason(fun()->M:create(R,{2,2},<<>>) end)]),
+io:format("~p~n",[Reason(fun()->M:new({2,2},[]) end)]),
+io:format("~p~n",[Reason(fun()->M:new({2,x},[]) end)]),
+io:format("~p~n",[Reason(fun()->M:new({2,2},[bad]) end)]),
+io:format("ok ~p~n",[M]),halt().

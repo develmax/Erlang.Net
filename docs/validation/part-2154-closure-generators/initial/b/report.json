@@ -1,0 +1,23 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 2,
+  "Counts": {
+    "Different": 2
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\dialyzer-6.0.3\\ebin\\dialyzer_behaviours.beam",
+      "Status": "Different",
+      "Source": "lib\\dialyzer-6.0.3\\src\\dialyzer_behaviours.erl",
+      "Detail": "Original length 16176, generated length 16348. AtU8 1108-\u003E1105, Code 2928-\u003E3085, ImpT 328-\u003E340, ExpT 52-\u003E52, LocT 184-\u003E184, Attr 39-\u003E39, Line 142-\u003E148, Type 26-\u003E24",
+      "FirstDifferentByte": 7
+    },
+    {
+      "Beam": "lib\\tools-4.2.3\\ebin\\crashdump.beam",
+      "Status": "Different",
+      "Source": "lib\\tools-4.2.3\\src\\crashdump.erl",
+      "Detail": "Original length 16632, generated length 16684. AtU8 745-\u003E749, Code 2011-\u003E2079, ImpT 196-\u003E196, ExpT 76-\u003E76, FunT 172-\u003E172, LitT 299-\u003E299, LocT 208-\u003E208, Attr 39-\u003E39, Line 112-\u003E110, Type 36-\u003E16",
+      "FirstDifferentByte": 6
+    }
+  ]
+}

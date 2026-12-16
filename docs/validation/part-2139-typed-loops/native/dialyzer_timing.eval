@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=dialyzer_timing,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+none=M:init(false),ok=M:stop(none),ok=M:end_stamp(none),{error,{case_clause,bad}}=Reason(fun()->M:init(bad) end),P=M:init(true),true=is_pid(P),M:send_size_info(P,1,"k"),P!{self(),stop},receive ok->ok end,D=M:init(debug),true=is_pid(D),ok=M:stop(D),
+io:format("ok ~p~n",[M]),halt().

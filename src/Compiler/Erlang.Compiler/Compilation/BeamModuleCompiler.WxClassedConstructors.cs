@@ -14,7 +14,8 @@ internal sealed partial class BeamModuleCompiler
             Expr.Call Receive,
             Integer Command,
             (Atom Class, Expr.Call First, Expr.Call Second, Expr.Call Final)? Flags,
-            (Expr.Fun Function, Expr.Call Map)? Mapper
+            (Expr.Fun Function, Expr.Call Map)? Mapper,
+            (Atom Class, Expr.Call Call)? Receiver
         );
 
         private bool TryEmitWxClassedConstructorOverload(
@@ -23,14 +24,22 @@ internal sealed partial class BeamModuleCompiler
             int failure
         )
         {
+            int arity = function.Arity;
             if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
-                || function.Arity != 2 || function.Clauses is not [_, var record, var mapped]
-                || forward.Shapes.Count != 0 || !forward.AddsEmptyList
-                || FlattenForwardConjunction(forward.Tests).ToArray() is not
-                [
-                    ForwardGuard.Test { Opcode: IsInteger, Register: 0 },
-                    ForwardGuard.Test { Opcode: IsInteger, Register: 1 }
-                ]
+                || arity < 2 || function.Clauses is not [_, var record, var mapped]
+                || forward.Shapes.Count != 0 || !forward.AddsEmptyList)
+            {
+                return false;
+            }
+
+            var tag = Term.A("wx_ref");
+            int prefix = arity - 2;
+            var tests = FlattenForwardConjunction(forward.Tests).ToArray();
+            int start = prefix > 0 ? 1 : 0;
+            if (tests.Length != arity || prefix > 0 && tests[0] is not
+                    ForwardGuard.Test { Opcode: IsTaggedTuple, Register: 0, Arity: 4, Tag.Name: "wx_ref" }
+                || !tests.Skip(start).SequenceEqual(Enumerable.Range(start, arity - start)
+                    .Select(register => new ForwardGuard.Test(IsInteger, register)))
                 || ReadWxClassedConstructorArm(record, hasFlags: true) is not { } flags
                 || ReadWxClassedConstructorArm(mapped, hasFlags: false) is not { } options)
             {
@@ -38,40 +47,64 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int records = Label();
-            EmitGuardedLocalForward(forward, records);
+            for (int index = 0; index < tests.Length; index++)
+            {
+                EmitForwardGuard(tests[index], index < start ? failure : records);
+            }
+
+            owner.EmitConstant(Nil.Value, arity);
+            owner.Op(TailLocalCall, BeamWire.UnsignedTag, arity + 1);
+            owner.Operand(LabelTag, forward.Entry);
             Mark(records);
-            var tag = Term.A("wx_ref");
             EmitDetailRecordTest(
-                0,
+                prefix,
                 4,
                 tag,
                 failure
             );
-            owner.EmitTuplePart(0, 2, 2);
-            // The record branch has two protected calls and seven further control-flow edges.
-            int list = owner.nextLabel + 15;
+            owner.EmitTuplePart(prefix, 2, arity);
+            if (prefix > 0)
+            {
+                owner.EmitTuplePart(0, 2, arity + 1);
+            }
+
+            // Each protected probe has four labels. The flag arm has seven
+            // remaining edges plus a possible receiver-class join.
+            int list = owner.nextLabel + flags.Classes.Length * 4 + 7 + start;
             EmitDetailRecordTest(
-                1,
+                arity - 1,
                 4,
                 tag,
                 list
             );
+            EmitIndices();
             EmitWxClassedConstructorArm(flags);
             Mark(Label());
-            EmitForwardGuard(new ForwardGuard.Test(IsList, 1), failure);
+            EmitIndices();
+            EmitForwardGuard(new ForwardGuard.Test(IsList, arity - 1), failure);
             EmitWxClassedConstructorArm(options);
 
             return true;
+
+            void EmitIndices()
+            {
+                for (int index = 1; index < prefix; index++)
+                {
+                    EmitForwardGuard(tests[index], failure);
+                }
+            }
         }
 
         private WxClassedConstructorArm? ReadWxClassedConstructorArm(Clause clause, bool hasFlags)
         {
-            if (clause.Patterns is not [var objectPattern, var alternative]
+            int prefix = clause.Patterns.Count - 2;
+            int offset = prefix > 0 ? 1 : 0;
+            if (clause.Patterns is not [.., var objectPattern, var alternative]
                 || ReadWxClassUnionObject(objectPattern) is not { } input
-                || clause.Body is not Expr.Sequence sequence || sequence.Items.Count != (hasFlags ? 6 : 7)
-                || ReadProtectedWxClassTest(sequence.Items[0], input.Type) is not { } first
-                || ReadProtectedWxClassTest(sequence.Items[1], input.Type) is not { } second
-                || sequence.Items[2] is not Expr.Match
+                || clause.Body is not Expr.Sequence sequence || sequence.Items.Count != offset + (hasFlags ? 6 : 7)
+                || ReadProtectedWxClassTest(sequence.Items[offset], input.Type) is not { } first
+                || ReadProtectedWxClassTest(sequence.Items[offset + 1], input.Type) is not { } second
+                || sequence.Items[offset + 2] is not Expr.Match
                 {
                     Pattern: Pattern.Variable selected,
                     Value: Expr.If { Clauses: [var preferred, var fallback, var rejection] }
@@ -88,7 +121,7 @@ internal sealed partial class BeamModuleCompiler
                 || sequence.Items[^2] is not Expr.Call
                 {
                     Module: "wxe_util", Function: "queue_cmd", DynamicRemote: false,
-                    Arguments: [
+                    Arguments: [..,
                         Expr.Call
                     {
                         Module: "wx", Function: "typeCast", DynamicRemote: false,
@@ -98,7 +131,7 @@ internal sealed partial class BeamModuleCompiler
                         Expr.Case environment,
                         Expr.Literal { Value: Integer command }
                     ]
-                } queue || castInput.Name != input.Object || castType.Name != selected.Name
+                } queue || queue.Arguments.Count != prefix + 4 || castInput.Name != input.Object || castType.Name != selected.Name
                 || sequence.Items[^1] is not Expr.Call
                 {
                     Module: "wxe_util", Function: "rec", DynamicRemote: false,
@@ -109,13 +142,54 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var bindings = new List<string> { input.Object, input.Type, selected.Name, first.Result, second.Result };
+            (Atom Class, Expr.Call Call)? receiver = null;
+            var guardInputs = new List<string>();
+            if (prefix > 0)
+            {
+                if (ReadWxClassUnionObject(clause.Patterns[0]) is not { } thisObject
+                    || queue.Arguments[0] is not Expr.Variable self || self.Name != thisObject.Object
+                    || ReadWxClassTest(sequence.Items[0], thisObject.Type) is not { } check)
+                {
+                    return null;
+                }
+
+                receiver = check;
+                bindings.AddRange([thisObject.Object, thisObject.Type]);
+                for (int index = 1; index < prefix; index++)
+                {
+                    if (clause.Patterns[index] is not Pattern.Variable scalar
+                        || queue.Arguments[index] is not Expr.Variable forwarded || forwarded.Name != scalar.Name)
+                    {
+                        return null;
+                    }
+
+                    guardInputs.Add(scalar.Name);
+                    bindings.Add(scalar.Name);
+                }
+            }
+
+            var guards = guardInputs.Select((_, register) => new ForwardGuard.Test(IsInteger, register)).ToList();
+            if (!hasFlags && alternative is Pattern.Variable last)
+            {
+                guards.Add(new ForwardGuard.Test(IsList, guardInputs.Count));
+                guardInputs.Add(last.Name);
+            }
+
+            if (clause.Guard is { } guard
+                ? ReadForwardGuard(guard, guardInputs.ToArray()) is not { } parsed
+                    || !FlattenForwardConjunction(parsed).SequenceEqual(guards)
+                : guards.Count > 0)
+            {
+                return null;
+            }
+
             var classes = new[] { (first.Class, first.Call), (second.Class, second.Call) };
             (Atom Class, Expr.Call First, Expr.Call Second, Expr.Call Final)? flags = null;
             (Expr.Fun Function, Expr.Call Map)? mapper = null;
             if (hasFlags)
             {
-                if (clause.Guard is not null || ReadWxClassUnionObject(alternative) is not { } flag
-                    || queued.Name != flag.Object || ReadWxClassTest(sequence.Items[3], flag.Type) is not { } finalCheck
+                if (ReadWxClassUnionObject(alternative) is not { } flag
+                    || queued.Name != flag.Object || ReadWxClassTest(sequence.Items[offset + 3], flag.Type) is not { } finalCheck
                     || ReadWxClassedChoice(
                         preferred,
                         first.Result,
@@ -137,10 +211,7 @@ internal sealed partial class BeamModuleCompiler
             }
             else
             {
-                if (alternative is not Pattern.Variable options || clause.Guard is not { } guard
-                    || ReadForwardGuard(guard, [input.Object, options.Name])
-                        is not ForwardGuard.Test { Opcode: IsList, Register: 1 }
-                    || preferred is not
+                if (alternative is not Pattern.Variable options || preferred is not
                     {
                         Patterns: [], Guard: Expr.Variable preferredFlag,
                         Body: Expr.Literal { Value: Atom preferredClass }
@@ -150,8 +221,8 @@ internal sealed partial class BeamModuleCompiler
                         Patterns: [], Guard: Expr.Variable fallbackFlag,
                         Body: Expr.Literal { Value: Atom fallbackClass }
                     } || fallbackFlag.Name != second.Result || !fallbackClass.Equals(second.Class)
-                    || sequence.Items[3] is not Expr.Match { Pattern: Pattern.Variable mapperBinding, Value: Expr.Fun { SelfName: null } lambda }
-                    || sequence.Items[4] is not Expr.Match
+                    || sequence.Items[offset + 3] is not Expr.Match { Pattern: Pattern.Variable mapperBinding, Value: Expr.Fun { SelfName: null } lambda }
+                    || sequence.Items[offset + 4] is not Expr.Match
                     {
                         Pattern: Pattern.Variable mapped,
                         Value: Expr.Call
@@ -187,7 +258,8 @@ internal sealed partial class BeamModuleCompiler
                 receive,
                 command,
                 flags,
-                mapper
+                mapper,
+                receiver
             );
         }
 
@@ -206,37 +278,55 @@ internal sealed partial class BeamModuleCompiler
 
         private void EmitWxClassedConstructorArm(WxClassedConstructorArm arm)
         {
-            const int frame = 5;
-            const int token = 4;
+            int arity = arm.Queue.Arguments.Count - 2;
+            int prefix = arity - 2;
+            int frame = arity + 3;
+            int token = frame - 1;
             const int input = 3;
             const int secondary = 2;
             const int type = 1;
             const int preferred = 0;
-            EmitFrameAllocation(3, frame);
-            EmitFrameInitialization(0, 1);
-            owner.MoveRegister(
-                XRegisterTag,
-                2,
-                YRegisterTag,
-                type
-            );
-            owner.MoveRegister(
-                XRegisterTag,
-                1,
-                YRegisterTag,
-                secondary
-            );
-            owner.MoveRegister(
-                XRegisterTag,
-                0,
-                YRegisterTag,
-                input
-            );
+            EmitFrameAllocation(arity + (arm.Receiver is null ? 1 : 2), frame);
+            if (arm.Receiver is null)
+            {
+                EmitFrameInitialization(0, 1);
+            }
+            else
+            {
+                owner.EmitSlotKills([preferred, token]);
+            }
+
+            SaveOutgoingX(arity, type);
+            for (int register = arity - 1; register >= 0; register--)
+            {
+                SaveOutgoingX(register, arity + 1 - register);
+            }
+
             BeamSourceLocation previous = location;
+            if (arm.Receiver is { } receiver)
+            {
+                int accepted = Label();
+                owner.Op(ExactNotEqualTest, LabelTag, accepted);
+                owner.Operand(XRegisterTag, arity + 1);
+                owner.LiteralOperand(receiver.Class);
+                owner.MoveRegister(
+                    XRegisterTag,
+                    arity + 1,
+                    XRegisterTag,
+                    1
+                );
+                owner.EmitConstant(Term.A("parent_class"), 2);
+                owner.EmitConstant(receiver.Class, 0);
+                owner.EmitCallLine(receiver.Call, previous);
+                previous = CallLocation(receiver.Call, previous);
+                owner.Op(DynamicApply, BeamWire.UnsignedTag, 1);
+                Mark(accepted);
+            }
+
             EmitProtectedWxClass(
                 token,
-                XRegisterTag,
-                2,
+                arm.Receiver is null ? XRegisterTag : YRegisterTag,
+                arm.Receiver is null ? arity : type,
                 preferred,
                 arm.Classes[0].Class,
                 arm.Classes[0].Call,
@@ -309,7 +399,7 @@ internal sealed partial class BeamModuleCompiler
                     YRegisterTag,
                     token
                 );
-                EmitTrim(4, 1);
+                EmitTrim(4, arity - 1);
             }
             else
             {
@@ -334,7 +424,7 @@ internal sealed partial class BeamModuleCompiler
                     XRegisterTag,
                     1
                 );
-                EmitTrim(3, 2);
+                EmitTrim(3, arity);
                 owner.EmitCallLine(map, previous);
                 previous = CallLocation(map, previous);
                 owner.Op(ExternalCall, BeamWire.UnsignedTag, 2);
@@ -345,19 +435,9 @@ internal sealed partial class BeamModuleCompiler
                     XRegisterTag,
                     2
                 );
-                owner.MoveRegister(
-                    YRegisterTag,
-                    1,
-                    XRegisterTag,
-                    1
-                );
-                owner.MoveRegister(
-                    XRegisterTag,
-                    0,
-                    YRegisterTag,
-                    1
-                );
-                EmitTrim(1, 1);
+                ReloadOutgoingY(arity - 1, 1);
+                SaveOutgoingX(0, arity - 1);
+                EmitTrim(1, arity - 1);
                 owner.MoveRegister(
                     XRegisterTag,
                     2,
@@ -370,18 +450,50 @@ internal sealed partial class BeamModuleCompiler
             owner.Op(ExternalCall, BeamWire.UnsignedTag, 2);
             owner.Operand(BeamWire.UnsignedTag, owner.Import("wx", "typeCast", 2));
             EmitWxEnvironmentCheck(1, missing);
-            owner.EmitTuplePart(1, 1, 2);
-            owner.EmitConstant(arm.Command, 3);
-            owner.MoveRegister(
-                YRegisterTag,
-                0,
-                XRegisterTag,
-                1
-            );
-            EmitTrim(1, 0);
+            owner.EmitTuplePart(1, 1, arity);
+            if (prefix == 0)
+            {
+                owner.EmitConstant(arm.Command, arity + 1);
+                ReloadOutgoingY(0, 1);
+            }
+            else
+            {
+                // Place the cast result before reloading the receiver into X0.
+                // For a single receiver the flags move is available first.
+                if (prefix == 1)
+                {
+                    ReloadOutgoingY(prefix, arity - 1);
+                }
+
+                owner.MoveRegister(
+                    XRegisterTag,
+                    0,
+                    XRegisterTag,
+                    prefix
+                );
+                if (prefix > 1 && arm.Flags is not null)
+                {
+                    ReloadOutgoingY(prefix, arity - 1);
+                }
+
+                for (int register = prefix - 1; register > 0; register--)
+                {
+                    ReloadOutgoingY(prefix - register - 1, register);
+                }
+
+                if (prefix > 1 && arm.Flags is null)
+                {
+                    ReloadOutgoingY(prefix, arity - 1);
+                }
+
+                owner.EmitConstant(arm.Command, arity + 1);
+                ReloadOutgoingY(prefix - 1, 0);
+            }
+
+            EmitTrim(arity - 1, 0);
             owner.EmitCallLine(arm.Queue, CallLocation(arm.Cast, previous));
-            owner.Op(ExternalCall, BeamWire.UnsignedTag, 4);
-            owner.Operand(BeamWire.UnsignedTag, owner.Import("wxe_util", "queue_cmd", 4));
+            owner.Op(ExternalCall, BeamWire.UnsignedTag, arity + 2);
+            owner.Operand(BeamWire.UnsignedTag, owner.Import("wxe_util", "queue_cmd", arity + 2));
             owner.EmitConstant(arm.Command, 0);
             owner.EmitCallLine(arm.Receive, CallLocation(arm.Queue, previous));
             Tail("wxe_util", "rec", 0);

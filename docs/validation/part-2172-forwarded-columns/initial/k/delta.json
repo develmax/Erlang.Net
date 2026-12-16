@@ -1,0 +1,32 @@
+{
+  "ssh_lsocket": {
+    "total": 17,
+    "equal": 17,
+    "old": 7,
+    "gained": [
+      "controlling_process/3",
+      "get_lsocket/3",
+      "listen/2",
+      "provide_lsocket/4",
+      "ssh_dbg_comment/2",
+      "ssh_dbg_format/3",
+      "start_link/4",
+      "try_listen/3",
+      "try_listen/4",
+      "wait_for_acceptor_sup/2"
+    ],
+    "lost": [],
+    "changed": [
+      "controlling_process/3",
+      "get_lsocket/3",
+      "listen/2",
+      "provide_lsocket/4",
+      "ssh_dbg_comment/2",
+      "ssh_dbg_format/3",
+      "start_link/4",
+      "try_listen/3",
+      "try_listen/4",
+      "wait_for_acceptor_sup/2"
+    ]
+  }
+}

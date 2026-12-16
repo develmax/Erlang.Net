@@ -6,6 +6,93 @@ internal sealed partial class BeamModuleCompiler
 {
     private sealed partial class GeneralEmitter
     {
+        // A true lower comparison still admits non-numbers in Erlang term order.
+        // Only its failure establishes a numeric upper bound at the shared exit.
+        private bool TryEmitOrderedIntervals(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || recursiveClosure is not null
+                || function.Arity != 1 || function.Clauses.Count is not (2 or 4)
+                || function.Clauses[^1] is not
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Variable],
+                    Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.False } rejected }
+                })
+            {
+                return false;
+            }
+
+            var ranges = new List<(long Lower, long Upper)>();
+            foreach (var row in function.Clauses.SkipLast(1))
+            {
+                if (row is not
+                    {
+                        Patterns: [Erlang.Pattern.Variable input], Guard: { } guard,
+                        Body: Expr.Literal { Value: Atom { Name: ErlangBooleanAtoms.True } }
+                    }
+                    || IsWildcard(input) || PredicateConjuncts(guard).ToArray() is not [var low, var high]
+                    || ReadInclusiveListIntegerBound(low, input.Name, true) is not long lower
+                    || ReadInclusiveListIntegerBound(high, input.Name, false) is not long upper || lower >= upper)
+                {
+                    return false;
+                }
+
+                ranges.Add((lower, upper));
+            }
+
+            if (ranges.Count > 1 && (ranges[0].Upper >= ranges[1].Lower || ranges[2].Upper >= ranges[0].Lower))
+            {
+                return false;
+            }
+
+            int later = ranges.Count > 1 ? Label() : 0;
+            int earlier = ranges.Count > 1 ? Label() : 0;
+            int fail = Label();
+            owner.Op(IsGreaterOrEqual, LabelTag, ranges.Count > 1 ? earlier : fail);
+            owner.Operand(XRegisterTag, 0);
+            owner.LiteralOperand(Term.I(ranges[0].Lower));
+            if (ranges.Count > 1)
+            {
+                owner.Op(IsGreaterOrEqual, LabelTag, later);
+                owner.LiteralOperand(Term.I(ranges[0].Upper));
+                owner.EmitTypedRegister(0, AnyTypeBits, lower: ranges[0].Lower);
+                owner.EmitLiteralReturn(Term.A(ErlangBooleanAtoms.True));
+                Mark(later);
+                owner.Op(IsGreaterOrEqual, LabelTag, earlier);
+                owner.EmitTypedRegister(0, AnyTypeBits, lower: ranges[0].Upper);
+                owner.LiteralOperand(Term.I(ranges[1].Lower));
+                ReturnUpperTest(ranges[1], null);
+                Mark(earlier);
+                owner.Op(IsGreaterOrEqual, LabelTag, fail);
+                owner.EmitTypedRegister(0, NumberTypeBits, upper: ranges[1].Lower);
+                owner.LiteralOperand(Term.I(ranges[2].Lower));
+                ReturnUpperTest(ranges[2], ranges[1].Lower);
+            }
+            else
+            {
+                ReturnUpperTest(ranges[0], null);
+            }
+
+            Mark(fail);
+            owner.EmitLiteralReturn(rejected);
+
+            return true;
+
+            void ReturnUpperTest((long Lower, long Upper) bounds, long? limit)
+            {
+                owner.Op(BifTwo, LabelTag, 0);
+                owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, ErlangOperators.GreaterOrEqual, 2));
+                owner.LiteralOperand(Term.I(bounds.Upper));
+                owner.EmitTypedRegister(
+                    0,
+                    limit is null ? AnyTypeBits : NumberTypeBits,
+                    bounds.Lower,
+                    limit
+                );
+                owner.Operand(XRegisterTag, 0);
+                owner.instructions.WriteByte(Return);
+            }
+        }
+
         private bool TryEmitDisjointRangePredicate(FunctionDefinition function)
         {
             var clauses = function.Clauses;

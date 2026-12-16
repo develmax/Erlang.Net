@@ -1,0 +1,106 @@
+{
+  "diameter_stats": {
+    "total": 43,
+    "equal": 43,
+    "old": 21,
+    "gained": [
+      "'-fold/2-fun-0-'/2",
+      "'-read/2-lc$^0/1-0-'/1",
+      "'-readr/1-lc$^0/1-0-'/1",
+      "'-sum/1-lc$^0/1-0-'/1",
+      "'-to_ctrdict/1-fun-0-'/2",
+      "append/2",
+      "delete/1",
+      "down/2",
+      "flush/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "read/1",
+      "read/2",
+      "reg/1",
+      "reg/2",
+      "sum/1",
+      "to_ctrdict/1",
+      "to_refdict/1",
+      "update_counter/1",
+      "update_counter/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-fold/2-fun-0-'/2",
+      "'-read/2-lc$^0/1-0-'/1",
+      "'-readr/1-lc$^0/1-0-'/1",
+      "'-sum/1-lc$^0/1-0-'/1",
+      "'-to_ctrdict/1-fun-0-'/2",
+      "append/2",
+      "delete/1",
+      "down/2",
+      "flush/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "read/1",
+      "read/2",
+      "reg/1",
+      "reg/2",
+      "sum/1",
+      "to_ctrdict/1",
+      "to_refdict/1",
+      "update_counter/1",
+      "update_counter/2"
+    ]
+  },
+  "mod_responsecontrol": {
+    "total": 15,
+    "equal": 14,
+    "old": 4,
+    "gained": [
+      "control/3",
+      "control_Etag/3",
+      "control_if_range/4",
+      "control_match/4",
+      "control_modification/3",
+      "control_modification_data/3",
+      "control_range/3",
+      "do/1",
+      "do_responsecontrol/1",
+      "strip_date/1"
+    ],
+    "lost": [],
+    "changed": [
+      "control/3",
+      "control_Etag/3",
+      "control_if_range/4",
+      "control_match/4",
+      "control_modification/3",
+      "control_modification_data/3",
+      "control_range/3",
+      "do/1",
+      "do_responsecontrol/1",
+      "strip_date/1"
+    ]
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 13,
+    "old": 8,
+    "gained": [
+      "'-setopts/1-fun-0-'/1",
+      "get_fd_geometry/1",
+      "getopts/0",
+      "init/1",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-setopts/1-fun-0-'/1",
+      "get_fd_geometry/1",
+      "getopts/0",
+      "init/1",
+      "terminate/2"
+    ]
+  }
+}

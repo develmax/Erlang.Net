@@ -46,6 +46,29 @@ internal sealed partial class BeamModuleCompiler(
     private readonly Dictionary<int, int> deferredEntries = [];
     private IReadOnlySet<(string Name, int Arity)> exportedFunctions = new HashSet<(string, int)>();
 
+    // Route the inlined failure to the local definition list when the
+    // dispatch is inside a lifted callback. This is independent of whether
+    // the module also contains comprehension helpers.
+    private static bool HasLiftedInlineFailure(
+        IReadOnlyList<FunctionDefinition> functions,
+        int declaredCount
+    )
+    {
+        var failures = functions.Skip(declaredCount).Where(f => f.IsInlineFailure)
+            .Select(f => (f.Name, f.Arity)).ToHashSet();
+        if (failures.Count == 0)
+        {
+            return false;
+        }
+
+        return functions.Take(declaredCount)
+            .SelectMany(f => LocalFunctionEntries.ClauseExpressions(f.Clauses))
+            .SelectMany(LocalFunctionEntries.Walk).OfType<Expr.Fun>()
+            .SelectMany(fun => LocalFunctionEntries.ClauseExpressions(fun.Clauses))
+            .SelectMany(LocalFunctionEntries.Walk).OfType<Expr.Call>()
+            .Any(call => call.Module is null && !call.DynamicRemote && failures.Contains((call.Function, call.Arguments.Count)));
+    }
+
     internal byte[] Emit(
         IReadOnlyList<FunctionDefinition> functions,
         IReadOnlyList<BeamSourceLocation> sourceLines,
@@ -53,7 +76,6 @@ internal sealed partial class BeamModuleCompiler(
         BeamModuleMetadata metadata
     )
     {
-        int declaredCount = functions.Count(function => !function.IsInlineFailure);
         var callbackInfo = ReadCallbackInfo();
         int callbackLabels = callbackInfo is { } callbacks
             ? BehaviourInfoLabels - (callbacks.Callbacks.Equals(callbacks.Optional) ? 1 : 0)
@@ -81,7 +103,19 @@ internal sealed partial class BeamModuleCompiler(
             }
         }
 
+        (functions, sourceLines) = RemoveCoveredPairFallbacks(functions, sourceLines);
+        int declaredCount = functions.Count(function => !function.IsInlineFailure);
         (functions, sourceLines) = ExtractClosedComprehensions(functions, sourceLines);
+        // Inlined failure stubs precede the lifted definitions in Core.
+        // Reversed local emission therefore puts them after the closures.
+        if (hasMixedRecursiveDefinitions || automaticCoreInlining && HasLiftedInlineFailure(functions, declaredCount))
+        {
+            foreach (var helper in functions.Skip(declaredCount).Where(item => item.IsInlineFailure))
+            {
+                deferredProjections.Add(helper.Name);
+            }
+        }
+
         IndexEntryMatchedMapUpdates(functions);
         using var code = instructions;
         var localEntries = new Dictionary<(string Name, int Arity), int>();
@@ -738,13 +772,13 @@ internal sealed partial class BeamModuleCompiler(
                         line,
                         frameSize: 0
                     )
-                        .TryEmitSingletonResultTailWrapper(function))
+                        .TryEmitClosedTailWrapper(function))
                     {
                         continue;
                     }
 
                     int selectorType = 0;
-                    if (function.Clauses.Count >= 2 && function.Clauses[0].Patterns is [Pattern.Literal { Value: Atom }])
+                    if (function.Clauses.Count >= 2 && function.Clauses[0].Patterns is [Pattern.Literal { Value: Atom or Integer }])
                     {
                         var analyzer = new GeneralEmitter(
                             this,
@@ -753,7 +787,9 @@ internal sealed partial class BeamModuleCompiler(
                             line,
                             frameSize: 0
                         );
-                        selectorType = analyzer.ReadAtomEntryType(function, 0);
+                        selectorType = function.Clauses[0].Patterns[0] is Pattern.Literal { Value: Atom }
+                            ? analyzer.ReadAtomEntryType(function, 0)
+                            : analyzer.ReadNumericDispatchType(function);
                     }
 
                     EmitFunctionBody(
@@ -867,6 +903,13 @@ internal sealed partial class BeamModuleCompiler(
                 exported: false
             );
             deferredEntries.Add(-index, nextLabel - 1);
+            if (function.IsInlineFailure)
+            {
+                Op(Jump, LabelTag, nextLabel - 2);
+
+                return;
+            }
+
             if (mapListIteratorHelpers.TryGetValue((function.Name, function.Arity), out var mapListProjection))
             {
                 EmitMapIteratorHelper(nextLabel - 1, null, mapListProjection);
@@ -909,6 +952,7 @@ internal sealed partial class BeamModuleCompiler(
 
         void EmitHelpersAtBoundary(int boundary)
         {
+            EmitDirectLambdaBodies(boundary);
             if (!closureBoundaries.TryGetValue(boundary, out var group))
             {
                 return;
@@ -1193,6 +1237,13 @@ internal sealed partial class BeamModuleCompiler(
         if (TrimLinearStackFrames(code, nextLabel) is { } trimmed)
         {
             code = trimmed;
+            // Each relocation strictly shrinks the frame at its exit.
+            // Recompute liveness after renumbering before trimming a later call.
+            while (checkedLinearPlans.Count != 0
+                && TrimLinearStackFrames(code, nextLabel, selected: checkedLinearPlans) is { } nextTrim)
+            {
+                code = nextTrim;
+            }
         }
 
         if (RemoveProvenRegisterMoves(code, ReadSingletonCallResults(functions, localEntries)) is { } simplified)
@@ -1476,6 +1527,7 @@ internal sealed partial class BeamModuleCompiler(
         code = RefineListFallbacksAfterNilTest(code, labelCount) ?? code;
         code = EliminateGuardedEntryInitializations(code, labelCount) ?? code;
         code = BypassRejectedConsRetry(code, labelCount) ?? code;
+        code = BypassNilForCheckedCons(code, labelCount) ?? code;
         if (RemoveFinalLiteralAndNilRetryProjections(code, labelCount) is { } sharedRetries)
         {
             code = KeepTupleCarrierAcrossTagTest(sharedRetries, labelCount) ?? sharedRetries;
@@ -1549,6 +1601,7 @@ internal sealed partial class BeamModuleCompiler(
 
         code = ProjectAliasedTupleGuardElements(code, labelCount) ?? code;
         code = OrderDisjointNilAndIntegerEntries(code, labelCount) ?? code;
+        code = MoveColdBooleanCaseFailures(code, labelCount, mixedExitsOnly: true) ?? code;
         code = ReorderFinalLineLocations(code, labelCount) ?? code;
         code = ReuseCheckedTupleAfterFieldEffect(code, labelCount) ?? code;
         code = ForwardNestedRecordUpdateRelay(code, labelCount) ?? code;
@@ -1694,6 +1747,8 @@ internal sealed partial class BeamModuleCompiler(
         code = RemoveRepeatedFallthroughFrameWrites(code, labelCount) ?? code;
         code = ClearProtectedSendArgumentRoots(code, labelCount) ?? code;
         code = CompactDisjointTrySlotLifetimes(code, labelCount) ?? code;
+        code = ReallocateComplexBranchFrames(code, labelCount) ?? code;
+        code = PlaceGuardedEffectFrames(code, labelCount) ?? code;
         code = AnnotateSavedConsRecordFields(code, labelCount) ?? code;
         code = ScheduleDeclaredNativeFrameEntry(code, labelCount) ?? code;
         code = ClearRetiredConsSlotBeforeCall(code, labelCount) ?? code;
@@ -1773,6 +1828,8 @@ internal sealed partial class BeamModuleCompiler(
         code = ReserveComparedFieldSlot(code, labelCount) ?? code;
         code = AnnotateCheckedIntegerOrderInputs(code, labelCount) ?? code;
         code = DelayCheckedEntryCarrierFrames(code, labelCount) ?? code;
+        code = TrimClosedCatchListJoins(code, labelCount) ?? code;
+        code = PlaceJoinedCallResults(code, labelCount) ?? code;
         if (OrderFinalPhysicalLabelsCore(
             code,
             labelCount,
@@ -1805,6 +1862,11 @@ internal sealed partial class BeamModuleCompiler(
         code = ForwardRetiredOutgoingProjections(code, labelCount) ?? code;
         code = ForwardGcBifCallArguments(code, labelCount) ?? code;
         code = ScheduleProjectedClosureCall(code, labelCount) ?? code;
+        if (SchedulePostCallClosureArguments(code, labelCount) is { } closureArguments)
+        {
+            code = ReuseRetiredInputForCallResult(closureArguments, labelCount) ?? closureArguments;
+        }
+
         code = ReusePreCallConstructorInputs(code, labelCount) ?? code;
         code = TrimIndependentCallFrames(code, labelCount) ?? code;
         code = SeparateCheckedWaitFrame(code, labelCount) ?? code;
@@ -1813,7 +1875,30 @@ internal sealed partial class BeamModuleCompiler(
             (code, labelCount) = identityReturns;
         }
 
+        if (CombineTerminalTaggedCallCases(code, labelCount) is { } taggedCases)
+        {
+            (code, labelCount) = taggedCases;
+        }
+
         code = RestoreColdCaseFailureLines(code, labelCount) ?? code;
+        code = CompactDeadSlotsThroughOwnedTrim(code, labelCount) ?? code;
+        if (PartitionKnownKeyFindReturns(code, labelCount) is { } lateKeyFindPartition)
+        {
+            (code, labelCount) = lateKeyFindPartition;
+        }
+
+        code = ScheduleRetiredCallInputs(code, labelCount);
+        code = FoldPackedCallExchanges(code, labelCount) ?? code;
+        code = OrderIndependentListJoins(code, labelCount) ?? code;
+        if (!ModuleOptimizationDisabled && SsaTypeInferenceEnabled && code.Span.Contains(PutList)
+            && code.Span.Contains(InitYRegisters) && code.Span.Contains(TrimFrame))
+        {
+            while (TrimLinearStackFrames(code, labelCount, beforeListRelease: true) is { } earlier)
+            {
+                code = earlier;
+            }
+        }
+
         code = OrderFinalAssemblyTables(code, labelCount);
         Word(output, CodeHeaderSize);
         Word(output, BeamWire.FormatVersion);

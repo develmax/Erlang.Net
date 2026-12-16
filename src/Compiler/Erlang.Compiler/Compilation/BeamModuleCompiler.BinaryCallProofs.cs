@@ -10,7 +10,8 @@ internal sealed partial class BeamModuleCompiler
             bool trackBinaryPairResults = false,
             (int Arity, int Element)? projectedBinaryTuple = null,
             bool materializedBitstringOnly = false,
-            bool trackGuardedBinaryInputs = false
+            bool trackGuardedBinaryInputs = false,
+            bool trackBinaryConstructors = false
         )
         {
             if (owner.ModuleOptimizationDisabled)
@@ -278,6 +279,10 @@ internal sealed partial class BeamModuleCompiler
                 materializedBitstringOnly ? IsMaterializedResult(value, binaries)
                     : value is Expr.Variable variable && binaries.Contains(variable.Name)
                     || value is Expr.Literal { Value: BitString { IsBinary: true } }
+                    || trackBinaryConstructors && value is Expr.Call { Module: null, DynamicRemote: false } producer
+                        && HasOrdinaryClosedTryTarget(producer)
+                        && localFunctions[(producer.Function, producer.Arguments.Count)].Clauses.All(row =>
+                            row.Body is (Expr.Bits or Expr.Literal) && IsBinaryValue(row.Body, []))
                     || value is Expr.Bits bits && bits.Segments.All(segment => segment.Unit % BitSyntaxDefaults.BinaryUnit == 0
                         || FixedSize(segment) is int size && size * segment.Unit % BitSyntaxDefaults.BinaryUnit == 0);
 

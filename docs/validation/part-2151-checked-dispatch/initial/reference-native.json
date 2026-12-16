@@ -1,0 +1,57 @@
+[
+  {
+    "Module": "ct_repeat",
+    "Exit": 0,
+    "Output": "ok ct_repeat"
+  },
+  {
+    "Module": "cth_log_redirect",
+    "Exit": 0,
+    "Output": "ok cth_log_redirect"
+  },
+  {
+    "Module": "kernel",
+    "Exit": 0,
+    "Output": "ok kernel"
+  },
+  {
+    "Module": "megaco_compact_text_encoder",
+    "Exit": 0,
+    "Output": "ok megaco_compact_text_encoder"
+  },
+  {
+    "Module": "megaco_pretty_text_encoder",
+    "Exit": 0,
+    "Output": "ok megaco_pretty_text_encoder"
+  },
+  {
+    "Module": "mod_alias",
+    "Exit": 0,
+    "Output": "ok mod_alias"
+  },
+  {
+    "Module": "mod_cgi",
+    "Exit": 0,
+    "Output": "ok mod_cgi"
+  },
+  {
+    "Module": "mod_disk_log",
+    "Exit": 0,
+    "Output": "ok mod_disk_log"
+  },
+  {
+    "Module": "mod_security",
+    "Exit": 0,
+    "Output": "ok mod_security"
+  },
+  {
+    "Module": "paired_routes",
+    "Exit": 0,
+    "Output": "ok paired_routes"
+  },
+  {
+    "Module": "target_system",
+    "Exit": 0,
+    "Output": "ok target_system"
+  }
+]

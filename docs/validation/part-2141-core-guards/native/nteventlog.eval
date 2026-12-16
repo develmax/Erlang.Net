@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=nteventlog,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+S={state,self(),none},{noreply,S}=M:handle_info(unknown,S),
+{stop,{port_died,bad},{state,not_used,none}}=M:handle_info({'EXIT',self(),bad},S),
+{error,{badrecord,bad}}=Reason(fun()->M:handle_info({'EXIT',self(),bad},bad) end),
+T={state,self(),{erlang,put,[parsed]}},
+{noreply,T}=M:handle_info({port,{data,"7H10000011HA1HB1HC2Hok"}},T),
+parsed=erase({{1,1,0},"A","B","C","ok"}),
+receive {Me,{command,"A"}} when Me=:=self()->ok after 500->error(missing_ack) end,
+{error,function_clause}=Reason(fun()->M:handle_info({port,{data,""}},T) end),
+io:format("ok ~p~n",[M]),halt().

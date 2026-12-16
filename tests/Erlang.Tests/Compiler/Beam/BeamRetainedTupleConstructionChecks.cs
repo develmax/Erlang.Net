@@ -27,6 +27,22 @@ internal static class BeamRetainedTupleConstructionChecks
         AssertEarlyProjection(Body(code, "pack"), receiver: 0, destination: 0);
         AssertEarlyProjection(Body(code, "repeated_producer_input"), receiver: 0, destination: 0);
 
+        object[] callback = Body(code, "-echo_field/1-fun-0-");
+        int call = Array.FindIndex(callback, instruction => IsOpcode(instruction, BeamEmissionFormat.LocalCall));
+        int heap = Array.FindIndex(callback, instruction => IsOpcode(instruction, BeamEmissionFormat.TestHeap));
+        int allocate = Array.FindIndex(callback, instruction => IsOpcode(instruction, BeamEmissionFormat.Allocate));
+        if (allocate < 0 || call <= allocate + 2 || heap <= call || OperandValue(callback[allocate], 0) != 2
+            || !IsOpcode(callback[allocate + 1], BeamEmissionFormat.Move)
+            || OperandValue(callback[allocate + 1], 0) != 0 || OperandValue(callback[allocate + 1], 1) != 1
+            || !IsOpcode(callback[allocate + 2], BeamEmissionFormat.GetTupleElement)
+            || OperandValue(callback[allocate + 2], 2) != 0
+            || callback.Take(call).Count(instruction => IsOpcode(instruction, BeamEmissionFormat.GetTupleElement)) != 1
+            || !callback.Skip(heap + 1).TakeWhile(instruction => IsOpcode(instruction, BeamEmissionFormat.GetTupleElement))
+                .Select(instruction => (int)OperandValue(instruction, 1)).SequenceEqual([1, 2]))
+        {
+            throw new InvalidOperationException(ChangedSchedule);
+        }
+
         string disabledSource = source.Replace("-export(", "-compile(no_ssa_opt).\n-export(", StringComparison.Ordinal);
         var disabledModule = new Parser(disabledSource).ParseModule();
         var locations = Enumerable.Range(3, disabledModule.DeclaredFunctions.Count)
@@ -90,7 +106,13 @@ internal static class BeamRetainedTupleConstructionChecks
                 ("rejected_head", [Term.A("head_key")], undefined),
                 ("rejected_guard", [Term.A("guard_key")], undefined),
                 ("observed_failure", [Term.A("effect_key")], saved),
-                ("invoke_shadow", [a, b, Term.A("shadow_key")], Term.Tuple(b, Term.A("kept")))
+                ("invoke_shadow", [a, b, Term.A("shadow_key")], Term.Tuple(b, Term.A("kept"))),
+                ("echo_field", [Term.Tuple(p, a, b)], Term.Tuple(
+                    Term.Tuple(Term.A("encoded"), p),
+                    p,
+                    a,
+                    b
+                ))
             ];
             foreach (var (function, arguments, expected) in cases)
             {

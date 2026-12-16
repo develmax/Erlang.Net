@@ -1,0 +1,1 @@
+[Path,Out]=init:get_plain_arguments(),{beam_file,_,_,_,_,Fs}=beam_disasm:file(Path),Read=[{N,[I||I<-B,is_tuple(I),lists:member(element(1,I),[allocate,trim,get_list])]}||{function,N,_,_,B}<-Fs,lists:member(N,[read_index,read_tagged,read_pair])],ok=file:write_file(Out,io_lib:format("~tp.~n",[Read])),halt().

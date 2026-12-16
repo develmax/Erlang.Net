@@ -40,12 +40,29 @@ internal sealed partial class BeamModuleCompiler
             }
 
             int count = positions.Count;
-            if (count == 2 && positions[1] == positions[0] + 1
-                && closures[positions[0]].ForwardDefinitionOrder && closures[positions[1]].ForwardDefinitionOrder)
+            if (count > 1 && coreDefinitionOrdinals.Count >= count
+                && positions.All(slot => coreDefinitionOrdinals.ContainsKey(closures[slot].Name)))
+            {
+                // Definitions are pushed in Core order and emitted in reverse.
+                // Lambda indices keep the separate order of make_fun instructions.
+                var slots = positions.OrderBy(slot => coreDefinitionOrdinals[closures[slot].Name]).ToArray();
+                order ??= new Dictionary<int, int>();
+                for (int slot = 0; slot < count; slot++)
+                {
+                    order.Add(positions[slot], slots[slot]);
+                }
+
+                continue;
+            }
+
+            if (count >= 2 && positions[^1] == positions[0] + count - 1
+                && positions.All(slot => closures[slot].ForwardDefinitionOrder))
             {
                 order ??= new Dictionary<int, int>();
-                order.Add(positions[0], positions[1]);
-                order.Add(positions[1], positions[0]);
+                for (int slot = 0; slot < count; slot++)
+                {
+                    order.Add(positions[slot], positions[count - 1 - slot]);
+                }
 
                 continue;
             }

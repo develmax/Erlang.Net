@@ -1,0 +1,6 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/direct-complex-frame-2081/final-fixture/beam_guarded_frame_joins.erl:14:27: Warning: 'catch ...' is deprecated; please use 'try ... catch ... end' instead.
+Compile directive 'nowarn_deprecated_catch' can be used to suppress
+warnings in selected modules.
+%   14|             Result = case catch file:read(Fd, 1) of
+%     |                           ^
+

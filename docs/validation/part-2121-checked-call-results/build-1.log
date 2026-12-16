@@ -1,0 +1,11 @@
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.CheckedCallSequence.cs(33,109): error CS0119: "BeamModuleCompiler.GeneralEmitter.Pattern(Pattern, int, int, Pattern?, bool, bool, bool, HashSet<int>?, int?, int, int?, bool, bool)" является метод, который недопустим в данном контексте. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.CheckedCallSequence.cs(41,59): error CS8604: Возможно, аргумент-ссылка, допускающий значение NULL, для параметра "expression" в "bool AttributeLiteral.TryNormalizeConstant(Expr expression, out Term value, IReadOnlyDictionary<string, Term>? bindings = null)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+
+Ошибка сборки.
+
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.CheckedCallSequence.cs(33,109): error CS0119: "BeamModuleCompiler.GeneralEmitter.Pattern(Pattern, int, int, Pattern?, bool, bool, bool, HashSet<int>?, int?, int, int?, bool, bool)" является метод, который недопустим в данном контексте. [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Compilation\BeamModuleCompiler.CheckedCallSequence.cs(41,59): error CS8604: Возможно, аргумент-ссылка, допускающий значение NULL, для параметра "expression" в "bool AttributeLiteral.TryNormalizeConstant(Expr expression, out Term value, IReadOnlyDictionary<string, Term>? bindings = null)". [C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\src\Compiler\Erlang.Compiler\Erlang.Compiler.csproj]
+    Предупреждений: 0
+    Ошибок: 2
+
+Прошло времени 00:00:39.62

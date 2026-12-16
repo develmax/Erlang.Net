@@ -1,0 +1,33 @@
+{"Partial":true,"SelectedCount":29,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/keeps-terminal-closure-captures-in-call-result-register
+PASS compiler/beam/lifts-list-siblings-through-literal-tuple-choices
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/lifts-strict-list-generators-with-ordered-siblings
+PASS compiler/beam/lifts-relaxed-tuple-generator-aliases
+PASS compiler/beam/tagged-list-generator-keeps-matched-tuple
+PASS compiler/beam/tuple-list-generator-checks-before-recursing
+PASS compiler/beam/lifts-single-strict-list-generators
+PASS compiler/beam/swaps-checked-projection-into-two-call-arguments
+PASS compiler/beam/defers-the-nested-call-tuple-across-an-effect
+PASS compiler/beam/lifts-list-generators-with-immediate-and-captured-values
+PASS compiler/beam/defers-checked-list-body-payload
+PASS compiler/beam/compacts-dead-slots-across-an-owned-trim
+PASS compiler/beam/compacts-fully-transient-outgoing-slots
+FAIL compiler/beam/lifts-a-list-helper-after-one-dynamic-remote-producer: System.InvalidOperationException: Unexpected mapper lifetimes 56,65,11,12,64,64,64,4,64,64,64,136,64,4,16,69,18,19,1,52,19,1,16,164,78 / 56,65,57,58,66,66,39,44,66,12,64,64,64,64,4,16,164,69,18,19,1,64,6,1,19 / 56,65,57,58,13,172,64,64,66,66,164,64,64,153,7,64,57,58,64,64,64,64,136,153,4,16,66,69,69,18,19,1,6,1,52,19,1,16,164,78,1,153,72 / 48,45,12,172,64,64,64,64,64,153,112,64,4,16,171,64,64,64,64,153,7,169,64,64,136,153,4,16,164,18,19
+   at Erlang.Tests.BeamDynamicRemoteListGeneratorChecks.Run() in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Compiler\Beam\BeamDynamicRemoteListGeneratorChecks.cs:line 105
+   at Program.<Main>$(String[] args) in C:\Users\Maksim\.codex\worktrees\beam-release-parity\Erlang.Net\tests\Erlang.Tests\Harness\Program.cs:line 18421
+PASS compiler/beam/orders-checked-projections-before-tail-argument-cycles
+PASS compiler/beam/lifts-nested-tuple-alias-list-generators
+PASS compiler/beam/retains-bound-pair-field-and-defers-terminal-tuple
+PASS compiler/beam/forwards-closure-to-outgoing-register
+PASS compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear
+PASS compiler/beam/plans-deferred-tuple-list-arguments
+PASS compiler/beam/retains-sorted-optional-decoder-remainders
+PASS compiler/beam/preserves-projection-order-and-shared-caught-call-tails
+PASS compiler/beam/lifts-sequential-list-comprehension-elements-with-lexical-bindings
+PASS compiler/beam/projects-checked-entry-list-directly-into-call-frame
+PASS compiler/beam/forwards-projections-to-terminal-call-arguments
+PASS compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture
+PASS compiler/beam/folds-closed-call-argument-cycles
+28/29 passed

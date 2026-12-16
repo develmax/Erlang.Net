@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=selected_bounds,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+42=M:fixed(1,43),
+10=M:fixed(4,13),
+42=M:fixed(1,42),
+12=M:open(1,43,12),
+{error,badarith}=Reason(fun()->M:fixed(bad,8) end),
+{tag,[one],1}=M:feed(tag,one),
+{tag,[],0}=M:free(tag,[]),
+{error,badarg}=Reason(fun()->M:free(tag,[ok|broken]) end),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=forwarded_limit,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{retry,yes}=M:single(repeat,ok),8=erase(attempt),
+{retry,yes}=M:short(repeat,ok),4=erase(attempt),
+{retry,yes}=M:long(repeat,ok),12=erase(attempt),
+done=M:short(finish,done),undefined=erase(attempt),
+io:format("ok ~p~n",[M]),halt().

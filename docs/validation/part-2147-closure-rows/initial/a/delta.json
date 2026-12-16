@@ -1,0 +1,156 @@
+{
+  "beam_listing": {
+    "total": 12,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "cth_conn_log": {
+    "total": 15,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_istk": {
+    "total": 33,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_wx_view": {
+    "total": 17,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_dot": {
+    "total": 22,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_typegraph": {
+    "total": 14,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_comment_scan": {
+    "total": 16,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ex1": {
+    "total": 22,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "inets_trace": {
+    "total": 19,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "instrument": {
+    "total": 20,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_codec_transform": {
+    "total": 27,
+    "equal": 20,
+    "old": 15,
+    "gained": [
+      "do_decode/3",
+      "do_encode/3",
+      "ems/3",
+      "export_messages/1",
+      "export_messages/2"
+    ],
+    "lost": [],
+    "changed": [
+      "do_decode/3",
+      "do_encode/3",
+      "ems/3",
+      "export_messages/1",
+      "export_messages/2"
+    ]
+  },
+  "pool": {
+    "total": 25,
+    "equal": 24,
+    "old": 14,
+    "gained": [
+      "do_spawn/4",
+      "get_elements/2",
+      "handle_info/2",
+      "insert_node/2",
+      "pure_insert/2",
+      "start/2",
+      "start_nodes/3",
+      "stat_loop/2",
+      "statistic_collector/1",
+      "terminate/2"
+    ],
+    "lost": [],
+    "changed": [
+      "do_spawn/4",
+      "get_elements/2",
+      "handle_info/2",
+      "insert_node/2",
+      "pure_insert/2",
+      "start/2",
+      "start_nodes/3",
+      "stat_loop/2",
+      "statistic_collector/1",
+      "terminate/2"
+    ]
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpc_misc": {
+    "total": 19,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sys_core_inline": {
+    "total": 21,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

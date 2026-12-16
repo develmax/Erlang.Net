@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(),M=ct_telnet_client,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+P=spawn(fun() -> receive {get_data,To} -> To!{data,[42]} end end),{ok,[42]}=M:get_data(P),
+R=spawn(fun() -> receive {get_data,_} -> exit(stopped) end end),{error,{'DOWN',_,process,R,stopped}}=M:get_data(R),
+io:format("ok ~p~n",[M]),halt().

@@ -1,3 +1,5 @@
+using static Erlang.Compiler.BeamEmissionFormat;
+
 namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
@@ -50,37 +52,125 @@ internal sealed partial class BeamModuleCompiler
         for (int index = 0; index < decision.Clauses.Count; index++)
         {
             Clause arm = decision.Clauses[index];
-            if (arm is not { Guard: null, Patterns: [Pattern.Tuple shape] }
-                || shape.Items.Count < 2
-                || shape.Items[0] is not Pattern.Literal { Value: Atom }
-                || !shape.Items.Skip(1).All(field => field is Pattern.Variable { Name: not VariableScopeNames.Wildcard }))
+            if (arm is not { Guard: null, Patterns: [var shape] })
             {
                 continue;
             }
 
-            // The source fields keep their single-assignment identities in
-            // descendant case clauses. Closures and comprehension scopes are
-            // left to their own binding passes.
-            string name = "$case_carrier_" + generatedAlias;
-            Expr result = ReuseReconstructedCaseResult(arm.Body, shape, new Expr.Variable(name));
-            if (!ReferenceEquals(result, arm.Body))
+            Expr result = arm.Body;
+            Pattern pattern = AliasMatchedConstructors(
+                shape,
+                ref result,
+                ref generatedAlias,
+                depth: 0
+            );
+            if (!ReferenceEquals(shape, pattern))
             {
-                generatedAlias++;
                 updated ??= decision.Clauses.ToArray();
-                updated[index] = arm with
-                {
-                    Patterns = [new AliasPattern(new Pattern.Variable(name), shape)],
-                    Body = result
-                };
+                updated[index] = arm with { Patterns = [pattern], Body = result };
             }
         }
 
         return updated is null ? decision : decision with { Clauses = updated };
     }
 
-    private static Expr ReuseReconstructedCaseResult(Expr expression, Pattern.Tuple shape, Expr.Variable alias)
+    private static Pattern AliasMatchedConstructors(
+        Pattern pattern,
+        ref Expr result,
+        ref int generatedAlias,
+        int depth
+    )
     {
-        if (expression is Expr.Tuple && ReconstructsMatchedValue(shape, expression))
+        if (depth >= CoreAliasDepthLimit)
+        {
+            return pattern;
+        }
+
+        bool CanBind(Pattern field) => field is Pattern.Variable { Name: not VariableScopeNames.Wildcard };
+
+        bool candidate = pattern switch
+        {
+            Pattern.Tuple tuple => tuple.Items.Count >= 2 && tuple.Items[0] is Pattern.Literal { Value: Atom }
+                && tuple.Items.Skip(1).All(CanBind),
+            Pattern.List list => list.Items.Any(CanBind) || list.Tail is not null && CanBind(list.Tail),
+            _ => false
+        };
+        if (candidate)
+        {
+            string name = FormattableString.Invariant($"$case_carrier_{generatedAlias}");
+            Expr replacement = ReuseReconstructedCaseResult(result, pattern, new Expr.Variable(name));
+            if (!ReferenceEquals(result, replacement))
+            {
+                generatedAlias++;
+                result = replacement;
+
+                return new AliasPattern(new Pattern.Variable(name), pattern);
+            }
+        }
+
+        switch (pattern)
+        {
+            case Pattern.Tuple tuple:
+                Pattern[]? tupleItems = AliasMatchedChildren(
+                    tuple.Items,
+                    ref result,
+                    ref generatedAlias,
+                    depth
+                );
+
+                return tupleItems is null ? tuple : tuple with { Items = tupleItems };
+            case Pattern.List list:
+                Pattern[]? listItems = AliasMatchedChildren(
+                    list.Items,
+                    ref result,
+                    ref generatedAlias,
+                    depth
+                );
+                Pattern? tail = list.Tail is null ? null : AliasMatchedConstructors(
+                    list.Tail,
+                    ref result,
+                    ref generatedAlias,
+                    depth + 1
+                );
+
+                return listItems is null && ReferenceEquals(tail, list.Tail)
+                    ? list
+                    : list with { Items = listItems ?? list.Items, Tail = tail };
+            default:
+                return pattern;
+        }
+    }
+
+    private static Pattern[]? AliasMatchedChildren(
+        IReadOnlyList<Pattern> patterns,
+        ref Expr result,
+        ref int generatedAlias,
+        int depth
+    )
+    {
+        Pattern[]? updated = null;
+        for (int index = 0; index < patterns.Count; index++)
+        {
+            Pattern child = patterns[index];
+            Pattern replacement = AliasMatchedConstructors(
+                child,
+                ref result,
+                ref generatedAlias,
+                depth + 1
+            );
+            if (!ReferenceEquals(child, replacement))
+            {
+                updated ??= patterns.ToArray();
+                updated[index] = replacement;
+            }
+        }
+
+        return updated;
+    }
+
+    private static Expr ReuseReconstructedCaseResult(Expr expression, Pattern shape, Expr.Variable alias)
+    {
+        if (expression is Expr.Tuple or Expr.List && ReconstructsMatchedValue(shape, expression))
         {
             return alias;
         }
@@ -118,5 +208,81 @@ internal sealed partial class BeamModuleCompiler
         }
 
         return expression;
+    }
+
+    private sealed partial class GeneralEmitter
+    {
+        private bool TryEmitMatchedSingletonCase(Expr.Case decision)
+        {
+            if (owner.ModuleOptimizationDisabled || !owner.SsaTypeInferenceEnabled
+                || decision.Clauses is not
+                [
+                {
+                    Guard: null, Patterns: [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom tag }, var field] }],
+                    Body: Expr.Variable result
+                },
+                {
+                    Guard: null, Patterns: [Erlang.Pattern.Any or Erlang.Pattern.Variable { Name: VariableScopeNames.Wildcard }],
+                    Body: Expr.Literal { Value: Nil } or Expr.List { Items.Count: 0, Tail: null }
+                }
+                ]
+                || variables.ContainsKey(result.Name))
+            {
+                return false;
+            }
+
+            int depth = 0;
+            while (field is Pattern.List { Items: [var inner], Tail: null })
+            {
+                field = inner;
+                depth++;
+            }
+
+            if (depth + 1 >= FirstReservedXRegister || field is not AliasPattern
+                {
+                    Left: Pattern.Variable alias,
+                    Right: Pattern.List { Items: [Pattern.Variable head], Tail: null }
+                } || alias.Name != result.Name || head.Name == alias.Name || variables.ContainsKey(head.Name))
+            {
+                return false;
+            }
+
+            int rejected = Label();
+            int joined = Label();
+            owner.EmitRecordTest(
+                rejected,
+                XRegisterTag,
+                0,
+                tag,
+                2
+            );
+            owner.EmitTuplePart(0, 1, 0);
+
+            for (int level = 0; level < depth; level++)
+            {
+                owner.EmitNonemptyList(level, rejected);
+                owner.Op(GetList, XRegisterTag, level);
+                owner.Operand(XRegisterTag, level + 1);
+                owner.Operand(XRegisterTag, level);
+            }
+
+            owner.EmitNonemptyList(depth, rejected);
+            owner.Op(GetTail, XRegisterTag, depth);
+            owner.Operand(XRegisterTag, depth + 1);
+            owner.EmitNilTest(XRegisterTag, depth + 1, rejected);
+
+            for (int level = depth - 1; level >= 0; level--)
+            {
+                owner.EmitNilTest(XRegisterTag, level, rejected);
+            }
+
+            owner.MoveToX0(XRegisterTag, depth);
+            JumpTo(joined);
+            Mark(rejected);
+            owner.EmitConstant(Nil.Value, 0);
+            Mark(joined);
+
+            return true;
+        }
     }
 }

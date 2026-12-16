@@ -1,0 +1,5 @@
+[[{query_string,"id=42"},{content_length,"5"}],
+ [{"QUERY_STRING","id=42"},{"CONTENT_LENGTH","5"}],
+ [],
+ {error,function_clause},
+ {error,badarg}]

@@ -1,0 +1,224 @@
+{
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_lib": {
+    "total": 36,
+    "equal": 19,
+    "old": 19,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_peer": {
+    "total": 35,
+    "equal": 26,
+    "old": 17,
+    "gained": [
+      "abort/1",
+      "close/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "up/1",
+      "up/2",
+      "up/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abort/1",
+      "close/1",
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1",
+      "up/1",
+      "up/2",
+      "up/3"
+    ]
+  },
+  "diameter_stats": {
+    "total": 43,
+    "equal": 25,
+    "old": 21,
+    "gained": [
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_cast/2",
+      "handle_info/2",
+      "init/1"
+    ]
+  },
+  "file_server": {
+    "total": 19,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_disk_log_h": {
+    "total": 25,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_auth_dets": {
+    "total": 19,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_auth_mnesia": {
+    "total": 41,
+    "equal": 35,
+    "old": 7,
+    "gained": [
+      "'-delete_group/2-fun-0-'/4",
+      "'-delete_user/2-fun-0-'/4",
+      "'-get_user/2-fun-0-'/4",
+      "'-list_users/1-fun-0-'/3",
+      "'-list_users/1-fun-1-'/2",
+      "add_group_member/3",
+      "add_user/2",
+      "delete_group/2",
+      "delete_group_member/3",
+      "delete_user/2",
+      "get_user/2",
+      "list_group_members/3",
+      "list_group_members/4",
+      "list_groups/2",
+      "list_groups/3",
+      "list_users/1",
+      "list_users/2",
+      "list_users/3",
+      "remove_group/4",
+      "remove_group/5",
+      "remove_group_member/5",
+      "remove_group_member/6",
+      "remove_user/4",
+      "remove_user/5",
+      "store_group_member/5",
+      "store_group_member/6",
+      "store_user/5",
+      "store_user/6"
+    ],
+    "lost": [],
+    "changed": [
+      "'-delete_group/2-fun-0-'/4",
+      "'-delete_user/2-fun-0-'/4",
+      "'-get_user/2-fun-0-'/4",
+      "'-list_users/1-fun-0-'/3",
+      "'-list_users/1-fun-1-'/2",
+      "add_group_member/3",
+      "add_user/2",
+      "delete_group/2",
+      "delete_group_member/3",
+      "delete_user/2",
+      "get_user/2",
+      "list_group_members/3",
+      "list_group_members/4",
+      "list_groups/2",
+      "list_groups/3",
+      "list_users/1",
+      "list_users/2",
+      "list_users/3",
+      "remove_group/4",
+      "remove_group/5",
+      "remove_group_member/5",
+      "remove_group_member/6",
+      "remove_user/4",
+      "remove_user/5",
+      "store_group_member/5",
+      "store_group_member/6",
+      "store_user/5",
+      "store_user/6"
+    ]
+  },
+  "mod_log": {
+    "total": 18,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_responsecontrol": {
+    "total": 15,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tftp_binary": {
+    "total": 15,
+    "equal": 12,
+    "old": 5,
+    "gained": [
+      "abort/3",
+      "do_handle_options/3",
+      "handle_mode/2",
+      "handle_options/5",
+      "is_native_ascii/1",
+      "read/1",
+      "write/2"
+    ],
+    "lost": [],
+    "changed": [
+      "abort/3",
+      "do_handle_options/3",
+      "handle_mode/2",
+      "handle_options/5",
+      "is_native_ascii/1",
+      "read/1",
+      "write/2"
+    ]
+  },
+  "versions": {
+    "total": 25,
+    "equal": 14,
+    "old": 8,
+    "gained": [
+      "check/1",
+      "chk_vl_tail/1",
+      "compare/2",
+      "list_check/1",
+      "list_compare/2",
+      "list_to_string/1"
+    ],
+    "lost": [],
+    "changed": [
+      "check/1",
+      "chk_vl_tail/1",
+      "compare/2",
+      "list_check/1",
+      "list_compare/2",
+      "list_to_string/1"
+    ]
+  }
+}

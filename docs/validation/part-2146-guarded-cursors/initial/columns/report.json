@@ -1,0 +1,30 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 3,
+  "Counts": {
+    "Different": 3
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\diameter-2.7.2\\ebin\\diameter_dict_scanner.beam",
+      "Status": "Different",
+      "Source": "lib\\diameter-2.7.2\\src\\compiler\\diameter_dict_scanner.erl",
+      "Detail": "Original length 9760, generated length 9720. Code 2183-\u003E2182, FunT 76-\u003E76, Attr 67-\u003E67, Type 122-\u003E82",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\inets-9.8\\ebin\\httpd_sup.beam",
+      "Status": "Different",
+      "Source": "lib\\inets-9.8\\src\\http_server\\httpd_sup.erl",
+      "Detail": "Original length 11260, generated length 11276. AtU8 889-\u003E883, Code 2358-\u003E2382, ImpT 340-\u003E340, ExpT 112-\u003E112, LocT 196-\u003E196, Attr 93-\u003E93, Line 162-\u003E162",
+      "FirstDifferentByte": 6
+    },
+    {
+      "Beam": "lib\\kernel-11.0.4\\ebin\\standard_error.beam",
+      "Status": "Different",
+      "Source": "lib\\kernel-11.0.4\\src\\standard_error.erl",
+      "Detail": "Original length 11536, generated length 11716. AtU8 728-\u003E728, Code 2657-\u003E2829, ExpT 64-\u003E64, FunT 52-\u003E52, LitT 495-\u003E495, LocT 208-\u003E208, Attr 77-\u003E77, Line 152-\u003E160, Type 34-\u003E34",
+      "FirstDifferentByte": 7
+    }
+  ]
+}

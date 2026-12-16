@@ -1,0 +1,368 @@
+{
+  "asn1ct_pretty_format": {
+    "total": 17,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "beam_flatten": {
+    "total": 10,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "beam_z": {
+    "total": 10,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_hooks_lock": {
+    "total": 13,
+    "equal": 13,
+    "old": 11,
+    "gained": [
+      "handle_call/3",
+      "handle_info/2"
+    ],
+    "lost": [],
+    "changed": [
+      "handle_call/3",
+      "handle_info/2"
+    ]
+  },
+  "ct_proper_ext": {
+    "total": 28,
+    "equal": 18,
+    "old": 18,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ct_quickcheck_ext": {
+    "total": 25,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_debugged": {
+    "total": 7,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_wx_winman": {
+    "total": 23,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_timing": {
+    "total": 12,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_worker": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_cli": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_doclet_chunks": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "edoc_run": {
+    "total": 17,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_distribution": {
+    "total": 8,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erts_literal_area_collector": {
+    "total": 12,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "etop_tr": {
+    "total": 14,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_serial": {
+    "total": 18,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "eunit_tests": {
+    "total": 14,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "format_lib_supp": {
+    "total": 15,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ftp_response": {
+    "total": 6,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "httpd_custom": {
+    "total": 12,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "httpd_logger": {
+    "total": 6,
+    "equal": 6,
+    "old": 3,
+    "gained": [
+      "error_report/4",
+      "format/1",
+      "log/3"
+    ],
+    "lost": [],
+    "changed": [
+      "error_report/4",
+      "format/1",
+      "log/3"
+    ]
+  },
+  "inet_hosts": {
+    "total": 9,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "kernel_config": {
+    "total": 19,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "kernel_refc": {
+    "total": 16,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_backend": {
+    "total": 8,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_filters": {
+    "total": 12,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_flex_scanner_handler": {
+    "total": 16,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_timer": {
+    "total": 9,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mnesia_late_loader": {
+    "total": 11,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_get": {
+    "total": 8,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "os_mon_sysinfo": {
+    "total": 16,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "random": {
+    "total": 11,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "raw_file_io_compressed": {
+    "total": 26,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "raw_file_io_list": {
+    "total": 23,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "rb_format_supp": {
+    "total": 11,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmp_shadow_table": {
+    "total": 13,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ssh_app": {
+    "total": 13,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sys_core_bsm": {
+    "total": 10,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sys_pre_attributes": {
+    "total": 12,
+    "equal": 2,
+    "old": 2,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tls_bloom_filter": {
+    "total": 13,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "xmerl_otpsgml": {
+    "total": 13,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "xmerl_simple": {
+    "total": 10,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "xref_scanner": {
+    "total": 6,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  }
+}

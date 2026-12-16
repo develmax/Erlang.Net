@@ -43,7 +43,61 @@ internal static class BeamPureCallArgumentCycleChecks
             throw new InvalidOperationException("Independent restores must follow OTP argument ordering and preserve the constructed argument.");
         }
 
+        byte[] sorted = TupleAndStackInputs(sorted: true);
+        if (Rewrite(TupleAndStackInputs(sorted: false)) is not { } loads || !loads.SequenceEqual(sorted)
+            || Rewrite(sorted) is not null)
+        {
+            throw new InvalidOperationException(WrongCycle);
+        }
+
+        if (Rewrite(InterruptedExchange(false)) is not { } exchange
+            || !exchange.SequenceEqual(InterruptedExchange(true)) || Rewrite(exchange) is not null
+            || Rewrite(InterruptedExchange(false, overwrite: true)) is not null)
+        {
+            throw new InvalidOperationException(WrongCycle);
+        }
+
         return Task.CompletedTask;
+    }
+
+    private static byte[] InterruptedExchange(bool sorted, bool overwrite = false)
+    {
+        byte[] first = [Move, Y(2), X(3)];
+        byte[] second = [Move, Y(1), X(overwrite ? 3 : 1)];
+
+        return [
+            .. Start(
+                1,
+                Entry,
+                2,
+                Arity
+            ),
+            Allocate, U(3), U(Arity),
+            Move, X(1), Y(0), Move, X(2), Y(1), Move, X(3), Y(2),
+            .. (sorted ? second : first), .. (sorted ? first : second),
+            Move, X(0), Y(2), Move, Y(0), X(2), Move, X(3), X(0),
+            ExternalCall, U(3), U(0), Deallocate, U(3), Return, EndCode
+        ];
+    }
+
+    private static byte[] TupleAndStackInputs(bool sorted)
+    {
+        byte[] first = [Move, Y(0), X(2)];
+        byte[] second = [Move, Y(1), X(3)];
+
+        return [
+            .. Start(
+                1,
+                Entry,
+                2,
+                Arity
+            ),
+            Allocate, U(3), U(Arity),
+            Move, X(0), Y(2), Move, X(2), Y(0), Move, X(3), Y(1),
+            TestHeap, U(3), U(2), PutTuple, X(1), ExtendedListOperand, U(2), X(0), X(1),
+            .. (sorted ? first : second), .. (sorted ? second : first),
+            Move, Y(2), X(0), TailLocalCallWithFrame, U(Arity), F(Entry), U(3), EndCode
+        ];
     }
 
     private static byte[] ConstructedTailRestores(bool ordered = false, bool clobbersTuple = false)

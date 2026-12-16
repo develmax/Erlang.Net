@@ -1,0 +1,12 @@
+[Parent, Candidate, Reference, Output] = init:get_plain_arguments(),
+Read = fun(Path) ->
+    {beam_file, _, _, _, _, Fs} = beam_disasm:file(Path),
+    maps:from_list([{{N,A},[{element(1,I),element(2,I)} || I <- Body, is_tuple(I),
+                            lists:member(element(1,I),[allocate,allocate_heap])]}
+                    || {function,N,A,_,Body} <- Fs])
+end,
+P = Read(Parent), C = Read(Candidate), R = Read(Reference),
+Changes = [{Key,Old,New,maps:get(Key,R,missing)} || {Key,Old} <- lists:sort(maps:to_list(P)),
+            New <- [maps:get(Key,C,missing)], Old =/= New],
+ok = file:write_file(Output,io_lib:format("~tp.~n",[Changes])),
+halt().

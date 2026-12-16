@@ -1,0 +1,102 @@
+{
+  "dialyzer_cl_parse": {
+    "total": 14,
+    "equal": 12,
+    "old": 7,
+    "gained": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "start/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "start/0"
+    ]
+  },
+  "gen_tcp": {
+    "total": 19,
+    "equal": 16,
+    "old": 9,
+    "gained": [
+      "accept/1",
+      "connect1/4",
+      "connect2/3",
+      "controlling_process/2",
+      "fdopen/2",
+      "listen/2",
+      "recv/2"
+    ],
+    "lost": [],
+    "changed": [
+      "accept/1",
+      "connect1/4",
+      "connect2/3",
+      "controlling_process/2",
+      "fdopen/2",
+      "listen/2",
+      "recv/2"
+    ]
+  },
+  "snmp_standard_mib": {
+    "total": 73,
+    "equal": 68,
+    "old": 61,
+    "gained": [
+      "configure/1",
+      "do_configure/1",
+      "do_reconfigure/1",
+      "maybe_create_persistent_var/1",
+      "read_standard/1",
+      "reconfigure/1",
+      "variable_func/2"
+    ],
+    "lost": [],
+    "changed": [
+      "configure/1",
+      "do_configure/1",
+      "do_reconfigure/1",
+      "maybe_create_persistent_var/1",
+      "read_standard/1",
+      "reconfigure/1",
+      "variable_func/2"
+    ]
+  },
+  "ssl_session": {
+    "total": 18,
+    "equal": 16,
+    "old": 5,
+    "gained": [
+      "'-select_session/3-fun-0-'/3",
+      "client_select_session/5",
+      "do_client_select_session/5",
+      "is_new/2",
+      "is_owncert/2",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "select_session/3",
+      "select_session/4",
+      "valid_session/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-select_session/3-fun-0-'/3",
+      "client_select_session/5",
+      "do_client_select_session/5",
+      "is_new/2",
+      "is_owncert/2",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "select_session/3",
+      "select_session/4",
+      "valid_session/2"
+    ]
+  }
+}

@@ -618,52 +618,85 @@ internal sealed partial class BeamModuleCompiler
         Action<int>? emitAtBoundary = null
     )
     {
-        while (start < closures.Count)
+        // beam_core_to_ssa prepends each lifted function after lowering its
+        // body. Visit nested definitions immediately after their parent while
+        // keeping make_fun indices in order of first use.
+        var pending = new Stack<(int Index, int? Boundary)>();
+        Schedule(start, closures.Count, emitAtBoundary is not null);
+        while (pending.TryPop(out var work))
         {
-            int end = closures.Count;
-            var ordered = ReadGuardedClosureDefinitionOrder(start, end);
-            for (int slot = end - 1; slot >= start; slot--)
+            int nested = closures.Count;
+            if (work.Boundary is int boundary)
             {
-                emitAtBoundary?.Invoke(slot + 1);
-                int index = ordered?.GetValueOrDefault(slot, slot) ?? slot;
-                var closure = closures[index];
-                if (closure.Body is null && closure.General is null)
+                emitAtBoundary?.Invoke(boundary);
+                // A generator created at this boundary defines its own nested
+                // callback. Finish that definition before visiting its sibling.
+                if (work.Index >= 0 && closures.Count > nested && closures[nested].LexicalOwner is { } lexical
+                    && delayedChoices.ContainsKey((lexical.Name, lexical.Arity)))
                 {
+                    pending.Push((work.Index, null));
+                    Schedule(nested, closures.Count, false);
                     continue;
                 }
-                StartFunction(
-                    closure.Name,
-                    closure.Arity,
-                    closure.Location,
-                    exported: false
-                );
-                closure.Entry = nextLabel - 1;
-                if (closure.General is { } general)
-                {
-                    EmitGeneralLiftedBody(
-                        general,
-                        closure,
-                        index,
-                        entries,
-                        localFunctions,
-                        failureOperands
-                    );
-                }
-                else if (closure.GuardFailure is { } guardFailure)
-                {
-                    failureOperands.Add(guardFailure, EmitGuardedLiftedBody(closure, entries));
-                }
-                else
-                {
-                    EmitLiftedBody(closure, entries);
-                }
             }
-            emitAtBoundary?.Invoke(start);
-            emitAtBoundary = null;
-            start = end;
+            if (work.Index >= 0)
+            {
+                EmitDefinition(work.Index);
+            }
+            if (closures.Count > nested)
+            {
+                Schedule(nested, closures.Count, false);
+            }
         }
 
-        emitAtBoundary?.Invoke(start);
+        void Schedule(int first, int end, bool boundaries)
+        {
+            if (boundaries)
+            {
+                pending.Push((-1, first));
+            }
+            var ordered = ReadGuardedClosureDefinitionOrder(first, end);
+            for (int slot = first; slot < end; slot++)
+            {
+                int index = ordered?.GetValueOrDefault(slot, slot) ?? slot;
+                pending.Push((index, boundaries ? slot + 1 : null));
+            }
+        }
+
+        void EmitDefinition(int index)
+        {
+            var closure = closures[index];
+            if (closure.Body is null && closure.General is null)
+            {
+                return;
+            }
+            StartFunction(
+                closure.Name,
+                closure.Arity,
+                closure.Location,
+                exported: false
+            );
+            closure.Entry = nextLabel - 1;
+            if (closure.General is { } general)
+            {
+                EmitGeneralLiftedBody(
+                    general,
+                    closure,
+                    index,
+                    entries,
+                    localFunctions,
+                    failureOperands
+                );
+            }
+            else if (closure.GuardFailure is { } guardFailure)
+            {
+                failureOperands.Add(guardFailure, EmitGuardedLiftedBody(closure, entries));
+            }
+            else
+            {
+                EmitLiftedBody(closure, entries);
+            }
+        }
     }
 
     private void EmitGeneralLiftedBody(

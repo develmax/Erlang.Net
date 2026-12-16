@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=guard_loops,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+E=#{data=>#{ids=>[1]}},E=M:route(E,{keep,same,[1]}),halt=M:route(E,{halt,same,[1]}),no=M:route(E,{keep,same,[]}),{[1],[],E}=M:route(E,{keep,first,[]}),{error,{badmap,bad}}=Reason(fun()->M:route(#{data=>bad},{keep,first,[]}) end),{error,badarg}=Reason(fun()->M:route(E,{keep,same,bad}) end),{error,function_clause}=Reason(fun()->M:select(bad,E) end),skip=M:compare_node(#{meta=>#{pid=>bad}},ok),{d,"b2c","="}=M:emit(d,2,ok),halt=M:resolve(#{data=>a},{halt,same,a}),none=M:start(off),
+io:format("ok ~p~n",[M]),halt().

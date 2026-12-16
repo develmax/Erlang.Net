@@ -1,0 +1,1 @@
+compiler_rows(resource) -> patch(manifest, root + new, before=root + before) -> AssertionError. The first package already registered the additions. Update existing checksums only.

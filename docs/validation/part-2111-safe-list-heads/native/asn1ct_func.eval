@@ -1,0 +1,19 @@
+[Path, Out] = init:get_plain_arguments(),
+{module,asn1ct_func} = code:load_abs(filename:rootname(Path)),
+ok = asn1ct_func:start_link(),
+Pid = get(asn1ct_func),
+{ok, File} = file:open(Out, [raw,write]),
+put(gen_file_out,File),
+G = fun(_,_) -> ok end,
+Run = fun(K,F,A) ->
+    try asn1ct_func:call_gen("item",K,F,A) of
+        V -> V
+    catch C:R -> {C,R}
+    end
+end,
+io:format("~p~n",[[Run(first,G,[]),Run(first,G,["a","b"]),Run(second,G,["c"]),Run(other,no_fun,[]),Run(third,G,invalid)]]),
+ok = file:close(File),
+{ok, B} = file:read_file(Out),
+io:format("~p~n",[B]),
+ok = gen_server:stop(Pid),
+halt().

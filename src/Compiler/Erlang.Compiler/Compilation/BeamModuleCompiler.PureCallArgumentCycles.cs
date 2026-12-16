@@ -41,7 +41,7 @@ internal sealed partial class BeamModuleCompiler
                 index = plan.End - 1;
                 copied = body[plan.End].Offset;
             }
-            else if (ReadConstructedTailRestores(body, index) is { } restores)
+            else if ((ReadConstructedTailRestores(body, index) ?? ReadInterruptedExchangeLoads(body, index)) is { } restores)
             {
                 output.Write(code.Span[copied..body[index].Offset]);
                 foreach (int restore in restores.Order)
@@ -71,6 +71,54 @@ internal sealed partial class BeamModuleCompiler
             BeamCompactWriter.Write(output, BeamWire.UnsignedTag, operands[1].Value);
             WriteRegister(output, destination);
         }
+    }
+
+    // beam_block runs swap_opt before sort_moves. A saved result can split
+    // an exchange, leaving independent restores in front of the store.
+    private static (int End, int[] Order)? ReadInterruptedExchangeLoads(IReadOnlyList<BeamInstruction> body, int start)
+    {
+        if (start + 3 >= body.Count || body[start] is not
+            {
+                Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null } saved,
+                { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: false } temporary]
+            }
+            || body[start + 1] is not { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Y }, _] })
+        {
+            return null;
+        }
+
+        int end = start + 1;
+        var destinations = new HashSet<int> { (int)temporary.Value };
+        while (end < body.Count && body[end] is
+            {
+                Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null },
+                { Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: false } destination]
+            })
+        {
+            if (!destinations.Add((int)destination.Value))
+            {
+                return null;
+            }
+
+            end++;
+        }
+
+        if (end <= start + 1 || end >= body.Count || body[end] is not
+            { Definition.Opcode: Move, Operands: [{ Kind: BeamOperandParameters.X, TypeIndex: null, Value.IsZero: true } result, var slot] }
+            || slot != saved || FindSwapClosingMove(
+                body,
+                end + 1,
+                temporary,
+                result
+            ) < 0)
+        {
+            return null;
+        }
+
+        int[] order = Enumerable.Range(start, end - start).ToArray();
+        SortOutgoingStackLoads(body, order, preserveReceiver: false);
+
+        return order.SequenceEqual(Enumerable.Range(start, order.Length)) ? null : (end, order);
     }
 
     private static (int End, int[] Order)? ReadConstructedTailRestores(IReadOnlyList<BeamInstruction> body, int start)
@@ -112,9 +160,12 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        // Independent argument writes become singleton chains. OTP
-        // prepends those chains in destination order.
-        int[] ordered = restores.OrderByDescending(pair => pair.Key).Select(pair => pair.Value).ToArray();
+        // The constructor supplies one argument. Schedule the independent
+        // copies for the rest, then apply beam_block:sort_moves_1. The last
+        // move to X0 stays adjacent to the call for the loader.
+        int[] present = restores.OrderBy(pair => pair.Key).Select(pair => pair.Value).ToArray();
+        int[] ordered = IndependentCallMoveOrder(present.Length).Select(index => present[index]).ToArray();
+        SortOutgoingStackLoads(body, ordered, preserveReceiver: restores.ContainsKey(0));
 
         return ordered.Where((index, offset) => index != start + offset).Any() ? (end, ordered) : null;
     }

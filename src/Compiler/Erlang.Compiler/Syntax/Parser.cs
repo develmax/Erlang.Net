@@ -119,6 +119,7 @@ public sealed partial class Parser
         var documentation = new List<DocumentationSourceForm>();
         var typeForms = new List<ModuleAttribute>();
         List<(string Name, int Arity)>? declaredNifs = null;
+        string? firstFunctionFile = null;
         string? onLoad = null;
         int onLoadOffset = 0;
         var callBindings = new SourceCallBindingBuilder(AdmitParseTransform);
@@ -261,6 +262,11 @@ public sealed partial class Parser
                     throw new CompileException(CompilerDiagnosticCodes.UnsupportedSyntax, ParserDiagnostics.UnsupportedAttribute(attr), Current.Start);
                 continue;
             }
+            if (functions.Count == 0)
+            {
+                firstFunctionFile = Current.PreprocessorFile;
+            }
+
             string fname = Name();
             Expect(ErlangSyntaxTokens.OpenParenthesis);
             var patterns = PatternArguments();
@@ -313,7 +319,7 @@ public sealed partial class Parser
         IReadOnlyList<int> diameterAccessorLines = [];
         if (callBindings.HasDiameterRecordTransform)
         {
-            var accessors = DiameterRecordSourceTransform.Generate(attributes, records);
+            var accessors = DiameterRecordSourceTransform.Generate(attributes, records, firstFunctionFile);
             functions.InsertRange(0, accessors.Select(entry => entry.Function));
             exports.AddRange(accessors.Select(entry => (entry.Function.Name, entry.Function.Arity)));
             diameterAccessorLines = accessors.Select(entry => entry.Line).ToArray();
@@ -468,7 +474,12 @@ public sealed partial class Parser
             );
             left = op == ErlangOperators.Match
                 ? ReadAnnotatedMatch(left, right, leftStart)
-                : new Expr.Binary(op, left, right) { SourceLine = operatorLine };
+                : new Expr.Binary(op, left, right)
+                {
+                    SourceLine = operatorLine,
+                    PreprocessorLine = operatorToken.PreprocessorLine,
+                    PreprocessorFile = operatorToken.PreprocessorFile
+                };
             if (allowBeamOnLoad)
             {
                 debugOperators.Add(left, operatorToken);
@@ -513,7 +524,7 @@ public sealed partial class Parser
             if (Take(ErlangSyntaxTokens.MapPrefix))
             {
                 Token postfix = tokens[position - 1];
-                result = Is(ErlangSyntaxTokens.OpenTuple) ? ParseMap(result) : ParseRecord(result);
+                result = Is(ErlangSyntaxTokens.OpenTuple) ? ParseMap(result, postfix) : ParseRecord(result);
                 if (allowBeamOnLoad)
                 {
                     debugOperators.Add(result, postfix);
@@ -989,11 +1000,20 @@ public sealed partial class Parser
 
     private Expr ParseBits()
     {
-        int lineIndex = Array.BinarySearch(sourceLineStarts, tokens[position - 1].Start);
+        Token open = tokens[position - 1];
+        int lineIndex = Array.BinarySearch(sourceLineStarts, open.Start);
         int sourceLine = lineIndex >= 0 ? lineIndex + 1 : ~lineIndex;
         var segments = new List<BitSegment>();
+
+        Expr.Bits Finish() => new(segments)
+        {
+            SourceLine = sourceLine,
+            PreprocessorLine = open.PreprocessorLine,
+            PreprocessorFile = open.PreprocessorFile
+        };
+
         if (Take(ErlangSyntaxTokens.BinaryClose))
-            return new Expr.Bits(segments) { SourceLine = sourceLine };
+            return Finish();
         do
         {
             var value = Primary(true);
@@ -1118,7 +1138,7 @@ public sealed partial class Parser
         } while (Take(ErlangSyntaxTokens.Comma));
         Expect(ErlangSyntaxTokens.BinaryClose);
 
-        return new Expr.Bits(segments) { SourceLine = sourceLine };
+        return Finish();
     }
 
     private CompileException RecordError(string message) => new(CompilerDiagnosticCodes.RecordDefinition, message, Current.Start);
@@ -1163,6 +1183,7 @@ public sealed partial class Parser
             nativeRecords.ContainsKey(Current.Text) || importedRecords.ContainsKey(Current.Text) ||
             position + 1 < tokens.Count && tokens[position + 1].Text == ErlangSyntaxTokens.ModuleQualifier)
             return ParseNativeRecord(recordBase);
+        Token constructionToken = tokens[position - 1];
         Token recordToken = Current;
         string name = Name();
         if (!records.TryGetValue(name, out var definition))
@@ -1232,7 +1253,17 @@ public sealed partial class Parser
             Expect(ErlangSyntaxTokens.CloseTuple);
         }
         if (recordBase is null)
-            return new Expr.RecordConstruction(definition, fields, wildcard);
+        {
+            int constructionLine = Array.BinarySearch(sourceLineStarts, constructionToken.Start);
+
+            return new Expr.RecordConstruction(definition, fields, wildcard)
+            {
+                SourceLine = constructionToken.PreprocessorLine != 0
+                    ? constructionToken.PreprocessorLine
+                    : constructionLine >= 0 ? constructionLine + 1 : ~constructionLine,
+                PreprocessorFile = constructionToken.PreprocessorFile
+            };
+        }
         if (wildcard is not null)
             throw RecordError(RecordDiagnostics.WildcardUpdate);
 
@@ -1288,7 +1319,22 @@ public sealed partial class Parser
             Expect(ErlangSyntaxTokens.CloseTuple);
         }
 
-        return new Expr.Map(mapBase, fields);
+        if (mapBase is null || source is null)
+        {
+            return new Expr.Map(mapBase, fields);
+        }
+
+        // erl_parse.yrl annotates updates with the '#' token, even for a
+        // multiline base or a field list on a later line.
+        int updateIndex = Array.BinarySearch(sourceLineStarts, source.Start);
+
+        return new Expr.Map(mapBase, fields)
+        {
+            FailureSourceLine = source.PreprocessorLine != 0
+                ? source.PreprocessorLine
+                : updateIndex >= 0 ? updateIndex + 1 : ~updateIndex,
+            FailureSourceFile = source.PreprocessorFile
+        };
     }
 
     private List<Expr> Arguments()

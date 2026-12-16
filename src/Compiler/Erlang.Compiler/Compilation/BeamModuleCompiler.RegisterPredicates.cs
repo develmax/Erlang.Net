@@ -217,11 +217,11 @@ internal sealed partial class BeamModuleCompiler
                 ? PredicateConjuncts(conjunction.Left).Concat(PredicateConjuncts(conjunction.Right))
                 : [expression];
 
-        private void EmitUnaryPredicate(string name)
+        private void EmitUnaryPredicate(string name, int input = 0)
         {
             owner.Op(BifOne, LabelTag, 0);
             owner.Operand(BeamWire.UnsignedTag, owner.Import(ErlangModuleNames.Module, name, 1));
-            owner.Operand(XRegisterTag, 0);
+            owner.Operand(XRegisterTag, input);
             owner.Operand(XRegisterTag, 0);
             owner.instructions.WriteByte(Return);
         }
@@ -648,7 +648,7 @@ internal sealed partial class BeamModuleCompiler
                 {
                     EntryCall call = branch.Tail!;
                     owner.EmitOrderedTailMoves(call.Moves, call.Constants);
-                    EmitRegisterTailTarget(call.Call with { Module = call.Module }, call.Call.Arguments.Count);
+                    EmitRegisterTailTarget(call.Call with { Module = call.Module }, call.Call.Arguments.Count, owner.lastEmittedLine);
                 }
             }
 

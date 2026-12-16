@@ -41,6 +41,29 @@ internal sealed partial class BeamModuleCompiler
 
     private sealed partial class GeneralEmitter
     {
+        private bool TryEmitForwardedThrow(FunctionDefinition function)
+        {
+            if (!CanUseEntryTypeFacts() || function.Clauses is not [
+                { Guard: null, Patterns: [Erlang.Pattern.Variable input], Body: Expr.Call { DynamicRemote: false } call }]
+                || IsWildcard(input) || !MatchesVariables(call.Arguments, input)
+                || ReadStackFreeThrow(call, requireCallerHandler: true) is not { } raised)
+            {
+                return false;
+            }
+
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                XRegisterTag,
+                1
+            );
+            owner.EmitConstant(Nil.Value, 2);
+            owner.EmitConstant(Term.A(ErlangExceptionClasses.Throw), 0);
+            EmitPreparedTail(raised, location);
+
+            return true;
+        }
+
         private EntryCall PrepareStackFreeTailThrow(EntryCall entry, string[]? saved = null)
         {
             if (entry.Module != ErlangModuleNames.Module || entry.ConstructedArgument is not null
@@ -434,6 +457,28 @@ internal sealed partial class BeamModuleCompiler
                 // The SSA handler can use the trace both for rethrow and in another catch arm.
                 return ThrowHandling.StackObserved;
             }
+
+            // beam_ssa_throw:ois_successors/2 follows every switch edge,
+            // including the default resume of an incomplete class switch.
+            // A singleton class comparison is a branch and can be pruned.
+            var classes = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var alternative in tried.Catches)
+            {
+                if (alternative.Patterns is not [Pattern.Tuple { Items: [Pattern.Literal { Value: Atom exceptionClass }, _, _] }])
+                {
+                    classes.Clear();
+                    break;
+                }
+
+                classes.Add(exceptionClass.Name);
+            }
+
+            if (classes.Count > 1 && (!classes.Contains(ErlangExceptionClasses.Throw)
+                || !classes.Contains(ErlangExceptionClasses.Error) || !classes.Contains(ErlangExceptionClasses.Exit)))
+            {
+                return ThrowHandling.StackObserved;
+            }
+
             if (tried.Catches.SelectMany(handler => handler.Patterns)
                 .OfType<Pattern.Tuple>()
                 .Where(tuple => tuple.Items is
@@ -576,6 +621,13 @@ internal sealed partial class BeamModuleCompiler
                         break;
                     case Expr.Try tried:
                         Visit(tried.Body);
+                        // The success clauses and the individual handlers are sibling
+                        // scopes. Their local bindings cannot constrain this catch.
+                        if (excluded is not null && tried.Catches.Any(candidate => ReferenceEquals(candidate, excluded)))
+                        {
+                            return;
+                        }
+
                         VisitClauses(tried.Clauses.Concat(tried.Catches));
                         if (tried.After is { } after)
                         {
@@ -584,6 +636,23 @@ internal sealed partial class BeamModuleCompiler
 
                         return;
                     case Expr.Case decision:
+                        if (excluded is not null)
+                        {
+                            // A handler in one arm cannot see names bound in sibling arms.
+                            // Keep both the scrutinee and its own enclosing pattern in scope.
+                            var containing = decision.Clauses.Where(row =>
+                                LocalFunctionEntries.ClauseExpressions([row]).SelectMany(value => LocalFunctionEntries.Walk(value))
+                                    .OfType<Expr.Try>().Any(region => region.Catches.Any(handler => ReferenceEquals(handler, excluded))))
+                                .ToArray();
+                            if (containing.Length == 1)
+                            {
+                                Visit(decision.Value);
+                                VisitClauses(containing);
+
+                                return;
+                            }
+                        }
+
                         AddPatterns(decision.Clauses);
                         break;
                     case Expr.If decision:

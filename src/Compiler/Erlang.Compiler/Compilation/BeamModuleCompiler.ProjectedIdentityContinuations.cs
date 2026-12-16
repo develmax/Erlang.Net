@@ -18,6 +18,29 @@ internal sealed partial class BeamModuleCompiler
                 return TryEmitLiteralMapFieldTail(function);
             }
 
+            if (ReadEntryMapProjection(clause) is not { } projection
+                || projection.Fields.Any(field => !call.Arguments.OfType<Expr.Variable>().Any(value => value.Name == field.Variable.Name))
+                || ReadEntryCall(call, projection.Parameters) is not { } tail)
+            {
+                return false;
+            }
+
+            EmitEntryMapProjection(projection, function.Arity, owner.nextLabel - 2);
+            EmitEntryCallArguments(tail);
+            owner.Op(TailLocalCall, BeamWire.UnsignedTag, call.Arguments.Count);
+            owner.Operand(LabelTag, entries[(call.Function, call.Arguments.Count)]);
+
+            return true;
+        }
+
+        private sealed record EntryMapProjection(
+            int Input,
+            (Atom Key, Pattern.Variable Variable)[] Fields,
+            string[] Parameters
+        );
+
+        private static EntryMapProjection? ReadEntryMapProjection(Clause clause)
+        {
             int mapInput = -1;
             (Atom Key, Pattern.Variable Variable)[]? fields = null;
             var parameters = new List<string>();
@@ -41,7 +64,7 @@ internal sealed partial class BeamModuleCompiler
                     || ReadAtomMapFields(map) is not { Length: > 0 } projected
                     || projected.Any(field => field.Variable.Name == VariableScopeNames.Wildcard))
                 {
-                    return false;
+                    return null;
                 }
 
                 mapInput = index;
@@ -49,21 +72,27 @@ internal sealed partial class BeamModuleCompiler
                 parameters.Add(aliasName);
             }
 
-            if (fields is null || function.Arity + fields.Length >= FirstReservedXRegister)
+            if (fields is null || clause.Patterns.Count + fields.Length >= FirstReservedXRegister)
             {
-                return false;
+                return null;
             }
 
             parameters.AddRange(fields.Select(field => field.Variable.Name));
             string[] names = parameters.Where(name => name != VariableScopeNames.Wildcard).ToArray();
-            if (names.Distinct(StringComparer.Ordinal).Count() != names.Length
-                || fields.Any(field => !call.Arguments.OfType<Expr.Variable>().Any(value => value.Name == field.Variable.Name))
-                || ReadEntryCall(call, parameters.ToArray()) is not { } tail)
+            if (names.Distinct(StringComparer.Ordinal).Count() != names.Length)
             {
-                return false;
+                return null;
             }
 
-            int failure = owner.nextLabel - 2;
+            return new EntryMapProjection(mapInput, fields, parameters.ToArray());
+        }
+
+        private void EmitEntryMapProjection(EntryMapProjection projection, int arity, int failure)
+        {
+            // Keep the original X arguments intact on either failure. As in beam_block,
+            // a later independent extraction precedes earlier ones in the combined list.
+            int mapInput = projection.Input;
+            var fields = projection.Fields;
             EmitMapTest(mapInput, failure);
             owner.Op(GetMapElements, LabelTag, failure);
             owner.EmitTypedRegister(mapInput, MapTypeBits);
@@ -72,12 +101,135 @@ internal sealed partial class BeamModuleCompiler
             for (int index = fields.Length - 1; index >= 0; index--)
             {
                 owner.LiteralOperand(fields[index].Key);
-                owner.Operand(XRegisterTag, function.Arity + index);
+                owner.Operand(XRegisterTag, arity + index);
+            }
+        }
+
+        private sealed record ForwardedMapReturn(string Source, SortedDictionary<Term, Term?> Fields);
+
+        private ForwardedMapReturn? ReadForwardedMapReturn(ForwardedCall? forwarded)
+        {
+            if (forwarded is not
+                {
+                    Result: { } result,
+                    ReusedInput: null,
+                    Continuation.Items: [Expr.Map { Base: Expr.Variable source, Fields.Count: > 0 } map]
+                }
+                || source.Name == result || !owner.entryMatchedMapUpdates.Contains(map))
+            {
+                return null;
             }
 
-            EmitEntryCallArguments(tail);
-            owner.Op(TailLocalCall, BeamWire.UnsignedTag, call.Arguments.Count);
-            owner.Operand(LabelTag, entries[(call.Function, call.Arguments.Count)]);
+            // A null field operand denotes the second call's result. Every
+            // other field is a constant, so no other Y origin can be read.
+            var fields = new SortedDictionary<Term, Term?>(MapExpressionKeyOrder);
+            foreach (MapField field in map.Fields)
+            {
+                if (field.Exact || !AttributeLiteral.TryNormalizeConstant(field.Key, out Term key))
+                {
+                    return null;
+                }
+
+                Term? value = null;
+                if (field.Value is not Expr.Variable variable || variable.Name != result)
+                {
+                    if (!AttributeLiteral.TryNormalizeConstant(field.Value, out Term constant))
+                    {
+                        return null;
+                    }
+
+                    value = constant;
+                }
+
+                if (!fields.TryAdd(key, value))
+                {
+                    return null;
+                }
+            }
+
+            return fields.Values.Any(value => value is null) ? new ForwardedMapReturn(source.Name, fields) : null;
+        }
+
+        private bool TryEmitCapturedBooleanContinuation(
+            Expr.Sequence rest,
+            string input,
+            BeamSourceLocation previous
+        )
+        {
+            if (rest.Items is not
+                [
+                Expr.Binary
+                {
+                    Operator: ErlangOperators.OrElse or ErlangOperators.AndAlso,
+                    Left: Expr.Call { Arguments: [Expr.Fun { SelfName: null } first, Expr.Variable leftValue] } left,
+                    Right: Expr.Call { Arguments: [Expr.Fun { SelfName: null } second, Expr.Variable rightValue] } right
+                } choice
+                ]
+                || leftValue.Name != input || rightValue.Name != input
+                || !owner.HasBooleanCallResult(left, entries.ContainsKey((left.Function, left.Arguments.Count)))
+                || !TryResolveOrdinaryCallTarget(left, out string? leftModule) || leftModule is null
+                || !TryResolveOrdinaryCallTarget(right, out string? rightModule)
+                || rightModule is null or ErlangModuleNames.Module
+                || IsTrappingTailBif(rightModule, right.Function, right.Arguments.Count))
+            {
+                return false;
+            }
+
+            var scope = variables.Keys.Append(input).Select(name => (Erlang.Pattern)new Pattern.Variable(name)).ToArray();
+            if (ReadUsedEntryParameters(new Clause(scope, null, first)) is not { } firstUses
+                || ReadUsedEntryParameters(new Clause(scope, null, second)) is not { } secondUses
+                || firstUses.Contains(input) || secondUses.Contains(input))
+            {
+                return false;
+            }
+
+            // The first closure consumes its captures before the result is
+            // saved. A slot still captured by the other arm cannot be reused.
+            int retired = firstUses.Where(name => !secondUses.Contains(name))
+                .Select(name => variables[name]).DefaultIfEmpty(-1).Min();
+            if (retired < 0)
+            {
+                return false;
+            }
+
+            owner.EmitClosureAllocation(firstUses.Count, 1, 1);
+            EmitGeneralClosure(first, heapChecked: true, destination: 1);
+            owner.MoveRegister(
+                XRegisterTag,
+                0,
+                YRegisterTag,
+                retired
+            );
+            owner.Op(Swap, XRegisterTag, 0);
+            owner.Operand(XRegisterTag, 1);
+            owner.EmitCallLine(left, previous);
+            Call(leftModule, left.Function, left.Arguments.Count);
+
+            // The left call has a boolean success type. Exceptions still
+            // escape from the original call site. Return the short-circuit
+            // value unchanged, materializing the other closure only on demand.
+            int evaluateRight = Label();
+            string shortCircuit = choice.Operator == ErlangOperators.OrElse ? ErlangBooleanAtoms.True : ErlangBooleanAtoms.False;
+            owner.EmitAtomTest(0, shortCircuit, evaluateRight);
+            owner.EmitFrameReturn(frameSize);
+            Mark(evaluateRight);
+            EmitGeneralClosure(second);
+            owner.MoveRegister(
+                YRegisterTag,
+                retired,
+                XRegisterTag,
+                1
+            );
+            EmitPreparedFrameTail(
+                new EntryCall(
+                    right,
+                    rightModule,
+                    [],
+                    []
+                ),
+                CallLocation(left, previous),
+                frameSize
+            );
 
             return true;
         }
@@ -113,7 +265,7 @@ internal sealed partial class BeamModuleCompiler
                     {
                         Fields:
                         [
-                        { Key: Expr.Literal { Value: Atom field }, Value: Pattern.Literal { Value: Atom expected } }
+                            { Key: Expr.Literal { Value: Atom field }, Value: Pattern.Literal { Value: Atom expected } }
                         ]
                     } || binding.Name == VariableScopeNames.Wildcard)
                 {

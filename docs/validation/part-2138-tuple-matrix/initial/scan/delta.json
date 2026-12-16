@@ -1,0 +1,29 @@
+{
+  "sys_core_bsm": {
+    "total": 10,
+    "equal": 10,
+    "old": 2,
+    "gained": [
+      "'-bsm_reorder_1/2-lc$^0/1-0-'/2",
+      "bsm_leftmost_1/2",
+      "bsm_leftmost_2/4",
+      "bsm_reorder/1",
+      "bsm_reorder_1/2",
+      "function/1",
+      "module/2",
+      "move_from_col/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-bsm_reorder_1/2-lc$^0/1-0-'/2",
+      "bsm_leftmost/1",
+      "bsm_leftmost_1/2",
+      "bsm_leftmost_2/4",
+      "bsm_reorder/1",
+      "bsm_reorder_1/2",
+      "function/1",
+      "module/2",
+      "move_from_col/2"
+    ]
+  }
+}

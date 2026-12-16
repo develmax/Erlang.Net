@@ -311,7 +311,8 @@ internal sealed partial class BeamModuleCompiler
                 command,
                 2,
                 validateOnly: true,
-                preparedTupleOverload: true
+                preparedTupleOverload: true,
+                preparedTupleSetter: command.Clauses[0].Body is Expr.Sequence { Items.Count: 2 }
             );
 
         private bool EmitTupleCommand(FunctionDefinition command, int failure) =>
@@ -319,7 +320,8 @@ internal sealed partial class BeamModuleCompiler
                 command,
                 2,
                 functionFailure: failure,
-                preparedTupleOverload: true
+                preparedTupleOverload: true,
+                preparedTupleSetter: command.Clauses[0].Body is Expr.Sequence { Items.Count: 2 }
             );
 
         private bool TryEmitWxClassUnionTupleOverload(FunctionDefinition function, Clause first, Clause second)

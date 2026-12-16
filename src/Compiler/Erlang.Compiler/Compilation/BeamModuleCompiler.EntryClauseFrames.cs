@@ -15,7 +15,8 @@ internal sealed partial class BeamModuleCompiler
                 return false;
             }
 
-            if (TryEmitPlannedProjectedEntry(function, functionInfo)
+            if (TryEmitCheckedConsEffectLoop(function, functionInfo)
+                || TryEmitPlannedProjectedEntry(function, functionInfo)
                 || TryEmitOrderedPairDistanceSelection(function, functionInfo)
                 || TryEmitClosedSignalCounterLoop(function)
                 || TryEmitBoundedListPredicate(function)
@@ -918,7 +919,20 @@ internal sealed partial class BeamModuleCompiler
                             && arms.All(arm => arm.Equalities.Count == 0 && arm.TailCall is
                             { ConstructedArgument: null, FunctionArgument: null, RegisterConstructions: null })
                             && HasIndependentLeadingTailCalls(arms.Select(arm => arm.TailCall!));
-                        if (independentDynamicFallback || branches.Skip(dispatchedCount).Any(branch => branch.Clause.Guard is not null))
+                        // v3_kernel orders disjoint atom constructors by term order.
+                        // Constant bindings before a tail call leave that partition
+                        // unchanged. The SSA successor walk visits it in reverse.
+                        bool constantTailBodies = !hasFallback && arms[0].Literals[0].Value is Atom
+                            && arms.All(arm => arm.Equalities.Count == 0)
+                            && sourceFunction.Clauses.All(row =>
+                                row.Body is Expr.Sequence { Items: [Expr.Match, .., Expr.Call { DynamicRemote: false }] } body
+                                && body.Items.SkipLast(1).All(item => item is Expr.Match
+                                {
+                                    Pattern: Erlang.Pattern.Variable,
+                                    Value: var value
+                                } && AttributeLiteral.TryNormalizeConstant(value, out _)));
+                        if (constantTailBodies || independentDynamicFallback
+                            || branches.Skip(dispatchedCount).Any(branch => branch.Clause.Guard is not null))
                         {
                             sorted.Reverse().ToArray().CopyTo(order, 0);
                         }
@@ -1721,7 +1735,8 @@ internal sealed partial class BeamModuleCompiler
 
                         owner.Op(IsNil, LabelTag, failure);
                         if (reuseMixedTail && mixedPrefix is { } sharedList && branch >= sharedList.Count
-                            && index != sharedList.Input && HasProperListEntry(sourceFunction, index, followForwarding: true))
+                            && index != sharedList.Input && HasProperListEntry(sourceFunction, index, followForwarding: true)
+                            || branch == 0 && HasGuardedListCapture(sourceFunction, index))
                         {
                             owner.EmitTypedRegister(index, ProperListTypeBits);
                         }
@@ -2409,16 +2424,15 @@ internal sealed partial class BeamModuleCompiler
             bool ReadNonemptyList(Pattern pattern)
             {
                 if (pattern is AliasPattern alias
-                    && TryReadPatternAlias(alias, out var aliasName, out var shape)
-                    && shape is Pattern.List { Items: [Pattern.Variable aliasHead], Tail: Pattern.Variable aliasTail })
+                    && TryReadPatternAlias(alias, out var aliasName, out var shape))
                 {
-                    // The alias is a fresh binding on the cons arm. Nil and cons remain
-                    // disjoint, and the branch still emits its original alias.
-                    return Add(aliasName) && Add(aliasHead) && Add(aliasTail);
+                    return Add(aliasName) && ReadNonemptyList(shape);
                 }
 
-                return pattern is Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }
-                    && Add(head) && Add(tail);
+                // Constructor dispatch puts cons ahead of nil. A checked tuple
+                // in the head does not change the outer constructor or its retry.
+                return pattern is Pattern.List { Items: [var head], Tail: Pattern.Variable tail }
+                    && (head is Pattern.Literal || ReadNonemptyParameter(head)) && Add(tail);
             }
 
             bool ReadNonemptyParameter(Pattern pattern) => pattern switch

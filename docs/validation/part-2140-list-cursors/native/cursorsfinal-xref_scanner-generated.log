@@ -1,0 +1,13 @@
+[{'$end',8388608}]
+[{atom,1,a},{'$end',8388608}]
+[{edge,1,{constant,unknown,edge,{a,b}}},{'$end',8388608}]
+[{atom,1,a},{'->',1},{'$end',8388608}]
+[{edge,1,{constant,unknown,edge,{a,b}}},{'$end',8388608}]
+[{vertex,1,{constant,'Fun',vertex,{a,b,1}}},{'$end',8388608}]
+[{vertex,1,{constant,'Fun',vertex,{a,b,1}}},{'->',1},{atom,1,a},{':',1},{atom,1,b},{'$end',8388608}]
+[{edge,1,{constant,'Fun',edge,{{a,b,1},{c,d,2}}}},{'$end',8388608}]
+[{vertex,1,{constant,'Fun',vertex,{a,b,2}}},{'$end',8388608}]
+[{edge,1,{constant,'Fun',edge,{{a,b,2},{c,d,3}}}},{'$end',8388608}]
+[{var,1,'V'},{':=',1},{var,1,'F'},{'|||',1},{var,1,'_'},{'$end',8388608}]
+[{integer,1,-1},{'$end',8388608}]
+ok xref_scanner

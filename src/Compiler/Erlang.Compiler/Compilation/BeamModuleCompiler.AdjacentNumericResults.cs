@@ -113,6 +113,8 @@ internal sealed partial class BeamModuleCompiler
         int producer = -1;
         bool opaqueX0 = false;
         int localResultType = 0;
+        var widthSelections = widthSelectedClosures.Select(label => MapEmittedLabel(label)).ToHashSet();
+        bool widthSelected = false;
         var localResult = new BeamOperand(BeamOperandParameters.X, 0);
         BeamOperand? sizeResult = null;
         long? sizeLowerBound = null;
@@ -131,6 +133,12 @@ internal sealed partial class BeamModuleCompiler
             if (instruction.Definition.Opcode == Line)
             {
                 continue;
+            }
+
+            if (instruction.Definition.Opcode == FunctionInfo)
+            {
+                widthSelected = index + 1 < body.Count && body[index + 1] is { Definition.Opcode: Label, Operands: [var entryLabel] }
+                    && widthSelections.Contains((int)entryLabel.Value);
             }
 
             int before = copied;
@@ -221,7 +229,7 @@ internal sealed partial class BeamModuleCompiler
                     IntegerTypeBits
                 );
             }
-            else if (localResultType == LocalAtomOrTupleType
+            else if (!widthSelected && localResultType == LocalAtomOrTupleType
                 && instruction is { Definition.Opcode: IsTuple, Operands: [_, var input] }
                 && IsBareX0(input))
             {

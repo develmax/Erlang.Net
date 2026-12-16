@@ -1,0 +1,70 @@
+[
+  {
+    "Module": "edoc_run",
+    "Image": "original",
+    "Sha256": "AD7A583E302CA8EEDAC36F954C4CCD1973E6E0507121911CD12917A66EC703A3",
+    "Seconds": 0.1796033,
+    "Exit": 0,
+    "Output": "8A3A3BFB9AEA21AEF1A9FE614E1EF842532455E11C6D0DEE3454F4990730D5DA"
+  },
+  {
+    "Module": "edoc_run",
+    "Image": "generated",
+    "Sha256": "AD7A583E302CA8EEDAC36F954C4CCD1973E6E0507121911CD12917A66EC703A3",
+    "Seconds": 0.2016162,
+    "Exit": 0,
+    "Output": "8A3A3BFB9AEA21AEF1A9FE614E1EF842532455E11C6D0DEE3454F4990730D5DA"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=inet_hosts,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "{error,formerr}=M:gethostbyname(42),{error,formerr}=M:gethostbyname(x,42),",
+  {
+    "Module": "inet_hosts",
+    "Image": "original",
+    "Sha256": "B7D360CCE413CE5B61368C48A6867EF5647094B94434A0BEB4595E5EF3C5AA67",
+    "Seconds": 0.3612427,
+    "Exit": 1,
+    "Output": "A0483D9FBE81CD16ED2A73B7F247890193CA4FD0360A28BE1DDBF0F04434B46A"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=inet_hosts,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "{error,formerr}=M:gethostbyname(42),{error,formerr}=M:gethostbyname(x,42),",
+  {
+    "Module": "inet_hosts",
+    "Image": "generated",
+    "Sha256": "1EF3C65EBDAFDE8490E6F299C4C3823B6982036A24EB698F2EED6EEF4ACE4221",
+    "Seconds": 0.3326241,
+    "Exit": 1,
+    "Output": "A0483D9FBE81CD16ED2A73B7F247890193CA4FD0360A28BE1DDBF0F04434B46A"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=xmerl_simple,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "{[{doc,[{a,\"v\"}],[{tag,[],[]},\"end\"]}],[]}=M:string(\"<doc a='v'><tag/>end</doc>\",[]),",
+  {
+    "Module": "xmerl_simple",
+    "Image": "original",
+    "Sha256": "15F93C1CF5F1D7B8A47E8E09D91DEF0E6EF3DFB6DB229046E3BFE2A1E6686F2F",
+    "Seconds": 0.3469715,
+    "Exit": 1,
+    "Output": "EB219C2A2D444FCB5B73A139B88A02824B30C508BDC010F5B2499BB4B5489907"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=xmerl_simple,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "{[{doc,[{a,\"v\"}],[{tag,[],[]},\"end\"]}],[]}=M:string(\"<doc a='v'><tag/>end</doc>\",[]),",
+  {
+    "Module": "xmerl_simple",
+    "Image": "generated",
+    "Sha256": "77021983C36B6F87BE1FD19D7EB9AAA3F22D02485596044983AD579E2032C0DF",
+    "Seconds": 0.3277093,
+    "Exit": 1,
+    "Output": "EB219C2A2D444FCB5B73A139B88A02824B30C508BDC010F5B2499BB4B5489907"
+  }
+]

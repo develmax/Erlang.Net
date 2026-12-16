@@ -1,0 +1,16 @@
+[{typereference,1,'Demo'},
+ {'::=',1},
+ {'BEGIN',1},
+ {identifier,2,'alpha-val'},
+ {'INTEGER',2},
+ {'::=',2},
+ {number,2,-17},
+ {typereference,3,'A'},
+ {'::=',3},
+ {hstring,3,"AF"},
+ {typereference,5,'Bits'},
+ {'::=',5},
+ {bstring,5,"00111"},
+ {'END',6},
+ {'$end',7}]
+ok asn1ct_tok

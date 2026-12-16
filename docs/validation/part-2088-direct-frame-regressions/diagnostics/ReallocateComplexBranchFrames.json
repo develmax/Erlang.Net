@@ -1,0 +1,49 @@
+{
+  "Partial": true,
+  "SelectedCount": 6,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+    "compiler/beam/rebuild-installed-otp-release-images",
+    "compiler/beam/retains-two-required-sized-string-reads",
+    "compiler/beam/rooted-call-arithmetic-corridors",
+    "compiler/beam/validated-call-value-registers",
+    "compiler/beam/whole-module-matches-otp"
+  ],
+  "Passed": 5,
+  "Failed": 1,
+  "Tests": [
+    {
+      "Name": "compiler/beam/whole-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 25681
+    },
+    {
+      "Name": "compiler/beam/validated-call-value-registers",
+      "Status": "Passed",
+      "Milliseconds": 30
+    },
+    {
+      "Name": "compiler/beam/rooted-call-arithmetic-corridors",
+      "Status": "Passed",
+      "Milliseconds": 18
+    },
+    {
+      "Name": "compiler/beam/checked-adjacent-call-result-preserves-record-failure",
+      "Status": "Failed",
+      "Error": "System.InvalidOperationException: The short badrecord exit and its line belong after the ordinary grouped entry arms.\r\n   at Erlang.Tests.BeamCheckedResultRecordContinuationChecks.VerifyInstructions(Byte[] beam) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamCheckedResultRecordContinuationChecks.cs:line 233\r\n   at Erlang.Tests.BeamCheckedResultRecordContinuationChecks.Run() in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Compiler\\Beam\\Frames\\BeamCheckedResultRecordContinuationChecks.cs:line 81\r\n   at Program.\u003CMain\u003E$(String[] args) in C:\\Users\\Maksim\\.codex\\worktrees\\beam-release-parity\\Erlang.Net\\tests\\Erlang.Tests\\Harness\\Program.cs:line 18421",
+      "Milliseconds": 77
+    },
+    {
+      "Name": "compiler/beam/retains-two-required-sized-string-reads",
+      "Status": "Passed",
+      "Milliseconds": 92
+    },
+    {
+      "Name": "compiler/beam/rebuild-installed-otp-release-images",
+      "Status": "Passed",
+      "Milliseconds": 16544
+    }
+  ]
+}

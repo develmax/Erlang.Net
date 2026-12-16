@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=snmpa_svbl,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{[],[]}=M:sort_varbindlist(ignore,[]),{[b,a],[2,1]}=M:sa_split([{a,1},{b,2}]),[{one,[{1,v}]}]=M:delete_org_index([{one,[{1,v,2},{1,w,3}]}]),{false,2}=M:col_to_orgindex(2,[]),4=M:col_to_orgindex(1,[{1,v,4}]),
+io:format("ok ~p~n",[M]),halt().

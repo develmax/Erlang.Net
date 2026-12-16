@@ -77,6 +77,7 @@ internal sealed partial class BeamModuleCompiler
             }
 
             var optionals = new List<OptionalDecode>();
+            (byte Test, Atom Tag, Term Absent)? guarded = null;
             for (int offset = 0; offset < optionalCount; offset++)
             {
                 if (items[index++] is not Expr.Match
@@ -86,18 +87,30 @@ internal sealed partial class BeamModuleCompiler
                     }
                     || tuple.Items[member++] is not Expr.Variable returnedOptional || returnedOptional.Name != optional.Name
                     || !DistinctBindings(optional, afterOptional)
-                    || !bound.Add(optional.Name) || !bound.Add(afterOptional.Name)
-                    || ReadOptionalDecode(
-                        decision,
-                        current,
-                        bound,
-                        allowRemote: true
-                    ) is not { Call.Convert: null } optionalDecode)
+                    || !bound.Add(optional.Name) || !bound.Add(afterOptional.Name))
                 {
                     return false;
                 }
 
-                optionals.Add(optionalDecode);
+                if (leading == 0 && optionalCount == 1
+                    && ReadGuardedOptionalHead(decision, current, bound) is { } marker)
+                {
+                    guarded = marker;
+                }
+                else if (ReadOptionalDecode(
+                    decision,
+                    current,
+                    bound,
+                    allowRemote: true
+                ) is { Call.Convert: null } optionalDecode)
+                {
+                    optionals.Add(optionalDecode);
+                }
+                else
+                {
+                    return false;
+                }
+
                 current = afterOptional.Name;
             }
 
@@ -132,7 +145,7 @@ internal sealed partial class BeamModuleCompiler
             var enumeration = prefix.Count == 1 ? prefix[0].Enumeration : null;
             var choices = enumeration is null ? [] : ScheduleIntegerChoices(enumeration);
             int enumeratedJoin = enumeration is null ? 0 : Label();
-            var labels = optionals.Select(_ => (Missing: Label(), Joined: Label())).ToArray();
+            var labels = Enumerable.Range(0, optionalCount).Select(_ => (Missing: Label(), Joined: Label())).ToArray();
             int extra = Label();
             int badSize = suffix[^1].Size is null ? 0 : Label();
             var range = suffix[0].Range;
@@ -194,7 +207,26 @@ internal sealed partial class BeamModuleCompiler
                 badMatches.Add((missing, source, field.Split));
             }
 
-            if (leading == 0)
+            if (guarded is { } tagged)
+            {
+                var branch = labels[0];
+                EmitProjectList(
+                    0,
+                    1,
+                    2,
+                    branch.Missing
+                );
+                EmitProjectionTest(tagged.Test, 1, branch.Missing);
+                EmitOwnedRecordHeap(3, 3);
+                EmitTaggedValue(tagged.Tag, 1, 0);
+                SaveOutgoingX(0, optionalSlot);
+                owner.MoveToX0(XRegisterTag, 2);
+                JumpTo(branch.Joined);
+                Mark(branch.Missing);
+                owner.EmitConstant(tagged.Absent, optionalSlot, YRegisterTag);
+                Mark(branch.Joined);
+            }
+            else if (leading == 0)
             {
                 owner.MoveRegister(
                     XRegisterTag,
@@ -281,7 +313,7 @@ internal sealed partial class BeamModuleCompiler
                 owner.Operand(YRegisterTag, result);
             }
 
-            for (int offset = 0; offset < optionals.Count; offset++)
+            for (int offset = 0; offset < optionalCount; offset++)
             {
                 owner.Operand(YRegisterTag, optionalSlot - offset);
             }
@@ -388,6 +420,44 @@ internal sealed partial class BeamModuleCompiler
                 owner.Operand(XRegisterTag, 0);
                 owner.Operand(YRegisterTag, tail);
             }
+        }
+
+        private (byte Test, Atom Tag, Term Absent)? ReadGuardedOptionalHead(
+            Expr.Case decision,
+            string current,
+            IReadOnlySet<string> bound
+        )
+        {
+            if (decision is not
+                {
+                    Value: Expr.Variable source,
+                    Clauses:
+                    [
+                    {
+                        Patterns: [Pattern.List { Items: [Pattern.Variable head], Tail: Pattern.Variable tail }],
+                        Guard: Expr.Call { Arguments: [Expr.Variable tested] } guard,
+                        Body: Expr.Tuple
+                        {
+                            Items: [Expr.Tuple { Items: [Expr.Literal { Value: Atom tag }, Expr.Variable wrapped] },
+                                    Expr.Variable rest]
+                        }
+                    },
+                    {
+                        Patterns: [var wildcard], Guard: null,
+                        Body: Expr.Tuple { Items: [var fallback, Expr.Variable original] }
+                    }
+                    ]
+                }
+                || source.Name != current || original.Name != current || !IsEffectWildcard(wildcard)
+                || !DistinctBindings(head, tail) || bound.Contains(head.Name) || bound.Contains(tail.Name)
+                || tested.Name != head.Name || wrapped.Name != head.Name || rest.Name != tail.Name
+                || !owner.ResolvesErlangBif(guard) || TypeGuardOpcode(guard) == 0
+                || !AttributeLiteral.TryNormalizeConstant(fallback, out Term absent))
+            {
+                return null;
+            }
+
+            return (TypeGuardOpcode(guard), tag, absent);
         }
 
         private static int CountLeadingRequiredFields(IReadOnlyList<Expr> items)

@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=reply_cases,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+offline=M:observe(down,x),{error,{case_clause,bad}}=Reason(fun()->M:observe(bad,x) end),self()!{lost,other},self()!{ok,value},value=M:observe(up,x),false=get(up),{lost,other}=receive X->X after 0->missing end,self()!{lost,up},gone=M:observe(up,y),true=get(up),hit=M:find([1,2],2),empty=M:find([1],2),self()!{ok,bad},timeout=M:open(up,x),{accept,unit,[a],data,go,[a,2]}=M:cycle(0,[a],data,skip),{reject,unit,[],x,abort,[5]}=M:cycle(4,[],x,{fail,abort}),{error,badarith}=Reason(fun()->M:cycle(bad,[],x,go) end),
+io:format("ok ~p~n",[M]),halt().

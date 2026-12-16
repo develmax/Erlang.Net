@@ -1,0 +1,30 @@
+{
+  "Partial": true,
+  "SelectedCount": 3,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+    "compiler/beam/protected-try-module-matches-otp",
+    "compiler/beam/proves-positive-octet-count-through-recursive-packing"
+  ],
+  "Passed": 3,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/beam/protected-try-module-matches-otp",
+      "Status": "Passed",
+      "Milliseconds": 11441
+    },
+    {
+      "Name": "compiler/beam/keeps-independent-x0-copy-after-dead-stack-slots",
+      "Status": "Passed",
+      "Milliseconds": 6316
+    },
+    {
+      "Name": "compiler/beam/proves-positive-octet-count-through-recursive-packing",
+      "Status": "Passed",
+      "Milliseconds": 172
+    }
+  ]
+}

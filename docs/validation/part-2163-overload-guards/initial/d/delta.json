@@ -1,0 +1,94 @@
+{
+  "wxImage": {
+    "total": 110,
+    "equal": 110,
+    "old": 104,
+    "gained": [
+      "create/3",
+      "create/4",
+      "new/2",
+      "new/3",
+      "saveFile/3",
+      "setOption/3"
+    ],
+    "lost": [],
+    "changed": [
+      "create/3",
+      "create/4",
+      "new/2",
+      "new/3",
+      "saveFile/3",
+      "setOption/3"
+    ]
+  },
+  "wxListCtrl": {
+    "total": 269,
+    "equal": 269,
+    "old": 261,
+    "gained": [
+      "'-create/3-fun-1-'/1",
+      "create/3",
+      "findItem/4",
+      "insertItem/3",
+      "insertItem/4",
+      "new/0",
+      "new/2",
+      "sortItems/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-create/3-fun-1-'/1",
+      "create/3",
+      "findItem/4",
+      "insertItem/3",
+      "insertItem/4",
+      "new/0",
+      "new/2",
+      "sortItems/2"
+    ]
+  },
+  "wxSizer": {
+    "total": 67,
+    "equal": 67,
+    "old": 60,
+    "gained": [
+      "add/3",
+      "insert/4",
+      "insert/5",
+      "prepend/3",
+      "replace/3",
+      "replace/4",
+      "show/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add/3",
+      "insert/4",
+      "insert/5",
+      "prepend/3",
+      "replace/3",
+      "replace/4",
+      "show/2"
+    ]
+  },
+  "wxWindow": {
+    "total": 230,
+    "equal": 230,
+    "old": 225,
+    "gained": [
+      "fromDIP/2",
+      "setClientSize/2",
+      "setSize/2",
+      "setSize/3",
+      "toDIP/2"
+    ],
+    "lost": [],
+    "changed": [
+      "fromDIP/2",
+      "setClientSize/2",
+      "setSize/2",
+      "setSize/3",
+      "toDIP/2"
+    ]
+  }
+}

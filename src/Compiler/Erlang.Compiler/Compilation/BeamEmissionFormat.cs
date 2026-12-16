@@ -64,6 +64,8 @@ internal static class BeamEmissionFormat
     internal const byte TailExternalCall = 78;
     internal const byte FloatMove = 96;
     internal const byte FloatConvert = 97;
+    internal const byte FloatAdd = 98;
+    internal const byte FloatSubtract = 99;
     internal const byte FloatMultiply = 100;
     internal const byte FloatDivide = 101;
     internal const byte LegacyMakeFun = 103;
@@ -87,6 +89,7 @@ internal static class BeamEmissionFormat
     internal const byte InitializeWritableBinary = 133;
     internal const byte TrimFrame = 136;
     internal const byte GetBinaryUtf8 = 138;
+    internal const byte SkipBinaryUtf8 = 139;
     internal const byte GetBinaryUtf16 = 140;
     internal const byte GetBinaryUtf32 = 142;
     internal const byte Line = 153;
@@ -97,6 +100,7 @@ internal static class BeamEmissionFormat
     internal const byte GetMapElements = 158;
     internal const byte IsTaggedTuple = 159;
     internal const byte BuildStacktrace = 160;
+    internal const byte RawRaise = 161;
     internal const byte GetHead = 162;
     internal const byte GetTail = 163;
     internal const byte PutTuple = 164;

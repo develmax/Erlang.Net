@@ -1,0 +1,7 @@
+[File]=init:get_plain_arguments(), M=tls_bloom_filter,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+F=M:new(3,65), false=M:contains(F,foo), G=M:add_elem(F,foo),true=M:contains(G,foo), H=M:rotate(G),true=M:contains(H,foo),false=M:contains(M:rotate(H),foo),
+function_clause=Reason(fun()->M:add_elem(#{},foo) end),function_clause=Reason(fun()->M:rotate(no) end),
+io:format("~w ok~n",[M]),halt().

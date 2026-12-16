@@ -1,0 +1,31 @@
+[
+  {
+    "Module": "ssh_app",
+    "Image": "original",
+    "Sha256": "4F6D49C2FE56ECD54915E09F6B9314D44047DA9E17F1E98D4D6836D5BE91181F",
+    "Seconds": 0.2771707,
+    "Exit": 0,
+    "Output": "2BA09FDFD1DB705A07AB09D34456E0FA26DFAA29E8EFFDA10E19FEA130F58C17"
+  },
+  "Error! Failed to eval: [File]=init:get_plain_arguments(),M=logger_backend,code:unstick_mod(M),",
+  "{module,M}=code:load_abs(filename:rootname(File)),",
+  "spawn(fun()->receive after 6000->halt(9) end end),",
+  "Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,",
+  "L=#{level=>info},ok=M:log_allowed(L,none,#{filter_default=>log}),ok=M:log_allowed(L,none,#{filters=>[{f,{fun(_,_) -> stop end,[]}}]}),ok=M:log_allowed(L,none,#{filters=>[{f,{fun(X,_) -> X end,[]}}]}),{error,{badkey,filter_default}}=Reason(fun()->M:log_allowed(L,none,#{}) end),",
+  {
+    "Module": "logger_backend",
+    "Image": "original",
+    "Sha256": "5640AF0AFA2F27D470F272FF8EF63DED5C70B128834891CC85DE458950BE59DF",
+    "Seconds": 0.3906673,
+    "Exit": 1,
+    "Output": "5331BDC0A0E393DF09C677FD336525CCDFC8EEA72FF0A6DF1E54A9AF4D05A169"
+  },
+  {
+    "Module": "etop_tr",
+    "Image": "original",
+    "Sha256": "454DC6DE72AA990245A19BF0DCFD1C961820DEEED9121C5E02777BFD1D12B02B",
+    "Seconds": 0.2719862,
+    "Exit": 0,
+    "Output": "5201A4230A20DC4BBF2435448E2DEB5D55E184D995CD55312FECCEA591D82256"
+  }
+]

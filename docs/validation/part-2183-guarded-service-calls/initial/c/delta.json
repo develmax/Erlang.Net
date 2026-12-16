@@ -1,0 +1,42 @@
+{
+  "httpd": {
+    "total": 33,
+    "equal": 33,
+    "old": 18,
+    "gained": [
+      "block/4",
+      "child_name/2",
+      "child_name2info/1",
+      "do_block/4",
+      "do_reload_config/2",
+      "do_serve/1",
+      "find_mime_types/1",
+      "httpd_ssl_wrapper/1",
+      "info/2",
+      "info/3",
+      "parse_ip_address/1",
+      "reload_config/2",
+      "serve_cli/0",
+      "service_info/1",
+      "stop_service/1"
+    ],
+    "lost": [],
+    "changed": [
+      "block/4",
+      "child_name/2",
+      "child_name2info/1",
+      "do_block/4",
+      "do_reload_config/2",
+      "do_serve/1",
+      "find_mime_types/1",
+      "httpd_ssl_wrapper/1",
+      "info/2",
+      "info/3",
+      "parse_ip_address/1",
+      "reload_config/2",
+      "serve_cli/0",
+      "service_info/1",
+      "stop_service/1"
+    ]
+  }
+}

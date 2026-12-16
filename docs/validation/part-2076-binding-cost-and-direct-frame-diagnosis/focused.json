@@ -1,0 +1,96 @@
+{
+  "Partial": true,
+  "SelectedCount": 14,
+  "TotalCount": 10718,
+  "Blocks": [],
+  "ExactCases": [
+    "compiler/beam/trimmed-closure-call-arguments",
+    "compiler/binding-and-repeat",
+    "compiler/bits-utf-binding-rollback",
+    "compiler/direct-evaluate-cancel-real-frame-retirement",
+    "compiler/direct-evaluate-off-actor-host-behavior-preserved",
+    "compiler/direct-evaluate-ordinary-roots-custom-pattern-host-return",
+    "compiler/direct-invoke-unregistered-definition-roots-host-function",
+    "compiler/direct-public-error-export-and-beam-validation-precedence",
+    "compiler/if/unsafe-rematch",
+    "compiler/list-fun-map",
+    "compiler/map-closure-captured-key",
+    "compiler/map-closure-key-value-shadow",
+    "compiler/map-sibling-binding-key-diagnostic",
+    "compiler/single-assignment-mismatch"
+  ],
+  "Passed": 14,
+  "Failed": 0,
+  "Tests": [
+    {
+      "Name": "compiler/list-fun-map",
+      "Status": "Passed",
+      "Milliseconds": 1399
+    },
+    {
+      "Name": "compiler/binding-and-repeat",
+      "Status": "Passed",
+      "Milliseconds": 110
+    },
+    {
+      "Name": "compiler/single-assignment-mismatch",
+      "Status": "Passed",
+      "Milliseconds": 97
+    },
+    {
+      "Name": "compiler/map-sibling-binding-key-diagnostic",
+      "Status": "Passed",
+      "Milliseconds": 5
+    },
+    {
+      "Name": "compiler/map-closure-captured-key",
+      "Status": "Passed",
+      "Milliseconds": 237
+    },
+    {
+      "Name": "compiler/map-closure-key-value-shadow",
+      "Status": "Passed",
+      "Milliseconds": 111
+    },
+    {
+      "Name": "compiler/bits-utf-binding-rollback",
+      "Status": "Passed",
+      "Milliseconds": 161
+    },
+    {
+      "Name": "compiler/if/unsafe-rematch",
+      "Status": "Passed",
+      "Milliseconds": 1
+    },
+    {
+      "Name": "compiler/beam/trimmed-closure-call-arguments",
+      "Status": "Passed",
+      "Milliseconds": 127
+    },
+    {
+      "Name": "compiler/direct-evaluate-ordinary-roots-custom-pattern-host-return",
+      "Status": "Passed",
+      "Milliseconds": 253
+    },
+    {
+      "Name": "compiler/direct-invoke-unregistered-definition-roots-host-function",
+      "Status": "Passed",
+      "Milliseconds": 302
+    },
+    {
+      "Name": "compiler/direct-public-error-export-and-beam-validation-precedence",
+      "Status": "Passed",
+      "Milliseconds": 209
+    },
+    {
+      "Name": "compiler/direct-evaluate-cancel-real-frame-retirement",
+      "Status": "Passed",
+      "Milliseconds": 203
+    },
+    {
+      "Name": "compiler/direct-evaluate-off-actor-host-behavior-preserved",
+      "Status": "Passed",
+      "Milliseconds": 119
+    }
+  ]
+}

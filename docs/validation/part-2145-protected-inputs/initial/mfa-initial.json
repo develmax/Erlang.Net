@@ -1,0 +1,58 @@
+{
+  "Passed": false,
+  "Scope": "EARLY_CURRENT_MFA_AND_NATIVE_RAW_BINDINGS_ONLY",
+  "Mfa": {
+    "Passed": false,
+    "Scope": "EARLY_RAW_SOURCE_AND_EVIDENCE_BINDINGS_ONLY",
+    "VerifiedSourceFiles": 2269,
+    "AllSourceEvidenceRows": 5058,
+    "UniqueRawFiles": 2457,
+    "Failures": [
+      {
+        "Label": "VerifiedSourceFiles[70]",
+        "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/Expr.cs",
+        "Expected": "327C9FA278B8FB86082864547FE8818ADA8A1B7056A23F239D95ED6D8E15567C",
+        "Actual": "7B14FBDD2012775A76016ABC8AD7A5044EB4C7FBB2417E27D03A608A5FCAFC82"
+      },
+      {
+        "Label": "VerifiedSourceFiles[88]",
+        "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
+        "Expected": "6D8E1E380ADEBD638AF3CA339473F15133F465DBB9280CC12CEC894D847BAE21",
+        "Actual": "206C26E063A8A6187A407A8159EE9A8AE4A060ECD454622A142549D7766152BC"
+      }
+    ],
+    "RawBytesOnly": true,
+    "TextNormalizationPerformed": false,
+    "ClassificationOrRegistryValidationPerformed": false,
+    "FullReadinessReplaced": false,
+    "BuildSdkOrProductVmExecuted": false
+  },
+  "Native": {
+    "Passed": true,
+    "AllSourceEvidenceRows": 342,
+    "UniqueRawFiles": 313,
+    "CurrentBoundSourceFiles": 295,
+    "Failures": [],
+    "HistoricalSourceEquivalenceValidatedAsCurrent": false
+  },
+  "AllSourceEvidenceRows": 5400,
+  "Failures": [
+    {
+      "Label": "VerifiedSourceFiles[70]",
+      "Path": "src/Compiler/Erlang.Compiler/Syntax/Ast/Expr.cs",
+      "Expected": "327C9FA278B8FB86082864547FE8818ADA8A1B7056A23F239D95ED6D8E15567C",
+      "Actual": "7B14FBDD2012775A76016ABC8AD7A5044EB4C7FBB2417E27D03A608A5FCAFC82"
+    },
+    {
+      "Label": "VerifiedSourceFiles[88]",
+      "Path": "src/Compiler/Erlang.Compiler/Syntax/Parser.cs",
+      "Expected": "6D8E1E380ADEBD638AF3CA339473F15133F465DBB9280CC12CEC894D847BAE21",
+      "Actual": "206C26E063A8A6187A407A8159EE9A8AE4A060ECD454622A142549D7766152BC"
+    }
+  ],
+  "RawBytesOnly": true,
+  "TextNormalizationPerformed": false,
+  "ClassificationOrRegistryValidationPerformed": false,
+  "FullReadinessReplaced": false,
+  "BuildSdkOrProductVmExecuted": false
+}

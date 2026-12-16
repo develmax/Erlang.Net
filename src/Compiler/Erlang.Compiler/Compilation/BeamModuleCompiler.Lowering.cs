@@ -509,7 +509,8 @@ internal sealed partial class BeamModuleCompiler
         int failure = functionInfo ?? nextLabel++;
 
         instructions.WriteByte(SelectValue);
-        if (selectorType != 0 && branches.All(branch => branch.Key is Atom))
+        if (selectorType != 0 && branches.All(branch => branch.Key is Atom)
+            || selectorType == NumberTypeBits && branches.All(branch => branch.Key is Integer))
         {
             EmitTypedRegister(0, selectorType);
         }

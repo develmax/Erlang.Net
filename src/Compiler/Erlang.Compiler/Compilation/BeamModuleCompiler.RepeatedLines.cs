@@ -41,6 +41,12 @@ internal sealed partial class BeamModuleCompiler
         return reordered ? RebuildLineTable(code.ToArray(), labelCount) : null;
     }
 
+    private static bool EmbedsSourceLocation(BeamInstruction next) =>
+        IsTrimBlockBif(next)
+        || next.Definition.Opcode is Allocate or AllocateHeap or TestHeap or Move or PutList or PutTuple
+            or GetTupleElement or GetHead or GetTail or RemoveMessage or FloatMove or FloatConvert or Swap or MakeFun
+        || next.Definition.Opcode is PutMapAssoc or PutMapExact && next.Operands[0].Kind == BeamOperandParameters.Failure;
+
     private ReadOnlyMemory<byte> RemoveRepeatedLines(ReadOnlyMemory<byte> code, int labelCount) =>
         RemoveRepeatedCodeLocations(code, labelCount, removeCallLocations: true);
 
@@ -104,6 +110,17 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
+            // beam_block embeds lines that precede block instructions.
+            // beam_jump adds the label's incoming exception scopes only to
+            // lines still outside the block. beam_z compares the annotated
+            // locations before beam_asm drops the scope from the line table.
+            var targets = hasHandler
+                ? body.Skip(start).Take(end - start).SelectMany(instruction => instruction.Operands)
+                    .Where(operand => operand.Kind == BeamOperandParameters.Label)
+                    .Select(operand => operand.Value).ToHashSet()
+                : null;
+            bool hasScope = false;
+            bool previousScoped = false;
             int? previousLine = null;
             for (int index = start; index < end; index++)
             {
@@ -112,6 +129,10 @@ internal sealed partial class BeamModuleCompiler
                 if (opcode is DebugLine or ExecutableLine || hasHandler && opcode is Label or FunctionInfo)
                 {
                     previousLine = null;
+                    if (opcode == Label)
+                    {
+                        hasScope = targets?.Contains(instruction.Operands[0].Value) == true;
+                    }
                 }
                 else if (opcode == Line)
                 {
@@ -121,7 +142,8 @@ internal sealed partial class BeamModuleCompiler
                         || removeCallLocations && !hasHandler && !hasExecutionMarkers && index + 1 < end
                             && (body[index + 1].Definition.Opcode is TailLocalCall or TailLocalCallWithFrame
                                 || safeImports.Count > 0 && CanDropSafeCallLine(body, index + 1, safeImports));
-                    if (redundantCallLine || (removeCallLocations || !hasHandler) && line == previousLine)
+                    bool scoped = hasScope && index + 1 < end && !EmbedsSourceLocation(body[index + 1]);
+                    if (redundantCallLine || (removeCallLocations || !hasHandler) && line == previousLine && scoped == previousScoped)
                     {
                         output.Write(code.Span[copied..instruction.Offset]);
                         copied = body[index + 1].Offset;
@@ -132,6 +154,7 @@ internal sealed partial class BeamModuleCompiler
                     if (!redundantCallLine)
                     {
                         previousLine = line;
+                        previousScoped = scoped;
                     }
                 }
             }

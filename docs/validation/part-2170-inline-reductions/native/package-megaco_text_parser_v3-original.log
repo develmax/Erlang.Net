@@ -1,0 +1,15 @@
+[{returned,{error,{999999,megaco_text_parser_v3,
+                   ["syntax error before: ",[]]}}},
+ {returned,{error,{999999,megaco_text_parser_v3,
+                   ["syntax error before: ",[]]}}},
+ {returned,{error,{2,megaco_text_parser_v3,
+                   ["syntax error before: ","unknown_symbol"]}}},
+ {returned,{error,{1,megaco_text_parser_v3,["syntax error before: ","a"]}}},
+ {error,badarg}]
+[{returned,{error,{2,megaco_text_parser_v3,["syntax error before: ",[]]}}},
+ {returned,{error,failed}},
+ {error,{case_clause,bad_reply}},
+ {returned,{error,{1,megaco_text_parser_v3,thrown}}},
+ {error,raised},
+ {returned,"bad"}]
+ok megaco_text_parser_v3

@@ -4,6 +4,56 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    // An SSA projection that is replaced along a guarded path does not
+    // contribute the same SSA definition to all first scan points. A later
+    // copy into its physical register must not count as an entry copy.
+    private static bool HasGuardedProjectionReplacement(
+        IReadOnlyList<BeamInstruction> body,
+        int index,
+        BeamOperand slot
+    )
+    {
+        if (slot.Kind != BeamOperandParameters.Y
+            || body[index].Definition.Opcode is not (GetList or GetHead or GetTail or GetTupleElement))
+        {
+            return false;
+        }
+
+        bool guardedUse = false;
+        for (int next = index + 1; next < body.Count; next++)
+        {
+            var instruction = body[next];
+            byte opcode = instruction.Definition.Opcode;
+            if (opcode == Line)
+            {
+                continue;
+            }
+
+            if (IsEntryFramePredicate(opcode))
+            {
+                guardedUse |= instruction.Operands.Any(IsProjection);
+
+                continue;
+            }
+
+            if (opcode == Move)
+            {
+                if (IsProjection(instruction.Operands[1]))
+                {
+                    return guardedUse && !IsProjection(instruction.Operands[0]);
+                }
+
+                continue;
+            }
+
+            break;
+        }
+
+        return false;
+
+        bool IsProjection(BeamOperand operand) => operand.Kind == BeamOperandParameters.Y && operand.Value == slot.Value;
+    }
+
     private byte[]? EliminateOverwrittenProjectionInitializations(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !code.Span.Contains(InitYRegisters)
@@ -53,10 +103,13 @@ internal sealed partial class BeamModuleCompiler
                 }
 
                 int destination = StackWriteOperand(instruction);
-                Write(instruction.Operands[destination], opcode != Move);
+                Write(
+                    instruction.Operands[destination],
+                    opcode != Move && !HasGuardedProjectionReplacement(body, next, instruction.Operands[destination])
+                );
                 if (opcode == GetList)
                 {
-                    Write(instruction.Operands[2], projection: true);
+                    Write(instruction.Operands[2], !HasGuardedProjectionReplacement(body, next, instruction.Operands[2]));
                 }
             }
 

@@ -50,7 +50,11 @@ internal static class BeamSourceForms
             // diameter_exprecs inserts its forms before the first original function.
             // The executable entry inherits that file and the generated function's first clause line.
             string? generatedFile = lines.Count > 0 ? lines[0].File : null;
-            lines.InsertRange(0, module.DiameterAccessorLines.Select(line => new BeamSourceLocation(generatedFile, line + 1)));
+            lines.InsertRange(
+                0,
+                module.DiameterAccessorLines.Select((line, index) =>
+                new BeamSourceLocation(generatedFile, DiameterRecordSourceTransform.FirstClauseLine(line, module.Functions[index])))
+            );
         }
 
         if (module.HasGeneratedEunitTest)

@@ -225,6 +225,20 @@ public static partial class CodeGeneration
             throw new NotSupportedException(BeamEmissionFormat.Unsupported);
         }
 
+        // v3_core:module/2 runs before closure lifting. Without a -nifs
+        // declaration a static load_nif/2 call marks every top-level Core
+        // definition, including the predefined module functions. An explicit
+        // empty declaration suppresses this fallback.
+        if (module.DeclaredNifs is null && functions.Any(function =>
+            LocalFunctionEntries.ClauseExpressions(function.Clauses).SelectMany(LocalFunctionEntries.Walk)
+                .Any(node => node is Expr.Call
+                {
+                    DynamicRemote: false, Module: ErlangModuleNames.Module, Function: SourceLoadNifNames.Function, Arguments.Count: 2
+                })))
+        {
+            module = module with { DeclaredNifs = module.Functions.Select(item => (item.Name, item.Arity)).ToArray() };
+        }
+
         var lines = BeamSourceForms.FunctionLines(tokens, module);
         var profileInlining = BeamReleaseLeafInliningPlan.Read(module, buildProfile);
         bool automaticInlining = module.AutomaticInlining && !profileInlining.SuppressAutomatic
@@ -256,17 +270,21 @@ public static partial class CodeGeneration
         {
             functions = BeamImmediateEffectClosures.Inline(functions);
         }
-        if (module.HasResolvedDiameterRecordTransform)
+        // As in sys_core_fold and beam_clean, start at public entries and
+        // keep edges through both direct calls and local fun references.
+        // A dynamic remote dispatch cannot reach a private local definition.
+        // Keep the conservative opaque-dispatch check for transformed code.
+        if (module.HasResolvedDiameterRecordTransform || coreMapCallsEnabled && !module.DisableModuleOptimization)
         {
             (functions, lines) = BeamSourceReachability.Retain(
                 functions,
                 lines,
-                IsTransformedRoot,
-                module.Name
+                IsEmissionRoot,
+                module.HasResolvedDiameterRecordTransform ? module.Name : null
             );
         }
 
-        bool IsTransformedRoot(FunctionDefinition function)
+        bool IsEmissionRoot(FunctionDefinition function)
         {
             var signature = (function.Name, function.Arity);
 

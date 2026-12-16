@@ -1,0 +1,11 @@
+{test,is_tagged_tuple,{f,25},[{x,1},5,{atom,xmerl_sax_old_dom_state}]}
+{allocate,1,2}
+{move,{x,1},{y,0}}
+{get_tuple_element,{x,1},3,{x,2}}
+{move,{integer,1},{x,1}}
+{line,[{location,[120,109,101,114,108,95,115,97,120,95,111,108,100,95,100,111,109,46,101,114,108],239}]}
+{call_ext,3,{extfunc,lists,keydelete,3}}
+{test_heap,6,1}
+{update_record,{atom,reuse},5,{tr,{y,0},{t_tuple,0,false,#{}}},{x,0},{list,[4,{x,0}]}}
+{deallocate,1}
+return

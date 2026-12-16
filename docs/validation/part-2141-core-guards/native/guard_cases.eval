@@ -1,0 +1,13 @@
+[File]=init:get_plain_arguments(),M=guard_cases,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{{tag,"[testc] tail"},[foo]}=M:series(tail),{{tag,"[testc] extra"},[foo]}=M:raw("extra"),
+done=M:ending(why,ctx),[{a,b,3},ctx,Self,why]=erase(log),Self=self(),
+[{one,true},{two,false},{three,true}]=M:flags(18),
+[{one,false},{two,false},{three,true}]=M:no_fold(2),
+{error,badarith}=Reason(fun()->M:flags(abc) end),
+{ok,{state,"id",{a,b,[ok]}}}=M:read([id,{a,b,[old]}]),
+{ok,{state,"id",{a,b,[]}}}=M:read([id,{a,b,[]}]),
+{error,function_clause}=Reason(fun()->M:read([id|bad]) end),
+io:format("ok ~p~n",[M]),halt().

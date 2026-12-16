@@ -1,0 +1,9 @@
+[File]=init:get_plain_arguments(),M=list_pair,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{row,[{a,1}],[1],[[2,1]]}=M:update({enter,a,[1,2]},{row,[],[],[]}),
+{row,[{b,4}],[1,5,6],[[]]}=M:update({enter,b,[]},{row,[],[4,6],[]}),
+{error,{case_clause,bad}}=Reason(fun()->M:update({enter,b,[]},{row,[],bad,[]}) end),
+{error,badarith}=Reason(fun()->M:update({enter,b,[]},{row,[],[bad],[]}) end),
+io:format("ok ~p~n",[M]),halt().

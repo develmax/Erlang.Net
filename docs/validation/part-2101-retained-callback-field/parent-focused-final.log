@@ -1,0 +1,5 @@
+{"Partial":true,"SelectedCount":1,"TotalCount":10718}
+FAIL compiler/beam/retains-entry-tuple-across-producer: System.InvalidOperationException: The checked entry tuple was not retained across the producer.
+   at Erlang.Tests.BeamRetainedTupleConstructionChecks.Run()
+   at Program.<Main>$(String[] args)
+0/1 passed

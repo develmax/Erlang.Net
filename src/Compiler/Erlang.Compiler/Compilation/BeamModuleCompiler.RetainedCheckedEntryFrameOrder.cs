@@ -6,7 +6,7 @@ internal sealed partial class BeamModuleCompiler
 {
     private byte[]? OrderRetainedCheckedEntryFrameSlots(ReadOnlyMemory<byte> code, int labelCount)
     {
-        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsTaggedTuple)
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsTaggedTuple) && !code.Span.Contains(GetList)
             || DecodeLateAtomicProjectionSlots(code, labelCount) is not { } decoded)
         {
             return null;
@@ -19,18 +19,20 @@ internal sealed partial class BeamModuleCompiler
         {
             if (body[info] is not { Definition.Opcode: FunctionInfo, Operands: [_, _, var arguments] }
                 || arguments.Value < 2 || arguments.Value >= BeamOperandParameters.MaximumRegister
-                || ReadRetainedCheckedEntryFrame(body, info, (int)arguments.Value) is not { } layout)
+                || (ReadListProjectionFrame(body, info, (int)arguments.Value)
+                    ?? ReadRetainedCheckedEntryFrame(body, info, (int)arguments.Value)) is not { } layout)
             {
                 continue;
             }
 
-            var (frame, end, width, firstRegister) = layout;
+            var (frame, end, registers, slots, fromList) = layout;
+            int width = slots.Length;
             int saveEnd = frame + 1 + width;
             output.Write(code.Span[copied..body[frame + 1].Offset]);
             for (int slot = 0; slot < width; slot++)
             {
                 output.WriteByte(Move);
-                BeamCompactWriter.Write(output, XRegisterTag, firstRegister + width - 1 - slot);
+                BeamCompactWriter.Write(output, XRegisterTag, registers[slot]);
                 BeamCompactWriter.Write(output, YRegisterTag, slot);
             }
 
@@ -40,6 +42,37 @@ internal sealed partial class BeamModuleCompiler
             {
                 var instruction = body[index];
                 int limit = body[index + 1].Offset;
+                if (fromList && Reload(instruction))
+                {
+                    int next = index + 1;
+                    while (next < end && Reload(body[next]))
+                    {
+                        next++;
+                    }
+
+                    // These independent Y-to-X copies feed a tail call. Keep
+                    // any overwritten destinations in their original order.
+                    if (next < end && body[next].Definition.Opcode == TailLocalCallWithFrame)
+                    {
+                        var moves = body.Skip(index).Take(next - index).ToArray();
+                        if (moves.Select(move => move.Operands[1].Value).Distinct().Count() == moves.Length)
+                        {
+                            output.Write(code.Span[copied..instruction.Offset]);
+                            foreach (var move in moves.OrderByDescending(move => move.Operands[1].Value))
+                            {
+                                output.WriteByte(Move);
+                                BeamCompactWriter.Write(output, YRegisterTag, Reverse((int)move.Operands[0].Value));
+                                BeamCompactWriter.Write(output, XRegisterTag, (int)move.Operands[1].Value);
+                            }
+
+                            copied = body[next].Offset;
+                            operand = FirstStackOperandAtOrAfter(stackOperands, copied);
+                            index = next - 1;
+                            continue;
+                        }
+                    }
+                }
+
                 if (instruction.Definition.Opcode == InitYRegisters)
                 {
                     output.Write(code.Span[copied..instruction.Offset]);
@@ -63,7 +96,13 @@ internal sealed partial class BeamModuleCompiler
 
             info = end - 1;
 
-            int Reverse(int slot) => width - 1 - slot;
+            int Reverse(int slot) => slots[slot];
+
+            static bool Reload(BeamInstruction instruction) => instruction is
+            {
+                Definition.Opcode: Move,
+                Operands: [{ Kind: BeamOperandParameters.Y, TypeIndex: null }, { Kind: BeamOperandParameters.X, TypeIndex: null }]
+            };
         }
 
         if (copied == 0)
@@ -76,7 +115,103 @@ internal sealed partial class BeamModuleCompiler
         return output.ToArray();
     }
 
-    private static (int Frame, int End, int Width, int FirstRegister)? ReadRetainedCheckedEntryFrame(
+    private sealed record ReservedEntryFrame(
+        int Frame,
+        int End,
+        int[] Registers,
+        int[] Slots,
+        bool FromList
+    );
+
+    private static ReservedEntryFrame? ReadListProjectionFrame(
+        IReadOnlyList<BeamInstruction> body, int info, int arity)
+    {
+        int frame = info + 6;
+        if (body[info + 1] is not { Definition.Opcode: Label, Operands: [var entry] }
+            || body[info + 2] is not { Definition.Opcode: IsNonemptyList, Operands: [_, var list] }
+            || list != new BeamOperand(BeamOperandParameters.X, 0)
+            || body[info + 3] is not { Definition.Opcode: GetList, Operands: [var input, var head, var tail] }
+            || input != list || head != new BeamOperand(BeamOperandParameters.X, arity)
+            || tail != new BeamOperand(BeamOperandParameters.X, arity + 1)
+            || body[info + 4] is not { Definition.Opcode: IsTuple, Operands: [_, var tested] } || tested != head
+            || body[info + 5] is not { Definition.Opcode: TestArity, Operands: [_, var tuple, _] } || tuple != head
+            || body[frame] is not { Definition.Opcode: Allocate, Operands: [var count, var live] }
+            || count.Value < 2 || count.Value > arity + 1 || live.Value != arity + 2)
+        {
+            return null;
+        }
+
+        int width = (int)count.Value;
+        int after = frame + width + 1;
+        if (after >= body.Count || body[after] is not { Definition.Opcode: GetTupleElement, Operands: [var source, _, _] }
+            || source != head)
+        {
+            return null;
+        }
+
+        var saved = new Dictionary<int, int>();
+        var destinations = new HashSet<int>();
+        for (int index = frame + 1; index < after; index++)
+        {
+            if (body[index] is not
+                {
+                    Definition.Opcode: Move, Operands: [
+                    { Kind: BeamOperandParameters.X, TypeIndex: null } x,
+                    { Kind: BeamOperandParameters.Y, TypeIndex: null } y]
+                }
+                || x.Value < 1 || x.Value >= live.Value || y.Value < 0 || y.Value >= width
+                || !destinations.Add((int)y.Value) || !saved.TryAdd((int)x.Value, (int)y.Value))
+            {
+                return null;
+            }
+        }
+
+        int end = after;
+        bool recursive = false;
+        while (body[end].Definition.Opcode is not (FunctionInfo or EndCode))
+        {
+            if (body[end].Definition.Opcode is Allocate or AllocateHeap or TrimFrame or TryEnter or CatchEnter
+                || body[end].Definition.Name is "debug_line" or "executable_line")
+            {
+                return null;
+            }
+
+            recursive |= body[end] is { Definition.Opcode: TailLocalCallWithFrame, Operands: [_, var target, _] }
+                && target.Value == entry.Value;
+            end++;
+        }
+
+        if (!recursive || !saved.ContainsKey(arity + 1)
+            || ReadDisjointFrameOwnership(
+                body,
+                info + 1,
+                end,
+                trackSiblingTrimEpochs: true
+            ) is not { } ownership
+            || ownership.Uses.Count != 1 || !ownership.Uses.TryGetValue(frame, out var uses) || uses.Any(slot => !slot))
+        {
+            return null;
+        }
+
+        // reserve_yregs handles surviving parameters before the fresh list
+        // tail and the retained head. turn_yregs reverses the physical slots.
+        int[] registers = saved.Keys.OrderByDescending(x => x == arity ? arity + 2 : x).ToArray();
+        var slots = new int[width];
+        for (int index = 0; index < width; index++)
+        {
+            slots[saved[registers[index]]] = index;
+        }
+
+        return new(
+            frame,
+            end,
+            registers,
+            slots,
+            true
+        );
+    }
+
+    private static ReservedEntryFrame? ReadRetainedCheckedEntryFrame(
         IReadOnlyList<BeamInstruction> body,
         int info,
         int arguments
@@ -147,7 +282,15 @@ internal sealed partial class BeamModuleCompiler
             return null;
         }
 
-        return (frame, end, width, firstRegister);
+        var reversedSlots = Enumerable.Range(0, width).Reverse().ToArray();
+
+        return new(
+            frame,
+            end,
+            reversedSlots.Select(slot => firstRegister + slot).ToArray(),
+            reversedSlots,
+            false
+        );
 
         bool IsMove(int index, BeamOperand source, BeamOperand destination) =>
             body[index] is { Definition.Opcode: Move, Operands: [var input, var target] }

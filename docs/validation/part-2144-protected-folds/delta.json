@@ -1,0 +1,480 @@
+{
+  "beam_listing": {
+    "total": 12,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "cth_conn_log": {
+    "total": 15,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_istk": {
+    "total": 33,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_wx_view": {
+    "total": 17,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_dot": {
+    "total": 22,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_typegraph": {
+    "total": 14,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_lib": {
+    "total": 36,
+    "equal": 19,
+    "old": 19,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_peer": {
+    "total": 35,
+    "equal": 17,
+    "old": 17,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_stats": {
+    "total": 43,
+    "equal": 21,
+    "old": 21,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "erl_comment_scan": {
+    "total": 16,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ex1": {
+    "total": 22,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "file_server": {
+    "total": 19,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "httpd_acceptor": {
+    "total": 14,
+    "equal": 14,
+    "old": 5,
+    "gained": [
+      "accept_failed/3",
+      "acceptor_init/8",
+      "acceptor_init/9",
+      "acceptor_loop/8",
+      "do_socket_listen/4",
+      "do_socket_start/1",
+      "handle_error/3",
+      "start_link/7",
+      "start_link/8"
+    ],
+    "lost": [],
+    "changed": [
+      "accept_failed/3",
+      "acceptor_init/8",
+      "acceptor_init/9",
+      "acceptor_loop/8",
+      "do_socket_listen/4",
+      "do_socket_start/1",
+      "handle_error/3",
+      "start_link/7",
+      "start_link/8"
+    ]
+  },
+  "httpd_sup": {
+    "total": 25,
+    "equal": 12,
+    "old": 12,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "inets_trace": {
+    "total": 19,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "instrument": {
+    "total": 20,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_config": {
+    "total": 25,
+    "equal": 25,
+    "old": 10,
+    "gained": [
+      "'-get_module_level/0-lc$^0/1-0-'/1",
+      "'-set/3-lc$^0/1-0-'/2",
+      "'-set_module_level/2-lc$^0/1-0-'/2",
+      "'-unset_module_level/1-lc$^0/1-1-'/2",
+      "'-unset_module_level/1-lc$^1/1-0-'/2",
+      "allow/2",
+      "create/3",
+      "get/2",
+      "get/3",
+      "get_module_level/0",
+      "int_to_level/1",
+      "less_or_equal_level/2",
+      "set/3",
+      "set_module_level/2",
+      "unset_module_level/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_module_level/0-lc$^0/1-0-'/1",
+      "'-set/3-lc$^0/1-0-'/2",
+      "'-set_module_level/2-lc$^0/1-0-'/2",
+      "'-unset_module_level/1-lc$^0/1-1-'/2",
+      "'-unset_module_level/1-lc$^1/1-0-'/2",
+      "allow/2",
+      "create/3",
+      "get/2",
+      "get/3",
+      "get_module_level/0",
+      "int_to_level/1",
+      "less_or_equal_level/2",
+      "set/3",
+      "set_module_level/2",
+      "unset_module_level/1"
+    ]
+  },
+  "logger_disk_log_h": {
+    "total": 25,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "logger_proxy": {
+    "total": 13,
+    "equal": 13,
+    "old": 4,
+    "gained": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/0",
+      "get_default_config/0",
+      "handle_info/2",
+      "handle_load/2",
+      "log/1",
+      "notify/2",
+      "restart/0",
+      "terminate/2",
+      "try_log/1"
+    ]
+  },
+  "megaco_codec_transform": {
+    "total": 27,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mnesia_text": {
+    "total": 24,
+    "equal": 24,
+    "old": 19,
+    "gained": [
+      "'-dump_to_textfile/2-fun-0-'/1",
+      "'-load_data/1-fun-0-'/1",
+      "'-load_data/1-fun-1-'/1",
+      "dump_tab/2",
+      "dump_to_textfile/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-dump_to_textfile/2-fun-0-'/1",
+      "'-load_data/1-fun-0-'/1",
+      "'-load_data/1-fun-1-'/1",
+      "dump_tab/2",
+      "dump_to_textfile/2"
+    ]
+  },
+  "mod_auth_dets": {
+    "total": 19,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_auth_mnesia": {
+    "total": 41,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_log": {
+    "total": 18,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_responsecontrol": {
+    "total": 15,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "pool": {
+    "total": 25,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "sasl": {
+    "total": 19,
+    "equal": 19,
+    "old": 5,
+    "gained": [
+      "add_error_logger_mf/1",
+      "add_sasl_logger/2",
+      "allow_progress/0",
+      "get_error_logger_mf/0",
+      "get_logger_dest/0",
+      "get_logger_level/0",
+      "get_mf/0",
+      "get_mf_dir/0",
+      "get_mf_maxb/0",
+      "get_mf_maxf/0",
+      "init/1",
+      "pred/1",
+      "start/2",
+      "stop/1"
+    ],
+    "lost": [],
+    "changed": [
+      "add_error_logger_mf/1",
+      "add_sasl_logger/2",
+      "allow_progress/0",
+      "get_error_logger_mf/0",
+      "get_logger_dest/0",
+      "get_logger_level/0",
+      "get_mf/0",
+      "get_mf_dir/0",
+      "get_mf_maxb/0",
+      "get_mf_maxf/0",
+      "init/1",
+      "pred/1",
+      "start/2",
+      "stop/1"
+    ]
+  },
+  "snmpa_set": {
+    "total": 16,
+    "equal": 16,
+    "old": 7,
+    "gained": [
+      "do_set/2",
+      "do_subagent_set/1",
+      "set_phase_one/2",
+      "set_phase_one_my_variables/1",
+      "set_phase_one_subagents/2",
+      "set_phase_two/2",
+      "set_phase_two_subagents/1",
+      "set_phase_two_undo/2",
+      "set_phase_two_undo_subagents/1"
+    ],
+    "lost": [],
+    "changed": [
+      "do_set/2",
+      "do_subagent_set/1",
+      "set_phase_one/2",
+      "set_phase_one_my_variables/1",
+      "set_phase_one_subagents/2",
+      "set_phase_two/2",
+      "set_phase_two_subagents/1",
+      "set_phase_two_undo/2",
+      "set_phase_two_undo_subagents/1"
+    ]
+  },
+  "snmpc_misc": {
+    "total": 19,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "systools_lib": {
+    "total": 22,
+    "equal": 22,
+    "old": 8,
+    "gained": [
+      "'-expand_names/1-fun-0-'/1",
+      "'-regexp_match/3-fun-0-'/4",
+      "add_dir/3",
+      "add_dirs/3",
+      "dir_p/1",
+      "file_term2binary/2",
+      "flat/2",
+      "get_dirs/1",
+      "get_dirs/3",
+      "get_path/1",
+      "read_term/1",
+      "read_term_from_stream/2",
+      "regexp_match/3",
+      "werror/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-expand_names/1-fun-0-'/1",
+      "'-regexp_match/3-fun-0-'/4",
+      "add_dir/3",
+      "add_dirs/3",
+      "dir_p/1",
+      "file_term2binary/2",
+      "flat/2",
+      "get_dirs/1",
+      "get_dirs/3",
+      "get_path/1",
+      "read_term/1",
+      "read_term_from_stream/2",
+      "regexp_match/3",
+      "werror/2"
+    ]
+  },
+  "sys_core_inline": {
+    "total": 21,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "tftp_binary": {
+    "total": 15,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "versions": {
+    "total": 25,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "wxe_master": {
+    "total": 17,
+    "equal": 17,
+    "old": 9,
+    "gained": [
+      "'-handle_call/3-fun-1-'/2",
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "'-handle_info/2-fun-0-'/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "init_env/1",
+      "init_opengl/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-handle_call/3-fun-1-'/2",
+      "'-handle_call/3-lc$^0/1-0-'/1",
+      "'-handle_info/2-fun-0-'/3",
+      "handle_call/3",
+      "handle_info/2",
+      "init/1",
+      "init_env/1",
+      "init_opengl/0"
+    ]
+  }
+}

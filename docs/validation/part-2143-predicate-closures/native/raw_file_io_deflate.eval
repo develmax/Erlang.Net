@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=raw_file_io_deflate,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+{keep_state_and_data,[postpone]}=M:opening(info,x,#{}),{stop,shutdown}=M:opened(info,{'DOWN',m,process,p,kill},#{monitor=>m}),keep_state_and_data=M:opened(info,{'DOWN',other,process,p,kill},#{monitor=>m}),F={self(),t},D=#{owner=>self()},R=fun(C,X)->{keep_state_and_data,[{reply,F,{error,X}}]}=M:opened({call,F},C,D) end,R([read_line],ebadf),R([read,4],ebadf),R([read],enotsup),{shutdown,protocol_violation}=M:opened({call,F},[read_line],#{}),
+io:format("ok ~p~n",[M]),halt().

@@ -1,0 +1,82 @@
+{
+  "diameter_gen_acct_rfc6733": {
+    "total": 74,
+    "equal": 74,
+    "old": 69,
+    "gained": [
+      "'#info-diameter_base_accounting_Failed-AVP'/1",
+      "'#set-diameter_base_accounting_Failed-AVP'/2",
+      "avp/5",
+      "avp_header/1",
+      "msg_name/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'#info-diameter_base_accounting_Failed-AVP'/1",
+      "'#set-diameter_base_accounting_Failed-AVP'/2",
+      "avp/5",
+      "avp_header/1",
+      "msg_name/2"
+    ]
+  },
+  "diameter_gen_base_accounting": {
+    "total": 81,
+    "equal": 81,
+    "old": 74,
+    "gained": [
+      "'#info-diameter_base_accounting_E2E-Sequence'/1",
+      "'#info-diameter_base_accounting_Failed-AVP'/1",
+      "'#set-diameter_base_accounting_E2E-Sequence'/2",
+      "'#set-diameter_base_accounting_Failed-AVP'/2",
+      "avp/5",
+      "avp_header/1",
+      "msg_name/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'#info-diameter_base_accounting_E2E-Sequence'/1",
+      "'#info-diameter_base_accounting_Failed-AVP'/1",
+      "'#set-diameter_base_accounting_E2E-Sequence'/2",
+      "'#set-diameter_base_accounting_Failed-AVP'/2",
+      "avp/5",
+      "avp_header/1",
+      "msg_name/2"
+    ]
+  },
+  "diameter_gen_base_rfc3588": {
+    "total": 171,
+    "equal": 171,
+    "old": 166,
+    "gained": [
+      "'#info-diameter_base_E2E-Sequence'/1",
+      "'#info-diameter_base_Failed-AVP'/1",
+      "'#set-diameter_base_E2E-Sequence'/2",
+      "'#set-diameter_base_Failed-AVP'/2",
+      "enumerated_avp/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'#info-diameter_base_E2E-Sequence'/1",
+      "'#info-diameter_base_Failed-AVP'/1",
+      "'#set-diameter_base_E2E-Sequence'/2",
+      "'#set-diameter_base_Failed-AVP'/2",
+      "enumerated_avp/3"
+    ]
+  },
+  "diameter_gen_base_rfc6733": {
+    "total": 164,
+    "equal": 164,
+    "old": 161,
+    "gained": [
+      "'#info-diameter_base_Failed-AVP'/1",
+      "'#set-diameter_base_Failed-AVP'/2",
+      "enumerated_avp/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'#info-diameter_base_Failed-AVP'/1",
+      "'#set-diameter_base_Failed-AVP'/2",
+      "enumerated_avp/3"
+    ]
+  }
+}

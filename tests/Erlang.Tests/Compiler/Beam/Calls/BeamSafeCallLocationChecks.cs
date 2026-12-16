@@ -25,18 +25,29 @@ internal static class BeamSafeCallLocationChecks
         var chunks = BeamDocumentationEmissionChecks.Chunks(beam).ToDictionary(chunk => chunk.Id, chunk => chunk.Data);
         byte[] code = chunks["Code"];
         byte[] lines = chunks["Line"];
+        // OTP 29.1.1 keeps the reference live in X0 while building the map.
+        // The second path exchanges it with the saved input before the line
+        // marker of the throwing call. Check both complete instruction runs.
         ReadOnlySpan<byte> independent =
         [
+            BeamEmissionFormat.Allocate, 0x10, 0x10,
             BeamEmissionFormat.Move, 0x03, 0x04, BeamEmissionFormat.ExternalCall, 0x00, 0x00,
-            BeamEmissionFormat.Move, 0x03, 0x14,
-            BeamEmissionFormat.TestHeap, 0x70, 0x00
+            BeamEmissionFormat.TestHeap, 0x70, 0x10,
+            BeamEmissionFormat.PutList, 0x04, 0x02, 0x13,
+            BeamEmissionFormat.PutTuple, 0x23, 0x17, 0x20, 0x52, 0x03,
+            BeamEmissionFormat.PutList, 0x23, 0x13, 0x13,
+            BeamEmissionFormat.PutMapAssoc, 0x05, 0x47, 0x00, 0x03, 0x20, 0x17, 0x40, 0x62, 0x13, 0x52, 0x03,
+            BeamEmissionFormat.Line, 0x20, BeamEmissionFormat.TailExternalCallWithFrame, 0x10, 0x10, 0x10
         ];
         ReadOnlySpan<byte> shared =
         [
+            BeamEmissionFormat.Allocate, 0x10, 0x10, BeamEmissionFormat.Move, 0x03, 0x04,
             BeamEmissionFormat.ExternalCall, 0x00, 0x00,
-            BeamEmissionFormat.Move, 0x04, 0x13, BeamEmissionFormat.Move, 0x03, 0x04,
-            BeamEmissionFormat.Move, 0x13, 0x03,
-            BeamEmissionFormat.Line, 0x40, BeamEmissionFormat.ExternalCall, 0x10, 0x20
+            BeamEmissionFormat.Swap, 0x04, 0x03,
+            BeamEmissionFormat.Line, 0x40, BeamEmissionFormat.ExternalCall, 0x10, 0x20,
+            BeamEmissionFormat.TestHeap, 0x30, 0x10,
+            BeamEmissionFormat.PutTuple, 0x03, 0x17, 0x20, 0x04, 0x03,
+            BeamEmissionFormat.Deallocate, 0x10, BeamEmissionFormat.Return
         ];
         if (code.AsSpan().IndexOf(independent) < 0
             || code.AsSpan().IndexOf(shared) < 0

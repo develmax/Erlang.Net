@@ -1,0 +1,137 @@
+{
+  "etop_tr": {
+    "total": 14,
+    "equal": 14,
+    "old": 6,
+    "gained": [
+      "'-setup_tracer/1-fun-0-'/5",
+      "elapsed/2",
+      "get_be/1",
+      "get_data/1",
+      "handle_data/3",
+      "my_ip_read/2",
+      "reader/1",
+      "setup_tracer/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-setup_tracer/1-fun-0-'/5",
+      "elapsed/2",
+      "get_be/1",
+      "get_data/1",
+      "handle_data/3",
+      "my_ip_read/2",
+      "reader/1",
+      "setup_tracer/1"
+    ]
+  },
+  "format_lib_supp": {
+    "total": 15,
+    "equal": 14,
+    "old": 8,
+    "gained": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ],
+    "lost": [],
+    "changed": [
+      "print_data/3",
+      "print_format/3",
+      "print_header/3",
+      "print_item_elements/3",
+      "print_newlines/2",
+      "print_one_line/4"
+    ]
+  },
+  "kernel_config": {
+    "total": 19,
+    "equal": 19,
+    "old": 9,
+    "gained": [
+      "'-wait_nodes/2-fun-0-'/1",
+      "check_up/3",
+      "get_sync_mandatory_nodes/0",
+      "get_sync_optional_nodes/0",
+      "get_sync_timeout/0",
+      "init/1",
+      "rec_nodes/2",
+      "send_timeout/2",
+      "sync_nodes/0",
+      "wait_nodes/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-wait_nodes/2-fun-0-'/1",
+      "check_up/3",
+      "get_sync_mandatory_nodes/0",
+      "get_sync_optional_nodes/0",
+      "get_sync_timeout/0",
+      "init/1",
+      "rec_nodes/2",
+      "send_timeout/2",
+      "sync_nodes/0",
+      "wait_nodes/2"
+    ]
+  },
+  "logger_filters": {
+    "total": 12,
+    "equal": 12,
+    "old": 4,
+    "gained": [
+      "domain/2",
+      "filter_domain/4",
+      "filter_level/4",
+      "filter_remote_gl/2",
+      "level/2",
+      "on_match/2",
+      "progress/2",
+      "remote_gl/2"
+    ],
+    "lost": [],
+    "changed": [
+      "domain/2",
+      "filter_domain/4",
+      "filter_level/4",
+      "filter_remote_gl/2",
+      "level/2",
+      "on_match/2",
+      "progress/2",
+      "remote_gl/2"
+    ]
+  },
+  "sys_pre_attributes": {
+    "total": 12,
+    "equal": 12,
+    "old": 2,
+    "gained": [
+      "attrs/3",
+      "init_transform/2",
+      "is_warning/1",
+      "parse_transform/2",
+      "post_transform/1",
+      "post_transform/3",
+      "pre_transform/1",
+      "pre_transform/3",
+      "report_verbose/3",
+      "report_warning/3"
+    ],
+    "lost": [],
+    "changed": [
+      "attrs/3",
+      "init_transform/2",
+      "is_verbose/1",
+      "is_warning/1",
+      "parse_transform/2",
+      "post_transform/1",
+      "post_transform/3",
+      "pre_transform/1",
+      "pre_transform/3",
+      "report_verbose/3",
+      "report_warning/3"
+    ]
+  }
+}

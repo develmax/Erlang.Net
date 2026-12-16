@@ -1,0 +1,1762 @@
+=== log_mf_h:handle_event / ssa ===
+function `log_mf_h`:`handle_event`(_0, _1) {
+0:
+  _255 = bif:is_tuple _1
+  br _255, ^255, ^149
+
+255:
+  _256 = bif:tuple_size _1
+  _257 = bif:'=:=' _256, `9`
+  br _257, ^254, ^149
+
+254:
+  _73 = get_tuple_element _1, `0`
+  _72 = get_tuple_element _1, `1`
+  _71 = get_tuple_element _1, `2`
+  _70 = get_tuple_element _1, `3`
+  _69 = get_tuple_element _1, `4`
+  _68 = get_tuple_element _1, `5`
+  _67 = get_tuple_element _1, `6`
+  _65 = get_tuple_element _1, `8`
+  _253 = bif:'=:=' _73, `state`
+  br _253, ^252, ^149
+
+252:
+  _153 = new_try_tag `'catch'`
+  br _153, ^151, ^152
+
+151:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:158
+  _129 = call _65, _0
+  _155 = succeeded:body _129
+  br _155, ^155, ^152
+
+155:
+  br ^154
+
+154:
+  _157 = phi { _129, ^155 }
+  br ^150
+
+152:
+  _158 = landingpad `'catch'`, _153
+  _156 = extract _158, `0`
+  br ^150
+
+150:
+  _159 = phi { _156, ^152 }, { _157, ^154 }
+  _3 = catch_end _153, _159
+  _251 = bif:'=:=' _3, `true`
+  br _251, ^250, ^161
+
+250:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:160
+  _4 = call (`tag_event`/1), _0
+  _162 = succeeded:body _4
+  br _162, ^162, ^1
+
+162:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:160
+  Bin = call (`erlang`:`term_to_binary`/1), _4
+  _163 = succeeded:body Bin
+  br _163, ^163, ^1
+
+163:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:161
+  Size = bif:byte_size Bin
+  _164 = succeeded:body Size
+  br _164, ^164, ^1
+
+164:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:164
+  _7 = bif:'+' _69, Size
+  _168 = succeeded:guard _7
+  br _168, ^168, ^166
+
+168:
+  _169 = bif:'<' _7, _71
+  br _169, ^169, ^166
+
+169:
+  br ^167
+
+167:
+  br ^165
+
+166:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:166
+  _74 = call (`file`:`close`/1), _67
+  _170 = succeeded:body _74
+  br _170, ^170, ^1
+
+170:
+  _197 = bif:'=:=' _74, `ok`
+  br _197, ^196, ^172
+
+196:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:167
+  NewF = call (`inc`/2), _68, _70
+  _173 = succeeded:body NewF
+  br _173, ^173, ^1
+
+173:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:168
+  _75 = call (`file_open`/2), _72, NewF
+  _174 = succeeded:body _75
+  br _174, ^174, ^1
+
+174:
+  _192 = bif:is_tuple _75
+  br _192, ^192, ^176
+
+192:
+  _193 = bif:tuple_size _75
+  _194 = bif:'=:=' _193, `2`
+  br _194, ^191, ^176
+
+191:
+  _77 = get_tuple_element _75, `0`
+  _76 = get_tuple_element _75, `1`
+  _190 = bif:'=:=' _77, `ok`
+  br _190, ^189, ^176
+
+189:
+  _185 = bif:is_tuple _1
+  br _185, ^185, ^178
+
+185:
+  _186 = bif:tuple_size _1
+  _187 = bif:'=:=' _186, `9`
+  br _187, ^184, ^178
+
+184:
+  _86 = get_tuple_element _1, `0`
+  _183 = bif:'=:=' _86, `state`
+  br _183, ^182, ^178
+
+182:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:169
+  _12 = call (`erlang`:`setelement`/3), `7`, _1, _76
+  _179 = succeeded:body _12
+  br _179, ^179, ^1
+
+179:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:169
+  _13 = call (`erlang`:`setelement`/3), `6`, _12, NewF
+  _180 = succeeded:body _13
+  br _180, ^180, ^1
+
+180:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:169
+  _133 = call (`erlang`:`setelement`/3), `5`, _13, `0`
+  _181 = succeeded:body _133
+  br _181, ^181, ^1
+
+181:
+  br ^177
+
+178:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:169
+  _134 = match_fail `badrecord`, _1
+  _188 = succeeded:body _134
+  br _188, ^188, ^1
+
+188:
+  br ^177
+
+177:
+  _132 = phi { _133, ^181 }, { _134, ^188 }
+  br ^175
+
+176:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:168
+  _135 = match_fail `badmatch`, _75
+  _195 = succeeded:body _135
+  br _195, ^195, ^1
+
+195:
+  br ^175
+
+175:
+  _131 = phi { _132, ^177 }, { _135, ^195 }
+  br ^171
+
+172:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:166
+  _136 = match_fail `badmatch`, _74
+  _198 = succeeded:body _136
+  br _198, ^198, ^1
+
+198:
+  br ^171
+
+171:
+  _130 = phi { _131, ^175 }, { _136, ^198 }
+  br ^165
+
+165:
+  _15 = phi { _1, ^167 }, { _130, ^171 }
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:171
+  _87 = call (`put_int16`/1), Size
+  _199 = succeeded:body _87
+  br _199, ^199, ^1
+
+199:
+  _248 = is_nonempty_list _87
+  br _248, ^248, ^201
+
+248:
+  _89 = get_hd _87
+  _88 = get_tl _87
+  _247 = is_nonempty_list _88
+  br _247, ^247, ^201
+
+247:
+  _91 = get_hd _88
+  _90 = get_tl _88
+  _246 = bif:'=:=' _90, `[]`
+  br _246, ^246, ^201
+
+246:
+  _207 = bif:is_tuple _15
+  br _207, ^207, ^203
+
+207:
+  _208 = bif:tuple_size _15
+  _209 = bif:'=:=' _208, `9`
+  br _209, ^206, ^203
+
+206:
+  _101 = get_tuple_element _15, `0`
+  _95 = get_tuple_element _15, `6`
+  _205 = bif:'=:=' _101, `state`
+  br _205, ^204, ^203
+
+204:
+  br ^202
+
+203:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  _137 = match_fail `badrecord`, _15
+  _210 = succeeded:body _137
+  br _210, ^210, ^1
+
+210:
+  br ^202
+
+202:
+  _19 = phi { _95, ^204 }, { _137, ^210 }
+  _102 = put_list Bin, `[]`
+  _103 = put_list _91, _102
+  _104 = put_list _89, _103
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  _105 = call (`file`:`write`/2), _19, _104
+  _211 = succeeded:body _105
+  br _211, ^211, ^1
+
+211:
+  _219 = bif:is_tuple _105
+  br _219, ^219, ^214
+
+219:
+  _220 = bif:tuple_size _105
+  _221 = bif:'=:=' _220, `2`
+  br _221, ^218, ^213
+
+218:
+  _107 = get_tuple_element _105, `0`
+  _106 = get_tuple_element _105, `1`
+  _217 = bif:'=:=' _107, `error`
+  br _217, ^216, ^213
+
+216:
+  _108 = put_tuple `file_exit`, _106
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:176
+  _138 = call (`erlang`:`exit`/1), _108
+  _215 = succeeded:body _138
+  br _215, ^215, ^1
+
+215:
+  br ^212
+
+214:
+  _223 = bif:'=:=' _105, `ok`
+  br _223, ^222, ^213
+
+222:
+  br ^212
+
+213:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  _139 = match_fail `case_clause`, _105
+  _224 = succeeded:body _139
+  br _224, ^224, ^1
+
+224:
+  br ^212
+
+212:
+  _230 = bif:is_tuple _15
+  br _230, ^230, ^226
+
+230:
+  _231 = bif:tuple_size _15
+  _232 = bif:'=:=' _231, `9`
+  br _232, ^229, ^226
+
+229:
+  _118 = get_tuple_element _15, `0`
+  _114 = get_tuple_element _15, `4`
+  _228 = bif:'=:=' _118, `state`
+  br _228, ^227, ^226
+
+227:
+  br ^225
+
+226:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  _140 = match_fail `badrecord`, _15
+  _233 = succeeded:body _140
+  br _233, ^233, ^1
+
+233:
+  br ^225
+
+225:
+  _22 = phi { _114, ^227 }, { _140, ^233 }
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  _23 = bif:'+' _22, Size
+  _234 = succeeded:body _23
+  br _234, ^234, ^1
+
+234:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  rec2 = bif:'+' _23, `2`
+  _235 = succeeded:body rec2
+  br _235, ^235, ^1
+
+235:
+  _242 = bif:is_tuple _15
+  br _242, ^242, ^237
+
+242:
+  _243 = bif:tuple_size _15
+  _244 = bif:'=:=' _243, `9`
+  br _244, ^241, ^237
+
+241:
+  _127 = get_tuple_element _15, `0`
+  _240 = bif:'=:=' _127, `state`
+  br _240, ^239, ^237
+
+239:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  _141 = call (`erlang`:`setelement`/3), `5`, _15, rec2
+  _238 = succeeded:body _141
+  br _238, ^238, ^1
+
+238:
+  br ^236
+
+237:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  _142 = match_fail `badrecord`, _15
+  _245 = succeeded:body _142
+  br _245, ^245, ^1
+
+245:
+  br ^236
+
+236:
+  _27 = phi { _141, ^238 }, { _142, ^245 }
+  _143 = put_tuple `ok`, _27
+  ret _143
+
+201:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:171
+  _144 = match_fail `badmatch`, _87
+  _249 = succeeded:body _144
+  br _249, ^249, ^1
+
+249:
+  ret _144
+
+161:
+  _145 = put_tuple `ok`, _1
+  ret _145
+
+149:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:156
+  _146 = match_fail `badmatch`, _1
+  _258 = succeeded:body _146
+  br _258, ^258, ^1
+
+258:
+  ret _146
+
+1:
+  _147 = call (`erlang`:`error`/1), `badarg`
+  ret _147
+}
+
+%% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:186
+%% Counter = 21
+
+=== log_mf_h:handle_event / ssaopt ===
+function `log_mf_h`:`handle_event`(_0, _1) {
+0:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _1
+  _255 = is_tagged_tuple _1, `9`, `state`
+  br _255, ^278, ^149
+
+278:
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _65 = get_tuple_element _1, `8`
+  br ^280
+
+280:
+  _153 = new_try_tag `'catch'`
+  br _153, ^151, ^152
+
+151:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:158
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _0, 
+  %%    _65
+  _129 = call _65, _0
+
+  %% Aliased:
+  %%    _129
+  _155 = succeeded:body _129
+  br _155, ^155, ^152
+
+155:
+  br ^150
+
+152:
+  %% Unique:
+  %%    _153
+  _158 = landingpad `'catch'`, _153
+
+  %% Aliased:
+  %%    _158
+  _156 = extract _158, `0`
+  br ^150
+
+150:
+  _159 = phi { _156, ^152 }, { _129, ^155 }
+
+  %% Aliased:
+  %%    _159
+  %% Unique:
+  %%    _153
+  _3 = catch_end _153, _159
+
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _3
+  _251 = bif:'=:=' _3, `true`
+  br _251, ^250, ^161
+
+250:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:160
+  %% Result type:
+  %%    {any(), any()}
+  %% Aliased:
+  %%    _0
+  _4 = call (`tag_event`/1), _0
+
+  %% Aliased:
+  %%    _4
+  _162 = succeeded:body _4
+  br _162, ^162, ^1
+
+162:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:160
+  %% Aliased:
+  %%    _4
+  Bin = call (`erlang`:`term_to_binary`/1), _4
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:161
+  %% Argument types:
+  %%    Bin => bitstring(8)
+  %% Aliased:
+  %%    Bin
+  Size = bif:byte_size Bin
+
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _69 = get_tuple_element _1, `4`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:164
+  %% Argument types:
+  %%    Size => 0..288230376151711743
+  %% Aliased:
+  %%    _69
+  %% Unique:
+  %%    Size
+  _7 = bif:'+' _69, Size
+
+  %% Unique:
+  %%    _7
+  _168 = succeeded:guard _7
+  br _168, ^168, ^166
+
+168:
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _71 = get_tuple_element _1, `2`
+
+  %% Argument types:
+  %%    _7 => number()
+  %% Aliased:
+  %%    _71
+  %% Unique:
+  %%    _7
+  _169 = bif:'<' _7, _71
+  br _169, ^169, ^166
+
+169:
+  br ^165
+
+166:
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _67 = get_tuple_element _1, `6`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:166
+  %% Aliased:
+  %%    _67
+  _74 = call (`file`:`close`/1), _67
+
+  %% Aliased:
+  %%    _74
+  _170 = succeeded:body _74
+  br _170, ^170, ^1
+
+170:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _74
+  _197 = bif:'=:=' _74, `ok`
+  br _197, ^196, ^172
+
+196:
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _70 = get_tuple_element _1, `3`
+
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _68 = get_tuple_element _1, `5`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:167
+  %% Result type:
+  %%    number()
+  %% Aliased:
+  %%    _68, 
+  %%    _70
+  NewF = call (`inc`/2), _68, _70
+
+  %% Aliased:
+  %%    NewF
+  _173 = succeeded:body NewF
+  br _173, ^173, ^1
+
+173:
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _72 = get_tuple_element _1, `1`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:168
+  %% Result type:
+  %%    {'ok', any()}
+  %% Aliased:
+  %%    _72, 
+  %%    NewF
+  _75 = call (`file_open`/2), _72, NewF
+
+  %% Aliased:
+  %%    _75
+  _174 = succeeded:body _75
+  br _174, ^180, ^1
+
+180:
+  %% Argument types:
+  %%    _75 => {'ok', any()}
+  %% Aliased:
+  %%    _75
+  _76 = get_tuple_element _75, `1`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:169
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %%    NewF => number()
+  %% Aliased:
+  %%    _1, 
+  %%    _76
+  %% Unique:
+  %%    NewF
+  %% Anno: #{source_dies => true}
+  _133 = update_record `copy`, `9`, _1, `7`, _76, `6`, NewF, `5`, `0`
+  br ^165
+
+165:
+  _15 = phi { _1, ^169 }, { _133, ^180 }
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:171
+  %% Result type:
+  %%    nonempty_list(0..255)
+  %% Aliased:
+  %%    Size
+  _87 = call (`put_int16`/1), Size
+
+  %% Unique:
+  %%    _87
+  _199 = succeeded:body _87
+  br _199, ^248, ^1
+
+248:
+  %% Argument types:
+  %%    _87 => nonempty_list(0..255)
+  %% Unique:
+  %%    _87
+  _89 = get_hd _87
+
+  %% Argument types:
+  %%    _87 => nonempty_list(0..255)
+  %% Unique:
+  %%    _87
+  _88 = get_tl _87
+
+  %% Unique:
+  %%    _88
+  _247 = is_nonempty_list _88
+  br _247, ^247, ^201
+
+247:
+  %% Argument types:
+  %%    _88 => nonempty_list(0..255)
+  %% Unique:
+  %%    _88
+  _91 = get_hd _88
+
+  %% Argument types:
+  %%    _88 => nonempty_list(0..255)
+  %% Unique:
+  %%    _88
+  _90 = get_tl _88
+
+  %% Argument types:
+  %%    _90 => list(0..255)
+  %% Unique:
+  %%    _90
+  _246 = bif:'=:=' _90, `[]`
+  br _246, ^202, ^201
+
+202:
+  %% Argument types:
+  %%    Bin => bitstring(8)
+  %% Aliased:
+  %%    Bin
+  _102 = put_list Bin, `[]`
+
+  %% Argument types:
+  %%    _91 => 0..255
+  %%    _102 => nonempty_list(bitstring(8))
+  %% Unique:
+  %%    _91, 
+  %%    _102
+  _103 = put_list _91, _102
+
+  %% Argument types:
+  %%    _89 => 0..255
+  %%    _103 => nonempty_list(0..255 | bitstring(8))
+  %% Unique:
+  %%    _89, 
+  %%    _103
+  _104 = put_list _89, _103
+
+  %% Argument types:
+  %%    _15 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _15
+  _95 = get_tuple_element _15, `6`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  %% Aliased:
+  %%    _95
+  %% Unique:
+  %%    _104
+  _105 = call (`file`:`write`/2), _95, _104
+
+  %% Aliased:
+  %%    _105
+  _211 = succeeded:body _105
+  br _211, ^211, ^1
+
+211:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _105
+  _219 = bif:is_tuple _105
+  br _219, ^219, ^214
+
+219:
+  %% Argument types:
+  %%    _105 => {...}
+  %% Aliased:
+  %%    _105
+  _221 = is_tagged_tuple _105, `2`, `error`
+  br _221, ^216, ^213
+
+216:
+  %% Argument types:
+  %%    _105 => {'error', any()}
+  %% Aliased:
+  %%    _105
+  _106 = get_tuple_element _105, `1`
+
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _106
+  _108 = put_tuple `file_exit`, _106
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:176
+  %% Unique:
+  %%    _108
+  _138 = call (`erlang`:`exit`/1), _108
+
+  %% Unique:
+  %%    _138
+  _215 = succeeded:body _138
+  br ^1
+
+214:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _105
+  _223 = bif:'=:=' _105, `ok`
+  br _223, ^225, ^213
+
+225:
+  %% Argument types:
+  %%    _15 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _15
+  _114 = get_tuple_element _15, `4`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  %% Argument types:
+  %%    Size => 0..288230376151711743
+  %% Aliased:
+  %%    _114
+  %% Unique:
+  %%    Size
+  _23 = bif:'+' _114, Size
+
+  %% Unique:
+  %%    _23
+  _234 = succeeded:body _23
+  br _234, ^234, ^1
+
+234:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  %% Argument types:
+  %%    _23 => number()
+  %% Unique:
+  %%    _23
+  rec2 = bif:'+' _23, `2`
+
+  %% Unique:
+  %%    rec2
+  _235 = succeeded:body rec2
+  br _235, ^239, ^1
+
+239:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  %% Argument types:
+  %%    _15 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %%    rec2 => number()
+  %% Aliased:
+  %%    _15
+  %% Unique:
+  %%    rec2
+  %% Anno: #{source_dies => true}
+  _141 = update_record `copy`, `9`, _15, `5`, rec2
+
+  %% Argument types:
+  %%    _141 => {'state', any(), any(), any(), number(), any(), any(), any(), any()}
+  %% Unique:
+  %%    _141
+  _262 = put_tuple `ok`, _141
+  %% Result type:
+  %%    {'ok', {'state', any(), any(), any(), number(), any(), any(), any(), any()}}
+  %% Unique:
+  %%    _262
+  ret _262
+
+213:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  %% Aliased:
+  %%    _105
+  _139 = match_fail `case_clause`, _105
+
+  %% Unique:
+  %%    _139
+  _224 = succeeded:body _139
+  br ^1
+
+201:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:171
+  %% Unique:
+  %%    _87
+  _144 = match_fail `badmatch`, _87
+
+  %% Unique:
+  %%    _144
+  _249 = succeeded:body _144
+  br ^1
+
+172:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:166
+  %% Aliased:
+  %%    _74
+  _136 = match_fail `badmatch`, _74
+
+  %% Unique:
+  %%    _136
+  _198 = succeeded:body _136
+  br ^1
+
+161:
+  %% Argument types:
+  %%    _1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  _145 = put_tuple `ok`, _1
+  %% Result type:
+  %%    {'ok', {'state', any(), any(), any(), any(), any(), any(), any(), any()}}
+  %% Unique:
+  %%    _145
+  ret _145
+
+149:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:156
+  %% Aliased:
+  %%    _1
+  _146 = match_fail `badmatch`, _1
+
+  %% Unique:
+  %%    _146
+  _258 = succeeded:body _146
+  br ^1
+
+1:
+  _147 = call (`erlang`:`error`/1), `badarg`
+  %% Result type:
+  %%    none()
+  ret _147
+}
+
+%% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:186
+%% Counter = 21
+%% bs_ensure_opt: true
+
+=== log_mf_h:handle_event / precodegen ===
+function `log_mf_h`:`handle_event`(x0/_0, x1/_1) {
+  %% _0: 0..1 0..9
+  %% _1: 0..1 0..11 198..199
+0:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _1
+  %% _255: 1..3
+  [1] z0/_255 = is_tagged_tuple x1/_1, `9`, `state`
+  [3] br z0/_255, ^278, ^149
+
+278:
+  %% Argument types:
+  %%    x1/_1 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _65: 5..17
+  [5] x2/_65 = get_tuple_element x1/_1, `8`
+  [7] br ^280
+
+%% #{frame_size => 4,
+     yregs =>
+         #{{b_var,0} => [],
+           {b_var,1} => [],
+           {b_var,15} => [],
+           {b_var,153} => [],
+           {b_var,'Bin'} => [],
+           {b_var,'NewF'} => [],
+           {b_var,'Size'} => []}}
+280:
+  %% _281: 9..37
+  [9] y2/_281 = copy x0/_0
+
+  %% _282: 11..99 194..195
+  [11] y1/_282 = copy x1/_1
+
+  %% _153: 13..31
+  [13] y3/_153 = new_try_tag `'catch'`
+  [15] br y3/_153, ^151, ^152
+
+151:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:158
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _0, 
+  %%    _65
+  %% _129: 17..24
+  [17] x0/_129 = call x2/_65, y2/_281
+
+  %% Aliased:
+  %%    _129
+  %% _155: 19..21
+  [19] z0/_155 = succeeded x0/_129
+  [21] br z0/_155, ^155, ^152
+
+155:
+  [23] br ^150
+
+152:
+  %% Unique:
+  %%    _153
+  %% _158: 25..27
+  [25] z0/_158 = landingpad `'catch'`, y3/_153
+
+  %% Aliased:
+  %%    _158
+  %% _156: 27..30
+  [27] x0/_156 = extract z0/_158, `0`
+  [29] br ^150
+
+150:
+  %% _159: 30..31
+  x0/_159 = phi { x0/_156, ^152 }, { x0/_129, ^155 }
+
+  %% Aliased:
+  %%    _159
+  %% Unique:
+  %%    _153
+  %% _3: 31..33
+  [31] x0/_3 = catch_end y3/_153, x0/_159
+
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _3
+  %% _251: 33..35
+  [33] z0/_251 = bif:'=:=' x0/_3, `true`
+  [35] br z0/_251, ^250, ^161
+
+250:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:160
+  %% Result type:
+  %%    {any(), any()}
+  %% Aliased:
+  %%    _0
+  %% _4: 37..43
+  [37] x0/_4 = call (`tag_event`/1), y2/_281
+
+  %% Aliased:
+  %%    _4
+  %% _162: 39..41
+  [39] z0/_162 = succeeded x0/_4
+  [41] br z0/_162, ^162, ^1
+
+162:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:160
+  %% Aliased:
+  %%    _4
+  %% _284: 43..49
+  [43] x0/_284 = call (`erlang`:`term_to_binary`/1), x0/_4
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:161
+  %% Argument types:
+  %%    x0/_284 => bitstring(8)
+  %% Aliased:
+  %%    Bin
+  %% Size: 45..142 154..161
+  [45] y3/Size = bif:byte_size x0/_284
+
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _69: 47..51
+  [47] x1/_69 = get_tuple_element y1/_282, `4`
+
+  %% Anno: #{delayed_yreg_copy => true}
+  %% Bin: 49..125
+  [49] y2/Bin = copy x0/_284
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:164
+  %% Argument types:
+  %%    y3/Size => 0..288230376151711743
+  %% Aliased:
+  %%    _69
+  %% Unique:
+  %%    Size
+  %% _7: 51..59
+  [51] x0/_7 = bif:'+' x1/_69, y3/Size
+
+  %% Unique:
+  %%    _7
+  %% _168: 53..55
+  [53] z0/_168 = succeeded x0/_7
+  [55] br z0/_168, ^168, ^166
+
+168:
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _71: 57..59
+  [57] x1/_71 = get_tuple_element y1/_282, `2`
+
+  %% Argument types:
+  %%    x0/_7 => number()
+  %% Aliased:
+  %%    _71
+  %% Unique:
+  %%    _7
+  %% _169: 59..61
+  [59] z0/_169 = bif:'<' x0/_7, x1/_71
+  [61] br z0/_169, ^169, ^166
+
+169:
+  [63] br ^165
+
+166:
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _67: 65..67
+  [65] x0/_67 = get_tuple_element y1/_282, `6`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:166
+  %% Aliased:
+  %%    _67
+  %% _74: 67..76 186..187
+  [67] x0/_74 = call (`file`:`close`/1), x0/_67
+
+  %% Aliased:
+  %%    _74
+  %% _170: 69..71
+  [69] z0/_170 = succeeded x0/_74
+  [71] br z0/_170, ^170, ^1
+
+170:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _74
+  %% _197: 73..75
+  [73] z0/_197 = bif:'=:=' x0/_74, `ok`
+  [75] br z0/_197, ^196, ^172
+
+196:
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _70: 77..81
+  [77] x1/_70 = get_tuple_element y1/_282, `3`
+
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _68: 79..81
+  [79] x0/_68 = get_tuple_element y1/_282, `5`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:167
+  %% Result type:
+  %%    number()
+  %% Aliased:
+  %%    _68, 
+  %%    _70
+  %% _285: 81..89
+  [81] x0/_285 = call (`inc`/2), x0/_68, x1/_70
+
+  %% Aliased:
+  %%    NewF
+  %% _173: 83..85
+  [83] z0/_173 = succeeded x0/_285
+  [85] br z0/_173, ^173, ^1
+
+173:
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _72: 87..91
+  [87] x1/_72 = get_tuple_element y1/_282, `1`
+
+  %% Anno: #{delayed_yreg_copy => true}
+  %% NewF: 89..99
+  [89] y0/NewF = copy x0/_285
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:168
+  %% Result type:
+  %%    {'ok', any()}
+  %% Aliased:
+  %%    _72, 
+  %%    NewF
+  %% _75: 91..97
+  [91] x0/_75 = call (`file_open`/2), x1/_72, y0/NewF
+
+  %% Aliased:
+  %%    _75
+  %% _174: 93..95
+  [93] z0/_174 = succeeded x0/_75
+  [95] br z0/_174, ^180, ^1
+
+180:
+  %% Argument types:
+  %%    x0/_75 => {'ok', any()}
+  %% Aliased:
+  %%    _75
+  %% _76: 97..99
+  [97] x0/_76 = get_tuple_element x0/_75, `1`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:169
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %%    y0/NewF => number()
+  %% Aliased:
+  %%    _1, 
+  %%    _76
+  %% Unique:
+  %%    NewF
+  %% Anno: #{source_dies => true}
+  %% _133: 99..102
+  [99] x0/_133 = update_record `copy`, `9`, y1/_282, `7`, x0/_76, `6`, y0/NewF, `5`, `0`
+  [101] br ^165
+
+165:
+  %% _15: 102..142 154..173
+  y1/_15 = phi { y1/_282, ^169 }, { x0/_133, ^180 }
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:171
+  %% Result type:
+  %%    nonempty_list(0..255)
+  %% Aliased:
+  %%    Size
+  %% _87: 103..124 182..183
+  [103] x0/_87 = call (`put_int16`/1), y3/Size
+
+  %% Unique:
+  %%    _87
+  %% _199: 105..107
+  [105] z0/_199 = succeeded x0/_87
+  [107] br z0/_199, ^248, ^1
+
+248:
+  %% Argument types:
+  %%    x0/_87 => nonempty_list(0..255)
+  %% Unique:
+  %%    _87
+  %% _89: 109..129
+  [109] x1/_89 = get_hd x0/_87
+
+  %% Argument types:
+  %%    x0/_87 => nonempty_list(0..255)
+  %% Unique:
+  %%    _87
+  %% _88: 111..119
+  [111] x2/_88 = get_tl x0/_87
+
+  %% Unique:
+  %%    _88
+  %% _247: 113..115
+  [113] z0/_247 = is_nonempty_list x2/_88
+  [115] br z0/_247, ^247, ^201
+
+247:
+  %% Argument types:
+  %%    x2/_88 => nonempty_list(0..255)
+  %% Unique:
+  %%    _88
+  %% _91: 117..127
+  [117] x3/_91 = get_hd x2/_88
+
+  %% Argument types:
+  %%    x2/_88 => nonempty_list(0..255)
+  %% Unique:
+  %%    _88
+  %% _90: 119..121
+  [119] x2/_90 = get_tl x2/_88
+
+  %% Argument types:
+  %%    x2/_90 => list(0..255)
+  %% Unique:
+  %%    _90
+  %% _246: 121..123
+  [121] z0/_246 = bif:'=:=' x2/_90, `[]`
+  [123] br z0/_246, ^202, ^201
+
+202:
+  %% Argument types:
+  %%    y2/Bin => bitstring(8)
+  %% Aliased:
+  %%    Bin
+  %% _102: 125..127
+  [125] x0/_102 = put_list y2/Bin, `[]`
+
+  %% Argument types:
+  %%    x3/_91 => 0..255
+  %%    x0/_102 => nonempty_list(bitstring(8))
+  %% Unique:
+  %%    _91, 
+  %%    _102
+  %% _103: 127..129
+  [127] x0/_103 = put_list x3/_91, x0/_102
+
+  %% Argument types:
+  %%    x1/_89 => 0..255
+  %%    x0/_103 => nonempty_list(0..255 | bitstring(8))
+  %% Unique:
+  %%    _89, 
+  %%    _103
+  %% _104: 129..133
+  [129] x1/_104 = put_list x1/_89, x0/_103
+
+  %% Argument types:
+  %%    y1/_15 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _15
+  %% _95: 131..133
+  [131] x0/_95 = get_tuple_element y1/_15, `6`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  %% Aliased:
+  %%    _95
+  %% Unique:
+  %%    _104
+  %% _105: 133..147 154..158 178..179
+  [133] x0/_105 = call (`file`:`write`/2), x0/_95, x1/_104
+
+  %% Aliased:
+  %%    _105
+  %% _211: 135..137
+  [135] z0/_211 = succeeded x0/_105
+  [137] br z0/_211, ^211, ^1
+
+211:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _105
+  %% _219: 139..141
+  [139] z0/_219 = bif:is_tuple x0/_105
+  [141] br z0/_219, ^219, ^214
+
+219:
+  %% Argument types:
+  %%    x0/_105 => {...}
+  %% Aliased:
+  %%    _105
+  %% _221: 143..145
+  [143] z0/_221 = is_tagged_tuple x0/_105, `2`, `error`
+  [145] br z0/_221, ^216, ^213
+
+216:
+  %% Argument types:
+  %%    x0/_105 => {'error', any()}
+  %% Aliased:
+  %%    _105
+  %% _106: 147..149
+  [147] x0/_106 = get_tuple_element x0/_105, `1`
+
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _106
+  %% _108: 149..151
+  [149] x0/_108 = put_tuple `file_exit`, x0/_106
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:176
+  %% Unique:
+  %%    _108
+  %% _138: 151..153
+  [151] x0/_138 = call (`erlang`:`exit`/1), x0/_108
+  %% Anno: #{deallocate => 4}
+  [153] ret x0/_138
+
+214:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _105
+  %% _223: 155..157
+  [155] z0/_223 = bif:'=:=' x0/_105, `ok`
+  [157] br z0/_223, ^225, ^213
+
+225:
+  %% Argument types:
+  %%    y1/_15 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _15
+  %% _114: 159..161
+  [159] x0/_114 = get_tuple_element y1/_15, `4`
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  %% Argument types:
+  %%    y3/Size => 0..288230376151711743
+  %% Aliased:
+  %%    _114
+  %% Unique:
+  %%    Size
+  %% _23: 161..167
+  [161] x0/_23 = bif:'+' x0/_114, y3/Size
+
+  %% Unique:
+  %%    _23
+  %% _234: 163..165
+  [163] z0/_234 = succeeded x0/_23
+  [165] br z0/_234, ^234, ^1
+
+234:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  %% Argument types:
+  %%    x0/_23 => number()
+  %% Unique:
+  %%    _23
+  %% rec2: 167..173
+  [167] x0/rec2 = bif:'+' x0/_23, `2`
+
+  %% Unique:
+  %%    rec2
+  %% _235: 169..171
+  [169] z0/_235 = succeeded x0/rec2
+  [171] br z0/_235, ^239, ^1
+
+239:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:178
+  %% Argument types:
+  %%    y1/_15 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %%    x0/rec2 => number()
+  %% Aliased:
+  %%    _15
+  %% Unique:
+  %%    rec2
+  %% Anno: #{source_dies => true}
+  %% _141: 173..175
+  [173] x0/_141 = update_record `copy`, `9`, y1/_15, `5`, x0/rec2
+
+  %% Argument types:
+  %%    x0/_141 => {'state', any(), any(), any(), number(), any(), any(), any(), any()}
+  %% Unique:
+  %%    _141
+  %% _262: 175..177
+  [175] x0/_262 = put_tuple `ok`, x0/_141
+  %% Result type:
+  %%    {'ok', {'state', any(), any(), any(), number(), any(), any(), any(), any()}}
+  %% Unique:
+  %%    _262
+  %% Anno: #{deallocate => 4}
+  [177] ret x0/_262
+
+213:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:172
+  %% Aliased:
+  %%    _105
+  %% _139: 179..181
+  [179] x0/_139 = match_fail `case_end`, x0/_105
+  %% Anno: #{deallocate => 4}
+  [181] ret x0/_139
+
+201:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:171
+  %% Unique:
+  %%    _87
+  %% _144: 183..185
+  [183] x0/_144 = match_fail `badmatch`, x0/_87
+  %% Anno: #{deallocate => 4}
+  [185] ret x0/_144
+
+172:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:166
+  %% Aliased:
+  %%    _74
+  %% _136: 187..189
+  [187] x0/_136 = match_fail `badmatch`, x0/_74
+  %% Anno: #{deallocate => 4}
+  [189] ret x0/_136
+
+1:
+  %% _147: 191..193
+  [191] x0/_147 = call (`erlang`:`error`/1), `badarg`
+  %% Result type:
+  %%    none()
+  %% Anno: #{deallocate => 4}
+  [193] ret x0/_147
+
+161:
+  %% Argument types:
+  %%    y1/_282 => {'state', any(), any(), any(), any(), any(), any(), any(), any()}
+  %% Aliased:
+  %%    _1
+  %% _145: 195..197
+  [195] x0/_145 = put_tuple `ok`, y1/_282
+  %% Result type:
+  %%    {'ok', {'state', any(), any(), any(), any(), any(), any(), any(), any()}}
+  %% Unique:
+  %%    _145
+  %% Anno: #{deallocate => 4}
+  [197] ret x0/_145
+
+149:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:156
+  %% Aliased:
+  %%    _1
+  %% _146: 199..201
+  [199] x0/_146 = match_fail `badmatch`, x1/_1
+  [201] ret x0/_146
+}
+
+%% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/stdlib-8.1/src/log_mf_h.erl:186
+%% Counter = 21
+%% bs_ensure_opt: true
+
+=== xmerl_sax_old_dom:convert_qname_to_atom / ssa ===
+function `xmerl_sax_old_dom`:`convert_qname_to_atom`(_0) {
+0:
+  _19 = bif:is_tuple _0
+  br _19, ^19, ^12
+
+19:
+  _20 = bif:tuple_size _0
+  _21 = bif:'=:=' _20, `2`
+  br _21, ^18, ^12
+
+18:
+  _6 = get_tuple_element _0, `0`
+  _5 = get_tuple_element _0, `1`
+  _15 = bif:'=:=' _6, `[]`
+  br _15, ^15, ^13
+
+15:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:290
+  _7 = call (`erlang`:`list_to_atom`/1), _5
+  _14 = succeeded:body _7
+  br _14, ^14, ^1
+
+14:
+  ret _7
+
+13:
+  _1 = put_list `58`, _5
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:292
+  _2 = call (`erlang`:`'++'`/2), _6, _1
+  _16 = succeeded:body _2
+  br _16, ^16, ^1
+
+16:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:292
+  _8 = call (`erlang`:`list_to_atom`/1), _2
+  _17 = succeeded:body _8
+  br _17, ^17, ^1
+
+17:
+  ret _8
+
+12:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:289
+  %% Anno: #{inlined => {'-inlined-convert_qname_to_atom/1-',1}}
+  _9 = match_fail `function_clause`, _0
+  _22 = succeeded:body _9
+  br _22, ^22, ^1
+
+22:
+  ret _9
+
+1:
+  _10 = call (`erlang`:`error`/1), `badarg`
+  ret _10
+}
+
+%% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:297
+%% Counter = 14
+
+=== xmerl_sax_old_dom:convert_qname_to_atom / ssaopt ===
+function `xmerl_sax_old_dom`:`convert_qname_to_atom`(_0) {
+0:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _0
+  _19 = bif:is_tuple _0
+  br _19, ^19, ^12
+
+19:
+  %% Argument types:
+  %%    _0 => {...}
+  %% Aliased:
+  %%    _0
+  _20 = bif:tuple_size _0
+
+  %% Argument types:
+  %%    _20 => 0..16777215
+  %% Unique:
+  %%    _20
+  _21 = bif:'=:=' _20, `2`
+  br _21, ^18, ^12
+
+18:
+  %% Argument types:
+  %%    _0 => {any(), any()}
+  %% Aliased:
+  %%    _0
+  _6 = get_tuple_element _0, `0`
+
+  %% Argument types:
+  %%    _0 => {any(), any()}
+  %% Aliased:
+  %%    _0
+  _5 = get_tuple_element _0, `1`
+
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _6
+  _15 = bif:'=:=' _6, `[]`
+  br _15, ^15, ^13
+
+15:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:290
+  %% Aliased:
+  %%    _5
+  _7 = call (`erlang`:`list_to_atom`/1), _5
+
+  %% Aliased:
+  %%    _7
+  _14 = succeeded:body _7
+  br _14, ^14, ^1
+
+14:
+  %% Result type:
+  %%    atom()
+  %% Aliased:
+  %%    _7
+  ret _7
+
+13:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _5
+  _1 = put_list `58`, _5
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:292
+  %% Aliased:
+  %%    _6
+  %% Unique:
+  %%    _1
+  _2 = call (`erlang`:`'++'`/2), _6, _1
+
+  %% Aliased:
+  %%    _2
+  _16 = succeeded:body _2
+  br _16, ^16, ^1
+
+16:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:292
+  %% Aliased:
+  %%    _2
+  _8 = call (`erlang`:`list_to_atom`/1), _2
+
+  %% Aliased:
+  %%    _8
+  _17 = succeeded:body _8
+  br _17, ^17, ^1
+
+17:
+  %% Result type:
+  %%    atom()
+  %% Aliased:
+  %%    _8
+  ret _8
+
+12:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:289
+  %% Aliased:
+  %%    _0
+  %% Anno: #{inlined => {'-inlined-convert_qname_to_atom/1-',1}}
+  _9 = match_fail `function_clause`, _0
+
+  %% Unique:
+  %%    _9
+  _22 = succeeded:body _9
+  br ^1
+
+1:
+  _10 = call (`erlang`:`error`/1), `badarg`
+  %% Result type:
+  %%    none()
+  ret _10
+}
+
+%% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:297
+%% Counter = 14
+%% bs_ensure_opt: true
+
+=== xmerl_sax_old_dom:convert_qname_to_atom / precodegen ===
+function `xmerl_sax_old_dom`:`convert_qname_to_atom`(x0/_0) {
+  %% _0: 0..1 0..13 38..39
+0:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _0
+  %% _19: 1..3
+  [1] z0/_19 = bif:is_tuple x0/_0
+  [3] br z0/_19, ^19, ^12
+
+19:
+  %% Argument types:
+  %%    x0/_0 => {...}
+  %% Aliased:
+  %%    _0
+  %% _20: 5..7
+  [5] z0/_20 = bif:tuple_size x0/_0
+
+  %% Argument types:
+  %%    z0/_20 => 0..16777215
+  %% Unique:
+  %%    _20
+  %% _21: 7..9
+  [7] z0/_21 = bif:'=:=' z0/_20, `2`
+  [9] br z0/_21, ^18, ^12
+
+18:
+  %% Argument types:
+  %%    x0/_0 => {any(), any()}
+  %% Aliased:
+  %%    _0
+  %% _6: 11..18 22..25
+  [11] x1/_6 = get_tuple_element x0/_0, `0`
+
+  %% Argument types:
+  %%    x0/_0 => {any(), any()}
+  %% Aliased:
+  %%    _0
+  %% _5: 13..19 22..23
+  [13] x0/_5 = get_tuple_element x0/_0, `1`
+
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _6
+  %% _15: 15..17
+  [15] z0/_15 = bif:'=:=' x1/_6, `[]`
+  [17] br z0/_15, ^15, ^13
+
+15:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:290
+  %% Aliased:
+  %%    _5
+  %% _7: 19..21
+  [19] x0/_7 = call (`erlang`:`list_to_atom`/1), x0/_5
+  %% Result type:
+  %%    atom()
+  %% Aliased:
+  %%    _7
+  [21] ret x0/_7
+
+%% #{frame_size => 0,yregs => #{}}
+13:
+  %% Argument types:
+  %%    
+  %% Aliased:
+  %%    _5
+  %% _1: 23..25
+  [23] x0/_1 = put_list `58`, x0/_5
+
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:292
+  %% Aliased:
+  %%    _6
+  %% Unique:
+  %%    _1
+  %% _2: 25..31
+  [25] x0/_2 = call (`erlang`:`'++'`/2), x1/_6, x0/_1
+
+  %% Aliased:
+  %%    _2
+  %% _16: 27..29
+  [27] z0/_16 = succeeded x0/_2
+  [29] br z0/_16, ^16, ^1
+
+16:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:292
+  %% Aliased:
+  %%    _2
+  %% _8: 31..33
+  [31] x0/_8 = call (`erlang`:`list_to_atom`/1), x0/_2
+  %% Result type:
+  %%    atom()
+  %% Aliased:
+  %%    _8
+  %% Anno: #{deallocate => 0}
+  [33] ret x0/_8
+
+1:
+  %% _10: 35..37
+  [35] x0/_10 = call (`erlang`:`error`/1), `badarg`
+  %% Result type:
+  %%    none()
+  %% Anno: #{deallocate => 0}
+  [37] ret x0/_10
+
+12:
+  %% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:289
+  %% Aliased:
+  %%    _0
+  %% Anno: #{inlined => {'-inlined-convert_qname_to_atom/1-',1}}
+  %% _9: 39..41
+  [39] x0/_9 = match_fail `function_clause`, x0/_0
+  [41] ret x0/_9
+}
+
+%% d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/library376-official-compiler/installed/lib/xmerl-2.2/src/xmerl_sax_old_dom.erl:297
+%% Counter = 18
+%% bs_ensure_opt: true
+

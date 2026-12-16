@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(),M=dialyzer_clean_core,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+V=cerl:c_var(x),A=cerl:c_apply(V,[cerl:c_atom(test)]),A=M:clean(A),C=cerl:c_case(V,[cerl:c_clause([V],V)]),C=M:clean(C),
+io:format("ok ~p~n",[M]),halt().

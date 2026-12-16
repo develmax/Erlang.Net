@@ -21,8 +21,16 @@ internal sealed partial class BeamModuleCompiler
             IReadOnlySet<string> bindings
         )
         {
-            if (expression is not Expr.Case { Value: Expr.Variable tested, Clauses.Count: >= 3 } decision
-                || tested.Name != source || decision.Clauses[^1] is not
+            return expression is Expr.Case { Value: Expr.Variable tested } decision && tested.Name == source
+                ? ReadPairEnumerationArms(decision, bindings) : null;
+        }
+
+        private RequiredPairEnumeration? ReadPairEnumerationArms(
+            Expr.Case decision,
+            IReadOnlySet<string> bindings
+        )
+        {
+            if (decision.Clauses.Count < 3 || decision.Clauses[^1] is not
                 {
                     Guard: null, Patterns: [Pattern.Variable rejected], Body: var failure
                 }
@@ -138,7 +146,10 @@ internal sealed partial class BeamModuleCompiler
         private (int Label, Expr.Call Call, List<Atom> Tags) EmitOptionalPairEnumeration(
             OptionalPairEnumeration plan,
             int source,
-            int failure
+            int failure,
+            int sourceTag = YRegisterTag,
+            int result = -1,
+            int? deadTupleSlot = null
         )
         {
             var order = Comparer<Atom>.Create((left, right) => TermOrder.Compare(left, right, exact: true));
@@ -148,7 +159,7 @@ internal sealed partial class BeamModuleCompiler
                 .OrderByDescending(branch => branch.Key, order)
                 .Select(branch => (branch.Key, branch.Call, Label: Label())).ToArray();
             int joined = Label();
-            owner.Op(SelectValue, YRegisterTag, source);
+            owner.Op(SelectValue, sourceTag, source);
             owner.Operand(LabelTag, failure);
             owner.instructions.WriteByte(ExtendedListOperand);
             owner.Operand(BeamWire.UnsignedTag, branches.Length * 2);
@@ -166,9 +177,9 @@ internal sealed partial class BeamModuleCompiler
                 {
                     foreach (int argument in IndependentCallMoveOrder(call.Arguments.Count))
                     {
-                        if (argument == 0)
+                        if (argument == 0 && (sourceTag == YRegisterTag || deadTupleSlot.HasValue))
                         {
-                            owner.InitStackSlot(source);
+                            owner.InitStackSlot(deadTupleSlot ?? source);
                         }
 
                         owner.EmitConstant(call.Arguments[argument], argument);
@@ -176,10 +187,14 @@ internal sealed partial class BeamModuleCompiler
 
                     owner.EmitCallLine(call, location);
                     Call(call.Module, call.Function, call.Arguments.Count);
+                    if (result >= 0)
+                    {
+                        SaveOutgoingX(0, result);
+                    }
                 }
                 else
                 {
-                    owner.EmitConstant(plan.Default, 0);
+                    owner.EmitConstant(plan.Default, Math.Max(result, 0), result < 0 ? XRegisterTag : YRegisterTag);
                 }
 
                 if (index + 1 < branches.Length)

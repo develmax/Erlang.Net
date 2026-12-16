@@ -1,0 +1,135 @@
+{
+  "dialyzer_cl_parse": {
+    "total": 14,
+    "equal": 13,
+    "old": 7,
+    "gained": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "'-postprocess_side_effects/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "start/0"
+    ],
+    "lost": [],
+    "changed": [
+      "'-parse_input_list/1-lc$^0/1-0-'/1",
+      "'-postprocess_side_effects/1-lc$^0/1-0-'/1",
+      "cli/0",
+      "parse_define/1",
+      "parse_input_list/1",
+      "postprocess_side_effects/1",
+      "start/0"
+    ]
+  },
+  "gen_tcp": {
+    "total": 19,
+    "equal": 19,
+    "old": 9,
+    "gained": [
+      "accept/1",
+      "connect/3",
+      "connect/4",
+      "connect1/4",
+      "connect2/3",
+      "controlling_process/2",
+      "fdopen/2",
+      "listen/2",
+      "recv/2",
+      "try_connect/6"
+    ],
+    "lost": [],
+    "changed": [
+      "accept/1",
+      "connect/3",
+      "connect/4",
+      "connect1/4",
+      "connect2/3",
+      "controlling_process/2",
+      "fdopen/2",
+      "listen/2",
+      "recv/2",
+      "try_connect/6"
+    ]
+  },
+  "snmp_standard_mib": {
+    "total": 73,
+    "equal": 72,
+    "old": 61,
+    "gained": [
+      "add_agent_caps/2",
+      "check_standard/1",
+      "configure/1",
+      "do_configure/1",
+      "do_reconfigure/1",
+      "maybe_create_persistent_var/1",
+      "read_standard/1",
+      "reconfigure/1",
+      "snmp_set_serial_no/1",
+      "snmp_set_serial_no/2",
+      "variable_func/2"
+    ],
+    "lost": [],
+    "changed": [
+      "add_agent_caps/2",
+      "check_standard/1",
+      "configure/1",
+      "do_configure/1",
+      "do_reconfigure/1",
+      "maybe_create_persistent_var/1",
+      "read_standard/1",
+      "reconfigure/1",
+      "snmp_set_serial_no/1",
+      "snmp_set_serial_no/2",
+      "variable_func/2"
+    ]
+  },
+  "ssh_lsocket": {
+    "total": 17,
+    "equal": 8,
+    "old": 7,
+    "gained": [
+      "start_link/4"
+    ],
+    "lost": [],
+    "changed": [
+      "start_link/4"
+    ]
+  },
+  "ssl_session": {
+    "total": 18,
+    "equal": 18,
+    "old": 5,
+    "gained": [
+      "'-select_session/3-fun-0-'/3",
+      "client_select_session/5",
+      "do_client_select_session/5",
+      "is_new/2",
+      "is_owncert/2",
+      "is_resumable/4",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "select_session/3",
+      "select_session/4",
+      "server_select_session/5",
+      "valid_session/2"
+    ],
+    "lost": [],
+    "changed": [
+      "'-select_session/3-fun-0-'/3",
+      "client_select_session/5",
+      "do_client_select_session/5",
+      "is_new/2",
+      "is_owncert/2",
+      "is_resumable/4",
+      "legacy_session_id/1",
+      "maybe_handle_middlebox/3",
+      "reusable_options/2",
+      "select_session/3",
+      "select_session/4",
+      "server_select_session/5",
+      "valid_session/2"
+    ]
+  }
+}

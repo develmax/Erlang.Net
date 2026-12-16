@@ -1,0 +1,8 @@
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guard-branches-2142/branch_cases.syntax.erl:9:35: syntax error before: '->'
+%    9| order(a,V) when V==true; V==maybe -> true;
+%     |                                   ^
+
+d:/Distr/Work/Codex/Erlang.Net/Erlang.Net/artifacts/parity-inputs-20261118/guard-branches-2142/branch_cases.syntax.erl:2:2: function order/2 undefined
+%    2| -export([check/2,order/2,format/3,closed/2,read/1,open/1,prepare/1,walk/2,walk_unknown/2]).
+%     |  ^
+

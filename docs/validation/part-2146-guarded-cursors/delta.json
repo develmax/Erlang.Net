@@ -1,0 +1,342 @@
+{
+  "beam_listing": {
+    "total": 12,
+    "equal": 3,
+    "old": 3,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "cth_conn_log": {
+    "total": 15,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_istk": {
+    "total": 33,
+    "equal": 9,
+    "old": 9,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dbg_wx_view": {
+    "total": 17,
+    "equal": 7,
+    "old": 7,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_dot": {
+    "total": 22,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "dialyzer_typegraph": {
+    "total": 14,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "diameter_dict_scanner": {
+    "total": 22,
+    "equal": 22,
+    "old": 4,
+    "gained": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "split/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-split/1-fun-0-'/1",
+      "'-split/1-fun-1-'/1",
+      "acc/3",
+      "head/4",
+      "is_alphanum/1",
+      "is_digit/1",
+      "is_eol_ch/1",
+      "is_lower/1",
+      "is_name/1",
+      "is_name_ch/1",
+      "is_upper/1",
+      "read_int/1",
+      "scan/2",
+      "section/1",
+      "split/1",
+      "splitwith/2",
+      "tok/2",
+      "word/1"
+    ]
+  },
+  "diameter_lib": {
+    "total": 36,
+    "equal": 36,
+    "old": 19,
+    "gained": [
+      "'-ip/1-fun-0-'/2",
+      "do_format_timestamp/3",
+      "down/1",
+      "eval/1",
+      "eval_name/1",
+      "fold_n/3",
+      "for_n/2",
+      "format_timestamp/2",
+      "info_report/2",
+      "ip/1",
+      "ipaddr/1",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ],
+    "lost": [],
+    "changed": [
+      "'-ip/1-fun-0-'/2",
+      "do_format_timestamp/3",
+      "down/1",
+      "eval/1",
+      "eval_name/1",
+      "fold_n/3",
+      "for_n/2",
+      "format_timestamp/2",
+      "info_report/2",
+      "ip/1",
+      "ipaddr/1",
+      "micro_diff/1",
+      "opts/2",
+      "report/3",
+      "stacktrace/1",
+      "time/1",
+      "timestamp/1"
+    ]
+  },
+  "erl_comment_scan": {
+    "total": 16,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "ex1": {
+    "total": 22,
+    "equal": 6,
+    "old": 6,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "file_server": {
+    "total": 19,
+    "equal": 19,
+    "old": 10,
+    "gained": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1",
+      "handle_call/3",
+      "relay_loop/3",
+      "relay_start/4"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_start_slave/3-fun-0-'/4",
+      "'-do_start_slave/3-fun-1-'/4",
+      "do_start/1",
+      "do_start/3",
+      "do_start_slave/3",
+      "format_error/1",
+      "handle_call/3",
+      "relay_loop/3",
+      "relay_start/4"
+    ]
+  },
+  "httpd_sup": {
+    "total": 25,
+    "equal": 25,
+    "old": 12,
+    "gained": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ],
+    "lost": [],
+    "changed": [
+      "child_spec/1",
+      "child_specs/2",
+      "get_fd/1",
+      "httpd_child_spec/3",
+      "httpd_child_spec/6",
+      "httpd_child_spec_listen/6",
+      "httpd_config/1",
+      "listen/3",
+      "listen_init/4",
+      "listen_owner/3",
+      "mk_tuple_list/1",
+      "start_child/1",
+      "start_listen/3"
+    ]
+  },
+  "inets_trace": {
+    "total": 19,
+    "equal": 10,
+    "old": 10,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "instrument": {
+    "total": 20,
+    "equal": 5,
+    "old": 5,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "megaco_codec_transform": {
+    "total": 27,
+    "equal": 15,
+    "old": 15,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "mod_log": {
+    "total": 18,
+    "equal": 18,
+    "old": 14,
+    "gained": [
+      "create_log/2",
+      "do/1",
+      "load/2",
+      "store/2"
+    ],
+    "lost": [],
+    "changed": [
+      "create_log/2",
+      "do/1",
+      "load/2",
+      "store/2"
+    ]
+  },
+  "pool": {
+    "total": 25,
+    "equal": 14,
+    "old": 14,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "reltool_fgraph": {
+    "total": 26,
+    "equal": 16,
+    "old": 16,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "snmpc_misc": {
+    "total": 19,
+    "equal": 8,
+    "old": 8,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "standard_error": {
+    "total": 22,
+    "equal": 22,
+    "old": 16,
+    "gained": [
+      "'-wrap_characters_to_binary/3-lc$^0/1-0-'/3",
+      "io_request/2",
+      "io_requests/3",
+      "put_chars/2",
+      "server_loop/1",
+      "wrap_characters_to_binary/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-wrap_characters_to_binary/3-lc$^0/1-0-'/3",
+      "io_request/2",
+      "io_requests/3",
+      "put_chars/2",
+      "server_loop/1",
+      "wrap_characters_to_binary/3"
+    ]
+  },
+  "sys_core_inline": {
+    "total": 21,
+    "equal": 4,
+    "old": 4,
+    "gained": [],
+    "lost": [],
+    "changed": []
+  },
+  "versions": {
+    "total": 25,
+    "equal": 25,
+    "old": 17,
+    "gained": [
+      "branch/1",
+      "branch_base/1",
+      "bsplit2bl/3",
+      "chk_i/1",
+      "cmp/3",
+      "drop_zeros/1",
+      "il2vl/1",
+      "str2int/1"
+    ],
+    "lost": [],
+    "changed": [
+      "branch/1",
+      "branch_base/1",
+      "bsplit2bl/3",
+      "chk_i/1",
+      "cmp/3",
+      "drop_zeros/1",
+      "il2vl/1",
+      "str2int/1"
+    ]
+  }
+}

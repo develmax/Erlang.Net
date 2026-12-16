@@ -1,0 +1,634 @@
+#{allocation_operand_groups =>
+      #{{allocate,{frame,excess},{live,equal}} =>
+            {72,
+             #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" =>
+                   [{get_next,2},{get_prev,2},{req,1}],
+               "lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                   [{write_complex_list_tail,2},
+                    {write_complex_tuple,2},
+                    {write_simple_list_tail,2}],
+               "lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                   [{safe_any,2}],
+               "lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                   [{safe_tuple,0}],
+               "lib/debugger-7.0/ebin/dbg_debugged.beam" =>
+                   [{handle_command,1},{msg_loop,2}],
+               "lib/debugger-7.0/ebin/dbg_wx_winman.beam" =>
+                   [{handle_cast,2},{menuitem,4}],
+               "lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam" =>
+                   [{debug_loop,1},{end_stamp,1},{start_stamp,2}],
+               "lib/dialyzer-6.0.3/ebin/dialyzer_worker.beam" =>
+                   [{run,1},{run_job,1}],
+               "lib/edoc-1.5/ebin/edoc_cli.beam" => [{check_opts,1}],
+               "lib/edoc-1.5/ebin/edoc_doclet_chunks.beam" =>
+                   [{'-sources/5-lc$^1/1-1-',2},{source,7},{sources,5}],
+               "lib/edoc-1.5/ebin/edoc_run.beam" =>
+                   [{'-application/1-fun-0-',1},
+                    {'-file/1-fun-0-',1},
+                    {'-files/1-fun-0-',1},
+                    {'-toc/1-fun-0-',1}],
+               "lib/erts-17.1/ebin/atomics.beam" => [{new,2}],
+               "lib/erts-17.1/ebin/erts_literal_area_collector.beam" =>
+                   [{change_prio,3},{check_send_copy_req,3}],
+               "lib/eunit-2.11/ebin/eunit_serial.beam" =>
+                   [{expect,4},{set_cancelled,3},{wait_1,5}],
+               "lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                   [{'-if_test_/0-fun-1-',0},
+                    {'-if_test_/0-fun-3-',0},
+                    {'-matches_test_/0-fun-1-',0},
+                    {'-matches_test_/0-fun-3-',0}],
+               "lib/inets-9.8/ebin/httpd_custom.beam" =>
+                   [{customize_headers,3},
+                    {httpify,1},
+                    {response_default_headers,1}],
+               "lib/inets-9.8/ebin/httpd_logger.beam" => [{error_report,4}],
+               "lib/inets-9.8/ebin/mod_get.beam" =>
+                   [{do_get,1},{send_response,4}],
+               "lib/kernel-11.0.4/ebin/erl_distribution.beam" => [{init,1}],
+               "lib/kernel-11.0.4/ebin/inet_hosts.beam" =>
+                   [{gethostbyaddr,3},{gethostbyname,3}],
+               "lib/kernel-11.0.4/ebin/kernel_config.beam" =>
+                   [{'-wait_nodes/2-fun-0-',1},
+                    {init,1},
+                    {send_timeout,2},
+                    {sync_nodes,0}],
+               "lib/kernel-11.0.4/ebin/logger_backend.beam" =>
+                   [{apply_filters,4}],
+               "lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                   [{pwrite,2},
+                    {pwrite,3},
+                    {start_server_module,4},
+                    {wrap_call,2},
+                    {write,2}],
+               "lib/megaco-4.9.2/ebin/megaco_timer.beam" => [{restart,1}],
+               "lib/mnesia-4.27/ebin/mnesia_late_loader.beam" =>
+                   [{'-loop/1-fun-0-',2},{loop,1}],
+               "lib/observer-2.19/ebin/etop_tr.beam" =>
+                   [{get_data,1},{my_ip_read,2}],
+               "lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" =>
+                   [{get_data,2},{get_disk_info1,2}],
+               "lib/sasl-4.4/ebin/format_lib_supp.beam" =>
+                   [{print_one_line,4}],
+               "lib/sasl-4.4/ebin/rb_format_supp.beam" => [{format_s,1}],
+               "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                   [{create_table,4},
+                    {create_time_stamp_table,0},
+                    {delete_time_stamp_table,0},
+                    {update,3}],
+               "lib/ssh-6.0.6/ebin/ssh_app.beam" => [{add_logger_filter,0}],
+               "lib/stdlib-8.1/ebin/random.beam" => [{uniform_s,2}],
+               "lib/tftp-1.3/ebin/tftp_sup.beam" =>
+                   [{stop_child,1},{unique_name,1}],
+               "lib/xmerl-2.2/ebin/xmerl_otpsgml.beam" => [{'#element#',5}]}},
+        {allocate,{frame,insufficient},{live,equal}} =>
+            {3,
+             #{"lib/debugger-7.0/ebin/dbg_debugged.beam" => [{eval,3}],
+               "lib/eunit-2.11/ebin/eunit_serial.beam" => [{wait,5}],
+               "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                   [{delete_table,1}]}},
+        {allocate_heap,{frame,excess},{heap,different},{live,equal}} =>
+            {1,#{"lib/kernel-11.0.4/ebin/raw_file_io.beam" => [{open,2}]}},
+        {allocate_heap,{frame,excess},{heap,equal},{live,equal}} =>
+            {8,
+             #{"lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                   [{parse_transform,2}],
+               "lib/debugger-7.0/ebin/dbg_wx_winman.beam" => [{inform_all,1}],
+               "lib/eunit-2.11/ebin/eunit_serial.beam" => [{cast,2}],
+               "lib/kernel-11.0.4/ebin/raw_file_io.beam" =>
+                   [{add_implicit_modes,1}],
+               "lib/mnesia-4.27/ebin/mnesia_late_loader.beam" =>
+                   [{async_late_disc_load,3},{maybe_async_late_disc_load,3}],
+               "lib/sasl-4.4/ebin/rb_format_supp.beam" => [{format_h,4}],
+               "lib/ssl-11.7.7/ebin/tls_bloom_filter.beam" => [{hash,3}]}}},
+  different_images => 48,
+  opcode_groups =>
+      #{extra_function =>
+            #{"lib/compiler-10.0.6/ebin/beam_flatten.beam" => [{block,1}],
+              "lib/compiler-10.0.6/ebin/beam_z.beam" =>
+                  [{remove_redundant_lines,1}],
+              "lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{bsm_leftmost,1}],
+              "lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{is_verbose,1}],
+              "lib/debugger-7.0/ebin/dbg_wx_winman.beam" =>
+                  [{'-delete_all/1-fun-0-',2},
+                   {'-delete_all/1-inlined-0-',1},
+                   {'-inform_all/1-inlined-0-',1}],
+              "lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                  [{'-get_output_test/0-fun-0-',0},
+                   {'-get_output_test/0-fun-1-',0},
+                   {'-let_test/0-fun-1-',0},
+                   {'-under_eunit_test/0-fun-0-',0}],
+              "lib/ssh-6.0.6/ebin/ssh_app.beam" =>
+                  [{'-add_logger_filter/0-fun-0-',3}]},
+        missing_function =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{'-safe_any/2-lc$^1/1-0-',2},{'-safe_any/2-lc$^4/1-1-',2}],
+              "lib/debugger-7.0/ebin/dbg_wx_winman.beam" =>
+                  [{'-delete_all/1-fun-0-',1},{'-inform_all/1-inlined-1-',1}],
+              "lib/ssh-6.0.6/ebin/ssh_app.beam" =>
+                  [{'-add_logger_filter/0-fun-0-',2},
+                   {'-init/1-lc$^0/1-0-',1}]},
+        {allocate,allocate_heap} =>
+            #{"lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                  [{let_test,0},{under_eunit_test,0}]},
+        {allocate,get_list} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{'-distribute/2-lc$^0/1-0-',1}],
+              "lib/debugger-7.0/ebin/dbg_wx_winman.beam" =>
+                  [{update_windows_menu,2}],
+              "lib/kernel-11.0.4/ebin/erl_distribution.beam" =>
+                  [{do_start_link,1}],
+              "lib/kernel-11.0.4/ebin/raw_file_io.beam" => [{open_1,3}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_list.beam" =>
+                  [{'-pread/2-lc$^0/1-0-',1}],
+              "lib/xmerl-2.2/ebin/xmerl_simple.beam" => [{scanner_options,2}]},
+        {allocate,get_tl} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{'-distribute_1/2-lc$^0/1-0-',1}]},
+        {allocate,get_tuple_element} =>
+            #{"lib/common_test-1.31.2/ebin/ct_hooks_lock.beam" =>
+                  [{'-handle_call/3-lc$^0/1-0-',1}],
+              "lib/compiler-10.0.6/ebin/beam_flatten.beam" => [{norm_block,2}],
+              "lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{'-bsm_reorder_1/2-lc$^0/1-0-',2},{function,1}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{'-pwrite/2-lc$^0/1-0-',1}],
+              "lib/sasl-4.4/ebin/format_lib_supp.beam" => [{print_data,3}],
+              "lib/tftp-1.3/ebin/tftp_sup.beam" => [{'-init/1-lc$^0/1-0-',2}]},
+        {allocate,{bif,get}} =>
+            #{"lib/stdlib-8.1/ebin/random.beam" => [{uniform,0}]},
+        {allocate,{test,is_ge}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{nl_indent,1}]},
+        {allocate,{test,is_nonempty_list}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_simple_list,2}]},
+        {allocate,{test,is_tagged_tuple}} =>
+            #{"lib/eunit-2.11/ebin/eunit_serial.beam" =>
+                  [{forget,2},{recall,2},{remember,3}]},
+        {allocate,{test,is_tuple}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{name_server_loop,2}],
+              "lib/erts-17.1/ebin/erts_literal_area_collector.beam" =>
+                  [{msg_loop,4}],
+              "lib/kernel-11.0.4/ebin/logger_backend.beam" =>
+                  [{handle_filter_failed,4}]},
+        {allocate_heap,allocate} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{cast,1}],
+              "lib/common_test-1.31.2/ebin/ct_hooks_lock.beam" =>
+                  [{release,0},{request,0},{stop,1}],
+              "lib/kernel-11.0.4/ebin/kernel_refc.beam" => [{handle_info,2}]},
+        {allocate_heap,get_tuple_element} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{get_curr,2}],
+              "lib/compiler-10.0.6/ebin/beam_z.beam" => [{get_list,4}],
+              "lib/sasl-4.4/ebin/format_lib_supp.beam" =>
+                  [{print_item_elements,3}]},
+        {allocate_heap,{test,is_nonempty_list}} =>
+            #{"lib/xmerl-2.2/ebin/xmerl_otpsgml.beam" => [{convert_aref,1}]},
+        {apply_last,move} =>
+            #{"lib/inets-9.8/ebin/httpd_custom.beam" =>
+                  [{customize_headers,3}]},
+        {bs_create_bin,allocate} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{get_existing_atom,1}],
+              "lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                  [{get_existing_atom,1}]},
+        {build_stacktrace,move} =>
+            #{"lib/debugger-7.0/ebin/dbg_debugged.beam" =>
+                  [{handle_command,1}]},
+        {call,get_tuple_element} =>
+            #{"lib/megaco-4.9.2/ebin/megaco_timer.beam" => [{restart,1}]},
+        {call,init_yregs} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                  [{safe_tuple,0}],
+              "lib/sasl-4.4/ebin/rb_format_supp.beam" => [{format_s,1}]},
+        {call,move} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{'-existing_atom/1-fun-0-',1}],
+              "lib/edoc-1.5/ebin/edoc_cli.beam" => [{parse_args,1}],
+              "lib/inets-9.8/ebin/mod_get.beam" => [{send_response,4}],
+              "lib/kernel-11.0.4/ebin/inet_hosts.beam" => [{gethostbyname,2}],
+              "lib/observer-2.19/ebin/etop_tr.beam" => [{get_data,1}],
+              "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                  [{table_func,4}],
+              "lib/tftp-1.3/ebin/tftp_sup.beam" =>
+                  [{'-stop_child/1-lc$^0/1-0-',2}]},
+        {call_ext,init_yregs} =>
+            #{"lib/debugger-7.0/ebin/dbg_wx_winman.beam" => [{menuitem,4}],
+              "lib/inets-9.8/ebin/httpd_custom.beam" => [{httpify,1}]},
+        {call_ext,move} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{rand_int0,1}],
+              "lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{move_from_col,2}],
+              "lib/edoc-1.5/ebin/edoc_doclet_chunks.beam" => [{source,7}],
+              "lib/edoc-1.5/ebin/edoc_run.beam" => [{parse_arg,1}],
+              "lib/erts-17.1/ebin/atomics.beam" => [{sub,3},{sub_get,3}],
+              "lib/eunit-2.11/ebin/eunit_serial.beam" => [{group,3}]},
+        {call_ext,test_heap} =>
+            #{"lib/eunit-2.11/ebin/eunit_tests.beam" => [{get_output_test,0}]},
+        {call_fun2,call_fun} =>
+            #{"lib/kernel-11.0.4/ebin/raw_file_io.beam" =>
+                  [{'-open_1/3-fun-0-',2}]},
+        {call_only,move} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                  [{'-make_list/2-fun-1-',3},{'-make_tuple/2-fun-1-',3}],
+              "lib/inets-9.8/ebin/httpd_custom.beam" =>
+                  [{'-response_default_headers/1-lc$^0/1-0-',1}]},
+        {call_only,{test,is_list}} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_app.beam" => [{remove_sensitive,2}]},
+        {'catch',jump} =>
+            #{"lib/inets-9.8/ebin/mod_get.beam" =>
+                  [{get_modification_date,1}]},
+        {'catch',move} =>
+            #{"lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                  [{delete_time_stamp_table,0}]},
+        {deallocate,instruction_end} =>
+            #{"lib/common_test-1.31.2/ebin/ct_hooks_lock.beam" => [{start,1}],
+              "lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam" =>
+                  [{start_link,1}]},
+        {fconv,allocate} =>
+            #{"lib/ssl-11.7.7/ebin/tls_bloom_filter.beam" => [{new,2}]},
+        {fmove,{gc_bif,'*'}} =>
+            #{"lib/stdlib-8.1/ebin/random.beam" => [{uniform,1}]},
+        {get_list,allocate} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_simple_tuple_args,2}],
+              "lib/ftp-1.2.6/ebin/ftp_response.beam" => [{interpret,1}],
+              "lib/sasl-4.4/ebin/rb_format_supp.beam" => [{format_c,1}],
+              "lib/ssh-6.0.6/ebin/ssh_app.beam" => [{init,1}],
+              "lib/tftp-1.3/ebin/tftp_sup.beam" => [{init,1}]},
+        {get_list,move} =>
+            #{"lib/observer-2.19/ebin/etop_tr.beam" => [{get_be,1}]},
+        {get_list,{test,is_nonempty_list}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_complex_list,2}]},
+        {get_map_elements,{test,is_map}} =>
+            #{"lib/edoc-1.5/ebin/edoc_cli.beam" => [{check_opts,1}]},
+        {get_tuple_element,allocate} =>
+            #{"lib/common_test-1.31.2/ebin/ct_hooks_lock.beam" =>
+                  [{handle_call,3}],
+              "lib/compiler-10.0.6/ebin/beam_z.beam" => [{undo_rename,1}],
+              "lib/dialyzer-6.0.3/ebin/dialyzer_worker.beam" => [{init,1}],
+              "lib/edoc-1.5/ebin/edoc_doclet_chunks.beam" => [{run,2}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{get_fd_data,1}],
+              "lib/stdlib-8.1/ebin/random.beam" => [{uniform_s,1}]},
+        {get_tuple_element,move} =>
+            #{"lib/compiler-10.0.6/ebin/beam_flatten.beam" =>
+                  [{norm,1},{norm_allocate,2}],
+              "lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{post_transform,1},{pre_transform,1},{report_verbose,3}],
+              "lib/edoc-1.5/ebin/edoc_doclet_chunks.beam" => [{gen,4}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_list.beam" =>
+                  [{pread,2},{pread,3},{read,2},{read_line,1}]},
+        {get_tuple_element,select_val} =>
+            #{"lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam" =>
+                  [{init,1}]},
+        {get_tuple_element,{test,is_eq_exact}} =>
+            #{"lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam" => [{loop,3}]},
+        {get_tuple_element,{test,is_tagged_tuple}} =>
+            #{"lib/common_test-1.31.2/ebin/ct_hooks_lock.beam" =>
+                  [{handle_info,2}],
+              "lib/eunit-2.11/ebin/eunit_serial.beam" =>
+                  [{check_cancelled,2}]},
+        {get_tuple_element,{test,is_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{wrap_call,2}]},
+        {init_yregs,call_fun} =>
+            #{"lib/edoc-1.5/ebin/edoc_run.beam" => [{run,1}]},
+        {init_yregs,get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/beam_z.beam" => [{function,1}]},
+        {init_yregs,move} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_complex_list_tail,2}],
+              "lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam" => [{stop,1}],
+              "lib/eunit-2.11/ebin/eunit_serial.beam" => [{wait,5}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_list.beam" =>
+                  [{ipread_s32bu_p32bu,3}]},
+        {make_fun3,move} =>
+            #{"lib/eunit-2.11/ebin/eunit_serial.beam" => [{cast,2}],
+              "lib/kernel-11.0.4/ebin/raw_file_io.beam" =>
+                  [{add_implicit_modes,1}]},
+        {move,call} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                  [{safe_any,2}],
+              "lib/compiler-10.0.6/ebin/beam_flatten.beam" => [{function,1}],
+              "lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{bsm_reorder_1,2}]},
+        {move,call_ext} =>
+            #{"lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                  [{delete_all,2}]},
+        {move,get_tuple_element} =>
+            #{"lib/dialyzer-6.0.3/ebin/dialyzer_worker.beam" =>
+                  [{run,1},{run_job,1},{wait_for_success_typings,4}],
+              "lib/inets-9.8/ebin/httpd_logger.beam" => [{error_report,4}],
+              "lib/megaco-4.9.2/ebin/megaco_timer.beam" => [{verify,1}]},
+        {move,jump} =>
+            #{"lib/debugger-7.0/ebin/dbg_wx_winman.beam" => [{raise,1}]},
+        {move,remove_message} =>
+            #{"lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam" =>
+                  [{debug_loop,1}]},
+        {move,test_heap} =>
+            #{"lib/megaco-4.9.2/ebin/megaco_timer.beam" => [{init,1}]},
+        {move,{bif,'=:='}} =>
+            #{"lib/kernel-11.0.4/ebin/raw_file_io.beam" =>
+                  [{match_delayed,1}]},
+        {move,{gc_bif,'bor'}} =>
+            #{"lib/erts-17.1/ebin/atomics.beam" => [{encode_opts,2}]},
+        {move,{test,is_eq_exact}} =>
+            #{"lib/edoc-1.5/ebin/edoc_cli.beam" => [{quit,2}],
+              "lib/kernel-11.0.4/ebin/erl_distribution.beam" => [{stop,0}]},
+        {move,{test,is_tuple}} =>
+            #{"lib/kernel-11.0.4/ebin/kernel_config.beam" => [{sync_nodes,0}]},
+        {put_list,move} =>
+            #{"lib/kernel-11.0.4/ebin/raw_file_io_list.beam" => [{sendfile,8}],
+              "lib/sasl-4.4/ebin/rb_format_supp.beam" => [{format_h,4}]},
+        {put_tuple2,init_yregs} =>
+            #{"lib/mnesia-4.27/ebin/mnesia_late_loader.beam" =>
+                  [{async_late_disc_load,3},{maybe_async_late_disc_load,3}]},
+        {put_tuple2,move} =>
+            #{"lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{parse_transform,2}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{open_next_layer,4}]},
+        {recv_marker_reserve,move} =>
+            #{"lib/debugger-7.0/ebin/dbg_debugged.beam" => [{eval,3}]},
+        {return,move} =>
+            #{"lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                  [{'-let_test/0-fun-0-',1}]},
+        {select_tuple_arity,{test,is_tuple}} =>
+            #{"lib/eunit-2.11/ebin/eunit_serial.beam" => [{expect,4}]},
+        {select_val,allocate} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                  [{'-make_list/2-fun-2-',3},{'-make_tuple/2-fun-2-',3}],
+              "lib/edoc-1.5/ebin/edoc_cli.beam" => [{edoc_opts,1}],
+              "lib/kernel-11.0.4/ebin/logger_filters.beam" =>
+                  [{filter_domain,4},{progress,2},{remote_gl,2}],
+              "lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam" =>
+                  [{handle_call,3}]},
+        {select_val,{test,is_eq_exact}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{is_string,1}],
+              "lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{distribute_1,2}],
+              "lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam" => [{init,1}],
+              "lib/ftp-1.2.6/ebin/ftp_response.beam" => [{interpret_status,3}],
+              "lib/kernel-11.0.4/ebin/logger_filters.beam" =>
+                  [{filter_level,4}],
+              "lib/megaco-4.9.2/ebin/megaco_timer.beam" =>
+                  [{decr,1},{return_incr,1}],
+              "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                  [{table_func,2}]},
+        {send,move} =>
+            #{"lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" =>
+                  [{get_disk_info1,1},{get_mem_info1,1}]},
+        {swap,move} =>
+            #{"lib/dialyzer-6.0.3/ebin/dialyzer_worker.beam" =>
+                  [{start_compilation,1}],
+              "lib/sasl-4.4/ebin/format_lib_supp.beam" =>
+                  [{print_one_line,4}]},
+        {test_heap,allocate_heap} =>
+            #{"lib/debugger-7.0/ebin/dbg_wx_winman.beam" =>
+                  [{delete_all,1},{insert,2}],
+              "lib/dialyzer-6.0.3/ebin/dialyzer_worker.beam" => [{launch,4}],
+              "lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                  [{if_test_,0},{matches_test_,0}],
+              "lib/kernel-11.0.4/ebin/kernel_refc.beam" =>
+                  [{scheduler_wall_time,1}],
+              "lib/xmerl-2.2/ebin/xmerl_simple.beam" => [{scanner_options,1}]},
+        {test_heap,case_end} =>
+            #{"lib/inets-9.8/ebin/mod_get.beam" => [{do,1}]},
+        {test_heap,jump} =>
+            #{"lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" => [{init,1}]},
+        {test_heap,move} =>
+            #{"lib/common_test-1.31.2/proper_ext/ct_quickcheck_ext.beam" =>
+                  [{existing_atom,1}],
+              "lib/edoc-1.5/ebin/edoc_cli.beam" => [{main,1}],
+              "lib/kernel-11.0.4/ebin/erl_distribution.beam" => [{init,1}],
+              "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" => [{update,3}],
+              "lib/ssh-6.0.6/ebin/ssh_app.beam" => [{add_logger_filter,0}]},
+        {trim,call} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{all,1}],
+              "lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{pick_type,1}]},
+        {trim,init_yregs} =>
+            #{"lib/observer-2.19/ebin/etop_tr.beam" => [{reader,1}]},
+        {trim,move} =>
+            #{"lib/erts-17.1/ebin/erts_literal_area_collector.beam" =>
+                  [{switch_area,0}],
+              "lib/eunit-2.11/ebin/eunit_serial.beam" =>
+                  [{'-serializer_fun/1-fun-0-',1}]},
+        {'try',init_yregs} =>
+            #{"lib/inets-9.8/ebin/httpd_custom.beam" =>
+                  [{response_default_headers,1}]},
+        {'try',move} =>
+            #{"lib/erts-17.1/ebin/erts_literal_area_collector.beam" =>
+                  [{change_prio,3}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{pwrite,2},{pwrite,3},{write,2}]},
+        {wait_timeout,move} =>
+            #{"lib/kernel-11.0.4/ebin/kernel_config.beam" =>
+                  [{send_timeout,2}]},
+        {{bif,'>='},allocate} =>
+            #{"lib/kernel-11.0.4/ebin/kernel_refc.beam" => [{any,1}]},
+        {{bif,map_get},allocate} =>
+            #{"lib/kernel-11.0.4/ebin/kernel_refc.beam" => [{handle_call,3}]},
+        {{bif,node},'catch'} =>
+            #{"lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                  [{delete_table,1}]},
+        {{bif,self},allocate} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{start,0}]},
+        {{bif,self},init_yregs} =>
+            #{"lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                  [{'-matches_test_/0-fun-1-',0},
+                   {'-matches_test_/0-fun-3-',0}]},
+        {{gc_bif,'+'},move} =>
+            #{"lib/megaco-4.9.2/ebin/megaco_timer.beam" => [{wait_for,3}]},
+        {{gc_bif,'-'},get_tuple_element} =>
+            #{"lib/observer-2.19/ebin/etop_tr.beam" => [{elapsed,2}]},
+        {{gc_bif,'-'},move} =>
+            #{"lib/observer-2.19/ebin/etop_tr.beam" => [{my_ip_read,2}],
+              "lib/ssl-11.7.7/ebin/tls_bloom_filter.beam" => [{hash,5}]},
+        {{gc_bif,'band'},allocate} =>
+            #{"lib/ssl-11.7.7/ebin/tls_bloom_filter.beam" =>
+                  [{bit_is_set,2},{set_bit,2}]},
+        {{gc_bif,'band'},move} =>
+            #{"lib/stdlib-8.1/ebin/random.beam" => [{seed,1}]},
+        {{gc_bif,'rem'},allocate} =>
+            #{"lib/stdlib-8.1/ebin/random.beam" => [{seed,3}]},
+        {{test,is_atom},allocate} =>
+            #{"lib/edoc-1.5/ebin/edoc_run.beam" => [{parse_args,1}]},
+        {{test,is_eq_exact},allocate} =>
+            #{"lib/ftp-1.2.6/ebin/ftp_response.beam" => [{parse_lines,3}],
+              "lib/kernel-11.0.4/ebin/kernel_refc.beam" => [{cleanup,3}]},
+        {{test,is_eq_exact},get_tuple_element} =>
+            #{"lib/debugger-7.0/ebin/dbg_debugged.beam" => [{reply,1}]},
+        {{test,is_eq_exact},move} =>
+            #{"lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{bsm_leftmost_2,4}],
+              "lib/kernel-11.0.4/ebin/kernel_config.beam" => [{wait_nodes,2}]},
+        {{test,is_eq_exact},select_val} =>
+            #{"lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{report_warning,3}],
+              "lib/kernel-11.0.4/ebin/logger_filters.beam" => [{on_match,2}]},
+        {{test,is_eq_exact},{test,is_ne_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{is_warning,1}]},
+        {{test,is_eq_exact},{test,is_nonempty_list}} =>
+            #{"lib/kernel-11.0.4/ebin/raw_file_io_list.beam" =>
+                  [{open_layer,3}]},
+        {{test,is_eq_exact},{test,is_tuple}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_simple_tuple,2}]},
+        {{test,is_ge},allocate} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{get_digs,1}],
+              "lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" => [{indent,1}]},
+        {{test,is_list},allocate} =>
+            #{"lib/kernel-11.0.4/ebin/inet_hosts.beam" => [{gethostbyname,1}]},
+        {{test,is_list},get_tuple_element} =>
+            #{"lib/ssh-6.0.6/ebin/ssh_app.beam" => [{rs,2}]},
+        {{test,is_map},allocate} =>
+            #{"lib/inets-9.8/ebin/httpd_logger.beam" => [{format,1},{log,3}],
+              "lib/kernel-11.0.4/ebin/erl_distribution.beam" => [{start,1}],
+              "lib/kernel-11.0.4/ebin/kernel_refc.beam" =>
+                  [{do_start,3},{do_stop,3}],
+              "lib/kernel-11.0.4/ebin/logger_backend.beam" =>
+                  [{log_allowed,3}],
+              "lib/kernel-11.0.4/ebin/logger_filters.beam" =>
+                  [{domain,2},{filter_remote_gl,2},{level,2}],
+              "lib/ssh-6.0.6/ebin/ssh_app.beam" => [{ssh_filter,2}],
+              "lib/ssl-11.7.7/ebin/tls_bloom_filter.beam" =>
+                  [{add_elem,2},{contains,2},{rotate,1}]},
+        {{test,is_map},get_tuple_element} =>
+            #{"lib/compiler-10.0.6/ebin/beam_flatten.beam" =>
+                  [{norm_debug_line,1}]},
+        {{test,is_map},{test,is_nonempty_list}} =>
+            #{"lib/kernel-11.0.4/ebin/logger_backend.beam" =>
+                  [{call_handlers,3}]},
+        {{test,is_ne_exact},get_tuple_element} =>
+            #{"lib/tftp-1.3/ebin/tftp_sup.beam" =>
+                  [{'-which_children/0-lc$^0/1-0-',1}]},
+        {{test,is_ne_exact},{test,is_eq_exact}} =>
+            #{"lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{open_layer,3}],
+              "lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" => [{terminate,2}]},
+        {{test,is_nil},allocate} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" => [{term,2}],
+              "lib/kernel-11.0.4/ebin/kernel_config.beam" => [{rec_nodes,2}]},
+        {{test,is_nil},get_tuple_element} =>
+            #{"lib/xmerl-2.2/ebin/xmerl_simple.beam" => [{close,1}]},
+        {{test,is_nonempty_list},allocate} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_complex_tuple_args,2}],
+              "lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{post_transform,3},{pre_transform,3}],
+              "lib/xmerl-2.2/ebin/xmerl_otpsgml.beam" =>
+                  [{convert_aref_attrs,2},{html_content,1}],
+              "lib/xmerl-2.2/ebin/xmerl_simple.beam" => [{keyreplace,3}]},
+        {{test,is_nonempty_list},allocate_heap} =>
+            #{"lib/tools-4.2.3/ebin/xref_scanner.beam" => [{lex,1}]},
+        {{test,is_nonempty_list},move} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_complex_tuple,2}]},
+        {{test,is_nonempty_list},{test,is_eq_exact}} =>
+            #{"lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{bsm_leftmost_1,2}]},
+        {{test,is_nonempty_list},{test,is_nil}} =>
+            #{"lib/edoc-1.5/ebin/edoc_cli.beam" => [{parse_args,2}],
+              "lib/inets-9.8/ebin/httpd_custom.beam" => [{new_key,1}]},
+        {{test,is_tagged_tuple},allocate} =>
+            #{"lib/debugger-7.0/ebin/dbg_wx_winman.beam" =>
+                  [{handle_call,3},{handle_info,2}],
+              "lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam" =>
+                  [{handle_info,2}],
+              "lib/xmerl-2.2/ebin/xmerl_simple.beam" => [{event,2}]},
+        {{test,is_tagged_tuple},allocate_heap} =>
+            #{"lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" => [{handle_info,2}]},
+        {{test,is_tagged_tuple},move} =>
+            #{"lib/compiler-10.0.6/ebin/sys_core_bsm.beam" =>
+                  [{bsm_reorder,1}],
+              "lib/observer-2.19/ebin/etop_tr.beam" =>
+                  [{'-setup_tracer/1-fun-0-',5}]},
+        {{test,is_tuple},allocate} =>
+            #{"lib/kernel-11.0.4/ebin/inet_hosts.beam" => [{gethostbyaddr,1}],
+              "lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" => [{handle_call,3}],
+              "lib/sasl-4.4/ebin/rb_format_supp.beam" => [{print,3}],
+              "lib/ssh-6.0.6/ebin/ssh_app.beam" => [{filter,2}]},
+        {{test,is_tuple},move} =>
+            #{"lib/debugger-7.0/ebin/dbg_debugged.beam" => [{msg_loop,2}],
+              "lib/mnesia-4.27/ebin/mnesia_late_loader.beam" => [{loop,1}],
+              "lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" =>
+                  [{start_portprogram,0}]},
+        {{test,is_tuple},{test,is_eq_exact}} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{new_var,2}],
+              "lib/erts-17.1/ebin/erts_literal_area_collector.beam" =>
+                  [{check_send_copy_req,3},{send_copy_reqs,4}],
+              "lib/kernel-11.0.4/ebin/raw_file_io.beam" =>
+                  [{match_compressed,1}]},
+        {{test,is_tuple},{test,is_ne_exact}} =>
+            #{"lib/edoc-1.5/ebin/edoc_doclet_chunks.beam" => [{write_file,4}]},
+        {{test,is_tuple},{test,is_tagged_tuple}} =>
+            #{"lib/compiler-10.0.6/ebin/beam_z.beam" =>
+                  [{remove_redundant_lines_1,2},{undo_renames,1}],
+              "lib/compiler-10.0.6/ebin/sys_pre_attributes.beam" =>
+                  [{attrs,3},{init_transform,2}],
+              "lib/debugger-7.0/ebin/dbg_wx_winman.beam" => [{is_started,1}],
+              "lib/ftp-1.2.6/ebin/ftp_response.beam" => [{error_string,1}],
+              "lib/kernel-11.0.4/ebin/kernel_config.beam" =>
+                  [{get_sync_mandatory_nodes,0},
+                   {get_sync_optional_nodes,0},
+                   {get_sync_timeout,0}],
+              "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" => [{verify,4}]},
+        {{test,test_arity},select_tuple_arity} =>
+            #{"lib/observer-2.19/ebin/etop_tr.beam" => [{handle_data,3}]},
+        {move,init_yregs,different_allocation} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" =>
+                  [{get_next,2},{get_prev,2}],
+              "lib/asn1-5.5.2/ebin/asn1ct_pretty_format.beam" =>
+                  [{write_simple_list_tail,2}],
+              "lib/common_test-1.31.2/proper_ext/ct_proper_ext.beam" =>
+                  [{safe_any,2}],
+              "lib/debugger-7.0/ebin/dbg_wx_winman.beam" => [{handle_cast,2}],
+              "lib/dialyzer-6.0.3/ebin/dialyzer_timing.beam" =>
+                  [{diff,2},{end_stamp,1},{start_stamp,2}],
+              "lib/edoc-1.5/ebin/edoc_doclet_chunks.beam" =>
+                  [{'-sources/5-lc$^1/1-1-',2},{sources,5}],
+              "lib/edoc-1.5/ebin/edoc_run.beam" =>
+                  [{'-application/1-fun-0-',1},
+                   {'-file/1-fun-0-',1},
+                   {'-files/1-fun-0-',1},
+                   {'-toc/1-fun-0-',1}],
+              "lib/erts-17.1/ebin/atomics.beam" => [{new,2}],
+              "lib/eunit-2.11/ebin/eunit_serial.beam" =>
+                  [{set_cancelled,3},{wait_1,5}],
+              "lib/eunit-2.11/ebin/eunit_tests.beam" =>
+                  [{'-if_test_/0-fun-1-',0},{'-if_test_/0-fun-3-',0}],
+              "lib/inets-9.8/ebin/mod_get.beam" => [{do_get,1}],
+              "lib/kernel-11.0.4/ebin/inet_hosts.beam" =>
+                  [{gethostbyaddr,3},{gethostbyname,3}],
+              "lib/kernel-11.0.4/ebin/kernel_config.beam" =>
+                  [{'-wait_nodes/2-fun-0-',1},{init,1}],
+              "lib/kernel-11.0.4/ebin/logger_backend.beam" =>
+                  [{apply_filters,4},{do_apply_filters,4}],
+              "lib/kernel-11.0.4/ebin/raw_file_io_compressed.beam" =>
+                  [{start_server_module,4}],
+              "lib/megaco-4.9.2/ebin/megaco_flex_scanner_handler.beam" =>
+                  [{code_change,3}],
+              "lib/mnesia-4.27/ebin/mnesia_late_loader.beam" =>
+                  [{'-loop/1-fun-0-',2}],
+              "lib/os_mon-2.12/ebin/os_mon_sysinfo.beam" =>
+                  [{get_data,2},{get_disk_info1,2}],
+              "lib/snmp-5.20.5/ebin/snmp_shadow_table.beam" =>
+                  [{create_table,4},{create_time_stamp_table,0}],
+              "lib/stdlib-8.1/ebin/random.beam" => [{uniform_s,2}],
+              "lib/tftp-1.3/ebin/tftp_sup.beam" =>
+                  [{stop_child,1},{unique_name,1}],
+              "lib/xmerl-2.2/ebin/xmerl_otpsgml.beam" => [{'#element#',5}]},
+        {move,init_yregs,other_context} =>
+            #{"lib/asn1-5.5.2/ebin/asn1ct_name.beam" => [{req,1}],
+              "lib/debugger-7.0/ebin/dbg_wx_winman.beam" => [{inform_all,1}],
+              "lib/kernel-11.0.4/ebin/kernel_config.beam" => [{check_up,3}],
+              "lib/kernel-11.0.4/ebin/raw_file_io.beam" => [{open,2}],
+              "lib/ssl-11.7.7/ebin/tls_bloom_filter.beam" => [{hash,3}]}},
+  same_opcode_sequences => 0,unreadable => []}.

@@ -4,11 +4,108 @@ namespace Erlang.Compiler;
 
 internal sealed partial class BeamModuleCompiler
 {
+    private static int[]? PlanMixedExceptionExits(IReadOnlyList<BeamInstruction> body, int start, int end)
+    {
+        var labels = new Dictionary<int, int>();
+        var cold = new Dictionary<int, (int Exit, int Location)>();
+        var exceptions = new HashSet<byte>();
+        bool aritySelection = false;
+        int location = -1;
+        for (int index = start; index < end; index++)
+        {
+            byte opcode = body[index].Definition.Opcode;
+            if (opcode == Line)
+            {
+                location = index;
+            }
+            if (opcode == SelectTupleArity)
+            {
+                aritySelection = true;
+            }
+            if (opcode != Label)
+            {
+                continue;
+            }
+
+            labels.Add((int)body[index].Operands[0].Value, index);
+            if (index == start || index + 1 >= end || !EndsBeamBlock(body[index - 1].Definition.Opcode))
+            {
+                continue;
+            }
+
+            int exit = body[index + 1].Definition.Opcode == Line ? index + 2 : index + 1;
+            if (exit >= end || body[exit].Definition.Opcode is not (BadMatch or BadRecord or CaseEnd)
+                || exit + 1 < end && body[exit + 1].Definition.Opcode != Label)
+            {
+                continue;
+            }
+
+            int line = exit == index + 2 ? index + 1 : location;
+            if (line < 0)
+            {
+                return null;
+            }
+
+            exceptions.Add(body[exit].Definition.Opcode);
+            cold.Add(index, (exit, line));
+        }
+        if (!aritySelection || exceptions.Count < 2 || !exceptions.Contains(CaseEnd)
+            || ReadForwardCaseReversePostorder(
+                body,
+                start,
+                end,
+                labels,
+                mapDispatch: true
+            ) is not { } traversal)
+        {
+            return null;
+        }
+
+        // beam_jump moves terminal failure blocks after the normal paths,
+        // retaining their relative order from the SSA traversal.
+        var removed = new HashSet<int>();
+        foreach (var (label, block) in cold)
+        {
+            removed.UnionWith(Enumerable.Range(label, block.Exit - label + 1));
+        }
+        var warm = traversal.Where(index => !removed.Contains(index)).ToList();
+        if (!warm.SequenceEqual(warm.Order()) || warm.Count < 2)
+        {
+            return null;
+        }
+
+        warm.RemoveAt(0);
+        int previous = -1;
+        foreach (int index in warm)
+        {
+            if (body[index].Definition.Opcode == Line)
+            {
+                previous = index;
+            }
+        }
+        foreach (int label in traversal.Where(cold.ContainsKey))
+        {
+            var block = cold[label];
+            warm.Add(label);
+            // The assembler elides repeated locations. Restore a missing line
+            // if its original predecessor no longer supplies the same one.
+            if (previous < 0 || !body[previous].Operands.SequenceEqual(body[block.Location].Operands))
+            {
+                warm.Add(block.Location);
+            }
+            previous = block.Location;
+            warm.Add(block.Exit);
+        }
+
+        return warm.ToArray();
+    }
+
     private byte[]? MoveColdBooleanCaseFailures(
         ReadOnlyMemory<byte> code,
         int labelCount,
         bool standaloneOnly = false,
-        bool unannotatedOnly = false
+        bool unannotatedOnly = false,
+        bool mixedExitsOnly = false
     )
     {
         if (!code.Span.Contains(SelectValue) || !code.Span.Contains(CaseEnd))
@@ -80,7 +177,7 @@ internal sealed partial class BeamModuleCompiler
                 continue;
             }
 
-            int[]? dispatch = unannotatedOnly ? null : standaloneOnly ? PlanDispatchCaseFailures(
+            int[]? dispatch = mixedExitsOnly ? PlanMixedExceptionExits(body, start, end) : unannotatedOnly ? null : standaloneOnly ? PlanDispatchCaseFailures(
                 body,
                 start,
                 end,
@@ -89,7 +186,7 @@ internal sealed partial class BeamModuleCompiler
                 : PlanNestedRecordColdCases(body, start, end) ?? PlanDispatchCaseFailures(body, start, end);
             if (dispatch is not int[] order)
             {
-                if (standaloneOnly)
+                if (standaloneOnly || mixedExitsOnly)
                 {
                     continue;
                 }

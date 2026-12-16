@@ -1,0 +1,6 @@
+{"Partial":true,"SelectedCount":4,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/outlines-discarded-list-item-blocks-with-lexical-bindings
+PASS compiler/beam/lifts-a-terminal-two-list-zip-with-an-ordered-mapper
+PASS compiler/beam/forwards-terminal-closures-without-a-frame
+4/4 passed

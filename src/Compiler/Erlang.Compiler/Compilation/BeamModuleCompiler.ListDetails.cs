@@ -5,8 +5,9 @@ namespace Erlang.Compiler;
 internal sealed partial class BeamModuleCompiler
 {
     private bool ResolvesErlangBif(Expr.Call call) =>
-        call.Module == ErlangModuleNames.Module
-        || sourceModule is not null && SourceCallResolution.IsGuardAutoImport(sourceModule, call.Function, call.Arguments.Count);
+        !call.DynamicRemote && (call.Module == ErlangModuleNames.Module
+            || call.Module is null && sourceModule is not null
+                && SourceCallResolution.IsGuardAutoImport(sourceModule, call.Function, call.Arguments.Count));
 
     private sealed partial class GeneralEmitter
     {

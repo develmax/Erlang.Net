@@ -1,0 +1,8 @@
+[File]=init:get_plain_arguments(),M=tagged_choice,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+true=M:choose(a,0),false=M:choose(a,-1),false=M:choose(a,{1,0}),true=M:choose(a,{1,1}),
+true=M:choose(b,true),false=M:choose(e,ok),true=M:choose(c,<<>>),false=M:choose(d,<<>>),
+true=M:choose(d,[ok]),false=M:choose(other,true),
+io:format("ok ~p~n",[M]),halt().

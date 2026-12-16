@@ -1,0 +1,10 @@
+[File]=init:get_plain_arguments(),M=megaco_flex_scanner_handler,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 6000->halt(9) end end),
+Reason=fun(F)->try F() of V->{returned,V} catch Class:E->{Class,E} end end,
+S={state,bad},{reply,bad,S}=M:handle_call(get_config,from,S),
+{ok,S}=M:code_change(old,S,other),{ok,unknown}=M:code_change({down,v},unknown,downgrade_to_pre_3_17),
+{exit,{invalid_config,bad}}=Reason(fun()->M:code_change(old,S,upgrade_from_pre_3_17) end),
+{exit,{invalid_config,bad}}=Reason(fun()->M:code_change({down,v},S,downgrade_to_pre_3_17) end),
+ok=M:terminate(normal,S),
+io:format("ok ~p~n",[M]),halt().

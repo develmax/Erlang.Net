@@ -1,0 +1,20 @@
+{"Partial":true,"SelectedCount":18,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/keeps-terminal-closure-captures-in-call-result-register
+PASS compiler/beam/exchanges-call-result-and-saved-input-in-one-frame-cell
+PASS compiler/beam/swaps-checked-projection-into-two-call-arguments
+PASS compiler/beam/defers-the-nested-call-tuple-across-an-effect
+PASS compiler/beam/defers-checked-list-body-payload
+PASS compiler/beam/compacts-dead-slots-across-an-owned-trim
+PASS compiler/beam/compacts-fully-transient-outgoing-slots
+PASS compiler/beam/orders-checked-projections-before-tail-argument-cycles
+PASS compiler/beam/retains-bound-pair-field-and-defers-terminal-tuple
+PASS compiler/beam/forwards-closure-to-outgoing-register
+PASS compiler/beam/projects-an-entry-list-across-a-repeated-frame-clear
+PASS compiler/beam/plans-deferred-tuple-list-arguments
+PASS compiler/beam/preserves-projection-order-and-shared-caught-call-tails
+PASS compiler/beam/projects-checked-entry-list-directly-into-call-frame
+PASS compiler/beam/forwards-projections-to-terminal-call-arguments
+PASS compiler/beam/retains-scalar-results-concurrently-with-a-closure-capture
+PASS compiler/beam/folds-closed-call-argument-cycles
+18/18 passed

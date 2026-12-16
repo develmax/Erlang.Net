@@ -1,0 +1,12 @@
+-module(proper_types).
+-export([sized/1,oneof/1,lazy/1,noshrink/1,integer/0,float/0,bitstring/0,resize/2,fixed_list/1,tuple/1]).
+sized(F)->{sized,F}.
+oneof(L)->{oneof,L}.
+lazy(F)->{lazy,F}.
+noshrink(X)->X.
+integer()->integer.
+float()->float.
+bitstring()->bitstring.
+resize(N,T)->{resized,N,T}.
+fixed_list(L)->{fixed,L}.
+tuple(L)->{tuple,L}.

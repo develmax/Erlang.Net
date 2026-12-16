@@ -1,0 +1,78 @@
+{
+  "data_publisher": {
+    "total": 24,
+    "equal": 21,
+    "old": 12,
+    "gained": [
+      "'-do_update/2-lc$^0/1-0-'/3",
+      "do_update/2",
+      "handle_call/3",
+      "remove_subscribe/2",
+      "start/3",
+      "start_link/3",
+      "terminate/2",
+      "translate_local_data/3",
+      "translate_update/3"
+    ],
+    "lost": [],
+    "changed": [
+      "'-do_update/2-lc$^0/1-0-'/3",
+      "do_update/2",
+      "handle_call/3",
+      "remove_subscribe/2",
+      "start/3",
+      "start_link/3",
+      "terminate/2",
+      "translate_local_data/3",
+      "translate_update/3"
+    ]
+  },
+  "erl2html2": {
+    "total": 22,
+    "equal": 16,
+    "old": 9,
+    "gained": [
+      "classify_exprs/1",
+      "convert/3",
+      "find_clause_lines/2",
+      "htmlize/1",
+      "line_number/1",
+      "possibly_enhance/2",
+      "to_raw_list/2"
+    ],
+    "lost": [],
+    "changed": [
+      "classify_exprs/1",
+      "convert/3",
+      "find_clause_lines/2",
+      "htmlize/1",
+      "line_number/1",
+      "possibly_enhance/2",
+      "to_raw_list/2"
+    ]
+  },
+  "etop_txt": {
+    "total": 21,
+    "equal": 17,
+    "old": 10,
+    "gained": [
+      "'-get_width/3-fun-0-'/3",
+      "get_width/3",
+      "loop/2",
+      "newline/2",
+      "to_string/2",
+      "writedupline/5",
+      "writepinfo/6"
+    ],
+    "lost": [],
+    "changed": [
+      "'-get_width/3-fun-0-'/3",
+      "get_width/3",
+      "loop/2",
+      "newline/2",
+      "to_string/2",
+      "writedupline/5",
+      "writepinfo/6"
+    ]
+  }
+}

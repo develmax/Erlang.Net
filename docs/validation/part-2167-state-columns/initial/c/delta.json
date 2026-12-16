@@ -1,0 +1,99 @@
+{
+  "dtls_client_connection": {
+    "total": 19,
+    "equal": 12,
+    "old": 7,
+    "gained": [
+      "abbreviated/3",
+      "downgrade/3",
+      "handle_trace/3",
+      "user_hello/3",
+      "wait_stapling/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "cipher/3",
+      "downgrade/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "user_hello/3",
+      "wait_stapling/3"
+    ]
+  },
+  "dtls_server_connection": {
+    "total": 21,
+    "equal": 15,
+    "old": 8,
+    "gained": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "downgrade/3",
+      "handle_trace/3",
+      "user_hello/3",
+      "wait_cert_verify/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "downgrade/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "user_hello/3",
+      "wait_cert_verify/3"
+    ]
+  },
+  "tls_client_connection": {
+    "total": 21,
+    "equal": 17,
+    "old": 9,
+    "gained": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "maybe_unlock_tickets/1",
+      "next_statem_state/1",
+      "wait_stapling/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "certify/3",
+      "cipher/3",
+      "gen_state/4",
+      "handle_trace/3",
+      "maybe_unlock_tickets/1",
+      "next_statem_state/1",
+      "wait_stapling/3"
+    ]
+  },
+  "tls_server_connection": {
+    "total": 22,
+    "equal": 16,
+    "old": 9,
+    "gained": [
+      "abbreviated/3",
+      "certify/3",
+      "choose_tls_fsm/2",
+      "cipher/3",
+      "connection/3",
+      "gen_state/4",
+      "handle_trace/3"
+    ],
+    "lost": [],
+    "changed": [
+      "abbreviated/3",
+      "certify/3",
+      "choose_tls_fsm/2",
+      "cipher/3",
+      "connection/3",
+      "gen_state/4",
+      "handle_trace/3"
+    ]
+  }
+}

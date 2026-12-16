@@ -1,0 +1,16 @@
+{
+  "OtpVersion": "29.1.1",
+  "Total": 1,
+  "Counts": {
+    "Different": 1
+  },
+  "Modules": [
+    {
+      "Beam": "lib\\stdlib-8.1\\ebin\\zstd.beam",
+      "Status": "Different",
+      "Source": "lib\\stdlib-8.1\\src\\zstd.erl",
+      "Detail": "Original length 19056, generated length 19056. AtU8 1074-\u003E1074, Code 3691-\u003E3689, FunT 52-\u003E52, Attr 39-\u003E39, Line 232-\u003E232",
+      "FirstDifferentByte": 1050
+    }
+  ]
+}

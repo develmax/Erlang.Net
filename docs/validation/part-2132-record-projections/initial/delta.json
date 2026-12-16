@@ -1,0 +1,28 @@
+{
+  "ct_hooks_lock": {
+    "total": 13,
+    "equal": 11,
+    "old": 11,
+    "gained": [],
+    "lost": [],
+    "changed": [
+      "handle_call/3"
+    ]
+  },
+  "httpd_logger": {
+    "total": 6,
+    "equal": 6,
+    "old": 3,
+    "gained": [
+      "error_report/4",
+      "format/1",
+      "log/3"
+    ],
+    "lost": [],
+    "changed": [
+      "error_report/4",
+      "format/1",
+      "log/3"
+    ]
+  }
+}

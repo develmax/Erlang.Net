@@ -43,6 +43,152 @@ internal sealed partial class BeamModuleCompiler
         return (RebuildLineTable(ordered.Code.ToArray(), ordered.LabelCount), ordered.LabelCount);
     }
 
+    private (ReadOnlyMemory<byte> Code, int LabelCount)? CombineTerminalTaggedCallCases(
+        ReadOnlyMemory<byte> code,
+        int labelCount
+    )
+    {
+        if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(IsTaggedTuple)
+            || !code.Span.Contains(CaseEnd) || DecodeLateAtomicProjectionSlots(code, labelCount) is not { Body: var body })
+        {
+            return null;
+        }
+
+        var x0 = new BeamOperand(BeamOperandParameters.X, 0);
+        var x1 = new BeamOperand(BeamOperandParameters.X, 1);
+        BeamProjectionFlow? flow = null;
+        Dictionary<int, string>? names = null;
+        using var output = new MemoryStream();
+        int copied = 0;
+        for (int first = 1; first + 6 < body.Count; first++)
+        {
+            if (body[first - 1].Definition.Opcode is not (LocalCall or ExternalCall)
+                || body[first] is not
+                {
+                    Definition.Opcode: IsTaggedTuple,
+                    Operands: [var retry, var firstSelector, var width, { Kind: BeamOperandParameters.Atom } firstTag]
+                } || firstSelector != x0)
+            {
+                continue;
+            }
+
+            int second = FindNextArm(first + 1);
+            if (second < 0 || second + 4 >= body.Count
+                || body[second].Operands[0].Value != retry.Value
+                || body[second + 1] is not
+                {
+                    Definition.Opcode: IsTaggedTuple,
+                    Operands: [var rejected, var secondSelector, var secondWidth, { Kind: BeamOperandParameters.Atom } secondTag]
+                } || secondSelector != x0 || width != secondWidth || firstTag == secondTag)
+            {
+                continue;
+            }
+
+            int failure = FindNextArm(second + 2);
+            if (failure < 0 || failure + 1 >= body.Count || body[failure].Operands[0].Value != rejected.Value)
+            {
+                continue;
+            }
+
+            int reason = body[failure + 1].Definition.Opcode == Line ? failure + 2 : failure + 1;
+            if (reason >= body.Count || body[reason] is not { Definition.Opcode: CaseEnd, Operands: [var failed] }
+                || failed != x0)
+            {
+                continue;
+            }
+
+            flow ??= new BeamProjectionFlow(body);
+            if (!flow.HasOnlyPredecessors(second, [first])
+                || !flow.IsEntryTemporaryDead(first + 1, x1)
+                || !flow.IsEntryTemporaryDead(second + 2, x1)
+                || !flow.IsEntryTemporaryDead(failure, x1))
+            {
+                continue;
+            }
+
+            // Distinct exact tags are disjoint after the shared arity proof.
+            // Neither arm nor the original case failure consumes the tag scratch.
+            names ??= atoms.ToDictionary(pair => pair.Value, pair => pair.Key);
+            int firstAtom = (int)firstTag.Value;
+            int secondAtom = (int)secondTag.Value;
+            var tags = new[] { (Atom: firstAtom, Label: labelCount++), (Atom: secondAtom, Label: (int)retry.Value) };
+            Array.Sort(tags, (left, right) =>
+                TermOrder.Compare(Term.A(names[left.Atom]), Term.A(names[right.Atom]), exact: true));
+
+            output.Write(code.Span[copied..body[first].Offset]);
+            Write(IsTuple, (LabelTag, (int)rejected.Value), (XRegisterTag, 0));
+            Write(
+                TestArity,
+                (LabelTag, (int)rejected.Value),
+                (XRegisterTag, 0),
+                (BeamWire.UnsignedTag, (int)width.Value)
+            );
+            Write(
+                GetTupleElement,
+                (XRegisterTag, 0),
+                (BeamWire.UnsignedTag, 0),
+                (XRegisterTag, 1)
+            );
+            Write(SelectValue, (XRegisterTag, 1), (LabelTag, (int)rejected.Value));
+            output.WriteByte(ExtendedListOperand);
+            BeamCompactWriter.Write(output, BeamWire.UnsignedTag, 2 * tags.Length);
+            foreach (var (atom, target) in tags)
+            {
+                BeamCompactWriter.Write(output, AtomTag, atom);
+                BeamCompactWriter.Write(output, LabelTag, target);
+            }
+
+            Write(Label, (BeamWire.UnsignedTag, labelCount - 1));
+            output.Write(code.Span[body[first + 1].Offset..body[second + 1].Offset]);
+            copied = body[second + 2].Offset;
+            first = failure;
+        }
+
+        if (copied == 0)
+        {
+            return null;
+        }
+
+        output.Write(code.Span[copied..]);
+
+        return OrderFinalPhysicalLabelsCore(
+            output.ToArray(),
+            labelCount,
+            formMultiKeySelections: false,
+            relocateOnly: true
+        );
+
+        int FindNextArm(int start)
+        {
+            for (int index = start; index + 1 < body.Count; index++)
+            {
+                byte opcode = body[index].Definition.Opcode;
+                if (opcode is Return or TailLocalCall or TailLocalCallWithFrame or TailExternalCall
+                    or TailExternalCallWithFrame or TailDynamicApply)
+                {
+                    return body[index + 1].Definition.Opcode == Label ? index + 1 : -1;
+                }
+
+                if (opcode is not (Line or Move or GetTupleElement or TestHeap or PutTuple or PutList
+                    or InitYRegisters or Deallocate))
+                {
+                    break;
+                }
+            }
+
+            return -1;
+        }
+
+        void Write(byte opcode, params (int Tag, int Value)[] operands)
+        {
+            output.WriteByte(opcode);
+            foreach (var (tag, value) in operands)
+            {
+                BeamCompactWriter.Write(output, tag, value);
+            }
+        }
+    }
+
     private (ReadOnlyMemory<byte> Code, int LabelCount)? PlaceOwnedTupleIdentityReturns(ReadOnlyMemory<byte> code, int labelCount)
     {
         if (ModuleOptimizationDisabled || !SsaTypeInferenceEnabled || !code.Span.Contains(SelectTupleArity)

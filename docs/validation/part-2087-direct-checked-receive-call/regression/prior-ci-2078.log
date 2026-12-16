@@ -1,0 +1,8 @@
+{"Partial":true,"SelectedCount":6,"TotalCount":10718}
+PASS compiler/beam/whole-module-matches-otp
+PASS compiler/beam/validated-call-value-registers
+PASS compiler/beam/rooted-call-arithmetic-corridors
+PASS compiler/beam/checked-adjacent-call-result-preserves-record-failure
+PASS compiler/beam/retains-two-required-sized-string-reads
+PASS compiler/beam/rebuild-installed-otp-release-images
+6/6 passed

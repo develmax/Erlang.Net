@@ -1,0 +1,6 @@
+[File]=init:get_plain_arguments(), M=httpd_logger,code:unstick_mod(M),
+{module,M}=code:load_abs(filename:rootname(File)),
+spawn(fun()->receive after 4000->halt(9) end end),
+Reason=fun(F)->try F() of Value->{returned,Value} catch error:E->E end end,
+ok=M:log(debug,#{metadata=>#{}},test),function_clause=Reason(fun()->M:log(debug,#{},test) end),{badmap,not_map}=Reason(fun()->M:log(debug,#{metadata=>not_map},test) end),
+io:format("~w ok~n",[M]),halt().
